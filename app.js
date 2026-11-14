@@ -853,6 +853,16 @@ function bindPrefs() {
 }
 bindPrefs();
 
+// Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
+// before loadBattle settles the hash, so a ,warp screenshot never shows it.
+{
+  const el = $('#phone');
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('phone-banner') === 'dismissed'; } catch {}
+  el.hidden = dismissed || innerWidth > 640 || /,warp\b/.test(location.hash);
+  $('#phone-ok').onclick = () => { el.hidden = true; try { localStorage.setItem('phone-banner', 'dismissed'); } catch {} };
+}
+
 const nudge = () => Math.max(30, (B.endT - B.startT) / 240); // arrow keys: 30 s, or 1/240 of a long battle
 function setPlaying(v) { playing = v; ui.play.textContent = v ? '❚❚' : '▶'; ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play'); }
 function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; }
