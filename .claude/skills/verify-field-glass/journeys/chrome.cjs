@@ -34,6 +34,14 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     const need = v.width === 1536 ? 880 : 630;
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
+    const sw = await p.evaluate(() => {
+      const r = s => document.querySelector(s).closest('label').getBoundingClientRect(), lap = r('#lapse'), fol = r('#follow'), f = document.querySelector('#follow');
+      const cap = document.querySelector('#caption').getBoundingClientRect(), box = document.querySelector('#clock-box').getBoundingClientRect();
+      return { inBox: !!f.closest('#clock-box'), inSettings: !!f.closest('#settings'), label: f.closest('label').textContent.trim(), on: f.checked,
+        under: fol.top >= lap.bottom - 1 && Math.abs(fol.left - lap.left) < 1, h: Math.round(fol.height), gap: Math.round(cap.top - box.bottom) };
+    });
+    ok(sw.inBox && !sw.inSettings && sw.label === 'Follow action' && sw.on && sw.under && sw.h >= 44 && sw.gap > 0,
+      `${vt(v)}: "${sw.label}" sits in the clock card directly under Time-lapse (${sw.under}), ${sw.h} px high, on by default (${sw.on}), not in Settings (${!sw.inSettings}); the card ends ${sw.gap} px above the caption strip`);
     const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once
       const rs = [...document.querySelectorAll('[data-clear]')].filter(el => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && +cs.opacity > 0; })
         .map(el => ({ id: el.id, r: el.getBoundingClientRect() }));
@@ -45,6 +53,14 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     if (v.width === 1536) ok(cover.pct <= 22 && cover.parts.some(s => s.startsWith('caption')), `${vt(v)} Antietam at 8 AM, drawer closed, caption showing: the chrome covers ${cover.pct.toFixed(1)}% of the window (at most 22%): ${cover.parts.join(', ')}`);
     else console.log(`note ${vt(v)} Antietam at 8 AM: the chrome covers ${cover.pct.toFixed(1)}%`);
   }
+
+  // 3a: a click on Follow action in the clock card turns it off and on, as f does
+  await p.setViewport(LAPTOP);
+  await open('antietam@1862-09-17T08:00,play');
+  const fol = () => p.evaluate(() => fg.state().follow);
+  const f0 = await fol(); await p.click('#follow'); const f1 = await fol(); await p.click('#follow'); const f2 = await fol();
+  await shot('3a-clock');
+  ok(f0 && !f1 && f2, `a click on Follow action turns Follow off (${!f1}) and on again (${f2})`);
 
   // 3b: the chip is the title and an info button; it opens a 460 px drawer with Sources alone at its foot
   await p.setViewport(LAPTOP);

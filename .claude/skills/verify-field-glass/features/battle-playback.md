@@ -1,6 +1,6 @@
 # Battle playback
 
-A battle link opens paused at its first moment with its map, the drawer (title, sides, outcome, chapters, Sources) and the caption strip. The bar at the foot holds All battles and Legend, plays and pauses and scrubs time across the chapter ticks; the clock in the top right corner sets the speed and toggles Time-lapse; Settings toggles Follow the action. The clock and the caption follow the battle's time.
+A battle link opens paused at its first moment with its map, the drawer (title, sides, outcome, chapters, Sources) and the caption strip. The bar at the foot holds All battles and Legend, plays and pauses and scrubs time across the chapter ticks; the clock card in the top right corner sets the speed and holds the Time-lapse and Follow action switches. The clock and the caption follow the battle's time.
 
 ## Sub-features
 
@@ -8,7 +8,7 @@ A battle link opens paused at its first moment with its map, the drawer (title, 
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter.
 - `pb-step` steps forward and back with the arrow keys.
 - `pb-speed` sets the speed from the Speed menu.
-- `pb-toggles` turns Follow the action (`f`), Time-lapse (`t`) and Chapter titles (`c`, see `chapters.md`) on and off.
+- `pb-toggles` turns Follow action (`f`, or its switch on the clock card), Time-lapse (`t`) and Chapter titles (`c`, see `chapters.md`) on and off.
 - `pb-legend` opens the Legend dialog with the skin's key.
 - `pb-sources` opens the Sources dialog listing the battle's sources.
 

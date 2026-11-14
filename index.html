@@ -97,8 +97,8 @@
   #top .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
   #top .row button { min-height: 44px; padding: 6px 14px; font-size: 17px; }
   :is(#top, #bar, #clock-box, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock or the tip */
-  /* The clock in the top right corner: the skin's dial, the time over its date, the speed and the Time-lapse switch. */
-  #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; white-space: nowrap; }
+  /* The clock in the top right corner: the skin's dial, the time over its date, the speed, and the time switches in a column: Time-lapse over Follow action. */
+  #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 2px 14px 2px 8px; white-space: nowrap; }
   #clock { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; font: 400 25px/1 var(--fell); font-variant-numeric: tabular-nums lining-nums; }
   #clock .dial { grid-row: 1 / span 2; width: 40px; height: 40px; }
   .dial .rim { fill: var(--dial-face); stroke: var(--dial-rim); stroke-width: 7; }
@@ -111,7 +111,7 @@
   #speed:hover { background: var(--tint); }
   #clock-box.lapsing #speed { color: transparent; }
   #clock-box.lapsing .speed::after { content: attr(data-lapse); position: absolute; inset: 0 0 0 16px; display: flex; align-items: center; color: var(--accent); font: 700 17px/1 var(--text); pointer-events: none; }
-  #clock-box .switch { align-self: stretch; padding-left: 12px; border-left: 1px solid var(--hair); }
+  #clock-box .switches { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-left: 12px; border-left: 1px solid var(--hair); }
   /* A switch: the checkbox, invisible over the whole label, and a track with a knob, the knob to the right when on. */
   .switch { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; white-space: nowrap; font: 18px/1.2 var(--fell); }
   .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -585,7 +585,10 @@
 <div id="clock-box" class="panel" data-clear>
   <span id="clock"></span>
   <span class="speed"><select id="speed" aria-label="Speed"></select></span>
-  <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
+  <span class="switches">
+    <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
+    <label class="switch" title="Keep the camera on the fighting"><input id="follow" type="checkbox" checked><i></i><span>Follow action</span></label>
+  </span>
 </div>
 
 <aside id="hover" class="panel" hidden></aside>
@@ -602,7 +605,6 @@
 
 <div id="settings" class="panel" role="group" aria-label="Settings" hidden>
   <h2>Settings</h2>
-  <label class="switch"><span>Follow the action</span><input id="follow" type="checkbox" checked><i></i></label>
   <label class="switch"><span>Chapter titles</span><input id="titles" type="checkbox" checked data-pref="fieldglass.titles"><i></i></label>
   <label class="switch"><span>Captions</span><input id="captions" type="checkbox" checked data-pref="fieldglass.captions"><i></i></label>
   <div class="vols">

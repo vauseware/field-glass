@@ -50,7 +50,7 @@ seconds of frames, which is how headless screenshots see smoke and the camera; `
 title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
 
 A battle started from its beginning opens like a television programme: the whole map with every unit in place and
-no panels, the battle's name over its date fading in and out, then a four-second ease in to the frame Follow the
+no panels, the battle's name over its date fading in and out, then a four-second ease in to the frame Follow
 action gives the first chapter. The panels fade back as the camera settles, and only then does the clock start.
 It runs once per load, from the start screen or on the first Play of a bare link such as `#cowpens`. A link with a
 time or a flag, Play after a seek, and a replay go straight to the battle, and any click, key, scroll or drag cuts to
@@ -80,9 +80,10 @@ at a time, three lines a page of whole sentences, with a dot for each page. The 
 getting its share of the chapter's playing time by its length (`captionPage` in `sim.js`), so scrubbing back shows the
 earlier page. A sentence too long for three lines breaks at a semicolon, or else the strip grows.
 
-The clock sits in the top right corner with the skin's dial, the time over its date, the speed and the **Time-lapse**
-switch; while time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Follow
-the action** (key `f`), **Chapter titles** (key `c`) and **Captions**, and three volume sliders, Sound, Music and
+The clock sits in the top right corner with the skin's dial, the time over its date, the speed, and two switches,
+**Time-lapse** and under it **Follow action** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)); while
+time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
+(key `c`) and **Captions**, and three volume sliders, Sound, Music and
 Narration, that only store their values until sound ships (`localStorage` key `fieldglass.volume`). The browser keeps
 Chapter titles and Captions for every battle (`fieldglass.titles`, `fieldglass.captions`). When play runs into a
 chapter, a row is clicked or the page opens, the chapter's name fades in just above the strip, or the bar with
@@ -170,7 +171,7 @@ blue and the last red. The start screen draws the war's backdrop from the same g
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
 Chrome and prints milliseconds per frame and the time the layer took to build.
 
-**Follow the action** (on by default, key `f`) frames the chapter's focus and every unit near it that moves or fights
+**Follow action** (on by default, key `f`, on the clock card) frames the chapter's focus and every unit near it that moves or fights
 in the next four seconds of play, with a margin round them. It holds that frame until the action leaves it or has shrunk
 well inside it for four seconds, so a unit at the edge does not move the camera. `node tools/motion-audit.mjs` plays
 every battle and counts what would make the view unsteady: camera jolts and zoom reversals, dots that jump inside a
