@@ -315,9 +315,9 @@ const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Each battle plays from first shot to last in the time shown. Pause, scrub or change the speed at any time.';
 // The dedication, one paragraph a line. A [text, href] pair is a link. No-break spaces keep each name and rank on one line.
 const DEDICATION = [
-  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired).'],
+  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). He served with the 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment and 10th Mountain Division.'],
   ['And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid@1943-02-14T15:00'],
-    ', February 14, 1943, and held as a prisoner of war until 1945. Served again in Korea.'],
+    ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
 ];
 
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle.
