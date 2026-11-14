@@ -14,7 +14,7 @@ This folder is the maintained source for verifying what a Field Glass viewer can
 - Drive through `fg.sh drive` journeys (puppeteer-core in chrome-headless-shell) or `fg.sh shot` links.
 - Use the handles named in each feature file: element ids, `data-war`, `data-id` and `aria-label`, not coordinates.
 - Wait for a state (`waitForFunction` on the hash, `#splash` hidden, `#title` loaded), not a fixed sleep. Use fixed sleeps only to let the clock run.
-- Before keyboard input, blur the focused element. After a click, focus stays on that button: the app then ignores the arrow keys, and Space triggers the button's own click.
+- Before Space, blur the focused element. After a click, focus stays on that control: Space then triggers a button's own click, and the app ignores every key aimed at an input or select.
 - A bare or `@time` link opens with the drawer open over the left of the map; `,play` opens with it shut. Legend, Sources and All battles live in the drawer.
 
 ## Proof and skip reporting

@@ -29,15 +29,15 @@ Preconditions:
 - **Play and pause.** Click `#play`. The first Play from the start runs the opening shot (`opening-shot.md`): wait for `#opening` to be hidden, then wait 3 s. The label is `Pause` and `#scrub`'s value has grown. Click again, and the value holds still.
 - **Space.** Blur the focused element, then press Space. Play toggles, and the value grows while playing.
 - **Scrub.** Set `#scrub` halfway and fire `input`. `#clock` and `#cap-title` change to the chapter at that time.
-- **Arrow keys.** Blur, then press ArrowRight. `#scrub` moves forward by at least 30 s.
+- **Arrow keys.** Pause with `#play`, so focus stays on it, then press ArrowRight. `#scrub` moves forward by at least 30 s.
 - **Speed.** Choose the last option in `#speed`. Its value is that option. The options are `1, 2, 5, 10, 20, 30, 60, 120`.
-- **Follow and Time-lapse.** Blur, then press `f` and `t`. `fg.state().follow` and `#lapse.checked` flip.
+- **Follow and Time-lapse.** With focus on `#play`, press `f` and `t`. `fg.state().follow` and `#lapse.checked` flip.
 - **Legend.** Play closes the drawer, so click `#chapters-btn` first. Click `#legend-btn`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it.
 - **Sources.** Click `#src-btn`. `#sources` is open and `#src-list` has entries.
 
 ## Gotchas
 
 - `#clock` shows minutes only, so a few seconds of play may not change it. Compare `#scrub`'s value in seconds.
-- After clicking a button, the arrow keys do nothing until focus leaves the button. Space then clicks the button itself rather than going through the app's key handler. Blur first, or a passing check proves the wrong path.
+- After a click, focus stays on that button. The arrow keys, `f`, `t` and `c` still reach the app, but Space clicks the button itself rather than going through the app's key handler. Blur before Space, or a passing check proves the wrong path.
 - The canvas animates with requestAnimationFrame, which runs in puppeteer but not under `shot.sh`'s virtual time. Use a `warp` link for still frames (see `screenshot-links.md`).
 - A battle defaults to a speed above 1×, so a short wait can cover a minute or more of battle time.
