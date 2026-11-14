@@ -16,7 +16,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 
 - Open the site with no hash.
 - Open a war link: `#revolution`, `#civil-war`, `#ww2`.
-- Press `☰ All battles` (`#home`) in a battle's top panel.
+- Press All battles (`#home`, the house at the left of the bar) in a battle.
 - Press the browser's Back button from a battle opened from the list.
 
 ## Driving it with fg.sh
