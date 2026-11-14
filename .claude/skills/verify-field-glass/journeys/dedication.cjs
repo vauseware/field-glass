@@ -8,7 +8,7 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army.',
+  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired).',
   'And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, and held as a prisoner of war until 1945. Served again in Korea.',
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -46,17 +46,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.open && s.name === 'Dedication' && s.focus === 'Close', `first visit opens the dialog "${s.name}" with focus on ${s.focus}`);
   ok(s.text.join('\n') === TEXT.join('\n'), `it reads both dedications in full: "${s.text.join(' / ')}"`);
   ok(s.stored === 'seen', `the browser keeps that it was seen (${s.stored})`);
-  await wait(6000); await shot('1-revolution-hold');
+  await wait(3000); await shot('1-revolution-hold');
   await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: 30000 }).catch(() => {});
   let ph = phases(await p.evaluate(() => drec));
-  ok(ph.fadeIn >= 300 && ph.fadeIn <= 2000 && ph.hold >= 13500 && ph.hold <= 15000 && ph.fadeOut >= 2200 && ph.fadeOut <= 3000 && ph.mid > 20,
+  ok(ph.fadeIn >= 300 && ph.fadeIn <= 2000 && ph.hold >= 4500 && ph.hold <= 5500 && ph.fadeOut >= 2200 && ph.fadeOut <= 3000 && ph.mid > 20,
     `it fades in (the last ${s1(ph.fadeIn)} s of 1.5 s seen after load), holds ${s1(ph.hold)} s, fades out over ${s1(ph.fadeOut)} s and closes by itself at ${s1(ph.total)} s (${ph.mid} part-faded frames)`);
   s = await state(); ok(!s.open, 'after the fade out the dialog is closed');
 
   await p.reload({ waitUntil: 'networkidle0' }); await wait(500); s = await state();
   ok(!s.open, `a reload shows no dedication (open ${s.open}, stored ${s.stored})`);
 
-  await forget(); await open('#ww2'); await wait(4500); s = await state(); await shot('2-ww2-hold');
+  await forget(); await open('#ww2'); await wait(3000); s = await state(); await shot('2-ww2-hold');
   ok(s.open && s.op === 1, `cleared storage brings it back, over the WW2 start screen (open ${s.open}, opacity ${s.op})`);
   await p.click('#dedication .close'); s = await state();
   ok(!s.open, `Close dismisses it at once (open ${s.open} straight after the click)`);
@@ -65,8 +65,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#ded-open'); await wait(300); s = await state();
   ok(s.open && s.op === 1 && !s.anims && s.focus === 'Close', `the Dedication button reopens it at full opacity, with no fade, focus on ${s.focus}`);
   await shot('4-ww2-reopened');
-  await wait(19000); s = await state();
-  ok(s.open && s.op === 1, `reopened, it stays until closed (open ${s.open} after 19 s, opacity ${s.op})`);
+  await wait(10000); s = await state();
+  ok(s.open && s.op === 1, `reopened, it stays until closed (open ${s.open} after 10 s, opacity ${s.op})`);
   await p.keyboard.press('Escape'); s = await state();
   ok(!s.open && s.focus === 'ded-open', `Esc closes it and focus returns to ${s.focus}`);
 
@@ -92,7 +92,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.open && s.op === 1 && !s.anims, `under reduced motion it shows at full opacity with no animation (opacity ${s.op}, ${s.anims} animations)`);
   await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: 30000 }).catch(() => {});
   ph = phases(await p.evaluate(() => drec));
-  ok(!ph.mid && ph.hold >= 13500 && ph.hold <= 15000, `and hides by itself after ${s1(ph.total)} s with no fade (${ph.mid} part-faded frames)`);
+  ok(!ph.mid && ph.hold >= 4000 && ph.hold <= 5500, `and hides by itself after ${s1(ph.total)} s with no fade (${ph.mid} part-faded frames)`);
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 
   const wars = await p.evaluate(() => import('./splash.js').then(m => m.WARS.map(w => w.id)));

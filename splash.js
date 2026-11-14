@@ -315,7 +315,7 @@ const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Each battle plays from first shot to last in the time shown. Pause, scrub or change the speed at any time.';
 // The dedication, one paragraph a line. A [text, href] pair is a link. No-break spaces keep each name and rank on one line.
 const DEDICATION = [
-  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army.'],
+  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired).'],
   ['And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid@1943-02-14T15:00'],
     ', February 14, 1943, and held as a prisoner of war until 1945. Served again in Korea.'],
 ];
@@ -370,18 +370,16 @@ export function showSplash(list, war, open) {
   dedicate(el.querySelector('#dedication'), el.querySelector('#ded-open'));
 }
 
-// A first visit opens the dedication by itself: it fades in, holds while a calm reader (200 words a minute) reads it,
-// then fades out. The browser keeps that it was seen. The top-right button reopens it, to stay until closed.
+// A first visit opens the dedication by itself: it fades in, holds 5 s, then fades out. The browser keeps that it was seen. The top-right button reopens it, to stay until closed.
 // Under ,warp (screenshots) it never opens by itself.
 function dedicate(dlg, opener) {
-  const KEY = 'fieldglass.dedication', IN = 1500, OUT = 2500;
+  const KEY = 'fieldglass.dedication', IN = 1500, HOLD = 5000, OUT = 2500;
   const text = dlg.querySelector('.text');
   text.replaceChildren(...DEDICATION.map(line => {
     const p = document.createElement('p');
     p.append(...line.map(part => { if (typeof part === 'string') return part; const a = document.createElement('a'); [a.textContent, a.href] = part; return a; }));
     return p;
   }));
-  const hold = Math.round(text.textContent.split(/\s+/).length / 200 * 60000);
   const fade = (from, to, ms) => Promise.all([undefined, '::backdrop'].map(pseudoElement => dlg.animate({ opacity: [from, to] }, { duration: ms, pseudoElement, fill: 'forwards' }).finished));
   let timer;
   dlg.addEventListener('close', () => { clearTimeout(timer); dlg.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
@@ -395,5 +393,5 @@ function dedicate(dlg, opener) {
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   dlg.showModal();
   if (motion) fade(0, 1, IN).catch(() => {});
-  timer = setTimeout(() => (motion ? fade(1, 0, OUT) : Promise.resolve()).then(() => dlg.close(), () => {}), (motion ? IN : 0) + hold);
+  timer = setTimeout(() => (motion ? fade(1, 0, OUT) : Promise.resolve()).then(() => dlg.close(), () => {}), (motion ? IN : 0) + HOLD);
 }
