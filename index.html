@@ -55,9 +55,10 @@
   #top h1 { margin: 0; font: 400 23px/1.15 var(--fell); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #info-btn { flex: none; }
   /* Icon buttons: the glyph is a mask filled with the button's own colour, so every skin's dress inks it. */
-  :is(#info-btn, #home, #fullscreen-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
-  :is(#info-btn, #home, #fullscreen-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+  :is(#info-btn, #home, #settings-btn, #fullscreen-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+  :is(#info-btn, #home, #settings-btn, #fullscreen-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
   #info-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%23000' stroke-width='2'/><circle cx='12' cy='7.2' r='1.5'/><rect x='10.9' y='10' width='2.2' height='8' rx='0.6'/></svg>"); }
+  #settings-btn { flex: none; --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='6.6' fill='none' stroke='%23000' stroke-width='3.4'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(45 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(90 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(135 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(180 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(225 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(270 12 12)'/><rect x='10.4' y='1.2' width='3.2' height='4.6' rx='0.8' transform='rotate(315 12 12)'/></svg>"); }
   #fullscreen-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   #fullscreen-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v6H3M15 3v6h6M21 15h-6v6M3 15h6v6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   #fullscreen-btn[hidden] { display: none; }
@@ -208,10 +209,6 @@
   #tick-tip { bottom: 64px; z-index: 1; padding: 4px 14px 5px; white-space: nowrap; transform: translateX(calc(var(--f, 0.5) * -100%)); pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,0.4); font: 19px/1.2 var(--fell); }
   #tick-tip small { margin-left: 12px; font: 16px/1.2 var(--read, var(--text)); color: var(--muted); }
   #tick-tip::after { content: ""; position: absolute; top: 100%; left: calc(var(--f, 0.5) * 100%); width: 1.5px; height: 12px; margin-left: -0.75px; background: var(--muted); }
-  #settings-btn { flex: none; position: relative; min-height: 44px; padding: 6px 14px 6px 44px; font-size: 18px; }
-  #settings-btn::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 20px; margin-top: -10px; background:
-    radial-gradient(circle, currentColor 0 3.5px, transparent 4px) 75% 0 / 9px 9px no-repeat, radial-gradient(circle, currentColor 0 3.5px, transparent 4px) 22% 100% / 9px 9px no-repeat,
-    linear-gradient(currentColor, currentColor) 0 3.5px / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 0 calc(100% - 3.5px) / 100% 2px no-repeat; }
   /* Immersive mode (#124): every panel and the chapter title hidden, only the map left. visibility, not display, so the
      drawer's list keeps its scroll and nothing else changes; leaving shows each panel exactly as it was. The one way out
      fades after 3 s without a pointer or key (app.js sets .idle), and comes back on either, or while it has focus. */
@@ -452,7 +449,7 @@
   .theme-ww1 .dial :is(.mark, .hand) { filter: drop-shadow(0 0 1.5px rgba(217,226,176,0.8)); }
   .theme-ww1 #clock { font-weight: 600; }
   .theme-ww1 :is(#chapter-list .day, #settings h2) { letter-spacing: 0.3em; text-transform: uppercase; } .theme-ww1 #settings h2 { font-size: 18px; }
-  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #settings-btn, #immersive-btn, #immersive-exit) { font-size: 19px; }
+  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #immersive-btn, #immersive-exit) { font-size: 19px; }
   .theme-ww1 #play { border-radius: 3px; }
   .theme-ww1 #loading { color: var(--ink); font: italic 28px var(--fell); background: #f2eee2; }
   body.theme-ww1 #opening #op-name { font-family: var(--sc); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -649,7 +646,7 @@
   <i class="rule" aria-hidden="true"></i>
   <button id="play" aria-label="Play">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>
-  <button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
+  <button id="settings-btn" aria-label="Settings" aria-expanded="false" aria-controls="settings"></button>
   <button id="fullscreen-btn" aria-label="Full screen" aria-pressed="false"></button>
   <button id="immersive-btn" aria-label="Immersive mode">Immersive</button>
 </footer>
