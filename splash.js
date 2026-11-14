@@ -313,6 +313,7 @@ async function drawTrench(g, CW, CH, o) {
 const Y0 = 1770, Y1 = 1950; // the timeline's span, ruled every ten years
 const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Each battle plays from first shot to last in the time shown. Pause, scrub or change the speed at any time.';
+const DEDICATION = 'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army.'; // no-break spaces keep the name and the rank each on one line
 
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle.
 export function showSplash(list, war, open) {
@@ -322,6 +323,7 @@ export function showSplash(list, war, open) {
   const drawn = new Map(); // backdrops are slow to build, so each is drawn once per war and size, then copied
   const count = w => { const n = battles(w).length; return n ? `${n} battle${n > 1 ? 's' : ''}` : 'in preparation'; };
   const pc = y => ((y - Y0) / (Y1 - Y0)) * 100;
+  el.querySelector('.dedication').textContent = DEDICATION;
   axis.innerHTML = '<div class="tl-rule"></div>' + [1800, 1850, 1900].map(y => `<span class="tl-yr" style="left:${pc(y)}%">${y}</span>`).join('')
     + WARS.map(w => `<span class="tl-span" style="left:${pc(w.from)}%;width:${pc(w.to) - pc(w.from)}%"></span>`).join('')
     + WARS.map(w => `<button class="tl-war" data-war="${w.id}" style="left:clamp(0px, calc(${pc((w.from + w.to) / 2)}% - 130px), calc(100% - 260px))"><b>${w.name}</b><small>${w.years}, ${count(w)}</small></button>`).join('');
