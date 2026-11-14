@@ -189,6 +189,11 @@
   #settings-btn::before { content: ""; position: absolute; left: 12px; top: 50%; width: 22px; height: 20px; margin-top: -10px; background:
     radial-gradient(circle, currentColor 0 3.5px, transparent 4px) 75% 0 / 9px 9px no-repeat, radial-gradient(circle, currentColor 0 3.5px, transparent 4px) 22% 100% / 9px 9px no-repeat,
     linear-gradient(currentColor, currentColor) 0 3.5px / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 0 calc(100% - 3.5px) / 100% 2px no-repeat; }
+  /* Phones are out of scope (ADR-0012): a phone visitor is told once, over the start screen or a battle, in the skin's dress. */
+  #phone { left: 12px; right: 12px; top: 12px; z-index: 11; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 18px; font-size: 18px; }
+  #phone[hidden] { display: none; }
+  #phone p { margin: 0; }
+  body.opening #phone { filter: none; pointer-events: auto; }
   dialog { background: var(--paper-solid); color: var(--ink); border: 1px solid var(--rule); box-shadow: var(--frame); max-width: min(640px, calc(100vw - 42px)); max-height: calc(100vh - 42px); padding: 20px 26px; }
   dialog::backdrop { background: rgba(30,18,8,0.55); }
   dialog h2 { margin: 0 0 12px; font: 400 26px var(--sc); border-bottom: 1px solid rgba(107,74,42,0.5); }
@@ -463,10 +468,10 @@
   .theme-ww2 #legend i { width: 32px; height: 18px; }
   .theme-ww2 #outcome summary { font: 16px/1.2 var(--fell); letter-spacing: 0.08em; text-transform: uppercase; }
   .theme-ww2 #out-body { font-size: 16px; } .theme-ww2 #out-body b { font: 700 16px var(--fell); letter-spacing: 0.06em; text-transform: uppercase; }
-  .theme-ww2 :is(#top, #bar, #card, #caption, dialog) :is(button, select) { font: 16px/1.2 var(--fell); letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk);
+  .theme-ww2 :is(#top, #bar, #card, #caption, dialog, #phone) :is(button, select) { font: 16px/1.2 var(--fell); letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk);
     background: linear-gradient(#2f352b, #1a1e17); border: 1px solid #000; border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 3px rgba(0,0,0,0.6); }
-  .theme-ww2 :is(#top, #bar, #card, #caption, dialog) :is(button, select):hover { background: linear-gradient(#3a4135, #22271e); }
-  .theme-ww2 :is(#top, #bar, #card, #caption, dialog) button:active { background: #161914; box-shadow: inset 0 2px 3px rgba(0,0,0,0.6); }
+  .theme-ww2 :is(#top, #bar, #card, #caption, dialog, #phone) :is(button, select):hover { background: linear-gradient(#3a4135, #22271e); }
+  .theme-ww2 :is(#top, #bar, #card, #caption, dialog, #phone) button:active { background: #161914; box-shadow: inset 0 2px 3px rgba(0,0,0,0.6); }
   .theme-ww2 option { background: #1d211b; color: var(--chalk); }
   .theme-ww2 #speed { font: 600 18px var(--num); letter-spacing: 0.04em; }
   .theme-ww2 #bar #play { color: var(--accent); font-size: 18px; letter-spacing: 0; }
@@ -578,6 +583,11 @@
   <div class="wrap"><div class="card"></div></div>
   <nav class="timeline" aria-label="Wars"><p class="ask">Choose a war</p><div class="tl-axis"></div></nav>
 </section>
+
+<aside id="phone" class="panel" aria-label="Made for a desktop" hidden>
+  <p>Field Glass is made for a desktop or laptop. Open it there for the full view and sound.</p>
+  <button id="phone-ok">Continue anyway</button>
+</aside>
 
 <dialog id="legend-dlg">
   <h2>Legend</h2>

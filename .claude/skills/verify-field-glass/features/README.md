@@ -35,4 +35,5 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 - [Chrome](./chrome.md) covers the docked bar, the ticks and their tip, the caption strip and its pages, the clock cluster, the volume sliders and how much of the map the chrome covers.
 - [Opening shot](./opening-shot.md) covers the whole field, the title and the ease in that open a battle from its start, what skips it, reduced motion and the dawn cap.
 - [Chapters](./chapters.md) covers the drawer and its chapter list, the Settings panel with Chapter titles and Captions, and the chapter title that fades in over the map.
+- [Phone banner](./phone-banner.md) covers the banner a phone-width window shows, Continue anyway, and where it never shows.
 - [Screenshot links](./screenshot-links.md) covers `#<battle>@<time>,play,select=,warp,title,legend,outcome,opening` links that open a battle at a set moment.
