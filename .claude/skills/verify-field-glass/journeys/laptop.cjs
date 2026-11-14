@@ -57,8 +57,32 @@ const audit = (MIN_TEXT, MIN_HIT) => {
   for (const v of VIEWS) {
     await p.setViewport(v); const vt = `${v.width}x${v.height}@${v.deviceScaleFactor}`;
     await p.goto(`${base}#civil-war`, { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 1500));
-    await p.screenshot({ path: `${dir}/laptop-${vt}-start.png` });
-    report(`${vt} start screen`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+    for (const war of await p.$$eval('.tl-war', bs => bs.map(b => b.dataset.war))) {
+      await p.click(`.tl-war[data-war="${war}"]`); await new Promise(r => setTimeout(r, 600));
+      await p.screenshot({ path: `${dir}/laptop-${vt}-start-${war}.png` });
+      const fit = await p.evaluate(() => {
+        const s = document.querySelector('#splash'), tl = s.querySelector('.timeline').getBoundingClientRect().top;
+        // a row scrolled out of the card's list is clipped there, so only its part in view counts
+        const list = s.querySelector('.card .list'), lb = list ? list.getBoundingClientRect().bottom : Infinity;
+        const end = el => el.classList.contains('row') ? Math.min(el.getBoundingClientRect().bottom, lb) : el.getBoundingClientRect().bottom;
+        const under = [...s.querySelectorAll('.card, .card .row, .card .foot')].filter(el => end(el) > tl + 0.5)
+          .map(el => `${el.className} "${el.textContent.trim().slice(0, 24)}" ends ${Math.round(end(el) - tl)} px under`);
+        const rows = [...s.querySelectorAll('.card .row')], seen = rows.filter(el => el.getBoundingClientRect().bottom <= lb + 0.5).length;
+        return { scroll: s.scrollHeight - s.clientHeight, under, rows: rows.length, seen, more: list ? list.scrollHeight - list.clientHeight : 0 };
+      });
+      ok(fit.scroll <= 0, `${vt} start screen ${war}: the splash does not scroll (overflow ${fit.scroll} px)`);
+      ok(!fit.under.length, `${vt} start screen ${war}: no row or foot line under the timeline${fit.under.length ? ': ' + fit.under.join('; ') : ''}`);
+      if (fit.rows) console.log(`INFO ${vt} start screen ${war}: ${fit.seen} of ${fit.rows} rows in view${fit.more > 0 ? `, the list scrolls ${fit.more} px` : ''}`);
+      if (fit.more > 0) { // the rows below the fold scroll up into the card with the wheel, still clear of the timeline
+        const lb = await p.$eval('#splash .card .list', l => { const r = l.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+        await p.mouse.move(lb.x, lb.y); await p.mouse.wheel({ deltaY: 600 }); await new Promise(r => setTimeout(r, 500));
+        const last = await p.evaluate(() => { const s = document.querySelector('#splash'), l = s.querySelector('.card .list'), r = l.lastElementChild.getBoundingClientRect();
+          return { name: l.lastElementChild.textContent.trim().slice(0, 24), gap: Math.round(l.getBoundingClientRect().bottom - r.bottom), tl: Math.round(s.querySelector('.timeline').getBoundingClientRect().top - r.bottom), at: l.scrollTop }; });
+        await p.screenshot({ path: `${dir}/laptop-${vt}-start-${war}-scrolled.png` });
+        ok(last.gap >= -0.5 && last.tl >= 0, `${vt} start screen ${war}: the wheel scrolls the list ${last.at} px and "${last.name}" comes into view, ${last.tl} px above the timeline`);
+      }
+      report(`${vt} start screen ${war}`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+    }
     for (const id of ids.split(',')) {
       await p.goto(`${base}#${id}`, { waitUntil: 'networkidle0' });
       const t0 = Date.now();
