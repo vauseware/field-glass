@@ -841,14 +841,17 @@ function chapterWhen(ev) {
 let capWeights = null; // the pages' character counts; null re-pages on the next frame
 const captionShows = () => ui.caption.classList.contains('show') && ui.captions.checked;
 function pageCaption(ev) {
-  const probe = document.createElement('p');
-  ui.capText.style.minHeight = ''; ui.capText.replaceChildren(probe); // the probe is the last child, as the last page is
+  const probe = document.createElement('p'), was = [...ui.capText.children];
+  ui.capText.style.minHeight = ''; ui.capText.append(probe); // the probe is the last child, as the last page is
   const max = 3 * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
   const pages = ev ? paginate(ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
-  capLinks.length = 0;
-  ui.capText.replaceChildren(...pages.map((s, i) => { const p = Object.assign(document.createElement('p'), { hidden: i > 0 }); p.append(...storyNodes(s, capLinks)); return p; }));
+  probe.remove();
+  if (pages.length !== was.length || pages.some((s, i) => s !== was[i].textContent)) { // the same pages keep their nodes, so a focused name keeps the focus
+    capLinks.length = 0;
+    ui.capText.replaceChildren(...pages.map((s, i) => { const p = Object.assign(document.createElement('p'), { hidden: i > 0 }); p.append(...storyNodes(s, capLinks)); return p; }));
+    ui.capPips.replaceChildren(...pages.map((_, i) => Object.assign(document.createElement('i'), { className: i ? '' : 'on' })));
+  }
   ui.capText.style.minHeight = `${tall}px`;
-  ui.capPips.replaceChildren(...pages.map((_, i) => Object.assign(document.createElement('i'), { className: i ? '' : 'on' })));
   capWeights = pages.map(s => s.length); rects = null;
 }
 function turnPage(i) {
