@@ -15,7 +15,7 @@ This folder is the maintained source for verifying what a Field Glass viewer can
 - Use the handles named in each feature file: element ids, `data-war`, `data-id` and `aria-label`, not coordinates.
 - Wait for a state (`waitForFunction` on the hash, `#splash` hidden, `#title` loaded), not a fixed sleep. Use fixed sleeps only to let the clock run.
 - Before Space, blur the focused element. After a click, focus stays on that control: Space then triggers a button's own click, and the app ignores every key aimed at an input or select.
-- A bare or `@time` link opens with the drawer open over the left of the map; `,play` opens with it shut. Sources lives in the drawer; All battles and Legend sit on the bar for the whole battle.
+- A bare or `@time` link opens with the drawer open over the left of the map; `,play` opens with it shut. Sources lives in the drawer; All battles sits on the bar and the K and L labels under the clock for the whole battle.
 
 ## Proof and skip reporting
 
@@ -32,7 +32,7 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
 - [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, speed, Follow, Time-lapse, Legend and Sources.
-- [Chrome](./chrome.md) covers the docked bar with All battles, Legend, Full screen and Immersive, the ticks and their tip, the caption strip and its pages, the clock cluster, the volume sliders, how much of the map the chrome covers, and immersive mode.
+- [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen and Immersive, the K and L labels and the shortcuts panel, the [×] closers, the ticks and their tip, the caption strip and its pages, the clock cluster, the volume sliders, how much of the map the chrome covers, and immersive mode.
 - [Opening shot](./opening-shot.md) covers the whole field, the title and the ease in that open a battle from its start, what skips it, reduced motion and the dawn cap.
 - [Chapters](./chapters.md) covers the drawer and its chapter list, the Settings panel with Chapter titles and Captions, and the chapter title that fades in over the map.
 - [Dedication](./dedication.md) covers the dedication a first visit shows over the start screen, its Close and Esc, the Dedication button that reopens it, and its Sidi Bou Zid link.
