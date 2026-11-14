@@ -196,7 +196,7 @@ async function drawTable(g, CW, CH, o) {
   g.fillStyle = warm; g.fillRect(0, 0, CW, CH); g.globalCompositeOperation = 'source-over';
   if (o.cartouche) { // a teleprinter strip pinned to the table, in the skin's words for the hour
     const d = new Date(Math.abs(ev.t) < 366 * 86400 ? Date.parse(b.date) + ev.t * 1000 : ev.t * 1000); // an undated time is the battle's first day
-    const text = `${b.name}  ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}  ${ww2.when(ev, b)[0].split('\n')[1]}  ${ev.title} STOP`.toUpperCase();
+    const text = `${b.name}  ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}  ${ww2.when(ev, b).split(' · ')[0]}  ${ev.title} STOP`.toUpperCase();
     g.font = '700 15px "Courier Prime"'; const w = g.measureText(text).width + 36, x = CW - 40 - w, y = CH - o.bottom - 74;
     g.save(); g.translate(x, y); g.rotate(-0.012);
     g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(4, 6, w, 40); g.fillStyle = '#f2e6b4'; g.fillRect(0, 0, w, 40);
@@ -334,7 +334,7 @@ export function showSplash(list, war, open) {
     + WARS.map(w => `<button class="tl-war" data-war="${w.id}" style="left:clamp(0px, calc(${pc((w.from + w.to) / 2)}% - 130px), calc(100% - 260px))"><b>${w.name}</b><small>${w.years}, ${count(w)}</small></button>`).join('');
 
   async function backdrop() {
-    const w = WARS.find(x => x.id === war), W = innerWidth, H = innerHeight, r = devicePixelRatio || 1, wide = W > 800, bar = wide ? 140 : 0, key = `${war} ${W}x${H}@${r}`;
+    const w = WARS.find(x => x.id === war), W = innerWidth, H = innerHeight, r = devicePixelRatio || 1, wide = W > 800, bar = wide ? H - el.querySelector('.timeline').getBoundingClientRect().top : 0, key = `${war} ${W}x${H}@${r}`;
     if (cv.dataset.key === key) return;
     cv.dataset.key = key; cv.width = Math.round(W * r); cv.height = Math.round(H * r);
     if (!drawn.has(key)) drawn.set(key, (async () => {
