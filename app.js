@@ -171,10 +171,11 @@ function zoomAt(sx, sy, f) {
 }
 function userMoved() { ui.follow.checked = false; }
 
-// Ease toward the action box fitted into the clear rect. It looks four real seconds ahead at the current clock rate.
-function updateCamera(dt) {
+// Ease toward the action box fitted into the clear rect. It looks four real seconds ahead at the current clock rate;
+// `lap` says whether that rate is the time-lapse's.
+function updateCamera(dt, lap = lapsing) {
   if (!ui.follow.checked) return;
-  const bx = actionBox(B, t, (lapsing ? B.lapse : speed) * 4);
+  const bx = actionBox(B, t, (lap ? B.lapse : speed) * 4);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
   safeRect();
@@ -301,7 +302,9 @@ function startOpening() {
   setDrawer(false); // first, so the landing is worked out against the closed drawer and the strip as play shows it
   openingDue = false;
   step(0); updateHud(0);
-  for (let i = 0; i < 400; i++) updateCamera(0.1);
+  // Look ahead at the rate the first playing step will set: a quiet start hurries at once, so Follow aims further on.
+  const lap = advance(B, t, 0, speed, ui.lapse.checked)[1];
+  for (let i = 0; i < 400; i++) updateCamera(0.1, lap);
   opening = { e: 0, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats: BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'] };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
   ui.opening.hidden = false; document.body.classList.add('opening'); showTitle(null);

@@ -30,7 +30,7 @@ A Node property check over every battle in `battles/index.json`, DOM-free, using
 
 **Out of scope:** panel clear-rect fit and zoom math in `updateCamera`, reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way.
 
-**Sync commit:** `7564b2f704bda92e77e8a98b17f621659025cca3` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm the opening-side and play-side formulas in `tools/formal/opening-landing.mjs` still match.
+**Sync commit:** `63750201c33280306d632cece4bf361f5aade12f` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm the opening-side and play-side formulas in `tools/formal/opening-landing.mjs` still match.
 
 ## When to run
 
@@ -59,12 +59,8 @@ When you intentionally fix the bug, make `startOpening` sample with the same ahe
 
 ## Broken-variant proof
 
-The check must be able to fail. To confirm after editing the check: temporarily force `lapsing` true in `sim.js` `advance` (e.g. `const lapsing = !!lapse && b.lapse > speed`), run the command, and expect more `FAIL`s than the baseline — at least `sidi-bou-zid`, which is busy at the start under the real rule but whose `actionBox` changes when ahead jumps to `lapse * 4`. Revert the scratch edit and confirm the log matches the known baseline (passing, or only the reported findings).
+The check must be able to fail. Both sides now predict `lapsing` through `advance`, so breaking `advance` moves both and proves nothing. Instead, temporarily set the opening side back to what `startOpening` did before the fix: `const openingAhead = speed * 4;` in `tools/formal/opening-landing.mjs`. Run the command and expect 8 `FAIL`s, the quiet starts listed below. Revert the scratch edit and confirm the check passes again.
 
 ## Baseline at sync commit
 
-At `7564b2f`, the check fails on quiet starts where the two aheads disagree: `trenton-princeton`, `monmouth`, `yorktown`, `fort-fisher`, `cantigny`. Busy starts such as `cowpens` and `sidi-bou-zid` pass. Treat those five as open findings until product code is fixed on purpose.
-
-## After drift
-
-If covered files changed after the sync commit and nobody re-ran this check, use `/maintain-formal-verification-skill` (or `/pstack:maintain-formal-verification-skill`) to bring the verification back in line.
+At `7564b2f` the check failed on quiet starts, where the opening sampled `speed * 4` and the first playing step `lapse * 4`: `trenton-princeton`, `monmouth`, `yorktown`, `fort-fisher`, `cantigny`, and later `lundys-lane`, `somme` and `arnhem` as they were added. The bug dates from `c2f5396`, which added the opening shot. At the sync commit `startOpening` predicts `lapsing` the way `advance` does, and every battle passes.
