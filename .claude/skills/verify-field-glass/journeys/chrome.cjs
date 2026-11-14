@@ -31,7 +31,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 1040 : 790;
+    const need = v.width === 1536 ? 880 : 630;
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once

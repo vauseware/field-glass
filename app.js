@@ -15,7 +15,8 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   fx: $('#fx'), fonts: $('#theme-fonts'), kicker: $('#kicker'), hours: $('#hours'), loading: $('#loading'),
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
-  capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
+  capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -126,9 +127,10 @@ function safeRect() {
   return clear;
 }
 function measureSafe() {
-  const m = 10, panels = [...document.querySelectorAll('[data-clear]')].filter(el => el !== ui.caption || captionShows()).map(el => el.getBoundingClientRect());
+  const shows = el => el.checkVisibility({ visibilityProperty: true }); // immersive mode hides them all, and the map takes the window
+  const m = 10, panels = [...document.querySelectorAll('[data-clear]')].filter(el => shows(el) && (el !== ui.caption || captionShows())).map(el => el.getBoundingClientRect());
   V.avoid = panels.map(p => ({ l: p.left, t: p.top, r: p.right, b: p.bottom })); // for the skin's map furniture
-  const out = [], bar = ui.bar.getBoundingClientRect().top;
+  const out = [], bar = shows(ui.bar) ? ui.bar.getBoundingClientRect().top : H;
   const trim = (i, s) => {
     if (s.r - s.l < 80 || s.b - s.t < 80) return;
     if (i === panels.length) return out.push(s);
@@ -826,8 +828,24 @@ ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
 function setSettings(v) { ui.settings.hidden = !v; ui.settingsBtn.setAttribute('aria-expanded', v); placeTitle(); }
 ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
-addEventListener('pointerdown', e => { if (!ui.settings.hidden && !ui.settings.contains(e.target) && !ui.settingsBtn.contains(e.target)) setSettings(false); }, { capture: true });
+addEventListener('pointerdown', e => { // a click elsewhere closes Settings, but not one that enters or leaves immersive mode, which keeps them open
+  if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveBtn].some(el => el.contains(e.target))) setSettings(false);
+}, { capture: true });
 ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
+// Immersive mode (#124): body.immersive hides the panels in CSS and nothing else changes, so leaving restores the layout
+// exactly and play runs on. The camera frames the action over the whole window while it lasts.
+const immersive = () => document.body.classList.contains('immersive');
+let idleTimer = 0;
+function wake() { ui.immersiveExit.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => ui.immersiveExit.classList.add('idle'), 3000); }
+function setImmersive(v) {
+  document.body.classList.toggle('immersive', v);
+  rects = null; placeTitle();
+  ui.immersiveSay.textContent = v ? 'Immersive mode. Press I or Esc to leave.' : 'Immersive mode off.';
+  if (v) { wake(); ui.immersiveExit.focus(); } else { clearTimeout(idleTimer); ui.immersiveBtn.focus(); }
+}
+ui.immersiveBtn.onclick = () => setImmersive(true);
+ui.immersiveExit.onclick = () => setImmersive(false);
+for (const type of ['pointermove', 'pointerdown', 'keydown']) addEventListener(type, () => { if (immersive()) wake(); }, { capture: true });
 // Full screen: the browser holds the state; the button only reads it.
 ui.fullscreenBtn.hidden = !document.fullscreenEnabled;
 ui.fullscreenBtn.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
@@ -886,6 +904,7 @@ ui.srcBtn.onclick = () => ui.sources.showModal();
 ui.legendBtn.onclick = () => ui.legendDlg.showModal();
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { // one layer a press, innermost first; a dialog closes itself
+    if (immersive()) return setImmersive(false);
     if (!ui.settings.hidden) return setSettings(false);
     if (ui.top.classList.contains('open')) return setDrawer(false);
     if (selected) return select(null);
@@ -897,6 +916,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'f') ui.follow.click();
   else if (e.key === 't') ui.lapse.click();
   else if (e.key === 'c') ui.titles.click();
+  else if (e.key === 'i' && !document.querySelector('dialog[open]')) setImmersive(!immersive());
 });
 
 function resize() {

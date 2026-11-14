@@ -47,6 +47,7 @@ bash $F/fg.sh drive <dir> $F/journeys/chrome.cjs                   # the bar and
 bash $F/fg.sh drive <dir> $F/journeys/stacking.cjs                 # the unit hover tip and card stay on top of the caption strip and the tick tip
 bash $F/fg.sh drive <dir> $F/journeys/opening.cjs [ids] [clip]     # the opening shot: beats, what starts and skips it, reduced motion, dawn cap; field, title and landing shots
 bash $F/fg.sh drive <dir> $F/journeys/chapters.cjs                 # the drawer and chapter list, Settings, Chapter titles and Captions kept; the chapter title: what shows it, its place, the opening, reduced motion
+bash $F/fg.sh drive <dir> $F/journeys/immersive.cjs                # immersive mode: in by the button or i, out by Leave immersive, i or Esc; drawer, list scroll, Settings and card restored; i ignored in #speed; play runs on; focus and live region; the way out fades after 3 s idle; each skin's closed chip, open drawer and immersive shot
 bash $F/fg.sh drive <dir> $F/journeys/phone-banner.cjs             # the phone banner, ADR-0012's one phone check: shows at 390x844, Continue anyway hides it for good; never on ,warp or at 1536x830
 bash $F/fg.sh drive <dir> $F/journeys/dedication.cjs              # the dedication: first visit fades in, holds, fades out; Close, Esc, focus; reload, cleared storage, the Dedication button, the Sidi Bou Zid link, reduced motion, ,warp; every war's dress
 ```
