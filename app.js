@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, actionBox, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, followBox, followAim, easeCam, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, timeOfDay, nearest } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -20,7 +20,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
-let cam = { x: 0, y: 0, zoom: 0.5 }, lapsing = false;
+let cam = { x: 0, y: 0, zoom: 0.5 }, framing = {}, lapsing = false; // framing: what Follow remembers between frames (sim.js followBox)
 let quiet = false; // the scrubber or an arrow key moved the clock since the last frame: a chapter it lands in gets no title
 let W = 0, H = 0, DPR = 1, last = performance.now();
 let airClock = 0; // real seconds of play, which fly the aircraft of an air strike
@@ -175,23 +175,13 @@ function userMoved() { ui.follow.checked = false; }
 // `lap` says whether that rate is the time-lapse's.
 function updateCamera(dt, lap = lapsing) {
   if (!ui.follow.checked) return;
-  const bx = actionBox(B, t, (lap ? B.lapse : speed) * 4);
+  const bx = followBox(framing, B, t, (lap ? B.lapse : speed) * 4, dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
   safeRect();
   const best = rects.reduce((a, r) => (fitZ(r) > fitZ(a) ? r : a));
   if (fitZ(best) > 1.1 * fitZ(clear)) clear = best;
-  // Never wider than the map filling the window: a box too big for that crops its outskirts rather than showing bare edges.
-  const s = clear, k = 1 - Math.exp(-dt * 1.2), tz = Math.min(12, Math.max(Math.max(W, H) / B.extent, fitZ(s))), h = B.extent / 2;
-  // Box centred in the clear rect, then slid, while it still fits there, to where the map fills the whole window.
-  // A box too big for the clear rect gives way to the map filling the window; one that fits keeps to the clear rect, edge or not.
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const aim = (c, lo, hi, vlo, vhi) => { const a = Math.max(lo, vlo), b = Math.min(hi, vhi); return a <= b ? clamp(c, a, b) : lo <= hi ? clamp((vlo + vhi) / 2, lo, hi) : clamp(c, vlo, vhi); };
-  const tx = aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, bx.x1 - (s.r - W / 2) / tz, bx.x0 + (W / 2 - s.l) / tz, -h + W / 2 / tz, h - W / 2 / tz);
-  const ty = aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, bx.y1 - (H / 2 - s.t) / tz, bx.y0 + (s.b - H / 2) / tz, -h + H / 2 / tz, h - H / 2 / tz);
-  cam.x += (tx - cam.x) * k;
-  cam.y += (ty - cam.y) * k;
-  cam.zoom *= Math.exp(Math.log(tz / cam.zoom) * k);
+  easeCam(cam, followAim(B, bx, clear, W, H), dt);
   clampCam();
 }
 

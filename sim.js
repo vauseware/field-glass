@@ -266,6 +266,35 @@ export function actionBox(b, t, ahead, pad = 30) {
   return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad };
 }
 
+// Where Follow aims, { x, y, zoom }: the action box `bx` fitted into the clear rect `s` ({ l, t, r, b } in window pixels)
+// of a W × H window.
+export function followAim(b, bx, s, W, H) {
+  const fit = Math.min((s.r - s.l) / (bx.x1 - bx.x0), (s.b - s.t) / (bx.y1 - bx.y0));
+  // Never wider than the map filling the window: a box too big for that crops its outskirts rather than showing bare edges.
+  const tz = Math.min(12, Math.max(Math.max(W, H) / b.extent, fit)), h = b.extent / 2;
+  // Box centred in the clear rect, then slid, while it still fits there, to where the map fills the whole window.
+  // A box too big for the clear rect gives way to the map filling the window; one that fits keeps to the clear rect, edge or not.
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const aim = (c, lo, hi, vlo, vhi) => { const a = Math.max(lo, vlo), d = Math.min(hi, vhi); return a <= d ? clamp(c, a, d) : lo <= hi ? clamp((vlo + vhi) / 2, lo, hi) : clamp(c, vlo, vhi); };
+  return {
+    x: aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, bx.x1 - (s.r - W / 2) / tz, bx.x0 + (W / 2 - s.l) / tz, -h + W / 2 / tz, h - W / 2 / tz),
+    y: aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, bx.y1 - (H / 2 - s.t) / tz, bx.y0 + (s.b - H / 2) / tz, -h + H / 2 / tz, h - H / 2 / tz),
+    zoom: tz,
+  };
+}
+
+// The box Follow frames at t. `state` is the camera's own memory between frames, {} to start.
+export function followBox(state, b, t, ahead, dt) {
+  return actionBox(b, t, ahead);
+}
+// Ease the camera toward an aim over dt real seconds.
+export function easeCam(cam, aim, dt) {
+  const k = 1 - Math.exp(-dt * 1.2);
+  cam.x += (aim.x - cam.x) * k;
+  cam.y += (aim.y - cam.y) * k;
+  cam.zoom *= Math.exp(Math.log(aim.zoom / cam.zoom) * k);
+}
+
 // An armor unit's strength counts vehicles, not men: a dot for each vehicle and a casualty marker for each one lost.
 export const perDot = (u, mpd) => (u.type === 'armor' ? 1 : mpd);
 
