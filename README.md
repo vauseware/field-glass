@@ -60,15 +60,20 @@ its title, for screenshots. See [ADR-0009](docs/adr/0009-opening-shot.md).
 
 ![Cowpens, the opening shot's title](docs/screenshots/cowpens-opening.jpg)
 
-The chrome keeps to the edges of the map (see [ADR-0014](docs/adr/0014-battle-chrome-lower-third.md)). The bar docks
-to the foot: Play, the scrubber and **Settings**. A tick above the groove marks each chapter, the current one taller in
+The chrome keeps to the edges of the map (see [ADR-0014](docs/adr/0014-battle-chrome-lower-third.md) and
+[ADR-0015](docs/adr/0015-info-drawer-and-immersive-mode.md)). The bar docks to the foot: **All battles** (a house) and
+**Legend**, then Play, the scrubber, **Settings**, **Full screen** and **Immersive**. A tick above the groove marks each chapter, the current one taller in
 the skin's accent, and the pointer on the scrubber names the nearest chapter and its time in a tip just above the bar;
-a click still seeks. The battle's title sits in a chip at the top left. Its **Chapters** button opens a drawer down the
+a click still seeks. The battle's title sits in a chip at the top left. Its info button opens a 460 px drawer down the
 left edge with the place and date, the sides, **Outcome** (the result and each side's losses, `outcome` in `make.py`),
-the chapter list, the hint line, and **All battles**, **Legend** and **Sources**. The list gives each chapter's time of
+the chapter list, the hint line, and **Sources**. The list gives each chapter's time of
 day and name, under day headings for a battle of more than one day; a click jumps there and turns Follow back on, and
 the current row opens to its whole story. **Close**, Esc and Play close the drawer. A bare or `@time` link opens with it
 open, `,play` with it shut, and `,outcome` opens it on the Outcome. **Legend** lists only the symbols the battle uses.
+
+**Immersive** (key `i`) hides every panel and leaves only the map, framed over the whole window; play runs on.
+**Leave immersive** at the bottom right, `i` or Esc brings the panels back exactly as they were. The button fades
+after 3 s without a pointer or key and returns on either.
 
 The story is a caption strip centred above the bar: the chapter's approximate hour and its name, then the story a page
 at a time, three lines a page of whole sentences, with a dot for each page. The pages turn on the battle clock, each

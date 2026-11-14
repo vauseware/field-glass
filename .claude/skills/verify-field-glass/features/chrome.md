@@ -1,10 +1,12 @@
 # Chrome
 
-The pieces round the map: a bar docked to the foot with Play, the scrubber and Settings; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed and Time-lapse switch in the top right corner with each skin's dial; three volume sliders in Settings that only store their values. With the drawer closed they cover at most 22% of a 1536 x 830 window.
+The pieces round the map: a bar docked to the foot with All battles, Legend, Play, the scrubber, Settings, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed and Time-lapse switch in the top right corner with each skin's dial; three volume sliders in Settings that only store their values. With the drawer closed they cover at most 22% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map.
 
 ## Sub-features
 
-- `cr-bar` is 58 px high and full width; the scrubber is at least 1250 px wide at 1536 x 830 and 1000 px at 1280 x 700.
+- `cr-bar` is 58 px high and full width: `#home` (a house, named All battles) and `#legend-btn`, a hairline rule, `#play`, the scrubber, `#settings-btn`, `#fullscreen-btn` and `#immersive-btn`. The scrubber is at least 880 px wide at 1536 x 830 and 630 px at 1280 x 700.
+- `cr-fullscreen` is `#fullscreen-btn`, icon only: a click asks for full screen or leaves it; its `aria-label` ("Full screen" or "Exit full screen") and `aria-pressed` follow `document.fullscreenElement`. Hidden when `document.fullscreenEnabled` is false.
+- `cr-immersive` is `body.immersive`, from `#immersive-btn` or `i`: every `.panel` and `#chapter-title` hidden with `visibility`, so leaving restores the layout as it was. `#immersive-exit` (Leave immersive), `i` or Esc leaves. The way out fades to 0.2 after 3 s idle. `#immersive-say` is the polite live region.
 - `cr-ticks` draws one `#marks i` a chapter at the knob's centre for its time (`--f`, `--thumb`); the current one is taller in the accent. Ticks are not controls.
 - `cr-tip` shows `#tick-tip` with the nearest chapter's name and time when the pointer is within 12 px of a tick on the scrubber, and hides it when the pointer leaves. A click seeks as before.
 - `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), with a dot a page. A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
@@ -16,6 +18,7 @@ The pieces round the map: a bar docked to the foot with Play, the scrubber and S
 - Open any battle and press Play.
 - Run the pointer along the scrubber.
 - Click Settings and move a slider.
+- Click Full screen, or Immersive (or press `i`), and Leave immersive (or `i`, or Esc).
 
 ## Driving it with fg.sh
 
@@ -23,11 +26,14 @@ Preconditions:
 
 - The baseline from `README.md` holds.
 
-- **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/chrome.cjs`. Every line is `PASS`. It measures the scrubber, the bar and the coverage on Antietam at 8 AM, the clock's place at both laptop sizes, hovers ticks on Sidi Bou Zid, New Orleans, Antietam and every tick of the Somme's dense run, pages every chapter of those four at both sizes with the drawer open and closed, and drives the sliders. `<dir>/chrome-4-somme-tip.png` shows the tip where the Somme's chapters bunch.
+- **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/chrome.cjs`. Every line is `PASS`. It measures the scrubber, the bar and the coverage on Antietam at 8 AM, the clock's place at both laptop sizes, hovers ticks on Sidi Bou Zid, New Orleans, Antietam and every tick of the Somme's dense run, pages every chapter of those four at both sizes with the drawer open and closed, checks the chip and the 460 px drawer, toggles Full screen, and drives the sliders. `<dir>/chrome-4-somme-tip.png` shows the tip where the Somme's chapters bunch.
+- **Immersive mode.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/immersive.cjs`. Every line is `PASS`. `<dir>/immersive-<battle>-closed.png`, `-open.png` and `-immersive.png` show each skin's chip and bar, drawer and immersive mode.
 - **Still frame.** Run `fg.sh shot <dir> '#somme@1916-07-01T07:33,play,warp' somme-strip 1536 830` for the WW1 strip on its second page.
 
 ## Gotchas
 
 - The page showing depends on the battle time only, not the speed: scrub back and the earlier page shows.
 - The strip is held at its tallest page for the chapter, so a short last page leaves space under it.
+- After a click on Immersive the pointer rests on Leave immersive, and a hover keeps it opaque. Move the pointer away before timing the fade. A keyboard focus ring keeps it opaque too.
+- Headless Chrome grants full screen and grows the page to the screen's size; a screenshot then is 1920 px wide.
 - `page.mouse.move` onto a tick needs the tick's centre from `#marks i`'s rect and the scrubber's vertical middle; the tip ignores the pointer anywhere else.
