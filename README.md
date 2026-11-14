@@ -104,20 +104,25 @@ the Revolution skin. `?theme=ww2` in a link
 Second World War skin paints them olive drab against field grey, and the Civil War skin Union blue against Confederate
 red.
 
+Every skin tells the same states apart in its own hand (`themes/marks.js`): a unit standing, on the march, charging,
+withdrawing, routed and broken into pieces, or surrendered. See `docs/adr/0017-unit-symbols.md`.
+
 The Revolution skin is an engraved and hand-coloured plan on laid paper. Hachures shade the slopes, woods
 are clumped engraved canopies, fields are ruled with furrows, fences zig-zag, creeks and shores are water-lined, and a
 compass rose and scale of yards sit in a free corner. Each unit's path is engraved behind it as the battle plays, the
 last quarter hour darker than the rest. At night an umber dark falls over the map and a candle lights its middle. The
 scrubber is ruled as a scale of hours. Drifting cloud shadows, paper grain and the candle are page layers the browser
 composites, so the map canvas never redraws them. The clock's dial is a brass watch with a cream face and blued hands.
+A unit is a washed block with an inked point on its front rank; horse are cut corner to corner, the rear half inked.
 
 The Second World War skin (`ww2`) is a reconnaissance photo mosaic on a lamp-lit operations table. The ground is a
 sortie's overlapping prints, each a touch askew and differently exposed, its white border captioned only with the place,
 the battle's date and the print's number (no invented sortie or camera that could pass for a record):
 grey-green relief, bright ploughed fields, dark woods of tree crowns throwing their shadows, hedgerows along the fence
-lines. Each unit is a painted counter with its name stencilled on it, behind a chinagraph bracket along its front with an
-arrow the way it faces; its men are dark specks on the print. Armor draws a tank for each vehicle, turned the way the
-unit faces, and its counter carries a tank before the name. Fire throws dust and a little smoke, a quarter of what black
+lines. Each unit is a painted counter with its name stencilled on it, behind a chinagraph line along its front that
+carries the staff's sign for its arm (a crossed box for infantry, an oval in the box for armor, a dot for artillery, a
+slash for horse) and an arrow only while it moves; its men are dark specks on the print. Armor draws a tank for each
+vehicle, turned the way the unit faces, and its counter carries a tank before the name. Fire throws dust and a little smoke, a quarter of what black
 powder makes. An air strike is a flight of three dive bombers crossing the target, their shadows on the ground below,
 and bombs bursting round it. The last side listed draws in red and the others in
 yellow, unless a side sets `wax` (and `tracer`) in `battle.json`. A hollow chinagraph arrow shows where each sizeable unit
@@ -131,9 +136,9 @@ swaying over the table is a page layer. See `docs/adr/0004-wwii-skin-before-its-
 
 The Civil War skin (`civil-war`) is a topographical engineer's survey after Hotchkiss and Bachelder: brown contours in
 feet with every fifth heavier and figured, woods edged in scallops, red-ochre roads, Prussian-blue streams widening
-downstream, worm fences, and a black square for each named building. A regiment is a block in its side's colour ruled
-into companies, its front rank heavier, under a small flag (a swallow-tailed guidon for cavalry); a battery is a row of
-guns; small crosses mark the fallen. A meridian arrow and a scale of feet sit in a free corner. Colour a Civil War
+downstream, worm fences, and a black square for each named building. A regiment is a block in its side's colour, its
+front rank heavier, flying its side's own colours (swallow-tailed for cavalry, who also carry a slash); a battery is a
+row of guns; small crosses mark the fallen. A meridian arrow and a scale of feet sit in a free corner. Colour a Civil War
 battle's sides Union blue and Confederate red in `battle.json`, as Bachelder did. Night falls blue-grey and a lantern
 lights the sheet. The panels are ruled linen and the bar and clock blue cloth with a gilt rule, the dial a gilt-rimmed watch, as on the start screen, whose
 backdrop is drawn from the same ground. See `docs/adr/0006-civil-war-skin.md`.
@@ -143,8 +148,8 @@ backdrop is drawn from the same ground. See `docs/adr/0006-civil-war-skin.md`.
 The War of 1812 skin (`war-of-1812`) is a coastal chart with a blue paper back, as Blunt and the Admiralty sold them:
 navy ink on cream, the land washed yellow along its shore, white water lined inside the coast and figured with
 soundings in fathoms, hills as short hachures, woods as the chart's tree sign, rhumb lines fanning from a sixteen-point
-rose, and a graduated border with the blue backing beyond. A unit is a block in its side's colour under a navy rule
-with a pennant on its front; a pecked line marks where it has been. Under a `?theme=` preview the first side is blue
+rose, and a graduated border with the blue backing beyond. A unit is a block in its side's colour under a navy rule;
+standing, it flies a flag whose cut names its arm, and on the move a point takes the flag's place. A pecked line marks where it has been. Under a `?theme=` preview the first side is blue
 and the last red. The clock's dial is a chronometer, white with navy hands in a brass ring, and the bar and clock
 sit on the chart's blue backing. The start screen draws the war's backdrop from the same ground. See
 `docs/adr/0007-war-of-1812-skin.md`.
@@ -154,8 +159,8 @@ sit on the chart's blue backing. The start screen draws the war's backdrop from 
 The Great War skin (`ww1`) is a 1:10,000 trench map, as the Ordnance Survey and the AEF printed them: cream
 paper, brown contours with every fourth heavier, woods as ring-on-stalk tree signs, and a squared grid of 1000-yard
 squares numbered 1 to 36 inside lettered 6000-yard squares. Every trench and work is red, stepped into fire bays and
-traverses, with wire as crosses before it. A unit is a block in its side's colour under an ink rule; a dashed line
-marks where it has been. A "SCALE 1:10,000" bar in yards sits in a free corner, the clock reads as the war diaries
+traverses, with wire as crosses before it. A unit is a tint of ruled lines in its side's colour behind a heavy
+rule, printed solid in a charge, and armor is a tank for each vehicle; a dashed line marks where it has been. A "SCALE 1:10,000" bar in yards sits in a free corner, the clock reads as the war diaries
 wrote it (2.15 p.m.) beside a trench watch with luminous hands, and at night a star shell drifts over the field. Under a `?theme=` preview the first side is
 blue and the last red. The start screen draws the war's backdrop from the same ground, on Yorktown's siege works. See
 `docs/adr/0008-first-world-war-skin.md`.

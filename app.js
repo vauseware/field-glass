@@ -600,16 +600,18 @@ function layoutHours(tw, dur, th) {
 const LEGEND_TEXT = {
   infantry: b => `Infantry. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
   facing: () => 'The point on the front rank shows which way a unit faces.',
-  militia: () => 'Militia and riflemen, in the lighter shade.',
+  militia: () => 'Militia and riflemen: the lighter shade, in a broken outline.',
   column: () => 'A column on the march: narrow and long.',
   cavalry: () => 'Cavalry: taller dots, a mounted man each.',
   artillery: () => 'Artillery, with its guns.',
   armor: () => 'Armor: a mark for each vehicle.',
   airstrike: () => 'Air attack: bombs bursting round the target.',
   drop: b => `Airborne landing: aircraft over the zone, a canopy for every ${b.menPerDot} men or a glider each, and the men making for their unit.`,
-  skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',
-  rout: () => 'Broken and running: faded.',
-  surrender: () => 'Surrendered: grey.',
+  skirmish: () => 'Skirmishers and open order: a chain of small pieces, one thin rank.',
+  charge: () => 'A charge: the point doubled.',
+  retreat: () => 'Withdrawing: the point hollow.',
+  rout: () => 'Broken and running: the body in pieces.',
+  surrender: () => 'Surrendered: an empty grey frame.',
   fallen: b => `Where men fell: a mark for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
   fire: () => 'Muzzle flashes, and powder smoke drifting downwind from units firing.',
   redoubt: () => 'Redoubt or battery: an earthwork fort.',
@@ -632,12 +634,18 @@ function swatch(draw) {
   draw(g);
   return c;
 }
-// A unit drawn by the skin exactly as the map draws one, front edge at y - 2, `files` × `ranks` men.
-function unitSwatch(side, { w = 50, h = 9, y = 12, files = 9, ranks = 2, type = 'infantry', state = 'line', mil = false } = {}) {
+// A unit drawn by the skin exactly as the map draws one, front edge 2 px ahead of (x, y), `files` × `ranks` men. It
+// faces up the swatch, or to the right (`east`) where the mark on its front is too long to fit above it.
+function unitSwatch(side, { w = 50, h = 9, x = 32, y = 12, files = 9, ranks = 2, type = 'infantry', state = 'line', mil = false, east = false } = {}) {
+  const top = (skin.legend.rise?.(w) ?? 0) + 1; // room for what the skin stands on the front of a unit this wide
+  if (!east && y < top) { y = top; h = Math.min(h, 25 - y); }
   return swatch(g => {
     const d = [];
-    for (let r = 0; r < ranks; r++) for (let f = 0; f < files; f++) d.push(32 - w / 2 + (w / files) * (f + 0.5), y - 2 + ((h + 3) / ranks) * (r + 0.5));
-    skin.unit(g, { u: { id: 'legend', type, name: '' }, p: { state, h: 0, strength: 100 }, side, x: 32, y, a: 0, w, h, z: 1, dots: d,
+    for (let r = 0; r < ranks; r++) for (let f = 0; f < files; f++) {
+      const across = (w / files) * (f + 0.5) - w / 2, back = ((h + 3) / ranks) * (r + 0.5) - 2;
+      d.push(east ? x - back : x + across, east ? y + across : y + back);
+    }
+    skin.unit(g, { u: { id: 'legend', type, name: '' }, p: { state, h: 0, strength: 100 }, side, x, y, a: east ? Math.PI / 2 : 0, w, h, z: 1, dots: d,
       type, gone: state === 'surrender', rout: state === 'rout', go: state === 'column', mil, cav: type === 'cavalry', art: type === 'artillery', guns: 3 });
   });
 }
@@ -655,8 +663,9 @@ function buildLegend(b) {
     states.has('column') && [unitSwatch(s0, { w: 10, h: 14, y: 12, files: 2, ranks: 5, state: 'column' }), say('column')],
     types.has('cavalry') && [unitSwatch(s0, { h: 11, type: 'cavalry', files: 8 }), say('cavalry')],
     types.has('artillery') && [unitSwatch(s0, { w: 42, h: 5, y: 16, files: 6, ranks: 1, type: 'artillery' }), say('artillery')],
-    types.has('armor') && [unitSwatch(s0, { w: 52, h: 6, y: 15, files: 4, ranks: 1, type: 'armor' }), say('armor')],
-    (states.has('skirmish') || b.units.some(u => u.loose)) && [unitSwatch(s0, { h: 4, files: 7, ranks: 1 }), say('skirmish')],
+    types.has('armor') && [unitSwatch(s0, { w: 24, h: 6, x: 44, y: 14, files: 2, ranks: 1, type: 'armor', east: true }), say('armor')],
+    (states.has('skirmish') || b.units.some(u => u.loose)) && [unitSwatch(s0, { h: 4, files: 7, ranks: 1, state: 'skirmish' }), say('skirmish')],
+    ...['charge', 'retreat'].filter(k => states.has(k)).map(k => [unitSwatch(s0, { w: 22, h: 5, x: 14, y: 14, files: 4, ranks: 1, state: k, east: true }), say(k)]),
     states.has('rout') && [unitSwatch(s0, { state: 'rout' }), say('rout')],
     states.has('surrender') && [unitSwatch(s0, { state: 'surrender' }), say('surrender')],
     [swatch(g => {

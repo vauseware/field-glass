@@ -1,9 +1,10 @@
 // The Second World War: a reconnaissance photo mosaic laid on a lamp-lit operations table. The ground is a sortie's
 // overlapping prints, each a touch askew and differently exposed in its captioned border. Units are painted counters with
-// stencilled names behind chinagraph frontages, yellow for one side and red for the other; hollow chinagraph arrows show
+// stencilled names behind chinagraph frontages that carry the staff's sign for each arm, yellow for one side and red for the other; hollow chinagraph arrows show
 // each unit's advance, a 1 km grid is numbered at the edge, and every fifth round is a tracer. The lamp sways in #fx.
 import { mulberry32, hash, unitAt, eventAt, clockParts, MONTHS } from '../sim.js';
 import * as P from './paint.js';
+import * as M from './marks.js';
 
 const STENCIL = '"Stardos Stencil", Impact, sans-serif', TELE = '"Courier Prime", "Courier New", monospace', NUM = 'Oswald, "Arial Narrow", sans-serif';
 const TABLE = '#141310', CHALK = '#ecebe2', YELLOW = '#f2d24b', RED = '#ff6a4d';
@@ -228,13 +229,6 @@ function over(ctx, V) {
 
 // ---------- units ----------
 
-// A tank seen from above, nose toward -y: hull on its tracks, turret, gun. `s` is its length in px.
-function tankTop(ctx, s) {
-  const w = s * 0.58;
-  ctx.fillRect(-w / 2, -s / 2, w, s);
-  ctx.beginPath(); ctx.arc(0, s * 0.06, s * 0.21, 0, 7); ctx.fill();
-  ctx.fillRect(-s * 0.045, -s * 0.78, s * 0.09, s * 0.8);
-}
 // A tank from the side, facing right, standing on (x, y): tracks, hull, turret, gun. `s` is its length in px.
 function tankSide(g, x, y, s) {
   g.beginPath(); g.roundRect(x, y - s * 0.22, s, s * 0.22, s * 0.11); g.fill();
@@ -242,35 +236,52 @@ function tankSide(g, x, y, s) {
   g.fillRect(x + s * 0.3, y - s * 0.52, s * 0.36, s * 0.17);
   g.fillRect(x + s * 0.62, y - s * 0.47, s * 0.48, s * 0.06);
 }
-// Armor's vehicles where the app laid them out (U.dots, one per tank): each a tank, drawn larger than its real 6 m so
-// it reads as one, set back behind the bracket and turned the way the unit faces.
-function tanks(ctx, U, color) {
-  if (!U.dots) return;
-  const s = P.clamp(6.5 * U.z, 16, 24), D = U.dots;
-  ctx.fillStyle = color;
-  for (let i = 0; i < D.length; i += 2) { ctx.save(); ctx.translate(D[i], D[i + 1]); ctx.rotate(U.a); ctx.translate(0, s * 0.9); tankTop(ctx, s); ctx.restore(); }
+// The arrow of a unit on the move, up its facing from y0 to y1 in its own frame, stroked in the caller's style:
+// doubled in an attack, broken when withdrawing.
+const ARROW = { march: { len: 15 }, charge: { len: 18, double: true }, retreat: { len: 15, dash: [3.5, 4.5] } };
+function moveArrow(ctx, y0, { len, double, dash }) {
+  const y1 = y0 - len, hw = 4.5, hl = 5.5;
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(0, y1); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath();
+  for (const y of double ? [y1, y1 + hl] : [y1]) { ctx.moveTo(-hw, y + hl); ctx.lineTo(0, y); ctx.lineTo(hw, y + hl); }
+  ctx.stroke();
 }
 
-// The unit as the table shows it: its men as dark specks on the print (pale at night), or its tanks, and a chinagraph
-// bracket along its front, hooked back at the ends, with an arrow the way it faces. Guns sit in pits. The counter is its label.
+// The unit as the table shows it: its men as dark specks on the print (pale at night), or its tanks; a chinagraph line
+// along its front; and on the middle of the front, upright whatever the facing, the sign the Army's situation maps gave
+// its arm (FM 21-30): a box crossed for infantry, an oval in it for armor, a dot for artillery, one slash for horse.
+// Only a unit on the move has an arrow. The counter is its label.
+const BW = 11, BH = 7.5; // half the sign's box
 function unit(ctx, U) {
-  const look = cur.sheet.looks.get(U.side), night = cur.dark > 0.5, w = U.w / 2, hook = Math.min(U.h + 3, 10), L = U.go ? 20 : 13;
-  (U.type === 'armor' ? tanks : P.menDots)(ctx, U, night ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.85)');
-  const shape = () => {
-    ctx.beginPath(); ctx.moveTo(-w, -2 + hook); ctx.lineTo(-w, -2); ctx.lineTo(w, -2); ctx.lineTo(w, -2 + hook);
-    ctx.moveTo(0, -5); ctx.lineTo(0, -2 - L); ctx.moveTo(-4.5, 3.5 - L); ctx.lineTo(0, -2 - L); ctx.lineTo(4.5, 3.5 - L);
+  const look = cur.sheet.looks.get(U.side), w = U.w / 2, st = M.state(U), armor = U.type === 'armor', wax = U.gone ? '#a4a49a' : look.wax;
+  const speck = cur.dark > 0.5 ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.85)';
+  if (armor) { const s = P.clamp(6.5 * U.z, 16, 24); ctx.fillStyle = speck; M.vehicles(ctx, U, s * 0.75, () => { ctx.translate(0, s * 0.9); M.tank1943(ctx, s); }); }
+  else P.menDots(ctx, U, speck);
+  const front = () => { // in the unit's frame
+    if (st !== 'rout') { ctx.beginPath(); ctx.moveTo(-w, 3); ctx.lineTo(-w, -2); ctx.lineTo(w, -2); ctx.lineTo(w, 3); if (U.mil) ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); }
+    if (ARROW[st]) moveArrow(ctx, -4 - BH - Math.abs(Math.sin(U.a)) * (BW - BH), ARROW[st]); // clear of the upright box whatever the facing
   };
-  ctx.save(); ctx.globalAlpha = U.rout ? 0.5 : 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (U.mil) ctx.setLineDash([6, 4]); // militia and riflemen: a broken bracket
-  ctx.translate(U.x + 1, U.y + 1.5); ctx.rotate(U.a); // the pencil's shadow on the print, down and right whatever the facing
-  if (U.art) for (const x of P.gunXs(U)) { ctx.fillStyle = 'rgba(12,12,9,0.8)'; ctx.beginPath(); ctx.arc(x, 4, 4.5, 0, 7); ctx.fill(); }
-  shape(); ctx.lineWidth = 3.6; ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.stroke();
-  ctx.rotate(-U.a); ctx.translate(-1, -1.5); ctx.rotate(U.a);
-  if (U.art) for (const x of P.gunXs(U)) { // a gun in its pit, the spoil thrown up round it
-    ctx.strokeStyle = 'rgba(225,222,205,0.75)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(x, 4, 5.5, 0, 7); ctx.stroke();
-    ctx.strokeStyle = '#11120d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, -6); ctx.stroke();
+  const sign = () => {
+    if (st === 'rout') { ctx.rotate(0.4); ctx.setLineDash([4, 4]); } // knocked askew and broken
+    ctx.beginPath(); ctx.rect(-BW, -BH, BW * 2, BH * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath();
+    if (armor) ctx.ellipse(0, 0, BW - 3.5, BH - 3, 0, 0, 7);
+    else if (U.art) { ctx.arc(0, 0, 2.6, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); }
+    else if (U.cav) { ctx.moveTo(-BW, BH); ctx.lineTo(BW, -BH); }
+    else { ctx.moveTo(-BW, BH); ctx.lineTo(BW, -BH); ctx.moveTo(-BW, -BH); ctx.lineTo(BW, BH); }
+    if (st === 'surrender') { ctx.moveTo(-BW - 4, 0); ctx.lineTo(BW + 4, 0); }
+    ctx.stroke();
+  };
+  const sx = U.x + 2 * Math.sin(U.a), sy = U.y - 2 * Math.cos(U.a);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // Twice: the pencil's shadow on the print, down and right whatever the facing, then the wax.
+  for (const [dx, dy, lw, style, slw] of [[1, 1.5, 3.2, 'rgba(0,0,0,0.45)', 3.4], [0, 0, 2, wax, 2.4]]) {
+    ctx.save(); ctx.translate(U.x + dx, U.y + dy); ctx.rotate(U.a); ctx.lineWidth = lw; ctx.strokeStyle = style; front(); ctx.restore();
+    ctx.save(); ctx.translate(sx + dx, sy + dy);
+    if (!dx && st !== 'rout') { ctx.fillStyle = 'rgba(14,14,10,0.55)'; ctx.fillRect(-BW, -BH, BW * 2, BH * 2); } // the box darkened, so the sign reads on a pale print
+    ctx.lineWidth = slw; ctx.strokeStyle = style; sign(); ctx.restore();
   }
-  shape(); ctx.lineWidth = 2.6; ctx.strokeStyle = U.gone ? '#a4a49a' : look.wax; ctx.stroke(); // solid: the skips barely show this thin, and cost a fifth of a ms in software
   ctx.restore();
 }
 
@@ -298,7 +309,7 @@ function counterFor(l) {
   return S.counters.get(key) ?? S.counters.set(key, counter(l.text.toUpperCase(), S.looks.get(l.U.side), fs, mil, gone, S.dpr, l.U.type === 'armor')).get(key);
 }
 const label = {
-  place(l) { const U = l.U, d = Math.min(U.h, 30) + 16; l.x = U.x - Math.sin(U.a) * d; l.y = U.y + Math.cos(U.a) * d; }, // behind the unit's rear
+  place(l) { const U = l.U, d = Math.min(U.h, 30) + 27; l.x = U.x - Math.sin(U.a) * d; l.y = U.y + Math.cos(U.a) * d; }, // behind the unit's rear, clear of the sign on its front
   measure: (ctx, l) => { const k = counterFor(l); return [k.w + 6, k.h + 6]; },
   draw(ctx, l) { // laid by hand: each counter a few degrees off true
     const k = counterFor(l), a = ((Math.abs(hash(l.u.id)) % 100) / 100 - 0.5) * 0.12;
@@ -498,17 +509,20 @@ export default {
   time(t) { const { h, m } = clockParts(t); return `${pad2(h)}${pad2(m)}`; },
   legend: {
     text: {
-      infantry: b => `Infantry: a chinagraph bracket along its front, in its side’s colour. Each dark speck is ${b.menPerDot} men.`,
-      facing: () => 'The arrow from the front shows which way a unit faces.',
-      militia: () => 'Militia and riflemen: a broken bracket, and their counters in the lighter shade.',
+      infantry: b => `Infantry: a crossed box on the chinagraph line of its front, in its side’s colour. Each dark speck is ${b.menPerDot} men.`,
+      facing: () => 'The chinagraph line is a unit’s front. Only a unit on the move has an arrow, the way it goes.',
+      militia: () => 'Militia and riflemen: a broken line along the front, and their counters in the lighter shade.',
       column: () => 'A column on the march: a narrow front and a long trail of men.',
-      cavalry: () => 'Cavalry: taller specks, a mounted man each.',
-      artillery: () => 'Artillery: guns in their pits.',
-      armor: () => 'Armor: a tank for each vehicle, and a tank on its counter.',
+      cavalry: () => 'Cavalry: one slash in the box. Taller specks, a mounted man each.',
+      artillery: () => 'Artillery: a dot in the box.',
+      armor: () => 'Armor: an oval in the box, a tank for each vehicle, and a tank on its counter.',
+      charge: () => 'An attack: the arrow doubled.',
+      retreat: () => 'Withdrawing: the arrow broken.',
+      skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',
       airstrike: () => 'Air attack: dive bombers over the target, and their bombs bursting.',
       drop: b => `Airborne landing: Dakotas over the zone, a parachute for every ${b.menPerDot} men or a Horsa glider, and the men making for their unit.`,
-      rout: () => 'Broken and running: faded.',
-      surrender: () => 'Surrendered: grey.',
+      rout: () => 'Broken and running: the box broken and knocked askew, its counter faded.',
+      surrender: () => 'Surrendered: grey and struck through.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s chinagraph.`,
       fire: () => 'Muzzle flashes, tracer (one round in five), and dust and smoke drifting downwind.',
       fence: () => 'Hedgerow along a fence line.',

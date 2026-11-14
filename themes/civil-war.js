@@ -1,14 +1,16 @@
 // The Civil War: a topographical engineer's survey, as Hotchkiss drew the Valley and Bachelder the field at Gettysburg.
 // Brown contours in feet with every fifth figured, scalloped wood edges, red-ochre roads, Prussian-blue streams, houses as
-// black squares. Regiments are blocks in their side's colour ruled into companies, each under a small flag; a battery is
+// black squares. Regiments are blocks in their side's colour, each flying its side's own colours; a battery is
 // a row of guns; crosses mark the fallen. At night a lantern lights the sheet.
 import { mulberry32, clockParts, MONTHS } from '../sim.js';
 import * as P from './paint.js';
+import * as M from './marks.js';
 
 export const INK = '#1d2230', SHEET = '#f1ece0';
 const SEPIA = '#7a4a26', OCHRE = '#d9925f', PRUSSIAN = '#2f5d9a';
 const OLD = '"Old Standard TT", Georgia, serif', CAPS = '"Playfair Display SC", Georgia, serif';
-const FT = 0.3048, STAFF = 11; // metres in a foot; a flag's staff in px
+const WHITE = '#f4efe2', RED = '#b3261e', BLUE = '#1f3a7a'; // the colours' cloth
+const FT = 0.3048, STAFF = 12; // metres in a foot; a flag's staff in px, for a regiment of full width
 
 const feature = (g, type, pts, k, closed) => {
   switch (type) {
@@ -125,32 +127,45 @@ function over(ctx, V) {
   P.haloText(ctx, 'N', mx, my - 16, `700 14px ${CAPS}`, INK, 'rgba(241,236,224,0.88)', 3.5);
 }
 
-// A regiment as Bachelder drew one: a block in its side's colour ruled into companies, the front rank heavier, and its
-// flag on a staff from the centre of the front (a swallow-tailed guidon for cavalry). A battery is its guns in a row.
+// Each side's colours, painted into the flag's cloth (0, 0, fw, fh), which is already clipped to its cut. A side by
+// any other name (a `?theme=` preview of another war's battle) flies its plain colour.
+const COLOURS = [
+  [/union|federal|united states/i, (ctx, fw, fh) => { // stripes and a blue canton
+    ctx.fillStyle = WHITE; ctx.fillRect(0, 0, fw, fh);
+    ctx.fillStyle = RED; for (let i = 0; i < 5; i += 2) ctx.fillRect(0, (fh * i) / 5, fw, fh / 5);
+    ctx.fillStyle = BLUE; ctx.fillRect(0, 0, fw * 0.45, fh * 0.6);
+  }],
+  [/confed/i, (ctx, fw, fh) => { // a red field and a blue saltire edged white
+    ctx.fillStyle = RED; ctx.fillRect(0, 0, fw, fh);
+    for (const [lw, c] of [[fh * 0.42, WHITE], [fh * 0.26, BLUE]]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(fw, fh); ctx.moveTo(fw, 0); ctx.lineTo(0, fh); ctx.lineWidth = lw; ctx.strokeStyle = c; ctx.stroke(); }
+  }],
+];
+const plain = (ctx, fw, fh, side) => { ctx.fillStyle = side.color; ctx.fillRect(0, 0, fw, fh); };
+const coloursOf = side => COLOURS.find(([name]) => name.test(side.name ?? ''))?.[1] ?? plain;
+const flagScale = U => P.clamp(U.w / 40, 0.7, 1.25); // a small regiment flies a smaller flag
+
+// A regiment: a plain block in its side's colour, the front rank heavier, flying its side's own colours upright on a
+// staff from the centre of the front. Horse carry a slash and fly theirs swallow-tailed. A battery is its guns in a
+// row and flies none. A routed regiment's colours are down.
 function unit(ctx, U) {
-  const { w, h, side } = U, col = U.gone ? '#9a978c' : U.mil ? side.light ?? side.color : side.color;
+  const { side } = U, col = U.gone ? '#9a978c' : U.mil ? side.light ?? side.color : side.color;
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
-  ctx.globalAlpha = U.rout ? 0.5 : 1;
-  ctx.fillStyle = col; ctx.fillRect(-w / 2, -2, w, h + 3);
-  const n = U.art ? 0 : Math.max(2, Math.min(10, Math.round(w / 6))); // ten companies, fewer where they would run together
-  ctx.beginPath(); for (let i = 1; i < n; i++) { const x = -w / 2 + (w * i) / n; ctx.moveTo(x, -2); ctx.lineTo(x, h + 1); }
-  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(241,236,224,0.6)'; ctx.stroke();
-  ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -2, w, h + 3);
-  ctx.fillStyle = INK; ctx.fillRect(-w / 2, -3.5, w, 2.5);
-  if (U.go && !U.gone) { ctx.beginPath(); ctx.moveTo(-5, -3.5); ctx.lineTo(0, -12); ctx.lineTo(5, -3.5); ctx.fill(); } // on the march: a point the way it goes
+  const st = M.block(ctx, U, { col, ink: INK, paper: SHEET, lw: 1, rule: true, cav: 'slash' });
+  ctx.fillStyle = INK;
+  if (st === 'march' || st === 'charge' || st === 'retreat') M.point(ctx, st, { ink: INK, halo: 'rgba(241,236,224,0.9)', base: -3.5 });
   if (U.art) for (const x of P.gunXs(U)) { // a gun from above: barrel forward, wheels, trail
     ctx.fillRect(x - 1.6, -13, 3.2, 12); ctx.fillRect(x - 5.5, -4, 2.2, 6); ctx.fillRect(x + 3.3, -4, 2.2, 6); ctx.fillRect(x - 0.8, 0, 1.6, 7);
   }
   ctx.restore();
   P.menDots(ctx, U, U.gone ? '#e8e4d8' : '#f6f1e4');
   if (U.art || U.gone) return;
-  const fx = U.x + 2 * Math.sin(U.a), fy = U.y - 2 * Math.cos(U.a) - STAFF;
-  ctx.save(); ctx.globalAlpha = U.rout ? 0.5 : 1; ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
-  ctx.beginPath(); ctx.moveTo(fx, fy + STAFF); ctx.lineTo(fx, fy - 1); ctx.stroke();
-  ctx.beginPath();
-  if (U.cav) { ctx.moveTo(fx, fy); ctx.lineTo(fx + 12, fy); ctx.lineTo(fx + 8, fy + 3.5); ctx.lineTo(fx + 12, fy + 7); ctx.lineTo(fx, fy + 7); }
-  else ctx.rect(fx, fy, 12, 7.5);
-  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1; ctx.stroke();
+  const k = flagScale(U), staff = STAFF * k, fw = 14 * k, fh = 9 * k;
+  ctx.save(); ctx.translate(U.x + 2 * Math.sin(U.a), U.y - 2 * Math.cos(U.a)); if (st === 'rout') ctx.rotate(1.25);
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -staff - 1); ctx.stroke();
+  ctx.translate(0, -staff);
+  const cut = () => { ctx.beginPath(); if (U.cav) { ctx.moveTo(0, 0); ctx.lineTo(fw, 0); ctx.lineTo(fw * 0.67, fh / 2); ctx.lineTo(fw, fh); ctx.lineTo(0, fh); ctx.closePath(); } else ctx.rect(0, 0, fw, fh); };
+  ctx.save(); cut(); ctx.clip(); coloursOf(side)(ctx, fw, fh, side); ctx.restore();
+  cut(); ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.stroke();
   ctx.restore();
 }
 
@@ -186,7 +201,7 @@ export default {
   fallen: { color: s => s.dark ?? INK, mark(ctx, x, y, d) { const k = d * 0.6; ctx.moveTo(x, y - k); ctx.lineTo(x, y + k * 1.3); ctx.moveTo(x - k * 0.65, y - k * 0.25); ctx.lineTo(x + k * 0.65, y - k * 0.25); } },
   unit,
   label: {
-    place(l) { if (!l.U.art && !l.U.gone) l.y = Math.min(l.y, l.U.y - 2 * Math.cos(l.U.a) - STAFF - l.size / 2 - 3); }, // above the flag
+    place(l) { if (!l.U.art && !l.U.gone) l.y = Math.min(l.y, l.U.y - 2 * Math.cos(l.U.a) - STAFF * flagScale(l.U) - l.size / 2 - 3); }, // above the flag
     measure: (ctx, l) => { ctx.font = `${l.size}px ${OLD}`; return [ctx.measureText(l.text).width + 8, l.size + 4]; },
     draw: (ctx, l) => P.haloText(ctx, l.text, l.x, l.y, `${l.size}px ${OLD}`, INK, 'rgba(241,236,224,0.92)', 4.5),
   },
@@ -205,11 +220,14 @@ export default {
     return h === 12 ? 'noon' : h === 0 ? 'midnight' : `${h % 12} ${ampm(h)}`;
   },
   legend: {
+    rise: w => STAFF * flagScale({ w }) + 3, // the flag's staff
     text: {
-      infantry: b => `A regiment: a block in its side’s colour ruled into companies, under its flag. Each pale dot is ${b.menPerDot} men.`,
+      infantry: b => `A regiment: a block in its side’s colour, flying its side’s colours. Each pale dot is ${b.menPerDot} men.`,
       facing: () => 'The heavy rule is the front rank, the way the regiment faces. On the march a point shows the way it goes.',
-      cavalry: () => 'Cavalry, under a swallow-tailed guidon: taller dots, a mounted man each.',
-      artillery: () => 'A battery: a mark for each gun, its muzzle to the front.',
+      cavalry: () => 'Cavalry: a slash across the block, its colours swallow-tailed. Taller dots, a mounted man each.',
+      artillery: () => 'A battery: a mark for each gun, its muzzle to the front. It flies no colours.',
+      rout: () => 'Broken and running: the regiment in pieces, its colours down.',
+      surrender: () => 'Surrendered: an empty grey frame, its colours gone.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
       fence: () => 'Rail fence.',
       woods: () => 'Woods, edged in scallops.',

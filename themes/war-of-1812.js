@@ -1,10 +1,11 @@
 // The War of 1812: a coastal chart, as Blunt and the Admiralty sold them with a blue paper back. Navy ink on cream; the
 // land washed yellow along its shore, the water white and lined, figured with soundings; hills as short hachure
 // caterpillars; rhumb lines fanning from a compass rose across the sheet; a graduated border. A unit is a block in its
-// side's colour under a navy rule, a pennant on its front; its track is pecked behind it. At night a binnacle lamp
+// side's colour under a navy rule, a flag on its front; its track is pecked behind it. At night a binnacle lamp
 // lights the chart. See docs/adr/0007-war-of-1812-skin.md.
 import { tracks, mulberry32, clockParts, MONTHS } from '../sim.js';
 import * as P from './paint.js';
+import * as M from './marks.js';
 
 export const INK = '#1e2a38', PAPER = '#eee9d8', BACK = '#9fb3bd';
 const COAST = '#e6c86a', SEA = '#f6f3ea';
@@ -107,16 +108,25 @@ function over(ctx, V) {
   ctx.drawImage(V.sheet.rose, x0 + w / 2 - 75, y0 - 186, 150, 150);
 }
 
-// A unit as a solid block in its side's colour under a navy rule, with a pennant on its front.
+// A unit as a solid block in its side's colour under a navy rule. Standing, it flies a flag in its side's colour whose
+// cut names the arm: square for foot, swallow-tailed for horse, a pennant for militia and riflemen; guns fly none.
+// Moving, the point takes the flag's place.
 function unit(ctx, U) {
-  const { w, h, side } = U;
+  const { side } = U, col = U.gone ? '#a4a39c' : U.mil ? side.light ?? side.color : side.color;
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
-  ctx.globalAlpha = U.rout ? 0.5 : 1;
-  ctx.fillStyle = U.gone ? '#a4a39c' : U.mil ? side.light ?? side.color : side.color; ctx.fillRect(-w / 2, -2, w, h + 3);
-  ctx.lineWidth = 1.1; ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -2, w, h + 3);
-  ctx.fillStyle = INK; ctx.fillRect(-w / 2, -3.5, w, 2.5);
-  if (!U.gone) { const l = U.go ? 12 : 8; ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(0, -3.5 - l); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -3.5 - l); ctx.lineTo(7, -1.5 - l); ctx.lineTo(0, 0.5 - l); ctx.closePath(); ctx.fill(); }
+  const st = M.block(ctx, U, { col, ink: INK, paper: PAPER, rule: true, cav: 'slash' });
+  ctx.fillStyle = INK; ctx.strokeStyle = INK;
   if (U.art) for (const x of P.gunXs(U)) { ctx.fillRect(x - 1.6, -12, 3.2, 12); ctx.beginPath(); ctx.arc(x, 1, 3.6, 0, 7); ctx.fill(); }
+  if (st === 'march' || st === 'charge' || st === 'retreat') M.point(ctx, st, { ink: INK, halo: 'rgba(238,233,216,0.9)', base: -3.5 });
+  else if (st === 'stand' && !U.art) {
+    const y = -12.5;
+    ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(0, y); ctx.stroke();
+    ctx.beginPath();
+    if (U.cav) { ctx.moveTo(0, y); ctx.lineTo(9, y); ctx.lineTo(6, y + 2.75); ctx.lineTo(9, y + 5.5); ctx.lineTo(0, y + 5.5); }
+    else if (U.mil) { ctx.moveTo(0, y); ctx.lineTo(9, y + 2.75); ctx.lineTo(0, y + 5.5); }
+    else ctx.rect(0, y, 7.5, 5.5);
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1; ctx.stroke();
+  }
   ctx.restore();
   P.menDots(ctx, U, U.gone ? '#e8e6de' : '#f6f2e6');
 }
@@ -168,8 +178,15 @@ export default {
     return h === 12 ? 'noon' : h === 0 ? 'midnight' : `${h % 12} o’clock`;
   },
   legend: {
+    rise: () => 13, // the flag's staff
     text: {
-      infantry: b => `Infantry, a block in its side’s colour under a pennant. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
+      infantry: b => `Infantry, a block in its side’s colour under a square flag. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
+      facing: () => 'The navy rule is the front rank, the way the unit faces. A unit standing flies its flag; on the move a point takes its place.',
+      militia: () => 'Militia and riflemen: the lighter shade in a broken outline, under a pennant.',
+      cavalry: () => 'Cavalry: a slash across the block, under a swallow-tailed flag. Taller dots, a mounted man each.',
+      artillery: () => 'Artillery, with its guns. It flies no flag.',
+      rout: () => 'Broken and running: the block in pieces, its flag gone.',
+      surrender: () => 'Surrendered: an empty grey frame, its flag gone.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
       contours: () => 'Hills as the chart shows them: short hachures where the ground rises. The yellow wash is the coast; the figures in the water are soundings in fathoms.',
       woods: () => 'Woods, marked with the chart’s tree sign.',

@@ -1,10 +1,11 @@
 // The First World War: a 1:10,000 trench map, as the Ordnance Survey and the AEF printed them. Cream paper, brown
 // contours, woods as ring-on-stalk tree signs, and a squared grid of 1000-yard squares numbered 1 to 36 inside lettered
 // 6000-yard squares. Trenches and works in red, stepped into fire bays and traverses, with wire as crosses before them.
-// A unit is a block in its side's colour under an ink rule; its track is dashed behind it. At night a star shell
+// A unit is a tint of ruled lines in its side's colour behind a heavy rule; its track is dashed behind it. At night a star shell
 // lights the field. See docs/adr/0008-first-world-war-skin.md.
 import { tracks, clockParts, MONTHS } from '../sim.js';
 import * as P from './paint.js';
+import * as M from './marks.js';
 
 export const INK = '#1f1d1a', PAPER = '#f2eee2', RED = '#c3162b';
 const BROWN = '#8a5a30', GREEN = '#5f7f3c', WATER = '#b9d0dd', BLUE = '#2f6f9f';
@@ -101,15 +102,45 @@ function over(ctx, V) {
   ctx.fillText('SCALE 1:10,000', x0 + w / 2, y0 - 28); ctx.letterSpacing = '0px'; ctx.font = `italic 13px ${ROMAN}`; ctx.fillText(`${len} Yards`, x0 + w / 2, y0 + 16);
 }
 
-// A unit as the map's overprint shows it: a block in its side's colour, the front rank in ink, its men as pale dots.
+// A unit as the overprint prints a tint: ruled lines of its side's colour, so the trenches and contours under it still
+// read, behind a heavy rule of the side's dark shade for its front. Its men are dark specks. In a charge it prints
+// solid, its men pale. Armor is its tanks behind the rule, with no tint.
+const HALO = 'rgba(242,238,226,0.9)';
+const tints = new Map();
+const tintOf = (c, a) => tints.get(c + a) ?? tints.set(c + a, `rgba(${P.hex(c).join(',')},${a})`).get(c + a);
+// The ruled lines as a pattern, 1.4 px lines 3.2 px apart on the slant, so a tint is one fill: clipping ruled lines to
+// every unit cost 0.07 ms a frame at Cantigny. The tile is drawn at twice the size to stay sharp on a dense screen.
+const screens = new Map();
+function screenOf(ctx, c) {
+  if (!screens.has(c)) {
+    const n = 32, p = ctx.createPattern(P.sprite(n, g => { g.strokeStyle = c; g.lineWidth = 2.8; g.beginPath(); for (let k = -n; k <= n; k += 6.4) { g.moveTo(k, n); g.lineTo(k + n, 0); } g.stroke(); }), 'repeat');
+    p.setTransform(new DOMMatrix().scale(0.5)); screens.set(c, p);
+  }
+  return screens.get(c);
+}
+
 function unit(ctx, U) {
-  const { w, h, side } = U;
-  ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a); ctx.globalAlpha = U.rout ? 0.5 : 1;
-  ctx.fillStyle = U.gone ? '#a8a69e' : U.mil ? side.light ?? side.color : side.color; ctx.fillRect(-w / 2, -2, w, h + 3);
-  ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -2, w, h + 3); ctx.fillStyle = INK; ctx.fillRect(-w / 2, -3.5, w, 2.5);
-  if (U.go && !U.gone) { ctx.beginPath(); ctx.moveTo(-5, -3.5); ctx.lineTo(0, -12); ctx.lineTo(5, -3.5); ctx.fill(); }
-  if (U.art) for (const x of P.gunXs(U)) { ctx.fillRect(x - 1.6, -12, 3.2, 12); ctx.beginPath(); ctx.arc(x, 1, 3.4, 0, 7); ctx.fill(); }
-  ctx.restore(); P.menDots(ctx, U, U.gone ? '#ece9e0' : '#f5f2ea');
+  const { h, side } = U, st = M.state(U), D = h + 3, col = U.gone ? '#8a887f' : U.mil ? side.light ?? side.color : side.color, dark = U.gone ? '#6b6962' : side.dark ?? INK;
+  const armor = U.type === 'armor' && U.dots && !U.gone, solid = st === 'charge' && !U.art;
+  if (armor) {
+    const s = P.clamp(6.5 * U.z, 15, 22);
+    M.vehicles(ctx, U, s * 0.8, () => { ctx.translate(0, s * 0.6); ctx.fillStyle = HALO; ctx.fillRect(-s * 0.36, -s * 0.6, s * 0.72, s * 1.08); ctx.fillStyle = dark; M.tank1918(ctx, s); });
+  }
+  ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
+  const tint = (x, y, pw, ph) => {
+    ctx.fillStyle = tintOf(col, solid ? 0.92 : 0.2); ctx.fillRect(x, y, pw, ph);
+    if (!solid) { ctx.fillStyle = screenOf(ctx, col); ctx.fillRect(x, y, pw, ph); }
+  };
+  if (st === 'rout') M.shards(ctx, U, (x, y, pw, ph) => { tint(x, y, pw, ph); ctx.lineWidth = 1; ctx.strokeStyle = col; ctx.setLineDash([2, 2]); ctx.strokeRect(x, y, pw, ph); ctx.setLineDash([]); });
+  else for (const [x, pw] of M.segs(U)) {
+    if (!armor) { tint(x, -2, pw, D); ctx.lineWidth = 1.4; ctx.strokeStyle = col; if (U.mil) ctx.setLineDash([4, 2.5]); ctx.strokeRect(x, -2, pw, D); ctx.setLineDash([]); }
+    ctx.fillStyle = dark; ctx.fillRect(x - 0.7, -4.5, pw + 1.4, 3.2);
+  }
+  if (st === 'march' || st === 'charge' || st === 'retreat') M.point(ctx, st, { ink: dark, halo: HALO, base: -4.5 });
+  ctx.fillStyle = dark;
+  if (U.art) for (const x of P.gunXs(U)) { ctx.fillRect(x - 1.6, -13, 3.2, 12); ctx.beginPath(); ctx.arc(x, 1, 3.4, 0, 7); ctx.fill(); }
+  ctx.restore();
+  if (!armor) P.menDots(ctx, U, solid ? '#f5f2ea' : dark);
 }
 
 const trees = g => { g.strokeStyle = GREEN; g.lineWidth = 0.8; g.beginPath(); for (const [x, y] of [[10, 10], [22, 17], [34, 9], [46, 16], [56, 10]]) { g.moveTo(x + 2.4, y); g.arc(x, y, 2.4, 0, 7); g.moveTo(x, y + 2.4); g.lineTo(x, y + 4.6); } g.stroke(); };
@@ -160,8 +191,13 @@ export default {
   },
   legend: {
     text: {
-      infantry: b => `Infantry, a block in its side’s colour under an ink rule. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
-      facing: () => 'The ink rule is the front rank, the way the unit faces. On the march a point shows the way it goes.',
+      infantry: b => `Infantry, printed as a tint: ruled lines in its side’s colour, so the map reads through it. Each dark speck is ${b.menPerDot} men; the rows are ranks.`,
+      facing: () => 'The heavy rule is the front, the way the unit faces. On the march a point shows the way it goes.',
+      cavalry: () => 'Cavalry: taller specks, a mounted man each.',
+      armor: () => 'Armor: a tank for each vehicle, behind the rule of its front.',
+      charge: () => 'A charge: the tint prints solid, under a doubled point.',
+      rout: () => 'Broken and running: scraps of tint.',
+      surrender: () => 'Surrendered: a grey tint.',
       fallen: b => `Where men fell: a small upright cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
       works: () => 'Trenches and works in red, stepped into fire bays and traverses. The crosses before them are wire.',
       trench: () => 'Siege trench, drawn as the works are: red fire bays and traverses, wire before them.',
@@ -175,7 +211,7 @@ export default {
       field: g => { const p = [[8, 3], [62, 3], [62, 26], [8, 26]]; P.stroke(g, [...p, p[0]], INK, 0.8, 0.6); },
     },
     extra: () => [
-      [(g, s) => { g.setLineDash([5, 3]); g.lineWidth = 1.1; g.strokeStyle = s.color; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(4, 22); g.bezierCurveTo(20, 22, 30, 8, 46, 10); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = s.color; g.fillRect(46, 4, 14, 10); g.strokeStyle = INK; g.strokeRect(46, 4, 14, 10); },
+      [(g, s) => { g.setLineDash([5, 3]); g.lineWidth = 1.1; g.strokeStyle = s.color; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(4, 22); g.bezierCurveTo(20, 22, 30, 8, 46, 10); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = tintOf(s.color, 0.2); g.fillRect(46, 4, 14, 10); g.fillStyle = screenOf(g, s.color); g.fillRect(46, 4, 14, 10); g.lineWidth = 1.4; g.strokeRect(46, 4, 14, 10); },
         'The dashed line is where each unit has been since the battle began.'],
       [g => {
         g.strokeStyle = INK; g.lineWidth = 0.6; g.globalAlpha = 0.6; g.beginPath(); for (const x of [21, 42]) { g.moveTo(x, 0); g.lineTo(x, 28); } g.moveTo(0, 14); g.lineTo(64, 14); g.stroke();

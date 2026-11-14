@@ -2,6 +2,7 @@
 // published them. The plate engraves each unit's path as the battle plays; at night a candle lights the table.
 import { tracks, mulberry32, clockParts, MONTHS } from '../sim.js';
 import * as P from './paint.js';
+import * as M from './marks.js';
 
 const INK = '#2a1a0c', PAPER = '#f3e7cb';
 const FELL = '"IM Fell English", Georgia, serif';
@@ -113,23 +114,16 @@ function over(ctx, V) {
 const washes = new Map();
 const wash = c => washes.get(c) ?? washes.set(c, `rgb(${P.mix(P.hex(c), [90, 74, 58], 0.2).map(Math.round).join(',')})`).get(c);
 
+// The washed block with an inked point on its front rank, whatever it is doing. Horse are cut corner to corner, the
+// rear half inked.
 function unit(ctx, U) {
-  const { w, h, side } = U;
+  const { side } = U, col = U.gone ? '#9a9688' : wash(U.mil ? side.light ?? side.color : side.color);
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
-  ctx.fillStyle = 'rgba(30,18,6,0.25)'; ctx.fillRect(-w / 2 + 2, 0, w, h + 3); // cast shadow
-  ctx.globalAlpha = U.rout ? 0.55 : 0.92;
-  ctx.fillStyle = U.gone ? '#9a9688' : wash(U.mil ? side.light ?? side.color : side.color); ctx.fillRect(-w / 2, -2, w, h + 3);
-  ctx.globalAlpha = 1; ctx.lineWidth = 1.3; ctx.strokeStyle = INK; ctx.strokeRect(-w / 2, -2, w, h + 3);
-  if (!U.gone) { // the facing, an inked point on the front rank; bolder on the march
-    const L = U.go ? 10 : 7, hw = U.go ? 6 : 4.5;
-    ctx.globalAlpha = U.rout ? 0.55 : 1;
-    ctx.beginPath(); ctx.moveTo(-hw, -2.5); ctx.lineTo(0, -2.5 - L); ctx.lineTo(hw, -2.5); ctx.closePath();
-    ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(243,231,203,0.9)'; ctx.stroke(); ctx.fillStyle = INK; ctx.fill();
-    ctx.globalAlpha = 1;
-  }
+  const st = M.block(ctx, U, { col, ink: INK, paper: PAPER, shadow: true, lw: 1.3, alpha: 0.92, cav: 'half' });
+  if (!U.gone && !U.rout) M.point(ctx, st, { ink: INK, halo: 'rgba(243,231,203,0.9)' });
   if (U.art) { ctx.fillStyle = INK; for (const x of P.gunXs(U)) { ctx.fillRect(x - 2, -12, 4, 12); ctx.beginPath(); ctx.arc(x, 1, 4, 0, 7); ctx.fill(); } }
   ctx.restore();
-  P.menDots(ctx, U, U.gone ? '#e8e4d8' : '#f7efda');
+  P.menDots(ctx, U, U.gone ? '#8a867a' : '#f7efda');
 }
 
 const period = h => (h < 5 || h >= 21 ? 'at night' : h < 12 ? 'in the morning' : h < 17 ? 'in the afternoon' : 'in the evening');
@@ -180,6 +174,8 @@ export default {
   legend: {
     text: {
       infantry: b => `Infantry, washed in its side’s colour. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
+      facing: () => 'The inked point on the front rank shows which way a unit faces. It is bolder on the march.',
+      cavalry: () => 'Cavalry: cut corner to corner, the rear half inked. Taller dots, a mounted man each.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
       contours: (b, sheet) => `Hachures shade the slopes, heavier where steeper; faint contours every ${sheet.iv} m (${Math.round(sheet.iv * 3.28)} ft).`,
     },
