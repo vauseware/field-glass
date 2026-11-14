@@ -188,10 +188,9 @@
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
   #cap-pips i.on { background: var(--accent); border-color: var(--accent); }
   body:has(#titles:not(:checked)) #chapter-title { visibility: hidden; }
-  /* The bar, docked: All battles and Legend, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Full screen and Immersive. */
+  /* The bar, docked: All battles, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Full screen and Immersive. */
   #bar { left: 0; right: 0; bottom: 0; height: 58px; padding: 0 20px; border-width: 1px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 14px; }
   #bar > .rule { flex: none; align-self: stretch; width: 1px; margin: 12px 0; background: var(--hair); }
-  #legend-btn { flex: none; min-height: 44px; padding: 6px 14px; font-size: 18px; }
   #play { flex: none; width: 46px; height: 46px; min-height: 0; padding: 0; border-radius: 50%; font-size: 18px; }
   #track { --thumb: 26px; position: relative; flex: 1; min-width: 80px; height: 48px; } /* --thumb: the knob's width, which the ticks and hours allow for */
   /* The scrubber: a ruled groove inked up to now (--p, set by the HUD), with a brass knob. */
@@ -453,7 +452,7 @@
   .theme-ww1 .dial :is(.mark, .hand) { filter: drop-shadow(0 0 1.5px rgba(217,226,176,0.8)); }
   .theme-ww1 #clock { font-weight: 600; }
   .theme-ww1 :is(#chapter-list .day, #settings h2) { letter-spacing: 0.3em; text-transform: uppercase; } .theme-ww1 #settings h2 { font-size: 18px; }
-  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #settings-btn, #legend-btn, #immersive-btn, #immersive-exit, #top-close) { font-size: 19px; }
+  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #settings-btn, #immersive-btn, #immersive-exit, #top-close) { font-size: 19px; }
   .theme-ww1 #play { border-radius: 3px; }
   .theme-ww1 #loading { color: var(--ink); font: italic 28px var(--fell); background: #f2eee2; }
   body.theme-ww1 #opening #op-name { font-family: var(--sc); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -610,6 +609,7 @@
 </div>
 <div id="hints" class="panel" data-clear>
   <button id="keys-label" aria-haspopup="dialog">press <kbd>K</kbd> for keyboard shortcuts</button>
+  <button id="legend-label" aria-haspopup="dialog">press <kbd>L</kbd> for Legend</button>
 </div>
 </div>
 
@@ -646,7 +646,6 @@
 <div id="opening" aria-hidden="true" hidden><div id="op-name"></div><div id="op-date"></div></div>
 <footer id="bar" class="panel" data-clear>
   <button id="home" aria-label="All battles"></button>
-  <button id="legend-btn">Legend</button>
   <i class="rule" aria-hidden="true"></i>
   <button id="play" aria-label="Play">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>

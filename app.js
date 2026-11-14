@@ -9,7 +9,7 @@ const canvas = $('#map'), ctx = canvas.getContext('2d');
 const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $('#clock'), follow: $('#follow'), bar: $('#bar'),
   top: $('#top'), title: $('#title'), sub: $('#sub'), legend: $('#legend'), caption: $('#caption'), capTitle: $('#cap-title'), capText: $('#cap-text'), capWhen: $('#cap-when'),
   hover: $('#hover'), sources: $('#sources'), srcBtn: $('#src-btn'), srcList: $('#src-list'), lapse: $('#lapse'),
-  marks: $('#marks'), splash: $('#splash'), home: $('#home'), legendBtn: $('#legend-btn'), legendDlg: $('#legend-dlg'), legendList: $('#legend-list'),
+  marks: $('#marks'), splash: $('#splash'), home: $('#home'), legendDlg: $('#legend-dlg'), legendList: $('#legend-list'),
   outcome: $('#outcome'), outResult: $('#out-result'), outBody: $('#out-body'),
   card: $('#card'), cardSwatch: $('#card-swatch'), cardName: $('#card-name'), cardCmd: $('#card-cmd'), cardKind: $('#card-kind'), cardLive: $('#card-live'), cardClose: $('#card-close'),
   fx: $('#fx'), fonts: $('#theme-fonts'), kicker: $('#kicker'), hours: $('#hours'), loading: $('#loading'),
@@ -17,7 +17,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
-  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label') };
+  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -901,7 +901,6 @@ ui.play.onclick = () => {
 ui.speed.onchange = () => { speed = +ui.speed.value; };
 ui.scrub.oninput = () => { quiet = true; seek(+ui.scrub.value); };
 ui.srcBtn.onclick = () => ui.sources.showModal();
-ui.legendBtn.onclick = () => ui.legendDlg.showModal();
 const dialogOpen = () => !!document.querySelector('dialog[open]');
 function toggleDialog(d) {
   if (d.open) return d.close();
@@ -925,11 +924,13 @@ const SHORTCUTS = [
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'i', label: 'I', does: 'Immersive mode: only the map, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
   { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
 ];
 ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
 ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
+ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
   const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (!s || !s.anywhere && (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
