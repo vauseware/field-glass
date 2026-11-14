@@ -42,7 +42,7 @@ Journeys are puppeteer-core scripts in `journeys/`. Each prints one `PASS` or `F
 ```bash
 bash $F/fg.sh drive <dir> $F/journeys/start-screen.cjs           # the war timeline, opening a battle, All battles, Back
 bash $F/fg.sh drive <dir> $F/journeys/playback.cjs [battle id]   # play, pause, Space, scrubber, arrow keys, speed, f and t, Legend, Sources
-bash $F/fg.sh drive <dir> $F/journeys/laptop.cjs [ids]           # the target laptop: 1536x830 at DPR 1.25 and 1280x700 at 1.5, one battle per skin, drawer open, closed and Settings open; no scroll, nothing covered, 16 px text, 44 px targets, sharp canvas
+bash $F/fg.sh drive <dir> $F/journeys/laptop.cjs [ids]           # the target laptop: 1536x830 at DPR 1.25 and 1280x700 at 1.5, every war's start screen (no row or foot line under the timeline; a list that scrolls in its card reaches its last row), one battle per skin, drawer open, closed and Settings open; no scroll, nothing covered, 16 px text, 44 px targets, sharp canvas
 bash $F/fg.sh drive <dir> $F/journeys/chrome.cjs                   # the bar and scrubber, coverage, the clock's place, ticks and their tip, every caption page, the volume sliders
 bash $F/fg.sh drive <dir> $F/journeys/stacking.cjs                 # the unit hover tip and card stay on top of the caption strip and the tick tip
 bash $F/fg.sh drive <dir> $F/journeys/opening.cjs [ids] [clip]     # the opening shot: beats, what starts and skips it, reduced motion, dawn cap; field, title and landing shots
