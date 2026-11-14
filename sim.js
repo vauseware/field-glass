@@ -79,9 +79,14 @@ export function normalizeBattle(b) {
     }
   }
   b.events = (b.events ?? []).map(e => ({ ...e, t: parseTime(e.t) })).sort((p, q) => p.t - q.t);
+  for (const { keys: k } of b.units) { // each key's `run`, the key that began its state, and `turn`, the key that ends it
+    for (let i = 0; i < k.length; i++) k[i].run = i && k[i].state === k[i - 1].state ? k[i - 1].run : k[i];
+    for (let i = k.length - 1, turn = null; i >= 0; i--) { k[i].turn = turn; if (k[i].run === k[i]) turn = k[i]; }
+  }
   planAir(b);
-  b.fallen = fallenMarkers(b);
   b.active = activeSpans(b);
+  for (const u of b.units) planForms(b, u.keys);
+  b.fallen = fallenMarkers(b);
   return b;
 }
 
@@ -124,6 +129,17 @@ export function advance(b, t, dt, speed, lapse) {
   let n = t + dt * (lapsing ? b.lapse : speed);
   if (lapsing && n > until) n = until;
   return [Math.min(n, b.endT), lapsing];
+}
+// How many battle seconds the clock will cover in the next `secs` real seconds of play: Follow looks that far ahead.
+// It walks the same quiet and busy stretches advance() does, so it never jumps when the time-lapse cuts in or out.
+export function lookAhead(b, t, speed, lapse, secs = 4) {
+  let n = t;
+  while (secs > 0 && n < b.endT) {
+    const [busy, until] = activity(b, n), rate = lapse && !busy && b.lapse > speed ? b.lapse : speed, span = Math.min(until, b.endT) - n;
+    if (rate * secs <= span) return n + rate * secs - t;
+    secs -= span / rate; n += span;
+  }
+  return n - t + speed * secs;
 }
 export const defaultSpeed = b => (SPEEDS.includes(b.speed) ? b.speed : 10);
 
@@ -226,7 +242,24 @@ export function nearest(xs, x, within) {
 }
 
 const TURN = 50; // battle seconds a formation takes to wheel to a new facing, at the start or end of a segment (see turnFirst)
-// Pose of a unit at battle time t, or null while hidden. State is a step function of the previous key.
+const DEPLOY = 60; // battle seconds a formation takes to change shape, at the least
+const BROKEN = new Set(['rout', 'surrender']);
+const smooth01 = x => x * x * (3 - 2 * x);
+// When each change of formation runs. A formation is complete at the key that records it, so the change runs before
+// that key, from `formAt`; a unit breaks at its key, never before, so that change runs after it, to `until`, from the
+// formation it `broke` from. Either takes DEPLOY battle seconds, or three real seconds at the rate the clock then runs
+// if that is longer, so it reads at any speed; neither reaches past the keys that hold the unit in one state.
+function planForms(b, k) {
+  for (let i = 1; i < k.length; i++) {
+    const c = k[i], was = k[i - 1].run;
+    if (c.run !== c || c.state === 'hidden' || was.state === 'hidden') continue;
+    const rate = activity(b, c.t - 1)[0] ? eventAt(b, c.t - 1)?.speed ?? defaultSpeed(b) : Math.max(b.lapse, defaultSpeed(b)), dep = Math.max(DEPLOY, 3 * rate);
+    if (BROKEN.has(c.state)) { c.broke = was.state; c.until = Math.min(c.t + dep, c.turn?.t ?? Infinity); }
+    else c.formAt = Math.max(was.until ?? was.t, c.t - dep);
+  }
+}
+// Pose of a unit at battle time t, or null while hidden. State is a step function of the previous key. While the unit
+// changes formation (planForms) the pose also carries `from`, `to` and `f`: the two states and how far it is between them.
 export function unitAt(u, t) {
   const k = u.keys;
   if (!k.length || t < k[0].t) return null;
@@ -234,17 +267,20 @@ export function unitAt(u, t) {
   while (i > 0 && k[i].t > t) i--;
   const a = k[i], c = k[i + 1];
   if (a.state === 'hidden') return null;
-  if (!c || c.t <= a.t) return { x: a.x, y: a.y, h: a.h, strength: a.strength, state: a.state, fire: a.fire, moving: false };
+  const r = a.run, n = a.turn;
+  const form = r.broke && t < r.until ? { from: r.broke, to: a.state, f: smooth01((t - r.t) / (r.until - r.t)) }
+    : n?.formAt < t ? { from: a.state, to: n.state, f: smooth01((t - n.formAt) / (n.t - n.formAt)) } : null;
+  if (!c || c.t <= a.t) return { x: a.x, y: a.y, h: a.h, strength: a.strength, state: a.state, fire: a.fire, moving: false, ...form };
   const f = (t - a.t) / (c.t - a.t), span = Math.min(c.t - a.t, TURN);
   const g = Math.min(1, Math.max(0, (a.turnFirst ? t - a.t : t - c.t + span) / span));
   return { x: lerp(a.x, c.x, f), y: lerp(a.y, c.y, f), h: lerpAngle(a.h, c.h, g * g * (3 - 2 * g)), strength: lerp(a.strength, c.strength, f), state: a.state, fire: a.fire,
-    moving: a.x !== c.x || a.y !== c.y };
+    moving: a.x !== c.x || a.y !== c.y, ...form };
 }
 
 const grow = (bx, x0, y0, x1, y1) => (bx ? { x0: Math.min(bx.x0, x0), y0: Math.min(bx.y0, y0), x1: Math.max(bx.x1, x1), y1: Math.max(bx.y1, y1) } : { x0, y0, x1, y1 });
 const focusBox = (b, ev) => { const r = (ev.view ?? b.extent * 0.6) / 2; return { x0: ev.at[0] - r, y0: ev.at[1] - r, x1: ev.at[0] + r, y1: ev.at[1] + r }; };
 // World box {x0,y0,x1,y1} for the camera at t: the chapter's focus, sliding toward the next chapter's over the last `ahead`
-// seconds before it, joined by every nearby unit that moves or fights now or within `ahead` seconds, so marching columns
+// seconds before it, joined by every nearby unit that moves or fights at any time in the next `ahead` seconds, so marching columns
 // stay in frame and the camera is already looking where they are going. Nearby is within half a focus width of the focus:
 // the fight on another part of the field is another chapter's story. Null when there is nothing to frame.
 export function actionBox(b, t, ahead, pad = 30) {
@@ -256,49 +292,113 @@ export function actionBox(b, t, ahead, pad = 30) {
   }
   const reach = fb ? Math.max(fb.x1 - fb.x0, fb.y1 - fb.y0) / 2 : Infinity;
   let bx = fb;
-  for (const u of b.units) for (let i = 0; i <= 4; i++) {
-    const p = unitAt(u, t + (ahead * i) / 4);
-    if (!p || !(p.moving || BUSY.has(p.state))) continue;
-    if (fb && Math.max(fb.x0 - p.x, p.x - fb.x1, fb.y0 - p.y, p.y - fb.y1) > reach) continue;
-    const { F, ranks, rankD } = shape(u, p, b.menPerDot), r = Math.max(F / 2, ranks * rankD);
-    bx = grow(bx, p.x - r, p.y - r, p.x + r, p.y + r);
+  // Every stretch between two keys that overlaps the look-ahead, at the two ends of the overlap: a unit moves in a
+  // straight line between keys, so the ends bound it, and no unit drops out of frame between samples.
+  const until = t + ahead, pose = { x: 0, y: 0, strength: 0, state: '' };
+  for (const u of b.units) for (let i = 0, k = u.keys; i < k.length && k[i].t <= until; i++) {
+    const a = k[i], c = k[i + 1], end = c?.t ?? Infinity;
+    if (end < t || a.state === 'hidden' || !((c && (a.x !== c.x || a.y !== c.y)) || BUSY.has(a.state))) continue;
+    for (const at of [Math.max(t, a.t), Math.min(until, end)]) {
+      const f = c && c.t > a.t ? (at - a.t) / (c.t - a.t) : 0;
+      pose.x = c ? lerp(a.x, c.x, f) : a.x; pose.y = c ? lerp(a.y, c.y, f) : a.y; pose.strength = c ? lerp(a.strength, c.strength, f) : a.strength; pose.state = a.state;
+      if (fb && Math.max(fb.x0 - pose.x, pose.x - fb.x1, fb.y0 - pose.y, pose.y - fb.y1) > reach) continue;
+      const { F, ranks, rankD } = shape(u, pose, b.menPerDot), r = Math.max(F / 2, ranks * rankD);
+      bx = grow(bx, pose.x - r, pose.y - r, pose.x + r, pose.y + r);
+    }
   }
   return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad };
+}
+
+// Where Follow aims, { x, y, zoom }: the action box `bx` fitted into the clear rect `s` ({ l, t, r, b } in window pixels)
+// of a W × H window.
+export function followAim(b, bx, s, W, H) {
+  const fit = Math.min((s.r - s.l) / (bx.x1 - bx.x0), (s.b - s.t) / (bx.y1 - bx.y0));
+  // Never wider than the map filling the window: a box too big for that crops its outskirts rather than showing bare edges.
+  const tz = Math.min(12, Math.max(Math.max(W, H) / b.extent, fit)), h = b.extent / 2;
+  // Box centred in the clear rect, then slid, while it still fits there, to where the map fills the whole window.
+  // A box too big for the clear rect gives way to the map filling the window; one that fits keeps to the clear rect, edge or not.
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const aim = (c, lo, hi, vlo, vhi) => { const a = Math.max(lo, vlo), d = Math.min(hi, vhi); return a <= d ? clamp(c, a, d) : lo <= hi ? clamp((vlo + vhi) / 2, lo, hi) : clamp(c, vlo, vhi); };
+  return {
+    x: aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, bx.x1 - (s.r - W / 2) / tz, bx.x0 + (W / 2 - s.l) / tz, -h + W / 2 / tz, h - W / 2 / tz),
+    y: aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, bx.y1 - (H / 2 - s.t) / tz, bx.y0 + (s.b - H / 2) / tz, -h + H / 2 / tz, h - H / 2 / tz),
+    zoom: tz,
+  };
+}
+
+// The box Follow frames at t: the action box with a margin round it, held still while the action stays inside. It is
+// framed afresh when the action pokes out, or once the action has filled less than LOOSE of it for SETTLE real seconds,
+// so a unit that comes and goes at the edge, or a look-ahead that shortens for a moment, never moves the camera.
+// `state` is the camera's own memory between frames, {} to start.
+const MARGIN = 0.15, LOOSE = 0.55, SETTLE = 4;
+export function followBox(state, b, t, ahead, dt) {
+  const a = actionBox(b, t, ahead), h = state.box;
+  if (!a) return null;
+  const w = a.x1 - a.x0, d = a.y1 - a.y0, inside = h && a.x0 >= h.x0 && a.y0 >= h.y0 && a.x1 <= h.x1 && a.y1 <= h.y1;
+  state.slack = inside && Math.max(w / (h.x1 - h.x0), d / (h.y1 - h.y0)) < LOOSE ? (state.slack ?? 0) + dt : 0;
+  if (!inside || state.slack >= SETTLE) {
+    const m = MARGIN * Math.max(w, d);
+    state.box = { x0: a.x0 - m, y0: a.y0 - m, x1: a.x1 + m, y1: a.y1 + m }; state.slack = 0;
+  }
+  return state.box;
+}
+// Move the camera toward an aim over dt real seconds, as a critically damped spring: it gathers speed and sheds it, so a
+// new aim never jerks the view. The speed lives in `state` beside the held box.
+const SPRING = 2.2;
+export function easeCam(state, cam, aim, dt) {
+  const v = (state.v ??= { x: 0, y: 0, zoom: 0 }), e = Math.exp(-SPRING * dt);
+  const go = (at, to, k) => { const off = at - to, tmp = (v[k] + SPRING * off) * dt; v[k] = (v[k] - SPRING * tmp) * e; return to + (off + tmp) * e; };
+  cam.x = go(cam.x, aim.x, 'x'); cam.y = go(cam.y, aim.y, 'y');
+  cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }
 
 // An armor unit's strength counts vehicles, not men: a dot for each vehicle and a casualty marker for each one lost.
 export const perDot = (u, mpd) => (u.type === 'armor' ? 1 : mpd);
 
-// Formation footprint: dot count, ranks, frontage (m), rank depth (m). Files are ~0.7 m for foot, 1 m for horse;
-// tanks keep about 50 m apart in line and 30 m nose to tail on a road.
-export function shape(u, pose, mpd) {
-  mpd = perDot(u, mpd);
-  const men = Math.max(0, pose.strength), nd = Math.max(1, Math.ceil(men / mpd)), s = pose.state;
-  if (u.type === 'artillery') return { nd, ranks: 2, F: (u.guns ?? 1) * 14, rankD: 4 };
+// One state's footprint: dot count, ranks, frontage (m), rank depth (m), and `files`, the dots across the front. Files
+// are ~0.7 m for foot, 1 m for horse; tanks keep about 50 m apart in line and 30 m nose to tail on a road. A formation
+// that is `deep` keeps its files and grows or shrinks by the rank; any other keeps its ranks and changes by the file,
+// where `files` follows the strength without rounding, so a line that loses men closes up smoothly.
+function footprint(u, s, men, mpd) {
+  const nd = Math.max(1, Math.ceil(men / mpd)), n = Math.max(1, men / mpd);
+  if (u.type === 'artillery') return { nd, ranks: 2, F: (u.guns ?? 1) * 14, rankD: 4, files: Math.max(1, n / 2) };
   if (u.type === 'armor') {
-    if (s === 'column') return { nd, ranks: nd, F: 4, rankD: 30 };
-    if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: nd * 40, rankD: 40 };
-    return { nd, ranks: 1, F: Math.max(10, nd * 50), rankD: 30 };
+    if (s === 'column') return { nd, ranks: nd, F: 4, rankD: 30, files: 1, deep: true };
+    if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: n * 40, rankD: 40, files: 3, deep: true };
+    return { nd, ranks: 1, F: Math.max(10, n * 50), rankD: 30, files: n };
   }
-  if (s === 'column') return { nd, ranks: Math.ceil(nd / 4), F: 8, rankD: Math.max(1.5, mpd * 0.5) };
-  if (s === 'rout') return { nd, ranks: Math.ceil(nd / 6), F: Math.max(10, men * 0.25), rankD: 6 };
-  if (s === 'skirmish') return { nd, ranks: 1, F: Math.max(10, men * 2.5), rankD: 3 };
-  if (u.loose) return { nd, ranks: 1, F: Math.max(10, men * 1.5), rankD: 3 }; // open order, as backwoods riflemen fought
+  if (s === 'column') return { nd, ranks: Math.ceil(nd / 4), F: 8, rankD: Math.max(1.5, mpd * 0.5), files: 4, deep: true };
+  if (s === 'rout') return { nd, ranks: Math.ceil(nd / 6), F: Math.max(10, men * 0.25), rankD: 6, files: 6, deep: true };
+  if (s === 'skirmish') return { nd, ranks: 1, F: Math.max(10, men * 2.5), rankD: 3, files: n };
+  if (u.loose) return { nd, ranks: 1, F: Math.max(10, men * 1.5), rankD: 3, files: n }; // open order, as backwoods riflemen fought
   const cav = u.type === 'cavalry', r = u.ranks ?? 2;
-  return { nd, ranks: r, F: Math.max(4, (men / r) * (cav ? 1.0 : 0.7)), rankD: cav ? 3 : 2 };
+  return { nd, ranks: r, F: Math.max(4, (men / r) * (cav ? 1.0 : 0.7)), rankD: cav ? 3 : 2, files: Math.max(1, n / r) };
 }
 
-// Dot positions [x0,y0,x1,y1,...] in world metres. Pose is the centre of the front rank; jitter is stable per unit.
+// A unit's footprint at a pose: its state's, or part way between two while it changes formation.
+export function shape(u, pose, mpd) {
+  const men = Math.max(0, pose.strength), to = footprint(u, pose.to ?? pose.state, men, perDot(u, mpd));
+  if (pose.from == null) return to;
+  const o = footprint(u, pose.from, men, perDot(u, mpd));
+  return { nd: to.nd, ranks: to.ranks, F: lerp(o.F, to.F, pose.f), rankD: lerp(o.ranks * o.rankD, to.ranks * to.rankD, pose.f) / to.ranks };
+}
+
+// How far a state scatters its dots (m). Stable per unit: the same dot always gets the same share of it.
+const scatter = (u, s) => (s !== 'column' && (u.loose ? 3 : u.type === 'armor' ? 6 : 0)) || ({ rout: 8, skirmish: 2, charge: 1, retreat: 0.8 }[s] ?? 0.3);
+
+// Dot positions [x0,y0,x1,y1,...] in world metres. Pose is the centre of the front rank. Each dot keeps its place as the
+// unit loses men, and walks from its place in one formation to its place in the next while the unit changes.
 export function dots(u, pose, mpd, out = []) {
-  const { nd, ranks, F, rankD } = shape(u, pose, mpd);
-  const perFile = Math.ceil(nd / ranks), sp = F / perFile;
-  const rad = (pose.h * Math.PI) / 180, dx = Math.sin(rad), dy = Math.cos(rad);
-  const open = pose.state !== 'column' && (u.loose ? 3 : u.type === 'armor' ? 6 : 0);
-  const jit = open || ({ rout: 8, skirmish: 2, charge: 1, retreat: 0.8 }[pose.state] ?? 0.3);
-  const rnd = mulberry32(hash(u.id));
-  for (let i = 0; i < nd; i++) {
-    const uu = ((i % perFile) - (perFile - 1) / 2) * sp + (rnd() - 0.5) * 2 * jit;
-    const vv = -Math.floor(i / perFile) * rankD + (rnd() - 0.5) * 2 * jit;
+  const men = Math.max(0, pose.strength), m = perDot(u, mpd), to = footprint(u, pose.to ?? pose.state, men, m), o = pose.from == null ? null : footprint(u, pose.from, men, m);
+  const jt = scatter(u, pose.to ?? pose.state), jo = o && scatter(u, pose.from), f = pose.f;
+  const rad = (pose.h * Math.PI) / 180, dx = Math.sin(rad), dy = Math.cos(rad), rnd = mulberry32(hash(u.id));
+  // The last file of a line holds the odd men: it closes on the file beside it and never stands outside the frontage.
+  const across = (s, i) => Math.min(s.F / 2, ((s.deep ? i % s.files : Math.floor(i / s.ranks)) - (s.files - 1) / 2) * (s.F / s.files));
+  const back = (s, i) => -(s.deep ? Math.floor(i / s.files) : i % s.ranks) * s.rankD;
+  for (let i = 0; i < to.nd; i++) {
+    const ru = (rnd() - 0.5) * 2, rv = (rnd() - 0.5) * 2;
+    let uu = across(to, i) + ru * jt, vv = back(to, i) + rv * jt;
+    if (o) { uu = lerp(across(o, i) + ru * jo, uu, f); vv = lerp(back(o, i) + rv * jo, vv, f); }
     out.push(pose.x + uu * dy + vv * dx, pose.y - uu * dx + vv * dy);
   }
   return out;
@@ -358,7 +458,6 @@ const inZone = (z, x, y) => {
   for (let i = 0, j = z.length - 1; i < z.length; j = i++) { const [xi, yi] = z[i], [xj, yj] = z[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; }
   return c;
 };
-const smooth01 = x => x * x * (3 - 2 * x);
 const arrival = (setOffAt, formedAt, walkM, r) =>
   Math.max(setOffAt + 1, Math.min(formedAt, setOffAt + Math.max(walkM / WALK_M_PER_S, (formedAt - setOffAt) * (0.4 + 0.6 * r))));
 

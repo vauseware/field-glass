@@ -32,6 +32,7 @@ Preconditions:
 - **Arrow keys.** Pause with `#play`, so focus stays on it, then press ArrowRight. `#scrub` moves forward by at least 30 s.
 - **Speed.** Choose the last option in `#speed`. Its value is that option. The options are `1, 2, 5, 10, 20, 30, 60, 120`.
 - **Follow and Time-lapse.** With focus on `#play`, press `f` and `t`. `fg.state().follow` and `#lapse.checked` flip.
+- **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`. For every battle at once, without a browser, run `node tools/motion-audit.mjs` (ADR-0016).
 - **Legend.** With the drawer shut by Play, `#home` and `#legend-btn` are on the bar. Click `#legend-btn`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it.
 - **Sources.** Click `#info-btn` to open the drawer, then `#src-btn`. `#sources` is open and `#src-list` has entries.
 
