@@ -246,6 +246,42 @@
   "battles": null
  },
  {
+  "file": "gun-5.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "Distant cannon fire, gun not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/SSE_Library_GUNS",
+  "title": "SSE Library: GUNS / CANNON/GUNCano_Distant cannon fire_CS_USC.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.31,
+   10.31
+  ],
+  "gainDb": 7.2,
+  "battles": null
+ },
+ {
+  "file": "gun-6.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "155 mm field gun, two shots with a long heavy echo",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/332934/",
+  "title": "Tykki, laukaus ja kaiku / Big gun, cannon, 155 mm, shot, gunshot 2 x, a long, hefty echo ",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.22,
+   10.22
+  ],
+  "gainDb": -1.2,
+  "battles": null
+ },
+ {
   "file": "heavy-1.m4a",
   "cue": "heavy",
   "equipment": "Quarry blast at 800 m, for a shell burst",
@@ -346,6 +382,42 @@
    10.0
   ],
   "gainDb": 5.2,
+  "battles": null
+ },
+ {
+  "file": "mg-4.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Machine gun fire, not close, dull",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/SSE_Library_GUNS",
+  "title": "SSE Library: GUNS / AUTOMATIC/GUNAuto_Machine gun fire; not close; dull_CS_USC.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 2.3,
+  "battles": null
+ },
+ {
+  "file": "mg-5.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Several groups of machine guns at medium distance",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/SSE_Library_GUNS",
+  "title": "SSE Library: GUNS / AUTOMATIC/GUNAuto_Various groups of machine guns; medium distance_CS_USC.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 6.6,
   "battles": null
  },
  {
@@ -489,6 +561,42 @@
  {
   "file": "volley-2.m4a",
   "cue": "volley",
+  "kit": "de",
+  "equipment": "Mosin and Mauser rifles exchanging fire in a forest, WW2 re-enactment",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/338240/",
+  "title": "Battle in the forest - Mosin Vs Mauser WW2.wav",
+  "author": "Lubini",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.24,
+   10.24
+  ],
+  "gainDb": -9.3,
+  "battles": null
+ },
+ {
+  "file": "volley-3.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Rifle, sometimes two, firing further away with echo (Mosin-Nagant)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/255264/",
+  "title": "Kivääri, kaikuvia laukauksia ulkona, kooste / A rifle or two, echoing, solid shots, exterior, mix",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.38,
+   10.38
+  ],
+  "gainDb": 0.3,
+  "battles": null
+ },
+ {
+  "file": "volley-4.m4a",
+  "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 single clean shot",
   "seconds": 2.67,
@@ -504,7 +612,24 @@
   "battles": null
  },
  {
-  "file": "volley-3.m4a",
+  "file": "volley-5.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Lee-Enfield .303 shot",
+  "seconds": 2.43,
+  "source": "https://freesound.org/s/450854/",
+  "title": "gun lee enfield 303 rifle fire shot.wav",
+  "author": "kyles",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.43
+  ],
+  "gainDb": -0.9,
+  "battles": null
+ },
+ {
+  "file": "volley-6.m4a",
   "cue": "volley",
   "kit": "us",
   "equipment": "M1 Garand single shot",
@@ -518,6 +643,41 @@
    5.05
   ],
   "gainDb": -4.0,
+  "battles": null
+ },
+ {
+  "file": "volley-7.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "Rifle volley on a target range, US military training video",
+  "standIn": true,
+  "seconds": 4.55,
+  "source": "https://freesound.org/s/854204/",
+  "title": "Volley Rifle Fire 3",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.55
+  ],
+  "gainDb": -6.1,
+  "battles": null
+ },
+ {
+  "file": "volley-8.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "M1 Garand single shot",
+  "seconds": 2.76,
+  "source": "https://freesound.org/s/385785/",
+  "title": "Rifle Shot (M1 Garand)",
+  "author": "Rijam",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.76
+  ],
+  "gainDb": -6.6,
   "battles": null
  }
 ]

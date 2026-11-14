@@ -32,6 +32,23 @@
   "battles": null
  },
  {
+  "file": "bugle-3.m4a",
+  "cue": "bugle",
+  "equipment": "Police whistle, for the trench whistle",
+  "standIn": true,
+  "seconds": 2.54,
+  "source": "https://freesound.org/s/451464/",
+  "title": "police whistle nearby good detail and echo India.flac",
+  "author": "kyles",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.54
+  ],
+  "gainDb": -5.7,
+  "battles": null
+ },
+ {
   "file": "field-1.m4a",
   "cue": "field",
   "equipment": "Tank guns on a range, distant",
@@ -85,6 +102,40 @@
  {
   "file": "gun-2.m4a",
   "cue": "gun",
+  "equipment": "ZiS-3 76 mm divisional guns firing a salute, 1.2 km away",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/634629/",
+  "title": "Gun salute (ZiS-3, distance - 1.2 km)",
+  "author": "Walking.With.Microphones",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.6,
+  "battles": null
+ },
+ {
+  "file": "gun-3.m4a",
+  "cue": "gun",
+  "equipment": "Artillery firing at the front, continuous gunfire with echo",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/258205/",
+  "title": "Tykit, tykistö ampuu, tykistöammunta / Artillery firing, cannons shooting at the front, echoing gunshots, mix",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.31,
+   10.31
+  ],
+  "gainDb": 0.7,
+  "battles": null
+ },
+ {
+  "file": "gun-4.m4a",
+  "cue": "gun",
   "kit": "fr",
   "equipment": "75 mm gun: fires, shell in flight, burst",
   "standIn": true,
@@ -98,6 +149,24 @@
    10.0
   ],
   "gainDb": 9.1,
+  "battles": null
+ },
+ {
+  "file": "gun-5.m4a",
+  "cue": "gun",
+  "kit": "fr",
+  "equipment": "Single artillery shots, gun not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/Red_Library_Guns_Artillery",
+  "title": "Red Library: Guns Artillery / R12-07-Artillery Single Shots.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 9.3,
   "battles": null
  },
  {
@@ -185,6 +254,23 @@
  {
   "file": "mg-1.m4a",
   "cue": "mg",
+  "equipment": "Russian Maxim M1910, for the Vickers and MG 08 family",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/160773/",
+  "title": "Maxim Russian machinegun",
+  "author": "poissonmort",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.7,
+  "battles": null
+ },
+ {
+  "file": "mg-2.m4a",
+  "cue": "mg",
   "kit": "de",
   "equipment": "Russian Maxim machine gun at about 200 m",
   "standIn": true,
@@ -198,6 +284,24 @@
    10.0
   ],
   "gainDb": 2.0,
+  "battles": null
+ },
+ {
+  "file": "mg-3.m4a",
+  "cue": "mg",
+  "kit": "de",
+  "equipment": "Russian Maxim, sustained fire with echo; last bursts further away",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/255269/",
+  "title": "Konekivääri, sarjatuli, ampuminen / A machine gun with an accelerator, Russian Maxim, shooting, sustained fire, variable distances",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.49,
+   10.49
+  ],
+  "gainDb": -4.5,
   "battles": null
  },
  {
@@ -220,6 +324,42 @@
  {
   "file": "volley-2.m4a",
   "cue": "volley",
+  "kit": "de",
+  "equipment": "Mosin and Mauser rifles exchanging fire in a forest, WW2 re-enactment",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/338240/",
+  "title": "Battle in the forest - Mosin Vs Mauser WW2.wav",
+  "author": "Lubini",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.24,
+   10.24
+  ],
+  "gainDb": -9.3,
+  "battles": null
+ },
+ {
+  "file": "volley-3.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Rifle, sometimes two, firing further away with echo (Mosin-Nagant)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/255264/",
+  "title": "Kivääri, kaikuvia laukauksia ulkona, kooste / A rifle or two, echoing, solid shots, exterior, mix",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.38,
+   10.38
+  ],
+  "gainDb": 0.3,
+  "battles": null
+ },
+ {
+  "file": "volley-4.m4a",
+  "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 single clean shot",
   "seconds": 2.67,
@@ -235,7 +375,24 @@
   "battles": null
  },
  {
-  "file": "volley-3.m4a",
+  "file": "volley-5.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Lee-Enfield .303 shot",
+  "seconds": 2.43,
+  "source": "https://freesound.org/s/450854/",
+  "title": "gun lee enfield 303 rifle fire shot.wav",
+  "author": "kyles",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.43
+  ],
+  "gainDb": -0.9,
+  "battles": null
+ },
+ {
+  "file": "volley-6.m4a",
   "cue": "volley",
   "kit": "us",
   "equipment": "Springfield M1903 .30-06 single shot",
@@ -249,6 +406,24 @@
    4.25
   ],
   "gainDb": 5.7,
+  "battles": null
+ },
+ {
+  "file": "volley-7.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "Sako .30-06 bolt-action rifle shot, outdoors",
+  "standIn": true,
+  "seconds": 2.71,
+  "source": "https://freesound.org/s/399067/",
+  "title": "Sako30-06_1.wav",
+  "author": "fastson",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   2.71
+  ],
+  "gainDb": -3.4,
   "battles": null
  }
 ]
