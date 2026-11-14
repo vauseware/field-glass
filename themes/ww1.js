@@ -108,6 +108,16 @@ function over(ctx, V) {
 const HALO = 'rgba(242,238,226,0.9)';
 const tints = new Map();
 const tintOf = (c, a) => tints.get(c + a) ?? tints.set(c + a, `rgba(${P.hex(c).join(',')},${a})`).get(c + a);
+// The ruled lines as a pattern, 1.4 px lines 3.2 px apart on the slant, so a tint is one fill: clipping ruled lines to
+// every unit cost 0.07 ms a frame at Cantigny. The tile is drawn at twice the size to stay sharp on a dense screen.
+const screens = new Map();
+function screenOf(ctx, c) {
+  if (!screens.has(c)) {
+    const n = 32, p = ctx.createPattern(P.sprite(n, g => { g.strokeStyle = c; g.lineWidth = 2.8; g.beginPath(); for (let k = -n; k <= n; k += 6.4) { g.moveTo(k, n); g.lineTo(k + n, 0); } g.stroke(); }), 'repeat');
+    p.setTransform(new DOMMatrix().scale(0.5)); screens.set(c, p);
+  }
+  return screens.get(c);
+}
 
 function unit(ctx, U) {
   const { h, side } = U, st = M.state(U), D = h + 3, col = U.gone ? '#8a887f' : U.mil ? side.light ?? side.color : side.color, dark = U.gone ? '#6b6962' : side.dark ?? INK;
@@ -119,7 +129,7 @@ function unit(ctx, U) {
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
   const tint = (x, y, pw, ph) => {
     ctx.fillStyle = tintOf(col, solid ? 0.92 : 0.2); ctx.fillRect(x, y, pw, ph);
-    if (!solid) P.rule(ctx, [[x, y], [x + pw, y], [x + pw, y + ph], [x, y + ph]], -Math.PI / 4, 2.26, col, 1.4);
+    if (!solid) { ctx.fillStyle = screenOf(ctx, col); ctx.fillRect(x, y, pw, ph); }
   };
   if (st === 'rout') M.shards(ctx, U, (x, y, pw, ph) => { tint(x, y, pw, ph); ctx.lineWidth = 1; ctx.strokeStyle = col; ctx.setLineDash([2, 2]); ctx.strokeRect(x, y, pw, ph); ctx.setLineDash([]); });
   else for (const [x, pw] of M.segs(U)) {
@@ -201,7 +211,7 @@ export default {
       field: g => { const p = [[8, 3], [62, 3], [62, 26], [8, 26]]; P.stroke(g, [...p, p[0]], INK, 0.8, 0.6); },
     },
     extra: () => [
-      [(g, s) => { g.setLineDash([5, 3]); g.lineWidth = 1.1; g.strokeStyle = s.color; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(4, 22); g.bezierCurveTo(20, 22, 30, 8, 46, 10); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = tintOf(s.color, 0.2); g.fillRect(46, 4, 14, 10); P.rule(g, [[46, 4], [60, 4], [60, 14], [46, 14]], -Math.PI / 4, 2.26, s.color, 1.4); g.lineWidth = 1.4; g.strokeRect(46, 4, 14, 10); },
+      [(g, s) => { g.setLineDash([5, 3]); g.lineWidth = 1.1; g.strokeStyle = s.color; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(4, 22); g.bezierCurveTo(20, 22, 30, 8, 46, 10); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = tintOf(s.color, 0.2); g.fillRect(46, 4, 14, 10); g.fillStyle = screenOf(g, s.color); g.fillRect(46, 4, 14, 10); g.lineWidth = 1.4; g.strokeRect(46, 4, 14, 10); },
         'The dashed line is where each unit has been since the battle began.'],
       [g => {
         g.strokeStyle = INK; g.lineWidth = 0.6; g.globalAlpha = 0.6; g.beginPath(); for (const x of [21, 42]) { g.moveTo(x, 0); g.lineTo(x, 28); } g.moveTo(0, 14); g.lineTo(64, 14); g.stroke();
