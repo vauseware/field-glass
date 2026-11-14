@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
-  captionPage, sentences, paginate, timeOfDay, nearest } from '../sim.js';
+  captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -139,6 +139,17 @@ for (const pages of [paginate('First sentence is long enough to stand alone here
   assert.ok(pages.every(p => p.length >= 25 && fit60(p)), `no page under 25 characters when a neighbour has room (${JSON.stringify(pages)})`);
 assert.deepEqual([timeOfDay(parseTime('06:30')), timeOfDay(parseTime('08:00')), timeOfDay(parseTime('1862-09-17 12:05')), timeOfDay(parseTime('00:00'))], ['6:30 AM', '8 AM', '12:05 PM', '12 AM'], 'the default time of day');
 assert.deepEqual([nearest([10, 50, 53], 52, 12), nearest([10, 50], 30, 12), nearest([], 5, 12), nearest([10, 50], 62, 12)], [2, -1, -1, 1], 'the nearest tick within 12 px');
+const named = short => ({ short }), lu = ['Tyndale', '7th', '7th U.S.', '17th FA', '17th FA', 'King\'s', 'Law'].map(named), cut = storyLinks({ units: lu });
+const linksIn = s => cut(s).map(g => (typeof g === 'string' ? g : [g.text, g.units.length]));
+assert.deepEqual(linksIn('Tyndale\'s men pass the 7th U.S. Infantry.'), [['Tyndale', 1], '\'s men pass the ', ['7th U.S.', 1], ' Infantry.'], 'a name is a link, its possessive outside it; the longest name wins');
+assert.deepEqual(linksIn('The 17th FA fires.'), ['The ', ['17th FA', 2], ' fires.'], 'a name two units share carries both');
+assert.deepEqual(linksIn('Law and the 7th halt; tyndale, Tyndales and McTyndale are no one.'), ['Law and the 7th halt; tyndale, Tyndales and McTyndale are no one.'], 'no link for a name under 4 characters, in another case, or inside a word');
+assert.deepEqual(linksIn('King\'s Bridge'), [['King\'s', 1], ' Bridge'], 'a name is matched wherever it stands, a place name too');
+assert.deepEqual([storyLinks({ units: [] })('Nobody.'), cut('')], [['Nobody.'], []], 'no names, no links');
+assert.equal(cut('17th FA')[0].units[1], lu[4], 'the units keep their data order');
+const far = { pose: { x: 900, y: 0 } }, near = { pose: { x: 10, y: 0 } };
+assert.deepEqual([linkTarget([{ pose: null }, far, near], [0, 0]), linkTarget([{ pose: null }, far, near]), linkTarget([{ pose: null }], [0, 0])], [near, far, null],
+  'a shared name stands for the unit on the field nearest the chapter\'s focus, or the first on the field without one');
 const thin = { id: 'thin', side: 'a', type: 'infantry', strength: 400, keys: [{ t: '07:00', x: 0, y: 0, state: 'column' }, { t: '07:10', x: 0, y: 300 }, { t: '07:20', state: 'firing' }, { t: '07:40', strength: 200 }, { t: '07:50', state: 'rout' }] };
 const fb = normalizeBattle({ start: '07:00', end: '08:00', extent: 2000, speed: 10, menPerDot: 10, units: [thin], events: [{ t: '07:00', at: [0, 0], view: 400 }] });
 const local = t => dots(thin, { ...unitAt(thin, T(t)), x: 0, y: 0, h: 0 }, 10), frontage = t => shape(thin, unitAt(thin, T(t)), 10).F;
