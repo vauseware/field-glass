@@ -32,5 +32,5 @@ Preconditions:
 
 - Each journey's browser starts with empty storage, but `c` or a click on Chapter titles or Captions stores the choice for every later battle on that origin. Clear `localStorage` between checks that need the default.
 - Read the title's opacity with `getComputedStyle`, which follows the CSS animation. Under `,warp` it is `visibility: hidden` unless `,title` holds it, and Chapter titles off hides it with `visibility: hidden` too.
-- After a click focus stays on that control, and the app ignores `c`, `f`, `t`, Space and the arrows aimed at a control. Blur first. Esc works from a control.
+- After a click focus stays on that control. The app ignores keys aimed at an input or select, and Space aimed at a button. Blur first. Esc works from a control.
 - A bare link opens with the drawer covering the left 404 px, so a click meant for the map at the left lands in the drawer. Close it first, or use `,play`.

@@ -17,7 +17,7 @@ export const WARS = [
   { id: 'revolution', name: 'American Revolution', years: '1775–1783', from: 1775, to: 1783, war: 'American Revolutionary War', draw: drawPlan },
   { id: 'war-of-1812', name: 'War of 1812', years: '1812–1815', from: 1812, to: 1815, war: 'War of 1812', draw: drawChart },
   { id: 'civil-war', name: 'Civil War', years: '1861–1865', from: 1861, to: 1865, war: 'Civil War', draw: drawSurvey },
-  { id: 'ww1', name: 'First World War', years: '1914–1918', from: 1914, to: 1918, war: 'World War I', draw: drawTrench, sample: 'yorktown' },
+  { id: 'ww1', name: 'The Great War', years: '1914–1918', from: 1914, to: 1918, war: 'World War I', draw: drawTrench, sample: 'yorktown' },
   { id: 'ww2', name: 'Second World War', years: '1939–1945', from: 1939, to: 1945, war: 'World War II', draw: drawTable },
 ];
 
@@ -322,6 +322,7 @@ export function showSplash(list, war, open) {
   const pick = new Map(WARS.map(w => { const bs = battles(w); return [w, (bs.find(e => e.id === plan) ?? bs[Math.floor(Math.random() * bs.length)])?.id]; })); // ?plan=<id> for screenshots
   const drawn = new Map(); // backdrops are slow to build, so each is drawn once per war and size, then copied
   const count = w => { const n = battles(w).length; return n ? `${n} battle${n > 1 ? 's' : ''}` : 'in preparation'; };
+  const the = w => w.name.startsWith('The ') ? `the${w.name.slice(3)}` : `the ${w.name}`; // "Battles of the Great War", not "of the The"
   const pc = y => ((y - Y0) / (Y1 - Y0)) * 100;
   el.querySelector('.dedication').textContent = DEDICATION;
   axis.innerHTML = '<div class="tl-rule"></div>' + [1800, 1850, 1900].map(y => `<span class="tl-yr" style="left:${pc(y)}%">${y}</span>`).join('')
@@ -344,10 +345,10 @@ export function showSplash(list, war, open) {
   function render() {
     const w = WARS.find(x => x.id === war), bs = battles(w);
     el.className = `war-${war}`;
-    card.innerHTML = `<div class="label"><h1>Field Glass</h1></div><p class="tag">Battles of the ${w.name}, replayed from the record</p>` + (bs.length
+    card.innerHTML = `<div class="label"><h1>Field Glass</h1></div><p class="tag">Battles of ${the(w)}, replayed from the record</p>` + (bs.length
       ? `<nav class="list" aria-label="Battles">${bs.map(b => `<button class="row" data-id="${b.id}"><span>${b.name}</span><i></i><span class="rt">${b.runtime ? fmt(b.runtime) : ''}</span></button>`).join('')}</nav><p class="foot">${FOOT}</p>`
       : `<div class="rule2"></div><div class="empty"><p class="lead">The first battles are in preparation.</p><p>They will be listed here, each with its running time, when they are ready.</p>
-        <div class="go">${WARS.filter(o => battles(o).length).map(o => `<button data-war="${o.id}">See the battles of the ${o.name}</button>`).join('')}</div></div><p class="foot">${w.note ?? ''}</p>`);
+        <div class="go">${WARS.filter(o => battles(o).length).map(o => `<button data-war="${o.id}">See the battles of ${the(o)}</button>`).join('')}</div></div><p class="foot">${w.note ?? ''}</p>`);
     for (const b of axis.querySelectorAll('.tl-war')) b.setAttribute('aria-pressed', b.dataset.war === war);
     backdrop();
   }

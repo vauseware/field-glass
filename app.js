@@ -853,6 +853,16 @@ function bindPrefs() {
 }
 bindPrefs();
 
+// Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
+// before loadBattle settles the hash, so a ,warp screenshot never shows it.
+{
+  const el = $('#phone');
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('phone-banner') === 'dismissed'; } catch {}
+  el.hidden = dismissed || innerWidth > 640 || /,warp\b/.test(location.hash);
+  $('#phone-ok').onclick = () => { el.hidden = true; try { localStorage.setItem('phone-banner', 'dismissed'); } catch {} };
+}
+
 const nudge = () => Math.max(30, (B.endT - B.startT) / 240); // arrow keys: 30 s, or 1/240 of a long battle
 function setPlaying(v) { playing = v; ui.play.textContent = v ? '❚❚' : '▶'; ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play'); }
 function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; }
@@ -873,7 +883,7 @@ addEventListener('keydown', e => {
     if (ui.top.classList.contains('open')) return setDrawer(false);
     if (selected) return select(null);
   }
-  if (['INPUT', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+  if (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space')) return;
   if (e.code === 'Space') { e.preventDefault(); ui.play.click(); }
   else if (e.key === 'ArrowRight') { quiet = true; seek(t + nudge()); }
   else if (e.key === 'ArrowLeft') { quiet = true; seek(t - nudge()); }

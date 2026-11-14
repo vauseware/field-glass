@@ -18,7 +18,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 }).then(() => true, () => false), `#${id} opens the battle`);
   let s = await hud(); await shot('1-open');
   ok(s.play === 'Play' && s.scrub === s.min, `it opens paused at the start (${s.clock}, caption "${s.cap}")`);
-  const blur = () => p.evaluate(() => document.activeElement?.blur()); // the app ignores keys aimed at a button, and Space on a focused button is the button's own click
+  const blur = () => p.evaluate(() => document.activeElement?.blur()); // Space on a focused button is the button's own click
   await p.click('#play'); const op = await p.$eval('#opening', el => !el.hidden); // the first Play from the start runs the opening shot
   await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 }); await wait(3000); const a = await hud();
   ok(op && a.play === 'Pause' && a.scrub > s.scrub, `Play runs the opening shot, then the clock (+${a.scrub - s.scrub} s of battle time)`);
@@ -29,14 +29,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) / 2); el.dispatchEvent(new Event('input', { bubbles: true })); });
   await wait(300); const e = await hud(); await shot('2-midway');
   ok(e.scrub > d.scrub && e.cap !== s.cap, `dragging the scrubber halfway seeks and changes the chapter (${e.clock}, "${e.cap}")`);
-  await blur(); await p.keyboard.press('ArrowRight'); await wait(300); const f = await hud();
-  ok(f.scrub > e.scrub, `ArrowRight steps forward (+${f.scrub - e.scrub} s)`);
+  await p.click('#play'); await p.click('#play'); const e2 = await hud(); // focus stays on #play, as after a viewer's click
+  await p.keyboard.press('ArrowRight'); await wait(300); const f = await hud();
+  ok(e2.play === 'Play' && f.scrub > e2.scrub, `ArrowRight steps forward with focus on #play (+${f.scrub - e2.scrub} s)`);
   const speeds = await p.$$eval('#speed option', o => o.map(x => x.value));
   await p.select('#speed', speeds.at(-1));
   ok(await p.$eval('#speed', el => el.value) === speeds.at(-1), `Speed offers ${speeds.join(', ')} and takes ${speeds.at(-1)}`);
-  await blur(); const fol = await p.evaluate(() => fg.state().follow); await p.keyboard.press('f'); const fol2 = await p.evaluate(() => fg.state().follow);
+  await p.click('#play'); await p.click('#play'); const fol = await p.evaluate(() => fg.state().follow); await p.keyboard.press('f'); const fol2 = await p.evaluate(() => fg.state().follow);
   const lap = await p.$eval('#lapse', el => el.checked); await p.keyboard.press('t'); const lap2 = await p.$eval('#lapse', el => el.checked);
-  ok(fol !== fol2 && lap !== lap2, `f turns Follow ${fol2 ? 'on' : 'off'} (from ${fol ? 'on' : 'off'}); t turns Time-lapse ${lap2 ? 'on' : 'off'} (from ${lap ? 'on' : 'off'})`);
+  ok(fol !== fol2 && lap !== lap2, `with focus on #play, f turns Follow ${fol2 ? 'on' : 'off'} (from ${fol ? 'on' : 'off'}); t turns Time-lapse ${lap2 ? 'on' : 'off'} (from ${lap ? 'on' : 'off'})`);
   ok(!(await p.$eval('#top', t => t.classList.contains('open'))), 'Play closed the drawer');
   await p.click('#chapters-btn'); await p.click('#legend-btn'); await wait(300);
   ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), 'Legend opens a dialog with entries'); await shot('3-legend');
