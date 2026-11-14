@@ -1,6 +1,6 @@
 # Opening shot
 
-A battle started from its beginning opens on the whole map with every unit in its starting place and no panels, clock or bar; the drawer closes first. The battle's name over its date fades in, holds and fades out. The camera then eases in over four seconds to the frame Follow the action gives the first chapter, the panels fade back as it settles, and only then does the clock start. A battle that opens before sunrise keeps its night wash at a dawn level until the ease begins.
+A battle started from its beginning opens on the whole map with every unit in its starting place and no panels, clock or bar; the drawer closes first. The battle's name over its date fades in, holds and fades out. The camera then eases in over four seconds to the frame Follow action gives the first chapter, the panels fade back as it settles, and only then does the clock start. A battle that opens before sunrise keeps its night wash at a dawn level until the ease begins.
 
 ## Sub-features
 

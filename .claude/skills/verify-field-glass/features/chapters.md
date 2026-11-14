@@ -1,6 +1,6 @@
 # Chapters
 
-The battle's title sits in a chip at the top left. Its info button (`#info-btn`, named "Details and chapters") opens a 460 px drawer down the left edge with the details and a list of the chapters, the current one open to its whole story. **Settings** on the bar opens a panel with Follow the action, Chapter titles and Captions. When a chapter begins, its name fades in just above the caption strip (or the bar), holds and fades out, on a soft band of the skin's paper.
+The battle's title sits in a chip at the top left. Its info button (`#info-btn`, named "Details and chapters") opens a 460 px drawer down the left edge with the details and a list of the chapters, the current one open to its whole story. **Settings** on the bar opens a panel with Chapter titles, Captions and the volume sliders. Follow action lives on the clock card (`chrome.md`). When a chapter begins, its name fades in just above the caption strip (or the bar), holds and fades out, on a soft band of the skin's paper.
 
 ## Sub-features
 
