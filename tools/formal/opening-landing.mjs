@@ -1,19 +1,19 @@
 // Formal property: the opening shot lands on the frame the first playing Follow step uses.
 // ADR-0009: "The opening lands on the frame play uses, so the camera does not jump when Follow takes over."
 //
-// Opening side mirrors app.js startOpening + updateCamera while playing is still false:
-//   startOpening predicts lapsing with advance(dt = 0), so ahead = (lap ? B.lapse : speed) * 4.
-// Play side mirrors the first step after setPlaying(true):
-//   advance sets lapsing; updateCamera uses (lapsing ? B.lapse : speed) * 4.
+// Both sides run the code the page runs (sim.js followBox and lookAhead), so there is no mirror to keep in step.
+// Opening side, as app.js startOpening does it: with the clock still, Follow steps until the framed box settles.
+// Play side, as the first step after setPlaying(true) does it: advance moves the clock one frame, then Follow steps.
+// The property: that first step keeps the box the opening settled on, at a 60 Hz frame and at the 0.1 s frame cap.
 //
-// Scope: actionBox at battle start (DOM-free stand-in for the Follow aim). Not the full camera
-// fit into the panel clear-rect, not reduced-motion beats, not seek/skip of the opening.
+// Scope: the framed box at battle start. Not the fit into the panel clear-rect, not reduced-motion beats, not
+// seek/skip of the opening.
 //
 // Run from repo root: node tools/formal/opening-landing.mjs
 // Exit 0 only when every battle's boxes match within 1 m. Findings are failures, not soft warnings.
 
 import { readFileSync } from 'node:fs';
-import { normalizeBattle, actionBox, advance, defaultSpeed } from '../../sim.js';
+import { normalizeBattle, followBox, lookAhead, advance, defaultSpeed } from '../../sim.js';
 
 const EPS = 1; // metres; actionBox is in world metres
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
@@ -43,40 +43,26 @@ for (const entry of index) {
   const speed = defaultSpeed(b);
   const lapseOn = true; // opening and first Play leave Time-lapse on
 
-  // Opening sample (app.js: startOpening runs updateCamera before setPlaying(true)).
-  const openingAhead = (advance(b, t, 0, speed, lapseOn)[1] ? b.lapse : speed) * 4;
-  const openingBox = actionBox(b, t, openingAhead);
+  const state = {};
+  for (let i = 0; i < 400; i++) followBox(state, b, t, lookAhead(b, t, speed, lapseOn), 0.1);
+  const openingBox = boxKey(state.box);
 
-  // First playing Follow lookahead (app.js: step → advance → updateCamera).
-  // dt matches the frame cap in app.js frame(); only the returned lapsing flag matters here.
-  const [, lapsing] = advance(b, t, 0.1, speed, lapseOn);
-  const playAhead = (lapsing ? b.lapse : speed) * 4;
-  const playBox = actionBox(b, t, playAhead);
-
-  if (sameBox(openingBox, playBox)) {
-    console.log(`${entry.id}: ok (lapsing=${lapsing}, ahead=${openingAhead})`);
-    continue;
+  for (const dt of [1 / 60, 0.1]) {
+    const [t1, lapsing] = advance(b, t, dt, speed, lapseOn), play = { box: state.box, slack: state.slack };
+    const playBox = boxKey(followBox(play, b, t1, lookAhead(b, t1, speed, lapseOn), dt));
+    if (sameBox(openingBox, playBox)) { console.log(`${entry.id}: ok (dt=${dt.toFixed(3)}, lapsing=${lapsing})`); continue; }
+    findings.push({ id: entry.id, dt, lapsing, openingBox, playBox });
+    console.log(`${entry.id}: FAIL (dt=${dt.toFixed(3)})`);
+    console.log(`  first play sets lapsing=${lapsing} and moves the clock ${(t1 - t).toFixed(1)} s`);
+    console.log(`  opening settles on ${describe(openingBox)}`);
+    console.log(`  first play frames  ${describe(playBox)}`);
+    console.log(`  harm: the title ease lands on the opening box, then Follow moves to the play box`);
   }
-
-  const finding = {
-    id: entry.id,
-    lapsing,
-    openingAhead,
-    playAhead,
-    openingBox: boxKey(openingBox),
-    playBox: boxKey(playBox),
-  };
-  findings.push(finding);
-  console.log(`${entry.id}: FAIL`);
-  console.log(`  first play sets lapsing=${lapsing}`);
-  console.log(`  opening samples ahead=${openingAhead} s → ${describe(openingBox)}`);
-  console.log(`  first play uses ahead=${playAhead} s → ${describe(playBox)}`);
-  console.log(`  harm: title ease settles on the opening box, then Follow jumps to the play box`);
 }
 
 if (findings.length) {
   console.log(`\n${findings.length} battle(s) break ADR-0009 opening-landing.`);
-  console.log('Do not weaken this check. Fix startOpening to sample with the first-play ahead, then update the openingAhead line in this file to match.');
+  console.log('Do not weaken this check. The opening must settle Follow with the calls the first playing step makes.');
   process.exit(1);
 }
 console.log('\nopening-landing: ok');

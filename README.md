@@ -165,6 +165,12 @@ blue and the last red. The start screen draws the war's backdrop from the same g
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
 Chrome and prints milliseconds per frame and the time the layer took to build.
 
+**Follow the action** (on by default, key `f`) frames the chapter's focus and every unit near it that moves or fights
+in the next four seconds of play, with a margin round them. It holds that frame until the action leaves it or has shrunk
+well inside it for four seconds, so a unit at the edge does not move the camera. `node tools/motion-audit.mjs` plays
+every battle and counts what would make the view unsteady: camera jolts and zoom reversals, dots that jump inside a
+unit, and formations that snap.
+
 **Time-lapse** (on by default, key `t`) hurries through stretches where nothing moves: the clock runs
 at the battle's `lapse` rate until 90 seconds before the next movement, appearance or fight. A siege
 bombardment does not count as movement, so Yorktown's days of gunnery pass in seconds.
@@ -211,6 +217,9 @@ An `armor` unit's `strength` counts vehicles, not men: one dot per vehicle whate
 States: `hidden`, `column`, `line`, `skirmish`, `firing`, `charge`, `retreat`, `rout`, `surrender`.
 A `firing` or `skirmish` state makes the unit smoke; a falling `strength` leaves casualty markers.
 Positions between keys are straight-line interpolation, so add keys where a unit follows a road.
+A unit changes formation over a minute of battle time, or three seconds of play if that is longer: its dots walk from
+their places in one formation to their places in the next. The change is complete at the key that records the new
+state; a `rout` or `surrender` starts at its key. See `docs/adr/0016-steady-follow-and-formation-changes.md`.
 
 ## Licence
 

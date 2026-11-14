@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, followBox, followAim, easeCam, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, timeOfDay, nearest } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -71,7 +71,7 @@ async function loadBattle(id) {
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   const v = b.view ?? { x: 0, y: 0, width: b.extent };
-  cam = { x: v.x, y: v.y, zoom: Math.min(W, H) / v.width };
+  cam = { x: v.x, y: v.y, zoom: Math.min(W, H) / v.width }; framing = {};
   ui.follow.checked = ui.lapse.checked = true;
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,bench)?$/) ?? [];
@@ -171,17 +171,16 @@ function zoomAt(sx, sy, f) {
 }
 function userMoved() { ui.follow.checked = false; }
 
-// Ease toward the action box fitted into the clear rect. It looks four real seconds ahead at the current clock rate;
-// `lap` says whether that rate is the time-lapse's.
-function updateCamera(dt, lap = lapsing) {
-  if (!ui.follow.checked) return;
-  const bx = followBox(framing, B, t, (lap ? B.lapse : speed) * 4, dt);
+// Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
+function updateCamera(dt) {
+  if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
+  const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
   safeRect();
   const best = rects.reduce((a, r) => (fitZ(r) > fitZ(a) ? r : a));
   if (fitZ(best) > 1.1 * fitZ(clear)) clear = best;
-  easeCam(cam, followAim(B, bx, clear, W, H), dt);
+  easeCam(framing, cam, followAim(B, bx, clear, W, H), dt);
   clampCam();
 }
 
@@ -292,9 +291,7 @@ function startOpening() {
   setDrawer(false); // first, so the landing is worked out against the closed drawer and the strip as play shows it
   openingDue = false;
   step(0); updateHud(0);
-  // Look ahead at the rate the first playing step will set: a quiet start hurries at once, so Follow aims further on.
-  const lap = advance(B, t, 0, speed, ui.lapse.checked)[1];
-  for (let i = 0; i < 400; i++) updateCamera(0.1, lap);
+  for (let i = 0; i < 400; i++) updateCamera(0.1);
   opening = { e: 0, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats: BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'] };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
   ui.opening.hidden = false; document.body.classList.add('opening'); showTitle(null);
@@ -314,7 +311,7 @@ function stepOpening(dt) {
 }
 // Any input ends it at once: the camera cuts to its target, the page comes back, and the input then does what it does.
 function endOpening() {
-  cam = { ...opening.target }; opening = null;
+  cam = { ...opening.target }; framing.v = null; opening = null;
   ui.opening.hidden = true; document.body.classList.remove('opening');
   showTitle(curEvent);
 }

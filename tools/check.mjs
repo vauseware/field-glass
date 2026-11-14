@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest } from '../sim.js';
 import { WARS } from '../splash.js';
 
@@ -139,6 +139,34 @@ for (const pages of [paginate('First sentence is long enough to stand alone here
   assert.ok(pages.every(p => p.length >= 25 && fit60(p)), `no page under 25 characters when a neighbour has room (${JSON.stringify(pages)})`);
 assert.deepEqual([timeOfDay(parseTime('06:30')), timeOfDay(parseTime('08:00')), timeOfDay(parseTime('1862-09-17 12:05')), timeOfDay(parseTime('00:00'))], ['6:30 AM', '8 AM', '12:05 PM', '12 AM'], 'the default time of day');
 assert.deepEqual([nearest([10, 50, 53], 52, 12), nearest([10, 50], 30, 12), nearest([], 5, 12), nearest([10, 50], 62, 12)], [2, -1, -1, 1], 'the nearest tick within 12 px');
+const thin = { id: 'thin', side: 'a', type: 'infantry', strength: 400, keys: [{ t: '07:00', x: 0, y: 0, state: 'column' }, { t: '07:10', x: 0, y: 300 }, { t: '07:20', state: 'firing' }, { t: '07:40', strength: 200 }, { t: '07:50', state: 'rout' }] };
+const fb = normalizeBattle({ start: '07:00', end: '08:00', extent: 2000, speed: 10, menPerDot: 10, units: [thin], events: [{ t: '07:00', at: [0, 0], view: 400 }] });
+const local = t => dots(thin, { ...unitAt(thin, T(t)), x: 0, y: 0, h: 0 }, 10), frontage = t => shape(thin, unitAt(thin, T(t)), 10).F;
+const hop = (a, c) => { let m = 0; for (let i = 0; i < Math.min(a.length, c.length); i += 2) m = Math.max(m, Math.hypot(a[i] - c[i], a[i + 1] - c[i + 1])); return m; };
+for (let s = 0, was = local('07:20'); s < 1200; s++) {
+  const now = dots(thin, { ...unitAt(thin, T('07:20') + s), x: 0, y: 0, h: 0 }, 10);
+  assert.ok(hop(was, now) < 0.5, `a line that loses men closes up without a dot jumping (${hop(was, now).toFixed(1)} m at ${s} s)`);
+  was = now;
+}
+assert.deepEqual([frontage('07:18'), frontage('07:20')], [8, 140], 'a column until its last minute, a line at the key that records it');
+assert.ok(frontage('07:19:30') > 60 && frontage('07:19:30') < 90, 'half deployed half a minute before');
+assert.ok(hop(local('07:19:29'), local('07:19:30')) < 6, 'the dots walk from the column to the line');
+assert.deepEqual([unitAt(thin, T('07:19:30')).state, unitAt(thin, T('07:19:30')).x, unitAt(thin, T('07:05')).y], ['column', 0, 150], 'the state and the position are still the record');
+assert.equal(frontage('07:50'), 70, 'a line still, at the key where it breaks');
+assert.ok(unitAt(thin, T('07:50:30')).from === 'firing' && unitAt(thin, T('07:51:30')).from == null, 'it breaks over the minute after');
+const quiet = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 60, extent: 2000, units: [{ id: 'q', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '08:00', x: 0, y: 0 }, { t: '08:10', x: 300, y: 0 }] }] });
+assert.equal(lookAhead(quiet, T('08:05'), 10, true), 40, 'four seconds of play at the playing speed');
+assert.equal(lookAhead(quiet, T('07:00'), 10, true), 240, 'at the lapse rate through a quiet stretch');
+assert.equal(lookAhead(quiet, T('07:58'), 10, true), 30 + 35, 'and across the end of one: half a second hurried, the rest played');
+for (let t = T('07:55'); t < T('08:02'); t++) assert.ok(Math.abs(lookAhead(quiet, t + 1, 10, true) - lookAhead(quiet, t, 10, true)) <= 60, 'the look-ahead never jumps as the time-lapse cuts out');
+const held = {}, frame = t => followBox(held, cb, T(t), 60, 1 / 30), first = frame('07:01');
+assert.ok(first.x1 > box('07:01', 60).x1 + 30 && frame('07:01:30') === first, 'Follow frames the action with a margin and holds the frame while the action stays inside');
+assert.notEqual(frame('07:09:30'), first, 'and frames afresh when the action leaves it');
+const camA = { x: 0, y: 0, zoom: 1 }, spring = {};
+easeCam(spring, camA, { x: 100, y: 0, zoom: 1 }, 1 / 60);
+assert.ok(camA.x > 0 && camA.x < 0.1, `the camera starts from rest, not at full speed (${camA.x.toFixed(3)} m in the first frame)`);
+for (let i = 0; i < 600; i++) easeCam(spring, camA, { x: 100, y: 0, zoom: 2 }, 1 / 60);
+assert.ok(Math.abs(camA.x - 100) < 0.01 && Math.abs(camA.zoom - 2) < 0.001, 'and settles on its aim');
 console.log('sim.js: ok');
 
 let bad = 0;
