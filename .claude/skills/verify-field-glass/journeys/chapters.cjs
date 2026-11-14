@@ -16,6 +16,7 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
   const errs = [];
   const page = async (blocked = false) => {
     const p = await br.newPage(); await p.setViewport(LAPTOP);
+    await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
     p.on('pageerror', e => errs.push(e.message));
     await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     if (blocked) await p.evaluateOnNewDocument(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));

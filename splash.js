@@ -313,7 +313,12 @@ async function drawTrench(g, CW, CH, o) {
 const Y0 = 1770, Y1 = 1950; // the timeline's span, ruled every ten years
 const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Each battle plays from first shot to last in the time shown. Pause, scrub or change the speed at any time.';
-const DEDICATION = 'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army.'; // no-break spaces keep the name and the rank each on one line
+// The dedication, one paragraph a line. A [text, href] pair is a link. No-break spaces keep each name and rank on one line.
+const DEDICATION = [
+  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army.'],
+  ['And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid@1943-02-14T15:00'],
+    ', February 14, 1943, and held as a prisoner of war until 1945. Served again in Korea.'],
+];
 
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle.
 export function showSplash(list, war, open) {
@@ -324,7 +329,6 @@ export function showSplash(list, war, open) {
   const count = w => { const n = battles(w).length; return n ? `${n} battle${n > 1 ? 's' : ''}` : 'in preparation'; };
   const the = w => w.name.startsWith('The ') ? `the${w.name.slice(3)}` : `the ${w.name}`; // "Battles of the Great War", not "of the The"
   const pc = y => ((y - Y0) / (Y1 - Y0)) * 100;
-  el.querySelector('.dedication').textContent = DEDICATION;
   axis.innerHTML = '<div class="tl-rule"></div>' + [1800, 1850, 1900].map(y => `<span class="tl-yr" style="left:${pc(y)}%">${y}</span>`).join('')
     + WARS.map(w => `<span class="tl-span" style="left:${pc(w.from)}%;width:${pc(w.to) - pc(w.from)}%"></span>`).join('')
     + WARS.map(w => `<button class="tl-war" data-war="${w.id}" style="left:clamp(0px, calc(${pc((w.from + w.to) / 2)}% - 130px), calc(100% - 260px))"><b>${w.name}</b><small>${w.years}, ${count(w)}</small></button>`).join('');
@@ -363,4 +367,33 @@ export function showSplash(list, war, open) {
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => el.hidden || (backdrop(), more()), 150); });
   el.hidden = false;
   render();
+  dedicate(el.querySelector('#dedication'), el.querySelector('#ded-open'));
+}
+
+// A first visit opens the dedication by itself: it fades in, holds while a calm reader (200 words a minute) reads it,
+// then fades out. The browser keeps that it was seen. The top-right button reopens it, to stay until closed.
+// Under ,warp (screenshots) it never opens by itself.
+function dedicate(dlg, opener) {
+  const KEY = 'fieldglass.dedication', IN = 1500, OUT = 2500;
+  const text = dlg.querySelector('.text');
+  text.replaceChildren(...DEDICATION.map(line => {
+    const p = document.createElement('p');
+    p.append(...line.map(part => { if (typeof part === 'string') return part; const a = document.createElement('a'); [a.textContent, a.href] = part; return a; }));
+    return p;
+  }));
+  const hold = Math.round(text.textContent.split(/\s+/).length / 200 * 60000);
+  const fade = (from, to, ms) => Promise.all([undefined, '::backdrop'].map(pseudoElement => dlg.animate({ opacity: [from, to] }, { duration: ms, pseudoElement, fill: 'forwards' }).finished));
+  let timer;
+  dlg.addEventListener('close', () => { clearTimeout(timer); dlg.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
+  dlg.querySelector('.close').onclick = () => dlg.close();
+  text.onclick = e => { if (e.target.closest('a')) dlg.close(); };
+  opener.onclick = () => dlg.showModal();
+  if (/,warp\b/.test(location.hash)) return;
+  let seen = false;
+  try { seen = localStorage.getItem(KEY) === 'seen'; localStorage.setItem(KEY, 'seen'); } catch {}
+  if (seen) return;
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  dlg.showModal();
+  if (motion) fade(0, 1, IN).catch(() => {});
+  timer = setTimeout(() => (motion ? fade(1, 0, OUT) : Promise.resolve()).then(() => dlg.close(), () => {}), (motion ? IN : 0) + hold);
 }
