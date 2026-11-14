@@ -211,9 +211,10 @@
   #tick-tip::after { content: ""; position: absolute; top: 100%; left: calc(var(--f, 0.5) * 100%); width: 1.5px; height: 12px; margin-left: -0.75px; background: var(--muted); }
   /* Immersive mode (#124): every panel and the chapter title hidden, only the map left. visibility, not display, so the
      drawer's list keeps its scroll and nothing else changes; leaving shows each panel exactly as it was. The one way out
-     fades after 3 s without a pointer or key (app.js sets .idle), and comes back on either, or while it has focus. */
+     sits where the clock was, clear of the scales the skins draw in a bottom corner (paint.js freeCorner). It fades
+     after 3 s without a pointer or key (app.js sets .idle), and comes back on either, or while it has focus. */
   body.immersive :is(.panel, #chapter-title) { visibility: hidden; }
-  #immersive-exit { position: fixed; right: 16px; bottom: 16px; z-index: 4; min-height: 44px; padding: 8px 18px; font: 18px/1.2 var(--fell); color: var(--ink);
+  #immersive-exit { position: fixed; right: 16px; top: 14px; z-index: 4; min-height: 44px; padding: 8px 18px; font: 18px/1.2 var(--fell); color: var(--ink);
     background: var(--paper-solid); border: 1px solid var(--rule); box-shadow: 0 2px 12px rgba(0,0,0,0.45); transition: opacity 0.6s; }
   #immersive-exit:hover { background: var(--paper-solid); }
   body:not(.immersive) #immersive-exit { display: none; }
