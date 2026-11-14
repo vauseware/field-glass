@@ -873,7 +873,7 @@ addEventListener('keydown', e => {
     if (ui.top.classList.contains('open')) return setDrawer(false);
     if (selected) return select(null);
   }
-  if (['INPUT', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+  if (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space')) return;
   if (e.code === 'Space') { e.preventDefault(); ui.play.click(); }
   else if (e.key === 'ArrowRight') { quiet = true; seek(t + nudge()); }
   else if (e.key === 'ArrowLeft') { quiet = true; seek(t - nudge()); }
