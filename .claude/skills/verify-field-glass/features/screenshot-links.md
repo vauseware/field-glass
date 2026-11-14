@@ -11,7 +11,7 @@ A battle link can open a battle at a set moment and state, which is how README i
 - `sl-title`, after `,warp`, holds the chapter title at full opacity, to show its place and its skin's dress.
 - `sl-legend` and `sl-outcome` open the Legend dialog, or the drawer with Outcome open.
 - `sl-opening` runs the opening shot and holds it at the title: the whole map, no panels, the battle's name over its date.
-- `sl-war` opens a war's start screen with `#revolution`, `#civil-war` or `#ww2`, with an optional `?plan=<battle id>` to fix the Revolution backdrop.
+- `sl-war` opens a war's start screen with `#revolution`, `#civil-war` or `#ww2`, with an optional `?plan=<battle id>` to fix the Revolution backdrop. Add `,warp` (`#ww2,warp`) to keep a fresh profile's first-visit dedication off the frame.
 
 ## How to get to it (user POV)
 
