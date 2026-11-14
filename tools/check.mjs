@@ -178,6 +178,9 @@ easeCam(spring, camA, { x: 100, y: 0, zoom: 1 }, 1 / 60);
 assert.ok(camA.x > 0 && camA.x < 0.1, `the camera starts from rest, not at full speed (${camA.x.toFixed(3)} m in the first frame)`);
 for (let i = 0; i < 600; i++) easeCam(spring, camA, { x: 100, y: 0, zoom: 2 }, 1 / 60);
 assert.ok(Math.abs(camA.x - 100) < 0.01 && Math.abs(camA.zoom - 2) < 0.001, 'and settles on its aim');
+const camB = { x: 0, y: 0, zoom: 1 }, camC = { x: 0, y: 0, zoom: 1 }, stiff = {}, soft = {};
+for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1 / 60, 6); easeCam(soft, camC, { x: 100, y: 0, zoom: 1 }, 1 / 60); }
+assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
 console.log('sim.js: ok');
 
 let bad = 0;

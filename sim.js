@@ -374,11 +374,12 @@ export function followBox(state, b, t, ahead, dt) {
   return state.box;
 }
 // Move the camera toward an aim over dt real seconds, as a critically damped spring: it gathers speed and sheds it, so a
-// new aim never jerks the view. The speed lives in `state` beside the held box.
+// new aim never jerks the view. The speed lives in `state` beside the held box. `stiff` is how hard the spring pulls:
+// Follow's SPRING, or more for a move the viewer asked for.
 const SPRING = 2.2;
-export function easeCam(state, cam, aim, dt) {
-  const v = (state.v ??= { x: 0, y: 0, zoom: 0 }), e = Math.exp(-SPRING * dt);
-  const go = (at, to, k) => { const off = at - to, tmp = (v[k] + SPRING * off) * dt; v[k] = (v[k] - SPRING * tmp) * e; return to + (off + tmp) * e; };
+export function easeCam(state, cam, aim, dt, stiff = SPRING) {
+  const v = (state.v ??= { x: 0, y: 0, zoom: 0 }), e = Math.exp(-stiff * dt);
+  const go = (at, to, k) => { const off = at - to, tmp = (v[k] + stiff * off) * dt; v[k] = (v[k] - stiff * tmp) * e; return to + (off + tmp) * e; };
   cam.x = go(cam.x, aim.x, 'x'); cam.y = go(cam.y, aim.y, 'y');
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }

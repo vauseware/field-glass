@@ -157,12 +157,13 @@ const minZoom = () => { const s = safeRect(); return Math.min(s.r - s.l, s.b - s
 
 // The map edge may come in as far as the clear rect's edge, so anything under a panel can be dragged out from under it.
 // Zoomed out past that, the map sits centred in the clear rect.
-function clampCam() {
-  cam.zoom = Math.min(12, Math.max(minZoom(), cam.zoom));
-  const h = B.extent / 2, z = cam.zoom, s = safeRect();
+function clampCam(c = cam) {
+  c.zoom = Math.min(12, Math.max(minZoom(), c.zoom));
+  const h = B.extent / 2, z = c.zoom, s = safeRect();
   const fit = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
-  cam.x = fit(cam.x, -h + (W / 2 - s.l) / z, h - (s.r - W / 2) / z);
-  cam.y = fit(cam.y, -h + (s.b - H / 2) / z, h - (H / 2 - s.t) / z);
+  c.x = fit(c.x, -h + (W / 2 - s.l) / z, h - (s.r - W / 2) / z);
+  c.y = fit(c.y, -h + (s.b - H / 2) / z, h - (H / 2 - s.t) / z);
+  return c;
 }
 function zoomAt(sx, sy, f) {
   const nz = Math.min(12, Math.max(minZoom(), cam.zoom * f));
@@ -170,11 +171,33 @@ function zoomAt(sx, sy, f) {
   cam.zoom = nz; cam.x = wx - (sx - W / 2) / nz; cam.y = wy + (sy - H / 2) / nz;
   clampCam();
 }
-function userMoved() { ui.follow.checked = false; }
+function userMoved() { ui.follow.checked = false; flight = null; }
+
+// A story link's flight (docs/adr/0019-story-unit-links.md): Follow goes off, the card opens, and the camera eases to
+// where the unit stands now, in the middle of the clear rect, close enough to read: its body about 120 px long, never
+// further out than the view is. It holds there and does not track the unit. `flight` is the aim and the spring's speed,
+// or null; the viewer moving the camera or Follow coming back on ends it. Under reduced motion the camera cuts.
+let flight = null; // { aim: { x, y, zoom }, v }
+const FLY = 6; // the spring's stiffness (sim.js easeCam): there in about a second
+function flyTo(u) {
+  if (!u) return;
+  userMoved(); select(u);
+  const { F, ranks, rankD } = shape(u, u.pose, B.menPerDot), s = safeRect(), zoom = Math.min(12, Math.max(cam.zoom, 120 / Math.max(F, ranks * rankD)));
+  const aim = clampCam({ x: u.pose.x - ((s.l + s.r) / 2 - W / 2) / zoom, y: u.pose.y + ((s.t + s.b) / 2 - H / 2) / zoom, zoom });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) cam = aim; else flight = { aim };
+}
+function stepFlight(dt) {
+  if (!flight) return;
+  const a = clampCam(flight.aim); // again each frame: a panel that opens or shuts may put the aim out of reach
+  easeCam(flight, cam, a, dt, FLY);
+  clampCam();
+  if (Math.hypot(cam.x - a.x, cam.y - a.y) * cam.zoom < 0.5 && Math.abs(Math.log(cam.zoom / a.zoom)) < 0.001) flight = null;
+}
 
 // Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
 function updateCamera(dt) {
-  if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
+  if (!ui.follow.checked) { framing = {}; return stepFlight(dt); } // Follow frames afresh when it comes back on
+  flight = null;
   const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
@@ -525,15 +548,15 @@ function buildChapters(b) {
   ui.marks.replaceChildren(...b.events.map(ev => { const i = document.createElement('i'); i.style.setProperty('--f', frac(ev.t).toFixed(5)); return i; }));
   markOn();
 }
-// A story as nodes: its text, with a button for each unit's name in it (docs/adr/0019-story-unit-links.md). A click opens
-// the card on the unit the name stands for now. `into` collects the buttons with their units, for linkStates.
+// A story as nodes: its text, with a button for each unit's name in it (docs/adr/0019-story-unit-links.md). A click flies
+// to the unit the name stands for now (flyTo). `into` collects the buttons with their units, for linkStates.
 let storyCut = null; // the battle's stories cut into text and names (sim.js storyLinks)
 const rowLinks = [], capLinks = []; // the name buttons in the chapter list and in the caption strip
 function storyNodes(text, into) {
   return storyCut(text).map(s => {
     if (typeof s === 'string') return s;
     const el = Object.assign(document.createElement('button'), { className: 'unit-link', textContent: s.text });
-    el.onclick = () => select(linkTarget(s.units, curEvent?.at));
+    el.onclick = () => flyTo(linkTarget(s.units, curEvent?.at));
     into?.push({ el, units: s.units });
     return el;
   });
@@ -977,7 +1000,7 @@ else showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, a
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
-if (navigator.webdriver) window.fg = { // journeys only: read the camera and clock, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, follow: ui.follow.checked, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
+if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
+  state: () => ({ cam: { ...cam }, t, playing, follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
 };
