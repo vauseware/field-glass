@@ -35,9 +35,9 @@ blocks.
 | `refs2/` | Second pass: real WW1 and WW2 equipment by nation and weapon family (rows `A*`, `US*`, `UK*`, `DE*`, `W*`). |
 | `refs3/` | Third pass: thin and empty World War rows, distant recordings first. Its README lists every search per row, and the rows that still have nothing. |
 | `fetch_refs.py`, `fetch_refs2.py`, `fetch_refs3.py` | The scripts that searched for and fetched each pass. |
-| `pools-2026-11-13.txt` | Dave's picks per cue, copied from the page's summary on 2026-11-13. |
+| `pools-2026-11-14.txt` | Dave's picks per cue, copied from the page's summary on 2026-11-14. The library in `sounds/` is built from it. `pools-2026-11-13.txt` is the earlier set. |
 | `export_pools.py` | Writes the picks into `sounds/<era>/` with each era's `manifest.json`. See below. |
-| `make_credits.py`, `CREDITS-2026-11-13.md` | Credits for every clip in a pools file, and the file it wrote for the 2026-11-13 picks. |
+| `make_credits.py`, `CREDITS-2026-11-14.md` | Credits for every clip in a pools file, and the file it wrote for the 2026-11-14 picks. |
 
 Each `refs*/manifest.json` is the list the page loads. A clip on disk but missing from its manifest
 does not appear.
@@ -64,7 +64,7 @@ pools. When you rename or remove a clip that someone may have ticked, add it to 
 `docs/specs/battle-sound.md` sets: `sounds/<era>/<cue>-<n>.m4a` beside `sounds/<era>/manifest.json`.
 
 ```bash
-cd /Users/claw/dev/gh/vauseware/field-glass/tools/sound-audition && python3 -I export_pools.py pools-2026-11-13.txt --dry-run
+cd /Users/claw/dev/gh/vauseware/field-glass/tools/sound-audition && python3 -I export_pools.py pools-2026-11-14.txt --dry-run
 ```
 
 Drop `--dry-run` to write the files. To export the page's summary instead of a dated file, save it
@@ -78,7 +78,8 @@ What it does:
   `great-war` and `ww2`; `fr, us` means one entry per kit). The first-pass rows in `refs/` name
   neither, so `REFS_ERAS` in the script places them. Dave accepted that mapping on 2026-11-14:
   `wind` and `hooves` go to `common`; `cannon`, `volley`, `scatter` and the `shell` and `rumble`
-  synths go to `flintlock` and `percussion`; the `whistle` goes to `great-war` `bugle`; the `shell`
+  synths go to `flintlock` and `percussion`; the `whistle` goes to `great-war` `bugle`; the `mg` recording (a Russian Maxim) goes to `great-war`
+  with no kit, as a labelled stand-in, placed on 2026-11-14 and not yet confirmed by Dave; the `shell`
   and `rumble` recordings go to both World Wars; `transport` and `stuka` go to `ww2` as labelled
   stand-ins. `REFS_WW` gives those World War entries their equipment and stand-in flag.
 - Prepares each take: trims silence below -50 dB off both ends, cuts it to 10 s (30 s for `air`
@@ -128,10 +129,10 @@ trimmed or converted. Ship that file with the sounds wherever Field Glass uses t
 From the repo root:
 
 ```bash
-cd tools/sound-audition && python3 -I make_credits.py pools-2026-11-13.txt
+cd tools/sound-audition && python3 -I make_credits.py pools-2026-11-14.txt
 ```
 
-It writes `CREDITS-2026-11-13.md` next to the pools file (`-o` picks another path). It stops with an
+It writes `CREDITS-2026-11-14.md` next to the pools file (`-o` picks another path). It stops with an
 error if a pool names a clip that no `refs*/manifest.json` lists, or a clip has a licence outside the
 allowed four. Re-run it after a new pools file or a manifest change; never edit the output by hand.
 The USC library's authors (`None`, or `USC sound library (archive.org)`) are credited as the
