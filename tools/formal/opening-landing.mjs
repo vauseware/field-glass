@@ -2,7 +2,7 @@
 // ADR-0009: "The opening lands on the frame play uses, so the camera does not jump when Follow takes over."
 //
 // Opening side mirrors app.js startOpening + updateCamera while playing is still false:
-//   lapsing stays false (step never calls advance), so ahead = speed * 4.
+//   startOpening predicts lapsing with advance(dt = 0), so ahead = (lap ? B.lapse : speed) * 4.
 // Play side mirrors the first step after setPlaying(true):
 //   advance sets lapsing; updateCamera uses (lapsing ? B.lapse : speed) * 4.
 //
@@ -44,7 +44,7 @@ for (const entry of index) {
   const lapseOn = true; // opening and first Play leave Time-lapse on
 
   // Opening sample (app.js: startOpening runs updateCamera before setPlaying(true)).
-  const openingAhead = speed * 4;
+  const openingAhead = (advance(b, t, 0, speed, lapseOn)[1] ? b.lapse : speed) * 4;
   const openingBox = actionBox(b, t, openingAhead);
 
   // First playing Follow lookahead (app.js: step → advance → updateCamera).
