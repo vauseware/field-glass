@@ -80,6 +80,10 @@ at a time, three lines a page of whole sentences, with a dot for each page. The 
 getting its share of the chapter's playing time by its length (`captionPage` in `sim.js`), so scrubbing back shows the
 earlier page. A sentence too long for three lines breaks at a semicolon, or else the strip grows.
 
+A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
+or Tab and Enter, turns Follow action off, moves the camera to the unit and opens its card. A name whose unit is not
+on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md).
+
 The clock sits in the top right corner with the skin's dial, the time over its date, the speed, and two switches,
 **Time-lapse** and under it **Follow action** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
