@@ -209,8 +209,18 @@
   #splash { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #d9c49a; }
   #plan { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   :where(#splash) :is(button, button:hover, button:active) { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; } /* low enough for each war's rules to win */
-  #splash .wrap { position: relative; width: min(600px, calc(100% - 32px)); margin: max(24px, 7vh) auto 160px max(16px, 5vw); }
-  #splash .card { position: relative; padding: 28px 34px 24px; }
+  /* The card stays above the fixed timeline: --top is its top margin, --tl the timeline's height from the foot of the
+     screen, 20px clears the card's ring. A list too long for that space scrolls inside the card, its foot line kept. */
+  #splash { --top: max(24px, 7vh); --tl: 198px; }
+  #splash .wrap { position: relative; width: min(600px, calc(100% - 32px)); margin: var(--top) auto 0 max(16px, 5vw); }
+  #splash .card { position: relative; padding: 28px 34px 24px; display: flex; flex-direction: column; max-height: calc(100vh - var(--top) - var(--tl) - 20px); }
+  #splash .card > * { flex: none; }
+  #splash .card > .list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  /* Rows above or below the fold: splash.js sets .less and .more, and that edge of the list fades. */
+  #splash .card > .list { --a: #000; --b: #000; mask-image: linear-gradient(var(--a), #000 36px, #000 calc(100% - 36px), var(--b)); }
+  #splash .card > .list.less { --a: rgba(0,0,0,0.25); } #splash .card > .list.more { --b: rgba(0,0,0,0.25); }
+  #splash .card > .list::-webkit-scrollbar { width: 10px; } /* a styled bar stays drawn, where an overlay bar hides until scrolled */
+  #splash .card > .list::-webkit-scrollbar-thumb { background: color-mix(in srgb, currentColor 45%, transparent) content-box; border: 2px solid transparent; border-radius: 5px; }
   #splash .list .row { display: flex; align-items: baseline; width: 100%; min-height: 48px; padding: 8px 6px; border-radius: 3px; text-align: left; }
   #splash .list .row i { flex: 1; min-width: 16px; margin: 0 8px; border-bottom: 2px dotted currentColor; opacity: 0.45; }
   #splash .list .row .rt { white-space: nowrap; }
@@ -293,7 +303,7 @@
   #splash.war-ww2 { color: #1f1c14; font-family: "Courier Prime", "Courier New", monospace; background: #141310; }
   .war-ww2 .card { border-radius: 3px; box-shadow: 0 2px 0 #b89c5f, 0 28px 60px rgba(0,0,0,0.75);
     background: radial-gradient(ellipse at 30% 20%, rgba(255,250,230,0.35), transparent 60%), repeating-linear-gradient(0deg, rgba(60,50,30,0.035) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(60,50,30,0.03) 0 1px, transparent 1px 2px), #dcc48e; }
-  .war-ww2 .label { display: inline-block; background: #f4efe1; padding: 8px 18px 4px; transform: rotate(-0.8deg); box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+  .war-ww2 .label { display: inline-block; align-self: flex-start; background: #f4efe1; padding: 8px 18px 4px; transform: rotate(-0.8deg); box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
   .war-ww2 h1 { margin: 0; font: 700 56px/1 "Stardos Stencil", Impact, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
   .war-ww2 .tag { font: 700 17px/1.4 "Courier Prime", monospace; text-transform: uppercase; letter-spacing: 0.03em; margin: 16px 0 14px; }
   .war-ww2 .list { border-top: 2px solid #1f1c14; }
@@ -304,8 +314,20 @@
   .war-ww2 .tl-war { font-weight: 700; text-transform: uppercase; } .war-ww2 .tl-war b { font: 700 18px "Stardos Stencil", Impact, sans-serif; letter-spacing: 0.04em; }
   #splash.war-ww2 .tl-war[aria-pressed="true"] { background: #f2d24b; color: #1f1c14; border-color: #f2d24b; box-shadow: 0 0 0 3px #f2d24b; }
   .war-ww2 .tl-span { background: #f2d24b; }
+  /* A short laptop screen: a tighter card and timeline. */
+  @media (min-width: 721px) and (max-height: 860px) {
+    #splash { --top: 16px; --tl: 186px; }
+    #splash .card { padding: 16px 30px 14px; }
+    #splash .list .row { min-height: 44px; padding: 6px; }
+    #splash .card .foot { margin-top: 10px; }
+    .war-revolution h1 { font-size: 50px; } .war-revolution .tag { margin: 4px 0 10px; }
+    :is(.war-civil-war, .war-war-of-1812, .war-ww1) h1 { font-size: 48px; } :is(.war-civil-war, .war-war-of-1812, .war-ww1) .rule2 { margin: 10px 40px 12px; }
+    .war-ww2 h1 { font-size: 46px; } .war-ww2 .tag { margin: 10px 0 10px; }
+    #splash .timeline { bottom: 10px; padding: 8px 20px 6px; }
+  }
   @media (max-width: 720px) {
     #splash .wrap { margin: 16px auto 140px; width: calc(100% - 24px); }
+    #splash .card { max-height: none; } #splash .card > .list { overflow-y: visible; }
     #splash .card { padding: 20px 16px; }
     .war-revolution h1 { font-size: 44px; } .war-revolution .tag { font-size: 18px; } .war-revolution .row { font-size: 18px; }
     .war-civil-war h1 { font-size: 42px; } .war-civil-war .tag { font-size: 17px; } .war-civil-war .rule2 { margin: 12px 20px 14px; }
