@@ -45,6 +45,7 @@ const audit = (MIN_TEXT, MIN_HIT) => {
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage();
+  await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const report = (tag, a) => {
     ok(a.scroll[0] <= 0 && a.scroll[1] <= 0, `${tag}: no page scroll (overflow ${a.scroll.join(' x ')} px)`);

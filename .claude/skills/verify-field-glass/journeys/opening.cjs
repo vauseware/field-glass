@@ -14,6 +14,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage(); await p.setViewport({ width: 1536, height: 830 });
+  await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]); // the host's own setting may ask for reduced motion
   const shot = (n, o = {}) => p.screenshot({ path: `${dir}/opening-${n}.png`, ...o });

@@ -8,6 +8,7 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage();
+  await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const shot = n => p.screenshot({ path: `${dir}/phone-banner-${n}.png` });
   const banner = () => p.$eval('#phone', el => ({ hidden: el.hidden, shown: el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none',

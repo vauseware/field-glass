@@ -12,6 +12,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
+  await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); // page turns and fades land at once
   const shot = n => p.screenshot({ path: `${dir}/chrome-${n}.png` });
