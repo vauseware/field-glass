@@ -1,5 +1,5 @@
 // Battle playback: play and pause, Space, the scrubber, the arrow keys, speed, Follow and Time-lapse by key, and the Legend
-// and Sources dialogs in the drawer.
+// dialog on the bar (beside All battles, both shown while the drawer is shut) and Sources in the drawer.
 // Run: bash fg.sh drive <dir> journeys/playback.cjs [battle id, default cowpens]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, id = 'cowpens'] = process.argv.slice(2);
@@ -39,9 +39,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const lap = await p.$eval('#lapse', el => el.checked); await p.keyboard.press('t'); const lap2 = await p.$eval('#lapse', el => el.checked);
   ok(fol !== fol2 && lap !== lap2, `with focus on #play, f turns Follow ${fol2 ? 'on' : 'off'} (from ${fol ? 'on' : 'off'}); t turns Time-lapse ${lap2 ? 'on' : 'off'} (from ${lap ? 'on' : 'off'})`);
   ok(!(await p.$eval('#top', t => t.classList.contains('open'))), 'Play closed the drawer');
-  await p.click('#chapters-btn'); await p.click('#legend-btn'); await wait(300);
-  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), 'Legend opens a dialog with entries'); await shot('3-legend');
-  await p.keyboard.press('Escape'); await p.click('#src-btn'); await wait(300);
+  const inBar = await p.evaluate(() => ['#home', '#legend-btn'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.closest('#bar') && el.checkVisibility() && r.width >= 44 ? 'in the bar' : 'missing'}`; }));
+  ok(inBar.every(s => s.endsWith('in the bar')), `with the drawer shut during play, ${inBar.join(', ')}`);
+  await p.click('#legend-btn'); await wait(300);
+  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), 'Legend on the bar opens a dialog with entries'); await shot('3-legend');
+  await p.keyboard.press('Escape'); await p.click('#info-btn'); await p.click('#src-btn'); await wait(300);
   ok(await p.$eval('#sources', d => d.open && document.querySelector('#src-list').children.length > 0), 'Sources opens a dialog listing the sources'); await shot('4-sources');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await br.close();

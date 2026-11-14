@@ -74,14 +74,14 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
     return { box: [r.top, r.bottom].map(Math.round), list: [L.top, L.bottom].map(Math.round), count: document.querySelector('#ch-count').textContent, scroll: document.documentElement.scrollTop + document.body.scrollTop }; });
   ok(last.box[0] >= last.list[0] - 1 && last.box[0] < last.list[1] && !last.scroll, `a click on the last row: "${last.count}", its row at ${last.box.join('-')} inside the list ${last.list.join('-')}, the page unscrolled (${last.scroll})`);
 
-  // 2: Play closes the drawer and a pause leaves it shut; Chapters reopens it; Esc closes Settings, then the drawer
+  // 2: Play closes the drawer and a pause leaves it shut; the info button reopens it; Esc closes Settings, then the drawer
   await p.click('#play'); await frames(2); const a2 = await state();
-  await p.click('#play'); await p.click('#chapters-btn'); await frames(2); const b2 = await state();
+  await p.click('#play'); await p.click('#info-btn'); await frames(2); const b2 = await state();
   await p.click('#settings-btn'); await frames(2); await p.focus('#captions'); const c2 = await state();
   await p.keyboard.press('Escape'); await frames(2); const d2 = await state();
   await p.keyboard.press('Escape'); await frames(2); const e2 = await state(); await shot('2-closed');
   ok(!a2.open && b2.open && c2.settings && !d2.settings && d2.open && !e2.open,
-    `Play closes the drawer (${!a2.open}); Chapters opens it (${b2.open}); with Settings open and #captions focused, Esc closes Settings (${!d2.settings}) and leaves the drawer (${d2.open}); Esc again closes the drawer (${!e2.open})`);
+    `Play closes the drawer (${!a2.open}); the info button opens it (${b2.open}); with Settings open and #captions focused, Esc closes Settings (${!d2.settings}) and leaves the drawer (${d2.open}); Esc again closes the drawer (${!e2.open})`);
   await p.click('#settings-btn'); await frames(2); const f2 = await state();
   await p.mouse.click(700, 300); await frames(2); const g2 = await state();
   ok(f2.settings && !g2.settings, `Settings opens over its button (${f2.settings}) and a click on the map closes it (${!g2.settings})`);

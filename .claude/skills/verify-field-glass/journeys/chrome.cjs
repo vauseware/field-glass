@@ -31,7 +31,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 1250 : 1000;
+    const need = v.width === 1536 ? 1100 : 850;
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once
@@ -46,8 +46,21 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     else console.log(`note ${vt(v)} Antietam at 8 AM: the chrome covers ${cover.pct.toFixed(1)}%`);
   }
 
-  // 4: a tick a chapter, no labels over the map, and the tip on a tick names it
+  // 3b: the chip is the title and an info button; it opens a 460 px drawer with Sources alone at its foot
   await p.setViewport(LAPTOP);
+  await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(2);
+  const chip = await p.evaluate(() => ({ kids: [...document.querySelectorAll('#top .top-head > *')].filter(el => el.checkVisibility()).map(el => el.id || el.tagName.toLowerCase()),
+    name: document.querySelector('#info-btn').getAttribute('aria-label'), text: document.querySelector('#info-btn').textContent.trim(), exp: document.querySelector('#info-btn').getAttribute('aria-expanded') }));
+  await p.click('#info-btn'); await frames(2);
+  const drawer = await p.evaluate(() => ({ w: document.querySelector('#top').getBoundingClientRect().width, foot: [...document.querySelectorAll('#top .row button')].map(b => b.id),
+    exp: document.querySelector('#info-btn').getAttribute('aria-expanded'), focus: document.activeElement.id, capL: document.querySelector('#caption').getBoundingClientRect().left }));
+  await shot('3b-drawer');
+  ok(chip.kids.join() === 'div,info-btn' && chip.name === 'Details and chapters' && !chip.text && chip.exp === 'false',
+    `the closed chip holds the title and the icon-only #info-btn (${chip.kids.join(', ')}; named "${chip.name}", aria-expanded ${chip.exp})`);
+  ok(drawer.w === 460 && drawer.foot.join() === 'src-btn' && drawer.exp === 'true' && drawer.focus === 'top-close' && drawer.capL >= 476,
+    `the info button opens a ${drawer.w} px drawer (aria-expanded ${drawer.exp}, focus on #${drawer.focus}) with ${drawer.foot.join(', ')} alone at its foot; the caption starts at ${Math.round(drawer.capL)} px`);
+
+  // 4: a tick a chapter, no labels over the map, and the tip on a tick names it
   for (const id of TICKS) {
     await open(id); const names = await titles(), n = names.length;
     await p.click('#top-close'); await frames(2);
@@ -87,7 +100,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
       let pages = 0, chapters = 0, grown = 0;
       for (const drawer of [true, false]) {
         for (let i = 0; i < n; i++) {
-          if (!(await p.$eval('#top', t => t.classList.contains('open')))) await p.click('#chapters-btn');
+          if (!(await p.$eval('#top', t => t.classList.contains('open')))) await p.click('#info-btn');
           await row(i); await frames(2);
           if (!drawer) { await p.click('#top-close'); await frames(2); }
           const r = await p.evaluate(async () => {

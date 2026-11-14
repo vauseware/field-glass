@@ -14,7 +14,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   card: $('#card'), cardSwatch: $('#card-swatch'), cardName: $('#card-name'), cardCmd: $('#card-cmd'), cardKind: $('#card-kind'), cardLive: $('#card-live'), cardClose: $('#card-close'),
   fx: $('#fx'), fonts: $('#theme-fonts'), kicker: $('#kicker'), hours: $('#hours'), loading: $('#loading'),
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
-  clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), chaptersBtn: $('#chapters-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
+  clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
@@ -813,16 +813,16 @@ function turnPage(i) {
   [...ui.capPips.children].forEach((d, j) => d.classList.toggle('on', j === i));
 }
 
-// The drawer: the chip's Chapters opens it, Close and Esc close it, and so does Play when play starts. Instant, so a
+// The drawer: the chip's info button opens it, Close and Esc close it, and so does Play when play starts. Instant, so a
 // measure straight after sees the final layout.
 function setDrawer(v) {
-  ui.top.classList.toggle('open', v); ui.chaptersBtn.setAttribute('aria-expanded', v);
+  ui.top.classList.toggle('open', v); ui.infoBtn.setAttribute('aria-expanded', v);
   rects = null; capWeights = null;
   if (!B) return;
   placeTitle();
-  if (v) showRow(); else if (ui.top.contains(document.activeElement)) ui.chaptersBtn.focus();
+  if (v) showRow(); else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
 }
-ui.chaptersBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
+ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
 function setSettings(v) { ui.settings.hidden = !v; ui.settingsBtn.setAttribute('aria-expanded', v); placeTitle(); }
 ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
