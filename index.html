@@ -53,7 +53,7 @@
   .top-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
   .top-head > div { min-width: 0; }
   #top h1 { margin: 0; font: 400 23px/1.15 var(--fell); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  :is(#info-btn, #top-close) { flex: none; min-height: 44px; padding: 6px 14px; font-size: 17px; }
+  #info-btn { flex: none; }
   /* Icon buttons: the glyph is a mask filled with the button's own colour, so every skin's dress inks it. */
   :is(#info-btn, #home, #fullscreen-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
   :is(#info-btn, #home, #fullscreen-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
@@ -165,7 +165,7 @@
   /* [×]: every panel's way to close, 44 px square, named for what it closes. */
   .x { flex: none; width: 44px; height: 44px; min-height: 0; padding: 0; font: 28px/1 var(--text); }
   dialog .x { position: absolute; top: 8px; right: 8px; }
-  #card-close { position: absolute; top: 4px; right: 4px; min-height: 0; width: 44px; height: 44px; padding: 0; font: 26px/1 var(--text); }
+  #card-close { position: absolute; top: 4px; right: 4px; }
   /* The caption strip: the chapter's time and name, then its story a page at a time (app.js pages it to three lines and
      turns the pages on the battle clock), with a dot a page. Centred on the map, or right of the open drawer. */
   #caption { --l: 16px; --r: 16px; left: var(--l); right: var(--r); bottom: 106px; z-index: 1; width: min(900px, calc(100% - var(--l) - var(--r))); margin-inline: auto;
@@ -230,7 +230,7 @@
   body.opening #phone { filter: none; pointer-events: auto; }
   dialog { background: var(--paper-solid); color: var(--ink); border: 1px solid var(--rule); box-shadow: var(--frame); max-width: min(640px, calc(100vw - 42px)); max-height: calc(100vh - 42px); padding: 20px 26px; }
   dialog::backdrop { background: rgba(30,18,8,0.55); }
-  dialog h2 { margin: 0 0 12px; font: 400 26px var(--sc); border-bottom: 1px solid rgba(107,74,42,0.5); }
+  dialog h2 { margin: 0 36px 12px 0; font: 400 26px var(--sc); border-bottom: 1px solid rgba(107,74,42,0.5); }
   dialog li { margin: 8px 0; line-height: 1.45; }
   dialog a { color: var(--accent); }
   #legend-dlg { max-width: min(900px, calc(100vw - 42px)); }
@@ -452,7 +452,7 @@
   .theme-ww1 .dial :is(.mark, .hand) { filter: drop-shadow(0 0 1.5px rgba(217,226,176,0.8)); }
   .theme-ww1 #clock { font-weight: 600; }
   .theme-ww1 :is(#chapter-list .day, #settings h2) { letter-spacing: 0.3em; text-transform: uppercase; } .theme-ww1 #settings h2 { font-size: 18px; }
-  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #settings-btn, #immersive-btn, #immersive-exit, #top-close) { font-size: 19px; }
+  .theme-ww1 :is(#chapter-list .ch > button, #top .row button, .switch, .vol, #tick-tip, #settings-btn, #immersive-btn, #immersive-exit) { font-size: 19px; }
   .theme-ww1 #play { border-radius: 3px; }
   .theme-ww1 #loading { color: var(--ink); font: italic 28px var(--fell); background: #f2eee2; }
   body.theme-ww1 #opening #op-name { font-family: var(--sc); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -546,7 +546,7 @@
   .theme-ww2 :is(#hover b, #card-name) { font: 700 17px/1.25 var(--fell); letter-spacing: 0.04em; text-transform: uppercase; }
   .theme-ww2 #card-swatch { width: 26px; height: 15px; align-self: center; }
   .theme-ww2 #card-live { border-top-color: #3a4035; color: var(--tape); }
-  .theme-ww2 #card #card-close { font: 24px/1 var(--text); letter-spacing: 0; }
+  .theme-ww2 :is(#top, #card, dialog) .x { font: 24px/1 var(--text); letter-spacing: 0; }
   /* The story on teleprinter tape, in capitals; only the last page ends STOP. */
   .theme-ww2 #caption { --panel-bg: var(--tape); --muted: #1f1c14; --accent: #1f1c14; color: #1f1c14; box-shadow: 0 14px 30px rgba(0,0,0,0.65); }
   .theme-ww2 :is(#cap-when, #cap-title) { color: #1f1c14; font: 700 17px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; }
@@ -585,7 +585,7 @@
   <div class="top-head">
     <div><div id="kicker"></div><h1 id="title">Loading…</h1></div>
     <button id="info-btn" aria-label="Details and chapters" aria-expanded="true" aria-controls="top"></button>
-    <button id="top-close">Close</button>
+    <button id="top-close" class="x" aria-label="Close the details">×</button>
   </div>
   <div id="sub"></div>
   <div id="legend"></div>
@@ -616,7 +616,7 @@
 <aside id="hover" class="panel" hidden></aside>
 
 <aside id="card" class="panel" aria-live="polite">
-  <button id="card-close" aria-label="Close the unit card" title="Close">×</button>
+  <button id="card-close" class="x" aria-label="Close the unit card" title="Close">×</button>
   <div class="card-body">
     <div id="card-name-row"><i id="card-swatch"></i><b id="card-name"></b></div>
     <div id="card-cmd"></div>
@@ -673,10 +673,10 @@
 </aside>
 
 <dialog id="legend-dlg">
+  <form method="dialog"><button class="x" aria-label="Close the legend">×</button></form>
   <h2>Legend</h2>
   <div id="legend-list"></div>
   <p id="legend-hint">Click any unit for its name, commander, strength and what it is doing.</p>
-  <form method="dialog"><button>Close</button></form>
 </dialog>
 
 <dialog id="keys-dlg" aria-labelledby="keys-h">
@@ -686,9 +686,9 @@
 </dialog>
 
 <dialog id="sources">
+  <form method="dialog"><button class="x" aria-label="Close the sources">×</button></form>
   <h2>Sources</h2>
   <ol id="src-list"></ol>
-  <form method="dialog"><button>Close</button></form>
 </dialog>
 
 <script type="module" src="app.js"></script>
