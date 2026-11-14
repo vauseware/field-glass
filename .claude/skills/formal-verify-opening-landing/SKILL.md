@@ -30,7 +30,7 @@ A Node property check over every battle in `battles/index.json`, DOM-free. Both 
 
 **Out of scope:** panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way.
 
-**Sync commit:** `SYNC_COMMIT` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm `startOpening` and `step` still make the calls the check makes.
+**Sync commit:** `214510b` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm `startOpening` and `step` still make the calls the check makes.
 
 ## When to run
 
