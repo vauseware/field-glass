@@ -93,7 +93,7 @@ Each war gets its own look, a skin (`themes.js`, with the drawing in `themes/`).
 the map layer, how units, fire, the fallen and the night are drawn, what shows beyond the map edge, the ambient layers
 over the map, the clock, the legend's swatches and the panels' dress (`body.theme-<id>` in `index.html`). A battle
 wears the skin its `theme` field names; with none, a battle dated 1812 to 1815 wears the War of 1812 skin, 1861 to
-1865 the Civil War skin, 1914 to 1918 the First World War skin, 1939 to 1945 the Second World War skin, and any other
+1865 the Civil War skin, 1914 to 1918 the Great War skin, 1939 to 1945 the Second World War skin, and any other
 the Revolution skin. `?theme=ww2` in a link
 (`index.html?theme=ww2#guilford@14:03`) shows a battle in another skin; the skin may recolour the sides for it. The
 Second World War skin paints them olive drab against field grey, and the Civil War skin Union blue against Confederate
@@ -146,7 +146,7 @@ sit on the chart's blue backing. The start screen draws the war's backdrop from 
 
 ![The War of 1812 skin previewed on Fort Fisher](docs/screenshots/war-of-1812-fort-fisher.jpg)
 
-The First World War skin (`ww1`) is a 1:10,000 trench map, as the Ordnance Survey and the AEF printed them: cream
+The Great War skin (`ww1`) is a 1:10,000 trench map, as the Ordnance Survey and the AEF printed them: cream
 paper, brown contours with every fourth heavier, woods as ring-on-stalk tree signs, and a squared grid of 1000-yard
 squares numbered 1 to 36 inside lettered 6000-yard squares. Every trench and work is red, stepped into fire bays and
 traverses, with wire as crosses before it. A unit is a block in its side's colour under an ink rule; a dashed line
@@ -155,7 +155,7 @@ wrote it (2.15 p.m.) beside a trench watch with luminous hands, and at night a s
 blue and the last red. The start screen draws the war's backdrop from the same ground, on Yorktown's siege works. See
 `docs/adr/0008-first-world-war-skin.md`.
 
-![The First World War skin previewed on Fort Fisher](docs/screenshots/ww1-fort-fisher.jpg)
+![The Great War skin previewed on Fort Fisher](docs/screenshots/ww1-fort-fisher.jpg)
 
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
 Chrome and prints milliseconds per frame and the time the layer took to build.
