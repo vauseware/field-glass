@@ -16,7 +16,8 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
+  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -901,21 +902,38 @@ ui.speed.onchange = () => { speed = +ui.speed.value; };
 ui.scrub.oninput = () => { quiet = true; seek(+ui.scrub.value); };
 ui.srcBtn.onclick = () => ui.sources.showModal();
 ui.legendBtn.onclick = () => ui.legendDlg.showModal();
+const dialogOpen = () => !!document.querySelector('dialog[open]');
+function toggleDialog(d) {
+  if (d.open) return d.close();
+  document.querySelector('dialog[open]')?.close();
+  d.showModal();
+}
+function closeLayer() { // one layer a press, innermost first; a dialog closes itself
+  if (dialogOpen()) return;
+  if (immersive()) return setImmersive(false);
+  if (!ui.settings.hidden) return setSettings(false);
+  if (ui.top.classList.contains('open')) return setDrawer(false);
+  if (selected) return select(null);
+}
+// Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
+// loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
+const SHORTCUTS = [
+  { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
+  { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
+  { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
+  { key: 'f', label: 'F', does: 'Follow action on or off', run: () => ui.follow.click() },
+  { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
+  { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
+  { key: 'i', label: 'I', does: 'Immersive mode: only the map, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
+  { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
+];
+ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
+ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { // one layer a press, innermost first; a dialog closes itself
-    if (immersive()) return setImmersive(false);
-    if (!ui.settings.hidden) return setSettings(false);
-    if (ui.top.classList.contains('open')) return setDrawer(false);
-    if (selected) return select(null);
-  }
-  if (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space')) return;
-  if (e.code === 'Space') { e.preventDefault(); ui.play.click(); }
-  else if (e.key === 'ArrowRight') { quiet = true; seek(t + nudge()); }
-  else if (e.key === 'ArrowLeft') { quiet = true; seek(t - nudge()); }
-  else if (e.key === 'f') ui.follow.click();
-  else if (e.key === 't') ui.lapse.click();
-  else if (e.key === 'c') ui.titles.click();
-  else if (e.key === 'i' && !document.querySelector('dialog[open]')) setImmersive(!immersive());
+  const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
+  if (!s || !s.anywhere && (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  s.run(e);
 });
 
 function resize() {
