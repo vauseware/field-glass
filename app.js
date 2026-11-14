@@ -933,7 +933,7 @@ ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
   const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
-  if (!s || !s.anywhere && (!B || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (!s || !s.anywhere && (!B || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
 

@@ -48,6 +48,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('l'); await wait(200);
   const l1 = await p.$eval('#legend-dlg', d => d.open); await p.keyboard.press('L'); await wait(200); const l2 = await p.$eval('#legend-dlg', d => d.open);
   ok(!lk && l1 && !l2, `Esc closes the Legend (open ${lk}); l opens it (${l1}) and L, with Shift, closes it again (open ${l2})`);
+  const mod = [];
+  for (const m of ['Meta', 'Control', 'Alt']) {
+    await p.keyboard.down(m); await p.keyboard.press('l'); await p.keyboard.up(m); await wait(150);
+    mod.push(`${m}+l ${await p.$eval('#legend-dlg', d => d.open)}`);
+  }
+  ok(mod.every(s => s.endsWith('false')), `a browser shortcut leaves the Legend shut: ${mod.join(', ')}`);
   await p.keyboard.press('Escape'); await p.click('#info-btn'); await p.click('#src-btn'); await wait(300);
   ok(await p.$eval('#sources', d => d.open && document.querySelector('#src-list').children.length > 0), 'Sources opens a dialog listing the sources'); await shot('4-sources');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);

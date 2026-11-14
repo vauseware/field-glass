@@ -49,4 +49,5 @@ What this changes in ADR-0015:
   and the word Settings gives no area back; it widens the scrubber instead.
 - The way out now covers the Second World War sheet's top right grid figures while it shows. They are only figures;
   the scales stay clear in every skin at 1536 x 830 and 1280 x 700 (`immersive.cjs`).
-- The keys do not look at Cmd or Ctrl, as before, so a browser shortcut on `l` or `k` may also open its dialog.
+- Every key but Esc now ignores a press with Cmd, Ctrl or Alt held, so a browser shortcut such as Cmd+L or Cmd+T
+  does only what the browser does.
