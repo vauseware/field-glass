@@ -15,7 +15,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   fx: $('#fx'), fonts: $('#theme-fonts'), kicker: $('#kicker'), hours: $('#hours'), loading: $('#loading'),
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
-  capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
+  capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -828,6 +828,13 @@ function setSettings(v) { ui.settings.hidden = !v; ui.settingsBtn.setAttribute('
 ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
 addEventListener('pointerdown', e => { if (!ui.settings.hidden && !ui.settings.contains(e.target) && !ui.settingsBtn.contains(e.target)) setSettings(false); }, { capture: true });
 ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
+// Full screen: the browser holds the state; the button only reads it.
+ui.fullscreenBtn.hidden = !document.fullscreenEnabled;
+ui.fullscreenBtn.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+addEventListener('fullscreenchange', () => {
+  const on = !!document.fullscreenElement;
+  ui.fullscreenBtn.setAttribute('aria-pressed', on); ui.fullscreenBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+});
 
 // The settings the browser keeps for every battle. An element's markup value is its default, replaced at boot by a stored
 // one. Storage may be blocked, so every read and write is inside try. Elements sharing a key with data-field store one

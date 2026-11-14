@@ -31,7 +31,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 1100 : 850;
+    const need = v.width === 1536 ? 1040 : 790;
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once
@@ -59,6 +59,20 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     `the closed chip holds the title and the icon-only #info-btn (${chip.kids.join(', ')}; named "${chip.name}", aria-expanded ${chip.exp})`);
   ok(drawer.w === 460 && drawer.foot.join() === 'src-btn' && drawer.exp === 'true' && drawer.focus === 'top-close' && drawer.capL >= 476,
     `the info button opens a ${drawer.w} px drawer (aria-expanded ${drawer.exp}, focus on #${drawer.focus}) with ${drawer.foot.join(', ')} alone at its foot; the caption starts at ${Math.round(drawer.capL)} px`);
+
+  // 3c: Full screen on the bar, after Settings: its name and pressed state follow the browser's full screen
+  await p.click('#top-close'); await frames(2);
+  const fsBtn = () => p.$eval('#fullscreen-btn', b => ({ label: b.getAttribute('aria-label'), pressed: b.getAttribute('aria-pressed'), fs: !!document.fullscreenElement, hidden: b.hidden,
+    after: b.previousElementSibling.id, calls: window.fsCalls ?? 0 }));
+  await p.evaluate(() => { const rq = Element.prototype.requestFullscreen; Element.prototype.requestFullscreen = function (...a) { window.fsCalls = (window.fsCalls ?? 0) + 1; return rq.apply(this, a); }; });
+  const fs0 = await fsBtn();
+  await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs1 = await fsBtn(); await shot('3c-fullscreen');
+  await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs2 = await fsBtn();
+  ok(!fs0.hidden && fs0.after === 'settings-btn' && fs0.label === 'Full screen' && fs0.pressed === 'false', `#fullscreen-btn shows after #${fs0.after}, named "${fs0.label}", aria-pressed ${fs0.pressed}`);
+  if (fs1.fs) ok(fs1.label === 'Exit full screen' && fs1.pressed === 'true' && !fs2.fs && fs2.label === 'Full screen' && fs2.pressed === 'false',
+    `a click goes full screen ("${fs1.label}", aria-pressed ${fs1.pressed}); a second click leaves it (full screen ${fs2.fs}, "${fs2.label}", aria-pressed ${fs2.pressed})`);
+  else ok(fs1.calls === 1 && fs1.label === 'Full screen' && fs1.pressed === 'false',
+    `headless refused full screen, so only the request is proven: a click called requestFullscreen ${fs1.calls} time(s), and the button still reads "${fs1.label}", aria-pressed ${fs1.pressed}`);
 
   // 4: a tick a chapter, no labels over the map, and the tip on a tick names it
   for (const id of TICKS) {

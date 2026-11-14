@@ -58,6 +58,9 @@
   :is(#info-btn, #home, #fullscreen-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
   :is(#info-btn, #home, #fullscreen-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
   #info-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%23000' stroke-width='2'/><circle cx='12' cy='7.2' r='1.5'/><rect x='10.9' y='10' width='2.2' height='8' rx='0.6'/></svg>"); }
+  #fullscreen-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  #fullscreen-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v6H3M15 3v6h6M21 15h-6v6M3 15h6v6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+  #fullscreen-btn[hidden] { display: none; }
   #home { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 11.5 12 3l9.5 8.5M5.5 9.5V21h5v-6h3v6h5V9.5' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>"); }
   #top.open { left: 0; top: 0; bottom: 58px; width: 460px; max-width: none; padding: 16px 18px 12px; border-width: 0 1px 0 0; box-shadow: 6px 0 24px rgba(0,0,0,0.3); overflow-y: auto; }
   #top.open .top-head { align-items: flex-start; }
@@ -171,7 +174,7 @@
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
   #cap-pips i.on { background: var(--accent); border-color: var(--accent); }
   body:has(#titles:not(:checked)) #chapter-title { visibility: hidden; }
-  /* The bar, docked: All battles and Legend, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, and Settings. */
+  /* The bar, docked: All battles and Legend, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings and Full screen. */
   #bar { left: 0; right: 0; bottom: 0; height: 58px; padding: 0 20px; border-width: 1px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 14px; }
   #bar > .rule { flex: none; align-self: stretch; width: 1px; margin: 12px 0; background: var(--hair); }
   #legend-btn { flex: none; min-height: 44px; padding: 6px 14px; font-size: 18px; }
@@ -611,6 +614,7 @@
   <button id="play" aria-label="Play">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>
   <button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
+  <button id="fullscreen-btn" aria-label="Full screen" aria-pressed="false"></button>
 </footer>
 <div id="tick-tip" class="panel" aria-hidden="true" hidden></div>
 
