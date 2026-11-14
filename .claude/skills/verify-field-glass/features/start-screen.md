@@ -10,6 +10,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 - `ss-open` opens a battle from its row and starts it playing, after the opening shot, without reloading the page.
 - `ss-home` takes All battles back to the war the battle belongs to, and Back returns to the battle.
 - `ss-link` opens a war directly from `#revolution`, `#civil-war` or `#ww2`.
+- `ss-dedication` shows the dedication (`DEDICATION` in `splash.js`) under "Choose a war", in the timeline's colours for every war.
 
 ## How to get to it (user POV)
 
@@ -30,6 +31,7 @@ Preconditions:
 - **Empty war.** Click `.tl-war[data-war="civil-war"]`. While no Civil War battle exists, `.empty` is present with `.go button[data-war]` links and there are no `.row`s.
 - **Open battle.** Click `.row[data-id="sidi-bou-zid"]`. `#splash` hides, the hash starts `#sidi-bou-zid`, `body` has `theme-ww2`, and `#play`'s `aria-label` is `Pause`.
 - **All battles.** From `#sidi-bou-zid`, click `#home`. The page reloads on `#ww2` showing the WW2 card. Press Back and the battle returns.
+- **Dedication.** For every war at 1536x830 and 1280x700, `#splash .dedication` reads the dedication, sits on screen left of `.tl-axis`, is not covered, is 16 px, and has 4.5:1 contrast or more against the timeline. `<dir>/start-screen-dedication-<size>-<war>.png` shows each.
 
 ## Gotchas
 
