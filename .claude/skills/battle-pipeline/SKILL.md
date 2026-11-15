@@ -38,7 +38,7 @@ Fences for every role: never edit this skill, `.claude/workflows/`, another batt
 
 ## Research
 
-You get one issue. Read it, then README "Add a battle" and the battle.json field table, `docs/adr/0001-replay-not-simulation.md`, and one finished note as a model if any exists in `docs/plans/research/` (`new-orleans-research.md` is the newest).
+You get one issue. Read it, then README "Add a battle" and the battle.json field table, `docs/adr/0001-replay-not-simulation.md`, and the newest finished note in `docs/plans/research/` as a model, if one exists.
 
 1. Read the sources. Prefer primary accounts, official records, troop-movement maps and park service histories. Tag every fact with its source (`[LAT]`, `[OR]`, `[NPS]`), and every placement you derive with `[DERIVED]`, `[CALC]` or `[INF]` and its method.
 2. Write `docs/plans/research/<id>-research.md` (gitignored; never commit it) with these sections:
