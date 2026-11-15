@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrator audition</title>
+<style>
+  :root { --bg: #f6f3ec; --ink: #1d1b17; --dim: #6b655a; --line: #d8d1c2; --card: #fffdf8; --mark: #7a2e1d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17150f; --ink: #ece6d8; --dim: #a39b8a; --line: #3a352a; --card: #201d16; --mark: #e0a08c; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 0; border-top: 2px solid var(--ink); padding-top: 12px; }
+  .wars, .meta, .lede { color: var(--dim); }
+  .wars { margin: 0 0 12px; }
+  blockquote { margin: 12px 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); }
+  .round { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 16px 0; }
+  .round h3 { font-size: 16px; margin: 0; }
+  .meta { font-size: 14px; margin: 2px 0 10px; }
+  .prompt { font-style: italic; margin: 0 0 12px; }
+  .take { display: grid; grid-template-columns: 76px 1fr; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .take b { font-size: 15px; }
+  audio { width: 100%; height: 36px; }
+  code { grid-column: 2; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--mark); overflow-wrap: anywhere; user-select: all; }
+  .kept { color: var(--mark); font-weight: bold; }
+  #empty { margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Narrator audition</h1>
+  <p class="lede">Three takes per round, each reading the same script. Newest round first. To keep a take, run the command under it from the repo root. To try a different voice, edit its prompt in <b>narration.json</b> and run <b>design --voice</b> again.</p>
+  <div id="voices"></div>
+  <p id="empty" hidden>No candidates yet. Run <b>python3 tools/narration-audition/audition.py design</b> from the repo root, then reload.</p>
+</main>
+<script>
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+async function json(url) {
+  const res = await fetch(url, { cache: 'no-store' });
+  return res.ok ? res.json() : null;
+}
+
+async function render() {
+  const [rounds, config] = await Promise.all([json('out/candidates.json'), json('../../narration.json')]);
+  if (!rounds || !rounds.length) { document.getElementById('empty').hidden = false; return; }
+  const root = document.getElementById('voices');
+  const ids = [...new Set(rounds.map(r => r.voice))];
+  for (const id of ids) {
+    const mine = rounds.filter(r => r.voice === id).sort((a, b) => b.round - a.round);
+    const kept = config && config.voices[id] && config.voices[id].voiceId;
+    root.append(el('h2', null, id));
+    root.append(el('p', 'wars', mine[0].wars.join(' and ')));
+    if (kept) root.append(el('p', 'kept', 'Kept: voice ' + kept));
+    for (const r of mine) {
+      const box = el('section', 'round');
+      box.append(el('h3', null, 'Round ' + r.round));
+      box.append(el('p', 'meta', r.made.replace('T', ' ').slice(0, 16) + ' UTC. Reads ' + r.sample.battle + ', "' + r.sample.title + '".'));
+      box.append(el('p', 'prompt', r.prompt));
+      box.append(el('blockquote', null, r.sample.script));
+      for (const t of r.takes) {
+        const row = el('div', 'take');
+        row.append(el('b', null, 'Take ' + r.round + '-' + t.n));
+        const audio = el('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = 'out/' + t.file;
+        row.append(audio);
+        row.append(el('code', null, 'python3 tools/narration-audition/audition.py keep ' + id + ' ' + r.round + '-' + t.n));
+        box.append(row);
+      }
+      root.append(box);
+    }
+  }
+}
+render();
+</script>
+</body>
+</html>
