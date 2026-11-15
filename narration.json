@@ -9,6 +9,20 @@
     "lufs": -18,
     "truePeak": -1.5
   },
+  "audit": {
+    "lufsBelow": 1,
+    "lufsAbove": 0.5,
+    "truePeakOver": 0.5,
+    "silenceDb": -50,
+    "edgeSilence": [0.05, 0.6],
+    "edgeDb": -40,
+    "dcDb": -60,
+    "seamJumpLu": 3,
+    "rateSpread": 0.15,
+    "maxAir": 6,
+    "maxHold": 10,
+    "show": 5
+  },
   "voices": {
     "revolution": {
       "wars": [

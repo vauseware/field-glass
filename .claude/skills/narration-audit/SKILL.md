@@ -1,0 +1,70 @@
+---
+name: narration-audit
+description: Measure Field Glass's narration audio and the seams between lines, so hours of narration need not be heard end to end. Run after every tools/narrate.py batch, before a narration PR, and when a change touches narration.json encoding or audit limits, tools/narrate.py, a battle's narration scripts, chapter times or speeds, or sim.js advance.
+---
+
+# Narration audit
+
+`tools/narration-check.mjs` (run by `npm run check`) checks the scripts and that each line's file is current. It never opens the audio. This skill measures the audio itself.
+
+## Command
+
+From the repo root, macOS with `ffmpeg` and `ffprobe` on PATH:
+
+```bash
+npm run audit:narration                     # every narrated battle
+npm run audit:narration -- fort-fisher      # named battles
+```
+
+Exit `0` when nothing passes a limit. Exit `1` prints each check's count with its five worst findings, and writes every finding to `.cache/narration-audit-findings.txt`. A first run measures each file (about 9 s for the first 34 minutes of narration, so about a minute for four hours). Later runs reuse `.cache/narration-audit.json` and measure only files that are new or changed.
+
+## What it checks
+
+Per line, against `narration.json` `encoding` and `audit`:
+
+| Check | Fails when |
+| --- | --- |
+| format | not mono AAC at `sampleRate`, or bitrate more than 15% off `bitrate` |
+| loudness | integrated more than `lufsBelow` LU under `lufs` (the peak cap in `encode()` turned it down), or over by `lufsAbove` |
+| true peak | over `truePeak` by more than `truePeakOver` |
+| lead / tail silence | speech starts or ends within `edgeSilence[0]` s of the file edge (a cut word), or more than `edgeSilence[1]` s from it |
+| starts / ends on sound | the first or last 5 ms peak above `edgeDb`: a cut word or a click |
+| DC offset, clipping | mean above `dcDb`; any sample at full scale |
+| manifest | `manifest.json` `seconds` more than 0.05 s off the file |
+| speaking rate | words per second more than `rateSpread` off the median of that voice's lines (5 lines or more): a rushed, dragged or truncated take |
+
+Per seam, as the page plays it with no holds (default and chapter speeds, Follow and Time-lapse on, `sim.js` `advance`):
+
+| Check | Fails when |
+| --- | --- |
+| hold | the line outlasts its chapter by more than `maxHold` s, so the map freezes. A closing chapter is printed as a note, not a finding: the battle is over |
+| dead air | the gap from one line's speech to the next, chapter time plus tail and lead silence, passes `maxAir` s |
+| seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU |
+| no audio | a narrated battle has a chapter with no file |
+
+## Reading the findings
+
+- Fix a take by regenerating it, not by editing the file: `tools/narrate.py` names files by what made them. A cut start or end, a click, a rate outlier or a quiet peak-capped line usually means a new generation of that line.
+- Fix a hold or dead air in the script or the chapter, not the audio. Tighten `narration` or move the chapter's `t` or `speed`.
+- The limits are Dave's calls. Change them in `narration.json` `audit`, never in the script, and never loosen one to turn a run green without saying so.
+
+## Not covered
+
+- Tone or timbre drift between generations of the same voice.
+- Stale context: `narrate.py` sends the neighbouring scripts as `previous_text`/`next_text`, but the file hash leaves them out. A rewritten chapter leaves its neighbours' takes current.
+- Words said wrong. `narration-check.mjs` compares the scripts with the text; nothing compares the audio with the script.
+- When the page actually starts or stops a line, and the hold logic. `journeys/narration.cjs` drives that live.
+
+## Proof it can fail
+
+Each check was seen to fail on a broken copy of Bunker Hill's first line, swapped in and then restored:
+
+- +6 dB failed loudness, true peak, clipping and DC offset.
+- −4 dB failed loudness, and −8 dB the seam level jump.
+- 2 s of padding failed tail silence long and manifest.
+- Cutting the first 0.35 s failed lead silence short, starts on sound and manifest.
+- Adding DC failed DC offset.
+- Resampling to 48 kHz failed format.
+- `atempo=1.3` failed speaking rate and manifest.
+
+After a change to `tools/narration-audit.mjs`, repeat one of these, then restore the file with `git checkout -- battles/<id>/audio/<file>`.

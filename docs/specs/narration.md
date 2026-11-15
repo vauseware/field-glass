@@ -270,6 +270,8 @@ often. Decide after hearing Fort Fisher with holds alone.
   until the line ends, then moves; no hold with Follow off; silent after a scrub; a label click
   starts that chapter's line; pause and resume keep the position; nothing after `m`; nothing
   during the opening shot.
+- `npm run audit:narration` measures the audio and the seams between lines against
+  `narration.json` `audit` (the `narration-audit` skill). Run it after each `narrate.py` batch.
 - Dave listens to Fort Fisher from start to end before step 3.
 
 ## Decided
