@@ -40,7 +40,7 @@ Start a new Cursor chat. Attach or `@` this skill and `battle-pipeline`. Then pa
 /poteto-mode
 Follow .claude/skills/battle-pipeline. Issue #N.
 Research, then Build only if the verdict is fits.
-Verify with verify-field-glass (fg.sh only). Open a draft PR.
+Verify with verify-field-glass (fg.sh only). Open the PR ready, as Build step 7 says.
 Do not run battle-loop.js. Do not start other wars in this chat.
 ```
 
@@ -57,7 +57,7 @@ Post the note and verdict. Stop. Do not build.
 ```
 /poteto-mode
 Follow .claude/skills/battle-pipeline Build for issue #N (label researched).
-Pull the note with note.py. Verify with verify-field-glass. Draft PR, Closes #N.
+Pull the note with note.py. Verify with verify-field-glass. Ready PR, Closes #N.
 ```
 
 ### D. Review then fix an open PR
@@ -74,7 +74,7 @@ Then Bug-fix only wrong and unsupported findings. Same branch. Re-shoot what cha
 /poteto-mode
 Autopilot-stack, one battle only.
 Read Battle queue #53. Take the next ready-for-agent research issue for war <war>.
-Run battle-pipeline Research→Build if fits. Draft PR. Stop after that one.
+Run battle-pipeline Research→Build if fits. Ready PR. Stop after that one.
 ```
 
 Do not use Orchestrate until A feels cheap and reliable.
