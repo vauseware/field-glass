@@ -5,6 +5,7 @@
 //   npm run audit:narration [-- battle ids]      every battle with audio or a narration script when none are named
 //   npm run audit:narration -- --fit [ids]       only whether each line fits its chapter; tools/narrate.py runs this before it spends
 //   npm run audit:narration -- --budget [ids]    each chapter's time on screen and the characters a script may run to
+//   npm run audit:narration -- --join [ids]      each line that does not fit, joined with the chapter before or after it
 //
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
@@ -29,7 +30,8 @@ const CACHE = '.cache/narration-audit.json';
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 const RATE = 44100, db = x => 20 * Math.log10(Math.max(x, 1e-12));
 
-const args = process.argv.slice(2), fitOnly = args.includes('--fit'), budget = args.includes('--budget');
+const args = process.argv.slice(2), fitOnly = args.includes('--fit'), budget = args.includes('--budget') || args.includes('--join');
+const join = args.includes('--join');
 const named = args.filter(a => !a.startsWith('--'));
 const unknown = named.filter(id => !index.some(e => e.id === id));
 if (unknown.length) { console.error(`Not in battles/index.json: ${unknown.join(', ')}`); process.exit(2); }
@@ -154,16 +156,38 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   const secs = chapterSeconds(b), p = pace[voice];
   if (!p) { flag(null, `the ${voice} voice has fewer than 5 measured lines, so no line can be predicted`, 'fit'); continue; }
   const say = chars => chars * p.perChar * (1 + A.predictMargin) + p.edges; // predicted, on the long side
-  const room = (i, share) => Math.max(0, Math.floor((secs[i] / share - A.beat - p.edges) / p.perChar / (1 + A.predictMargin))); // characters that fit
+  const room = (s, share) => Math.max(0, Math.floor((s / share - A.beat - p.edges) / p.perChar / (1 + A.predictMargin))); // characters that fit s seconds
+  const have = i => bt.lines[i].current ? bt.lines[i].m.seconds : say(bt.lines[i].script.length);
+  const last = bt.lines.length - 1, fits = i => i === last || secs[i] / (have(i) + A.beat) >= A.minPace;
+  const cut = i => fits(i) ? 0 : Math.max(0, bt.lines[i].script.length - room(secs[i], A.minPace));
+  if (join) {
+    // One line for two chapters: the earlier chapter's title, `t` and `speed` run across both spans, and one file's edge silence goes.
+    const pairs = [...new Set(bt.lines.flatMap((_, i) => fits(i) ? [] : [i - 1, i]).filter(j => j >= 0 && j < last))];
+    const speedOf = ev => ev.speed ?? defaultSpeed(b);
+    const rows = pairs.map(j => {
+      const joined = structuredClone(raw);
+      joined.events.splice(j + 1, 1);
+      const s = chapterSeconds(normalizeBattle(joined))[j], line = have(j) + have(j + 1) - p.edges, share = s / (line + A.beat);
+      const chars = bt.lines[j].script.length + bt.lines[j + 1].script.length;
+      const after = j + 1 === last ? 0 : Math.max(0, chars - room(s, A.minPace)), apart = cut(j) + cut(j + 1);
+      const [e1, e2] = [raw.events[j], raw.events[j + 1]], gap = (b.events[j + 1].t - b.events[j].t) / 60;
+      const speeds = speedOf(e1) === speedOf(e2) ? '' : `; #${j + 2}'s span plays at ${speedOf(e1)}x, not ${speedOf(e2)}x`;
+      return { gain: apart - after, text: `#${j + 1}+#${j + 2} "${e1.title}" + "${e2.title}": ${secs[j].toFixed(1)} + ${secs[j + 1].toFixed(1)} s -> ${s.toFixed(1)} s on screen, `
+        + `line ${line.toFixed(1)} s, clock at ${Math.min(100, share * 100).toFixed(0)}%. ${j + 1 === last ? 'Closing, may run over' : after ? `Cut ${after} of ${chars} characters` : 'Fits'}; `
+        + `apart, cut ${apart}. ${gap.toFixed(0)} min apart in the battle${speeds}.` };
+    }).sort((x, y) => y.gain - x.gain);
+    if (rows.length) console.log(`\n${id}: ${rows.filter(r => r.gain > 0).length} of ${rows.length} joins save characters\n${rows.map(r => `  ${r.gain > 0 ? `saves ${String(r.gain).padStart(4)}` : '  no gain '}  ${r.text}`).join('\n')}`);
+    continue;
+  }
   if (budget) console.log(`\n${id}: the ${voice} voice, ${(1 / p.perChar).toFixed(1)} characters a second\n   #  on screen  fits  at ${A.minPace * 100}%  script  title`);
-  bt.lines.forEach(({ m, current, script }, i) => {
-    const closing = i === bt.lines.length - 1, have = current ? m.seconds : say(script.length), need = have + A.beat, share = secs[i] / need;
+  bt.lines.forEach(({ current, script }, i) => {
+    const closing = i === last, need = have(i) + A.beat, share = secs[i] / need;
     const scripted = raw.events[i].narration ? '' : ' (text, no script yet)';
-    if (budget) return console.log(`  ${String(i + 1).padStart(2)}  ${secs[i].toFixed(1).padStart(7)} s  ${String(room(i, 1)).padStart(4)}  ${String(room(i, A.minPace)).padStart(7)}  ${String(script.length).padStart(6)}  ${raw.events[i].title}${closing ? ' (closing)' : share < A.minPace ? '  <- does not fit' : ''}${scripted}`);
+    if (budget) return console.log(`  ${String(i + 1).padStart(2)}  ${secs[i].toFixed(1).padStart(7)} s  ${String(room(secs[i], 1)).padStart(4)}  ${String(room(secs[i], A.minPace)).padStart(7)}  ${String(script.length).padStart(6)}  ${raw.events[i].title}${closing ? ' (closing)' : share < A.minPace ? '  <- does not fit' : ''}${scripted}`);
     if (share >= A.minPace) return;
-    const what = `the line ${current ? 'runs' : 'is predicted at'} ${have.toFixed(1)} s and its chapter lasts ${secs[i].toFixed(1)} s`;
+    const what = `the line ${current ? 'runs' : 'is predicted at'} ${have(i).toFixed(1)} s and its chapter lasts ${secs[i].toFixed(1)} s`;
     if (closing) return notes.push(`${id} #${i + 1} "${raw.events[i].title}" (closing, the battle is over): ${what}; the clock holds ${(need - secs[i]).toFixed(1)} s`);
-    flag(i, `${what}, so the clock would run at ${(share * 100).toFixed(0)}% of its pace. Cut the script from ${script.length} to ${room(i, A.minPace)} characters, or give the chapter ${(need * A.minPace - secs[i]).toFixed(1)} s more${scripted}`, 'fit', -share);
+    flag(i, `${what}, so the clock would run at ${(share * 100).toFixed(0)}% of its pace. Cut the script from ${script.length} to ${room(secs[i], A.minPace)} characters, or give the chapter ${(need * A.minPace - secs[i]).toFixed(1)} s more${scripted}`, 'fit', -share);
   });
   if (fitOnly || budget) continue;
 

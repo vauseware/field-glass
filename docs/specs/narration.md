@@ -300,8 +300,15 @@ A line that does not fit is fixed case by case, cheapest first:
 1. **Give the chapter time.** Lower its `speed` or move its `t`. This costs no characters, before
    or after the audio exists. It suits a chapter where the fight is thick and a slower map is no
    loss.
-2. **Join two chapters** that stand at the same moment, such as Fort Fisher's first two, which
-   last 0.1 and 0.4 seconds.
+2. **Join two chapters.** One line then runs across both spans, at the earlier chapter's `speed`,
+   and one beat and one file's edge silence go. `npm run audit:narration -- --join <id>` tries
+   each line that does not fit with the chapter before and the chapter after, and prints the
+   characters each join saves against cutting the two apart, the battle minutes between the two
+   chapters, and any change of speed. On 2026-11-15 a join alone fits 42 of the 62 lines that do
+   not fit across all 25 battles. It fits only 1 of the 11 first chapters: a first chapter with
+   no time on screen needs time, not a neighbour. A join is a judgment on the story as well as
+   the clock: two chapters 23 hours apart join on the numbers and not in the telling. On a
+   narrated battle a joined script costs both lines again.
 3. **Cut the script** and mark the chapter `brief`. The audit names the length to cut to. On a
    narrated battle this costs that line again.
 

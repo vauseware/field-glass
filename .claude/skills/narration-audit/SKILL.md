@@ -16,9 +16,10 @@ npm run audit:narration                        # every battle with audio or a na
 npm run audit:narration -- fort-fisher         # named battles
 npm run audit:narration -- --budget saratoga   # before writing scripts: each chapter's time on screen and the characters that fit
 npm run audit:narration -- --fit saratoga      # before paying: only whether each line fits its chapter
+npm run audit:narration -- --join saratoga     # each line that does not fit, joined with the chapter before or after
 ```
 
-`--budget` and `--fit` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
+`--budget`, `--fit` and `--join` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
 
 Exit `0` when nothing passes a limit. Exit `1` prints each check's count with its five worst findings, and writes every finding to `.cache/narration-audit-findings.txt`. A first run measures each file (about 9 s for the first 34 minutes of narration, so about a minute for four hours). Later runs reuse `.cache/narration-audit.json` and measure only files that are new or changed.
 
@@ -51,7 +52,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 ## Reading the findings
 
 - Fix a take by regenerating it, not by editing the file: `tools/narrate.py` names files by what made them. A cut start or end, a click, a rate outlier or a quiet peak-capped line usually means a new generation of that line.
-- Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), join two chapters at one moment, or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter). Fix dead air the same way.
+- Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), join two chapters (`--join` lists the joins that fit), or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter). Fix dead air the same way.
 - The limits are Dave's calls. Change them in `narration.json` `audit`, never in the script, and never loosen one to turn a run green without saying so.
 
 ## Not covered
