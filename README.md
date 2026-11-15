@@ -95,7 +95,8 @@ lists them from `SHORTCUTS` in `app.js`:
 The story is a caption strip centred above the bar: the chapter's approximate hour and its name, then the story a page
 at a time, three lines a page of whole sentences, with a dot for each page. The pages turn on the battle clock, each
 getting its share of the chapter's playing time by its length (`captionPage` in `sim.js`), so scrubbing back shows the
-earlier page. A sentence too long for three lines breaks at a semicolon, or else the strip grows.
+earlier page. While a narrated chapter is read aloud, the pages turn with the voice instead. A sentence too long for
+three lines breaks at a semicolon, or else the strip grows.
 
 A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
 or Tab and Enter, turns Follow action off, moves the camera to the unit and opens its card. A name whose unit is not
@@ -105,13 +106,15 @@ The clock sits in the top right corner with the skin's dial, the time over its d
 the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
 and [ADR-0020](docs/adr/0020-speed-under-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
-(key `c`) and **Captions**, and three volume sliders, Sound, Music and
-Narration, that only store their values until sound ships (`localStorage` key `fieldglass.volume`). The browser keeps
+(key `c`) and **Captions**, and three volume sliders, Sound, Music and Narration (`localStorage` key
+`fieldglass.volume`). Narration sets the level of the voice that reads a narrated battle; at zero nothing is read.
+Sound and Music only store their values until battle sound ships. The browser keeps
 Chapter titles and Captions for every battle (`fieldglass.titles`, `fieldglass.captions`). When play runs into a
 chapter, a row is clicked or the page opens, the chapter's name fades in just above the strip, or the bar with
 Captions off, on a soft band of the skin's paper: 0.6 s in, 2 s held, 1 s out on the page's clock. A drag of the
 scrubber or an arrow key shows none, nor does the opening shot, which shows the chapter's name once as it ends or is
-skipped. See [ADR-0010](docs/adr/0010-chapter-titles.md).
+skipped. See [ADR-0010](docs/adr/0010-chapter-titles.md), and [ADR-0014](docs/adr/0014-battle-chrome-lower-third.md),
+which turned ADR-0010's Chapters checkbox for the labels into the Chapter titles switch.
 Every unit carries its name when there is
 room; labels that would overlap are dropped, biggest unit first.
 
