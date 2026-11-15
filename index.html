@@ -99,7 +99,7 @@
   #top .row button { min-height: 44px; padding: 6px 14px; font-size: 17px; }
   :is(#top, #bar, #clock-box, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock or the tip */
   /* The clock in the top right corner: on the left the skin's dial, the time over its date, and the speed under the time;
-     on the right the time switches in a column, Time-lapse over Follow action. */
+     on the right the time switches in a column, Follow action over Time-lapse, so Time-lapse sits level with the speed. */
   #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; white-space: nowrap; }
   #clock-box .when { display: flex; flex-direction: column; align-items: flex-start; }
   #clock { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; font: 400 25px/1 var(--fell); font-variant-numeric: tabular-nums lining-nums; }
@@ -592,8 +592,8 @@
     <span class="speed"><select id="speed" aria-label="Speed"></select></span>
   </span>
   <span class="switches">
-    <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
     <label class="switch" title="Keep the camera on the fighting"><input id="follow" type="checkbox" checked><i></i><span>Follow action</span></label>
+    <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
   </span>
 </div>
 

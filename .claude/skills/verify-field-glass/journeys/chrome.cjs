@@ -38,10 +38,10 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
       const r = s => document.querySelector(s).closest('label').getBoundingClientRect(), lap = r('#lapse'), fol = r('#follow'), f = document.querySelector('#follow');
       const cap = document.querySelector('#caption').getBoundingClientRect(), box = document.querySelector('#clock-box').getBoundingClientRect();
       return { inBox: !!f.closest('#clock-box'), inSettings: !!f.closest('#settings'), label: f.closest('label').textContent.trim(), on: f.checked,
-        under: fol.top >= lap.bottom - 1 && Math.abs(fol.left - lap.left) < 1, h: Math.round(fol.height), gap: Math.round(cap.top - box.bottom) };
+        over: lap.top >= fol.bottom - 1 && Math.abs(fol.left - lap.left) < 1, h: Math.round(fol.height), gap: Math.round(cap.top - box.bottom) };
     });
-    ok(sw.inBox && !sw.inSettings && sw.label === 'Follow action' && sw.on && sw.under && sw.h >= 44 && sw.gap > 0,
-      `${vt(v)}: "${sw.label}" sits in the clock card directly under Time-lapse (${sw.under}), ${sw.h} px high, on by default (${sw.on}), not in Settings (${!sw.inSettings}); the card ends ${sw.gap} px above the caption strip`);
+    ok(sw.inBox && !sw.inSettings && sw.label === 'Follow action' && sw.on && sw.over && sw.h >= 44 && sw.gap > 0,
+      `${vt(v)}: "${sw.label}" sits in the clock card directly over Time-lapse (${sw.over}), ${sw.h} px high, on by default (${sw.on}), not in Settings (${!sw.inSettings}); the card ends ${sw.gap} px above the caption strip`);
     const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once
       const rs = [...document.querySelectorAll('[data-clear]')].filter(el => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && +cs.opacity > 0; })
         .map(el => ({ id: el.id, r: el.getBoundingClientRect() }));

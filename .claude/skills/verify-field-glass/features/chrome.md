@@ -10,7 +10,7 @@ The pieces round the map: a bar docked to the foot with All battles, Legend, Pla
 - `cr-ticks` draws one `#marks i` a chapter at the knob's centre for its time (`--f`, `--thumb`); the current one is taller in the accent. Ticks are not controls.
 - `cr-tip` shows `#tick-tip` with the nearest chapter's name and time when the pointer is within 12 px of a tick on the scrubber, and hides it when the pointer leaves. A click seeks as before.
 - `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), with a dot a page. A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
-- `cr-clock` is `#clock-box`, in the right 40% of the window: the skin's dial, the time over its date, `#speed` under the time (its row level with Follow action), and to the right a column of two switches: `#lapse` (Time-lapse) over `#follow` (Follow action). The card stays above the caption strip. While time-lapse runs the speed reads `» <lapse>×`.
+- `cr-clock` is `#clock-box`, in the right 40% of the window: the skin's dial, the time over its date, `#speed` under the time, and to the right a column of two switches: `#follow` (Follow action) over `#lapse` (Time-lapse), so the speed sits level with Time-lapse. The card stays above the caption strip. While time-lapse runs the speed reads `» <lapse>×`.
 - `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON.
 
 ## How to get to it (user POV)

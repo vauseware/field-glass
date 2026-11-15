@@ -1,4 +1,4 @@
-# ADR-0019: The speed under the clock
+# ADR-0019: The speed under the clock, level with Time-lapse
 
 **Status:** accepted, 2026-11-14
 
@@ -11,8 +11,9 @@ asked for the speed under the clock.
 ## Decision
 
 - **The clock card has two columns.** On the left the clock, and under it the speed, its `10×` in line with the time.
-  On the right, past a hairline, Time-lapse over Follow action.
-- **Two rows.** The clock sits level with Time-lapse and the speed level with Follow action, each row 44 px.
+  On the right, past a hairline, Follow action over Time-lapse: the reverse of ADR-0018.
+- **Two rows.** The clock sits level with Follow action and the speed level with Time-lapse, each row 44 px. The two
+  controls of how fast the clock runs share a row.
 - **The lapse readout hides the speed's arrow.** `» 7200×` runs wider than the speed's own text, so the arrow would sit
   on it.
 

@@ -81,7 +81,7 @@ getting its share of the chapter's playing time by its length (`captionPage` in 
 earlier page. A sentence too long for three lines breaks at a semicolon, or else the strip grows.
 
 The clock sits in the top right corner with the skin's dial, the time over its date, the speed under the time, and to
-the right two switches, **Time-lapse** and under it **Follow action** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
+the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
 and [ADR-0019](docs/adr/0019-speed-under-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
 (key `c`) and **Captions**, and three volume sliders, Sound, Music and
