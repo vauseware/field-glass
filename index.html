@@ -97,18 +97,9 @@
   #hint { color: var(--muted); font-size: 16px; margin-top: 8px; }
   #top .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
   #top .row button { min-height: 44px; padding: 6px 14px; font-size: 17px; }
-  :is(#top, #bar, #clock-box, #hints, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock, its labels or the tip */
-  /* The top right corner: the clock card, and under it the labels that name the keys. #corner only stacks them; the map
-     takes the pointer between them. */
-  #corner { position: fixed; right: 16px; top: 14px; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
-  #corner > .panel { position: relative; }
-  :where(#corner) > .panel { pointer-events: auto; } /* low enough that the opening's rule still wins */
-  #hints { display: flex; flex-direction: column; align-items: flex-end; padding: 0 4px; }
-  #hints button { min-height: 44px; padding: 0 10px; color: var(--ink); background: none; border: 0; border-radius: 2px; box-shadow: none; font: italic 17px/1.2 var(--fell); }
-  #hints button:hover { background: var(--tint); }
-  #hints kbd { display: inline-block; min-width: 1.5em; margin: 0 2px; padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; font: 700 16px/1.4 var(--text); font-style: normal; text-align: center; color: var(--accent); }
-  /* The clock: the skin's dial, the time over its date, the speed, and the time switches in a column: Time-lapse over Follow action. */
-  #clock-box { display: flex; align-items: center; gap: 10px; padding: 2px 14px 2px 8px; white-space: nowrap; }
+  :is(#top, #bar, #clock-box, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock or the tip */
+  /* The clock in the top right corner: the skin's dial, the time over its date, the speed, and the time switches in a column: Time-lapse over Follow action. */
+  #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 2px 14px 2px 8px; white-space: nowrap; }
   #clock { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; font: 400 25px/1 var(--fell); font-variant-numeric: tabular-nums lining-nums; }
   #clock .dial { grid-row: 1 / span 2; width: 40px; height: 40px; }
   .dial .rim { fill: var(--dial-face); stroke: var(--dial-rim); stroke-width: 7; }
@@ -189,9 +180,15 @@
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
   #cap-pips i.on { background: var(--accent); border-color: var(--accent); }
   body:has(#titles:not(:checked)) #chapter-title { visibility: hidden; }
-  /* The bar, docked: All battles, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Full screen and Immersive. */
+  /* The bar, docked: All battles and the k and l keys, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Full screen and Immersive. */
   #bar { left: 0; right: 0; bottom: 0; height: 58px; padding: 0 20px; border-width: 1px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 14px; }
   #bar > .rule { flex: none; align-self: stretch; width: 1px; margin: 12px 0; background: var(--hair); }
+  /* The keys that open the shortcuts and the Legend, as one quiet line of text: no skin dresses them as buttons. */
+  #bar > .keys { flex: none; display: flex; margin: 0 -4px; align-items: center; color: var(--muted); font: 16px/1.2 var(--fell); white-space: nowrap; }
+  #bar :is(#keys-label, #legend-label) { min-height: 44px; padding: 0 4px; color: var(--muted); background: none; border: 0; border-radius: 2px; box-shadow: none; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  #bar #keys-label { padding-right: 0; } /* the comma sits against its word */
+  #bar :is(#keys-label, #legend-label):is(:hover, :active) { color: var(--ink); background: var(--tint); box-shadow: none; }
+  #bar .keys kbd { display: inline-block; padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; font: 700 16px/1.3 var(--text); text-align: center; }
   #play { flex: none; width: 46px; height: 46px; min-height: 0; padding: 0; border-radius: 50%; font-size: 18px; }
   #track { --thumb: 26px; position: relative; flex: 1; min-width: 80px; height: 48px; } /* --thumb: the knob's width, which the ticks and hours allow for */
   /* The scrubber: a ruled groove inked up to now (--p, set by the HUD), with a brass knob. */
@@ -430,7 +427,7 @@
   /* A chronometer: white face, navy marks and hands, a brass ring. Switches: a square cream knob in a navy slot. */
   body.theme-war-of-1812 { --hair: rgba(30,42,56,0.35); --tint: rgba(179,51,31,0.1); --knob-rim: #1e2a38; --fill: linear-gradient(#4e5a68, #4e5a68); --groove: #dcd7c6; --sw-off: #dcd7c6;
     --sw-r: 3px; --knob-r: 2px; --knob: #eee9d8; --dial-face: #fbf8ee; --dial-mark: #1e2a38; --dial-hand: #1e2a38; --dial-rim: #c2a25a; --dial-edge: #1e2a38; }
-  .theme-war-of-1812 :is(#bar, #clock-box, #hints) { --panel-bg: #9fb3bd; --ink: #141c26; --muted: #2c3a4a; --hair: rgba(20,28,38,0.4); --fill: linear-gradient(#2c3a4a, #2c3a4a); --sw-off: #eee9d8;
+  .theme-war-of-1812 :is(#bar, #clock-box) { --panel-bg: #9fb3bd; --ink: #141c26; --muted: #2c3a4a; --hair: rgba(20,28,38,0.4); --fill: linear-gradient(#2c3a4a, #2c3a4a); --sw-off: #eee9d8;
     color: #141c26; border-color: #1e2a38; }
   .theme-war-of-1812 #bar button { background: #eee9d8; border-color: var(--ink); }
   .theme-war-of-1812 #clock-box { gap: 14px; padding-left: 13px; }
@@ -476,7 +473,7 @@
   body.theme-civil-war { --hair: rgba(29,34,48,0.35); --tint: rgba(140,42,28,0.1); --groove: #ddd6c4; --sw-off: #ddd6c4; --knob-rim: #1d2230; --fill: linear-gradient(#4c5160, #4c5160);
     --dial-face: #f1ece0; --dial-mark: #1d2230; --dial-hand: #1d2230; --dial-rim: #c9a961; --dial-edge: #0d1322; }
   .theme-civil-war #fx .lantern { mix-blend-mode: screen; opacity: var(--dark); background: radial-gradient(circle at 50% 48%, rgba(255,214,150,0.45), rgba(255,190,120,0.14) 45%, transparent 75%); }
-  .theme-civil-war :is(#bar, #clock-box, #hints) { --panel-bg: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 4px), var(--cloth); --ink: #efe6cc; --muted: #c9bfa3;
+  .theme-civil-war :is(#bar, #clock-box) { --panel-bg: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 4px), var(--cloth); --ink: #efe6cc; --muted: #c9bfa3;
     --accent: var(--gilt); --hair: rgba(201,169,97,0.5); --sw-off: #121a2e; --sw-on: var(--gilt); --knob-rim: #0d1322; color: #efe6cc; border-color: #0d1322;
     box-shadow: inset 0 0 0 3px var(--cloth), inset 0 0 0 4px var(--gilt), 0 10px 26px rgba(8,10,20,0.55); }
   .theme-civil-war #bar button { color: #efe6cc; background: #2a3657; border-color: var(--gilt); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 2px rgba(0,0,0,0.5); }
@@ -563,8 +560,8 @@
   .theme-ww2 dialog { background: var(--panel-bg); color: var(--chalk); font: 16px/1.5 var(--text); }
   .theme-ww2 dialog::backdrop { background: rgba(0,0,0,0.65); }
   .theme-ww2 dialog h2 { font: 700 24px var(--fell); letter-spacing: 0.08em; text-transform: uppercase; border-bottom-color: #3a4035; padding-bottom: 4px; }
-  .theme-ww2 #hints button { font: 16px/1.2 var(--fell); letter-spacing: 0.08em; text-transform: uppercase; }
-  .theme-ww2 :is(#hints, #keys-list) kbd { font-family: var(--num); color: var(--accent); border-color: #000; background: #0d0f0b; }
+  .theme-ww2 #bar .keys { font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .theme-ww2 #keys-list kbd { font-family: var(--num); color: var(--accent); border-color: #000; background: #0d0f0b; }
   .theme-ww2 #legend-list { font-size: 16px; } .theme-ww2 #legend-list canvas { border: 1px solid #000; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
   .theme-ww2 #loading { color: var(--tape); font: 700 22px var(--text); letter-spacing: 0.25em; text-transform: uppercase; background: radial-gradient(ellipse at 50% 45%, #2c3127, #141310 70%, #0a0907); }
   body.theme-ww2 #opening #op-name { font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chalk); }
@@ -596,7 +593,6 @@
   </div>
 </section>
 
-<div id="corner">
 <div id="clock-box" class="panel" data-clear>
   <span id="clock"></span>
   <span class="speed"><select id="speed" aria-label="Speed"></select></span>
@@ -604,11 +600,6 @@
     <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
     <label class="switch" title="Keep the camera on the fighting"><input id="follow" type="checkbox" checked><i></i><span>Follow action</span></label>
   </span>
-</div>
-<div id="hints" class="panel" data-clear>
-  <button id="keys-label" aria-haspopup="dialog">press <kbd>K</kbd> for keyboard shortcuts</button>
-  <button id="legend-label" aria-haspopup="dialog">press <kbd>L</kbd> for Legend</button>
-</div>
 </div>
 
 <aside id="hover" class="panel" hidden></aside>
@@ -644,6 +635,7 @@
 <div id="opening" aria-hidden="true" hidden><div id="op-name"></div><div id="op-date"></div></div>
 <footer id="bar" class="panel" data-clear>
   <button id="home" aria-label="All battles"></button>
+  <span class="keys"><button id="keys-label" aria-label="Keyboard shortcuts (k)" aria-haspopup="dialog"><kbd>K</kbd> = shortcuts</button>, <button id="legend-label" aria-label="Legend (l)" aria-haspopup="dialog"><kbd>L</kbd> = legend</button></span>
   <i class="rule" aria-hidden="true"></i>
   <button id="play" aria-label="Play">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>

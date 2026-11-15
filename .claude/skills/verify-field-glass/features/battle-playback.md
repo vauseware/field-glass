@@ -9,7 +9,7 @@ A battle link opens paused at its first moment with its map, the drawer (title, 
 - `pb-step` steps forward and back with the arrow keys.
 - `pb-speed` sets the speed from the Speed menu.
 - `pb-toggles` turns Follow action (`f`, or its switch on the clock card), Time-lapse (`t`) and Chapter titles (`c`, see `chapters.md`) on and off.
-- `pb-legend` opens the Legend dialog with the skin's key, from "press L for Legend" under the clock or `l`.
+- `pb-legend` opens the Legend dialog with the skin's key, from "L = legend" on the bar or `l`.
 - `pb-sources` opens the Sources dialog listing the battle's sources.
 
 ## How to get to it (user POV)
@@ -33,7 +33,7 @@ Preconditions:
 - **Speed.** Choose the last option in `#speed`. Its value is that option. The options are `1, 2, 5, 10, 20, 30, 60, 120`.
 - **Follow and Time-lapse.** With focus on `#play`, press `f` and `t`. `fg.state().follow` and `#lapse.checked` flip.
 - **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`. For every battle at once, without a browser, run `node tools/motion-audit.mjs` (ADR-0016).
-- **Legend.** With the drawer shut by Play, `#home` is on the bar and `#legend-label` under the clock. Click `#legend-label`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it. Blur, then press `l`: it opens; `L` closes it.
+- **Legend.** With the drawer shut by Play, `#home` and `#legend-label` are on the bar. Click `#legend-label`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it. Blur, then press `l`: it opens; `L` closes it.
 - **Sources.** Click `#info-btn` to open the drawer, then `#src-btn`. `#sources` is open and `#src-list` has entries.
 
 ## Gotchas

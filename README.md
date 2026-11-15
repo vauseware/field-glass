@@ -62,7 +62,7 @@ its title, for screenshots. See [ADR-0009](docs/adr/0009-opening-shot.md).
 
 The chrome keeps to the edges of the map (see [ADR-0014](docs/adr/0014-battle-chrome-lower-third.md) and
 [ADR-0015](docs/adr/0015-info-drawer-and-immersive-mode.md) and [ADR-0019](docs/adr/0019-key-labels-closers-and-the-way-out.md)).
-The bar docks to the foot: **All battles** (a house), then Play, the scrubber, **Settings** (a gear), **Full screen**
+The bar docks to the foot: **All battles** (a house), the line "K = shortcuts, L = legend", then Play, the scrubber, **Settings** (a gear), **Full screen**
 and **Immersive**. A tick above the groove marks each chapter, the current one taller in
 the skin's accent, and the pointer on the scrubber names the nearest chapter and its time in a tip just above the bar;
 a click still seeks. The battle's title sits in a chip at the top left. Its info button opens a 460 px drawer down the
@@ -76,8 +76,8 @@ open, `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel 
 **Leave immersive** at the top right, `i` or Esc brings the panels back exactly as they were. The button fades
 after 3 s without a pointer or key and returns on either.
 
-Under the clock, "press K for keyboard shortcuts" and "press L for Legend" name the two keys that open the dialogs;
-a click on either does the same. **Legend** lists only the symbols the battle uses. The keys, as the shortcuts panel
+On the bar, "K = shortcuts, L = legend" names the two keys that open the dialogs; a click on either half does the
+same. **Legend** lists only the symbols the battle uses. The keys, as the shortcuts panel
 lists them from `SHORTCUTS` in `app.js`:
 
 | Key | Does |

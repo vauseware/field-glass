@@ -1,17 +1,17 @@
 # Chrome
 
-The pieces round the map: a bar docked to the foot with All battles, Play, the scrubber, Settings, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed, Time-lapse and Follow action switches in the top right corner with each skin's dial, and under it the labels that name the K and L keys; a shortcuts panel; a [×] on every panel; three volume sliders in Settings that only store their values. With the drawer closed they cover at most 24% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map and the way out at the top right.
+The pieces round the map: a bar docked to the foot with All battles, a line naming the K and L keys, Play, the scrubber, Settings, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed, Time-lapse and Follow action switches in the top right corner with each skin's dial; a shortcuts panel; a [×] on every panel; three volume sliders in Settings that only store their values. With the drawer closed they cover at most 22% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map and the way out at the top right.
 
 ## Sub-features
 
-- `cr-bar` is 58 px high and full width: `#home` (a house, named All battles), a hairline rule, `#play`, the scrubber, `#settings-btn` (a gear, icon only, named Settings, with `aria-expanded` and `aria-controls`), `#fullscreen-btn` and `#immersive-btn`. The scrubber is at least 880 px wide at 1536 x 830 and 630 px at 1280 x 700.
+- `cr-bar` is 58 px high and full width: `#home` (a house, named All battles), the `cr-keys` line, a hairline rule, `#play`, the scrubber, `#settings-btn` (a gear, icon only, named Settings, with `aria-expanded` and `aria-controls`), `#fullscreen-btn` and `#immersive-btn`. The scrubber is at least 850 px wide at 1536 x 830 and 590 px at 1280 x 700.
 - `cr-fullscreen` is `#fullscreen-btn`, icon only: a click asks for full screen or leaves it; its `aria-label` ("Full screen" or "Exit full screen") and `aria-pressed` follow `document.fullscreenElement`. Hidden when `document.fullscreenEnabled` is false.
 - `cr-immersive` is `body.immersive`, from `#immersive-btn` or `i`: every `.panel` and `#chapter-title` hidden with `visibility`, so leaving restores the layout as it was. `#immersive-exit` (Leave immersive, at the top right where the clock was, clear of the scales the skins draw in the bottom corner), `i` or Esc leaves. The way out fades to 0.2 after 3 s idle. `#immersive-say` is the polite live region.
 - `cr-ticks` draws one `#marks i` a chapter at the knob's centre for its time (`--f`, `--thumb`); the current one is taller in the accent. Ticks are not controls.
 - `cr-tip` shows `#tick-tip` with the nearest chapter's name and time when the pointer is within 12 px of a tick on the scrubber, and hides it when the pointer leaves. A click seeks as before.
 - `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), with a dot a page. A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
 - `cr-clock` is `#clock-box`, in the right 40% of the window: the skin's dial, the time over its date, `#speed`, and a column of two switches: `#lapse` (Time-lapse) over `#follow` (Follow action). The card stays above the caption strip. While time-lapse runs the speed reads `» <lapse>×`.
-- `cr-keys` is `#hints` under the clock card, right-aligned: `#keys-label` ("press K for keyboard shortcuts") over `#legend-label` ("press L for Legend"). A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`); `k` again closes it.
+- `cr-keys` is `#bar .keys`, one line of plain text after `#home`: `#keys-label` ("K = shortcuts", named "Keyboard shortcuts (k)") and `#legend-label` ("L = legend", named "Legend (l)"), both `aria-haspopup="dialog"`, 16 px or more, 44 px high, on the same top, with no skin's button dress. A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`); `k` again closes it.
 - `cr-close` is `.x`: a 44 px [×] named "Close …" on the drawer (`#top-close`), the Legend, Sources and shortcuts dialogs, and the unit card. Esc closes each too.
 - `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON.
 
@@ -21,7 +21,7 @@ The pieces round the map: a bar docked to the foot with All battles, Play, the s
 - Run the pointer along the scrubber.
 - Click Settings and move a slider.
 - Click Full screen, or Immersive (or press `i`), and Leave immersive (or `i`, or Esc).
-- Click "press K for keyboard shortcuts" (or press `k`), then its [×].
+- Click "K = shortcuts" on the bar (or press `k`), then its [×].
 
 ## Driving it with fg.sh
 

@@ -1,5 +1,5 @@
 // The battle chrome (#73, option B): the scrubber's width and the bar's height, how much of the window the chrome covers,
-// the clock in the right of the window, the key labels under it and the shortcuts panel, a [×] and Esc on every panel,
+// the clock in the right of the window, the k and l keys as one line on the bar and the shortcuts panel, a [×] and Esc on every panel,
 // Settings as an icon, a tick a chapter with the tip that names it, every caption page fitting the strip, and the volume
 // sliders by pointer, keys and reload.
 // Run: bash fg.sh drive <dir> journeys/chrome.cjs
@@ -32,7 +32,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 880 : 630;
+    const need = v.width === 1536 ? 850 : 590;
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const sw = await p.evaluate(() => {
@@ -51,7 +51,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
       return { pct: (100 * n) / all, parts: rs.map(({ id, r }) => `${id} ${Math.round(r.width)}x${Math.round(r.height)}`) };
     });
     await shot(`1-antietam-0800-${vt(v)}`);
-    if (v.width === 1536) ok(cover.pct <= 24 && cover.parts.some(s => s.startsWith('caption')), `${vt(v)} Antietam at 8 AM, drawer closed, caption showing: the chrome covers ${cover.pct.toFixed(1)}% of the window (at most 24%, ADR-0019): ${cover.parts.join(', ')}`);
+    if (v.width === 1536) ok(cover.pct <= 22 && cover.parts.some(s => s.startsWith('caption')), `${vt(v)} Antietam at 8 AM, drawer closed, caption showing: the chrome covers ${cover.pct.toFixed(1)}% of the window (at most 22%): ${cover.parts.join(', ')}`);
     else console.log(`note ${vt(v)} Antietam at 8 AM: the chrome covers ${cover.pct.toFixed(1)}%`);
   }
 
@@ -91,22 +91,24 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   else ok(fs1.calls === 1 && fs1.label === 'Full screen' && fs1.pressed === 'false',
     `headless refused full screen, so only the request is proven: a click called requestFullscreen ${fs1.calls} time(s), and the button still reads "${fs1.label}", aria-pressed ${fs1.pressed}`);
 
-  // 3d: the labels under the clock, the shortcuts panel, a [×] on every panel, and Settings as an icon
+  // 3d: the k and l line on the bar, the shortcuts panel, a [×] on every panel, and Settings as an icon
   await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(2);
   const blur = () => p.evaluate(() => document.activeElement?.blur());
   const isOpen = sel => p.$eval(sel, el => el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'));
-  const labels = await p.evaluate(() => { const c = document.querySelector('#clock-box').getBoundingClientRect();
-    return [...document.querySelectorAll('#hints button')].map(b => { const r = b.getBoundingClientRect();
-      return { id: b.id, text: b.textContent.replace(/\s+/g, ' ').trim(), px: parseFloat(getComputedStyle(b).fontSize), h: Math.round(r.height), below: r.top >= c.bottom, right: Math.round(c.right - r.right) }; }); });
-  ok(labels.map(l => l.text).join() === 'press K for keyboard shortcuts,press L for Legend' && labels.every(l => l.below && l.right >= 0 && l.right <= 12 && l.px >= 16 && l.h >= 44),
-    `under the clock card, right-aligned: ${labels.map(l => `"${l.text}" ${l.px} px, ${l.h} px high, ${l.right} px in`).join('; ')}`);
+  const labels = await p.evaluate(() => ['#keys-label', '#legend-label'].map(s => { const b = document.querySelector(s), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+    return { id: b.id, text: b.textContent.replace(/\s+/g, ' ').trim(), name: b.getAttribute('aria-label'), popup: b.getAttribute('aria-haspopup'), onBar: !!b.closest('#bar'),
+      px: parseFloat(cs.fontSize), h: Math.round(r.height), top: Math.round(r.top), bare: cs.borderTopWidth === '0px' && cs.backgroundImage === 'none' && cs.backgroundColor === 'rgba(0, 0, 0, 0)' }; }));
+  const line = await p.evaluate(() => { const k = document.querySelector('#bar .keys'); return { text: k.textContent.replace(/\s+/g, ' ').trim(), after: k.previousElementSibling.id, before: k.nextElementSibling.className }; });
+  ok(line.text === 'K = shortcuts, L = legend' && line.after === 'home' && line.before === 'rule' && labels.every(l => l.onBar && l.top === labels[0].top && l.px >= 16 && l.h >= 44 && l.bare && l.popup === 'dialog')
+    && labels.map(l => l.name).join() === 'Keyboard shortcuts (k),Legend (l)',
+    `"${line.text}" is one line on the bar after #${line.after}, before the .${line.before}: ${labels.map(l => `#${l.id} "${l.name}" ${l.px} px, ${l.h} px high, top ${l.top}, no button dress ${l.bare}`).join('; ')}`);
   await p.click('#keys-label'); await frames(2);
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
   const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'I', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
-    `"press K for keyboard shortcuts" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
+    `"K = shortcuts" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
   await blur(); await p.keyboard.press('k'); await frames(2); const k1 = await isOpen('#keys-dlg');
   await p.keyboard.press('Escape'); await frames(2); const k2 = await isOpen('#keys-dlg');
