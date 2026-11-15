@@ -1,6 +1,14 @@
 {
   "service": "elevenlabs",
   "designModel": "eleven_ttv_v3",
+  "speechModel": "eleven_v4",
+  "encoding": {
+    "version": 4,
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "lufs": -18,
+    "truePeak": -1.5
+  },
   "voices": {
     "revolution": {
       "wars": [

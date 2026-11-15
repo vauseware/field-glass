@@ -7,3 +7,5 @@ dist/
 __pycache__/
 # Local secrets written by `elevenlabs onboard`
 /.env.local
+# ElevenLabs' own MP3 of each narration script, kept so a re-encode costs no characters (tools/narrate.py)
+battles/*/audio-src/

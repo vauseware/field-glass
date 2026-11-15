@@ -5,4 +5,4 @@ rm -rf dist; mkdir -p dist/battles
 cp index.html app.js sim.js splash.js themes.js favicon.svg apple-touch-icon.png dist/
 cp -R themes dist/
 cp battles/index.json dist/battles/
-for d in battles/*/; do id=$(basename "$d"); mkdir dist/battles/$id; cp $d/battle.json $d/terrain.json dist/battles/$id/; done
+for d in battles/*/; do id=$(basename "$d"); mkdir dist/battles/$id; cp $d/battle.json $d/terrain.json dist/battles/$id/; if [ -d $d/audio ]; then cp -R $d/audio dist/battles/$id/; fi; done

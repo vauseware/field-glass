@@ -193,8 +193,12 @@ transcript and the script differ by more than a few words. Dave listens to those
 
 - Reads `battles/<id>/battle.json`. For each event with text, takes `narration` or `text`, applies
   the spoken forms, and asks the service for speech in that war's voice.
-- Asks for the highest quality the plan gives, levels to -16 LUFS, applies the war's ageing filter
-  if one is set, and writes mono AAC at 48 kbit/s.
+- Asks for MP3 at 44.1 kHz and 192 kbit/s and keeps that original, never deleted, in
+  `battles/<id>/audio-src/` of the main checkout, which git ignores. A re-encode or a new filter
+  then costs no characters, and originals made in a worktree outlive it.
+- Applies the war's ageing filter if one is set, then one fixed gain to -18 LUFS, lowered if peaks
+  would pass -1.5 dBTP: no compression or limiting. Writes mono AAC from Apple's encoder at
+  44.1 kHz and 96 kbit/s. Settings are `encoding` in `narration.json`.
 - Names each file by a hash of the model, the voice, the voice settings, the filter and the spoken
   text: `battles/<id>/audio/<hash>.m4a`. A changed chapter gets a new file and an unchanged one is
   skipped, so a rerun costs only what changed. Files no chapter points to are deleted.
@@ -207,8 +211,8 @@ transcript and the script differ by more than a few words. Dave listens to those
 - Prints a report: characters sent, cost, and every chapter whose narration is longer than the
   chapter lasts on screen.
 
-Size: 3.9 hours at 48 kbit/s is about 85 MB in the repo, 3.4 MB for an average battle. The page
-fetches one chapter at a time, about 160 KB. Each rewrite of a chapter adds a new file to git
+Size: 3.9 hours at 96 kbit/s is about 170 MB in the repo, 7 MB for an average battle. The page
+fetches one chapter at a time, about 320 KB. Each rewrite of a chapter adds a new file to git
 history.
 
 ## Chapters close together
@@ -242,13 +246,12 @@ often. Decide after hearing Fort Fisher with holds alone.
 
 ## Playback in the page
 
-- **Standing alone.** Battle sound is shelved (draft PR #145), so narration creates the
-  `AudioContext` itself on the first Play. If battle sound returns, both share that context, and
-  the ducking in `docs/specs/battle-sound.md` applies as written there.
-- **The control.** One speaker button in the bar, with the `m` key and the slide-out volume slider
-  the sound spec describes, stored in `localStorage` key `fieldglass.sound`. For now it governs
-  narration alone. If battle sound returns it governs both. Narration is on by default once the
-  viewer presses Play.
+- **Standing alone.** Battle sound is shelved (draft PR #145), so narration plays through one
+  `<audio>` element, with no `AudioContext`. If battle sound returns, narration moves into its
+  Web Audio graph for the ducking in `docs/specs/battle-sound.md`.
+- **The control.** The Narration slider already in Settings (`fieldglass.volume`, field
+  `narration`, 80 by default). At zero nothing is read and the clock never holds. There is no
+  speaker button or `m` key yet; they come with battle sound if it returns.
 - **When a line starts.** When play enters a chapter, its narration starts with its title. After
   the opening shot (ADR-0009), the first chapter's narration starts as the shot ends.
 - **Pause and resume.** Pause stops the voice where it is. Resume continues from there.
@@ -260,8 +263,8 @@ often. Decide after hearing Fort Fisher with holds alone.
 
 ## Verification
 
-- `npm run check` fails when a chapter's current spoken text has no file of that hash, when a
-  manifest names a missing file, or when a file's length differs from the manifest.
+- `npm run check` fails when a chapter's current spoken text has no file of that hash, or when a
+  manifest names a missing file or lists a different number of chapters.
 - A journey, `journeys/narration.cjs`, with a hook available only under `navigator.webdriver`:
   narration starts when play enters a chapter; the clock holds at Fort Fisher's 2-second chapter
   until the line ends, then moves; no hold with Follow off; silent after a scrub; a label click

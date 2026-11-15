@@ -17,7 +17,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
-  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label') };
+  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -33,10 +33,12 @@ let opening = null, openingDue = false; // the opening shot while it runs, { e, 
 // ---------- loading ----------
 
 async function loadBattle(id) {
-  const [raw, terrain] = await Promise.all([
+  const [raw, terrain, spoken] = await Promise.all([
     fetch(`battles/${id}/battle.json`).then(r => r.json()),
     fetch(`battles/${id}/terrain.json`).then(r => r.json()),
+    fetch(`battles/${id}/audio/manifest.json`).then(r => (r.ok ? r.json() : null)).catch(() => null), // a battle not yet narrated has none
   ]);
+  raw.events?.forEach((e, i) => { e.line = spoken?.chapters[i]; }); // the manifest lists chapters in battle.json's order
   const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('theme'));
   if (theme !== themeFor(b)) theme.preview?.(b); // ?theme= tries a skin on another war's battle: the skin may recolour the sides
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
@@ -48,6 +50,7 @@ async function loadBattle(id) {
   theme.ambient(ui.fx, sheet); ui.fx.style.setProperty('--dark', 0); fxDark = 0;
   ui.loading.hidden = true;
   B = b;
+  stopVoice();
   smoke.length = 0; curEvent = shownEvent = null; select(null);
   speed = SPEEDS.includes(b.speed) ? b.speed : 10;
   const dur = b.endT - b.startT;
@@ -84,6 +87,7 @@ async function loadBattle(id) {
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
+  voice.off = !!warp; // and never speak
   if (warp) { // five seconds of frames for screenshots, framed around the caption, with the card beside its unit
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
     step(0); updateHud();
@@ -262,7 +266,9 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.
 function step(dt) {
   if (opening) return stepOpening(dt);
   if (playing) {
-    [t, lapsing] = advance(B, t, dt, speed, ui.lapse.checked);
+    const [next, lapse] = advance(B, t, dt, speed, ui.lapse.checked);
+    const hold = ui.follow.checked && speaking() && (next >= B.endT || eventAt(B, next) !== curEvent); // the line finishes first
+    if (!hold) [t, lapsing] = [next, lapse];
     if (t >= B.endT) setPlaying(false);
     let w = 0; // flashes age in real time; spent ones swap to the back of the pool
     for (let i = 0; i < popN; i++) { const q = pops[i]; q.age += dt; if (q.age < q.life) { pops[i] = pops[w]; pops[w++] = q; } }
@@ -272,6 +278,7 @@ function step(dt) {
   if (ev !== curEvent) { // a chapter may set its own pace while the story is being followed
     curEvent = ev;
     if (ui.follow.checked) { speed = ev?.speed ?? defaultSpeed(B); ui.speed.value = speed; }
+    if (playing && !quiet && voice.ev !== ev) speak(ev); // a drag or an arrow key reads nothing, as it shows no title
   }
   updateCamera(dt);
   for (const u of B.units) {
@@ -339,6 +346,34 @@ function endOpening() {
   cam = { ...opening.target }; framing.v = null; opening = null;
   ui.opening.hidden = true; document.body.classList.remove('opening');
   showTitle(curEvent);
+  if (playing) speak(curEvent);
+}
+
+// ---------- narration ----------
+
+// Each chapter read aloud as play enters it (docs/specs/narration.md), from the files tools/narrate.py writes. While a
+// line plays with Follow on, the clock holds at the chapter's end until it finishes. The Narration slider sets the level;
+// at zero nothing plays and nothing holds.
+const voice = { audio: new Audio(), ev: null, off: false }; // ev: the chapter being read; off: ,warp screenshots
+const level = () => +ui.narrationVol.value / 100;
+const speaking = () => !!voice.ev && !voice.audio.paused && !voice.audio.ended && level() > 0;
+function stopVoice() { voice.audio.pause(); voice.ev = null; }
+function speak(ev) {
+  stopVoice();
+  if (!ev?.line || voice.off || opening || !level()) return;
+  voice.ev = ev;
+  voice.audio.src = `battles/${B.id}/audio/${ev.line.file}`;
+  voice.audio.volume = level();
+  voice.audio.play().catch(() => { if (voice.ev === ev) voice.ev = null; }); // blocked or missing: play on without it
+}
+ui.narrationVol.addEventListener('input', () => { voice.audio.volume = level(); });
+// The caption page the voice has reached, by the share of the chapter's characters before each page. The clock holds
+// for the voice, so paging by battle time would show the last page while the first is still being read.
+function voicePage(weights) {
+  const a = voice.audio, done = a.ended ? 1 : a.currentTime / (a.duration || Infinity), total = weights.reduce((x, y) => x + y, 0);
+  let i = 0, before = weights[0];
+  while (i < weights.length - 1 && before / total <= done) before += weights[++i];
+  return i;
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { if (opening) endOpening(); }, { capture: true });
 
@@ -542,7 +577,7 @@ function buildChapters(b) {
     if (multi && dayOf(ev.t) !== day) rows.push(Object.assign(document.createElement('h3'), { className: 'day', textContent: (day = dayOf(ev.t)) }));
     const row = document.createElement('div'), go = document.createElement('button'), when = document.createElement('span'), story = document.createElement('p');
     row.className = 'ch'; when.className = 'time'; when.textContent = time(ev.t); story.append(...storyNodes(ev.text, rowLinks));
-    go.append(when, ev.title); go.onclick = () => { ui.follow.checked = true; seek(ev.t); };
+    go.append(when, ev.title); go.onclick = () => { ui.follow.checked = true; seek(ev.t); if (playing) speak(ev); };
     row.append(go, story); rows.push(row);
   }
   ui.chList.replaceChildren(...rows); ui.chList.scrollTop = 0;
@@ -758,7 +793,7 @@ function updateHud(dt) {
     markOn();
   }
   if (!capWeights) pageCaption(curEvent);
-  if (curEvent) turnPage(captionPage(B, curEvent, t, capWeights));
+  if (curEvent) turnPage(voice.ev === curEvent ? voicePage(capWeights) : captionPage(B, curEvent, t, capWeights));
   linkStates(capLinks); linkStates(rowLinks);
   if (turned && !quiet && !opening) showTitle(curEvent);
   quiet = false;
@@ -936,8 +971,13 @@ bindPrefs();
 }
 
 const nudge = () => Math.max(30, (B.endT - B.startT) / 240); // arrow keys: 30 s, or 1/240 of a long battle
-function setPlaying(v) { playing = v; ui.play.textContent = v ? '❚❚' : '▶'; ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play'); }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; }
+function setPlaying(v) {
+  playing = v; ui.play.textContent = v ? '❚❚' : '▶'; ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play');
+  if (!v) voice.audio.pause(); // the line waits where it stopped
+  else if (voice.ev && voice.ev === curEvent && !voice.audio.ended) voice.audio.play().catch(() => {});
+  else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
+}
+function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; stopVoice(); }
 
 ui.play.onclick = () => {
   if (!playing) setDrawer(false);
@@ -1023,6 +1063,6 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
 };
