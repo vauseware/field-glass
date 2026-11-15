@@ -27,8 +27,10 @@ Per line, against `narration.json` `encoding` and `audit`:
 | format | not mono AAC at `sampleRate`, or bitrate more than 15% off `bitrate` |
 | loudness | integrated more than `lufsBelow` LU under `lufs` (the peak cap in `encode()` turned it down), or over by `lufsAbove` |
 | true peak | over `truePeak` by more than `truePeakOver` |
-| lead / tail silence | speech starts or ends within `edgeSilence[0]` s of the file edge (a cut word), or more than `edgeSilence[1]` s from it |
-| starts / ends on sound | the first or last 5 ms peak above `edgeDb`: a cut word or a click |
+| lead silence | speech starts more than `leadMax` s in. A short lead is not checked: the voice starts tight, and Dave heard no cut until the first 5 ms peaked near -6 dBFS |
+| tail silence | speech ends within `tail[0]` s of the end (a cut word), or more than `tail[1]` s before it |
+| starts on sound | the first 5 ms peak above `onsetDb`: a clipped first word |
+| ends on sound | the last 5 ms peak above `endDb`: a cut last word or a click |
 | DC offset, clipping | mean above `dcDb`; any sample at full scale |
 | manifest | `manifest.json` `seconds` more than 0.05 s off the file |
 | speaking rate | words per second more than `rateSpread` off the median of that voice's lines (5 lines or more): a rushed, dragged or truncated take |
@@ -39,7 +41,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 | --- | --- |
 | hold | the line outlasts its chapter by more than `maxHold` s, so the map freezes. A closing chapter is printed as a note, not a finding: the battle is over |
 | dead air | the gap from one line's speech to the next, chapter time plus tail and lead silence, passes `maxAir` s |
-| seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU |
+| seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU. About 2 LU is ordinary sentence cadence: a line ends a median 1.2 LU under its integrated level and starts 0.8 LU over it |
 | no audio | a narrated battle has a chapter with no file |
 
 ## Reading the findings
@@ -52,6 +54,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 
 - Tone or timbre drift between generations of the same voice.
 - Stale context: `narrate.py` sends the neighbouring scripts as `previous_text`/`next_text`, but the file hash leaves them out. A rewritten chapter leaves its neighbours' takes current.
+- A cut that lands in a pause. Trimming the same line at 0.6 s instead of 0.35 s starts it quiet, and nothing flags.
 - Words said wrong. `narration-check.mjs` compares the scripts with the text; nothing compares the audio with the script.
 - When the page actually starts or stops a line, and the hold logic. `journeys/narration.cjs` drives that live.
 
@@ -62,7 +65,7 @@ Each check was seen to fail on a broken copy of Bunker Hill's first line, swappe
 - +6 dB failed loudness, true peak, clipping and DC offset.
 - −4 dB failed loudness, and −8 dB the seam level jump.
 - 2 s of padding failed tail silence long and manifest.
-- Cutting the first 0.35 s failed lead silence short, starts on sound and manifest.
+- Cutting the first 0.35 s failed starts on sound (-3 dBFS in the first 5 ms) and manifest.
 - Adding DC failed DC offset.
 - Resampling to 48 kHz failed format.
 - `atempo=1.3` failed speaking rate and manifest.

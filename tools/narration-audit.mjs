@@ -108,12 +108,12 @@ for (const id of ids) {
     if (m.I < enc.lufs - A.lufsBelow) flag(i, `${m.I.toFixed(1)} LUFS, more than ${A.lufsBelow} LU under ${enc.lufs} (peaks held it down)`, 'loudness', enc.lufs - m.I);
     if (m.I > enc.lufs + A.lufsAbove) flag(i, `${m.I.toFixed(1)} LUFS, over ${enc.lufs}`, 'loudness', m.I - enc.lufs);
     if (m.TP > enc.truePeak + A.truePeakOver) flag(i, `true peak ${m.TP.toFixed(1)} dBTP, over ${enc.truePeak}`, 'true peak', m.TP);
-    for (const [name, s] of [['lead', m.lead], ['tail', m.tail]]) {
-      if (s < A.edgeSilence[0]) flag(i, `${name} silence ${(s * 1000).toFixed(0)} ms: speech may be cut at the ${name === 'lead' ? 'start' : 'end'}`, `${name} silence short`, -s);
-      if (s > A.edgeSilence[1]) flag(i, `${name} silence ${(s * 1000).toFixed(0)} ms, over ${A.edgeSilence[1] * 1000} ms`, `${name} silence long`, s);
-    }
-    if (m.edgeIn > A.edgeDb) flag(i, `starts on sound (${m.edgeIn.toFixed(0)} dBFS in the first 5 ms): a cut word or click`, 'starts on sound', m.edgeIn);
-    if (m.edgeOut > A.edgeDb) flag(i, `ends on sound (${m.edgeOut.toFixed(0)} dBFS in the last 5 ms): a cut word or click`, 'ends on sound', m.edgeOut);
+    // A tight start is how the voice comes; only a loud first 5 ms (below) means a cut word.
+    if (m.lead > A.leadMax) flag(i, `lead silence ${(m.lead * 1000).toFixed(0)} ms, over ${A.leadMax * 1000} ms`, 'lead silence long', m.lead);
+    if (m.tail < A.tail[0]) flag(i, `tail silence ${(m.tail * 1000).toFixed(0)} ms: speech may be cut at the end`, 'tail silence short', -m.tail);
+    if (m.tail > A.tail[1]) flag(i, `tail silence ${(m.tail * 1000).toFixed(0)} ms, over ${A.tail[1] * 1000} ms`, 'tail silence long', m.tail);
+    if (m.edgeIn > A.onsetDb) flag(i, `starts on sound (${m.edgeIn.toFixed(0)} dBFS in the first 5 ms): a cut word or click`, 'starts on sound', m.edgeIn);
+    if (m.edgeOut > A.endDb) flag(i, `ends on sound (${m.edgeOut.toFixed(0)} dBFS in the last 5 ms): a cut word or click`, 'ends on sound', m.edgeOut);
     if (m.dc > A.dcDb) flag(i, `DC offset ${m.dc.toFixed(0)} dBFS`, 'DC offset', m.dc);
     if (m.clipped) flag(i, `${m.clipped} samples at full scale`, 'clipping', m.clipped);
     if (Math.abs(m.seconds - line.seconds) > 0.05) flag(i, `manifest says ${line.seconds} s, the file is ${m.seconds.toFixed(2)} s (rerun tools/narrate.py)`, 'manifest');
