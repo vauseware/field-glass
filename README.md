@@ -84,8 +84,9 @@ A unit's name in the story, in the caption or in the drawer's open chapter, is a
 or Tab and Enter, turns Follow action off, moves the camera to the unit and opens its card. A name whose unit is not
 on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md).
 
-The clock sits in the top right corner with the skin's dial, the time over its date, the speed, and two switches,
-**Time-lapse** and under it **Follow action** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)); while
+The clock sits in the top right corner with the skin's dial, the time over its date, the speed under the time, and to
+the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
+and [ADR-0020](docs/adr/0020-speed-under-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
 (key `c`) and **Captions**, and three volume sliders, Sound, Music and
 Narration, that only store their values until sound ships (`localStorage` key `fieldglass.volume`). The browser keeps
