@@ -261,6 +261,7 @@ Dave answered on 2026-11-14:
 3. Audio files live in the repo.
 4. The chapter title is not spoken.
 5. The scripts are rewritten in the prose of each war (Period scripts).
+6. The four sample scripts are approved as the style guide.
 
 ## On ship
 
