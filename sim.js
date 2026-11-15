@@ -313,7 +313,9 @@ const focusBox = (b, ev) => { const r = (ev.view ?? b.extent * 0.6) / 2; return 
 // World box {x0,y0,x1,y1} for the camera at t: the chapter's focus, sliding toward the next chapter's over the last `ahead`
 // seconds before it, joined by every nearby unit that moves or fights at any time in the next `ahead` seconds, so marching columns
 // stay in frame and the camera is already looking where they are going. Nearby is within half a focus width of the focus:
-// the fight on another part of the field is another chapter's story. Null when there is nothing to frame.
+// the fight on another part of the field is another chapter's story. Null when there is nothing to frame. The focus
+// stops at the map's edge (nothing happens off the sheet), and rides on the box as `core`: what Follow keeps clear of
+// the panels when the whole box will not fit (followAim).
 export function actionBox(b, t, ahead, pad = 30) {
   const ev = eventAt(b, t), nx = b.events.find(e => e.t > t && e.at);
   let fb = ev?.at ? focusBox(b, ev) : null;
@@ -321,6 +323,8 @@ export function actionBox(b, t, ahead, pad = 30) {
     const f = 1 - (nx.t - t) / ahead, nb = focusBox(b, nx);
     fb = fb ? { x0: lerp(fb.x0, nb.x0, f), y0: lerp(fb.y0, nb.y0, f), x1: lerp(fb.x1, nb.x1, f), y1: lerp(fb.y1, nb.y1, f) } : nb;
   }
+  const e = b.extent / 2, on = v => Math.max(-e, Math.min(e, v));
+  if (fb) fb = { x0: on(fb.x0), y0: on(fb.y0), x1: on(fb.x1), y1: on(fb.y1) };
   const reach = fb ? Math.max(fb.x1 - fb.x0, fb.y1 - fb.y0) / 2 : Infinity;
   let bx = fb;
   // Every stretch between two keys that overlaps the look-ahead, at the two ends of the overlap: a unit moves in a
@@ -337,22 +341,31 @@ export function actionBox(b, t, ahead, pad = 30) {
       bx = grow(bx, pose.x - r, pose.y - r, pose.x + r, pose.y + r);
     }
   }
-  return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad };
+  return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad, core: fb };
 }
 
 // Where Follow aims, { x, y, zoom }: the action box `bx` fitted into the clear rect `s` ({ l, t, r, b } in window pixels)
-// of a W × H window.
-export function followAim(b, bx, s, W, H) {
+// of a W × H window. Along an axis where the box will not fit, the chapter's focus `core` (actionBox) is kept in the
+// clear rect if it fits there, so a panel never covers it; the box's outskirts are what get cropped.
+export function followAim(b, bx, s, W, H, core = bx.core) {
   const fit = Math.min((s.r - s.l) / (bx.x1 - bx.x0), (s.b - s.t) / (bx.y1 - bx.y0));
   // Never wider than the map filling the window: a box too big for that crops its outskirts rather than showing bare edges.
   const tz = Math.min(12, Math.max(Math.max(W, H) / b.extent, fit)), h = b.extent / 2;
   // Box centred in the clear rect, then slid, while it still fits there, to where the map fills the whole window.
-  // A box too big for the clear rect gives way to the map filling the window; one that fits keeps to the clear rect, edge or not.
+  // A box that fits keeps to the clear rect, edge or not. A box too big for it keeps its focus there if that fits, then
+  // gives way to the map filling the window, so the focus never shows bare paper beside it.
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const aim = (c, lo, hi, vlo, vhi) => { const a = Math.max(lo, vlo), d = Math.min(hi, vhi); return a <= d ? clamp(c, a, d) : lo <= hi ? clamp((vlo + vhi) / 2, lo, hi) : clamp(c, vlo, vhi); };
+  const aim = (c, [lo, hi], [clo, chi], vlo, vhi) => {
+    if (lo > hi) return clamp(clo <= chi ? clamp(c, clo, chi) : c, vlo, vhi);
+    const a = Math.max(lo, vlo), d = Math.min(hi, vhi);
+    return a <= d ? clamp(c, a, d) : clamp((vlo + vhi) / 2, lo, hi);
+  };
+  // The camera positions that hold [x0, x1] or [y0, y1] of a box inside the clear rect: empty (lo > hi) when it is too big.
+  const holdX = q => (q ? [q.x1 - (s.r - W / 2) / tz, q.x0 + (W / 2 - s.l) / tz] : [1, 0]);
+  const holdY = q => (q ? [q.y1 - (H / 2 - s.t) / tz, q.y0 + (s.b - H / 2) / tz] : [1, 0]);
   return {
-    x: aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, bx.x1 - (s.r - W / 2) / tz, bx.x0 + (W / 2 - s.l) / tz, -h + W / 2 / tz, h - W / 2 / tz),
-    y: aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, bx.y1 - (H / 2 - s.t) / tz, bx.y0 + (s.b - H / 2) / tz, -h + H / 2 / tz, h - H / 2 / tz),
+    x: aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, holdX(bx), holdX(core), -h + W / 2 / tz, h - W / 2 / tz),
+    y: aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, holdY(bx), holdY(core), -h + H / 2 / tz, h - H / 2 / tz),
     zoom: tz,
   };
 }
@@ -360,11 +373,12 @@ export function followAim(b, bx, s, W, H) {
 // The box Follow frames at t: the action box with a margin round it, held still while the action stays inside. It is
 // framed afresh when the action pokes out, or once the action has filled less than LOOSE of it for SETTLE real seconds,
 // so a unit that comes and goes at the edge, or a look-ahead that shortens for a moment, never moves the camera.
-// `state` is the camera's own memory between frames, {} to start.
+// `state` is the camera's own memory between frames, {} to start; `state.core` is the focus to keep clear (followAim).
 const MARGIN = 0.15, LOOSE = 0.55, SETTLE = 4;
 export function followBox(state, b, t, ahead, dt) {
   const a = actionBox(b, t, ahead), h = state.box;
   if (!a) return null;
+  state.core = a.core; // the focus as it is now, for followAim, while the box itself is held
   const w = a.x1 - a.x0, d = a.y1 - a.y0, inside = h && a.x0 >= h.x0 && a.y0 >= h.y0 && a.x1 <= h.x1 && a.y1 <= h.y1;
   state.slack = inside && Math.max(w / (h.x1 - h.x0), d / (h.y1 - h.y0)) < LOOSE ? (state.slack ?? 0) + dt : 0;
   if (!inside || state.slack >= SETTLE) {

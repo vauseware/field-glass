@@ -23,7 +23,7 @@ const index = JSON.parse(readFileSync('battles/index.json', 'utf8')).filter(e =>
 function follow(state, cam, b, t, ahead, dt) {
   const bx = followBox(state, b, t, ahead, dt);
   if (!bx) return null;
-  const aim = followAim(b, bx, CLEAR, W, H);
+  const aim = followAim(b, bx, CLEAR, W, H, state.core);
   easeCam(state, cam, aim, dt);
   return aim;
 }
