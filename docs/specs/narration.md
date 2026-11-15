@@ -290,8 +290,12 @@ taken 10% long (`audit.predictMargin`), the widest error measured.
   inside the chapter. `at 75%` is the limit: the clock would run at three quarters of the
   chapter's pace to let the line end (`audit.minPace`). The room between the two is for a line
   that comes out longer than predicted. It is not room to write into.
-- **The first chapter is a chapter.** It gets no allowance. A battle that opens with background
-  gives that chapter time on screen, or says less.
+- **The opening may wait.** With Follow on, the clock waits at the first chapter's start for as
+  long as that chapter's line, and the lines of the chapters joined to it, run past their time on
+  screen, plus the beat. The lines play one after another while the map stands on its opening
+  frame; then the clock starts and the run ends as its last line does. So the map never stops once
+  it moves. An opening cannot get time from the clock: a battle starts quiet, and Time-lapse races
+  through quiet stretches whatever the chapter's `speed`. The audit prints the wait as a note.
 - **The closing chapter may run over.** The battle is over and the clock stands at its end. The
   audit prints it as a note.
 
@@ -311,8 +315,7 @@ A line that does not fit is fixed case by case, cheapest first:
    chapter before and to the chapter after. For each it prints the characters the join saves
    against cutting them apart, and how many seconds the line before reads into the joined chapter,
    which is how long its title waits. A line only ever runs late, never early, so a join helps
-   when the next chapter has time to spare. A first chapter of 0.1 seconds still needs time, not
-   a neighbour.
+   when the next chapter has time to spare.
 3. **Cut the script** and mark the chapter `brief`. The audit names the length to cut to. On a
    narrated battle this costs that line again.
 
@@ -320,9 +323,12 @@ The four narrated battles had 15 such lines. On 2026-11-15 eight joins fixed eig
 no cost, each chapter's line reading 3 to 19 seconds into the next: Bunker Hill's "The
 breastwork" and "The first assault", Fort Fisher's "The landing", "Hagood's men" and "The river
 gate", Cantigny's "The first counter-attack" and "The morning attacks", and Omaha Beach's
-"Pointe du Hoc". Dave judges whether the late titles read well. Seven remain: the first chapters
-of Fort Fisher (two), Cantigny and Omaha Beach, Omaha's "H-Hour", Bunker Hill's "Boston parades"
-and Fort Fisher's "The naval column".
+"Pointe du Hoc". Dave approved all eight (Decided, 9). Of the seven left, three got time from a
+slower `speed`, at no cost: Omaha's "H-Hour" from 30x to 10x, Fort Fisher's "The naval column"
+from 30x to 20x and Bunker Hill's "Boston parades" from 30x to 5x. The four openings wait: Fort
+Fisher 75 seconds, with "Christmas 1864" joined to its first chapter, Omaha Beach 47 and Cantigny
+36. Every line of the four battles now fits. Dave judges the three slower chapters and the
+three waits.
 
 ### In play, at story pace: the clock eases
 
@@ -358,8 +364,9 @@ and its line has no room. That is the price of taking the clock. The panel still
   `narration`, 80 by default). At zero nothing is read and the clock never holds. There is no
   speaker button or `m` key yet; they come with battle sound if it returns.
 - **When a line starts.** When play enters a chapter, its narration starts with its title. After
-  the opening shot (ADR-0009), the first chapter's narration starts as the shot ends. At the
-  viewer's pace a line starts only with room (The line and its chapter).
+  the opening shot (ADR-0009), the first chapter's narration starts as the shot ends, and with
+  Follow on the clock waits there for the opening lines (The opening may wait). At the viewer's
+  pace a line starts only with room (The line and its chapter).
 - **The clock and the voice.** At story pace the clock eases for the line. At the viewer's pace
   it never does, and a line that loses its room fades out.
 - **A joined chapter.** Entering it while the line before still plays queues its line instead of
@@ -386,7 +393,9 @@ and its line has no room. That is the price of taking the clock. The panel still
   out within half a second and the next chapter is read; a label click starts that chapter's line, and
   the next chapter is read when play reaches it; entering a joined chapter leaves the line before
   reading, the clock running and the caption on the line read, and the joined line starts when it
-  ends; silent after a scrub and with the slider at zero;
+  ends; the opening waits on its first frame while "Fort Fisher" and the joined "Christmas 1864"
+  are read, and on Omaha Beach the map then runs into the next chapter without a stop; silent
+  after a scrub and with the slider at zero;
   the last chapter holds play at the battle's end until its line ends; nothing under `,warp`; the
   first line of Bunker Hill, Cantigny and Omaha Beach; an unnarrated battle silent.
 - `npm run audit:narration` measures the audio and the seams between lines against
@@ -398,7 +407,8 @@ and its line has no room. That is the price of taking the clock. The panel still
 ## Built, and still to build
 
 Built: the scripts and audio of four battles, playback that holds the clock at a chapter's end,
-joined chapters and the eight joins above, the audit, its fit check, budget table and join scan,
+joined chapters, the opening wait, the fixes above (every line of the four battles fits), the
+audit, its fit check, budget table and join scan,
 the fit and credits checks in front of `narrate.py`, and `brief` in `tools/narration-check.mjs`.
 
 The `brief` check was tried on all 74 current scripts as if each were brief. It flagged 5 words,
@@ -407,12 +417,12 @@ text does not name it.
 
 To build, in this order:
 
-1. The 7 lines of the four narrated battles that still do not fit, fixed case by case.
-2. In the page: the clock easing at story pace, the room rule and the fade at the viewer's pace,
-   and the journey for them. Dave then judges the 75% limit on the four battles.
-3. Step 5, battle by battle.
+1. In the page: the clock easing at story pace, for a line that fits at 75% but not at full pace
+   (today the clock holds at the chapter's end for the rest), the room rule and the fade at the
+   viewer's pace, and the journey for them. Dave then judges the 75% limit on the four battles.
+2. Step 5, battle by battle.
 
-Item 3 does not wait for item 2. A script written to `fits` is right under any playback rule.
+Item 2 does not wait for item 1. A script written to `fits` is right under any playback rule.
 
 ## Decided
 
@@ -432,6 +442,8 @@ Dave said on 2026-11-15:
    get in the way of the map. Battle sound, when it returns, sits behind both, as heard from far
    off.
 8. A script may be edited, case by case, where a line does not fit its chapter.
+9. Joined chapters play well. All eight joins on the four narrated battles stand, titles waiting
+   up to 19 seconds while the map moves on included.
 
 ## On ship
 

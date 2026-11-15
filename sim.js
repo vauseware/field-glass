@@ -154,6 +154,18 @@ export function playTime(b, dt = 1 / 30) {
   }
   return Math.round(secs);
 }
+// Real seconds each chapter lasts on screen, played the same way with no hold for a line, up to battle time `until`.
+export function chapterSeconds(b, dt = 1 / 30, until = b.endT) {
+  const out = b.events.map(() => 0);
+  let t = b.startT, cur, speed = defaultSpeed(b);
+  while (t < Math.min(until, b.endT)) {
+    const ev = eventAt(b, t);
+    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
+    [t] = advance(b, t, dt, speed, true);
+    if (ev) out[b.events.indexOf(ev)] += dt;
+  }
+  return out;
+}
 
 // ---------- the caption strip ----------
 

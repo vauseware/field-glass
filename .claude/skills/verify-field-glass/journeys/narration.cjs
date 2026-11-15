@@ -1,4 +1,5 @@
-// Narration (docs/specs/narration.md): the first chapter read as the opening ends, the clock held until a line finishes,
+// Narration (docs/specs/narration.md): the first chapter read as the opening ends, the opening waiting on its first frame for
+// the opening lines and then running without a stop, the clock held until a line finishes,
 // a label click reading its chapter and the next chapter read after it, a joined chapter waiting for the line before it
 // while the clock runs on, pause and resume, Follow off and the Narration
 // slider at zero letting the clock run, a scrub stopping the line, ,warp and an unnarrated battle silent; the first
@@ -37,6 +38,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(e.playing && e.speaking && e.voice === 0, 'Play resumes the same line');
   await wait(22000); const e2 = await st();
   ok(e2.voice === 0 && e2.page > 0, `the caption turns with the voice: page ${e2.page + 1} of ${e2.pages} about 26 s into a 37 s line`);
+  ok(a.preroll > 60 && a.queued[0] === 1, `the opening waits on its first frame for both opening lines (${Math.round(a.preroll)} s; "Christmas 1864" queued)`);
+  await p.waitForFunction(() => fg.state().voice === 1, { timeout: 30000 }); await wait(300); const e3 = await st();
+  ok(e3.speaking && e3.cap === 'Christmas 1864' && e3.t === a.t, `"Christmas 1864" is read straight after, its caption up, and the map has not moved (t ${e3.t === a.t ? 'unchanged' : `+${Math.round(e3.t - a.t)} s`})`);
 
   await p.keyboard.press('f'); await wait(2500); const f = await st();
   ok(!f.follow && f.t > e.t && f.cap !== e.cap, `with Follow off the clock runs on past the line ("${f.cap}")`);
@@ -84,6 +88,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
     await wait(1500); const v = await st();
     ok(v.voice === 0 && v.speaking, `${id}: the first chapter is read as the opening ends ("${v.cap}")`);
+    if (id !== 'omaha-beach') continue;
+    // "Low water" runs 53 s in a 7 s chapter: the clock waits first, then runs into "The DD tanks" without stopping.
+    await p.waitForFunction(() => fg.state().preroll <= 0, { timeout: 70000, polling: 200 });
+    const ts = []; for (let k = 0; k < 10; k++) { ts.push((await st()).t); await wait(1000); }
+    const w = await st(), stalls = ts.slice(1).filter((x, k) => x === ts[k]).length;
+    ok(ts[0] - v.t <= 5, `omaha-beach: the map stood still while it waited (+${Math.round(ts[0] - v.t)} s of battle time)`);
+    ok(stalls === 0 && w.voice === 1, `omaha-beach: after the wait the map runs on into "${w.cap}" without a stop (${stalls} still seconds in 10)`);
   }
 
   await open('cowpens'); await p.click('#play');

@@ -20,7 +20,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { normalizeBattle, advance, eventAt, defaultSpeed } from '../sim.js';
+import { normalizeBattle, defaultSpeed, chapterSeconds } from '../sim.js';
 import { spokenHash } from './narration-check.mjs';
 
 const config = JSON.parse(readFileSync('narration.json', 'utf8'));
@@ -82,19 +82,6 @@ function measure(path) {
 }
 
 // ---------- every battle ----------
-
-// Real seconds each chapter lasts on screen as the page plays it with no holds: chapter speeds, Follow and Time-lapse on.
-function chapterSeconds(b, dt = 1 / 30) {
-  const out = b.events.map(() => 0);
-  let t = b.startT, cur, speed = defaultSpeed(b);
-  while (t < b.endT) {
-    const ev = eventAt(b, t);
-    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
-    [t] = advance(b, t, dt, speed, true);
-    if (ev) out[b.events.indexOf(ev)] += dt;
-  }
-  return out;
-}
 
 const median = xs => [...xs].sort((p, q) => p - q)[xs.length >> 1];
 const battles = index.map(e => {
@@ -165,7 +152,8 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   const over = (run, r, len = have) => { let entry = 0, end = 0; for (const k of run) { end = Math.max(entry, end) + len(k); entry += secs[k] / r; } return end + A.beat - entry; };
   const shareOf = run => { if (over(run, 1) <= 0) return 1; let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const r = (lo + hi) / 2; if (over(run, r) <= 0) lo = r; else hi = r; } return lo; };
   // A cut script is a new take, so the cut is reckoned on predicted lengths.
-  const cutOf = run => run.includes(last) || shareOf(run) >= A.minPace ? 0
+  const ends = run => run.includes(last) || run[0] === 0; // the page waits on the first frame for the opening run, and the closing one may run over
+  const cutOf = run => ends(run) || shareOf(run) >= A.minPace ? 0
     : Math.min(run.reduce((s, k) => s + bt.lines[k].script.length, 0), Math.ceil(over(run, A.minPace, k => say(bt.lines[k].script.length)) / p.perChar / (1 + A.predictMargin)));
   const late = (run, k) => { const r = Math.max(A.minPace, Math.min(1, shareOf(run))); let entry = 0, end = 0; // seconds k's chapter is on screen before its line can start
     for (const i of run) { if (i === k) return Math.max(0, end - entry); end = Math.max(entry, end) + have(i); entry += secs[i] / r; } };
@@ -185,11 +173,11 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
     if (rows.length) console.log(`\n${id}: ${rows.filter(r => r.gain > 0).length} of ${rows.length} joins save characters\n${rows.map(r => `  ${r.gain > 0 ? `saves ${String(r.gain).padStart(4)}` : '  no gain '}  ${r.text}`).join('\n')}`);
     continue;
   }
-  const misfit = new Set(runs(joined).filter(r => !r.includes(last) && shareOf(r) < A.minPace).map(r => r[0]));
+  const misfit = new Set(runs(joined).filter(r => !ends(r) && shareOf(r) < A.minPace).map(r => r[0]));
   if (budget) {
     console.log(`\n${id}: the ${voice} voice, ${(1 / p.perChar).toFixed(1)} characters a second\n   #  on screen  fits  at ${A.minPace * 100}%  script  title`);
     bt.lines.forEach(({ script }, i) => console.log(`  ${String(i + 1).padStart(2)}  ${secs[i].toFixed(1).padStart(7)} s  ${String(room(secs[i], 1)).padStart(4)}  ${String(room(secs[i], A.minPace)).padStart(7)}  ${String(script.length).padStart(6)}  ${raw.events[i].title}`
-      + `${joined[i] ? ' (joined)' : ''}${i === last ? ' (closing)' : misfit.has(i) ? `  <- does not fit${joined[i + 1] ? ' with the chapters joined to it' : ''}` : ''}${raw.events[i].narration ? '' : ' (text, no script yet)'}`));
+      + `${joined[i] ? ' (joined)' : ''}${i === last ? ' (closing)' : i === 0 ? ' (opening)' : misfit.has(i) ? `  <- does not fit${joined[i + 1] ? ' with the chapters joined to it' : ''}` : ''}${raw.events[i].narration ? '' : ' (text, no script yet)'}`));
     continue;
   }
   for (const run of runs(joined)) {
@@ -201,6 +189,7 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
       ? `with ${run.length - 1} chapter(s) joined to it, to #${j + 1} ${title(j)}, its lines run ${lines.toFixed(1)} s and the chapters last ${span.toFixed(1)} s`
       : `the line ${bt.lines[i].current ? 'runs' : 'is predicted at'} ${have(i).toFixed(1)} s and its chapter lasts ${secs[i].toFixed(1)} s`;
     if (run.includes(last)) { notes.push(`${id} #${i + 1} ${title(i)} (closing, the battle is over): ${what}; the clock holds ${Math.max(0, over(run, 1)).toFixed(1)} s`); continue; }
+    if (i === 0) { notes.push(`${id} #1 ${title(0)} (opening): ${what}; the clock waits ${over(run, 1).toFixed(1)} s at the chapter's start`); continue; }
     const fix = run.length > 1
       ? `Cut ${cutOf(run)} characters from their scripts, or give the chapters ${more} s more`
       : `Cut the script from ${bt.lines[i].script.length} to ${Math.max(0, bt.lines[i].script.length - cutOf(run))} characters, or give the chapter ${more} s more`;

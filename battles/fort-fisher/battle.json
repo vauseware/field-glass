@@ -6822,6 +6822,7 @@
    "title": "Christmas 1864",
    "text": "Three weeks earlier Butler and Porter tried it. A powder ship was blown up off the fort at 1:40 on the morning of 24 December without effect; 64 warships fired some 10,000 rounds that day and as many on Christmas Day. Curtis landed three miles north with 500 men, and 250 of the 142nd New York came within 75 yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and 600 men were left on the beach until the 27th.",
    "narration": "Three weeks before, Butler and Porter had tried it. A powder ship was blown up off the fort at twenty minutes before two on the morning of the twenty-fourth of December, to no effect; sixty-four warships fired some ten thousand rounds that day, and as many again on Christmas Day. Curtis landed three miles north with five hundred men, and two hundred and fifty of the hundred and forty-second New York came within seventy-five yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and six hundred men were left upon the beach until the twenty-seventh.",
+   "joined": true,
    "at": [
     430,
     250
@@ -6943,7 +6944,7 @@
     300
    ],
    "view": 1100,
-   "speed": 30,
+   "speed": 20,
    "when": "3:25 PM"
   },
   {
