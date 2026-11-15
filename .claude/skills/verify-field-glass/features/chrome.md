@@ -1,6 +1,6 @@
 # Chrome
 
-The pieces round the map: a bar docked to the foot with All battles, a line naming the K and L keys, Play, the scrubber, Settings, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed, Time-lapse and Follow action switches in the top right corner with each skin's dial; a shortcuts panel; a [×] on every panel; three volume sliders in Settings that only store their values. With the drawer closed they cover at most 22% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map and the way out at the top right.
+The pieces round the map: a bar docked to the foot with All battles, a line naming the K and L keys, Play, the scrubber, Settings, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed, Time-lapse and Follow action switches in the top right corner with each skin's dial; a shortcuts panel; a [×] on the drawer, each dialog and the unit card; three volume sliders in Settings, of which only Narration acts yet (Sound and Music only store their values). With the drawer closed they cover at most 22% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map and the way out at the top right.
 
 ## Sub-features
 
@@ -9,11 +9,12 @@ The pieces round the map: a bar docked to the foot with All battles, a line nami
 - `cr-immersive` is `body.immersive`, from `#immersive-btn` or `i`: every `.panel` and `#chapter-title` hidden with `visibility`, so leaving restores the layout as it was. `#immersive-exit` (Leave immersive, at the top right where the clock was, clear of the scales the skins draw in the bottom corner), `i` or Esc leaves. The way out fades to 0.2 after 3 s idle. `#immersive-say` is the polite live region.
 - `cr-ticks` draws one `#marks i` a chapter at the knob's centre for its time (`--f`, `--thumb`); the current one is taller in the accent. Ticks are not controls.
 - `cr-tip` shows `#tick-tip` with the nearest chapter's name and time when the pointer is within 12 px of a tick on the scrubber, and hides it when the pointer leaves. A click seeks as before.
-- `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), with a dot a page. A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
+- `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), or, while narration reads the chapter, by the voice's progress through the line (`voicePage` in `app.js`), with a dot a page. Unit names in the story are links (`unit-links.md`). A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
 - `cr-clock` is `#clock-box`, in the right 40% of the window: the skin's dial, the time over its date, `#speed` under the time, and to the right a column of two switches: `#follow` (Follow action) over `#lapse` (Time-lapse), so the speed sits level with Time-lapse. The card stays above the caption strip. While time-lapse runs the speed reads `» <lapse>×`.
 - `cr-keys` is `#bar .keys`, one line of plain text after `#home`: `#keys-label` ("K = shortcuts", named "Keyboard shortcuts (k)") and `#legend-label` ("L = legend", named "Legend (l)"), both `aria-haspopup="dialog"`, 16 px or more, 44 px high, on the same top, with no skin's button dress. A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`); `k` again closes it.
-- `cr-close` is `.x`: a 44 px [×] named "Close …" on the drawer (`#top-close`), the Legend, Sources and shortcuts dialogs, and the unit card. Esc closes each too.
-- `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON.
+- `cr-close` is `.x`: a 44 px [×] named "Close …" on the drawer (`#top-close`), the Legend, Sources and shortcuts dialogs, and the unit card. Settings has none: the gear, Esc or a click outside closes it. Esc closes one layer a press: an open dialog, then immersive mode, then Settings, then the drawer, then the unit card. Opening one dialog closes any other.
+- `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON. Narration sets the voice's level live; at 0 nothing is read and the clock never holds (`narration.md`).
+- Keys pressed with Cmd, Ctrl or Alt go to the browser, and every key is ignored while focus is in an input or select (`#speed`, `#scrub`, a slider).
 
 ## How to get to it (user POV)
 
@@ -35,7 +36,8 @@ Preconditions:
 
 ## Gotchas
 
-- The page showing depends on the battle time only, not the speed: scrub back and the earlier page shows.
+- On a battle with no narration, or one being dragged or scrubbed, the page showing depends on the battle time only, not the speed: scrub back and the earlier page shows. While a line is read, the page follows the voice, and with Follow on the clock holds at the chapter's end until the line ends.
+- `laptop.cjs` and `stacking.cjs` test the chrome too: no scroll, nothing covered, 16 px text, 44 px targets, and the unit tip and card above the caption strip and tick tip.
 - The strip is held at its tallest page for the chapter, so a short last page leaves space under it.
 - After a click on Immersive the pointer rests on Leave immersive, and a hover keeps it opaque. Move the pointer away before timing the fade. A keyboard focus ring keeps it opaque too.
 - Headless Chrome grants full screen and grows the page to the screen's size; a screenshot then is 1920 px wide.

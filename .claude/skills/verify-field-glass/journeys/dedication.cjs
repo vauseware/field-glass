@@ -8,8 +8,8 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired).',
-  'And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, and held as a prisoner of war until 1945. Served again in Korea.',
+  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). He served with the 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment and 10th Mountain Division.',
+  'And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 

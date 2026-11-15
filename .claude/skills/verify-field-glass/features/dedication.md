@@ -1,12 +1,12 @@
 # Dedication
 
-Field Glass is dedicated to James E. Vause Jr. and James Edward Vause Sr. A first visit to the start screen opens the dedication in the middle of the screen, in the war card's dress: it fades in over 1.5 s, holds 5 s and fades out over 2.5 s. Close (top right of the dialog) and Esc dismiss it at once. The browser keeps that it was seen, so later visits show none. A quiet **Dedication** button at the top right of the start screen reopens it, and then it stays until closed. "Sidi Bou Zid" in the text opens that battle on "Caught on the road".
+Field Glass is dedicated to James E. Vause Jr. and James Edward Vause Sr.: one paragraph each, with rank, service and units, and for the grandfather his capture at Sidi Bou Zid with the 17th Field Artillery. The text is `DEDICATION` in `splash.js`; `dedication.cjs` checks it word for word, so change both together. A first visit to the start screen opens the dedication in the middle of the screen, in the war card's dress: it and its dimmed backdrop fade in over 1.5 s, hold 5 s and fade out over 2.5 s. Close (top right of the dialog) and Esc dismiss it at once. The browser keeps that it was seen, so later visits show none. A quiet **Dedication** button at the top right of the start screen reopens it, and then it stays until closed. "Sidi Bou Zid" in the text opens that battle on "Caught on the road".
 
 ## Sub-features
 
 - `dd-first` opens `#dedication` (a modal `<dialog>` named "Dedication") on the first start screen visit, with focus on `.close` (`aria-label` "Close"), and stores `fieldglass.dedication` = `seen` in `localStorage` as it opens. Blocked storage shows it again next load.
 - `dd-timing` fades it in, holds it and fades it out by itself. The hold is a fixed 5 s.
-- `dd-close` closes it at once on Close or Esc; focus returns to what had it.
+- `dd-close` closes it at once on Close or Esc, cancelling the pending fade and auto close; focus returns to what had it.
 - `dd-reopen` reopens it from `#ded-open`, at full opacity, with no auto fade.
 - `dd-link` closes it and opens `#sidi-bou-zid@1943-02-14T15:00`: the battle at 1500 hrs 14 Feb, drawer open on "Caught on the road".
 - `dd-still` under `prefers-reduced-motion: reduce` shows and hides it with no fade, after the same hold.
@@ -28,6 +28,6 @@ Preconditions:
 
 ## Gotchas
 
-- Every fresh browser profile is a first visit, and the modal makes the rest of the start screen inert. Other journeys call `evaluateOnNewDocument` to store `fieldglass.dedication` = `seen` before each load.
+- Every fresh browser profile is a first visit, and the modal makes the rest of the start screen inert. Journeys that open a start screen call `evaluateOnNewDocument` to store `fieldglass.dedication` = `seen` before each load; a battle link never shows it, so the others need not.
 - This mini reports `prefers-reduced-motion: reduce` unless a journey emulates `no-preference`, so without it the fades never run.
 - `shot.sh` and `fg.sh shot` use a fresh profile too. Add `,warp` to a start screen link (`#ww2,warp`) for a still frame without the dedication.

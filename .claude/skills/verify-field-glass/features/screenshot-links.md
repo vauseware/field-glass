@@ -1,17 +1,17 @@
 # Screenshot links
 
-A battle link can open a battle at a set moment and state, which is how README images, PR screenshots and data checks are made. The hash is `#<battle>[@<time>][,play][,select=<unit id>][,warp][,title][,legend][,outcome][,opening][,bench]`, with the flags in that order. Once the battle loads, the hash settles to `#<battle>` without a reload.
+A battle link can open a battle at a set moment and state, which is how README images, PR screenshots and data checks are made. The hash is `#<battle>[@<time>][,play][,select=<unit id>][,warp][,title][,legend][,outcome][,opening][,bench]`, with the flags in that order. One anchored pattern reads it, so a flag out of order, or one it does not know, drops every flag: the battle opens at its start with the drawer open. Only a bare `#<battle>` runs the opening shot on the first Play; a time or any flag skips it. Once the battle loads, the hash settles to `#<battle>` without a reload.
 
 ## Sub-features
 
 - `sl-time` opens at `@HH:MM`, or `@YYYY-MM-DDTHH:MM` for a battle spanning days.
 - `sl-play` starts playing with the drawer closed. Without it the drawer opens.
 - `sl-select` opens the unit card on one unit.
-- `sl-warp` runs 300 frames at load so the camera, smoke and caption have settled for a still frame, and turns off the caption fades. It never shows the chapter title.
+- `sl-warp` runs 300 frames at load so the camera, smoke and caption have settled for a still frame, and turns off the caption and card fades. It never shows the chapter title, never reads narration, and keeps the phone banner and the first-visit dedication off.
 - `sl-title`, after `,warp`, holds the chapter title at full opacity, to show its place and its skin's dress.
-- `sl-legend` and `sl-outcome` open the Legend dialog, or the drawer with Outcome open.
-- `sl-opening` runs the opening shot and holds it at the title: the whole map, no panels, the battle's name over its date.
-- `sl-war` opens a war's start screen with `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1` or `#ww2`, with an optional `?plan=<battle id>` to fix the Revolution backdrop. Add `,warp` (`#ww2,warp`) to keep a fresh profile's first-visit dedication off the frame.
+- `sl-legend` and `sl-outcome` open the Legend dialog, or the drawer with Outcome open; `,outcome` opens the drawer even with `,play`.
+- `sl-opening` runs the opening shot and holds it at the title: the whole map, no panels, the battle's name over its date. It closes the drawer, and needs no `,warp`.
+- `sl-war` opens a war's start screen with `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1` or `#ww2`, with an optional `?plan=<battle id>` to fix that war's random backdrop. `?theme=<skin id>` overrides a battle's skin. Add `,warp` (`#ww2,warp`) to keep a fresh profile's first-visit dedication off the frame.
 
 ## How to get to it (user POV)
 

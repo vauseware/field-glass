@@ -1,6 +1,6 @@
 # Start screen
 
-The start screen shows one war at a time. A bar along the foot rules the years 1770 to 1950 with a button per war, giving its name, years and battle count. Each war has its own card and map behind it, drawn by its `draw` backdrop in `WARS` (`splash.js`). A war with no battles shows an "in preparation" card with buttons to the other wars. Choosing a battle opens it and starts it playing.
+The start screen shows one war at a time. A bar along the foot rules the years 1770 to 1950, labelled at 1800, 1850 and 1900, with a span and a button per war giving its name, years and battle count. Each war has its own card and map behind it, drawn by its `draw` backdrop in `WARS` (`splash.js`) from a battle of that war picked at random. The card lists one row a battle with its running time; a list too long for the card scrolls inside it, with faded edges where more rows lie. A war with no battles reads "in preparation" on its button and shows an "in preparation" card with buttons to the wars that have battles. Choosing a battle opens it and starts it playing. A hash that names no battle or war opens the Revolution.
 
 ## Sub-features
 
@@ -30,10 +30,12 @@ Preconditions:
 - **Switch war.** Click `.tl-war[data-war="ww2"]`. The hash is `#ww2`, `#splash` has class `war-ww2`, `.tag` names the Second World War, and `history.length` is unchanged.
 - **Empty war.** Every war in `WARS` has battles today, so no timeline button reaches the in-preparation card. When a war with no battles is added, click its `.tl-war`: `.empty` is present with `.go button[data-war]` links and there are no `.row`s.
 - **Open battle.** Click `.row[data-id="sidi-bou-zid"]`. `#splash` hides, the hash starts `#sidi-bou-zid`, `body` has `theme-ww2`, and `#play`'s `aria-label` is `Pause`.
+- **Back from the list.** After opening Sidi Bou Zid from its row, press Back: the hash is `#ww2` and the WW2 card shows.
 - **All battles.** From `#sidi-bou-zid`, click `#home`. The page reloads on `#ww2` showing the WW2 card. Press Back and the battle returns.
+- **Laptop sizes.** `laptop.cjs` checks every war's start screen at both laptop sizes: no scroll, and a list that scrolls in its card reaches its last row.
 
 ## Gotchas
 
 - Backdrops are drawn after the card, and WW2 and Civil War take a moment the first time. Wait for network idle before a screenshot, or the backdrop may be blank.
-- The Revolution backdrop picks a random battle. Add `?plan=<battle id>` before the hash (for example `?plan=cowpens#revolution`) for a repeatable screenshot.
+- Every war's backdrop picks a random battle of that war. Add `?plan=<battle id>` before the hash (for example `?plan=cowpens#revolution`) for a repeatable screenshot.
 - All battles is a real page load. Wait for the `load` event, not a hash change.
