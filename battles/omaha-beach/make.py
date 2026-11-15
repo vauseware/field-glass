@@ -758,6 +758,10 @@ CHAPTERS = [
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in 1940s newsreel and
 # radio copy, numbers written as they are said. "F-1 falls" is narration.json's approved sample, word for word.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {'Pointe du Hoc'}
+
 NARRATION = {
     "Low water": "Omaha Beach, the sixth of June, nineteen forty-four. Fifth Corps is to land the First Infantry Division, with the Twenty-ninth Division's Hundred and Sixteenth Infantry and the Rangers. Eight sectors, Charlie to Fox Red, under bluffs a hundred to a hundred and seventy feet high, cut by five draws. Low water was at twenty-five past five. The tide's range today, eighteen feet. Bare on three hundred yards of firm sand stand the obstacles: Element C gates about two hundred and fifty yards out, log ramps behind them, hedgehogs a hundred and thirty yards from shore. Allied intelligence expects about a reinforced battalion in strongpoints sixty to seventy-four. The Three Hundred and Fifty-second Infantry Division's Nine Hundred and Sixteenth Grenadier Regiment holds them. The Ancon, Force O's headquarters ship, anchored twenty-three thousand yards out at two fifty-one.",
     "The DD tanks": "H minus fifty minutes, six thousand yards off shore. The Seven Hundred and Forty-first Tank Battalion launches the thirty-two swimming tanks of its B and C Companies, for Easy Red and Fox Green. A north-west wind of ten to eighteen knots raises waves of three to four feet, up to six. Twenty-seven founder on the run-in. Two swim ashore, and three more are beached from a tank landing craft.",
@@ -782,7 +786,7 @@ NARRATION = {
     "Night": "Sunset is at five past ten, and the Moon is full. At midnight the beachhead is hardly more than a mile and a half deep at Colleville. The Rangers and C Company of the Hundred and Sixteenth, west of Vierville. The Hundred and Sixteenth's First Battalion near Vaumicel. The Hundred and Fifteenth in and south of Saint-Laurent. The Eighteenth and the Twenty-sixth between Saint-Laurent and Colleville. The Sixteenth's Second Battalion at Colleville's west end, its Third at le Grand Hameau with about a hundred men. Some thirty-four thousand men are ashore. Fifth Corps lost between two and three thousand killed, wounded and missing; the Sixteenth and the Hundred and Sixteenth about a thousand each; the Three Hundred and Fifty-second Division about twelve hundred. At a quarter to twelve the Eighteenth's First Battalion is committed to take over the mission of the Sixteenth's First.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

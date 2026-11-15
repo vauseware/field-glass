@@ -355,6 +355,10 @@ CHAPTERS = [
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of a
 # report or a veteran's memoir, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {'The landing', "Hagood's men", 'The river gate'}
+
 NARRATION = {
     "Fort Fisher": "An L of sand stood at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face ran some thirteen hundred feet from the river to the Northeast Bastion: a parapet twenty-five feet thick, with twenty-odd guns in barbette among fifteen traverses, each one a bombproof, a palisade before it and torpedo wires beyond. The sea face ran two-thirds of a mile down the beach to the Mound Battery, and a mile of sand plain lay between that and Battery Buchanan at the point. Colonel William Lamb had built it, and he commanded it.",
     "Christmas 1864": "Three weeks before, Butler and Porter had tried it. A powder ship was blown up off the fort at twenty minutes before two on the morning of the twenty-fourth of December, to no effect; sixty-four warships fired some ten thousand rounds that day, and as many again on Christmas Day. Curtis landed three miles north with five hundred men, and two hundred and fifty of the hundred and forty-second New York came within seventy-five yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and six hundred men were left upon the beach until the twenty-seventh.",
@@ -378,7 +382,7 @@ NARRATION = {
     "Surrender": "About ten o'clock the garrison surrendered at Buchanan, and Whiting gave up the fort to Terry: one hundred and twelve officers and one thousand nine hundred and seventy-one men, by Terry's count. The army's official loss was six hundred and sixty-four, the Navy's three hundred and ninety-three; the Confederates lost about five hundred killed and wounded, and the rest captured. The next morning the main magazine blew up and killed or wounded about two hundred more. Wilmington's last port was shut.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], at=at, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
 battle = dict(
     id="fort-fisher", name="Fort Fisher", date="1865-01-13", dateText="13 to 15 January 1865", place="Federal Point, below Wilmington, North Carolina",
     origin=dict(lat=LAT0, lon=LON0), extent=4000, start=D(13, "07:00"), end=END, sunrise="07:05", sunset="17:12", speed=60, lapse=7200, menPerDot=10,

@@ -44,7 +44,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 
 | Check | Fails when |
 | --- | --- |
-| fit | the line and the `beat` after it need more than the chapter's time on screen divided by `minPace`: the clock would have to run under that share of the chapter's pace to let the line end. A line with no current file is predicted from its script. A closing chapter is printed as a note, not a finding: the battle is over |
+| fit | the line and the `beat` after it need more than the chapter's time on screen divided by `minPace` (a chapter and the `joined` chapters after it are taken as one run, each line starting when its chapter does or the line before ends): the clock would have to run under that share of the chapter's pace to let the line end. A line with no current file is predicted from its script. A closing chapter is printed as a note, not a finding: the battle is over |
 | dead air | the gap from one line's speech to the next, chapter time plus tail and lead silence, passes `maxAir` s |
 | seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU. About 2 LU is ordinary sentence cadence: a line ends a median 1.2 LU under its integrated level and starts 0.8 LU over it |
 | no audio | a narrated battle has a chapter with no file |
@@ -52,7 +52,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 ## Reading the findings
 
 - Fix a take by regenerating it, not by editing the file: `tools/narrate.py` names files by what made them. A cut start or end, a click, a rate outlier or a quiet peak-capped line usually means a new generation of that line.
-- Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), join two chapters (`--join` lists the joins that fit), or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter). Fix dead air the same way.
+- Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), mark the next chapter `joined` in the battle's `make.py` (no characters; `--join` lists the joins that fit and how many seconds each title then waits), or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter). Fix dead air the same way.
 - The limits are Dave's calls. Change them in `narration.json` `audit`, never in the script, and never loosen one to turn a run green without saying so.
 
 ## Not covered
@@ -75,6 +75,6 @@ Each check was seen to fail on a broken copy of Bunker Hill's first line, swappe
 - Resampling to 48 kHz failed format.
 - `atempo=1.3` failed speaking rate and manifest.
 
-The fit check fails on 15 lines of the four narrated battles as they stand, from their files, and on 9 chapters of Saratoga from its text alone. `ELEVENLABS_API_KEY=invalid python3 tools/narrate.py saratoga` then stops with "nothing sent" before any request.
+The fit check fails on 7 lines of the four narrated battles as they stand, from their files (15 before the eight joins), and on 9 chapters of Saratoga from its text alone. `ELEVENLABS_API_KEY=invalid python3 tools/narrate.py saratoga` then stops with "nothing sent" before any request.
 
 After a change to `tools/narration-audit.mjs`, repeat one of these, then restore the file with `git checkout -- battles/<id>/audio/<file>`.

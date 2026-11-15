@@ -51,9 +51,10 @@ for (const entry of index) {
   for (const dt of [1 / 60, 0.1]) {
     const [next, lapsing] = advance(b, t, dt, speed, lapseOn);
     // app.js step: with Follow on and the first chapter's line still playing, the clock holds where it is when the frame
-    // would leave the chapter or the battle. Whether the voice is playing is up to the browser, so both clocks are possible.
-    const clocks = [next];
-    if (next >= b.endT || eventAt(b, next) !== eventAt(b, t)) clocks.push(t);
+    // would leave the chapter, or a run of joined chapters, or the battle. Whether the voice is playing is up to the
+    // browser, so both clocks are possible.
+    const clocks = [next], into = next < b.endT && eventAt(b, next);
+    if (!into || (into !== eventAt(b, t) && !into.joined)) clocks.push(t);
     for (const [i, t1] of clocks.entries()) {
       const held = i === 1, play = { box: state.box, slack: state.slack };
       const playBox = boxKey(followBox(play, b, t1, lookAhead(b, t1, speed, lapseOn), dt));

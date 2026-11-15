@@ -182,6 +182,10 @@ events = [
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
 # officer's letter or dispatch of the 1770s, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {'The breastwork', 'The first assault'}
+
 NARRATION = {
     "The march from Cambridge": "At nine o'clock on the night of the sixteenth of June, after a prayer upon Cambridge Common, Colonel Prescott marched about a thousand Massachusetts men, with entrenching tools and two field pieces, over Charlestown Neck. Upon Bunker Hill the officers disputed for the space of an hour which hill to fortify; they chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
     "Digging on Breed's Hill": "The work was begun at midnight upon a redoubt eight rods square, its walls six feet high, as Colonel Gridley had laid it out. Prescott twice walked down to the shore, to listen to the watch of the Somerset calling 'All's well'; the moon was four days past the full.",
@@ -228,7 +232,7 @@ battle = dict(
     sides=dict(american=dict(name="Americans (Prescott, Putnam)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                british=dict(name="British (Howe, Pigot)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
     features=features, units=units,
-    events=[dict(t=e[0], title=e[1], text=e[2], narration=NARRATION[e[1]], at=e[3], view=e[4], **({"speed": e[5]} if len(e) > 5 else {})) for e in events],
+    events=[dict(t=e[0], title=e[1], text=e[2], narration=NARRATION[e[1]], **({"joined": True} if e[1] in JOINED else {}), at=e[3], view=e[4], **({"speed": e[5]} if len(e) > 5 else {})) for e in events],
     outcome={"result": "British victory, at heavy cost", "losses": [["american", "115 killed, 305 wounded, 30 captured, Warren among the dead."], ["british", "226 killed, 828 wounded: about two in five of those engaged."]], "note": "American figures are from Ward's orderly book, British from Gage's return. Clinton: 'A few more such victories would have shortly put an end to British dominion in America.'"},
     sources=[
         "Richard Frothingham, <i>History of the Siege of Boston</i> (1849), chapters IV and V: the march, the redoubt 'eight rods square', the breastwork a hundred yards north, the fence six hundred feet behind the redoubt, the landing about one, the battle 'about half past three' to five, the Neck under the fire of the Glasgow, the Symmetry and the floating batteries, and the loss tables by regiment.",

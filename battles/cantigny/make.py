@@ -445,6 +445,10 @@ CHAPTERS = [
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of a
 # 1918 staff communiqué, numbers written as they are said. "Enemy" and "Boche" in the sources' words become "German".
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {'The first counter-attack', 'The morning attacks'}
+
 NARRATION = {
     "The guns register": "The First Division held the line before Cantigny under the French. By half past three the Twenty-eighth Infantry, Colonel Hanson Ely commanding, was in position on a jump-off line dug eight hundred metres west of the village, with two companies of the Eighteenth Infantry, three machine-gun companies and a company of engineers: three thousand five hundred and sixty-four men. In the village and north of it lay the Two Hundred and Seventy-first and Two Hundred and Seventy-second Reserve Infantry of the German Eighty-second Reserve Division. At four forty-five the batteries commenced firing for adjustment, a few shots each. 'Day quite clear. More so than usual.'",
     "Fire for destruction": "At five forty-five every gun was directed upon its target: three hundred and eighty-six guns and trench mortars, two hundred thousand rounds. The two hundred and twenty, two hundred and forty and two hundred and eighty millimetre howitzers and the heavy trench mortars turned Cantigny 'into a volcano', and by five forty-nine the observers could not see it for smoke. The twelve French Schneider tanks left their waiting positions at five fifty. Five German batteries replying between six thirteen and six thirty-five were smothered.",
@@ -463,7 +467,7 @@ NARRATION = {
     "The relief": "In the night the Sixteenth Infantry came up and relieved the Twenty-eighth and the Eighteenth; the relief was completed the next night. The division's records count one thousand and sixty-seven casualties for the three days: a hundred and ninety-nine killed, six hundred and fifty-two wounded, sixteen missing and two hundred gassed. Five German officers and two hundred and twenty-five men were taken. Pershing wrote on the twenty-eighth that the attack 'marks a distinct step forward in American participation in the war'.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

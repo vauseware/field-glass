@@ -10669,6 +10669,7 @@
    "title": "The first counter-attack",
    "text": "About five a counter-attack comes on from the north-east, out of the western tip of the Bois de Framicourt. At 5.10 it is caught by the barrage and goes to pieces. 'Counter Attack repulsed,' the artillery's journal has at 5.50.",
    "narration": "About five o'clock a counter-attack came on from the north-east, out of the western tip of the Bois de Framicourt. At ten minutes past five it was caught by the barrage and went to pieces. 'Counter Attack repulsed,' the artillery's journal recorded at five fifty.",
+   "joined": true,
    "at": [
     100,
     100
@@ -10708,6 +10709,7 @@
    "title": "The morning attacks",
    "text": "The infantry ran out of rockets before dawn and expected an attack. Two small counter-attacks, at six and at seven, are broken up by artillery and rifle fire. The hospitals report 600 men wounded in the whole division up to six. The German guns keep up their fire all day.",
    "narration": "The infantry had exhausted its rockets before dawn, and an attack was expected. Two small counter-attacks, the first at six o'clock and the second at seven, were broken up by artillery and rifle fire. The hospitals report six hundred men wounded in the whole division up to six o'clock. The German guns maintained their fire throughout the day.",
+   "joined": true,
    "at": [
     -450,
     850

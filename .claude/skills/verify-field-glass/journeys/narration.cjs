@@ -1,5 +1,6 @@
 // Narration (docs/specs/narration.md): the first chapter read as the opening ends, the clock held until a line finishes,
-// a label click reading its chapter and the next chapter read after it, pause and resume, Follow off and the Narration
+// a label click reading its chapter and the next chapter read after it, a joined chapter waiting for the line before it
+// while the clock runs on, pause and resume, Follow off and the Narration
 // slider at zero letting the clock run, a scrub stopping the line, ,warp and an unnarrated battle silent; the first
 // line of every other narrated battle.
 // Run: bash fg.sh drive <dir> journeys/narration.cjs
@@ -46,6 +47,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(!h.speaking && h2.t > h.t, `when Sunset's 9 s line ends the clock goes on (+${Math.round(h2.t - h.t)} s of battle time in 1 s)`);
   await p.waitForFunction(() => document.querySelector('#cap-title').textContent === 'Abbott', { timeout: 90000 }); await wait(300); const h3 = await st();
   ok(h3.voice === 16 && h3.speaking, `the next chapter is read as play reaches it (voice ${h3.voice}, "${h3.cap}")`);
+
+  // "The landing" is joined to "The fleet returns", whose 27 s line outlasts its 8 s chapter.
+  await label('The fleet returns'); await wait(500); const q0 = await st();
+  ok(q0.voice === 2 && q0.speaking && q0.cap === 'The fleet returns', `a label click reads "The fleet returns" (voice ${q0.voice})`);
+  await p.waitForFunction(() => fg.state().queued.length > 0, { timeout: 30000 }); await wait(300); const q1 = await st(); await wait(1500); const q2 = await st();
+  ok(q1.voice === 2 && q1.speaking && q1.queued[0] === 3, `entering the joined chapter does not cut the line before it: it waits (voice ${q1.voice}, queued ${q1.queued})`);
+  ok(q2.t > q1.t && q2.voice === 2, `the map does not wait: the clock runs on into "The landing" while the line before ends (+${Math.round(q2.t - q1.t)} s of battle time in 1.5 s)`);
+  ok(q1.cap === 'The fleet returns' && q2.cap === 'The fleet returns', `the caption stays with the voice until the joined line starts ("${q2.cap}")`);
+  await p.screenshot({ path: `${dir}/narration-2-joined.png` });
+  await p.waitForFunction(() => fg.state().voice === 3, { timeout: 40000 }); await wait(300); const q3 = await st();
+  ok(q3.speaking && !q3.queued.length && q3.cap === 'The landing', `when the line before ends, the joined chapter's line starts and its caption comes up ("${q3.cap}")`);
 
   await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) * 0.3); el.dispatchEvent(new Event('input', { bubbles: true })); });
   await wait(200); const i = await st();
