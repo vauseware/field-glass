@@ -39,7 +39,7 @@ npm run check      # validates every battle and self-checks sim.js
 
 ## Deploy
 
-`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json` and `terrain.json`
+`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, `sound.js`, the skins, the sound library in `sounds/` and each battle's `battle.json` and `terrain.json`
 into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
 
@@ -97,6 +97,20 @@ scrubber or an arrow key shows none, nor does the opening shot, which shows the 
 skipped. See [ADR-0010](docs/adr/0010-chapter-titles.md).
 Every unit carries its name when there is
 room; labels that would overlap are dropped, biggest unit first.
+
+## Sound
+
+The battle plays a quiet mood track on desktop, heard as an observer above the field would hear it: distant, low and
+muffled ([ADR-0021](docs/adr/0021-battle-sound.md)). Muskets, rifles, guns, machine guns, horses, aircraft and the
+transports over a drop zone sound as the replay shows them, panned to where they are on screen and muffled the further
+they are from its centre, over a bed of wind and far-off guns. Paused or scrubbing, it is silent. The speaker on the bar
+or `m` mutes; the Sound slider in Settings sets the level. Nothing plays until the first Play.
+
+`sound.js` holds it: `listen` turns the units and the camera into cues each frame, and the engine plays each cue from
+its pool in `sounds/<era>/manifest.json`, the era's takes, or `common`'s when the era has none. A World War side plays
+its kit's takes for rifles, machine guns and guns, never another nation's, and is silent where its kit has none yet;
+`npm run check` lists those gaps. The takes are chosen by ear in `tools/sound-audition/` and exported with its
+`export_pools.py`; the credits for every CC BY take show in the Sources dialog.
 
 ## Skins
 
@@ -221,6 +235,7 @@ than a day; one battle uses one form throughout.
 | `trees` | `density` in trees per square metre; `clear` is a list of polygons left bare, such as a summit |
 | `fields` | polygons of cleared farmland, tinted lighter and kept free of trees |
 | `sources[]` | shown in the Sources dialog |
+| `sound` | `{ kit: { side: "us" } }` in a World War battle: which nation's weapons each side is heard with (`us`, `uk`, `fr`, `de`). `npm run check` fails a World War side without one |
 
 Unit types: `infantry`, `light_infantry`, `militia`, `riflemen`, `cavalry`, `artillery`, `armor`.
 An `armor` unit's `strength` counts vehicles, not men: one dot per vehicle whatever `menPerDot` is, about

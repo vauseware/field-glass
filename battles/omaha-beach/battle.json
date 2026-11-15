@@ -127961,5 +127961,11 @@
   "Places: OpenStreetMap contributors (ODbL) for the strongpoints, villages, churches and memorials. WN 63 to WN 71 are placed from Maps V and VI or a description, within 200 to 300 m. The sector boundaries and each company's touchdown are read from Maps V and VI, within 100 to 150 m; the midnight positions from Map IX, within 400 m. Sunrise 05:59 and sunset 22:05 from the NOAA formulae.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m. A surface model, which sets the sea to 0: its coast is the high-water line of 1944, and the tidal flat is built seaward of it as a straight 1:50 slope 274 m wide (300 yards). The sea is drawn every five to thirty minutes at the tide's height on that slope.",
   "Placed by inference, not from the sources: the obstacle rows' runs and gaps, drawn as rows of posts; the roads, through the villages and up the DEM's valley floors; the bocage, drawn as fields without its hedgerows; the shingle bank and the sea wall along the high-water line; the strengths of the boat sections, the follow-up battalions, the engineers, the guns and every German unit; the destroyers' stations, and Carmick and Doyle as the two that closed in; the craft drawn at each landing; the 352nd's batteries, placed toward the map's south edge; the routes between recorded places; the 916th's reserve marching from Formigny into St-Laurent; II./915's road in from the south-east; when WN 62, WN 66, WN 68 and the D-1 strongpoints stopped firing, which is not recorded; where the follow-up battalions landed beyond the beach the sources name; and L Company, 16th, standing for the 3rd Battalion's 100 men at le Grand Hameau. The tanks Taylor sent to E-3 are not drawn moving there."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "us": "us",
+   "german": "de"
+  }
+ }
 }

@@ -316,5 +316,7 @@ WHEN = {"Frühlingswind": "4:00 AM", "Out of Faïd Pass": "6:30 AM", "Hightower 
         "The decision is yours": "2:30 PM", "Off the hills": "about 10 PM", "Caught on the plain": "about 7:00 AM"}  # chapter times the sources record; the story gives the others to the nearest hour
 for e in battle["events"]:
     if e["title"] in WHEN: e["when"] = WHEN[e["title"]]
+# Sound kits (docs/specs/battle-sound.md): which nation's weapons each side is heard with.
+battle["sound"] = {"kit": {"american": "us", "german": "de"}}
 json.dump(battle, open("battles/sidi-bou-zid/battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "american" for u in units), "US,", sum(u["side"] == "german" for u in units), "German ),", len(events), "events,", len(features), "features")

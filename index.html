@@ -55,12 +55,14 @@
   #top h1 { margin: 0; font: 400 23px/1.15 var(--fell); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   :is(#info-btn, #top-close) { flex: none; min-height: 44px; padding: 6px 14px; font-size: 17px; }
   /* Icon buttons: the glyph is a mask filled with the button's own colour, so every skin's dress inks it. */
-  :is(#info-btn, #home, #fullscreen-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
-  :is(#info-btn, #home, #fullscreen-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+  :is(#info-btn, #home, #fullscreen-btn, #sound-btn) { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+  :is(#info-btn, #home, #fullscreen-btn, #sound-btn, #immersive-btn)::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
   #info-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='none' stroke='%23000' stroke-width='2'/><circle cx='12' cy='7.2' r='1.5'/><rect x='10.9' y='10' width='2.2' height='8' rx='0.6'/></svg>"); }
   #fullscreen-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   #fullscreen-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v6H3M15 3v6h6M21 15h-6v6M3 15h6v6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   #fullscreen-btn[hidden] { display: none; }
+  #sound-btn { flex: none; --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 9h4l5-4v14l-5-4H4z' fill='%23000'/><path d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>"); }
+  #sound-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 9h4l5-4v14l-5-4H4z' fill='%23000'/><path d='M16 9l6 6M22 9l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>"); }
   #immersive-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2.5' y='4.5' width='19' height='15' rx='1.5' fill='none' stroke='%23000' stroke-width='2'/><path d='M5 17l5-6 3.5 4 2-2.2L19 17' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/><circle cx='16' cy='8.5' r='1.6'/></svg>"); flex: none; position: relative; min-height: 44px; padding: 6px 14px 6px 44px; font-size: 18px; }
   #immersive-btn::before { position: absolute; left: 12px; top: 50%; margin-top: -12px; }
   #home { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M2.5 11.5 12 3l9.5 8.5M5.5 9.5V21h5v-6h3v6h5V9.5' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>"); }
@@ -641,6 +643,7 @@
   <button id="play" aria-label="Play">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>
   <button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
+  <button id="sound-btn" aria-label="Mute" aria-pressed="false"></button>
   <button id="fullscreen-btn" aria-label="Full screen" aria-pressed="false"></button>
   <button id="immersive-btn" aria-label="Immersive mode">Immersive</button>
 </footer>
@@ -673,6 +676,7 @@
 <dialog id="sources">
   <h2>Sources</h2>
   <ol id="src-list"></ol>
+  <section id="src-sounds" hidden><h3>Sounds</h3><ul id="src-sound-list"></ul></section>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 

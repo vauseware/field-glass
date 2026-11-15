@@ -1,9 +1,10 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
+import { ERAS, listen, poolFor, SYNTHS, ONE_SHOTS, LOOPS, LONG } from '../sound.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
@@ -183,7 +184,74 @@ for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1
 assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
 console.log('sim.js: ok');
 
+// sound.js: what the mix hears, and which takes a cue resolves to.
+{
+  const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 10, sides: { a: {}, b: {} }, sound: { kit: { a: 'us', b: 'de' } }, units: [
+    { id: 'line', side: 'a', type: 'infantry', strength: 500, keys: [{ t: '07:00', x: -100, y: 0, state: 'firing' }] },
+    { id: 'guns', side: 'b', type: 'artillery', strength: 20, keys: [{ t: '07:00', x: 100, y: 0, state: 'firing' }] },
+    { id: 'horse', side: 'a', type: 'cavalry', strength: 300, keys: [{ t: '07:00', x: 0, y: 0, state: 'line' }, { t: '07:10', state: 'charge' }, { t: '07:20', x: 500, y: 0 }] },
+  ] });
+  const view = { sx: x => x + 500, sy: y => 300 - y, W: 1000, H: 600 }, last = new Map();
+  const hear = t => { for (const u of sb.units) u.pose = unitAt(u, T(t)); return listen(sb, 'percussion', T(t), sb.units, view, last); };
+  const a = hear('07:05'), cues = a.shots.map(s => s.cue).sort();
+  assert.deepEqual(cues, ['gun', 'volley'], `a firing line and a firing battery are heard as volley and gun (${cues})`);
+  assert.ok(a.shots.find(s => s.cue === 'volley').pan < 0 && a.shots.find(s => s.cue === 'gun').pan > 0, 'each pans to its side of the screen');
+  assert.equal(a.loops.length, 0, 'a standing squadron makes no sound');
+  const b = hear('07:12');
+  assert.ok(b.loops.some(l => l.cue === 'hooves') && b.once.some(o => o.cue === 'bugle'), 'a charge brings hooves and the bugle, once');
+  assert.ok(!hear('07:13').once.length, 'and the bugle does not sound again while the charge goes on');
+  const ww = listen(sb, 'ww2', T('07:05'), sb.units, view, new Map());
+  assert.ok(ww.shots.some(s => s.cue === 'mg' && s.kit === 'us') && ww.shots.some(s => s.cue === 'heavy'), 'in the World Wars a firing line adds the machine gun of its kit, and guns their shell bursts');
+  const far = listen(sb, 'percussion', T('07:05'), sb.units, { ...view, sx: x => x + 5000 }, new Map());
+  assert.ok(far.shots.every(s => s.w < a.shots.find(q => q.cue === s.cue).w && s.d > 1), 'off screen, a fight is heard faintly and far');
+  const lib = { common: [{ cue: 'field', file: 'c.m4a' }], ww2: [{ cue: 'volley', kit: 'us', file: 'u.m4a' }, { cue: 'heavy', file: 'h.m4a' }, { cue: 'field', file: 'w.m4a' }] };
+  assert.deepEqual(poolFor(lib, 'ww2', 'volley', 'us').map(m => m.file), ['u.m4a'], 'a kit plays its own takes');
+  assert.deepEqual(poolFor(lib, 'ww2', 'volley', 'de'), [], 'and never another nation\'s rifle');
+  assert.deepEqual(poolFor(lib, 'ww2', 'heavy', 'de').map(m => m.file), ['h.m4a'], 'a cue with no kit takes falls back to the era');
+  assert.deepEqual(poolFor(lib, 'flintlock', 'field', null).map(m => m.file), ['c.m4a'], 'and an era without the cue to common');
+}
+console.log('sound.js: ok');
+
+// The sound library (docs/specs/battle-sound.md): every take is there, allowed, short and small; synths are real generators;
+// the World Wars play recordings only. Gaps in a kit's pools are listed, not failed: the library is built out as recordings are found.
 let bad = 0;
+{
+  const LICENCE = /^(own|CC0-1\.0|PD|CC-BY-\d\.\d|CC-BY-SA-\d\.\d)$/, eras = ['common', ...new Set(Object.values(ERAS))], gaps = [];
+  for (const era of eras) {
+    const path = `sounds/${era}/manifest.json`, problems = [];
+    if (!existsSync(path)) { console.log(`sounds/${era}: no manifest`); continue; }
+    const m = JSON.parse(readFileSync(path, 'utf8'));
+    for (const e of m) {
+      const name = e.file ?? `synth ${e.synth}`;
+      if (![...ONE_SHOTS, ...LOOPS, 'field', 'march', 'drum', 'advance', 'wheels', 'fallback', 'cheer'].includes(e.cue)) problems.push(`${name}: unknown cue ${e.cue}`);
+      if (e.synth) {
+        if (!SYNTHS[e.synth]) problems.push(`synth ${e.synth}: no generator of that name in sound.js`);
+        if (era === 'great-war' || era === 'ww2') problems.push(`synth ${e.synth}: the World Wars play recordings only`);
+        continue;
+      }
+      if (!existsSync(`sounds/${era}/${e.file}`)) { problems.push(`${e.file}: missing`); continue; }
+      if (!LICENCE.test(e.licence ?? '')) problems.push(`${e.file}: licence ${e.licence} not allowed`);
+      const long = LONG.has(e.cue), kb = statSync(`sounds/${era}/${e.file}`).size / 1024;
+      if (e.seconds > (long ? 30 : 10) + 0.05) problems.push(`${e.file}: ${e.seconds} s, over ${long ? 30 : 10} s`);
+      if (kb > (long ? 500 : 200)) problems.push(`${e.file}: ${kb.toFixed(0)} KB, over ${long ? 500 : 200} KB`);
+      if ((era === 'great-war' || era === 'ww2') && e.kit && !e.equipment) problems.push(`${e.file}: a kit's take names its equipment`);
+    }
+    console.log(`sounds/${era}: ${m.length} takes${problems.length ? '' : ', ok'}`);
+    for (const p of problems) console.log('  ! ' + p);
+    bad += problems.length;
+  }
+  const lib = Object.fromEntries(eras.filter(e => existsSync(`sounds/${e}/manifest.json`)).map(e => [e, JSON.parse(readFileSync(`sounds/${e}/manifest.json`, 'utf8'))]));
+  for (const entry of JSON.parse(readFileSync('battles/index.json', 'utf8'))) {
+    const era = ERAS[entry.war];
+    if (era !== 'great-war' && era !== 'ww2') continue;
+    const b = JSON.parse(readFileSync(`battles/${entry.id}/battle.json`, 'utf8')), kit = b.sound?.kit ?? {};
+    for (const side of Object.keys(b.sides)) if (!kit[side]) { console.log(`  ! ${entry.id}: side ${side} has no sound kit`); bad++; }
+    for (const k of new Set(Object.values(kit))) for (const cue of ['volley', 'mg', 'gun'])
+      if (!poolFor(lib, era, cue, k).length) gaps.push(`${entry.id} ${k} ${cue}`);
+  }
+  if (gaps.length) console.log(`sound gaps, silent until a recording is found: ${gaps.join(', ')}`);
+}
+
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
 for (const entry of index) {
   const { id } = entry;

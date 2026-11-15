@@ -3,6 +3,7 @@ import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropA
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
+import { ERAS, soundFor, library, credits } from './sound.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#map'), ctx = canvas.getContext('2d');
@@ -16,7 +17,8 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions') };
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
+  soundBtn: $('#sound-btn'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -28,13 +30,16 @@ const smoke = [], pops = [], placed = []; // placed: label boxes drawn this fram
 let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are kept for reuse
 let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
 let opening = null, openingDue = false; // the opening shot while it runs, { e, wide, target, beats, hold }; due: the next Play runs it
+let snd = null; // the battle's sound (sound.js), silent until the first Play
 
 // ---------- loading ----------
 
 async function loadBattle(id) {
-  const [raw, terrain] = await Promise.all([
+  const era = ERAS[list.find(e => e.id === id)?.war];
+  const [raw, terrain, lib] = await Promise.all([
     fetch(`battles/${id}/battle.json`).then(r => r.json()),
     fetch(`battles/${id}/terrain.json`).then(r => r.json()),
+    library(era), // the sound manifests only; the takes load on the first Play
   ]);
   const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('theme'));
   if (theme !== themeFor(b)) theme.preview?.(b); // ?theme= tries a skin on another war's battle: the skin may recolour the sides
@@ -71,6 +76,15 @@ async function loadBattle(id) {
     }).join('') + (o.note ? `<p class="note">${o.note}</p>` : '');
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
+  snd = soundFor(b, era, lib); hearPrefs();
+  const credit = credits(lib, era, b);
+  ui.srcSounds.hidden = !credit.length;
+  ui.srcSoundList.replaceChildren(...credit.map(m => { // manifest text, so as text, never markup
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = m.source; a.textContent = m.title; a.target = '_blank'; a.rel = 'noopener';
+    li.append(a, ` by ${m.author}, ${m.licence.replace(/^CC-BY-SA-/, 'CC BY-SA ').replace(/^CC-BY-/, 'CC BY ')}${m.equipment ? `: ${m.equipment}${m.standIn ? ' (stand-in)' : ''}` : ''}.`);
+    return li;
+  }));
   const v = b.view ?? { x: 0, y: 0, width: b.extent };
   cam = { x: v.x, y: v.y, zoom: Math.min(W, H) / v.width }; framing = {};
   ui.follow.checked = ui.lapse.checked = true;
@@ -318,6 +332,7 @@ function startOpening() {
   for (let i = 0; i < 400; i++) updateCamera(0.1);
   opening = { e: 0, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats: BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'] };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
+  snd?.start();
   ui.opening.hidden = false; document.body.classList.add('opening'); showTitle(null);
   setPlaying(true);
   stepOpening(0);
@@ -924,6 +939,19 @@ function bindPrefs() {
 }
 bindPrefs();
 
+// Sound: the speaker on the bar and `m` mute and unmute; the Sound slider in Settings sets the level. On is stored as
+// fieldglass.sound, the level with the other volumes in fieldglass.volume.
+let soundOn = true;
+try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
+function hearPrefs() {
+  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', soundOn ? 'Mute' : 'Unmute');
+  snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
+}
+ui.soundBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('fieldglass.sound', soundOn ? 'on' : 'off'); } catch {} if (soundOn) snd?.start(); hearPrefs(); };
+ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => snd?.resume(), { capture: true });
+hearPrefs();
+
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
 // before loadBattle settles the hash, so a ,warp screenshot never shows it.
 {
@@ -939,6 +967,7 @@ function setPlaying(v) { playing = v; ui.play.textContent = v ? '❚❚' : '▶'
 function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; }
 
 ui.play.onclick = () => {
+  snd?.start(); // browsers allow sound only after a gesture
   if (!playing) setDrawer(false);
   if (!playing && openingDue) return startOpening();
   if (!playing && t >= B.endT) seek(B.startT);
@@ -962,6 +991,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'f') ui.follow.click();
   else if (e.key === 't') ui.lapse.click();
   else if (e.key === 'c') ui.titles.click();
+  else if (e.key === 'm') ui.soundBtn.click();
   else if (e.key === 'i' && !document.querySelector('dialog[open]')) setImmersive(!immersive());
 });
 
@@ -987,7 +1017,11 @@ resize();
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
-  if (B) { step(dt); draw(); updateHud(dt); }
+  if (B) {
+    const scrubbed = quiet; // read before updateHud clears it: a jump of the clock is silent until play goes on
+    step(dt); draw(); updateHud(dt);
+    snd?.frame(opening ? 'opening' : playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H }, dt);
+  }
   requestAnimationFrame(frame);
 }
 
@@ -1006,4 +1040,5 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
+  sound: () => snd?.debug() ?? null,
 };

@@ -1063,5 +1063,7 @@ battle = dict(
         "Terrain: " + T["source"] + ", 30 m, sampled to 31 m.",
     ],
 )
+# Sound kits (docs/specs/battle-sound.md): which nation's weapons each side is heard with.
+battle["sound"] = {"kit": {"british": "uk", "french": "fr", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "events,", len(features), "features,", len(FIELDS), "fields")

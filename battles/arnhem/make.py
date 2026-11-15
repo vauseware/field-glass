@@ -917,6 +917,8 @@ battle = dict(
     features=features, units=units, events=events, tints=TINTS,
     outcome=OUTCOME, sources=SOURCES,
 )
+# Sound kits (docs/specs/battle-sound.md): the Polish brigade carried British weapons.
+battle["sound"] = {"kit": {"british": "uk", "polish": "uk", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(channel), "river cells, river from", RIVER[0], "to", RIVER[-1])
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

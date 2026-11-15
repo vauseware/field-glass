@@ -1,6 +1,8 @@
 # Battle sound: a sound library per era, and the agent that gathers it
 
-**Status:** draft
+**Status:** active. Playback shipped with the library as it stands ([ADR-0021](../adr/0021-battle-sound.md)), which
+records where the build differs from this spec. Still to build: the movement cues and `cheer` once Dave records them,
+horse gaits, vehicle din, the World War kits' missing takes, and music if it comes in.
 
 ## Why
 

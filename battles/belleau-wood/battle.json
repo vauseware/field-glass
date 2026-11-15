@@ -20366,5 +20366,12 @@
   "Woods, roads, the railway and places from OpenStreetMap (ODbL); the wood is the memorial park's outline. Hills 126, 133, 142, 169, 176 and 181, the Pavilion and Triangle Farm are placed from the sources' text and the surface model, within 150 to 400 m. Sunrise and sunset computed for the place and date, French summer time.",
   "Placed by inference, not from the sources: the Germans in the wheat at Les Mares Farm on 3 June as the 197th Division, which held Hill 164 by the farm that morning; the 45th Company's way up to Hill 142 on the evening of 6 June, where its 73 casualties are drawn; the 7th Infantry's battalions, 1st at the west edge, 2nd at Hill 181 and then the south-east corner, 3rd in Bouresches, so that 3/5 relieves the 1st in the north; the 28th Division leaving the map on the night of 16 June, when the 87th relieves the 237th. To keep the replay moving, the 12 June attack is drawn going forward from 4.30, the 13 June attack breaking at four, the 7th Infantry's second attack lasting an hour, and the Baden battalions of 11 June coming in from east of the railway.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 17.5 m. A surface model: the wood and the villages stand 10 to 25 m above the ground."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "french": "fr",
+   "german": "de"
+  }
+ }
 }

@@ -10762,5 +10762,12 @@
   "War Department, <i>Histories of Two Hundred and Fifty-One Divisions of the German Army</i> (Washington, 1920): the 82nd and 25th Reserve Divisions.",
   "Woods, roads and places from OpenStreetMap (ODbL).",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 15 m."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "french": "fr",
+   "german": "de"
+  }
+ }
 }

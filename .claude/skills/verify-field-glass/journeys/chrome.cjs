@@ -31,7 +31,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 880 : 630;
+    const need = v.width === 1536 ? 822 : 572; // 58 px less since the speaker joined the bar (ADR-0021)
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const sw = await p.evaluate(() => {
@@ -84,7 +84,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const fs0 = await fsBtn();
   await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs1 = await fsBtn(); await shot('3c-fullscreen');
   await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs2 = await fsBtn();
-  ok(!fs0.hidden && fs0.after === 'settings-btn' && fs0.label === 'Full screen' && fs0.pressed === 'false', `#fullscreen-btn shows after #${fs0.after}, named "${fs0.label}", aria-pressed ${fs0.pressed}`);
+  ok(!fs0.hidden && fs0.after === 'sound-btn' &&fs0.label === 'Full screen' && fs0.pressed === 'false', `#fullscreen-btn shows after #${fs0.after}, named "${fs0.label}", aria-pressed ${fs0.pressed}`);
   if (fs1.fs) ok(fs1.label === 'Exit full screen' && fs1.pressed === 'true' && !fs2.fs && fs2.label === 'Full screen' && fs2.pressed === 'false',
     `a click goes full screen ("${fs1.label}", aria-pressed ${fs1.pressed}); a second click leaves it (full screen ${fs2.fs}, "${fs2.label}", aria-pressed ${fs2.pressed})`);
   else ok(fs1.calls === 1 && fs1.label === 'Full screen' && fs1.pressed === 'false',
