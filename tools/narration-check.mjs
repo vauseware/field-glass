@@ -49,8 +49,8 @@ function namesMissing(text, script) {
   return [...names].filter(n => !script.includes(n));
 }
 
-export function spokenHash(model, voiceId, chain, script) {
-  return createHash('sha256').update(`${model}\n${voiceId}\n${chain}\n${script}`).digest('hex').slice(0, 16);
+export function spokenHash(...parts) { // as tools/narrate.py names a chapter's file
+  return createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 16);
 }
 
 export function checkNarration(dir, raw, war) {
@@ -68,9 +68,9 @@ export function checkNarration(dir, raw, war) {
   if (manifest.chapters.length !== raw.events.length) problems.push(`audio/manifest.json lists ${manifest.chapters.length} chapters, the battle has ${raw.events.length}`);
   raw.events.forEach((ev, i) => {
     const line = manifest.chapters[i];
-    const want = `${spokenHash(config.speechModel, voice.voiceId, voice.filter ?? '', ev.narration || ev.text)}.m4a`;
+    const want = `${spokenHash(config.speechModel, voice.voiceId, voice.filter ?? '', config.encoding.version, ev.narration || ev.text)}.m4a`;
     if (!line) return;
-    if (line.file !== want) problems.push(`"${ev.title}": its audio is for an older script or voice (run tools/narrate.py)`);
+    if (line.file !== want) problems.push(`"${ev.title}": its audio is for an older script, voice or encoding (run tools/narrate.py)`);
     else if (!existsSync(`${dir}/audio/${line.file}`)) problems.push(`"${ev.title}": audio/${line.file} is missing`);
   });
   return problems;

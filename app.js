@@ -367,6 +367,14 @@ function speak(ev) {
   voice.audio.play().catch(() => { if (voice.ev === ev) voice.ev = null; }); // blocked or missing: play on without it
 }
 ui.narrationVol.addEventListener('input', () => { voice.audio.volume = level(); });
+// The caption page the voice has reached, by the share of the chapter's characters before each page. The clock holds
+// for the voice, so paging by battle time would show the last page while the first is still being read.
+function voicePage(weights) {
+  const a = voice.audio, done = a.ended ? 1 : a.currentTime / (a.duration || Infinity), total = weights.reduce((x, y) => x + y, 0);
+  let i = 0, before = weights[0];
+  while (i < weights.length - 1 && before / total <= done) before += weights[++i];
+  return i;
+}
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { if (opening) endOpening(); }, { capture: true });
 
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
@@ -785,7 +793,7 @@ function updateHud(dt) {
     markOn();
   }
   if (!capWeights) pageCaption(curEvent);
-  if (curEvent) turnPage(captionPage(B, curEvent, t, capWeights));
+  if (curEvent) turnPage(voice.ev === curEvent ? voicePage(capWeights) : captionPage(B, curEvent, t, capWeights));
   linkStates(capLinks); linkStates(rowLinks);
   if (turned && !quiet && !opening) showTitle(curEvent);
   quiet = false;

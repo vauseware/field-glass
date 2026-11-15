@@ -11,7 +11,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const p = await br.newPage(); await p.setViewport({ width: 1440, height: 900 });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  const st = () => p.evaluate(() => ({ ...fg.state(), cap: document.querySelector('#cap-title').textContent }));
+  const st = () => p.evaluate(() => { const pips = [...document.querySelectorAll('#cap-pips i')];
+    return { ...fg.state(), cap: document.querySelector('#cap-title').textContent, page: pips.findIndex(i => i.classList.contains('on')), pages: pips.length }; });
   const open = async hash => {
     await p.goto('about:blank'); // a new hash for the same battle would not reload it
     await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
@@ -26,11 +27,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(a.voice === 0 && a.speaking, `the first chapter is read as the opening ends (voice ${a.voice}, "${a.cap}")`);
   ok(b.speaking && b.voice === 0 && b.cap === a.cap, `the clock holds in "${b.cap}" while its 37 s line plays (${Math.round(b.t - a.t)} s of battle time in 4 s)`);
   await p.screenshot({ path: `${dir}/narration-1-held.png` });
+  ok(b.pages > 1 && b.page === 0, `the caption stays on page 1 of ${b.pages} while the voice reads it, though the clock has reached the chapter's end`);
 
   await p.click('#play'); const c = await st(); await wait(1000); const d = await st();
   ok(!c.playing && !c.speaking && c.voice === 0 && d.t === c.t, 'Pause stops the voice and the clock; the line is kept');
   await p.click('#play'); await wait(500); const e = await st();
   ok(e.playing && e.speaking && e.voice === 0, 'Play resumes the same line');
+  await wait(22000); const e2 = await st();
+  ok(e2.voice === 0 && e2.page > 0, `the caption turns with the voice: page ${e2.page + 1} of ${e2.pages} about 26 s into a 37 s line`);
 
   await p.keyboard.press('f'); await wait(2500); const f = await st();
   ok(!f.follow && f.t > e.t && f.cap !== e.cap, `with Follow off the clock runs on past the line ("${f.cap}")`);

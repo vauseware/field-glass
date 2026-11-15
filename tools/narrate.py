@@ -4,16 +4,21 @@
   python3 tools/narrate.py fort-fisher [more ids] [--dry-run]
 
 Each chapter's script is its `narration`, or its `text` when it has none. The voice is the one in narration.json for
-the battle's war. Every file is named by a hash of what made it, so a rerun sends only the chapters whose script, voice,
-model or filter changed, and files no chapter uses any more are removed. battles/<id>/audio/manifest.json gives the page
-each chapter's file and length.
+the battle's war. ElevenLabs' own MP3 of each script is kept in battles/<id>/audio-src/, which git ignores, so a change
+of filter or encoding costs no characters. Every file is named by a hash of what made it, so a rerun sends only the
+scripts whose text, voice or model changed, and files no chapter uses any more are removed.
+battles/<id>/audio/manifest.json gives the page each chapter's file and length.
+
+Encoding (narration.json `encoding`): the voice's filter, then one fixed gain to the loudness target, measured in a
+first pass, so nothing is compressed or limited; a chapter whose peaks would pass the ceiling sits lower instead.
+Then mono AAC from Apple's encoder (aac_at, so macOS only) at the source's sample rate: ffmpeg's own AAC encoder
+overshoots full scale on this voice's plosives.
 """
 import argparse
 import hashlib
 import json
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,11 +26,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 from elevenlabs import post  # noqa: E402
 
 PRICE_PER_1000 = 0.08  # Eleven v4 past the plan's allowance, US dollars
-LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11"
 
 
-def spoken_hash(model, voice_id, chain, script):
-    return hashlib.sha256(f"{model}\n{voice_id}\n{chain}\n{script}".encode()).hexdigest()[:16]
+def spoken_hash(*parts):
+    return hashlib.sha256("\n".join(str(p) for p in parts).encode()).hexdigest()[:16]
 
 
 def voice_for(config, war):
@@ -44,18 +48,22 @@ def seconds(path):
 
 
 def speak(model, voice, script, before, after, dest):
-    audio = post(f"/text-to-speech/{voice['voiceId']}", {
+    dest.write_bytes(post(f"/text-to-speech/{voice['voiceId']}", {
         "text": script,
         "model_id": model,
         "previous_text": before,
         "next_text": after,
-    }, "?output_format=mp3_44100_192", raw=True)
-    chain = ",".join(f for f in (voice.get("filter"), LOUDNESS) if f)
-    with tempfile.NamedTemporaryFile(suffix=".mp3") as raw:
-        raw.write(audio)
-        raw.flush()
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw.name, "-ac", "1", "-af", chain,
-                        "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(dest)], check=True)
+    }, "?output_format=mp3_44100_192", raw=True))
+
+
+def encode(src, voice, enc, dest):
+    pre = [voice["filter"]] if voice.get("filter") else []
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", ",".join(pre + ["ebur128=peak=true:framelog=quiet"]), "-f", "null", "-"],
+                           capture_output=True, text=True, check=True).stderr
+    level = {k: float(line.split()[1]) for line in probe.splitlines() for k in ("I:", "Peak:") if line.strip().startswith(k)}
+    gain = min(enc["lufs"] - level["I:"], enc["truePeak"] - level["Peak:"])  # quieter than the target rather than limited
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-ac", "1", "-af", ",".join(pre + [f"volume={gain:.2f}dB"]), "-ar", str(enc["sampleRate"]),
+                    "-c:a", "aac_at", "-b:a", enc["bitrate"], "-movflags", "+faststart", str(dest)], check=True)
 
 
 def narrate(config, war, battle_id, dry_run):
@@ -63,18 +71,24 @@ def narrate(config, war, battle_id, dry_run):
     battle = json.loads((folder / "battle.json").read_text())
     voice = voice_for(config, war)
     model = config["speechModel"]
-    audio = folder / "audio"
+    enc = config["encoding"]
+    audio, cache = folder / "audio", folder / "audio-src"
     scripts = [ev.get("narration") or ev["text"] for ev in battle["events"]]
-    files = [f"{spoken_hash(model, voice['voiceId'], voice.get('filter', ''), s)}.m4a" for s in scripts]
+    sources = [cache / f"{spoken_hash(model, voice['voiceId'], s)}.mp3" for s in scripts]
+    files = [f"{spoken_hash(model, voice['voiceId'], voice.get('filter', ''), enc['version'], s)}.m4a" for s in scripts]
     todo = [i for i, f in enumerate(files) if not (audio / f).exists()]
-    chars = sum(len(scripts[i]) for i in todo)
-    print(f"{battle_id}: {len(todo)} of {len(files)} chapters to generate, {chars} characters (${chars / 1000 * PRICE_PER_1000:.2f} past the plan)")
+    asks = [i for i in todo if not sources[i].exists()]
+    chars = sum(len(scripts[i]) for i in asks)
+    print(f"{battle_id}: {len(todo)} of {len(files)} chapters to make, {len(asks)} to generate, {chars} characters (${chars / 1000 * PRICE_PER_1000:.2f} past the plan)")
     if dry_run:
         return chars
     audio.mkdir(exist_ok=True)
+    cache.mkdir(exist_ok=True)
     for i in todo:
-        print(f"  {i + 1:2}. {battle['events'][i]['title']}")
-        speak(model, voice, scripts[i], scripts[i - 1] if i else None, scripts[i + 1] if i + 1 < len(scripts) else None, audio / files[i])
+        print(f"  {i + 1:2}. {battle['events'][i]['title']}{'' if i in asks else ' (from audio-src)'}")
+        if i in asks:
+            speak(model, voice, scripts[i], scripts[i - 1] if i else None, scripts[i + 1] if i + 1 < len(scripts) else None, sources[i])
+        encode(sources[i], voice, enc, audio / files[i])
     manifest = {"model": model, "voice": voice["voiceId"],
                 "chapters": [{"file": f, "seconds": seconds(audio / f)} for f in files]}
     (audio / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
