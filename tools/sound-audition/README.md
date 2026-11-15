@@ -34,7 +34,8 @@ blocks.
 | `refs/` | First pass: freesound recordings for the shared cues (wind, rumble, cannon, volley, and so on). |
 | `refs2/` | Second pass: real WW1 and WW2 equipment by nation and weapon family (rows `A*`, `US*`, `UK*`, `DE*`, `W*`). |
 | `refs3/` | Third pass: thin and empty World War rows, distant recordings first. Its README lists every search per row, and the rows that still have nothing. |
-| `fetch_refs.py`, `fetch_refs2.py`, `fetch_refs3.py` | The scripts that searched for and fetched each pass. |
+| `refs4/` | Fourth pass: the rows the third pass left empty, searched again with Commons video. Some clips are a film's whole sound track, waiting for a span to cut. |
+| `fetch_refs.py` to `fetch_refs4.py` | The scripts that searched for and fetched each pass. |
 | `pools-2026-11-14.txt` | Dave's picks per cue, copied from the page's summary on 2026-11-14. The library in `sounds/` is built from it. `pools-2026-11-13.txt` is the earlier set. |
 | `export_pools.py` | Writes the picks into `sounds/<era>/` with each era's `manifest.json`. See below. |
 | `make_credits.py`, `CREDITS-2026-11-14.md` | Credits for every clip in a pools file, and the file it wrote for the 2026-11-14 picks. |
@@ -144,15 +145,15 @@ Start a new pass rather than re-running an old one. A script's `fetch` rewrites 
 `manifest.json` and `README.md` from its `PICKS` list, which would undo the hand trims (`-t` files)
 and cuts (`1b`, `2a` files) made since.
 
-1. Copy the latest script to the next number, for example `fetch_refs4.py`. Point `REFS` at `refs4`
-   and `CANDIDATES` at `candidates4.json`, and edit `ROWS` (the searches) for the rows you need.
+1. Copy the latest script to the next number, for example `fetch_refs5.py`. Point `REFS` at `refs5`
+   and `CANDIDATES` at `candidates5.json`, and edit `ROWS` (the searches) for the rows you need.
 2. Put the freesound API key in `~/.config/freesound/api_key`. The scripts read it from there and send
    it only to freesound.org. Never put the key in this folder.
-3. Run `python3 -I fetch_refs4.py search`, then `show <row>` and `info <source> <id>` to read the
+3. Run `python3 -I fetch_refs5.py search`, then `show <row>` and `info <source> <id>` to read the
    candidates. Reject anything that describes incoming fire.
-4. Add the chosen clips to `PICKS` and run `python3 -I fetch_refs4.py fetch`, then `verify`. Fetch
+4. Add the chosen clips to `PICKS` and run `python3 -I fetch_refs5.py fetch`, then `verify`. Fetch
    needs `ffmpeg` to convert originals to MP3.
-5. In `index.html`, add `getRows('refs4')` to the `Promise.all` list. A new row also needs a `WWROWS`
+5. In `index.html`, add `getRows('refs5')` to the `Promise.all` list, point the "New." label at it, and add the folder to `REF_DIRS` in `export_pools.py`. A new row also needs a `WWROWS`
    entry.
 6. Commit the MP3s, `manifest.json` and `README.md`. `orig/` and `candidates*.json` are gitignored;
    the scripts can download them again.
@@ -162,5 +163,5 @@ and add the old name to `RENAMED`.
 
 ## Not committed
 
-Untrimmed originals (`refs2/orig/`, `refs3/orig/`), the search caches (`candidates*.json`) and the
+Untrimmed originals (`refs2/orig/` to `refs4/orig/`), the search caches (`candidates*.json`) and the
 run's decision log stay out of git.

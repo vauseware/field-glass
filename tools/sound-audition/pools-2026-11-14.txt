@@ -15,7 +15,7 @@ A3         A3-1-freesound143560 + A3-2-freesound437795-t
 A4         A4-1-freesound325563 + A4-3-freesound195412
 US1        US1-1-freesound460851 + US1-3-freesound854204 + US1-4-freesound385785
 US2        US2-1-freesound675588 + US2-2-archivegunauto-machine-gun-fire-not-close-dull- + US2-3-archivegunauto-various-groups-of-machine-guns-m
-US3        US3-1-commonssherman-tank-rijden-soundcloud-beeld-en--t
+US3        undecided
 US4        US4-1-freesound486031-t + US4-2-freesound675587-t
 US5        US5-1-freesound486029-t + US5-2-archiveguncano-distant-cannon-fire-cs-usc + US5-3-freesound332934
 US6        undecided
@@ -36,7 +36,7 @@ DE5        undecided
 W2         undecided
 W3         undecided
 W4         undecided
-W7         undecided
+W7         W7-1-freesound675657
 W11        undecided
 
 Notes: synth in shell and rumble serves flintlock and percussion only; World War battles use recordings.

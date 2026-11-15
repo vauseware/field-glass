@@ -544,7 +544,7 @@ function wwCard(row) {
     }
     return row.refBufs[r.file];
   };
-  row.rows.forEach((r, i) => sel.append(new Option(`${r.dir === 'refs3' ? 'New. ' : ''}${r.exact ? '' : 'Stand-in: '}${r.equipment} (${Math.round(r.duration_s)} s)`, i)));
+  row.rows.forEach((r, i) => sel.append(new Option(`${r.dir === 'refs4' ? 'New. ' : ''}${r.exact ? '' : 'Stand-in: '}${r.equipment} (${Math.round(r.duration_s)} s)`, i)));
   const credit = () => {
     const r = row.rows[sel.value], c = $('.credit'); c.textContent = '';
     const a = document.createElement('a'); a.href = r.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title;
@@ -560,7 +560,7 @@ function wwCard(row) {
       saved.pool[row.id] = row.rows.map(x => x.file).filter(x => p.has(x)); persist(); summary(); mixBtn.disabled = !saved.pool[row.id].length;
     });
     boxes.push([cb, r.file]);
-    l.append(cb, ' ' + (r.dir === 'refs3' ? 'New. ' : '') + (r.exact ? '' : 'Stand-in: ') + r.equipment + (r.distance && r.distance !== 'unknown' ? ` (${r.distance})` : '')); box.append(l);
+    l.append(cb, ' ' + (r.dir === 'refs4' ? 'New. ' : '') + (r.exact ? '' : 'Stand-in: ') + r.equipment + (r.distance && r.distance !== 'unknown' ? ` (${r.distance})` : '')); box.append(l);
   }
   mixBtn.disabled = !(saved.pool[row.id] || []).length;
   row.repaint = () => {
@@ -581,7 +581,7 @@ function wwCard(row) {
   return el;
 }
 const getRows = dir => fetch(dir + '/manifest.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => rows.map(r => Object.assign(r, { dir })));
-Promise.all([getRows('refs2'), getRows('refs3')]).then(([a, b]) => a.concat(b)).then(rows => {
+Promise.all([getRows('refs2'), getRows('refs3'), getRows('refs4')]).then(sets => sets.flat()).then(rows => {
   const host = document.getElementById('wwcards');
   for (const row of WWROWS) { row.rows = rows.filter(r => r.row === row.id); if (row.rows.length) host.appendChild(wwCard(row)); }
   summary(); document.body.dataset.ww = 'ok';

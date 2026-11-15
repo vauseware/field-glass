@@ -23,6 +23,7 @@ LICENCES = {
     "CC0-1.0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/", "cc0"),
     "CC0 1.0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/", "cc0"),
     "Public domain": ("Public domain", None, "pd"),
+    "CC BY 2.0": ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/", "by"),
     "CC-BY-3.0": ("CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "by"),
     "CC BY 3.0": ("CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/", "by"),
     "CC-BY-4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/", "by"),

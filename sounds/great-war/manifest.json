@@ -305,6 +305,42 @@
   "battles": null
  },
  {
+  "file": "mg-4.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Browning Automatic Rifle M1918",
+  "standIn": true,
+  "seconds": 6.2,
+  "source": "https://freesound.org/s/675657/",
+  "title": "S20-39 Browning automatic rifle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   6.2
+  ],
+  "gainDb": 5.2,
+  "battles": null
+ },
+ {
+  "file": "mg-5.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Browning Automatic Rifle M1918",
+  "standIn": true,
+  "seconds": 6.2,
+  "source": "https://freesound.org/s/675657/",
+  "title": "S20-39 Browning automatic rifle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   6.2
+  ],
+  "gainDb": 5.2,
+  "battles": null
+ },
+ {
   "file": "volley-1.m4a",
   "cue": "volley",
   "kit": "de",
