@@ -73,7 +73,8 @@
   #legend span { display: inline-flex; align-items: center; gap: 7px; }
   #legend i { width: 18px; height: 13px; border: 1px solid var(--ink); display: inline-block; }
   #outcome { margin-top: 8px; border-top: 1px solid var(--hair); }
-  #outcome summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font: 18px/1.2 var(--fell); list-style: none; }
+  /* baseline, not center: a result that wraps keeps the arrow and label on its first line; the padding centers one line in the 44px row */
+  #outcome summary { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding-block: calc((44px - 1.2em) / 2); box-sizing: border-box; cursor: pointer; font: 18px/1.2 var(--fell); list-style: none; }
   #outcome summary::-webkit-details-marker { display: none; }
   #outcome summary::before { content: "▸"; color: var(--muted); font: 16px var(--text); width: 12px; } #outcome[open] summary::before { content: "▾"; }
   #out-result { color: var(--accent); }
@@ -98,20 +99,23 @@
   #top .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
   #top .row button { min-height: 44px; padding: 6px 14px; font-size: 17px; }
   :is(#top, #bar, #clock-box, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock or the tip */
-  /* The clock in the top right corner: the skin's dial, the time over its date, the speed, and the time switches in a column: Time-lapse over Follow action. */
-  #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 2px 14px 2px 8px; white-space: nowrap; }
+  /* The clock in the top right corner: on the left the skin's dial, the time over its date, and the speed under the time;
+     on the right the time switches in a column, Follow action over Time-lapse, so Time-lapse sits level with the speed. */
+  #clock-box { right: 16px; top: 14px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; white-space: nowrap; }
+  #clock-box .when { display: flex; flex-direction: column; align-items: flex-start; }
   #clock { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; font: 400 25px/1 var(--fell); font-variant-numeric: tabular-nums lining-nums; }
   #clock .dial { grid-row: 1 / span 2; width: 40px; height: 40px; }
   .dial .rim { fill: var(--dial-face); stroke: var(--dial-rim); stroke-width: 7; }
   .dial .edge { fill: none; stroke: var(--dial-edge); stroke-width: 2; }
   .dial .mark { stroke: var(--dial-mark); stroke-width: 3; } .dial .mark.q { stroke-width: 6; }
   .dial .hand { stroke: var(--dial-hand); stroke-linecap: round; } .dial .pin { fill: var(--dial-hand); }
-  .speed { position: relative; align-self: stretch; display: flex; align-items: center; padding-left: 12px; border-left: 1px solid var(--hair); }
+  .speed { --in: 46px; position: relative; display: flex; align-items: center; padding-left: var(--in); } /* --in: the dial and the gap after it, less #speed's own 4px, so "10×" lines up with the time */
   .speed::before { content: ""; position: absolute; right: 4px; top: 50%; margin-top: -2px; border: 5px solid transparent; border-top: 6px solid var(--muted); border-bottom: 0; pointer-events: none; }
   #speed { min-height: 44px; padding: 0 22px 0 4px; border: 0; border-radius: 2px; background: none; box-shadow: none; appearance: none; -webkit-appearance: none; color: var(--muted); font: 17px/1 var(--text); font-variant-numeric: lining-nums; }
   #speed:hover { background: var(--tint); }
   #clock-box.lapsing #speed { color: transparent; }
-  #clock-box.lapsing .speed::after { content: attr(data-lapse); position: absolute; inset: 0 0 0 16px; display: flex; align-items: center; color: var(--accent); font: 700 17px/1 var(--text); pointer-events: none; }
+  #clock-box.lapsing .speed::before { display: none; } /* the readout runs wider than the speed; no arrow under it */
+  #clock-box.lapsing .speed::after { content: attr(data-lapse); position: absolute; inset: 0 0 0 calc(var(--in) + 4px); display: flex; align-items: center; color: var(--accent); font: 700 17px/1 var(--text); pointer-events: none; }
   #clock-box .switches { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-left: 12px; border-left: 1px solid var(--hair); }
   /* A switch: the checkbox, invisible over the whole label, and a track with a knob, the knob to the right when on. */
   .switch { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; white-space: nowrap; font: 18px/1.2 var(--fell); }
@@ -175,6 +179,12 @@
   @keyframes page-in { from { opacity: 0; } }
   .nofade #cap-text > p { animation: none; }
   @media (prefers-reduced-motion: reduce) { #cap-text > p { animation: none; } }
+  /* A unit's name in the story is a button that reads as text (ADR-0019). The two ids outrank every skin's button dress.
+     Underline only, so a name is as wide as its plain text; while its unit is off the field it is plain text. */
+  :is(#caption #cap-text, #top #chapter-list) .unit-link { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: underline dotted 1.5px; text-underline-offset: 4px; }
+  :is(#caption #cap-text, #top #chapter-list) .unit-link:hover { color: var(--accent); text-decoration-style: solid; }
+  :is(#caption #cap-text, #top #chapter-list) .unit-link:disabled { color: inherit; text-decoration: none; cursor: default; }
   #cap-pips { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
   #cap-pips:not(:has(> i + i)) { display: none; } /* one page shows no dots */
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
@@ -514,7 +524,7 @@
   .theme-ww2 #chapter-list .ch > button:hover { background: var(--tint); }
   .theme-ww2 #chapter-list .time { width: 64px; font: 500 17px/1 var(--num); letter-spacing: 0.04em; }
   .theme-ww2 #chapter-list .day { font: 16px/1.2 var(--sc); letter-spacing: 0.15em; text-transform: uppercase; color: #9da38f; }
-  .theme-ww2 #chapter-list .ch.on { background: var(--tape); }
+  .theme-ww2 #chapter-list .ch.on { background: var(--tape); --accent: #1f1c14; }
   .theme-ww2 #chapter-list .ch.on :is(button, .time, p) { color: #1f1c14; }
   .theme-ww2 #chapter-list .ch > p { font: 16px/1.5 var(--text); text-transform: uppercase; }
   .theme-ww2 #settings h2 { font: 700 19px/1.4 var(--fell); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -587,18 +597,20 @@
   <details id="outcome"><summary>Outcome: <span id="out-result"></span></summary><div id="out-body"></div></details>
   <h2 id="ch-count"></h2>
   <div id="chapter-list"></div>
-  <div id="hint">Drag to look around, scroll or pinch to zoom. Click a unit for its details. Space pauses, and the I key shows only the map.</div>
+  <div id="hint">Drag to look around, scroll or pinch to zoom. Click a unit, or its name in the story, for its details. Space pauses, and the I key shows only the map.</div>
   <div class="row">
     <button id="src-btn">Sources</button>
   </div>
 </section>
 
 <div id="clock-box" class="panel" data-clear>
-  <span id="clock"></span>
-  <span class="speed"><select id="speed" aria-label="Speed"></select></span>
+  <span class="when">
+    <span id="clock"></span>
+    <span class="speed"><select id="speed" aria-label="Speed"></select></span>
+  </span>
   <span class="switches">
-    <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
     <label class="switch" title="Keep the camera on the fighting"><input id="follow" type="checkbox" checked><i></i><span>Follow action</span></label>
+    <label class="switch" title="Hurry through the quiet stretches"><input id="lapse" type="checkbox" checked><i></i><span>Time-lapse</span></label>
   </span>
 </div>
 

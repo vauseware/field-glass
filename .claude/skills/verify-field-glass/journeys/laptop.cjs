@@ -29,16 +29,18 @@ const audit = (MIN_TEXT, MIN_HIT) => {
     const px = parseFloat(getComputedStyle(el).fontSize);
     if (px < MIN_TEXT - 0.01) { const k = `${name(el)} ${px}px`; if (!small.has(k)) small.set(k, t.slice(0, 30)); }
   }
+  // A unit's name in the story (`inText`) is as tall as its line of text (ADR-0019), so the 44 px rule leaves it out; it
+  // must still be on screen and uncovered.
   const hits = [...document.querySelectorAll('button, select, input:not([type=checkbox]), a[href], summary, [role=button], #splash .row, .switch')].filter(shown).map(el => {
     const r = el.getBoundingClientRect();
     const over = [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]].map(([fx, fy]) => document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy))
       .find(t => t && !el.contains(t) && !t.contains(el));
-    return { el: name(el), w: Math.round(r.width), h: Math.round(r.height), off: r.left < 0 || r.top < 0 || r.right > W + 0.5 || r.bottom > H + 0.5, hid: over ? name(over) : null };
+    return { el: name(el), w: Math.round(r.width), h: Math.round(r.height), inText: el.matches('.unit-link'), off: r.left < 0 || r.top < 0 || r.right > W + 0.5 || r.bottom > H + 0.5, hid: over ? name(over) : null };
   });
   // #fx holds soft ambient textures, stretched on purpose
   const cv = [...document.querySelectorAll('canvas')].filter(c => shown(c) && !c.closest('#fx')).map(c => ({ el: name(c), want: Math.round(c.clientWidth * devicePixelRatio), have: c.width }));
   return { scroll: [de.scrollWidth - W, de.scrollHeight - H], small: [...small].map(([k, t]) => `${k} "${t}"`),
-    tiny: hits.filter(h => h.w < MIN_HIT || h.h < MIN_HIT).map(h => `${h.el} ${h.w}x${h.h}`), off: hits.filter(h => h.off).map(h => h.el), covered: hits.filter(h => h.hid).map(h => `${h.el} under ${h.hid}`),
+    tiny: hits.filter(h => !h.inText && (h.w < MIN_HIT || h.h < MIN_HIT)).map(h => `${h.el} ${h.w}x${h.h}`), off: hits.filter(h => h.off).map(h => h.el), covered: hits.filter(h => h.hid).map(h => `${h.el} under ${h.hid}`),
     canvases: cv.map(c => `${c.el} ${c.have}/${c.want}`), blurry: cv.filter(c => Math.abs(c.want - c.have) > 1).map(c => `${c.el} ${c.have} for ${c.want}`) };
 };
 

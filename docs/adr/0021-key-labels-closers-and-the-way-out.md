@@ -1,4 +1,4 @@
-# ADR-0019: Key labels on the bar, [×] closers, an icon Settings, and the way out at the top
+# ADR-0021: Key labels on the bar, [×] closers, an icon Settings, and the way out at the top
 
 **Status:** accepted, 2026-11-14
 
