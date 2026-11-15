@@ -196,8 +196,8 @@ rules costs no characters. A changed script costs that one line.
 Characters, counted 2026-11-15: the four narrated battles took 31,971. The other 21 come to about
 205,000 if their scripts run 13% to 22% longer than `text`, as the first four did. Scripts cut to
 fit come in under that. What is left of the plan's 275,000 was not read: the key in `.env.local`
-is refused by the subscription endpoint (HTTP 401). Dave reads the figure in the ElevenLabs
-dashboard before step 5 starts.
+has only voice creation permissions, so the subscription endpoint refuses it (HTTP 401). Dave
+reads the figure in the ElevenLabs dashboard before step 5 starts.
 
 ## Reading the text
 
