@@ -6,11 +6,11 @@ A unit's short name in a chapter's story is a link, in the caption strip and in 
 
 - `ul-match` links a unit's `short` name of four characters or more, as a whole word, case-sensitive, the longest name first; a possessive's "'s" stays outside the link (`storyLinks` in `sim.js`, checked by `npm run check`).
 - `ul-caption` is `#cap-text > p:not([hidden]) .unit-link`, the names on the caption page that shows; `ul-drawer` is `#chapter-list .ch.on .unit-link`, the names in the open row's story.
-- `ul-click` turns Follow off, opens `#card` on the unit and flies the camera: the unit lands within 3 px of the clear rect's centre, zoomed in until its body is about 120 px long and never out. `fg.state()` gives `flying`, `clear` (the clear rect) and `selected` (the unit's id).
+- `ul-click` turns Follow off, opens `#card` on the unit and flies the camera: the unit lands within 3 px of the clear rect's centre, zoomed in until its body is about 120 px long, never out and never past zoom 12. Near a map edge the aim is clamped to the map. `fg.state()` gives `flying`, `clear` (the clear rect) and `selected` (the unit's id).
 - `ul-keys` reaches a name with Tab, shows the page's focus ring, and flies on Enter or Space; Space on a name does not start play.
-- `ul-hold` keeps the camera where the unit stood while the battle plays on. A drag, the wheel, a pinch, `f` or a chapter row ends a flight.
+- `ul-hold` keeps the camera where the unit stood while the battle plays on. A drag, the wheel, a pinch, or Follow turned back on (its switch, `f` or a chapter row) ends a flight. A seek does not.
 - `ul-off` makes a name whose units are all off the field a `disabled` button with no underline: Tab skips it and a click does nothing. It is a link again once a unit is on the field.
-- `ul-shared` sends a name several units share to the one on the field nearest the chapter's focus.
+- `ul-shared` sends a name several units share to the one on the field nearest the current chapter's focus (`at`); with no `at`, to the first on the field (`linkTarget` in `sim.js`).
 - `ul-still` cuts to the unit under reduced motion, with no flight.
 - `ul-paging` keeps the caption's pages as plain text gives them.
 - `ul-dress` gives a name the story's face, size, case and colour in every skin, with no button dress, the same width as plain text; a hover draws the underline solid in the skin's accent.
@@ -39,4 +39,6 @@ Preconditions:
 - After a click the pointer rests on the name, so it shows its hover dress in the screenshot.
 - A name is a button and never wraps. To compare its width with plain text, give the plain text `white-space: nowrap`.
 - The first card a page opens loads a bold face, and the caption re-pages when it arrives. The same pages keep their elements, so a handle to a name stays good.
-- The caption turns its pages as the battle plays. Drive the links paused.
+- The caption turns its pages as the battle plays, or with the voice on a narrated battle. Drive the links paused.
+- A mouse click leaves focus on the name, a button, so Space then flies to it again instead of playing. Blur first.
+- With Follow off after a click, a narrated line no longer holds the clock, and it is cut off when play enters the next chapter.

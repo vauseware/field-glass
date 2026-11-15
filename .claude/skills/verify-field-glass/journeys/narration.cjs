@@ -56,8 +56,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(!j.speaking && j.t > j0.t, `with the Narration slider at zero nothing is read and the clock runs (+${Math.round(j.t - j0.t)} s of battle time in 2 s)`);
   await p.$eval('#vol-narration', el => { el.value = '80'; el.dispatchEvent(new Event('input', { bubbles: true })); });
 
-  await label('Surrender'); await wait(3000); const k = await st();
-  ok(k.playing && k.speaking && k.cap === 'Surrender', 'the last chapter holds play open until its line ends, instead of stopping at the battle\'s end');
+  // The hold keeps the clock one step short of the end while the last line plays, so wait for the clock to stop, not to reach the end.
+  await label('Surrender');
+  await p.waitForFunction(() => new Promise(r => { const a = fg.state(); setTimeout(() => { const b = fg.state(); r(b.playing && b.speaking && b.t === a.t); }, 500); }), { timeout: 60000, polling: 1000 });
+  const k = await st(); const end = await p.$eval('#scrub', el => +el.max);
+  ok(k.playing && k.speaking && k.cap === 'Surrender' && end - k.t < 300, `the last chapter holds play open at the battle's end while its line plays (clock held ${Math.round(end - k.t)} s short of the end)`);
+  await p.waitForFunction(() => !fg.state().speaking, { timeout: 60000 }); await wait(500); const k2 = await st();
+  ok(!k2.playing && k2.t >= end, `when the last line ends, play stops at the battle's end (t ${Math.round(k2.t)} of ${end})`);
 
   await open('fort-fisher,play,warp'); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
