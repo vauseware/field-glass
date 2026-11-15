@@ -3,44 +3,53 @@
   "designModel": "eleven_ttv_v3",
   "voices": {
     "revolution": {
-      "wars": ["American Revolutionary War", "War of 1812"],
+      "wars": [
+        "American Revolutionary War",
+        "War of 1812"
+      ],
       "prompt": "American man in his fifties, educated, measured and formal, a trace of English vowels, warm low voice, unhurried, as if reading a letter aloud. Studio quality.",
       "sample": {
         "battle": "bunker-hill",
         "title": "The second assault",
         "script": "General Howe formed his line anew and came on a second time; not now by the beach, but against Knowlton's fence, whilst Pigot marched directly upon the redoubt. For the space of half an hour the lines delivered their volleys against the works, and lost men by it; the Americans returning their fire from behind rails and earth. The gentlemen of Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured to bring down the regiments that had halted there."
       },
-      "voiceId": null
+      "voiceId": "iIGbFy69XFFWexmR7vTf"
     },
     "civil-war": {
-      "wars": ["Civil War"],
+      "wars": [
+        "Civil War"
+      ],
       "prompt": "American man in his sixties from the Virginia and North Carolina Piedmont, weathered gravelly baritone, soft unhurried Southern drawl, courteous and grave, speaking from memory. Studio quality.",
       "sample": {
         "battle": "fort-fisher",
         "title": "The signal",
         "script": "At three o'clock precisely, by Towle's account, Terry signaled the Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted, Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast Bastion, and Hagood's three hundred and fifty in a commissary bombproof."
       },
-      "voiceId": null
+      "voiceId": "3WgFlgyg4W2WTgIF8a06"
     },
     "ww1": {
-      "wars": ["World War I"],
+      "wars": [
+        "World War I"
+      ],
       "prompt": "American man in his forties, 1910s formal elocution, crisp consonants, even deliberate pace, restrained. Studio quality.",
       "sample": {
         "battle": "cantigny",
         "title": "The morning attacks",
         "script": "The infantry had exhausted its rockets before dawn, and an attack was expected. Two small counter-attacks, the first at six o'clock and the second at seven, were broken up by artillery and rifle fire. The hospitals report six hundred men wounded in the whole division up to six o'clock. The German guns maintained their fire throughout the day."
       },
-      "voiceId": null
+      "voiceId": "Wxst8YhOfFZgUmdDemJC"
     },
     "ww2": {
-      "wars": ["World War II"],
+      "wars": [
+        "World War II"
+      ],
       "prompt": "American man in his forties, 1940s newsreel announcer, mid-Atlantic accent, bright forward baritone, clipped confident delivery, slightly fast. Studio quality.",
       "sample": {
         "battle": "omaha-beach",
         "title": "F-1 falls",
         "script": "Nine o'clock on Omaha. L Company of the Sixteenth, down to a hundred and twenty-five men, subdues strongpoint sixty at F-1 and takes thirty-one prisoners. The Third Battalion subdues the draw north-east of Colleville. Strongpoint sixty-one on Fox Green, its eighty-eight knocked out by a swimming tank about ten past seven, is reported lost at five past nine. By half past nine the Sixteenth's First Battalion is at the crest."
       },
-      "voiceId": null
+      "voiceId": "7JYigTenniWl69Ew1FZi"
     }
   }
 }
