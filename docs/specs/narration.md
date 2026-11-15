@@ -372,17 +372,21 @@ and its line has no room. That is the price of taking the clock. The panel still
 ## Built, and still to build
 
 Built: the scripts and audio of four battles, playback that holds the clock at a chapter's end,
-the audit, its fit check and budget table, and the fit check in front of `narrate.py`.
+the audit, its fit check and budget table, the fit and credits checks in front of `narrate.py`,
+and `brief` in `tools/narration-check.mjs`.
+
+The `brief` check was tried on all 74 current scripts as if each were brief. It flagged 5 words,
+each a real addition: "Germans" where the text says "the enemy" or "Boche", and "Omaha" where the
+text does not name it.
 
 To build, in this order:
 
-1. `brief` in `tools/narration-check.mjs`. The first cut script needs it.
-2. The 15 lines of the four narrated battles that do not fit, fixed case by case.
-3. In the page: the clock easing at story pace, the room rule and the fade at the viewer's pace,
+1. The 15 lines of the four narrated battles that do not fit, fixed case by case.
+2. In the page: the clock easing at story pace, the room rule and the fade at the viewer's pace,
    and the journey for them. Dave then judges the 75% limit on the four battles.
-4. Step 5, battle by battle.
+3. Step 5, battle by battle, over at least two months of credits.
 
-Items 1 and 4 do not wait for item 3. A script written to `fits` is right under any playback rule.
+Item 3 does not wait for item 2. A script written to `fits` is right under any playback rule.
 
 ## Decided
 
