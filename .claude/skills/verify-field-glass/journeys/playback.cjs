@@ -1,5 +1,5 @@
 // Battle playback: play and pause, Space, the scrubber, the arrow keys, speed, Follow and Time-lapse by key, and the Legend
-// dialog on the bar (beside All battles, both shown while the drawer is shut) and Sources in the drawer.
+// dialog from "L = legend" on the bar and the l key, and Sources in the drawer.
 // Run: bash fg.sh drive <dir> journeys/playback.cjs [battle id, default cowpens]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, id = 'cowpens'] = process.argv.slice(2);
@@ -39,10 +39,21 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const lap = await p.$eval('#lapse', el => el.checked); await p.keyboard.press('t'); const lap2 = await p.$eval('#lapse', el => el.checked);
   ok(fol !== fol2 && lap !== lap2, `with focus on #play, f turns Follow ${fol2 ? 'on' : 'off'} (from ${fol ? 'on' : 'off'}); t turns Time-lapse ${lap2 ? 'on' : 'off'} (from ${lap ? 'on' : 'off'})`);
   ok(!(await p.$eval('#top', t => t.classList.contains('open'))), 'Play closed the drawer');
-  const inBar = await p.evaluate(() => ['#home', '#legend-btn'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.closest('#bar') && el.checkVisibility() && r.width >= 44 ? 'in the bar' : 'missing'}`; }));
-  ok(inBar.every(s => s.endsWith('in the bar')), `with the drawer shut during play, ${inBar.join(', ')}`);
-  await p.click('#legend-btn'); await wait(300);
-  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), 'Legend on the bar opens a dialog with entries'); await shot('3-legend');
+  const shown = await p.evaluate(() => ['#home', '#legend-label'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.checkVisibility() && r.width >= 44 && r.height >= 44 ? (el.closest('#bar') ? 'on the bar' : 'elsewhere') : 'missing'}`; }));
+  ok(shown.join() === '#home on the bar,#legend-label on the bar' && !(await p.$('#legend-btn')), `with the drawer shut during play, ${shown.join(', ')}; no Legend button on the bar`);
+  await p.click('#legend-label'); await wait(300);
+  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), '"L = legend" opens the Legend dialog with entries'); await shot('3-legend');
+  await p.keyboard.press('Escape'); await wait(200);
+  const lk = await p.evaluate(() => document.querySelector('#legend-dlg').open);
+  await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('l'); await wait(200);
+  const l1 = await p.$eval('#legend-dlg', d => d.open); await p.keyboard.press('L'); await wait(200); const l2 = await p.$eval('#legend-dlg', d => d.open);
+  ok(!lk && l1 && !l2, `Esc closes the Legend (open ${lk}); l opens it (${l1}) and L, with Shift, closes it again (open ${l2})`);
+  const mod = [];
+  for (const m of ['Meta', 'Control', 'Alt']) {
+    await p.keyboard.down(m); await p.keyboard.press('l'); await p.keyboard.up(m); await wait(150);
+    mod.push(`${m}+l ${await p.$eval('#legend-dlg', d => d.open)}`);
+  }
+  ok(mod.every(s => s.endsWith('false')), `a browser shortcut leaves the Legend shut: ${mod.join(', ')}`);
   await p.keyboard.press('Escape'); await p.click('#info-btn'); await p.click('#src-btn'); await wait(300);
   ok(await p.$eval('#sources', d => d.open && document.querySelector('#src-list').children.length > 0), 'Sources opens a dialog listing the sources'); await shot('4-sources');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);

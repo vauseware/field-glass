@@ -1,7 +1,8 @@
 // Immersive mode (#124): in by the button or i, out by Leave immersive, i or Esc; the drawer, its list's scroll, Settings
 // and the unit card exactly as they were after; i ignored in the speed menu; play and the clock untouched; focus and the
 // live region; only the map shows; the way out fades after 3 s idle and returns on a move, at once under reduced motion.
-// Then, per skin at 1536x830: the closed chip with the bar, the open drawer, and immersive mode.
+// Then, per skin at 1536x830: the closed chip with the bar, the open drawer, and immersive mode; and per skin at both laptop
+// sizes, the way out clear of the scale in the bottom corner, awake and idle.
 // Run: bash fg.sh drive <dir> journeys/immersive.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
@@ -9,6 +10,9 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const SKINS = ['cowpens', 'new-orleans', 'first-manassas', 'somme', 'sidi-bou-zid'];
+const SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
+// The w x h each skin asks freeCorner (themes/paint.js) for its scale; the Second World War sheet draws none.
+const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas': [250, 150], somme: [240, 90] };
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
@@ -119,6 +123,26 @@ const SKINS = ['cowpens', 'new-orleans', 'first-manassas', 'somme', 'sidi-bou-zi
     const s = await mode(); await shot(`${id}-immersive`);
     ok(s.on && !s.panels.length && s.exit, `${id}: immersive mode leaves only the map and Leave immersive`);
     await p.keyboard.press('Escape');
+  }
+
+  // 8: per skin and laptop size, the way out never meets either corner freeCorner may give the scale, awake or idle. In
+  // immersive mode no panel shows, so the corners are the window's bottom right less 24 x 14 px, or less 10 x 0 px.
+  for (const v of [LAPTOP, SMALL]) {
+    await p.setViewport(v);
+    for (const id of SKINS) {
+      await open(`${id},play`); await p.click('#immersive-btn'); await p.mouse.move(v.width / 2, v.height / 2);
+      const meets = [];
+      for (const when of ['awake', 'idle']) {
+        await wait(when === 'idle' ? 3600 : 400);
+        const e = await p.$eval('#immersive-exit', b => { const r = b.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, idle: b.classList.contains('idle') }; });
+        const [w, h] = SCALE[id] ?? [0, 0];
+        const hit = [[v.width - 24, v.height - 14], [v.width - 10, v.height]].some(([r, b]) => w && e.l < r && e.r > r - w && e.t < b && e.b > b - h);
+        meets.push(`${when} (idle ${e.idle}) at ${Math.round(e.l)},${Math.round(e.t)} to ${Math.round(e.r)},${Math.round(e.b)}${hit ? ' MEETS the scale' : ''}`);
+      }
+      if (v === SMALL) await shot(`${id}-scale-${v.width}`);
+      ok(!meets.some(m => m.includes('MEETS')), `${v.width}x${v.height} ${id}: Leave immersive ${SCALE[id] ? `clear of the ${SCALE[id].join('x')} scale` : '(no scale on this sheet)'}: ${meets.join('; ')}`);
+      await p.keyboard.press('Escape');
+    }
   }
 
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
