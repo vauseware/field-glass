@@ -3,7 +3,8 @@
 //
 // Both sides run the code the page runs (sim.js followBox and lookAhead), so there is no mirror to keep in step.
 // Opening side, as app.js startOpening does it: with the clock still, Follow steps until the framed box settles.
-// Play side, as the first step after setPlaying(true) does it: advance moves the clock one frame, then Follow steps.
+// Play side, as the first step after setPlaying(true) does it: advance moves the clock one frame (or the narration hold
+// keeps it still), then Follow steps.
 // The property: that first step keeps the box the opening settled on, at a 60 Hz frame and at the 0.1 s frame cap.
 //
 // Scope: the framed box at battle start. Not the fit into the panel clear-rect, not reduced-motion beats, not
@@ -13,7 +14,7 @@
 // Exit 0 only when every battle's boxes match within 1 m. Findings are failures, not soft warnings.
 
 import { readFileSync } from 'node:fs';
-import { normalizeBattle, followBox, lookAhead, advance, defaultSpeed } from '../../sim.js';
+import { normalizeBattle, followBox, lookAhead, advance, defaultSpeed, eventAt } from '../../sim.js';
 
 const EPS = 1; // metres; actionBox is in world metres
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
@@ -48,15 +49,23 @@ for (const entry of index) {
   const openingBox = boxKey(state.box);
 
   for (const dt of [1 / 60, 0.1]) {
-    const [t1, lapsing] = advance(b, t, dt, speed, lapseOn), play = { box: state.box, slack: state.slack };
-    const playBox = boxKey(followBox(play, b, t1, lookAhead(b, t1, speed, lapseOn), dt));
-    if (sameBox(openingBox, playBox)) { console.log(`${entry.id}: ok (dt=${dt.toFixed(3)}, lapsing=${lapsing})`); continue; }
-    findings.push({ id: entry.id, dt, lapsing, openingBox, playBox });
-    console.log(`${entry.id}: FAIL (dt=${dt.toFixed(3)})`);
-    console.log(`  first play sets lapsing=${lapsing} and moves the clock ${(t1 - t).toFixed(1)} s`);
-    console.log(`  opening settles on ${describe(openingBox)}`);
-    console.log(`  first play frames  ${describe(playBox)}`);
-    console.log(`  harm: the title ease lands on the opening box, then Follow moves to the play box`);
+    const [next, lapsing] = advance(b, t, dt, speed, lapseOn);
+    // app.js step: with Follow on and the first chapter's line still playing, the clock holds where it is when the frame
+    // would leave the chapter or the battle. Whether the voice is playing is up to the browser, so both clocks are possible.
+    const clocks = [next];
+    if (next >= b.endT || eventAt(b, next) !== eventAt(b, t)) clocks.push(t);
+    for (const [i, t1] of clocks.entries()) {
+      const held = i === 1, play = { box: state.box, slack: state.slack };
+      const playBox = boxKey(followBox(play, b, t1, lookAhead(b, t1, speed, lapseOn), dt));
+      const tag = `dt=${dt.toFixed(3)}, lapsing=${lapsing}${held ? ', held for the line' : ''}`;
+      if (sameBox(openingBox, playBox)) { console.log(`${entry.id}: ok (${tag})`); continue; }
+      findings.push({ id: entry.id, dt, lapsing, held, openingBox, playBox });
+      console.log(`${entry.id}: FAIL (${tag})`);
+      console.log(`  first play sets lapsing=${lapsing} and moves the clock ${(t1 - t).toFixed(1)} s`);
+      console.log(`  opening settles on ${describe(openingBox)}`);
+      console.log(`  first play frames  ${describe(playBox)}`);
+      console.log(`  harm: the title ease lands on the opening box, then Follow moves to the play box`);
+    }
   }
 }
 
