@@ -48,7 +48,7 @@ blind listening test. Gemini's row was not checked against Google's own page.
   one full pass with 64,000 characters left for auditions and retakes. More is $0.08 per 1,000
   characters, so a second full pass is $17.
 - Voice Design builds a voice from a written description and saves it. That is the feature this
-  job turns on: five narrators that do not exist yet, each described in words. Every later request
+  job turns on: four narrators that do not exist yet, each described in words. Every later request
   names the saved voice, so chapter 1 and chapter 527 have the same speaker.
 - Eleven v4 leads the listening test, and its docs name long-form narration as its use.
 - ElevenLabs' help centre says audio made on a paid plan keeps its commercial licence after the
@@ -65,19 +65,19 @@ Neither service is called from the browser. The key stays on Dave's machine.
 
 ## What "period correct" can mean
 
-Recorded narration exists only for the World Wars' era. For the three earlier wars there is nothing
-to copy, so "correct" means a voice that fits the time and never sounds modern. The script stays as
-written: modern, plain English. Only the voice carries the period.
+Recorded narration exists only for the World Wars' era. For the earlier wars there is nothing to
+copy, so "correct" means a voice that fits the time and never sounds modern. Both the voice and the
+words carry the period: each chapter is spoken from a script written in the prose of its war (see
+Period scripts).
 
-All five narrators are American and male, speaking for the American record these battles are
+All four narrators are American and male, speaking for the American record these battles are
 researched from. Each is a designed voice. None is a clone of a real announcer or historian, which
 ElevenLabs' terms and the person's own rights both rule out.
 
 | War | Narrator | First Voice Design prompt |
 |---|---|---|
-| Revolution | An educated colonial of the 1770s, when American and English speech had not fully parted. | "American man in his fifties, educated, measured and formal, a trace of English vowels, warm low voice, unhurried, as if reading a letter aloud. Studio quality." |
-| War of 1812 | A younger man of the early republic, plainer and brisker than the Revolution's narrator. | "American man in his late thirties, clear plain tenor-baritone, brisk and matter of fact, slight old New England colour, steady pace. Studio quality." |
-| Civil War | An older veteran telling it years later. The documentary convention for this war. | "American man in his sixties, weathered gravelly baritone, soft border-state drawl, grave and slow, speaking from memory. Studio quality." |
+| Revolution and War of 1812 | One voice for both, for now. An educated American of the late 1700s, when American and English speech had not fully parted. | "American man in his fifties, educated, measured and formal, a trace of English vowels, warm low voice, unhurried, as if reading a letter aloud. Studio quality." |
+| Civil War | An older Southern veteran telling it years later. | "American man in his sixties from the Virginia and North Carolina Piedmont, weathered gravelly baritone, soft unhurried Southern drawl, courteous and grave, speaking from memory. Studio quality." |
 | World War I | A 1910s platform speaker or early radio reader: formal, every consonant sounded. | "American man in his forties, 1910s formal elocution, crisp consonants, even deliberate pace, restrained. Studio quality." |
 | World War II | A 1940s newsreel announcer. | "American man in his forties, 1940s newsreel announcer, mid-Atlantic accent, bright forward baritone, clipped confident delivery, slightly fast. Studio quality." |
 
@@ -92,28 +92,96 @@ no ageing. Dave adds it per war if he wants it.
 This narrator is the one synthesized voice in the page. The battle sound spec's rule for the World
 Wars, real recordings only, covers battlefield sound and is not changed by this.
 
+## Period scripts
+
+The panel keeps `text` as it is: modern, plain, exact. Each event gains a `narration` field, the
+same chapter rewritten to be spoken in the prose of its war. The narrator reads `narration`.
+
+| Era | Written like | Marks of the style |
+|---|---|---|
+| Revolution and 1812 | An officer's letter or dispatch of the time. | Past tense. Long balanced sentences joined by semicolons. "Upon", "whilst", "the space of half an hour", "came on". Formal and courteous. |
+| Civil War | An official report, or a veteran's memoir. | Past tense. "The command moved forward at daylight." "Posted", "commenced", "the fire lifted". Grave and plain. |
+| World War I | A staff communiqué or a 1918 correspondent's dispatch. | Past tense. Restrained and exact. "The infantry had exhausted its rockets." |
+| World War II | Newsreel and radio copy. | Present tense. Short clipped sentences, the place or hour first. "Nine o'clock on Omaha." |
+
+Rules for every script:
+
+- **Same facts.** Every name, number, time, place and unit in `text` is in `narration`, and nothing
+  is added: no rank, adjective of praise, quotation or detail the research note lacks.
+- **Third person.** The narrator was not there. No "I" or "we", in any war.
+- **No side taken in words.** "The British", "the Germans", as `text` has them. No "the enemy", no
+  period slang or slurs for either side, no cheering.
+- **Modern spelling, period grammar.** A listener today follows it on one hearing.
+- **Written for the ear.** Numbers, times and units are spelled as spoken: "half past three",
+  "the Sixteenth", "the eighty-eight". This also fixes most of what a speech model misreads.
+- **About the length of `text`,** within a fifth, so the pacing the battle was built for holds. A
+  chapter too brief for its text gets a shorter script.
+
+One chapter in each style, from the current text:
+
+> **Bunker Hill, the second assault.** General Howe formed his line anew and came on a second
+> time; not now by the beach, but against Knowlton's fence, whilst Pigot marched directly upon the
+> redoubt. For the space of half an hour the lines delivered their volleys against the works, and
+> lost men by it; the Americans returning their fire from behind rails and earth. The gentlemen of
+> Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured to bring
+> down the regiments that had halted there.
+
+> **Fort Fisher, the signal.** At three o'clock precisely, by Towle's account, Terry signaled the
+> Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five
+> minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus
+> give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted,
+> Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast
+> Bastion, and Hagood's three hundred and fifty in a commissary bombproof.
+
+> **Cantigny, the morning attacks.** The infantry had exhausted its rockets before dawn, and an
+> attack was expected. Two small counter-attacks, the first at six o'clock and the second at
+> seven, were broken up by artillery and rifle fire. The hospitals report six hundred men wounded
+> in the whole division up to six o'clock. The German guns maintained their fire throughout the
+> day.
+
+> **Omaha Beach, F-1 falls.** Nine o'clock on Omaha. L Company of the Sixteenth, down to a hundred
+> and twenty-five men, subdues strongpoint sixty at F-1 and takes thirty-one prisoners. The Third
+> Battalion subdues the draw north-east of Colleville. Strongpoint sixty-one on Fox Green, its
+> eighty-eight knocked out by a swimming tank about ten past seven, is reported lost at five past
+> nine. By half past nine the Sixteenth's First Battalion is at the crest.
+
+How the 527 scripts get written:
+
+1. Dave edits the four samples above until each sounds right. They become the style guide, kept in
+   `narration.json` beside the voice prompts.
+2. An agent writes `narration` for one battle per era in its `make.py`, from `text`, the style
+   guide and the battle's research note. Dave reads those four battles.
+3. The agent writes the rest, one battle per PR.
+4. `npm run check` compares each `narration` to its `text`: every number, clock time and
+   capitalised name in one must appear in the other, in digits or in words. It lists every
+   mismatch. This catches a dropped or invented fact. It cannot judge style.
+
+New battles get `narration` in the Build step of the battle pipeline.
+
+Spelled-out numbers make the scripts longer in characters than `text`. Allow 230,000 to 250,000
+characters for a full pass, still inside the Creator plan's 275,000.
+
 ## Steps, and where Dave decides
 
-1. **Audition.** On the free plan or the first paid month, the tool designs three candidates per
-   war from the prompts above. Each reads the same chapter from one battle of that war. An audition
-   page plays them side by side. Dave picks one per war or rewrites the prompt. Cost: under 10,000
-   characters.
-2. **One battle.** Generate Fort Fisher with the Civil War voice and build playback against it. It
-   has the closest chapters, so it tests the hardest case first.
-3. **One battle per war.** Generate one more battle for each other war. Dave listens for names and
-   numbers read wrong and fixes them (see Reading the text).
-4. **Everything.** Generate the rest and turn on the build check.
+1. **Samples.** Dave edits the four sample scripts.
+2. **Audition.** The tool designs three candidates per voice from the prompts above. Each reads
+   its era's sample script. An audition page plays them side by side. Dave picks one per voice or
+   rewrites the prompt. Cost: under 10,000 characters, which the free plan covers.
+3. **One battle.** Write Fort Fisher's scripts, generate it with the Civil War voice, and build
+   playback against it. It has the closest chapters, so it tests the hardest case first.
+4. **One battle per era.** Scripts and audio for one battle of each other era. Dave listens.
+5. **Everything.** Scripts and audio for the rest, and the build check turned on.
+
+The paid month starts at step 3, so the 275,000 characters are not spent on auditions.
 
 ## Reading the text
 
 A speech model reads "I Corps", "D. H. Hill", "7.7 cm", "2/5th" and "14:00" as it sees them, and
-some will be wrong. Two fixes, both in the battle's `make.py`:
+some will be wrong. The period scripts spell most of these out. For what is left:
 
-- An optional `narration` field on an event. When present it is spoken in place of `text`. Use it
-  to spell a hard name the way it sounds, or to give a shorter script for a chapter that is too
-  brief for its text (the issue's option 5).
-- A shared list of spoken forms in the tool, for terms that recur: Roman-numeral corps, unit
-  ordinals, calibres, 24-hour times.
+- The script spells a hard name the way it sounds.
+- A shared list of spoken forms in the tool covers terms that recur: Roman-numeral corps, unit
+  ordinals, calibres.
 
 The agent cannot hear. To find misreadings without Dave listening to four hours, the tool
 transcribes each new file with a local speech-to-text model and lists the chapters where the
@@ -151,7 +219,7 @@ stands:
 - **Hold the clock.** While playing with Follow on, if the next chapter arrives before the current
   narration ends, the battle clock stops until it ends, then goes on. The map holds its frame.
 - The tool's report lists every chapter that will hold, with by how long. The author shortens the
-  worst with a `narration` script.
+  worst by tightening its `narration`.
 - With Follow off, or narration off, the clock never holds.
 
 ## Playback in the page
@@ -183,14 +251,16 @@ stands:
   during the opening shot.
 - Dave listens to Fort Fisher from start to end before step 3.
 
-## Dave decides
+## Decided
 
-1. The service: ElevenLabs Creator for one month, as recommended, or Fish Audio.
-2. The five narrators above, or different ones. In particular: all American and male, and whether
-   the Revolution and 1812 need two voices or can share one.
-3. Audio files in the repo, as specced, or in an R2 bucket to keep git small.
-4. Whether the chapter title is spoken before the text. The spec says no: the title shows on
-   screen.
+Dave answered on 2026-11-14:
+
+1. ElevenLabs.
+2. The Revolution and the War of 1812 share one voice for now. The Civil War narrator leans
+   Southern, Virginia and North Carolina. The other voice prompts stand as first drafts.
+3. Audio files live in the repo.
+4. The chapter title is not spoken.
+5. The scripts are rewritten in the prose of each war (Period scripts).
 
 ## On ship
 
