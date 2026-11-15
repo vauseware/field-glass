@@ -20,16 +20,27 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE.parent.parent / "narration.json"
+ENV_FILE = HERE.parent.parent / ".env.local"
 OUT = HERE / "out"
 CANDIDATES = OUT / "candidates.json"
 API = "https://api.elevenlabs.io/v1"
 SAMPLE_CHARS = (100, 1000)
 
 
-def post(path, body, query=""):
+def api_key():
     key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key and ENV_FILE.exists():
+        for line in ENV_FILE.read_text().splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "ELEVENLABS_API_KEY":
+                key = value.strip().strip("'\"")
     if not key:
-        sys.exit("ELEVENLABS_API_KEY is not set. See tools/narration-audition/README.md.")
+        sys.exit("No ElevenLabs key in the environment or in .env.local. See tools/narration-audition/README.md.")
+    return key
+
+
+def post(path, body, query=""):
+    key = api_key()
     req = urllib.request.Request(
         f"{API}{path}{query}",
         data=json.dumps(body).encode(),

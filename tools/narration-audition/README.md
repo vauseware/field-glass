@@ -8,14 +8,15 @@ This folder is a research tool. `tools/build.sh` does not copy it into `dist/`.
 
 ## The key
 
-The tool reads `ELEVENLABS_API_KEY` from the environment. Set it for one shell without it reaching
-the history or the screen:
+The tool reads `ELEVENLABS_API_KEY` from the environment, then from `.env.local` at the repo root,
+which git ignores. The ElevenLabs CLI (`npx -y @elevenlabs/cli@latest onboard init`) made that file
+and reads the same one. Write the key into it without it reaching the history or the screen:
 
 ```bash
-read -rs "ELEVENLABS_API_KEY?ElevenLabs key: " && export ELEVENLABS_API_KEY
+cd /Users/claw/dev/gh/vauseware/field-glass && read -rs "K?ElevenLabs key: " && printf 'ELEVENLABS_API_KEY=%s\n' "$K" > .env.local && unset K
 ```
 
-The key needs Voices access (read and write). Never put it in a file in this repo.
+The key needs Voices access (read and write). Never put it in a tracked file or in a chat.
 
 ## Run it
 
