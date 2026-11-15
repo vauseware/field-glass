@@ -1,4 +1,4 @@
-# ADR-0019: The speed under the clock, level with Time-lapse
+# ADR-0020: The speed under the clock, level with Time-lapse
 
 **Status:** accepted, 2026-11-14
 

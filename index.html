@@ -175,6 +175,12 @@
   @keyframes page-in { from { opacity: 0; } }
   .nofade #cap-text > p { animation: none; }
   @media (prefers-reduced-motion: reduce) { #cap-text > p { animation: none; } }
+  /* A unit's name in the story is a button that reads as text (ADR-0019). The two ids outrank every skin's button dress.
+     Underline only, so a name is as wide as its plain text; while its unit is off the field it is plain text. */
+  :is(#caption #cap-text, #top #chapter-list) .unit-link { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: underline dotted 1.5px; text-underline-offset: 4px; }
+  :is(#caption #cap-text, #top #chapter-list) .unit-link:hover { color: var(--accent); text-decoration-style: solid; }
+  :is(#caption #cap-text, #top #chapter-list) .unit-link:disabled { color: inherit; text-decoration: none; cursor: default; }
   #cap-pips { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
   #cap-pips:not(:has(> i + i)) { display: none; } /* one page shows no dots */
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
@@ -509,7 +515,7 @@
   .theme-ww2 #chapter-list .ch > button:hover { background: var(--tint); }
   .theme-ww2 #chapter-list .time { width: 64px; font: 500 17px/1 var(--num); letter-spacing: 0.04em; }
   .theme-ww2 #chapter-list .day { font: 16px/1.2 var(--sc); letter-spacing: 0.15em; text-transform: uppercase; color: #9da38f; }
-  .theme-ww2 #chapter-list .ch.on { background: var(--tape); }
+  .theme-ww2 #chapter-list .ch.on { background: var(--tape); --accent: #1f1c14; }
   .theme-ww2 #chapter-list .ch.on :is(button, .time, p) { color: #1f1c14; }
   .theme-ww2 #chapter-list .ch > p { font: 16px/1.5 var(--text); text-transform: uppercase; }
   .theme-ww2 #settings h2 { font: 700 19px/1.4 var(--fell); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -580,7 +586,7 @@
   <details id="outcome"><summary>Outcome: <span id="out-result"></span></summary><div id="out-body"></div></details>
   <h2 id="ch-count"></h2>
   <div id="chapter-list"></div>
-  <div id="hint">Drag to look around, scroll or pinch to zoom. Click a unit for its details. Space pauses, and the I key shows only the map.</div>
+  <div id="hint">Drag to look around, scroll or pinch to zoom. Click a unit, or its name in the story, for its details. Space pauses, and the I key shows only the map.</div>
   <div class="row">
     <button id="src-btn">Sources</button>
   </div>
