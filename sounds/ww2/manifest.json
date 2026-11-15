@@ -3,8 +3,7 @@
   "file": "air-1.m4a",
   "cue": "air",
   "kit": "de",
-  "equipment": "Messerschmitt Bf 109E, for the Ju 87",
-  "standIn": true,
+  "equipment": "Messerschmitt Bf 109E",
   "seconds": 11.64,
   "source": "https://freesound.org/s/143558/",
   "title": "Bf-109 Flyby",
@@ -15,14 +14,16 @@
    11.64
   ],
   "gainDb": 0.8,
-  "battles": null
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 6.35
  },
  {
   "file": "air-2.m4a",
   "cue": "air",
   "kit": "de",
-  "equipment": "Focke-Wulf Fw 190, for the Ju 87",
-  "standIn": true,
+  "equipment": "Focke-Wulf Fw 190",
   "seconds": 8.34,
   "source": "https://freesound.org/s/143562/",
   "title": "Fw-190 Flyby",
@@ -33,14 +34,16 @@
    8.34
   ],
   "gainDb": 5.2,
-  "battles": null
+  "battles": null,
+  "aircraft": "Fw 190",
+  "kind": "pass",
+  "peak": 1.05
  },
  {
   "file": "air-3.m4a",
   "cue": "air",
   "kit": "de",
   "equipment": "Junkers Ju 87 Stuka, steady engine drone, no siren",
-  "standIn": true,
   "seconds": 30.0,
   "source": "https://freesound.org/s/437771/",
   "title": "G04-07-WWII Stuka engine drone.wav",
@@ -51,7 +54,9 @@
    30.0
   ],
   "gainDb": 10.7,
-  "battles": null
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "drone"
  },
  {
   "file": "air-4.m4a",
@@ -69,7 +74,8 @@
    26.78
   ],
   "gainDb": 9.8,
-  "battles": null
+  "battles": null,
+  "parked": "aircraft not named, and the dive whine reads as incoming"
  },
  {
   "file": "air-5.m4a",
@@ -87,7 +93,8 @@
    7.07
   ],
   "gainDb": -2.8,
-  "battles": null
+  "battles": null,
+  "parked": "aircraft not named; taken from a film soundtrack"
  },
  {
   "file": "air-6.m4a",
@@ -104,7 +111,10 @@
    11.58
   ],
   "gainDb": 0.1,
-  "battles": null
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "pass",
+  "peak": 7.15
  },
  {
   "file": "air-7.m4a",
@@ -121,7 +131,9 @@
    30.0
   ],
   "gainDb": 5.9,
-  "battles": null
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "drone"
  },
  {
   "file": "field-1.m4a",
@@ -191,7 +203,10 @@
    10.0
   ],
   "gainDb": 7.1,
-  "battles": null
+  "battles": null,
+  "units": [
+   "armor"
+  ]
  },
  {
   "file": "gun-3.m4a",
@@ -209,7 +224,8 @@
    10.0
   ],
   "gainDb": 7.0,
-  "battles": null
+  "battles": null,
+  "parked": "37 mm anti-tank guns recorded close: a crack, not a far boom"
  },
  {
   "file": "gun-4.m4a",
@@ -226,7 +242,11 @@
    9.38
   ],
   "gainDb": 13.0,
-  "battles": null
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "105 mm"
  },
  {
   "file": "gun-5.m4a",
@@ -244,7 +264,8 @@
    10.31
   ],
   "gainDb": 7.2,
-  "battles": null
+  "battles": null,
+  "parked": "gun not named"
  },
  {
   "file": "gun-6.m4a",
@@ -262,7 +283,11 @@
    10.22
   ],
   "gainDb": -1.2,
-  "battles": null
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "155 mm"
  },
  {
   "file": "heavy-1.m4a",
@@ -539,7 +564,8 @@
    2.09
   ],
   "gainDb": -1.2,
-  "battles": null
+  "battles": null,
+  "parked": "one rifle, recorded close: not heard from above"
  },
  {
   "file": "volley-2.m4a",
@@ -592,7 +618,8 @@
    2.67
   ],
   "gainDb": -0.5,
-  "battles": null
+  "battles": null,
+  "parked": "one rifle, recorded close: not heard from above"
  },
  {
   "file": "volley-5.m4a",
@@ -609,7 +636,8 @@
    2.43
   ],
   "gainDb": -0.9,
-  "battles": null
+  "battles": null,
+  "parked": "one rifle, recorded close: not heard from above"
  },
  {
   "file": "volley-6.m4a",
@@ -626,7 +654,8 @@
    5.05
   ],
   "gainDb": -4.0,
-  "battles": null
+  "battles": null,
+  "parked": "one rifle, recorded close: not heard from above"
  },
  {
   "file": "volley-7.m4a",
@@ -661,6 +690,7 @@
    2.76
   ],
   "gainDb": -6.6,
-  "battles": null
+  "battles": null,
+  "parked": "one rifle, recorded close: not heard from above"
  }
 ]

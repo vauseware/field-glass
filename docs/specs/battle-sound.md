@@ -1,6 +1,36 @@
 # Battle sound: a sound library per era, and the agent that gathers it
 
-**Status:** draft
+**Status:** active
+
+## The overhead mix (Dave, 2026-11-15): read this first
+
+Dave stepped back from the full cue list below. The first build (draft PR #145) played every sample the
+library had, and it did not work. The sound is now built up as a mix, one layer at a time, and Dave listens
+to each layer before the next one goes in. Where this section and the rest of the spec disagree, this
+section wins.
+
+- **The listener is above the field.** Every sound is heard from there. Something a viewer could not hear
+  from a mile up is out.
+- **In, in this order:** aircraft, artillery, naval guns, the biggest explosions (the Somme mines, bombs),
+  and small arms. Small arms are massed or distant fire only. Single rifle shots recorded close are out.
+- **Out:** horses, feet, marching, vehicles and their engines, voices of any kind (cheers, shouts, the
+  rebel yell), drums, fifes, bugles and whistles. That removes the `hooves`, `engine`, `wheels`, `march`,
+  `drum`, `advance`, `fallback`, `cheer` and `bugle` cues for now.
+- **No bed yet.** There is no `field` wind, birds or rumble, and no synth plays in any era. Background
+  sound comes later.
+- **Only when the action matches.** A layer sounds only while the map shows that action. Nothing fills
+  the gaps between: a quiet stretch is quiet.
+- **Aircraft are exact.** An air strike names its aircraft (`"aircraft": "Ju 87"` on the feature), and only
+  takes of that type play. With no recording of the type, the strike is silent and the type goes on the
+  search list. This replaces decision 9's labelled stand-in for aircraft, with one exception: a Lancaster
+  may stand in for the Halifax glider tugs, labelled.
+- **Parked, not deleted.** A take that does not fit the mix keeps its file and credit, and its manifest
+  entry gets `"parked": "<why>"`. No layer plays a parked take.
+
+Built so far: aircraft and artillery, tuned first on Sidi Bou Zid. See `sound.js` for the ear model
+(listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear.
+The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file.
+
 
 ## Why
 
@@ -304,6 +334,15 @@ Dave chose on 2026-11-13:
     incoming.
 13. Keep it simple. Variety, but no sound playing constantly. Jeeps and trucks are only low din.
 14. Ducking under narration is key.
+
+Dave chose on 2026-11-15:
+
+15. Build the mix up a layer at a time, from the overhead listener's point of view (see "The overhead mix").
+    In: aircraft, artillery, small arms, naval guns, really loud explosions. Out: horses, footsteps,
+    vehicles, shouting, anything not heard a mile away. Background sound comes later.
+16. Aircraft with no exact recording are silent until one is found. A Lancaster may stand in for the
+    Halifax tugs, labelled.
+17. Sidi Bou Zid is the first battle the mix is tuned on.
 
 ## Open: music
 

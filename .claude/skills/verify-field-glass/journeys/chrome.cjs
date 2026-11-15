@@ -32,7 +32,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
-    const need = v.width === 1536 ? 850 : 590;
+    const need = v.width === 1536 ? 800 : 545; // the speaker (battle sound) costs the scrubber its 44 px and a gap
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
     const sw = await p.evaluate(() => {
@@ -85,7 +85,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const fs0 = await fsBtn();
   await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs1 = await fsBtn(); await shot('3c-fullscreen');
   await p.click('#fullscreen-btn'); await new Promise(r => setTimeout(r, 600)); const fs2 = await fsBtn();
-  ok(!fs0.hidden && fs0.after === 'settings-btn' && fs0.label === 'Full screen' && fs0.pressed === 'false', `#fullscreen-btn shows after #${fs0.after}, named "${fs0.label}", aria-pressed ${fs0.pressed}`);
+  ok(!fs0.hidden && fs0.after === 'sound-btn' && fs0.label === 'Full screen' && fs0.pressed === 'false', `#fullscreen-btn shows after #${fs0.after}, named "${fs0.label}", aria-pressed ${fs0.pressed}`);
   if (fs1.fs) ok(fs1.label === 'Exit full screen' && fs1.pressed === 'true' && !fs2.fs && fs2.label === 'Full screen' && fs2.pressed === 'false',
     `a click goes full screen ("${fs1.label}", aria-pressed ${fs1.pressed}); a second click leaves it (full screen ${fs2.fs}, "${fs2.label}", aria-pressed ${fs2.pressed})`);
   else ok(fs1.calls === 1 && fs1.label === 'Full screen' && fs1.pressed === 'false',
@@ -106,7 +106,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'I', 'L', 'K', 'Esc'];
+  const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'M', 'I', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
     `"K = shortcuts" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
