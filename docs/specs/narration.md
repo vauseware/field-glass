@@ -213,14 +213,32 @@ history.
 
 ## Chapters close together
 
-The issue counted 52 of 457 chapters that end before their text can be read. Its recommendation
-stands:
+Measured on 2026-11-14 by walking every chapter with `advance()` and `eventAt()` from `sim.js`,
+Follow and Time-lapse on, against the current `text` at 150 words a minute: 122 of 527 chapters end
+before their narration. The issue's 52 left out time-lapse. The worst battles are Saratoga (13 of
+27), Somme (13 of 29), New Orleans and Belleau Wood (10 each), Sidi Bou Zid (8 of 18), and Fort
+Fisher and Omaha Beach (7 each). At 170 words a minute, 97 overrun. Real audio lengths will move
+these counts.
+
+Slowing the chapter's `speed` (the issue's option 2) could fix 114 of the 122:
+
+- 76 need one step down the speed list, 21 need two, and 17 need three or more and would crawl.
+- Fixing all 114 adds about 53 minutes of playing time across the 25 battles, and viewers with the
+  sound off get the slower pace too.
+- 8 cannot be fixed by speed. Time-lapse sets their pace, or they sit at the battle's last instant.
+  Five are closing chapters, such as Fort Fisher's, which needs 38 seconds and has 0.1.
+
+So speed alone is not enough, and holding the clock is needed in any case. The issue's
+recommendation stands:
 
 - **Hold the clock.** While playing with Follow on, if the next chapter arrives before the current
   narration ends, the battle clock stops until it ends, then goes on. The map holds its frame.
 - The tool's report lists every chapter that will hold, with by how long. The author shortens the
   worst by tightening its `narration`.
 - With Follow off, or narration off, the clock never holds.
+
+Open, for Dave: whether to also slow the 76 chapters that need only one step, so play stalls less
+often. Decide after hearing Fort Fisher with holds alone.
 
 ## Playback in the page
 
