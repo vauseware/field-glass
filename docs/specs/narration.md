@@ -1,6 +1,6 @@
 # Narration: a period voice per war reads each chapter
 
-**Status:** draft
+**Status:** active
 
 Issue #88. This spec picks the service and the voices, and sets how the audio is made, stored and
 played. Numbers were measured on `main` on 2026-11-14 and prices were read from each vendor's
@@ -266,10 +266,12 @@ often. Decide after hearing Fort Fisher with holds alone.
 - `npm run check` fails when a chapter's current spoken text has no file of that hash, or when a
   manifest names a missing file or lists a different number of chapters.
 - A journey, `journeys/narration.cjs`, with a hook available only under `navigator.webdriver`:
-  narration starts when play enters a chapter; the clock holds at Fort Fisher's 2-second chapter
-  until the line ends, then moves; no hold with Follow off; silent after a scrub; a label click
-  starts that chapter's line; pause and resume keep the position; nothing after `m`; nothing
-  during the opening shot.
+  on Fort Fisher the first chapter is read as the opening shot ends; the clock holds at that
+  chapter's end until its 37-second line ends, and the caption turns with the voice; pause and
+  resume keep the position; no hold with Follow off; a label click starts that chapter's line, and
+  the next chapter is read when play reaches it; silent after a scrub and with the slider at zero;
+  the last chapter holds play at the battle's end until its line ends; nothing under `,warp`; the
+  first line of Bunker Hill, Cantigny and Omaha Beach; an unnarrated battle silent.
 - `npm run audit:narration` measures the audio and the seams between lines against
   `narration.json` `audit` (the `narration-audit` skill). Run it after each `narrate.py` batch.
 - Dave listens to Fort Fisher from start to end before step 3.
