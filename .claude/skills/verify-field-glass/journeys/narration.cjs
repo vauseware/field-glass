@@ -1,6 +1,7 @@
 // Narration (docs/specs/narration.md): the first chapter read as the opening ends, the clock held until a line finishes,
 // a label click reading its chapter and the next chapter read after it, pause and resume, Follow off and the Narration
-// slider at zero letting the clock run, a scrub stopping the line, ,warp and an unnarrated battle silent.
+// slider at zero letting the clock run, a scrub stopping the line, ,warp and an unnarrated battle silent; the first
+// line of every other narrated battle.
 // Run: bash fg.sh drive <dir> journeys/narration.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
@@ -60,6 +61,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   await open('fort-fisher,play,warp'); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
+
+  for (const id of ['bunker-hill', 'cantigny', 'omaha-beach']) {
+    await open(id); await p.click('#play');
+    await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
+    await wait(1500); const v = await st();
+    ok(v.voice === 0 && v.speaking, `${id}: the first chapter is read as the opening ends ("${v.cap}")`);
+  }
 
   await open('cowpens'); await p.click('#play');
   await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
