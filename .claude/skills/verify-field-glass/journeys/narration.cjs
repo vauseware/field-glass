@@ -1,0 +1,67 @@
+// Narration (docs/specs/narration.md): the first chapter read as the opening ends, the clock held until a line finishes,
+// a label click reading its chapter and the next chapter read after it, pause and resume, Follow off and the Narration
+// slider at zero letting the clock run, a scrub stopping the line, ,warp and an unnarrated battle silent.
+// Run: bash fg.sh drive <dir> journeys/narration.cjs
+const puppeteer = require('puppeteer-core');
+const [exe, base, dir] = process.argv.slice(2);
+const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const p = await br.newPage(); await p.setViewport({ width: 1440, height: 900 });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const st = () => p.evaluate(() => ({ ...fg.state(), cap: document.querySelector('#cap-title').textContent }));
+  const open = async hash => {
+    await p.goto('about:blank'); // a new hash for the same battle would not reload it
+    await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
+  };
+  const label = title => p.evaluate(t => { document.querySelector('#top').classList.add('open'); [...document.querySelectorAll('#chapter-list .ch button')].find(b => b.textContent.endsWith(t)).click(); }, title);
+
+  await open('fort-fisher');
+  await p.click('#play');
+  await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
+  await wait(300); const a = await st(); await wait(4000); const b = await st();
+  ok(a.voice === 0 && a.speaking, `the first chapter is read as the opening ends (voice ${a.voice}, "${a.cap}")`);
+  ok(b.speaking && b.voice === 0 && b.cap === a.cap, `the clock holds in "${b.cap}" while its 37 s line plays (${Math.round(b.t - a.t)} s of battle time in 4 s)`);
+  await p.screenshot({ path: `${dir}/narration-1-held.png` });
+
+  await p.click('#play'); const c = await st(); await wait(1000); const d = await st();
+  ok(!c.playing && !c.speaking && c.voice === 0 && d.t === c.t, 'Pause stops the voice and the clock; the line is kept');
+  await p.click('#play'); await wait(500); const e = await st();
+  ok(e.playing && e.speaking && e.voice === 0, 'Play resumes the same line');
+
+  await p.keyboard.press('f'); await wait(2500); const f = await st();
+  ok(!f.follow && f.t > e.t && f.cap !== e.cap, `with Follow off the clock runs on past the line ("${f.cap}")`);
+
+  await label('Sunset'); await wait(500); const g = await st();
+  ok(g.follow && g.speaking && g.cap === 'Sunset' && g.voice === 15, `a label click reads its chapter from the start (voice ${g.voice}, "${g.cap}")`);
+  await wait(10500); const h = await st(); await wait(1000); const h2 = await st();
+  ok(!h.speaking && h2.t > h.t, `when Sunset's 9 s line ends the clock goes on (+${Math.round(h2.t - h.t)} s of battle time in 1 s)`);
+  await p.waitForFunction(() => document.querySelector('#cap-title').textContent === 'Abbott', { timeout: 90000 }); await wait(300); const h3 = await st();
+  ok(h3.voice === 16 && h3.speaking, `the next chapter is read as play reaches it (voice ${h3.voice}, "${h3.cap}")`);
+
+  await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) * 0.3); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await wait(200); const i = await st();
+  ok(i.voice === null && !i.speaking, `dragging the scrubber stops the voice and reads nothing ("${i.cap}")`);
+
+  await p.$eval('#vol-narration', el => { el.value = '0'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await label('The signal'); await wait(300); const j0 = await st(); await wait(2000); const j = await st();
+  ok(!j.speaking && j.t > j0.t, `with the Narration slider at zero nothing is read and the clock runs (+${Math.round(j.t - j0.t)} s of battle time in 2 s)`);
+  await p.$eval('#vol-narration', el => { el.value = '80'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+
+  await label('Surrender'); await wait(3000); const k = await st();
+  ok(k.playing && k.speaking && k.cap === 'Surrender', 'the last chapter holds play open until its line ends, instead of stopping at the battle\'s end');
+
+  await open('fort-fisher,play,warp'); await wait(1500); const l = await st();
+  ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
+
+  await open('cowpens'); await p.click('#play');
+  await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
+  await wait(300); const m = await st(); await wait(2000); const n = await st();
+  ok(m.voice === null && n.t > m.t, 'a battle with no narration plays silent and its clock runs');
+
+  ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
+  await br.close();
+})().catch(e => { console.log(`FAIL journey threw: ${e.message}`); process.exit(1); });

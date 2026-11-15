@@ -143,7 +143,7 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
   });
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v); const vt = `${v.width}x${v.height}`;
-    for (const h of ['cowpens@07:45', SBZ]) {
+    for (const h of ['cowpens@07:47', SBZ]) { // mid-chapter: a playing page that turns a chapter while measured shows the title fading in
       const id = h.split('@')[0];
       for (const play of [true, false]) {
         await p.evaluate(() => localStorage.clear()); await open(`${h}${play ? ',play' : ''},warp,title`);

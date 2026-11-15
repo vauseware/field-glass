@@ -1,6 +1,7 @@
 {
   "service": "elevenlabs",
   "designModel": "eleven_ttv_v3",
+  "speechModel": "eleven_v4",
   "voices": {
     "revolution": {
       "wars": [

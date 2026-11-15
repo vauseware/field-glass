@@ -242,13 +242,12 @@ often. Decide after hearing Fort Fisher with holds alone.
 
 ## Playback in the page
 
-- **Standing alone.** Battle sound is shelved (draft PR #145), so narration creates the
-  `AudioContext` itself on the first Play. If battle sound returns, both share that context, and
-  the ducking in `docs/specs/battle-sound.md` applies as written there.
-- **The control.** One speaker button in the bar, with the `m` key and the slide-out volume slider
-  the sound spec describes, stored in `localStorage` key `fieldglass.sound`. For now it governs
-  narration alone. If battle sound returns it governs both. Narration is on by default once the
-  viewer presses Play.
+- **Standing alone.** Battle sound is shelved (draft PR #145), so narration plays through one
+  `<audio>` element, with no `AudioContext`. If battle sound returns, narration moves into its
+  Web Audio graph for the ducking in `docs/specs/battle-sound.md`.
+- **The control.** The Narration slider already in Settings (`fieldglass.volume`, field
+  `narration`, 80 by default). At zero nothing is read and the clock never holds. There is no
+  speaker button or `m` key yet; they come with battle sound if it returns.
 - **When a line starts.** When play enters a chapter, its narration starts with its title. After
   the opening shot (ADR-0009), the first chapter's narration starts as the shot ends.
 - **Pause and resume.** Pause stops the voice where it is. Resume continues from there.
@@ -260,8 +259,8 @@ often. Decide after hearing Fort Fisher with holds alone.
 
 ## Verification
 
-- `npm run check` fails when a chapter's current spoken text has no file of that hash, when a
-  manifest names a missing file, or when a file's length differs from the manifest.
+- `npm run check` fails when a chapter's current spoken text has no file of that hash, or when a
+  manifest names a missing file or lists a different number of chapters.
 - A journey, `journeys/narration.cjs`, with a hook available only under `navigator.webdriver`:
   narration starts when play enters a chapter; the clock holds at Fort Fisher's 2-second chapter
   until the line ends, then moves; no hold with Follow off; silent after a scrub; a label click

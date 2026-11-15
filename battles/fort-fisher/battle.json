@@ -6809,6 +6809,7 @@
    "t": "1865-01-13 07:00",
    "title": "Fort Fisher",
    "text": "An L of sand at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face runs some 1,300 feet from the river to the Northeast Bastion: a parapet 25 feet thick with twenty-odd guns in barbette among fifteen traverses, each a bombproof, a palisade in front and torpedo wires beyond it. The sea face runs two-thirds of a mile down the beach to the Mound Battery; a mile of sand plain separates that from Battery Buchanan at the point. Colonel William Lamb built it and commands it.",
+   "narration": "An L of sand stood at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face ran some thirteen hundred feet from the river to the Northeast Bastion: a parapet twenty-five feet thick, with twenty-odd guns in barbette among fifteen traverses, each one a bombproof, a palisade before it and torpedo wires beyond. The sea face ran two-thirds of a mile down the beach to the Mound Battery, and a mile of sand plain lay between that and Battery Buchanan at the point. Colonel William Lamb had built it, and he commanded it.",
    "at": [
     -300,
     -450
@@ -6820,6 +6821,7 @@
    "t": "1865-01-13 07:10",
    "title": "Christmas 1864",
    "text": "Three weeks earlier Butler and Porter tried it. A powder ship was blown up off the fort at 1:40 on the morning of 24 December without effect; 64 warships fired some 10,000 rounds that day and as many on Christmas Day. Curtis landed three miles north with 500 men, and 250 of the 142nd New York came within 75 yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and 600 men were left on the beach until the 27th.",
+   "narration": "Three weeks before, Butler and Porter had tried it. A powder ship was blown up off the fort at twenty minutes before two on the morning of the twenty-fourth of December, to no effect; sixty-four warships fired some ten thousand rounds that day, and as many again on Christmas Day. Curtis landed three miles north with five hundred men, and two hundred and fifty of the hundred and forty-second New York came within seventy-five yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and six hundred men were left upon the beach until the twenty-seventh.",
    "at": [
     430,
     250
@@ -6831,6 +6833,7 @@
    "t": "1865-01-13 07:20",
    "title": "The fleet returns",
    "text": "At twenty past seven on 13 January the gunboats open on the peninsula four miles north, and the second bombardment begins. Porter has 58 warships and 627 guns; five ironclads close in on the land face, the wooden lines beyond them. Terry's provisional corps, 9,632 men on the returns, is in the transports.",
+   "narration": "At twenty minutes past seven on the thirteenth of January the gunboats opened upon the peninsula four miles north, and the second bombardment commenced. Porter had fifty-eight warships and six hundred and twenty-seven guns. Five ironclads closed in upon the land face, the wooden lines beyond them. Terry's provisional corps, nine thousand six hundred and thirty-two men upon the returns, lay in the transports.",
    "at": [
     1200,
     300
@@ -6843,6 +6846,7 @@
    "t": "1865-01-13 08:00",
    "title": "The landing",
    "text": "At eight the landing begins near Myrtle Sound, beyond the north edge of this sheet, and is not opposed; Hoke's division, about 6,400 at Sugar Loaf, does not attack. The fleet fires all day. Inside the fort Lamb has about 850 men, and 700 more come in during the day.",
+   "narration": "At eight o'clock the landing commenced near Myrtle Sound, beyond the north edge of this sheet, and it was not opposed; Hoke's division, about six thousand four hundred men at Sugar Loaf, made no attack. The fleet fired all the day long. Inside the fort Lamb had about eight hundred and fifty men, and seven hundred more came in during the day.",
    "at": [
     700,
     1500
@@ -6855,6 +6859,7 @@
    "t": "1865-01-13 17:00",
    "title": "South toward the fort",
    "text": "At five Terry moves south with Paine's two brigades of U.S. Colored Troops and two of Ames's. Between two and eight next morning a line is dug across the peninsula from Battery Anderson to the river, two miles north of the fort, and Paine holds it facing Hoke. By Terry's count 4,700 stay on that line and 3,300 are for the fort.",
+   "narration": "At five o'clock Terry moved south with Paine's two brigades of United States Colored Troops and two of Ames's. Between two and eight the next morning a line was dug across the peninsula from Battery Anderson to the river, two miles north of the fort, and Paine held it facing Hoke. By Terry's count four thousand seven hundred stayed upon that line, and three thousand three hundred were for the fort.",
    "at": [
     700,
     1500
@@ -6867,6 +6872,7 @@
    "t": "1865-01-14 16:00",
    "title": "Battery Holland",
    "text": "Late on the 14th Terry and Comstock go forward to Battery Holland, 500 yards north of the fort, and Porter agrees to the plan: the army on the western salient, a column of sailors and marines on the bastion. By nightfall most of the land-face guns are in ruins.",
+   "narration": "Late on the fourteenth Terry and Comstock went forward to Battery Holland, five hundred yards north of the fort, and Porter agreed to the plan: the army upon the western salient, and a column of sailors and marines upon the bastion. By nightfall most of the guns on the land face lay in ruins.",
    "at": [
     800,
     500
@@ -6878,6 +6884,7 @@
    "t": "1865-01-15 05:00",
    "title": "Hagood's men",
    "text": "Before dawn on the 15th the 21st South Carolina lands at Battery Buchanan from the river. Of about 1,000 of Hagood's brigade sent, 350 reach the fort; the 11th and 25th come across the sand plain at half past two under the fleet's fire. With them the garrison is about 1,900.",
+   "narration": "Before dawn on the fifteenth the Twenty-first South Carolina landed at Battery Buchanan from the river. Of about one thousand of Hagood's brigade sent down, three hundred and fifty reached the fort; the Eleventh and the Twenty-fifth came across the sand plain at half past two, under the fleet's fire. With them the garrison numbered about nineteen hundred.",
    "at": [
     -600,
     -700
@@ -6889,6 +6896,7 @@
    "t": "1865-01-15 08:00",
    "title": "The last bombardment",
    "text": "From eight the fleet fires on the land face alone; by noon all but two 8-inch columbiads there are silenced. Terry is at Battery Holland by midday. The naval column lands on the beach north of the fort and works forward in trenches.",
+   "narration": "From eight o'clock the fleet fired upon the land face alone, and by noon all but two eight-inch columbiads there had been silenced. Terry was at Battery Holland by midday. The naval column landed upon the beach north of the fort and worked its way forward in trenches.",
    "at": [
     900,
     500
@@ -6901,6 +6909,7 @@
    "t": "1865-01-15 14:00",
    "title": "Three hundred yards",
    "text": "By two the sharpshooters of the 13th Indiana are within 175 yards of the western salient and Curtis's brigade is deployed 300 yards north of the fort, Pennypacker and Bell behind it. The 11th and 25th South Carolina are still coming up the sea face from Buchanan under the fleet's fire.",
+   "narration": "By two o'clock the sharpshooters of the Thirteenth Indiana were within a hundred and seventy-five yards of the western salient, and Curtis's brigade was deployed three hundred yards north of the fort, with Pennypacker and Bell behind it. The Eleventh and the Twenty-fifth South Carolina were still coming up the sea face from Buchanan, under the fleet's fire.",
    "at": [
     500,
     100
@@ -6913,6 +6922,7 @@
    "t": "1865-01-15 15:00",
    "title": "The signal",
    "text": "At three precisely, by Towle, Terry signals the Navy to shift its fire from the land face; the Malvern's whistle sounds at 3:25, and Terry's dispatch puts the lodgment at 3:30. The sources give three, 3:25 and 3:30 for the start. As the fire lifts Lamb puts 250 men at the western salient, 500 along the Northeast Bastion, and Hagood's 350 in a commissary bombproof.",
+   "narration": "At three o'clock precisely, by Towle's account, Terry signaled the Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted, Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast Bastion, and Hagood's three hundred and fifty in a commissary bombproof.",
    "at": [
     700,
     250
@@ -6925,6 +6935,7 @@
    "t": "1865-01-15 15:25",
    "title": "The naval column",
    "text": "Two thousand sailors and marines charge the Northeast Bastion up the beach in one mass. The 500 there shoot it to a halt, about 500 yards out by some accounts, and it breaks and runs back along the beach. The Navy loses 393 men here.",
+   "narration": "Two thousand sailors and marines charged the Northeast Bastion up the beach in one mass. The five hundred there shot it to a halt, about five hundred yards out by some accounts, and it broke and ran back along the beach. The Navy lost three hundred and ninety-three men there.",
    "at": [
     800,
     300
@@ -6937,6 +6948,7 @@
    "t": "1865-01-15 15:30",
    "title": "The western salient",
    "text": "About a hundred axemen cut the palisade and Curtis's brigade goes over the parapet at Shepherd's Battery; the 117th New York's colours go up on it. The fight for the traverses begins.",
+   "narration": "About a hundred axemen cut the palisade, and Curtis's brigade went over the parapet at Shepherd's Battery; the colors of the hundred and seventeenth New York went up upon it. The fight for the traverses had begun.",
    "at": [
     470,
     330
@@ -6949,6 +6961,7 @@
    "t": "1865-01-15 15:35",
    "title": "The river gate",
    "text": "Pennypacker's brigade overlaps Curtis's right. The 203rd Pennsylvania breaks the sandbagged river gate, the palisade is cleared to the river and some 400 prisoners are taken. About 3:45 Pennypacker is shot down planting the 97th Pennsylvania's colours on the third traverse, the fifth by Towle's count.",
+   "narration": "Pennypacker's brigade overlapped Curtis's right. The two hundred and third Pennsylvania broke the sandbagged river gate, the palisade was cleared to the river, and some four hundred prisoners were taken. About a quarter to four Pennypacker was shot down planting the colors of the ninety-seventh Pennsylvania upon the third traverse, the fifth by Towle's count.",
    "at": [
     440,
     330
@@ -6961,6 +6974,7 @@
    "t": "1865-01-15 15:50",
    "title": "Bell",
    "text": "Bell's brigade comes over the causeway at the gate; Bell is shot crossing it. At four Whiting leads a counterattack and falls wounded at the third traverse; the Federals take the fourth. More than 4,000 Union troops are now in the western salient.",
+   "narration": "Bell's brigade came over the causeway at the gate, and Bell was shot crossing it. At four o'clock Whiting led a counterattack and fell wounded at the third traverse; the Federals took the fourth. More than four thousand Union troops were by then in the western salient.",
    "at": [
     470,
     300
@@ -6973,6 +6987,7 @@
    "t": "1865-01-15 16:30",
    "title": "Traverse by traverse",
    "text": "The ironclads shell the land face ahead of the Federals, and the garrison falls back toward the bastion. At half past four Lamb is wounded and carried to the Pulpit bombproof. Reilly leads about 150 men back along the face; two-thirds fall, and the rest go to the bastion. By a quarter to five seven traverses are held.",
+   "narration": "The ironclads shelled the land face ahead of the Federals, and the garrison fell back toward the bastion. At half past four Lamb was wounded and carried to the Pulpit bombproof. Reilly led about a hundred and fifty men back along the face; two-thirds of them fell, and the rest went to the bastion. By a quarter to five, seven traverses were held.",
    "at": [
     560,
     200
@@ -6985,6 +7000,7 @@
    "t": "1865-01-15 17:12",
    "title": "Sunset",
    "text": "The sun sets at twelve past five and the fight goes on among the traverses in the dark. Curtis is wounded at half past five.",
+   "narration": "The sun set at twelve minutes past five, and the fight went on among the traverses in the dark. Curtis was wounded at half past five.",
    "at": [
     580,
     180
@@ -6997,6 +7013,7 @@
    "t": "1865-01-15 18:00",
    "title": "Abbott",
    "text": "At six Abbott's brigade, 1,494 men, comes through the river gate from Terry's line and forms inside the fort.",
+   "narration": "At six o'clock Abbott's brigade, one thousand four hundred and ninety-four men, came through the river gate from Terry's line and formed inside the fort.",
    "at": [
     460,
     230
@@ -7009,6 +7026,7 @@
    "t": "1865-01-15 19:30",
    "title": "The last traverses",
    "text": "In the evening Ames turns the flank of the remaining traverses, and the last of them falls within a few minutes; nine traverses are taken in all, and the garrison abandons the bastion for the sea face and the sand plain.",
+   "narration": "In the evening Ames turned the flank of the remaining traverses, and the last of them fell within a few minutes. Nine traverses were taken in all, and the garrison abandoned the bastion for the sea face and the sand plain.",
    "at": [
     600,
     100
@@ -7020,6 +7038,7 @@
    "t": "1865-01-15 21:00",
    "title": "Battery Buchanan",
    "text": "At nine Reilly carries Lamb and Whiting to Battery Buchanan, where Chapman's sailors have left by boat. At half past nine the 27th U.S. Colored Troops comes down the sea face after them; Colquitt, sent by Bragg to take command, rows away as it passes the wharf.",
+   "narration": "At nine o'clock Reilly carried Lamb and Whiting to Battery Buchanan, where Chapman's sailors had gone off by boat. At half past nine the Twenty-seventh United States Colored Troops came down the sea face after them, and Colquitt, sent by Bragg to take command, rowed away as it passed the wharf.",
    "at": [
     -700,
     -750
@@ -7032,6 +7051,7 @@
    "t": "1865-01-15 22:00",
    "title": "Surrender",
    "text": "About ten o'clock the garrison surrenders at Buchanan and Whiting gives up the fort to Terry: 112 officers and 1,971 men, by Terry's count. The army's official loss is 664, the Navy's 393; the Confederates lost about 500 killed and wounded and the rest captured. Next morning the main magazine blows up and kills or wounds about 200 more. Wilmington's last port is shut.",
+   "narration": "About ten o'clock the garrison surrendered at Buchanan, and Whiting gave up the fort to Terry: one hundred and twelve officers and one thousand nine hundred and seventy-one men, by Terry's count. The army's official loss was six hundred and sixty-four, the Navy's three hundred and ninety-three; the Confederates lost about five hundred killed and wounded, and the rest captured. The next morning the main magazine blew up and killed or wounded about two hundred more. Wilmington's last port was shut.",
    "at": [
     -900,
     -850

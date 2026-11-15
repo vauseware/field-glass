@@ -11,48 +11,18 @@ ElevenLabs account and writes its voice id into narration.json.
 import argparse
 import base64
 import json
-import os
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from elevenlabs import post  # noqa: E402
+
 CONFIG = HERE.parent.parent / "narration.json"
-ENV_FILE = HERE.parent.parent / ".env.local"
 OUT = HERE / "out"
 CANDIDATES = OUT / "candidates.json"
-API = "https://api.elevenlabs.io/v1"
 SAMPLE_CHARS = (100, 1000)
-
-
-def api_key():
-    key = os.environ.get("ELEVENLABS_API_KEY")
-    if not key and ENV_FILE.exists():
-        for line in ENV_FILE.read_text().splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "ELEVENLABS_API_KEY":
-                key = value.strip().strip("'\"")
-    if not key:
-        sys.exit("No ElevenLabs key in the environment or in .env.local. See tools/narration-audition/README.md.")
-    return key
-
-
-def post(path, body, query=""):
-    key = api_key()
-    req = urllib.request.Request(
-        f"{API}{path}{query}",
-        data=json.dumps(body).encode(),
-        headers={"xi-api-key": key, "Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=180) as res:
-            return json.load(res)
-    except urllib.error.HTTPError as err:
-        sys.exit(f"ElevenLabs answered {err.code} for {path}: {err.read().decode(errors='replace')[:600]}")
-    except urllib.error.URLError as err:
-        sys.exit(f"Could not reach ElevenLabs: {err.reason}")
 
 
 def load(path, default=None):
