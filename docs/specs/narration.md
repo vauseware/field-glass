@@ -198,14 +198,15 @@ characters of `text`, so about 205,000 if their scripts run 13% to 22% longer, a
 did. Scripts cut to fit come in under that.
 
 The plan, read from the API on 2026-11-15, is not the 275,000 above. It is Creator with 131,000
-credits a month, 19,863 used and 111,137 left until 2026-12-14. The API reports no extension, so
-the account cannot buy more in the month. Step 5 therefore spans at least two months. Which
-battles go first is Dave's call.
+credits a month, 19,863 used and 111,137 left until 2026-12-14. Eleven v4 costs one credit per
+character (the models endpoint). Credits past the month cost $1.82 per 10,000 (Dave, 2026-11-15).
+So step 5 either spans two months, or finishes in this one for about $17 past the plan. A second
+full pass would be about $37 on top. Dave chooses.
 
 `tools/narrate.py` reads the credits left before it sends a battle (the key needs the User read
 permission) and sends nothing when the battle's characters pass them, so a month never runs out
-partway through a battle. It takes one credit per character. The rate for Eleven v4 was not read:
-the models endpoint refuses the key.
+partway through a battle. `--over` sends it anyway and pays past the plan. `--dry-run` prints what
+a batch would cost past the plan.
 
 ## Reading the text
 
@@ -384,7 +385,7 @@ To build, in this order:
 1. The 15 lines of the four narrated battles that do not fit, fixed case by case.
 2. In the page: the clock easing at story pace, the room rule and the fade at the viewer's pace,
    and the journey for them. Dave then judges the 75% limit on the four battles.
-3. Step 5, battle by battle, over at least two months of credits.
+3. Step 5, battle by battle.
 
 Item 3 does not wait for item 2. A script written to `fits` is right under any playback rule.
 
