@@ -1,6 +1,6 @@
 ---
 name: narration-audit
-description: Measure Field Glass's narration audio and the seams between lines, so hours of narration need not be heard end to end. Run after every tools/narrate.py batch, before a narration PR, and when a change touches narration.json encoding or audit limits, tools/narrate.py, a battle's narration scripts, chapter times or speeds, or sim.js advance.
+description: Measure Field Glass's narration audio and the seams between lines, and check from the script alone that each line fits its chapter, so hours of narration need not be heard end to end and no line is paid for twice. Run the budget table before writing a battle's scripts, the fit check before tools/narrate.py, the whole audit after every batch and before a narration PR, and when a change touches narration.json encoding or audit limits, tools/narrate.py, a battle's narration scripts, chapter times or speeds, or sim.js advance.
 ---
 
 # Narration audit
@@ -12,9 +12,13 @@ description: Measure Field Glass's narration audio and the seams between lines, 
 From the repo root, macOS with `ffmpeg` and `ffprobe` on PATH:
 
 ```bash
-npm run audit:narration                     # every narrated battle
-npm run audit:narration -- fort-fisher      # named battles
+npm run audit:narration                        # every battle with audio or a narration script
+npm run audit:narration -- fort-fisher         # named battles
+npm run audit:narration -- --budget saratoga   # before writing scripts: each chapter's time on screen and the characters that fit
+npm run audit:narration -- --fit saratoga      # before paying: only whether each line fits its chapter
 ```
+
+`--budget` and `--fit` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
 
 Exit `0` when nothing passes a limit. Exit `1` prints each check's count with its five worst findings, and writes every finding to `.cache/narration-audit-findings.txt`. A first run measures each file (about 9 s for the first 34 minutes of narration, so about a minute for four hours). Later runs reuse `.cache/narration-audit.json` and measure only files that are new or changed.
 
@@ -39,7 +43,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 
 | Check | Fails when |
 | --- | --- |
-| hold | the line outlasts its chapter by more than `maxHold` s, so the map freezes. A closing chapter is printed as a note, not a finding: the battle is over |
+| fit | the line and the `beat` after it need more than the chapter's time on screen divided by `minPace`: the clock would have to run under that share of the chapter's pace to let the line end. A line with no current file is predicted from its script. A closing chapter is printed as a note, not a finding: the battle is over |
 | dead air | the gap from one line's speech to the next, chapter time plus tail and lead silence, passes `maxAir` s |
 | seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU. About 2 LU is ordinary sentence cadence: a line ends a median 1.2 LU under its integrated level and starts 0.8 LU over it |
 | no audio | a narrated battle has a chapter with no file |
@@ -47,7 +51,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 ## Reading the findings
 
 - Fix a take by regenerating it, not by editing the file: `tools/narrate.py` names files by what made them. A cut start or end, a click, a rate outlier or a quiet peak-capped line usually means a new generation of that line.
-- Fix a hold or dead air in the script or the chapter, not the audio. Tighten `narration` or move the chapter's `t` or `speed`.
+- Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), join two chapters at one moment, or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter). Fix dead air the same way.
 - The limits are Dave's calls. Change them in `narration.json` `audit`, never in the script, and never loosen one to turn a run green without saying so.
 
 ## Not covered
@@ -69,5 +73,7 @@ Each check was seen to fail on a broken copy of Bunker Hill's first line, swappe
 - Adding DC failed DC offset.
 - Resampling to 48 kHz failed format.
 - `atempo=1.3` failed speaking rate and manifest.
+
+The fit check fails on 15 lines of the four narrated battles as they stand, from their files, and on 9 chapters of Saratoga from its text alone. `ELEVENLABS_API_KEY=invalid python3 tools/narrate.py saratoga` then stops with "nothing sent" before any request.
 
 After a change to `tools/narration-audit.mjs`, repeat one of these, then restore the file with `git checkout -- battles/<id>/audio/<file>`.

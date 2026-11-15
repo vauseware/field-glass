@@ -2,12 +2,16 @@
 // checks the scripts and that each file is current; this measures the files and the seams between them, so hours of
 // narration need not be heard end to end to find a bad take.
 //
-//   npm run audit:narration [-- battle ids]      every narrated battle when none are named
+//   npm run audit:narration [-- battle ids]      every battle with audio or a narration script when none are named
+//   npm run audit:narration -- --fit [ids]       only whether each line fits its chapter; tools/narrate.py runs this before it spends
+//   npm run audit:narration -- --budget [ids]    each chapter's time on screen and the characters a script may run to
 //
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
-// Per seam, as the page plays it (default and chapter speeds, Follow and Time-lapse on, sim.js advance): how long the
-// clock holds for a line, the dead air between one line and the next, and the jump in level across the seam.
+// Per seam, as the page plays it (default and chapter speeds, Follow and Time-lapse on, sim.js advance): whether the
+// line fits its chapter, the dead air between one line and the next, and the jump in level across the seam.
+// A line with no current file is predicted from its script and the voice's measured pace, so a script is fitted before
+// it is paid for.
 // Limits are narration.json `audit`. Measurements are cached by file in .cache/narration-audit.json; a file's name is
 // a hash of what made it, so a new take is measured afresh.
 //
@@ -16,6 +20,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { normalizeBattle, advance, eventAt, defaultSpeed } from '../sim.js';
+import { spokenHash } from './narration-check.mjs';
 
 const config = JSON.parse(readFileSync('narration.json', 'utf8'));
 const A = config.audit, enc = config.encoding;
@@ -24,11 +29,10 @@ const CACHE = '.cache/narration-audit.json';
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 const RATE = 44100, db = x => 20 * Math.log10(Math.max(x, 1e-12));
 
-const named = process.argv.slice(2);
+const args = process.argv.slice(2), fitOnly = args.includes('--fit'), budget = args.includes('--budget');
+const named = args.filter(a => !a.startsWith('--'));
 const unknown = named.filter(id => !index.some(e => e.id === id));
 if (unknown.length) { console.error(`Not in battles/index.json: ${unknown.join(', ')}`); process.exit(2); }
-const ids = (named.length ? named : index.map(e => e.id)).filter(id => existsSync(`battles/${id}/audio/manifest.json`));
-if (!ids.length) { console.log('No narrated battles to audit.'); process.exit(0); }
 
 // ---------- one file ----------
 
@@ -75,7 +79,7 @@ function measure(path) {
   return m;
 }
 
-// ---------- one battle ----------
+// ---------- every battle ----------
 
 // Real seconds each chapter lasts on screen as the page plays it with no holds: chapter speeds, Follow and Time-lapse on.
 function chapterSeconds(b, dt = 1 / 30) {
@@ -90,19 +94,42 @@ function chapterSeconds(b, dt = 1 / 30) {
   return out;
 }
 
+const median = xs => [...xs].sort((p, q) => p - q)[xs.length >> 1];
+const battles = index.map(e => {
+  const dir = `battles/${e.id}`, raw = JSON.parse(readFileSync(`${dir}/battle.json`, 'utf8'));
+  const voice = Object.keys(config.voices).find(v => config.voices[v].wars.includes(e.war)), v = config.voices[voice];
+  const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;
+  const lines = raw.events.map((ev, i) => {
+    const script = ev.narration || ev.text, file = manifest?.chapters[i]?.file, path = file && `${dir}/audio/${file}`;
+    const m = path && existsSync(path) ? measure(path) : null;
+    // A file made from another script, voice or encoding says nothing about the line as it now stands.
+    const current = !!m && file === `${spokenHash(config.speechModel, v.voiceId, v.filter ?? '', enc.version, script)}.m4a`;
+    return { script, file, m, current };
+  });
+  return { id: e.id, dir, raw, voice, manifest, lines };
+});
+
+// Each voice's pace, from its current lines: seconds of speech for a character of script, and the silence at a file's ends.
+const pace = {};
+for (const voice of Object.keys(config.voices)) {
+  const own = battles.filter(bt => bt.voice === voice).flatMap(bt => bt.lines).filter(l => l.current);
+  if (own.length >= 5) pace[voice] = { perChar: median(own.map(l => (l.m.seconds - l.m.lead - l.m.tail) / l.script.length)), edges: median(own.map(l => l.m.lead + l.m.tail)) };
+}
+
+const ids = named.length ? named : battles.filter(bt => bt.manifest || bt.raw.events.some(ev => ev.narration)).map(bt => bt.id);
+if (!ids.length) { console.log('No narrated battles to audit.'); process.exit(0); }
+
 const findings = [], notes = [], wordsPerSec = {}, lines = [];
 const bitrate = parseFloat(enc.bitrate) * (/k$/i.test(enc.bitrate) ? 1000 : 1);
 
-for (const id of ids) {
-  const dir = `battles/${id}`, raw = JSON.parse(readFileSync(`${dir}/battle.json`, 'utf8')), b = normalizeBattle(raw);
-  const war = index.find(e => e.id === id).war, voice = Object.keys(config.voices).find(v => config.voices[v].wars.includes(war));
-  const manifest = JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8'));
+for (const bt of battles.filter(x => ids.includes(x.id))) {
+  const { id, raw, voice, manifest } = bt, b = normalizeBattle(structuredClone(raw));
   const flag = (i, what, kind = 'other', score = 0) => findings.push({ kind, score, text: `${id}${i == null ? '' : ` #${i + 1} "${raw.events[i].title}"`}: ${what}` });
-  if (b.events.length !== raw.events.length) flag(null, `normalizeBattle keeps ${b.events.length} of ${raw.events.length} chapters; seams are not measured`);
-  const ms = raw.events.map((ev, i) => {
-    const line = manifest.chapters[i], path = line && `${dir}/audio/${line.file}`;
-    if (!line || !existsSync(path)) { flag(i, 'no audio: this chapter plays silent', 'no audio'); return null; }
-    const m = measure(path), script = ev.narration || ev.text;
+  if (b.events.length !== raw.events.length) { flag(null, `normalizeBattle keeps ${b.events.length} of ${raw.events.length} chapters; seams are not measured`); continue; }
+  const ms = bt.lines.map(({ m, file, script }, i) => {
+    if (!manifest || fitOnly || budget) return m;
+    if (!m) { flag(i, 'no audio: this chapter plays silent', 'no audio'); return null; }
+    const line = manifest.chapters[i];
     if (m.codec !== 'aac' || m.channels !== 1 || m.sampleRate !== enc.sampleRate) flag(i, `${m.codec}, ${m.channels} ch, ${m.sampleRate} Hz; want mono aac at ${enc.sampleRate} Hz`, 'format');
     if (Math.abs(m.bitrate - bitrate) > bitrate * 0.15) flag(i, `${(m.bitrate / 1000).toFixed(0)} kbit/s; want ${enc.bitrate}`, 'format');
     if (m.I < enc.lufs - A.lufsBelow) flag(i, `${m.I.toFixed(1)} LUFS, more than ${A.lufsBelow} LU under ${enc.lufs} (peaks held it down)`, 'loudness', enc.lufs - m.I);
@@ -123,16 +150,26 @@ for (const id of ids) {
     return m;
   });
 
-  const secs = chapterSeconds(b);
+  // Fit: the line and the beat after it against the chapter's time on screen. A line with no current file is predicted.
+  const secs = chapterSeconds(b), p = pace[voice];
+  if (!p) { flag(null, `the ${voice} voice has fewer than 5 measured lines, so no line can be predicted`, 'fit'); continue; }
+  const say = chars => chars * p.perChar * (1 + A.predictMargin) + p.edges; // predicted, on the long side
+  const room = (i, share) => Math.max(0, Math.floor((secs[i] / share - A.beat - p.edges) / p.perChar / (1 + A.predictMargin))); // characters that fit
+  if (budget) console.log(`\n${id}: the ${voice} voice, ${(1 / p.perChar).toFixed(1)} characters a second\n   #  on screen  fits  at ${A.minPace * 100}%  script  title`);
+  bt.lines.forEach(({ m, current, script }, i) => {
+    const closing = i === bt.lines.length - 1, have = current ? m.seconds : say(script.length), need = have + A.beat, share = secs[i] / need;
+    const scripted = raw.events[i].narration ? '' : ' (text, no script yet)';
+    if (budget) return console.log(`  ${String(i + 1).padStart(2)}  ${secs[i].toFixed(1).padStart(7)} s  ${String(room(i, 1)).padStart(4)}  ${String(room(i, A.minPace)).padStart(7)}  ${String(script.length).padStart(6)}  ${raw.events[i].title}${closing ? ' (closing)' : share < A.minPace ? '  <- does not fit' : ''}${scripted}`);
+    if (share >= A.minPace) return;
+    const what = `the line ${current ? 'runs' : 'is predicted at'} ${have.toFixed(1)} s and its chapter lasts ${secs[i].toFixed(1)} s`;
+    if (closing) return notes.push(`${id} #${i + 1} "${raw.events[i].title}" (closing, the battle is over): ${what}; the clock holds ${(need - secs[i]).toFixed(1)} s`);
+    flag(i, `${what}, so the clock would run at ${(share * 100).toFixed(0)}% of its pace. Cut the script from ${script.length} to ${room(i, A.minPace)} characters, or give the chapter ${(need * A.minPace - secs[i]).toFixed(1)} s more${scripted}`, 'fit', -share);
+  });
+  if (fitOnly || budget) continue;
+
   ms.forEach((m, i) => {
-    if (!m) return;
-    const hold = m.seconds - secs[i], closing = i === ms.length - 1;
-    if (hold > A.maxHold) {
-      const what = `holds the clock ${hold.toFixed(1)} s (the chapter lasts ${secs[i].toFixed(1)} s, the line ${m.seconds.toFixed(1)} s)`;
-      if (closing) notes.push(`${id} #${i + 1} "${raw.events[i].title}" (closing, the battle is over): ${what}`); else flag(i, what, 'hold', hold);
-    }
     const next = ms[i + 1];
-    if (!next) return;
+    if (!m || !next) return;
     const air = Math.max(0, secs[i] - m.seconds) + m.tail + next.lead;
     if (air > A.maxAir) flag(i, `${air.toFixed(1)} s of dead air before the next line`, 'dead air', air);
     const jump = Math.abs(m.endS - next.startS);
@@ -148,6 +185,7 @@ for (const l of lines) {
 
 mkdirSync('.cache', { recursive: true });
 writeFileSync(CACHE, JSON.stringify(cache));
+if (budget) process.exit(0);
 if (notes.length) console.log(`${notes.join('\n')}\n`);
 if (findings.length) {
   // By check, worst first: the first few of each, and every one in the file below.
@@ -155,11 +193,11 @@ if (findings.length) {
   for (const [kind, fs] of [...kinds].sort((p, q) => q[1].length - p[1].length)) {
     fs.sort((p, q) => q.score - p.score);
     console.log(`${kind}: ${fs.length}`);
-    for (const f of fs.slice(0, A.show)) console.log(`  ${f.text}`);
-    if (fs.length > A.show) console.log(`  … ${fs.length - A.show} more`);
+    for (const f of fs.slice(0, fitOnly ? Infinity : A.show)) console.log(`  ${f.text}`);
+    if (!fitOnly && fs.length > A.show) console.log(`  … ${fs.length - A.show} more`);
   }
   writeFileSync(FULL, findings.map(f => `${f.kind}\t${f.text}`).join('\n') + '\n');
-  console.log(`\n${findings.length} finding(s) in ${ids.length} battle(s), ${lines.length} lines. Every one: ${FULL}`);
+  console.log(`\n${findings.length} finding(s) in ${ids.length} battle(s)${fitOnly ? '' : `, ${lines.length} lines`}. Every one: ${FULL}`);
   process.exit(1);
 }
-console.log(`narration audit: ok (${ids.length} battle(s), ${lines.length} lines)`);
+console.log(`narration audit: ok (${ids.length} battle(s)${fitOnly ? ', fit only' : `, ${lines.length} lines`})`);
