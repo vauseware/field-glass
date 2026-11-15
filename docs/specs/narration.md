@@ -205,8 +205,10 @@ full pass would be about $37 on top. Dave chooses.
 
 `tools/narrate.py` reads the credits left before it sends a battle (the key needs the User read
 permission) and sends nothing when the battle's characters pass them, so a month never runs out
-partway through a battle. `--over` sends it anyway and pays past the plan. `--dry-run` prints what
-a batch would cost past the plan.
+partway through a battle. `--over` sends it anyway and pays past the plan, but only when the
+account allows that many credits past the plan (`max_character_limit_extension`). On 2026-11-15
+it allows none: Dave has not turned overage on. `--dry-run` prints what a batch would cost past
+the plan.
 
 ## Reading the text
 

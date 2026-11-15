@@ -92,9 +92,14 @@ def narrate(config, war, battle_id, dry_run, force, over):
         return chars
     if not fits and not force:
         sys.exit(f"{battle_id}: nothing sent. Fix the lines that do not fit their chapters, or pass --force.")
-    if asks and chars > (left := credits_left()) and not over:
+    left, extra = credits_left() if asks else (chars, 0)
+    past = chars - max(left, 0)
+    if past > 0 and not over:
         sys.exit(f"{battle_id}: nothing sent. It needs {chars} characters and the plan has {left} credits left this month. "
-                 f"--over sends it anyway, about ${(chars - max(left, 0)) / 10000 * OVER_PER_10K:.2f} past the plan.")
+                 f"--over sends it anyway, about ${past / 10000 * OVER_PER_10K:.2f} past the plan.")
+    if past > extra:
+        sys.exit(f"{battle_id}: nothing sent. It needs {past} credits past the plan and ElevenLabs allows {extra}. "
+                 "Turn on usage-based billing in the ElevenLabs dashboard first.")
     audio.mkdir(exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     for i in todo:
@@ -124,7 +129,7 @@ def main():
     if unknown:
         sys.exit(f"Not in battles/index.json: {', '.join(unknown)}")
     total = sum(narrate(config, wars[b], b, args.dry_run, args.force, args.over) for b in args.battles)
-    left = credits_left()
+    left, _ = credits_left()
     past = f", about ${(total - left) / 10000 * OVER_PER_10K:.2f} past the plan" if args.dry_run and total > left else ""
     print(f"{'Would send' if args.dry_run else 'Sent'} {total} characters. The plan has {left} credits left this month{past}.")
 

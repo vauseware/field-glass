@@ -32,9 +32,10 @@ def post(path, body, query="", raw=False):
 
 
 def credits_left():
-    """The plan's credits left this month. The key needs the User read permission."""
+    """The plan's credits left this month, and how many more the account may buy past them. The key needs the User
+    read permission."""
     sub = call(urllib.request.Request(f"{API}/user/subscription", headers={"xi-api-key": api_key()}), "/user/subscription")
-    return sub["character_limit"] - sub["character_count"]
+    return sub["character_limit"] - sub["character_count"], sub.get("max_character_limit_extension") or 0
 
 
 def call(req, path, raw=False):
