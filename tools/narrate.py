@@ -11,6 +11,8 @@ battles/<id>/audio/manifest.json gives the page each chapter's file and length.
 
 Before a battle's scripts are sent, tools/narration-audit.mjs checks that each line fits its chapter, from the script
 alone. Nothing is sent while one does not, so no line is paid for and then rewritten; --force sends them anyway.
+Nor is a battle sent when its characters pass the plan's credits left this month, taken as one credit per character,
+so the allowance never runs out partway through a battle.
 
 Encoding (narration.json `encoding`): the voice's filter, then one fixed gain to the loudness target, measured in a
 first pass, so nothing is compressed or limited; a chapter whose peaks would pass the ceiling sits lower instead.
@@ -26,11 +28,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from elevenlabs import post  # noqa: E402
+from elevenlabs import credits_left, post  # noqa: E402
 
 MAIN = Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.strip()).parent  # the main checkout, from a worktree too
-PRICE_PER_1000 = 0.08  # Eleven v4 past the plan's allowance, US dollars
 
 
 def spoken_hash(*parts):
@@ -84,12 +85,14 @@ def narrate(config, war, battle_id, dry_run, force):
     todo = [i for i, f in enumerate(files) if not (audio / f).exists()]
     asks = [i for i in todo if not sources[i].exists()]
     chars = sum(len(scripts[i]) for i in asks)
-    print(f"{battle_id}: {len(todo)} of {len(files)} chapters to make, {len(asks)} to generate, {chars} characters (${chars / 1000 * PRICE_PER_1000:.2f} past the plan)", flush=True)
+    print(f"{battle_id}: {len(todo)} of {len(files)} chapters to make, {len(asks)} to generate, {chars} characters", flush=True)
     fits = not asks or subprocess.run(["npm", "run", "--silent", "audit:narration", "--", "--fit", battle_id], cwd=ROOT).returncode == 0
     if dry_run:
         return chars
     if not fits and not force:
         sys.exit(f"{battle_id}: nothing sent. Fix the lines that do not fit their chapters, or pass --force.")
+    if asks and chars > (left := credits_left()):
+        sys.exit(f"{battle_id}: nothing sent. It needs {chars} characters and the plan has {left} credits left this month.")
     audio.mkdir(exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     for i in todo:
@@ -118,7 +121,7 @@ def main():
     if unknown:
         sys.exit(f"Not in battles/index.json: {', '.join(unknown)}")
     total = sum(narrate(config, wars[b], b, args.dry_run, args.force) for b in args.battles)
-    print(f"{'Would send' if args.dry_run else 'Sent'} {total} characters.")
+    print(f"{'Would send' if args.dry_run else 'Sent'} {total} characters. The plan has {credits_left()} credits left this month.")
 
 
 if __name__ == "__main__":

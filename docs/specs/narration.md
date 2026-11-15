@@ -164,7 +164,7 @@ How the 527 scripts get written:
 New battles get `narration` in the Build step of the battle pipeline.
 
 Spelled-out numbers make the scripts longer in characters than `text`. Allow 230,000 to 250,000
-characters for a full pass, still inside the Creator plan's 275,000.
+characters for a full pass. That is more than one month of the plan Dave has (Steps, below).
 
 ## Steps, and where Dave decides
 
@@ -177,7 +177,7 @@ characters for a full pass, still inside the Creator plan's 275,000.
 4. **One battle per era.** Scripts and audio for one battle of each other era. Dave listens.
 5. **Everything.** Scripts and audio for the rest, and the build check turned on.
 
-The paid month starts at step 3, so the 275,000 characters are not spent on auditions.
+The paid month starts at step 3, so the plan's characters are not spent on auditions.
 
 Steps 1 to 4 are done: Bunker Hill, Fort Fisher, Cantigny and Omaha Beach have audio. Step 5 runs
 one battle at a time, in this order, so no character is spent on a line that will be rewritten:
@@ -193,11 +193,19 @@ Only the script's words are paid for. A file is named by the model, the voice an
 a later change to a chapter's `t` or `speed`, to the limits, to the encoding or to the playback
 rules costs no characters. A changed script costs that one line.
 
-Characters, counted 2026-11-15: the four narrated battles took 31,971. The other 21 come to about
-205,000 if their scripts run 13% to 22% longer than `text`, as the first four did. Scripts cut to
-fit come in under that. What is left of the plan's 275,000 was not read: the key in `.env.local`
-has only voice creation permissions, so the subscription endpoint refuses it (HTTP 401). Dave
-reads the figure in the ElevenLabs dashboard before step 5 starts.
+Characters, counted 2026-11-15: the four narrated battles took 31,971. The other 21 have 175,339
+characters of `text`, so about 205,000 if their scripts run 13% to 22% longer, as the first four
+did. Scripts cut to fit come in under that.
+
+The plan, read from the API on 2026-11-15, is not the 275,000 above. It is Creator with 131,000
+credits a month, 19,863 used and 111,137 left until 2026-12-14. The API reports no extension, so
+the account cannot buy more in the month. Step 5 therefore spans at least two months. Which
+battles go first is Dave's call.
+
+`tools/narrate.py` reads the credits left before it sends a battle (the key needs the User read
+permission) and sends nothing when the battle's characters pass them, so a month never runs out
+partway through a battle. It takes one credit per character. The rate for Eleven v4 was not read:
+the models endpoint refuses the key.
 
 ## Reading the text
 
