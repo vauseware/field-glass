@@ -193,8 +193,12 @@ transcript and the script differ by more than a few words. Dave listens to those
 
 - Reads `battles/<id>/battle.json`. For each event with text, takes `narration` or `text`, applies
   the spoken forms, and asks the service for speech in that war's voice.
-- Asks for the highest quality the plan gives, levels to -16 LUFS, applies the war's ageing filter
-  if one is set, and writes mono AAC at 48 kbit/s.
+- Asks for MP3 at 44.1 kHz and 192 kbit/s and keeps that original, never deleted, in
+  `battles/<id>/audio-src/` of the main checkout, which git ignores. A re-encode or a new filter
+  then costs no characters, and originals made in a worktree outlive it.
+- Applies the war's ageing filter if one is set, then one fixed gain to -18 LUFS, lowered if peaks
+  would pass -1.5 dBTP: no compression or limiting. Writes mono AAC from Apple's encoder at
+  44.1 kHz and 96 kbit/s. Settings are `encoding` in `narration.json`.
 - Names each file by a hash of the model, the voice, the voice settings, the filter and the spoken
   text: `battles/<id>/audio/<hash>.m4a`. A changed chapter gets a new file and an unchanged one is
   skipped, so a rerun costs only what changed. Files no chapter points to are deleted.
@@ -207,8 +211,8 @@ transcript and the script differ by more than a few words. Dave listens to those
 - Prints a report: characters sent, cost, and every chapter whose narration is longer than the
   chapter lasts on screen.
 
-Size: 3.9 hours at 48 kbit/s is about 85 MB in the repo, 3.4 MB for an average battle. The page
-fetches one chapter at a time, about 160 KB. Each rewrite of a chapter adds a new file to git
+Size: 3.9 hours at 96 kbit/s is about 170 MB in the repo, 7 MB for an average battle. The page
+fetches one chapter at a time, about 320 KB. Each rewrite of a chapter adds a new file to git
 history.
 
 ## Chapters close together

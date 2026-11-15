@@ -4,8 +4,8 @@
   python3 tools/narrate.py fort-fisher [more ids] [--dry-run]
 
 Each chapter's script is its `narration`, or its `text` when it has none. The voice is the one in narration.json for
-the battle's war. ElevenLabs' own MP3 of each script is kept in battles/<id>/audio-src/, which git ignores, so a change
-of filter or encoding costs no characters. Every file is named by a hash of what made it, so a rerun sends only the
+the battle's war. ElevenLabs' own MP3 of each script is kept, never deleted, in battles/<id>/audio-src/ of the main
+checkout, which git ignores, so a change of filter or encoding costs no characters and a worktree's originals outlive it. Every file is named by a hash of what made it, so a rerun sends only the
 scripts whose text, voice or model changed, and files no chapter uses any more are removed.
 battles/<id>/audio/manifest.json gives the page each chapter's file and length.
 
@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from elevenlabs import post  # noqa: E402
 
+MAIN = Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT,
+                           capture_output=True, text=True, check=True).stdout.strip()).parent  # the main checkout, from a worktree too
 PRICE_PER_1000 = 0.08  # Eleven v4 past the plan's allowance, US dollars
 
 
@@ -72,7 +74,7 @@ def narrate(config, war, battle_id, dry_run):
     voice = voice_for(config, war)
     model = config["speechModel"]
     enc = config["encoding"]
-    audio, cache = folder / "audio", folder / "audio-src"
+    audio, cache = folder / "audio", MAIN / "battles" / battle_id / "audio-src"
     scripts = [ev.get("narration") or ev["text"] for ev in battle["events"]]
     sources = [cache / f"{spoken_hash(model, voice['voiceId'], s)}.mp3" for s in scripts]
     files = [f"{spoken_hash(model, voice['voiceId'], voice.get('filter', ''), enc['version'], s)}.m4a" for s in scripts]
@@ -83,7 +85,7 @@ def narrate(config, war, battle_id, dry_run):
     if dry_run:
         return chars
     audio.mkdir(exist_ok=True)
-    cache.mkdir(exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=True)
     for i in todo:
         print(f"  {i + 1:2}. {battle['events'][i]['title']}{'' if i in asks else ' (from audio-src)'}")
         if i in asks:
