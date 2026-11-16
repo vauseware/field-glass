@@ -387,12 +387,14 @@ export function plate(layer, L, bySide, recent, style) {
   };
 }
 
-// Where a w × h box of map furniture fits: the bottom right corner above the bar, or the clear part of the window's
-// corner, never under a panel or a unit. Its [right, bottom], or undefined when neither is clear.
+// Where a w × h box of map furniture fits: the bottom right corner above the bar, else the top right corner under the
+// panel there (the clock), each slid left along its edge as far as the window's middle to clear a unit. Never under a
+// panel or a unit, and never out in the middle of the map: its [right, bottom], or undefined when no edge spot is clear.
 export function freeCorner(V, w, h) {
   const fits = (r, b) => r - w >= 0 && b - h >= 0 && !V.avoid.some(p => p.t < b - 4 && p.b > b - h && p.l < r && p.r > r - w) &&
     !V.B.units.some(u => u.pose && u.screen && Math.abs(u.screen.x - (r - w / 2)) < w / 2 + u.screen.w / 2 && Math.abs(u.screen.y - (b - h / 2)) < h / 2 + u.screen.w / 2);
-  return [[V.W - 24, V.safe.bar - 14], [V.safe.r - 10, V.safe.b]].find(([r, b]) => fits(r, b));
+  const right = V.W - 24, under = Math.max(0, ...V.avoid.filter(p => p.r > right - w && p.t < V.H / 4).map(p => p.b)) + 14;
+  for (const b of [V.safe.bar - 14, under + h]) for (let r = right; r - w >= V.W / 2; r -= 20) if (fits(r, b)) return [r, b];
 }
 
 // The watch face beside the clock: twelve marks, the quarters heavier, an hour and a minute hand at h:m. Each skin colours

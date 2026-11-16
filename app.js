@@ -214,7 +214,7 @@ function updateCamera(dt) {
   safeRect();
   const best = rects.reduce((a, r) => (fitZ(r) > fitZ(a) ? r : a));
   if (fitZ(best) > 1.1 * fitZ(clear)) clear = best;
-  easeCam(framing, cam, followAim(B, bx, clear, W, H), dt);
+  easeCam(framing, cam, followAim(B, bx, clear, W, H, framing.core), dt);
   clampCam();
 }
 

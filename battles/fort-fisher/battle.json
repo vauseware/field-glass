@@ -6850,10 +6850,10 @@
    "narration": "At eight o'clock the landing commenced near Myrtle Sound, beyond the north edge of this sheet, and it was not opposed; Hoke's division, about six thousand four hundred men at Sugar Loaf, made no attack. The fleet fired all the day long. Inside the fort Lamb had about eight hundred and fifty men, and seven hundred more came in during the day.",
    "joined": true,
    "at": [
-    700,
-    1500
+    1100,
+    250
    ],
-   "view": 2600,
+   "view": 1400,
    "speed": 120,
    "when": "8:00 AM"
   },
