@@ -154,6 +154,18 @@ export function playTime(b, dt = 1 / 30) {
   }
   return Math.round(secs);
 }
+// Real seconds each chapter lasts on screen, played the same way with no hold for a line, up to battle time `until`.
+export function chapterSeconds(b, dt = 1 / 30, until = b.endT) {
+  const out = b.events.map(() => 0);
+  let t = b.startT, cur, speed = defaultSpeed(b);
+  while (t < Math.min(until, b.endT)) {
+    const ev = eventAt(b, t);
+    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
+    [t] = advance(b, t, dt, speed, true);
+    if (ev) out[b.events.indexOf(ev)] += dt;
+  }
+  return out;
+}
 
 // ---------- the caption strip ----------
 
@@ -695,6 +707,7 @@ export function validate(b, terrain) {
     if (e.t < b.startT || e.t > b.endT) p.push(`event "${e.title}": outside battle clock`);
     if (e.at && !inMap(e.at[0], e.at[1])) p.push(`event "${e.title}": focus off map`);
   }
+  if (b.events[0]?.joined) p.push(`event "${b.events[0].title}": the first chapter has no line before it to join`);
   if (terrain) {
     if (terrain.z.length !== terrain.cols * terrain.rows) p.push('terrain: z length does not match cols*rows');
     if (Math.abs(terrain.cols * terrain.spacing - b.extent) > 1) p.push(`terrain: covers ${terrain.cols * terrain.spacing} m but battle extent is ${b.extent} m`);

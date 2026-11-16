@@ -6822,6 +6822,7 @@
    "title": "Christmas 1864",
    "text": "Three weeks earlier Butler and Porter tried it. A powder ship was blown up off the fort at 1:40 on the morning of 24 December without effect; 64 warships fired some 10,000 rounds that day and as many on Christmas Day. Curtis landed three miles north with 500 men, and 250 of the 142nd New York came within 75 yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and 600 men were left on the beach until the 27th.",
    "narration": "Three weeks before, Butler and Porter had tried it. A powder ship was blown up off the fort at twenty minutes before two on the morning of the twenty-fourth of December, to no effect; sixty-four warships fired some ten thousand rounds that day, and as many again on Christmas Day. Curtis landed three miles north with five hundred men, and two hundred and fifty of the hundred and forty-second New York came within seventy-five yards of Shepherd's Battery, where Lieutenant Walling took a flag. Butler called it off at dark, and Curtis and six hundred men were left upon the beach until the twenty-seventh.",
+   "joined": true,
    "at": [
     430,
     250
@@ -6847,6 +6848,7 @@
    "title": "The landing",
    "text": "At eight the landing begins near Myrtle Sound, beyond the north edge of this sheet, and is not opposed; Hoke's division, about 6,400 at Sugar Loaf, does not attack. The fleet fires all day. Inside the fort Lamb has about 850 men, and 700 more come in during the day.",
    "narration": "At eight o'clock the landing commenced near Myrtle Sound, beyond the north edge of this sheet, and it was not opposed; Hoke's division, about six thousand four hundred men at Sugar Loaf, made no attack. The fleet fired all the day long. Inside the fort Lamb had about eight hundred and fifty men, and seven hundred more came in during the day.",
+   "joined": true,
    "at": [
     700,
     1500
@@ -6885,6 +6887,7 @@
    "title": "Hagood's men",
    "text": "Before dawn on the 15th the 21st South Carolina lands at Battery Buchanan from the river. Of about 1,000 of Hagood's brigade sent, 350 reach the fort; the 11th and 25th come across the sand plain at half past two under the fleet's fire. With them the garrison is about 1,900.",
    "narration": "Before dawn on the fifteenth the Twenty-first South Carolina landed at Battery Buchanan from the river. Of about one thousand of Hagood's brigade sent down, three hundred and fifty reached the fort; the Eleventh and the Twenty-fifth came across the sand plain at half past two, under the fleet's fire. With them the garrison numbered about nineteen hundred.",
+   "joined": true,
    "at": [
     -600,
     -700
@@ -6941,7 +6944,7 @@
     300
    ],
    "view": 1100,
-   "speed": 30,
+   "speed": 20,
    "when": "3:25 PM"
   },
   {
@@ -6962,6 +6965,7 @@
    "title": "The river gate",
    "text": "Pennypacker's brigade overlaps Curtis's right. The 203rd Pennsylvania breaks the sandbagged river gate, the palisade is cleared to the river and some 400 prisoners are taken. About 3:45 Pennypacker is shot down planting the 97th Pennsylvania's colours on the third traverse, the fifth by Towle's count.",
    "narration": "Pennypacker's brigade overlapped Curtis's right. The two hundred and third Pennsylvania broke the sandbagged river gate, the palisade was cleared to the river, and some four hundred prisoners were taken. About a quarter to four Pennypacker was shot down planting the colors of the ninety-seventh Pennsylvania upon the third traverse, the fifth by Towle's count.",
+   "joined": true,
    "at": [
     440,
     330

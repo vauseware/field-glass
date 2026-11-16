@@ -108,14 +108,18 @@ Rules for every script:
 
 - **Same facts.** Every name, number, time, place and unit in `text` is in `narration`, and nothing
   is added: no rank, adjective of praise, quotation or detail the research note lacks.
+- **A brief chapter says less.** A chapter whose script is cut to fit its time on screen (see The
+  line and its chapter) carries `"brief": true`. Its script may leave facts out, because the panel
+  still shows them. It may not add one.
 - **Third person.** The narrator was not there. No "I" or "we", in any war.
 - **No side taken in words.** "The British", "the Germans", as `text` has them. No "the enemy", no
   period slang or slurs for either side, no cheering.
 - **Modern spelling, period grammar.** A listener today follows it on one hearing.
 - **Written for the ear.** Numbers, times and units are spelled as spoken: "half past three",
   "the Sixteenth", "the eighty-eight". This also fixes most of what a speech model misreads.
-- **About the length of `text`,** within a fifth, so the pacing the battle was built for holds. A
-  chapter too brief for its text gets a shorter script.
+- **No longer than its chapter.** `npm run audit:narration -- --budget <id>` gives each chapter's
+  time on screen and the characters that fit it. The script stays inside the `fits` column. Where
+  the chapter has room, the script is about the length of `text`, within a fifth.
 
 One chapter in each style, from the current text:
 
@@ -154,12 +158,13 @@ How the 527 scripts get written:
 3. The agent writes the rest, one battle per PR.
 4. `npm run check` compares each `narration` to its `text`: every number, clock time and
    capitalised name in one must appear in the other, in digits or in words. It lists every
-   mismatch. This catches a dropped or invented fact. It cannot judge style.
+   mismatch. This catches a dropped or invented fact. It cannot judge style. For a `brief` chapter
+   it checks one way only: every number and name in `narration` is in `text`.
 
 New battles get `narration` in the Build step of the battle pipeline.
 
 Spelled-out numbers make the scripts longer in characters than `text`. Allow 230,000 to 250,000
-characters for a full pass, still inside the Creator plan's 275,000.
+characters for a full pass. That is more than one month of the plan Dave has (Steps, below).
 
 ## Steps, and where Dave decides
 
@@ -172,7 +177,38 @@ characters for a full pass, still inside the Creator plan's 275,000.
 4. **One battle per era.** Scripts and audio for one battle of each other era. Dave listens.
 5. **Everything.** Scripts and audio for the rest, and the build check turned on.
 
-The paid month starts at step 3, so the 275,000 characters are not spent on auditions.
+The paid month starts at step 3, so the plan's characters are not spent on auditions.
+
+Steps 1 to 4 are done: Bunker Hill, Fort Fisher, Cantigny and Omaha Beach have audio. Step 5 runs
+one battle at a time, in this order, so no character is spent on a line that will be rewritten:
+
+1. Write the scripts to the battle's `--budget` table.
+2. `npm run check`, then `npm run audit:narration -- --fit <id>`, until both pass. Fix a line that
+   does not fit as The line and its chapter says.
+3. Dave reads the scripts. A change here costs nothing.
+4. `tools/narrate.py <id>`. It runs the fit check first and sends nothing while a line fails it.
+5. `npm run audit:narration -- <id>`. Regenerate only a take the audit or Dave's ear rejects.
+
+Only the script's words are paid for. A file is named by the model, the voice and the script, so
+a later change to a chapter's `t` or `speed`, to the limits, to the encoding or to the playback
+rules costs no characters. A changed script costs that one line.
+
+Characters, counted 2026-11-15: the four narrated battles took 31,971. The other 21 have 175,339
+characters of `text`, so about 205,000 if their scripts run 13% to 22% longer, as the first four
+did. Scripts cut to fit come in under that.
+
+The plan, read from the API on 2026-11-15, is not the 275,000 above. It is Creator with 131,000
+credits a month, 19,863 used and 111,137 left until 2026-12-14. Eleven v4 costs one credit per
+character (the models endpoint). Credits past the month cost $1.82 per 10,000 (Dave, 2026-11-15).
+So step 5 either spans two months, or finishes in this one for about $17 past the plan. A second
+full pass would be about $37 on top. Dave chooses.
+
+`tools/narrate.py` reads the credits left before it sends a battle (the key needs the User read
+permission) and sends nothing when the battle's characters pass them, so a month never runs out
+partway through a battle. `--over` sends it anyway and pays past the plan, but only when the
+account allows that many credits past the plan (`max_character_limit_extension`). On 2026-11-15
+it allows none: Dave has not turned overage on. `--dry-run` prints what a batch would cost past
+the plan.
 
 ## Reading the text
 
@@ -208,41 +244,116 @@ transcript and the script differ by more than a few words. Dave listens to those
   tone carries across chapters.
 - Reads the key from the environment. `narration.json` at the repo root holds each war's voice id,
   model, settings, prompt and filter. Voice ids are not secrets.
-- Prints a report: characters sent, cost, and every chapter whose narration is longer than the
-  chapter lasts on screen.
+- Prints a report: characters sent and cost.
+- Runs `npm run audit:narration -- --fit <id>` before it sends a battle's lines, and sends nothing
+  while a line does not fit its chapter. `--force` overrides. `--dry-run` shows the same findings
+  and sends nothing.
 
 Size: 3.9 hours at 96 kbit/s is about 170 MB in the repo, 7 MB for an average battle. The page
 fetches one chapter at a time, about 320 KB. Each rewrite of a chapter adds a new file to git
 history.
 
-## Chapters close together
+## The line and its chapter
 
-Measured on 2026-11-14 by walking every chapter with `advance()` and `eventAt()` from `sim.js`,
-Follow and Time-lapse on, against the current `text` at 150 words a minute: 122 of 527 chapters end
-before their narration. The issue's 52 left out time-lapse. The worst battles are Saratoga (13 of
-27), Somme (13 of 29), New Orleans and Belleau Wood (10 each), Sidi Bou Zid (8 of 18), and Fort
-Fisher and Omaha Beach (7 each). At 170 words a minute, 97 overrun. Real audio lengths will move
-these counts.
+What smooth means: the voice is never cut in a word, two lines never overlap, and the map never
+stops in mid-battle to wait for the voice.
 
-Slowing the chapter's `speed` (the issue's option 2) could fix 114 of the 122:
+Measured 2026-11-15 with `npm run audit:narration`, on the 74 lines of the four narrated battles
+and on the current text of the other 21:
 
-- 76 need one step down the speed list, 21 need two, and 17 need three or more and would crawl.
-- Fixing all 114 adds about 53 minutes of playing time across the 25 battles, and viewers with the
-  sound off get the slower pace too.
-- 8 cannot be fixed by speed. Time-lapse sets their pace, or they sit at the battle's last instant.
-  Five are closing chapters, such as Fort Fisher's, which needs 38 seconds and has 0.1.
+- 22 of the 74 lines outlast their chapter: 4 opening chapters, 4 closing, 14 in mid-battle. The
+  page stops the clock for each. The stops come to 390 seconds in 4,324 seconds of play. The
+  longest in mid-battle is 32 seconds, at Omaha Beach's "H-Hour".
+- A script predicts its line. Each voice speaks 14.8 to 17.1 characters a second, and no line of
+  the 74 is more than 11% from its voice's median. So a script can be fitted to its chapter before
+  it is paid for.
+- Against the limit below, 62 of 527 chapters do not fit: 15 in the narrated battles and 47 in
+  the rest. 11 of the 62 are a battle's first chapter. Saratoga has 9, Fort Fisher 6.
+- A faster speed makes it worse. At twice each chapter's pace, 37 of the 70 narrated chapters
+  before the closing one end before their line and its beat, by a median 13 seconds.
 
-So speed alone is not enough, and holding the clock is needed in any case. The issue's
-recommendation stands:
+### The terms
 
-- **Hold the clock.** While playing with Follow on, if the next chapter arrives before the current
-  narration ends, the battle clock stops until it ends, then goes on. The map holds its frame.
-- The tool's report lists every chapter that will hold, with by how long. The author shortens the
-  worst by tightening its `narration`.
-- With Follow off, or narration off, the clock never holds.
+- **Time on screen.** The real seconds a chapter lasts as the page plays it: its own `speed`,
+  Follow and Time-lapse on.
+- **Beat.** One second of quiet after a line before the next may start (`audit.beat`).
+- **Story pace.** Follow is on and the speed is at or under the chapter's own. Any other state is
+  the **viewer's pace**: Follow off, or a speed above the chapter's own.
 
-Open, for Dave: whether to also slow the 76 chapters that need only one step, so play stalls less
-often. Decide after hearing Fort Fisher with holds alone.
+### Before the audio: every line fits
+
+A line and its beat fit the chapter's time on screen. `npm run audit:narration -- --fit` checks
+it, from the file when the line has one and from the script when it does not. A predicted line is
+taken 10% long (`audit.predictMargin`), the widest error measured.
+
+- **Write to `fits`.** The `--budget` table gives two columns. `fits` is the script that ends
+  inside the chapter. `at 75%` is the limit: the clock would run at three quarters of the
+  chapter's pace to let the line end (`audit.minPace`). The room between the two is for a line
+  that comes out longer than predicted. It is not room to write into.
+- **The opening may wait.** With Follow on, the clock waits at the first chapter's start for as
+  long as that chapter's line, and the lines of the chapters joined to it, run past their time on
+  screen, plus the beat. The lines play one after another while the map stands on its opening
+  frame; then the clock starts and the run ends as its last line does. So the map never stops once
+  it moves. An opening cannot get time from the clock: a battle starts quiet, and Time-lapse races
+  through quiet stretches whatever the chapter's `speed`. The audit prints the wait as a note.
+- **The closing chapter may run over.** The battle is over and the clock stands at its end. The
+  audit prints it as a note.
+
+A line that does not fit is fixed case by case, cheapest first:
+
+1. **Give the chapter time.** Lower its `speed` or move its `t`. This costs no characters, before
+   or after the audio exists. It suits a chapter where the fight is thick and a slower map is no
+   loss.
+2. **Join the next chapter to it.** Mark the next chapter `"joined": true` (in the battle's
+   `make.py`). Its line then waits for this line to end and starts at once after it, so this
+   line runs on into the next chapter, as an L-cut does in film. The map, the clock and the camera
+   move on to the next chapter on time; its title and caption wait with its line, so the words on
+   screen are always the words being read. The run of joined chapters fits as one: the clock
+   holds only at the run's end. Both chapters keep their own files, so a join costs no characters,
+   before or after the audio exists.
+   `npm run audit:narration -- --join <id>` tries each line that does not fit joined to the
+   chapter before and to the chapter after. For each it prints the characters the join saves
+   against cutting them apart, and how many seconds the line before reads into the joined chapter,
+   which is how long its title waits. A line only ever runs late, never early, so a join helps
+   when the next chapter has time to spare.
+3. **Cut the script** and mark the chapter `brief`. The audit names the length to cut to. On a
+   narrated battle this costs that line again.
+
+The four narrated battles had 15 such lines. On 2026-11-15 eight joins fixed eight of them at
+no cost, each chapter's line reading 3 to 19 seconds into the next: Bunker Hill's "The
+breastwork" and "The first assault", Fort Fisher's "The landing", "Hagood's men" and "The river
+gate", Cantigny's "The first counter-attack" and "The morning attacks", and Omaha Beach's
+"Pointe du Hoc". Dave approved all eight (Decided, 9). Of the seven left, three got time from a
+slower `speed`, at no cost: Omaha's "H-Hour" from 30x to 10x, Fort Fisher's "The naval column"
+from 30x to 20x and Bunker Hill's "Boston parades" from 30x to 5x. The four openings wait: Fort
+Fisher 75 seconds, with "Christmas 1864" joined to its first chapter, Omaha Beach 47 and Cantigny
+36. Every line of the four battles now fits. Dave judges the three slower chapters and the
+three waits.
+
+### In play, at story pace: the clock eases
+
+While a line plays, the clock runs no faster than lets the chapter end with the line and its beat.
+It slows across the chapter. It does not run on and then stop. Because every line fits to 75%,
+the map never runs under three quarters of the chapter's pace. That a viewer does not notice
+three quarters is a guess: Dave judges it on the four narrated battles, and the limit is his.
+
+At a chapter's end the clock still holds for whatever is left of the line. After the fit check
+that is the closing chapter only.
+
+### At the viewer's pace: a line needs room
+
+The clock belongs to the viewer. It never eases and never holds.
+
+- A line starts as play enters its chapter only if the chapter's time on screen, at the speed
+  then set, is as long as the line and its beat. A line without room is not read, and its chapter
+  plays silent.
+- When the viewer picks a faster speed in mid-line and the line no longer has room, the voice
+  fades out over 0.4 seconds. It is not cut, and it does not run into the next chapter.
+- With Follow on, the next chapter resets the speed (as now), so the voice returns with it.
+- A slower speed changes nothing: the line has more room.
+
+Follow off does not use the chapters' own speeds, so a chapter built to play slowly passes fast
+and its line has no room. That is the price of taking the clock. The panel still shows the text.
 
 ## Playback in the page
 
@@ -253,12 +364,20 @@ often. Decide after hearing Fort Fisher with holds alone.
   `narration`, 80 by default). At zero nothing is read and the clock never holds. There is no
   speaker button or `m` key yet; they come with battle sound if it returns.
 - **When a line starts.** When play enters a chapter, its narration starts with its title. After
-  the opening shot (ADR-0009), the first chapter's narration starts as the shot ends.
+  the opening shot (ADR-0009), the first chapter's narration starts as the shot ends, and with
+  Follow on the clock waits there for the opening lines (The opening may wait). At the viewer's
+  pace a line starts only with room (The line and its chapter).
+- **The clock and the voice.** At story pace the clock eases for the line. At the viewer's pace
+  it never does, and a line that loses its room fades out.
+- **A joined chapter.** Entering it while the line before still plays queues its line instead of
+  cutting the line before. The caption, the title and the chapter list stay on the chapter being
+  read until the queued line starts. A scrub, an arrow key or a label click clears the queue. If
+  a line cannot play, the lines waiting for it are dropped, so the clock never waits on nothing.
 - **Pause and resume.** Pause stops the voice where it is. Resume continues from there.
 - **Moving the clock.** Scrubbing or an arrow key stops the voice, and the chapter landed in reads
   nothing, the same `quiet` rule the title follows. Clicking a chapter label starts that chapter's
   narration from its beginning.
-- **No file.** A chapter with no audio plays silent and the clock does not hold.
+- **No file.** A chapter with no audio plays silent and the clock neither eases nor holds.
 - **Never** in `,warp` screenshot runs. Desktop only (ADR-0012).
 
 ## Verification
@@ -266,15 +385,44 @@ often. Decide after hearing Fort Fisher with holds alone.
 - `npm run check` fails when a chapter's current spoken text has no file of that hash, or when a
   manifest names a missing file or lists a different number of chapters.
 - A journey, `journeys/narration.cjs`, with a hook available only under `navigator.webdriver`:
-  on Fort Fisher the first chapter is read as the opening shot ends; the clock holds at that
-  chapter's end until its 37-second line ends, and the caption turns with the voice; pause and
-  resume keep the position; no hold with Follow off; a label click starts that chapter's line, and
-  the next chapter is read when play reaches it; silent after a scrub and with the slider at zero;
+  on Fort Fisher the first chapter is read as the opening shot ends, and the caption turns with
+  the voice; in a chapter whose line runs over, the clock runs slower from the line's start and
+  reaches the chapter's end as the line and its beat end, without stopping; pause and resume keep
+  the position; with Follow off the clock runs at the set speed, a line with room is read to its
+  end and a line without room is not started; a faster speed picked in mid-line fades the voice
+  out within half a second and the next chapter is read; a label click starts that chapter's line, and
+  the next chapter is read when play reaches it; entering a joined chapter leaves the line before
+  reading, the clock running and the caption on the line read, and the joined line starts when it
+  ends; the opening waits on its first frame while "Fort Fisher" and the joined "Christmas 1864"
+  are read, and on Omaha Beach the map then runs into the next chapter without a stop; silent
+  after a scrub and with the slider at zero;
   the last chapter holds play at the battle's end until its line ends; nothing under `,warp`; the
   first line of Bunker Hill, Cantigny and Omaha Beach; an unnarrated battle silent.
 - `npm run audit:narration` measures the audio and the seams between lines against
   `narration.json` `audit` (the `narration-audit` skill). Run it after each `narrate.py` batch.
+  Its fit check also reads a script that has no audio yet, and `narrate.py` runs it before it
+  sends anything.
 - Dave listens to Fort Fisher from start to end before step 3.
+
+## Built, and still to build
+
+Built: the scripts and audio of four battles, playback that holds the clock at a chapter's end,
+joined chapters, the opening wait, the fixes above (every line of the four battles fits), the
+audit, its fit check, budget table and join scan,
+the fit and credits checks in front of `narrate.py`, and `brief` in `tools/narration-check.mjs`.
+
+The `brief` check was tried on all 74 current scripts as if each were brief. It flagged 5 words,
+each a real addition: "Germans" where the text says "the enemy" or "Boche", and "Omaha" where the
+text does not name it.
+
+To build, in this order:
+
+1. In the page: the clock easing at story pace, for a line that fits at 75% but not at full pace
+   (today the clock holds at the chapter's end for the rest), the room rule and the fade at the
+   viewer's pace, and the journey for them. Dave then judges the 75% limit on the four battles.
+2. Step 5, battle by battle.
+
+Item 2 does not wait for item 1. A script written to `fits` is right under any playback rule.
 
 ## Decided
 
@@ -288,7 +436,16 @@ Dave answered on 2026-11-14:
 5. The scripts are rewritten in the prose of each war (Period scripts).
 6. The four sample scripts are approved as the style guide.
 
+Dave said on 2026-11-15:
+
+7. Narration and the battlefield are what the page is for. The voice must be smooth and must not
+   get in the way of the map. Battle sound, when it returns, sits behind both, as heard from far
+   off.
+8. A script may be edited, case by case, where a line does not fit its chapter.
+9. Joined chapters play well. All eight joins on the four narrated battles stand, titles waiting
+   up to 19 seconds while the map moves on included.
+
 ## On ship
 
-An ADR records the service, the voices, hold-the-clock and the control. The file layout and the
+An ADR records the service, the voices, the fit rule, the two paces and the control. The file layout and the
 `narration` field go in the README. This spec is deleted in the same commit.

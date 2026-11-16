@@ -22,7 +22,9 @@
     "seamJumpLu": 5.5,
     "rateSpread": 0.15,
     "maxAir": 6,
-    "maxHold": 10,
+    "beat": 1,
+    "minPace": 0.75,
+    "predictMargin": 0.1,
     "show": 5
   },
   "voices": {
