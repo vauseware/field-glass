@@ -51,7 +51,8 @@
         "title": "The signal",
         "script": "At three o'clock precisely, by Towle's account, Terry signaled the Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted, Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast Bastion, and Hagood's three hundred and fifty in a commissary bombproof."
       },
-      "voiceId": "3WgFlgyg4W2WTgIF8a06"
+      "voiceId": "3WgFlgyg4W2WTgIF8a06",
+      "filter": "acrossover=split=6000:order=4th[lo][hi];[hi]acompressor=threshold=0.00794:ratio=6:attack=1:release=50:knee=2:detection=rms[hc];[lo][hc]amix=inputs=2:normalize=0"
     },
     "ww1": {
       "wars": [
