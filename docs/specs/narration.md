@@ -407,7 +407,7 @@ and its line has no room. That is the price of taking the clock. The panel still
 ## Built, and still to build
 
 Built: the scripts and audio of four battles, playback that holds the clock at a chapter's end,
-joined chapters, the opening wait, the fixes above (every line of the four battles fits), the
+joined chapters, the opening wait, the Civil War voice's de-esser, the fixes above (every line of the four battles fits), the
 audit, its fit check, budget table and join scan,
 the fit and credits checks in front of `narrate.py`, and `brief` in `tools/narration-check.mjs`.
 
@@ -420,9 +420,15 @@ To build, in this order:
 1. In the page: the clock easing at story pace, for a line that fits at 75% but not at full pace
    (today the clock holds at the chapter's end for the rest), the room rule and the fade at the
    viewer's pace, and the journey for them. Dave then judges the 75% limit on the four battles.
-2. Step 5, battle by battle.
+2. Every battle opens still (Decided, 10). With Follow on, the clock waits on the opening frame
+   for the whole of the opening run's lines, not only the part that runs past their chapters. On
+   Fort Fisher, Cantigny and Omaha Beach this stills the 0.5 to 6.9 seconds the map moves today.
+   On Bunker Hill, whose opening line fits, the whole line becomes still, and the map then plays
+   "The march from Cambridge" with no voice over it. A battle with no narration yet gets its still
+   opening with its scripts in step 5.
+3. Step 5, battle by battle.
 
-Item 2 does not wait for item 1. A script written to `fits` is right under any playback rule.
+Item 3 does not wait for items 1 and 2. A script written to `fits` is right under any playback rule.
 
 ## Decided
 
@@ -444,6 +450,19 @@ Dave said on 2026-11-15:
 8. A script may be edited, case by case, where a line does not fit its chapter.
 9. Joined chapters play well. All eight joins on the four narrated battles stand, titles waiting
    up to 19 seconds while the map moves on included.
+
+Dave said on 2026-11-16:
+
+10. The opening waits play well, Fort Fisher's 75 seconds included. A battle that opens on a still
+    map while the narrator sets the scene works better than troops moving before the viewer has
+    their bearings. Consider it for every battle (To build, item 2).
+11. The Civil War voice's "s" is harsh enough to distract. It is fixed with a de-esser in the
+    voice's `filter`, not a new voice: a 4th-order crossover at 6 kHz, the high band compressed on
+    its own RMS level (threshold -42 dBFS, ratio 6, attack 1 ms, release 50 ms), then summed back.
+    The kept ElevenLabs files are re-encoded through it at no cost. On Fort Fisher it takes 11 to
+    13 dB off the "s" from 9 to 16 kHz, where this voice ran about 15 dB hotter than the
+    Revolution voice, and 0.6 to 1.4 dB off other consonants from 3 to 7 kHz. Below 3 kHz nothing
+    changes.
 
 ## On ship
 
