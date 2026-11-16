@@ -154,7 +154,7 @@ and cuts (`1b`, `2a` files) made since.
    candidates. Reject anything that describes incoming fire.
 4. Add the chosen clips to `PICKS` and run `python3 -I fetch_refs5.py fetch`, then `verify`. Fetch
    needs `ffmpeg` to convert originals to MP3.
-5. In `index.html`, add `getRows('refs5')` to the `Promise.all` list, point the "New." label at it, and add the folder to `REF_DIRS` in `export_pools.py`. A new row also needs a `WWROWS`
+5. In `index.html`, add the folder to the end of `PASSES`, and add it to `REF_DIRS` in `export_pools.py`. The last folder in `PASSES` is the newest: its clips are marked "New.", and the page lists the cards with the newest clips first, and within each card the newest clips first. A new row also needs a `WWROWS`
    entry.
 6. Commit the MP3s, `manifest.json` and `README.md`. `orig/` and `candidates*.json` are gitignored;
    the scripts can download them again.

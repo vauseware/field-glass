@@ -692,5 +692,115 @@
   "gainDb": -6.6,
   "battles": null,
   "parked": "one rifle, recorded close: not heard from above"
+ },
+ {
+  "file": "air-8.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Focke-Wulf Fw 190, low flyby",
+  "seconds": 13.12,
+  "source": "https://freesound.org/s/145365/",
+  "title": "Low Airplane Fly By",
+  "author": "Snipperbes",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   13.12
+  ],
+  "gainDb": -2.7,
+  "battles": null,
+  "aircraft": "Fw 190",
+  "kind": "pass",
+  "peak": 7.05,
+  "encoder": "aac_at",
+  "note": "Flying Legends airshow, Duxford; recorded close to the camera. Picked by Dave 2026-11-15."
+ },
+ {
+  "file": "air-9.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 (W.Nr. 1342), fly-by",
+  "seconds": 6.5,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   88.5,
+   95.0
+  ],
+  "gainDb": -13.7,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 5.1,
+  "encoder": "aac_at",
+  "note": "Pass 2 of the video, one aircraft alone, labelled by Dave 2026-11-16. Flying Heritage Collection, Paine Field, Aug 2011; the camera gain flattens the swell."
+ },
+ {
+  "file": "air-10.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 (W.Nr. 1342), fly-by",
+  "seconds": 6.8,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   95.6,
+   102.4
+  ],
+  "gainDb": -13.6,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 3.6,
+  "encoder": "aac_at",
+  "note": "Pass 3 of the video, one aircraft alone, labelled by Dave 2026-11-16. Flying Heritage Collection, Paine Field, Aug 2011; the camera gain flattens the swell."
+ },
+ {
+  "file": "air-11.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 (W.Nr. 1342), fly-by",
+  "seconds": 6.2,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   118.4,
+   124.6
+  ],
+  "gainDb": -9.8,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 2.4,
+  "encoder": "aac_at",
+  "note": "Pass 5 of the video, one aircraft alone, labelled by Dave 2026-11-16. Flying Heritage Collection, Paine Field, Aug 2011; the camera gain flattens the swell."
+ },
+ {
+  "file": "air-12.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Focke-Wulf Fw 190 A-5, fly-by",
+  "seconds": 11.6,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   104.6,
+   116.2
+  ],
+  "gainDb": -14.1,
+  "battles": null,
+  "aircraft": "Fw 190",
+  "kind": "pass",
+  "peak": 7.4,
+  "encoder": "aac_at",
+  "note": "Pass 4 of the video, one aircraft alone, labelled by Dave 2026-11-16. Flying Heritage Collection, Paine Field, Aug 2011; the camera gain flattens the swell."
  }
 ]
