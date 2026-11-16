@@ -1,6 +1,6 @@
 # Battle playback
 
-A battle link opens paused at its first moment with its map, the drawer (title, sides, outcome, chapters, Sources) and the caption strip. The bar at the foot holds All battles, the "K = shortcuts, L = legend" line, Play and the scrubber across the chapter ticks. The clock card in the top right corner has two columns: the clock with the Speed menu under it, and Follow action over Time-lapse (ADR-0018, ADR-0020). The clock and the caption follow the battle's time. With Follow on, each chapter sets its own speed, and on a narrated battle the clock holds at a chapter's end until its line ends (`narration.md`).
+A battle link opens paused at its first moment with its map, the drawer (title, sides, outcome, chapters, Sources) and the caption strip. The bar at the foot holds All battles, the K and L key caps (ADR-0023), Play and the scrubber across the chapter ticks. The clock card in the top right corner has two columns: the clock with the Speed menu under it, and Follow action over Time-lapse (ADR-0018, ADR-0020). The clock and the caption follow the battle's time. With Follow on, each chapter sets its own speed, and on a narrated battle the clock holds at a chapter's end until its line ends (`narration.md`).
 
 ## Sub-features
 
@@ -9,7 +9,7 @@ A battle link opens paused at its first moment with its map, the drawer (title, 
 - `pb-step` steps forward and back with the arrow keys: 30 s, or 1/240 of a long battle.
 - `pb-speed` sets the speed from the Speed menu. With Follow on, the next chapter puts back its own speed. While time-lapse runs fast, the speed reads `» N×`.
 - `pb-toggles` turns Follow action (`f`, or its switch on the clock card), Time-lapse (`t`) and Chapter titles (`c`, see `chapters.md`) on and off.
-- `pb-legend` opens the Legend dialog with the skin's key, from "L = legend" on the bar or `l`.
+- `pb-legend` opens the Legend dialog with the skin's key, from "L legend" on the bar or `l`.
 - `pb-sources` opens the Sources dialog listing the battle's sources.
 
 ## How to get to it (user POV)

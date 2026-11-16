@@ -11,7 +11,7 @@ The pieces round the map: a bar docked to the foot with All battles, a line nami
 - `cr-tip` shows `#tick-tip` with the nearest chapter's name and time when the pointer is within 12 px of a tick on the scrubber, and hides it when the pointer leaves. A click seeks as before.
 - `cr-caption` shows the chapter's time and name on one line and its story in pages of whole sentences, three lines each, turned by the battle clock (`captionPage` in `sim.js`), or, while narration reads the chapter, by the voice's progress through the line (`voicePage` in `app.js`), with a dot a page. Unit names in the story are links (`unit-links.md`). A sentence too long for three lines breaks at a semicolon, else the strip grows. The Second World War tape ends its last page STOP.
 - `cr-clock` is `#clock-box`, in the right 40% of the window: the skin's dial, the time over its date, `#speed` under the time, and to the right a column of two switches: `#follow` (Follow action) over `#lapse` (Time-lapse), so the speed sits level with Time-lapse. The card stays above the caption strip. While time-lapse runs the speed reads `» <lapse>×`.
-- `cr-keys` is `#bar .keys`, one line of plain text after `#home`: `#keys-label` ("K = shortcuts", named "Keyboard shortcuts (k)") and `#legend-label` ("L = legend", named "Legend (l)"), both `aria-haspopup="dialog"`, 16 px or more, 44 px high, on the same top, with no skin's button dress. A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`); `k` again closes it.
+- `cr-keys` is `#bar .keys`, after `#home` and no more than 96 px wide: `#keys-label` (a K key cap over the word "keys", named "Keyboard shortcuts (k)") and `#legend-label` (an L key cap over "legend", named "Legend (l)"), both `aria-haspopup="dialog"`, the cap 13 px or more over a word of 12 px or more, 44 px high, on the same top, with no skin's button dress (ADR-0023). A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`); `k` again closes it.
 - `cr-close` is `.x`: a 44 px [×] named "Close …" on the drawer (`#top-close`), the Legend, Sources and shortcuts dialogs, and the unit card. Settings has none: the gear, Esc or a click outside closes it. Esc closes one layer a press: an open dialog, then immersive mode, then Settings, then the drawer, then the unit card. Opening one dialog closes any other.
 - `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON. Narration sets the voice's level live; at 0 nothing is read and the clock never holds (`narration.md`).
 - Keys pressed with Cmd, Ctrl or Alt go to the browser, and every key is ignored while focus is in an input or select (`#speed`, `#scrub`, a slider).
@@ -22,7 +22,7 @@ The pieces round the map: a bar docked to the foot with All battles, a line nami
 - Run the pointer along the scrubber.
 - Click Settings and move a slider.
 - Click Full screen, or Immersive (or press `i`), and Leave immersive (or `i`, or Esc).
-- Click "K = shortcuts" on the bar (or press `k`), then its [×].
+- Click "K keys" on the bar (or press `k`), then its [×].
 
 ## Driving it with fg.sh
 
