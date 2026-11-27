@@ -140,6 +140,13 @@
   "runtime": 1978
  },
  {
+  "id": "meuse-argonne",
+  "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
+  "date": "1918-09-26",
+  "war": "World War I",
+  "runtime": 2680
+ },
+ {
   "id": "sidi-bou-zid",
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
