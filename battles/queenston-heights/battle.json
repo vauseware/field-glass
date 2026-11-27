@@ -1,0 +1,1276 @@
+{
+ "id": "queenston-heights",
+ "name": "Battle of Queenston Heights",
+ "date": "1812-10-13",
+ "dateText": "13 October 1812",
+ "place": "Queenston, on the Niagara River, Upper Canada (Ontario), and Lewiston, New York",
+ "origin": {
+  "lat": 43.165,
+  "lon": -79.058
+ },
+ "extent": 5000,
+ "start": "03:30",
+ "end": "16:30",
+ "sunrise": "06:12",
+ "sunset": "17:21",
+ "speed": 30,
+ "lapse": 1800,
+ "menPerDot": 5,
+ "water": 85,
+ "terrainExaggeration": 1.5,
+ "contourInterval": 5,
+ "trees": {
+  "density": 0.0025,
+  "clear": [
+   [
+    [
+     -2500,
+     -560
+    ],
+    [
+     -800,
+     -540
+    ],
+    [
+     0,
+     -430
+    ],
+    [
+     250,
+     -250
+    ],
+    [
+     700,
+     -120
+    ],
+    [
+     700,
+     2500
+    ],
+    [
+     -2500,
+     2500
+    ]
+   ],
+   [
+    [
+     800,
+     2500
+    ],
+    [
+     2500,
+     2500
+    ],
+    [
+     2500,
+     300
+    ],
+    [
+     1500,
+     300
+    ],
+    [
+     900,
+     450
+    ]
+   ],
+   [
+    [
+     0,
+     -850
+    ],
+    [
+     880,
+     -850
+    ],
+    [
+     880,
+     -1500
+    ],
+    [
+     0,
+     -1500
+    ]
+   ]
+  ]
+ },
+ "fields": [
+  [
+   [
+    0,
+    -850
+   ],
+   [
+    850,
+    -850
+   ],
+   [
+    850,
+    -1500
+   ],
+   [
+    0,
+    -1500
+   ]
+  ],
+  [
+   [
+    -300,
+    -150
+   ],
+   [
+    150,
+    -150
+   ],
+   [
+    150,
+    400
+   ],
+   [
+    -300,
+    400
+   ]
+  ],
+  [
+   [
+    -1500,
+    0
+   ],
+   [
+    -400,
+    0
+   ],
+   [
+    -400,
+    700
+   ],
+   [
+    -1500,
+    700
+   ]
+  ],
+  [
+   [
+    1350,
+    400
+   ],
+   [
+    2200,
+    400
+   ],
+   [
+    2200,
+    1300
+   ],
+   [
+    1350,
+    1300
+   ]
+  ]
+ ],
+ "tints": [
+  {
+   "color": "rgba(118,124,132,0.32)",
+   "from": "03:30",
+   "until": "08:30"
+  }
+ ],
+ "wind": {
+  "x": -0.4,
+  "y": 0.5
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 5000
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (Van Rensselaer, Scott)",
+   "color": "#27497f",
+   "light": "#6f8fc4",
+   "dark": "#12254a"
+  },
+  "british": {
+   "name": "British, Canadians and allies (Brock, Sheaffe)",
+   "color": "#b3331f",
+   "light": "#d87a68",
+   "dark": "#5a150c"
+  }
+ },
+ "features": [
+  {
+   "type": "road",
+   "name": "the river road, to Fort George",
+   "pts": [
+    [
+     0,
+     2490
+    ],
+    [
+     20,
+     1800
+    ],
+    [
+     -28,
+     1400
+    ],
+    [
+     39,
+     573
+    ],
+    [
+     120,
+     250
+    ],
+    [
+     276,
+     -88
+    ],
+    [
+     408,
+     -98
+    ]
+   ],
+   "at": [
+    -40,
+    2098
+   ],
+   "rot": -88
+  },
+  {
+   "type": "road",
+   "name": "the Portage road (south of the heights about here)",
+   "pts": [
+    [
+     408,
+     -98
+    ],
+    [
+     470,
+     -300
+    ],
+    [
+     520,
+     -500
+    ],
+    [
+     547,
+     -812
+    ],
+    [
+     300,
+     -960
+    ],
+    [
+     -150,
+     -1300
+    ],
+    [
+     -100,
+     -2490
+    ]
+   ],
+   "at": [
+    -180,
+    -1301
+   ],
+   "rot": -88
+  },
+  {
+   "type": "road",
+   "name": "the St Davids road",
+   "pts": [
+    [
+     276,
+     -88
+    ],
+    [
+     120,
+     -330
+    ],
+    [
+     -216,
+     -553
+    ],
+    [
+     -800,
+     -570
+    ],
+    [
+     -1300,
+     -600
+    ],
+    [
+     -2490,
+     -620
+    ]
+   ],
+   "at": [
+    -1302,
+    -560
+   ],
+   "rot": 3
+  },
+  {
+   "type": "road",
+   "name": "Sheaffe's road up the heights (about here)",
+   "pts": [
+    [
+     -1300,
+     -600
+    ],
+    [
+     -1320,
+     -820
+    ],
+    [
+     -1300,
+     -1050
+    ],
+    [
+     -800,
+     -1060
+    ],
+    [
+     -200,
+     -1010
+    ]
+   ],
+   "at": [
+    -1290,
+    -817
+   ],
+   "rot": -85
+  },
+  {
+   "type": "road",
+   "name": "Center Street",
+   "pts": [
+    [
+     750,
+     950
+    ],
+    [
+     1267,
+     759
+    ],
+    [
+     1796,
+     842
+    ],
+    [
+     2490,
+     830
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "the road to Fort Gray (about here)",
+   "pts": [
+    [
+     1300,
+     700
+    ],
+    [
+     1300,
+     200
+    ],
+    [
+     1280,
+     -300
+    ],
+    [
+     1250,
+     -700
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "fisherman's path (about here)",
+   "pts": [
+    [
+     690,
+     -160
+    ],
+    [
+     830,
+     -400
+    ],
+    [
+     750,
+     -600
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "name": "the redan (about here)",
+   "poly": [
+    [
+     659,
+     -371
+    ],
+    [
+     630,
+     -360
+    ],
+    [
+     623,
+     -379
+    ],
+    [
+     652,
+     -390
+    ]
+   ],
+   "at": [
+    501,
+    -365
+   ]
+  },
+  {
+   "type": "battery",
+   "name": "Vrooman's battery",
+   "poly": [
+    [
+     -38,
+     1415
+    ],
+    [
+     -38,
+     1385
+    ],
+    [
+     -18,
+     1385
+    ],
+    [
+     -18,
+     1415
+    ]
+   ],
+   "at": [
+    -228,
+    1400
+   ]
+  },
+  {
+   "type": "battery",
+   "name": "Fort Gray (about here)",
+   "poly": [
+    [
+     1260,
+     -715
+    ],
+    [
+     1260,
+     -685
+    ],
+    [
+     1240,
+     -685
+    ],
+    [
+     1240,
+     -715
+    ]
+   ],
+   "at": [
+    1280,
+    -610
+   ]
+  },
+  {
+   "name": "Queenston",
+   "at": [
+    126,
+    32
+   ]
+  },
+  {
+   "name": "Lewiston",
+   "at": [
+    1796,
+    962
+   ]
+  },
+  {
+   "name": "Lewiston landing",
+   "at": [
+    980,
+    1010
+   ]
+  },
+  {
+   "name": "Queenston Heights",
+   "at": [
+    150,
+    -820
+   ]
+  },
+  {
+   "name": "where Brock fell (1860 cenotaph)",
+   "at": [
+    27,
+    -273
+   ]
+  },
+  {
+   "name": "Brock's Monument (1853)",
+   "at": [
+    374,
+    -613
+   ]
+  },
+  {
+   "name": "Hamilton's house (about here)",
+   "at": [
+    160,
+    80
+   ]
+  },
+  {
+   "name": "the landing beach (about here)",
+   "at": [
+    460,
+    -180
+   ]
+  },
+  {
+   "name": "Vrooman's Point",
+   "at": [
+    -228,
+    1480
+   ]
+  },
+  {
+   "name": "the American heights",
+   "at": [
+    1900,
+    -700
+   ]
+  },
+  {
+   "name": "to St Davids",
+   "at": [
+    -2250,
+    -500
+   ]
+  },
+  {
+   "name": "to Chippawa",
+   "at": [
+    -250,
+    -2400
+   ]
+  },
+  {
+   "name": "to Fort George, 11 km",
+   "at": [
+    -280,
+    2400
+   ]
+  },
+  {
+   "name": "Niagara River",
+   "at": [
+    400,
+    1300
+   ],
+   "rot": 101
+  },
+  {
+   "name": "Niagara River (the gorge)",
+   "at": [
+    1090,
+    -1150
+   ],
+   "rot": -86
+  }
+ ],
+ "units": [
+  {
+   "id": "vrm",
+   "side": "american",
+   "name": "First militia column: detachments of the 16th to 20th New York Militia",
+   "short": "militia column",
+   "commander": "Lt. Col. Solomon Van Rensselaer",
+   "type": "militia",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 790,
+     "y": 990,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 790,
+     "y": 990
+    }
+   ]
+  },
+  {
+   "id": "wool",
+   "side": "american",
+   "name": "13th US Infantry: Wool's, Ogilvie's, Malcolm's and Armstrong's companies",
+   "short": "Wool",
+   "commander": "Capt. John E. Wool",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 830,
+     "y": 940,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 830,
+     "y": 940
+    }
+   ]
+  },
+  {
+   "id": "wave2",
+   "side": "american",
+   "name": "13th US Infantry: two companies of the second wave",
+   "short": "second wave",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 900,
+     "y": 1010,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 900,
+     "y": 1010
+    }
+   ]
+  },
+  {
+   "id": "fenwick",
+   "side": "american",
+   "name": "US Light Artillery detachment, crossing as infantry",
+   "short": "Fenwick",
+   "commander": "Lt. Col. John R. Fenwick",
+   "type": "infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 920,
+     "y": 920,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 920,
+     "y": 920
+    }
+   ]
+  },
+  {
+   "id": "moseley",
+   "side": "american",
+   "name": "Volunteer riflemen of Moseley's battalion",
+   "short": "Moseley",
+   "commander": "not named in the sources read",
+   "type": "riflemen",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 980,
+     "y": 970,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 980,
+     "y": 970
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "chrystie",
+   "side": "american",
+   "name": "13th US Infantry: the rest of the first regular column",
+   "short": "Chrystie",
+   "commander": "Lt. Col. John Chrystie; Capt. Lawrence",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 850,
+     "y": 1060,
+     "state": "line",
+     "h": 200
+    },
+    {
+     "t": "16:30",
+     "x": 850,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "side": "american",
+   "name": "23rd US Infantry",
+   "short": "23rd",
+   "commander": "Maj. James R. Mullany",
+   "type": "infantry",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1250,
+     "y": 1150,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1250,
+     "y": 1150
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "side": "american",
+   "name": "6th US Infantry detachment",
+   "short": "6th Infantry",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1400,
+     "y": 1150,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1400,
+     "y": 1150
+    }
+   ]
+  },
+  {
+   "id": "scott",
+   "side": "american",
+   "name": "2nd US Artillery: Scott's detachment with a 6-pounder",
+   "short": "Scott",
+   "commander": "Lt. Col. Winfield Scott; Lt. Joseph G. Totten",
+   "type": "artillery",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1550,
+     "y": 1050,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1550,
+     "y": 1050
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "wadsworth",
+   "side": "american",
+   "name": "New York militia: the reinforcement",
+   "short": "Wadsworth",
+   "commander": "Brig. Gen. William Wadsworth",
+   "type": "militia",
+   "strength": 260,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1350,
+     "y": 950,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1350,
+     "y": 950
+    }
+   ]
+  },
+  {
+   "id": "gray",
+   "side": "american",
+   "name": "Fort Gray battery: two 18-pounders and two 6-pounders",
+   "short": "Fort Gray",
+   "commander": "John Lovett and the New York artillery",
+   "type": "artillery",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1250,
+     "y": -700,
+     "state": "line",
+     "h": 290
+    },
+    {
+     "t": "16:30",
+     "x": 1250,
+     "y": -700
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "lguns",
+   "side": "american",
+   "name": "Guns at the Lewiston landing",
+   "short": "Lewiston guns",
+   "commander": "New York militia artillery",
+   "type": "artillery",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 870,
+     "y": 830,
+     "state": "line",
+     "h": 210
+    },
+    {
+     "t": "16:30",
+     "x": 870,
+     "y": 830
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "lm1",
+   "side": "american",
+   "name": "New York militia who would not cross: Stranahan's and Mead's regiments",
+   "short": "Lewiston militia",
+   "commander": "Lt. Cols. Stranahan and Mead",
+   "type": "militia",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1700,
+     "y": 1300,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1700,
+     "y": 1300
+    }
+   ],
+   "ranks": 8
+  },
+  {
+   "id": "lm2",
+   "side": "american",
+   "name": "New York militia who would not cross: Bloom's and Allen's regiments",
+   "short": "Lewiston militia",
+   "commander": "Lt. Cols. Bloom and Allen",
+   "type": "militia",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 1800,
+     "y": 650,
+     "state": "line",
+     "h": 250
+    },
+    {
+     "t": "16:30",
+     "x": 1800,
+     "y": 650
+    }
+   ],
+   "ranks": 8
+  },
+  {
+   "id": "gren49",
+   "side": "british",
+   "name": "Grenadier company, 49th Foot",
+   "short": "Dennis",
+   "commander": "Capt. James Dennis",
+   "type": "infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 330,
+     "y": 0,
+     "state": "line",
+     "h": 120
+    },
+    {
+     "t": "16:30",
+     "x": 330,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "id": "light49",
+   "side": "british",
+   "name": "Light company, 49th Foot",
+   "short": "Williams",
+   "commander": "Capt. John Williams",
+   "type": "light_infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 611,
+     "y": -425,
+     "state": "line",
+     "h": 30
+    },
+    {
+     "t": "16:30",
+     "x": 611,
+     "y": -425
+    }
+   ]
+  },
+  {
+   "id": "lin5",
+   "side": "british",
+   "name": "Flank companies, 5th Lincoln Militia",
+   "short": "5th Lincoln",
+   "commander": "Capts. Hatt and Durand",
+   "type": "militia",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 180,
+     "y": 60,
+     "state": "line",
+     "h": 120
+    },
+    {
+     "t": "16:30",
+     "x": 180,
+     "y": 60
+    }
+   ]
+  },
+  {
+   "id": "york2",
+   "side": "british",
+   "name": "Flank companies, 2nd York Militia",
+   "short": "York militia",
+   "commander": "Capts. Duncan Cameron and Samuel Heward; Lt. Col. John Macdonell",
+   "type": "militia",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "lin3",
+   "side": "british",
+   "name": "Flank companies, 3rd Lincoln Militia",
+   "short": "3rd Lincoln",
+   "commander": "not named in the sources read",
+   "type": "militia",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": -108,
+     "y": 1370,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "16:30",
+     "x": -108,
+     "y": 1370
+    }
+   ]
+  },
+  {
+   "id": "redan_gun",
+   "side": "british",
+   "name": "The redan battery: an 18-pounder",
+   "short": "redan gun",
+   "commander": "Lincoln artillery under Royal Artillery direction",
+   "type": "artillery",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 641,
+     "y": -375,
+     "state": "line",
+     "h": 30
+    },
+    {
+     "t": "16:30",
+     "x": 641,
+     "y": -375
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "vgun",
+   "side": "british",
+   "name": "Vrooman's Point battery: a 24-pounder",
+   "short": "Vrooman's gun",
+   "commander": "Lincoln artillery",
+   "type": "artillery",
+   "strength": 15,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": -28,
+     "y": 1400,
+     "state": "line",
+     "h": 120
+    },
+    {
+     "t": "16:30",
+     "x": -28,
+     "y": 1400
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "ninepdr",
+   "side": "british",
+   "name": "A 9-pounder in the village",
+   "short": "9-pounder",
+   "commander": "not named in the sources read",
+   "type": "artillery",
+   "strength": 15,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 350,
+     "y": 60,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "16:30",
+     "x": 350,
+     "y": 60
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "r41",
+   "side": "british",
+   "name": "41st Foot: Sheaffe's companies from Fort George, with the light company",
+   "short": "41st",
+   "commander": "Maj. Gen. Roger Hale Sheaffe; Capt. William Derenzy; Lt. McIntyre",
+   "type": "infantry",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "fgm",
+   "side": "british",
+   "name": "Militia flank companies of the 1st and 4th Lincoln and the 1st York",
+   "short": "Fort George militia",
+   "commander": "not named in the sources read",
+   "type": "militia",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "runchey",
+   "side": "british",
+   "name": "Captain Runchey's Company of Coloured Men",
+   "short": "Runchey",
+   "commander": "Capt. Robert Runchey",
+   "type": "militia",
+   "strength": 30,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "holcroft",
+   "side": "british",
+   "name": "Royal Artillery: two 6-pounders and a 5.5-inch howitzer",
+   "short": "Holcroft",
+   "commander": "Capt. William Holcroft",
+   "type": "artillery",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "crowther",
+   "side": "british",
+   "name": "41st detachment with two 3-pounders",
+   "short": "Crowther",
+   "commander": "Lt. William Crowther; Capt. Isaac Swayze",
+   "type": "artillery",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "dragoons",
+   "side": "british",
+   "name": "Niagara Light Dragoons",
+   "short": "Dragoons",
+   "commander": "not named in the sources read",
+   "type": "cavalry",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "bullock",
+   "side": "british",
+   "name": "41st Foot: Bullock's company from Chippawa",
+   "short": "Bullock",
+   "commander": "Capt. Richard Bullock",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": -100,
+     "y": -2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "lin2",
+   "side": "british",
+   "name": "Flank companies, 2nd Lincoln Militia",
+   "short": "2nd Lincoln",
+   "commander": "Capts. Robert Hamilton and John Rowe",
+   "type": "militia",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": -100,
+     "y": -2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ]
+  },
+  {
+   "id": "norton",
+   "side": "british",
+   "name": "Grand River warriors: Mohawk, Cayuga, Onondaga, Oneida and others",
+   "short": "Norton",
+   "commander": "John Norton (Teyoninhokarawen), John Brant; Lt. William Kerr",
+   "type": "riflemen",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "03:30",
+     "x": 0,
+     "y": 2400,
+     "state": "hidden",
+     "h": 180
+    }
+   ],
+   "loose": true
+  }
+ ],
+ "events": [],
+ "sources": [
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Resampled to 10 m."
+ ]
+}
