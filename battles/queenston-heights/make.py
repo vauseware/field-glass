@@ -153,11 +153,11 @@ features = [
     dict(name="Queenston", at=[P['village'][0] - 330, P['village'][1] + 40]),
     dict(name="Lewiston", at=[P['lewiston'][0], P['lewiston'][1] + 120]),
     dict(name="Lewiston landing", at=[P['landing_us'][0] + 230, P['landing_us'][1] + 60]),
-    dict(name="Queenston Heights", at=[-380, -840]),
-    dict(name="where Brock fell (1860 cenotaph)", at=[P['cenotaph'][0] - 260, P['cenotaph'][1] + 30]),
+    dict(name="Queenston Heights", at=[-950, -880]),
+    dict(name="where Brock fell (1860 cenotaph)", at=[P['cenotaph'][0] - 360, P['cenotaph'][1] + 10]),
     dict(name="Brock's Monument (1853)", at=[P['monument'][0] - 30, P['monument'][1] - 70]),
     dict(name="Hamilton's house (about here)", at=[P['hamilton'][0] - 170, P['hamilton'][1] + 20]),
-    dict(name="the landing beach (about here)", at=[P['beach'][0] - 230, P['beach'][1] - 20]),
+    dict(name="the landing beach (about here)", at=[P['beach'][0] + 20, P['beach'][1] - 110]),
     dict(name="Vrooman's Point", at=[P['vrooman'][0] - 200, P['vrooman'][1] + 80]),
     dict(name="the American heights", at=[1900, -700]),
     dict(name="to St Davids", at=[-2250, -500]),
@@ -291,7 +291,7 @@ LANDED = dict(vrm=off(BEACH, -60, 20), wool=off(BEACH, -20, -30), wave2=off(BEAC
 fire("gray", "04:00", "15:30"); fire("lguns", "04:00", "10:00")
 cross("vrm", "04:00", "04:15", LANDED["vrm"], "firing", 150); cross("wool", "04:00", "04:15", LANDED["wool"], "firing", 150)
 lose("vrm", "04:40", 25); lose("wool", "04:45", 25); at("vrm", "06:30", state="line"); at("wool", "06:10", state="line")
-move("gren49", "04:15", [(560, -110)], 150, "firing"); lose("gren49", "05:30", 15); at("gren49", "06:00", state="line")
+move("gren49", "04:15", [(510, -50)], 140, "firing"); lose("gren49", "05:30", 15); at("gren49", "06:00", state="line")
 fire("light49", "04:15", "06:00"); fire("redan_gun", "04:15", "06:50"); fire("vgun", "04:15", "11:00"); fire("ninepdr", "04:20", "08:50")
 # ---- the second wave: one boat sunk by the 9-pounder; Fenwick's light artillerymen land at Hamilton's cove under the
 # village's fire and are taken; two companies of regulars reach the beach and double Wool's force ----
