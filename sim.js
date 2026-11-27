@@ -2,7 +2,7 @@
 
 export const SPEEDS = [1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200];
 export const STATES = ['hidden', 'column', 'line', 'skirmish', 'firing', 'charge', 'retreat', 'rout', 'surrender'];
-export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor'];
+export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor', 'ship'];
 export const STATE_TEXT = { column: 'in column', line: 'in line', skirmish: 'skirmishing', firing: 'firing', charge: 'charging', retreat: 'withdrawing', rout: 'routed', surrender: 'surrendered' };
 
 // "HH:MM[:SS]" is seconds into the day. "YYYY-MM-DD HH:MM[:SS]" (a T also separates) is seconds since 1970,
@@ -92,12 +92,12 @@ export function normalizeBattle(b) {
 
 const BUSY = new Set(['skirmish', 'firing', 'charge', 'retreat', 'rout']);
 // Stretches of battle time when something moves, fights, or appears, merged, with `lead` seconds in front
-// so the time-lapse slows down before it happens. Artillery firing alone does not count: a siege
+// so the time-lapse slows down before it happens. Guns or ships firing alone do not count: a siege
 // bombardment runs for days.
 function activeSpans(b, lead = 90) {
   const raw = [];
   for (const u of b.units) {
-    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery';
+    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery' && u.type !== 'ship';
     for (let i = 0; i + 1 < k.length; i++) {
       const a = k[i], c = k[i + 1];
       if (a.state === 'hidden') { if (c.state !== 'hidden') raw.push([c.t, c.t + 60]); continue; }
@@ -410,16 +410,21 @@ export function easeCam(state, cam, aim, dt, stiff = SPRING) {
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }
 
-// An armor unit's strength counts vehicles, not men: a dot for each vehicle and a casualty marker for each one lost.
-export const perDot = (u, mpd) => (u.type === 'armor' ? 1 : mpd);
+// An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
+// each one lost.
+export const perDot = (u, mpd) => (u.type === 'armor' || u.type === 'ship' ? 1 : mpd);
+// A ship's length in metres; its beam is an eighth of it.
+export const shipLength = u => u.length ?? 100;
 
 // One state's footprint: dot count, ranks, frontage (m), rank depth (m), and `files`, the dots across the front. Files
 // are ~0.7 m for foot, 1 m for horse; tanks keep about 50 m apart in line and 30 m nose to tail on a road. A formation
 // that is `deep` keeps its files and grows or shrinks by the rank; any other keeps its ranks and changes by the file,
-// where `files` follows the strength without rounding, so a line that loses men closes up smoothly.
+// where `files` follows the strength without rounding, so a line that loses men closes up smoothly. Ships keep in line
+// ahead whatever their state, a beam wide, each a hull's length and four tenths of one astern of the ship before.
 function footprint(u, s, men, mpd) {
   const nd = Math.max(1, Math.ceil(men / mpd)), n = Math.max(1, men / mpd);
   if (u.type === 'artillery') return { nd, ranks: 2, F: (u.guns ?? 1) * 14, rankD: 4, files: Math.max(1, n / 2) };
+  if (u.type === 'ship') return { nd, ranks: nd, F: shipLength(u) / 8, rankD: shipLength(u) * 1.4, files: 1, deep: true };
   if (u.type === 'armor') {
     if (s === 'column') return { nd, ranks: nd, F: 4, rankD: 30, files: 1, deep: true };
     if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: n * 40, rankD: 40, files: 3, deep: true };
@@ -690,12 +695,29 @@ export function eventAt(b, t) {
   return e;
 }
 
+// A terrain.json grid as the map reads it (themes/paint.js makeDem): a cell of 0 is a gap, filled with the lowest height
+// there is, and sample(A, x, y) reads A, any grid of the terrain's shape, bilinearly at world metres on a map E across.
+export function terrainGrid(T, E) {
+  const { cols, rows, spacing } = T, clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let zmin = Infinity, zmax = -Infinity;
+  for (const v of T.z) if (v) { if (v < zmin) zmin = v; if (v > zmax) zmax = v; }
+  const sample = (A, x, y) => {
+    const fc = clamp((x + E / 2) / spacing - 0.5, 0, cols - 1.001), fr = clamp((E / 2 - y) / spacing - 0.5, 0, rows - 1.001);
+    const c = Math.floor(fc), r = Math.floor(fr), u = fc - c, v = fr - r, i = r * cols + c;
+    return (A[i] * (1 - u) + A[i + 1] * u) * (1 - v) + (A[i + cols] * (1 - u) + A[i + cols + 1] * u) * v;
+  };
+  return { Z: Float32Array.from(T.z, v => v || zmin), zmin, zmax, sample };
+}
+
 // Data problems as strings; empty means valid. Call after normalizeBattle.
 export function validate(b, terrain) {
   const p = [];
   for (const k of ['id', 'name', 'date', 'place', 'origin', 'extent', 'start', 'end', 'sides', 'units']) if (b[k] == null) p.push(`missing ${k}`);
   if (p.length) return p;
   const half = b.extent / 2, inMap = (x, y) => Math.abs(x) <= half && Math.abs(y) <= half;
+  // A ship keeps to the water the map draws: the ground at or below `water`, or a water polygon standing at the time.
+  const grid = terrain && b.units.some(u => u.type === 'ship') ? terrainGrid(terrain, b.extent) : null, pools = (b.features ?? []).filter(f => f.type === 'water' && f.poly);
+  const afloat = (x, y, t) => (b.water != null && grid.sample(grid.Z, x, y) <= b.water) || pools.some(f => (f.from ?? -Infinity) <= t && t <= (f.until ?? Infinity) && inZone(f.poly, x, y));
   const ids = new Set();
   for (const u of b.units) {
     if (ids.has(u.id)) p.push(`duplicate unit id ${u.id}`);
@@ -707,6 +729,13 @@ export function validate(b, terrain) {
       if (!STATES.includes(k.state)) p.push(`${u.id}@${fmtTime(k.t)}: bad state ${k.state}`);
       if (k.t < b.startT || k.t > b.endT) p.push(`${u.id}@${fmtTime(k.t)}: outside battle clock`);
       if (k.state !== 'hidden' && !inMap(k.x, k.y)) p.push(`${u.id}@${fmtTime(k.t)}: off map (${k.x}, ${k.y})`);
+    }
+    if (u.type !== 'ship') continue;
+    if (![u.strength, ...u.keys.map(k => k.strength)].every(s => Number.isInteger(s) && s >= 0)) p.push(`${u.id}: a ship's strength counts whole ships`);
+    else if (u.keys[0]?.strength < 1) p.push(`${u.id}: a ship unit starts with one ship or more`);
+    for (const k of u.keys) {
+      if (['skirmish', 'charge', 'rout'].includes(k.state)) p.push(`${u.id}@${fmtTime(k.t)}: a ship cannot ${k.state}`);
+      if (grid && k.state !== 'hidden' && !afloat(k.x, k.y, k.t)) p.push(`${u.id}@${fmtTime(k.t)}: a ship on dry land (${k.x}, ${k.y})`);
     }
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) {

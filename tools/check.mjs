@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
+import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -48,6 +49,25 @@ const tb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units:
 assert.equal(dots(tanks, unitAt(tanks, parseTime('07:10')), 20).length, 34, 'armor: a dot per tank whatever menPerDot is');
 assert.deepEqual([shape(tanks, unitAt(tanks, parseTime('07:00')), 20).F, shape(tanks, unitAt(tanks, parseTime('07:10')), 20).F], [4, 850], 'armor: one tank wide in column, 50 m a tank in line');
 assert.equal(tb.fallen.length, 5, 'armor: a marker per tank lost');
+const ships = (type = 'ship') => ({ id: 's', side: 'a', type, strength: 3, length: 120, guns: 4, keys: [{ t: '07:00', x: 0, y: 0, h: 90, state: 'column' }, { t: '07:10', x: 1000, y: 0, state: 'firing' }, { t: '07:20', strength: 1 }] });
+const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units: [ships()] }), [squadron] = sb.units;
+const lineAhead = t => { const { ranks, F, rankD } = shape(squadron, unitAt(squadron, parseTime(t)), 20); return [ranks, F, Math.round(ranks * rankD)]; };
+assert.deepEqual([lineAhead('07:05'), lineAhead('07:10')], [[3, 15, 504], [3, 15, 504]], 'ships: three in line ahead under way or firing, a beam wide, each a length and four tenths astern of the one before');
+assert.equal(sb.fallen.length, 2, 'ships: a marker per ship lost');
+const firingHolds = type => activity(normalizeBattle({ start: '07:00', end: '08:00', units: [ships(type)] }), parseTime('07:15'))[0];
+assert.deepEqual([firingHolds('ship'), firingHolds('infantry')], [false, true], 'a ship firing in place does not hold the time-lapse, as a line of foot would');
+const sea = { cols: 10, rows: 10, spacing: 100, z: Array.from({ length: 100 }, (_, i) => (i % 10 < 5 ? 1 : 20)) }; // the west half under water, the east half 20 m up
+const shipProblems = (keys, more = {}) => validate(normalizeBattle({ id: 'f', name: 'f', date: '1944-06-06', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '08:00', water: 2,
+  sides: { a: {} }, units: [{ id: 'dd', side: 'a', type: 'ship', strength: 1, keys, ...more }],
+  features: [{ type: 'water', name: 'flood', poly: [[200, -100], [400, -100], [400, 100], [200, 100]], from: '07:00', until: '07:30' }] }), sea);
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, h: 90, state: 'line' }, { t: '07:20', x: -300, y: 300, state: 'column' }, { t: '07:40', state: 'hidden' }]), [], 'a ship afloat');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, state: 'line' }, { t: '07:10', x: 300, y: 300 }]), ['dd@7:10 AM: a ship on dry land (300, 300)'], 'a ship on dry land');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0 }, { t: '07:30', x: 300, y: 0 }, { t: '07:31' }]), ['dd@7:31 AM: a ship on dry land (300, 0)'],
+  'a water polygon floats a ship up to and at its until, and not after');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, state: 'firing' }, { t: '07:10', state: 'rout' }]), ['dd@7:10 AM: a ship cannot rout'], 'a ship does not rout');
+assert.deepEqual([shipProblems([{ t: '07:00', x: -300, y: 0 }], { strength: 1.5 }), shipProblems([{ t: '07:00', x: -300, y: 0, strength: 0 }])],
+  [['dd: a ship\'s strength counts whole ships'], ['dd: a ship unit starts with one ship or more']], 'a ship unit counts whole ships, one or more at the start');
+assert.deepEqual(shipProblems([]), ['dd: no keys'], 'a ship unit needs keys');
 assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '08:00', sides: {}, units: [],
   features: [{ type: 'airstrike', name: 'Stukas', at: [0, 0], from: '07:10' }] })), ['airstrike Stukas needs at, from and until'], 'an air strike needs its times');
 assert.deepEqual(normalizeBattle({ start: '07:00', end: '08:00', units: [], features: [{ type: 'airstrike', at: [0, 0], from: '07:10', until: '07:20' }] }).features[0].air,
@@ -195,6 +215,8 @@ for (const entry of index) {
   const problems = validate(battle, terrain);
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
   problems.push(...checkNarration(dir, raw, entry.war));
+  const skin = themeFor(raw);
+  if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
