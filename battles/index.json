@@ -161,6 +161,13 @@
   "runtime": 1049
  },
  {
+  "id": "sainte-mere-eglise",
+  "name": "Ste-Mère-Église, 6–9 Jun 1944",
+  "date": "1944-06-06",
+  "war": "World War II",
+  "runtime": 2167
+ },
+ {
   "id": "arnhem",
   "name": "Arnhem, 17–26 Sep 1944",
   "date": "1944-09-17",
