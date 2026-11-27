@@ -2,7 +2,7 @@
 
 export const SPEEDS = [1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200];
 export const STATES = ['hidden', 'column', 'line', 'skirmish', 'firing', 'charge', 'retreat', 'rout', 'surrender'];
-export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor'];
+export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor', 'ship'];
 export const STATE_TEXT = { column: 'in column', line: 'in line', skirmish: 'skirmishing', firing: 'firing', charge: 'charging', retreat: 'withdrawing', rout: 'routed', surrender: 'surrendered' };
 
 // "HH:MM[:SS]" is seconds into the day. "YYYY-MM-DD HH:MM[:SS]" (a T also separates) is seconds since 1970,
@@ -92,12 +92,12 @@ export function normalizeBattle(b) {
 
 const BUSY = new Set(['skirmish', 'firing', 'charge', 'retreat', 'rout']);
 // Stretches of battle time when something moves, fights, or appears, merged, with `lead` seconds in front
-// so the time-lapse slows down before it happens. Artillery firing alone does not count: a siege
+// so the time-lapse slows down before it happens. Artillery or ships firing alone do not count: a siege
 // bombardment runs for days.
 function activeSpans(b, lead = 90) {
   const raw = [];
   for (const u of b.units) {
-    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery';
+    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery' && u.type !== 'ship';
     for (let i = 0; i + 1 < k.length; i++) {
       const a = k[i], c = k[i + 1];
       if (a.state === 'hidden') { if (c.state !== 'hidden') raw.push([c.t, c.t + 60]); continue; }
@@ -410,13 +410,14 @@ export function easeCam(state, cam, aim, dt, stiff = SPRING) {
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }
 
-// An armor unit's strength counts vehicles, not men: a dot for each vehicle and a casualty marker for each one lost.
-export const perDot = (u, mpd) => (u.type === 'armor' ? 1 : mpd);
+// An armor or ship unit's strength counts vehicles or ships, not men: a dot for each and a casualty marker for each one lost.
+export const perDot = (u, mpd) => (u.type === 'armor' || u.type === 'ship' ? 1 : mpd);
 
 // One state's footprint: dot count, ranks, frontage (m), rank depth (m), and `files`, the dots across the front. Files
-// are ~0.7 m for foot, 1 m for horse; tanks keep about 50 m apart in line and 30 m nose to tail on a road. A formation
-// that is `deep` keeps its files and grows or shrinks by the rank; any other keeps its ranks and changes by the file,
-// where `files` follows the strength without rounding, so a line that loses men closes up smoothly.
+// are ~0.7 m for foot, 1 m for horse; tanks keep about 50 m apart in line and 30 m nose to tail on a road; ships keep
+// 160 m apart abreast or in line ahead. A formation that is `deep` keeps its files and grows or shrinks by the rank; any
+// other keeps its ranks and changes by the file, where `files` follows the strength without rounding, so a line that
+// loses men closes up smoothly.
 function footprint(u, s, men, mpd) {
   const nd = Math.max(1, Math.ceil(men / mpd)), n = Math.max(1, men / mpd);
   if (u.type === 'artillery') return { nd, ranks: 2, F: (u.guns ?? 1) * 14, rankD: 4, files: Math.max(1, n / 2) };
@@ -424,6 +425,12 @@ function footprint(u, s, men, mpd) {
     if (s === 'column') return { nd, ranks: nd, F: 4, rankD: 30, files: 1, deep: true };
     if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: n * 40, rankD: 40, files: 3, deep: true };
     return { nd, ranks: 1, F: Math.max(10, n * 50), rankD: 30, files: n };
+  }
+  if (u.type === 'ship') {
+    if (nd === 1) return { nd: 1, ranks: 1, F: 30, rankD: 120, files: 1 };
+    if (s === 'column') return { nd, ranks: nd, F: 30, rankD: 160, files: 1, deep: true };
+    if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: Math.max(40, n * 160), rankD: 160, files: 3, deep: true };
+    return { nd, ranks: 1, F: Math.max(30, n * 160), rankD: 120, files: n };
   }
   if (s === 'column') return { nd, ranks: Math.ceil(nd / 4), F: 8, rankD: Math.max(1.5, mpd * 0.5), files: 4, deep: true };
   if (s === 'rout') return { nd, ranks: Math.ceil(nd / 6), F: Math.max(10, men * 0.25), rankD: 6, files: 6, deep: true };
@@ -442,7 +449,7 @@ export function shape(u, pose, mpd) {
 }
 
 // How far a state scatters its dots (m). Stable per unit: the same dot always gets the same share of it.
-const scatter = (u, s) => (s !== 'column' && (u.loose ? 3 : u.type === 'armor' ? 6 : 0)) || ({ rout: 8, skirmish: 2, charge: 1, retreat: 0.8 }[s] ?? 0.3);
+const scatter = (u, s) => u.type === 'ship' ? (s === 'rout' ? 12 : 0) : (s !== 'column' && (u.loose ? 3 : u.type === 'armor' ? 6 : 0)) || ({ rout: 8, skirmish: 2, charge: 1, retreat: 0.8 }[s] ?? 0.3);
 
 // Dot positions [x0,y0,x1,y1,...] in world metres. Pose is the centre of the front rank. Each dot keeps its place as the
 // unit loses men, and walks from its place in one formation to its place in the next while the unit changes.
@@ -703,6 +710,7 @@ export function validate(b, terrain) {
     if (!b.sides[u.side]) p.push(`${u.id}: unknown side ${u.side}`);
     if (!TYPES.includes(u.type)) p.push(`${u.id}: bad type ${u.type}`);
     if (!u.keys.length) p.push(`${u.id}: no keys`);
+    if (u.type === 'ship' && !(u.strength > 0)) p.push(`${u.id}: ship needs strength > 0`);
     for (const k of u.keys) {
       if (!STATES.includes(k.state)) p.push(`${u.id}@${fmtTime(k.t)}: bad state ${k.state}`);
       if (k.t < b.startT || k.t > b.endT) p.push(`${u.id}@${fmtTime(k.t)}: outside battle clock`);
@@ -723,8 +731,24 @@ export function validate(b, terrain) {
   }
   if (b.events[0]?.joined) p.push(`event "${b.events[0].title}": the first chapter has no line before it to join`);
   if (terrain) {
-    if (terrain.z.length !== terrain.cols * terrain.rows) p.push('terrain: z length does not match cols*rows');
-    if (Math.abs(terrain.cols * terrain.spacing - b.extent) > 1) p.push(`terrain: covers ${terrain.cols * terrain.spacing} m but battle extent is ${b.extent} m`);
+    const { cols, rows, spacing, z } = terrain;
+    if (z.length !== cols * rows) p.push('terrain: z length does not match cols*rows');
+    if (Math.abs(cols * spacing - b.extent) > 1) p.push(`terrain: covers ${cols * spacing} m but battle extent is ${b.extent} m`);
+    // Within SHORE of the waterline either is fine: the DEM blurs a coast, men wade and cross bridges, and shores were
+    // filled since. Artillery and armor may stand in water: older battles type ships as artillery, and DD tanks swim.
+    const SHORE = 120, R = Math.ceil(SHORE / spacing), LAND_ONLY = new Set(['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry']);
+    const pools = (b.features ?? []).filter(f => f.type === 'water' && f.poly), sea = v => b.water != null && v <= b.water;
+    const at = (c, r) => z[Math.max(0, Math.min(rows - 1, r)) * cols + Math.max(0, Math.min(cols - 1, c))];
+    const shore = (c, r, pred) => {
+      for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) if (Math.hypot(i, j) * spacing <= SHORE && pred(at(c + i, r + j))) return true;
+      return false;
+    };
+    if (z.length === cols * rows) for (const u of b.units) for (const k of u.keys) {
+      if (k.state === 'hidden' || !inMap(k.x, k.y)) continue;
+      const c = Math.floor((k.x + half) / spacing), r = Math.floor((half - k.y) / spacing);
+      if (LAND_ONLY.has(u.type) && sea(at(c, r)) && !shore(c, r, v => !sea(v))) p.push(`${u.id}@${fmtTime(k.t)}: ${u.type} in water (${k.x}, ${k.y})`);
+      if (u.type === 'ship' && !shore(c, r, sea) && !pools.some(f => inZone(f.poly, k.x, k.y))) p.push(`${u.id}@${fmtTime(k.t)}: ship on land (${k.x}, ${k.y})`);
+    }
   }
   return p;
 }
