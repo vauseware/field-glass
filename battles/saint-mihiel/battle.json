@@ -46564,11 +46564,11 @@
   {
    "id": "d78",
    "side": "american",
-   "name": "78th Division, from corps reserve, which relieved the 2nd Division on 16 September",
+   "name": "78th Division's four infantry regiments, from corps reserve, which relieved the 2nd Division on 16 September",
    "short": "78th Div.",
    "commander": "",
    "type": "infantry",
-   "strength": 7400,
+   "strength": 14800,
    "keys": [
     {
      "t": "1918-09-12 00:30",
@@ -46651,7 +46651,8 @@
      "x": 7000,
      "y": -1000
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "g255a",
@@ -50548,7 +50549,7 @@
   {
    "t": "1918-09-12 10:00",
    "title": "Patton walks to Essey",
-   "text": "At 10 Patton hears that the 'bad ground' is holding up the 327th Tank Battalion, which was to follow the 42nd's infantry and then lead it to Essey and Pannes. He walks to Essey and finds MacArthur, 'and the two calmly stood talking about the situation as the battle raged.' At 10.45 balloon observers report troops 'flat on their stomachs in front of the trench at Moulin under heavy machine gun fire' with 'a number of tanks behind them'. The 1st Division has cleared the Quart de Réserve and is at its third objective, the north edge of the Bois de Rat.",
+   "text": "At 10 Patton hears that the 'bad ground' is holding up the 327th Tank Battalion, which was to follow the 42nd's infantry and then lead it to Essey and Pannes. He walks to Essey and finds MacArthur, 'and the two calmly stood talking about the situation as the battle raged.' At 10.45 balloon observers report troops 'flat on their stomachs in front of the trench at Moulin under heavy machine gun fire' with a 'number of tanks behind them'. The 1st Division has cleared the Quart de Réserve and is at its third objective, the north edge of the Bois de Rat.",
    "at": [
     1000,
     -7200
@@ -50560,7 +50561,7 @@
   {
    "t": "1918-09-12 11:00",
    "title": "Fuchs orders the retreat",
-   "text": "Lt. Gen. Georg Fuchs, of Army Detachment C, had 'eight full divisions and two separate brigades along the forward face of the salient'; estimates of his strength 'ranged between 50,000 and 100,000 men'. At 11, by a clock Carter does not name (German clocks ran an hour ahead), he sees that this is a major offensive and orders the retreat to the Michel position across the base. In the tip the 5th Landwehr, the 192nd and the Austro-Hungarian 35th begin to march out north-east by the roads through Vigneulles and Saint-Benoît, 'burning the supplies they could not move'. The 1st Division's barrage drops in front of its third objective and the advance goes on.",
+   "text": "Lt. Gen. Georg Fuchs, of Army Detachment C, had 'eight full divisions and two separate brigades along the forward face of the salient'; estimates of his strength 'ranged between 50,000 and 100,000 men'. At 11, by a clock Carter does not name (German clocks ran an hour ahead), he sees that this is a major offensive and orders the retreat to the Michel position across the base. The tip probably begins to empty now, north-east by the roads through Vigneulles and Saint-Benoît, 'burning the supplies they could not move'. On this map the 31st Division and the 65th Landwehr march out first and the 192nd and the rest of the 5th Landwehr in the afternoon; the order and the times are inferred. The 1st Division's barrage drops in front of its third objective and the advance goes on.",
    "at": [
     -8000,
     -3500
@@ -50596,7 +50597,7 @@
   {
    "t": "1918-09-12 14:00",
    "title": "Pannes and Beney",
-   "text": "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was not held: the 89th took it before dawn on the 13th.",
+   "text": "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was probably not held: the 89th took it before dawn on the 13th.",
    "at": [
     2200,
     -3500
@@ -50620,7 +50621,7 @@
   {
    "t": "1918-09-12 19:30",
    "title": "Straight through to Vigneulles",
-   "text": "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.56.",
+   "text": "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.59.",
    "at": [
     -11000,
     4500
@@ -50668,7 +50669,7 @@
   {
    "t": "1918-09-13 07:15",
    "title": "The salient closed",
-   "text": "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. Bamford sent word about 9, and at 9.30 his message read 'Objective reached, held by 26th Division'. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.",
+   "text": "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. About 9 Bamford had a report from his scouts; at 9.30 the 1st Division and IV Corps headquarters received the message 'Objective reached, held by 26th Division', its sender not named. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.",
    "at": [
     -5600,
     1500
@@ -50758,6 +50759,6 @@
   "Wikipedia, 'Battle of Saint-Mihiel' and 'Schlacht von St. Mihiel' (read 26 November 2026): variant strengths and losses, Rockenbach's 5.30 for the tanks, the German order of battle after the Reichsarchiv.",
   "Places and ground: OpenStreetMap contributors (ODbL) for the villages, the woods, the Meuse, the Moselle, the Rupt de Mad, the Madine and the Trey, and the line of the Grande Tranchée de Calonne; the Quart de Réserve, the Bois de la Sonnard and the Bois Gérard from OpenStreetMap's place names. Roads other than the Calonne are drawn straight between the villages they join. Sunrise 6.08 and sunset 6.56 for the 13th from the NOAA formulae, French time.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields. Lac de Madine, a reservoir of the 1960s, shows as a flat sheet and is not drawn as water.",
-  "Placed by inference, not from the sources: the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out."
+  "Placed by inference, not from the sources: the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash; the 82nd's raids, drawn as firing from 5 to 7; the 78th's strength, four regiments of 3,700; the 1st Division artillery's men, drawn as 1,500, about nine to a gun, since the sources give only its guns; how the losses fall among units: the 1st Division's 544 among its regiments, the 168th's more than 200 drawn as 210, the 2nd, 5th and 26th Divisions' regiments, the 77th Reserve's 3,000, the 255th's, the 10th Division's 47th and 398th, the 13th Landwehr's 900 and the Austro-Hungarian 35th's 3,300 between its halves. The tanks are drawn only on the 12th: the sources read do not follow them further. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out."
  ]
 }
