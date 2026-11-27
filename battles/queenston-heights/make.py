@@ -2,14 +2,14 @@
 # python3 battles/queenston-heights/make.py
 # Local metres from 43.1650N 79.0580W (x east, y north). The 5 km square holds Queenston and its landing, the escarpment
 # face with the redan, the crest round Brock's Monument and the plateau behind it, the first 2 km of the gorge; across
-# the river Lewiston, its landing and Fort Gray on the American heights; Vrooman's Point downstream; the St Davids road
-# west along the foot of the escarpment and the Portage road south toward Chippawa. Every place is kept in latitude and
-# longitude, or in the research note's local metres where the note derives it (N below), and converted once. The
-# note's metres use M's own metres per degree, so N only names them. Anchors are OpenStreetMap points and the markers.
-# The landing beach, Fenwick's cove, Hamilton's house, the fisherman's path, the redan, Fort Gray, the lines and the
-# roads that are not traced are placed from the sources' words and the DEM, within 75 to 400 m, and labelled
-# "about here". Strengths are the documents' round numbers split by the note; only the 41st's 300, the 49th's 160,
-# Fenwick's 80 and the warriors' 100 are figures a source gives.
+# the river Lewiston, the old portage landing a mile south of it, and Fort Gray on the American heights; Vrooman's Point
+# and Durham's farm downstream; the St Davids road west along the foot of the escarpment and the Portage road south
+# toward Chippawa. Every place is kept in latitude and longitude, or in the research note's local metres where the note
+# derives it (N below), and converted once. The note's metres use M's own metres per degree, so N only names them.
+# Anchors are OpenStreetMap points and the markers; the embarkation point, the landing beach, Hamilton Cove, Hamilton's
+# house, the fisherman's path, Durham's, the lines and the 1812 lots on the plateau are the note's reading of
+# Malcomson's maps (A Very Brilliant Affair, 2003), within 150 to 250 m, and are labelled "about here". Strengths are
+# Malcomson's orders of battle where he gives them; the rest are the note's inferences.
 import json, math, re
 HERE = "battles/queenston-heights/"
 LAT0, LON0 = 43.165, -79.058
@@ -60,10 +60,13 @@ PLACES = {
     'front_st': (43.16412, -79.05298), 'york_rd': (43.16003, -79.06066), 'portage_up': (43.15771, -79.05126),
     'vrooman': (43.17758, -79.05835), 'memorial': (43.17015, -79.05752), 'lewiston': (43.17256, -79.03588),
     'museum': (43.17182, -79.04239), 'secord': (43.16031, -79.05108),
-    # from the note's text and the DEM, within 75 to 400 m
-    'redan': N(641, -375), 'fort_gray': N(1250, -700), 'landing_us': N(740, 950), 'beach': N(690, -160),
-    'cove': N(400, 120), 'hamilton': N(330, 60), 'gorge_shore': N(830, -400), 'path_top': N(750, -600),
-    'verge': N(600, -500), 'river_edge': N(820, -450), 'sheaffe_foot': N(-1300, -600), 'sheaffe_top': N(-1300, -1050),
+    # the note's places from Malcomson's maps (p. 122 and the phase maps), the text and the DEM, within 75 to 300 m
+    'redan': N(641, -375), 'fort_gray': N(1250, -700), 'dock_us': N(740, 950), 'embark': N(930, 40),
+    'beach': N(820, -320), 'cove': N(310, 350), 'hamilton': N(350, 110), 'shore': N(880, -700), 'brow': N(780, -660),
+    'cantonment': N(500, -530), 'durham': N(-230, 1390), 'dock': N(510, -20), 'barrack': N(560, -80),
+    'phelps': N(675, -1130), 'street': N(410, -1010), 'chisholm': N(285, -1435), 'rose': N(690, -1770),
+    'junction': N(100, -2050), 'portage_s': N(-220, -2380), 'north_rd': N(0, 2450),
+    'verge': N(600, -500), 'sheaffe_foot': N(-1300, -550), 'sheaffe_top': N(-1300, -1050),
 }
 P = {k: M(*v) for k, v in PLACES.items()}
 
@@ -118,21 +121,26 @@ def ashore(p): return not any(wet((p[0] + dx, p[1] + dy)) for dx, dy in ((0, 0),
 def dry(p, reach=80):  # the nearest ground 15 m clear of the water within reach: the 30 m survey blurs the shore
     if ashore(p): return p
     return min(((p[0] + dx, p[1] + dy) for dx in range(-reach, reach + 1, 10) for dy in range(-reach, reach + 1, 10) if ashore((p[0] + dx, p[1] + dy))), key=lambda q: math.dist(p, q))
-for k in ('landing_us', 'beach', 'cove', 'gorge_shore', 'river_edge'): P[k] = dry(P[k])
+for k in ('dock_us', 'embark', 'beach', 'cove', 'shore', 'dock'): P[k] = dry(P[k])
 for k, p in P.items(): assert ashore(p) and max(map(abs, p)) < HALF, (k, p, "an anchor in the river or off the map")
 
 # ---- lines ----
-# The river road from Fort George past Vrooman's into the village, and the Portage road up the heights, through the
-# OpenStreetMap points the note gives; the Portage road's line under the reservoir is carried straight to the south
-# edge, as the note does, within 300 m. The St Davids road runs along the foot of the escarpment through York Road's
-# centre; Sheaffe's branch up the heights a mile west of the village is untraced, within 400 m.
+# The river road from Fort George past Vrooman's and Durham's into the village, and the Portage road up the heights,
+# through the OpenStreetMap points the note gives. South of the crest the Portage road's line lies under the reservoir:
+# it is carried past Phelps's and Daniel Rose's fields to the junction with Sheaffe's route and on to the south edge,
+# as the note's §1.2 and §6.2 give from Malcomson's map, within 300 m. The St Davids road runs along the foot of the
+# escarpment through York Road's centre; the warriors' path up the heights a mile west of the village is untraced,
+# within 300 m. Wool's fisherman's path goes south along the gorge shore, up the gorge wall to the brow and in behind
+# the redan by the British cantonment (Malcomson's maps pp. 149 and 154).
 RIVER_RD = [(-30, 2490), (-60, 2100), (-20, 1800), (-28, 1400), (-40, 1000), (P['memorial'][0], P['memorial'][1]), (120, 250), (P['village'][0], P['village'][1]), (P['front_st'][0], P['front_st'][1])]
-PORTAGE = [(P['front_st'][0], P['front_st'][1]), (470, -300), (520, -500), (P['portage_up'][0], P['portage_up'][1]), (300, -960), (-150, -1300), (-100, -2490)]
-ST_DAVIDS = [(P['village'][0], P['village'][1]), (120, -330), (P['york_rd'][0], P['york_rd'][1]), (-800, -570), (P['sheaffe_foot'][0], P['sheaffe_foot'][1]), (-2490, -620)]
-BRANCH = [P['sheaffe_foot'], (-1320, -820), P['sheaffe_top'], (-800, -1060), (-200, -1010)]
-CENTER_ST = [P['landing_us'], (P['museum'][0], P['museum'][1]), (P['lewiston'][0], P['lewiston'][1]), (2490, 830)]
+PORTAGE = [P['front_st'], (470, -300), (520, -500), P['portage_up'], P['phelps'], P['rose'], P['junction'], P['portage_s'], (-250, -2490)]
+ST_DAVIDS = [P['village'], (120, -330), P['york_rd'], (-800, -560), P['sheaffe_foot'], (-2490, -620)]
+BRANCH = [P['sheaffe_foot'], (-1320, -820), P['sheaffe_top']]  # the warriors' path, which Sheaffe's column also took
+CENTER_ST = [P['dock_us'], P['museum'], P['lewiston'], (2490, 830)]
 TO_GRAY = [(1300, 700), (1300, 200), (1280, -300), P['fort_gray']]
-PATH = [P['beach'], P['gorge_shore'], P['path_top']]  # Gansevoort's fisherman's path round the point of the rock
+RAVINE = [(1300, 200), (1100, 110), P['embark']]  # down the ravine from the terrace to the old portage landing
+PATH = [P['beach']] + [dry(p) for p in ((850, -420), (860, -520), (870, -610))] + [P['shore'], P['brow'], P['cantonment']]
+FENCE = [(300, -700), (500, -730), (700, -760)]  # the snake fence between the military reserve and Street's lot
 
 # ---- ground ----
 CLEAR_N = [(-2500, -560), (-800, -540), (0, -430), (250, -250), (700, -120), (700, 2500), (-2500, 2500)]  # the plain and the village terrace
@@ -146,13 +154,15 @@ features = [
     dict(type="road", name="Sheaffe's road up the heights (about here)", pts=BRANCH, **label_on((-1320, -820), P['sheaffe_top'], 30)),
     dict(type="road", name="Center Street", pts=CENTER_ST),
     dict(type="road", name="the road to Fort Gray (about here)", pts=TO_GRAY),
+    dict(type="road", name="the road down to the old portage landing (about here)", pts=RAVINE),
     dict(type="road", name="fisherman's path (about here)", pts=PATH),
+    dict(type="fence", name="the snake fence (about here)", pts=FENCE),
     dict(type="battery", name="the redan (about here)", poly=rect(P['redan'], 200, 30, 20), at=[P['redan'][0] - 140, P['redan'][1] + 10]),
     dict(type="battery", name="Vrooman's battery", poly=rect(P['vrooman'], 90, 30, 20), at=[P['vrooman'][0] - 200, P['vrooman'][1]]),
     dict(type="battery", name="Fort Gray (about here)", poly=rect(P['fort_gray'], 270, 30, 20), at=[P['fort_gray'][0] + 30, P['fort_gray'][1] + 90]),
     dict(name="Queenston", at=[P['village'][0] - 330, P['village'][1] + 40]),
     dict(name="Lewiston", at=[P['lewiston'][0], P['lewiston'][1] + 120]),
-    dict(name="Lewiston landing", at=[P['landing_us'][0] + 230, P['landing_us'][1] + 60]),
+    dict(name="Lewiston landing", at=[P['dock_us'][0] + 230, P['dock_us'][1] + 60]),
     dict(name="Queenston Heights", at=[-950, -880]),
     dict(name="where Brock fell (1860 cenotaph)", at=[P['cenotaph'][0] - 360, P['cenotaph'][1] + 10]),
     dict(name="Brock's Monument (1853)", at=[P['monument'][0] - 30, P['monument'][1] - 70]),
@@ -170,40 +180,48 @@ for f in features:
     if "at" in f and f.get("name") and "River" not in f["name"]: assert ashore(f["at"]) and max(map(abs, f["at"])) < HALF - 50, (f["name"], f["at"], "a label in the water or off the map")
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
+# Malcomson counts 1,353 Americans across the river (613 regulars, about 740 militia, 371 of them known by name) and
+# 1,366 British, Canadians and warriors (his appendices F and J, pp. 259-261 and 274). Where a unit below is split or
+# its strength is not his, the note's inference is named beside it.
 OOB = [
     # Van Rensselaer's Army of the Centre: the men who crossed, the guns on the American bank, the militia who would not
-    ("vrm", "american", "militia column", "First militia column: detachments of the 16th to 20th New York Militia", "Lt. Col. Solomon Van Rensselaer", "militia", 150, {}),
-    ("wool", "american", "Wool", "13th US Infantry: Wool's, Ogilvie's, Malcolm's and Armstrong's companies", "Capt. John E. Wool", "infantry", 150, {}),
-    ("wave2", "american", "second wave", "13th US Infantry: two companies of the second wave", "not named in the sources read", "infantry", 100, {}),
-    ("fenwick", "american", "Fenwick", "US Light Artillery detachment, crossing as infantry", "Lt. Col. John R. Fenwick", "infantry", 80, {}),
-    ("moseley", "american", "Moseley", "Volunteer riflemen of Moseley's battalion", "not named in the sources read", "riflemen", 50, dict(loose=True)),
-    ("chrystie", "american", "Chrystie", "13th US Infantry: the rest of the first regular column", "Lt. Col. John Chrystie; Capt. Lawrence", "infantry", 150, {}),
-    ("r23", "american", "23rd", "23rd US Infantry", "Maj. James R. Mullany", "infantry", 250, {}),
-    ("r6", "american", "6th Infantry", "6th US Infantry detachment", "not named in the sources read", "infantry", 100, {}),
-    ("scott", "american", "Scott", "2nd US Artillery: Scott's detachment with a 6-pounder", "Lt. Col. Winfield Scott; Lt. Joseph G. Totten", "artillery", 60, dict(guns=1)),
-    ("wadsworth", "american", "Wadsworth", "New York militia: the reinforcement", "Brig. Gen. William Wadsworth", "militia", 260, {}),
-    ("gray", "american", "Fort Gray", "Fort Gray battery: two 18-pounders and two 6-pounders", "John Lovett and the New York artillery", "artillery", 40, dict(guns=4)),
-    ("lguns", "american", "Lewiston guns", "Guns at the Lewiston landing", "New York militia artillery", "artillery", 40, dict(guns=2)),
-    ("lm1", "american", "Lewiston militia", "New York militia who would not cross: Stranahan's and Mead's regiments", "Lt. Cols. Stranahan and Mead", "militia", 1000, dict(ranks=8)),
-    ("lm2", "american", "Lewiston militia", "New York militia who would not cross: Bloom's and Allen's regiments", "Lt. Cols. Bloom and Allen", "militia", 1000, dict(ranks=8)),
+    ("vrm", "american", "militia column", "First militia column: detachments of the 16th to 20th New York Militia", "Lt. Col. Solomon Van Rensselaer", "militia", 140, {}),  # ten boats with about 300, less Wool's 160
+    ("wool", "american", "Wool", "13th US Infantry: Wool's, Ogilvie's, Malcolm's and Armstrong's companies", "Capt. John E. Wool", "infantry", 160, {}),
+    ("chrystie", "american", "Chrystie", "13th US Infantry: the rest of the regiment", "Lt. Col. John Chrystie; Capt. Lawrence", "infantry", 100, {}),  # the 13th's 260, less Wool's 160
+    ("fenwick", "american", "Fenwick", "Artillery detachment of the 1st and 3rd Artillery and the Light Artillery, crossing as infantry", "Lt. Col. John R. Fenwick", "infantry", 110, {}),
+    ("mullany_f", "american", "Mullany (with Fenwick)", "Infantry detachment of the 6th, 13th and 23rd: the boats that crossed with Fenwick", "Maj. James R. Mullany", "infantry", 90, {}),  # the 240 split by inference
+    ("mullany", "american", "Mullany", "Infantry detachment of the 6th, 13th and 23rd: the rest of the detachment", "Maj. James R. Mullany's officers", "infantry", 150, {}),
+    ("gibson", "american", "Gibson", "Light Artillery: an iron 6-pounder", "Capt. James Gibson", "artillery", 20, dict(guns=1)),
+    ("rifles", "american", "riflemen", "Rifle companies, among them Moseley's battalion", "Capts. William Ireland and Nathan Parke", "riflemen", 50, dict(loose=True)),
+    ("nymil1", "american", "16th and 17th", "New York Detached Militia: the 16th and 17th Regiments", "Brig. Gen. William Wadsworth; Lt. Cols. Farrand Stranahan and Thompson Mead", "militia", 340, {}),  # 171 known by name, doubled as the 371 to 740
+    ("nymil2", "american", "18th to 20th", "New York Detached Militia: the 18th, 19th and 20th Regiments and Hopkins's", "Lt. Cols. Henry Bloom and Peter Allen", "militia", 210, {}),  # 171 known by name, doubled
+    ("gray", "american", "Fort Gray", "Fort Gray battery: two 18-pounders, and a mortar near it", "Maj. John Lovett; Capts. A. Endicott and J. Pierce, New York artillery", "artillery", 71, dict(guns=3)),
+    ("art2", "american", "2nd Artillery", "2nd US Artillery at the Lewiston dock: Towson's and Barker's companies, two 6-pounders", "Capts. Towson and Barker", "artillery", 103, dict(guns=2)),
+    ("lm1", "american", "Lewiston militia", "New York militia who would not cross, at the embarkation point", "not named in the sources read", "militia", 1000, dict(ranks=8)),
+    ("lm2", "american", "Lewiston militia", "New York militia who would not cross, in the camp at Lewiston", "not named in the sources read", "militia", 1000, dict(ranks=8)),
     # Brock's and Sheaffe's force: the Queenston garrison, the column from Fort George, Bullock's from Chippawa, Norton's
-    ("gren49", "british", "Dennis", "Grenadier company, 49th Foot", "Capt. James Dennis", "infantry", 80, {}),
-    ("light49", "british", "Williams", "Light company, 49th Foot", "Capt. John Williams", "light_infantry", 80, {}),
-    ("lin5", "british", "5th Lincoln", "Flank companies, 5th Lincoln Militia", "Capts. Hatt and Durand", "militia", 100, {}),
-    ("york2", "british", "York militia", "Flank companies, 2nd York Militia", "Capts. Duncan Cameron and Samuel Heward; Lt. Col. John Macdonell", "militia", 100, {}),
-    ("lin3", "british", "3rd Lincoln", "Flank companies, 3rd Lincoln Militia", "not named in the sources read", "militia", 80, {}),
-    ("redan_gun", "british", "redan gun", "The redan battery: an 18-pounder", "Lincoln artillery under Royal Artillery direction", "artillery", 20, dict(guns=1)),
-    ("vgun", "british", "Vrooman's gun", "Vrooman's Point battery: a 24-pounder", "Lincoln artillery", "artillery", 15, dict(guns=1)),
-    ("ninepdr", "british", "9-pounder", "A 9-pounder in the village", "not named in the sources read", "artillery", 15, dict(guns=1)),
-    ("r41", "british", "41st", "41st Foot: Sheaffe's companies from Fort George, with the light company", "Maj. Gen. Roger Hale Sheaffe; Capt. William Derenzy; Lt. McIntyre", "infantry", 300, {}),
-    ("fgm", "british", "Fort George militia", "Militia flank companies of the 1st and 4th Lincoln and the 1st York", "not named in the sources read", "militia", 250, {}),
-    ("runchey", "british", "Runchey", "Captain Runchey's Company of Coloured Men", "Capt. Robert Runchey", "militia", 30, dict(loose=True)),
-    ("holcroft", "british", "Holcroft", "Royal Artillery: two 6-pounders and a 5.5-inch howitzer", "Capt. William Holcroft", "artillery", 40, dict(guns=3)),
-    ("crowther", "british", "Crowther", "41st detachment with two 3-pounders", "Lt. William Crowther; Capt. Isaac Swayze", "artillery", 20, dict(guns=2)),
-    ("dragoons", "british", "Dragoons", "Niagara Light Dragoons", "not named in the sources read", "cavalry", 20, {}),
-    ("bullock", "british", "Bullock", "41st Foot: Bullock's company from Chippawa", "Capt. Richard Bullock", "infantry", 150, {}),
-    ("lin2", "british", "2nd Lincoln", "Flank companies, 2nd Lincoln Militia", "Capts. Robert Hamilton and John Rowe", "militia", 100, {}),
-    ("norton", "british", "Norton", "Grand River warriors: Mohawk, Cayuga, Onondaga, Oneida and others", "John Norton (Teyoninhokarawen), John Brant; Lt. William Kerr", "riflemen", 100, dict(loose=True)),
+    ("gren49", "british", "Dennis", "Grenadier company, 49th Foot", "Capt. James Dennis", "infantry", 92, {}),
+    ("brock49", "british", "Williams (Brock's party)", "Light company, 49th Foot: the men Brock led up the slope", "Capt. John Williams", "light_infantry", 40, {}),  # "fewer than fifty"; the company's 92 split
+    ("light49", "british", "Williams", "Light company, 49th Foot: the rest of the company", "Capt. John Williams", "light_infantry", 52, {}),
+    ("r41q", "british", "41st (Queenston)", "41st Foot detachment at Queenston", "not named in the sources read", "infantry", 10, {}),
+    ("lin5", "british", "5th Lincoln", "Flank companies, 5th Lincoln Militia", "Capts. Samuel Hatt and James Durand", "militia", 100, {}),
+    ("york2", "british", "2nd York", "Flank companies, 2nd York Militia", "Capts. John Chisholm and William Applegarth", "militia", 80, {}),
+    ("york3", "british", "3rd York", "Flank companies, 3rd York Militia, from Brown's Point", "Lt. Col. John Macdonell; Capts. Duncan Cameron and Samuel Heward", "militia", 30, {}),
+    ("lin3", "british", "3rd Lincoln", "Flank companies, 3rd Lincoln Militia", "not named in the sources read", "militia", 80, {}),  # not in Malcomson's order of battle
+    ("redan_gun", "british", "redan", "The redan battery: an 18-pounder and an 8-inch mortar", "Lt. John Ball, 1st Lincoln Artillery", "artillery", 20, dict(guns=2)),
+    ("vgun", "british", "Vrooman's", "Vrooman's Point battery: a 12-pounder and an 18-pounder carronade", "Lincoln artillery", "artillery", 15, dict(guns=2)),
+    ("ninepdr", "british", "9-pounder", "A 9-pounder by the stone barrack in the village", "not named in the sources read", "artillery", 15, dict(guns=1)),
+    ("derenzy", "british", "Derenzy", "41st Foot: Derenzy's men from Fort George", "Capt. William Derenzy", "infantry", 90, {}),
+    ("mcintyre", "british", "41st light company", "41st Foot: the light company from Fort George", "Lt. Angus McIntyre", "light_infantry", 140, {}),
+    ("crooks", "british", "Crooks", "Militia flank companies of the 1st and 4th Lincoln and the 1st York", "Capt. James Crooks", "militia", 130, {}),
+    ("martin", "british", "Martin", "Regulars and militia under T. Martin", "T. Martin", "militia", 100, {}),
+    ("runchey", "british", "Runchey", "Captain Runchey's Company of Coloured Men", "Capt. Robert Runchey", "militia", 38, dict(loose=True)),
+    ("holcroft", "british", "Holcroft", "Royal Artillery: two 6-pounders and a 5.5-inch howitzer", "Capt. William Holcroft", "artillery", 33, dict(guns=3)),
+    ("crowther", "british", "Crowther", "The car brigade: two 3-pounders", "Lt. William Crowther, 41st; Capt. Isaac Swayze", "artillery", 10, dict(guns=2)),
+    ("dragoons", "british", "Dragoons", "Niagara Light Dragoons", "not named in the sources read", "cavalry", 25, {}),
+    ("bullock", "british", "Bullock", "41st Foot: Bullock's companies from Chippawa", "Capt. Richard Bullock", "infantry", 150, {}),
+    ("lin2", "british", "2nd Lincoln", "Flank companies, 2nd Lincoln Militia, from Chippawa", "Lt. Col. Thomas Clarke; Capts. Robert Hamilton and John Rowe", "militia", 100, {}),
+    ("norton", "british", "Norton", "Grand River warriors: Mohawk, Cayuga, Onondaga, Oneida and others", "John Norton (Teyoninhokarawen), John Brant; Lt. William Kerr", "riflemen", 80, dict(loose=True)),
 ]
 BASE = {row[0]: row for row in OOB}
 
@@ -228,23 +246,6 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
 def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
 def at(id, t, **kw): keys(id, [K(t, last(id), **kw)])  # a change in place
 def appear(id, t, p, state="line", **kw): keys(id, [K(t, p, state=state, **kw)])
-
-# Where each unit stands at half past three: the first wave at the Lewiston landing, the reinforcements and the militia
-# in the camps behind it, the guns on both banks, the 49th's companies and the Lincoln militia in Queenston and at the
-# redan, the 3rd Lincoln at Vrooman's. The York companies, Sheaffe's column, Bullock and Norton are not yet on the map.
-L = P['landing_us']
-DAWN = dict(
-    vrm=((L[0] + 40, L[1] + 40), 200), wool=((L[0] + 80, L[1] - 10), 200), wave2=((L[0] + 150, L[1] + 60), 200),
-    fenwick=((L[0] + 170, L[1] - 30), 200), moseley=((L[0] + 230, L[1] + 20), 200), chrystie=((L[0] + 100, L[1] + 110), 200),
-    r23=((1250, 1150), 250), r6=((1400, 1150), 250), scott=((1550, 1050), 250), wadsworth=((1350, 950), 250),
-    gray=(P['fort_gray'], 290), lguns=((L[0] + 120, L[1] - 120), 210), lm1=((1700, 1300), 250), lm2=((1800, 650), 250),
-    gren49=((330, 0), 120), light49=((P['redan'][0] - 30, P['redan'][1] - 50), 30), lin5=((180, 60), 120),
-    lin3=((P['vrooman'][0] - 80, P['vrooman'][1] - 30), 90), redan_gun=(P['redan'], 30), vgun=(P['vrooman'], 120), ninepdr=((350, 60), 90),
-)
-for id, (p, h) in DAWN.items(): appear(id, START, p, h=h)
-for id in ("york2", "r41", "fgm", "runchey", "holcroft", "crowther", "dragoons", "bullock", "lin2", "norton"):
-    appear(id, START, (0, 2400) if id not in ("bullock", "lin2") else (-100, -2400), "hidden", h=180)
-for id in ("vrm", "wool", "wave2", "fenwick", "moseley", "chrystie"): at(id, START, state="column")
 
 PACE = 4  # km/h, a column of foot on the road
 def walk(t0, pts, state="column", kmh=PACE):  # keys along a path at a marching pace
@@ -277,127 +278,27 @@ def cross(id, t0, t1, p, state="line", h=None):  # over the river in the boats, 
 def off(p, dx, dy): return (p[0] + dx, p[1] + dy)
 def road(line, a, b): return stretch(line, a, b)
 
-BEACH, COVE, SHORE, TOP_, VERGE, EDGE = P['beach'], P['cove'], P['gorge_shore'], P['path_top'], P['verge'], P['river_edge']
-UP = [(560, -260), (520, -450)]  # from the beach up the face by the Portage road's line to the crest
-CREST = dict(wadsworth=(280, -650), vrm=(360, -610), scott=(430, -690), r23=(520, -700), r6=(610, -700), chrystie=(680, -680),
-             wool=(740, -640), moseley=(250, -700))
-LANDED = dict(vrm=off(BEACH, -60, 20), wool=off(BEACH, -20, -30), wave2=off(BEACH, -90, -10), moseley=off(BEACH, -50, -60),
-              chrystie=off(BEACH, -30, 10), r23=off(BEACH, -70, -20), r6=off(BEACH, -40, 0), scott=off(BEACH, -60, -40), wadsworth=off(BEACH, -80, 10))
+# Where each unit stands at half past three: the first wave at the old portage landing, the later waves and the
+# militia in the camps on the terrace behind it and at Lewiston, the guns on both banks, the 49th's companies and the
+# militia in Queenston and at the redan, the 3rd Lincoln at Vrooman's. The 3rd York, Sheaffe's column, Bullock's
+# companies and Norton's warriors are not yet on the map.
+E = P['embark']
+DAWN = dict(
+    vrm=((E[0] + 40, E[1] + 60), 230), wool=((E[0] + 70, E[1] - 20), 230), chrystie=((E[0] + 110, E[1] + 90), 230),
+    fenwick=((1150, 300), 230), mullany_f=((1220, 380), 230), mullany=((1300, 470), 230), gibson=((1380, 420), 230),
+    rifles=((1260, 260), 230), nymil1=((1500, 650), 250), nymil2=((1650, 560), 250), lm1=((1150, 130), 250), lm2=((1800, 950), 250),
+    gray=(P['fort_gray'], 290), art2=(P['dock_us'], 250),
+    gren49=((450, -50), 120), brock49=((610, -430), 40), light49=((680, -430), 40), r41q=((380, 20), 90),
+    lin5=((230, -20), 120), york2=((300, 40), 120), lin3=((-110, 1340), 90),
+    redan_gun=(P['redan'], 40), vgun=(P['vrooman'], 120), ninepdr=(P['barrack'], 90),
+)
+for id, (p, h) in DAWN.items(): appear(id, START, p, h=h)
+for id in ("york3", "derenzy", "mcintyre", "crooks", "martin", "runchey", "holcroft", "crowther", "dragoons"): appear(id, START, P['north_rd'], "hidden", h=180)
+for id in ("bullock", "lin2"): appear(id, START, P['portage_s'], "hidden", h=0)
+appear("norton", START, P['sheaffe_foot'], "hidden", h=180)
+for id in ("vrm", "wool", "chrystie"): at(id, START, state="column")
 
-# ---- four o'clock: the first wave crosses from the Lewiston landing to the beach under the heights; the guns on the
-# American bank open on the village and the redan, and the redan's 18-pounder, Vrooman's 24-pounder and the 9-pounder
-# in the village answer on the boats. Dennis's grenadiers come down to meet the landing; Williams's light company fires
-# from the redan. The first wave loses about fifty at the landing. ----
-fire("gray", "04:00", "15:30"); fire("lguns", "04:00", "10:00")
-cross("vrm", "04:00", "04:15", LANDED["vrm"], "firing", 150); cross("wool", "04:00", "04:15", LANDED["wool"], "firing", 150)
-lose("vrm", "04:40", 25); lose("wool", "04:45", 25); at("vrm", "06:30", state="line"); at("wool", "06:10", state="line")
-move("gren49", "04:15", [(510, -50)], 140, "firing"); lose("gren49", "05:30", 15); at("gren49", "06:00", state="line")
-fire("light49", "04:15", "06:00"); fire("redan_gun", "04:15", "06:50"); fire("vgun", "04:15", "11:00"); fire("ninepdr", "04:20", "08:50")
-# ---- the second wave: one boat sunk by the 9-pounder; Fenwick's light artillerymen land at Hamilton's cove under the
-# village's fire and are taken; two companies of regulars reach the beach and double Wool's force ----
-cross("wave2", "04:30", "04:45", LANDED["wave2"], "line", 150); lose("wave2", "04:46", 50)
-cross("fenwick", "04:30", "04:50", COVE, "firing", 230)
-go("lin5", "04:30", "04:38", [(320, 120)], 60, "firing"); lose("fenwick", "04:56", 10)
-at("fenwick", "05:00", state="surrender"); at("lin5", "05:00", state="line"); at("fenwick", "05:40", state="hidden")
-cross("moseley", "05:00", "05:15", LANDED["moseley"], "line", 150)
-# ---- dawn: Brock rides in from Fort George and sends Williams's light company down from the redan to the village ----
-move("light49", "06:00", [(380, -120)], 120)
-# ---- Wool's party round the point of the rock and up the fisherman's path, in behind the redan; it is taken without
-# much resistance and its gunners run down the slope ----
-go("wool", "06:15", "06:30", [SHORE]); go("wool", "06:30", "06:50", [TOP_]); go("wool", "06:50", "07:00", [off(P['redan'], 10, -15)], 300, "line", "charge")
-go("moseley", "06:20", "06:35", [SHORE]); go("moseley", "06:35", "06:55", [TOP_]); go("moseley", "06:55", "07:05", [(600, -470)], 300, "skirmish", "skirmish")
-at("redan_gun", "07:00", state="surrender"); at("redan_gun", "07:05", state="hidden")
-# ---- Brock's charge up the slope with the 49th's companies and the 5th Lincoln: Wool's men are driven to the edge of
-# the bank, Brock is shot near the foot of the heights, and the attack falls back into the village ----
-for id, start, top in (("gren49", (300, -250), (500, -400)), ("light49", (380, -250), (560, -420)), ("lin5", (230, -230), (440, -380))):
-    go(id, "07:02", "07:13", [start], 140, "line"); go(id, "07:15", "07:25", [top], 140, "charge", "charge")
-at("wool", "07:15", state="firing"); fire("moseley", "07:15", "07:30", "line")
-go("wool", "07:22", "07:26", [(720, -430)], 300, "firing", "retreat"); lose("wool", "07:27", 15)
-lose("gren49", "07:25", 10); lose("light49", "07:25", 8); lose("lin5", "07:25", 10)
-for id, back in (("gren49", (300, -120)), ("light49", (380, -120)), ("lin5", (220, -60))): go(id, "07:26", "07:36", [back], 140, "line", "retreat")
-go("wool", "07:30", "07:36", [off(P['redan'], 10, -15)], 300, "firing", "charge"); at("wool", "07:45", state="line")
-# ---- about seven Chrystie crosses and goes up Wool's path to the heights ----
-cross("chrystie", "07:00", "07:15", LANDED["chrystie"], "line", 180)
-go("chrystie", "07:30", "07:45", [SHORE]); go("chrystie", "07:45", "08:05", [TOP_, (600, -560)], 300)
-# ---- Macdonell brings the York companies in from Brown's Point; with Williams's and Dennis's men he charges again and
-# falls; the British go back through the village to Vrooman's Point ----
-appear("york2", "07:30", (-30, 2490), "column", h=180)
-move("york2", "07:31", road(RIVER_RD, (-30, 2490), P['village'])[1:] + [(260, -150)], 140)
-for id, start, top in (("york2", (260, -150), (450, -420)), ("gren49", (300, -120), (510, -410)), ("light49", (380, -120), (560, -430)), ("lin5", (220, -60), (400, -380))):
-    go(id, "08:30", "08:40", [top], 140, "charge", "charge")
-at("wool", "08:30", state="firing"); lose("wool", "08:40", 10); at("wool", "08:45", state="line")
-fire("moseley", "08:30", "08:45"); fire("chrystie", "08:30", "08:45")
-lose("york2", "08:40", 20); lose("gren49", "08:40", 8); lose("light49", "08:40", 6)
-VROOMAN = dict(york2=(-120, 1500), gren49=(-180, 1430), light49=(-160, 1330), lin5=(-90, 1260), ninepdr=(-60, 1360))
-for i, id in enumerate(("york2", "gren49", "light49", "lin5")):
-    go(id, "08:41", "08:50", [(250 - 30 * i, -60)], 330, "line", "retreat")
-    move(id, plus("08:51", 2 * i), road(RIVER_RD, P['village'], (-28, 1400))[1:-1] + [VROOMAN[id]], 180)
-move("ninepdr", "08:52", road(RIVER_RD, P['village'], (-28, 1400))[1:-1] + [VROOMAN["ninepdr"]], 160)
-
-# ---- from nine: the reinforcements cross from Lewiston in waves while there are boats, and climb by the Portage road's
-# line to the crest; Scott takes command on the heights. The militia of the first wave goes up with them ----
-for id, t in (("r23", "09:30"), ("r6", "10:00"), ("scott", "10:15"), ("wadsworth", "10:30")):
-    move(id, plus(t, -35), [off(L, 30, -40)], 200, "column"); cross(id, t, plus(t, 15), LANDED[id], "column", 180)
-    move(id, plus(t, 17), UP + [CREST[id]], 250 if id in ("wadsworth", "scott") else 200)
-move("vrm", "10:00", UP + [CREST["vrm"]], 250); move("wave2", "10:20", UP + [(450, -620)], 220)
-for id in ("wool", "chrystie", "moseley"): move(id, "11:00", [CREST[id]], 200 if id != "moseley" else 250)
-
-# ---- eleven: Sheaffe's column from Fort George comes down the river road; Holcroft's guns go into the village and fire
-# on the boats; the column halts short of Queenston, then files off by the St Davids road, climbs the heights a mile to
-# the west and comes east along the top behind the woods. The 49th's and the militia's companies fall in behind ----
-COLUMN = RIVER_RD[:6] + [(120, -330), P['york_rd'], (-800, -570), P['sheaffe_foot']]
-HALT = COLUMN.index(P['memorial']) if P['memorial'] in COLUMN else 3
-LINE = dict(norton=None, runchey=None, lin5=(-60, -1010), york2=(10, -1010), gren49=(80, -1000), light49=(150, -1000), lin3=(200, -1080),
-            fgm=(270, -1020), crowther=(350, -980), r41=(430, -1030), dragoons=(320, -1120))
-def sheaffe(id, t_in, t_on, from_=None, q=0):  # into the column at t_in, on from the halt at t_on, to its place in the line by 14:15
-    if from_ is None: move(id, t_in, COLUMN[1:HALT + 1] + [off(COLUMN[HALT], -40, 12 * q)], 180)
-    else: move(id, t_in, road(RIVER_RD, last(id), COLUMN[HALT]) + [off(COLUMN[HALT], -40, 12 * q)], 180)
-    t = move(id, t_on, [COLUMN[HALT]] + COLUMN[HALT + 1:], 0)
-    go(id, plus(t, 2), plus(t, 40), BRANCH[1:3], 0, "column"); t = move(id, plus(t, 41), BRANCH[3:], 90)
-    if LINE[id]:
-        assert sec(t) < sec("14:13"), (id, t, "too late into the line")
-        go(id, plus(t, 1), "14:15", [LINE[id]], 0)
-    return t
-for id, dt in (("dragoons", 0), ("r41", 3), ("crowther", 8), ("fgm", 10), ("runchey", 14)):
-    appear(id, plus("11:00", dt), (-30, 2490), "column", h=180); sheaffe(id, plus("11:01", dt), plus("12:00", dt), q=dt)
-appear("holcroft", "11:16", (-30, 2490), "column", h=180)
-move("holcroft", "11:17", RIVER_RD[1:6] + [(240, -10)], 90, "line", kmh=5); fire("holcroft", "12:00", "15:00")
-for id, dt in (("gren49", 18), ("light49", 20), ("lin5", 22), ("york2", 24), ("lin3", 26)):
-    sheaffe(id, plus("11:40", dt // 3), plus("12:00", dt), True, dt)
-# ---- Bullock's company of the 41st and the 2nd Lincoln's companies come up the Portage road from Chippawa and join on
-# the cleared ground ----
-for id, t, spot in (("bullock", "13:00", (650, -1000)), ("lin2", "13:04", (760, -1010))):
-    appear(id, t, (-100, -2490), "column", h=0)
-    a = move(id, plus(t, 1), road(PORTAGE, (-100, -2490), (-150, -1300))[1:], 30); go(id, plus(a, 1), "14:05", [spot], 0)
-# ---- noon to half past one: Norton's warriors climb the escarpment west of Queenston and drive in the American
-# flanking parties; the riflemen go out into the wood and are driven back; some of the militia slip down to the river ----
-appear("norton", "12:00", (-700, -540), "skirmish", h=150)
-go("norton", "12:01", "12:30", [(-200, -720)], 120, "skirmish", "skirmish"); go("norton", "12:50", "13:00", [(-30, -700)], 90, "firing", "skirmish")
-go("moseley", "12:30", "12:45", [(60, -760)], 250, "skirmish", "skirmish"); at("moseley", "13:00", state="firing")
-lose("moseley", "13:14", 10); go("moseley", "13:15", "13:25", [CREST["moseley"]], 250, "line", "retreat")
-go("norton", "13:30", "13:40", [(-200, -780)], 90, "skirmish", "skirmish")
-go("vrm", "13:30", "13:45", [(520, -450), UP[0], LANDED["vrm"]], 330, "line", "rout")
-go("runchey", "14:00", "14:15", [(-260, -820)], 60, "skirmish")
-
-# ---- a quarter past two the British line forms in front; the Americans turn to face it. About three it advances,
-# fires a volley at a hundred yards and charges; the warriors and Runchey's company come in along the brow ----
-for id in ("wadsworth", "scott", "r23", "r6", "chrystie", "wool", "moseley", "wave2"): at(id, "14:15", h=180)
-for id in ("r41", "fgm", "gren49", "light49", "lin5", "york2", "bullock", "lin2", "crowther"): at(id, "15:00", state="firing")
-for id in ("wadsworth", "scott", "r23", "r6", "chrystie", "wool", "moseley", "wave2"): at(id, "15:00", state="firing")
-go("norton", "15:00", "15:15", [(80, -660)], 90, "firing", "skirmish"); go("runchey", "15:00", "15:15", [(20, -700)], 70, "firing", "skirmish")
-for id, n in (("r23", 20), ("r6", 10), ("wadsworth", 15), ("chrystie", 10), ("wool", 10), ("scott", 5), ("wave2", 5)): lose(id, "15:04", n)
-for id, n in (("r41", 12), ("fgm", 10)): lose(id, "15:04", n)
-lose("norton", "15:15", 7)
-CHARGE = dict(lin5=(80, -760), york2=(150, -760), gren49=(210, -770), light49=(270, -770), fgm=(340, -780), r41=(480, -790), bullock=(640, -790), lin2=(760, -790))
-for id, p in CHARGE.items(): go(id, "15:05", "15:15", [p], 0, "line", "charge")
-go("crowther", "15:05", "15:15", [(380, -860)], 0, "firing", "column"); at("crowther", "15:30", state="line")
-# ---- the American line breaks for the verge of the cliff and the river: Wadsworth and Chrystie surrender on the verge,
-# Scott's party at the river's edge ----
-ROUT = dict(wadsworth=(520, -480), r23=(600, -500), r6=(680, -520), chrystie=(740, -540), wave2=(560, -520),
-            wool=EDGE, scott=off(EDGE, 0, 60), moseley=off(SHORE, 0, -20))
-for id, p in ROUT.items(): go(id, "15:15", "15:28", [p], 30, "line", "rout")
-for id in list(ROUT) + ["vrm"]: at(id, "15:30", state="surrender")
-for id in ("norton", "runchey"): at(id, "15:30", state="line")
+# ---- MOVEMENTS ----
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
