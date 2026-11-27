@@ -198,7 +198,7 @@ VILLAGES = [("Saint-Mihiel", 'saint_mihiel', 0, -450), ("Pont-à-Mousson", 'pam'
             ("Billy", 'billy', 0, 300), ("Hattonchâtel", 'hattonchatel', 0, 320), ("Vigneulles", 'vigneulles', 0, -320), ("Hattonville", 'hattonville', 900, -250),
             ("Creuë", 'creue', 0, -300), ("Heudicourt", 'heudicourt', 0, -300), ("Buxerulles", 'buxerulles', 0, -300), ("Loupmont", 'loupmont', 0, -300),
             ("Apremont", 'apremont', 0, -300), ("Montsec", 'montsec', 300, -450), ("Xivray", 'xivray', 0, -300), ("Richecourt", 'richecourt', 0, 280),
-            ("Seicheprey", 'seicheprey', 0, -300), ("Lahayville", 'lahayville', -500, 150), ("Saint-Baussant", 'st_baussant', 600, 150), ("Beaumont", 'beaumont', 0, -300),
+            ("Seicheprey", 'seicheprey', 0, -300), ("Lahayville", 'lahayville', -500, 150), ("Saint-Baussant", 'st_baussant', 600, -450), ("Beaumont", 'beaumont', 0, -300),
             ("Rambucourt", 'rambucourt', 0, -300), ("Flirey", 'flirey', 0, -300), ("Limey", 'limey', 0, -300), ("Regniéville (ruins)", 'regnieville', 0, 300),
             ("Remenauville (ruins, about here)", 'remenauville', 600, 250), ("Fey-en-Haye", 'fey', 0, -300), ("Mamey", 'mamey', 0, -300), ("Nonsard", 'nonsard', 0, -300),
             ("Lamarche", 'lamarche', 0, 300), ("Pannes", 'pannes', 0, 300), ("Essey", 'essey', 0, -300), ("Euvezin", 'euvezin', 0, -300),
@@ -259,7 +259,7 @@ OOB = [
     ("i354", "american", "354th Inf.", "354th Infantry, 177th Brigade, 89th Division", "Maj. Gen. William M. Wright, division", "infantry", 3700, {}),
     # the tanks: 304th Tank Brigade (Lt. Col. George S. Patton) and the French heavies
     ("t326n", "american", "326th Bn, Renault FT", "326th Tank Battalion, Renault FT light tanks: the 25 that reached Nonsard", "Capt. Sereno Brett", "armor", 25, {}),
-    ("t326", "american", "326th Bn, Renault FT", "326th Tank Battalion, Renault FT light tanks: the rest, held up by the Rupt de Mad's banks and short of petrol", "Capt. Sereno Brett", "armor", 52, {}),
+    ("t326", "american", "326th Bn, Renault FT", "326th Tank Battalion, Renault FT light tanks: the rest. Tanks were held up by the Rupt de Mad's banks and broken bridges, and ran short of petrol; where these stopped is not recorded", "Capt. Sereno Brett", "armor", 52, {}),
     ("t304r", "american", "Bde reserve, Renault FT", "304th Tank Brigade reserve, 25 Renault FT", "Lt. Col. George S. Patton", "armor", 25, {}),
     ("t327", "american", "327th Bn, Renault FT", "327th Tank Battalion, Renault FT light tanks, with the 42nd Division", "Capt. Ronulf Compton", "armor", 47, {}),
     ("t327p", "american", "Patton's five, Renault FT", "Five Renault FT of the 327th that Patton got moving at Essey", "Lt. Col. George S. Patton", "armor", 5, {}),
@@ -482,10 +482,11 @@ legs("i353", (A("05:00"), A("08:00"), (5300, -8000), 0, "line"), (A("08:15"), A(
 legs("i354", (A("05:00"), A("08:00"), (6200, -7800), 345, "line"), (A("08:15"), A("12:00"), (5700, -4800), 345, "line"), (A("12:15"), A("16:00"), (5400, -2800), 0, "line"),
      (B("05:00"), B("10:00"), (6200, 1500), 0, "line"))
 
-# The tanks: the 326th with the 1st, 25 of them at Nonsard with the infantry and out of petrol; the rest held up by
-# the Rupt de Mad's banks and broken bridges [where they stopped is inferred]; the 327th with the 42nd, held up in the
+# The tanks: the 326th with the 1st, 25 of them at Nonsard with the infantry and out of petrol; tanks held up by the
+# Rupt de Mad's banks and broken bridges [where the rest stopped is inferred]; the 327th with the 42nd, held up in the
 # shell holes and mud; Patton's five from Essey to Pannes, out of fuel, then with petrol brought up on sledges, line
-# abreast north to Beney in the afternoon, which was not held [the times and the return are inferred].
+# abreast north to Beney in the afternoon, which was probably not held [the times and the return are inferred]. The
+# sources read do not follow the tanks past the 12th, so every tank unit leaves the map after dark at 8.
 legs("t326n", (A("05:30"), A("07:00"), (-2600, -10500), 0, "line"), (A("07:15"), A("10:00"), (-2100, -7500), 0, "line"), (A("11:00"), A("12:20"), off(P['nonsard'], 200, -200), 0, "line"))
 legs("t326", (A("05:30"), A("08:00"), (-2300, -10700), 0, "line"))
 legs("t304r", (A("06:00"), A("07:00"), (-2800, -12400), 0, "line"), moving="column")
@@ -494,6 +495,7 @@ legs("t327p", (A("05:30"), A("09:30"), (1900, -8500), 0, "line"), (A("10:30"), A
      (A("14:15"), A("14:45"), off(P['pannes'], 200, 0), 0, "line"), (A("14:50"), A("16:15"), off(P['beney'], 0, -250), 15, "firing"), (A("16:45"), A("18:00"), off(P['pannes'], 200, 0), 180, "line"))
 legs("tschn", (A("05:30"), A("10:00"), (2400, -8500), 0, "line"), (A("10:15"), A("13:00"), (2200, -7000), 0, "line"))
 legs("tstch", (A("05:30"), A("10:00"), (2800, -8800), 0, "line"), (A("10:15"), A("13:00"), (2600, -7400), 0, "line"))
+for id in ("t326n", "t326", "t304r", "t327", "t327p", "tschn", "tstch"): hide(id, A("20:00"))
 
 # I Corps: the 2nd from Limey through Remenauville and the Bois du Four (by 7), Thiaucourt by noon, Jaulny about 1 and
 # left that evening, retaken on the 13th; two strong counter-attacks that evening near Thiaucourt and two more on the
@@ -626,7 +628,7 @@ legs("i102", (D(14, "07:00"), D(14, "11:00"), off(P['woel'], -700, -900), 30, "l
 
 # ---- the French at the tip: limited attacks an hour after H; the 39th follows the 1st's left to block the
 # Heudicourt–Vigneulles road; the 2nd Dismounted Cavalry from early afternoon; Saint-Mihiel on the morning of the 13th
-legs("fr39", (A("06:00"), A("06:45"), (-6400, -11200), 0, "firing")); at("fr39", A("08:00"), state="line")
+legs("fr39", (A("06:00"), A("06:45"), (-6400, -11500), 0, "firing")); at("fr39", A("08:00"), state="line")
 legs("fr39", (A("13:00"), A("17:00"), (-4800, -8000), 330, "line"), (A("17:15"), B("05:30"), (-6300, -3700), 330, "line"), moving="column")
 fire("frdcp", A("06:00"), A("08:00"))  # in line on its sector: skirmish order would draw 8,000 men 20 km wide
 legs("frdcp", (A("13:00"), A("18:00"), (-17200, 2300), 90, "line"), (B("06:00"), B("10:00"), (-12500, 800), 90, "line"))
@@ -724,7 +726,7 @@ CHAPTERS = [
     (D(12, "10:00"), "Patton walks to Essey", "At 10 Patton hears that the 'bad ground' is holding up the 327th Tank Battalion, which was to follow the 42nd's infantry and then lead it to Essey and Pannes. He walks to Essey and finds MacArthur, 'and the two calmly stood talking about the situation as the battle raged.' At 10.45 balloon observers report troops 'flat on their stomachs in front of the trench at Moulin under heavy machine gun fire' with 'a number of tanks behind them'. The 1st Division has cleared the Quart de Réserve and is at its third objective, the north edge of the Bois de Rat.", (1000, -7200), 6500, 60, "10.00 a.m."),
     (D(12, "11:00"), "Fuchs orders the retreat", "Lt. Gen. Georg Fuchs, of Army Detachment C, had 'eight full divisions and two separate brigades along the forward face of the salient'; estimates of his strength 'ranged between 50,000 and 100,000 men'. At 11, by a clock Carter does not name (German clocks ran an hour ahead), he sees that this is a major offensive and orders the retreat to the Michel position across the base. In the tip the 5th Landwehr, the 192nd and the Austro-Hungarian 35th begin to march out north-east by the roads through Vigneulles and Saint-Benoît, 'burning the supplies they could not move'. The 1st Division's barrage drops in front of its third objective and the advance goes on.", (-8000, -3500), 24000, 120, "11.00 a.m."),
     (D(12, "12:00"), "Thiaucourt", "About noon the 2nd Division is in Thiaucourt, the largest town in the salient after Saint-Mihiel. Essey falls to the 42nd, Viéville-en-Haye to the 5th and Euvezin to the 89th at about the same time. The German 77th Reserve Division in front of the 2nd and 5th has been 'virtually annihilated', and the 10th is thrown back north of Thiaucourt, practically the whole 3rd Battalion of its 398th Regiment taken. At 1 the 2nd is in Jaulny, which it will give up that evening.", (6500, -3500), 9000, 60, "about noon"),
-    (D(12, "12:20"), "Nonsard", "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; the rest of the battalion was stopped by the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.", (-1500, -5500), 6000, 60, "12.20 p.m."),
+    (D(12, "12:20"), "Nonsard", "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; tanks were held up at the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.", (-1500, -5500), 6000, 60, "12.20 p.m."),
     (D(12, "14:00"), "Pannes and Beney", "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was not held: the 89th took it before dawn on the 13th.", (2200, -3500), 6500, 120, "2.00 p.m."),
     (D(12, "17:20"), "The cavalry", "The 2nd Cavalry's provisional squadron, Troops D, F and H under Lt. Col. Oliver P. M. Hazard, 'at most 240 fighting men', was ordered to Nonsard at 1.35 and got there about 4. At 5.20 it passes through the infantry, Capt. Ernest N. Harmon's Troop F leading, and rides about 2 km into the woods. It is ambushed, falls back 300 metres, dismounts and withdraws behind the 1st. At 5.45 the 1st Division's infantry goes forward again, past burning huts in the Bois de Nonsard.", (-2200, -4200), 4500, 60, "5.20 p.m."),
     (D(12, "19:30"), "Straight through to Vigneulles", "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.56.", (-11000, 4500), 13000, 120, "7.30 p.m."),

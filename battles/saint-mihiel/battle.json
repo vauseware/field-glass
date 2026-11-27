@@ -36561,7 +36561,7 @@
    "name": "Saint-Baussant",
    "at": [
     1133,
-    -9012
+    -9612
    ]
   },
   {
@@ -40860,44 +40860,50 @@
     {
      "t": "1918-09-12 06:45",
      "x": -6400,
-     "y": -11200,
+     "y": -11500,
      "h": 0,
      "state": "firing"
     },
     {
      "t": "1918-09-12 07:59",
      "x": -6400,
-     "y": -11200
+     "y": -11500
     },
     {
      "t": "1918-09-12 08:00",
      "x": -6400,
-     "y": -11200,
+     "y": -11500,
      "state": "line"
     },
     {
      "t": "1918-09-12 12:59",
      "x": -6400,
-     "y": -11200
+     "y": -11500
     },
     {
      "t": "1918-09-12 13:00",
      "x": -6400,
-     "y": -11200,
-     "h": 27,
+     "y": -11500,
+     "h": 25,
      "state": "column"
     },
     {
-     "t": "1918-09-12 14:20",
-     "x": -5867,
-     "y": -10133,
-     "h": 27
+     "t": "1918-09-12 14:00",
+     "x": -6000,
+     "y": -10625,
+     "h": 25
     },
     {
-     "t": "1918-09-12 15:40",
-     "x": -5333,
-     "y": -9067,
-     "h": 27
+     "t": "1918-09-12 15:00",
+     "x": -5600,
+     "y": -9750,
+     "h": 25
+    },
+    {
+     "t": "1918-09-12 16:00",
+     "x": -5200,
+     "y": -8875,
+     "h": 25
     },
     {
      "t": "1918-09-12 17:00",
@@ -43999,16 +44005,22 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": -1429,
      "y": -5076
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": -1429,
+     "y": -5076,
+     "state": "hidden"
     }
    ]
   },
   {
    "id": "t326",
    "side": "american",
-   "name": "326th Tank Battalion, Renault FT light tanks: the rest, held up by the Rupt de Mad's banks and short of petrol",
+   "name": "326th Tank Battalion, Renault FT light tanks: the rest. Tanks were held up by the Rupt de Mad's banks and broken bridges, and ran short of petrol; where these stopped is not recorded",
    "short": "326th Bn, Renault FT",
    "commander": "Capt. Sereno Brett",
    "type": "armor",
@@ -44053,9 +44065,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": -2300,
      "y": -10700
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": -2300,
+     "y": -10700,
+     "state": "hidden"
     }
    ]
   },
@@ -44101,9 +44119,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": -2800,
      "y": -12400
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": -2800,
+     "y": -12400,
+     "state": "hidden"
     }
    ]
   },
@@ -44155,9 +44179,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": 1500,
      "y": -8700
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": 1500,
+     "y": -8700,
+     "state": "hidden"
     }
    ]
   },
@@ -44346,9 +44376,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": 1581,
      "y": -4675
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": 1581,
+     "y": -4675,
+     "state": "hidden"
     }
    ]
   },
@@ -44431,9 +44467,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": 2200,
      "y": -7000
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": 2200,
+     "y": -7000,
+     "state": "hidden"
     }
    ]
   },
@@ -44510,9 +44552,15 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 12:00",
+     "t": "1918-09-12 19:59",
      "x": 2600,
      "y": -7400
+    },
+    {
+     "t": "1918-09-12 20:00",
+     "x": 2600,
+     "y": -7400,
+     "state": "hidden"
     }
    ]
   },
@@ -50536,7 +50584,7 @@
   {
    "t": "1918-09-12 12:20",
    "title": "Nonsard",
-   "text": "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; the rest of the battalion was stopped by the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.",
+   "text": "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; tanks were held up at the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.",
    "at": [
     -1500,
     -5500
