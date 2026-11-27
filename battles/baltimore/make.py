@@ -138,9 +138,11 @@ SE_EDGE = ROAD[-1]
 PALING = [(-645, 150), (-630, 480), (-612, 690), (-563, 830), (-533, 1040)]
 # Open fields in front of the line, from the paling to Bouldin's and the skirmish ground, and Gorsuch's farm; woods
 # elsewhere: Godly Wood behind the line, along Bear Creek, and the thicket north of the road that the 4th went round by.
-# Stricker's camp at the meeting house is cleared. Every edge is good to about 150 m.
+# The meeting house stands in a small glade of its own, "situated in this wood" by Cockburn: the trees are painted once,
+# so a clearing the size of Stricker's camp would stay bare for all three days. Every edge is good to about 150 m.
 FIELDS = [PALING[1:] + [(-520, 1100), (700, 1100), (700, 200), (-640, 200)], quad(1150, -400, 220, 180)]
 CAMP_US = quad(-1100, 1100, 200, 150)
+GLADE = [(P['meeting'][0] + dx, P['meeting'][1] + dy) for dx, dy in ((-90, -40), (-45, -90), (40, -80), (95, -25), (80, 50), (15, 90), (-70, 75))]
 CAMP_BR = quad(-550, 850, 550, 350)
 
 # ---- the clock: 12 to 14 September 1814, local mean time (UT less 5h06m) ----
@@ -154,9 +156,9 @@ START, END = D(12, "07:00"), D(14, "20:00")
 
 # ---- ground ----
 features = [
-    dict(type="road", name="Long Log Lane (North Point Road)", pts=ROAD, **label_on(ROAD, 1650, 70)),
+    dict(type="road", name="North Point Road (Long Log Lane)", pts=ROAD, **label_on(ROAD, 1650, 70)),
     dict(type="road", name="Trappe Road", pts=TRAPPE, **label_on(TRAPPE, 1200, 50)),
-    dict(type="fence", name="the paling", pts=PALING, **label_on(PALING, 200, -70)),
+    dict(type="fence", name="the paling", pts=PALING, **label_on(PALING, 860, -70)),
     dict(type="camp", poly=CAMP_US, **{"until": D(12, "07:30")}),
     dict(type="camp", poly=CAMP_BR, **{"from": D(12, "18:00"), "until": D(13, "05:30")}),
     dict(type="smoke", at=list(P['haystack']), rate=6, spread=30, **{"from": D(12, "14:35"), "until": D(12, "17:30")}),  # fired by a rocket
@@ -164,10 +166,10 @@ features = [
     dict(name="Methodist Meeting House", at=[P['meeting'][0] - 40, P['meeting'][1] + 70]),
     dict(name="Godly Wood", at=[-1300, 700]),
     dict(name="Cook's Tavern", at=[P['cooks'][0], P['cooks'][1] + 70]),
-    dict(name="log house (about here)", at=[P['log_house'][0] + 175, P['log_house'][1] - 50]),
+    dict(name="log house (about here)", at=[P['log_house'][0] + 20, P['log_house'][1] - 210], rot=-90),  # upright, from the house south along the gap between the lines
     dict(name="Bouldin's farm (about here)", at=[P['bouldin'][0], P['bouldin'][1] + 70]),
     dict(name="Gorsuch's farm (about here)", at=[P['gorsuch'][0] - 170, P['gorsuch'][1] - 40]),
-    dict(name="Ross mortally wounded (about here)", at=[P['ross'][0], P['ross'][1] - 70]),
+    dict(name="Ross mortally wounded (about here)", at=[P['ross'][0] - 150, P['ross'][1] - 140]),  # clear of the skirmish lines
     dict(name="to Baltimore", at=[NW_EDGE[0] + 260, NW_EDGE[1] + 130], rot=-20),
     dict(name="to North Point", at=[SE_EDGE[0] - 240, SE_EDGE[1] + 150], rot=66),
 ]
@@ -192,7 +194,7 @@ OOB = [
     ("md51", "american", "51st", "51st Maryland Regiment, in the second line, ordered to form at right angles to the line on the left", "Lt. Col. Henry Amey", "militia", 700, {}),
     ("md6", "american", "6th", "6th Maryland Regiment, the reserve, by Cook's Tavern", "Lt. Col. William McDonald", "infantry", 620, {}),
     ("rifles", "american", "Rifle Battalion", "1st Rifle Battalion, on the right flank; Aisquith's company went out with Heath", "Capt. William B. Dyer", "riflemen", 150, dict(loose=True)),
-    ("aisquith", "american", "Aisquith", "Aisquith's and a few other riflemen, about seventy, with Heath", "Capt. Aisquith", "riflemen", 70, dict(loose=True)),
+    ("aisquith", "american", "Aisquith", "Aisquith's and a few other riflemen, about seventy, with Heath", "Aisquith", "riflemen", 70, dict(loose=True)),
     ("cavalry", "american", "5th Cavalry", "5th Maryland Cavalry, out at Gorsuch's farm in the morning", "Lt. Col. James Biays", "cavalry", 140, {}),
     ("lightcos", "british", "Light companies", "Light companies of the 4th, 21st and 44th, the advanced guard; about 200 by estimate", "Maj. Kenny; Brooke also names Maj. Pringle of the 21st", "light_infantry", 200, dict(loose=True)),
     ("r85", "british", "85th", "85th Light Infantry, which led the march and covered the front; about 500 by estimate", "Maj. Gubbins; the light brigade under Maj. Timothy Jones of the 4th", "light_infantry", 500, dict(loose=True)),
@@ -261,7 +263,7 @@ MH, FORK = P['meeting'], P['fork']
 # ---- 12 September, seven o'clock: Stricker forms at the head of Long Log Lane ----
 # His videttes report the landing at seven. He sends back his baggage and moves the 5th, the 27th and the guns to the head
 # of the lane, the 39th and 51st 300 yards behind, and the 6th back by Cook's Tavern. The posts are the ABT map's first
-# positions, but for the 5th, moved 100 m north to put its left on the road as Stricker has it, with the log house
+# positions, but for the 5th, moved about 125 m north to put its left on the road as Stricker has it, with the log house
 # 50 yards in front of that flank; and the guns, which stand on the road between the 5th and the 27th.
 FIRST = {  # (centre, heading)
     "md5": ((-660, 590), 96), "montgomery": ((-645, 735), 105), "montgomery2": ((-628, 778), 105),
@@ -356,7 +358,7 @@ move("md39", D(12, "14:36"), [SECOND["md39"][0]], h=SECOND["md39"][1], kmh=2.6)
 move("montgomery2", D(12, "14:32"), [(-560, 1000), SECOND["montgomery2"][0]], h=SECOND["montgomery2"][1])
 # The 4th goes round by the hollow ways and the thicket north of the road, by the ABT map's route, to a lodgement close
 # on the American left by a quarter past three.
-R4_LODGE = ((-70, 1420), 245)
+R4_LODGE = ((-100, 1510), line_at((-147, 1659), (-75, 1447), (-500, 1100))[1])  # the note's line, 45 m south to keep its end out of the creek
 move("r4", D(12, "14:30"), [(364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=2.4)
 
 # ---- ten minutes before three: the British line advances ----
@@ -366,7 +368,7 @@ move("r4", D(12, "14:30"), [(364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1]
 at("md51", D(12, "14:50"), state="firing")
 move("md51", D(12, "14:52"), [(-1000, 1450), (-1437, 1241)] + road((-1437, 1241), (-1818, 1476))[1:] + [(-2060, 1480)], h=120, state="line", moving="rout", kmh=5.5)
 regroup("md39", D(12, "14:52"), carried("md39", "strength") - 100)
-for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles", "heath"): at(id, D(12, "14:53"), state="firing")
+for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles"): at(id, D(12, "14:53"), state="firing")  # not Heath's men, too exhausted to fight in the line
 move("sadtler", D(12, "14:53"), [(-720, 650)], h=96, state="line", moving="retreat")
 LINE = {"r44": ((-330, 1085), 280), "seamen": ((-370, 860), 285), "r85": ((-470, 800), 282), "robyns": ((-400, 165), 285),
         "lightcos": ((-470, 290), 282)}
@@ -472,7 +474,7 @@ for id, side, short, name, commander, type, strength, extra in OOB:
 # list were read through a summariser, so they are quoted here only in short phrases.
 CHAPTERS = [
     (D(12, "07:00"), "At seven o'clock", "The British fleet anchored off North Point on the 11th, and at three this morning its boats began putting the army ashore, off the map to the south-east. Brig. Gen. John Stricker marched out of Baltimore at three the afternoon before with 3,185 men of the 3rd Brigade, Maryland militia, and camped at the Methodist Meeting House, seven miles from the city; his cavalry is out at Gorsuch's farm. At seven his videttes report the enemy landing. He sends back his baggage and moves to the head of Long Log Lane, where the road forks: the 5th and the 27th in front with Montgomery's guns between them, the 39th and the 51st 300 yards behind, the 6th back by Cook's Tavern.", (-1000, 850), 1800, 120, "7 AM"),
-    (D(12, "11:45"), "The column on North Point Road", "The British column comes up the road from the landing in Gleig's order of march: the light brigade, the artillery with six field-pieces and two howitzers drawn by horses, the 2nd Brigade, the seamen and the 3rd Brigade, nearly 4,700 soldiers, sailors and marines under Maj. Gen. Ross. About an hour out from the landing they found a line dug across the neck abandoned. The American cavalry comes in from Gorsuch's farm. About midday the column halts there for an hour so the rear can come up, the farm house held by the advanced guard, Ross and Rear-Adm. George Cockburn at the farm.", (1300, -900), 1600, 120, None),
+    (D(12, "11:45"), "The column on North Point Road", "The British column comes up the road from the landing in Gleig's order of march: the light brigade, the artillery with six field-pieces and two howitzers drawn by horses, the 2nd Brigade, the seamen and the 3rd Brigade, nearly 4,700 soldiers, sailors and marines under Maj. Gen. Ross. About an hour out from the landing they found a line dug across the neck abandoned. The American cavalry, out at Gorsuch's farm in the morning, is drawn coming in ahead of it; the hour is inferred. About midday the column halts there for an hour so the rear can come up, the farm house held by the advanced guard, Ross and Rear-Adm. George Cockburn at the farm.", (1300, -900), 1600, 120, None),
     (D(12, "13:00"), "Heath goes out", "Stricker sends Maj. Richard Heath down the road with Levering's and Howard's companies of the 5th, about 150 men, Aisquith's and a few other riflemen, about seventy, a 4-pounder under Lt. Stiles with ten men, and the cavalry, to punish the insolence of the enemy's advance. The British are moving again after their halt.", (100, 380), 2200, 30, "1 PM"),
     (D(12, "13:30"), "Ross falls", "Scarcely half a mile out, by Stricker, the British main body shows itself and Heath attacks it; the fight is drawn where the American Battlefield Trust's map and the Randall monument put it, a mile out. Cockburn found the enemy 'posted at a turning of the road, extending into a wood on our left', and 'a sharp fire was almost immediately opened'. Ross rides forward and is shot by a rifleman, 'a wound in his breast, which proved mortal', Brooke wrote, and dies before he reaches the boats. Daniel Wells and Henry McComas are believed to have fired the shots. Col. Arthur Brooke takes command. After some minutes' fire, Heath's horse killed under him, the detachment falls back on the line with some loss.", (790, 90), 1000, 20, "about half past 1"),
     (D(12, "14:00"), "The British deploy", "Brooke comes on and finds the Americans 'posted under cover of a wood, drawn up in a very dense order, and lining a strong paling, which crossed the main road nearly at right angles'. The light brigade, the 85th and the light companies, covers the whole front, driving in the American skirmishers. The right brigade, the 44th, Robyns's marines and Crofton's seamen, forms line along the American front; the left brigade, the 21st, the 2nd Royal Marines and Lewis's marines, stays in column on the road, to deploy to its left and press the American right. Three guns unlimber near Bouldin's farm. Heath's men, too exhausted to fight in the line, take post behind the 5th.", (200, 400), 2200, 60, "2 PM"),
@@ -481,7 +483,7 @@ CHAPTERS = [
     (D(12, "14:50"), "The line advances", "About ten minutes before three, by Stricker, the British line comes on with a severe fire. In Brooke's words, 'the signal being given, the whole of the troops advanced rapidly to the charge'. Their right column deploys against the 39th and the 27th. The 51st delivers one random fire and retreats precipitately, and part of the 39th's second battalion goes with it; the first battalion holds. Sadtler's Yagers leave the log house, and it is set on fire.", (-480, 1050), 1300, 20, "ten to 3"),
     (D(12, "15:15"), "Canister at the log house", "The fire becomes general from left to right. Montgomery's guns pour canister into the British left column on the road as it tries to gain the cover of the log house, 50 yards in front of the 5th. The left brigade deploys to its left and presses the 5th, and the 4th comes in on the American left. The British line halts and fires, then closes. The 21st 'suffered a good deal', in Gleig's phrase: Debbieg's return gives it 92 killed and wounded, and the 44th 99.", (-480, 700), 1200, 20, None),
     (D(12, "15:45"), "Stricker falls back", "The fire goes on until about a quarter to four. Stricker's line, now 1,400 strong, is too weak to hold, and the flight of the 51st has left its left flank open, so he orders it back on the 6th, the reserve. The 5th covers the withdrawal and is the last to leave the field. Brooke wrote that 'in less than fifteen minutes, the enemy's force being utterly broken and dispersed, fled in every direction over the country, leaving on the field two pieces of cannon'. No American source read for this replay mentions the two guns.", (-1150, 1150), 2000, 30, "a quarter to 4"),
-    (D(12, "16:15"), "Cook's Tavern", "The brigade falls back about a mile through the 6th to Cook's Tavern, the rallying point, mostly in good order. The British follow to about the meeting house and stop: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Fearing his right will be turned, Stricker goes on toward the city by Worthington's mill. The Park Service has him hold at Cook's until sunset; here, by inference, the 6th stays as rear guard until about six and the rest are gone by half past five.", (-2050, 1750), 1500, 60, None),
+    (D(12, "16:15"), "Cook's Tavern", "The brigade falls back about a mile through the 6th to Cook's Tavern, the rallying point, mostly in good order. The British follow to about the meeting house and stop: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Fearing his right will be turned, Stricker goes on toward the city by Worthington's mill. The Park Service has him hold at Cook's until sunset; here, by inference, the 6th stays as rear guard until about six and the rest are gone by about twenty to six.", (-2050, 1750), 1500, 60, None),
     (D(12, "18:15"), "Night on the field", "The sun sets at a quarter past six, and the nights that follow are moonless. Brooke halts for the night 'on the ground of which the enemy had been dispossessed', and the meeting house becomes a hospital. Cochrane sends word that the ships will engage the forts in the morning. Heavy rain comes on about midnight. Debbieg's return gives the army 39 killed, Ross among them, and 251 wounded; the navy's return adds 7 killed and 44 wounded. Frailey's list gives the Americans 213, about 49 of them prisoners.", (-800, 900), 2000, 300, None),
     (D(13, "05:30"), "Toward Baltimore", "At day-break the army advances again, leaving 'a small guard at the Meeting House to collect and protect the wounded', in Cockburn's words; felled trees slow it on the road. About sunrise five bomb vessels open on Fort McHenry, eight kilometres west-south-west of here.", (-1900, 1650), 2200, 120, "daybreak"),
     (D(13, "10:00"), "Before Hampstead Hill", "By ten, Brooke wrote, he held a position east of Baltimore about a mile and a half from it, facing works on Hampstead Hill held by 'about fifteen thousand men, with a large train of artillery'. Gleig puts the arrival in the evening and Smith between one and two. The rain falls in torrents and the shells fall on Fort McHenry all day. Here the guard waits with the wounded.", (MH[0], MH[1]), 1400, 600, "about 10 AM"),
@@ -507,14 +509,14 @@ SOURCES = [
     "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/north-point-sep-12-1814' target='_blank'>North Point, MD (Patapsco Neck), September 12, 1814</a>, map by Steven Stanley (2020): the 19th-century roads, woods and buildings, both sides' positions and the times of Ross's fall, the British advance, the 39th's and 51st's move and the 4th's flank march, fitted to OpenStreetMap to about 100 m.",
     "National Park Service, Fort McHenry, <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-1.htm' target='_blank'>The Battle of North Point, Part 1</a> and <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-2.htm' target='_blank'>Part 2</a>, and the Star-Spangled Banner National Historic Trail's <a href='https://www.nps.gov/stsp/learn/historyculture/battle-of-north-point.htm' target='_blank'>Battle of North Point</a>; Maryland DNR, North Point State Battlefield; the trail markers 'The Landing' and 'North Point Beachhead'; Wikipedia, 'Battle of North Point' and 'Battle of Bladensburg' (read 26 November 2026), for the totals and the British brigades three weeks before.",
     "Terrain: " + T["source"] + ", 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are taken down to the ground round them and smoothed away, the tidal marsh left as it is, and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
-    "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th, which is drawn 100 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
+    "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th's left; the 5th itself, drawn about 125 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
 ]
 
 battle = dict(
     id="baltimore", name="Battle of North Point", date="1814-09-12", dateText="12 to 14 September 1814",
     place="North Point Road on Patapsco Neck, below Baltimore, Maryland",
     origin=dict(lat=LAT0, lon=LON0), extent=2 * HALF, start=START, end=END, sunrise="05:38", sunset="18:15", speed=60, lapse=3600, menPerDot=5,
-    water=WATER, terrainExaggeration=3, contourInterval=1, trees=dict(density=0.002, clear=[CAMP_US]), fields=FIELDS,
+    water=WATER, terrainExaggeration=3, contourInterval=1, trees=dict(density=0.002, clear=[GLADE]), fields=FIELDS,
     wind=dict(x=0.4, y=0.2), view=dict(x=0, y=0, width=2 * HALF),
     sides=dict(american=dict(name="Americans (Stricker's 3rd Brigade, Maryland militia)", color="#27497f", light="#6f8fc4", dark="#12254a"),
                british=dict(name="British (Ross, then Brooke)", color="#b3331f", light="#d87a68", dark="#5a150c")),

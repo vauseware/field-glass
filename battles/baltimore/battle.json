@@ -24,20 +24,32 @@
   "clear": [
    [
     [
-     -1300,
-     950
+     -1202,
+     1062
     ],
     [
-     -900,
-     950
+     -1157,
+     1012
     ],
     [
-     -900,
-     1250
+     -1072,
+     1022
     ],
     [
-     -1300,
-     1250
+     -1017,
+     1077
+    ],
+    [
+     -1032,
+     1152
+    ],
+    [
+     -1097,
+     1192
+    ],
+    [
+     -1182,
+     1177
     ]
    ]
   ]
@@ -122,7 +134,7 @@
  "features": [
   {
    "type": "road",
-   "name": "Long Log Lane (North Point Road)",
+   "name": "North Point Road (Long Log Lane)",
    "pts": [
     [
      -3334,
@@ -296,10 +308,10 @@
     ]
    ],
    "at": [
-    -566,
-    347
+    -470,
+    988
    ],
-   "rot": -87
+   "rot": -81
   },
   {
    "type": "camp",
@@ -392,9 +404,10 @@
   {
    "name": "log house (about here)",
    "at": [
-    -425,
-    640
-   ]
+    -580,
+    480
+   ],
+   "rot": -90
   },
   {
    "name": "Bouldin's farm (about here)",
@@ -413,8 +426,8 @@
   {
    "name": "Ross mortally wounded (about here)",
    "at": [
-    751,
-    -56
+    601,
+    -126
    ]
   },
   {
@@ -979,13 +992,6 @@
      "y": 620,
      "h": 96,
      "state": "line",
-     "strength": 142
-    },
-    {
-     "t": "1814-09-12 14:53",
-     "x": -730,
-     "y": 620,
-     "state": "firing",
      "strength": 142
     },
     {
@@ -2542,7 +2548,7 @@
    "side": "american",
    "name": "Aisquith's and a few other riflemen, about seventy, with Heath",
    "short": "Aisquith",
-   "commander": "Capt. Aisquith",
+   "commander": "Aisquith",
    "type": "riflemen",
    "strength": 70,
    "keys": [
@@ -4521,40 +4527,40 @@
      "t": "1814-09-12 15:01:25",
      "x": 152,
      "y": 1189,
-     "h": 316,
+     "h": 322,
      "strength": 648
     },
     {
-     "t": "1814-09-12 15:09:25",
-     "x": -70,
-     "y": 1420,
-     "h": 245,
+     "t": "1814-09-12 15:11:37",
+     "x": -100,
+     "y": 1510,
+     "h": 251,
      "state": "line",
-     "strength": 646
+     "strength": 645
     },
     {
      "t": "1814-09-12 15:15",
-     "x": -70,
-     "y": 1420,
+     "x": -100,
+     "y": 1510,
      "state": "firing",
      "strength": 644
     },
     {
      "t": "1814-09-12 15:19",
-     "x": -70,
-     "y": 1420,
+     "x": -100,
+     "y": 1510,
      "strength": 643
     },
     {
      "t": "1814-09-12 15:20",
-     "x": -70,
-     "y": 1420,
-     "h": 243,
+     "x": -100,
+     "y": 1510,
+     "h": 224,
      "state": "line",
      "strength": 642
     },
     {
-     "t": "1814-09-12 15:27:23",
+     "t": "1814-09-12 15:28:17",
      "x": -290,
      "y": 1310,
      "h": 235,
@@ -8042,7 +8048,7 @@
   {
    "t": "1814-09-12 11:45",
    "title": "The column on North Point Road",
-   "text": "The British column comes up the road from the landing in Gleig's order of march: the light brigade, the artillery with six field-pieces and two howitzers drawn by horses, the 2nd Brigade, the seamen and the 3rd Brigade, nearly 4,700 soldiers, sailors and marines under Maj. Gen. Ross. About an hour out from the landing they found a line dug across the neck abandoned. The American cavalry comes in from Gorsuch's farm. About midday the column halts there for an hour so the rear can come up, the farm house held by the advanced guard, Ross and Rear-Adm. George Cockburn at the farm.",
+   "text": "The British column comes up the road from the landing in Gleig's order of march: the light brigade, the artillery with six field-pieces and two howitzers drawn by horses, the 2nd Brigade, the seamen and the 3rd Brigade, nearly 4,700 soldiers, sailors and marines under Maj. Gen. Ross. About an hour out from the landing they found a line dug across the neck abandoned. The American cavalry, out at Gorsuch's farm in the morning, is drawn coming in ahead of it; the hour is inferred. About midday the column halts there for an hour so the rear can come up, the farm house held by the advanced guard, Ross and Rear-Adm. George Cockburn at the farm.",
    "at": [
     1300,
     -900
@@ -8148,7 +8154,7 @@
   {
    "t": "1814-09-12 16:15",
    "title": "Cook's Tavern",
-   "text": "The brigade falls back about a mile through the 6th to Cook's Tavern, the rallying point, mostly in good order. The British follow to about the meeting house and stop: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Fearing his right will be turned, Stricker goes on toward the city by Worthington's mill. The Park Service has him hold at Cook's until sunset; here, by inference, the 6th stays as rear guard until about six and the rest are gone by half past five.",
+   "text": "The brigade falls back about a mile through the 6th to Cook's Tavern, the rallying point, mostly in good order. The British follow to about the meeting house and stop: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Fearing his right will be turned, Stricker goes on toward the city by Worthington's mill. The Park Service has him hold at Cook's until sunset; here, by inference, the 6th stays as rear guard until about six and the rest are gone by about twenty to six.",
    "at": [
     -2050,
     1750
@@ -8248,7 +8254,7 @@
   "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/north-point-sep-12-1814' target='_blank'>North Point, MD (Patapsco Neck), September 12, 1814</a>, map by Steven Stanley (2020): the 19th-century roads, woods and buildings, both sides' positions and the times of Ross's fall, the British advance, the 39th's and 51st's move and the 4th's flank march, fitted to OpenStreetMap to about 100 m.",
   "National Park Service, Fort McHenry, <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-1.htm' target='_blank'>The Battle of North Point, Part 1</a> and <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-2.htm' target='_blank'>Part 2</a>, and the Star-Spangled Banner National Historic Trail's <a href='https://www.nps.gov/stsp/learn/historyculture/battle-of-north-point.htm' target='_blank'>Battle of North Point</a>; Maryland DNR, North Point State Battlefield; the trail markers 'The Landing' and 'North Point Beachhead'; Wikipedia, 'Battle of North Point' and 'Battle of Bladensburg' (read 26 November 2026), for the totals and the British brigades three weeks before.",
   "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are taken down to the ground round them and smoothed away, the tidal marsh left as it is, and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
-  "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th, which is drawn 100 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn."
+  "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th's left; the 5th itself, drawn about 125 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn."
  ],
  "tints": [
   {
