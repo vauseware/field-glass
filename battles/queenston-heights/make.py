@@ -151,24 +151,28 @@ features = [
     dict(type="road", name="the river road, to Fort George", pts=RIVER_RD, **label_on((-60, 2100), (-20, 1800), -50)),
     dict(type="road", name="the Portage road (south of the heights about here)", pts=PORTAGE, **label_on((-150, -1300), (-100, -2490), -30)),
     dict(type="road", name="the St Davids road", pts=ST_DAVIDS, **label_on((-1300, -600), (-800, -570), 40)),
-    dict(type="road", name="Sheaffe's road up the heights (about here)", pts=BRANCH, **label_on((-1320, -820), P['sheaffe_top'], 30)),
+    dict(type="road", name="the warriors' path up the heights (about here)", pts=BRANCH, **label_on((-1320, -820), P['sheaffe_top'], 30)),
     dict(type="road", name="Center Street", pts=CENTER_ST),
     dict(type="road", name="the road to Fort Gray (about here)", pts=TO_GRAY),
     dict(type="road", name="the road down to the old portage landing (about here)", pts=RAVINE),
     dict(type="road", name="fisherman's path (about here)", pts=PATH),
     dict(type="fence", name="the snake fence (about here)", pts=FENCE),
-    dict(type="battery", name="the redan (about here)", poly=rect(P['redan'], 200, 30, 20), at=[P['redan'][0] - 140, P['redan'][1] + 10]),
-    dict(type="battery", name="Vrooman's battery", poly=rect(P['vrooman'], 90, 30, 20), at=[P['vrooman'][0] - 200, P['vrooman'][1]]),
+    dict(type="battery", name="the redan", poly=rect(P['redan'], 200, 30, 20), at=[P['redan'][0] - 80, P['redan'][1] + 55]),
+    dict(type="battery", name="Vrooman's battery", poly=rect(P['vrooman'], 90, 30, 20), at=[P['vrooman'][0] + 90, P['vrooman'][1] + 60]),
     dict(type="battery", name="Fort Gray (about here)", poly=rect(P['fort_gray'], 270, 30, 20), at=[P['fort_gray'][0] + 30, P['fort_gray'][1] + 90]),
-    dict(name="Queenston", at=[P['village'][0] - 330, P['village'][1] + 40]),
+    dict(name="Queenston", at=[P['village'][0] - 480, P['village'][1] + 40]),
     dict(name="Lewiston", at=[P['lewiston'][0], P['lewiston'][1] + 120]),
     dict(name="Lewiston landing", at=[P['dock_us'][0] + 230, P['dock_us'][1] + 60]),
     dict(name="Queenston Heights", at=[-950, -880]),
     dict(name="where Brock fell (1860 cenotaph)", at=[P['cenotaph'][0] - 360, P['cenotaph'][1] + 10]),
-    dict(name="Brock's Monument (1853)", at=[P['monument'][0] - 30, P['monument'][1] - 70]),
-    dict(name="Hamilton's house (about here)", at=[P['hamilton'][0] - 170, P['hamilton'][1] + 20]),
-    dict(name="the landing beach (about here)", at=[P['beach'][0] + 20, P['beach'][1] - 110]),
-    dict(name="Vrooman's Point", at=[P['vrooman'][0] - 200, P['vrooman'][1] + 80]),
+    dict(name="Hamilton's house", at=[P['hamilton'][0] - 60, P['hamilton'][1] - 90]),
+    dict(name="the old portage landing (about here)", at=[P['embark'][0] + 270, P['embark'][1] - 80]),
+    dict(name="Hamilton Cove", at=[P['cove'][0] - 260, P['cove'][1] + 80]),
+    dict(name="Durham's (about here)", at=[P['durham'][0] - 250, P['durham'][1] + 330]),
+    dict(name="Street's fields (about here)", at=[P['street'][0] - 210, P['street'][1] - 70]),
+    dict(name="Phelps's fields (about here)", at=[P['phelps'][0], P['phelps'][1] - 170]),
+    dict(name="Daniel Rose's fields (about here)", at=[P['rose'][0] - 250, P['rose'][1]]),
+    dict(name="Vrooman's Point", at=[P['vrooman'][0] + 90, P['vrooman'][1] + 180]),
     dict(name="the American heights", at=[1900, -700]),
     dict(name="to St Davids", at=[-2250, -500]),
     dict(name="to Chippawa", at=[-250, -2400]),
@@ -288,8 +292,8 @@ DAWN = dict(
     fenwick=((1150, 300), 230), mullany_f=((1220, 380), 230), mullany=((1300, 470), 230), gibson=((1380, 420), 230),
     rifles=((1260, 260), 230), nymil1=((1500, 650), 250), nymil2=((1650, 560), 250), lm1=((1150, 130), 250), lm2=((1800, 950), 250),
     gray=(P['fort_gray'], 290), art2=(P['dock_us'], 250),
-    gren49=((450, -50), 120), brock49=((610, -430), 40), light49=((680, -430), 40), r41q=((380, 20), 90),
-    lin5=((230, -20), 120), york2=((300, 40), 120), lin3=((-110, 1340), 90),
+    gren49=((450, -50), 120), brock49=((610, -430), 40), light49=((680, -430), 40), r41q=((420, -110), 90),
+    lin5=((230, -120), 120), york2=((330, -150), 120), lin3=((-110, 1340), 90),
     redan_gun=(P['redan'], 40), vgun=(P['vrooman'], 120), ninepdr=(P['barrack'], 90),
 )
 for id, (p, h) in DAWN.items(): appear(id, START, p, h=h)
@@ -338,11 +342,11 @@ at("redan_gun", "07:00", state="surrender"); at("redan_gun", "07:05", state="hid
 # foot of the slope by the St Davids road toward the redan, with the 5th Lincoln's and 2nd York's companies behind. He
 # is shot, and the attack falls back into the village. At Hamilton Cove Fenwick's men are beaten and taken; the boats
 # with Mullany's men get away ----
-go("brock49", "07:10", "07:20", [(250, -250)], 120, "line"); go("brock49", "07:25", "07:35", [(420, -370)], 60, "line", "charge")
+go("brock49", "07:10", "07:20", [(250, -250)], 120, "line"); go("brock49", "07:25", "07:35", [(380, -360)], 60, "line", "charge")
 go("lin5", "07:12", "07:22", [(200, -210)], 120, "line"); go("york2", "07:12", "07:22", [(290, -190)], 120, "line")
 lose("brock49", "07:35", 15); at("wool", "07:20", state="firing"); lose("wool", "07:34", 10); at("wool", "07:40", state="line")
 go("brock49", "07:37", "07:47", [(360, -140)], 300, "line", "retreat")
-go("lin5", "07:40", "07:50", [(230, -20)], 120, "line"); go("york2", "07:40", "07:50", [(300, 40)], 120, "line")
+go("lin5", "07:40", "07:50", [(230, -120)], 120, "line"); go("york2", "07:40", "07:50", [(330, -150)], 120, "line")
 lose("fenwick", "07:10", 20); at("fenwick", "07:30", state="surrender"); at("fenwick", "08:15", state="hidden")
 cross("mullany_f", "07:15", "07:40", off(E, 20, -60), "line", 230)
 go("gren49", "07:35", "07:50", [(450, -50)], 120, "line")
@@ -360,15 +364,15 @@ for id, p in (("brock49", (300, -440)), ("r41q", (260, -460)), ("york3", (220, -
     go(id, "08:15", "08:27", [p], 90, "line"); go(id, "08:30", "08:40", [off(p, 170, 30)], 90, "line", "charge")
 at("wool", "08:15", state="firing"); lose("wool", "08:38", 5); at("wool", "08:45", state="line"); fire("rifles", "08:25", "08:45")
 lose("york3", "08:40", 10); lose("brock49", "08:40", 5); lose("r41q", "08:40", 2)
-for id, p in (("brock49", (360, -140)), ("r41q", (380, 20)), ("york3", (260, -150))): go(id, "08:45", "08:57", [p], 300, "line", "retreat")
+for id, p in (("brock49", (360, -140)), ("r41q", (420, -110)), ("york3", (260, -150))): go(id, "08:45", "08:57", [p], 300, "line", "retreat")
 # ---- shortly after nine the British leave the village and march north about a mile to James Durham's farm, across
 # the road from Vrooman's Point. Sheaffe's column from Fort George gathers there ----
-DURHAM = dict(gren49=(-230, 1460), light49=(-300, 1390), brock49=(-310, 1310), r41q=(-230, 1320), lin5=(-390, 1460),
-              york2=(-390, 1370), york3=(-160, 1520), ninepdr=(-150, 1290))
+DURHAM = dict(gren49=(-330, 1460), light49=(-400, 1390), brock49=(-410, 1310), r41q=(-330, 1320), lin5=(-490, 1460),
+              york2=(-490, 1370), york3=(-300, 1560), ninepdr=(-250, 1290))
 for i, id in enumerate(DURHAM):
     move(id, plus("09:02", 2 * i), [P['village']] + road(RIVER_RD, P['village'], (-28, 1400))[1:-1] + [DURHAM[id]], 180)
-GATHER = dict(mcintyre=(-560, 1500), derenzy=(-470, 1600), crooks=(-660, 1400), martin=(-560, 1290), runchey=(-700, 1580),
-              crowther=(-470, 1200), dragoons=(-760, 1260))
+GATHER = dict(mcintyre=(-710, 1500), derenzy=(-620, 1600), crooks=(-810, 1400), martin=(-710, 1290), runchey=(-850, 1580),
+              crowther=(-620, 1200), dragoons=(-910, 1260))
 for i, id in enumerate(GATHER):
     appear(id, plus("08:40", 2 * i), P['north_rd'], "column", h=180)
     move(id, plus("08:41", 2 * i), road(RIVER_RD, P['north_rd'], (-20, 1800))[1:] + [GATHER[id]], 180, kmh=8 if id == "dragoons" else PACE)
@@ -399,13 +403,13 @@ for id, t in (("nymil1", "10:30"), ("mullany_f", "11:00"), ("nymil2", "11:20")):
 # the south and strike a militia scouting party beyond the fence. Scott takes command. About 11:30 he leads an attack
 # against the warriors, with some success, and goes back to the fence; the warriors keep up their fire ----
 appear("norton", "10:00", P['sheaffe_foot'], "skirmish", h=180)
-go("norton", "10:01", "10:20", BRANCH[1:], 160, "skirmish", "skirmish"); go("norton", "10:21", "10:55", [(260, -1000)], 40, "skirmish", "skirmish")
+go("norton", "10:01", "10:20", BRANCH[1:], 160, "skirmish", "skirmish"); go("norton", "10:21", "10:55", [(200, -930)], 40, "skirmish", "skirmish")
 go("vrm", "10:42", "10:55", [(400, -880)], 180, "skirmish", "skirmish"); at("norton", "11:00", state="firing")
 lose("vrm", "11:02", 8); go("vrm", "11:03", "11:12", [CREST_AT["vrm"]], 330, "line", "retreat")
 for id in ("chrystie", "mullany"):
     p = FENCE_AT[id]; go(id, "11:30", "11:40", [off(p, -120, -170)], 210, "line", "charge"); go(id, "11:48", "12:00", [p], 180, "line", "column")
 go("norton", "11:32", "11:45", [(-60, -1070)], 60, "skirmish", "retreat"); lose("norton", "11:45", 3)
-go("norton", "12:05", "12:20", [(220, -960)], 40, "firing", "skirmish"); at("norton", "14:30", state="skirmish")
+go("norton", "12:05", "12:20", [(160, -900)], 40, "firing", "skirmish"); at("norton", "14:30", state="skirmish")
 lose("nymil1", "12:40", 8); lose("mullany", "13:10", 5)
 # ---- from one o'clock many of the militia slip down from the heights to the river ----
 go("nymil2", "13:00", "13:20", [off(B, -40, -30)], 60, "line", "rout")
@@ -416,8 +420,8 @@ go("nymil2", "13:00", "13:20", [off(B, -40, -30)], 60, "line", "rout")
 # Runchey's company turn east along the top instead, to come in on the left beside the warriors (the note's west wing).
 # Bullock's 41st and the 2nd Lincoln's companies come down the Portage road from Chippawa ----
 FOOT, TOP_ = P['sheaffe_foot'], P['sheaffe_top']
-PHELPS_AT = dict(martin=(470, -1120), crooks=(550, -1135), mcintyre=(630, -1120), r41q=(690, -1140), dragoons=(600, -1210),
-                 crowther=(675, -1060), bullock=(750, -1120), lin2=(830, -1135))
+PHELPS_AT = dict(martin=(520, -1130), crooks=(590, -1140), mcintyre=(660, -1120), r41q=(720, -1145), dragoons=(640, -1220),
+                 crowther=(675, -1060), bullock=(780, -1125), lin2=(840, -1140))
 WEST_AT = dict(gren49=(140, -890), light49=(90, -840), brock49=(40, -790), york3=(0, -740), lin5=(60, -700), york2=(130, -760),
                runchey=(-40, -680))
 COLUMN = ["mcintyre", "crooks", "martin", "r41q", "crowther", "dragoons", "gren49", "light49", "brock49", "york3", "lin5", "york2", "runchey"]
