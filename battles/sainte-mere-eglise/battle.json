@@ -1,0 +1,2805 @@
+{
+ "id": "sainte-mere-eglise",
+ "name": "Ste-Mère-Église and La Fière",
+ "date": "1944-06-06",
+ "dateText": "6 to 9 June 1944",
+ "place": "Ste-Mère-Église and the Merderet, Manche, Normandy, France",
+ "origin": {
+  "lat": 49.405,
+  "lon": -1.348
+ },
+ "extent": 15000,
+ "start": "1944-06-06 01:00",
+ "end": "1944-06-09 22:00",
+ "sunrise": "06:01",
+ "sunset": "22:08",
+ "speed": 300,
+ "lapse": 7200,
+ "menPerDot": 10,
+ "water": 2.5,
+ "terrainExaggeration": 2.5,
+ "contourInterval": 5,
+ "trees": {
+  "density": 0.0003,
+  "clear": [
+   [
+    [
+     2728,
+     403
+    ],
+    [
+     2642,
+     615
+    ],
+    [
+     2417,
+     745
+    ],
+    [
+     2139,
+     745
+    ],
+    [
+     1914,
+     615
+    ],
+    [
+     1828,
+     403
+    ],
+    [
+     1914,
+     191
+    ],
+    [
+     2139,
+     61
+    ],
+    [
+     2417,
+     61
+    ],
+    [
+     2642,
+     191
+    ]
+   ],
+   [
+    [
+     721,
+     -2224
+    ],
+    [
+     673,
+     -2106
+    ],
+    [
+     548,
+     -2034
+    ],
+    [
+     394,
+     -2034
+    ],
+    [
+     269,
+     -2106
+    ],
+    [
+     221,
+     -2224
+    ],
+    [
+     269,
+     -2342
+    ],
+    [
+     394,
+     -2414
+    ],
+    [
+     548,
+     -2414
+    ],
+    [
+     673,
+     -2342
+    ]
+   ],
+   [
+    [
+     -3698,
+     -2923
+    ],
+    [
+     -3765,
+     -2758
+    ],
+    [
+     -3940,
+     -2657
+    ],
+    [
+     -4156,
+     -2657
+    ],
+    [
+     -4331,
+     -2758
+    ],
+    [
+     -4398,
+     -2923
+    ],
+    [
+     -4331,
+     -3088
+    ],
+    [
+     -4156,
+     -3189
+    ],
+    [
+     -3940,
+     -3189
+    ],
+    [
+     -3765,
+     -3088
+    ]
+   ],
+   [
+    [
+     -2927,
+     586
+    ],
+    [
+     -2975,
+     704
+    ],
+    [
+     -3100,
+     776
+    ],
+    [
+     -3254,
+     776
+    ],
+    [
+     -3379,
+     704
+    ],
+    [
+     -3427,
+     586
+    ],
+    [
+     -3379,
+     468
+    ],
+    [
+     -3254,
+     396
+    ],
+    [
+     -3100,
+     396
+    ],
+    [
+     -2975,
+     468
+    ]
+   ],
+   [
+    [
+     1458,
+     2718
+    ],
+    [
+     1420,
+     2812
+    ],
+    [
+     1320,
+     2870
+    ],
+    [
+     1196,
+     2870
+    ],
+    [
+     1096,
+     2812
+    ],
+    [
+     1058,
+     2718
+    ],
+    [
+     1096,
+     2624
+    ],
+    [
+     1196,
+     2566
+    ],
+    [
+     1320,
+     2566
+    ],
+    [
+     1420,
+     2624
+    ]
+   ],
+   [
+    [
+     1592,
+     -3670
+    ],
+    [
+     1554,
+     -3576
+    ],
+    [
+     1454,
+     -3518
+    ],
+    [
+     1330,
+     -3518
+    ],
+    [
+     1230,
+     -3576
+    ],
+    [
+     1192,
+     -3670
+    ],
+    [
+     1230,
+     -3764
+    ],
+    [
+     1330,
+     -3822
+    ],
+    [
+     1454,
+     -3822
+    ],
+    [
+     1554,
+     -3764
+    ]
+   ],
+   [
+    [
+     5217,
+     238
+    ],
+    [
+     5179,
+     332
+    ],
+    [
+     5079,
+     390
+    ],
+    [
+     4955,
+     390
+    ],
+    [
+     4855,
+     332
+    ],
+    [
+     4817,
+     238
+    ],
+    [
+     4855,
+     144
+    ],
+    [
+     4955,
+     86
+    ],
+    [
+     5079,
+     86
+    ],
+    [
+     5179,
+     144
+    ]
+   ]
+  ]
+ },
+ "fields": [
+  [
+   [
+    1720,
+    946
+   ],
+   [
+    1659,
+    1099
+   ],
+   [
+    1486,
+    1229
+   ],
+   [
+    1226,
+    1316
+   ],
+   [
+    920,
+    1346
+   ],
+   [
+    614,
+    1316
+   ],
+   [
+    354,
+    1229
+   ],
+   [
+    181,
+    1099
+   ],
+   [
+    120,
+    946
+   ],
+   [
+    181,
+    793
+   ],
+   [
+    354,
+    663
+   ],
+   [
+    614,
+    576
+   ],
+   [
+    920,
+    546
+   ],
+   [
+    1226,
+    576
+   ],
+   [
+    1486,
+    663
+   ],
+   [
+    1659,
+    793
+   ]
+  ],
+  [
+   [
+    4392,
+    -2494
+   ],
+   [
+    4322,
+    -2004
+   ],
+   [
+    4124,
+    -1589
+   ],
+   [
+    3827,
+    -1311
+   ],
+   [
+    3477,
+    -1214
+   ],
+   [
+    3127,
+    -1311
+   ],
+   [
+    2830,
+    -1589
+   ],
+   [
+    2632,
+    -2004
+   ],
+   [
+    2562,
+    -2494
+   ],
+   [
+    2632,
+    -2984
+   ],
+   [
+    2830,
+    -3399
+   ],
+   [
+    3127,
+    -3677
+   ],
+   [
+    3477,
+    -3774
+   ],
+   [
+    3827,
+    -3677
+   ],
+   [
+    4124,
+    -3399
+   ],
+   [
+    4322,
+    -2984
+   ]
+  ],
+  [
+   [
+    -2170,
+    1725
+   ],
+   [
+    -2231,
+    1878
+   ],
+   [
+    -2404,
+    2008
+   ],
+   [
+    -2664,
+    2095
+   ],
+   [
+    -2970,
+    2125
+   ],
+   [
+    -3276,
+    2095
+   ],
+   [
+    -3536,
+    2008
+   ],
+   [
+    -3709,
+    1878
+   ],
+   [
+    -3770,
+    1725
+   ],
+   [
+    -3709,
+    1572
+   ],
+   [
+    -3536,
+    1442
+   ],
+   [
+    -3276,
+    1355
+   ],
+   [
+    -2970,
+    1325
+   ],
+   [
+    -2664,
+    1355
+   ],
+   [
+    -2404,
+    1442
+   ],
+   [
+    -2231,
+    1572
+   ]
+  ],
+  [
+   [
+    -3112,
+    -1225
+   ],
+   [
+    -3173,
+    -1072
+   ],
+   [
+    -3346,
+    -942
+   ],
+   [
+    -3606,
+    -855
+   ],
+   [
+    -3912,
+    -825
+   ],
+   [
+    -4218,
+    -855
+   ],
+   [
+    -4478,
+    -942
+   ],
+   [
+    -4651,
+    -1072
+   ],
+   [
+    -4712,
+    -1225
+   ],
+   [
+    -4651,
+    -1378
+   ],
+   [
+    -4478,
+    -1508
+   ],
+   [
+    -4218,
+    -1595
+   ],
+   [
+    -3912,
+    -1625
+   ],
+   [
+    -3606,
+    -1595
+   ],
+   [
+    -3346,
+    -1508
+   ],
+   [
+    -3173,
+    -1378
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.4,
+  "y": 0.1
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 15000
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (82nd Airborne Division, Ridgway; the 4th Division's 8th Infantry and 746th Tank Battalion)",
+   "color": "#3a5f9e",
+   "light": "#7d9bd0",
+   "dark": "#1d3561"
+  },
+  "german": {
+   "name": "Germans (91st Luftlande-Division, Falley; the 709th Division's units; Sturm-Bataillon AOK 7)",
+   "color": "#b8322a",
+   "light": "#de5d50",
+   "dark": "#5c1712"
+  }
+ },
+ "features": [
+  {
+   "type": "road",
+   "name": "N13, to Cherbourg",
+   "pts": [
+    [
+     5460,
+     -7526
+    ],
+    [
+     5321,
+     -6854
+    ],
+    [
+     4963,
+     -4798
+    ],
+    [
+     4909,
+     -4586
+    ],
+    [
+     4722,
+     -4156
+    ],
+    [
+     4441,
+     -3816
+    ],
+    [
+     4203,
+     -3526
+    ],
+    [
+     4027,
+     -3265
+    ],
+    [
+     3766,
+     -2747
+    ],
+    [
+     3569,
+     -2348
+    ],
+    [
+     2942,
+     -1054
+    ],
+    [
+     2737,
+     -673
+    ],
+    [
+     2585,
+     -361
+    ],
+    [
+     2726,
+     -203
+    ],
+    [
+     2699,
+     72
+    ],
+    [
+     2564,
+     250
+    ],
+    [
+     2590,
+     355
+    ],
+    [
+     2409,
+     489
+    ],
+    [
+     2246,
+     445
+    ],
+    [
+     2133,
+     522
+    ],
+    [
+     1993,
+     799
+    ],
+    [
+     1911,
+     965
+    ],
+    [
+     1602,
+     1640
+    ],
+    [
+     1339,
+     2250
+    ],
+    [
+     1195,
+     2382
+    ],
+    [
+     579,
+     3607
+    ],
+    [
+     -542,
+     5874
+    ],
+    [
+     -845,
+     6694
+    ],
+    [
+     -1339,
+     7468
+    ]
+   ],
+   "at": [
+    1858,
+    3918
+   ],
+   "rot": -38
+  },
+  {
+   "type": "road",
+   "name": "D15",
+   "pts": [
+    [
+     2278,
+     403
+    ],
+    [
+     2196,
+     440
+    ],
+    [
+     1891,
+     288
+    ],
+    [
+     1616,
+     278
+    ],
+    [
+     1128,
+     146
+    ],
+    [
+     882,
+     127
+    ],
+    [
+     699,
+     73
+    ],
+    [
+     110,
+     42
+    ],
+    [
+     -327,
+     -41
+    ],
+    [
+     -417,
+     -46
+    ],
+    [
+     -681,
+     -190
+    ],
+    [
+     -889,
+     -407
+    ],
+    [
+     -1165,
+     -446
+    ],
+    [
+     -1281,
+     -419
+    ],
+    [
+     -1623,
+     -373
+    ],
+    [
+     -1619,
+     -245
+    ],
+    [
+     -1748,
+     -228
+    ],
+    [
+     -2025,
+     -338
+    ],
+    [
+     -2246,
+     -584
+    ],
+    [
+     -2388,
+     -819
+    ],
+    [
+     -2425,
+     -1147
+    ],
+    [
+     -2537,
+     -1367
+    ],
+    [
+     -2624,
+     -1484
+    ],
+    [
+     -3069,
+     -1625
+    ],
+    [
+     -3488,
+     -1994
+    ],
+    [
+     -3686,
+     -2481
+    ],
+    [
+     -3698,
+     -2688
+    ],
+    [
+     -3789,
+     -2841
+    ],
+    [
+     -4011,
+     -3078
+    ],
+    [
+     -4048,
+     -2923
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -1748,
+     -228
+    ],
+    [
+     -2324,
+     -24
+    ],
+    [
+     -2792,
+     9
+    ],
+    [
+     -3135,
+     319
+    ],
+    [
+     -3134,
+     515
+    ],
+    [
+     -3177,
+     586
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -2753,
+     9
+    ],
+    [
+     -2543,
+     179
+    ],
+    [
+     -2476,
+     304
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "D70",
+   "pts": [
+    [
+     3575,
+     -2693
+    ],
+    [
+     3391,
+     -2663
+    ],
+    [
+     2869,
+     -2686
+    ],
+    [
+     2653,
+     -2634
+    ],
+    [
+     2461,
+     -2629
+    ],
+    [
+     1836,
+     -2438
+    ],
+    [
+     1315,
+     -2510
+    ],
+    [
+     987,
+     -2512
+    ],
+    [
+     635,
+     -2436
+    ],
+    [
+     377,
+     -2314
+    ],
+    [
+     230,
+     -2423
+    ],
+    [
+     -444,
+     -3154
+    ],
+    [
+     -524,
+     -3242
+    ],
+    [
+     -611,
+     -3404
+    ],
+    [
+     -753,
+     -3671
+    ],
+    [
+     -821,
+     -3738
+    ],
+    [
+     -1045,
+     -3816
+    ],
+    [
+     -1171,
+     -3876
+    ],
+    [
+     -1323,
+     -4003
+    ],
+    [
+     -1470,
+     -4199
+    ],
+    [
+     -1748,
+     -4159
+    ],
+    [
+     -1935,
+     -4084
+    ],
+    [
+     -2135,
+     -3992
+    ],
+    [
+     -2539,
+     -3918
+    ],
+    [
+     -2771,
+     -3803
+    ],
+    [
+     -3222,
+     -3757
+    ],
+    [
+     -3521,
+     -3669
+    ],
+    [
+     -3634,
+     -3579
+    ],
+    [
+     -3993,
+     -3422
+    ],
+    [
+     -4136,
+     -3296
+    ],
+    [
+     -4011,
+     -3078
+    ],
+    [
+     -4048,
+     -2923
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     3575,
+     -2693
+    ],
+    [
+     5650,
+     -2894
+    ],
+    [
+     7480,
+     -2900
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -327,
+     -41
+    ],
+    [
+     -46,
+     3
+    ],
+    [
+     -227,
+     163
+    ],
+    [
+     -451,
+     281
+    ],
+    [
+     -469,
+     364
+    ],
+    [
+     -398,
+     533
+    ],
+    [
+     -225,
+     746
+    ],
+    [
+     76,
+     956
+    ],
+    [
+     167,
+     1169
+    ],
+    [
+     562,
+     1560
+    ],
+    [
+     764,
+     1698
+    ],
+    [
+     987,
+     1995
+    ],
+    [
+     1153,
+     2146
+    ],
+    [
+     1200,
+     2330
+    ],
+    [
+     583,
+     3566
+    ],
+    [
+     268,
+     3554
+    ],
+    [
+     -17,
+     3714
+    ],
+    [
+     -582,
+     3819
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     2278,
+     403
+    ],
+    [
+     2148,
+     -66
+    ],
+    [
+     2143,
+     -253
+    ],
+    [
+     2017,
+     -448
+    ],
+    [
+     1941,
+     -510
+    ],
+    [
+     1775,
+     -568
+    ],
+    [
+     1544,
+     -785
+    ],
+    [
+     1286,
+     -952
+    ],
+    [
+     1027,
+     -1420
+    ],
+    [
+     727,
+     -1767
+    ],
+    [
+     648,
+     -1992
+    ],
+    [
+     471,
+     -2224
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     377,
+     -2314
+    ],
+    [
+     635,
+     -2436
+    ],
+    [
+     821,
+     -2471
+    ],
+    [
+     851,
+     -2638
+    ],
+    [
+     982,
+     -2894
+    ],
+    [
+     1239,
+     -3157
+    ],
+    [
+     1452,
+     -3463
+    ],
+    [
+     1392,
+     -3670
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     2585,
+     -361
+    ],
+    [
+     2808,
+     -168
+    ],
+    [
+     3044,
+     -278
+    ],
+    [
+     3410,
+     -269
+    ],
+    [
+     3794,
+     127
+    ],
+    [
+     4130,
+     384
+    ],
+    [
+     4371,
+     181
+    ],
+    [
+     4796,
+     122
+    ],
+    [
+     5017,
+     238
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     3704,
+     -239
+    ],
+    [
+     4027,
+     -431
+    ],
+    [
+     4018,
+     -376
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -3177,
+     586
+    ],
+    [
+     -3359,
+     799
+    ],
+    [
+     -3401,
+     989
+    ],
+    [
+     -3767,
+     1337
+    ],
+    [
+     -4125,
+     1521
+    ],
+    [
+     -4386,
+     1674
+    ],
+    [
+     -4494,
+     1778
+    ],
+    [
+     -4277,
+     1944
+    ],
+    [
+     -3867,
+     2374
+    ],
+    [
+     -3544,
+     2717
+    ],
+    [
+     -3269,
+     3082
+    ],
+    [
+     -2931,
+     3261
+    ],
+    [
+     -2391,
+     3333
+    ],
+    [
+     -2914,
+     3941
+    ],
+    [
+     -3008,
+     4292
+    ],
+    [
+     -3402,
+     4413
+    ],
+    [
+     -4112,
+     4619
+    ],
+    [
+     -4565,
+     4891
+    ],
+    [
+     -5020,
+     5031
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -3401,
+     989
+    ],
+    [
+     -3677,
+     1250
+    ],
+    [
+     -4067,
+     893
+    ],
+    [
+     -4236,
+     793
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     -4048,
+     -2923
+    ],
+    [
+     -4469,
+     -2866
+    ],
+    [
+     -4443,
+     -2527
+    ],
+    [
+     -4136,
+     -2075
+    ],
+    [
+     -4101,
+     -1727
+    ],
+    [
+     -4588,
+     -1565
+    ],
+    [
+     -4989,
+     -1237
+    ],
+    [
+     -5192,
+     -921
+    ],
+    [
+     -4765,
+     -729
+    ],
+    [
+     -3955,
+     -303
+    ],
+    [
+     -3641,
+     -100
+    ],
+    [
+     -3158,
+     250
+    ],
+    [
+     -3177,
+     586
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     1258,
+     2718
+    ],
+    [
+     1578,
+     2518
+    ],
+    [
+     1897,
+     2391
+    ],
+    [
+     2427,
+     2304
+    ],
+    [
+     2695,
+     2285
+    ],
+    [
+     3196,
+     2653
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     1258,
+     2718
+    ],
+    [
+     1515,
+     3007
+    ],
+    [
+     1964,
+     3333
+    ],
+    [
+     1726,
+     3728
+    ],
+    [
+     1688,
+     4157
+    ],
+    [
+     2009,
+     4512
+    ],
+    [
+     2243,
+     4669
+    ],
+    [
+     1615,
+     5160
+    ],
+    [
+     1157,
+     5611
+    ],
+    [
+     770,
+     5725
+    ],
+    [
+     399,
+     5980
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "railway, Carentan to Cherbourg",
+   "pts": [
+    [
+     3477,
+     -7503
+    ],
+    [
+     2767,
+     -6490
+    ],
+    [
+     2079,
+     -5733
+    ],
+    [
+     1173,
+     -4653
+    ],
+    [
+     616,
+     -3518
+    ],
+    [
+     514,
+     -3195
+    ],
+    [
+     420,
+     -2828
+    ],
+    [
+     304,
+     -2382
+    ],
+    [
+     -36,
+     -1113
+    ],
+    [
+     -327,
+     -41
+    ],
+    [
+     -797,
+     835
+    ],
+    [
+     -1572,
+     2048
+    ],
+    [
+     -1891,
+     2560
+    ],
+    [
+     -2405,
+     3373
+    ],
+    [
+     -3115,
+     4497
+    ],
+    [
+     -3607,
+     5277
+    ],
+    [
+     -4643,
+     6390
+    ],
+    [
+     -5541,
+     6779
+    ],
+    [
+     -6722,
+     7280
+    ],
+    [
+     -7171,
+     7436
+    ]
+   ],
+   "at": [
+    573,
+    1059
+   ],
+   "rot": -42
+  },
+  {
+   "name": "STE-MÈRE-ÉGLISE",
+   "at": [
+    2278,
+    733
+   ]
+  },
+  {
+   "name": "Neuville-au-Plain",
+   "at": [
+    1178,
+    2918
+   ]
+  },
+  {
+   "name": "Fauville",
+   "at": [
+    2857,
+    -974
+   ]
+  },
+  {
+   "name": "Les Forges",
+   "at": [
+    3905,
+    -2693
+   ]
+  },
+  {
+   "name": "Écoquenéauville",
+   "at": [
+    4018,
+    -526
+   ]
+  },
+  {
+   "name": "Turqueville",
+   "at": [
+    5017,
+    388
+   ]
+  },
+  {
+   "name": "Chef-du-Pont",
+   "at": [
+    851,
+    -2164
+   ]
+  },
+  {
+   "name": "Carquebut",
+   "at": [
+    1392,
+    -3810
+   ]
+  },
+  {
+   "name": "Le Port (about here)",
+   "at": [
+    534,
+    -4099
+   ]
+  },
+  {
+   "name": "La Fière",
+   "at": [
+    -855,
+    -272
+   ]
+  },
+  {
+   "name": "La Fière manor",
+   "at": [
+    -892,
+    -542
+   ]
+  },
+  {
+   "name": "Cauquigny",
+   "at": [
+    -1769,
+    -125
+   ]
+  },
+  {
+   "name": "Le Motey (about here)",
+   "at": [
+    -2476,
+    434
+   ]
+  },
+  {
+   "name": "Amfreville",
+   "at": [
+    -3177,
+    736
+   ]
+  },
+  {
+   "name": "Les Landes (about here)",
+   "at": [
+    -4236,
+    653
+   ]
+  },
+  {
+   "name": "Gueutteville",
+   "at": [
+    -2874,
+    -1484
+   ]
+  },
+  {
+   "name": "Hill 30 (about here)",
+   "at": [
+    -1449,
+    -2134
+   ]
+  },
+  {
+   "name": "Picauville",
+   "at": [
+    -4048,
+    -3083
+   ]
+  },
+  {
+   "name": "Château de Bernaville",
+   "at": [
+    -4251,
+    -1617
+   ]
+  },
+  {
+   "name": "Fresville",
+   "at": [
+    -558,
+    3870
+   ]
+  },
+  {
+   "name": "Le Ham",
+   "at": [
+    -5020,
+    5181
+   ]
+  },
+  {
+   "name": "Émondeville",
+   "at": [
+    399,
+    6130
+   ]
+  },
+  {
+   "name": "Beuzeville-la-Bastille",
+   "at": [
+    -1922,
+    -5559
+   ]
+  },
+  {
+   "name": "L'Isle Marie",
+   "at": [
+    -819,
+    -4218
+   ]
+  },
+  {
+   "name": "Timmes's orchard (about here)",
+   "at": [
+    -2162,
+    1002
+   ]
+  },
+  {
+   "name": "Grey Castle (perhaps; about here)",
+   "at": [
+    -2774,
+    1277
+   ]
+  },
+  {
+   "name": "Baudienville",
+   "at": [
+    3196,
+    2793
+   ]
+  },
+  {
+   "name": "Étienville",
+   "at": [
+    -6326,
+    -3237
+   ]
+  },
+  {
+   "name": "Azeville",
+   "at": [
+    2500,
+    5874
+   ]
+  },
+  {
+   "name": "the Merderet",
+   "at": [
+    -115,
+    2054
+   ],
+   "rot": -60
+  },
+  {
+   "name": "the Douve",
+   "at": [
+    1400,
+    -5900
+   ]
+  },
+  {
+   "name": "Falley killed (about here)",
+   "at": [
+    -4112,
+    -991
+   ],
+   "from": "1944-06-06 04:00"
+  },
+  {
+   "name": "DZ O (about here)",
+   "at": [
+    920,
+    466
+   ],
+   "until": "1944-06-07 23:59"
+  },
+  {
+   "name": "DZ T (about here)",
+   "at": [
+    -2820,
+    2205
+   ],
+   "until": "1944-06-07 23:59"
+  },
+  {
+   "name": "DZ N (about here)",
+   "at": [
+    -3912,
+    -745
+   ],
+   "until": "1944-06-07 23:59"
+  },
+  {
+   "name": "LZ W (about here)",
+   "at": [
+    3027,
+    -1894
+   ],
+   "until": "1944-06-07 23:59"
+  }
+ ],
+ "units": [
+  {
+   "id": "pf_o",
+   "side": "american",
+   "name": "The 505th's pathfinder team on DZ O, three planes",
+   "short": "PF DZ O",
+   "commander": "",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "pf_n",
+   "side": "american",
+   "name": "The 508th's pathfinder team, three planes; landed over a mile south-east of DZ N",
+   "short": "PF DZ N",
+   "commander": "",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "pf_t",
+   "side": "american",
+   "name": "The 507th's pathfinder team on DZ T, three planes; they dared not show their lights",
+   "short": "PF DZ T",
+   "commander": "",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "v2",
+   "side": "american",
+   "name": "2nd Battalion, 505th Parachute Infantry, as formed at 4:10 (350 men by Krause's count at ten)",
+   "short": "2/505",
+   "commander": "Lt. Col. B. Vandervoort (broken leg)",
+   "type": "infantry",
+   "strength": 358,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "turnbull",
+   "side": "american",
+   "name": "Lt. Turnbull's platoon of D Company, 505th: 42 men",
+   "short": "3/D/505",
+   "commander": "Lt. Turnbull",
+   "type": "infantry",
+   "strength": 42,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "v3",
+   "side": "american",
+   "name": "3rd Battalion, 505th Parachute Infantry: 180 men at the move on the town, 360 by 9:30",
+   "short": "3/505",
+   "commander": "Lt. Col. E. C. Krause (wounded)",
+   "type": "infantry",
+   "strength": 180,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "a505",
+   "side": "american",
+   "name": "A Company, 505th Parachute Infantry, at La Fière bridge: about 90 percent of its 147 men",
+   "short": "A/505",
+   "commander": "Lt. J. Dolan",
+   "type": "infantry",
+   "strength": 130,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "v1",
+   "side": "american",
+   "name": "1st Battalion, 505th Parachute Infantry, B, C and HQ Companies",
+   "short": "1/505",
+   "commander": "Maj. F. A. Kellam (killed 6 June), then Lt. Col. M. Alexander",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "cp",
+   "side": "american",
+   "name": "The 82nd Airborne Division's and the 505th's command posts",
+   "short": "82 CP",
+   "commander": "Maj. Gen. M. B. Ridgway; Col. W. E. Ekman",
+   "type": "infantry",
+   "strength": 54,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "maloney",
+   "side": "american",
+   "name": "507th Parachute Infantry with Lt. Col. Maloney, of Gavin's group on the railway embankment",
+   "short": "507 (Maloney)",
+   "commander": "Lt. Col. A. Maloney",
+   "type": "infantry",
+   "strength": 75,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "ostberg",
+   "side": "american",
+   "name": "507th Parachute Infantry with Lt. Col. Ostberg, of Gavin's group; from 7 June Capt. Rae's company",
+   "short": "507 (Ostberg, Rae)",
+   "commander": "Lt. Col. E. J. Ostberg; Capt. Rae",
+   "type": "infantry",
+   "strength": 41,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "creek",
+   "side": "american",
+   "name": "507th Parachute Infantry: the platoon left at Chef-du-Pont",
+   "short": "507 (Creek)",
+   "commander": "Capt. R. E. Creek",
+   "type": "infantry",
+   "strength": 34,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "g507",
+   "side": "american",
+   "name": "G Company, 507th Parachute Infantry",
+   "short": "G/507",
+   "commander": "Capt. F. V. Schwartzwalder",
+   "type": "infantry",
+   "strength": 45,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "timmes",
+   "side": "american",
+   "name": "2nd Battalion, 507th Parachute Infantry: Timmes's group in the orchard",
+   "short": "2/507 (Timmes)",
+   "commander": "Lt. Col. C. J. Timmes",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "levy",
+   "side": "american",
+   "name": "Lt. Levy's party, 507th Parachute Infantry, at Cauquigny",
+   "short": "Levy",
+   "commander": "Lt. Levy",
+   "type": "infantry",
+   "strength": 30,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "millett",
+   "side": "american",
+   "name": "507th Parachute Infantry with its colonel, west of Amfreville",
+   "short": "507 (Millett)",
+   "commander": "Col. G. V. Millett Jr. (captured 9 June)",
+   "type": "infantry",
+   "strength": 75,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "lindquist",
+   "side": "american",
+   "name": "508th Parachute Infantry with its colonel, down the railway",
+   "short": "508 (Lindquist)",
+   "commander": "Col. R. E. Lindquist",
+   "type": "infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "b508",
+   "side": "american",
+   "name": "B Company, 508th Parachute Infantry",
+   "short": "B/508",
+   "commander": "",
+   "type": "infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "shanley",
+   "side": "american",
+   "name": "2nd Battalion, 508th Parachute Infantry: Shanley's group, on Hill 30 from the night of 6 June",
+   "short": "2/508 (Shanley)",
+   "commander": "Lt. Col. T. J. B. Shanley",
+   "type": "infantry",
+   "strength": 35,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "warren",
+   "side": "american",
+   "name": "1st Battalion, 508th Parachute Infantry: Warren's group",
+   "short": "1/508 (Warren)",
+   "commander": "Maj. S. Warren",
+   "type": "infantry",
+   "strength": 45,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "brannen",
+   "side": "american",
+   "name": "Lt. M. Brannen's party, HQ Company 3/508",
+   "short": "Brannen",
+   "commander": "Lt. M. Brannen",
+   "type": "infantry",
+   "strength": 12,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "aa_ab",
+   "side": "american",
+   "name": "80th Airborne Anti-Aircraft Battalion, A and B Batteries: 57-mm anti-tank guns, by glider",
+   "short": "80 AA A, B",
+   "commander": "",
+   "type": "artillery",
+   "strength": 194,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 10
+  },
+  {
+   "id": "aa_c",
+   "side": "american",
+   "name": "80th Airborne Anti-Aircraft Battalion, C Battery: 57-mm anti-tank guns, by glider",
+   "short": "80 AA C",
+   "commander": "",
+   "type": "artillery",
+   "strength": 120,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 8
+  },
+  {
+   "id": "fa319",
+   "side": "american",
+   "name": "319th Glider Field Artillery Battalion: 75-mm howitzers",
+   "short": "319 GFA",
+   "commander": "",
+   "type": "artillery",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 12
+  },
+  {
+   "id": "fa320",
+   "side": "american",
+   "name": "320th Glider Field Artillery Battalion: 105-mm howitzers",
+   "short": "320 GFA",
+   "commander": "",
+   "type": "artillery",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 10
+  },
+  {
+   "id": "raff",
+   "side": "american",
+   "name": "Col. Raff's Howell Force: 90 riflemen of the 325th Glider Infantry landed over Utah",
+   "short": "Howell Force",
+   "commander": "Col. E. D. Raff",
+   "type": "infantry",
+   "strength": 90,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "raff_tk",
+   "side": "american",
+   "name": "C Company, 746th Tank Battalion, with Howell Force",
+   "short": "C/746 Tk",
+   "commander": "",
+   "type": "armor",
+   "strength": 15,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "gir_hq",
+   "side": "american",
+   "name": "325th Glider Infantry Regiment, headquarters and its troops",
+   "short": "325 GIR HQ",
+   "commander": "Col. H. L. Lewis",
+   "type": "infantry",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "g1_325",
+   "side": "american",
+   "name": "1st Battalion, 325th Glider Infantry, landed near Ste-Marie-du-Mont, off the map",
+   "short": "1/325",
+   "commander": "Lt. Col. Boyd; Maj. T. H. Sanford",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g2_325",
+   "side": "american",
+   "name": "2nd Battalion, 325th Glider Infantry",
+   "short": "2/325",
+   "commander": "Lt. Col. Swenson",
+   "type": "infantry",
+   "strength": 690,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g3_325",
+   "side": "american",
+   "name": "3rd Battalion, 325th Glider Infantry (the former 2nd Battalion, 401st), less G Company",
+   "short": "3/325",
+   "commander": "Lt. Col. C. Carrell (relieved 9 June), then Gardner",
+   "type": "infantry",
+   "strength": 542,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g325g",
+   "side": "american",
+   "name": "G Company, 3rd Battalion, 325th Glider Infantry",
+   "short": "G/325",
+   "commander": "Capt. J. B. Sauls",
+   "type": "infantry",
+   "strength": 148,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "i8",
+   "side": "american",
+   "name": "1st Battalion, 8th Infantry, 4th Division",
+   "short": "1/8 Inf",
+   "commander": "",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "ii8",
+   "side": "american",
+   "name": "2nd Battalion, 8th Infantry, 4th Division",
+   "short": "2/8 Inf",
+   "commander": "",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "iii8",
+   "side": "american",
+   "name": "3rd Battalion, 8th Infantry, 4th Division",
+   "short": "3/8 Inf",
+   "commander": "",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "hupfer",
+   "side": "american",
+   "name": "746th Tank Battalion, Hupfer's task force; Lt. H. Payne's tanks in the lead",
+   "short": "746 Tk Bn",
+   "commander": "Lt. Col. Hupfer",
+   "type": "armor",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "garrison",
+   "side": "german",
+   "name": "The German garrison of Ste-Mère-Église (unit not recorded)",
+   "short": "Garrison",
+   "commander": "",
+   "type": "infantry",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "side": "german",
+   "name": "A battery of Artillerie-Regiment 191, emplaced south of the town",
+   "short": "AR 191 bty",
+   "commander": "Oberstleutnant H. Kiewitt (regiment)",
+   "type": "artillery",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "ost795",
+   "side": "german",
+   "name": "Ost-Bataillon 795 (Georgian) at Turqueville",
+   "short": "Ost-Btl 795",
+   "commander": "Hauptmann Stiller",
+   "type": "infantry",
+   "strength": 174,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "ost795e",
+   "side": "german",
+   "name": "Ost-Bataillon 795's companies on the Fauville-Écoquenéauville ridge, and the salient's other troops",
+   "short": "795 (Fauville)",
+   "commander": "",
+   "type": "infantry",
+   "strength": 226,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "carq",
+   "side": "german",
+   "name": "The German troops at Carquebut (unit not recorded)",
+   "short": "Carquebut",
+   "commander": "",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g1057a",
+   "side": "german",
+   "name": "Grenadier-Regiment 1057, the battalion at Cauquigny and Le Motey",
+   "short": "GR 1057",
+   "commander": "Oberst S. von Saldern (regiment)",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g1057b",
+   "side": "german",
+   "name": "Grenadier-Regiment 1057, the battalion against Shanley and Hill 30",
+   "short": "GR 1057",
+   "commander": "Oberst S. von Saldern (regiment)",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "g1057c",
+   "side": "german",
+   "name": "Grenadier-Regiment 1057, the battalion round Amfreville",
+   "short": "GR 1057",
+   "commander": "Oberst S. von Saldern (regiment)",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "pz100",
+   "side": "german",
+   "name": "Panzer-Ersatz- und Ausbildungs-Abteilung 100: captured French light tanks",
+   "short": "Pz-Abt 100",
+   "commander": "Major Bardtenschlager",
+   "type": "armor",
+   "strength": 8,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "i1058",
+   "side": "german",
+   "name": "I. Bataillon, Grenadier-Regiment 1058",
+   "short": "I./1058",
+   "commander": "Oberst K. Beigang (regiment)",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "ii1058",
+   "side": "german",
+   "name": "II. Bataillon, Grenadier-Regiment 1058",
+   "short": "II./1058",
+   "commander": "Oberst K. Beigang (regiment)",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "sturm",
+   "side": "german",
+   "name": "Sturm-Bataillon AOK 7: four companies armed as infantry",
+   "short": "Sturm-Btl AOK 7",
+   "commander": "Major H. Messerschmidt",
+   "type": "infantry",
+   "strength": 1100,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "pzj709",
+   "side": "german",
+   "name": "Panzerjäger-Abteilung 709, one company: self-propelled 75-mm guns",
+   "short": "PzJg 709",
+   "commander": "Hauptmann W. Hümmerich",
+   "type": "armor",
+   "strength": 10,
+   "keys": [
+    {
+     "t": "1944-06-06 01:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "outcome": {
+  "result": "",
+  "losses": []
+ },
+ "sources": [
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+ ]
+}
