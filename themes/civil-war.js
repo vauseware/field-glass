@@ -149,6 +149,7 @@ const flagScale = U => P.clamp(U.w / 40, 0.7, 1.25); // a small regiment flies a
 // row and flies none. A routed regiment's colours are down.
 function unit(ctx, U) {
   const { side } = U, col = U.gone ? '#9a978c' : U.mil ? side.light ?? side.color : side.color;
+  if (U.ship) return colours(ctx, U, ship(ctx, U, col), U.dots ?? [U.x, U.y]);
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
   const st = M.block(ctx, U, { col, ink: INK, paper: SHEET, lw: 1, rule: true, cav: 'slash' });
   ctx.fillStyle = INK;
@@ -158,15 +159,35 @@ function unit(ctx, U) {
   }
   ctx.restore();
   P.menDots(ctx, U, U.gone ? '#e8e4d8' : '#f6f1e4');
+  colours(ctx, U, st);
+}
+// A unit's colours on their staff, upright from the centre of its front (a ship's, its first hull's bow: between the
+// hulls of a line is open water); down when routed, none for a battery or a unit that has surrendered.
+function colours(ctx, U, st, [x, y] = [U.x, U.y]) {
   if (U.art || U.gone) return;
-  const k = flagScale(U), staff = STAFF * k, fw = 14 * k, fh = 9 * k;
-  ctx.save(); ctx.translate(U.x + 2 * Math.sin(U.a), U.y - 2 * Math.cos(U.a)); if (st === 'rout') ctx.rotate(1.25);
+  const { side } = U, k = U.ship ? 0.8 : flagScale(U), staff = STAFF * k, fw = 14 * k, fh = 9 * k;
+  ctx.save(); ctx.translate(x + 2 * Math.sin(U.a), y - 2 * Math.cos(U.a)); if (st === 'rout') ctx.rotate(1.25);
   ctx.strokeStyle = INK; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -staff - 1); ctx.stroke();
   ctx.translate(0, -staff);
   const cut = () => { ctx.beginPath(); if (U.cav) { ctx.moveTo(0, 0); ctx.lineTo(fw, 0); ctx.lineTo(fw * 0.67, fh / 2); ctx.lineTo(fw, fh); ctx.lineTo(0, fh); ctx.closePath(); } else ctx.rect(0, 0, fw, fh); };
   ctx.save(); cut(); ctx.clip(); coloursOf(side)(ctx, fw, fh, side); ctx.restore();
   cut(); ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.stroke();
   ctx.restore();
+}
+// A ship: an inked hull in its side's colour with its casemate and funnel on the deck, and under way a point at its bow
+// and a wake. Returns its state.
+function ship(ctx, U, col) {
+  const L = P.clamp(120 * U.z, 24, 40), b = L * 0.145, st = M.state(U), on = st === 'march' || st === 'charge' || st === 'retreat';
+  M.ships(ctx, U, L, i => {
+    if (on) M.wake(ctx, L, PRUSSIAN, 0.6);
+    M.hull(ctx, L); ctx.fillStyle = U.gone ? SHEET : col; ctx.fill();
+    ctx.lineWidth = 1.2; ctx.strokeStyle = U.gone ? col : INK; if (st === 'rout') ctx.setLineDash([3, 2]); ctx.stroke(); ctx.setLineDash([]);
+    if (U.gone) return;
+    ctx.strokeStyle = ctx.fillStyle = '#f6f1e4'; ctx.lineWidth = 1; ctx.strokeRect(-b * 0.6, L * 0.3 - 2, b * 1.2, L * 0.36);
+    ctx.beginPath(); ctx.arc(0, L * 0.46 - 2, b * 0.3, 0, 7); ctx.fill();
+    if (on && (!i || U.p.state !== 'column')) M.point(ctx, st, { ink: INK, halo: 'rgba(241,236,224,0.9)', base: -2.5 });
+  });
+  return st;
 }
 
 const ampm = h => (h < 12 ? 'a.m.' : 'p.m.');
@@ -221,11 +242,13 @@ export default {
   },
   legend: {
     rise: w => STAFF * flagScale({ w }) + 3, // the flag's staff
+    waterFill: '#c9d6e0',
     text: {
       infantry: b => `A regiment: a block in its side’s colour, flying its side’s colours. Each pale dot is ${b.menPerDot} men.`,
       facing: () => 'The heavy rule is the front rank, the way the regiment faces. On the march a point shows the way it goes.',
       cavalry: () => 'Cavalry: a slash across the block, its colours swallow-tailed. Taller dots, a mounted man each.',
       artillery: () => 'A battery: a mark for each gun, its muzzle to the front. It flies no colours.',
+      shipUnit: () => 'Ship: a hull in its side’s colour with its casemate and funnel, flying its side’s colours. Under way, a point and a wake.',
       rout: () => 'Broken and running: the regiment in pieces, its colours down.',
       surrender: () => 'Surrendered: an empty grey frame, its colours gone.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,

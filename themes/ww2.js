@@ -183,7 +183,8 @@ function grid(ctx, V) {
 }
 
 // Hollow chinagraph arrows: each sizeable unit's advance since the chapter before this one, drawn to just behind it.
-// Arrows whose heads would meet are one thrust, drawn once; shafts are capped so a long march stays an arrow.
+// Arrows whose heads would meet are one thrust, drawn once; shafts are capped so a long march stays an arrow. Ships draw
+// none: their wake shows the way they go.
 function arrows(ctx, V) {
   const S = V.sheet, ev = eventAt(V.B, V.t), i = V.B.events.indexOf(ev);
   if (i < 1) return;
@@ -192,7 +193,7 @@ function arrows(ctx, V) {
   const tips = [], paths = new Map();
   for (const u of S.units) {
     const p = u.pose, q = S.tails.at.get(u);
-    if (!p || !q || p.state === 'surrender' || Math.hypot(p.x - q.x, p.y - q.y) < 120) continue;
+    if (!p || !q || u.type === 'ship' || p.state === 'surrender' || Math.hypot(p.x - q.x, p.y - q.y) < 120) continue;
     const rad = (p.h * Math.PI) / 180, x1 = V.sx(p.x) - Math.sin(rad) * 34, y1 = V.sy(p.y) + Math.cos(rad) * 34; // 34 px behind its front
     let x0 = V.sx(q.x), y0 = V.sy(q.y);
     const len = Math.hypot(x1 - x0, y1 - y0);
@@ -236,6 +237,15 @@ function tankSide(g, x, y, s) {
   g.fillRect(x + s * 0.3, y - s * 0.52, s * 0.36, s * 0.17);
   g.fillRect(x + s * 0.62, y - s * 0.47, s * 0.48, s * 0.06);
 }
+// A warship from the side, bow to the right, afloat on (x, y): a low hull with a raked bow, a turret and its gun fore and
+// aft, the bridge and its mast forward of the funnel. `s` is its length in px.
+function shipSide(g, x, y, s) {
+  g.beginPath(); g.moveTo(x, y - s * 0.15); g.lineTo(x + s, y - s * 0.2); g.lineTo(x + s * 0.9, y); g.lineTo(x + s * 0.05, y); g.closePath(); g.fill();
+  g.fillRect(x + s * 0.53, y - s * 0.33, s * 0.2, s * 0.18); g.fillRect(x + s * 0.57, y - s * 0.42, s * 0.1, s * 0.1); g.fillRect(x + s * 0.61, y - s * 0.58, s * 0.03, s * 0.17);
+  g.fillRect(x + s * 0.38, y - s * 0.38, s * 0.09, s * 0.22);
+  g.fillRect(x + s * 0.77, y - s * 0.27, s * 0.1, s * 0.09); g.fillRect(x + s * 0.85, y - s * 0.25, s * 0.13, s * 0.035);
+  g.fillRect(x + s * 0.14, y - s * 0.25, s * 0.1, s * 0.09); g.fillRect(x + s * 0.03, y - s * 0.23, s * 0.13, s * 0.035);
+}
 // The arrow of a unit on the move, up its facing from y0 to y1 in its own frame, stroked in the caller's style:
 // doubled in an attack, broken when withdrawing.
 const ARROW = { march: { len: 15 }, charge: { len: 18, double: true }, retreat: { len: 15, dash: [3.5, 4.5] } };
@@ -255,6 +265,7 @@ function moveArrow(ctx, y0, { len, double, dash }) {
 const BW = 11, BH = 7.5; // half the sign's box
 function unit(ctx, U) {
   const look = cur.sheet.looks.get(U.side), w = U.w / 2, st = M.state(U), armor = U.type === 'armor', wax = U.gone ? '#a4a49a' : look.wax;
+  if (U.ship) return ship(ctx, U, st, wax);
   const speck = cur.dark > 0.5 ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.85)';
   if (armor) { const s = P.clamp(6.5 * U.z, 16, 24); ctx.fillStyle = speck; M.vehicles(ctx, U, s * 0.75, () => { ctx.translate(0, s * 0.9); M.tank1943(ctx, s); }); }
   else P.menDots(ctx, U, speck);
@@ -285,12 +296,42 @@ function unit(ctx, U) {
   ctx.restore();
 }
 
+// A ship unit as the print shows it: each warship from above in dark steel, its turrets, bridge and funnel pale on the
+// deck, ringed in its side's chinagraph, with its shadow on the water. Under way it trails a wake and its arrow goes
+// ahead of the leading bow. Routed, its ring is broken and its hulls knocked off course; surrendered, grey and struck
+// through.
+const shipLen = U => P.clamp(120 * U.z, 26, 44); // a hull's length in px: about life size, but never too small to read or so big it crowds
+function ship(ctx, U, st, wax) {
+  const L = shipLen(U), b = L * 0.145, y = f => L * f - 2, deck = U.gone ? '#9a9d92' : '#c6c8ba';
+  const sx = Math.cos(U.a) + 1.5 * Math.sin(U.a), sy = 1.5 * Math.cos(U.a) - Math.sin(U.a); // down and right on the print, in the hull's frame
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  M.ships(ctx, U, L, () => {
+    if (ARROW[st]) M.wake(ctx, L, cur.dark > 0.5 ? 'rgba(210,218,212,0.45)' : 'rgba(232,235,224,0.65)', 1);
+    ctx.save(); ctx.translate(sx * 1.2, sy * 1.2); M.hull(ctx, L); ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fill(); ctx.restore();
+    M.hull(ctx, L); ctx.fillStyle = U.gone ? '#686a64' : cur.dark > 0.5 ? '#444a45' : '#242926'; ctx.fill();
+    ctx.fillStyle = ctx.strokeStyle = deck; ctx.lineWidth = 1.2;
+    for (const [f, d] of [[0.24, -1], [0.76, 1]]) { ctx.beginPath(); ctx.arc(0, y(f), b * 0.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(0, y(f)); ctx.lineTo(0, y(f) + d * b * 1.3); ctx.stroke(); }
+    ctx.fillRect(-b * 0.6, y(0.32), b * 1.2, L * 0.1); ctx.fillRect(-b * 0.45, y(0.5), b * 0.9, L * 0.16);
+    ctx.fillStyle = '#141612'; ctx.beginPath(); ctx.ellipse(0, y(0.58), b * 0.3, L * 0.04, 0, 0, 7); ctx.fill();
+    for (const [dx, dy, lw, style] of [[sx, sy, 3.2, 'rgba(0,0,0,0.45)'], [0, 0, 2, wax]]) {
+      ctx.save(); ctx.translate(dx, dy); ctx.lineWidth = lw; ctx.strokeStyle = style; if (st === 'rout') ctx.setLineDash([4, 3.5]);
+      M.hull(ctx, L); if (st === 'surrender') { ctx.moveTo(-b * 1.9, y(0.45)); ctx.lineTo(b * 1.9, y(0.45)); }
+      ctx.stroke(); ctx.restore();
+    }
+  });
+  if (ARROW[st]) for (const [dx, dy, lw, style] of [[1, 1.5, 3.2, 'rgba(0,0,0,0.45)'], [0, 0, 2, wax]]) {
+    ctx.save(); ctx.translate(U.x + dx, U.y + dy); ctx.rotate(U.a); ctx.lineWidth = lw; ctx.strokeStyle = style; moveArrow(ctx, -5, ARROW[st]); ctx.restore();
+  }
+  ctx.restore();
+}
+
 // A unit's counter: a painted block, darker along its foot for its thickness, with the side's chinagraph colour down its
-// left edge and its name stencilled on it, its shadow baked in; an armor counter carries a tank before the name. Painted
-// once per size and kept.
-function counter(text, look, fs, mil, gone, dpr, tank = false) {
+// left edge and its name stencilled on it, its shadow baked in; an armor counter carries a tank before the name, and a
+// ship's a ship. Painted once per size and kept.
+const ICON = { armor: [tankSide, 1.3], ship: [shipSide, 1.9] }; // each icon's side view, and its length to the font size
+function counter(text, look, fs, mil, gone, dpr, icon = null) {
   const m = P.canvas(1, 1).getContext('2d'); m.font = `700 ${fs}px ${STENCIL}`;
-  const ts = tank ? Math.round(fs * 1.3) : 0, tw = tank ? ts + 6 : 0;
+  const [drawIcon, k] = ICON[icon] ?? [], ts = drawIcon ? Math.round(fs * k) : 0, tw = drawIcon ? ts + 6 : 0;
   const w = Math.round(m.measureText(text).width + 19) + tw, h = fs + 10, pad = 8, paint = gone ? { top: '#8e8e86', edge: '#5c5c56', text: '#1a1a18' } : mil ? look.light : look.paint;
   const c = P.canvas((w + pad * 2 + 6) * dpr, (h + pad * 2 + 8) * dpr), g = c.getContext('2d');
   g.scale(dpr, dpr);
@@ -300,16 +341,23 @@ function counter(text, look, fs, mil, gone, dpr, tank = false) {
   g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(pad, pad, w, 1.5);
   g.fillStyle = gone ? '#6e6e68' : look.wax; g.fillRect(pad, pad, 5, h - 2);
   g.font = m.font; g.fillStyle = paint.text; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, pad + 3 + tw + (w - tw) / 2, pad + h / 2);
-  if (tank) tankSide(g, pad + 10, pad + h / 2 + ts * 0.26, ts);
+  if (drawIcon) drawIcon(g, pad + 10, pad + h / 2 + ts * 0.26, ts);
   return { c, w, h, pad, dpr };
 }
 const fontSize = l => Math.round(P.clamp(l.size - 1, 13, 15));
 function counterFor(l) {
-  const S = cur.sheet, mil = l.U.mil, gone = l.U.gone, fs = fontSize(l), key = `${l.u.id}|${fs}|${mil}|${gone}`;
-  return S.counters.get(key) ?? S.counters.set(key, counter(l.text.toUpperCase(), S.looks.get(l.U.side), fs, mil, gone, S.dpr, l.U.type === 'armor')).get(key);
+  const S = cur.sheet, mil = l.U.mil, gone = l.U.gone, fs = fontSize(l), key = `${l.u.id}|${fs}|${mil}|${gone}`, icon = l.U.type === 'armor' ? 'armor' : l.U.type === 'ship' ? 'ship' : null;
+  return S.counters.get(key) ?? S.counters.set(key, counter(l.text.toUpperCase(), S.looks.get(l.U.side), fs, mil, gone, S.dpr, icon)).get(key);
 }
 const label = {
-  place(l) { const U = l.U, d = Math.min(U.h, 30) + 27; l.x = U.x - Math.sin(U.a) * d; l.y = U.y + Math.cos(U.a) * d; }, // behind the unit's rear, clear of the sign on its front
+  place(l) { // behind the unit's rear, clear of the sign on its front; a ship's under its arrow, hulls and wake, whichever way it heads
+    const U = l.U, s = Math.sin(U.a), c = Math.cos(U.a);
+    if (U.ship) {
+      const L = shipLen(U), ahead = ARROW[M.state(U)] ? 24 : 2, aft = Math.max(U.h, L * 1.45), d = (aft - ahead) / 2, w = Math.max(U.w, L * 0.6) / 2;
+      l.x = U.x - s * d; l.y = U.y + c * d + Math.abs(c) * (aft + ahead) / 2 + Math.abs(s * w) + 16; return;
+    }
+    const d = Math.min(U.h, 30) + 27; l.x = U.x - s * d; l.y = U.y + c * d;
+  },
   measure: (ctx, l) => { const k = counterFor(l); return [k.w + 6, k.h + 6]; },
   draw(ctx, l) { // laid by hand: each counter a few degrees off true
     const k = counterFor(l), a = ((Math.abs(hash(l.u.id)) % 100) / 100 - 0.5) * 0.12;
@@ -508,6 +556,7 @@ export default {
   },
   time(t) { const { h, m } = clockParts(t); return `${pad2(h)}${pad2(m)}`; },
   legend: {
+    waterFill: '#2a2f29',
     text: {
       infantry: b => `Infantry: a crossed box on the chinagraph line of its front, in its side’s colour. Each dark speck is ${b.menPerDot} men.`,
       facing: () => 'The chinagraph line is a unit’s front. Only a unit on the move has an arrow, the way it goes.',
@@ -516,6 +565,7 @@ export default {
       cavalry: () => 'Cavalry: one slash in the box. Taller specks, a mounted man each.',
       artillery: () => 'Artillery: a dot in the box.',
       armor: () => 'Armor: an oval in the box, a tank for each vehicle, and a tank on its counter.',
+      shipUnit: () => 'Ship: a warship hull on the water in its side’s chinagraph, wake and arrow when under way, and a ship on its counter.',
       charge: () => 'An attack: the arrow doubled.',
       retreat: () => 'Withdrawing: the arrow broken.',
       skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',

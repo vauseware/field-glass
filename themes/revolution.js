@@ -115,9 +115,20 @@ const washes = new Map();
 const wash = c => washes.get(c) ?? washes.set(c, `rgb(${P.mix(P.hex(c), [90, 74, 58], 0.2).map(Math.round).join(',')})`).get(c);
 
 // The washed block with an inked point on its front rank, whatever it is doing. Horse are cut corner to corner, the
-// rear half inked.
+// rear half inked. A ship is a washed hull crossed by its yards, with the point and a pale wake under way.
 function unit(ctx, U) {
   const { side } = U, col = U.gone ? '#9a9688' : wash(U.mil ? side.light ?? side.color : side.color);
+  if (U.ship) {
+    const L = P.clamp(120 * U.z, 24, 40), b = L * 0.145, st = M.state(U), on = st === 'march' || st === 'charge' || st === 'retreat';
+    M.ships(ctx, U, L, i => {
+      if (on) M.wake(ctx, L, PAPER, 0.85);
+      M.hull(ctx, L); ctx.fillStyle = U.gone ? PAPER : col; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.lineWidth = 1.3; ctx.strokeStyle = U.gone ? col : INK; if (st === 'rout') ctx.setLineDash([3, 2]); ctx.stroke(); ctx.setLineDash([]);
+      if (!U.gone) { ctx.beginPath(); for (const f of [0.3, 0.62]) { ctx.moveTo(-b * 1.5, L * f - 2); ctx.lineTo(b * 1.5, L * f - 2); } ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (on && (!i || U.p.state !== 'column')) M.point(ctx, st, { ink: INK, halo: 'rgba(243,231,203,0.9)' });
+    });
+    return;
+  }
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
   const st = M.block(ctx, U, { col, ink: INK, paper: PAPER, shadow: true, lw: 1.3, alpha: 0.92, cav: 'half' });
   if (!U.gone && !U.rout) M.point(ctx, st, { ink: INK, halo: 'rgba(243,231,203,0.9)' });
@@ -172,10 +183,12 @@ export default {
     return h === 12 ? 'noon' : h === 0 ? 'midnight' : `${h % 12} o’clock`;
   },
   legend: {
+    waterFill: '#9fb4bd',
     text: {
       infantry: b => `Infantry, washed in its side’s colour. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
       facing: () => 'The inked point on the front rank shows which way a unit faces. It is bolder on the march.',
       cavalry: () => 'Cavalry: cut corner to corner, the rear half inked. Taller dots, a mounted man each.',
+      shipUnit: () => 'Ship: a hull washed in its side’s colour, crossed by its yards. Under way, the inked point at its bow and a wake.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
       contours: (b, sheet) => `Hachures shade the slopes, heavier where steeper; faint contours every ${sheet.iv} m (${Math.round(sheet.iv * 3.28)} ft).`,
     },

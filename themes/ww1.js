@@ -122,6 +122,17 @@ function screenOf(ctx, c) {
 function unit(ctx, U) {
   const { h, side } = U, st = M.state(U), D = h + 3, col = U.gone ? '#8a887f' : U.mil ? side.light ?? side.color : side.color, dark = U.gone ? '#6b6962' : side.dark ?? INK;
   const armor = U.type === 'armor' && U.dots && !U.gone, solid = st === 'charge' && !U.art;
+  if (U.ship) { // a hull printed as the tint, behind its dark outline, its bridge a tick; a point and a wake under way
+    const L = P.clamp(120 * U.z, 24, 40), on = st === 'march' || st === 'charge' || st === 'retreat';
+    M.ships(ctx, U, L, i => {
+      if (on) M.wake(ctx, L, BLUE, 0.6);
+      M.hull(ctx, L); ctx.fillStyle = tintOf(col, solid ? 0.92 : 0.2); ctx.fill(); if (!solid) { ctx.fillStyle = screenOf(ctx, col); ctx.fill(); }
+      ctx.lineWidth = 1.6; ctx.strokeStyle = dark; if (st === 'rout') ctx.setLineDash([3, 2.5]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = dark; ctx.fillRect(-L * 0.06, L * 0.3 - 2, L * 0.12, L * 0.2);
+      if (on && (!i || U.p.state !== 'column')) M.point(ctx, st, { ink: dark, halo: HALO, base: -2.5 });
+    });
+    return;
+  }
   if (armor) {
     const s = P.clamp(6.5 * U.z, 15, 22);
     M.vehicles(ctx, U, s * 0.8, () => { ctx.translate(0, s * 0.6); ctx.fillStyle = HALO; ctx.fillRect(-s * 0.36, -s * 0.6, s * 0.72, s * 1.08); ctx.fillStyle = dark; M.tank1918(ctx, s); });
@@ -190,11 +201,13 @@ export default {
     return h === 12 ? 'noon' : h === 0 ? 'midnight' : `${h % 12} ${ampm(h)}`;
   },
   legend: {
+    waterFill: WATER,
     text: {
       infantry: b => `Infantry, printed as a tint: ruled lines in its side’s colour, so the map reads through it. Each dark speck is ${b.menPerDot} men; the rows are ranks.`,
       facing: () => 'The heavy rule is the front, the way the unit faces. On the march a point shows the way it goes.',
       cavalry: () => 'Cavalry: taller specks, a mounted man each.',
       armor: () => 'Armor: a tank for each vehicle, behind the rule of its front.',
+      shipUnit: () => 'Ship: a hull printed as the tint behind its outline, solid in a charge, its bridge a dark bar. Under way, a point and a wake.',
       charge: () => 'A charge: the tint prints solid, under a doubled point.',
       rout: () => 'Broken and running: scraps of tint.',
       surrender: () => 'Surrendered: a grey tint.',

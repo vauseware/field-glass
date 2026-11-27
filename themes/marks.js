@@ -3,7 +3,7 @@
 import { mulberry32, hash } from '../sim.js';
 
 export const state = U => (U.gone ? 'surrender' : U.rout ? 'rout' : U.p.state === 'charge' ? 'charge' : U.p.state === 'retreat' ? 'retreat' : U.go ? 'march' : 'stand');
-export const open = U => !U.art && U.type !== 'armor' && U.p.state !== 'column' && (U.p.state === 'skirmish' || !!U.u.loose);
+export const open = U => !U.art && U.type !== 'armor' && !U.ship && U.p.state !== 'column' && (U.p.state === 'skirmish' || !!U.u.loose);
 
 // A formed body is one piece; open order is a chain of small ones. [x, width] each.
 export function segs(U, piece = 5, gap = 3) {
@@ -85,4 +85,38 @@ export function vehicles(ctx, U, room, draw) {
   if (!D) return;
   const gap = D.length > 2 ? Math.hypot(D[2] - D[0], D[3] - D[1]) : room, step = Math.max(1, Math.ceil(room / Math.max(gap, 0.5))) * 2;
   for (let i = 0; i < D.length; i += step) { ctx.save(); ctx.translate(D[i], D[i + 1]); ctx.rotate(U.a); draw(); ctx.restore(); }
+}
+
+// A warship from above, `L` px long, as one closed path: the bow's point on the front at (0, -2), the shoulders flaring
+// to a parallel midships beam of L * 0.29, the run tapering aft to a flat transom at y = L - 2.
+export function hull(ctx, L) {
+  const b = L * 0.145, y = f => L * f - 2;
+  ctx.beginPath(); ctx.moveTo(0, -2);
+  ctx.bezierCurveTo(b * 0.45, y(0.05), b, y(0.13), b, y(0.22)); ctx.lineTo(b, y(0.7)); ctx.quadraticCurveTo(b, y(0.92), b * 0.65, y(1));
+  ctx.lineTo(-b * 0.65, y(1)); ctx.quadraticCurveTo(-b, y(0.92), -b, y(0.7)); ctx.lineTo(-b, y(0.22)); ctx.bezierCurveTo(-b, y(0.13), -b * 0.45, y(0.05), 0, -2);
+  ctx.closePath();
+}
+
+// White water behind a ship under way, `alpha` opaque: the two arms of its wake fanning out from the stern with churned
+// water between them, and the foam of its screws.
+export function wake(ctx, L, style, alpha = 0.5) {
+  const b = L * 0.145, y0 = L - 2, y1 = L + L * 0.45, a = ctx.globalAlpha * alpha;
+  ctx.save(); ctx.strokeStyle = ctx.fillStyle = style; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalAlpha = a * 0.35; ctx.beginPath(); ctx.moveTo(-b * 0.6, y0); ctx.lineTo(-b * 1.9, y1); ctx.quadraticCurveTo(0, y1 - L * 0.12, b * 1.9, y1); ctx.lineTo(b * 0.6, y0); ctx.fill();
+  ctx.globalAlpha = a; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(-b * 0.6, y0); ctx.lineTo(-b * 1.9, y1); ctx.moveTo(b * 0.6, y0); ctx.lineTo(b * 1.9, y1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-b * 0.55, y0); ctx.lineTo(0, y0 + L * 0.3); ctx.lineTo(b * 0.55, y0); ctx.fill();
+  ctx.restore();
+}
+
+// A ship unit's hulls where the app laid them out (U.dots, one a ship), each bow on its dot, turned the way the unit
+// heads. A column keeps the length of a hull between bows and a line half of one; closer, only every second or third is
+// drawn, as with vehicles. A routed ship is knocked off its course, the same way every frame. draw(i) paints the i-th
+// hull at the origin.
+export function ships(ctx, U, L, draw) {
+  const D = U.dots ?? [U.x, U.y], room = U.p.state === 'column' ? L * 1.05 : L * 0.55;
+  const gap = D.length > 2 ? Math.hypot(D[2] - D[0], D[3] - D[1]) : room, step = Math.max(1, Math.ceil(room / Math.max(gap, 0.5))) * 2;
+  const rnd = state(U) === 'rout' ? mulberry32(hash(U.u.id) + 13) : null;
+  for (let i = 0; i < D.length; i += step) {
+    ctx.save(); ctx.translate(D[i], D[i + 1]); ctx.rotate(U.a + (rnd ? (rnd() < 0.5 ? -1 : 1) * (0.25 + rnd() * 0.35) : 0)); draw(i / 2); ctx.restore();
+  }
 }

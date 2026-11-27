@@ -458,16 +458,16 @@ function drawUnits() {
     u.tag = null;
     if (!p) continue;
     const sx = w2sx(p.x), sy = w2sy(p.y);
-    const { ranks, F, rankD } = shape(u, p, mpd), D = ranks * rankD, ext = Math.max(F, D) * z + 40;
-    const wPx = Math.max(16, F * z), hPx = Math.max(7, D * z); // never shrinks below a few pixels
+    const { ranks, F, rankD } = shape(u, p, mpd), D = ranks * rankD, ext = Math.max(F, D) * z + 40, ship = u.type === 'ship';
+    const wPx = Math.max(ship ? 12 : 16, F * z), hPx = Math.max(ship ? 26 : 7, D * z); // never shrinks below a few pixels
     u.screen = { x: sx, y: sy, w: wPx, h: hPx, a: (p.h * Math.PI) / 180 }; // the body as drawn, for pointing and the card
     if (sx < -ext || sy < -ext || sx > W + ext || sy > H + ext) continue;
     if (u === selected) ring(u.screen);
     dotBuf.length = 0;
-    if (F * z >= 24) { const pts = dots(u, p, mpd, dotBuf); for (let i = 0; i < pts.length; i += 2) { pts[i] = w2sx(pts[i]); pts[i + 1] = w2sy(pts[i + 1]); } }
+    if (F * z >= 24 || ship) { const pts = dots(u, p, mpd, dotBuf); for (let i = 0; i < pts.length; i += 2) { pts[i] = w2sx(pts[i]); pts[i + 1] = w2sy(pts[i + 1]); } }
     const U = { u, p, side: B.sides[u.side], x: sx, y: sy, a: u.screen.a, w: wPx, h: hPx, z, dots: dotBuf.length ? dotBuf : null,
       type: u.type, gone: p.state === 'surrender', rout: p.state === 'rout', go: p.moving || p.state === 'column', mil: u.type === 'militia' || u.type === 'riflemen',
-      cav: u.type === 'cavalry', art: u.type === 'artillery', guns: u.guns ?? 1 };
+      cav: u.type === 'cavalry', art: u.type === 'artillery', ship, guns: u.guns ?? 1 };
     skin.unit(ctx, U);
     // Every unit offers a label just above its topmost corner (a marching column is narrow but long); a skin may move it.
     const s = Math.sin(U.a), c = Math.cos(U.a), top = -Math.abs((wPx / 2) * s) + Math.min(-2 * c, (hPx + 1) * c);
@@ -500,8 +500,8 @@ function drawLabels(labels) {
 // A firing unit's flashes and smoke. A tank fires its gun now and then, flashing like a field piece; the skin's smoke
 // `rate` and the battle's `smoke` thin the smoke (smokeless powder) but never the flashes.
 function emit(u, p, F, nd, dt) {
-  const art = u.type === 'artillery' || u.type === 'armor', wind = B.wind ?? { x: 0.8, y: 0.3 }, life = sheet.smoke.life;
-  const rate = p.fire * (u.type === 'artillery' ? (u.guns ?? 1) * 0.5 : nd * (art ? 0.12 : 0.35)), thin = (sheet.smoke.rate ?? 1) * (B.smoke ?? 1);
+  const art = u.type === 'artillery' || u.type === 'armor' || u.type === 'ship', wind = B.wind ?? { x: 0.8, y: 0.3 }, life = sheet.smoke.life;
+  const rate = p.fire * (u.type === 'artillery' ? (u.guns ?? 1) * 0.5 : u.type === 'ship' ? (u.guns ?? nd * 2) * 0.4 : nd * (art ? 0.12 : 0.35)), thin = (sheet.smoke.rate ?? 1) * (B.smoke ?? 1);
   let n = Math.floor(rate * dt + Math.random());
   const rad = (p.h * Math.PI) / 180, dx = Math.sin(rad), dy = Math.cos(rad);
   while (n-- > 0) {
@@ -715,6 +715,7 @@ const LEGEND_TEXT = {
   redoubt: () => 'Redoubt or battery: an earthwork fort.',
   works: () => 'Fortified line of earthworks.',
   trench: () => 'Siege trench: the parallels and the approaches between them.',
+  shipUnit: () => 'Ship: a vessel on the water.',
   camp: () => 'Camp.', ship: () => 'Ship.', road: () => 'Road.', creek: () => 'Creek or stream.', fence: () => 'Fence.',
   water: () => 'Water.', field: () => 'Open field or cleared ground.', woods: () => 'Woods.',
   contours: (b, sheet) => `Contour lines every ${sheet.iv} m (${Math.round(sheet.iv * 3.28)} ft) of height.`,
@@ -734,17 +735,18 @@ function swatch(draw) {
 }
 // A unit drawn by the skin exactly as the map draws one, front edge 2 px ahead of (x, y), `files` × `ranks` men. It
 // faces up the swatch, or to the right (`east`) where the mark on its front is too long to fit above it.
-function unitSwatch(side, { w = 50, h = 9, x = 32, y = 12, files = 9, ranks = 2, type = 'infantry', state = 'line', mil = false, east = false } = {}) {
+function unitSwatch(side, { w = 50, h = 9, x = 32, y = 12, files = 9, ranks = 2, type = 'infantry', state = 'line', mil = false, east = false, z = 1, bg = null } = {}) {
   const top = (skin.legend.rise?.(w) ?? 0) + 1; // room for what the skin stands on the front of a unit this wide
   if (!east && y < top) { y = top; h = Math.min(h, 25 - y); }
   return swatch(g => {
-    const d = [];
-    for (let r = 0; r < ranks; r++) for (let f = 0; f < files; f++) {
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, 64, 28); }
+    const d = type === 'ship' && files === 1 && ranks === 1 ? [x, y] : [];
+    if (!d.length) for (let r = 0; r < ranks; r++) for (let f = 0; f < files; f++) {
       const across = (w / files) * (f + 0.5) - w / 2, back = ((h + 3) / ranks) * (r + 0.5) - 2;
       d.push(east ? x - back : x + across, east ? y + across : y + back);
     }
-    skin.unit(g, { u: { id: 'legend', type, name: '' }, p: { state, h: 0, strength: 100 }, side, x, y, a: east ? Math.PI / 2 : 0, w, h, z: 1, dots: d,
-      type, gone: state === 'surrender', rout: state === 'rout', go: state === 'column', mil, cav: type === 'cavalry', art: type === 'artillery', guns: 3 });
+    skin.unit(g, { u: { id: 'legend', type, name: '' }, p: { state, h: 0, strength: 100 }, side, x, y, a: east ? Math.PI / 2 : 0, w, h, z, dots: d,
+      type, gone: state === 'surrender', rout: state === 'rout', go: state === 'column', mil, cav: type === 'cavalry', art: type === 'artillery', ship: type === 'ship', guns: 3 });
   });
 }
 
@@ -762,6 +764,7 @@ function buildLegend(b) {
     types.has('cavalry') && [unitSwatch(s0, { h: 11, type: 'cavalry', files: 8 }), say('cavalry')],
     types.has('artillery') && [unitSwatch(s0, { w: 42, h: 5, y: 16, files: 6, ranks: 1, type: 'artillery' }), say('artillery')],
     types.has('armor') && [unitSwatch(s0, { w: 24, h: 6, x: 44, y: 14, files: 2, ranks: 1, type: 'armor', east: true }), say('armor')],
+    types.has('ship') && [unitSwatch(s0, { w: 12, h: 32, x: 49, y: 14, files: 1, ranks: 1, type: 'ship', east: true, z: 0.3, bg: L.waterFill }), say('shipUnit')],
     (states.has('skirmish') || b.units.some(u => u.loose)) && [unitSwatch(s0, { h: 4, files: 7, ranks: 1, state: 'skirmish' }), say('skirmish')],
     ...['charge', 'retreat'].filter(k => states.has(k)).map(k => [unitSwatch(s0, { w: 22, h: 5, x: 14, y: 14, files: 4, ranks: 1, state: k, east: true }), say(k)]),
     states.has('rout') && [unitSwatch(s0, { state: 'rout' }), say('rout')],
@@ -831,8 +834,8 @@ function updateHud(dt) {
 
 // ---------- unit card ----------
 
-const NOUN = { armor: 'vehicles' }; // what a unit's strength counts, by type: men unless named here
-const liveText = u => (u.pose ? `${Math.round(u.pose.strength)} ${NOUN[u.type] ?? 'men'} · ${STATE_TEXT[u.pose.state] ?? ''}` : '');
+const NOUN = { armor: ['vehicle', 'vehicles'], ship: ['ship', 'ships'] }; // what a unit's strength counts, by type: men unless named here
+const liveText = u => { if (!u.pose) return ''; const n = Math.round(u.pose.strength); return `${n} ${(NOUN[u.type] ?? ['man', 'men'])[n === 1 ? 0 : 1]} · ${STATE_TEXT[u.pose.state] ?? ''}`; };
 let cardSize = [0, 0], cardSide = 0;
 function fillCard(u) {
   const side = B.sides[u.side];

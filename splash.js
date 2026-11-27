@@ -26,7 +26,7 @@ const load = id => Promise.all([fetch(`battles/${id}/battle.json`).then(r => r.j
 const faces = fs => Promise.all(fs.map(f => document.fonts.load(f).catch(() => {})));
 // The chapter with the most units in action on the weaker side: a moment when one side has broken reads as a one-sided plan.
 const busiest = b => {
-  const busy = ev => Math.min(...Object.keys(b.sides).map(sd => b.units.filter(u => { const p = unitAt(u, ev.t); return u.side === sd && p && u.type !== 'artillery' && ['firing', 'charge', 'skirmish'].includes(p.state); }).length));
+  const busy = ev => Math.min(...Object.keys(b.sides).map(sd => b.units.filter(u => { const p = unitAt(u, ev.t); return u.side === sd && p && u.type !== 'artillery' && u.type !== 'ship' && ['firing', 'charge', 'skirmish'].includes(p.state); }).length));
   return b.events.reduce((best, e) => (e.at && busy(e) > busy(best) ? e : best), b.events.find(e => e.at) ?? b.events[0]);
 };
 
@@ -181,7 +181,7 @@ async function drawTable(g, CW, CH, o) {
   const drawn = [];
   for (const { u, look, x, y } of named.sort((a, c) => c.p.strength - a.p.strength)) {
     if (drawn.length >= 9) break;
-    const c = counter((u.short ?? u.name).toUpperCase(), look, 13, false, false, 1, u.type === 'armor');
+    const c = counter((u.short ?? u.name).toUpperCase(), look, 13, false, false, 1, u.type === 'armor' ? 'armor' : u.type === 'ship' ? 'ship' : null);
     const cx = x - c.w / 2, cy = y - 30 - c.h, r = [cx - 4, cy - 4, cx + c.w + 4, cy + c.h + 4];
     if (r[0] < 0 || r[2] > CW || r[1] < 0 || [...drawn, ...boxes].some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
     drawn.push(r); g.drawImage(c.c, cx - c.pad, cy - c.pad);

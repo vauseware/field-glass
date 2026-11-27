@@ -110,9 +110,23 @@ function over(ctx, V) {
 
 // A unit as a solid block in its side's colour under a navy rule. Standing, it flies a flag in its side's colour whose
 // cut names the arm: square for foot, swallow-tailed for horse, a pennant for militia and riflemen; guns fly none.
-// Moving, the point takes the flag's place.
+// Moving, the point takes the flag's place. A ship is a hull in its side's colour with a dot for each mast, flying the
+// flag from its bow at anchor and trailing a wake under way.
 function unit(ctx, U) {
   const { side } = U, col = U.gone ? '#a4a39c' : U.mil ? side.light ?? side.color : side.color;
+  if (U.ship) {
+    const L = P.clamp(120 * U.z, 24, 40), st = M.state(U), on = st === 'march' || st === 'charge' || st === 'retreat';
+    M.ships(ctx, U, L, i => {
+      if (on) M.wake(ctx, L, INK, 0.5);
+      M.hull(ctx, L); ctx.fillStyle = U.gone ? PAPER : col; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = U.gone ? col : INK; if (st === 'rout') ctx.setLineDash([3, 2]); ctx.stroke(); ctx.setLineDash([]);
+      if (U.gone) return;
+      ctx.fillStyle = '#f6f2e6'; ctx.beginPath(); for (const f of [0.28, 0.5, 0.72]) { ctx.moveTo(1.5, L * f - 2); ctx.arc(0, L * f - 2, 1.5, 0, 7); } ctx.fill();
+      if (on && (!i || U.p.state !== 'column')) M.point(ctx, st, { ink: INK, halo: 'rgba(238,233,216,0.9)', base: -2.5 });
+      else if (st === 'stand') { ctx.beginPath(); ctx.moveTo(0, -2.5); ctx.lineTo(0, -11.5); ctx.stroke(); ctx.fillStyle = col; ctx.fillRect(0, -11.5, 7.5, 5.5); ctx.lineWidth = 1; ctx.strokeRect(0, -11.5, 7.5, 5.5); }
+    });
+    return;
+  }
   ctx.save(); ctx.translate(U.x, U.y); ctx.rotate(U.a);
   const st = M.block(ctx, U, { col, ink: INK, paper: PAPER, rule: true, cav: 'slash' });
   ctx.fillStyle = INK; ctx.strokeStyle = INK;
@@ -179,12 +193,14 @@ export default {
   },
   legend: {
     rise: () => 13, // the flag's staff
+    waterFill: SEA,
     text: {
       infantry: b => `Infantry, a block in its side’s colour under a square flag. Each pale dot is ${b.menPerDot} men; the rows are ranks.`,
       facing: () => 'The navy rule is the front rank, the way the unit faces. A unit standing flies its flag; on the move a point takes its place.',
       militia: () => 'Militia and riflemen: the lighter shade in a broken outline, under a pennant.',
       cavalry: () => 'Cavalry: a slash across the block, under a swallow-tailed flag. Taller dots, a mounted man each.',
       artillery: () => 'Artillery, with its guns. It flies no flag.',
+      shipUnit: () => 'Ship: a hull in its side’s colour with a dot for each mast, flying its flag at anchor. Under way, a point and a wake.',
       rout: () => 'Broken and running: the block in pieces, its flag gone.',
       surrender: () => 'Surrendered: an empty grey frame, its flag gone.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s colour.`,
