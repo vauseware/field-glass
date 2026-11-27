@@ -562,8 +562,9 @@ for id, p1, p2 in (("g255a", (13700, -4000), (14000, -2500)), ("g255b", (15500, 
 lose("g255a", A("05:00"), A("12:00"), 300); lose("g255b", A("05:00"), A("12:00"), 300)
 for id in ("g31l", "g84l"): fire(id, A("05:00"), A("06:00"))
 legs("g31l", (B("16:00"), B("19:00"), (17700, -2800), 180, "line"), (D(15, "09:30"), D(15, "11:30"), (17500, -800), 180, "line"), moving=g)
-# the tip: the 31st, the 5th Landwehr and the 192nd march out by the roads to the base; the 192nd's rearguard and a
-# regiment of the 5th Landwehr are caught by the closing of the gap
+# the tip: the 31st, the 5th Landwehr and the 192nd march out by the roads to the base. The 192nd's second half gets
+# through Vigneulles at 12.30 and out past Hattonville before the gap shuts; the 66th Landwehr is caught at Vigneulles
+# by the 26th Division, and the 5th Landwehr's third regiment at Heudicourt by the French 39th, which blocks that road
 TIP_OUT = [P['creue'], P['vigneulles'], P['st_benoit'], (-1500, 6600)]
 legs("g31", (A("11:00"), A("17:30"), P['vigneulles'], 40, "column"), moving=g); go("g31", A("17:31"), A("20:30"), [P['st_benoit'], (-1500, 6900)], 0, "line", g)
 fire("g5l65", A("06:00"), A("07:00")); go("g5l65", A("11:00"), A("15:00"), [P['heudicourt'], P['vigneulles']], 40, "column", g)
@@ -573,8 +574,8 @@ go("g5l66", B("01:00"), B("02:30"), [off(P['vigneulles'], -200, -500)], 30, "lin
 fire("g5l3", A("06:00"), A("07:00")); go("g5l3", A("13:00"), A("22:00"), [(-12500, -9500), P['buxerulles'], off(P['heudicourt'], -400, 300)], 40, "line", g)
 at("g5l3", B("06:00"), state="surrender"); hide("g5l3", B("12:00"))
 fire("g192a", A("06:00"), A("08:00")); go("g192a", A("13:00"), A("23:00"), R_TIP[1:] + TIP_OUT[1:], 0, "line", g)
-fire("g192b", A("06:00"), A("08:00")); go("g192b", A("17:00"), B("01:30"), [P['buxerulles'], P['creue'], off(P['vigneulles'], 300, -300)], 20, "line", g)
-at("g192b", B("02:30"), state="surrender"); hide("g192b", B("12:00"))
+fire("g192b", A("06:00"), A("08:00")); go("g192b", A("17:00"), B("00:30"), [P['buxerulles'], P['creue'], P['vigneulles']], 20, "line", g)
+go("g192b", B("00:31"), B("04:30"), [P['hattonville'], P['woel'], (-3000, 9000)], 0, "line", g)
 smoke(P['buxerulles'], A("14:00"), B("02:00"), rate=6, spread=250); smoke(P['creue'], A("18:00"), B("04:00"), rate=6, spread=250)  # supplies burnt [CMH; places inferred]
 # the west face: the 13th Landwehr in front of the 26th, the 35th Austro-Hungarian Division in front of the French
 for id in ("g13l60", "g13l82", "g13l3"): fire(id, A("08:00"), A("09:30"))
@@ -671,6 +672,10 @@ assert sum(lost(id, D(13, "12:00")) for id in ("i18", "i16", "i28", "i26")) == 5
 assert lost("i168", D(12, "07:00")) > 200, "the 168th lost more than 200 in the Bois de la Sonnard"
 assert lost("g10_6", D(12, "07:00")) == 300 + 600, "300 prisoners to the 168th and 600 more to the units following"
 assert lost("g35a", D(13, "00:00")) + lost("g35b", D(13, "00:00")) == 3300, "the 35th Austro-Hungarian Division lost about 3,300 on the 12th"
+# The prisoners: the 26th took about 2,400 [NEF], so what surrenders to it at Vigneulles and the 13th Landwehr's losses
+# on the 12th stay inside that; the 1st took 1,195 [FD]; the French II Colonial Corps about 4,000 [WP].
+assert strength("g5l66", B("03:00")) + lost("g13l60", B("00:00")) + lost("g13l82", B("00:00")) <= 2400, "more than the 26th Division's bag"
+assert strength("g398_3", A("05:50")) <= 1195 and strength("g5l3", B("06:00")) <= 4000
 assert BASE["t326n"][6] + BASE["t326"][6] == 77 and BASE["t327"][6] + BASE["t327p"][6] + BASE["t304r"][6] == 77, "two battalions of 77 Renaults, 25 of the 327th's in brigade reserve"
 assert BASE["tschn"][6] == 12 and BASE["tstch"][6] == 6, "6 Saint-Chamond and 12 Schneider with the 327th"
 assert BASE["cav2"][6] == 240, "at most 240 fighting men"
@@ -725,7 +730,7 @@ CHAPTERS = [
     (D(12, "19:30"), "Straight through to Vigneulles", "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.56.", (-11000, 4500), 13000, 120, "7.30 p.m."),
     (D(12, "21:30"), "The Grande Tranchée de Calonne", "From 8.10 the brigade was alerted and formed in column, and by 9.30 its advance troops are on the Grande Tranchée de Calonne, the straight forest road south-east to Hattonchâtel, with the 102nd Infantry leading. The night is dark and wet; the moon, near first quarter, is behind the cloud and sets about midnight. The 102nd has about 10 km to go. The 52nd Brigade pushes on beside it past La Chanot Bois, and the Germans fall back to Saint-Maurice.", (-11500, 4000), 8000, 120, "9.30 p.m."),
     (D(12, "22:00"), "Astride the road", "From the south, the 1st Division went on at 5.45 through the Bois de Nonsard and the Bois de Vigneulles, taking the German light-railway road at 7.45. By 10 a company of the 28th Infantry is astride the Vigneulles–Saint-Benoît road, the 26th and 16th Infantry on its flanks, across a road out of the tip. A brigade of the 3rd Division is hurried to the 1st's left in the night.", (-2500, -500), 7000, 300, "10.00 p.m."),
-    (D(13, "02:00"), "Hattonchâtel", "Friday 13 September, 'around 0200'. The head of the 102nd storms into Hattonchâtel, on the edge of the escarpment, which the enemy has set on fire, and takes a loaded truck train. Vigneulles lies 'a kilometer to the south and a hundred meters below', and before 3 the regiment marches into the blazing village and sends patrols south toward Creuë and Heudicourt. The Germans still coming up the road from the tip are cut off.", (-6000, 1300), 4000, 120, "2.00 a.m."),
+    (D(13, "02:00"), "Hattonchâtel", "Friday 13 September, 'around 0200'. The head of the 102nd storms into Hattonchâtel, on the edge of the escarpment, which the enemy has set on fire, and takes a loaded truck train. Vigneulles lies 'a kilometer to the south and a hundred meters below', and before 3 the regiment marches into the blazing village and sends patrols south toward Creuë and Heudicourt. Some of the Germans still coming up the road from the tip are cut off.", (-6000, 1300), 4000, 120, "2.00 a.m."),
     (D(13, "07:15"), "The salient closed", "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. Bamford sent word about 9, and at 9.30 his message read 'Objective reached, held by 26th Division'. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.", (-5600, 1500), 5000, 120, "7.15 a.m."),
     (D(13, "15:00"), "Counter-attacks", "In the afternoon two fresh German divisions counter-attack the 5th Division; small parties get into the Bois Gérard, and by midnight the line is not much changed. The 2nd beats off two strong counter-attacks near Thiaucourt and the 89th watches the 2nd's advance cut 'to ribbons'; artillery stops the 42nd and 89th. Practically every objective is gained by evening, and the 82nd is in Norroy. Saint-Mihiel fell to the French 26th Division this morning (Wikipedia has the French entering on the 15th). The 107th and 28th Reserve Divisions hold the Combres heights 'long enough to allow most of the defenders around St. Mihiel to escape'.", (8500, -1500), 10000, 300, None),
     (D(14, "10:00"), "The sky clears", "Saturday. On the 12th and 13th 'low clouds, heavy rain, and high winds' kept most of the 1,481 Allied aircraft on the ground. Today the weather clears and they are up 'in large numbers', flying the first photographic reconnaissance. The bomb bursts this map drew on the 12th and 13th, round the Vigneulles roads, at the Chambley rail yards and at Mars-la-Tour, stand for that bombing; their times are not recorded, and the aircraft are not drawn. In all the Americans lost 53 planes, and the Allies shot down 12 balloons and over 60 aircraft. Woël is taken and the line is dug in; another counter-attack on the 5th is beaten off.", (-3000, 6500), 18000, 600, None),
