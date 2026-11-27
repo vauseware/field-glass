@@ -1,5 +1,5 @@
 // Battle playback: play and pause, Space, the scrubber, the arrow keys, speed, Follow and Time-lapse by key, and the Legend
-// dialog from "L = legend" on the bar and the l key, and Sources in the drawer.
+// dialog from "L legend" on the bar and the l key, and Sources in the drawer.
 // Run: bash fg.sh drive <dir> journeys/playback.cjs [battle id, default cowpens]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, id = 'cowpens'] = process.argv.slice(2);
@@ -42,7 +42,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const shown = await p.evaluate(() => ['#home', '#legend-label'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.checkVisibility() && r.width >= 44 && r.height >= 44 ? (el.closest('#bar') ? 'on the bar' : 'elsewhere') : 'missing'}`; }));
   ok(shown.join() === '#home on the bar,#legend-label on the bar' && !(await p.$('#legend-btn')), `with the drawer shut during play, ${shown.join(', ')}; no Legend button on the bar`);
   await p.click('#legend-label'); await wait(300);
-  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), '"L = legend" opens the Legend dialog with entries'); await shot('3-legend');
+  ok(await p.$eval('#legend-dlg', d => d.open && document.querySelector('#legend-list').children.length > 0), '"L legend" opens the Legend dialog with entries'); await shot('3-legend');
   await p.keyboard.press('Escape'); await wait(200);
   const lk = await p.evaluate(() => document.querySelector('#legend-dlg').open);
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('l'); await wait(200);

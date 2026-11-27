@@ -76,8 +76,8 @@ open, `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel 
 **Leave immersive** at the top right, `i` or Esc brings the panels back exactly as they were. The button fades
 after 3 s without a pointer or key and returns on either.
 
-On the bar, "K = shortcuts, L = legend" names the two keys that open the dialogs; a click on either half does the
-same. **Legend** lists only the symbols the battle uses. The keys, as the shortcuts panel
+On the bar, a K key cap over "keys" and an L key cap over "legend" name the two keys that open the dialogs; a click on
+either does the same. **Legend** lists only the symbols the battle uses. The keys, as the shortcuts panel
 lists them from `SHORTCUTS` in `app.js`:
 
 | Key | Does |
@@ -236,7 +236,7 @@ than a day; one battle uses one form throughout.
 | `sides` | `{ id: { name, color, light, dark, wax?, tracer? } }`; `wax` and `tracer` (`[r, g, b]`) are a side's chinagraph and tracer colours in the `ww2` skin |
 | `units[]` | `id, side, name, short?, commander, type, strength, guns?, loose?, ranks?, keys[]`; `short` is the map label; `loose` keeps a unit in open order; `ranks` defaults to 2 |
 | `keys[]` | `{ t, x, y, h, state, strength }`; omitted fields carry forward from the previous key |
-| `events[]` | `{ t, title, text, at: [x, y], view, speed, when }` captions; the story gives `t` to the nearest hour ("About 3 PM") unless `when` holds a time the sources record; `at` and `view` (metres across) steer the auto-camera; `speed` sets the playback rate for that chapter while Follow is on (each chapter resets to the battle's `speed`) |
+| `events[]` | `{ t, title, text, at: [x, y], view, speed, when }` captions; the story gives `t` to the nearest hour ("About 3 PM") unless `when` holds a time the sources record; `at` and `view` (metres across) steer the auto-camera; `speed` sets the playback rate for that chapter while Follow is on (each chapter resets to the battle's `speed`); `narration` is the script read aloud, when it is not `text`; `joined: true` makes the chapter's line wait for the line before it to end, and its title and caption wait with it (docs/specs/narration.md) |
 | `features[]` | `{ type: road|creek|fence|works|trench, name, pts }` lines, `{ type: redoubt|battery|ship|camp|water, poly }` polygons (`water` draws a shoreline the modern ground no longer shows), `{ type: smoke, at, rate, spread }` a burning town or ship, `{ type: airstrike, at, spread, h, from, until }` aircraft bombing round `at` (radius `spread` m, flying on heading `h`), cosmetic like smoke, `{ type: drop, kind: para|glider, zone, h, craft, units, from, until }` an airborne landing (`zone` is the polygon where the men came down, `h` the run-in heading, `craft` the aircraft or gliders, `from` and `until` the first and last man or glider down; each of `units` must stay `hidden` until its first visible key at or after `until`, where it has formed, and is in one drop only; the skin's `air` hook draws the transports, canopies or gliders and the men walking in; [ADR-0011](docs/adr/0011-airborne-drops.md), [ADR-0013](docs/adr/0013-gliders-at-the-transports-pace.md)), or `{ name, at, rot }` labels; `from` and `until` show a feature only between those times, which is how siege lines get dug |
 | `tints[]` | `{ from, until, color }` weather washes over the whole map, such as a snowstorm, fading in and out over ten minutes |
 | `trees` | `density` in trees per square metre; `clear` is a list of polygons left bare, such as a summit |

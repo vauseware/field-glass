@@ -165,7 +165,7 @@ events = [
     (D("00:00"), "Digging on Breed's Hill", "Work begins at midnight: a redoubt eight rods square with walls six feet high, laid out by Colonel Gridley. Prescott twice walks down to the shore to listen to the Somerset's watch calling 'All's well'. The moon is four days past full.", [19, -17], 700),
     (D("04:00"), "The Lively opens fire", "At first light a sentry on the Lively sees the new works. Without orders she springs her cable and opens fire. Copp's Hill and the other ships join in. One man, Asa Pollard, is killed; Prescott walks the parapet to steady the rest.", [200, -250], 1500),
     (D("09:00"), "The breastwork", "Prescott sees the redoubt can be turned on its left and runs a breastwork a hundred yards north to a slough. The flood tide brings floating batteries up to rake the Neck. At nine his officers ask to be relieved; he refuses, and sends Major Brooks to Cambridge for reinforcements on foot, since Putnam has taken the horses.", [60, 60], 900),
-    (D("11:30"), "Boston parades", "Gage, Howe, Clinton and Burgoyne decide to land at Moulton's Point and attack the works in front. The light infantry, grenadiers and four regiments parade at half past eleven and embark at Long Wharf and the North Battery in twenty-eight barges.", [420, -500], 1800),
+    (D("11:30"), "Boston parades", "Gage, Howe, Clinton and Burgoyne decide to land at Moulton's Point and attack the works in front. The light infantry, grenadiers and four regiments parade at half past eleven and embark at Long Wharf and the North Battery in twenty-eight barges.", [420, -500], 1800, 5),
     (D("12:50"), "The landing", "About one o'clock the first wave, fifteen hundred men, lands unopposed at Moulton's Point and forms three lines on Morton's Hill. Howe looks at the works, sends back for more troops, and lets the men eat their dinner.", [420, 0], 1200),
     (D("13:00"), "The rail fence", "Knowlton's two hundred Connecticut men take post six hundred feet behind the redoubt at a rail fence running to the Mystic. They build a second fence beside it and stuff the gap with new-mown hay. Three small flèches are dug across the open ground between the fence and the breastwork.", [100, 250], 900),
     (D("14:20"), "The Neck under fire", "Ward has sent Stark's and Reed's New Hampshire regiments. They cross the Neck under the fire of the Glasgow, the Symmetry and the floating batteries, Stark at a walk: 'one fresh man in action is worth ten fatigued ones'. He puts his left on the Mystic beach behind a stone wall thrown up at low water, and plants a stake a hundred feet in front of the fence.", [-800, 750], 1600),
@@ -182,6 +182,10 @@ events = [
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
 # officer's letter or dispatch of the 1770s, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {'The breastwork', 'The first assault'}
+
 NARRATION = {
     "The march from Cambridge": "At nine o'clock on the night of the sixteenth of June, after a prayer upon Cambridge Common, Colonel Prescott marched about a thousand Massachusetts men, with entrenching tools and two field pieces, over Charlestown Neck. Upon Bunker Hill the officers disputed for the space of an hour which hill to fortify; they chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
     "Digging on Breed's Hill": "The work was begun at midnight upon a redoubt eight rods square, its walls six feet high, as Colonel Gridley had laid it out. Prescott twice walked down to the shore, to listen to the watch of the Somerset calling 'All's well'; the moon was four days past the full.",
@@ -228,7 +232,7 @@ battle = dict(
     sides=dict(american=dict(name="Americans (Prescott, Putnam)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                british=dict(name="British (Howe, Pigot)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
     features=features, units=units,
-    events=[dict(t=e[0], title=e[1], text=e[2], narration=NARRATION[e[1]], at=e[3], view=e[4], **({"speed": e[5]} if len(e) > 5 else {})) for e in events],
+    events=[dict(t=e[0], title=e[1], text=e[2], narration=NARRATION[e[1]], **({"joined": True} if e[1] in JOINED else {}), at=e[3], view=e[4], **({"speed": e[5]} if len(e) > 5 else {})) for e in events],
     outcome={"result": "British victory, at heavy cost", "losses": [["american", "115 killed, 305 wounded, 30 captured, Warren among the dead."], ["british", "226 killed, 828 wounded: about two in five of those engaged."]], "note": "American figures are from Ward's orderly book, British from Gage's return. Clinton: 'A few more such victories would have shortly put an end to British dominion in America.'"},
     sources=[
         "Richard Frothingham, <i>History of the Siege of Boston</i> (1849), chapters IV and V: the march, the redoubt 'eight rods square', the breastwork a hundred yards north, the fence six hundred feet behind the redoubt, the landing about one, the battle 'about half past three' to five, the Neck under the fire of the Glasgow, the Symmetry and the floating batteries, and the loss tables by regiment.",

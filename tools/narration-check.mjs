@@ -42,17 +42,42 @@ function numbersMissing(text, script) {
   return missing;
 }
 
+const ROMAN = { I: 1, V: 5, X: 10, L: 50 }; // "V Corps", "LXXXIV Corps"
+// "one", "first" and "second" are left out: they are as often "one of the guns", "first light" and "a second time".
+const COUNTS = [...ONES.slice(2), ...TENS.slice(2), 'hundred', 'thousand'];
+const SPOKEN_NUMBERS = new Set([...COUNTS, ...COUNTS.map(ordinal), 'one', 'first', 'second']); // a capitalised one is a number, not a name
+const NUMBER_WORD = new RegExp(`(?<= )(\\d[\\d,]*|(?:${TENS.slice(2).join('|')})-[a-z]+|${[...COUNTS, ...COUNTS.map(ordinal)].filter(w => w !== 'second').join('|')})(?= )`, 'g');
+
+// A brief chapter's script may leave facts out but never add one: every number in `script` is said in `text`.
+function numbersAdded(text, script) {
+  const plain = s => ` ${s.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ')} `;
+  const forms = [...plain(text).matchAll(NUMBER_WORD)].map(m => m[1]);
+  const digits = text.replace(/\b(\d+)\.(\d+)\b/g, '$1.$2 $1$2') // "8.8 cm" is said "eighty-eight"
+    .replace(/\b[IVXL]+\b/g, r => String([...r].reduce((n, c, i) => { const v = ROMAN[c]; return n + (v < (ROMAN[r[i + 1]] ?? 0) ? -v : v); }, 0)));
+  for (const m of digits.matchAll(/\b(\d{1,2})[:.](\d{2})\b|\b(\d[\d,]*)(st|nd|rd|th|s)?\b/g)) {
+    if (m[1]) { const h = +m[1] % 12 || 12; forms.push(under100(+m[1]), under100(h), under100((h % 12) + 1), under100(+m[2]), under100(60 - +m[2])); continue; }
+    const n = +m[3].replace(/,/g, '');
+    forms.push(m[3], m[3].replace(/,/g, ''), `${under100(Math.floor(n / 100))} ${under100(n % 100)}`);
+    for (const w of sayings(n)) forms.push(w, bare(w), ordinal(w), bare(ordinal(w)), `${w}s`);
+  }
+  let said = plain(script);
+  for (const f of forms.filter(Boolean).sort((a, b) => b.length - a.length)) said = said.replace(new RegExp(`(?<= )${f.replace(/ /g, '\\s+')}(?= )`, 'g'), ' ');
+  return [...said.matchAll(NUMBER_WORD)].map(m => m[1]);
+}
+
 const SLANG = new Set(['Boche', 'Hun', 'Huns', 'Jerry', 'Jerries', 'Kraut', 'Krauts', 'Yank', 'Yanks', 'Tommy', 'Tommies']); // quoted in a source, never said
 
-const SAID_AS = [[/\bSaint\b/g, 'St'], [/\bLieutenant\b/g, 'Lt'], [/\bSergeant\b/g, 'Sgt'], [/\bCaptain\b/g, 'Capt']]; // a title spelt out for the ear
+const SAID_AS = [[/\bSaint\b/g, 'St'], [/\bLieutenant\b/g, 'Lt'], [/\bSergeant\b/g, 'Sgt'], [/\bCaptain\b/g, 'Capt'], [/\bBrigadier\b/g, 'Brig'],
+  [/\bGeneral\b/g, 'Gen'], [/\bMajor\b/g, 'Maj'], [/\bColonel\b/g, 'Col'], [/\bUnited States\b/g, 'U.S']]; // a title spelt out for the ear
 
 // A capitalised name in `text`, not opening a sentence, is in `script`, its titles spelt out or not. Names that run together in `text` ("On Bunker
 // Hill Putnam tries") count as said when each word of them is.
-function namesMissing(text, script) {
+function namesMissing(text, script, numbers = new Set()) {
   const names = new Set();
-  for (const m of text.matchAll(/(?<![.;:!?]\s|^)\b([A-Z][a-z]+(?:['’][a-z]+)*(?:\s[A-Z][a-z]+(?:['’][a-z]+)*)*)/g)) names.add(m[1].replace(/['’]s$/, ''));
+  for (const m of text.matchAll(/(?<![.;:!?]\s|^|['‘"“])\b([A-Z][a-z]+(?:['’][a-z]+)*(?:\s[A-Z][a-z]+(?:['’][a-z]+)*)*)/g)) names.add(m[1].replace(/['’]s$/, ''));
   const short = s => SAID_AS.reduce((x, [word, abbr]) => x.replace(word, abbr), s), said = short(script);
-  return [...names].filter(n => !SLANG.has(n) && !said.includes(short(n)) && !short(n).split(' ').every(w => said.includes(w)));
+  return [...names].map(n => n.split(' ').filter(w => !numbers.has(w.toLowerCase().replace(/['’]s$/, '').replace(/-.*/, ''))).join(' ')).filter(Boolean)
+    .filter(n => !SLANG.has(n) && !said.includes(short(n)) && !short(n).split(' ').every(w => said.includes(w)));
 }
 
 export function spokenHash(...parts) { // as tools/narrate.py names a chapter's file
@@ -63,6 +88,12 @@ export function checkNarration(dir, raw, war) {
   const problems = [];
   for (const ev of raw.events ?? []) {
     if (!ev.narration) continue;
+    if (ev.brief) {
+      for (const n of numbersAdded(ev.text, ev.narration)) problems.push(`"${ev.title}": the brief narration says ${n}, which the text does not`);
+      const titled = ev.text.replace(/\b[A-Z]{2,}\b/g, w => w[0] + w.slice(1).toLowerCase()); // "CANTIGNY" in a quoted journal
+      for (const n of namesMissing(ev.narration, titled, SPOKEN_NUMBERS)) problems.push(`"${ev.title}": the brief narration names ${n}, which the text does not`);
+      continue;
+    }
     for (const n of numbersMissing(ev.text, ev.narration)) problems.push(`"${ev.title}": the narration does not say ${n}`);
     for (const n of namesMissing(ev.text, ev.narration)) problems.push(`"${ev.title}": the narration does not name ${n}`);
   }

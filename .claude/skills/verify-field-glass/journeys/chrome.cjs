@@ -96,19 +96,21 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const blur = () => p.evaluate(() => document.activeElement?.blur());
   const isOpen = sel => p.$eval(sel, el => el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'));
   const labels = await p.evaluate(() => ['#keys-label', '#legend-label'].map(s => { const b = document.querySelector(s), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
-    return { id: b.id, text: b.textContent.replace(/\s+/g, ' ').trim(), name: b.getAttribute('aria-label'), popup: b.getAttribute('aria-haspopup'), onBar: !!b.closest('#bar'),
+    const cap = b.querySelector('kbd'), cr = cap.getBoundingClientRect(), word = b.textContent.slice(cap.textContent.length).trim();
+    return { id: b.id, text: `${cap.textContent} ${word}`, capPx: parseFloat(getComputedStyle(cap).fontSize), capOver: cr.top + cr.height / 2 < r.top + r.height / 2, name: b.getAttribute('aria-label'), popup: b.getAttribute('aria-haspopup'), onBar: !!b.closest('#bar'),
       px: parseFloat(cs.fontSize), h: Math.round(r.height), top: Math.round(r.top), bare: cs.borderTopWidth === '0px' && cs.backgroundImage === 'none' && cs.backgroundColor === 'rgba(0, 0, 0, 0)' }; }));
-  const line = await p.evaluate(() => { const k = document.querySelector('#bar .keys'); return { text: k.textContent.replace(/\s+/g, ' ').trim(), after: k.previousElementSibling.id, before: k.nextElementSibling.className }; });
-  ok(line.text === 'K = shortcuts, L = legend' && line.after === 'home' && line.before === 'rule' && labels.every(l => l.onBar && l.top === labels[0].top && l.px >= 16 && l.h >= 44 && l.bare && l.popup === 'dialog')
+  const line = await p.evaluate(() => { const k = document.querySelector('#bar .keys'); return { width: Math.round(k.getBoundingClientRect().width), after: k.previousElementSibling.id, before: k.nextElementSibling.className }; });
+  line.text = labels.map(l => l.text).join(', ');
+  ok(line.text === 'K keys, L legend' && line.after === 'home' && line.before === 'rule' && line.width <= 96 && labels.every(l => l.onBar && l.top === labels[0].top && l.capOver && l.capPx >= 13 && l.px >= 12 && l.h >= 44 && l.bare && l.popup === 'dialog')
     && labels.map(l => l.name).join() === 'Keyboard shortcuts (k),Legend (l)',
-    `"${line.text}" is one line on the bar after #${line.after}, before the .${line.before}: ${labels.map(l => `#${l.id} "${l.name}" ${l.px} px, ${l.h} px high, top ${l.top}, no button dress ${l.bare}`).join('; ')}`);
+    `"${line.text}" sits on the bar after #${line.after}, before the .${line.before}, ${line.width} px wide: ${labels.map(l => `#${l.id} "${l.name}" cap ${l.capPx} px over a ${l.px} px word ${l.capOver}, ${l.h} px high, top ${l.top}, no button dress ${l.bare}`).join('; ')}`);
   await p.click('#keys-label'); await frames(2);
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
   const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'M', 'I', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
-    `"K = shortcuts" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
+    `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
   await blur(); await p.keyboard.press('k'); await frames(2); const k1 = await isOpen('#keys-dlg');
   await p.keyboard.press('Escape'); await frames(2); const k2 = await isOpen('#keys-dlg');

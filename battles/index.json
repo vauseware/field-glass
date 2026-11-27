@@ -4,7 +4,7 @@
   "name": "Bunker Hill, 17 Jun 1775",
   "date": "1775-06-17",
   "war": "American Revolutionary War",
-  "runtime": 984
+  "runtime": 999
  },
  {
   "id": "trenton-princeton",
@@ -116,7 +116,7 @@
   "name": "Fort Fisher, 13–15 Jan 1865",
   "date": "1865-01-13",
   "war": "Civil War",
-  "runtime": 925
+  "runtime": 930
  },
  {
   "id": "somme",
@@ -158,7 +158,7 @@
   "name": "Omaha Beach, 6 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 1025
+  "runtime": 1049
  },
  {
   "id": "arnhem",
