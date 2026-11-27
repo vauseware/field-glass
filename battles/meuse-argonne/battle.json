@@ -36579,38 +36579,45 @@
      "t": "1918-09-26 05:30",
      "x": -5800,
      "y": -7900,
-     "h": 8,
+     "h": 0,
      "state": "line",
      "strength": 70
     },
     {
      "t": "1918-09-26 07:00",
-     "x": -5700,
-     "y": -7150,
-     "h": 8,
+     "x": -5800,
+     "y": -7600,
+     "h": 0,
      "strength": 67
     },
     {
      "t": "1918-09-26 08:30",
-     "x": -5600,
-     "y": -6400,
-     "h": 8,
+     "x": -5800,
+     "y": -7300,
+     "h": 0,
      "state": "line",
      "strength": 64
     },
     {
      "t": "1918-09-26 11:59",
-     "x": -5600,
-     "y": -6400,
+     "x": -5800,
+     "y": -7300,
      "strength": 58
     },
     {
      "t": "1918-09-26 12:00",
-     "x": -5600,
-     "y": -6400,
+     "x": -5800,
+     "y": -7300,
      "state": "line",
-     "h": 27,
+     "h": 18,
      "strength": 58
+    },
+    {
+     "t": "1918-09-26 12:15",
+     "x": -5550,
+     "y": -6550,
+     "h": 18,
+     "strength": 57
     },
     {
      "t": "1918-09-26 12:30",
@@ -37036,218 +37043,409 @@
    ]
   },
   {
-   "id": "tfr79",
+   "id": "tfr37",
    "side": "american",
-   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 37th and 79th Divisions",
+   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 37th Division: half of the 100 with the 37th and 79th",
    "short": "French tanks",
    "commander": "",
    "type": "armor",
-   "strength": 100,
+   "strength": 50,
    "keys": [
     {
      "t": "1918-09-25 23:00",
-     "x": 1000,
-     "y": -8400,
+     "x": -700,
+     "y": -8600,
      "h": 0,
      "state": "line"
     },
     {
      "t": "1918-09-26 03:29",
-     "x": 1000,
-     "y": -8400
+     "x": -700,
+     "y": -8600
     },
     {
      "t": "1918-09-26 03:30",
-     "x": 1000,
-     "y": -8400,
-     "h": 328,
+     "x": -700,
+     "y": -8600,
+     "h": 0,
      "state": "line"
     },
     {
-     "t": "1918-09-26 04:15",
-     "x": 650,
-     "y": -7850,
-     "h": 328
-    },
-    {
      "t": "1918-09-26 05:00",
-     "x": 300,
-     "y": -7300,
+     "x": -700,
+     "y": -7500,
      "h": 0,
      "state": "line"
     },
     {
      "t": "1918-09-26 05:29",
-     "x": 300,
-     "y": -7300
+     "x": -700,
+     "y": -7500
     },
     {
      "t": "1918-09-26 05:30",
-     "x": 300,
-     "y": -7300,
+     "x": -700,
+     "y": -7500,
+     "h": 357,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 06:52:30",
+     "x": -750,
+     "y": -6525,
+     "h": 357
+    },
+    {
+     "t": "1918-09-26 08:15",
+     "x": -800,
+     "y": -5550,
+     "h": 357
+    },
+    {
+     "t": "1918-09-26 09:37:30",
+     "x": -850,
+     "y": -4575,
+     "h": 357
+    },
+    {
+     "t": "1918-09-26 11:00",
+     "x": -900,
+     "y": -3600,
+     "h": 346,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 13:20",
+     "x": -1100,
+     "y": -2800,
+     "h": 346
+    },
+    {
+     "t": "1918-09-26 15:40",
+     "x": -1300,
+     "y": -2000,
+     "h": 346
+    },
+    {
+     "t": "1918-09-26 18:00",
+     "x": -1500,
+     "y": -1200,
      "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1918-10-01 06:00",
+     "x": -1500,
+     "y": -1200
+    }
+   ]
+  },
+  {
+   "id": "tfr79",
+   "side": "american",
+   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 79th Division: half of the 100 with the 37th and 79th",
+   "short": "French tanks",
+   "commander": "",
+   "type": "armor",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1918-09-25 23:00",
+     "x": 2000,
+     "y": -7600,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 03:29",
+     "x": 2000,
+     "y": -7600
+    },
+    {
+     "t": "1918-09-26 03:30",
+     "x": 2000,
+     "y": -7600,
+     "h": 3,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 04:15",
+     "x": 2050,
+     "y": -6700,
+     "h": 3
+    },
+    {
+     "t": "1918-09-26 05:00",
+     "x": 2100,
+     "y": -5800,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 05:29",
+     "x": 2100,
+     "y": -5800
+    },
+    {
+     "t": "1918-09-26 05:30",
+     "x": 2100,
+     "y": -5800,
+     "h": 5,
      "state": "line"
     },
     {
      "t": "1918-09-26 07:40",
-     "x": 300,
-     "y": -6467,
-     "h": 0
+     "x": 2167,
+     "y": -5067,
+     "h": 5
     },
     {
      "t": "1918-09-26 09:50",
-     "x": 300,
-     "y": -5633,
-     "h": 0
+     "x": 2233,
+     "y": -4333,
+     "h": 5
     },
     {
      "t": "1918-09-26 12:00",
-     "x": 300,
-     "y": -4800,
-     "h": 15,
+     "x": 2300,
+     "y": -3600,
+     "h": 356,
      "state": "line"
     },
     {
      "t": "1918-09-26 13:50",
-     "x": 500,
-     "y": -4067,
-     "h": 15
+     "x": 2267,
+     "y": -3067,
+     "h": 356
     },
     {
      "t": "1918-09-26 15:40",
-     "x": 700,
-     "y": -3333,
-     "h": 15
+     "x": 2233,
+     "y": -2533,
+     "h": 356
     },
     {
      "t": "1918-09-26 17:30",
-     "x": 900,
-     "y": -2600,
-     "h": 0,
+     "x": 2200,
+     "y": -2000,
+     "h": 315,
      "state": "line"
     },
     {
-     "t": "1918-09-26 17:59",
-     "x": 900,
-     "y": -2600
-    },
-    {
      "t": "1918-09-26 18:00",
-     "x": 900,
-     "y": -2600,
-     "h": 350,
+     "x": 1700,
+     "y": -1500,
+     "h": 315,
      "state": "line"
     },
     {
      "t": "1918-09-26 18:45",
-     "x": 700,
-     "y": -1500,
-     "h": 170,
+     "x": 900,
+     "y": -700,
+     "h": 144,
      "state": "retreat"
     },
     {
+     "t": "1918-09-26 19:15",
+     "x": 1600,
+     "y": -1650,
+     "h": 144
+    },
+    {
      "t": "1918-09-26 19:45",
-     "x": 900,
+     "x": 2300,
      "y": -2600,
      "h": 0,
      "state": "line"
     },
     {
      "t": "1918-10-01 06:00",
-     "x": 900,
+     "x": 2300,
      "y": -2600
     }
    ]
   },
   {
-   "id": "tfr91",
+   "id": "tfr91a",
    "side": "american",
-   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division",
+   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 182nd Brigade: half of the 100 with the 91st",
    "short": "French tanks",
    "commander": "",
    "type": "armor",
-   "strength": 100,
+   "strength": 50,
    "keys": [
     {
      "t": "1918-09-25 23:00",
-     "x": -3400,
-     "y": -9300,
+     "x": -4300,
+     "y": -8600,
      "h": 0,
      "state": "line"
     },
     {
      "t": "1918-09-26 03:29",
-     "x": -3400,
-     "y": -9300
+     "x": -4300,
+     "y": -8600
     },
     {
      "t": "1918-09-26 03:30",
-     "x": -3400,
-     "y": -9300,
-     "h": 6,
+     "x": -4300,
+     "y": -8600,
+     "h": 0,
      "state": "line"
     },
     {
      "t": "1918-09-26 05:00",
-     "x": -3300,
-     "y": -8300,
+     "x": -4300,
+     "y": -7500,
      "h": 345,
      "state": "line"
     },
     {
      "t": "1918-09-26 05:29",
-     "x": -3300,
-     "y": -8300
+     "x": -4300,
+     "y": -7500
     },
     {
      "t": "1918-09-26 05:30",
-     "x": -3300,
-     "y": -8300,
-     "h": 0,
+     "x": -4300,
+     "y": -7500,
+     "h": 3,
      "state": "line"
     },
     {
      "t": "1918-09-26 07:40",
-     "x": -3300,
-     "y": -7467,
-     "h": 0
+     "x": -4267,
+     "y": -6833,
+     "h": 3
     },
     {
      "t": "1918-09-26 09:50",
-     "x": -3300,
-     "y": -6633,
-     "h": 0
+     "x": -4233,
+     "y": -6167,
+     "h": 3
     },
     {
      "t": "1918-09-26 12:00",
-     "x": -3300,
-     "y": -5800,
-     "h": 349,
+     "x": -4200,
+     "y": -5500,
+     "h": 350,
      "state": "line"
     },
     {
      "t": "1918-09-26 14:00",
-     "x": -3500,
-     "y": -4800,
-     "h": 349
+     "x": -4400,
+     "y": -4400,
+     "h": 350
     },
     {
      "t": "1918-09-26 16:00",
-     "x": -3700,
-     "y": -3800,
-     "h": 349
+     "x": -4600,
+     "y": -3300,
+     "h": 350
     },
     {
      "t": "1918-09-26 18:00",
-     "x": -3900,
-     "y": -2800,
+     "x": -4800,
+     "y": -2200,
      "h": 345,
      "state": "line"
     },
     {
      "t": "1918-10-01 06:00",
-     "x": -3900,
-     "y": -2800
+     "x": -4800,
+     "y": -2200
+    }
+   ]
+  },
+  {
+   "id": "tfr91b",
+   "side": "american",
+   "name": "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 181st Brigade: half of the 100 with the 91st",
+   "short": "French tanks",
+   "commander": "",
+   "type": "armor",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1918-09-25 23:00",
+     "x": -2900,
+     "y": -8900,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 03:29",
+     "x": -2900,
+     "y": -8900
+    },
+    {
+     "t": "1918-09-26 03:30",
+     "x": -2900,
+     "y": -8900,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 05:00",
+     "x": -2900,
+     "y": -7700,
+     "h": 345,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 05:29",
+     "x": -2900,
+     "y": -7700
+    },
+    {
+     "t": "1918-09-26 05:30",
+     "x": -2900,
+     "y": -7700,
+     "h": 355,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 07:40",
+     "x": -2967,
+     "y": -6867,
+     "h": 355
+    },
+    {
+     "t": "1918-09-26 09:50",
+     "x": -3033,
+     "y": -6033,
+     "h": 355
+    },
+    {
+     "t": "1918-09-26 12:00",
+     "x": -3100,
+     "y": -5200,
+     "h": 351,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-26 14:00",
+     "x": -3267,
+     "y": -4100,
+     "h": 351
+    },
+    {
+     "t": "1918-09-26 16:00",
+     "x": -3433,
+     "y": -3000,
+     "h": 351
+    },
+    {
+     "t": "1918-09-26 18:00",
+     "x": -3600,
+     "y": -1900,
+     "h": 345,
+     "state": "line"
+    },
+    {
+     "t": "1918-10-01 06:00",
+     "x": -3600,
+     "y": -1900
     }
    ]
   },
@@ -41658,7 +41856,318 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "1918-09-25 23:30",
+   "title": "The heavy guns",
+   "text": "Wednesday 25 September 1918. Pershing's First Army has nine divisions on a front of about 30 km between the Argonne forest and the Meuse, five of them new to battle; eight are on this map, and the 77th is off it to the west, in the forest. At 11.30 the heavy corps and army artillery opens, half an hour before D day. The 79th's field order, issued at 1.30 that afternoon, gave neither D day nor H hour, and its two leading regiments marched for the line at seven.",
+   "at": [
+    0,
+    -4000
+   ],
+   "view": 24000,
+   "speed": 300,
+   "when": "11.30 p.m."
+  },
+  {
+   "t": "1918-09-26 02:30",
+   "title": "2,711 guns",
+   "text": "At 2.30 a.m. 2,711 guns open three hours of preparatory fire. In Truman's words, 'the sky was red from one end to the other'. Behind the German front lie four belts of works, 15 to 24 km deep; the third, the Kriemhilde Stellung, runs along the top of this map, and the plan is to break through it, 16 km, on the first day. Montfaucon's butte, about 336 m, is the German observatory over the whole sector. At two the 79th began relieving the 129th Infantry's outpost battalion.",
+   "at": [
+    0,
+    -4000
+   ],
+   "view": 24000,
+   "speed": 120,
+   "when": "2.30 a.m."
+  },
+  {
+   "t": "1918-09-26 05:30",
+   "title": "H hour",
+   "text": "H hour all along the front at 5.30, an hour before sunrise, in fog. In front of the 79th the barrage moves north in 100-metre bounds every four minutes; in front of the 91st, 100 yards every five. On the left the 35th's 138th goes round both flanks of the Butte de Vauquois, mine-cratered since 1915, while G Company mops up the hill. On the right the 33d crosses the Forges brook, 'a spongy shell-torn morass', on boards, and the 4th advances by compass. The army has 419 tanks and 840 aircraft.",
+   "at": [
+    0,
+    -4000
+   ],
+   "view": 24000,
+   "speed": 120,
+   "when": "5.30 a.m."
+  },
+  {
+   "t": "1918-09-26 08:30",
+   "title": "Vauquois",
+   "text": "'Impossible to find line,' the 35th reports at 8.15. At 8.30 it reaches the German main line on Vauquois Hill. Its first prisoners are men of the 2nd Landwehr Division and the 15th Landsturm. Traub had relieved all his infantry regimental and brigade commanders five days before. Patton's 1st U.S. Tank Brigade, 127 American-crewed Renaults and 28 French-crewed Schneiders, is with the division, the 344th Tank Battalion spread along its front.",
+   "at": [
+    -5600,
+    -5800
+   ],
+   "view": 2500,
+   "speed": 30,
+   "when": "8.30 a.m."
+  },
+  {
+   "t": "1918-09-26 09:00",
+   "title": "The Golfe de Malancourt",
+   "text": "About nine the 313th's front runs into the Golfe de Malancourt, about 3 km beyond the first German line, and is held there nearly five hours. The 79th attacks with Nicholson's 157th Brigade, the 313th on the left and the 314th on the right, two battalions abreast in each, and Noble's 158th Brigade about 1,000 m behind. The 314th has taken Malancourt early. The division's objectives are Malancourt, Montfaucon and Nantillois.",
+   "at": [
+    1600,
+    -3300
+   ],
+   "view": 2500,
+   "speed": 30,
+   "when": "about 9 a.m."
+  },
+  {
+   "t": "1918-09-26 09:30",
+   "title": "Past Montfaucon in the fog",
+   "text": "At 9.30 the 4th's barrage pauses thirty minutes at the German intermediate position south of Cuisy, and the 47th's 3rd Battalion passes through its 2nd. The 39th's 3rd Battalion clears Cuisy and takes twelve German 77s there. The 39th's 1st Battalion, lost in the fog, fights round Montfaucon's east slope until 3 p.m. and takes more than 100 prisoners. Montfaucon lies across the corps boundary, in the 79th's zone.",
+   "at": [
+    2800,
+    -200
+   ],
+   "view": 3000,
+   "speed": 30,
+   "when": "9.30 a.m."
+  },
+  {
+   "t": "1918-09-26 10:00",
+   "title": "The fog lifts",
+   "text": "About ten the fog lifts. The 4th takes an undamaged battery near Septsarges, the 80th is near the Bois de Sachet, and the 33d near Drillancourt; the 33d has a line along the Meuse before noon. Across the river, German guns on the heights of the east bank fire into III Corps' flank, as they will all week. The 7th Reserve Division opposite III Corps was 'swamped on the opening attack without offering any considerable resistance'.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 26000,
+   "speed": 120,
+   "when": "about 10 a.m."
+  },
+  {
+   "t": "1918-09-26 11:00",
+   "title": "Out of the Bois de Montfaucon",
+   "text": "About eleven the 37th comes out of the Bois de Montfaucon, west of the butte. On its left the 91st took La Neuve Grange in the morning and is held there by machine guns until about noon; Brig. Gen. Foltz of its 182nd Brigade was relieved about nine by Col. H. C. Jewett. Facing the 79th is the German 117th Division, about 3,300 men, second class and still recovering from Amiens.",
+   "at": [
+    -1500,
+    -2800
+   ],
+   "view": 3000,
+   "speed": 120,
+   "when": "about 11 a.m."
+  },
+  {
+   "t": "1918-09-26 12:30",
+   "title": "The corps objective",
+   "text": "At 12.30 the 4th's 7th Brigade is on the corps objective, an east-west line through Nantillois, with about 1,700 prisoners and more than 40 guns. On the 26th the line goes forward about 5 miles either side of Montfaucon. In the Aire valley the 28th took part of Varennes about noon, and Vauquois Hill is cleared with tanks at 12.30.",
+   "at": [
+    2500,
+    2500
+   ],
+   "view": 5000,
+   "speed": 120,
+   "when": "12.30 p.m."
+  },
+  {
+   "t": "1918-09-26 14:00",
+   "title": "Hines asks to cross",
+   "text": "About two Hines asks III Corps to let the 4th cross into the 79th's sector and take the 117th Division in the flank by Nantillois. At 3.30 the corps orders only 'strong patrols to the west'. By eight the 8th Brigade will be in place for a dawn attack west, and shortly after midnight the corps will cancel it. At 2.50 V Corps' Cameron 'desires attack pushed'; the message reaches Nicholson at 5.35.",
+   "at": [
+    900,
+    1500
+   ],
+   "view": 3000,
+   "speed": 30,
+   "when": "about 2 p.m."
+  },
+  {
+   "t": "1918-09-26 14:38",
+   "title": "Cheppy",
+   "text": "At 2.38 Traub's message puts the right of the 138th beyond Cheppy, where its M Company has about 300 prisoners. Maj. Sauerwein of its 1st Battalion was killed near Cheppy at 9.45, and near Cheppy that day Patton is wounded organising an attack on machine-gun nests. At 3.30 the 35th renews its attack from Cheppy. The 1st Tank Brigade loses more than a third of its strength on the first day.",
+   "at": [
+    -5800,
+    -3700
+   ],
+   "view": 2500,
+   "speed": 120,
+   "when": "2.38 p.m."
+  },
+  {
+   "t": "1918-09-26 18:00",
+   "title": "The 313th and the tanks",
+   "text": "At six the 313th makes its last attack of the day on Montfaucon, down the valley slope with French light tanks, under heavy machine-gun fire. It is given up at dark: the tanks withdraw, and the regiment goes back to the Bois de Cuisy. Maj. Israel Putnam of its 1st Battalion is killed. The 314th, about a kilometre north of Malancourt, digs in in a former German trench. At 5.30 the 4th resumed without artillery and was stopped at dark.",
+   "at": [
+    1200,
+    -500
+   ],
+   "view": 3500,
+   "speed": 30,
+   "when": "6 p.m."
+  },
+  {
+   "t": "1918-09-26 18:30",
+   "title": "Night",
+   "text": "Sunset is at 6.31. The 91st has gained 8 km; it entered Épinonville and has fallen back to the ravine south of it, its command post at the Very crossroads. The 35th's 140th is on the high ground south of Very with no casualties, and the 139th digs in, Maj. Stepp killed; the division is short of Charpentry. In the Argonne the 77th has gone less than 2 km. The German first position is in American hands. Overnight the 80th reaches the Meuse on its right, and the German 37th Division arrives opposite the 79th, unknown to the Americans.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 26000,
+   "speed": 300,
+   "when": "dusk"
+  },
+  {
+   "t": "1918-09-27 07:00",
+   "title": "Montfaucon",
+   "text": "Friday: a rainstorm at dawn. The 314th went forward at four in darkness, fired on from both flanks, and its 3rd Battalion carried the strongpoint in front at dawn. The guns open on Montfaucon's south slope at six. At seven the 313th leaves the Bois de Cuisy down into the valley. At eleven its 2nd Battalion enters Montfaucon from the west and its 1st and 3rd from the east, and at 11.45 'the conquest is completed'. Sweezey's 'Took town of Montfaucon' reaches division at 1.30. Both leading battalions of the 316th are in the town by one.",
+   "at": [
+    200,
+    0
+   ],
+   "view": 3000,
+   "speed": 120,
+   "when": "7 a.m."
+  },
+  {
+   "t": "1918-09-27 15:30",
+   "title": "The Bois de Beuge",
+   "text": "Word comes at 1.30 and 2.25 of a German counter-attack from Cierges; it never comes. The guns fire on the Bois de Beuge from 2.30 to 3.30, and the 313th's attack at 3.30 is halted in the open fields north of Montfaucon; at dusk it stops a kilometre north of the town. On the right the 4th's 39th broke at about 9.45 under fire from Hill 266 and fell back to the Bois de Septsarges, Lt. Col. William E. Holliday killed. This afternoon the 58th moves from Cuisy to Septsarges to guard the division's left.",
+   "at": [
+    -300,
+    2200
+   ],
+   "view": 3500,
+   "speed": 60,
+   "when": "3.30 p.m."
+  },
+  {
+   "t": "1918-09-27 16:30",
+   "title": "Éclisfontaine and Ivoiry",
+   "text": "At 4.30 the 91st's 364th takes Éclisfontaine and Les Bouleaux Bois, then withdraws south of the Éclisfontaine-Varennes road before an army barrage. This afternoon the 37th takes Ivoiry and gives it up. By the morning three full German divisions and part of a fourth were on their way. The 5th Bavarian Reserve, pushed forward to steady the 117th and the 7th Reserve, is engaged at Dannevoux, where the 80th takes the Bois de Dannevoux.",
+   "at": [
+    -4300,
+    1300
+   ],
+   "view": 3500,
+   "speed": 60,
+   "when": "4.30 p.m."
+  },
+  {
+   "t": "1918-09-27 17:30",
+   "title": "Charpentry and Baulny",
+   "text": "At 4.30 a message from Pershing reached Traub: 'He expects the Division to move forward now.' At 5.30 the 35th attacks, and the 139th takes Charpentry and then Baulny, Capt. Haftle's 3rd Battalion going into Baulny soon after dark. Its commander, Lt. Col. Ristine, is cut off past Charpentry, hides the next day and gets back. Early this morning the 28th took Montblainville across the Aire, and the German 5th Guard Division, Einem's reserve, came into line near Montblainville.",
+   "at": [
+    -8300,
+    -900
+   ],
+   "view": 3500,
+   "speed": 120,
+   "when": "5.30 p.m."
+  },
+  {
+   "t": "1918-09-28 07:00",
+   "title": "Nantillois",
+   "text": "Saturday. Relief orders reached the 313th at two, and the 158th Brigade passes through. The 79th's H hour is seven; the 315th attacks without a covering barrage at 7.30, and at 10.50 its leading battalions enter Nantillois, L Company taking a battery of six 77s at its edge. Maj. J. Baird Atwood of the 316th reports at 8.51 that he is entering the Bois de Beuge, and is killed at nine; from the wood comes 'For God's sake get artillery or we'll be annihilated.' By 10.15 the 316th has lost 17 officers and 250 men. About one the 315th halts on Hill 274. The 4th attacks at seven with full artillery support.",
+   "at": [
+    -200,
+    2900
+   ],
+   "view": 3500,
+   "speed": 120,
+   "when": "7 a.m."
+  },
+  {
+   "t": "1918-09-28 11:30",
+   "title": "Ahead of the army objective",
+   "text": "At 11.30 Traub reports to corps: 'Our line is now approximately in through EXERMONT ahead of American army objective.' Delaplane's 140th went forward at 5.30 to cover the left, the 137th and 139th attacked at 6.30, and the tanks came back at 9.45; the 140th went forward with them and lost heavily. At 12.30 Lt. Breese of the 137th reports the Germans 'counter-attacking South', and at 3.05 the line in the Bois de Montrebeau reports artillery causing severe losses. On the left the 28th takes Apremont.",
+   "at": [
+    -9300,
+    1500
+   ],
+   "view": 4000,
+   "speed": 120,
+   "when": "11.30 a.m."
+  },
+  {
+   "t": "1918-09-28 14:00",
+   "title": "The Bois des Ogons",
+   "text": "About two the 39th is stopped at the south edge of the Bois des Ogons, its Col. Bolles wounded; this morning the 47th cleared the Bois de Brieulles. On the left the 91st's 362nd went through Épinonville to Les Épinettes and the Bois de Cierges, and the 182nd Brigade took Sérieux Farm by noon. At six the 315th makes a second assault on the Bois des Ogons and Madeleine Farm, and a cold rain starts; the 79th's line is half a kilometre north of Nantillois. At eleven V Corps orders a seven o'clock advance 'regardless of cost'.",
+   "at": [
+    900,
+    5300
+   ],
+   "view": 6000,
+   "speed": 120,
+   "when": "about 2 p.m."
+  },
+  {
+   "t": "1918-09-29 05:30",
+   "title": "Exermont",
+   "text": "Sunday. The 35th's attack on Exermont: 'the barrage did not come'. Maj. Kalloch goes at 5.34 with about 125 men to the ravine west of Exermont and is back about eight. At 6.25 the 140th advances, and Lt. Sheahan's men and Capt. Rieger's battalion of the 139th take Exermont and dig in beyond it.",
+   "at": [
+    -9700,
+    2900
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "5.30 a.m."
+  },
+  {
+   "t": "1918-09-29 07:00",
+   "title": "Regardless of cost",
+   "text": "At seven the 79th attacks, the 315th from Hill 274 toward Madeleine Farm and the Bois de Cunel and the 316th toward the Bois des Ogons. At 9.15 Kuhn asks the 4th to advance on his right, and at 12.45 he tells Knowles to 'hold at all costs' in front of Nantillois. The 91st's 362nd goes through the Bois de Cierges toward Gesnes and is driven back; the 361st takes Grange aux Bois Farm. At five the 4th's 8th Brigade, with the 80th's 318th, passed through the 7th; fire from the Bois de Fays, the Bois des Ogons and across the Meuse stopped it holding the Bois de Fays. By the 29th six fresh German divisions are in the line.",
+   "at": [
+    -1000,
+    5000
+   ],
+   "view": 10000,
+   "speed": 120,
+   "when": "7 a.m."
+  },
+  {
+   "t": "1918-09-29 11:00",
+   "title": "The counter-attack",
+   "text": "About eleven the 5th Guard and 52nd Divisions counter-attack, and Traub orders Exermont given up: the division 'cannot advance beyond crest south of EXERMONT'. At noon the 110th Engineers' line of resistance is ordered and Rieger withdraws past Exermont; at Apremont the 28th beats off two German attacks. At dusk the 35th's infantry falls back to the Baulny ridge behind the engineers, who 'never went back a foot'. In the centre the 313th passes through the 316th at 2.15 and falls back to the Bois de Beuge at four, and by 2.45 some of the 315th's companies are at 50 per cent.",
+   "at": [
+    -9600,
+    2200
+   ],
+   "view": 4500,
+   "speed": 120,
+   "when": "about 11 a.m."
+  },
+  {
+   "t": "1918-09-30 12:00",
+   "title": "The reliefs",
+   "text": "Monday. At nine the Germans counter-attacked the 35th out of the Bois de Montrebeau, and three attacks are beaten off during the day. The 3d Division relieves the 79th along the Cierges-Nantillois road, and the 32d relieves the 37th about the same time. At nightfall relief orders reach the 35th.",
+   "at": [
+    -2500,
+    1500
+   ],
+   "view": 18000,
+   "speed": 300
+  },
+  {
+   "t": "1918-10-01 03:00",
+   "title": "The 1st Division comes in",
+   "text": "Tuesday. 'At 3 o'clock on the morning of Oct. 1, the First Division came in for the relief.' The 35th sent about 14,000 rifles onto the field. Kenamore counts 8,023 casualties for the operation, 960 killed, 6,894 wounded and 169 captured, and gives approximately 7,000 elsewhere.",
+   "at": [
+    -8600,
+    0
+   ],
+   "view": 3500,
+   "speed": 120,
+   "when": "3 a.m."
+  },
+  {
+   "t": "1918-10-01 05:00",
+   "title": "The count",
+   "text": "Pershing halts to regroup. The line stands 1 to 2 km short of the Kriemhilde Stellung, where the Meuse-Argonne American Cemetery now lies. The plan was 16 km on the first day; by the 29th the gain was more than 6 miles. American casualties to this time are over 23,000. The offensive resumes on 4 October and ends on 11 November, with 122,063 American casualties, 26,277 of them killed.",
+   "at": [
+    0,
+    3000
+   ],
+   "view": 20000,
+   "speed": 60
+  }
+ ],
  "tints": [
   {
    "color": "rgba(222,225,230,0.45)",
@@ -41676,8 +42185,27 @@
    "until": "1918-09-29 06:00"
   }
  ],
+ "outcome": {
+  "result": "The first phase: the First Army took the German first position and Montfaucon and gained more than 6 miles, but stopped 1 to 2 km short of the Kriemhilde Stellung, the first day's goal; Pershing halted on 1 October to regroup",
+  "losses": [
+   [
+    "american",
+    "Over 23,000 to about 1 October (ABMC). The 35th Division: 8,023 for the operation, 960 killed, 6,894 wounded and 169 captured (Kenamore, who also gives approximately 7,000). The 4th: 7,459 for the whole Meuse-Argonne, 1,165 of them killed, 6,000 in the fifteen days to the Kriemhilde. The 316th lost 17 officers and 250 men by 10.15 on the 28th. The other divisions' figures for the week were not found. The whole campaign to 11 November: 122,063, of whom 26,277 were killed and 95,786 wounded."
+   ],
+   [
+    "german",
+    "Not found for the week. The 7th Reserve Division lost about 3,500, 2,260 of them prisoners; the 1st Guard 1,788 prisoners and about 4,000 in all to 8 October; the 2nd Landwehr 795 prisoners and more than 5,000 to 25 October; the 5th Guard's losses were 'extremely heavy'. The 4th Division took about 1,700 prisoners and more than 40 guns by 12.30 on the 26th, and the 35th about 300 at Cheppy. The whole campaign: about 126,000, of whom 28,000 died, 42,000 were wounded and 56,000 captured, 26,000 of them by the Americans."
+   ]
+  ],
+  "note": "Clock times are the French clock, GMT+1, which this week was also the German clock: Germany went back to standard time on 16 September, and France kept summer time until 6 October. Each American regiment is drawn as 3,000 men and each German regiment as 1,000; the losses between the recorded figures are inferred."
+ },
  "sources": [
-  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 32.5 m.",
-  "Roads, the Meuse, the Aire, the Forges brook and the woods: OpenStreetMap contributors (ODbL), Overpass API, bbox 49.1437,4.9542,49.3863,5.3258, fetched 2026-11-27."
+  "Richard S. Faulkner, <a href='https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo109788/pdf/GOVPUB-D114-PURL-gpo109788.pdf' target='_blank'><i>Meuse-Argonne, 26 September-11 November 1918</i></a>, CMH Pub 77-8 (U.S. Army Center of Military History, 2018): the plan, the German defences and divisions, the guns, tanks and aircraft, and Maps 2 and 5, from which the front lines and the German positions are traced.",
+  "American Battle Monuments Commission, <a href='https://archive.org/details/americanarmiesba00wash' target='_blank'><i>American Armies and Battlefields in Europe</i></a> (1938), chapter IV: the divisions' advances, the fog lifting about ten, Montfaucon about noon, the casualties to 1 October.",
+  "<a href='https://archive.org/details/historyofseventy0079th' target='_blank'><i>History of the Seventy-ninth Division, A.E.F.</i></a> (1922), chapter III, written from the division's message files: the clock of Montfaucon and Nantillois. Clair Kenamore, <a href='https://archive.org/details/fromvauquoishill00kena' target='_blank'><i>From Vauquois Hill to Exermont</i></a> (1919): the 35th Division's messages and losses.",
+  "Christian A. Bach and Henry Noble Hall, <a href='https://archive.org/details/fourthdivisioni00hallgoog' target='_blank'><i>The Fourth Division</i></a> (1920), and <a href='https://archive.org/details/storyof91stdivis0091st' target='_blank'><i>The Story of the 91st Division</i></a> (1919): the 4th from Hill 304 to the Bois des Ogons, the 91st to Gesnes.",
+  "War Department, <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (1920), for the 1st Guard, 5th Guard, 2nd Landwehr, 5th Bavarian Reserve and 7th Reserve Divisions; German Wikipedia for the 7th Reserve's regiments; English Wikipedia's 'Meuse-Argonne offensive' for the 117th's strength, the 5th Guard and 52nd at Exermont and the campaign's totals. Daylight-saving dates from timeanddate.com.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 32.5 m; a surface model, so woods and the rebuilt villages stand a few metres proud. Roads, the Meuse, the Aire, the Forges brook, the woods and the places: OpenStreetMap contributors (ODbL), Overpass API, bbox 49.1437,4.9542,49.3863,5.3258, fetched 2026-11-27. Sunrise 6.30 and sunset 6.31 on the 26th from the NOAA formulae.",
+  "What is reconstructed: each day's front line and the German positions are traced off CMH's sketch maps, good to about 500 m; the woods' names, Hill 274, Madeleine Farm, Éclisfontaine and Le Chêne Tondu are placed from the maps and the histories, 300 to 500 m out, and labelled 'about here'. Sérieux, Tronsol and Grange aux Bois farms, the Bois de Sachet, Hills 266, 280 and 295 and the Moulin de l'Étanche are not placed. Every American regiment is drawn as 3,000 men and every German regiment as 1,000; the losses between the recorded figures, and the 28th's and the 2nd Landwehr's, are inferred. Inferred too: which brigade led in the 33d, 80th, 37th and 28th, every division's frontage, the boundaries between the German divisions, the German units' places after the first position, and the hours and roads of the reliefs on 30 September. The 2nd Landwehr's regiments are not named in the sources read; the regiments of the 117th, 37th and 52nd Divisions and of the 1st Guard are from general knowledge and unverified, and the 1st Guard's third regiment is left unnamed because the 3rd Foot Guards served in the 5th Guard. The tanks are split into units by inference from CMH's totals, the 200 French tanks with V Corps as four groups of 50, one behind each division or brigade, and drawn in line, a tank every 50 m. The 77th Division in the Argonne, the French Fourth Army and the German guns east of the Meuse are off the map or not drawn."
  ]
 }
