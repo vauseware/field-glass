@@ -109056,298 +109056,6 @@
    "type": "ship",
    "poly": [
     [
-     -2444.2,
-     3849.6
-    ],
-    [
-     -2363.5,
-     3813.7
-    ],
-    [
-     -2349.6,
-     3801.4
-    ],
-    [
-     -2368.0,
-     3803.6
-    ],
-    [
-     -2448.7,
-     3839.5
-    ]
-   ],
-   "from": "05:30"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     -38.2,
-     2475.6
-    ],
-    [
-     42.5,
-     2439.7
-    ],
-    [
-     56.4,
-     2427.4
-    ],
-    [
-     38.0,
-     2429.6
-    ],
-    [
-     -42.7,
-     2465.5
-    ]
-   ],
-   "from": "05:30",
-   "until": "10:00"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     -592.2,
-     1524.6
-    ],
-    [
-     -511.5,
-     1488.7
-    ],
-    [
-     -497.6,
-     1476.4
-    ],
-    [
-     -516.0,
-     1478.6
-    ],
-    [
-     -596.7,
-     1514.5
-    ]
-   ],
-   "from": "10:06",
-   "until": "11:00"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     -38.2,
-     2475.6
-    ],
-    [
-     42.5,
-     2439.7
-    ],
-    [
-     56.4,
-     2427.4
-    ],
-    [
-     38.0,
-     2429.6
-    ],
-    [
-     -42.7,
-     2465.5
-    ]
-   ],
-   "from": "11:06",
-   "until": "23:59"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     1243.8,
-     2395.6
-    ],
-    [
-     1324.5,
-     2359.7
-    ],
-    [
-     1338.4,
-     2347.4
-    ],
-    [
-     1320.0,
-     2349.6
-    ],
-    [
-     1239.3,
-     2385.5
-    ]
-   ],
-   "from": "05:30"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     1948.8,
-     1640.6
-    ],
-    [
-     2029.5,
-     1604.7
-    ],
-    [
-     2043.4,
-     1592.4
-    ],
-    [
-     2025.0,
-     1594.6
-    ],
-    [
-     1944.3,
-     1630.5
-    ]
-   ],
-   "from": "05:30"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     2937.8,
-     1872.6
-    ],
-    [
-     3018.5,
-     1836.7
-    ],
-    [
-     3032.4,
-     1824.4
-    ],
-    [
-     3014.0,
-     1826.6
-    ],
-    [
-     2933.3,
-     1862.5
-    ]
-   ],
-   "from": "05:30"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     2999.8,
-     920.6
-    ],
-    [
-     3080.5,
-     884.7
-    ],
-    [
-     3094.4,
-     872.4
-    ],
-    [
-     3076.0,
-     874.6
-    ],
-    [
-     2995.3,
-     910.5
-    ]
-   ],
-   "from": "05:30",
-   "until": "10:00"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     2768.8,
-     51.6
-    ],
-    [
-     2849.5,
-     15.7
-    ],
-    [
-     2863.4,
-     3.4
-    ],
-    [
-     2845.0,
-     5.6
-    ],
-    [
-     2764.3,
-     41.5
-    ]
-   ],
-   "from": "10:06",
-   "until": "11:00"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     2999.8,
-     920.6
-    ],
-    [
-     3080.5,
-     884.7
-    ],
-    [
-     3094.4,
-     872.4
-    ],
-    [
-     3076.0,
-     874.6
-    ],
-    [
-     2995.3,
-     910.5
-    ]
-   ],
-   "from": "11:06",
-   "until": "23:59"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
-     4182.8,
-     1132.6
-    ],
-    [
-     4263.5,
-     1096.7
-    ],
-    [
-     4277.4,
-     1084.4
-    ],
-    [
-     4259.0,
-     1086.6
-    ],
-    [
-     4178.3,
-     1122.5
-    ]
-   ],
-   "from": "05:30"
-  },
-  {
-   "type": "ship",
-   "poly": [
-    [
      211.7,
      403.4
     ],
@@ -125819,14 +125527,14 @@
    "name": "USS McCook, destroyer, supporting the 29th Division",
    "short": "McCook",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": -2398,
      "y": 3823,
-     "h": 211,
+     "h": 114,
      "state": "line"
     },
     {
@@ -125879,7 +125587,8 @@
      "y": 3823
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_carmick",
@@ -125887,14 +125596,14 @@
    "name": "USS Carmick, destroyer, supporting the 29th Division",
    "short": "Carmick",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 8,
      "y": 2449,
-     "h": 209,
+     "h": 114,
      "state": "line"
     },
     {
@@ -125952,7 +125661,7 @@
      "t": "10:06",
      "x": -546,
      "y": 1498,
-     "h": 208,
+     "h": 114,
      "state": "firing"
     },
     {
@@ -125977,7 +125686,7 @@
      "t": "11:06",
      "x": 8,
      "y": 2449,
-     "h": 209,
+     "h": 114,
      "state": "firing"
     },
     {
@@ -125997,7 +125706,8 @@
      "y": 2449
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_frankford",
@@ -126005,14 +125715,14 @@
    "name": "USS Frankford, destroyer, the squadron's flagship, supporting the 1st Division",
    "short": "Frankford",
    "commander": "Capt. Harry Sanders, squadron",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 1995,
      "y": 1614,
-     "h": 200,
+     "h": 114,
      "state": "line"
     },
     {
@@ -126065,7 +125775,8 @@
      "y": 1614
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_doyle",
@@ -126073,14 +125784,14 @@
    "name": "USS Doyle, destroyer, supporting the 1st Division",
    "short": "Doyle",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 3046,
      "y": 894,
-     "h": 195,
+     "h": 114,
      "state": "line"
     },
     {
@@ -126138,7 +125849,7 @@
      "t": "10:06",
      "x": 2815,
      "y": 25,
-     "h": 196,
+     "h": 114,
      "state": "firing"
     },
     {
@@ -126163,7 +125874,7 @@
      "t": "11:06",
      "x": 3046,
      "y": 894,
-     "h": 195,
+     "h": 114,
      "state": "firing"
     },
     {
@@ -126183,7 +125894,8 @@
      "y": 894
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_harding",
@@ -126191,14 +125903,14 @@
    "name": "USS Harding, destroyer, supporting the 1st Division",
    "short": "Harding",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 1290,
      "y": 2369,
-     "h": 202,
+     "h": 114,
      "state": "line"
     },
     {
@@ -126251,7 +125963,8 @@
      "y": 2369
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_baldwin",
@@ -126259,14 +125972,14 @@
    "name": "USS Baldwin, destroyer, supporting the 1st Division",
    "short": "Baldwin",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 2984,
      "y": 1846,
-     "h": 203,
+     "h": 114,
      "state": "line"
     },
     {
@@ -126319,7 +126032,8 @@
      "y": 1846
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "dd_emmons",
@@ -126327,14 +126041,14 @@
    "name": "USS Emmons, destroyer, supporting the 1st Division",
    "short": "Emmons",
    "commander": "",
-   "type": "artillery",
-   "strength": 60,
+   "type": "ship",
+   "strength": 1,
    "keys": [
     {
      "t": "05:30",
      "x": 4229,
      "y": 1106,
-     "h": 194,
+     "h": 114,
      "state": "line"
     },
     {
@@ -126387,7 +126101,8 @@
      "y": 1106
     }
    ],
-   "guns": 4
+   "guns": 4,
+   "length": 106
   },
   {
    "id": "wn60",
