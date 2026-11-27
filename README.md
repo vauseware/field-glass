@@ -242,9 +242,18 @@ than a day; one battle uses one form throughout.
 | `fields` | polygons of cleared farmland, tinted lighter and kept free of trees |
 | `sources[]` | shown in the Sources dialog |
 
-Unit types: `infantry`, `light_infantry`, `militia`, `riflemen`, `cavalry`, `artillery`, `armor`.
+Unit types: `infantry`, `light_infantry`, `militia`, `riflemen`, `cavalry`, `artillery`, `armor`, `ship`.
 An `armor` unit's `strength` counts vehicles, not men: one dot per vehicle whatever `menPerDot` is, about
 50 m apart in line and 30 m apart in column, and a casualty marker for each vehicle lost.
+
+A `ship` unit is one ship or a small group of them. Its `strength` counts ships, not men: one hull per ship whatever
+`menPerDot` is, about 160 m apart in line or column, and a casualty marker for each ship lost. Ships belong on water:
+in a `terrain.json` cell at or below `water`, within 120 m of one, or inside a `water` polygon. `npm run check` rejects
+a `ship` with no keys, with a `strength` of 0 or less, or with a key anywhere else on dry land. It also rejects an
+`infantry`, `light_infantry`, `militia`, `riflemen` or `cavalry` unit in open water more than 120 m from land. Like
+`artillery`, a ship firing where it stands does not count as movement for the time-lapse. A ship that moves, turns or
+appears does. See [ADR-0024](docs/adr/0024-ship-units.md).
+
 States: `hidden`, `column`, `line`, `skirmish`, `firing`, `charge`, `retreat`, `rout`, `surrender`.
 A `firing` or `skirmish` state makes the unit smoke; a falling `strength` leaves casualty markers.
 Positions between keys are straight-line interpolation, so add keys where a unit follows a road.
