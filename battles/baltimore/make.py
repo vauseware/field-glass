@@ -16,23 +16,35 @@ def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
 # ---- terrain: the modern earthworks ----
 # 3DEP is bare earth, but modern mounds stand on the 1814 neck: the Norris Farm Landfill (32 m) on the 4th's route, the
 # Back River wastewater plant, the highway embankments between the lines, and the Sparrows Point slag pile (42 m). East of
-# x -1000, where the natural neck is 2 to 7 m, the ground is capped at 7 m; then inside the note's box (x -1600 to 800,
-# y -200 to 2800) dry ground is smoothed over 250 m, blended into the untouched DEM over the box's last 200 m, so no
-# embankment, pit or cliff is left and the natural rise toward Cook's Tavern keeps its slope. Inside the slag box ground
-# above 4 m goes to 2 m. A cell of exactly 0 is a gap to the page, so the shore's zeros go to 0.1, still water. The work is
-# done once on the fetched grid and marked in terrain.json, so the script can be rerun.
+# x -1000, where the natural neck is 2 to 7 m, any ground above 7 m is a mound: it and its skirt, 30 m out over dry ground,
+# are taken out and filled from the dry ground round them (a Laplace fill, so the landfill sinks to the 3 to 5 m neck
+# about it, not to a 7 m plateau). Then inside the note's box (x -1600 to 800, y -200 to 2800) dry ground is smoothed
+# over 250 m, blended into the untouched DEM over the box's last 200 m, so no embankment, pit or cliff is left and the
+# natural rise toward Cook's Tavern keeps its slope. Tidal marsh, under 1 m, is left as fetched. Inside the slag box
+# ground above 4 m goes to 2 m. A cell of exactly 0 is a gap to the page, so the shore's zeros go to 0.1, still water.
+# The work is done once on the fetched grid and marked in terrain.json, so the script can be rerun.
 T = json.load(open(HERE + "terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
-WATER = 0.3  # open water is -0.3 m in the grid, tidal marsh 0.3 to 1 m, the neck 2 to 8 m
-MODERN, SLAG, CORE_X, CAP, RADIUS, FEATHER = (-1600, 800, -200, 2800), (-1500, 0, -3000, -2200), -1000, 7.0, 12, 200
-FITTED = "1814 ground: modern earthworks capped and smoothed by battles/baltimore/make.py"
+WATER, MARSH = 0.3, 1.0  # open water is -0.3 m in the grid, tidal marsh 0.3 to 1 m, the neck 2 to 8 m
+MODERN, SLAG, CORE_X, CAP, SKIRT, RADIUS, FEATHER = (-1600, 800, -200, 2800), (-1500, 0, -3000, -2200), -1000, 7.0, 3, 12, 200
+FITTED = "1814 ground: modern mounds filled from the ground round them and smoothed by battles/baltimore/make.py"
 def cell_xy(i): r, c = divmod(i, COLS); return -HALF + (c + 0.5) * SP, HALF - (r + 0.5) * SP
 def within(box, x, y): return box[0] <= x <= box[1] and box[2] <= y <= box[3]
 if T.get("fitted") != FITTED:
-    Z0 = list(T["z"])
-    for i, v in enumerate(Z0):
-        x, y = cell_xy(i)
-        if within(MODERN, x, y) and x >= CORE_X and v > CAP: Z0[i] = CAP
+    assert "fitted" not in T, "terrain.json was fitted by an older make.py: restore the fetched grid with git show f018706:battles/baltimore/terrain.json"
+    RAW = T["z"]; N = len(RAW)
+    def core(i): x, y = cell_xy(i); return within(MODERN, x, y) and x >= CORE_X
+    def nbrs(i): c = i % COLS; return [j for j in (i - COLS, i + COLS, i - 1, i + 1) if 0 <= j < N and abs(j % COLS - c) <= 1]
+    mound = [core(i) and v > CAP for i, v in enumerate(RAW)]
+    for _ in range(SKIRT): mound = [m or (RAW[i] >= MARSH and core(i) and any(mound[j] for j in nbrs(i))) for i, m in enumerate(mound)]
+    Z0, fill = list(RAW), [i for i in range(N) if mound[i]]
+    for i in fill: Z0[i] = CAP
+    while True:  # each mound cell to the mean of its dry neighbours, over-relaxed, until the surface settles
+        moved = 0
+        for i in fill:
+            n = [Z0[j] for j in nbrs(i) if mound[j] or RAW[j] >= MARSH] or [Z0[i]]
+            v = Z0[i] + 1.9 * (sum(n) / len(n) - Z0[i]); moved = max(moved, abs(v - Z0[i])); Z0[i] = v
+        if moved < 0.001: break
     land = [1.0 if v > WATER else 0.0 for v in Z0]
     def table(a):  # summed-area table, (COLS + 1) square
         S = [[0.0] * (COLS + 1) for _ in range(COLS + 1)]
@@ -47,7 +59,7 @@ if T.get("fitted") != FITTED:
     Z = []
     for i, v in enumerate(Z0):
         x, y = cell_xy(i); r, c = divmod(i, COLS)
-        if within(MODERN, x, y) and v > WATER:
+        if within(MODERN, x, y) and RAW[i] >= MARSH:
             inset = min(x - MODERN[0], MODERN[1] - x, y - MODERN[2], MODERN[3] - y); w = min(1.0, inset / FEATHER)
             v = max(WATER + 0.2, (1 - w) * v + w * box_sum(SV, r, c) / box_sum(SW, r, c))
         if within(SLAG, x, y) and v > 4: v = 2.0
@@ -494,7 +506,7 @@ SOURCES = [
     "John L. Sanford, <a href='https://archive.org/details/msa_sc_5881_1_96' target='_blank'>'The Battle of North Point'</a>, <i>Maryland Historical Magazine</i> 24:4 (1929), pp. 356-364; William James, <i>A Full and Correct Account of the Military Occurrences of the Late War</i> (1818), vol. II, pp. 319-320, in search snippets.",
     "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/north-point-sep-12-1814' target='_blank'>North Point, MD (Patapsco Neck), September 12, 1814</a>, map by Steven Stanley (2020): the 19th-century roads, woods and buildings, both sides' positions and the times of Ross's fall, the British advance, the 39th's and 51st's move and the 4th's flank march, fitted to OpenStreetMap to about 100 m.",
     "National Park Service, Fort McHenry, <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-1.htm' target='_blank'>The Battle of North Point, Part 1</a> and <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-2.htm' target='_blank'>Part 2</a>, and the Star-Spangled Banner National Historic Trail's <a href='https://www.nps.gov/stsp/learn/historyculture/battle-of-north-point.htm' target='_blank'>Battle of North Point</a>; Maryland DNR, North Point State Battlefield; the trail markers 'The Landing' and 'North Point Beachhead'; Wikipedia, 'Battle of North Point' and 'Battle of Bladensburg' (read 26 November 2026), for the totals and the British brigades three weeks before.",
-    "Terrain: " + T["source"] + ", 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are capped and smoothed away and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
+    "Terrain: " + T["source"] + ", 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are taken down to the ground round them and smoothed away, the tidal marsh left as it is, and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
     "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th, which is drawn 100 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
 ]
 
