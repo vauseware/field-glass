@@ -191,23 +191,23 @@ features += [
 features += [dict(type="smoke", at=list(on_frac(clip(POS1), (k + 0.5) / round(length(clip(POS1)) / 1000))), rate=20, spread=500, **{"from": D(26, "02:30"), "until": D(26, "05:30")})
              for k in range(round(length(clip(POS1)) / 1000))]
 LABELS = [  # (name, place, dx, dy)
-    ("MONTFAUCON", 'montfaucon', -250, 230), ("Avocourt", 'avocourt', 0, -220), ("Malancourt", 'malancourt', 380, -40),
+    ("MONTFAUCON", 'montfaucon', -500, 480), ("Avocourt", 'avocourt', 0, -220), ("Malancourt", 'malancourt', 380, -490),
     ("Esnes", 'esnes', 0, -220), ("Hill 304", 'cote304', 0, -230), ("the Mort-Homme", 'mort_homme', 0, -230), ("Béthincourt", 'bethincourt', 0, -230),
     ("Forges", 'forges', 0, -220), ("Gercourt", 'gercourt', -350, 120), ("Drillancourt", 'drillancourt', -200, -250), ("Dannevoux", 'dannevoux', -380, 0),
     ("Consenvoye", 'consenvoye', 300, 150), ("Sivry", 'sivry', 260, 0), ("Vilosnes", 'vilosnes', 0, 220), ("Brieulles", 'brieulles', 0, 230),
-    ("Cuisy", 'cuisy', 280, 0), ("Septsarges", 'septsarges', 380, 0), ("Nantillois", 'nantillois', 400, -60), ("Cunel", 'cunel', 0, 230),
+    ("Cuisy", 'cuisy', 280, 0), ("Septsarges", 'septsarges', 380, 0), ("Nantillois", 'nantillois', 550, -160), ("Cunel", 'cunel', 0, 230),
     ("Romagne", 'romagne', 0, 230), ("Meuse-Argonne American Cemetery (later)", 'cemetery', 300, -250), ("Côte Dame Marie", 'dame_marie', 0, 230),
     ("Bantheville", 'bantheville', 0, 230), ("Cierges", 'cierges', 0, -230), ("Ivoiry", 'ivoiry', 0, 230), ("Épinonville", 'epinonville', -200, -230),
     ("Gesnes", 'gesnes', 0, 230), ("Very", 'very', 0, -220), ("Cheppy", 'cheppy', 350, 0), ("La Neuve Grange", 'neuve_grange', 0, -220),
-    ("the Butte de Vauquois", 'vauquois_butte', 0, 230), ("Vauquois (destroyed)", 'vauquois', 300, -200), ("Boureuilles", 'boureuilles', 0, -230),
-    ("Varennes", 'varennes', -250, 230), ("Charpentry", 'charpentry', 600, -150), ("Baulny", 'baulny', -300, 200), ("Montblainville", 'montblainville', 0, -230),
+    ("the Butte de Vauquois", 'vauquois_butte', 0, 230), ("Vauquois (destroyed)", 'vauquois', 650, -700), ("Boureuilles", 'boureuilles', 0, -230),
+    ("Varennes", 'varennes', -250, 230), ("Charpentry", 'charpentry', 0, -230), ("Baulny", 'baulny', -300, 200), ("Montblainville", 'montblainville', 0, -230),
     ("Apremont", 'apremont', 0, 230), ("Exermont", 'exermont', 0, 230), ("Montzéville", 'montzeville', 0, -230), ("Chattancourt", 'chattancourt', 0, -230),
     ("Cumières (destroyed)", 'cumieres', 0, -230), ("Forêt de Hesse", 'hesse', 0, 0), ("Neuvilly", 'neuvilly', 0, -230), ("Bois de Forges", 'bois_forges', 400, 0),
 ]
 features += [label(n, P[k], dx, dy) for n, k, dx, dy in LABELS]
 DER_LABELS = [  # (name, place, dx, dy), each "about here"
     ("Hill 274", 'hill274', 330, 0), ("Madeleine Farm", 'madeleine', 0, 180), ("Éclisfontaine", 'eclisfontaine', 0, 200), ("Le Chêne Tondu", 'chene_tondu', 0, 0),
-    ("the Golfe de Malancourt", 'golfe', 0, 0), ("Bois de Cuisy", 'bois_cuisy', 0, 0), ("Bois de Beuge", 'bois_beuge', 0, 0), ("Bois de Cunel", 'bois_cunel', 0, 0),
+    ("the Golfe de Malancourt", 'golfe', 0, 0), ("Bois de Cuisy", 'bois_cuisy', -650, 650), ("Bois de Beuge", 'bois_beuge', 250, -800), ("Bois de Cunel", 'bois_cunel', 0, 0),
     ("Bois de Brieulles", 'bois_brieulles', 0, 0), ("Bois de Montfaucon", 'bois_montfaucon', 0, 0), ("Bois de Cheppy", 'bois_cheppy', 0, 0),
     ("Bois de Septsarges", 'bois_septsarges', 0, 0), ("Bois Jure", 'bois_jure', 0, 0), ("Bois des Ogons", 'bois_ogons', 0, 0), ("Bois du Fays", 'bois_fays', 0, 0),
     ("Bois de Montrebeau", 'montrebeau', 0, 0),
@@ -222,15 +222,37 @@ for f in features:
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
 # Every American regiment is drawn as 3,000 men and every German regiment as 1,000, the note's figures from the 35th's
 # rifles, V Corps' 37,000 rifles and the 117th Division's 3,300 men [INF]. Where the note does not say which brigade
-# led, the brigade it lists first leads, except the 33d: its 129th held the outpost line until two on the 26th, so its
-# 66th Brigade leads [INF]. Tanks count vehicles, split by the note from CMH's totals.
+# led, the brigade it lists first leads, except the 33d: its 129th held the outpost line until the 79th began relieving it at two on
+# the 26th, so its 66th Brigade leads [INF]. Tanks count vehicles, split by the note from CMH's totals.
+# Each tank battalion or group is drawn as companies of about 15, the companies of a group side by side and one behind
+# another: the engine draws a tank every 50 m in one rank, so 70 in one line would be 3.5 km, three regiments' front.
+# The company sizes and their places are inferred; the totals are the note's [INF].
+TANK_GROUPS = [  # (group, short, name, commander, the companies' vehicles)
+    ("t344", "344th", "344th Tank Battalion, 1st U.S. Tank Brigade: Renault FT light tanks, spread along the 35th Division's front", "Lt. Col. George S. Patton Jr. (the brigade), wounded near Cheppy", [14] * 5),
+    ("t345", "345th", "345th Tank Battalion, 1st U.S. Tank Brigade: Renault FT light tanks with the 28th Division", "", [14] * 5),
+    ("tsch", "Schneiders", "French-crewed Schneider tanks with the 1st U.S. Tank Brigade", "", [14] * 2),
+    ("tfr37", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 37th Division: half of the 100 with the 37th and 79th", "", [17, 17, 16]),
+    ("tfr79", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 79th Division: half of the 100 with the 37th and 79th", "", [17, 17, 16]),
+    ("tfr91a", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 182nd Brigade: half of the 100 with the 91st", "", [17, 17, 16]),
+    ("tfr91b", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 181st Brigade: half of the 100 with the 91st", "", [17, 17, 16]),
+]
+TANK_LAYOUT = {5: [(-400, 0), (400, 0), (-400, -350), (400, -350), (0, -700)], 3: [(0, 0), (0, -350), (0, -700)],  # (east, north) from the group's place
+               2: [(-400, -1050), (400, -1050)]}  # the Schneiders, behind the 344th's five companies, keep its route on the 26th
+COMPANIES, TANK_ROWS = {}, []
+for g, short, name, cmdr, sizes in TANK_GROUPS:
+    for k, (n, o) in enumerate(zip(sizes, TANK_LAYOUT[len(sizes)])):
+        COMPANIES.setdefault(g, []).append((f"{g}_{k + 1}", o))
+        TANK_ROWS.append((f"{g}_{k + 1}", "american", short, f"{name}; drawn as {len(sizes)} companies, this one of {n} tanks", cmdr, "armor", n, {}))
+TANK_TOTAL = {"t344": 70, "t345": 70, "tsch": 28, "tfr37": 50, "tfr79": 50, "tfr91a": 50, "tfr91b": 50}  # the note's split
+assert all(sum(sizes) == TANK_TOTAL[g] for g, *_, sizes in TANK_GROUPS), "a group's companies do not add up to the note's total"
+assert all(n <= 20 for *_, sizes in TANK_GROUPS for n in sizes), "a tank company wider than a regiment (a tank every 50 m)"
 def reg(id, short, n, bde, div, cmdr="", strength=3000, note=""): return (id, "american", short, f"{n} Infantry, {bde}, {div}{note}", cmdr, "infantry", strength, {})
 D33, D80, D4, D79, D37, D91, D35, D28 = ("33d Division (Bell)", "80th Division (Cronkhite)", "4th Division (Hines)", "79th Division (Kuhn)",
                                         "37th Division (Farnsworth)", "91st Division (Johnston)", "35th Division (Traub)", "28th Division (Muir)")
 OOB = [
     # III Corps, Bullard: the right, on the Meuse
     reg("u131", "131st", "131st", "66th Brigade", D33), reg("u132", "132nd", "132nd", "66th Brigade", D33),
-    reg("u129", "129th", "129th", "65th Brigade", D33, note="; its outpost battalion held the line in front of the 79th until two on the 26th"),
+    reg("u129", "129th", "129th", "65th Brigade", D33, note="; the 79th began relieving its outpost battalion at two on the 26th"),
     reg("u130", "130th", "130th", "65th Brigade", D33),
     reg("u319", "319th", "319th", "159th Brigade", D80), reg("u320", "320th", "320th", "159th Brigade", D80),
     reg("u317", "317th", "317th", "160th Brigade", D80), reg("u318", "318th", "318th", "160th Brigade", D80, note="; lent to the 4th Division on 29 September"),
@@ -261,20 +283,14 @@ OOB = [
     reg("u1_16", "16th Inf.", "16th", "1st Division", "Army reserve"), reg("u1_18", "18th Inf.", "18th", "1st Division", "Army reserve"),
     reg("u1_26", "26th Inf.", "26th", "1st Division", "Army reserve"), reg("u1_28", "28th Inf.", "28th", "1st Division", "Army reserve"),
     # tanks
-    ("t344", "american", "344th", "344th Tank Battalion, 1st U.S. Tank Brigade: Renault FT light tanks, spread along the 35th Division's front", "Lt. Col. George S. Patton Jr. (the brigade), wounded near Cheppy", "armor", 70, {}),
-    ("t345", "american", "345th", "345th Tank Battalion, 1st U.S. Tank Brigade: Renault FT light tanks with the 28th Division", "", "armor", 70, {}),
-    ("tsch", "american", "Schneiders", "French-crewed Schneider tanks with the 1st U.S. Tank Brigade", "", "armor", 28, {}),
-    ("tfr37", "american", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 37th Division: half of the 100 with the 37th and 79th", "", "armor", 50, {}),
-    ("tfr79", "american", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 79th Division: half of the 100 with the 37th and 79th", "", "armor", 50, {}),
-    ("tfr91a", "american", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 182nd Brigade: half of the 100 with the 91st", "", "armor", 50, {}),
-    ("tfr91b", "american", "French tanks", "French light tanks and St-Chamonds of the 3d U.S. Tank Brigade with the 91st Division's 181st Brigade: half of the 100 with the 91st", "", "armor", 50, {}),
+    *TANK_ROWS,
     # Germans: in line on the 26th, west to east (CMH), the boundaries between divisions inferred
     ("lw_w", "german", "2nd Ldw.", "A regiment of the 2nd Landwehr Division (Württemberg), Group Argonne, Third Army (Einem)", "", "infantry", 1000, {}),
     ("lw_c", "german", "2nd Ldw.", "A regiment of the 2nd Landwehr Division (Württemberg), Group Argonne", "", "infantry", 1000, {}),
     ("lw_e", "german", "2nd Ldw.", "A regiment of the 2nd Landwehr Division (Württemberg), Group Argonne", "", "infantry", 1000, {}),
     ("gd1_1", "german", "1st Foot Gds", "1st Foot Guards, 1st Guard Division, Group Argonne", "", "infantry", 1000, {}),
     ("gd1_f", "german", "Gd Fusiliers", "Guard Fusiliers, 1st Guard Division, Group Argonne", "", "infantry", 1000, {}),
-    ("gd1_x", "german", "1st Gd Div.", "A third regiment of the 1st Guard Division, Group Argonne", "", "infantry", 1000, {}),
+    ("gd1_x", "german", "1st Gd (3rd regt)", "A third regiment of the 1st Guard Division, Group Argonne", "", "infantry", 1000, {}),
     ("ir157", "german", "IR 157", "Infantry Regiment 157, 117th Division, Group Meuse West, Fifth Army (Marwitz)", "", "infantry", 1000, {}),
     ("rir11", "german", "RIR 11", "Reserve Infantry Regiment 11, 117th Division, Group Meuse West", "", "infantry", 1000, {}),
     ("rir22", "german", "RIR 22", "Reserve Infantry Regiment 22, 117th Division, Group Meuse West", "", "infantry", 1000, {}),
@@ -317,7 +333,7 @@ for lead, sup in (("u131", "u129"), ("u132", "u130"), ("u319", "u317"), ("u320",
 POS["u316"] = back(c313, 1000, 0); DIV["u316"] = "79"
 POS["u364"] = back(POS["u363"], 1200, H["91"])  # it reached the jump-off line only at 6.30
 ASSEMBLY = {id: back(p, 1500, H[DIV[id]]) for id, p in POS.items()}
-TANK_START = {"t344": (-6000, -9000), "t345": (-8600, -9600), "tsch": (-5300, -9200), "tfr37": (-700, -8600), "tfr79": (2000, -7600), "tfr91a": (-4300, -8600), "tfr91b": (-2900, -8900)}
+TANK_START = {"t344": (-6000, -9000), "t345": (-8600, -9600), "tsch": (-6000, -9000), "tfr37": (-700, -8600), "tfr79": (2000, -7600), "tfr91a": (-4300, -8600), "tfr91b": (-2900, -8900)}
 GER_AT = {  # the German first position, west to east [INF from the note's sectors]
     "lw_w": -11200, "lw_c": -9000, "lw_e": -7300, "gd1_1": -5800, "gd1_f": -4300, "gd1_x": -2800,
     "ir157": -1300, "rir11": 800, "rir22": 2700, "rir36": 4600, "rir66": 7200, "rir72": 9900,
@@ -339,7 +355,8 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
 def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
 def appear(id, t, p, h, state="line", **kw): keys(id, [K(t, p, h=h, state=state, **kw)])
 for id, p in ASSEMBLY.items(): appear(id, START, p, H[DIV[id]], state="column")
-for id, p in TANK_START.items(): appear(id, START, p, 0)
+for g, p in TANK_START.items():
+    for c, o in COMPANIES[g]: appear(c, START, off(p, *o), 0)
 for id, p in GPOS.items(): appear(id, START, p, 180)
 for id in BASE:
     if id not in KEYS: appear(id, START, (0, 0), 0, state="hidden")
@@ -365,6 +382,8 @@ def go(id, t0, t1, pts, h=None, state="line", moving="column"):  # from where it
 def route(id, t0, stops, moving="line", h=None):  # from where it stands through timed stops: (time, place[, state])
     for i, s in enumerate(stops):
         go(id, t0, s[0], [s[1]], h=h if i == len(stops) - 1 else None, state=s[2] if len(s) > 2 else "line", moving=moving); t0 = s[0]
+def troute(g, t0, stops, **kw):  # a tank group's route: each company along it at its own offset
+    for c, o in COMPANIES[g]: route(c, t0, [(s[0], off(s[1], *o)) + tuple(s[2:]) for s in stops], **kw)
 PACE = 4  # km/h, a column of foot on the road
 def walk(id, t0, pts, until=None, kmh=PACE, state="column"):  # from where it stands at a pace; with `until`, stop where it is then; returns the arrival time
     hold_until(id, t0); t, a, ks = sec(t0), last(id), [K(t0, last(id), state=state)]
@@ -394,8 +413,8 @@ SOUTH = {"79": [P['montfaucon'], P['avocourt'], (171, -12900)], "37": [P['ivoiry
 for id, p in POS.items():
     t0, t1 = ("02:30", "04:00") if id.startswith("u313") else ("03:00", "04:30") if id == "u314" else ("03:30", "05:00")
     go(id, d26(t0), d26(t1), [p], h=H[DIV[id]])
-for id, p in (("t344", (-5800, -7900)), ("tsch", (-5000, -8500)), ("t345", (-8800, -9300)), ("tfr37", (-700, -7500)), ("tfr79", (2100, -5800)), ("tfr91a", (-4300, -7500)), ("tfr91b", (-2900, -7700))):
-    go(id, d26("03:30"), d26("05:00"), [p], h=0 if id in ("tfr37", "tfr79") else 345, moving="line")
+for id, p in (("t344", (-5650, -8700)), ("tsch", (-5650, -8700)), ("t345", (-8800, -9300)), ("tfr37", (-700, -7500)), ("tfr79", (2100, -5800)), ("tfr91a", (-4300, -7500)), ("tfr91b", (-2900, -7700))):
+    for c, o in COMPANIES[id]: go(c, d26("03:30"), d26("05:00"), [off(p, *o)], h=0 if id in ("tfr37", "tfr79") else 345, moving="line")
 
 # ---- 26 September: H hour at 5.30 in fog ----
 # III Corps. The 33d over the Forges brook and through the Bois de Forges, near Drillancourt about ten, a line along the
@@ -459,19 +478,18 @@ route("u111", d26("05:30"), [(d26("12:00"), (-11300, -8000)), (d26("18:00"), (-1
 route("u112", d26("05:30"), [(d26("12:00"), (-8300, -5800)), (d26("18:00"), (-8600, -4700))], moving="column", h=345)
 # Tanks: the 1st Tank Brigade at Vauquois and Cheppy, losing more than a third of its strength on the first day; the
 # French light tanks with the 313th at six; the French with the 91st behind it on the roads.
-route("t344", d26("05:30"), [(d26("08:30"), (-5800, -7300)), (d26("12:00"), (-5800, -7300))], h=345)
-route("t344", d26("12:00"), [(d26("12:30"), (-5300, -5800)), (d26("14:30"), (-5800, -4200), "firing")], h=345)
-route("t344", d26("15:30"), [(d26("17:00"), (-6000, -4700))], h=345)
-route("tsch", d26("05:30"), [(d26("12:00"), (-4900, -6200)), (d26("14:30"), (-5300, -4100), "firing")], h=345)
-route("tsch", d26("15:30"), [(d26("17:00"), (-5600, -5600))], h=345)
-route("t345", d26("05:30"), [(d26("12:00"), (-8300, -5600)), (d26("13:00"), (-8000, -4900), "firing")], h=345)
-route("t345", d26("14:00"), [(d26("15:00"), (-8400, -5600))], h=345)
-route("tfr37", d26("05:30"), [(d26("11:00"), (-900, -3600)), (d26("18:00"), (-1500, -1200))], h=0)
-route("tfr79", d26("05:30"), [(d26("12:00"), (2300, -3600)), (d26("17:30"), (2200, -2000))], h=0)
-route("tfr79", d26("17:30"), [(d26("18:00"), (1700, -1500)), (d26("18:45"), (900, -700))], h=300)  # with the 313th's attack; withdrawn at dark
-route("tfr79", d26("18:45"), [(d26("19:45"), (2300, -2600))], moving="retreat", h=0)
-route("tfr91a", d26("05:30"), [(d26("12:00"), (-4200, -5500)), (d26("18:00"), (-4800, -2200))], h=345)
-route("tfr91b", d26("05:30"), [(d26("12:00"), (-3100, -5200)), (d26("18:00"), (-3600, -1900))], h=345)
+for g in ("t344", "tsch"):
+    troute(g, d26("05:30"), [(d26("08:30"), (-5800, -7300)), (d26("12:00"), (-5800, -7300))], h=345)
+    troute(g, d26("12:00"), [(d26("12:30"), (-5300, -5800)), (d26("14:30"), (-5800, -4200), "firing")], h=345)
+    troute(g, d26("15:30"), [(d26("17:00"), (-6000, -4700))], h=345)
+troute("t345", d26("05:30"), [(d26("12:00"), (-8300, -5600)), (d26("13:00"), (-8000, -4900), "firing")], h=345)
+troute("t345", d26("14:00"), [(d26("15:00"), (-8400, -5600))], h=345)
+troute("tfr37", d26("05:30"), [(d26("11:00"), (-900, -3600)), (d26("18:00"), (-1500, -1200))], h=0)
+troute("tfr79", d26("05:30"), [(d26("12:00"), (2300, -3600)), (d26("17:30"), (2200, -2000))], h=0)
+troute("tfr79", d26("17:30"), [(d26("18:00"), (1700, -1500)), (d26("18:45"), (900, -700))], h=300)  # with the 313th's attack; withdrawn at dark
+troute("tfr79", d26("18:45"), [(d26("19:45"), (2300, -2600))], moving="retreat", h=0)
+troute("tfr91a", d26("05:30"), [(d26("12:00"), (-4200, -5500)), (d26("18:00"), (-4800, -2200))], h=345)
+troute("tfr91b", d26("05:30"), [(d26("12:00"), (-3100, -5200)), (d26("18:00"), (-3600, -1900))], h=345)
 # The Germans: the front divisions fire from 5.30 and fall back; the 7th Reserve and the 1st Guard are swamped.
 fire("lw_w", d26("05:30"), d26("08:00")); route("lw_w", d26("09:00"), [(d26("11:00"), (-11700, -3300))], moving="retreat", h=180)
 fire("lw_c", d26("05:30"), d26("08:00")); route("lw_c", d26("11:00"), [(d26("13:00"), (-9600, -2300))], moving="retreat", h=150)
@@ -534,10 +552,11 @@ route("lw_e", d27("17:00"), [(d27("18:30"), (-7600, 2500))], moving="retreat", h
 route("gd1_1", d27("17:30"), [(d27("19:30"), (-7400, 1700))], moving="retreat", h=160)
 route("gd1_f", d27("16:00"), [(d27("17:00"), (-5700, 2700))], moving="retreat", h=170)
 NORTH = [(2400, 7700), (1500, 9000), (1500, 12900)]  # out of the line by the Meuse's west bank above Brieulles [INF]
-for id in ("rir66", "rir72"):  # the 7th Reserve, swamped on the 26th, goes out of the line
+for id, rear in (("rir66", (3600, 7400)), ("rir72", (3000, 7000))):  # the 7th Reserve, swamped on the 26th, pulled back off the 80th's ground [INF]
     route(id, d27("13:00"), [(d27("13:30"), last(id), "firing")], h=170)
-    walk(id, d27("14:00"), [(3600, 7400)] + NORTH); hide(id, plus(KEYS[id][-1]["t"], 1))
-walk("rir36", d28("00:00"), NORTH); hide("rir36", plus(KEYS["rir36"][-1]["t"], 1))
+    route(id, d27("14:00"), [(d27("15:30"), rear)], moving="retreat", h=180)
+for id, t in (("rir36", "00:00"), ("rir72", "00:40"), ("rir66", "01:00")):  # the division withdrawn on the 28th [251]
+    walk(id, d28(t), NORTH); hide(id, plus(KEYS[id][-1]["t"], 1))
 # The 5th Bavarian Reserve into the woods north of Nantillois and along the Meuse; the 5th Guard near Montblainville.
 for id, t, path, h in (("brir7", "02:00", [(1000, 12900), (2500, 8500), (4300, 7000)], 120), ("brir10", "02:00", [(1800, 12900), (2200, 8300), (4100, 6000)], 180),
                        ("brir12", "02:00", [(0, 12900), (100, 6700)], 180), ("gd5_3fg", "03:00", [(-12990, 2600), (-10300, 900)], 150),
@@ -567,9 +586,9 @@ route("u140", d28("09:45"), [(d28("11:00"), (-10200, 2000), "firing")], h=345); 
 route("u139", d28("06:30"), [(d28("11:30"), (-9400, 2200))], h=345); fire("u139", d28("12:30"), d28("13:30"))
 route("u137", d28("06:30"), [(d28("11:30"), (-8600, 1200))], h=345); fire("u137", d28("12:30"), d28("13:30"))
 route("u138", d28("06:30"), [(d28("11:30"), (-8000, -100))], moving="column", h=345)
-route("t344", d28("07:00"), [(d28("09:45"), (-9500, 700))], h=330)
-route("t344", d28("09:45"), [(d28("11:00"), (-10100, 1800), "firing")], h=345)
-route("t344", d28("12:00"), [(d28("13:30"), (-8200, -1100))], h=330)
+troute("t344", d28("07:00"), [(d28("09:45"), (-9500, 700))], h=330)
+troute("t344", d28("09:45"), [(d28("11:00"), (-10100, 1800), "firing")], h=345)
+troute("t344", d28("12:00"), [(d28("13:30"), (-7400, -2300))], h=330)
 route("u110", d28("07:00"), [(d28("12:00"), (-10900, 100))], h=340)
 route("u109", d28("07:00"), [(d28("12:00"), (-12300, -1100))], h=0)
 route("u111", d28("07:00"), [(d28("12:00"), (-11800, -2500))], moving="column", h=0)
@@ -697,7 +716,8 @@ for id, spans in (("u138", ((d26("05:30"), d26("17:30"), 600), (d27("17:30"), d2
     for s in spans: lose(id, *s)
 for id in ("u109", "u110"): lose(id, d26("05:30"), d26("18:00"), 300); lose(id, d27("05:00"), d28("12:00"), 300)
 for id in ("u111", "u112"): lose(id, d26("08:00"), d28("12:00"), 200)
-for id, n in (("t344", 24), ("t345", 24), ("tsch", 10)): lose(id, d26("05:30"), d26("18:00"), n)
+for g, n in (("t344", 24), ("t345", 24), ("tsch", 10)):  # spread over the companies
+    for k, (c, _) in enumerate(COMPANIES[g]): lose(c, d26("05:30"), d26("18:00"), n // len(COMPANIES[g]) + (k < n % len(COMPANIES[g])))
 for id in ("gd1_1", "gd1_f", "gd1_x", "rir36", "rir66", "rir72"): lose(id, d26("05:30"), d26("12:00"), 667)
 for id in ("ir157", "rir11", "rir22"): lose(id, d26("05:30"), d26("19:00"), 300); lose(id, d27("07:00"), d27("14:00"), 200)
 for id in ("lw_w", "lw_c", "lw_e"): lose(id, d26("05:30"), d29("18:00"), 333)
@@ -739,7 +759,7 @@ assert all(strength(id, d29("18:00")) == 1500 for id in ("u315", "u316")), "the 
 assert BASE["u316"][6] - strength("u316", d28("10:15")) == 267, "the 316th: 17 officers and 250 men by 10.15 on the 28th"
 assert all(strength(id, d26("12:00")) == 333 for id in ("gd1_1", "gd1_f", "gd1_x", "rir36", "rir66", "rir72")), "the 7th Reserve and 1st Guard to a third"
 assert all(strength(id, d27("14:00")) == 500 for id in ("ir157", "rir11", "rir22")), "the 117th to a half by the 27th"
-assert sum(BASE[id][6] - strength(id, d26("18:00")) for id in ("t344", "t345", "tsch")) * 3 > 70 + 70 + 28, "the 1st Tank Brigade: more than a third on the first day"
+assert sum(BASE[id][6] - strength(id, d26("18:00")) for g in ("t344", "t345", "tsch") for id, _ in COMPANIES[g]) * 3 > 70 + 70 + 28, "the 1st Tank Brigade: more than a third on the first day"
 BUSY = {"skirmish", "firing", "charge", "retreat", "rout"}
 for id in KEYS: assert state_at(id, END) not in BUSY, (id, state_at(id, END), "a last key busy holds time-lapse to the end")
 
@@ -789,7 +809,7 @@ CHAPTERS = [
     (d26("09:00"), "The Golfe de Malancourt", "About nine the 313th's front runs into the Golfe de Malancourt, about 3 km beyond the first German line, and is held there nearly five hours. The 79th attacks with Nicholson's 157th Brigade, the 313th on the left and the 314th on the right, two battalions abreast in each, and Noble's 158th Brigade about 1,000 m behind. The 314th has taken Malancourt early. The division's objectives are Malancourt, Montfaucon and Nantillois.", (1600, -3300), 2500, 30, "about 9 a.m."),
     (d26("09:30"), "Past Montfaucon in the fog", "At 9.30 the 4th's barrage pauses thirty minutes at the German intermediate position south of Cuisy, and the 47th's 3rd Battalion passes through its 2nd. The 39th's 3rd Battalion clears Cuisy and takes twelve German 77s there. The 39th's 1st Battalion, lost in the fog, fights round Montfaucon's east slope until 3 p.m. and takes more than 100 prisoners. Montfaucon lies across the corps boundary, in the 79th's zone.", (2800, -200), 3000, 30, "9.30 a.m."),
     (d26("10:00"), "The fog lifts", "About ten the fog lifts. The 4th takes an undamaged battery near Septsarges, the 80th is near the Bois de Sachet, and the 33d near Drillancourt; the 33d has a line along the Meuse before noon. Across the river, German guns on the heights of the east bank fire into III Corps' flank, as they will all week. The 7th Reserve Division opposite III Corps was 'swamped on the opening attack without offering any considerable resistance'.", *WHOLE, 120, "about 10 a.m."),
-    (d26("11:00"), "Out of the Bois de Montfaucon", "About eleven the 37th comes out of the Bois de Montfaucon, west of the butte. On its left the 91st took La Neuve Grange in the morning and is held there by machine guns until about noon; Brig. Gen. Foltz of its 182nd Brigade was relieved about nine by Col. H. C. Jewett. Facing the 79th is the German 117th Division, about 3,300 men, second class and still recovering from Amiens.", (-1500, -2800), 3000, 120, "about 11 a.m."),
+    (d26("11:00"), "Out of the Bois de Montfaucon", "About eleven the 37th comes out of the Bois de Montfaucon, south of the butte. On its left the 91st took La Neuve Grange in the morning and is held there by machine guns until about noon; Brig. Gen. Foltz of its 182nd Brigade was relieved about nine by Col. H. C. Jewett. Facing the 79th is the German 117th Division, about 3,300 men, second class and still recovering from Amiens.", (-1500, -2800), 3000, 120, "about 11 a.m."),
     (d26("12:30"), "The corps objective", "At 12.30 the 4th's 7th Brigade is on the corps objective, an east-west line through Nantillois, with about 1,700 prisoners and more than 40 guns. On the 26th the line goes forward about 5 miles either side of Montfaucon. In the Aire valley the 28th took part of Varennes about noon, and Vauquois Hill is cleared with tanks at 12.30.", (2500, 2500), 5000, 120, "12.30 p.m."),
     (d26("14:00"), "Hines asks to cross", "About two Hines asks III Corps to let the 4th cross into the 79th's sector and take the 117th Division in the flank by Nantillois. At 3.30 the corps orders only 'strong patrols to the west'. By eight the 8th Brigade will be in place for a dawn attack west, and shortly after midnight the corps will cancel it. At 2.50 V Corps' Cameron 'desires attack pushed'; the message reaches Nicholson at 5.35.", (900, 1500), 3000, 30, "about 2 p.m."),
     (d26("14:38"), "Cheppy", "At 2.38 Traub's message puts the right of the 138th beyond Cheppy, where its M Company has about 300 prisoners. Maj. Sauerwein of its 1st Battalion was killed near Cheppy at 9.45, and near Cheppy that day Patton is wounded organising an attack on machine-gun nests. At 3.30 the 35th renews its attack from Cheppy. The 1st Tank Brigade loses more than a third of its strength on the first day.", (-5800, -3700), 2500, 120, "2.38 p.m."),
@@ -821,7 +841,7 @@ assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events) and 
 OUTCOME = {"result": "The first phase: the First Army took the German first position and Montfaucon and gained more than 6 miles, but stopped 1 to 2 km short of the Kriemhilde Stellung, the first day's goal; Pershing halted on 1 October to regroup", "losses": [
     ["american", "Over 23,000 to about 1 October (ABMC). The 35th Division: 8,023 for the operation, 960 killed, 6,894 wounded and 169 captured (Kenamore, who also gives approximately 7,000). The 4th: 7,459 for the whole Meuse-Argonne, 1,165 of them killed, 6,000 in the fifteen days to the Kriemhilde. The 316th lost 17 officers and 250 men by 10.15 on the 28th. The other divisions' figures for the week were not found. The whole campaign to 11 November: 122,063, of whom 26,277 were killed and 95,786 wounded."],
     ["german", "Not found for the week. The 7th Reserve Division lost about 3,500, 2,260 of them prisoners; the 1st Guard 1,788 prisoners and about 4,000 in all to 8 October; the 2nd Landwehr 795 prisoners and more than 5,000 to 25 October; the 5th Guard's losses were 'extremely heavy'. The 4th Division took about 1,700 prisoners and more than 40 guns by 12.30 on the 26th, and the 35th about 300 at Cheppy. The whole campaign: about 126,000, of whom 28,000 died, 42,000 were wounded and 56,000 captured, 26,000 of them by the Americans."]],
-    "note": "Clock times are the French clock, GMT+1, which this week was also the German clock: Germany went back to standard time on 16 September, and France kept summer time until 6 October. Each American regiment is drawn as 3,000 men and each German regiment as 1,000; the losses between the recorded figures are inferred."}
+    "note": "Clock times are the French clock, GMT+1, which this week was also the German clock: Germany went back to standard time on 16 September, and France kept summer time until 6 October. Each American regiment is drawn as 3,000 men and each German regiment as 1,000; the losses between the recorded figures are inferred, and the 28th Division's and the 2nd Landwehr's, which have no recorded figure for the week, are estimates."}
 SOURCES = [
     "Richard S. Faulkner, <a href='https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo109788/pdf/GOVPUB-D114-PURL-gpo109788.pdf' target='_blank'><i>Meuse-Argonne, 26 September-11 November 1918</i></a>, CMH Pub 77-8 (U.S. Army Center of Military History, 2018): the plan, the German defences and divisions, the guns, tanks and aircraft, and Maps 2 and 5, from which the front lines and the German positions are traced.",
     "American Battle Monuments Commission, <a href='https://archive.org/details/americanarmiesba00wash' target='_blank'><i>American Armies and Battlefields in Europe</i></a> (1938), chapter IV: the divisions' advances, the fog lifting about ten, Montfaucon about noon, the casualties to 1 October.",
@@ -829,7 +849,7 @@ SOURCES = [
     "Christian A. Bach and Henry Noble Hall, <a href='https://archive.org/details/fourthdivisioni00hallgoog' target='_blank'><i>The Fourth Division</i></a> (1920), and <a href='https://archive.org/details/storyof91stdivis0091st' target='_blank'><i>The Story of the 91st Division</i></a> (1919): the 4th from Hill 304 to the Bois des Ogons, the 91st to Gesnes.",
     "War Department, <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (1920), for the 1st Guard, 5th Guard, 2nd Landwehr, 5th Bavarian Reserve and 7th Reserve Divisions; German Wikipedia for the 7th Reserve's regiments; English Wikipedia's 'Meuse-Argonne offensive' for the 117th's strength, the 5th Guard and 52nd at Exermont and the campaign's totals. Daylight-saving dates from timeanddate.com.",
     "Terrain: " + T["source"] + ", 30 m, sampled to 32.5 m; a surface model, so woods and the rebuilt villages stand a few metres proud. Roads, the Meuse, the Aire, the Forges brook, the woods and the places: " + O["source"] + ". Sunrise 6.30 and sunset 6.31 on the 26th from the NOAA formulae.",
-    "What is reconstructed: each day's front line and the German positions are traced off CMH's sketch maps, good to about 500 m; the woods' names, Hill 274, Madeleine Farm, Éclisfontaine and Le Chêne Tondu are placed from the maps and the histories, 300 to 500 m out, and labelled 'about here'. Sérieux, Tronsol and Grange aux Bois farms, the Bois de Sachet, Hills 266, 280 and 295 and the Moulin de l'Étanche are not placed. Every American regiment is drawn as 3,000 men and every German regiment as 1,000; the losses between the recorded figures, and the 28th's and the 2nd Landwehr's, are inferred. Inferred too: which brigade led in the 33d, 80th, 37th and 28th, every division's frontage, the boundaries between the German divisions, the German units' places after the first position, and the hours and roads of the reliefs on 30 September. The 2nd Landwehr's regiments are not named in the sources read; the regiments of the 117th, 37th and 52nd Divisions and of the 1st Guard are from general knowledge and unverified, and the 1st Guard's third regiment is left unnamed because the 3rd Foot Guards served in the 5th Guard. The tanks are split into units by inference from CMH's totals, the 200 French tanks with V Corps as four groups of 50, one behind each division or brigade, and drawn in line, a tank every 50 m. The 77th Division in the Argonne, the French Fourth Army and the German guns east of the Meuse are off the map or not drawn.",
+    "What is reconstructed: each day's front line and the German positions are traced off CMH's sketch maps, good to about 500 m; the woods' names, Hill 274, Madeleine Farm, Éclisfontaine and Le Chêne Tondu are placed from the maps and the histories, 300 to 500 m out, and labelled 'about here'. Sérieux, Tronsol and Grange aux Bois farms, the Bois de Sachet, Hills 266, 280 and 295 and the Moulin de l'Étanche are not placed. Every American regiment is drawn as 3,000 men and every German regiment as 1,000; the losses between the recorded figures, and the 28th's and the 2nd Landwehr's, are inferred. Inferred too: which brigade led in the 33d, 80th, 37th and 28th, every division's frontage, the boundaries between the German divisions, the German units' places after the first position, and the hours and roads of the reliefs on 30 September. The 2nd Landwehr's regiments are not named in the sources read; the regiments of the 117th, 37th and 52nd Divisions and of the 1st Guard are from general knowledge and unverified, and the 1st Guard's third regiment is left unnamed because the 3rd Foot Guards served in the 5th Guard. The tanks are split into units by inference from CMH's totals, the 200 French tanks with V Corps as four groups of 50, one behind each division or brigade. Each group is drawn as companies of 14 to 17 tanks, a tank every 50 m in line; the company sizes are inferred. The 77th Division in the Argonne, the French Fourth Army and the German guns east of the Meuse are off the map or not drawn.",
 ]
 
 battle = dict(
