@@ -337,10 +337,416 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
 def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
 def appear(id, t, p, h, state="line", **kw): keys(id, [K(t, p, h=h, state=state, **kw)])
 for id, p in ASSEMBLY.items(): appear(id, START, p, H[DIV[id]], state="column")
-for id, p in TANK_START.items(): appear(id, START, p, 0, state="column")
+for id, p in TANK_START.items(): appear(id, START, p, 0)
 for id, p in GPOS.items(): appear(id, START, p, 180)
 for id in BASE:
     if id not in KEYS: appear(id, START, (0, 0), 0, state="hidden")
+def hold_until(id, t0):  # stand until the minute before t0, then turn and go
+    if sec(t0) - sec(KEYS[id][-1]["t"]) > 120: keys(id, [K(plus(t0, -1), last(id))])
+def at(id, t, **kw): hold_until(id, t); keys(id, [K(t, last(id), **kw)])  # a change in place
+def hide(id, t): at(id, t, state="hidden")
+def fire(id, t0, t1, after="line"): at(id, t0, state="firing"); at(id, t1, state=after)
+def go(id, t0, t1, pts, h=None, state="line", moving="column"):  # from where it stands at t0 along pts, arriving at t1
+    hold_until(id, t0)
+    pts = [last(id)] + [p for p in pts]; d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    if d[-1] < 1: return at(id, t1, state=state, **({"h": h} if h is not None else {}))
+    span = sec(t1) - sec(t0); ks = []
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):  # no leg over 1,200 m or two and a half hours
+        L = math.dist(a, b); n = max(1, math.ceil(L / 1200), math.ceil(span * L / d[-1] / 9000))
+        for k in range(1 if i or ks else 0, n + 1):
+            f = k / n; s = d[i] + f * L
+            ks.append(K(fmt(sec(t0) + span * s / d[-1]), (a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])), h=heading(a, b)))
+    ks[0]["state"] = moving; ks[-1]["state"] = state
+    if h is not None: ks[-1]["h"] = h
+    keys(id, [k for i, k in enumerate(ks) if i == 0 or k["t"] != ks[i - 1]["t"]])
+def route(id, t0, stops, moving="line", h=None):  # from where it stands through timed stops: (time, place[, state])
+    for i, s in enumerate(stops):
+        go(id, t0, s[0], [s[1]], h=h if i == len(stops) - 1 else None, state=s[2] if len(s) > 2 else "line", moving=moving); t0 = s[0]
+PACE = 4  # km/h, a column of foot on the road
+def walk(id, t0, pts, until=None, kmh=PACE, state="column"):  # from where it stands at a pace; with `until`, stop where it is then; returns the arrival time
+    hold_until(id, t0); t, a, ks = sec(t0), last(id), [K(t0, last(id), state=state)]
+    for b in pts:
+        for k in range(1, max(1, math.ceil(math.dist(a, b) / 1200)) + 1):
+            p = (a[0] + (b[0] - a[0]) * k / math.ceil(max(1, math.dist(a, b) / 1200)), a[1] + (b[1] - a[1]) * k / math.ceil(max(1, math.dist(a, b) / 1200)))
+            q = (ks[-1]["x"], ks[-1]["y"]); t1 = t + math.dist(q, p) / (kmh / 3.6)
+            if until and t1 >= sec(until):
+                f = (sec(until) - t) / (t1 - t); ks.append(K(until, (q[0] + f * (p[0] - q[0]), q[1] + f * (p[1] - q[1])), h=heading(q, p))); keys(id, ks); return until
+            ks.append(K(fmt(t1), p, h=heading(q, p))); t = t1
+        a = b
+    keys(id, ks); return ks[-1]["t"]
+LOSS = {}  # id: [(t0, t1, men)], losses falling evenly over each span
+def lose(id, t0, t1, n): LOSS.setdefault(id, []).append((t0, t1, n))
+def smoke(at_, t0, t1, rate=8, spread=400): features.append(dict(type="smoke", at=list(at_), rate=rate, spread=spread, **{"from": t0, "until": t1}))
+def d25(hm): return D(25, hm)
+def d26(hm): return D(26, hm)
+def d27(hm): return D(27, hm)
+def d28(hm): return D(28, hm)
+def d29(hm): return D(29, hm)
+def d30(hm): return D(30, hm)
+def d1(hm): return D(1, hm)
+SOUTH = {"79": [P['montfaucon'], P['avocourt'], (171, -12900)], "37": [P['ivoiry'], (-1500, -3000), P['avocourt'], (171, -12900)],
+         "35": [P['charpentry'], P['varennes'], P['boureuilles'], (-7000, -12900)]}  # the roads out for the relieved divisions [INF]
+
+# ---- the night of 25/26 September: up to the jump-off; the 313th is in place at four, the 314th at half past ----
+for id, p in POS.items():
+    t0, t1 = ("02:30", "04:00") if id.startswith("u313") else ("03:00", "04:30") if id == "u314" else ("03:30", "05:00")
+    go(id, d26(t0), d26(t1), [p], h=H[DIV[id]])
+for id, p in (("t344", (-5800, -7900)), ("tsch", (-5000, -8500)), ("t345", (-8800, -9300)), ("tfr79", (300, -7300)), ("tfr91", (-3300, -8300))):
+    go(id, d26("03:30"), d26("05:00"), [p], h=0 if id == "tfr79" else 345, moving="line")
+
+# ---- 26 September: H hour at 5.30 in fog ----
+# III Corps. The 33d over the Forges brook and through the Bois de Forges, near Drillancourt about ten, a line along the
+# Meuse before noon; the 80th by Béthincourt and Bois Jure to the Meuse by midnight; the 4th by compass past Cuisy, a
+# thirty-minute pause at 9.30, Septsarges about ten, the corps objective through Nantillois at 12.30.
+route("u131", d26("05:30"), [(d26("08:00"), (9500, 400)), (d26("10:00"), (8300, 1700)), (d26("11:30"), (9000, 3200))], h=60)
+route("u132", d26("05:30"), [(d26("08:00"), (10800, 300)), (d26("11:30"), (10200, 1100))], h=60)
+route("u129", d26("05:30"), [(d26("09:00"), (9400, -600)), (d26("12:00"), (8200, 2700))], moving="column", h=60)
+route("u130", d26("05:30"), [(d26("09:00"), (10600, -1000)), (d26("12:00"), (9600, 600))], moving="column", h=60)
+route("u319", d26("05:30"), [(d26("07:30"), (6700, -1300)), (d26("10:00"), (6300, 1500)), (d26("12:30"), (6300, 3200)), (d26("18:00"), (5800, 5000))], h=340)
+route("u320", d26("05:30"), [(d26("07:30"), (7500, -700)), (d26("10:30"), (6900, 1800)), (d26("14:00"), (7000, 4300)), (d26("23:00"), (7400, 5900))], h=30)
+route("u317", d26("05:30"), [(d26("08:00"), (6900, -2300)), (d26("12:00"), (6500, 1500)), (d26("18:00"), (6000, 4000))], moving="column", h=340)
+route("u318", d26("05:30"), [(d26("08:00"), (7700, -1500)), (d26("12:00"), (7200, 1200)), (d26("23:00"), (7300, 4900))], moving="column", h=20)
+route("u39", d26("05:30"), [(d26("09:30"), (2800, -500)), (d26("10:00"), (2800, -500)), (d26("11:00"), (2000, 1600)), (d26("12:30"), (1350, 3200))], h=310)
+route("u47", d26("05:30"), [(d26("09:30"), (3900, -300)), (d26("10:00"), (3900, -300)), (d26("12:30"), (3700, 3900))], h=330)
+route("u58", d26("05:30"), [(d26("09:00"), (3400, -2200)), (d26("12:30"), (2600, -100)), (d26("20:00"), (2700, 350))], moving="column", h=280)
+route("u59", d26("05:30"), [(d26("09:30"), (4600, -1400)), (d26("13:00"), (3000, 1600)), (d26("20:00"), (1800, 2200))], moving="column", h=280)
+for id in ("u39", "u47"): fire(id, d26("17:30"), d26("18:30"))  # resumed without artillery, stopped at dark
+# V Corps. The 313th held nearly five hours at the Golfe de Malancourt from about nine, then up to the Bois de Cuisy and
+# its six o'clock attack on Montfaucon with French light tanks, given up at dark; the 314th through Malancourt to a
+# kilometre north of it; the 37th out of the Bois de Montfaucon about eleven; the 91st through the Bois de Cheppy and La
+# Neuve Grange, into Épinonville and back to the ravine south of it.
+for id, golfe, cuisy, charge in (("u313_2", (1250, -3700), (1250, -1100), (450, -350)), ("u313_1", (1700, -3600), (1700, -1000), (900, -250)),
+                                 ("u313_3", (1450, -4100), (1500, -1500), (700, -700))):
+    route(id, d26("05:30"), [(d26("09:00"), golfe)], h=0)
+    fire(id, d26("09:00"), d26("14:00"))
+    route(id, d26("14:00"), [(d26("16:30"), cuisy)], moving="column", h=320)
+    route(id, d26("18:00"), [(d26("18:45"), charge, "firing")], moving="charge", h=300)
+    route(id, d26("18:45"), [(d26("19:45"), cuisy)], moving="retreat", h=320)
+route("u314", d26("05:30"), [(d26("07:30"), (2900, -2800), "firing")], h=0); at("u314", d26("08:00"), state="line")
+route("u314", d26("08:00"), [(d26("12:00"), (2900, -1650))], h=340)
+route("u315", d26("05:30"), [(d26("13:00"), (2900, -2700))], moving="column", h=0)
+route("u316", d26("05:30"), [(d26("10:00"), (1300, -4700)), (d26("17:00"), (1400, -2000))], moving="column", h=0)
+route("u145", d26("05:30"), [(d26("11:00"), (-1500, -2700)), (d26("18:00"), (-2300, 850))], h=0)
+route("u146", d26("05:30"), [(d26("11:00"), (-300, -2500)), (d26("18:00"), (-700, -100))], h=10)
+route("u147", d26("05:30"), [(d26("11:00"), (-1500, -3700)), (d26("18:00"), (-2300, -200))], moving="column", h=0)
+route("u148", d26("05:30"), [(d26("11:00"), (-300, -3500)), (d26("18:00"), (-1000, -1100))], moving="column", h=10)
+route("u363", d26("05:30"), [(d26("09:30"), (-3800, -4500), "firing")], h=345); at("u363", d26("12:00"), state="line")
+route("u363", d26("12:00"), [(d26("15:00"), (-4400, -1900)), (d26("18:00"), (-5000, 100))], h=340)
+route("u364", d26("05:30"), [(d26("06:30"), POS["u363"])], h=345)  # reaches the jump-off line at 6.30 and goes on at seven
+route("u364", d26("07:00"), [(d26("12:00"), (-3800, -5300)), (d26("18:00"), (-5000, -800))], moving="column", h=340)
+route("u362", d26("05:30"), [(d26("08:30"), (-2500, -5300)), (d26("12:00"), (-3000, -3000)), (d26("16:30"), (-3900, 800))], h=345)
+route("u362", d26("16:30"), [(d26("17:15"), (-4200, 1400), "firing")], moving="charge", h=330)
+route("u362", d26("17:15"), [(d26("18:00"), (-3900, 950))], moving="retreat", h=350)
+route("u361", d26("05:30"), [(d26("12:00"), (-2700, -4600)), (d26("18:00"), (-3500, -100))], moving="column", h=350)
+# I Corps. The 35th round both flanks of Vauquois, the German main line there at 8.30, the hill cleared with tanks at
+# 12.30, the right of the 138th beyond Cheppy at 2.38, the attack renewed at 3.30; at dusk the 139th short of Charpentry
+# and the 140th on the high ground south of Very. The 28th takes part of Varennes about noon.
+route("u138", d26("05:30"), [(d26("08:30"), (-5300, -5700), "firing")], h=345); at("u138", d26("09:30"), state="line")
+route("u138", d26("09:30"), [(d26("12:00"), (-5400, -4500)), (d26("14:30"), (-5500, -3500), "firing")], h=345); at("u138", d26("15:30"), state="line")
+route("u138", d26("15:30"), [(d26("17:30"), (-5800, -2700))], h=345)
+route("u137", d26("05:30"), [(d26("08:30"), (-6700, -5700)), (d26("12:00"), (-6500, -4600)), (d26("14:30"), (-6300, -3900))], h=345)
+route("u137", d26("15:30"), [(d26("17:30"), (-7000, -2700))], h=345)
+route("u139", d26("05:30"), [(d26("12:00"), (-6600, -5600)), (d26("16:00"), (-6600, -3500))], moving="column", h=345)
+route("u139", d26("16:00"), [(d26("18:00"), (-7500, -1800), "firing")], h=345); at("u139", d26("18:30"), state="line")
+route("u140", d26("05:30"), [(d26("12:00"), (-5300, -5600)), (d26("16:00"), (-5400, -3300))], moving="column", h=345)
+route("u140", d26("16:00"), [(d26("18:00"), (-5700, -2000))], h=345)
+route("u109", d26("05:30"), [(d26("12:00"), (-11200, -7000)), (d26("18:00"), (-11000, -5900))], h=0)
+route("u110", d26("05:30"), [(d26("12:00"), (-8100, -4600)), (d26("18:00"), (-8500, -3700))], h=345)
+route("u111", d26("05:30"), [(d26("12:00"), (-11300, -8000)), (d26("18:00"), (-11100, -6900))], moving="column", h=0)
+route("u112", d26("05:30"), [(d26("12:00"), (-8300, -5800)), (d26("18:00"), (-8600, -4700))], moving="column", h=345)
+# Tanks: the 1st Tank Brigade at Vauquois and Cheppy, losing more than a third of its strength on the first day; the
+# French light tanks with the 313th at six; the French with the 91st behind it on the roads.
+route("t344", d26("05:30"), [(d26("08:30"), (-5600, -6400)), (d26("12:00"), (-5600, -6400))], h=345)
+route("t344", d26("12:00"), [(d26("12:30"), (-5300, -5800)), (d26("14:30"), (-5800, -4200), "firing")], h=345)
+route("t344", d26("15:30"), [(d26("17:00"), (-6000, -4700))], h=345)
+route("tsch", d26("05:30"), [(d26("12:00"), (-4900, -6200)), (d26("14:30"), (-5300, -4100), "firing")], h=345)
+route("tsch", d26("15:30"), [(d26("17:00"), (-5600, -5600))], h=345)
+route("t345", d26("05:30"), [(d26("12:00"), (-8300, -5600)), (d26("13:00"), (-8000, -4900), "firing")], h=345)
+route("t345", d26("14:00"), [(d26("15:00"), (-8400, -5600))], h=345)
+route("tfr79", d26("05:30"), [(d26("12:00"), (300, -4800)), (d26("17:30"), (900, -2600))], h=0)
+route("tfr79", d26("18:00"), [(d26("18:45"), (700, -1500))], h=0)  # with the 313th's attack; withdrawn at dark
+route("tfr79", d26("18:45"), [(d26("19:45"), (900, -2600))], moving="retreat", h=0)
+route("tfr91", d26("05:30"), [(d26("12:00"), (-3300, -5800)), (d26("18:00"), (-3900, -2800))], h=345)
+# The Germans: the front divisions fire from 5.30 and fall back; the 7th Reserve and the 1st Guard are swamped.
+fire("lw_w", d26("05:30"), d26("08:00")); route("lw_w", d26("09:00"), [(d26("11:00"), (-11700, -3300))], moving="retreat", h=180)
+fire("lw_c", d26("05:30"), d26("08:00")); route("lw_c", d26("11:00"), [(d26("13:00"), (-9600, -2300))], moving="retreat", h=150)
+fire("lw_e", d26("05:30"), d26("09:00")); route("lw_e", d26("10:00"), [(d26("12:30"), (-8200, -600))], moving="retreat", h=150)
+fire("gd1_1", d26("05:30"), d26("14:30"), after="retreat"); route("gd1_1", d26("14:30"), [(d26("16:30"), (-6400, -800))], moving="retreat", h=165)
+fire("gd1_f", d26("07:30"), d26("12:00"), after="retreat"); route("gd1_f", d26("12:00"), [(d26("14:30"), (-4600, -1500)), (d26("17:00"), (-5500, 1900))], moving="retreat", h=165)
+fire("gd1_x", d26("06:00"), d26("09:00"), after="retreat"); route("gd1_x", d26("09:00"), [(d26("12:00"), (-3600, -700)), (d26("17:00"), (-4000, 2400))], moving="retreat", h=170)
+fire("ir157", d26("05:30"), d26("10:30"), after="retreat"); route("ir157", d26("10:30"), [(d26("13:00"), (-1700, 2000))], moving="retreat", h=180)
+fire("rir11", d26("09:00"), d26("14:00"), after="retreat"); route("rir11", d26("14:00"), [(d26("16:00"), (-300, 900))], moving="retreat", h=150)
+fire("rir11", d26("18:00"), d26("19:00"))
+fire("rir22", d26("05:30"), d26("07:30"), after="retreat"); route("rir22", d26("07:30"), [(d26("10:00"), (600, 1100), "firing")], moving="retreat", h=120)
+at("rir22", d26("15:00"), state="line")
+fire("rir36", d26("05:30"), d26("07:30"), after="retreat"); route("rir36", d26("07:30"), [(d26("12:00"), (2600, 4900))], moving="retreat", h=150)
+fire("rir66", d26("05:30"), d26("07:30"), after="retreat"); route("rir66", d26("07:30"), [(d26("12:00"), (5200, 6500))], moving="retreat", h=170)
+fire("rir72", d26("05:30"), d26("07:30"), after="retreat"); route("rir72", d26("07:30"), [(d26("12:00"), (6400, 6600))], moving="retreat", h=170)
+# Overnight the German 37th Division comes in opposite the 79th, unknown to the Americans.
+for id, x, dest in (("ir147", -2000, (-2000, 3300)), ("ir150", -700, (-800, 3700)), ("ir151", 600, (400, 3500))):
+    appear(id, d26("20:00"), (x, 12900), 180, state="column"); walk(id, d26("20:00"), [dest]); at(id, plus(KEYS[id][-1]["t"], 1), state="line", h=180)
+
+# ---- 27 September: rain at dawn; Montfaucon at 11.45 ----
+route("u314", d27("04:00"), [(d27("06:00"), (2300, -400)), (d27("06:30"), (2100, -100), "firing")], h=320)
+route("u314", d27("07:00"), [(d27("11:00"), (1200, 700))], h=300)
+route("u314", d27("12:00"), [(d27("13:00"), (700, 1500)), (d27("18:00"), (600, 1900))], h=0)
+for id, west_east, inside_, north in (("u313_2", (-900, 400), (-650, 600), (-700, 1600)), ("u313_1", (300, 400), (-100, 700), (-200, 1700)),
+                                       ("u313_3", (500, 100), (-300, 350), (-450, 1300))):
+    route(id, d27("07:00"), [(d27("11:00"), west_east)], moving="column", h=330)  # the 2nd round the west, the 1st and 3rd the east
+    route(id, d27("11:00"), [(d27("11:45"), inside_, "firing")], moving="charge", h=0); at(id, d27("12:00"), state="line")
+    route(id, d27("15:30"), [(d27("17:30"), north)], h=0)
+route("u316", d27("06:45"), [(d27("09:45"), (1400, -500)), (d27("13:00"), (200, 1200))], moving="column", h=0)
+route("u315", d27("07:00"), [(d27("12:00"), (1500, 0)), (d27("16:00"), (900, 1000))], moving="column", h=0)
+route("u39", d27("06:30"), [(d27("08:30"), (900, 4100), "firing")], h=320)
+route("u39", d27("09:45"), [(d27("10:45"), (2400, 3600))], moving="retreat", h=310)
+route("u47", d27("06:30"), [(d27("09:00"), (3400, 4700), "firing")], h=340); at("u47", d27("10:00"), state="line")
+route("u58", d27("13:00"), [(d27("15:00"), (1700, 1900))], moving="column", h=280)
+route("u145", d27("14:00"), [(d27("15:30"), (-3000, 1250), "firing")], h=300)
+route("u145", d27("16:30"), [(d27("17:30"), (-2400, 800))], moving="retreat", h=330)
+route("u146", d27("12:30"), [(d27("16:00"), (-1400, 1900))], h=0)
+route("u147", d27("12:30"), [(d27("16:00"), (-2400, 100))], moving="column", h=0)
+route("u148", d27("12:30"), [(d27("16:00"), (-1500, 300))], moving="column", h=0)
+route("u364", d27("14:00"), [(d27("16:30"), (-5500, 1300), "firing")], h=330)
+route("u364", d27("17:00"), [(d27("18:00"), (-5400, 700))], moving="retreat", h=340)
+route("u139", d27("17:30"), [(d27("18:30"), P['charpentry']), (d27("19:45"), (-9000, -500))], h=330)
+route("u140", d27("17:30"), [(d27("19:30"), (-6700, -700))], h=345)
+route("u137", d27("17:30"), [(d27("19:30"), (-7600, -1700))], moving="column", h=345)
+route("u138", d27("17:30"), [(d27("19:30"), (-6600, -1900))], moving="column", h=345)
+route("u110", d27("05:00"), [(d27("08:00"), (-9300, -2100))], h=330)
+route("u109", d27("08:00"), [(d27("12:00"), (-11400, -4200))], h=0)
+route("u111", d27("08:00"), [(d27("12:00"), (-11200, -5300))], moving="column", h=0)
+route("u112", d27("08:00"), [(d27("12:00"), (-8700, -3200))], moving="column", h=345)
+route("u319", d27("13:00"), [(d27("16:00"), (5300, 6400), "firing")], h=340); at("u319", d27("17:00"), state="line")
+route("u320", d27("13:00"), [(d27("16:00"), (6800, 6300))], h=340)
+route("u317", d27("13:00"), [(d27("16:00"), (5600, 5300))], moving="column", h=340)
+fire("rir22", d27("07:00"), d27("11:45"), after="retreat"); route("rir22", d27("11:45"), [(d27("14:00"), (300, 5000))], moving="retreat", h=180)
+fire("rir11", d27("11:00"), d27("11:45"), after="retreat"); route("rir11", d27("11:45"), [(d27("13:30"), (-300, 2900))], moving="retreat", h=180)
+route("ir157", d27("11:45"), [(d27("14:00"), (-2800, 4000))], moving="retreat", h=180)
+fire("ir150", d27("15:30"), d27("17:00")); fire("ir151", d27("09:00"), d27("10:00"))
+route("lw_w", d27("07:00"), [(d27("09:00"), (-11900, -2000))], moving="retreat", h=180)
+route("lw_c", d27("05:00"), [(d27("07:00"), (-10600, -200))], moving="retreat", h=150)
+route("lw_e", d27("17:00"), [(d27("18:30"), (-7600, 2500))], moving="retreat", h=160)
+route("gd1_1", d27("17:30"), [(d27("19:30"), (-7400, 1700))], moving="retreat", h=160)
+route("gd1_f", d27("16:00"), [(d27("17:00"), (-5700, 2700))], moving="retreat", h=170)
+NORTH = [(2400, 7700), (1500, 9000), (1500, 12900)]  # out of the line by the Meuse's west bank above Brieulles [INF]
+for id in ("rir66", "rir72"):  # the 7th Reserve, swamped on the 26th, goes out of the line
+    route(id, d27("13:00"), [(d27("13:30"), last(id), "firing")], h=170)
+    walk(id, d27("14:00"), [(3600, 7400)] + NORTH); hide(id, plus(KEYS[id][-1]["t"], 1))
+walk("rir36", d28("00:00"), NORTH); hide("rir36", plus(KEYS["rir36"][-1]["t"], 1))
+# The 5th Bavarian Reserve into the woods north of Nantillois and along the Meuse; the 5th Guard near Montblainville.
+for id, t, path, h in (("brir7", "02:00", [(1000, 12900), (2500, 8500), (4300, 7000)], 120), ("brir10", "02:00", [(1800, 12900), (2200, 8300), (4100, 6000)], 180),
+                       ("brir12", "02:00", [(0, 12900), (100, 6700)], 180), ("gd5_3fg", "03:00", [(-12990, 2600), (-10300, 900)], 150),
+                       ("gd5_3gg", "03:15", [(-12990, 2600), (-9400, 1300)], 160), ("gd5_20", "03:30", [(-12990, 2600), (-8400, 1700)], 170)):
+    appear(id, d27(t), path[0], h, state="column"); walk(id, d27(t), path[1:]); at(id, plus(KEYS[id][-1]["t"], 1), state="line", h=h)
+fire("brir7", d27("14:00"), d27("16:00"))
+
+# ---- 28 September: Nantillois at 10.50; the 35th ahead of the army objective at 11.30; rain from six ----
+route("u315", d28("07:30"), [(d28("10:50"), (200, 3600)), (d28("13:00"), (100, 4600))], h=0)
+route("u315", d28("18:00"), [(d28("18:40"), (-400, 5500), "firing")], moving="charge", h=340)
+route("u315", d28("18:40"), [(d28("19:40"), (100, 4600))], moving="retreat", h=0)
+route("u316", d28("07:00"), [(d28("08:51"), (-1100, 3900), "firing")], h=340); at("u316", d28("10:15"), state="line")
+route("u39", d28("07:00"), [(d28("13:30"), (900, 4900), "firing")], h=330); at("u39", d28("15:00"), state="line")
+route("u47", d28("07:00"), [(d28("10:00"), (3800, 5700)), (d28("12:00"), (3600, 6300))], h=340)
+route("u58", d28("07:00"), [(d28("12:00"), (1600, 4000))], moving="column", h=330)
+route("u59", d28("07:00"), [(d28("12:00"), (2600, 4800))], moving="column", h=340)
+route("u145", d28("07:00"), [(d28("12:00"), (-2900, 3500))], h=0)
+route("u146", d28("07:00"), [(d28("12:00"), (-2100, 4000))], h=0)
+route("u147", d28("07:00"), [(d28("12:00"), (-2900, 2600))], moving="column", h=0)
+route("u148", d28("07:00"), [(d28("12:00"), (-2000, 3000))], moving="column", h=0)
+route("u362", d28("07:00"), [(d28("09:00"), (-4300, 1600)), (d28("12:00"), (-4300, 3000))], h=345)
+route("u363", d28("07:00"), [(d28("12:00"), (-5300, 3000))], h=345)
+route("u364", d28("07:00"), [(d28("12:00"), (-6300, 3050))], h=345)
+route("u361", d28("07:00"), [(d28("12:00"), (-4000, 2200))], moving="column", h=345)
+route("u140", d28("05:30"), [(d28("09:00"), (-9800, 500))], moving="column", h=330)
+route("u140", d28("09:45"), [(d28("11:00"), (-10200, 2000), "firing")], h=345); at("u140", d28("12:30"), state="line")
+route("u139", d28("06:30"), [(d28("11:30"), (-9400, 2200))], h=345); fire("u139", d28("12:30"), d28("13:30"))
+route("u137", d28("06:30"), [(d28("11:30"), (-8600, 1200))], h=345); fire("u137", d28("12:30"), d28("13:30"))
+route("u138", d28("06:30"), [(d28("11:30"), (-8000, -100))], moving="column", h=345)
+route("t344", d28("07:00"), [(d28("09:45"), (-9500, 700))], h=330)
+route("t344", d28("09:45"), [(d28("11:00"), (-10100, 1800), "firing")], h=345)
+route("t344", d28("12:00"), [(d28("13:30"), (-8200, -1100))], h=330)
+route("u110", d28("07:00"), [(d28("12:00"), (-10900, 100))], h=340)
+route("u109", d28("07:00"), [(d28("12:00"), (-12300, -1100))], h=0)
+route("u111", d28("07:00"), [(d28("12:00"), (-11800, -2500))], moving="column", h=0)
+route("u112", d28("07:00"), [(d28("12:00"), (-10000, -1300))], moving="column", h=340)
+for id, dest in (("ir147", (-2000, 5200)), ("ir157", (-3000, 5400)), ("gd1_x", (-3900, 4700)), ("gd1_f", (-5900, 4500)), ("gd1_1", (-7200, 4600)), ("lw_e", (-7700, 3900))):
+    route(id, d28("06:30"), [(d28("09:00"), dest)], moving="retreat", h=165)
+route("ir150", d28("06:30"), [(d28("08:30"), (-900, 5000), "firing")], moving="retreat", h=180); at("ir150", d28("10:15"), state="line")
+route("ir150", d28("11:00"), [(d28("13:00"), (-700, 6000))], moving="retreat", h=180); fire("ir150", d28("18:00"), d28("19:00"))
+route("ir151", d28("06:30"), [(d28("10:30"), (800, 5900))], moving="retreat", h=190); fire("ir151", d28("13:30"), d28("15:00"))
+route("rir11", d28("06:30"), [(d28("09:00"), (-1000, 6600))], moving="retreat", h=180)
+route("rir22", d28("06:30"), [(d28("09:00"), (1700, 6500))], moving="retreat", h=180)
+fire("brir10", d28("07:00"), d28("10:00"), after="retreat"); route("brir10", d28("10:00"), [(d28("11:30"), (2400, 7400))], moving="retreat", h=170)
+route("brir7", d28("06:00"), [(d28("08:00"), (2900, 8000))], moving="retreat", h=150)
+route("lw_w", d28("06:00"), [(d28("08:00"), (-12400, 400))], moving="retreat", h=180)
+route("lw_c", d28("06:00"), [(d28("08:00"), (-11200, 1900))], moving="retreat", h=170)
+for id, dest in (("gd5_3fg", (-10600, 3700)), ("gd5_3gg", (-9500, 4000)), ("gd5_20", (-8400, 3700))):
+    fire(id, d28("06:30"), d28("08:00"), after="retreat"); route(id, d28("08:00"), [(d28("10:00"), dest)], moving="retreat", h=160)
+# The 52nd Division marches down to Exermont in the night.
+for id, x, dest in (("ir111", -10500, (-10500, 5400)), ("ir169", -9000, (-9200, 5600)), ("ir170", -7600, (-7900, 5300))):
+    appear(id, d28("20:00"), (x, 12900), 180, state="column"); walk(id, d28("20:00"), [dest]); at(id, plus(KEYS[id][-1]["t"], 1), state="line", h=180)
+
+# ---- 29 September: Exermont taken at dawn and given up; the 79th "regardless of cost"; the 35th back to Baulny ----
+FRONT_35 = {"u137": on_frac(L30, 0.25), "u139": on_frac(L30, 0.75)}
+FRONT_35["u138"], FRONT_35["u140"] = off(FRONT_35["u137"], 700, -100), off(FRONT_35["u139"], 700, 0)
+route("u140", d29("06:25"), [(d29("08:00"), (-10000, 3300))], h=345); fire("u140", d29("11:00"), d29("11:30"), after="retreat")
+route("u140", d29("11:30"), [(d29("13:30"), (-9900, 2000))], moving="retreat", h=345)
+route("u139", d29("06:25"), [(d29("08:00"), (-9500, 3500))], h=345); fire("u139", d29("11:00"), d29("12:00"), after="retreat")
+route("u139", d29("12:00"), [(d29("13:30"), (-9400, 2300))], moving="retreat", h=345)
+for id in FRONT_35: route(id, d29("17:00"), [(d29("19:00"), FRONT_35[id])], moving="retreat", h=300)
+for id, dest in (("gd5_3fg", (-10700, 4500)), ("gd5_3gg", (-9600, 4700))):
+    route(id, d29("06:30"), [(d29("08:00"), dest)], moving="retreat", h=170)
+for id, hit, after_ in (("gd5_3fg", (-10300, 3400), (-10400, 2500)), ("gd5_3gg", (-9700, 3600), (-9800, 2200)), ("gd5_20", (-8800, 3200), (-8800, 2600)),
+                        ("ir111", (-11000, 3000), (-11000, 2600)), ("ir169", (-9100, 4100), (-9200, 3200))):
+    route(id, d29("11:00"), [(d29("12:30"), hit, "firing")], moving="charge", h=170); at(id, d29("13:00"), state="line")
+    route(id, d29("17:30"), [(d29("19:30"), after_)], h=150)
+for t0, t1, t2 in (("11:30", "12:00", "12:40"), ("13:00", "13:30", "14:10")):  # two German attacks at Apremont beaten off
+    route("lw_c", d29(t0), [(d29(t1), (-11000, 1000), "firing")], moving="charge", h=170)
+    route("lw_c", d29(t1), [(d29(t2), (-11200, 1900))], moving="retreat", h=170)
+fire("u110", d29("11:30"), d29("14:30"))
+route("u315", d29("07:00"), [(d29("08:30"), (-500, 5700), "firing")], moving="charge", h=345)
+route("u315", d29("10:30"), [(d29("12:00"), (100, 4600))], moving="retreat", h=0)
+route("u316", d29("07:00"), [(d29("08:30"), (-900, 5000), "firing")], h=345); at("u316", d29("14:15"), state="line")
+route("u316", d29("16:00"), [(d29("17:00"), (-1300, 3500))], moving="retreat", h=345)
+for id, pass_, beuge in (("u313_2", (-1200, 5300), (-1700, 4300)), ("u313_1", (-700, 5400), (-1000, 4400)), ("u313_3", (-950, 5200), (-1350, 4500))):
+    route(id, d29("12:00"), [(d29("14:15"), off(pass_, 0, -900))], moving="column", h=345)
+    route(id, d29("14:15"), [(d29("15:00"), pass_, "firing")], moving="charge", h=345)
+    route(id, d29("16:00"), [(d29("17:00"), beuge)], moving="retreat", h=345)
+route("u314", d29("17:00"), [(d29("19:30"), (600, 4000))], moving="column", h=0)
+route("u362", d29("07:00"), [(d29("09:00"), (-5000, 4100), "firing")], moving="charge", h=320)
+route("u362", d29("10:00"), [(d29("11:30"), (-4400, 3200))], moving="retreat", h=345)
+route("u361", d29("07:00"), [(d29("10:00"), (-3700, 3700))], h=345)
+fire("u145", d29("07:00"), d29("09:00")); fire("u146", d29("07:00"), d29("09:00"))
+route("u39", d29("06:00"), [(d29("07:00"), (1700, 4500))], moving="column", h=330)
+route("u47", d29("04:00"), [(d29("05:00"), (3200, 5500))], moving="column", h=340)
+route("u58", d29("04:00"), [(d29("05:00"), (1100, 4600)), (d29("07:30"), (800, 5400), "firing")], h=330)
+route("u58", d29("10:00"), [(d29("11:30"), (1300, 5300))], moving="retreat", h=330)
+fire("u58", d29("14:00"), d29("14:40")); fire("u58", d29("15:30"), d29("16:10"))
+route("u59", d29("04:00"), [(d29("05:00"), (2400, 5200)), (d29("07:30"), (2800, 6100), "firing")], h=340); at("u59", d29("09:00"), state="line")
+route("u318", d29("02:30"), [(d29("05:00"), (3800, 6300))], moving="column", h=340)
+route("u318", d29("05:00"), [(d29("07:30"), (3600, 7000), "firing")], h=340); at("u318", d29("09:00"), state="line")
+fire("brir12", d29("05:00"), d29("09:00")); fire("brir10", d29("05:00"), d29("08:00")); fire("ir150", d29("07:00"), d29("10:30")); fire("ir150", d29("14:15"), d29("16:00"))
+fire("ir151", d29("05:00"), d29("09:00"))
+for t0, t1, t2 in (("14:00", "14:30", "15:00"), ("15:30", "16:00", "16:30")):  # two attacks out of the Bois des Ogons on the 58th, beaten off
+    route("ir151", d29(t0), [(d29(t1), (900, 5700), "firing")], moving="charge", h=170)
+    route("ir151", d29(t1), [(d29(t2), (800, 5900))], moving="retreat", h=190)
+fire("gd1_f", d29("07:00"), d29("10:00")); fire("gd1_x", d29("07:00"), d29("10:00"))
+
+# ---- 30 September: the counter-attacks out of the Bois de Montrebeau; the 3d and 32d relieve the 79th and 37th ----
+for t0, t1, t2 in (("09:00", "09:40", "10:30"), ("12:00", "12:40", "13:30"), ("15:00", "15:40", "16:30")):
+    route("gd5_3gg", d30(t0), [(d30(t1), (-9300, 1500), "firing")], moving="charge", h=130)
+    route("gd5_3gg", d30(t1), [(d30(t2), (-9800, 2200))], moving="retreat", h=130)
+    fire("u137", d30(t0), d30(t2))
+def relieve(new, old, t_appear, start, via, t_out, div):  # the new regiment 300 m behind the old, which then marches out
+    dest = back(last(old), 300, carried(old, "h") or 0)
+    appear(new, t_appear, start, 0, state="column"); go(new, t_appear, plus(t_out, -60), via + [dest], h=carried(old, "h"))
+    walk(old, t_out, SOUTH[div])
+    if KEYS[old][-1]["t"] < END: hide(old, plus(KEYS[old][-1]["t"], 1))
+for k, (new, old) in enumerate((("u3_4", "u313_1"), ("u3_7", "u315"), ("u3_30", "u316"), ("u3_38", "u314"))):
+    relieve(new, old, d30(f"0{6 + k // 2}:{30 * (k % 2):02d}"), P['malancourt'], [P['montfaucon']], d30(f"12:{15 * k:02d}"), "79")
+for k, old in enumerate(("u313_2", "u313_3")): walk(old, d30(f"13:{15 * k:02d}"), SOUTH["79"]); hide(old, plus(KEYS[old][-1]["t"], 1))
+for k, (new, old) in enumerate((("u125", "u145"), ("u126", "u146"), ("u127", "u147"), ("u128", "u148"))):
+    relieve(new, old, d30(f"0{7 + k // 2}:{30 * (k % 2):02d}"), (-4400, -1700), [P['epinonville']], d30(f"12:{15 * k:02d}"), "37")
+
+# ---- 1 October: the 1st Division in at three; the 35th marches out ----
+for k, (new, old) in enumerate((("u1_16", "u137"), ("u1_18", "u139"), ("u1_26", "u138"), ("u1_28", "u140"))):
+    dest = off(last(old), 300, 0)
+    appear(new, d1(f"00:{15 * k:02d}"), P['boureuilles'], 0, state="column"); go(new, d1(f"00:{15 * k:02d}"), d1("03:00"), [P['varennes'], P['charpentry'], dest], h=300)
+    walk(old, d1(f"03:{15 + 10 * k:02d}"), SOUTH["35"], until=END)
+
+# ---- smoke and weather ----
+smoke(P['montfaucon'], d27("06:00"), d27("11:45"), rate=12)      # the 79th's guns on Montfaucon's south slope
+smoke(DER['bois_beuge'], d27("14:30"), d27("15:30"), rate=10)    # the barrage on the Bois de Beuge
+smoke(P['nantillois'], d28("07:00"), d28("10:50"))
+smoke(DER['bois_ogons'], d28("14:00"), d28("19:00"))
+smoke(P['exermont'], d29("05:30"), d29("12:00"))
+FOG, RAIN = "rgba(222,225,230,0.45)", "rgba(150,158,170,0.24)"
+TINTS = [dict(color=FOG, **{"from": d26("05:00"), "until": d26("10:00")}), dict(color=RAIN, **{"from": d27("05:30"), "until": d27("08:00")}),
+         dict(color=RAIN, **{"from": d28("18:00"), "until": d29("06:00")})]
+
+# ---- losses, keyed to the note's figures: the 35th to about a half by the 30th; the 79th's leading regiments to two-thirds
+# by the evening of the 27th and the 158th Brigade to a half by the 29th; the 4th and III Corps a fifth to a quarter; the
+# 37th and 91st a third; the 1st Tank Brigade more than a third on the first day; the 7th Reserve and 1st Guard to a third
+# on the 26th, the 117th to a half by the 27th, the reinforcements a third by 1 October. The 28th's and the 2nd
+# Landwehr's are not in the note: a fifth and a third [INF]. ----
+for id in ("u131", "u132"): lose(id, d26("05:30"), d26("12:00"), 450); lose(id, d27("06:00"), d30("18:00"), 150)
+for id in ("u129", "u130", "u317"): lose(id, d26("08:00"), d27("12:00"), 200)
+for id in ("u319", "u320"): lose(id, d26("05:30"), d26("18:00"), 500); lose(id, d27("13:00"), d27("17:00"), 150)
+lose("u318", d29("05:00"), d29("09:00"), 300)
+for id, a, b, c in (("u39", 250, 250, 200), ("u47", 300, 150, 150)):
+    lose(id, d26("05:30"), d26("12:30"), a); lose(id, d27("06:30"), d27("10:45"), b); lose(id, d28("07:00"), d28("15:00"), c)
+lose("u58", d29("05:00"), d29("16:10"), 450); lose("u59", d29("05:00"), d29("09:00"), 350)
+for id in ("u313_1", "u313_2", "u313_3"): lose(id, d26("09:00"), d26("19:45"), 200); lose(id, d27("07:00"), d27("12:00"), 133); lose(id, d29("14:15"), d29("17:00"), 100)
+lose("u314", d26("07:30"), d26("18:00"), 600); lose("u314", d27("04:00"), d27("13:00"), 400)
+lose("u316", d28("08:51"), d28("10:15"), 267); lose("u316", d29("07:00"), d29("17:00"), 1233)  # 17 officers and 250 men by 10.15 on the 28th
+lose("u315", d28("07:30"), d28("19:40"), 600); lose("u315", d29("07:00"), d29("12:00"), 900)
+for id in ("u145", "u146"): lose(id, d26("05:30"), d26("18:00"), 400); lose(id, d27("12:30"), d27("17:30"), 200); lose(id, d28("07:00"), d29("09:00"), 400)
+for id in ("u147", "u148"): lose(id, d26("08:00"), d28("12:00"), 300)
+lose("u362", d26("05:30"), d26("18:00"), 400); lose("u362", d28("07:00"), d28("12:00"), 200); lose("u362", d29("07:00"), d29("11:30"), 400)
+lose("u363", d26("05:30"), d26("18:00"), 500); lose("u363", d28("07:00"), d28("12:00"), 300)
+lose("u364", d27("14:00"), d27("18:00"), 300); lose("u364", d28("07:00"), d28("12:00"), 200); lose("u361", d29("07:00"), d29("10:00"), 300)
+for id, spans in (("u138", ((d26("05:30"), d26("17:30"), 600), (d27("17:30"), d27("19:30"), 100), (d28("06:30"), d28("11:30"), 300), (d29("06:25"), d29("19:00"), 300), (d30("09:00"), d30("16:30"), 200))),
+                  ("u137", ((d26("05:30"), d26("17:30"), 500), (d28("06:30"), d28("13:30"), 400), (d29("06:25"), d29("19:00"), 300), (d30("09:00"), d30("16:30"), 300))),
+                  ("u139", ((d26("16:00"), d26("18:30"), 300), (d27("17:30"), d27("19:45"), 300), (d28("06:30"), d28("13:30"), 400), (d29("06:25"), d29("19:00"), 500))),
+                  ("u140", ((d28("09:45"), d28("12:30"), 700), (d29("06:25"), d29("19:00"), 800)))):
+    for s in spans: lose(id, *s)
+for id in ("u109", "u110"): lose(id, d26("05:30"), d26("18:00"), 300); lose(id, d27("05:00"), d28("12:00"), 300)
+for id in ("u111", "u112"): lose(id, d26("08:00"), d28("12:00"), 200)
+for id, n in (("t344", 24), ("t345", 24), ("tsch", 10)): lose(id, d26("05:30"), d26("18:00"), n)
+for id in ("gd1_1", "gd1_f", "gd1_x", "rir36", "rir66", "rir72"): lose(id, d26("05:30"), d26("12:00"), 667)
+for id in ("ir157", "rir11", "rir22"): lose(id, d26("05:30"), d26("19:00"), 300); lose(id, d27("07:00"), d27("14:00"), 200)
+for id in ("lw_w", "lw_c", "lw_e"): lose(id, d26("05:30"), d29("18:00"), 333)
+for id in ("ir147", "ir150", "ir151", "brir7", "brir10", "brir12", "gd5_3fg", "gd5_3gg", "gd5_20"): lose(id, d27("07:00"), d30("18:00"), 333)
+for id in ("ir111", "ir169", "ir170"): lose(id, d29("07:00"), d30("18:00"), 333)
+
+# ---- strengths: each unit's losses fall evenly over their span ----
+def pose(id, t):  # where a unit is at time t between its keys
+    ks = KEYS[id]; a = max((k for k in ks if sec(k["t"]) <= sec(t)), key=lambda k: sec(k["t"])); b = next((k for k in ks if sec(k["t"]) > sec(t)), None)
+    if b is None: return (a["x"], a["y"])
+    f = (sec(t) - sec(a["t"])) / (sec(b["t"]) - sec(a["t"])); return (a["x"] + f * (b["x"] - a["x"]), a["y"] + f * (b["y"] - a["y"]))
+def state_at(id, t): return next((k["state"] for k in reversed(KEYS[id]) if sec(k["t"]) <= sec(t) and "state" in k), None)
+def curve(pts, base):
+    def f(s):
+        if s < pts[0][0]: return base
+        on = [(a, b) for a, b in zip(pts, pts[1:]) if a[0] <= s <= b[0]]
+        if not on: return pts[-1][1]
+        (s0, v0), (s1, v1) = on[-1]
+        return v1 if s1 == s0 else round(v0 + (s - s0) / (s1 - s0) * (v1 - v0))
+    return f
+for id in KEYS: KEYS[id].sort(key=lambda k: sec(k["t"]))
+for id, spans in LOSS.items():
+    spans = sorted(spans, key=lambda s: sec(s[0])); cur, pts = BASE[id][6], []
+    for t0, t1, n in spans:
+        assert state_at(id, t0) not in (None, "hidden") and state_at(id, t1) not in (None, "hidden"), (id, t0, t1, "losses while off the map")
+        assert not pts or sec(t0) >= pts[-1][0], (id, t0, "loss spans overlap")
+        pts += [(sec(t0), cur), (sec(t1), cur - n)]; cur -= n
+    s_at = curve(pts, BASE[id][6]); have = {k["t"] for k in KEYS[id]}
+    for s, _ in pts:
+        t = fmt(s)
+        if t not in have: KEYS[id].append(K(t, pose(id, t))); have.add(t)
+    KEYS[id].sort(key=lambda k: sec(k["t"]))
+    for k in KEYS[id]: k["strength"] = s_at(sec(k["t"]))
+def strength(id, t): return next((k["strength"] for k in reversed(KEYS[id]) if sec(k["t"]) <= sec(t) and "strength" in k), BASE[id][6])
+# The figures the note gives
+assert all(strength(id, d30("18:00")) == 1500 for id in ("u137", "u138", "u139", "u140")), "the 35th to about a half by 30 September"
+assert all(strength(id, d27("18:00")) == 2000 for id in ("u314",)) and all(strength(id, d27("18:00")) == 667 for id in ("u313_1", "u313_2", "u313_3")), "the 79th's leading regiments to two-thirds by the 27th"
+assert all(strength(id, d29("18:00")) == 1500 for id in ("u315", "u316")), "the 158th Brigade to a half by the 29th"
+assert BASE["u316"][6] - strength("u316", d28("10:15")) == 267, "the 316th: 17 officers and 250 men by 10.15 on the 28th"
+assert all(strength(id, d26("12:00")) == 333 for id in ("gd1_1", "gd1_f", "gd1_x", "rir36", "rir66", "rir72")), "the 7th Reserve and 1st Guard to a third"
+assert all(strength(id, d27("14:00")) == 500 for id in ("ir157", "rir11", "rir22")), "the 117th to a half by the 27th"
+assert sum(BASE[id][6] - strength(id, d26("18:00")) for id in ("t344", "t345", "tsch")) * 3 > 70 + 70 + 28, "the 1st Tank Brigade: more than a third on the first day"
+BUSY = {"skirmish", "firing", "charge", "retreat", "rout"}
+for id in KEYS: assert state_at(id, END) not in BUSY, (id, state_at(id, END), "a last key busy holds time-lapse to the end")
+
+# Units closer than 300 m on the hour, when neither is charging or firing at the other: blocks that would merge.
+CLOSE = []
+for s in range(int(sec(d26("00:00"))), int(sec(END)) + 1, 1800):
+    t = fmt(s); live = [(id, pose(id, t)) for id in KEYS if state_at(id, t) not in (None, "hidden")]
+    for i, (a, pa) in enumerate(live):
+        for b, pb in live[i + 1:]:
+            near = 300 if BASE[a][1] == BASE[b][1] else 500
+            if math.dist(pa, pb) < near and not {state_at(a, t), state_at(b, t)} & {"charge", "firing", "column", "retreat"}: CLOSE.append((t, a, b, round(math.dist(pa, pb))))
 
 # ---- assemble and check ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
@@ -374,9 +780,10 @@ battle = dict(
     water=0, terrainExaggeration=2, contourInterval=10, trees=dict(density=0.003), fields=FIELDS, wind=dict(x=0.5, y=0.3), view=dict(x=0, y=0, width=2 * HALF_EXTENT),
     sides=dict(american=dict(name="Americans (First Army, Pershing: III Corps, Bullard; V Corps, Cameron; I Corps, Liggett)", color="#2a55a0", light="#7090c8", dark="#15305e"),
                german=dict(name="Germans (Fifth Army, Marwitz; Third Army, Einem)", color="#4a4a42", light="#8c8c80", dark="#22221e")),
-    features=features, units=units, events=[],
+    features=features, units=units, events=[], tints=TINTS,
     sources=["Terrain: " + T["source"] + ", 30 m, sampled to 32.5 m.", "Roads, the Meuse, the Aire, the Forges brook and the woods: " + O["source"] + "."],
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "american" for u in units), "American,", sum(u["side"] == "german" for u in units), "German ),",
       len(features), "features,", len(FIELDS), "fields of", sum(len(f) for f in FIELDS), "points")
+for c in CLOSE: print("close:", *c)
