@@ -126,7 +126,7 @@ for k, p in P.items(): assert ashore(p) and max(map(abs, p)) < HALF, (k, p, "an 
 # OpenStreetMap points the note gives; the Portage road's line under the reservoir is carried straight to the south
 # edge, as the note does, within 300 m. The St Davids road runs along the foot of the escarpment through York Road's
 # centre; Sheaffe's branch up the heights a mile west of the village is untraced, within 400 m.
-RIVER_RD = [(0, 2490), (20, 1800), (-28, 1400), (P['memorial'][0], P['memorial'][1]), (120, 250), (P['village'][0], P['village'][1]), (P['front_st'][0], P['front_st'][1])]
+RIVER_RD = [(-30, 2490), (-60, 2100), (-20, 1800), (-28, 1400), (-40, 1000), (P['memorial'][0], P['memorial'][1]), (120, 250), (P['village'][0], P['village'][1]), (P['front_st'][0], P['front_st'][1])]
 PORTAGE = [(P['front_st'][0], P['front_st'][1]), (470, -300), (520, -500), (P['portage_up'][0], P['portage_up'][1]), (300, -960), (-150, -1300), (-100, -2490)]
 ST_DAVIDS = [(P['village'][0], P['village'][1]), (120, -330), (P['york_rd'][0], P['york_rd'][1]), (-800, -570), (P['sheaffe_foot'][0], P['sheaffe_foot'][1]), (-2490, -620)]
 BRANCH = [P['sheaffe_foot'], (-1320, -820), P['sheaffe_top'], (-800, -1060), (-200, -1010)]
@@ -140,7 +140,7 @@ LEWISTON = [(800, 2500), (2500, 2500), (2500, 300), (1500, 300), (900, 450)]
 PLATEAU = quad(0, -850, 880, -1500)  # the cleared ground south of the crest, as far as the Portage road
 FIELDS = [quad(0, -850, 850, -1500), quad(-300, -150, 150, 400), quad(-1500, 0, -400, 700), quad(1350, 400, 2200, 1300)]
 features = [
-    dict(type="road", name="the river road, to Fort George", pts=RIVER_RD, **label_on((10, 2100), (20, 1800), -50)),
+    dict(type="road", name="the river road, to Fort George", pts=RIVER_RD, **label_on((-60, 2100), (-20, 1800), -50)),
     dict(type="road", name="the Portage road (south of the heights about here)", pts=PORTAGE, **label_on((-150, -1300), (-100, -2490), -30)),
     dict(type="road", name="the St Davids road", pts=ST_DAVIDS, **label_on((-1300, -600), (-800, -570), 40)),
     dict(type="road", name="Sheaffe's road up the heights (about here)", pts=BRANCH, **label_on((-1320, -820), P['sheaffe_top'], 30)),
@@ -150,10 +150,10 @@ features = [
     dict(type="battery", name="the redan (about here)", poly=rect(P['redan'], 200, 30, 20), at=[P['redan'][0] - 140, P['redan'][1] + 10]),
     dict(type="battery", name="Vrooman's battery", poly=rect(P['vrooman'], 90, 30, 20), at=[P['vrooman'][0] - 200, P['vrooman'][1]]),
     dict(type="battery", name="Fort Gray (about here)", poly=rect(P['fort_gray'], 270, 30, 20), at=[P['fort_gray'][0] + 30, P['fort_gray'][1] + 90]),
-    dict(name="Queenston", at=[P['village'][0] - 150, P['village'][1] + 120]),
+    dict(name="Queenston", at=[P['village'][0] - 330, P['village'][1] + 40]),
     dict(name="Lewiston", at=[P['lewiston'][0], P['lewiston'][1] + 120]),
     dict(name="Lewiston landing", at=[P['landing_us'][0] + 230, P['landing_us'][1] + 60]),
-    dict(name="Queenston Heights", at=[150, -820]),
+    dict(name="Queenston Heights", at=[-380, -840]),
     dict(name="where Brock fell (1860 cenotaph)", at=[P['cenotaph'][0] - 260, P['cenotaph'][1] + 30]),
     dict(name="Brock's Monument (1853)", at=[P['monument'][0] - 30, P['monument'][1] - 70]),
     dict(name="Hamilton's house (about here)", at=[P['hamilton'][0] - 170, P['hamilton'][1] + 20]),
@@ -221,6 +221,7 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
     have = KEYS.setdefault(id, [])
     if have and ks:
         a, b = have[-1], ks[0]
+        assert sec(b["t"]) >= sec(a["t"]), (id, a["t"], b["t"], "a key before the last one")
         assert carried(id, "state") == "hidden" or (a["x"], a["y"]) == (b["x"], b["y"]), (id, a["t"], b["t"], "a leg must start where the unit stands")
         if a["t"] == b["t"]: a.update({k: v for k, v in b.items() if k != "t"}); ks = ks[1:]
     have += ks
@@ -243,13 +244,166 @@ DAWN = dict(
 for id, (p, h) in DAWN.items(): appear(id, START, p, h=h)
 for id in ("york2", "r41", "fgm", "runchey", "holcroft", "crowther", "dragoons", "bullock", "lin2", "norton"):
     appear(id, START, (0, 2400) if id not in ("bullock", "lin2") else (-100, -2400), "hidden", h=180)
+for id in ("vrm", "wool", "wave2", "fenwick", "moseley", "chrystie"): at(id, START, state="column")
+
+PACE = 4  # km/h, a column of foot on the road
+def walk(t0, pts, state="column", kmh=PACE):  # keys along a path at a marching pace
+    pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 5]
+    t, out = sec(t0), []
+    for i, p in enumerate(pts):
+        if i: t += math.dist(pts[i - 1], p) / (kmh / 3.6)
+        out.append(K(fmt(t), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p), **(dict(state=state) if i == 0 else {})))
+    return out
+def hold_until(id, t0):  # stand until the minute before t0, then turn and go
+    if sec(t0) - sec(KEYS[id][-1]["t"]) > 120: at(id, plus(t0, -1))
+def move(id, t0, pts, h=None, state="line", moving="column", kmh=PACE):  # from where it stands along pts at a pace; returns the arrival time
+    hold_until(id, t0)
+    ks = walk(t0, [last(id)] + pts, moving, kmh); ks[-1]["state"] = state
+    if h is not None: ks[-1]["h"] = h
+    keys(id, ks); return ks[-1]["t"]
+def go(id, t0, t1, pts, h=None, state="line", moving="column"):  # from where it stands along pts, arriving at t1
+    hold_until(id, t0)
+    pts = [last(id)] + [p for p in pts if math.dist(p, last(id)) > 5]; d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p)) for i, p in enumerate(pts)]
+    ks[0]["state"] = moving; ks[-1]["state"] = state
+    if h is not None: ks[-1]["h"] = h
+    keys(id, ks)
+def lose(id, t, n): at(id, t, strength=carried(id, "strength") - n)
+def fire(id, t0, t1, state="line", **kw): at(id, t0, state="firing", **kw); at(id, t1, state=state)
+CROSSINGS = set()  # (unit, time) of each leg over the river, from a key on one bank to a key on the other
+def cross(id, t0, t1, p, state="line", h=None):  # over the river in the boats, from the bank it stands on to p on the other
+    hold_until(id, t0); CROSSINGS.add((id, t0)); go(id, t0, t1, [p], h, state)
+def off(p, dx, dy): return (p[0] + dx, p[1] + dy)
+def road(line, a, b): return stretch(line, a, b)
+
+BEACH, COVE, SHORE, TOP_, VERGE, EDGE = P['beach'], P['cove'], P['gorge_shore'], P['path_top'], P['verge'], P['river_edge']
+UP = [(560, -260), (520, -450)]  # from the beach up the face by the Portage road's line to the crest
+CREST = dict(wadsworth=(280, -650), vrm=(360, -610), scott=(430, -690), r23=(520, -700), r6=(610, -700), chrystie=(680, -680),
+             wool=(740, -640), moseley=(250, -700))
+LANDED = dict(vrm=off(BEACH, -60, 20), wool=off(BEACH, -20, -30), wave2=off(BEACH, -90, -10), moseley=off(BEACH, -50, -60),
+              chrystie=off(BEACH, -30, 10), r23=off(BEACH, -70, -20), r6=off(BEACH, -40, 0), scott=off(BEACH, -60, -40), wadsworth=off(BEACH, -80, 10))
+
+# ---- four o'clock: the first wave crosses from the Lewiston landing to the beach under the heights; the guns on the
+# American bank open on the village and the redan, and the redan's 18-pounder, Vrooman's 24-pounder and the 9-pounder
+# in the village answer on the boats. Dennis's grenadiers come down to meet the landing; Williams's light company fires
+# from the redan. The first wave loses about fifty at the landing. ----
+fire("gray", "04:00", "15:30"); fire("lguns", "04:00", "10:00")
+cross("vrm", "04:00", "04:15", LANDED["vrm"], "firing", 150); cross("wool", "04:00", "04:15", LANDED["wool"], "firing", 150)
+lose("vrm", "04:40", 25); lose("wool", "04:45", 25); at("vrm", "06:30", state="line"); at("wool", "06:10", state="line")
+move("gren49", "04:15", [(560, -110)], 150, "firing"); lose("gren49", "05:30", 15); at("gren49", "06:00", state="line")
+fire("light49", "04:15", "06:00"); fire("redan_gun", "04:15", "06:50"); fire("vgun", "04:15", "11:00"); fire("ninepdr", "04:20", "08:50")
+# ---- the second wave: one boat sunk by the 9-pounder; Fenwick's light artillerymen land at Hamilton's cove under the
+# village's fire and are taken; two companies of regulars reach the beach and double Wool's force ----
+cross("wave2", "04:30", "04:45", LANDED["wave2"], "line", 150); lose("wave2", "04:46", 50)
+cross("fenwick", "04:30", "04:50", COVE, "firing", 230)
+go("lin5", "04:30", "04:38", [(320, 120)], 60, "firing"); lose("fenwick", "04:56", 10)
+at("fenwick", "05:00", state="surrender"); at("lin5", "05:00", state="line"); at("fenwick", "05:40", state="hidden")
+cross("moseley", "05:00", "05:15", LANDED["moseley"], "line", 150)
+# ---- dawn: Brock rides in from Fort George and sends Williams's light company down from the redan to the village ----
+move("light49", "06:00", [(380, -120)], 120)
+# ---- Wool's party round the point of the rock and up the fisherman's path, in behind the redan; it is taken without
+# much resistance and its gunners run down the slope ----
+go("wool", "06:15", "06:30", [SHORE]); go("wool", "06:30", "06:50", [TOP_]); go("wool", "06:50", "07:00", [off(P['redan'], 10, -15)], 300, "line", "charge")
+go("moseley", "06:20", "06:35", [SHORE]); go("moseley", "06:35", "06:55", [TOP_]); go("moseley", "06:55", "07:05", [(600, -470)], 300, "skirmish", "skirmish")
+at("redan_gun", "07:00", state="surrender"); at("redan_gun", "07:05", state="hidden")
+# ---- Brock's charge up the slope with the 49th's companies and the 5th Lincoln: Wool's men are driven to the edge of
+# the bank, Brock is shot near the foot of the heights, and the attack falls back into the village ----
+for id, start, top in (("gren49", (300, -250), (500, -400)), ("light49", (380, -250), (560, -420)), ("lin5", (230, -230), (440, -380))):
+    go(id, "07:02", "07:13", [start], 140, "line"); go(id, "07:15", "07:25", [top], 140, "charge", "charge")
+at("wool", "07:15", state="firing"); fire("moseley", "07:15", "07:30", "line")
+go("wool", "07:22", "07:26", [(720, -430)], 300, "firing", "retreat"); lose("wool", "07:27", 15)
+lose("gren49", "07:25", 10); lose("light49", "07:25", 8); lose("lin5", "07:25", 10)
+for id, back in (("gren49", (300, -120)), ("light49", (380, -120)), ("lin5", (220, -60))): go(id, "07:26", "07:36", [back], 140, "line", "retreat")
+go("wool", "07:30", "07:36", [off(P['redan'], 10, -15)], 300, "firing", "charge"); at("wool", "07:45", state="line")
+# ---- about seven Chrystie crosses and goes up Wool's path to the heights ----
+cross("chrystie", "07:00", "07:15", LANDED["chrystie"], "line", 180)
+go("chrystie", "07:30", "07:45", [SHORE]); go("chrystie", "07:45", "08:05", [TOP_, (600, -560)], 300)
+# ---- Macdonell brings the York companies in from Brown's Point; with Williams's and Dennis's men he charges again and
+# falls; the British go back through the village to Vrooman's Point ----
+appear("york2", "07:30", (-30, 2490), "column", h=180)
+move("york2", "07:31", road(RIVER_RD, (-30, 2490), P['village'])[1:] + [(260, -150)], 140)
+for id, start, top in (("york2", (260, -150), (450, -420)), ("gren49", (300, -120), (510, -410)), ("light49", (380, -120), (560, -430)), ("lin5", (220, -60), (400, -380))):
+    go(id, "08:30", "08:40", [top], 140, "charge", "charge")
+at("wool", "08:30", state="firing"); lose("wool", "08:40", 10); at("wool", "08:45", state="line")
+fire("moseley", "08:30", "08:45"); fire("chrystie", "08:30", "08:45")
+lose("york2", "08:40", 20); lose("gren49", "08:40", 8); lose("light49", "08:40", 6)
+VROOMAN = dict(york2=(-120, 1500), gren49=(-180, 1430), light49=(-160, 1330), lin5=(-90, 1260), ninepdr=(-60, 1360))
+for i, id in enumerate(("york2", "gren49", "light49", "lin5")):
+    go(id, "08:41", "08:50", [(250 - 30 * i, -60)], 330, "line", "retreat")
+    move(id, plus("08:51", 2 * i), road(RIVER_RD, P['village'], (-28, 1400))[1:-1] + [VROOMAN[id]], 180)
+move("ninepdr", "08:52", road(RIVER_RD, P['village'], (-28, 1400))[1:-1] + [VROOMAN["ninepdr"]], 160)
+
+# ---- from nine: the reinforcements cross from Lewiston in waves while there are boats, and climb by the Portage road's
+# line to the crest; Scott takes command on the heights. The militia of the first wave goes up with them ----
+for id, t in (("r23", "09:30"), ("r6", "10:00"), ("scott", "10:15"), ("wadsworth", "10:30")):
+    move(id, plus(t, -35), [off(L, 30, -40)], 200, "column"); cross(id, t, plus(t, 15), LANDED[id], "column", 180)
+    move(id, plus(t, 17), UP + [CREST[id]], 250 if id in ("wadsworth", "scott") else 200)
+move("vrm", "10:00", UP + [CREST["vrm"]], 250); move("wave2", "10:20", UP + [(450, -620)], 220)
+for id in ("wool", "chrystie", "moseley"): move(id, "11:00", [CREST[id]], 200 if id != "moseley" else 250)
+
+# ---- eleven: Sheaffe's column from Fort George comes down the river road; Holcroft's guns go into the village and fire
+# on the boats; the column halts short of Queenston, then files off by the St Davids road, climbs the heights a mile to
+# the west and comes east along the top behind the woods. The 49th's and the militia's companies fall in behind ----
+COLUMN = RIVER_RD[:6] + [(120, -330), P['york_rd'], (-800, -570), P['sheaffe_foot']]
+HALT = COLUMN.index(P['memorial']) if P['memorial'] in COLUMN else 3
+LINE = dict(norton=None, runchey=None, lin5=(-60, -1010), york2=(10, -1010), gren49=(80, -1000), light49=(150, -1000), lin3=(200, -1080),
+            fgm=(270, -1020), crowther=(350, -980), r41=(430, -1030), dragoons=(320, -1120))
+def sheaffe(id, t_in, t_on, from_=None, q=0):  # into the column at t_in, on from the halt at t_on, to its place in the line by 14:15
+    if from_ is None: move(id, t_in, COLUMN[1:HALT + 1] + [off(COLUMN[HALT], -40, 12 * q)], 180)
+    else: move(id, t_in, road(RIVER_RD, last(id), COLUMN[HALT]) + [off(COLUMN[HALT], -40, 12 * q)], 180)
+    t = move(id, t_on, [COLUMN[HALT]] + COLUMN[HALT + 1:], 0)
+    go(id, plus(t, 2), plus(t, 40), BRANCH[1:3], 0, "column"); t = move(id, plus(t, 41), BRANCH[3:], 90)
+    if LINE[id]:
+        assert sec(t) < sec("14:13"), (id, t, "too late into the line")
+        go(id, plus(t, 1), "14:15", [LINE[id]], 0)
+    return t
+for id, dt in (("dragoons", 0), ("r41", 3), ("crowther", 8), ("fgm", 10), ("runchey", 14)):
+    appear(id, plus("11:00", dt), (-30, 2490), "column", h=180); sheaffe(id, plus("11:01", dt), plus("12:00", dt), q=dt)
+appear("holcroft", "11:16", (-30, 2490), "column", h=180)
+move("holcroft", "11:17", RIVER_RD[1:6] + [(240, -10)], 90, "line", kmh=5); fire("holcroft", "12:00", "15:00")
+for id, dt in (("gren49", 18), ("light49", 20), ("lin5", 22), ("york2", 24), ("lin3", 26)):
+    sheaffe(id, plus("11:40", dt // 3), plus("12:00", dt), True, dt)
+# ---- Bullock's company of the 41st and the 2nd Lincoln's companies come up the Portage road from Chippawa and join on
+# the cleared ground ----
+for id, t, spot in (("bullock", "13:00", (650, -1000)), ("lin2", "13:04", (760, -1010))):
+    appear(id, t, (-100, -2490), "column", h=0)
+    a = move(id, plus(t, 1), road(PORTAGE, (-100, -2490), (-150, -1300))[1:], 30); go(id, plus(a, 1), "14:05", [spot], 0)
+# ---- noon to half past one: Norton's warriors climb the escarpment west of Queenston and drive in the American
+# flanking parties; the riflemen go out into the wood and are driven back; some of the militia slip down to the river ----
+appear("norton", "12:00", (-700, -540), "skirmish", h=150)
+go("norton", "12:01", "12:30", [(-200, -720)], 120, "skirmish", "skirmish"); go("norton", "12:50", "13:00", [(-30, -700)], 90, "firing", "skirmish")
+go("moseley", "12:30", "12:45", [(60, -760)], 250, "skirmish", "skirmish"); at("moseley", "13:00", state="firing")
+lose("moseley", "13:14", 10); go("moseley", "13:15", "13:25", [CREST["moseley"]], 250, "line", "retreat")
+go("norton", "13:30", "13:40", [(-200, -780)], 90, "skirmish", "skirmish")
+go("vrm", "13:30", "13:45", [(520, -450), UP[0], LANDED["vrm"]], 330, "line", "rout")
+go("runchey", "14:00", "14:15", [(-260, -820)], 60, "skirmish")
+
+# ---- a quarter past two the British line forms in front; the Americans turn to face it. About three it advances,
+# fires a volley at a hundred yards and charges; the warriors and Runchey's company come in along the brow ----
+for id in ("wadsworth", "scott", "r23", "r6", "chrystie", "wool", "moseley", "wave2"): at(id, "14:15", h=180)
+for id in ("r41", "fgm", "gren49", "light49", "lin5", "york2", "bullock", "lin2", "crowther"): at(id, "15:00", state="firing")
+for id in ("wadsworth", "scott", "r23", "r6", "chrystie", "wool", "moseley", "wave2"): at(id, "15:00", state="firing")
+go("norton", "15:00", "15:15", [(80, -660)], 90, "firing", "skirmish"); go("runchey", "15:00", "15:15", [(20, -700)], 70, "firing", "skirmish")
+for id, n in (("r23", 20), ("r6", 10), ("wadsworth", 15), ("chrystie", 10), ("wool", 10), ("scott", 5), ("wave2", 5)): lose(id, "15:04", n)
+for id, n in (("r41", 12), ("fgm", 10)): lose(id, "15:04", n)
+lose("norton", "15:15", 7)
+CHARGE = dict(lin5=(80, -760), york2=(150, -760), gren49=(210, -770), light49=(270, -770), fgm=(340, -780), r41=(480, -790), bullock=(640, -790), lin2=(760, -790))
+for id, p in CHARGE.items(): go(id, "15:05", "15:15", [p], 0, "line", "charge")
+go("crowther", "15:05", "15:15", [(380, -860)], 0, "firing", "column"); at("crowther", "15:30", state="line")
+# ---- the American line breaks for the verge of the cliff and the river: Wadsworth and Chrystie surrender on the verge,
+# Scott's party at the river's edge ----
+ROUT = dict(wadsworth=(520, -480), r23=(600, -500), r6=(680, -520), chrystie=(740, -540), wave2=(560, -520),
+            wool=EDGE, scott=off(EDGE, 0, 60), moseley=off(SHORE, 0, -20))
+for id, p in ROUT.items(): go(id, "15:15", "15:28", [p], 30, "line", "rout")
+for id in list(ROUT) + ["vrm"]: at(id, "15:30", state="surrender")
+for id in ("norton", "runchey"): at(id, "15:30", state="line")
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
     if carried(id, "state") != "hidden" and sec(KEYS[id][-1]["t"]) < sec(END): at(id, END)
 
 # ---- assemble and check ----
-CROSSINGS = set()  # (unit, time) of each leg over the river, from a key on one bank to a key on the other
 units = []
 TOP = {"infantry": 6, "light_infantry": 6, "militia": 6, "riflemen": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
 for id, side, short, name, commander, type, strength, extra in OOB:
