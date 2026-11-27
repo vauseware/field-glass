@@ -7371,58 +7371,58 @@
      "t": "1944-06-09 08:27:25",
      "x": 1286,
      "y": -952,
-     "h": 293,
+     "h": 291,
      "strength": 542
     },
     {
-     "t": "1944-06-09 08:42:05",
-     "x": 388,
-     "y": -566,
-     "h": 293,
+     "t": "1944-06-09 08:43:25",
+     "x": 288,
+     "y": -576,
+     "h": 291,
      "strength": 542
     },
     {
-     "t": "1944-06-09 08:56:45",
-     "x": -510,
-     "y": -180,
+     "t": "1944-06-09 08:59:25",
+     "x": -710,
+     "y": -200,
      "h": 270,
      "state": "line",
      "strength": 542
     },
     {
      "t": "1944-06-09 10:54",
-     "x": -510,
-     "y": -180,
+     "x": -710,
+     "y": -200,
      "strength": 542
     },
     {
      "t": "1944-06-09 10:55",
-     "x": -510,
-     "y": -180,
-     "h": 249,
+     "x": -710,
+     "y": -200,
+     "h": 240,
      "state": "column",
      "strength": 542
     },
     {
-     "t": "1944-06-09 11:07",
+     "t": "1944-06-09 11:04:01",
      "x": -1010,
      "y": -370,
      "h": 254,
-     "strength": 528
+     "strength": 531
     },
     {
-     "t": "1944-06-09 11:12:14",
+     "t": "1944-06-09 11:10:07",
      "x": -1234,
      "y": -435,
      "h": 279,
-     "strength": 521
+     "strength": 524
     },
     {
-     "t": "1944-06-09 11:19:31",
+     "t": "1944-06-09 11:18:36",
      "x": -1554,
      "y": -382,
      "h": 324,
-     "strength": 513
+     "strength": 514
     },
     {
      "t": "1944-06-09 11:25",
@@ -7651,54 +7651,54 @@
      "t": "1944-06-09 08:29:19",
      "x": 1286,
      "y": -952,
-     "h": 295,
+     "h": 292,
      "strength": 148
     },
     {
-     "t": "1944-06-09 08:43:09",
-     "x": 448,
-     "y": -566,
-     "h": 295,
+     "t": "1944-06-09 08:44:28",
+     "x": 348,
+     "y": -576,
+     "h": 292,
      "strength": 148
     },
     {
-     "t": "1944-06-09 08:56:59",
-     "x": -390,
-     "y": -180,
+     "t": "1944-06-09 08:59:38",
+     "x": -590,
+     "y": -200,
      "h": 270,
      "state": "line",
      "strength": 148
     },
     {
      "t": "1944-06-09 10:44",
-     "x": -390,
-     "y": -180,
+     "x": -590,
+     "y": -200,
      "strength": 148
     },
     {
      "t": "1944-06-09 10:45",
-     "x": -390,
-     "y": -180,
-     "h": 253,
+     "x": -590,
+     "y": -200,
+     "h": 248,
      "state": "charge",
      "strength": 148
     },
     {
-     "t": "1944-06-09 10:54:27",
+     "t": "1944-06-09 10:52:42",
      "x": -1010,
      "y": -370,
      "h": 254,
-     "strength": 133
+     "strength": 136
     },
     {
-     "t": "1944-06-09 10:57:51",
+     "t": "1944-06-09 10:56:40",
      "x": -1234,
      "y": -435,
      "h": 279,
-     "strength": 128
+     "strength": 130
     },
     {
-     "t": "1944-06-09 11:02:34",
+     "t": "1944-06-09 11:02:10",
      "x": -1554,
      "y": -382,
      "h": 325,
@@ -10507,12 +10507,292 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "1944-06-06 01:15",
+   "title": "Pathfinders",
+   "text": "Tuesday 6 June 1944. Behind Utah Beach the 82nd Airborne Division, Maj. Gen. M. B. Ridgway, is to land astride the Merderet: the 505th Parachute Infantry on DZ O north-west of Ste-Mère-Église, the 507th on DZ T and the 508th on DZ N west of the river. The Germans have flooded the Merderet and Douve bottoms by closing the lock at La Barquette; from the air the shallow lake looks like a prairie. At 1:15 DZ O's pathfinders drop six minutes ahead of schedule, 'on or close to the zone', and have a Eureka working by 1:25. DZ N's team, at 1:38, lands over a mile south-east of its zone, and DZ T's dares not show its lights.",
+   "at": [
+    -1500,
+    0
+   ],
+   "view": 12000,
+   "speed": 60,
+   "when": "1:15 AM"
+  },
+  {
+   "t": "1944-06-06 01:45",
+   "title": "The 505th on DZ O",
+   "text": "From about 1:45 to 2:04 the 505th jumps on DZ O in three serials: the 2nd Battalion, the 3rd, then headquarters and the 1st with Ridgway, 118 sticks in all. 'The moon shone brightly through high, scattered clouds and visibility was generally excellent' (Warren), and most of the planes climb over the cloud bank on the west coast. About nine in ten of the regiment's sticks come down on this map. Lt. Col. Vandervoort of the 2nd Battalion lands at 1:41 by his watch and breaks his leg; he will command from a cart.",
+   "at": [
+    920,
+    946
+   ],
+   "view": 8000,
+   "speed": 30,
+   "when": "1:45 AM"
+  },
+  {
+   "t": "1944-06-06 02:08",
+   "title": "The 508th west of the Merderet",
+   "text": "The 508th's serials 'had run headlong into the cloudbank a moment after crossing the coast'. From 2:08 they drop round DZ N and across the river: 2,183 men, of whom about 20 sticks were never accounted for. Of the 34 sticks dropped east of the Merderet, nine fall near Ste-Mère-Église and ten far off near St-Martin-de-Varreville. Many men come down in the flood.",
+   "at": [
+    -2600,
+    -1200
+   ],
+   "view": 10000,
+   "speed": 30,
+   "when": "2:08 AM"
+  },
+  {
+   "t": "1944-06-06 02:26",
+   "title": "The 507th into the marsh",
+   "text": "From 2:26 the 507th comes down on DZ T. Many pilots overshoot by 1,000 to 1,500 yards into 'the swampy backwaters of the Merderet', and men find themselves 'in water several feet deep'; the water is shallow at most points and few are drowned. Ten planes drop about 160 men at Graignes, 18 miles south-east. About 6,400 men of the 82nd jumped between 1:45 and 2:45. About 4,700 came down on this map; the rest fell as far away as Valognes and Graignes. By midnight the division had about 2,100 of them in the groups shown here. The others hid, fought alone, were taken or killed, or found their units over the next three days.",
+   "at": [
+    -1700,
+    900
+   ],
+   "view": 8000,
+   "speed": 60,
+   "when": "2:26 AM"
+  },
+  {
+   "t": "1944-06-06 04:00",
+   "title": "Falley, and the gliders before dawn",
+   "text": "Shortly after four Lt. M. Brannen's party of the 508th kills General Falley, commander of the German 91st Luftlande-Division, and his adjutant on the road north of Picauville. Falley was driving back to his headquarters at the Château de Bernaville from a war game at Rennes. From 4:01 to 4:10 the Detroit mission's gliders come in for LZ O with the 80th Airborne Anti-Aircraft Battalion's 57-mm guns: about 37 of 52 reach the zone's vicinity, 17 to 23 land on or near it, and some 22 are destroyed.",
+   "at": [
+    -1500,
+    0
+   ],
+   "view": 9000,
+   "speed": 60,
+   "when": "shortly after 4 AM"
+  },
+  {
+   "t": "1944-06-06 04:30",
+   "title": "Ste-Mère-Église",
+   "text": "Lt. Col. Krause moved on the town 'just before four': 'We had 180 men and groups of 40 and 60 came in rapidly.' By 4:30 the 3rd Battalion 505th has occupied Ste-Mère-Église, and its garrison yields 'only about thirty prisoners and ten enemy dead'. Before daylight the main Cherbourg communication cable is cut. Vandervoort's 2nd Battalion formed on DZ O's north side at 4:10.",
+   "at": [
+    2278,
+    403
+   ],
+   "view": 2500,
+   "speed": 30,
+   "when": "4:30 AM"
+  },
+  {
+   "t": "1944-06-06 05:00",
+   "title": "Dawn at La Fière",
+   "text": "At about 4:30 Lt. Cols. Maloney and Ostberg reported to Brig. Gen. Gavin with about 150 men of the 507th on the railway embankment north of La Fière. They come south down the railway, and Col. Lindquist reaches the D15 crossing 'at dawn' with about 100 of the 508th. A/505, which assembled within an hour of the drop, goes straight for the bridge. Germans hold the manor and houses east of it and the chapel at Cauquigny; the first rushes are 'repulsed by machine gun fire'. Across the flood Lt. Col. Timmes has about 40 men of the 507th at daylight, and meets Lt. Levy's 30.",
+   "at": [
+    -1000,
+    100
+   ],
+   "view": 3500,
+   "speed": 120
+  },
+  {
+   "t": "1944-06-06 09:30",
+   "title": "From the south",
+   "text": "By 9:30 Krause has cleaned out the town and holds it with about 360 men. 'At 0930 the enemy counterattacked Ste. Mère-Eglise from the south', from the salient that runs from Fauville to Turqueville: 'two companies of infantry supported by self-propelled guns and tanks'. Krause sends Company I, eighty men, at their western flank; it hits a convoy and destroys it with Gammon grenades. The 2nd Battalion comes back into the town at ten and takes positions north and east of it. At La Fière the 1st Battalion has held the bridge's east end since 8:30.",
+   "at": [
+    2300,
+    -100
+   ],
+   "view": 3500,
+   "speed": 60,
+   "when": "9:30 AM"
+  },
+  {
+   "t": "1944-06-06 10:30",
+   "title": "Neuville-au-Plain",
+   "text": "Vandervoort left Lt. Turnbull's platoon of D Company, 42 men, at Neuville-au-Plain. At 10:30 it meets a German column of the 1058th Grenadiers 'which outnumbered them five to one', and holds it 'to a draw for eight hours'. Turnbull pulls out late in the afternoon with sixteen of his forty-two men. By evening the 1058th's advance elements are still north of Neuville.",
+   "at": [
+    1200,
+    2900
+   ],
+   "view": 2500,
+   "speed": 120,
+   "when": "10:30 AM"
+  },
+  {
+   "t": "1944-06-06 12:00",
+   "title": "Across the causeway",
+   "text": "At noon Lindquist orders an attack 'by all forces' at La Fière. B Company of the 508th is sent, belatedly, across the causeway; its survivors swim back. From 1:45 Capt. Schwartzwalder's G Company of the 507th, about 80 men, carries the attack across and goes on to Timmes, leaving the bridgehead at Cauquigny to four officers, Levy among them, and eight men. Gavin and Ostberg have taken 75 men south to the bridge at Chef-du-Pont, attacked at 11:30, and Maloney has followed with 75 more.",
+   "at": [
+    -1330,
+    -370
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "noon"
+  },
+  {
+   "t": "1944-06-06 14:00",
+   "title": "Tanks at Cauquigny",
+   "text": "In the early afternoon the 1057th Grenadiers counterattack from the west with the light tanks of Panzer-Abteilung 100, captured French Renaults. Levy's men disable two tanks with Gammon grenades at Cauquigny; two more try the causeway, and A/505's bazookas destroy both. 'Within the next hour' the west end is lost, and Levy's men fall back to Timmes. Maj. Kellam of the 1st Battalion 505th is killed at the bridge this day.",
+   "at": [
+    -1330,
+    -370
+   ],
+   "view": 2000,
+   "speed": 60
+  },
+  {
+   "t": "1944-06-06 17:00",
+   "title": "Chef-du-Pont",
+   "text": "At Chef-du-Pont Capt. Creek counted 175 men once Maloney came up. 'At about 1700 the Chef-du-Pont force was stripped to a platoon': Creek is left with about 34, and shelling cuts them to twenty. In the evening a glider brings a 57-mm anti-tank gun, nearly a hundred men come down from La Fière, and a platoon crosses the bridge and digs in on the far side without opposition. At about eight Maloney brings 200 men to La Fière.",
+   "at": [
+    -200,
+    -2900
+   ],
+   "view": 3000,
+   "speed": 120,
+   "when": "5:00 PM"
+  },
+  {
+   "t": "1944-06-06 21:00",
+   "title": "Gliders at dusk",
+   "text": "'The enemy had not been budged at 2100 when, on schedule, sixty C-47's appeared over the area with gliders in tow': the Elmira mission's first echelon, for LZ W, with C Battery of the 80th AA. Only two of the first serial's gliders land on the zone and twelve within a mile, under 'observed fire from mortars and an 88-mm. gun on high ground near Fauville'. Col. Raff's force from Utah, 90 glider riflemen and a tank company, has not cleared the way: it loses three tanks 'to enemy high-velocity fire' and spends the night near Les Forges. At 10:55 the second echelon brings the 319th and 320th Glider Field Artillery; Ridgway had LZ O marked, and their gliders come down north-east of it. Of 84 Horsas only 13 are left intact.",
+   "at": [
+    2700,
+    -1100
+   ],
+   "view": 6500,
+   "speed": 60,
+   "when": "9:00 PM"
+  },
+  {
+   "t": "1944-06-06 23:00",
+   "title": "Hill 30",
+   "text": "West of the river Lt. Col. Shanley had only about 35 men of the 2nd Battalion 508th at dawn near Picauville. A German force of 'the strength of a battalion' of the 1057th held them till mid-afternoon, and by then about 200 had gathered. Maj. Warren's group of the 1st Battalion has grown from 45 to 100 south-west of Gueutteville. At 11:00 Shanley's whole force, organized into two companies, moves onto Hill 30, above the Chef-du-Pont causeway. By nightfall the division has about 30 percent of its men under control and 10 percent of its artillery.",
+   "at": [
+    -2500,
+    -1900
+   ],
+   "view": 3500,
+   "speed": 300,
+   "when": "11:00 PM"
+  },
+  {
+   "t": "1944-06-07 07:00",
+   "title": "The 325th lands",
+   "text": "Wednesday 7 June. At 7:01 the Galveston mission's 434th Group releases 50 Wacos with the 325th Glider Infantry's headquarters over LZ W; the 1st Battalion's gliders, at 6:55, come down off this map near Ste-Marie-du-Mont. The Hackensack mission follows from 8:51 with the 2nd and 3rd Battalions, and there are 160 landing casualties in all. North of the town the Germans have resumed their attack at dawn.",
+   "at": [
+    3000,
+    -1700
+   ],
+   "view": 6000,
+   "speed": 60,
+   "when": "7:00 AM"
+  },
+  {
+   "t": "1944-06-07 08:00",
+   "title": "La Fière, the second morning",
+   "text": "'At about 0800 the attack of elements of the enemy 1057th Regiment began to form' at Cauquigny. 'An hour or so later four Renault tanks led a German infantry advance across the bridge.' The leading tank is knocked out, and A/505 loses 'almost half of its combat effectives'. The fight 'was halted at last by a German request for a half-hour's truce to remove the wounded'.",
+   "at": [
+    -1330,
+    -370
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "8:00 AM"
+  },
+  {
+   "t": "1944-06-07 11:00",
+   "title": "Turqueville",
+   "text": "The 4th Division's 8th Infantry comes up from Utah. Its 1st Battalion hits Turqueville from the east, and Ost-Bataillon 795, Georgians, is 'talked into surrender by a Russian-speaking American captive': 174 prisoners. The 3rd Battalion is 'stopped hard at the Fauville-Ecoqueneauville ridge'. Until nine the division had been out of touch with higher headquarters; at ten Col. Lewis of the 325th reached it by radio. At noon Raff's force arrives at the division command post.",
+   "at": [
+    4000,
+    -300
+   ],
+   "view": 4500,
+   "speed": 60
+  },
+  {
+   "t": "1944-06-07 14:00",
+   "title": "Tanks from the beach",
+   "text": "North of the town Sturm-Bataillon AOK 7 has carried the attack to the outskirts west of the highway, with the 1058th east of it and ten self-propelled guns of Panzerjäger 709. Ridgway, 'thinking that a German armored thrust was building up, called for assistance'. In the early afternoon Lt. Col. Hupfer's 746th Tank Battalion drives into the town and turns north, and Lt. Payne's lead tank sets the first enemy tank afire at Neuville. The 2nd Battalion 505th attacks astride the road with the tanks, and the 8th Infantry's 2nd Battalion makes contact in the town. The 1058th 'broke and pulled out in disorder'; 300 Germans are killed or taken. The tanks withdraw at nine 'for lack of infantry support'. The 1st Battalion 325th, '600 ready to operate at 2 PM', marches in to Chef-du-Pont by 4:15 and on to La Fière.",
+   "at": [
+    1500,
+    1700
+   ],
+   "view": 5000,
+   "speed": 300
+  },
+  {
+   "t": "1944-06-08 08:00",
+   "title": "North again, and Hill 30",
+   "text": "Thursday 8 June. The 505th 'began its advance northward at 0800' with the 8th Infantry. At two part of the Sturm-Bataillon counterattacks at Émondeville, and at Neuville 'The Germans yielded the town again after a sharp skirmish in mid-afternoon.' On Hill 30 Shanley's men are attacked in the morning. Two companies of the 508th under Taylor clear Carquebut, 'taking 135 prisoners', and Lindquist's force shifts to Chef-du-Pont, where Lt. Millsaps's 23-man patrol clears the west end of the causeway. At noon the division reports 'still only 2,100 effectives'.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 11000,
+   "speed": 300,
+   "when": "8:00 AM"
+  },
+  {
+   "t": "1944-06-08 23:00",
+   "title": "The submerged road",
+   "text": "Late on the 8th two men from Timmes's force find 'a submerged but passable road' across the swamp. After dark the 1st Battalion 325th, under Maj. Sanford, goes north along the railway and crosses the river on the railway bridge to join Timmes. Col. Millett's column of the 507th moves east from Les Landes for the same place; fired on in the dark from the 'Grey Castle', it falls apart. Millett is captured, and 155 of the 400 he had assembled reach the lines. About 3:30 the glider battalion attacks south toward Cauquigny and is thrown back with heavy losses. Pfc. C. N. DeGlopper of C Company is killed covering the withdrawal; he is awarded the Medal of Honor.",
+   "at": [
+    -1900,
+    1000
+   ],
+   "view": 4000,
+   "speed": 300,
+   "when": "about 11 PM"
+  },
+  {
+   "t": "1944-06-09 10:30",
+   "title": "The causeway",
+   "text": "Friday 9 June. Gavin decides to force the crossing at La Fière from the east, with the 3rd Battalion 325th, brought up from Chef-du-Pont, to spearhead it. At 10:30 six 155-mm howitzers of the 345th Field Artillery and twelve Sherman tanks open fire; the barrage lasts fifteen minutes. 'At 1045 a round of smoke signaled the lifting of the artillery fire and the attack jumped off.' The smoke is 'not concentrated enough', and 'Only a handful of Company G led by Capt. John B. Sauls made the initial dash'; about 30 reach Cauquigny. An American tank hits an uncleared American minefield, and its hulk, with a wrecked German tank, chokes the causeway. Gavin commits Capt. Rae's company of the 507th. E Company follows G across and clears Cauquigny 'with comparative ease', and F follows to mop up.",
+   "at": [
+    -1330,
+    -370
+   ],
+   "view": 1500,
+   "speed": 20,
+   "when": "10:30 AM"
+  },
+  {
+   "t": "1944-06-09 12:00",
+   "title": "Le Motey",
+   "text": "The gravest threat to the new bridgehead comes at Le Motey, where 'a German last-effort counterattack in the evening' is held; outposts are set up in Le Motey 'just before dark'. Late in the afternoon a group of the 508th crossed and mopped up south from Gueutteville, and the line now runs from Timmes in the north to Shanley on Hill 30. The causeway attack cost 185 men. From 6 June to 1 July the 82nd lost 4,480, 457 of them killed. At about four on 10 June the 90th Division's 357th Infantry crosses the causeway to drive west.",
+   "at": [
+    -1900,
+    -500
+   ],
+   "view": 6000,
+   "speed": 300
+  }
+ ],
  "outcome": {
-  "result": "",
-  "losses": []
+  "result": "American victory: the 82nd held Ste-Mère-Église and on 9 June forced the La Fière causeway",
+  "losses": [
+   [
+    "american",
+    "The 82nd Airborne Division, 6 June to 1 July: 4,480 (457 killed, 1,440 wounded, 2,571 missing, 12 captured), by VII Corps's G-1 reports. D-Day alone: 1,259, including 156 known killed and 756 missing; the first estimate was about four thousand. The causeway attack on 9 June: 185. The 325th's glider landings: 160."
+   ],
+   [
+    "german",
+    "No German unit totals were found. On 6 June about thirty were taken and ten killed in Ste-Mère-Église; on 7 June 174 Georgians surrendered at Turqueville and 300 were killed or taken north of the town; on 8 June 135 were taken at Carquebut. General Falley, commanding the 91st Luftlande-Division, was killed on the first morning."
+   ]
+  ],
+  "note": "Clock times are British Double Summer Time (GMT+2). The groups drawn are the men the sources place: about half the paratroopers who came down on this map are in none of them."
  },
  "sources": [
-  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+  "<i>Utah Beach to Cherbourg (6-27 June 1944)</i>, American Forces in Action (Historical Division, War Department, 1947), <a href='https://www.ibiblio.org/hyperwar/USA/USA-A-Utah/' target='_blank'>HyperWar</a>: chapters 1 to 7, appendices B and D, and maps 6, 7, 11, 22, 23 and VI.",
+  "Gordon A. Harrison, <a href='https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/USA-E-XChannel-7.html' target='_blank'><i>Cross-Channel Attack</i></a> (OCMH, 1951), chapters VII to X.",
+  "John C. Warren, <a href='https://archive.org/details/AirborneOperationsInWorldWarIIEuropeanTheater' target='_blank'><i>Airborne Operations in World War II, European Theater</i></a> (USAF Historical Study 97, 1956): the serials, their times and where they dropped, the glider missions.",
+  "82nd Airborne Division, 'Action in Normandy' after-action report (<a href='https://unithistories.com/units/82nd%20Abn.Div%20AAR%20june%201944.php' target='_blank'>unithistories.com</a>), and its <a href='https://www.ibiblio.org/hyperwar/USA/82nd-DDay/index.html' target='_blank'>debriefing conference</a> of 13 August 1944: Gavin, Ekman, Krause, Vandervoort, Shanley, Warren, Mendez, Kuhn and Boyd.",
+  "505th Parachute Infantry after-action reports and Lt. J. Dolan's 1959 letter, Cornelius Ryan papers, Ohio University (fromthepage.com); the 508th's <a href='https://archive.508thpir.org/odessey/france/spcl_ops/normany_ops_01.htm' target='_blank'>'Normandy operations'</a>; Capt. J. T. Joseph's monograph on the 507th's pathfinders; Capt. R. E. Creek's account of Chef-du-Pont (thedropzone.org); the division's consolidated casualty report (airborneinnormandy.com).",
+  "S. L. A. Marshall's 1944 unit study of La Fière (the Levy study) and 'Affair at Hill 30' (1948), with Shanley's 1993 rebuttal. <i>Night Drop</i> was not read.",
+  "Secondary, for figures the records do not give: airborneinnormandy.com's La Fière pages; Keith Nightingale, 'The taking of La Fière bridge' (<i>Small Wars Journal</i>); HistoryNet, 'Capturing the La Fière causeway'; ArmchairGeneral, 'Walk where they fought: La Fière'; dday-overlord.com; Wikipedia's 'Mission Boston', 'Order of battle for the American airborne landings in Normandy', 'Wilhelm Falley' and 'Charles N. DeGlopper' (read 26 November 2026).",
+  "Places and roads: OpenStreetMap contributors (ODbL), fetched 26 November 2026. The 1944 N13 is drawn through the town on today's D974. Sunrise 6:01 and sunset 10:08 PM for 6 June from the NOAA formulae.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m. A surface model: hedgerows, woods and buildings stand above the ground. The flood is the model's valley floor at or below 2.5 m joined to the Merderet below La Fière, the level that makes the La Fière causeway the 500 yards the sources give; the causeways and the railway embankment are raised above it.",
+  "Placed by inference, not from the sources: where and when each group formed after the drop, and the zone each drop's men came down in; each serial's share of Warren's drop times; the routes between recorded places; the Germans at La Fière manor (30) and at the Chef-du-Pont bridge (40), whose units and strengths are not recorded; the battalions of the 1057th and 1058th, drawn at 700 each; Ost-Bataillon 795 split into the 174 who surrendered at Turqueville and 226 on the Fauville ridge; the 300 Germans lost north of the town on 7 June split between the 1058th and the Sturm-Bataillon; the 185 lost on the causeway drawn as 70 of G Company, 78 of the rest of the 3rd Battalion 325th and Rae's 32; the 'Grey Castle' as the Château d'Amfreville; and Raff's road to the division command post by Chef-du-Pont.",
+  "Where this plan departs from the research note: the garrison of Ste-Mère-Église is drawn as the 40 the record counts, not 60; Panzer-Abteilung 100 has eight tanks, not six, so four can lead the attack of 7 June after four were lost on the 6th; the later arrivals at La Fière at 20:00 on 6 June are 84 (UTC's 200 less the 116 who came back from Chef-du-Pont), drawn joining Ostberg's group, which becomes Rae's company; G/507 rises to Marshall's 80 before its crossing; the glider artillery of Elmira's second echelon is drawn formed at 23:45, not at 05:00 on 7 June, so the quiet night passes in time-lapse. The pathfinders, Brannen's party and the 795th's ridge companies are not drawn after their last recorded act."
  ]
 }
