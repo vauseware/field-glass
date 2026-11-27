@@ -8460,48 +8460,48 @@
    "keys": [
     {
      "t": "1944-06-06 01:00",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "h": 20,
      "state": "line",
      "strength": 40
     },
     {
      "t": "1944-06-06 04:09",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "strength": 40
     },
     {
      "t": "1944-06-06 04:10",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "state": "firing",
      "strength": 40
     },
     {
      "t": "1944-06-06 04:29",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "strength": 30
     },
     {
      "t": "1944-06-06 04:30",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "state": "surrender",
      "strength": 30
     },
     {
      "t": "1944-06-06 06:29",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "strength": 30
     },
     {
      "t": "1944-06-06 06:30",
-     "x": 2278,
-     "y": 433,
+     "x": 2458,
+     "y": 283,
      "state": "hidden",
      "strength": 30
     }
@@ -8771,7 +8771,7 @@
    "id": "lafiere",
    "side": "german",
    "name": "Germans holding La Fière manor and the houses east of the bridge (unit not recorded; drawn as 30)",
-   "short": "La Fière",
+   "short": "La Fière Germans",
    "commander": "",
    "type": "infantry",
    "strength": 30,
@@ -8836,7 +8836,7 @@
    "id": "cdp_g",
    "side": "german",
    "name": "Germans holding the Chef-du-Pont bridge (unit not recorded; drawn as 40)",
-   "short": "Chef-du-Pont",
+   "short": "Chef-du-Pont Germans",
    "commander": "",
    "type": "infantry",
    "strength": 40,
@@ -8906,7 +8906,7 @@
    "id": "carq",
    "side": "german",
    "name": "The German troops at Carquebut (unit not recorded): the 135 taken and 15 killed",
-   "short": "Carquebut",
+   "short": "Carquebut Germans",
    "commander": "",
    "type": "infantry",
    "strength": 150,

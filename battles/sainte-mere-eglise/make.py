@@ -237,9 +237,9 @@ OOB = [
     ("battery", "german", "AR 191 bty", "A battery of Artillerie-Regiment 191, emplaced south of the town", "Oberstleutnant H. Kiewitt (regiment)", "artillery", 80, dict(guns=4)),
     ("ost795", "german", "Ost-Btl 795", "Ost-Bataillon 795 (Georgian) at Turqueville", "Hauptmann Stiller", "infantry", 174, {}),
     ("ost795e", "german", "795 (Fauville)", "Ost-Bataillon 795's companies on the Fauville-Écoquenéauville ridge, and the salient's other troops", "", "infantry", 226, {}),
-    ("lafiere", "german", "La Fière", "Germans holding La Fière manor and the houses east of the bridge (unit not recorded; drawn as 30)", "", "infantry", 30, {}),
-    ("cdp_g", "german", "Chef-du-Pont", "Germans holding the Chef-du-Pont bridge (unit not recorded; drawn as 40)", "", "infantry", 40, {}),
-    ("carq", "german", "Carquebut", "The German troops at Carquebut (unit not recorded): the 135 taken and 15 killed", "", "infantry", 150, {}),
+    ("lafiere", "german", "La Fière Germans", "Germans holding La Fière manor and the houses east of the bridge (unit not recorded; drawn as 30)", "", "infantry", 30, {}),
+    ("cdp_g", "german", "Chef-du-Pont Germans", "Germans holding the Chef-du-Pont bridge (unit not recorded; drawn as 40)", "", "infantry", 40, {}),
+    ("carq", "german", "Carquebut Germans", "The German troops at Carquebut (unit not recorded): the 135 taken and 15 killed", "", "infantry", 150, {}),
     ("g1057a", "german", "GR 1057", "Grenadier-Regiment 1057, the battalion at Cauquigny and Le Motey", "Oberst S. von Saldern (regiment)", "infantry", 700, {}),
     ("g1057b", "german", "GR 1057", "Grenadier-Regiment 1057, the battalion against Shanley and Hill 30", "Oberst S. von Saldern (regiment)", "infantry", 700, {}),
     ("g1057c", "german", "GR 1057", "Grenadier-Regiment 1057, the battalion round Amfreville", "Oberst S. von Saldern (regiment)", "infantry", 700, {}),
@@ -363,7 +363,7 @@ appear("v2", D(6, "04:10"), off(P['dz_o'], 200, 800), 0)
 appear("turnbull", D(6, "04:10"), off(P['dz_o'], 350, 900), 0)
 appear("v1", D(6, "05:00"), off(P['dz_o'], -500, -150), 240)
 # The garrison: "about thirty prisoners and ten enemy dead"; drawn as the 40 the record counts.
-appear("garrison", START, off(SME, 0, 30), 20, "line")
+appear("garrison", START, off(SME, 180, -120), 20, "line")
 appear("battery", START, off(SME, -350, -1300), 0, "line")  # "about 1,500 yards south of the town" [UTC]; placed [INF]
 appear("ost795", START, P['turqueville'], 270, "line"); appear("ost795e", START, off(P['fauville'], 300, 150), 330, "line")
 appear("carq", START, P['carquebut'], 300, "line")
