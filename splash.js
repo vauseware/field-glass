@@ -25,8 +25,10 @@ const load = id => Promise.all([fetch(`battles/${id}/battle.json`).then(r => r.j
   .then(([raw, T]) => ({ b: normalizeBattle(raw), T }));
 const faces = fs => Promise.all(fs.map(f => document.fonts.load(f).catch(() => {})));
 // The chapter with the most units in action on the weaker side: a moment when one side has broken reads as a one-sided plan.
+// Guns and ships firing do not count, and a plan leaves their names off.
+const GUNS = new Set(['artillery', 'ship']);
 const busiest = b => {
-  const busy = ev => Math.min(...Object.keys(b.sides).map(sd => b.units.filter(u => { const p = unitAt(u, ev.t); return u.side === sd && p && u.type !== 'artillery' && ['firing', 'charge', 'skirmish'].includes(p.state); }).length));
+  const busy = ev => Math.min(...Object.keys(b.sides).map(sd => b.units.filter(u => { const p = unitAt(u, ev.t); return u.side === sd && p && !GUNS.has(u.type) && ['firing', 'charge', 'skirmish'].includes(p.state); }).length));
   return b.events.reduce((best, e) => (e.at && busy(e) > busy(best) ? e : best), b.events.find(e => e.at) ?? b.events[0]);
 };
 
@@ -94,7 +96,7 @@ async function drawPlan(g, CW, CH, o) {
     for (let x = -w / 2 - h; x < w / 2; x += 4) { g.moveTo(x, h); g.lineTo(x + h, 0); }
     g.stroke(); g.restore();
     g.save(); g.translate(X(p.x), Y(p.y)); g.rotate((p.h * Math.PI) / 180); g.lineWidth = 1.2; g.strokeStyle = ink(0.85); g.strokeRect(-w / 2, 0, w, h); g.restore();
-    if (u.type !== 'artillery') named.push([p.strength, u.short ?? u.name, X(p.x), Y(p.y) - 10]);
+    if (!GUNS.has(u.type)) named.push([p.strength, u.short ?? u.name, X(p.x), Y(p.y) - 10]);
   }
   g.font = 'italic 17px "IM Fell English", Georgia, serif'; g.textAlign = 'center'; g.fillStyle = ink(0.85);
   const boxes = []; // biggest units first; a label that would overlap one already written is left off

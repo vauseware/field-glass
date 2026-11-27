@@ -7,7 +7,9 @@
 // multiplied over the map at full dark), ring ([halo, line] round the selected unit),
 // build(b, terrain, dpr) => sheet { layer, iv, smoke: { sprites, alpha, grow, life, rate? (share of firing smoke drawn) }, flash, ... },
 // surround(ctx, mapRect, V), feature(g, type, pts, k, closed), placeName(ctx, f, x, y), fallen: { color(side), mark(ctx, x, y, d) },
-// unit(ctx, U), label: { place?(l), measure(ctx, l), draw(ctx, l) }, under?(ctx, V), over?(ctx, V), fire?(ctx, V, pops, n),
+// unit(ctx, U), ship?(ctx, U) (a ship unit's hulls in line ahead; tools/check.mjs wants it for a battle with ships, and unit
+// stands in for it only in a ?theme= preview), label: { place?(l), measure(ctx, l), draw(ctx, l) }, under?(ctx, V),
+// over?(ctx, V), fire?(ctx, V, pops, n),
 // air?(ctx, V, f, clock, D) (the aircraft of an air strike `f`, D null; or an airborne drop, D its sim.dropAt frame in world
 // metres: transports, canopies, gliders and the men walking in; clock is real seconds of play),
 // ambient(el, sheet), clock(t) => [main html (its dial, then the time), small], hours?(t), when?(event, b) => caption time,

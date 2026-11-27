@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
+import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -214,6 +215,8 @@ for (const entry of index) {
   const problems = validate(battle, terrain);
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
   problems.push(...checkNarration(dir, raw, entry.war));
+  const skin = themeFor(raw);
+  if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);

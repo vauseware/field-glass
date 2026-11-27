@@ -285,6 +285,43 @@ function unit(ctx, U) {
   ctx.restore();
 }
 
+// A ship as the table shows it: each hull of its line in plan, pointed at the bow and square at the stern, dark on the print
+// inside its side's chinagraph with its deckhouse filled in, after the pencil's shadow as every unit is. Under way two lines
+// of wake spread astern of the last, broken when withdrawing; struck, the hull is grey and crossed out. No men and no sign:
+// the counter is its label.
+// HULL is the shortest hull drawn, in px; the wake runs six tenths of a hull astern, 16 px at the least.
+const HULL = 28, WAKE = { march: [], retreat: [3.5, 4.5] }, wakeLen = len => Math.max(16, len * 0.6);
+function ship(ctx, U) {
+  const st = M.state(U), wax = U.gone ? '#a4a49a' : cur.sheet.looks.get(U.side).wax, { len, bows, end } = M.hullPlan(U, HULL), b = Math.max(2.8, len / 16);
+  const hull = () => { // widest a little abaft the bow's run, drawing in to a transom
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(b, len * 0.15, b, len * 0.45); ctx.quadraticCurveTo(b, len * 0.85, b * 0.7, len); ctx.lineTo(-b * 0.7, len);
+    ctx.quadraticCurveTo(-b, len * 0.85, -b, len * 0.45); ctx.quadraticCurveTo(-b, len * 0.15, 0, 0); ctx.closePath();
+  };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [dx, dy, lw, style] of [[1, 1.5, 3, 'rgba(0,0,0,0.45)'], [0, 0, 1.8, wax]]) {
+    ctx.save(); ctx.translate(U.x + dx, U.y + dy); ctx.rotate(U.a); ctx.lineWidth = lw; ctx.strokeStyle = style;
+    for (const y of bows) {
+      ctx.save(); ctx.translate(0, y); hull();
+      if (!dx) { ctx.fillStyle = 'rgba(16,17,13,0.85)'; ctx.fill(); }
+      ctx.stroke();
+      if (!dx) { // the deckhouse, and a gun forward and aft
+        ctx.fillStyle = wax; ctx.fillRect(-b * 0.45, len * 0.3, b * 0.9, len * 0.3);
+        ctx.beginPath(); ctx.arc(0, len * 0.18, b * 0.4, 0, 7); ctx.arc(0, len * 0.8, b * 0.4, 0, 7); ctx.fill();
+      }
+      if (U.gone) { ctx.beginPath(); ctx.moveTo(-b - 4, len * 0.62); ctx.lineTo(b + 4, len * 0.38); ctx.stroke(); }
+      ctx.restore();
+    }
+    if (WAKE[st]) {
+      ctx.setLineDash(WAKE[st]); ctx.beginPath();
+      const wl = wakeLen(len);
+      for (const k of [-1, 1]) { ctx.moveTo(k * b * 0.7, end + 2); ctx.lineTo(k * (b + 2 + wl * 0.2), end + 2 + wl); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 // A unit's counter: a painted block, darker along its foot for its thickness, with the side's chinagraph colour down its
 // left edge and its name stencilled on it, its shadow baked in; an armor counter carries a tank before the name. Painted
 // once per size and kept.
@@ -309,7 +346,11 @@ function counterFor(l) {
   return S.counters.get(key) ?? S.counters.set(key, counter(l.text.toUpperCase(), S.looks.get(l.U.side), fs, mil, gone, S.dpr, l.U.type === 'armor')).get(key);
 }
 const label = {
-  place(l) { const U = l.U, d = Math.min(U.h, 30) + 27; l.x = U.x - Math.sin(U.a) * d; l.y = U.y + Math.cos(U.a) * d; }, // behind the unit's rear, clear of the sign on its front
+  place(l) { // behind the unit's rear, clear of the sign on its front; a ship's clear of its hulls and wake whichever way it heads
+    const U = l.U, k = U.type === 'ship' && counterFor(l), s = Math.sin(U.a), c = Math.cos(U.a);
+    const P = k && M.hullPlan(U, HULL), d = k ? P.end + (WAKE[M.state(U)] ? wakeLen(P.len) + 2 : 0) + (Math.abs(s) * k.w + Math.abs(c) * k.h) / 2 + 4 : Math.min(U.h, 30) + 27;
+    l.x = U.x - s * d; l.y = U.y + c * d;
+  },
   measure: (ctx, l) => { const k = counterFor(l); return [k.w + 6, k.h + 6]; },
   draw(ctx, l) { // laid by hand: each counter a few degrees off true
     const k = counterFor(l), a = ((Math.abs(hash(l.u.id)) % 100) / 100 - 0.5) * 0.12;
@@ -485,6 +526,7 @@ export default {
   under(ctx, V) { cur.dark = V.dark; grid(ctx, V); arrows(ctx, V); },
   fallen: { color: s => cur.sheet.looks.get(s).wax, mark(ctx, x, y, d) { const k = d * 0.6; ctx.moveTo(x - k, y); ctx.lineTo(x + k, y); ctx.moveTo(x, y - k); ctx.lineTo(x, y + k); } },
   unit,
+  ship,
   label,
   over,
   fire,
