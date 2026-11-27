@@ -1,4 +1,5 @@
-// The target laptop: no page scroll, every control on screen, text 16 px or more, hit targets 44 px or more, and a canvas
+// The target laptop: no page scroll, every control on screen, text 16 px or more (the bar's K and L key caps 12 px or more,
+// ADR-0023), hit targets 44 px or more, and a canvas
 // backed at the full device pixel ratio. Runs the start screen and one battle per skin at each viewport, each with the
 // drawer open (a bare link), closed, and with Settings open; the title chip and the clock never meet.
 // Run: bash fg.sh drive <dir> journeys/laptop.cjs [battle ids, comma separated]
@@ -7,8 +8,10 @@ const [exe, base, dir, ids = 'cowpens,new-orleans,first-manassas,somme,sidi-bou-
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const VIEWS = [{ width: 1536, height: 830, deviceScaleFactor: 1.25 }, { width: 1280, height: 700, deviceScaleFactor: 1.5 }];
 const MIN_TEXT = 16, MIN_HIT = 44;
+// The bar's K and L key caps are a 13 px cap over a 12 px word, chosen to give the scrubber room (ADR-0023).
+const MIN_KEYS = 12;
 
-const audit = (MIN_TEXT, MIN_HIT) => {
+const audit = (MIN_TEXT, MIN_HIT, MIN_KEYS) => {
   const W = innerWidth, H = innerHeight, de = document.documentElement;
   const splash = document.querySelector('#splash:not([hidden])'); // while it is up, the battle's controls lie unused behind it
   const inside = (r, el) => { // not scrolled out of a scrolling box, such as a row below the fold of the chapter list
@@ -27,7 +30,7 @@ const audit = (MIN_TEXT, MIN_HIT) => {
     const el = n.parentElement, t = n.textContent.trim();
     if (!t || !el || !shown(el) || el.closest('script,style,option')) continue;
     const px = parseFloat(getComputedStyle(el).fontSize);
-    if (px < MIN_TEXT - 0.01) { const k = `${name(el)} ${px}px`; if (!small.has(k)) small.set(k, t.slice(0, 30)); }
+    if (px < (el.closest('#bar .keys') ? MIN_KEYS : MIN_TEXT) - 0.01) { const k = `${name(el)} ${px}px`; if (!small.has(k)) small.set(k, t.slice(0, 30)); }
   }
   // A unit's name in the story (`inText`) is as tall as its line of text (ADR-0019), so the 44 px rule leaves it out; it
   // must still be on screen and uncovered.
@@ -53,7 +56,7 @@ const audit = (MIN_TEXT, MIN_HIT) => {
     ok(a.scroll[0] <= 0 && a.scroll[1] <= 0, `${tag}: no page scroll (overflow ${a.scroll.join(' x ')} px)`);
     ok(!a.off.length, `${tag}: every control on screen${a.off.length ? ': ' + a.off.join(', ') : ''}`);
     ok(!a.covered.length, `${tag}: no control covered at its centre${a.covered.length ? ': ' + a.covered.join(', ') : ''}`);
-    ok(!a.small.length, `${tag}: text ${MIN_TEXT} px or more${a.small.length ? ': ' + a.small.join('; ') : ''}`);
+    ok(!a.small.length, `${tag}: text ${MIN_TEXT} px or more, the key caps ${MIN_KEYS} px or more${a.small.length ? ': ' + a.small.join('; ') : ''}`);
     ok(!a.tiny.length, `${tag}: hit targets ${MIN_HIT} px or more${a.tiny.length ? ': ' + a.tiny.join(', ') : ''}`);
     ok(a.canvases.length && !a.blurry.length, `${tag}: canvas at full DPR (${a.canvases.join(', ') || 'none found'})`);
   };
@@ -84,7 +87,7 @@ const audit = (MIN_TEXT, MIN_HIT) => {
         await p.screenshot({ path: `${dir}/laptop-${vt}-start-${war}-scrolled.png` });
         ok(last.gap >= -0.5 && last.tl >= 0, `${vt} start screen ${war}: the wheel scrolls the list ${last.at} px and "${last.name}" comes into view, ${last.tl} px above the timeline`);
       }
-      report(`${vt} start screen ${war}`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+      report(`${vt} start screen ${war}`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
     }
     for (const id of ids.split(',')) {
       await p.goto(`${base}#${id}`, { waitUntil: 'networkidle0' });
@@ -92,15 +95,15 @@ const audit = (MIN_TEXT, MIN_HIT) => {
       await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
       await new Promise(r => setTimeout(r, 1500));
       await p.screenshot({ path: `${dir}/laptop-${vt}-${id}.png` });
-      report(`${vt} ${id}, drawer open (opened in ${Date.now() - t0} ms)`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+      report(`${vt} ${id}, drawer open (opened in ${Date.now() - t0} ms)`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
       await p.click('#top-close'); await new Promise(r => setTimeout(r, 300));
       const meet = await p.evaluate(() => { const a = document.querySelector('#top').getBoundingClientRect(), b = document.querySelector('#clock-box').getBoundingClientRect(); return { gap: Math.round(b.left - a.right) }; });
       ok(meet.gap > 0, `${vt} ${id}: the title chip ends ${meet.gap} px before the clock`);
       await p.screenshot({ path: `${dir}/laptop-${vt}-${id}-closed.png` });
-      report(`${vt} ${id}, drawer closed`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+      report(`${vt} ${id}, drawer closed`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
       await p.click('#settings-btn'); await new Promise(r => setTimeout(r, 300));
       await p.screenshot({ path: `${dir}/laptop-${vt}-${id}-settings.png` });
-      report(`${vt} ${id}, Settings open`, await p.evaluate(audit, MIN_TEXT, MIN_HIT));
+      report(`${vt} ${id}, Settings open`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
     }
   }
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
