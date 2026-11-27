@@ -222,7 +222,18 @@ def move(id, t0, pts, h=None, state="line", moving="column", kmh=PACE):  # from 
     ks[-1]["state"] = state
     if h is not None: ks[-1]["h"] = h
     keys(id, ks); return ks[-1]["t"]
-def lose(id, t0, t1, n): at(id, t0); at(id, t1, strength=carried(id, "strength") - n)
+def insert_key(id, t):  # a key at time t where the unit is then, changing nothing
+    ks = KEYS[id]
+    if any(k["t"] == t for k in ks): return
+    i = next((i for i, k in enumerate(ks) if sec(k["t"]) > sec(t)), len(ks))
+    a = ks[i - 1]; b = ks[i] if i < len(ks) else a
+    f = 0 if b is a else (sec(t) - sec(a["t"])) / (sec(b["t"]) - sec(a["t"]))
+    ks.insert(i, K(t, (a["x"] + f * (b["x"] - a["x"]), a["y"] + f * (b["y"] - a["y"]))))
+def bleed(id, t0, t1, n):  # n men lost evenly between t0 and t1, whatever the unit is doing then
+    insert_key(id, t0); insert_key(id, t1); run = BASE[id][6]
+    for k in KEYS[id]:
+        run = k.get("strength", run); f = min(1, max(0, (sec(k["t"]) - sec(t0)) / (sec(t1) - sec(t0))))
+        if f > 0: k["strength"] = run - round(n * f)
 def regroup(id, t, n):  # a change of strength that is not a loss: hidden for a second, so no casualty markers are left
     s = carried(id, "state"); keys(id, [K(t, last(id), state="hidden"), K(fmt(sec(t) + 1), last(id), state=s, strength=n)])
 def detach(src, id, t, p, h, state="line"):  # a detachment leaves its parent unit, which is that much weaker
@@ -230,17 +241,189 @@ def detach(src, id, t, p, h, state="line"):  # a detachment leaves its parent un
 def rejoin(id, dst, t):  # a detachment goes back into its parent unit, which is that much stronger
     n = carried(id, "strength"); at(id, t, state="hidden"); regroup(dst, t, carried(dst, "strength") + n)
 
-# ---- 12 September, seven in the morning: Stricker's brigade at the meeting-house camp, the cavalry at Gorsuch's ----
-for i, id in enumerate(("md5", "md27", "montgomery", "montgomery2", "md39", "md51", "md6", "rifles")):
-    appear(id, START, (-1230 + 70 * (i % 4), 1040 + 90 * (i // 4)), "column", h=120)
-appear("cavalry", START, P['gorsuch'], "line", h=330)
-for id in ("sadtler", "heath", "aisquith", "guard"): appear(id, START, P['meeting'], "hidden", h=120)
+def road(a, b): return stretch(ROAD, a, b)
+MH, FORK = P['meeting'], P['fork']
+
+# ---- 12 September, seven o'clock: Stricker forms at the head of Long Log Lane ----
+# His videttes report the landing at seven. He sends back his baggage and moves the 5th, the 27th and the guns to the head
+# of the lane, the 39th and 51st 300 yards behind, and the 6th back by Cook's Tavern. The posts are the ABT map's first
+# positions, but for the 5th, moved 100 m north to put its left on the road as Stricker has it, with the log house
+# 50 yards in front of that flank; and the guns, which stand on the road between the 5th and the 27th.
+FIRST = {  # (centre, heading)
+    "md5": ((-660, 590), 96), "montgomery": ((-645, 735), 105), "montgomery2": ((-628, 778), 105),
+    "md27": line_at((-541, 1007), (-607, 781), (0, 900)), "md39": line_at((-933, 1216), (-1064, 1014), (0, 1100)),
+    "md51": line_at((-1064, 1004), (-1193, 808), (0, 900)), "md6": line_at((-1587, 1498), (-1692, 1290), (0, 1400)),
+    "rifles": line_at((-661, 308), (-570, 90), (500, 200)),
+}
+OUT = {"md5": ("07:12", road(MH, (-690, 753))), "md27": ("07:10", road(MH, (-897, 853))), "montgomery": ("07:15", road(MH, FORK)),
+       "montgomery2": ("07:16", road(MH, FORK)), "md39": ("07:24", []), "md51": ("07:22", []), "md6": ("07:18", road(MH, (-1437, 1241))),
+       "rifles": ("07:20", road(MH, (-303, 594)))}
+for i, id in enumerate(OUT):
+    appear(id, START, (-1260 + 110 * (i % 4), 1000 + 120 * (i // 4)), "column", h=110)
+for id, (t, path) in OUT.items():
+    if id == "rifles": continue
+    move(id, D(12, t), path + [FIRST[id][0]], h=FIRST[id][1])
+# Sadtler's Yagers are posted in the log house as the 5th comes up
+detach("md5", "sadtler", KEYS["md5"][-1]["t"], P['log_house'], 100)
+# The riflemen go out to the skirts of a pine wood beyond the blacksmith's shop, which is not placed, then come back to
+# the right flank on a false report that the enemy are landing on Back River; the hours are inferred.
+PINE = (-200, 300)
+move("rifles", D(12, "07:20"), road(MH, (-303, 594)) + [PINE], h=110)
+move("rifles", D(12, "10:15"), [FIRST["rifles"][0]], h=FIRST["rifles"][1])
+# The cavalry is three miles out at Gorsuch's farm, and comes in as the British column approaches.
+appear("cavalry", START, (P['gorsuch'][0] + 40, P['gorsuch'][1] + 120), "line", h=320)
+CAV_POST = (-800, 380)
+move("cavalry", D(12, "11:20"), road((1157, -200), (-484, 671)) + [CAV_POST], h=100, kmh=10)
+
+# ---- the British column: up North Point Road from the south-east edge, halted at Gorsuch's farm ----
+# Gleig's order of march: the light brigade, the artillery, the 2nd brigade, the seamen, the 3rd brigade. The column
+# enters at about a quarter past eleven, inferred from the landing at three, the march off at seven and the halt at the
+# abandoned breastwork, and halts round Gorsuch's farm for about an hour so the rear can come up.
+COLUMN = ["lightcos", "r85", "ra", "r4", "r44", "robyns", "seamen", "r21", "rm2", "lewis"]
+S_GORSUCH = proj(ROAD, P['gorsuch'])
 for id, row in BASE.items():
     if row[1] == "british": appear(id, START, SE_EDGE, "hidden", h=340)
+for i, id in enumerate(COLUMN):
+    t_in = fmt(sec(D(12, "11:15")) + i * 150)
+    appear(id, t_in, SE_EDGE, "column", h=340)
+    halt = P['gorsuch'] if id == "lightcos" else point(ROAD, S_GORSUCH + 60 + 110 * i)
+    move(id, plus(t_in, 0.5), road(SE_EDGE, halt)[1:] + ([halt] if id == "lightcos" else []), h=330, state="line" if id == "lightcos" else "column")
+
+# ---- one o'clock: Heath goes out; the skirmish; Ross falls ----
+# Heath takes Levering's and Howard's companies of the 5th, Aisquith's riflemen, a gun and the cavalry down the road to
+# punish the enemy's advance. Scarcely half a mile out, by Stricker, the main body shows itself; this plan takes the ABT
+# map's skirmish ground, by the Randall monument and Ross's cross. The British advance resumes at one.
+HEATH_AT, AISQ_AT, HDIR = (830, 175), (690, 20), 135
+detach("md5", "heath", D(12, "13:00"), (-700, 690), 105, "column")
+move("heath", D(12, "13:01"), road(FORK, (770, 216)) + [HEATH_AT], h=HDIR, state="skirmish", kmh=4.5)
+detach("rifles", "aisquith", D(12, "13:00"), ahead(FIRST["rifles"][0], 0, 40), 90, "column")
+move("aisquith", D(12, "13:01"), [(-350, 330), (0, 330), (400, 200), (650, 200), AISQ_AT], h=HDIR, state="skirmish", kmh=4.5)
+move("cavalry", D(12, "13:02"), road(FORK, (770, 216)), h=HDIR, state="line", kmh=6)
+move("lightcos", D(12, "13:00"), [(1157, -200), (1010, -20)], h=315, state="firing")
+move("r85", D(12, "13:02"), road(last("r85"), (1157, -200)) + [(1080, 120)], h=300, state="skirmish")
+for i, id in enumerate(COLUMN[2:]):  # the main body closes up behind the advance
+    move(id, plus(D(12, "13:05"), i), road(last(id), point(ROAD, S_GORSUCH - 120 + 110 * i)), h=330, state="column")
+at("heath", D(12, "13:40")); at("aisquith", D(12, "13:40"))
+move("heath", D(12, "13:41"), road(HEATH_AT, FORK) + [(-730, 620)], h=96, state="line", moving="retreat", kmh=4.5)
+move("aisquith", D(12, "13:41"), [(650, 200), (400, 200), (0, 330), (-350, 330), ahead(FIRST["rifles"][0], 0, 40)], h=90, moving="retreat", kmh=4.5)
+rejoin("aisquith", "rifles", plus(KEYS["aisquith"][-1]["t"], 1))
+move("cavalry", D(12, "13:42"), road((770, 216), FORK) + [(-760, 230)], h=80, moving="retreat", kmh=8)
+move("lightcos", D(12, "13:45"), [(800, 100)], h=300, state="line")
+move("r85", D(12, "13:45"), [(880, 260)], h=300, state="line")
+
+# ---- two o'clock: the British deploy opposite the paling ----
+# The right brigade (44th, Robyns's marines, Crofton's seamen) forms line about 450 m from the paling, at the ABT map's
+# first positions; the left brigade (21st, 2nd Royal Marines, Lewis's marines) stays in column on the road; the light
+# brigade covers the whole front, as Brooke has it; three guns unlimber near Bouldin's; the 4th leaves the road for
+# the American left.
+DEPLOY = {
+    "r44": line_at((-51, 1160), (-98, 936), (-600, 1000)), "seamen": line_at((-145, 688), (-192, 460), (-600, 600)),
+    "robyns": line_at((-172, 448), (-178, 223), (-600, 300)), "ra": line_at((467, 614), (514, 534), (-600, 700)),
+    "r85": ((-250, 760), 282), "lightcos": ((-300, 330), 280),
+    "r21": ((60, 515), 297), "rm2": ((300, 395), 297), "lewis": ((520, 300), 290), "r4": ((617, 25), 330),
+}
+OFF_ROAD = {"r44": (403, 344), "seamen": (106, 499), "robyns": (403, 344), "ra": (403, 344), "r85": (403, 344), "lightcos": (770, 216)}
+for i, id in enumerate(["lightcos", "r85", "ra", "r4", "r44", "robyns", "seamen", "r21", "rm2", "lewis"]):
+    post, h = DEPLOY[id]; t0 = plus(D(12, "14:00"), i)
+    if id == "r4": move(id, t0, road(last(id), (913, 104))[:-1] + [post], h=h, state="column")
+    elif id in OFF_ROAD: move(id, t0, road(last(id), OFF_ROAD[id]) + [post], h=h, state="skirmish" if id == "r85" else "line")
+    else: move(id, t0, road(last(id), post), h=h, state="column")
+
+# ---- half past two: rockets; the 39th and the 51st come up on the left ----
+at("ra", D(12, "14:30"), state="firing")
+# The 51st is ordered to form at right angles to the line on its left, facing the way the 4th is coming; the order is
+# badly carried out and it crosses the 39th, which is brought up into line on the 27th's left, with two guns beyond it.
+SECOND = {"md39": line_at((-468, 1249), (-533, 1033), (0, 1100)), "md51": ((-680, 1530), 23), "montgomery2": ((-462, 1334), 70)}
+move("md51", D(12, "14:30"), [SECOND["md51"][0]], h=SECOND["md51"][1], kmh=2.4)
+move("md39", D(12, "14:36"), [SECOND["md39"][0]], h=SECOND["md39"][1], kmh=2.6)
+move("montgomery2", D(12, "14:32"), [(-560, 1000), SECOND["montgomery2"][0]], h=SECOND["montgomery2"][1])
+# The 4th goes round by the hollow ways and the thicket north of the road, by the ABT map's route, to a lodgement close
+# on the American left by a quarter past three.
+R4_LODGE = ((-70, 1420), 245)
+move("r4", D(12, "14:30"), [(364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=2.4)
+
+# ---- ten minutes before three: the British line advances ----
+# The right column deploys and comes on against the 39th and 27th; the 51st delivers one random fire and runs, taking
+# part of the 39th's second battalion with it. The left column comes up the road under canister toward the log house,
+# then deploys to its left against the 5th. Sadtler's Yagers leave the log house, which is set on fire.
+at("md51", D(12, "14:50"), state="firing")
+move("md51", D(12, "14:52"), [(-1000, 1450), (-1437, 1241)] + road((-1437, 1241), (-1900, 1580))[1:], h=300, state="line", moving="rout", kmh=5.5)
+regroup("md39", D(12, "14:52"), carried("md39", "strength") - 100)
+for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles", "heath"): at(id, D(12, "14:53"), state="firing")
+move("sadtler", D(12, "14:53"), [(-720, 650)], h=96, state="line", moving="retreat")
+LINE = {"r44": ((-330, 1085), 280), "seamen": ((-370, 860), 285), "r85": ((-470, 800), 282), "robyns": ((-400, 165), 285),
+        "lightcos": ((-470, 290), 282)}
+for id, (p, h) in LINE.items(): move(id, D(12, "14:50"), [p], h=h, state="skirmish" if id == "r85" else "firing", moving="line", kmh=2)
+move("r21", D(12, "14:50"), road(last("r21"), (-430, 650))[1:], h=280, state="column", kmh=3)
+move("r21", plus(KEYS["r21"][-1]["t"], 1), [(-450, 590)], h=280, state="firing")
+move("rm2", D(12, "14:55"), road(last("rm2"), (-303, 594))[1:] + [(-430, 345)], h=280, state="firing", kmh=3)
+move("lewis", D(12, "15:00"), road(last("lewis"), (-150, 590)), h=290, state="column", kmh=3)
+at("r4", D(12, "15:15"), state="firing")
+move("r4", D(12, "15:20"), [(-290, 1310)], h=235, state="firing", moving="line", kmh=2)
+# The fire is general from left to right until a quarter to four; the British close to canister range and charge.
+CHARGE = {"r44": (-430, 1100), "seamen": (-450, 870), "r21": (-530, 600), "rm2": (-520, 360), "robyns": (-480, 180), "r4": (-380, 1260), "r85": (-520, 800)}
+for id, p in CHARGE.items(): move(id, D(12, "15:35"), [p], h=carried(id, "h"), state="firing", moving="charge", kmh=3)
+
+# ---- a quarter to four: Stricker falls back through the 6th to Cook's Tavern ----
+# His line, now 1,400 strong, with its left exposed, falls back on the reserve, the 5th covering the withdrawal. It falls
+# back about a mile through the 6th to Cook's Tavern, mostly in order. The hours after are inferred: the brigade off the
+# map toward Worthington's mill by half past five, the 6th left as rear guard at Cook's until six.
+COOKS = {"md27": (-1900, 1700), "md39": (-2050, 1640), "montgomery": (-1980, 1760), "montgomery2": (-2000, 1800), "rifles": (-2120, 1700),
+         "heath": (-2080, 1760), "sadtler": (-2160, 1780), "md5": (-1950, 1830), "cavalry": (-2200, 1650), "md51": (-1900, 1580)}
+for i, id in enumerate(["md39", "montgomery2", "md27", "montgomery", "rifles", "cavalry", "heath", "sadtler", "md5"]):
+    t0 = plus(D(12, "15:45"), i if id != "md5" else 6)
+    move(id, t0, road(last(id), (-1818, 1476)) + [COOKS[id]], h=120, state="line", moving="retreat", kmh=10 if id == "cavalry" else 4)
+move("md6", D(12, "16:10"), road(last("md6"), (-2083, 1708)) + [(-2000, 1620)], h=120, state="line")
+for i, id in enumerate(["cavalry", "md51", "md39", "montgomery2", "md27", "montgomery", "rifles", "heath", "sadtler", "md5"]):
+    move(id, plus(D(12, "16:45"), 4 * i), road(last(id), NW_EDGE), state="column", kmh=8 if id == "cavalry" else 4)
+    at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
+move("md6", D(12, "17:55"), road(last("md6"), NW_EDGE), state="column")
+at("md6", plus(KEYS["md6"][-1]["t"], 1), state="hidden")
+# The British follow to about the meeting house and stop: no effectual pursuit, the horses being with the guns. They
+# halt for the night on the ground they have taken, the meeting house a hospital.
+NIGHT = {"r4": ((-850, 1330), 290), "r44": ((-950, 1170), 290), "seamen": ((-920, 960), 290), "r85": ((-1000, 780), 290),
+         "r21": ((-860, 820), 300), "rm2": ((-820, 600), 290), "robyns": ((-760, 420), 290), "lightcos": ((-1050, 620), 290),
+         "lewis": ((-600, 700), 290), "ra": ((-380, 700), 290)}
+for i, id in enumerate(NIGHT):
+    t0 = plus(D(12, "15:48"), i) if id not in ("lewis", "ra") else D(12, "16:10")
+    via = [(-560, 1170), (-780, 1170)] if id == "r4" else []  # round the south of the pond behind the American left
+    move(id, t0, via + [NIGHT[id][0]], h=NIGHT[id][1], state="line", moving="line" if id not in ("lewis", "ra") else "column", kmh=2.5)
+
+# ---- 13 September: away to Baltimore at day-break, a guard left at the meeting house ----
+detach("r21", "guard", D(13, "05:29"), (MH[0] + 60, MH[1] - 50), 120)
+for i, id in enumerate(COLUMN):
+    t0 = plus(D(13, "05:30"), 4 * i)
+    move(id, t0, [road(last(id), (-1188, 1140))[0]] + road(last(id), NW_EDGE)[1:], state="column")
+    at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
+
+# ---- 14 September: back past the meeting house in the morning, halted for some hours, away in the evening ----
+S_MH = proj(ROAD, MH)
+for i, id in enumerate(COLUMN):
+    t_in = plus(D(14, "08:00"), 3 * i)
+    appear(id, t_in, NW_EDGE, "column", h=120)
+    move(id, plus(t_in, 0.5), road(NW_EDGE, point(ROAD, S_MH + 900 - 100 * i))[1:], h=120, state="column")
+rejoin("guard", "r21", plus(KEYS["r21"][-1]["t"], 1))
+for i, id in enumerate(COLUMN):
+    move(id, plus(D(14, "17:00"), 4 * i), road(last(id), SE_EDGE)[1:], state="column")
+    at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
+
+# ---- losses: Frailey's list by regiment and Debbieg's return by corps, spread over the fighting ----
+for id, n in (("heath", 8), ("aisquith", 2), ("r85", 8)): bleed(id, D(12, "13:22"), D(12, "13:40"), n)
+for id, n in (("md51", 4),): bleed(id, D(12, "14:50"), D(12, "14:52"), n)
+for id, n in (("md5", 40), ("md27", 51), ("md39", 24), ("rifles", 1), ("montgomery", 10), ("montgomery2", 2),
+              ("r21", 92), ("r44", 99), ("seamen", 33), ("r4", 15), ("rm2", 17), ("lewis", 12), ("robyns", 12), ("r85", 24), ("ra", 10)):
+    bleed(id, D(12, "14:55"), D(12, "15:45"), n)
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): at(id, END)
 
 # ---- assemble and check ----
+def frontage(type, extra, state, men):  # the width sim.js footprint() gives a unit's front, in metres
+    if type == "artillery": return extra.get("guns", 1) * 14
+    if state == "column": return 8
+    if state == "rout": return max(10, men * 0.25)
+    if state == "skirmish": return max(10, men * 2.5)
+    if extra.get("loose"): return max(10, men * 1.5)
+    return max(4, men / extra.get("ranks", 2) * (1.0 if type == "cavalry" else 0.7))
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 units = []
 TOP = {"infantry": 6, "light_infantry": 6, "militia": 6, "riflemen": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
@@ -251,16 +434,19 @@ for id, side, short, name, commander, type, strength, extra in OOB:
         assert sec(b["t"]) > sec(a["t"]), (id, a["t"], b["t"])
         if state == "hidden": continue
         moved = (a["x"], a["y"]) != (b["x"], b["y"])
+        assert moved or b.get("h", h) == h or "strength" in b or sec(b["t"]) - sec(a["t"]) <= 600, (id, a["t"], b["t"], "a slow turn in place holds the time-lapse")
         assert not (moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
         kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
         assert kmh <= TOP[type], (id, a["t"], b["t"], f"{kmh:.1f} km/h")
         for f in (i / 20 for i in range(1, 20)):
             q = (a["x"] + f * (b["x"] - a["x"]), a["y"] + f * (b["y"] - a["y"]))
             assert not wet(q), (id, a["t"], b["t"], q, "a leg through the water")
-    state = None
-    for k in ks:
-        state = k.get("state", state)
-        assert state == "hidden" or not wet((k["x"], k["y"])), (id, k["t"], (k["x"], k["y"]), "afloat")
+    state, h, men = None, None, strength
+    for k in ks:  # the centre and both ends of the front stay on land at every key
+        state, h, men = k.get("state", state), k.get("h", h), k.get("strength", men)
+        if state == "hidden": continue
+        F = frontage(type, extra, state, men)
+        for off in (0, -F / 2, F / 2): assert not wet(ahead((k["x"], k["y"]), h, 0, off)), (id, k["t"], (k["x"], k["y"]), state, off, "afloat")
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
