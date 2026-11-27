@@ -36483,8 +36483,8 @@
   {
    "name": "Hattonville",
    "at": [
-    -4415,
-    2031
+    -4215,
+    1631
    ]
   },
   {
@@ -36525,8 +36525,8 @@
   {
    "name": "Montsec",
    "at": [
-    -4242,
-    -9556
+    -4442,
+    -9756
    ]
   },
   {
@@ -36799,7 +36799,7 @@
    "name": "Butte de Montsec",
    "at": [
     -5368,
-    -9268
+    -9118
    ]
   },
   {
@@ -36856,7 +36856,7 @@
    "name": "Bois de Saint-Rémy (about here)",
    "at": [
     -15047,
-    6433
+    5733
    ]
   },
   {
@@ -41533,29 +41533,29 @@
      "t": "1918-09-13 03:15",
      "x": -3800,
      "y": 300,
-     "h": 292,
+     "h": 234,
      "state": "line",
      "strength": 3560
     },
     {
      "t": "1918-09-13 04:37:30",
-     "x": -4550,
-     "y": 600,
-     "h": 292,
+     "x": -4150,
+     "y": 50,
+     "h": 234,
      "strength": 3560
     },
     {
      "t": "1918-09-13 06:00",
-     "x": -5300,
-     "y": 900,
-     "h": 300,
+     "x": -4500,
+     "y": -200,
+     "h": 270,
      "state": "line",
      "strength": 3560
     },
     {
      "t": "1918-09-16 12:00",
-     "x": -5300,
-     "y": 900
+     "x": -4500,
+     "y": -200
     }
    ]
   },
@@ -46342,56 +46342,56 @@
    "keys": [
     {
      "t": "1918-09-12 00:30",
-     "x": 18000,
+     "x": 17700,
      "y": -7400,
      "h": 0,
      "state": "line"
     },
     {
      "t": "1918-09-12 04:59",
-     "x": 18000,
+     "x": 17700,
      "y": -7400
     },
     {
      "t": "1918-09-12 05:00",
-     "x": 18000,
+     "x": 17700,
      "y": -7400,
      "state": "skirmish"
     },
     {
      "t": "1918-09-12 17:59",
-     "x": 18000,
+     "x": 17700,
      "y": -7400
     },
     {
      "t": "1918-09-12 18:00",
-     "x": 18000,
+     "x": 17700,
      "y": -7400,
      "state": "line"
     },
     {
      "t": "1918-09-13 14:59",
-     "x": 18000,
+     "x": 17700,
      "y": -7400
     },
     {
      "t": "1918-09-13 15:00",
-     "x": 18000,
+     "x": 17700,
      "y": -7400,
-     "h": 353,
+     "h": 359,
      "state": "line"
     },
     {
      "t": "1918-09-13 16:20",
-     "x": 17892,
+     "x": 17692,
      "y": -6536,
-     "h": 353
+     "h": 359
     },
     {
      "t": "1918-09-13 17:40",
-     "x": 17783,
+     "x": 17683,
      "y": -5672,
-     "h": 353
+     "h": 359
     },
     {
      "t": "1918-09-13 19:00",
@@ -46401,58 +46401,58 @@
      "state": "line"
     },
     {
-     "t": "1918-09-15 08:59",
+     "t": "1918-09-15 09:59",
      "x": 17675,
      "y": -4808
     },
     {
-     "t": "1918-09-15 09:00",
+     "t": "1918-09-15 10:00",
      "x": 17675,
      "y": -4808,
-     "h": 13,
+     "h": 356,
      "state": "line"
     },
     {
-     "t": "1918-09-15 10:30",
-     "x": 17944,
+     "t": "1918-09-15 11:15",
+     "x": 17594,
      "y": -3659,
-     "h": 13
+     "h": 356
     },
     {
-     "t": "1918-09-15 12:00",
-     "x": 18213,
+     "t": "1918-09-15 12:30",
+     "x": 17513,
      "y": -2510,
-     "h": 0,
+     "h": 30,
      "state": "firing"
     },
     {
-     "t": "1918-09-15 12:59",
-     "x": 18213,
+     "t": "1918-09-15 13:29",
+     "x": 17513,
      "y": -2510
     },
     {
-     "t": "1918-09-15 13:00",
-     "x": 18213,
+     "t": "1918-09-15 13:30",
+     "x": 17513,
      "y": -2510,
      "state": "line"
     },
     {
      "t": "1918-09-16 04:59",
-     "x": 18213,
+     "x": 17513,
      "y": -2510
     },
     {
      "t": "1918-09-16 05:00",
-     "x": 18213,
+     "x": 17513,
      "y": -2510,
-     "h": 193,
+     "h": 176,
      "state": "retreat"
     },
     {
      "t": "1918-09-16 06:00",
-     "x": 17944,
+     "x": 17594,
      "y": -3659,
-     "h": 193
+     "h": 176
     },
     {
      "t": "1918-09-16 07:00",
@@ -46479,37 +46479,37 @@
    "keys": [
     {
      "t": "1918-09-12 00:30",
-     "x": 20300,
-     "y": -7100,
-     "h": 0,
+     "x": 20450,
+     "y": -7300,
+     "h": 290,
      "state": "line"
     },
     {
      "t": "1918-09-12 04:59",
-     "x": 20300,
-     "y": -7100
+     "x": 20450,
+     "y": -7300
     },
     {
      "t": "1918-09-12 05:00",
-     "x": 20300,
-     "y": -7100,
+     "x": 20450,
+     "y": -7300,
      "state": "skirmish"
     },
     {
      "t": "1918-09-12 17:59",
-     "x": 20300,
-     "y": -7100
+     "x": 20450,
+     "y": -7300
     },
     {
      "t": "1918-09-12 18:00",
-     "x": 20300,
-     "y": -7100,
+     "x": 20450,
+     "y": -7300,
      "state": "line"
     },
     {
      "t": "1918-09-16 12:00",
-     "x": 20300,
-     "y": -7100
+     "x": 20450,
+     "y": -7300
     }
    ]
   },
@@ -50395,7 +50395,7 @@
   {
    "t": "1918-09-12 01:00",
    "title": "The guns",
-   "text": "Thursday 12 September 1918. The salient has stood since 1914: a V about 25 km deep, its base from Pont-à-Mousson on the Moselle to Haudiomont, its tip at Saint-Mihiel on the Meuse. 'At precisely 0100, all of the Allied guns simultaneously opened', about 3,000 of them, in steady rain.",
+   "text": "Thursday 12 September 1918. The salient has stood since 1914: a V about 25 km deep, its base from Pont-à-Mousson on the Moselle to Haudiomont, its tip at Saint-Mihiel on the Meuse. Pershing's First Army, over half a million Americans and about 110,000 French, attacks both faces at once. Nothing moved along the American line until after dusk on the 11th; then the guns, the Renault tanks and the infantry came up in steady rain. 'At precisely 0100, all of the Allied guns simultaneously opened', about 3,000 of them. Through the night the infantry are led through the wire to the white tape of the line of departure. The Germans had already ordered the salient emptied, and their columns on the roads are caught by the shells.",
    "at": [
     0,
     0
@@ -50403,6 +50403,230 @@
    "view": 42000,
    "speed": 300,
    "when": "1.00 a.m."
+  },
+  {
+   "t": "1918-09-12 05:00",
+   "title": "H-hour on the south face",
+   "text": "Seven divisions of IV Corps (Dickman) and I Corps (Liggett) go over at 5, from Xivray to Pont-à-Mousson, with 'daylight still twenty minutes away', in drizzle and mist. The 75s fire a rolling barrage that moves 100 metres every four minutes. The start trenches are 'older, unoccupied, mud-choked' ones in front of the main line. With the 1st and 42nd Divisions go about 150 Renault light tanks under Patton, with French Schneiders and Saint-Chamonds following in the centre; Rockenbach's report has the tanks starting at 5.30. The 82nd, astride the Moselle, only raids.",
+   "at": [
+    4000,
+    -9500
+   ],
+   "view": 26000,
+   "speed": 60,
+   "when": "5.00 a.m."
+  },
+  {
+   "t": "1918-09-12 06:00",
+   "title": "The French at the tip",
+   "text": "'An hour after the main attack began, the French launched a number of limited objective attacks.' The French II Colonial Corps holds the tip between the two American attacks: the 39th Division under Montsec, the 380-metre German observation hill, and Loupmont; the 26th in front of Saint-Mihiel; the 2nd Dismounted Cavalry Division on the west side. In front of them stand the Mihiel Group's 5th Landwehr and 192nd Divisions.",
+   "at": [
+    -11500,
+    -10500
+   ],
+   "view": 16000,
+   "speed": 60,
+   "when": "6.00 a.m."
+  },
+  {
+   "t": "1918-09-12 06:30",
+   "title": "Bois de la Sonnard",
+   "text": "The 168th Infantry of MacArthur's 84th Brigade is through the Bois de la Sonnard by 6.30 against the German 10th Division, a first-class division, for more than 200 casualties; it takes 300 prisoners and passes 600 more to the units behind. The 1st Division reached its first objective, the south bank of the Rupt de Mad to Richecourt, at 5.30, and the 166th took Lahayville with it. To the east the 5th Division is through the machine guns of the Bois de la Rappe by about 6.15.",
+   "at": [
+    1500,
+    -9600
+   ],
+   "view": 7000,
+   "speed": 60,
+   "when": "6.30 a.m."
+  },
+  {
+   "t": "1918-09-12 08:00",
+   "title": "The west face",
+   "text": "At 8, three hours after the south face, V Corps (Cameron) attacks. The 26th Division (Edwards), on a front of 'just over three kilometers' from Les Éparges to the woods south-east of Mouilly, goes forward behind a rolling barrage: the 104th on the left, the 103rd, the 101st on the right, the 102nd in close reserve. On its left is the French 15th Colonial Division, and farther north the 4th Division's 8th Brigade. In front of it is the 13th Landwehr Division. On the south face the 89th is through the Bois de Mort-Mare, and the 2nd cleared the Bois du Four at 7.",
+   "at": [
+    -15000,
+    8200
+   ],
+   "view": 9000,
+   "speed": 120,
+   "when": "8.00 a.m."
+  },
+  {
+   "t": "1918-09-12 10:00",
+   "title": "Patton walks to Essey",
+   "text": "At 10 Patton hears that the 'bad ground' is holding up the 327th Tank Battalion, which was to follow the 42nd's infantry and then lead it to Essey and Pannes. He walks to Essey and finds MacArthur, 'and the two calmly stood talking about the situation as the battle raged.' At 10.45 balloon observers report troops 'flat on their stomachs in front of the trench at Moulin under heavy machine gun fire' with 'a number of tanks behind them'. The 1st Division has cleared the Quart de Réserve and is at its third objective, the north edge of the Bois de Rat.",
+   "at": [
+    1000,
+    -7200
+   ],
+   "view": 6500,
+   "speed": 60,
+   "when": "10.00 a.m."
+  },
+  {
+   "t": "1918-09-12 11:00",
+   "title": "Fuchs orders the retreat",
+   "text": "Lt. Gen. Georg Fuchs, of Army Detachment C, had 'eight full divisions and two separate brigades along the forward face of the salient'; estimates of his strength 'ranged between 50,000 and 100,000 men'. At 11, by a clock Carter does not name (German clocks ran an hour ahead), he sees that this is a major offensive and orders the retreat to the Michel position across the base. In the tip the 5th Landwehr, the 192nd and the Austro-Hungarian 35th begin to march out north-east by the roads through Vigneulles and Saint-Benoît, 'burning the supplies they could not move'. The 1st Division's barrage drops in front of its third objective and the advance goes on.",
+   "at": [
+    -8000,
+    -3500
+   ],
+   "view": 24000,
+   "speed": 120,
+   "when": "11.00 a.m."
+  },
+  {
+   "t": "1918-09-12 12:00",
+   "title": "Thiaucourt",
+   "text": "About noon the 2nd Division is in Thiaucourt, the largest town in the salient after Saint-Mihiel. Essey falls to the 42nd, Viéville-en-Haye to the 5th and Euvezin to the 89th at about the same time. The German 77th Reserve Division in front of the 2nd and 5th has been 'virtually annihilated', and the 10th is thrown back north of Thiaucourt, practically the whole 3rd Battalion of its 398th Regiment taken. At 1 the 2nd is in Jaulny, which it will give up that evening.",
+   "at": [
+    6500,
+    -3500
+   ],
+   "view": 9000,
+   "speed": 60,
+   "when": "about noon"
+  },
+  {
+   "t": "1918-09-12 12:20",
+   "title": "Nonsard",
+   "text": "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; the rest of the battalion was stopped by the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.",
+   "at": [
+    -1500,
+    -5500
+   ],
+   "view": 6000,
+   "speed": 60,
+   "when": "12.20 p.m."
+  },
+  {
+   "t": "1918-09-12 14:00",
+   "title": "Pannes and Beney",
+   "text": "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was not held: the 89th took it before dawn on the 13th.",
+   "at": [
+    2200,
+    -3500
+   ],
+   "view": 6500,
+   "speed": 120,
+   "when": "2.00 p.m."
+  },
+  {
+   "t": "1918-09-12 17:20",
+   "title": "The cavalry",
+   "text": "The 2nd Cavalry's provisional squadron, Troops D, F and H under Lt. Col. Oliver P. M. Hazard, 'at most 240 fighting men', was ordered to Nonsard at 1.35 and got there about 4. At 5.20 it passes through the infantry, Capt. Ernest N. Harmon's Troop F leading, and rides about 2 km into the woods. It is ambushed, falls back 300 metres, dismounts and withdraws behind the 1st. At 5.45 the 1st Division's infantry goes forward again, past burning huts in the Bois de Nonsard.",
+   "at": [
+    -2200,
+    -4200
+   ],
+   "view": 4500,
+   "speed": 60,
+   "when": "5.20 p.m."
+  },
+  {
+   "t": "1918-09-12 19:30",
+   "title": "Straight through to Vigneulles",
+   "text": "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.56.",
+   "at": [
+    -11000,
+    4500
+   ],
+   "view": 13000,
+   "speed": 120,
+   "when": "7.30 p.m."
+  },
+  {
+   "t": "1918-09-12 21:30",
+   "title": "The Grande Tranchée de Calonne",
+   "text": "From 8.10 the brigade was alerted and formed in column, and by 9.30 its advance troops are on the Grande Tranchée de Calonne, the straight forest road south-east to Hattonchâtel, with the 102nd Infantry leading. The night is dark and wet; the moon, near first quarter, is behind the cloud and sets about midnight. The 102nd has about 10 km to go. The 52nd Brigade pushes on beside it past La Chanot Bois, and the Germans fall back to Saint-Maurice.",
+   "at": [
+    -11500,
+    4000
+   ],
+   "view": 8000,
+   "speed": 120,
+   "when": "9.30 p.m."
+  },
+  {
+   "t": "1918-09-12 22:00",
+   "title": "Astride the road",
+   "text": "From the south, the 1st Division went on at 5.45 through the Bois de Nonsard and the Bois de Vigneulles, taking the German light-railway road at 7.45. By 10 a company of the 28th Infantry is astride the Vigneulles–Saint-Benoît road, the 26th and 16th Infantry on its flanks, across a road out of the tip. A brigade of the 3rd Division is hurried to the 1st's left in the night.",
+   "at": [
+    -2500,
+    -500
+   ],
+   "view": 7000,
+   "speed": 300,
+   "when": "10.00 p.m."
+  },
+  {
+   "t": "1918-09-13 02:00",
+   "title": "Hattonchâtel",
+   "text": "Friday 13 September, 'around 0200'. The head of the 102nd storms into Hattonchâtel, on the edge of the escarpment, which the enemy has set on fire, and takes a loaded truck train. Vigneulles lies 'a kilometer to the south and a hundred meters below', and before 3 the regiment marches into the blazing village and sends patrols south toward Creuë and Heudicourt. The Germans still coming up the road from the tip are cut off.",
+   "at": [
+    -6000,
+    1300
+   ],
+   "view": 4000,
+   "speed": 120,
+   "when": "2.00 a.m."
+  },
+  {
+   "t": "1918-09-13 07:15",
+   "title": "The salient closed",
+   "text": "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. Bamford sent word about 9, and at 9.30 his message read 'Objective reached, held by 26th Division'. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.",
+   "at": [
+    -5600,
+    1500
+   ],
+   "view": 5000,
+   "speed": 120,
+   "when": "7.15 a.m."
+  },
+  {
+   "t": "1918-09-13 15:00",
+   "title": "Counter-attacks",
+   "text": "In the afternoon two fresh German divisions counter-attack the 5th Division; small parties get into the Bois Gérard, and by midnight the line is not much changed. The 2nd beats off two strong counter-attacks near Thiaucourt and the 89th watches the 2nd's advance cut 'to ribbons'; artillery stops the 42nd and 89th. Practically every objective is gained by evening, and the 82nd is in Norroy. Saint-Mihiel fell to the French 26th Division this morning (Wikipedia has the French entering on the 15th). The 107th and 28th Reserve Divisions hold the Combres heights 'long enough to allow most of the defenders around St. Mihiel to escape'.",
+   "at": [
+    8500,
+    -1500
+   ],
+   "view": 10000,
+   "speed": 300
+  },
+  {
+   "t": "1918-09-14 10:00",
+   "title": "The sky clears",
+   "text": "Saturday. On the 12th and 13th 'low clouds, heavy rain, and high winds' kept most of the 1,481 Allied aircraft on the ground. Today the weather clears and they are up 'in large numbers', flying the first photographic reconnaissance. The bomb bursts this map drew on the 12th and 13th, round the Vigneulles roads, at the Chambley rail yards and at Mars-la-Tour, stand for that bombing; their times are not recorded, and the aircraft are not drawn. In all the Americans lost 53 planes, and the Allies shot down 12 balloons and over 60 aircraft. Woël is taken and the line is dug in; another counter-attack on the 5th is beaten off.",
+   "at": [
+    -3000,
+    6500
+   ],
+   "view": 18000,
+   "speed": 600
+  },
+  {
+   "t": "1918-09-15 12:00",
+   "title": "Vandières",
+   "text": "Sunday. The 82nd Division takes Vandières on the Moselle, and several counter-attacks are broken up in front of the 2nd. Pershing begins moving divisions north.",
+   "at": [
+    17500,
+    -3000
+   ],
+   "view": 6000,
+   "speed": 300
+  },
+  {
+   "t": "1918-09-16 06:00",
+   "title": "The new line",
+   "text": "Early on the 16th the 82nd gives Vandières up under heavy artillery fire, and the 78th Division relieves the 2nd. The new line runs 'from Vandières in the I Corps sector through Jaulny, Doncourt-aux-Templiers, and Fresnes-en-Woëvre to Haudiomont', 42 km against the Michel position. Carter puts the American loss at about 7,000, and the German at about 2,300 killed or wounded, about 16,000 captured and about 450 guns.",
+   "at": [
+    0,
+    2000
+   ],
+   "view": 42000,
+   "speed": 300
   }
  ],
  "tints": [
@@ -50418,21 +50642,29 @@
   }
  ],
  "outcome": {
-  "result": "American and French victory: the salient cut off and taken in two days",
+  "result": "American and French victory: the salient closed on the morning of the 13th and the line dug in from Vandières to Haudiomont by the 16th",
   "losses": [
    [
     "american",
-    "About 7,000 (Carter, CMH); the ABMC guide gives fewer than 9,000."
+    "About 7,000 (Carter); the ABMC guide gives fewer than 9,000. The 1st Division lost 13 officers and 531 men, the 168th Infantry more than 200 in the Bois de la Sonnard. In the air, 53 planes and 95 men, 36 of them killed."
+   ],
+   [
+    "french",
+    "Not found. The II Colonial Corps took about 4,000 prisoners (Wikipedia)."
    ],
    [
     "german",
-    "About 2,300 killed or wounded, about 16,000 captured and about 450 guns (Carter, CMH)."
+    "About 2,300 killed or wounded, about 16,000 captured and about 450 guns (Carter); the ABMC guide has more than 15,000 prisoners. The Austro-Hungarian 35th Division lost about 3,300 on the 12th. The 1st Division took 5 officers and 1,190 men, the 26th about 2,400."
    ]
-  ]
+  ],
+  "note": "Clock times are French time, GMT+1, as the American sources wrote them; German clocks ran an hour ahead until the 16th. Where the sources differ on the meeting at Hattonchâtel, the 1st Division's 7.15 is used."
  },
  "sources": [
-  "Donald A. Carter, <i>St. Mihiel, 12–16 September 1918</i>, The U.S. Army Campaigns of World War I, CMH Pub 77-7 (Center of Military History, 2018): the plan, the clock and every quotation.",
-  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields, and Lac de Madine, a reservoir of the 1960s, shows as a flat sheet.",
-  "OpenStreetMap contributors (ODbL): the villages, the woods, the rivers and the Tranchée de Calonne."
+  "Donald A. Carter, <i>St. Mihiel, 12–16 September 1918</i>, The U.S. Army Campaigns of World War I, CMH Pub 77-7 (Center of Military History, 2018), read in full: the plan, the order of battle, the clock and every quotation in the story. Its maps were read only for their labels.",
+  "American Battle Monuments Commission, <i>American Armies and Battlefields in Europe</i> (1938), chapter III; Society of the First Division, <i>History of the First Division during the World War</i> (1922), chapter VIII; Emerson G. Taylor, <i>New England in France</i> (1920), chapter XV, the 26th Division; G-2 GHQ AEF, <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (1920). These four were read through summaries, so the story paraphrases them and quotes none of them: the 1st and 26th Divisions' clock times, the 2nd, 5th, 82nd, 89th and 90th Divisions' days, and the German divisions.",
+  "Wikipedia, 'Battle of Saint-Mihiel' and 'Schlacht von St. Mihiel' (read 26 November 2026): variant strengths and losses, Rockenbach's 5.30 for the tanks, the German order of battle after the Reichsarchiv.",
+  "Places and ground: OpenStreetMap contributors (ODbL) for the villages, the woods, the Meuse, the Moselle, the Rupt de Mad, the Madine and the Trey, and the line of the Grande Tranchée de Calonne; the Quart de Réserve, the Bois de la Sonnard and the Bois Gérard from OpenStreetMap's place names. Roads other than the Calonne are drawn straight between the villages they join. Sunrise 6.08 and sunset 6.56 for the 13th from the NOAA formulae, French time.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields. Lac de Madine, a reservoir of the 1960s, shows as a flat sheet and is not drawn as water.",
+  "Placed by inference, not from the sources: the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out."
  ]
 }
