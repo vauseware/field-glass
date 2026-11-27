@@ -140,6 +140,13 @@
   "runtime": 1978
  },
  {
+  "id": "saint-mihiel",
+  "name": "Saint-Mihiel, 12–16 Sep 1918",
+  "date": "1918-09-12",
+  "war": "World War I",
+  "runtime": 109
+ },
+ {
   "id": "sidi-bou-zid",
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
