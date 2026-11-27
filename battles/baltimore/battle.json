@@ -1,0 +1,992 @@
+{
+ "id": "baltimore",
+ "name": "Battle of North Point",
+ "date": "1814-09-12",
+ "dateText": "12 to 14 September 1814",
+ "place": "North Point Road on Patapsco Neck, below Baltimore, Maryland",
+ "origin": {
+  "lat": 39.272,
+  "lon": -76.48
+ },
+ "extent": 6000.0,
+ "start": "1814-09-12 07:00",
+ "end": "1814-09-14 20:00",
+ "sunrise": "05:38",
+ "sunset": "18:15",
+ "speed": 60,
+ "lapse": 3600,
+ "menPerDot": 5,
+ "water": 0.3,
+ "terrainExaggeration": 3,
+ "contourInterval": 1,
+ "trees": {
+  "density": 0.002,
+  "clear": [
+   [
+    [
+     -1300,
+     950
+    ],
+    [
+     -900,
+     950
+    ],
+    [
+     -900,
+     1250
+    ],
+    [
+     -1300,
+     1250
+    ]
+   ]
+  ]
+ },
+ "fields": [
+  [
+   [
+    -630,
+    480
+   ],
+   [
+    -612,
+    690
+   ],
+   [
+    -563,
+    830
+   ],
+   [
+    -533,
+    1040
+   ],
+   [
+    -520,
+    1100
+   ],
+   [
+    700,
+    1100
+   ],
+   [
+    700,
+    200
+   ],
+   [
+    -640,
+    200
+   ]
+  ],
+  [
+   [
+    930,
+    -580
+   ],
+   [
+    1370,
+    -580
+   ],
+   [
+    1370,
+    -220
+   ],
+   [
+    930,
+    -220
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.4,
+  "y": 0.2
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 6000.0
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (Stricker's 3rd Brigade, Maryland militia)",
+   "color": "#27497f",
+   "light": "#6f8fc4",
+   "dark": "#12254a"
+  },
+  "british": {
+   "name": "British (Ross, then Brooke)",
+   "color": "#b3331f",
+   "light": "#d87a68",
+   "dark": "#5a150c"
+  }
+ },
+ "features": [
+  {
+   "type": "road",
+   "name": "Long Log Lane (North Point Road)",
+   "pts": [
+    [
+     -3334,
+     2291
+    ],
+    [
+     -2830,
+     2113
+    ],
+    [
+     -2353,
+     1896
+    ],
+    [
+     -2083,
+     1708
+    ],
+    [
+     -1818,
+     1476
+    ],
+    [
+     -1437,
+     1241
+    ],
+    [
+     -1188,
+     1140
+    ],
+    [
+     -1026,
+     993
+    ],
+    [
+     -897,
+     853
+    ],
+    [
+     -690,
+     753
+    ],
+    [
+     -484,
+     671
+    ],
+    [
+     -303,
+     594
+    ],
+    [
+     -52,
+     579
+    ],
+    [
+     106,
+     499
+    ],
+    [
+     403,
+     344
+    ],
+    [
+     770,
+     216
+    ],
+    [
+     913,
+     104
+    ],
+    [
+     1157,
+     -200
+    ],
+    [
+     1223,
+     -613
+    ],
+    [
+     1444,
+     -1011
+    ],
+    [
+     1472,
+     -1380
+    ],
+    [
+     2180,
+     -2961
+    ]
+   ],
+   "at": [
+    -1841,
+    1589
+   ],
+   "rot": 40
+  },
+  {
+   "type": "road",
+   "name": "Trappe Road",
+   "pts": [
+    [
+     -121,
+     1294
+    ],
+    [
+     -325,
+     1070
+    ],
+    [
+     -454,
+     924
+    ],
+    [
+     -651,
+     685
+    ],
+    [
+     -844,
+     456
+    ],
+    [
+     -1074,
+     285
+    ],
+    [
+     -1211,
+     114
+    ],
+    [
+     -1441,
+     4
+    ],
+    [
+     -1747,
+     -99
+    ],
+    [
+     -2079,
+     -170
+    ]
+   ],
+   "at": [
+    -889,
+    361
+   ],
+   "rot": -37
+  },
+  {
+   "type": "fence",
+   "name": "the paling (about here)",
+   "pts": [
+    [
+     -645,
+     150
+    ],
+    [
+     -630,
+     480
+    ],
+    [
+     -612,
+     690
+    ],
+    [
+     -563,
+     830
+    ],
+    [
+     -533,
+     1040
+    ]
+   ],
+   "at": [
+    -566,
+    347
+   ],
+   "rot": -87
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -1300,
+     950
+    ],
+    [
+     -900,
+     950
+    ],
+    [
+     -900,
+     1250
+    ],
+    [
+     -1300,
+     1250
+    ]
+   ],
+   "until": "1814-09-12 07:30"
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -1100,
+     500
+    ],
+    [
+     0,
+     500
+    ],
+    [
+     0,
+     1200
+    ],
+    [
+     -1100,
+     1200
+    ]
+   ],
+   "from": "1814-09-12 18:00",
+   "until": "1814-09-13 05:30"
+  },
+  {
+   "name": "Methodist Meeting House",
+   "at": [
+    -1152,
+    1172
+   ]
+  },
+  {
+   "name": "Godly Wood",
+   "at": [
+    -1350,
+    450
+   ]
+  },
+  {
+   "name": "Cook's Tavern",
+   "at": [
+    -2020,
+    1897
+   ]
+  },
+  {
+   "name": "log house (about here)",
+   "at": [
+    -505,
+    650
+   ]
+  },
+  {
+   "name": "Bouldin's farm (about here)",
+   "at": [
+    314,
+    709
+   ]
+  },
+  {
+   "name": "Gorsuch's farm (about here)",
+   "at": [
+    980,
+    -440
+   ]
+  },
+  {
+   "name": "Ross mortally wounded (about here)",
+   "at": [
+    751,
+    -56
+   ]
+  },
+  {
+   "name": "to Baltimore",
+   "at": [
+    -2740,
+    2303
+   ],
+   "rot": -20
+  },
+  {
+   "name": "to North Point",
+   "at": [
+    1940,
+    -2811
+   ],
+   "rot": 66
+  },
+  {
+   "name": "Bear Creek",
+   "at": [
+    150,
+    -1100
+   ]
+  },
+  {
+   "name": "Back River",
+   "at": [
+    900,
+    2050
+   ],
+   "rot": -25
+  },
+  {
+   "name": "Bread and Cheese Creek",
+   "at": [
+    -300,
+    1610
+   ],
+   "rot": -28
+  }
+ ],
+ "units": [
+  {
+   "id": "md5",
+   "side": "american",
+   "name": "5th Maryland Regiment, the right of the first line: 550 in all, less Sadtler's Yagers in the log house and, from one o'clock, Levering's and Howard's companies with Heath. It was the last to leave the field.",
+   "short": "5th",
+   "commander": "Lt. Col. Joseph Sterett",
+   "type": "infantry",
+   "strength": 550,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1230,
+     "y": 1040,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1230,
+     "y": 1040
+    }
+   ]
+  },
+  {
+   "id": "sadtler",
+   "side": "american",
+   "name": "Sadtler's Yagers, a rifle company of the 5th, posted in the log house; about 50 by guess",
+   "short": "Sadtler",
+   "commander": "Capt. Sadtler",
+   "type": "riflemen",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1112,
+     "y": 1102,
+     "state": "hidden",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1112,
+     "y": 1102
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "heath",
+   "side": "american",
+   "name": "Levering's and Howard's companies of the 5th, sent out with Aisquith's riflemen, Lt. Stiles's 4-pounder and ten men, and the cavalry",
+   "short": "Heath",
+   "commander": "Maj. Richard Heath",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1112,
+     "y": 1102,
+     "state": "hidden",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1112,
+     "y": 1102
+    }
+   ]
+  },
+  {
+   "id": "montgomery",
+   "side": "american",
+   "name": "Union Artillery, at the head of the lane between the 5th and the 27th: four of its six 4-pounders",
+   "short": "Montgomery",
+   "commander": "Capt. John Montgomery",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1090,
+     "y": 1040,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1090,
+     "y": 1040
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "montgomery2",
+   "side": "american",
+   "name": "Two of Montgomery's 4-pounders, sent to the left of the 39th at half past two",
+   "short": "Montgomery's two",
+   "commander": "Capt. John Montgomery",
+   "type": "artillery",
+   "strength": 25,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1020,
+     "y": 1040,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1020,
+     "y": 1040
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "md27",
+   "side": "american",
+   "name": "27th Maryland Regiment, the left of the first line, across the road from the 5th",
+   "short": "27th",
+   "commander": "Lt. Col. Kennedy Long",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1160,
+     "y": 1040,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1160,
+     "y": 1040
+    }
+   ]
+  },
+  {
+   "id": "md39",
+   "side": "american",
+   "name": "39th Maryland Regiment, in the second line, brought up on the 27th's left at half past two; with it Quantrill's Hagerstown Volunteers and a Hanover company",
+   "short": "39th",
+   "commander": "Lt. Col. Benjamin Fowler",
+   "type": "infantry",
+   "strength": 450,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1230,
+     "y": 1130,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1230,
+     "y": 1130
+    }
+   ]
+  },
+  {
+   "id": "md51",
+   "side": "american",
+   "name": "51st Maryland Regiment, in the second line, ordered to form at right angles to the line on the left",
+   "short": "51st",
+   "commander": "Lt. Col. Henry Amey",
+   "type": "militia",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1160,
+     "y": 1130,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1160,
+     "y": 1130
+    }
+   ]
+  },
+  {
+   "id": "md6",
+   "side": "american",
+   "name": "6th Maryland Regiment, the reserve, by Cook's Tavern",
+   "short": "6th",
+   "commander": "Lt. Col. William McDonald",
+   "type": "infantry",
+   "strength": 620,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1090,
+     "y": 1130,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1090,
+     "y": 1130
+    }
+   ]
+  },
+  {
+   "id": "rifles",
+   "side": "american",
+   "name": "1st Rifle Battalion, on the right flank; Aisquith's company went out with Heath",
+   "short": "Rifle Battalion",
+   "commander": "Capt. William B. Dyer",
+   "type": "riflemen",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1020,
+     "y": 1130,
+     "state": "column",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1020,
+     "y": 1130
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "aisquith",
+   "side": "american",
+   "name": "Aisquith's and a few other riflemen, about seventy, with Heath",
+   "short": "Aisquith",
+   "commander": "Capt. Aisquith",
+   "type": "riflemen",
+   "strength": 70,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": -1112,
+     "y": 1102,
+     "state": "hidden",
+     "h": 120
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": -1112,
+     "y": 1102
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "cavalry",
+   "side": "american",
+   "name": "5th Maryland Cavalry, out at Gorsuch's farm in the morning",
+   "short": "5th Cavalry",
+   "commander": "Lt. Col. James Biays",
+   "type": "cavalry",
+   "strength": 140,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 1150,
+     "y": -400,
+     "state": "line",
+     "h": 330
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 1150,
+     "y": -400
+    }
+   ]
+  },
+  {
+   "id": "lightcos",
+   "side": "british",
+   "name": "Light companies of the 4th, 21st and 44th, the advanced guard; about 200 by estimate",
+   "short": "Light companies",
+   "commander": "Maj. Kenny; Brooke also names Maj. Pringle of the 21st",
+   "type": "light_infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "r85",
+   "side": "british",
+   "name": "85th Light Infantry, which led the march and covered the front; about 500 by estimate",
+   "short": "85th",
+   "commander": "Maj. Gubbins; the light brigade under Maj. Timothy Jones of the 4th",
+   "type": "light_infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "ra",
+   "side": "british",
+   "name": "Royal Artillery and Royal Marine Artillery: six field-pieces and two howitzers by Gleig, drawn by horses; three are drawn here, near Bouldin's, with Lawrence's rockets",
+   "short": "Royal Artillery",
+   "commander": "Capt. Mitchell RA; Capt. Carmichael; Lt. John Lawrence RMA",
+   "type": "artillery",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "r4",
+   "side": "british",
+   "name": "4th (King's Own) Foot, 1st battalion, which went round the American left; about 650 by estimate",
+   "short": "4th",
+   "commander": "Maj. Faunce",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "r44",
+   "side": "british",
+   "name": "44th (East Essex) Foot, 1st battalion, the right brigade; about 600 by estimate",
+   "short": "44th",
+   "commander": "Maj. Johnson; Lt. Col. Mullins commanded the right brigade",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "robyns",
+   "side": "british",
+   "name": "Marines of the fleet, the right brigade; about 350 by estimate",
+   "short": "Robyns",
+   "commander": "Capt. John Robyns (severely wounded)",
+   "type": "infantry",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "seamen",
+   "side": "british",
+   "name": "The brigade of 600 seamen, armed with small arms, the right brigade",
+   "short": "Seamen",
+   "commander": "Capt. Edward Crofton; Capts. Money, Sullivan and Ramsay",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "side": "british",
+   "name": "21st (Royal North British) Fusiliers, 1st battalion, the left brigade; about 800 by estimate",
+   "short": "21st",
+   "commander": "Maj. Whitaker; Col. Paterson commanded the left brigade",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "rm2",
+   "side": "british",
+   "name": "2nd Battalion Royal Marines, the left brigade; about 550 by estimate",
+   "short": "2nd Royal Marines",
+   "commander": "Lt. Col. James Malcolm",
+   "type": "infantry",
+   "strength": 550,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "lewis",
+   "side": "british",
+   "name": "A detachment of marines and the Colonial Marines, the left brigade; about 250 by estimate",
+   "short": "Lewis",
+   "commander": "Maj. Lewis",
+   "type": "infantry",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "side": "british",
+   "name": "The guard left at the Meeting House on the 13th to collect and protect the wounded; about 50 by guess, out of the 21st",
+   "short": "Meeting House guard",
+   "commander": "",
+   "type": "infantry",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1814-09-12 07:00",
+     "x": 2180,
+     "y": -2961,
+     "state": "hidden",
+     "h": 340
+    },
+    {
+     "t": "1814-09-14 20:00",
+     "x": 2180,
+     "y": -2961
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "outcome": {
+  "result": "",
+  "losses": []
+ },
+ "sources": [
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov."
+ ],
+ "tints": [
+  {
+   "color": "rgba(70,80,92,0.28)",
+   "from": "1814-09-13 00:00",
+   "until": "1814-09-14 02:30"
+  }
+ ]
+}
