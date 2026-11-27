@@ -144,13 +144,15 @@ START, END = D(12, "07:00"), D(14, "20:00")
 features = [
     dict(type="road", name="Long Log Lane (North Point Road)", pts=ROAD, **label_on(ROAD, 1650, 70)),
     dict(type="road", name="Trappe Road", pts=TRAPPE, **label_on(TRAPPE, 1200, 50)),
-    dict(type="fence", name="the paling (about here)", pts=PALING, **label_on(PALING, 200, -70)),
+    dict(type="fence", name="the paling", pts=PALING, **label_on(PALING, 200, -70)),
     dict(type="camp", poly=CAMP_US, **{"until": D(12, "07:30")}),
     dict(type="camp", poly=CAMP_BR, **{"from": D(12, "18:00"), "until": D(13, "05:30")}),
+    dict(type="smoke", at=list(P['haystack']), rate=6, spread=30, **{"from": D(12, "14:35"), "until": D(12, "17:30")}),  # fired by a rocket
+    dict(type="smoke", at=list(P['log_house']), rate=8, spread=25, **{"from": D(12, "14:55"), "until": D(12, "18:00")}),  # fired as Sadtler's men left
     dict(name="Methodist Meeting House", at=[P['meeting'][0] - 40, P['meeting'][1] + 70]),
-    dict(name="Godly Wood", at=[-1350, 450]),
+    dict(name="Godly Wood", at=[-1300, 700]),
     dict(name="Cook's Tavern", at=[P['cooks'][0], P['cooks'][1] + 70]),
-    dict(name="log house (about here)", at=[P['log_house'][0] + 95, P['log_house'][1] - 40]),
+    dict(name="log house (about here)", at=[P['log_house'][0] + 175, P['log_house'][1] - 50]),
     dict(name="Bouldin's farm (about here)", at=[P['bouldin'][0], P['bouldin'][1] + 70]),
     dict(name="Gorsuch's farm (about here)", at=[P['gorsuch'][0] - 170, P['gorsuch'][1] - 40]),
     dict(name="Ross mortally wounded (about here)", at=[P['ross'][0], P['ross'][1] - 70]),
@@ -260,20 +262,19 @@ OUT = {"md5": ("07:12", road(MH, (-690, 753))), "md27": ("07:10", road(MH, (-897
        "rifles": ("07:20", road(MH, (-303, 594)))}
 for i, id in enumerate(OUT):
     appear(id, START, (-1260 + 110 * (i % 4), 1000 + 120 * (i // 4)), "column", h=110)
-for id, (t, path) in OUT.items():
-    if id == "rifles": continue
-    move(id, D(12, t), path + [FIRST[id][0]], h=FIRST[id][1])
-# Sadtler's Yagers are posted in the log house as the 5th comes up
-detach("md5", "sadtler", KEYS["md5"][-1]["t"], P['log_house'], 100)
 # The riflemen go out to the skirts of a pine wood beyond the blacksmith's shop, which is not placed, then come back to
 # the right flank on a false report that the enemy are landing on Back River; the hours are inferred.
 PINE = (-200, 300)
-move("rifles", D(12, "07:20"), road(MH, (-303, 594)) + [PINE], h=110)
+for id, (t, path) in OUT.items():
+    post, h = (PINE, 110) if id == "rifles" else FIRST[id]
+    move(id, D(12, t), path + [post], h=h)
 move("rifles", D(12, "10:15"), [FIRST["rifles"][0]], h=FIRST["rifles"][1])
+# Sadtler's Yagers are posted in the log house as the 5th comes up
+detach("md5", "sadtler", [k for k in KEYS["md5"] if k.get("state") == "line"][0]["t"], P['log_house'], 100)
 # The cavalry is three miles out at Gorsuch's farm, and comes in as the British column approaches.
 appear("cavalry", START, (P['gorsuch'][0] + 40, P['gorsuch'][1] + 120), "line", h=320)
 CAV_POST = (-800, 380)
-move("cavalry", D(12, "11:20"), road((1157, -200), (-484, 671)) + [CAV_POST], h=100, kmh=10)
+move("cavalry", D(12, "11:35"), road((1157, -200), (-484, 671)) + [CAV_POST], h=100, kmh=10)
 
 # ---- the British column: up North Point Road from the south-east edge, halted at Gorsuch's farm ----
 # Gleig's order of march: the light brigade, the artillery, the 2nd brigade, the seamen, the 3rd brigade. The column
@@ -295,21 +296,25 @@ for i, id in enumerate(COLUMN):
 # map's skirmish ground, by the Randall monument and Ross's cross. The British advance resumes at one.
 HEATH_AT, AISQ_AT, HDIR = (830, 175), (690, 20), 135
 detach("md5", "heath", D(12, "13:00"), (-700, 690), 105, "column")
-move("heath", D(12, "13:01"), road(FORK, (770, 216)) + [HEATH_AT], h=HDIR, state="skirmish", kmh=4.5)
+move("heath", D(12, "13:01"), road(FORK, (770, 216)) + [HEATH_AT], h=HDIR, state="firing", kmh=4.5)
 detach("rifles", "aisquith", D(12, "13:00"), ahead(FIRST["rifles"][0], 0, 40), 90, "column")
 move("aisquith", D(12, "13:01"), [(-350, 330), (0, 330), (400, 200), (650, 200), AISQ_AT], h=HDIR, state="skirmish", kmh=4.5)
-move("cavalry", D(12, "13:02"), road(FORK, (770, 216)), h=HDIR, state="line", kmh=6)
-move("lightcos", D(12, "13:00"), [(1157, -200), (1010, -20)], h=315, state="firing")
-move("r85", D(12, "13:02"), road(last("r85"), (1157, -200)) + [(1080, 120)], h=300, state="skirmish")
+move("cavalry", D(12, "13:02"), road(FORK, (600, 275)), h=HDIR, state="line", kmh=6)
+move("lightcos", D(12, "13:00"), [(1157, -200), (1010, -20)], h=315, state="skirmish")
+move("r85", D(12, "13:02"), road(last("r85"), (1157, -200)), h=330, state="column")
 for i, id in enumerate(COLUMN[2:]):  # the main body closes up behind the advance
     move(id, plus(D(12, "13:05"), i), road(last(id), point(ROAD, S_GORSUCH - 120 + 110 * i)), h=330, state="column")
 at("heath", D(12, "13:40")); at("aisquith", D(12, "13:40"))
 move("heath", D(12, "13:41"), road(HEATH_AT, FORK) + [(-730, 620)], h=96, state="line", moving="retreat", kmh=4.5)
 move("aisquith", D(12, "13:41"), [(650, 200), (400, 200), (0, 330), (-350, 330), ahead(FIRST["rifles"][0], 0, 40)], h=90, moving="retreat", kmh=4.5)
 rejoin("aisquith", "rifles", plus(KEYS["aisquith"][-1]["t"], 1))
-move("cavalry", D(12, "13:42"), road((770, 216), FORK) + [(-760, 230)], h=80, moving="retreat", kmh=8)
+move("cavalry", D(12, "13:42"), road((600, 275), FORK) + [(-760, 230)], h=80, moving="retreat", kmh=8)
+# Heath gone, the column comes on up the road to the turning where he stood.
+S_TURN = proj(ROAD, (913, 104))
 move("lightcos", D(12, "13:45"), [(800, 100)], h=300, state="line")
-move("r85", D(12, "13:45"), [(880, 260)], h=300, state="line")
+move("r85", D(12, "13:45"), road(last("r85"), point(ROAD, S_TURN - 60)), h=300, state="column")
+for i, id in enumerate(COLUMN[2:]):
+    move(id, plus(D(12, "13:46"), i), road(last(id), point(ROAD, S_TURN + 80 + 90 * i)), h=320, state="column")
 
 # ---- two o'clock: the British deploy opposite the paling ----
 # The right brigade (44th, Robyns's marines, Crofton's seamen) forms line about 450 m from the paling, at the ABT map's
@@ -347,7 +352,7 @@ move("r4", D(12, "14:30"), [(364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1]
 # part of the 39th's second battalion with it. The left column comes up the road under canister toward the log house,
 # then deploys to its left against the 5th. Sadtler's Yagers leave the log house, which is set on fire.
 at("md51", D(12, "14:50"), state="firing")
-move("md51", D(12, "14:52"), [(-1000, 1450), (-1437, 1241)] + road((-1437, 1241), (-1900, 1580))[1:], h=300, state="line", moving="rout", kmh=5.5)
+move("md51", D(12, "14:52"), [(-1000, 1450), (-1437, 1241)] + road((-1437, 1241), (-1818, 1476))[1:] + [(-2060, 1480)], h=120, state="line", moving="rout", kmh=5.5)
 regroup("md39", D(12, "14:52"), carried("md39", "strength") - 100)
 for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles", "heath"): at(id, D(12, "14:53"), state="firing")
 move("sadtler", D(12, "14:53"), [(-720, 650)], h=96, state="line", moving="retreat")
@@ -361,19 +366,19 @@ move("lewis", D(12, "15:00"), road(last("lewis"), (-150, 590)), h=290, state="co
 at("r4", D(12, "15:15"), state="firing")
 move("r4", D(12, "15:20"), [(-290, 1310)], h=235, state="firing", moving="line", kmh=2)
 # The fire is general from left to right until a quarter to four; the British close to canister range and charge.
-CHARGE = {"r44": (-430, 1100), "seamen": (-450, 870), "r21": (-530, 600), "rm2": (-520, 360), "robyns": (-480, 180), "r4": (-380, 1260), "r85": (-520, 800)}
+CHARGE = {"r44": (-370, 1110), "seamen": (-440, 870), "r21": (-500, 610), "rm2": (-530, 380), "robyns": (-470, 200), "r4": (-350, 1270), "r85": (-490, 800)}
 for id, p in CHARGE.items(): move(id, D(12, "15:35"), [p], h=carried(id, "h"), state="firing", moving="charge", kmh=3)
 
 # ---- a quarter to four: Stricker falls back through the 6th to Cook's Tavern ----
 # His line, now 1,400 strong, with its left exposed, falls back on the reserve, the 5th covering the withdrawal. It falls
 # back about a mile through the 6th to Cook's Tavern, mostly in order. The hours after are inferred: the brigade off the
 # map toward Worthington's mill by half past five, the 6th left as rear guard at Cook's until six.
-COOKS = {"md27": (-1900, 1700), "md39": (-2050, 1640), "montgomery": (-1980, 1760), "montgomery2": (-2000, 1800), "rifles": (-2120, 1700),
-         "heath": (-2080, 1760), "sadtler": (-2160, 1780), "md5": (-1950, 1830), "cavalry": (-2200, 1650), "md51": (-1900, 1580)}
+COOKS = {"montgomery": (-1960, 1760), "montgomery2": (-1890, 1820), "md5": (-2080, 1950), "md27": (-2220, 1820), "md39": (-2150, 1640),
+         "rifles": (-2350, 1700), "heath": (-1950, 2050), "sadtler": (-2250, 2000), "cavalry": (-2400, 1880)}
 for i, id in enumerate(["md39", "montgomery2", "md27", "montgomery", "rifles", "cavalry", "heath", "sadtler", "md5"]):
     t0 = plus(D(12, "15:45"), i if id != "md5" else 6)
     move(id, t0, road(last(id), (-1818, 1476)) + [COOKS[id]], h=120, state="line", moving="retreat", kmh=10 if id == "cavalry" else 4)
-move("md6", D(12, "16:10"), road(last("md6"), (-2083, 1708)) + [(-2000, 1620)], h=120, state="line")
+move("md6", D(12, "16:10"), road(last("md6"), (-1818, 1476)) + [(-1880, 1640)], h=120, state="line")
 for i, id in enumerate(["cavalry", "md51", "md39", "montgomery2", "md27", "montgomery", "rifles", "heath", "sadtler", "md5"]):
     move(id, plus(D(12, "16:45"), 4 * i), road(last(id), NW_EDGE), state="column", kmh=8 if id == "cavalry" else 4)
     at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
@@ -450,7 +455,28 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
-CHAPTERS = []
+# `when` holds a clock time a source records; without one the card gives the nearest hour. Stricker gives three times
+# inside the action, the ABT map three more; the British reports give none on the 12th. Stricker's report and Frailey's
+# list were read through a summariser, so they are quoted here only in short phrases.
+CHAPTERS = [
+    (D(12, "07:00"), "At seven o'clock", "The British fleet anchored off North Point on the 11th, and at three this morning its boats began putting the army ashore, off the map to the south-east. Brig. Gen. John Stricker marched out of Baltimore at three the afternoon before with 3,185 men of the 3rd Brigade, Maryland militia, and camped at the Methodist Meeting House, seven miles from the city; his cavalry is out at Gorsuch's farm. At seven his videttes report the enemy landing. He sends back his baggage and moves to the head of Long Log Lane, where the road forks: the 5th and the 27th in front with Montgomery's guns between them, the 39th and the 51st 300 yards behind, the 6th back by Cook's Tavern.", (-1000, 850), 1800, 120, "7 AM"),
+    (D(12, "11:45"), "The column on North Point Road", "The British column comes up the road from the landing in Gleig's order of march: the light brigade, the artillery with six field-pieces and two howitzers drawn by horses, the 2nd Brigade, the seamen and the 3rd Brigade, nearly 4,700 soldiers, sailors and marines under Maj. Gen. Ross. About an hour out from the landing they found a line dug across the neck abandoned. The American cavalry comes in from Gorsuch's farm. About midday the column halts there for an hour so the rear can come up, the farm house held by the advanced guard, Ross and Rear-Adm. George Cockburn at the farm.", (1300, -900), 1600, 120, None),
+    (D(12, "13:00"), "Heath goes out", "Stricker sends Maj. Richard Heath down the road with Levering's and Howard's companies of the 5th, about 150 men, Aisquith's and a few other riflemen, about seventy, a 4-pounder under Lt. Stiles with ten men, and the cavalry, to punish the insolence of the enemy's advance. The British are moving again after their halt.", (100, 380), 2200, 30, "1 PM"),
+    (D(12, "13:30"), "Ross falls", "Scarcely half a mile out, by Stricker, the British main body shows itself and Heath attacks it; the fight is drawn where the American Battlefield Trust's map and the Randall monument put it, a mile out. Cockburn found the enemy 'posted at a turning of the road, extending into a wood on our left', and 'a sharp fire was almost immediately opened'. Ross rides forward and is shot by a rifleman, 'a wound in his breast, which proved mortal', Brooke wrote, and dies before he reaches the boats. Daniel Wells and Henry McComas are believed to have fired the shots. Col. Arthur Brooke takes command. After some minutes' fire, Heath's horse killed under him, the detachment falls back on the line with some loss.", (790, 90), 1000, 20, "about half past 1"),
+    (D(12, "14:00"), "The British deploy", "Brooke comes on and finds the Americans 'posted under cover of a wood, drawn up in a very dense order, and lining a strong paling, which crossed the main road nearly at right angles'. The light brigade, the 85th and the light companies, covers the whole front, driving in the American skirmishers. The right brigade, the 44th, Robyns's marines and Crofton's seamen, forms line along the American front; the left brigade, the 21st, the 2nd Royal Marines and Lewis's marines, stays in column on the road, to deploy to its left and press the American right. Three guns unlimber near Bouldin's farm. Heath's men, too exhausted to fight in the line, take post behind the 5th.", (200, 400), 2200, 60, "2 PM"),
+    (D(12, "14:30"), "Rockets on the left", "At half-past two, by Stricker, the British begin throwing rockets across his left flank, and one sets a haystack and farm buildings on fire, placed here behind the left. Montgomery's guns open on the British right column as it pushes across toward the American left, and are answered by 6-pounders and a howitzer; then Stricker holds his fire until the enemy is within close range of canister. He brings the 39th up into line on the 27th's left, sends Montgomery's two guns beyond it, and orders the 51st to form at right angles to his line. The order is badly carried out, the 51st and the 39th crossing into each other, until his staff put it right.", (-650, 1150), 1400, 10, "half past 2"),
+    (D(12, "14:40"), "The 4th goes round", "Brooke sends the 4th, the King's Own, round the American left: 'by a detour through some hollow ways', he wrote, it 'gained unperceived a lodgement close upon the enemy's left'. Gleig has it going through a thicket. Its route here is the American Battlefield Trust map's, which times the move at three.", (150, 1000), 1800, 20, "about 3 PM"),
+    (D(12, "14:50"), "The line advances", "About ten minutes before three, by Stricker, the British line comes on with a severe fire. In Brooke's words, 'the signal being given, the whole of the troops advanced rapidly to the charge'. Their right column deploys against the 39th and the 27th. The 51st delivers one random fire and retreats precipitately, and part of the 39th's second battalion goes with it; the first battalion holds. Sadtler's Yagers leave the log house, and it is set on fire.", (-480, 1050), 1300, 20, "ten to 3"),
+    (D(12, "15:15"), "Canister at the log house", "The fire becomes general from left to right. Montgomery's guns pour canister into the British left column on the road as it tries to gain the cover of the log house, 50 yards in front of the 5th. The left brigade deploys to its left and presses the 5th, and the 4th comes in on the American left. The British line halts and fires, then closes. The 21st 'suffered a good deal', in Gleig's phrase: Debbieg's return gives it 92 killed and wounded, and the 44th 99.", (-480, 700), 1200, 20, None),
+    (D(12, "15:45"), "Stricker falls back", "The fire goes on until about a quarter to four. Stricker's line, now 1,400 strong, is too weak to hold, and the flight of the 51st has left its left flank open, so he orders it back on the 6th, the reserve. The 5th covers the withdrawal and is the last to leave the field. Brooke wrote that 'in less than fifteen minutes, the enemy's force being utterly broken and dispersed, fled in every direction over the country, leaving on the field two pieces of cannon'. No American source read for this replay mentions the two guns.", (-1150, 1150), 2000, 30, "a quarter to 4"),
+    (D(12, "16:15"), "Cook's Tavern", "The brigade falls back about a mile through the 6th to Cook's Tavern, the rallying point, mostly in good order. The British follow to about the meeting house and stop: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Fearing his right will be turned, Stricker goes on toward the city by Worthington's mill. The Park Service has him hold at Cook's until sunset; here, by inference, the 6th stays as rear guard until about six and the rest are gone by half past five.", (-2050, 1750), 1500, 60, None),
+    (D(12, "18:15"), "Night on the field", "The sun sets at a quarter past six, and the nights that follow are moonless. Brooke halts for the night 'on the ground of which the enemy had been dispossessed', and the meeting house becomes a hospital. Cochrane sends word that the ships will engage the forts in the morning. Heavy rain comes on about midnight. Debbieg's return gives the army 39 killed, Ross among them, and 251 wounded; the navy's return adds 7 killed and 44 wounded. Frailey's list gives the Americans 213, about 49 of them prisoners.", (-800, 900), 2000, 300, None),
+    (D(13, "05:30"), "Toward Baltimore", "At day-break the army advances again, leaving 'a small guard at the Meeting House to collect and protect the wounded', in Cockburn's words; felled trees slow it on the road. About sunrise five bomb vessels open on Fort McHenry, eight kilometres west-south-west of here.", (-1900, 1650), 2200, 120, "daybreak"),
+    (D(13, "10:00"), "Before Hampstead Hill", "By ten, Brooke wrote, he held a position east of Baltimore about a mile and a half from it, facing works on Hampstead Hill held by 'about fifteen thousand men, with a large train of artillery'. Gleig puts the arrival in the evening and Smith between one and two. The rain falls in torrents and the shells fall on Fort McHenry all day. Here the guard waits with the wounded.", (MH[0], MH[1]), 1400, 600, "about 10 AM"),
+    (D(14, "03:00"), "The attack called off", "Brooke planned a night attack on the works, but Cochrane wrote that sunken vessels blocked the harbour and the fleet could not help, and the two agreed to withdraw. About one in the morning the boats' feint up the Ferry Branch was driven off by Forts Covington and McHenry. About three hours after midnight, by Gleig, the troops formed on the road and fell back, and the rain stopped; Sanford has them moving at half-past one.", (-1900, 1700), 2000, 600, "about 3 AM"),
+    (D(14, "08:00"), "Back past the meeting house", "The shelling of Fort McHenry stopped at seven this morning, after fifteen to eighteen hundred shells; four men in the fort were killed and 24 wounded. The army 'retired leisurely to the Meeting House, where it halted for some hours to make the necessary arrangements respecting the wounded and the prisoners', Cockburn wrote, and takes up its guard.", (-1300, 1250), 2400, 120, None),
+    (D(14, "17:00"), "Away to North Point", "In the evening the army makes a further short movement toward the place where it landed, about three miles and a half by Brooke, and takes up its ground for the night. On the 15th it re-embarks at North Point, 'not leaving a man behind', with about 200 prisoners. Ross's aide, Capt. Duncan McDougall, carried the despatches home.", (-200, 500), 2400, 120, "evening"),
+]
 events = [dict(t=t, title=a, text=b, at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
@@ -458,8 +484,19 @@ for e in events:  # without `when` the card speaks the nearest hour (chapterWhen
     assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
     assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
 assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
-OUTCOME = {"result": "", "losses": []}
-SOURCES = ["Terrain: " + T["source"] + "."]
+OUTCOME = {"result": "The British held the field, but after facing Baltimore's works on the 13th Brooke gave up the march on the city and re-embarked on the 15th", "losses": [
+    ["american", "213 by Frailey's list, including about 49 prisoners; elsewhere 24 killed, 139 wounded and 50 prisoners. The 27th lost 51 killed and wounded, the 5th 48, the 39th 24 and Montgomery's artillery 12. Brooke claimed five to six hundred killed and wounded. The prisoners are not drawn."],
+    ["british", "The army 39 killed, Ross among them, and 251 wounded by Debbieg's return, the 44th losing 99 and the 21st 92; the navy 7 killed and 44 wounded by Cockburn's. Other counts give 46 killed and about 295 wounded."]],
+    "note": "The bombardment of Fort McHenry on the 13th and 14th, the war's best-known consequence, is in the captions; the anthem was written over the 36 hours after the battle. Every British strength below the brigade is an estimate."}
+SOURCES = [
+    "<i>The London Gazette Extraordinary</i>, <a href='https://www.thegazette.co.uk/London/issue/16947/data.pdf' target='_blank'>No. 16947</a>, 17 October 1814, pp. 2073-2079, read from the page images: Brooke to Bathurst, 17 September 1814, with Debbieg's return of the killed and wounded by corps; Cochrane to Croker, 17 September; Cockburn to Cochrane, 15 September, with the navy's return.",
+    "William M. Marine, <a href='https://archive.org/details/britishinvasion00mary' target='_blank'><i>The British Invasion of Maryland, 1812-1815</i></a>, ed. L. H. Dielman (Society of the War of 1812 in Maryland, 1913), pp. 147-173: Stricker's report to Smith of 15 September 1814, the brigade's strengths, Armistead's report, Frailey's list of the American killed and wounded, and Gleig's <i>Narrative</i> (1821) quoted at length. Read through a summarising tool, so Stricker and Frailey are quoted only in short phrases.",
+    "John L. Sanford, <a href='https://archive.org/details/msa_sc_5881_1_96' target='_blank'>'The Battle of North Point'</a>, <i>Maryland Historical Magazine</i> 24:4 (1929), pp. 356-364; William James, <i>A Full and Correct Account of the Military Occurrences of the Late War</i> (1818), vol. II, pp. 319-320, in search snippets.",
+    "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/north-point-sep-12-1814' target='_blank'>North Point, MD (Patapsco Neck), September 12, 1814</a>, map by Steven Stanley (2020): the 19th-century roads, woods and buildings, both sides' positions and the times of Ross's fall, the British advance, the 39th's and 51st's move and the 4th's flank march, fitted to OpenStreetMap to about 100 m.",
+    "National Park Service, Fort McHenry, <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-1.htm' target='_blank'>The Battle of North Point, Part 1</a> and <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-2.htm' target='_blank'>Part 2</a>, and the Star-Spangled Banner National Historic Trail's <a href='https://www.nps.gov/stsp/learn/historyculture/battle-of-north-point.htm' target='_blank'>Battle of North Point</a>; Maryland DNR, North Point State Battlefield; the trail markers 'The Landing' and 'North Point Beachhead'; Wikipedia, 'Battle of North Point' and 'Battle of Bladensburg' (read 26 November 2026), for the totals and the British brigades three weeks before.",
+    "Terrain: " + T["source"] + ", 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are capped and smoothed away and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
+    "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th, which is drawn 100 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
+]
 
 battle = dict(
     id="baltimore", name="Battle of North Point", date="1814-09-12", dateText="12 to 14 September 1814",
