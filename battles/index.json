@@ -63,6 +63,13 @@
   "runtime": 1086
  },
  {
+  "id": "queenston-heights",
+  "name": "Queenston Heights, 13 Oct 1812",
+  "date": "1812-10-13",
+  "war": "War of 1812",
+  "runtime": 1180
+ },
+ {
   "id": "chippawa",
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",
