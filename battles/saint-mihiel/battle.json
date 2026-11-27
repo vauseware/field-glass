@@ -50398,9 +50398,9 @@
    "text": "Thursday 12 September 1918. The salient has stood since 1914: a V about 25 km deep, its base from Pont-à-Mousson on the Moselle to Haudiomont, its tip at Saint-Mihiel on the Meuse. Pershing's First Army, over half a million Americans and about 110,000 French, attacks both faces at once. Nothing moved along the American line until after dusk on the 11th; then the guns, the Renault tanks and the infantry came up in steady rain. 'At precisely 0100, all of the Allied guns simultaneously opened', about 3,000 of them. Through the night the infantry are led through the wire to the white tape of the line of departure. The Germans had already ordered the salient emptied, and their columns on the roads are caught by the shells.",
    "at": [
     0,
-    0
+    -7000
    ],
-   "view": 42000,
+   "view": 28000,
    "speed": 300,
    "when": "1.00 a.m."
   },
@@ -50409,22 +50409,22 @@
    "title": "H-hour on the south face",
    "text": "Seven divisions of IV Corps (Dickman) and I Corps (Liggett) go over at 5, from Xivray to Pont-à-Mousson, with 'daylight still twenty minutes away', in drizzle and mist. The 75s fire a rolling barrage that moves 100 metres every four minutes. The start trenches are 'older, unoccupied, mud-choked' ones in front of the main line. With the 1st and 42nd Divisions go about 150 Renault light tanks under Patton, with French Schneiders and Saint-Chamonds following in the centre; Rockenbach's report has the tanks starting at 5.30. The 82nd, astride the Moselle, only raids.",
    "at": [
-    4000,
+    2000,
     -9500
    ],
-   "view": 26000,
+   "view": 9000,
    "speed": 60,
    "when": "5.00 a.m."
   },
   {
    "t": "1918-09-12 06:00",
    "title": "The French at the tip",
-   "text": "'An hour after the main attack began, the French launched a number of limited objective attacks.' The French II Colonial Corps holds the tip between the two American attacks: the 39th Division under Montsec, the 380-metre German observation hill, and Loupmont; the 26th in front of Saint-Mihiel; the 2nd Dismounted Cavalry Division on the west side. In front of them stand the Mihiel Group's 5th Landwehr and 192nd Divisions.",
+   "text": "'An hour after the main attack began, the French launched a number of limited objective attacks.' The French II Colonial Corps holds the tip between the two American attacks: the 39th Division under Montsec, the 380-metre German observation hill, and Loupmont; the 26th in front of Saint-Mihiel; and farther north on the west side the 2nd Dismounted Cavalry Division. In front of them stand the Mihiel Group's 5th Landwehr and 192nd Divisions.",
    "at": [
-    -11500,
-    -10500
+    -13000,
+    -11000
    ],
-   "view": 16000,
+   "view": 6000,
    "speed": 60,
    "when": "6.00 a.m."
   },
