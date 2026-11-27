@@ -354,7 +354,8 @@ def move(id, t0, pts, h=None, state="line", moving="column", kmh=PACE):  # from 
     keys(id, ks); return ks[-1]["t"]
 def go(id, t0, t1, pts, h=None, state="line", moving="column"):  # from where it stands along pts, arriving at t1
     hold_until(id, t0)
-    pts = dense([last(id)] + list(pts)); d = [0]
+    L = sum(math.dist(a, b) for a, b in zip([last(id)] + list(pts), pts)); span = sec(t1) - sec(t0)
+    pts = dense([last(id)] + list(pts), min(1200, max(100, L * 9000 / span))); d = [0]  # no leg longer than two and a half hours
     if len(pts) == 1: return at(id, t1, state=state, **({"h": h} if h is not None else {}))
     for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
     ks = [K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p)) for i, p in enumerate(pts)]
@@ -401,6 +402,239 @@ STAND = [
 for id, p, h in STAND: appear(id, START, p, h)
 
 # ==== MOVEMENTS ====
+# Recorded times are the note's; every route between recorded places, and every time the note marks inferred, is an
+# inference: straight lines between the places, at the pace the recorded times give.
+def A(hm): return D(12, hm)
+def B(hm): return D(13, hm)
+def legs(id, *ls, moving="line"):  # (t0, t1, point, facing, state) in order; each leg starts where the last one ended
+    for t0, t1, p, h, st in ls: go(id, t0, t1, [p], h, st, moving)
+
+# ---- 12 September, before H-hour: the guns from 1 a.m. on the German front lines and the roads behind them ----
+def along_line(line, step):  # points every `step` metres along a line
+    out, carry = [], 0
+    for a, b in zip(line, line[1:]):
+        L = math.dist(a, b); d = carry
+        while d < L: out.append((a[0] + (b[0] - a[0]) * d / L, a[1] + (b[1] - a[1]) * d / L)); d += step
+        carry = d - L
+    return out
+for p in along_line(FRONT_G, 2500): smoke(p, A("01:00"), A("05:00"), rate=5, spread=800)
+fire("a1", A("01:00"), A("05:30"))
+
+# ---- the south face, H-hour 5 a.m.: a rolling barrage 100 m every four minutes, drawn here as 300 m every twelve ----
+def y_on(line, x):  # the y of a line at x, on its south-face stretch
+    for a, b in zip(line, line[1:]):
+        if min(a[0], b[0]) <= x <= max(a[0], b[0]) and a[1] < -5000 and b[1] < -5000: return a[1] + (b[1] - a[1]) * (x - a[0]) / ((b[0] - a[0]) or 1)
+for x in range(-2500, 16001, 1500):
+    y0 = y_on(FRONT_G, x)
+    for n in range(15):
+        smoke((x, y0 + 200 + 300 * n), plus(A("05:00"), 12 * n), plus(A("05:00"), 12 * n + 12), rate=10, spread=600)
+
+# The 1st Division: the first objective, the south bank of the Rupt de Mad to Richecourt, at 5.30; the Quart de Réserve
+# and the third objective, the north edge of the Bois de Rat, between 9.30 and 10; on again at 11 behind a barrage; the
+# day objective, Nonsard and Lamarche, at 12.20. From 5.45 p.m. the night advance; at 10 the 28th astride the
+# Vigneulles–Saint-Benoît road, the 26th and 16th flanking it; on again at 3.15, Hattonville at 6.20.
+legs("i18", (A("05:00"), A("05:30"), (-2600, -10300), 0, "firing"), (A("05:45"), A("09:45"), (-2900, -7400), 0, "line"),
+     (A("11:00"), A("12:20"), (-2600, -4900), 0, "line"), (A("17:45"), A("20:00"), (-3400, -3300), 330, "line"), (B("03:15"), B("06:00"), (-4300, -1500), 330, "line"))
+legs("i16", (A("05:00"), A("05:30"), (-1700, -10300), 0, "firing"), (A("05:45"), A("08:00"), (-1700, -8300), 0, "line"))
+fire("i16", A("08:00"), A("09:30")); legs("i16", (A("09:30"), A("09:50"), (-1700, -7300), 0, "line"), (A("11:00"), A("12:20"), (-1700, -4800), 0, "line"),
+     (A("17:45"), A("22:00"), (-3800, 300), 330, "line"), (B("03:15"), B("06:00"), (-5300, 900), 300, "line"))
+legs("i28", (A("05:00"), A("05:30"), (-900, -10300), 0, "firing"), (A("05:45"), A("08:00"), (-700, -8400), 0, "line"))
+fire("i28", A("08:00"), A("09:30")); legs("i28", (A("09:30"), A("09:50"), (-800, -7300), 0, "line"), (A("11:00"), A("12:20"), (-900, -4400), 0, "line"),
+     (A("17:45"), A("22:00"), (-2500, 850), 330, "line"), (B("03:15"), B("06:20"), P['hattonville'], 290, "line"))
+legs("i28s", (A("05:00"), A("05:30"), (-1000, -10500), 0, "line"), (A("05:45"), A("09:50"), (-900, -7500), 0, "line"), (A("11:00"), A("12:20"), (-1000, -4600), 0, "line"),
+     (A("17:45"), A("22:00"), (-2600, 650), 330, "line"), (B("03:15"), B("06:20"), off(P['hattonville'], 0, -150), 290, "line"), (B("06:30"), B("07:15"), off(P['hattonchatel'], 150, 0), 270, "line"))
+legs("i26", (A("05:00"), A("05:30"), (0, -10200), 0, "firing"), (A("05:45"), A("09:45"), (100, -7200), 0, "line"),
+     (A("11:00"), A("12:20"), (-115, -3600), 0, "line"), (A("17:45"), A("22:00"), (-1200, 1050), 330, "line"), (B("03:15"), B("06:00"), (-3500, 1800), 290, "line"))
+lose("i18", A("05:00"), A("10:00"), 120); lose("i16", A("05:00"), A("10:00"), 140); lose("i28", A("05:00"), A("10:00"), 150); lose("i26", A("05:00"), A("10:00"), 134)
+# the 75s in position near the Bois de Rat at 5.30 p.m. [FD]
+legs("a1", (A("12:30"), A("17:30"), (-1000, -7000), 0, "firing"), moving="column"); at("a1", A("19:00"), state="line")
+# the provisional squadron: ordered to Nonsard at 1.35, there about 4; through the infantry at 5.20; ambushed 2 km on,
+# back 300 m, dismounted, and withdrawn behind the 1st [the ambush's times inferred]
+appear("cav2", A("13:35"), P['beaumont'], 0, state="column")
+go("cav2", A("13:36"), A("16:00"), [P['rambucourt'], P['xivray'], P['nonsard']], 0, "line")
+legs("cav2", (A("17:20"), A("17:45"), (-2900, -3300), 320, "firing"), moving="column")
+legs("cav2", (A("18:00"), A("18:05"), (-2700, -3500), 320, "skirmish"), moving="retreat")
+legs("cav2", (A("18:30"), A("19:00"), (-1600, -5200), 0, "line"), moving="retreat")
+smoke((-2500, -3300), A("18:00"), A("22:00"), rate=6, spread=400)  # burning huts in the Bois de Nonsard [CMH]
+# a brigade of the 3rd Division to the 1st's left in the night [no time recorded]
+appear("b3", A("20:00"), (-3000, -13000), 0, state="column"); go("b3", A("20:01"), B("02:00"), [P['xivray'], (-3900, -6500)], 270, "line", "column")
+
+# The 42nd Division, the main effort: the 166th with the 1st at Lahayville; the 168th through the Bois de la Sonnard
+# by 6.30; Essey about noon; 1/165th on its objectives by 2; Pannes about 2; every unit on its objectives by 4.30.
+legs("i166", (A("05:00"), A("06:00"), off(P['lahayville'], 300, 0), 0, "firing"), (A("06:15"), A("10:00"), (300, -7000), 0, "line"), (A("11:00"), A("16:30"), (400, -3900), 0, "line"))
+legs("i165", (A("05:00"), A("07:00"), (1000, -8800), 0, "line"), (A("07:15"), A("12:00"), (1200, -5800), 0, "line"), (A("12:15"), A("14:00"), (1300, -4300), 0, "line"))
+legs("i167", (A("05:00"), A("07:30"), (1800, -8500), 0, "line"), (A("07:45"), A("12:00"), off(P['essey'], 0, -300), 0, "line"), (A("12:15"), A("14:00"), off(P['pannes'], 300, 300), 0, "line"), (A("14:15"), A("16:30"), (1900, -3600), 0, "line"))
+legs("i168", (A("05:00"), A("05:45"), off(LOC['sonnard'], 0, -600), 0, "line"))
+fire("i168", A("05:45"), A("06:30")); legs("i168", (A("06:30"), A("06:45"), off(LOC['sonnard'], 0, 200), 0, "line"), (A("07:00"), A("11:00"), (2700, -7000), 0, "line"), (A("11:15"), A("16:30"), (2600, -4200), 0, "line"))
+lose("i168", A("05:45"), A("06:30"), 210)
+# 13 September: up to Saint-Benoît and the line north of it [the 16 September line; times inferred]
+legs("i166", (B("05:00"), B("09:00"), (-700, 2400), 0, "line"), moving="column"); legs("i165", (B("05:00"), B("09:30"), (500, 2700), 0, "line"), moving="column")
+legs("i167", (B("05:30"), B("10:00"), (1600, 2900), 10, "line"), moving="column"); legs("i168", (B("05:30"), B("10:00"), (800, 800), 0, "line"), moving="column")
+
+# The 89th: through the Bois de Mort-Mare by 8; Euvezin about noon; that evening about a mile short of Beney; Beney before
+# dawn on the 13th and Xammes early; the Bois de Dampvitoux on the 13th.
+legs("i355", (A("05:00"), A("08:00"), (3500, -8300), 0, "line"), (A("08:15"), A("12:00"), (3600, -5800), 0, "line"), (A("12:15"), A("16:00"), (3100, -3000), 0, "line"),
+     (B("02:00"), B("04:00"), off(P['beney'], 0, -200), 0, "line"), (B("06:00"), B("11:00"), (3300, 2800), 0, "line"))
+legs("i356", (A("05:00"), A("08:00"), (4400, -8200), 0, "line"), (A("08:15"), A("12:00"), (4300, -5300), 0, "line"), (A("12:15"), A("15:00"), off(P['bouillonville'], 0, -200), 0, "line"),
+     (B("02:00"), B("06:00"), off(P['xammes'], 0, -200), 0, "line"), (B("06:15"), B("10:00"), (5300, 1300), 0, "line"))
+legs("i353", (A("05:00"), A("08:00"), (5300, -8000), 0, "line"), (A("08:15"), A("12:00"), (5000, -5000), 0, "line"), (A("12:15"), A("16:00"), (4900, -3000), 0, "line"),
+     (B("05:00"), B("11:00"), (4300, 2000), 0, "line"))
+legs("i354", (A("05:00"), A("08:00"), (6200, -7800), 345, "line"), (A("08:15"), A("12:00"), (5700, -4800), 345, "line"), (A("12:15"), A("16:00"), (5400, -2800), 0, "line"),
+     (B("05:00"), B("10:00"), (6200, 1500), 0, "line"))
+
+# The tanks: the 326th with the 1st, 25 of them at Nonsard with the infantry and out of petrol; the rest held up by
+# the Rupt de Mad's banks and broken bridges [where they stopped is inferred]; the 327th with the 42nd, held up in the
+# shell holes and mud; Patton's five from Essey to Pannes, out of fuel, then with petrol brought up on sledges, line
+# abreast north to Beney in the afternoon, which was not held [the times and the return are inferred].
+legs("t326n", (A("05:30"), A("07:00"), (-2600, -10500), 0, "line"), (A("07:15"), A("10:00"), (-2100, -7500), 0, "line"), (A("11:00"), A("12:20"), off(P['nonsard'], 200, -200), 0, "line"))
+legs("t326", (A("05:30"), A("08:00"), (-2300, -10700), 0, "line"))
+legs("t304r", (A("06:00"), A("07:00"), (-2800, -12400), 0, "line"), moving="column")
+legs("t327", (A("05:30"), A("09:30"), (1500, -8700), 0, "line"))
+legs("t327p", (A("05:30"), A("09:30"), (1900, -8500), 0, "line"), (A("10:30"), A("11:45"), off(P['essey'], 200, -200), 0, "line"), (A("11:50"), A("12:45"), (1500, -5300), 0, "line"),
+     (A("14:15"), A("14:45"), off(P['pannes'], 200, 0), 0, "line"), (A("14:50"), A("16:15"), off(P['beney'], 0, -250), 15, "firing"), (A("16:45"), A("18:00"), off(P['pannes'], 200, 0), 180, "line"))
+legs("tschn", (A("05:30"), A("10:00"), (2400, -8500), 0, "line"), (A("10:15"), A("13:00"), (2200, -7000), 0, "line"))
+legs("tstch", (A("05:30"), A("10:00"), (2800, -8800), 0, "line"), (A("10:15"), A("13:00"), (2600, -7400), 0, "line"))
+
+# I Corps: the 2nd from Limey through Remenauville and the Bois du Four (by 7), Thiaucourt by noon, Jaulny about 1 and
+# left that evening, retaken on the 13th; two strong counter-attacks that evening near Thiaucourt and two more on the
+# 13th; more on the 15th; relieved by the 78th on the 16th.
+legs("i9", (A("05:00"), A("07:00"), (7200, -8600), 330, "line"), (A("07:15"), A("10:00"), (6400, -4500), 340, "line"), (A("10:15"), A("12:00"), (5600, -2300), 340, "line"), (A("12:15"), A("14:00"), (5600, -900), 0, "line"))
+legs("i23", (A("05:00"), A("07:00"), (7800, -8300), 330, "line"), (A("07:15"), A("10:00"), (7200, -5000), 340, "line"), (A("10:15"), A("12:00"), off(P['thiaucourt'], 400, -200), 340, "line"), (A("12:15"), A("14:00"), (6600, -700), 0, "line"))
+legs("m5", (A("05:00"), A("07:00"), off(P['remenauville'], 0, 600), 330, "line"), (A("07:15"), A("10:00"), (7800, -4800), 340, "line"), (A("10:15"), A("12:00"), (7300, -2700), 350, "line"),
+     (A("12:10"), A("13:00"), off(P['jaulny'], 0, -200), 0, "line"), (A("18:00"), A("19:00"), (7400, -1600), 180, "line"))
+legs("m6", (A("05:00"), A("07:00"), (9200, -7200), 340, "line"), (A("07:15"), A("10:00"), (8700, -4800), 345, "line"), (A("10:15"), A("12:00"), (8200, -2800), 0, "line"), (A("12:15"), A("14:00"), (8400, -1500), 0, "line"))
+for id in ("i23", "i9"): fire(id, A("19:00"), A("20:30"))
+legs("m5", (B("09:00"), B("10:00"), off(P['jaulny'], 0, -200), 0, "line"))
+for id in ("i9", "i23", "m5"): fire(id, B("14:00"), B("16:00"))
+for id in ("m5", "m6"): fire(id, D(15, "10:00"), D(15, "12:00"))
+lose("i9", A("05:00"), A("12:00"), 150); lose("i23", A("05:00"), A("12:00"), 150); lose("m5", A("05:00"), A("13:00"), 150); lose("m6", A("05:00"), A("12:00"), 150)
+# the 78th up from Limey in the night of the 15th, the 2nd back behind Thiaucourt [times inferred]
+appear("d78", D(15, "22:00"), off(P['limey'], 0, -200), 0, state="column"); go("d78", D(15, "22:01"), D(16, "04:00"), [P['thiaucourt'], (7000, -1000)], 0, "line", "column")
+for id, p in (("i9", (5600, -4500)), ("i23", (6300, -4800)), ("m5", (7000, -4600)), ("m6", (7700, -4300))):
+    go(id, D(16, "04:30"), D(16, "07:00"), [p], 180, "line", "column")
+# The 5th: through the Bois de la Rappe's machine guns by 6.15, Viéville about noon; two fresh German divisions
+# counter-attack it on the 13th and small parties get into the Bois Gérard; the line not much changed by midnight; again
+# on the 14th; its extreme right some 800 yards forward on the 15th and 16th.
+legs("i6", (A("05:00"), A("06:15"), (10100, -6500), 0, "firing"), (A("06:30"), A("12:00"), (9600, -3500), 0, "line"))
+legs("i11", (A("05:00"), A("06:15"), (10800, -6000), 0, "firing"), (A("06:30"), A("12:00"), off(P['vieville'], 100, 200), 0, "line"))
+legs("i60", (A("05:00"), A("06:30"), (11700, -6200), 0, "line"), (A("06:45"), A("12:30"), (11400, -3700), 0, "line"))
+legs("i61", (A("05:00"), A("07:00"), (12300, -6800), 0, "line"), (A("07:15"), A("13:00"), (12300, -4300), 0, "line"))
+for id in ("i6", "i11"): fire(id, B("14:00"), B("17:00")); fire(id, D(14, "10:00"), D(14, "11:00"))
+legs("i61", (D(15, "10:00"), D(15, "14:00"), (12300, -3570), 0, "line"))
+lose("i6", A("05:00"), A("06:15"), 100); lose("i11", A("05:00"), A("06:15"), 100); lose("i6", B("14:00"), B("17:00"), 80); lose("i11", B("14:00"), B("17:00"), 80)
+appear("gfresh", B("10:00"), (11000, 1500), 180, state="column")
+legs("gfresh", (B("10:01"), B("14:00"), off(LOC['gerard'], 300, 700), 200, "firing"), moving="column"); at("gfresh", B("17:00"), state="line")
+legs("gfresh", (B("17:15"), B("20:00"), (10800, 0), 180, "line"), moving="retreat")
+legs("gfresh", (D(14, "08:00"), D(14, "10:00"), off(LOC['gerard'], 300, 700), 200, "firing"), moving="column"); at("gfresh", D(14, "11:00"), state="line")
+legs("gfresh", (D(14, "11:15"), D(14, "13:00"), (10800, 0), 180, "line"), moving="retreat")
+# The 90th: on its objective by 1.30; on the 13th it attacks in the Forêt des Venchères at 9.30 and is on its objective,
+# just this side of Vilcey, by 5.
+for id, p1, p2 in (("i357", (13200, -6000), (12900, -4700)), ("i358", (14200, -6100), off(P['vilcey'], 0, -450)), ("i359", (15100, -6000), (14600, -5000)), ("i360", (16000, -5800), (15600, -5100))):
+    legs(id, (A("05:00"), A("13:30"), p1, 0, "line"), (B("09:30"), B("17:00"), p2, 0, "line"))
+# The 82nd astride the Moselle: raids on the 12th; Norroy on the evening of the 13th; Vandières on the 15th, left
+# early on the 16th under intense artillery fire.
+for id in ("d82w", "d82e"): at(id, A("05:00"), state="skirmish"); at(id, A("18:00"), state="line")
+legs("d82w", (B("15:00"), B("19:00"), off(P['norroy'], 0, -300), 0, "line"), (D(15, "09:00"), D(15, "12:00"), off(P['vandieres'], -200, -250), 0, "firing"))
+at("d82w", D(15, "13:00"), state="line")
+legs("d82w", (D(16, "05:00"), D(16, "07:00"), off(P['norroy'], 0, -300), 180, "line"), moving="retreat")
+
+# ---- the Germans: the forward units on the south face give way; Fuchs orders the retreat to the Michel position at 11
+# [the note: his clock is not stated]; the tip drains out north-east through Vigneulles and Saint-Benoît until the gap
+# shuts in the night; the reserves hold the Combres heights. Routes and times are inferred.
+g = "retreat"
+# the 10th Division: the 6th Grenadiers lose 900 to the 168th and the units behind it; III/398th taken almost whole;
+# the rest thrown back north of Thiaucourt, the 6th Grenadiers in the evening counter-attacks there.
+fire("g10_6", A("05:00"), A("06:00")); lose("g10_6", A("05:30"), A("06:45"), 900)
+legs("g10_6", (A("06:00"), A("13:00"), (5000, -600), 30, "line"), moving=g)
+legs("g10_6", (A("18:00"), A("19:00"), (5800, -300), 180, "firing"), moving="column"); at("g10_6", A("20:30"), state="line")
+legs("g10_6", (B("05:00"), B("09:00"), (5000, 4700), 0, "line"), moving=g)
+fire("g398_3", A("05:00"), A("05:35")); legs("g398_3", (A("05:35"), A("05:50"), (-600, -9900), 0, "surrender"), moving=g); hide("g398_3", A("12:00"))
+fire("g10_398", A("05:00"), A("05:40")); legs("g10_398", (A("05:40"), A("12:00"), (-1000, -2500), 10, "line"), (A("12:15"), A("18:00"), (-1300, 6000), 0, "line"), moving=g)
+fire("g10_47", A("05:00"), A("06:00")); legs("g10_47", (A("06:00"), A("13:00"), (3200, 0), 20, "line"), (A("13:15"), A("18:00"), (3000, 5100), 0, "line"), moving=g)
+lose("g10_398", A("05:00"), A("06:00"), 150); lose("g10_47", A("05:00"), A("07:00"), 300)
+# the 77th Reserve, virtually annihilated in front of the 2nd and the 5th
+for id, p in (("g77a", (8300, 1000)), ("g77b", (11500, -1000))):
+    fire(id, A("05:00"), A("06:30")); lose(id, A("05:00"), A("09:00"), 1500); legs(id, (A("06:30"), A("12:00"), p, 180, "line"), moving=g)
+# the Metz Group's 255th falls back into the Forêt des Venchères, and on the 13th behind it
+for id, p1, p2 in (("g255a", (13700, -4000), (14000, -2500)), ("g255b", (15500, -4500), (15400, -3000))):
+    fire(id, A("05:00"), A("06:00")); legs(id, (A("06:00"), A("12:00"), p1, 180, "line"), (B("15:00"), B("18:00"), p2, 180, "line"), moving=g)
+lose("g255a", A("05:00"), A("12:00"), 300); lose("g255b", A("05:00"), A("12:00"), 300)
+for id in ("g31l", "g84l"): fire(id, A("05:00"), A("06:00"))
+legs("g31l", (B("16:00"), B("19:00"), (17700, -2800), 180, "line"), (D(15, "09:30"), D(15, "11:30"), (17500, -800), 180, "line"), moving=g)
+# the tip: the 31st, the 5th Landwehr and the 192nd march out by the roads to the base; the 192nd's rearguard and a
+# regiment of the 5th Landwehr are caught by the closing of the gap
+TIP_OUT = [P['creue'], P['vigneulles'], P['st_benoit'], (-1500, 6600)]
+legs("g31", (A("11:00"), A("17:30"), P['vigneulles'], 40, "column"), moving=g); go("g31", A("17:31"), A("20:30"), [P['st_benoit'], (-1500, 6900)], 0, "line", g)
+fire("g5l65", A("06:00"), A("07:00")); go("g5l65", A("11:00"), A("15:00"), [P['heudicourt'], P['vigneulles']], 40, "column", g)
+go("g5l65", A("15:01"), A("20:00"), [P['st_benoit'], P['woel'], (-3800, 8300)], 0, "line", g)
+fire("g5l66", A("06:00"), A("07:00")); go("g5l66", A("16:00"), A("21:00"), [P['buxerulles'], P['creue']], 30, "line", g)
+go("g5l66", B("01:00"), B("02:30"), [off(P['vigneulles'], -200, -500)], 30, "line", g); at("g5l66", B("03:00"), state="surrender"); hide("g5l66", B("12:00"))
+fire("g5l3", A("06:00"), A("07:00")); go("g5l3", A("13:00"), A("22:00"), [(-12500, -9500), P['buxerulles'], off(P['heudicourt'], -400, 300)], 40, "line", g)
+at("g5l3", B("06:00"), state="surrender"); hide("g5l3", B("12:00"))
+fire("g192a", A("06:00"), A("08:00")); go("g192a", A("13:00"), A("23:00"), R_TIP[1:] + TIP_OUT[1:], 0, "line", g)
+fire("g192b", A("06:00"), A("08:00")); go("g192b", A("17:00"), B("01:30"), [P['buxerulles'], P['creue'], off(P['vigneulles'], 300, -300)], 20, "line", g)
+at("g192b", B("02:30"), state="surrender"); hide("g192b", B("12:00"))
+smoke(P['buxerulles'], A("14:00"), B("02:00"), rate=6, spread=250); smoke(P['creue'], A("18:00"), B("04:00"), rate=6, spread=250)  # supplies burnt [CMH; places inferred]
+# the west face: the 13th Landwehr in front of the 26th, the 35th Austro-Hungarian Division in front of the French
+for id in ("g13l60", "g13l82", "g13l3"): fire(id, A("08:00"), A("09:30"))
+lose("g13l82", A("08:00"), A("12:00"), 600); lose("g13l60", A("08:00"), A("12:00"), 300)
+go("g13l60", A("09:30"), A("15:00"), [(-12300, 5600)], 130, "line", g); go("g13l60", A("20:00"), A("23:00"), [P['st_maurice']], 60, "line", g); go("g13l60", B("00:00"), B("03:30"), [(-5400, 9500)], 0, "line", g)
+go("g13l82", A("09:30"), A("15:00"), [(-13000, 4300)], 130, "line", g); go("g13l82", A("20:00"), A("23:30"), [off(P['st_maurice'], 400, 300)], 60, "line", g); go("g13l82", B("00:00"), B("03:30"), [(-6500, 10200)], 0, "line", g)
+go("g13l3", A("09:30"), A("16:00"), [(-13500, 2500)], 110, "line", g); go("g13l3", A("16:30"), A("23:00"), [(-10000, 3500), off(P['st_maurice'], -300, 500)], 60, "line", g); go("g13l3", B("00:00"), B("03:30"), [(-7200, 10500)], 0, "line", g)
+for id in ("g35a", "g35b"): fire(id, A("06:00"), A("07:00")); fire(id, A("13:00"), A("15:00"))
+lose("g35a", A("06:00"), A("18:00"), 1650); lose("g35b", A("06:00"), A("18:00"), 1650)
+go("g35a", A("16:00"), A("20:00"), [(-15000, -2000), (-12000, 0), (-9000, 2000)], 60, "line", g); go("g35a", A("20:01"), A("23:30"), [P['st_maurice'], (-6000, 9800)], 0, "line", g)
+go("g35b", A("15:00"), A("20:30"), [(-14500, 2000), (-10500, 3500), off(P['st_maurice'], 300, -300)], 60, "line", g); go("g35b", A("20:31"), A("23:30"), [(-4800, 9000)], 0, "line", g)
+# the 8th Landwehr holds Les Éparges and Combres until the evening of the 13th; the 28th Reserve and 107th come up in
+# the night to hold the Combres heights while the tip escapes
+for id in ("g8la", "g8lb"): fire(id, A("08:00"), A("09:30"))
+go("g8la", B("18:00"), B("22:00"), [(-9500, 12500)], 230, "line", g); go("g8lb", B("18:00"), B("22:00"), [(-13300, 16200)], 230, "line", g)
+appear("g28r", A("22:00"), (-5000, 11500), 220, state="column"); go("g28r", A("22:01"), B("02:30"), [(-9800, 7400)], 230, "line", "column")
+fire("g28r", B("08:00"), B("10:00")); go("g28r", B("20:00"), B("22:30"), [(-6500, 10500)], 220, "line", g)
+appear("g107", B("00:00"), (-7500, 13000), 220, state="column"); go("g107", B("00:01"), B("04:30"), [(-11000, 9000)], 240, "line", "column")
+fire("g107", B("08:00"), B("10:00")); go("g107", D(14, "06:00"), D(14, "08:30"), [(-8000, 11800)], 220, "line", g)
+
+# ---- the west face, H-hour 8 a.m. ----
+for k, p in enumerate([(-14800, 9100), (-15700, 8400), (-16600, 7700)]):  # the 26th's barrage [drawn 300 m every twelve minutes]
+    for n in range(10): smoke(off(p, 250 + 250 * n, -170 - 170 * n), plus(A("08:00"), 12 * n), plus(A("08:00"), 12 * n + 12), rate=10, spread=500)
+legs("i104", (A("08:00"), A("12:00"), (-13300, 7500), 125, "firing"), (A("12:15"), A("19:00"), (-11000, 6000), 125, "line"), (A("21:30"), B("03:00"), off(P['thillot'], 0, -300), 110, "line"))
+legs("i103", (A("08:00"), A("12:00"), (-14000, 6600), 125, "firing"), (A("12:15"), A("19:00"), (-11800, 4900), 125, "line"), (A("21:30"), B("04:00"), (-6600, 2900), 110, "line"), (B("09:00"), B("10:00"), off(P['billy'], 0, -300), 60, "line"))
+legs("i101", (A("08:00"), A("10:15"), (-15600, 6400), 130, "firing"), (A("10:30"), A("19:00"), (-14000, 3500), 130, "line"))
+lose("i104", A("08:00"), A("19:00"), 80); lose("i103", A("08:00"), A("19:00"), 80); lose("i101", A("08:00"), A("19:00"), 80)
+# the night march: alerted from 8.10, formed in column, the 102nd leading down the Grande Tranchée de Calonne by 9.30;
+# into burning Hattonchâtel just after 2, and Vigneulles before 3
+C0 = min(CALONNE, key=lambda p: math.dist(p, (-14600, 5600)))
+NIGHT_ROAD = CALONNE[CALONNE.index(C0):] + CALONNE_END
+legs("i102", (A("08:30"), A("11:00"), (-16200, 6800), 125, "line"), (A("11:15"), A("18:30"), (-15200, 5900), 125, "line"))
+go("i102", A("20:10"), A("21:30"), [C0], 130, "column", "column")
+go("i102", A("21:31"), B("01:55"), NIGHT_ROAD[1:], 90, "column", "column"); legs("i102", (B("01:56"), B("02:05"), off(P['hattonchatel'], 0, -100), 90, "charge"))
+legs("i102", (B("02:15"), B("02:50"), off(P['vigneulles'], 0, 200), 180, "line"), moving="column")
+C1 = min(CALONNE, key=lambda p: math.dist(p, (-13800, 4600)))  # the 101st after it, into Hattonchâtel about 9 [NEF]
+go("i101", A("23:00"), B("09:00"), CALONNE[CALONNE.index(C1):] + CALONNE_END[:1] + [off(P['hattonchatel'], -350, 150)], 90, "line", "column")
+smoke(P['hattonchatel'], B("02:00"), B("08:00"), rate=12, spread=200); smoke(P['vigneulles'], B("02:30"), B("06:00"), rate=12, spread=250)
+# the French 15th Colonial on the left: Saint-Remy by 2 [CMH; 11.30 by NEF], then held up
+legs("fr15c", (A("08:00"), A("14:00"), off(P['st_remy'], 0, 400), 160, "firing")); at("fr15c", A("15:00"), state="line")
+legs("fr15c", (B("08:00"), B("11:00"), (-12200, 9200), 90, "line"), (D(14, "08:00"), D(14, "12:00"), (-10500, 11000), 60, "line"))
+legs("b8", (A("08:00"), A("10:00"), (-15300, 13400), 100, "firing")); at("b8", A("11:00"), state="line")
+legs("b8", (D(14, "08:00"), D(14, "12:00"), off(P['fresnes'], -400, 0), 90, "line"))
+# 13 and 14 September: the 26th to the line of 16 September past Woël and Doncourt [inferred]
+legs("i104", (D(14, "07:00"), D(14, "12:00"), (-8000, 10800), 30, "line"), moving="column")
+legs("i103", (D(14, "07:00"), D(14, "11:00"), off(P['doncourt'], -300, -300), 30, "line"), moving="column")
+legs("i102", (D(14, "07:00"), D(14, "11:00"), off(P['woel'], -700, -900), 30, "line"), moving="column")
+
+# ---- the French at the tip: limited attacks an hour after H; the 39th follows the 1st's left to block the
+# Heudicourt–Vigneulles road; the 2nd Dismounted Cavalry from early afternoon; Saint-Mihiel on the morning of the 13th
+legs("fr39", (A("06:00"), A("06:45"), (-6400, -11200), 0, "firing")); at("fr39", A("08:00"), state="line")
+legs("fr39", (A("13:00"), A("17:00"), (-4800, -8000), 330, "line"), (A("17:15"), B("05:30"), (-6300, -3700), 330, "line"), moving="column")
+at("frdcp", A("06:00"), state="skirmish"); at("frdcp", A("08:00"), state="line")
+legs("frdcp", (A("13:00"), A("18:00"), (-17200, 2300), 90, "line"), (B("06:00"), B("10:00"), (-12500, 800), 90, "line"))
+at("fr26", A("06:00"), state="skirmish"); at("fr26", A("09:00"), state="line")
+legs("fr26", (B("07:00"), B("08:30"), off(P['saint_mihiel'], 300, 200), 70, "line"), moving="column")
+
+# ---- the Allied bombers on the roads and the rail yards behind the salient [times inferred, kept short] ----
+strike("Allied bombers on the Vigneulles roads", (-4500, 900), A("15:00"), A("15:15"), spread=1200, h=60)
+strike("Bombers at Chambley's rail yards", P['chambley'], A("11:30"), A("11:45"), spread=700, h=60)
+strike("British bombers at Mars-la-Tour", P['mars_la_tour'], B("10:00"), B("10:15"), spread=700, h=80)
 
 # ---- strengths: each unit's losses fall evenly over their span ----
 def pose(id, t):  # where a unit is at time t between its keys
@@ -431,7 +665,14 @@ for id, spans in LOSS.items():
     for k in KEYS[id]: k["strength"] = s_at(sec(k["t"]))
 def strength(id, t): return next((k["strength"] for k in reversed(KEYS[id]) if sec(k["t"]) <= sec(t) and "strength" in k), BASE[id][6])
 def lost(id, t): return BASE[id][6] - strength(id, t)
-# ==== FIGURES ====
+# The figures the note gives
+assert sum(lost(id, D(13, "12:00")) for id in ("i18", "i16", "i28", "i26")) == 544, "the 1st Division lost 13 officers and 531 men [FD]"
+assert lost("i168", D(12, "07:00")) > 200, "the 168th lost more than 200 in the Bois de la Sonnard"
+assert lost("g10_6", D(12, "07:00")) == 300 + 600, "300 prisoners to the 168th and 600 more to the units following"
+assert lost("g35a", D(13, "00:00")) + lost("g35b", D(13, "00:00")) == 3300, "the 35th Austro-Hungarian Division lost about 3,300 on the 12th"
+assert BASE["t326n"][6] + BASE["t326"][6] == 77 and BASE["t327"][6] + BASE["t327p"][6] + BASE["t304r"][6] == 77, "two battalions of 77 Renaults, 25 of the 327th's in brigade reserve"
+assert BASE["tschn"][6] == 12 and BASE["tstch"][6] == 6, "6 Saint-Chamond and 12 Schneider with the 327th"
+assert BASE["cav2"][6] == 240, "at most 240 fighting men"
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 BUSY = {"skirmish", "firing", "charge", "retreat", "rout"}
 for id in KEYS: assert state_at(id, END) not in BUSY, (id, state_at(id, END), "a last key busy holds time-lapse to the end")
@@ -483,8 +724,10 @@ SOURCES = [
     "Terrain: " + T["source"] + ", 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields, and Lac de Madine, a reservoir of the 1960s, shows as a flat sheet.",
     "OpenStreetMap contributors (ODbL): the villages, the woods, the rivers and the Tranchée de Calonne.",
 ]
-TINTS = []
-# ==== TINTS ====
+# rain all night on the 11th and drizzle and mist at H-hour; low cloud, rain and wind on the 12th and 13th; clearing on
+# the 14th [the wash itself inferred]
+TINTS = [dict(color="rgba(150,156,164,0.30)", **{"from": START, "until": D(13, "06:00")}),
+         dict(color="rgba(150,156,164,0.18)", **{"from": D(13, "06:00"), "until": D(13, "20:00")})]
 
 battle = dict(
     id="saint-mihiel", name="Saint-Mihiel", date="1918-09-12", dateText="12 to 16 September 1918", place="The Saint-Mihiel salient, Meuse and Meurthe-et-Moselle, France",
