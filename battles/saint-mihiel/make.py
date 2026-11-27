@@ -198,7 +198,7 @@ VILLAGES = [("Saint-Mihiel", 'saint_mihiel', 0, -450), ("Pont-à-Mousson", 'pam'
             ("Billy", 'billy', 0, 300), ("Hattonchâtel", 'hattonchatel', 0, 320), ("Vigneulles", 'vigneulles', 0, -320), ("Hattonville", 'hattonville', 900, -250),
             ("Creuë", 'creue', 0, -300), ("Heudicourt", 'heudicourt', 0, -300), ("Buxerulles", 'buxerulles', 0, -300), ("Loupmont", 'loupmont', 0, -300),
             ("Apremont", 'apremont', 0, -300), ("Montsec", 'montsec', 300, -450), ("Xivray", 'xivray', 0, -300), ("Richecourt", 'richecourt', 0, 280),
-            ("Seicheprey", 'seicheprey', 0, -300), ("Lahayville", 'lahayville', -500, 150), ("Saint-Baussant", 'st_baussant', 600, -450), ("Beaumont", 'beaumont', 0, -300),
+            ("Seicheprey", 'seicheprey', 0, -300), ("Lahayville", 'lahayville', -500, 150), ("Saint-Baussant", 'st_baussant', 600, 150), ("Beaumont", 'beaumont', 0, -300),
             ("Rambucourt", 'rambucourt', 0, -300), ("Flirey", 'flirey', 0, -300), ("Limey", 'limey', 0, -300), ("Regniéville (ruins)", 'regnieville', 0, 300),
             ("Remenauville (ruins, about here)", 'remenauville', 600, 250), ("Fey-en-Haye", 'fey', 0, -300), ("Mamey", 'mamey', 0, -300), ("Nonsard", 'nonsard', 0, -300),
             ("Lamarche", 'lamarche', 0, 300), ("Pannes", 'pannes', 0, 300), ("Essey", 'essey', 0, -300), ("Euvezin", 'euvezin', 0, -300),
@@ -490,7 +490,7 @@ legs("i354", (A("05:00"), A("08:00"), (6200, -7800), 345, "line"), (A("08:15"), 
 legs("t326n", (A("05:30"), A("07:00"), (-2600, -10500), 0, "line"), (A("07:15"), A("10:00"), (-2100, -7500), 0, "line"), (A("11:00"), A("12:20"), off(P['nonsard'], 200, -200), 0, "line"))
 legs("t326", (A("05:30"), A("08:00"), (-2300, -10700), 0, "line"))
 legs("t304r", (A("06:00"), A("07:00"), (-2800, -12400), 0, "line"), moving="column")
-legs("t327", (A("05:30"), A("09:30"), (1500, -8700), 0, "line"))
+legs("t327", (A("05:30"), A("09:30"), (1500, -8200), 0, "line"))  # behind the 42nd's infantry, north of Saint-Baussant
 legs("t327p", (A("05:30"), A("09:30"), (1900, -8500), 0, "line"), (A("10:30"), A("11:45"), off(P['essey'], 200, -200), 0, "line"), (A("11:50"), A("12:45"), (1500, -5300), 0, "line"),
      (A("14:15"), A("14:45"), off(P['pannes'], 200, 0), 0, "line"), (A("14:50"), A("16:15"), off(P['beney'], 0, -250), 15, "firing"), (A("16:45"), A("18:00"), off(P['pannes'], 200, 0), 180, "line"))
 legs("tschn", (A("05:30"), A("10:00"), (2400, -8500), 0, "line"), (A("10:15"), A("13:00"), (2200, -7000), 0, "line"))
