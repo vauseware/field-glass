@@ -1,7 +1,8 @@
 // Static site on Workers: tools/build.sh copies what the browser loads into dist/, and `npm run deploy` uploads it.
+// The host route beats the curb-sheet staging Worker's */* route on vause.io; a custom domain alone loses to any route.
 {
   "name": "fieldglass",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist" },
-  "routes": [{ "pattern": "fieldglass.vause.io", "custom_domain": true }]
+  "routes": [{ "pattern": "fieldglass.vause.io", "custom_domain": true }, { "pattern": "fieldglass.vause.io/*", "zone_name": "vause.io" }]
 }
