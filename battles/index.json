@@ -154,16 +154,18 @@
   "runtime": 1978
  },
  {
-  "id": "meuse-argonne",
-  "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
-  "date": "1918-09-26",
-  "war": "World War I",
-  "runtime": 2698
   "id": "saint-mihiel",
   "name": "Saint-Mihiel, 12–16 Sep 1918",
   "date": "1918-09-12",
   "war": "World War I",
   "runtime": 1545
+ },
+ {
+  "id": "meuse-argonne",
+  "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
+  "date": "1918-09-26",
+  "war": "World War I",
+  "runtime": 2698
  },
  {
   "id": "sidi-bou-zid",
