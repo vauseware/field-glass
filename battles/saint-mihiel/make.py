@@ -388,7 +388,7 @@ STAND = [
     ("i9", (7500, -10500), 330), ("i23", (8300, -10000), 330), ("m5", (9000, -9300), 340), ("m6", (9700, -8700), 345),
     ("i6", (10300, -7900), 355), ("i11", (11000, -7450), 0), ("i60", (11800, -7600), 0), ("i61", (12600, -8100), 0),
     ("i357", (13400, -8100), 0), ("i358", (14300, -7800), 0), ("i359", (15200, -7600), 0), ("i360", (16200, -7500), 0),
-    ("d82w", (17700, -7400), 0), ("d82e", (20450, -7300), 290),
+    ("d82w", (18200, -7350), 0), ("d82e", (20450, -7300), 290),
     # the Germans, facing out of the salient
     ("g84l", (20300, -5700), 180), ("g31l", (18000, -6000), 180), ("g255b", (15600, -6300), 180), ("g255a", (13300, -6600), 180),
     ("g77b", (10900, -5900), 180), ("g77a", (8500, -8500), 200),
@@ -532,8 +532,9 @@ legs("gfresh", (D(14, "11:15"), D(14, "13:00"), (10800, 0), 180, "line"), moving
 for id, p1, p2 in (("i357", (13200, -6000), (12900, -4700)), ("i358", (14200, -6100), off(P['vilcey'], 0, -450)), ("i359", (15100, -6000), (14600, -5000)), ("i360", (16000, -5800), (15600, -5100))):
     legs(id, (A("05:00"), A("13:30"), p1, 0, "line"), (B("09:30"), B("17:00"), p2, 0, "line"))
 # The 82nd astride the Moselle: raids on the 12th; Norroy on the evening of the 13th; Vandières on the 15th, left
-# early on the 16th under intense artillery fire.
-for id in ("d82w", "d82e"): at(id, A("05:00"), state="skirmish"); at(id, A("18:00"), state="line")
+# early on the 16th under intense artillery fire. Each half stays in line on its sector, about 2.6 km, and fires for
+# the raids from 5 to 7 [their times are not recorded]: in skirmish order 7,400 men would draw 18 km wide.
+for id in ("d82w", "d82e"): fire(id, A("05:00"), A("07:00"))
 legs("d82w", (B("15:00"), B("19:00"), off(P['norroy'], 0, -300), 0, "line"), (D(15, "10:00"), D(15, "12:30"), off(P['vandieres'], -900, -250), 30, "firing"))
 at("d82w", D(15, "13:30"), state="line")
 legs("d82w", (D(16, "05:00"), D(16, "07:00"), off(P['norroy'], 0, -300), 180, "line"), moving="retreat")
@@ -626,9 +627,9 @@ legs("i102", (D(14, "07:00"), D(14, "11:00"), off(P['woel'], -700, -900), 30, "l
 # Heudicourt–Vigneulles road; the 2nd Dismounted Cavalry from early afternoon; Saint-Mihiel on the morning of the 13th
 legs("fr39", (A("06:00"), A("06:45"), (-6400, -11200), 0, "firing")); at("fr39", A("08:00"), state="line")
 legs("fr39", (A("13:00"), A("17:00"), (-4800, -8000), 330, "line"), (A("17:15"), B("05:30"), (-6300, -3700), 330, "line"), moving="column")
-at("frdcp", A("06:00"), state="skirmish"); at("frdcp", A("08:00"), state="line")
+fire("frdcp", A("06:00"), A("08:00"))  # in line on its sector: skirmish order would draw 8,000 men 20 km wide
 legs("frdcp", (A("13:00"), A("18:00"), (-17200, 2300), 90, "line"), (B("06:00"), B("10:00"), (-12500, 800), 90, "line"))
-at("fr26", A("06:00"), state="skirmish"); at("fr26", A("09:00"), state="line")
+fire("fr26", A("06:00"), A("09:00"))
 legs("fr26", (B("07:00"), B("08:30"), off(P['saint_mihiel'], 300, 200), 70, "line"), moving="column")
 
 # ---- the Allied bombers on the roads and the rail yards behind the salient [times inferred, kept short] ----
@@ -697,6 +698,10 @@ for id, side, short, name, commander, type, strength0, extra in OOB:
     for k in ks:
         state = k.get("state", state)
         assert state == "hidden" or on_land((k["x"], k["y"])), (id, k["t"], (k["x"], k["y"]), "off the map or in a river")
+    for st in {k["state"] for k in ks if "state" in k} - {"hidden", "column", "rout", "surrender"}:  # sim.js footprint's frontages
+        F = (extra.get("guns", 1) * 14 if type == "artillery" else strength0 * 50 if type == "armor" else strength0 * 2.5 if st == "skirmish"
+             else strength0 * 1.5 if extra.get("loose") else strength0 / extra.get("ranks", 2) * (1.0 if type == "cavalry" else 0.7))
+        assert F <= 3500, (id, st, f"{F:.0f} m wide: wider than any sector in the note")
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength0, keys=ks, **extra))
 for f in features:
     if f.get("type") in ("smoke", "airstrike"): assert on_land(f["at"]), (f.get("name"), f["at"])
