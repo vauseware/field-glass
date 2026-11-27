@@ -5050,8 +5050,217 @@
    "loose": true
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "03:30",
+   "title": "Lewiston, before dawn",
+   "text": "On 9 October Elliott took the Detroit and the Caledonia at Fort Erie. Van Rensselaer's first attempt to cross, on the night of the 10th, failed when the officer with the oars passed the landing in the dark, and a north-east storm followed that lasted twenty-eight hours. On the 12th Evans went over under a flag and came back sure an attack was coming. That night the regiments marched into Lewiston, and the boats came down on wagons from Gill Creek to the ferry's dug way. At half past three Colonel Van Rensselaer wakes Chrystie.",
+   "at": [
+    900,
+    850
+   ],
+   "view": 2200,
+   "speed": 60,
+   "when": "half-past three"
+  },
+  {
+   "t": "04:00",
+   "title": "The crossing",
+   "text": "At four the first wave pushes off: a column of militia under Lieutenant Colonel Solomon Van Rensselaer and a column of regulars of the 13th, in twelve boats of thirty men and two of eighty, by Cruikshank. Ten boats, with about three hundred men, reach the Canadian shore; three turn back with Chrystie and Lawrence. The guns on the American bank fire on the village, and the redan's 18-pounder and Vrooman's 24-pounder, nearly a mile below, fire on the boats. The current runs at about four miles an hour.",
+   "at": [
+    700,
+    400
+   ],
+   "view": 1900,
+   "speed": 20,
+   "when": "four o'clock"
+  },
+  {
+   "t": "04:15",
+   "title": "The landing",
+   "text": "The boats reach the beach under the heights about half an hour before daylight. Dennis's grenadiers of the 49th, the village and the redan fire on them; the landing costs eight officers and forty-five men killed or wounded, by Cruikshank. Colonel Van Rensselaer is hit six times and carried back. In the second wave three crews turn back, the 9-pounder in the village sinks a boat with about fifty men, and Fenwick's light artillerymen, landing at Hamilton's cove at the north end of the village, are taken. Within half an hour two more companies double Wool's force.",
+   "at": [
+    520,
+    -20
+   ],
+   "view": 1300,
+   "speed": 30,
+   "when": "before daylight"
+  },
+  {
+   "t": "05:45",
+   "title": "Brock rides in",
+   "text": "\"Day dawned grey and chill with a thin fog rising from the river,\" Cruikshank writes. Brock rides in from Fort George, eleven kilometres, \"splashed with mud from head to foot\", with Glegg and Macdonell. He goes up to the redan and sends Williams's light company down from it into the village. The Americans still hold only the beach.",
+   "at": [
+    450,
+    -230
+   ],
+   "view": 1300,
+   "speed": 60
+  },
+  {
+   "t": "06:15",
+   "title": "The point of the rock",
+   "text": "Lieutenant Gansevoort points out a narrow fisherman's path. Wool leaves about a hundred men at the landing, and with the rest goes round the point and up the rocks along the gorge, coming out partly in rear of the battery. He took it, he writes, without much resistance. Brock and the gunners run down the slope, and the 18-pounder is spiked.",
+   "at": [
+    690,
+    -380
+   ],
+   "view": 1000,
+   "speed": 30
+  },
+  {
+   "t": "07:15",
+   "title": "Take breath, boys",
+   "text": "Brock gathers the 49th's companies and the 5th Lincoln's at the foot of the heights to retake the redan: \"Take breath, boys \u2014 you will need it in a few moments.\" He leads them up the slope at the double, and Wool's men are driven to the edge of the bank. Brock is hit in the wrist, then in the breast near the heart, from less than fifty yards, by a rifleman said to be one Wilklow of Moseley's battalion. He falls at the foot of the heights, where the 1860 cenotaph stands. The attack falls back into the village, and his body is carried to a house there.",
+   "at": [
+    460,
+    -300
+   ],
+   "view": 900,
+   "speed": 30
+  },
+  {
+   "t": "08:30",
+   "title": "Macdonell's charge",
+   "text": "Macdonell comes up from Brown's Point, three miles off, with Cameron's and Heward's companies of York militia. With Williams's and Dennis's men he charges up the slope again, mounted, and is shot through the body; Williams is knocked down, and the Americans take 21 prisoners. The British fall back through the village to Vrooman's Point, where the 24-pounder still fires.",
+   "at": [
+    380,
+    -150
+   ],
+   "view": 1200,
+   "speed": 60,
+   "when": "later in the morning"
+  },
+  {
+   "t": "10:00",
+   "title": "The heights held",
+   "text": "The Americans hold the redan and the crest, and Totten, the engineer, is set to fortifying the camp. By about ten, Lovett writes, the British guns in the village and at the redan are silent. There are boats enough to carry over the rest of the division, and the 23rd under Mullany is over and climbing.",
+   "at": [
+    600,
+    -350
+   ],
+   "view": 1600,
+   "speed": 120,
+   "when": "about ten o'clock"
+  },
+  {
+   "t": "11:00",
+   "title": "Scott takes command",
+   "text": "By about eleven, Chrystie writes, about half the troops are across; he puts his own crossing at seven, while Wool has him arriving at three or four in the afternoon. Scott, up from Buffalo in the morning, crosses with a 6-pounder of the 2nd Artillery and takes command on the heights; Wadsworth waives his right to it. Down the river road comes Sheaffe's column from Fort George: the 41st, the militia flank companies, Holcroft's guns, Runchey's company and the dragoons. Holcroft's guns go into the village and fire on the boats, which are soon down to three.",
+   "at": [
+    150,
+    700
+   ],
+   "view": 3600,
+   "speed": 120,
+   "when": "about eleven o'clock"
+  },
+  {
+   "t": "12:30",
+   "title": "Sheaffe goes round",
+   "text": "Sheaffe does not climb the heights in front of the Americans. Short of Queenston he files off to the right, toward St Davids, and takes a road that climbs the heights about a mile to the west; the 49th's companies and the militia from Vrooman's Point fall in behind. Norton's Grand River warriors, about a hundred by Cruikshank, have climbed the escarpment west of the village.",
+   "at": [
+    -600,
+    -500
+   ],
+   "view": 2800,
+   "speed": 60,
+   "when": "after noon"
+  },
+  {
+   "t": "13:30",
+   "title": "The warriors strike",
+   "text": "The warriors drive in the American flanking parties from the woody brow, and the riflemen who follow them into the wood are pushed back. Scott checks their first charge. Many of the militia slip down to the river. Behind the woods Sheaffe's column comes east along the top of the heights.",
+   "at": [
+    -50,
+    -800
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "early afternoon"
+  },
+  {
+   "t": "14:00",
+   "title": "Not a regiment, not a company",
+   "text": "About two, Mead writes, Wadsworth receives orders from General Van Rensselaer to retreat. The general has gone back over the river and cannot make the militia at Lewiston cross; they refuse in the face of his orders, threats and pleas, Chrystie writes. His note to the heights reads: \"Not a regiment, not a company is willing to join you. Save yourselves by a retreat, if you can.\" And, Scott writes, \"No boats had arrived!\"",
+   "at": [
+    1000,
+    150
+   ],
+   "view": 2800,
+   "speed": 30,
+   "when": "about two o'clock"
+  },
+  {
+   "t": "14:15",
+   "title": "In front of us",
+   "text": "At about a quarter past two, Chrystie writes, the British troops parade in front of the Americans, about 400 yards off: the 41st in the centre and on the right with its light company, the militia flank companies beside them, the 49th's companies on the left next to the warriors. Bullock's company of the 41st and two companies of the 2nd Lincoln, come up the Portage road from Chippawa, hold the east flank. The Americans turn to face them.",
+   "at": [
+    380,
+    -840
+   ],
+   "view": 1400,
+   "speed": 60,
+   "when": "a quarter after two"
+  },
+  {
+   "t": "15:00",
+   "title": "The volley and the charge",
+   "text": "About three Sheaffe advances through the woods. The regulars come within about a hundred yards and fire; the 41st's light company fires a single volley and charges with the bayonet. The warriors and Runchey's Company of Coloured Men come in along the brow from the west. At the same moment Wadsworth orders a retreat.",
+   "at": [
+    300,
+    -760
+   ],
+   "view": 1300,
+   "speed": 20,
+   "when": "about three o'clock"
+  },
+  {
+   "t": "15:30",
+   "title": "The verge of the cliff",
+   "text": "The American line breaks for the edge of the heights and the river. Wadsworth and Chrystie \"surrendered on the verge of the cliff\". Scott goes down to the water and, after three flags, surrenders with 290 men; Captain Jacobs and young Brant seize his party first. Chrystie writes that not a boat was ready, nor any sign of one coming. Sheaffe puts the end at nearly three, others at four.",
+   "at": [
+    680,
+    -500
+   ],
+   "view": 1100,
+   "speed": 30,
+   "when": "between three and four"
+  },
+  {
+   "t": "16:00",
+   "title": "After",
+   "text": "The prisoners march to Newark: 925 by the British return, 958 by Cruikshank, Wadsworth among them; Sheaffe takes his sword on the field. Van Rensselaer reports 60 killed and 170 wounded. The British return counts 14 killed, 77 wounded and 21 missing, not counting the warriors; Parks Canada names five warriors killed. A truce of three days follows for the wounded. Brock and Macdonell are buried at Fort George and later moved to the monument on these heights. Van Rensselaer resigns; Smyth takes command, and Sheaffe is made a baronet.",
+   "at": [
+    450,
+    -350
+   ],
+   "view": 2600,
+   "speed": 60
+  }
+ ],
+ "outcome": {
+  "result": "British victory: the Americans who crossed were driven to the cliff and the river and surrendered; Brock was killed",
+  "losses": [
+   [
+    "american",
+    "Van Rensselaer's report: 60 killed and 170 wounded, and 386 regulars and 378 militia prisoners. The British return counts 925 prisoners, a brigadier general among them; Cruikshank gives 958. Other counts of the dead run from 60 to over 100, and Heriot wrote that two or three hundred drowned."
+   ],
+   [
+    "british",
+    "Evans's return of 15 October: 14 killed, Brock and Macdonell among them, 77 wounded and 21 missing, not counting the warriors. Later counts give 16 killed and 83 wounded among the regulars and militia, and five warriors killed."
+   ]
+  ],
+  "note": "The clock times are officers' watches and recollections, good to a quarter of an hour at best. Only four o'clock, about ten and about eleven are recorded before the afternoon; the climb, Brock's death and Macdonell's charge are placed from the sources' durations, within about 45 minutes."
+ },
  "sources": [
-  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Resampled to 10 m."
+  "E. A. Cruikshank, ed., <a href='https://archive.org/details/cihm_05284' target='_blank'><i>The Documentary History of the Campaign upon the Niagara Frontier in the Year 1812</i></a>, Part IV (Lundy's Lane Historical Society, 1900): Sheaffe's report of 13 October; Evans's returns of the killed, wounded and missing and of the prisoners; Stephen Van Rensselaer's letters to Eustis, Dearborn and Tompkins; the statements and letters of Chrystie, Mead, Wool, Lovett, Gist and Evans; the Buffalo Gazette, the Manlius Times, the Brown's Point narrative, the Quebec Mercury letters, Glegg, Jarvis, Ridout, Heriot and Woodruff.",
+  "Solomon Van Rensselaer, <a href='https://archive.org/details/cihm_21524' target='_blank'><i>A Narrative of the Affair of Queenstown in the War of 1812</i></a> (New York, 1836): the boats, the first attempt, the crossing and the landing, by the colonel who led the first wave. Written to answer Armstrong, so partisan.",
+  "E. A. Cruikshank, <a href='https://archive.org/details/queenstonheights00crui' target='_blank'><i>Queenston Heights</i></a> (lecture at Drummondville, 18 December 1889; 1890): the boats, the companies, the ground, the dawn, Brock's charge and the surrender.",
+  "Winfield Scott, <a href='https://archive.org/details/memoirsoflieutge01scotrich' target='_blank'><i>Memoirs of Lieut.-General Scott</i></a>, vol. I (1864), ch. VI: Van Rensselaer's note and the end on the heights. Written fifty years after.",
+  "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Queenston_Heights' target='_blank'>Battle of Queenston Heights</a> (read 26 November 2026), for Robert Malcomson's order of battle, strengths and revised losses (<i>A Very Brilliant Affair</i>, 2003); J. Rickard at historyofwar.org; Parks Canada's Queenston Heights National Historic Site; the Friends of Fort George; the Canadian Encyclopedia.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Resampled to 10 m. The Sir Adam Beck reservoir and works of the 1950s are filled from the plateau round them, the Beck stations' gorge wall is rebuilt, and the park's trees on the crest are cut to the open plateau's height; the gorge's near-vertical walls read as 60 to 100 m ramps at this resolution. Places from OpenStreetMap contributors (ODbL): Brock's Monument and cenotaph, the village streets, the river road, York Road, the Portage road, the Lewiston landing and the markers; Vrooman's Battery from Waymarking, FortWiki and Wikipedia.",
+  "What is reconstructed: the landing beach and Fenwick's cove, from Wikipedia's words and the DEM's shore, within 150 to 200 m; Hamilton's house and the fisherman's path, within 150 to 200 m; the redan, from the walking-tour panel's site, within 75 m; Fort Gray, within 150 m; Sheaffe's road up the heights, about a mile west of the village, within 400 m; the Portage road south of the heights, carried straight, within 300 m; the lines, within 150 m. Company strengths, except the 41st's 300, the 49th's 160, Fenwick's 80 and the warriors' 100, are the documents' round totals split by inference; Malcomson's appendix would settle them. The morning between four and ten is placed from the sources' durations."
  ]
 }
