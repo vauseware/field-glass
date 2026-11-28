@@ -1296,6 +1296,13 @@
    ]
   },
   {
+   "name": "Market Master's House",
+   "at": [
+    1019,
+    757
+   ]
+  },
+  {
    "name": "bridge",
    "at": [
     517,
@@ -1401,9 +1408,9 @@
   {
    "id": "balt_n",
    "side": "american",
-   "name": "Baltimore artillery, the company at Wadsworth's work north of the Georgetown road, three 6-pounders",
+   "name": "Baltimore artillery, the company at Wadsworth's work north of the Georgetown road, three 6-pounders; which of the two companies is not known",
    "short": "Baltimore Artillery",
-   "commander": "Capt. Joseph Myers",
+   "commander": "Capt. Joseph Myers or Capt. Richard Magruder",
    "type": "artillery",
    "strength": 75,
    "keys": [
@@ -1486,12 +1493,6 @@
      "x": 124,
      "y": 767,
      "state": "firing"
-    },
-    {
-     "t": "12:32",
-     "x": 124,
-     "y": 767,
-     "strength": 70
     },
     {
      "t": "12:33",
@@ -1584,9 +1585,9 @@
   {
    "id": "balt_s",
    "side": "american",
-   "name": "Baltimore artillery, the company in the fork of the roads, three 6-pounders",
+   "name": "Baltimore artillery, the company in the fork of the roads, three 6-pounders; which of the two companies is not known",
    "short": "Baltimore Artillery",
-   "commander": "Capt. Richard Magruder",
+   "commander": "Capt. Joseph Myers or Capt. Richard Magruder",
    "type": "artillery",
    "strength": 75,
    "keys": [
@@ -1662,7 +1663,7 @@
      "t": "12:32",
      "x": 207,
      "y": 540,
-     "strength": 70
+     "strength": 65
     },
     {
      "t": "12:33",
@@ -2496,12 +2497,6 @@
      "state": "firing"
     },
     {
-     "t": "12:47",
-     "x": -128,
-     "y": 410,
-     "strength": 540
-    },
-    {
      "t": "12:48",
      "x": -128,
      "y": 410
@@ -2984,32 +2979,32 @@
      "h": 45
     },
     {
-     "t": "11:09",
+     "t": "11:39",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:10",
+     "t": "11:40",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:30:50",
+     "t": "11:56:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:43:27",
+     "t": "12:06:46",
      "x": -852,
      "y": -255,
      "h": 332
     },
     {
-     "t": "11:50:49",
+     "t": "12:12:39",
      "x": -1084,
      "y": 177,
      "h": 78,
@@ -3088,32 +3083,32 @@
      "h": 45
     },
     {
-     "t": "11:15",
+     "t": "11:43",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:16",
+     "t": "11:44",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:36:50",
+     "t": "12:00:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:48:44",
+     "t": "12:10:11",
      "x": -888,
      "y": -287,
      "h": 339
     },
     {
-     "t": "11:53:39",
+     "t": "12:14:07",
      "x": -1004,
      "y": 19,
      "h": 57,
@@ -3192,32 +3187,32 @@
      "h": 45
     },
     {
-     "t": "11:21",
+     "t": "11:47",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:22",
+     "t": "11:48",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:42:50",
+     "t": "12:04:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:53:17",
+     "t": "12:13:02",
      "x": -959,
      "y": -352,
      "h": 337
     },
     {
-     "t": "11:58:38",
+     "t": "12:17:19",
      "x": -1096,
      "y": -23,
      "h": 58,
@@ -3290,32 +3285,32 @@
      "h": 45
     },
     {
-     "t": "11:12",
+     "t": "11:41",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:13",
+     "t": "11:42",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:33:50",
+     "t": "11:58:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:46:41",
+     "t": "12:08:57",
      "x": -841,
      "y": -244,
      "h": 341
     },
     {
-     "t": "11:51:19",
+     "t": "12:12:39",
      "x": -944,
      "y": 47,
      "h": 60,
@@ -3395,38 +3390,38 @@
      "h": 45
     },
     {
-     "t": "11:18",
+     "t": "11:45",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:19",
+     "t": "11:46",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:39:50",
+     "t": "12:02:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:53:04",
+     "t": "12:13:15",
      "x": -822,
      "y": -227,
      "h": 50
     },
     {
-     "t": "11:54:16",
+     "t": "12:14:13",
      "x": -761,
      "y": -175,
      "h": 341
     },
     {
-     "t": "11:59:16",
+     "t": "12:18:13",
      "x": -870,
      "y": 140,
      "h": 60,
@@ -3492,7 +3487,8 @@
      "x": -2500,
      "y": -1758
     }
-   ]
+   ],
+   "loose": true
   },
   {
    "id": "waring",
@@ -3511,32 +3507,32 @@
      "h": 45
     },
     {
-     "t": "11:24",
+     "t": "11:51",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:25",
+     "t": "11:52",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:45:50",
+     "t": "12:08:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:54:50",
+     "t": "12:15:52",
      "x": -1031,
      "y": -418,
      "h": 339
     },
     {
-     "t": "11:59:47",
+     "t": "12:19:49",
      "x": -1150,
      "y": -110,
      "h": 50,
@@ -3609,44 +3605,44 @@
      "h": 45
     },
     {
-     "t": "11:27",
+     "t": "11:49",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:28",
+     "t": "11:50",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:48:50",
+     "t": "12:06:40",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "12:02:04",
+     "t": "12:17:15",
      "x": -822,
      "y": -227,
      "h": 50
     },
     {
-     "t": "12:07:17",
+     "t": "12:21:25",
      "x": -557,
      "y": -3,
      "h": 135
     },
     {
-     "t": "12:08:29",
+     "t": "12:22:23",
      "x": -500,
      "y": -60,
      "h": 78
     },
     {
-     "t": "12:10:07",
+     "t": "12:23:41",
      "x": -394,
      "y": -38,
      "h": 34,
@@ -3657,12 +3653,6 @@
      "x": -394,
      "y": -38,
      "state": "firing"
-    },
-    {
-     "t": "13:18",
-     "x": -394,
-     "y": -38,
-     "strength": 235
     },
     {
      "t": "13:19",
@@ -3744,32 +3734,32 @@
      "h": 45
     },
     {
-     "t": "11:35",
+     "t": "11:56",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:36",
+     "t": "11:57",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:50:22",
+     "t": "12:11:22",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:58:03",
+     "t": "12:19:03",
      "x": -925,
      "y": -321,
      "h": 14
     },
     {
-     "t": "11:59:32",
+     "t": "12:20:32",
      "x": -890,
      "y": -182,
      "h": 40,
@@ -3819,12 +3809,6 @@
      "y": -182,
      "h": 40,
      "state": "firing"
-    },
-    {
-     "t": "13:58",
-     "x": -890,
-     "y": -182,
-     "strength": 375
     },
     {
      "t": "14:02",
@@ -3887,32 +3871,32 @@
      "h": 45
     },
     {
-     "t": "11:31",
+     "t": "11:52",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:32",
+     "t": "11:53",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:45:53",
+     "t": "12:06:53",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:53:31",
+     "t": "12:14:31",
      "x": -911,
      "y": -308,
      "h": 48
     },
     {
-     "t": "11:54:43",
+     "t": "12:15:43",
      "x": -822,
      "y": -227,
      "h": 50,
@@ -3928,14 +3912,13 @@
      "t": "13:58",
      "x": -822,
      "y": -227,
-     "strength": 85
+     "strength": 90
     },
     {
      "t": "14:02",
      "x": -822,
      "y": -227,
-     "state": "surrender",
-     "strength": 20
+     "state": "surrender"
     },
     {
      "t": "17:15",
@@ -3962,32 +3945,32 @@
      "h": 45
     },
     {
-     "t": "11:33",
+     "t": "11:54",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:34",
+     "t": "11:55",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "11:47:53",
+     "t": "12:08:53",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:55:33",
+     "t": "12:16:33",
      "x": -908,
      "y": -305,
      "h": 88
     },
     {
-     "t": "11:57:08",
+     "t": "12:18:08",
      "x": -750,
      "y": -300,
      "h": 55,
@@ -4009,8 +3992,7 @@
      "t": "14:02",
      "x": -750,
      "y": -300,
-     "state": "surrender",
-     "strength": 20
+     "state": "surrender"
     },
     {
      "t": "17:15",
@@ -4023,7 +4005,7 @@
   {
    "id": "beall",
    "side": "american",
-   "name": "Beall's and Hood's Annapolis militia, on Veitch's Hill",
+   "name": "Beall's and Hood's Annapolis militia, on Veitch's Hill; about seven or eight hundred by Beall",
    "short": "Beall",
    "commander": "Col. William D. Beall",
    "type": "militia",
@@ -4101,16 +4083,16 @@
      "t": "12:10:48",
      "x": -401,
      "y": 129,
-     "h": 230
+     "h": 194
     },
     {
-     "t": "12:14:04",
-     "x": -567,
-     "y": -12,
-     "h": 173
+     "t": "12:15:07",
+     "x": -470,
+     "y": -150,
+     "h": 190
     },
     {
-     "t": "12:20:07",
+     "t": "12:19:06",
      "x": -516,
      "y": -412,
      "h": 17,
@@ -4125,8 +4107,7 @@
     {
      "t": "13:49",
      "x": -516,
-     "y": -412,
-     "strength": 745
+     "y": -412
     },
     {
      "t": "13:50",
@@ -4934,7 +4915,8 @@
      "x": -2500,
      "y": -1758
     }
-   ]
+   ],
+   "loose": true
   },
   {
    "id": "marines",
@@ -6131,38 +6113,38 @@
      "h": 0
     },
     {
-     "t": "12:39",
+     "t": "13:54",
      "x": 1460,
      "y": -2500,
      "state": "column"
     },
     {
-     "t": "12:40",
+     "t": "13:55",
      "x": 1460,
      "y": -2500,
      "h": 1,
      "state": "column"
     },
     {
-     "t": "12:56:48",
+     "t": "14:11:48",
      "x": 1472,
      "y": -1380,
      "h": 1
     },
     {
-     "t": "13:07:31",
+     "t": "14:22:31",
      "x": 1486,
      "y": -666,
      "h": 4
     },
     {
-     "t": "13:19:57",
+     "t": "14:34:57",
      "x": 1545,
      "y": 161,
      "h": 352
     },
     {
-     "t": "13:22:31",
+     "t": "14:37:31",
      "x": 1520,
      "y": 330,
      "h": 300,
@@ -6296,38 +6278,38 @@
      "h": 0
     },
     {
-     "t": "12:49",
+     "t": "14:04",
      "x": 1460,
      "y": -2500,
      "state": "column"
     },
     {
-     "t": "12:50",
+     "t": "14:05",
      "x": 1460,
      "y": -2500,
      "h": 1,
      "state": "column"
     },
     {
-     "t": "13:06:48",
+     "t": "14:21:48",
      "x": 1472,
      "y": -1380,
      "h": 1
     },
     {
-     "t": "13:17:31",
+     "t": "14:32:31",
      "x": 1486,
      "y": -666,
      "h": 4
     },
     {
-     "t": "13:29:57",
+     "t": "14:44:57",
      "x": 1545,
      "y": 161,
      "h": 16
     },
     {
-     "t": "13:34:08",
+     "t": "14:49:08",
      "x": 1620,
      "y": 430,
      "h": 300,
@@ -6449,7 +6431,7 @@
   {
    "t": "10:00",
    "title": "The morning of the 24th",
-   "text": "Ross's army, about 4,500 men, landed at Benedict on the Patuxent on the 19th and 20th and has marched by Nottingham and Upper Marlborough; at daylight it moves on Bladensburg. Brig. Gen. William Winder's army fell back into Washington over the lower Eastern Branch bridge last night. Brig. Gen. Tobias Stansbury's Maryland brigade gave up Lowndes Hill and crossed the bridge at Bladensburg about half past three, and halted at daylight near a brickyard about a mile and a half out, here on the Washington road. About ten, Winder learns the British have turned the head of their column toward Bladensburg.",
+   "text": "Ross's army, about 4,500 men, landed at Benedict on the Patuxent on the 19th and 20th and has marched by Nottingham and Upper Marlborough; at daylight it moves on Bladensburg. Brig. Gen. William Winder's army fell back into Washington over the lower Eastern Branch bridge last night. Brig. Gen. Tobias Stansbury's Maryland brigade gave up Lowndes Hill and crossed the bridge at Bladensburg about half past three, and halted at daylight near a brickyard about a mile and a half out, here on the Washington road; it is not the brickyard on the heights. About ten, Winder learns the British have turned the head of their column toward Bladensburg.",
    "at": [
     -700,
     -200
@@ -6473,18 +6455,18 @@
   {
    "t": "11:55",
    "title": "The third line",
-   "text": "Smith's District brigade, Scott's regulars, Peter's six guns and Burch's guns come up the turnpike from the city in the heat, and Barney's flotillamen after them at a trot. Smith takes ground on the heights at the District line, more than a mile behind Stansbury: Scott on the left, Magruder's regiment with Peter's battery, Brent's in reserve, Kramer's battalion forward in the woods by the creek. Barney plants his two 18-pounders in the road, with Miller's marines and three 12-pounders on his right. Monroe has moved the 5th from the orchard to the left of Stansbury's line.",
+   "text": "Smith's District brigade, Scott's regulars and Peter's six guns come up the turnpike from the city in the heat, and Barney's flotillamen after them at a trot; they barely reach the ground before the action. Over the next half hour Smith takes ground on the heights at the District line, behind Stansbury: Scott on the left, Magruder's regiment with Peter's battery, Brent's in reserve, Kramer's battalion forward in the woods by the creek. Barney plants his two 18-pounders in the road, with Miller's marines and three 12-pounders on his right. Monroe has moved the 5th from the orchard to the left of Stansbury's line.",
    "at": [
-    -800,
-    50
+    -1200,
+    -450
    ],
-   "view": 2200,
+   "view": 2900,
    "speed": 60
   },
   {
    "t": "12:02",
    "title": "Lowndes Hill",
-   "text": "About noon the British are seen coming by the River Road and halt on the heights beyond the town, by the American report for about twenty minutes. Ross watches from Lowndes Hill behind Bostwick House. Winder reaches the bridge as Beall's Annapolis militia, about 750, come into Bladensburg by another road; they cross the bridge about half an hour before the action and are sent to Veitch's Hill, on the right of the turnpike.",
+   "text": "About noon the British are seen coming by the River Road and halt on the heights beyond the town, by the American report for about twenty minutes. Ross watches from Lowndes Hill behind Bostwick House. Winder reaches the bridge as Beall's Annapolis militia, about seven or eight hundred, come into Bladensburg by another road; they cross the bridge about half an hour before the action and are sent to Veitch's Hill, on the right of the turnpike.",
    "at": [
     900,
     450
@@ -6496,18 +6478,18 @@
   {
    "t": "12:10",
    "title": "Into the town",
-   "text": "Thornton's light brigade, the 85th and the light companies of the army, comes down the street toward the bridge, and the battery opens on it. Brooke's brigade, the 4th and the 44th, follows into the town. Cockburn found the Americans drawn up on a rising ground beyond the town, well protected with artillery.",
+   "text": "Thornton's light brigade, the 85th and the light companies of the army, comes down the street toward the bridge, and the battery opens on it. Brooke's brigade, the 4th and the 44th, follows into the town. Cockburn found the Americans drawn up in force on a rising ground beyond the town.",
    "at": [
-    600,
-    650
+    750,
+    620
    ],
-   "view": 1300,
+   "view": 1700,
    "speed": 20
   },
   {
    "t": "12:24",
    "title": "The bridge",
-   "text": "The rocket brigade opens from the town, and rockets fly over the American lines; the President and his cabinet are moved to the rear. Thornton's first rush over the bridge is stopped by the Baltimore guns and Pinkney's riflemen. At half past twelve, after several attempts, the light brigade is over, while a smaller force fords the river.",
+   "text": "The rocket brigade opens from the town, and rockets fly over the American lines. President Madison, Monroe, Armstrong and others have been on the field until now. Thornton's first rush over the bridge is stopped by the Baltimore guns and Pinkney's riflemen. At half past twelve, after several attempts, the light brigade is over, while a smaller force fords the river.",
    "at": [
     420,
     640
@@ -6519,7 +6501,7 @@
   {
    "t": "12:33",
    "title": "The first line driven",
-   "text": "The light troops spread out on the west bank. Pinkney is shot in the arm and his riflemen fall back on the 5th, its left with nothing to protect it. The Baltimore guns, with only round shot, withdraw, one spiked and left. The British come on through the trees of the orchard. Above the bridge the 44th crosses at a ford toward the American left.",
+   "text": "The light troops spread out on the west bank. Pinkney is wounded, and his riflemen fall back on the 5th, its left with nothing to protect it. The Baltimore guns, with only round shot, withdraw, one spiked and left. The British come on through the trees of the orchard. Above the bridge the 44th crosses at a ford toward the American left.",
    "at": [
     180,
     650
@@ -6543,7 +6525,7 @@
   {
    "t": "12:54",
    "title": "Down the Georgetown road",
-   "text": "The 5th, left alone, falls back and breaks, sweeping Laval's horse with it. Burch is ordered to limber and retreat. Stansbury's men go off to the right on the Georgetown road toward Montgomery Court House. Stansbury rallies a few companies, but the retreat is general.",
+   "text": "The 5th, left alone, falls back and breaks, sweeping Laval's horse with it. Burch is ordered to limber and retreat. Stansbury's men go off to the right on the Georgetown road toward Montgomery Court House.",
    "at": [
     -650,
     680
@@ -6566,7 +6548,7 @@
   {
    "t": "13:12",
    "title": "The Tunnicliff bridge",
-   "text": "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road at Barney's battery; he holds his fire, then an 18-pounder clears the road. Two more attempts fail, and an attempt on his right, across an open field, is driven back by the 12-pounders, Miller's marines and the flotillamen, who go in with the cutlass and the pike. Thornton is badly wounded.",
+   "text": "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road and halts in front of Barney's battery, and an 18-pounder clears the road. Two more attempts fail. An attempt on his right, across an open field, meets the 12-pounders, Miller's marines and the flotillamen, and Barney's men counterattack. Thornton is badly wounded.",
    "at": [
     -550,
     0
@@ -6578,7 +6560,7 @@
   {
    "t": "13:29",
    "title": "Winder's order",
-   "text": "At half past one Winder orders the third line back; only Smith's and Scott's men on the left receive it, and they fall back toward Washington in good order. Barney's ammunition carts go off with the panic, without notice.",
+   "text": "At half past one Winder orders the third line back; only Smith's and Scott's men on the left receive it, and they fall back toward Washington. Barney's ammunition train leaves without notice, which will leave his guns out of ammunition.",
    "at": [
     -900,
     -100
@@ -6590,7 +6572,7 @@
   {
    "t": "13:45",
    "title": "Veitch's Hill",
-   "text": "Two or three hundred of the enemy push up the hill toward Beall's men, who retire after a shot or two, Barney wrote, to his great mortification. Kramer's men go with them.",
+   "text": "Two or three hundred of the enemy push up the hill toward Beall's men, who retire after a shot or two, Barney wrote. Kramer's men go with them.",
    "at": [
     -550,
     -380
@@ -6601,7 +6583,7 @@
   {
    "t": "13:55",
    "title": "Barney taken",
-   "text": "At two, the light brigade, now under Ross, comes at Barney's position twice more, then turns his right, while the 4th and 44th close on his left. Out of ammunition, his horse killed and shot through the thigh, Barney orders his men off and is left on the field. Ross and Cockburn have his wound dressed and parole him, and he is carried to Bladensburg. The battle has lasted about an hour and a half; by the committee's report it ended about two, or before.",
+   "text": "At two, Thornton's brigade, now under Ross, attacks Barney's position twice, then shifts to the American right flank and drives it back. Out of ammunition and wounded in the thigh, Barney orders the retreat and is left on the field. Ross and Cockburn have his wound dressed and parole him, and he is carried to Bladensburg. The battle has lasted about an hour and a half; by the committee's report it ended about two, or before.",
    "at": [
     -780,
     -170
@@ -6613,7 +6595,7 @@
   {
    "t": "14:10",
    "title": "The field",
-   "text": "The British hold the field with about 1,500 men engaged. Ross's return gives 64 killed and 185 wounded: the 4th lost 87, the 85th 79, the 44th 49; Thornton, Wood and Brown of the 85th are left at Bladensburg. The Americans lost perhaps 10 to 26 killed and 40 to 51 wounded, and about a hundred taken; ten guns were lost. The 3rd Brigade, which had not got up in time, waits on Lowndes Hill.",
+   "text": "The British hold the field; Cockburn put the division that won it at not more than fifteen hundred men. Ross's return gives 64 killed and 185 wounded: the 4th lost 87, the 85th 79, the 44th 49; Thornton, Wood and Brown of the 85th are left at Bladensburg. The Americans lost perhaps 10 to 26 killed and 30 to 51 wounded, and about a hundred taken; ten guns were lost.",
    "at": [
     -750,
     0
@@ -6624,7 +6606,7 @@
   {
    "t": "16:00",
    "title": "On to Washington",
-   "text": "After about two hours' rest the army moves on Washington by the turnpike; the order of march here is inferred. Ross reaches the city at eight that night and burns the Capitol, the President's house and the public buildings. Smith's men rallied on the heights west of the turnpike gate and fell back by Georgetown to Tenleytown; the army gathered at Montgomery Court House on the 25th.",
+   "text": "After about two hours' rest, with the 3rd Brigade come up from the rear, the army moves on Washington by the turnpike; the order of march here is inferred. Ross reaches the city at eight that night. Smith's men rallied on the heights west of the turnpike gate and fell back by Georgetown to Tenleytown; the army gathered at Montgomery Court House on the 25th.",
    "at": [
     -900,
     -500
@@ -6635,11 +6617,11 @@
   }
  ],
  "outcome": {
-  "result": "British victory: the American army was routed, and Ross marched into Washington that night and burned the public buildings",
+  "result": "British victory: the American army was routed, and Ross reached Washington at eight that night",
   "losses": [
    [
     "american",
-    "Perhaps 10 to 12 killed and 30 or 40 wounded by the surgeon Catlett, 26 killed and 51 wounded by other counts, and about 100 to 120 taken, Barney among them. Ten guns were lost: two 18-pounders, five 12-pounders and three 6-pounders. The prisoners are not drawn, and the losses drawn by unit are a guess."
+    "Ten or twelve killed and thirty odd wounded by the surgeon Catlett, 10 or 12 killed and 40 wounded by Heidler, 26 killed and 51 wounded by Adams and Williams, and about 100 to 120 taken, Barney among them. Ten guns were lost: two 18-pounders, five 12-pounders and three 6-pounders. Seventy killed and wounded are drawn, and how they fall by unit is a guess. The prisoners are not drawn as fallen; Barney's and Miller's gun crews are shown surrendered at their guns."
    ],
    [
     "british",

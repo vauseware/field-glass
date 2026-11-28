@@ -164,6 +164,7 @@ features = [
     dict(name="George Washington House", at=[P['gw_house'][0] + 170, P['gw_house'][1] + 10]),
     dict(name="Bostwick House", at=[P['bostwick'][0], P['bostwick'][1] - 60]),
     dict(name="Magruder House", at=[P['magruder_house'][0] + 20, P['magruder_house'][1] - 45]),
+    dict(name="Market Master's House", at=[P['market_master'][0] + 60, P['market_master'][1] + 120]),
     dict(name="bridge", at=[P['bridge'][0] - 5, P['bridge'][1] + 2]),
     dict(name="toll gate", at=[P['toll'][0] - 70, P['toll'][1] - 30]),
     dict(name="mill", at=[P['mill'][0] - 30, P['mill'][1] + 35]),
@@ -189,8 +190,8 @@ features += WATER_LABELS
 # (after Gleig) split by regiment, about 100 either way.
 OOB = [
     # the first line, by the bridge
-    ("balt_n", "american", "Baltimore Artillery", "Baltimore artillery, the company at Wadsworth's work north of the Georgetown road, three 6-pounders", "Capt. Joseph Myers", "artillery", 75, dict(guns=3)),
-    ("balt_s", "american", "Baltimore Artillery", "Baltimore artillery, the company in the fork of the roads, three 6-pounders", "Capt. Richard Magruder", "artillery", 75, dict(guns=3)),
+    ("balt_n", "american", "Baltimore Artillery", "Baltimore artillery, the company at Wadsworth's work north of the Georgetown road, three 6-pounders; which of the two companies is not known", "Capt. Joseph Myers or Capt. Richard Magruder", "artillery", 75, dict(guns=3)),
+    ("balt_s", "american", "Baltimore Artillery", "Baltimore artillery, the company in the fork of the roads, three 6-pounders; which of the two companies is not known", "Capt. Joseph Myers or Capt. Richard Magruder", "artillery", 75, dict(guns=3)),
     ("pinkney", "american", "Pinkney", "Pinkney's riflemen, three companies of Baltimore rifles, in ambush on the battery's right", "Maj. William Pinkney (wounded)", "riflemen", 180, dict(loose=True)),
     ("barn", "american", "Ducker, Gorsuch", "Two companies posted by the barn on the battery's left, guarding the road by the mill; about 100 by guess", "Capts. Ducker and Gorsuch", "infantry", 100, {}),
     # the second line: Stansbury's brigade
@@ -205,16 +206,16 @@ OOB = [
     ("dc1", "american", "1st D.C.", "1st Regiment, District of Columbia militia", "Col. George Magruder", "militia", 535, {}),
     ("dc2", "american", "2nd D.C.", "2nd Regiment, District of Columbia militia, in reserve behind Peter's battery", "Col. William Brent", "militia", 350, {}),
     ("peter", "american", "Peter", "Peter's Georgetown battery, six guns", "Maj. George Peter", "artillery", 100, dict(guns=6)),
-    ("rifles", "american", "Davidson, Stull", "Union Rifles and District Rifles", "Capts. John Davidson and John Stull", "riflemen", 230, {}),
+    ("rifles", "american", "Davidson, Stull", "Union Rifles and District Rifles", "Capts. John Davidson and John Stull", "riflemen", 230, dict(loose=True)),
     ("waring", "american", "Waring", "Waring's battalion of Maryland militia", "Maj. Waring", "militia", 150, {}),
     ("kramer", "american", "Kramer", "Kramer's battalion of Maryland drafted militia, in the woods by the creek", "Lt. Col. Kramer", "militia", 240, {}),
     ("flotilla", "american", "Flotillamen", "Barney's flotillamen, the seamen of the burnt Chesapeake flotilla, fighting as infantry", "Commodore Joshua Barney", "infantry", 400, {}),
     ("barney", "american", "Barney", "Barney's two 18-pounders, planted in the road", "Commodore Joshua Barney (wounded, captured)", "artillery", 100, dict(guns=2)),
     ("miller", "american", "Miller", "U.S. Marines with three 12-pounders, on Barney's right", "Capt. Samuel Miller (wounded)", "artillery", 110, dict(guns=3)),
-    ("beall", "american", "Beall", "Beall's and Hood's Annapolis militia, on Veitch's Hill", "Col. William D. Beall", "militia", 750, {}),
+    ("beall", "american", "Beall", "Beall's and Hood's Annapolis militia, on Veitch's Hill; about seven or eight hundred by Beall", "Col. William D. Beall", "militia", 750, {}),
     # Ross's army
     ("r85", "british", "85th", "85th Light Infantry, the head of Thornton's light brigade", "Col. William Thornton (wounded); Lt. Col. William Wood (wounded)", "light_infantry", 650, {}),
-    ("lightcos", "british", "Light companies", "The light companies of the 4th, 21st and 44th, with the light brigade; about 300 by estimate", "Maj. Jones of the 4th", "light_infantry", 300, {}),
+    ("lightcos", "british", "Light companies", "The light companies of the 4th, 21st and 44th, with the light brigade; about 300 by estimate", "Maj. Jones of the 4th", "light_infantry", 300, dict(loose=True)),
     ("marines", "british", "Marines", "The marine company and the Colonial Marines with the light brigade; about 150 by estimate", "1st Lt. Stephens RM; Capt. Reed, Colonial Marines", "light_infantry", 150, {}),
     ("r4", "british", "4th", "4th (King's Own) Foot, 1st battalion, of Brooke's brigade; about 760 by estimate", "Maj. Faunce", "infantry", 760, {}),
     ("r44", "british", "44th", "44th (East Essex) Foot, 1st battalion, of Brooke's brigade; about 700 by estimate", "Lt. Col. Mullins; Col. Arthur Brooke led the brigade", "infantry", 700, {}),
@@ -304,10 +305,12 @@ for id, t0 in (("pinkney", "10:42"), ("balt_n", "10:44"), ("balt_s", "10:46"), (
 for id, t0 in (("ragan", "10:50"), ("schutz", "10:55")):
     p, h = POST[id]
     move(id, t0, wash(last(id), (-96, 314)) + [p], h=h)
-# Burch from the lower bridge, relieved at ten; Laval with Winder; Smith's brigade, Scott and Peter; Barney "came up in a trot"
-ARRIVE = [("burch3", "11:05", 6), ("burch2", "11:06", 6), ("laval", "11:25", 8), ("scott", "11:10", PACE), ("peter", "11:13", PACE), ("dc1", "11:16", PACE),
-          ("rifles", "11:19", PACE), ("dc2", "11:22", PACE), ("waring", "11:25", PACE), ("kramer", "11:28", PACE),
-          ("barney", "11:32", 6), ("miller", "11:34", 6), ("flotilla", "11:36", 5.8)]
+# Burch from the lower bridge, relieved at ten; Laval with Winder. Smith's brigade, Scott, Peter and Barney, who "came up
+# in a trot", enter by the turnpike from 11:40 and take their ground by 12:25, barely before the action (the note's times).
+ARRIVE = [("burch3", "11:05", 6), ("burch2", "11:06", 6), ("laval", "11:25", 8), ("scott", "11:40", 5), ("peter", "11:42", 5), ("dc1", "11:44", 5),
+          ("rifles", "11:46", 5), ("dc2", "11:48", 5), ("kramer", "11:50", 5), ("waring", "11:52", 5),
+          ("barney", "11:53", 6), ("miller", "11:55", 6), ("flotilla", "11:57", 5.8)]
+THIRD = [id for id, *_ in ARRIVE[3:]]
 for id, t0, kmh in ARRIVE:
     p, h = POST[id]
     at(id, plus(t0, -1), state="column")
@@ -316,19 +319,21 @@ for id, t0, kmh in ARRIVE:
     elif id == "burch2": route = wash(SW_EDGE, (-96, 314))
     elif id == "kramer": route = wash(SW_EDGE, (-560, 0)) + [(-500, -60)]
     else: route = wash(SW_EDGE, ahead(p, 225, 120))
-    move(id, t0, route + [p], h=h, kmh=kmh)
+    t = move(id, t0, route + [p], h=h, kmh=kmh)
+    assert id not in THIRD or sec(t) <= sec("12:25"), (id, t, "the third line takes its ground by 12:25")
 
 # Beall's Annapolis men come in by the Annapolis Road, through the town and over the bridge just ahead of the British,
-# and are sent to the high hill on the right of the road: Veitch's Hill.
+# and are sent to the high hill on the right of the road: Veitch's Hill. They leave the turnpike at the Tunnicliff bridge,
+# off the road the third line is coming up.
 at("beall", "11:24", state="column")
-move("beall", "11:25", stretch(ANNAP, E_EDGE, (723, 705)) + [(591, 650), P['bridge'], P['toll']] + wash(P['toll'], (-560, -20)) + [POST["beall"][0]], h=POST["beall"][1])
+move("beall", "11:25", stretch(ANNAP, E_EDGE, (723, 705)) + [(591, 650), P['bridge'], P['toll']] + wash(P['toll'], P['tunnicliff']) + [(-470, -150), POST["beall"][0]], h=POST["beall"][1])
 
 # ---- the British: up the River Road from the south, onto Lowndes Hill and round Bostwick House by noon ----
 # Light brigade first, then the rockets and guns, Brooke's brigade, and the 3rd Brigade well behind.
 HILL = {"r85": ((1150, 560), 280), "lightcos": ((1230, 600), 280), "marines": ((1100, 480), 280), "rockets": ((1300, 520), 290), "ra": ((1340, 560), 290),
         "r4": ((1440, 470), 290), "r44": ((1500, 610), 290), "r21": ((1520, 330), 300), "rm2": ((1620, 430), 300)}
 ENTER = [("lightcos", "11:00"), ("r85", "11:04"), ("marines", "11:10"), ("rockets", "11:14"), ("ra", "11:17"), ("r44", "11:20"), ("r4", "11:26"),
-         ("r21", "12:40"), ("rm2", "12:50")]
+         ("r21", "13:55"), ("rm2", "14:05")]
 for id, t0 in ENTER:
     p, h = HILL[id]
     at(id, plus(t0, -1), state="column")
@@ -356,7 +361,7 @@ move("marines", "12:31", [TOWN_END, P['bridge'], P['toll'], (300, 660)], h=270, 
 # the first line gives way: the riflemen fall back on the 5th, the Baltimore guns withdraw, one spiked and left
 lose("pinkney", "12:30", 10)
 move("pinkney", "12:33", [(-60, 780)], h=90, state="line", moving="retreat", kmh=5.8)
-lose("balt_n", "12:32", 5); lose("balt_s", "12:32", 5)
+lose("balt_s", "12:32", 10)
 move("balt_n", "12:34", geo((300, 640), (-500, 724))[1:], h=90, state="line", moving="retreat", kmh=5.8)
 move("balt_s", "12:33", [(0, 600), (-300, 720)], h=90, state="line", moving="retreat", kmh=5.8)
 move("barn", "12:34", [(-120, 900)], h=90, state="line", moving="retreat", kmh=5.8)
@@ -378,7 +383,7 @@ for id in ("md5", "schutz", "ragan", "burch3", "burch2"): at(id, "12:40", state=
 move("md5", "12:44", [(-110, 800)], h=95, state="firing", moving="line")
 move("r85", "12:45", [(-20, 520)], h=260, state="charge", moving="charge", kmh=5)
 move("lightcos", "12:45", [(-10, 380)], h=255, state="charge", moving="charge", kmh=5)
-lose("ragan", "12:47", 10); lose("schutz", "12:47", 10)
+lose("schutz", "12:47", 10)
 ROUT_W = geo((-643, 730), W_EDGE)
 leave("ragan", "12:49", [(-400, 560), (-760, 700)] + ROUT_W, moving="rout", kmh=5.8)
 leave("schutz", "12:50", [(-500, 650)] + ROUT_W, moving="rout", kmh=5.8)
@@ -404,7 +409,6 @@ move("r85", "13:05", wash((-96, 314), P['tunnicliff']) + [(-470, 70)], h=225, st
 move("marines", "13:02", wash((-96, 314), P['tunnicliff']) + [(-380, 40)], h=210, state="charge", moving="column")
 move("lightcos", "13:03", [(-250, 180), (-300, 60)], h=225, state="firing")
 at("kramer", "13:12", state="firing")
-lose("kramer", "13:18", 5)
 move("kramer", "13:20", [(-560, -280), (-470, -510)], h=17, state="line", moving="retreat", kmh=5.8)
 move("r4", "13:05", wash((-96, 314), P['tunnicliff'])[:-1] + [(-330, 180)], h=225, state="line")
 
@@ -437,7 +441,6 @@ lose("r4", "13:40", 40)
 # 13:45, two or three hundred of the enemy go up the hill at Beall, who gives way after a shot or two
 move("lightcos", "13:32", [(-150, -100), (-300, -330)], h=270, state="firing", moving="column")
 at("beall", "13:47", state="firing")
-lose("beall", "13:49", 5)
 leave("beall", "13:50", [(-750, -700)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
 leave("kramer", "13:51", [(-800, -720)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
 move("lightcos", "13:52", [(-520, -400)], h=290, state="firing")
@@ -449,8 +452,9 @@ move("r85", "13:55", [(-700, -150)], h=230, state="charge", moving="charge", kmh
 move("r4", "13:56", [(-830, -50)], h=200, state="charge", moving="charge", kmh=5)
 move("r44", "13:52", [(-1000, -130)], h=120, state="firing", moving="line")
 lose("r85", "14:00", 14); lose("r4", "14:00", 41); lose("r44", "14:00", 34); lose("lightcos", "14:00", 0)
-lose("barney", "13:58", 15); lose("miller", "13:58", 10); lose("flotilla", "13:58", 15)
-at("barney", "14:02", state="surrender", strength=20); at("miller", "14:02", state="surrender", strength=20)
+lose("barney", "13:58", 10); lose("miller", "13:58", 10)
+# the gun crews left at the guns are taken with them: prisoners, not fallen, so their strength stays
+at("barney", "14:02", state="surrender"); at("miller", "14:02", state="surrender")
 leave("flotilla", "14:03", wash((-822, -227), SW_EDGE), moving="retreat", kmh=5)
 move("lightcos", "14:02", [(-700, -330)], h=300, state="line")
 
@@ -503,26 +507,36 @@ for id, side, short, name, commander, type, strength, extra in OOB:
         for off in (0, -F / 2, F / 2): assert not wet(ahead((k["x"], k["y"]), h, 0, off)), (id, k["t"], (k["x"], k["y"]), state, off, "afloat")
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 
+def drawn(side):  # men drawn as fallen: one marker per menPerDot men lost between keys, as sim.js fallenMarkers counts them
+    n = 0
+    for u in units:
+        if u["side"] != side: continue
+        men = [k.get("strength") for k in u["keys"]]
+        for i in range(len(men)): men[i] = men[i] if men[i] is not None else (men[i - 1] if i else u["strength"])
+        n += sum(a // 10 - b // 10 for a, b in zip(men, men[1:]))
+    return n * 10
+assert drawn("american") == 70, (drawn("american"), "the outcome says seventy drawn, inside the note's 40 to 77 killed and wounded")
+
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
 # `when` holds a clock time a source records; without one the card gives the nearest hour. Times are the ABT map's
 # where it gives one; the American statements put the opening at half past twelve or one and the end about two.
 CHAPTERS = [
-    ("10:00", "The morning of the 24th", "Ross's army, about 4,500 men, landed at Benedict on the Patuxent on the 19th and 20th and has marched by Nottingham and Upper Marlborough; at daylight it moves on Bladensburg. Brig. Gen. William Winder's army fell back into Washington over the lower Eastern Branch bridge last night. Brig. Gen. Tobias Stansbury's Maryland brigade gave up Lowndes Hill and crossed the bridge at Bladensburg about half past three, and halted at daylight near a brickyard about a mile and a half out, here on the Washington road. About ten, Winder learns the British have turned the head of their column toward Bladensburg.", (-700, -200), 4800, 300, "about 10 AM"),
+    ("10:00", "The morning of the 24th", "Ross's army, about 4,500 men, landed at Benedict on the Patuxent on the 19th and 20th and has marched by Nottingham and Upper Marlborough; at daylight it moves on Bladensburg. Brig. Gen. William Winder's army fell back into Washington over the lower Eastern Branch bridge last night. Brig. Gen. Tobias Stansbury's Maryland brigade gave up Lowndes Hill and crossed the bridge at Bladensburg about half past three, and halted at daylight near a brickyard about a mile and a half out, here on the Washington road; it is not the brickyard on the heights. About ten, Winder learns the British have turned the head of their column toward Bladensburg.", (-700, -200), 4800, 300, "about 10 AM"),
     ("10:50", "Stansbury goes back", "Winder's positive orders turn Stansbury round, and his men retrace their steps. About eleven the 5th Maryland countermarches and forms in the orchard on the west side of the bridge. Pinkney's riflemen and two Baltimore gun companies, six 6-pounders, go on to the battery by the bridge; Schutz's and Ragan's Baltimore County regiments form about 230 yards above the orchard.", (-400, 0), 3000, 120, "about 11 AM"),
-    ("11:55", "The third line", "Smith's District brigade, Scott's regulars, Peter's six guns and Burch's guns come up the turnpike from the city in the heat, and Barney's flotillamen after them at a trot. Smith takes ground on the heights at the District line, more than a mile behind Stansbury: Scott on the left, Magruder's regiment with Peter's battery, Brent's in reserve, Kramer's battalion forward in the woods by the creek. Barney plants his two 18-pounders in the road, with Miller's marines and three 12-pounders on his right. Monroe has moved the 5th from the orchard to the left of Stansbury's line.", (-800, 50), 2200, 60, None),
-    ("12:02", "Lowndes Hill", "About noon the British are seen coming by the River Road and halt on the heights beyond the town, by the American report for about twenty minutes. Ross watches from Lowndes Hill behind Bostwick House. Winder reaches the bridge as Beall's Annapolis militia, about 750, come into Bladensburg by another road; they cross the bridge about half an hour before the action and are sent to Veitch's Hill, on the right of the turnpike.", (900, 450), 2200, 60, "about noon"),
-    ("12:10", "Into the town", "Thornton's light brigade, the 85th and the light companies of the army, comes down the street toward the bridge, and the battery opens on it. Brooke's brigade, the 4th and the 44th, follows into the town. Cockburn found the Americans drawn up on a rising ground beyond the town, well protected with artillery.", (600, 650), 1300, 20, None),
-    ("12:24", "The bridge", "The rocket brigade opens from the town, and rockets fly over the American lines; the President and his cabinet are moved to the rear. Thornton's first rush over the bridge is stopped by the Baltimore guns and Pinkney's riflemen. At half past twelve, after several attempts, the light brigade is over, while a smaller force fords the river.", (420, 640), 900, 10, "about half past 12"),
-    ("12:33", "The first line driven", "The light troops spread out on the west bank. Pinkney is shot in the arm and his riflemen fall back on the 5th, its left with nothing to protect it. The Baltimore guns, with only round shot, withdraw, one spiked and left. The British come on through the trees of the orchard. Above the bridge the 44th crosses at a ford toward the American left.", (180, 650), 1300, 20, "just after half past 12"),
+    ("11:55", "The third line", "Smith's District brigade, Scott's regulars and Peter's six guns come up the turnpike from the city in the heat, and Barney's flotillamen after them at a trot; they barely reach the ground before the action. Over the next half hour Smith takes ground on the heights at the District line, behind Stansbury: Scott on the left, Magruder's regiment with Peter's battery, Brent's in reserve, Kramer's battalion forward in the woods by the creek. Barney plants his two 18-pounders in the road, with Miller's marines and three 12-pounders on his right. Monroe has moved the 5th from the orchard to the left of Stansbury's line.", (-1200, -450), 2900, 60, None),
+    ("12:02", "Lowndes Hill", "About noon the British are seen coming by the River Road and halt on the heights beyond the town, by the American report for about twenty minutes. Ross watches from Lowndes Hill behind Bostwick House. Winder reaches the bridge as Beall's Annapolis militia, about seven or eight hundred, come into Bladensburg by another road; they cross the bridge about half an hour before the action and are sent to Veitch's Hill, on the right of the turnpike.", (900, 450), 2200, 60, "about noon"),
+    ("12:10", "Into the town", "Thornton's light brigade, the 85th and the light companies of the army, comes down the street toward the bridge, and the battery opens on it. Brooke's brigade, the 4th and the 44th, follows into the town. Cockburn found the Americans drawn up in force on a rising ground beyond the town.", (750, 620), 1700, 20, None),
+    ("12:24", "The bridge", "The rocket brigade opens from the town, and rockets fly over the American lines. President Madison, Monroe, Armstrong and others have been on the field until now. Thornton's first rush over the bridge is stopped by the Baltimore guns and Pinkney's riflemen. At half past twelve, after several attempts, the light brigade is over, while a smaller force fords the river.", (420, 640), 900, 10, "about half past 12"),
+    ("12:33", "The first line driven", "The light troops spread out on the west bank. Pinkney is wounded, and his riflemen fall back on the 5th, its left with nothing to protect it. The Baltimore guns, with only round shot, withdraw, one spiked and left. The British come on through the trees of the orchard. Above the bridge the 44th crosses at a ford toward the American left.", (180, 650), 1300, 20, "just after half past 12"),
     ("12:44", "Rockets and the second line", "At a quarter to one Thornton attacks the second line. Winder sends the 5th forward to sustain the artillery, and Burch's guns fire. The rockets come lower over Schutz's and Ragan's regiments, and a universal flight of the two regiments follows. The right and centre break first.", (-100, 620), 1300, 10, "a quarter to 1"),
-    ("12:54", "Down the Georgetown road", "The 5th, left alone, falls back and breaks, sweeping Laval's horse with it. Burch is ordered to limber and retreat. Stansbury's men go off to the right on the Georgetown road toward Montgomery Court House. Stansbury rallies a few companies, but the retreat is general.", (-650, 680), 2000, 20, None),
+    ("12:54", "Down the Georgetown road", "The 5th, left alone, falls back and breaks, sweeping Laval's horse with it. Burch is ordered to limber and retreat. Stansbury's men go off to the right on the Georgetown road toward Montgomery Court House.", (-650, 680), 2000, 20, None),
     ("13:00", "Brooke on the left", "At one, Brooke's 2nd Brigade moves along the Georgetown Pike to come at the left of the third line, the 44th leading; the 4th presses down the turnpike against the American right.", (-650, 550), 2000, 20, "1 PM"),
-    ("13:12", "The Tunnicliff bridge", "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road at Barney's battery; he holds his fire, then an 18-pounder clears the road. Two more attempts fail, and an attempt on his right, across an open field, is driven back by the 12-pounders, Miller's marines and the flotillamen, who go in with the cutlass and the pike. Thornton is badly wounded.", (-550, 0), 1300, 10, "a quarter past 1"),
-    ("13:29", "Winder's order", "At half past one Winder orders the third line back; only Smith's and Scott's men on the left receive it, and they fall back toward Washington in good order. Barney's ammunition carts go off with the panic, without notice.", (-900, -100), 1800, 20, "half past 1"),
-    ("13:45", "Veitch's Hill", "Two or three hundred of the enemy push up the hill toward Beall's men, who retire after a shot or two, Barney wrote, to his great mortification. Kramer's men go with them.", (-550, -380), 1300, 10, None),
-    ("13:55", "Barney taken", "At two, the light brigade, now under Ross, comes at Barney's position twice more, then turns his right, while the 4th and 44th close on his left. Out of ammunition, his horse killed and shot through the thigh, Barney orders his men off and is left on the field. Ross and Cockburn have his wound dressed and parole him, and he is carried to Bladensburg. The battle has lasted about an hour and a half; by the committee's report it ended about two, or before.", (-780, -170), 1100, 10, "about 2 PM"),
-    ("14:10", "The field", "The British hold the field with about 1,500 men engaged. Ross's return gives 64 killed and 185 wounded: the 4th lost 87, the 85th 79, the 44th 49; Thornton, Wood and Brown of the 85th are left at Bladensburg. The Americans lost perhaps 10 to 26 killed and 40 to 51 wounded, and about a hundred taken; ten guns were lost. The 3rd Brigade, which had not got up in time, waits on Lowndes Hill.", (-750, 0), 2600, 120, None),
-    ("16:00", "On to Washington", "After about two hours' rest the army moves on Washington by the turnpike; the order of march here is inferred. Ross reaches the city at eight that night and burns the Capitol, the President's house and the public buildings. Smith's men rallied on the heights west of the turnpike gate and fell back by Georgetown to Tenleytown; the army gathered at Montgomery Court House on the 25th.", (-900, -500), 3600, 120, "about 4 PM"),
+    ("13:12", "The Tunnicliff bridge", "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road and halts in front of Barney's battery, and an 18-pounder clears the road. Two more attempts fail. An attempt on his right, across an open field, meets the 12-pounders, Miller's marines and the flotillamen, and Barney's men counterattack. Thornton is badly wounded.", (-550, 0), 1300, 10, "a quarter past 1"),
+    ("13:29", "Winder's order", "At half past one Winder orders the third line back; only Smith's and Scott's men on the left receive it, and they fall back toward Washington. Barney's ammunition train leaves without notice, which will leave his guns out of ammunition.", (-900, -100), 1800, 20, "half past 1"),
+    ("13:45", "Veitch's Hill", "Two or three hundred of the enemy push up the hill toward Beall's men, who retire after a shot or two, Barney wrote. Kramer's men go with them.", (-550, -380), 1300, 10, None),
+    ("13:55", "Barney taken", "At two, Thornton's brigade, now under Ross, attacks Barney's position twice, then shifts to the American right flank and drives it back. Out of ammunition and wounded in the thigh, Barney orders the retreat and is left on the field. Ross and Cockburn have his wound dressed and parole him, and he is carried to Bladensburg. The battle has lasted about an hour and a half; by the committee's report it ended about two, or before.", (-780, -170), 1100, 10, "about 2 PM"),
+    ("14:10", "The field", "The British hold the field; Cockburn put the division that won it at not more than fifteen hundred men. Ross's return gives 64 killed and 185 wounded: the 4th lost 87, the 85th 79, the 44th 49; Thornton, Wood and Brown of the 85th are left at Bladensburg. The Americans lost perhaps 10 to 26 killed and 30 to 51 wounded, and about a hundred taken; ten guns were lost.", (-750, 0), 2600, 120, None),
+    ("16:00", "On to Washington", "After about two hours' rest, with the 3rd Brigade come up from the rear, the army moves on Washington by the turnpike; the order of march here is inferred. Ross reaches the city at eight that night. Smith's men rallied on the heights west of the turnpike gate and fell back by Georgetown to Tenleytown; the army gathered at Montgomery Court House on the 25th.", (-900, -500), 3600, 120, "about 4 PM"),
 ]
 events = [dict(t=t, title=a, text=b, at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
@@ -532,8 +546,8 @@ for e in events:  # without `when` the card speaks the nearest hour (chapterWhen
     assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
 assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
 
-OUTCOME = {"result": "British victory: the American army was routed, and Ross marched into Washington that night and burned the public buildings", "losses": [
-    ["american", "Perhaps 10 to 12 killed and 30 or 40 wounded by the surgeon Catlett, 26 killed and 51 wounded by other counts, and about 100 to 120 taken, Barney among them. Ten guns were lost: two 18-pounders, five 12-pounders and three 6-pounders. The prisoners are not drawn, and the losses drawn by unit are a guess."],
+OUTCOME = {"result": "British victory: the American army was routed, and Ross reached Washington at eight that night", "losses": [
+    ["american", "Ten or twelve killed and thirty odd wounded by the surgeon Catlett, 10 or 12 killed and 40 wounded by Heidler, 26 killed and 51 wounded by Adams and Williams, and about 100 to 120 taken, Barney among them. Ten guns were lost: two 18-pounders, five 12-pounders and three 6-pounders. Seventy killed and wounded are drawn, and how they fall by unit is a guess. The prisoners are not drawn as fallen; Barney's and Miller's gun crews are shown surrendered at their guns."],
     ["british", "64 killed and 185 wounded by Ross's return: the 85th 15 killed and 64 wounded, the 4th 24 and 63, the 44th 14 and 35, the 21st 2 and 13, the 2nd Royal Marines 5 killed, and a few in the artillery, rockets, sappers and Colonial Marines. Gleig later claimed over 500."]],
     "note": "About 1,500 British, by Cockburn, routed an American army of five to seven thousand, most of them militia. The British regimental strengths are estimates, about 100 either way."}
 SOURCES = [
