@@ -1,0 +1,1528 @@
+{
+ "id": "germantown",
+ "name": "Battle of Germantown",
+ "date": "1777-10-04",
+ "dateText": "4 October 1777",
+ "place": "Germantown, north-west of Philadelphia, Pennsylvania",
+ "origin": {
+  "lat": 40.05,
+  "lon": -75.175
+ },
+ "extent": 9000,
+ "start": "04:00",
+ "end": "11:00",
+ "sunrise": "06:00",
+ "sunset": "17:37",
+ "speed": 60,
+ "menPerDot": 10,
+ "water": 5.5,
+ "terrainExaggeration": 2,
+ "contourInterval": 4,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    -1357,
+    1358
+   ],
+   [
+    -568,
+    -352
+   ],
+   [
+    -332,
+    -243
+   ],
+   [
+    -1121,
+    1467
+   ]
+  ],
+  [
+   [
+    -1485,
+    1300
+   ],
+   [
+    -696,
+    -410
+   ],
+   [
+    -932,
+    -519
+   ],
+   [
+    -1721,
+    1191
+   ]
+  ],
+  [
+   [
+    -572,
+    -344
+   ],
+   [
+    266,
+    -1700
+   ],
+   [
+    487,
+    -1564
+   ],
+   [
+    -351,
+    -208
+   ]
+  ],
+  [
+   [
+    -692,
+    -418
+   ],
+   [
+    146,
+    -1774
+   ],
+   [
+    -75,
+    -1910
+   ],
+   [
+    -913,
+    -554
+   ]
+  ],
+  [
+   [
+    248,
+    -1681
+   ],
+   [
+    609,
+    -1951
+   ],
+   [
+    765,
+    -1743
+   ],
+   [
+    404,
+    -1473
+   ]
+  ],
+  [
+   [
+    164,
+    -1793
+   ],
+   [
+    525,
+    -2063
+   ],
+   [
+    369,
+    -2271
+   ],
+   [
+    8,
+    -2001
+   ]
+  ],
+  [
+   [
+    -2773,
+    3054
+   ],
+   [
+    -1367,
+    1374
+   ],
+   [
+    -1222,
+    1496
+   ],
+   [
+    -2628,
+    3176
+   ]
+  ],
+  [
+   [
+    -2881,
+    2964
+   ],
+   [
+    -1475,
+    1284
+   ],
+   [
+    -1620,
+    1162
+   ],
+   [
+    -3026,
+    2842
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.3,
+  "y": -0.2
+ },
+ "view": {
+  "x": -300,
+  "y": 0,
+  "width": 9000
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (Washington)",
+   "color": "#1f55c4",
+   "light": "#4a83e6",
+   "dark": "#122c66"
+  },
+  "british": {
+   "name": "British and Hessians (Howe)",
+   "color": "#c02a1f",
+   "light": "#e2584a",
+   "dark": "#5e1510"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "name": "Wissahickon Creek",
+   "pts": [
+    [
+     -4331,
+     3319
+    ],
+    [
+     -4219,
+     3049
+    ],
+    [
+     -4106,
+     2779
+    ],
+    [
+     -4264,
+     2509
+    ],
+    [
+     -4129,
+     2239
+    ],
+    [
+     -3904,
+     1969
+    ],
+    [
+     -3971,
+     1721
+    ],
+    [
+     -4084,
+     1496
+    ],
+    [
+     -3971,
+     1226
+    ],
+    [
+     -3836,
+     956
+    ],
+    [
+     -3679,
+     686
+    ],
+    [
+     -3634,
+     416
+    ],
+    [
+     -3409,
+     146
+    ],
+    [
+     -3296,
+     -124
+    ],
+    [
+     -3139,
+     -394
+    ],
+    [
+     -3161,
+     -664
+    ],
+    [
+     -3049,
+     -934
+    ],
+    [
+     -2936,
+     -1204
+    ],
+    [
+     -2711,
+     -1474
+    ],
+    [
+     -2531,
+     -1699
+    ],
+    [
+     -2284,
+     -1541
+    ],
+    [
+     -2149,
+     -1766
+    ],
+    [
+     -2036,
+     -2014
+    ],
+    [
+     -1969,
+     -2284
+    ],
+    [
+     -1834,
+     -2509
+    ],
+    [
+     -1564,
+     -2509
+    ],
+    [
+     -1699,
+     -2779
+    ],
+    [
+     -1946,
+     -2981
+    ],
+    [
+     -2149,
+     -3251
+    ],
+    [
+     -2261,
+     -3521
+    ],
+    [
+     -2486,
+     -3746
+    ],
+    [
+     -2689,
+     -3904
+    ],
+    [
+     -2711,
+     -3971
+    ]
+   ],
+   "at": [
+    -3251,
+    53
+   ],
+   "rot": -67
+  },
+  {
+   "type": "creek",
+   "name": "Cresheim Creek",
+   "pts": [
+    [
+     -956,
+     3431
+    ],
+    [
+     -821,
+     3161
+    ],
+    [
+     -934,
+     2891
+    ],
+    [
+     -1114,
+     2621
+    ],
+    [
+     -1316,
+     2396
+    ],
+    [
+     -1474,
+     2149
+    ],
+    [
+     -1721,
+     1924
+    ],
+    [
+     -1969,
+     1676
+    ],
+    [
+     -2149,
+     1474
+    ],
+    [
+     -2239,
+     1204
+    ],
+    [
+     -2284,
+     934
+    ],
+    [
+     -2351,
+     664
+    ],
+    [
+     -2621,
+     461
+    ],
+    [
+     -2891,
+     394
+    ],
+    [
+     -3161,
+     281
+    ],
+    [
+     -3341,
+     101
+    ]
+   ],
+   "at": [
+    -2126,
+    1635
+   ],
+   "rot": 48
+  },
+  {
+   "type": "creek",
+   "name": "Wingohocking Creek (in a sewer since 1879)",
+   "pts": [
+    [
+     -1024,
+     1204
+    ],
+    [
+     -776,
+     1339
+    ],
+    [
+     -506,
+     1159
+    ],
+    [
+     -259,
+     956
+    ],
+    [
+     -101,
+     686
+    ],
+    [
+     -34,
+     416
+    ],
+    [
+     101,
+     169
+    ],
+    [
+     259,
+     -101
+    ],
+    [
+     371,
+     -371
+    ],
+    [
+     506,
+     -641
+    ],
+    [
+     461,
+     -911
+    ],
+    [
+     461,
+     -1181
+    ],
+    [
+     574,
+     -1406
+    ],
+    [
+     844,
+     -1451
+    ],
+    [
+     1114,
+     -1429
+    ],
+    [
+     1384,
+     -1474
+    ],
+    [
+     1654,
+     -1496
+    ],
+    [
+     1654,
+     -1744
+    ],
+    [
+     1721,
+     -2014
+    ],
+    [
+     1856,
+     -2284
+    ],
+    [
+     2036,
+     -2554
+    ],
+    [
+     2171,
+     -2824
+    ],
+    [
+     2441,
+     -2959
+    ],
+    [
+     2711,
+     -2959
+    ],
+    [
+     2981,
+     -3004
+    ],
+    [
+     3251,
+     -3229
+    ],
+    [
+     3499,
+     -3296
+    ],
+    [
+     3769,
+     -3296
+    ],
+    [
+     4039,
+     -3499
+    ],
+    [
+     4219,
+     -3769
+    ],
+    [
+     4421,
+     -3949
+    ],
+    [
+     4489,
+     -3971
+    ]
+   ],
+   "at": [
+    2576,
+    -3069
+   ],
+   "rot": 0
+  },
+  {
+   "type": "road",
+   "name": "Germantown Road",
+   "pts": [
+    [
+     -4500,
+     4250
+    ],
+    [
+     -2827,
+     3009
+    ],
+    [
+     -1421,
+     1329
+    ],
+    [
+     -632,
+     -381
+    ],
+    [
+     206,
+     -1737
+    ],
+    [
+     567,
+     -2007
+    ],
+    [
+     2659,
+     -4500
+    ]
+   ],
+   "at": [
+    -918,
+    524
+   ],
+   "rot": -65
+  },
+  {
+   "type": "road",
+   "name": "Bethlehem road",
+   "pts": [
+    [
+     -2827,
+     3009
+    ],
+    [
+     -2650,
+     3800
+    ],
+    [
+     -2550,
+     4500
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Limekiln road",
+   "pts": [
+    [
+     1150,
+     4500
+    ],
+    [
+     1250,
+     1500
+    ],
+    [
+     1384,
+     -1474
+    ]
+   ],
+   "at": [
+    1090,
+    2996
+   ],
+   "rot": -88
+  },
+  {
+   "type": "road",
+   "name": "Old York road",
+   "pts": [
+    [
+     4100,
+     4500
+    ],
+    [
+     3300,
+     1500
+    ],
+    [
+     2599,
+     -1423
+    ],
+    [
+     2300,
+     -4500
+    ]
+   ],
+   "at": [
+    3594,
+    3028
+   ],
+   "rot": 75
+  },
+  {
+   "type": "road",
+   "name": "Church Lane",
+   "pts": [
+    [
+     206,
+     -1737
+    ],
+    [
+     800,
+     -1560
+    ],
+    [
+     1384,
+     -1474
+    ],
+    [
+     2000,
+     -1460
+    ],
+    [
+     2599,
+     -1423
+    ]
+   ],
+   "at": [
+    2294,
+    -1352
+   ],
+   "rot": 4
+  },
+  {
+   "type": "road",
+   "name": "School House Lane",
+   "pts": [
+    [
+     206,
+     -1737
+    ],
+    [
+     -2300,
+     -3650
+    ]
+   ],
+   "at": [
+    -1102,
+    -2622
+   ],
+   "rot": 37
+  },
+  {
+   "type": "road",
+   "name": "Ridge road",
+   "pts": [
+    [
+     -4500,
+     -1900
+    ],
+    [
+     -3600,
+     -2700
+    ],
+    [
+     -2900,
+     -3450
+    ],
+    [
+     -2486,
+     -3746
+    ],
+    [
+     -2000,
+     -4100
+    ],
+    [
+     -1700,
+     -4500
+    ]
+   ],
+   "at": [
+    -4123,
+    -2382
+   ],
+   "rot": -42
+  },
+  {
+   "name": "Chestnut Hill",
+   "at": [
+    -2567,
+    3049
+   ]
+  },
+  {
+   "name": "Mount Airy, Allen's house (about here)",
+   "at": [
+    -1541,
+    1439
+   ]
+  },
+  {
+   "name": "the Chew house",
+   "at": [
+    -462,
+    -421
+   ]
+  },
+  {
+   "name": "Billmeyer house",
+   "at": [
+    -890,
+    -250
+   ]
+  },
+  {
+   "name": "Market Square",
+   "at": [
+    396,
+    -1767
+   ]
+  },
+  {
+   "name": "Grumblethorpe",
+   "at": [
+    757,
+    -2047
+   ]
+  },
+  {
+   "name": "Luken's Mill (about here)",
+   "at": [
+    1414,
+    -1584
+   ]
+  },
+  {
+   "name": "Vanderin's mill (about here)",
+   "at": [
+    -2156,
+    -3716
+   ]
+  },
+  {
+   "name": "to Whitemarsh Church and the Skippack road",
+   "at": [
+    -2490,
+    4200
+   ],
+   "rot": -80
+  },
+  {
+   "name": "to Philadelphia, 6 miles",
+   "at": [
+    2239,
+    -4080
+   ],
+   "rot": -50
+  },
+  {
+   "name": "Schuylkill River",
+   "at": [
+    -3800,
+    -3130
+   ],
+   "rot": -41
+  }
+ ],
+ "units": [
+  {
+   "id": "conway",
+   "side": "american",
+   "name": "Conway's brigade, at the head of the right column; one of its regiments and one of the 2nd Maryland Brigade went ahead against the picket at Allen's house",
+   "short": "Conway",
+   "commander": "Brig. Gen. Thomas Conway",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "md1",
+   "side": "american",
+   "name": "1st Maryland Brigade of Sullivan's division: the 1st, 3rd and 7th Maryland",
+   "short": "1st Md.",
+   "commander": "Col. John Hoskins Stone",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "md2",
+   "side": "american",
+   "name": "2nd Maryland Brigade of Sullivan's division",
+   "short": "2nd Md.",
+   "commander": "Maj. Gen. John Sullivan (division)",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "pa1",
+   "side": "american",
+   "name": "Wayne's division, its first Pennsylvania brigade, on Sullivan's left",
+   "short": "Wayne",
+   "commander": "Brig. Gen. Anthony Wayne",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "pa2",
+   "side": "american",
+   "name": "Wayne's division, its second Pennsylvania brigade",
+   "short": "Wayne (2)",
+   "commander": "Brig. Gen. Anthony Wayne",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "nash",
+   "side": "american",
+   "name": "North Carolina brigade, Stirling's reserve; Nash was struck by a cannonball in the retreat and died three days later",
+   "short": "Nash",
+   "commander": "Brig. Gen. Francis Nash",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "maxwell",
+   "side": "american",
+   "name": "New Jersey brigade, Stirling's reserve, sent to storm the Chew house",
+   "short": "Maxwell",
+   "commander": "Brig. Gen. William Maxwell",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "knox",
+   "side": "american",
+   "name": "Knox's four 3-pounders before the Chew house; Proctor's and McClanachan's batteries joined them",
+   "short": "Knox",
+   "commander": "Brig. Gen. Henry Knox",
+   "type": "artillery",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "horse",
+   "side": "american",
+   "name": "Continental light dragoons, about 200; McLane's light horse scattered the pickets at the front",
+   "short": "Light horse",
+   "commander": "",
+   "type": "cavalry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2550,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -2550,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "mcdougall",
+   "side": "american",
+   "name": "McDougall's brigade, at the head of the left column, then on its left",
+   "short": "McDougall",
+   "commander": "Brig. Gen. Alexander McDougall",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1150,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 1150,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "greene",
+   "side": "american",
+   "name": "Greene's division, the centre of the left column",
+   "short": "Greene",
+   "commander": "Maj. Gen. Nathanael Greene",
+   "type": "infantry",
+   "strength": 1100,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1150,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 1150,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "va9",
+   "side": "american",
+   "name": "9th Virginia, of Greene's division: it reached Market Square and about 400 were taken on Kelly's Hill",
+   "short": "9th Va.",
+   "commander": "Col. George Mathews (captured)",
+   "type": "infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1150,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 1150,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "woodford",
+   "side": "american",
+   "name": "Woodford's brigade of Stephen's division, which turned on the Chew house from the east",
+   "short": "Woodford",
+   "commander": "Brig. Gen. William Woodford",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1150,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 1150,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "scott",
+   "side": "american",
+   "name": "Scott's brigade of Stephen's division, on the right of the left column",
+   "short": "Scott",
+   "commander": "Brig. Gen. Charles Scott",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1150,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 1150,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "armstrong",
+   "side": "american",
+   "name": "Pennsylvania militia, with guns, down the Ridge road",
+   "short": "Armstrong",
+   "commander": "Maj. Gen. John Armstrong",
+   "type": "militia",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -4500,
+     "y": -1900,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": -4500,
+     "y": -1900
+    }
+   ]
+  },
+  {
+   "id": "smallwood",
+   "side": "american",
+   "name": "Maryland militia, down the Old York road",
+   "short": "Smallwood",
+   "commander": "Brig. Gen. William Smallwood",
+   "type": "militia",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 4100,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 4100,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "forman",
+   "side": "american",
+   "name": "New Jersey militia, with Smallwood",
+   "short": "Forman",
+   "commander": "Brig. Gen. David Forman",
+   "type": "militia",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 4100,
+     "y": 4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 4100,
+     "y": 4500
+    }
+   ]
+  },
+  {
+   "id": "li2",
+   "side": "british",
+   "name": "2nd Light Infantry battalion, posted at the head of the village, its picket at Allen's house; 73 casualties, the most of any British unit",
+   "short": "2nd Light Inf.",
+   "commander": "",
+   "type": "light_infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -1300,
+     "y": 1150,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -1300,
+     "y": 1150
+    }
+   ]
+  },
+  {
+   "id": "r40",
+   "side": "british",
+   "name": "40th Foot, camped by the Chew house, less the six companies Musgrave put into it",
+   "short": "40th",
+   "commander": "Lt. Col. Thomas Musgrave",
+   "type": "infantry",
+   "strength": 180,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -450,
+     "y": -230,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -450,
+     "y": -230
+    }
+   ]
+  },
+  {
+   "id": "chew",
+   "side": "british",
+   "name": "Six companies of the 40th Foot in the Chew house, about 120 (at most 200); they lost 2 killed and 26 wounded",
+   "short": "40th, Chew house",
+   "commander": "Lt. Col. Thomas Musgrave",
+   "type": "infantry",
+   "strength": 120,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -430,
+     "y": -300,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -430,
+     "y": -300
+    }
+   ]
+  },
+  {
+   "id": "li1",
+   "side": "british",
+   "name": "1st Light Infantry battalion, its pickets behind hasty fieldworks at Luken's Mill",
+   "short": "1st Light Inf.",
+   "commander": "",
+   "type": "light_infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1384,
+     "y": -1330,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": 1384,
+     "y": -1330
+    }
+   ]
+  },
+  {
+   "id": "bde1",
+   "side": "british",
+   "name": "1st Brigade, Grant's right wing",
+   "short": "1st Brigade",
+   "commander": "Maj. Gen. James Grant",
+   "type": "infantry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 950,
+     "y": -1720,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": 950,
+     "y": -1720
+    }
+   ]
+  },
+  {
+   "id": "bde2",
+   "side": "british",
+   "name": "2nd Brigade, Grant's right wing; Grant struck Sullivan's left with its 5th and 55th Foot",
+   "short": "2nd Brigade",
+   "commander": "Maj. Gen. James Grant",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 520,
+     "y": -1880,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": 520,
+     "y": -1880
+    }
+   ]
+  },
+  {
+   "id": "guards",
+   "side": "british",
+   "name": "Brigade of Guards, on the far right next to the Queen's Rangers",
+   "short": "Guards",
+   "commander": "Brig. Gen. Edward Mathew",
+   "type": "infantry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 1850,
+     "y": -1700,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": 1850,
+     "y": -1700
+    }
+   ]
+  },
+  {
+   "id": "rangers",
+   "side": "british",
+   "name": "Queen's American Rangers, on the far right",
+   "short": "Queen's Rangers",
+   "commander": "",
+   "type": "light_infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 2450,
+     "y": -1250,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": 2450,
+     "y": -1250
+    }
+   ]
+  },
+  {
+   "id": "bde4",
+   "side": "british",
+   "name": "4th Brigade of Knyphausen's left wing; Agnew was killed almost as soon as it came into action",
+   "short": "4th Brigade",
+   "commander": "Brig. Gen. James Agnew (killed)",
+   "type": "infantry",
+   "strength": 1100,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -113,
+     "y": -1978,
+     "h": 323,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -113,
+     "y": -1978
+    }
+   ]
+  },
+  {
+   "id": "bde3",
+   "side": "british",
+   "name": "3rd Brigade of Knyphausen's left wing; with the 4th, seven British battalions",
+   "short": "3rd Brigade",
+   "commander": "Maj. Gen. Charles Grey",
+   "type": "infantry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -593,
+     "y": -2339,
+     "h": 323,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -593,
+     "y": -2339
+    }
+   ]
+  },
+  {
+   "id": "hessians",
+   "side": "british",
+   "name": "Hessian brigade, three battalions, Knyphausen's left wing",
+   "short": "Hessians",
+   "commander": "Maj. Gen. von Stirn",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -1152,
+     "y": -2760,
+     "h": 323,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -1152,
+     "y": -2760
+    }
+   ]
+  },
+  {
+   "id": "jagers",
+   "side": "british",
+   "name": "Hessian j\u00e4gers, at the Ridge road and School House Lane",
+   "short": "J\u00e4gers",
+   "commander": "",
+   "type": "light_infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": -2250,
+     "y": -3550,
+     "h": 290,
+     "state": "line"
+    },
+    {
+     "t": "11:00",
+     "x": -2250,
+     "y": -3550
+    }
+   ]
+  },
+  {
+   "id": "grenadiers",
+   "side": "british",
+   "name": "Grenadiers from Philadelphia: Cornwallis ordered three battalions up when he heard the firing, came up himself for the end, but the battalions came too late",
+   "short": "Grenadiers",
+   "commander": "Lt. Gen. Lord Cornwallis",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "04:00",
+     "x": 2659,
+     "y": -4500,
+     "h": 180,
+     "state": "hidden"
+    },
+    {
+     "t": "11:00",
+     "x": 2659,
+     "y": -4500
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "sources": [
+  "George Washington, General Orders for attacking Germantown, 3 October 1777 (Founders Online; the Command Post Games transcription): the four columns and their roads, the pickets at Allen's house, Luken's Mill and Vanderin's mill, 'within two miles of the enemy's pickets ... by two OClock', 'precisely at five OClock, with charged bayonets and without firing'.",
+  "Washington to Hancock, 5 October 1777, with the Founders Online notes and the Varick transcript (Library of Congress): Greene's attack 'about three Quarters of an Hour after that from the Right'; the struck sentence on a fog 'which prevented our seeing more than Fifty Yards'; Sullivan to Weare, 25 October, on reaching Chestnut Hill at daybreak and the two regiments sent against the picket.",
+  "Wikipedia, 'Battle of Germantown' and 'Battle of Germantown order of battle', and the articles on Henry Monckton, Sir George Osborn, Francis Nash and du Plessis: the totals, the division strengths, the losses, the Guards and Rangers on the right, the pursuit.",
+  "American History Central, 'Battle of Germantown, 1777'; Revolutionary War Journal, 'Battle of Germantown' and 'Cliveden House'; Warfare History Network; the American Battlefield Trust's Germantown map; Mount Vernon's Digital Encyclopedia; Edward J. Lowell, <i>The Hessians</i> (1884), on Cornwallis's grenadiers.",
+  "Lancashire Infantry Museum, 'Fighting Fortieth': Howe to Germain, 10 October 1777, on the encampment line and the 2nd Light Infantry and 40th at the head of the village; Musgrave's six companies; the light infantry's 73 casualties.",
+  "Places from the Historical Marker Project and the Historical Marker Database (the Chew house, Market Square, Grumblethorpe, Old York Road, the Church of the Brethren site), the 1901 plaque on the Billmeyer house, and Wikipedia's coordinates for the Lutheran Seminary at Mount Airy and Wissahickon station. The Philadelphia Water Department's history of the Wingohocking.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 22.5 m. The export's rows spanned 1.31 times the frame north-south; make.py resamples them, checked against the service's own point values. Creeks are flow paths on that grid. Sunrise and the moon from the NOAA and Meeus formulae for Germantown, local mean time.",
+  "What is reconstructed: every source was read through search summaries, not in full. Strengths below division level are shared out of the totals. Inside the battle only 'about sunrise' at Mount Airy, Greene's 'three Quarters of an Hour' later and a retreat 'approximately 8:30' are times the sources give; the rest are placed from the order of events and marching distances. The Limekiln, York, Ridge and lane lines, Luken's Mill, Vanderin's mill and the British brigades' order along the lanes are placed, 300 to 400 m, not found on a period map. Sullivan's road is the Bethlehem road to Chestnut Hill, as the secondary accounts have it; the orders say 'Monatany road'."
+ ]
+}
