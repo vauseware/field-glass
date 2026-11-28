@@ -140,11 +140,11 @@ CONCORD_RD = [P['wright']] + LL((42.4599, -71.3400), (42.4597, -71.3310)) + [P['
     + LL((42.4545, -71.3015)) + [off(P['grave_angle'], 30, -50)] + [off(P['hartwell'], 0, -40)] + LL((42.4518, -71.2880), (42.4508, -71.2790)) \
     + [off(P['revenge'], 0, -110), off(P['bluff'], 0, -80), off(P['fiske'], 0, -200)] + LL((42.4470, -71.2500), (42.4485, -71.2410)) + [P['green']]
 # The Menotomy road, Massachusetts Avenue: the Green, the Munroe Tavern, the Foot of the Rocks, the Russell house,
-# the meeting-house, Alewife Brook, North Cambridge where Kent's Lane leaves it, and on to Harvard Square.
+# the meeting-house, Alewife Brook, North Cambridge where Beech Street leaves it, and on to Harvard Square.
 MENOTOMY_RD = [P['green']] + LL((42.4470, -71.2262)) + [P['munroe']] + LL((42.4368, -71.2080), (42.4318, -71.1985), (42.4278, -71.1890)) + [P['rocks']] \
     + LL((42.4195, -71.1683)) + [off(P['russell'], 20, 60), P['menotomy']] + LL((42.4095, -71.1485)) + [P['alewife']] + LL((42.3965, -71.1315)) \
     + [P['kents']] + LL((42.3884, -71.1191), (42.3805, -71.1188)) + [P['harvard']]
-# Kent's Lane and the road to Charlestown, about here: from North Cambridge east by Union Square and the foot of
+# Beech Street and the road to Charlestown, about here: from North Cambridge east by Union Square and the foot of
 # Prospect Hill to the Neck and Bunker Hill.
 CHARLESTOWN_RD = [P['kents']] + LL((42.3893, -71.1150), (42.3858, -71.1050)) + [P['union']] + LL((42.3805, -71.0880), (42.3828, -71.0810)) + [P['neck'], P['bunker']]
 CAUSEWAY = [P['lechmere']] + LL((42.3742, -71.0842), (42.3778, -71.0905)) + [P['union']]  # from the landing over the marsh, about here
@@ -163,7 +163,7 @@ features = [
     dict(type="creek", name="Assabet River", pts=ASSABET, **label_on(ASSABET[len(ASSABET) // 3], ASSABET[len(ASSABET) // 3 + 1], 120)),
     dict(type="road", name="the road to Concord", pts=CONCORD_RD, **label_on(CONCORD_RD[2], CONCORD_RD[3], 60)),
     dict(type="road", name="the road to Menotomy and Cambridge", pts=MENOTOMY_RD, **label_on(MENOTOMY_RD[5], MENOTOMY_RD[6], 70)),
-    dict(type="road", name="Kent's Lane and the road to Charlestown (about here)", pts=CHARLESTOWN_RD, **label_on(CHARLESTOWN_RD[1], CHARLESTOWN_RD[2], 70)),
+    dict(type="road", name="Beech Street and the road to Charlestown (about here)", pts=CHARLESTOWN_RD, **label_on(CHARLESTOWN_RD[1], CHARLESTOWN_RD[2], 70)),
     dict(type="road", name="over the marsh from Lechmere Point (about here)", pts=CAUSEWAY),
     dict(type="road", name="Boston Neck and the road to Roxbury, Brookline and Cambridge", pts=NECK_RD, **label_on(NECK_RD[7], NECK_RD[8], -70)),
     dict(type="road", name="the road over the North Bridge to Barrett's", pts=BRIDGE_RD),
@@ -212,30 +212,29 @@ for f in features:
         assert ashore(f["at"]) and max(map(abs, f["at"])) < HALF - 50, (f["name"], f["at"], "a label in the water or off the map")
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
-# British: Smith's 700 (NPS) as the note splits them: Laurie's 96 (NPS), seven companies of 270 at the North Bridge
-# (NPS) less Laurie's for Parsons, the other three light companies and the grenadiers set to make the 700. Percy's
-# "something less than one thousand" (Colonial Society) split by the note. Americans: the strengths the note tags, and
-# its split of the 3,960 engaged (American Battlefield Trust) for the rest.
+# British: Smith's 700 (the park): Laurie's 96 and Parsons's 120 (the park), Pole's hundred (Coburn), and the
+# grenadiers with the other light companies make the rest. Percy's "about one thousand" (Coburn) split by the note.
+# Americans: Coburn's muster-roll counts by town, and the park's 400 at the North Bridge.
 OOB = [
-    ("laurie", "british", "Laurie", "Three light companies under Laurie, which held the North Bridge", "Capt. Walter Laurie", "light_infantry", 96, {}),
-    ("parsons", "british", "Parsons", "Four light companies under Parsons, sent to the Barrett farm", "Capt. Lawrence Parsons, 10th", "light_infantry", 174, {}),
-    ("pole", "british", "Pole", "The other three light companies; Pole held the South Bridge", "Capt. Mundy Pole, 10th", "light_infantry", 100, {}),
-    ("grenadiers", "british", "Grenadiers", "The eleven grenadier companies, Smith's main body", "Lt. Col. Francis Smith, 10th; Maj. John Pitcairn, Marines", "infantry", 330, {}),
+    ("laurie", "british", "Laurie", "Three light companies under Laurie, which held the North Bridge", "Capt. Walter Laurie, 43rd", "light_infantry", 96, {}),
+    ("parsons", "british", "Parsons", "Light companies under Parsons, sent to the Barrett farm", "Capt. Lawrence Parsons, 10th", "light_infantry", 120, {}),
+    ("pole", "british", "Pole", "Pole's party, which held the South Bridge", "Capt. Mundy Pole, 10th", "light_infantry", 100, {}),
+    ("grenadiers", "british", "Grenadiers", "The grenadier companies and the other light companies, Smith's main body", "Lt. Col. Francis Smith, 10th; Maj. John Pitcairn, Marines", "infantry", 384, {}),
     ("r4", "british", "4th", "4th Foot (King's Own), its battalion companies, in Percy's brigade", "not named in the sources read", "infantry", 230, {}),
-    ("r23", "british", "23rd", "23rd Foot (Royal Welch Fusiliers), its battalion companies, in Percy's brigade", "not named in the sources read", "infantry", 230, {}),
+    ("r23", "british", "23rd", "23rd Foot (Royal Welch Fusiliers), its battalion companies, in Percy's brigade", "Lt. Col. Bernard (wounded)", "infantry", 230, {}),
     ("r47", "british", "47th", "47th Foot, its battalion companies, in Percy's brigade", "not named in the sources read", "infantry", 230, {}),
     ("marines", "british", "1st Marines", "1st Battalion of Marines, in Percy's brigade", "not named in the sources read", "infantry", 280, {}),
     ("guns", "british", "6-pounders", "Royal Artillery: Percy's two 6-pounders", "not named in the sources read", "artillery", 30, dict(guns=2)),
     ("lexington", "american", "Parker", "Lexington's company", "Capt. John Parker", "militia", 77, {}),
     ("acton", "american", "Davis", "Acton minute company", "Capt. Isaac Davis (killed)", "militia", 38, {}),
-    ("concord", "american", "Brown", "Concord's two minute companies", "Capts. David Brown and Charles Miles", "militia", 100, {}),
-    ("bridge_cos", "american", "Buttrick", "The other companies at the North Bridge: Concord's militia, Lincoln's and the towns round", "Col. James Barrett; Maj. John Buttrick", "militia", 262, {}),
-    ("reading", "american", "Reading", "Reading, Chelmsford and Billerica companies", "Capt. John Brooks, Reading minute company", "militia", 400, {}),
-    ("sudbury", "american", "Sudbury", "Sudbury and Framingham companies", "not named in the sources read", "militia", 400, {}),
-    ("woburn", "american", "Woburn", "Woburn companies", "Maj. Loammi Baldwin", "militia", 250, {}),
-    ("essex", "american", "Danvers", "Essex companies at Menotomy: Danvers, Peabody, Beverly and Lynn", "Capt. Gideon Foster and others", "militia", 330, {}),
-    ("heath", "american", "Heath", "Companies from the south and west at Menotomy: Needham, Dedham, Watertown, Roxbury, Brookline and others", "Brig. Gen. William Heath", "militia", 1050, {}),
-    ("cambridge", "american", "Cambridge men", "Cambridge and nearby companies", "not named in the sources read", "militia", 400, {}),
+    ("concord", "american", "Brown", "Concord's two minute companies", "Capts. David Brown and Charles Miles", "militia", 104, {}),
+    ("bridge_cos", "american", "Buttrick", "The other companies at the North Bridge: Concord's militia, Acton's, Bedford's and Lincoln's", "Col. James Barrett; Maj. John Buttrick", "militia", 258, {}),
+    ("reading", "american", "Reading", "Reading, Chelmsford and Billerica companies", "Maj. John Brooks of Reading", "militia", 496, {}),
+    ("sudbury", "american", "Sudbury", "Sudbury and Framingham companies", "Capt. Nathaniel Cudworth of Sudbury and others", "militia", 398, {}),
+    ("woburn", "american", "Woburn", "Woburn companies", "Maj. Loammi Baldwin", "militia", 255, {}),
+    ("essex", "american", "Danvers", "Danvers, Beverly and Lynn companies at Menotomy", "Capt. Gideon Foster and others", "militia", 701, {}),
+    ("heath", "american", "Heath", "The other companies at Menotomy: Brookline, Watertown, Roxbury, Dedham, Needham, Medford, Malden and Menotomy", "Brig. Gen. William Heath", "militia", 1078, {}),
+    ("cambridge", "american", "Newton", "Newton's companies, and Cambridge's", "Capts. Amariah Fuller and Jeremiah Wiswell and Lt. John Marean of Newton; Capt. Samuel Thatcher of Cambridge", "militia", 296, {}),
     ("pickering", "american", "Pickering", "Pickering's Essex regiment", "Col. Timothy Pickering", "militia", 700, {}),
 ]
 BASE = {row[0]: row for row in OOB}
@@ -352,9 +351,9 @@ for i, id in enumerate(("laurie", "pole", "parsons")):
 appear("grenadiers", START, dry(off(CM, 40, -170)), "column", h=320)
 cross("grenadiers", "18 22:50", "18 23:25", dry(off(LM, 40, -140)), "line", 315)
 NIGHT = CAUSEWAY + road('charlestown', P['union'], P['kents'])[1:] + road('menotomy', P['kents'], GR)[1:]
-# Two o'clock, Barker: the column leaves, the six light companies first. About three, at the Menotomy line, Smith
-# sends Pitcairn on with them to the Concord bridges; they come up the road to the Green at five.
-for i, id in enumerate(("laurie", "pole", "parsons", "grenadiers")):
+# Two o'clock, Barker: the column leaves, the light companies first. At the Menotomy line Smith sends Pitcairn on
+# with six of them to the Concord bridges, Laurie's and Parsons's [INF]; they come up the road to the Green at five.
+for i, id in enumerate(("laurie", "parsons", "pole", "grenadiers")):
     t = move(id, plus("02:00", 2 * i), stretch(NIGHT, last(id), P['alewife'])[1:], None, "column", "column", kmh=5.0)
     if i < 2:
         t = move(id, plus(t, 1), stretch(NIGHT, P['alewife'], off(GR, 120 + 50 * i, -80 + 40 * i))[1:], None, "column", "column", kmh=5.6)
@@ -367,30 +366,30 @@ for i, id in enumerate(("laurie", "pole", "parsons", "grenadiers")):
 # Parker's company stands on the Green; the light companies come up from the south-east, form and fire. Eight are
 # killed and ten wounded, and the company scatters north-west.
 appear("lexington", "04:40", off(GR, -40, 40), "line", h=135)
-go("laurie", "04:58", "05:00", [off(GR, 70, -30)], 310); go("pole", "04:58", "05:00", [off(GR, 120, 0)], 300)
-at("laurie", "05:00", state="firing"); at("pole", "05:00", state="firing"); at("laurie", "05:03", state="line"); at("pole", "05:03", state="line")
+go("laurie", "04:58", "05:00", [off(GR, 70, -30)], 310); go("parsons", "04:58", "05:00", [off(GR, 120, 0)], 300)
+at("laurie", "05:00", state="firing"); at("parsons", "05:00", state="firing"); at("laurie", "05:03", state="line"); at("parsons", "05:03", state="line")
 LOSSES.append(("lexington", "05:01", 18)); at("lexington", "05:01", state="rout")
 go("lexington", "05:02", "05:14", [off(GR, -400, 450)], 135, "line", "rout")
 # Smith comes up; about twenty past five the column goes on along the Concord road.
 WR, BR, MU, ME = P['wright'], P['bridge'], P['muster'], P['meriam']
-ARR = {id: move(id, plus("05:20", 3 * i), road('concord', GR, WR), None, "column", "column", kmh=5.2) for i, id in enumerate(("laurie", "pole", "parsons", "grenadiers"))}
+ARR = {id: move(id, plus("05:20", 3 * i), road('concord', GR, WR), None, "column", "column", kmh=5.2) for i, id in enumerate(("laurie", "parsons", "pole", "grenadiers"))}
 
 # ---- Concord ----
 # Concord's companies on the ridge by the centre withdraw without firing, over the North Bridge to Punkatasset.
 appear("concord", "06:45", off(WR, 420, 160), "line", h=100); appear("bridge_cos", "06:45", off(WR, 200, 260), "line", h=100)
 for id, spot in (("concord", off(P['punkatasset'], 60, -170)), ("bridge_cos", off(P['punkatasset'], -120, -200))):
     move(id, "07:05", road('bridge', WR, BR) + [off(BR, 80, 400), spot], 180, "line")
-# Half past seven: the light infantry take the North Bridge; Laurie's three stay, Parsons's four go on to the Barrett
-# farm; Pole holds the South Bridge; the grenadiers stand in the centre and search the town.
+# Half past seven: six light companies take the North Bridge; Laurie's three stay, Parsons goes on to the Barrett
+# farm with the other three; Pole holds the South Bridge; the grenadiers stand in the centre and search the town.
 move("laurie", plus(ARR["laurie"], 1), road('bridge', WR, BR) + [off(BR, -230, 80)], 290)
 move("pole", plus(ARR["pole"], 1), road('main', WR, P['south_bridge']) + [off(P['south_bridge'], 60, 0)], 260)
 move("parsons", plus(ARR["parsons"], 1), road('bridge', WR, P['barrett'])[:-1] + [off(P['barrett'], 120, -60)], 270)
 move("grenadiers", plus(ARR["grenadiers"], 1), [off(WR, 60, -40)], 90)
-# Before nine the militia come down from Punkatasset to the Muster Field; Acton's company comes in from the west.
-# Laurie's men draw back over the bridge to its east side.
-move("concord", "08:40", [off(MU, 40, -10)], 140); move("bridge_cos", "08:38", [off(MU, -70, 50)], 140)
+# About nine the militia come down from Punkatasset to the Muster Field; Acton's company comes in from the west.
+# Laurie's men on the hills draw back over the bridge to its east side.
+move("concord", "08:50", [off(MU, 40, -10)], 140); move("bridge_cos", "08:48", [off(MU, -70, 50)], 140)
 appear("acton", "08:15", (-13950, 8500), "column", h=110); move("acton", "08:16", [(-12600, 8300), (-11400, 7600), off(MU, 110, -60)], 140)
-move("laurie", "08:45", [BR, off(BR, 110, -30)], 270)
+move("laurie", "08:52", [BR, off(BR, 110, -30)], 270)
 # About twenty past nine smoke rises over the centre: the militia march on the bridge, Acton first. Half past nine:
 # the fight at the bridge. Laurie's companies break and run back toward the centre; the militia cross.
 for i, id in enumerate(("acton", "concord", "bridge_cos")):
@@ -406,13 +405,14 @@ move("parsons", "10:05", road('bridge', P['barrett'], WR)[1:] + [off(WR, -80, 12
 features.append(dict(type="smoke", at=list(off(WR, 40, 40)), rate=6, spread=60, **{"from": fmt(sec("09:10")), "until": fmt(sec("09:55"))}))
 
 # ---- noon: the march back ----
-# The column leaves about noon. The grenadiers keep the road; Parsons's companies flank it on the north, Pole's on
-# the south, Laurie's are the rear guard [INF]. Each place on the road and the time the head passes it: Meriam's
-# Corner just over a mile out, Brooks Hill a mile on, Elm Brook Hill at one (the marker), Parker's Revenge, the Bluff,
-# Fiske Hill between a quarter to two and a quarter past, and the Green.
+# The column leaves about noon, flanking companies out on both sides (the park, after Sabin); which companies is not
+# recorded, so the grenadiers keep the road, Parsons's flank it on the north, Pole's on the south and Laurie's are
+# the rear guard [INF]. Each place on the road and the time the head passes it: Meriam's Corner at half past twelve
+# and Brooks Hill at one (the park), Elm Brook Hill at 13:25 (between the marker's one and the park's half past),
+# then the column's pace to the Green by half past two (Percy's "about 2", Mackenzie's "half after 2").
 move("pole", "11:30", road('main', P['south_bridge'], WR)[1:] + [off(WR, 60, -120)], 90)
-RET = [(WR, "12:03"), (ME, "12:27"), (P["brooks"], "12:47"), (P["grave_angle"], "13:00"),
-       (P['revenge'], "13:30"), (P['bluff'], "13:37"), (P['fiske'], "13:45"), (GR, "14:15")]
+RET = [(WR, "12:03"), (ME, "12:30"), (P["brooks"], "12:58"), (P["grave_angle"], "13:25"),
+       (P['revenge'], "13:51"), (P['bluff'], "13:57"), (P['fiske'], "14:04"), (GR, "14:29")]
 RET = [(stretch(CONCORD_RD, p, p)[0], t) for p, t in RET]
 PERCY_LINE = point(MENOTOMY_RD, 1000)  # the hill just east of the centre where Percy forms
 MUN = stretch(MENOTOMY_RD, P['munroe'], P['munroe'])[0]
@@ -420,11 +420,11 @@ REST = {"grenadiers": off(P['munroe'], -160, 60), "laurie": off(P['munroe'], -26
 for id, lag, side, state in (("grenadiers", 0, 0, "column"), ("pole", 1, -110, "skirmish"), ("parsons", 2, 110, "skirmish"), ("laurie", 5, 0, "skirmish")):
     approach(id, mitred([p for p, _ in dense(CONCORD_RD, RET)], side)[0] if side else RET[0][0], plus("12:03", lag), state)
     timed(id, CONCORD_RD, RET, lag, side, state, face="out")
-    go(id, plus("14:15", lag + 1), plus("14:33", lag), road('menotomy', GR, PERCY_LINE)[1:] + [REST[id]], 270, "line", "column")
-MARKS += [("grenadiers", "12:26", "firing"), ("grenadiers", "12:31", "column"), ("grenadiers", "13:00", "firing"), ("grenadiers", "13:07", "column"),
-          ("grenadiers", "13:44", "firing"), ("grenadiers", "13:52", "column")]
-LOSSES += [("parsons", "12:30", 10), ("grenadiers", "12:29", 10), ("pole", "12:49", 6), ("laurie", "13:01", 6), ("pole", "13:04", 8), ("grenadiers", "13:04", 25),
-           ("parsons", "13:06", 8), ("grenadiers", "13:32", 10), ("parsons", "13:36", 7), ("pole", "13:41", 6), ("grenadiers", "13:50", 18), ("laurie", "13:52", 9)]
+    go(id, plus("14:29", lag + 1), plus("14:46", lag), road('menotomy', GR, PERCY_LINE)[1:] + [REST[id]], 270, "line", "column")
+MARKS += [("grenadiers", "12:29", "firing"), ("grenadiers", "12:34", "column"), ("grenadiers", "13:25", "firing"), ("grenadiers", "13:32", "column"),
+          ("grenadiers", "14:03", "firing"), ("grenadiers", "14:11", "column")]
+LOSSES += [("parsons", "12:33", 10), ("grenadiers", "12:32", 10), ("pole", "13:00", 6), ("laurie", "13:28", 6), ("pole", "13:30", 8), ("grenadiers", "13:29", 25),
+           ("parsons", "13:31", 8), ("grenadiers", "13:53", 10), ("parsons", "13:56", 7), ("pole", "14:01", 6), ("grenadiers", "14:08", 18), ("laurie", "14:12", 9)]
 
 # The militia on the road back. Concord's, Acton's and the bridge companies cross the fields to the high ground north
 # of Meriam's Corner; Reading, Chelmsford and Billerica come in from the Bedford road. At Meriam's Corner they fire
@@ -436,27 +436,28 @@ for i, id in enumerate(("acton", "concord", "bridge_cos")):
 appear("reading", "11:30", (-7900, 8200), "column", h=190); move("reading", "11:31", [(-8000, 7000), off(ME, 160, 260)], 190)
 appear("sudbury", "11:45", (-7600, 2700), "column", h=0); move("sudbury", "11:46", [(-7200, 3900), off(P['brooks'], -120, -260)], 10)
 appear("woburn", "11:50", (-5600, 7900), "column", h=190); move("woburn", "11:51", [(-5900, 6400), off(P['grave_angle'], 60, 230)], 190)
-for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:24", state="firing"); at(id, "12:30", state="skirmish")
-at("sudbury", "12:44", state="firing"); at("sudbury", "12:50", state="skirmish"); at("woburn", "12:58", state="firing"); at("woburn", "13:06", state="skirmish")
+for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:28", state="firing"); at(id, "12:34", state="skirmish")
+at("sudbury", "12:56", state="firing"); at("sudbury", "13:02", state="skirmish"); at("woburn", "13:23", state="firing"); at("woburn", "13:31", state="skirmish")
 # Lexington's company: from where it gathered after the morning back up the road to the slope above it.
 move("lexington", "12:35", [off(GR, -1300, 300), off(P["revenge"], 30, 120)], 190)
-at("lexington", "13:28", state="firing"); at("lexington", "13:34", state="retreat")
+at("lexington", "13:49", state="firing"); at("lexington", "13:55", state="retreat")
 def stretch_of(a, b): return [(p, t) for p, t in RET if proj(CONCORD_RD, a) - 1 <= proj(CONCORD_RD, p) <= proj(CONCORD_RD, b) + 1]
 escort("reading", CONCORD_RD, stretch_of(ME, P['fiske']), 9, 220); escort("concord", CONCORD_RD, stretch_of(ME, P['revenge']), 11, 330)
 escort("acton", CONCORD_RD, stretch_of(ME, P['grave_angle']), 13, 430); escort("bridge_cos", CONCORD_RD, stretch_of(ME, P['revenge']), 15, 530)
 escort("sudbury", CONCORD_RD, stretch_of(P['brooks'], P['fiske']), 9, -240); escort("woburn", CONCORD_RD, stretch_of(P['grave_angle'], P['fiske']), 10, 260)
-go("lexington", "13:35", "13:47", [off(P['revenge'], 500, 450)], 200, "line", "retreat")
-LOSSES += [("lexington", "13:31", 2), ("concord", "12:28", 1), ("bridge_cos", "12:29", 1), ("reading", "12:28", 3), ("sudbury", "12:48", 3), ("woburn", "13:05", 4)]
+go("lexington", "13:56", "14:08", [off(P['revenge'], 500, 450)], 200, "line", "retreat")
+LOSSES += [("lexington", "13:52", 2), ("concord", "12:32", 1), ("bridge_cos", "12:33", 1), ("reading", "12:32", 3), ("sudbury", "13:00", 3), ("woburn", "13:28", 4)]
 
 # ---- Percy: Boston to Lexington ----
-# About seven the brigade is drawn up by the Common; about nine it leaves over Boston Neck, by Roxbury, Brookline and
-# the Great Bridge into Cambridge and up the Menotomy road, and forms on the hill east of Lexington's centre.
+# About seven the brigade is drawn up on Tremont Street (Coburn); a quarter before nine it marches (Mackenzie), over
+# Boston Neck, by Roxbury, Brookline and the Great Bridge into Cambridge and up the Menotomy road, the guns first and
+# the 23rd last, and at half past two it forms on the height east of Lexington's centre.
 OUT = road('neck', P['tremont'], P['harvard']) + road('menotomy', P['harvard'], PERCY_LINE)[1:]
 PERCY = {"guns": (PERCY_LINE, 290), "r4": (off(PERCY_LINE, 40, -190), 290), "r47": (off(PERCY_LINE, -30, 200), 290),
          "marines": (off(P['munroe'], 120, 170), 290), "r23": (off(P['munroe'], 220, -120), 290)}
 for i, id in enumerate(("guns", "r4", "r47", "marines", "r23")):
     at(id, "07:00", state="line")
-    t = move(id, plus("09:00", 4 * i), OUT[1:], None, "column", "column", kmh=4.6)
+    t = move(id, plus("08:45", 3 * i), OUT[1:], None, "column", "column", kmh=4.35)
     spot, h = PERCY[id]; t = move(id, t, [spot], h, "line")
     assert sec(t) <= sec("14:30"), (id, t, "Percy late at Lexington")
 at("guns", "14:22", state="firing"); at("guns", "14:45", state="line")
@@ -466,39 +467,41 @@ for id, spot in (("reading", off(GR, -900, 420)), ("sudbury", off(GR, -1000, -38
     move(id, plus(KEYS[id][-1]["t"], 2), [spot], 110, "line", "skirmish")
 
 # ---- the march to Charlestown ----
-# Percy marches about a quarter past three, Smith's men ahead and his own regiments behind, the 23rd last [INF].
-# The head is at the Foot of the Rocks about four; Menotomy is the worst of it; near Cambridge Percy turns off the
-# road to the Great Bridge into Kent's Lane, past Prospect Hill to Charlestown Neck, and up Bunker Hill.
+# A quarter past three Percy marches, the grenadiers and light infantry first and his brigade behind, the 23rd the
+# rear guard (Percy, Mackenzie). The head is at the Foot of the Rocks at 16:10, so the rear guard crosses the
+# Lexington line about half past four (Coburn); Menotomy is the worst of it; the Menotomy River between five and six
+# (Coburn); where the roads separate Percy takes the left, by Beech Street and Somerville past Prospect Hill to
+# Charlestown Neck, and is on the heights above it about seven (Mackenzie).
 EAST = road('menotomy', PERCY_LINE, P['kents']) + road('charlestown', P['kents'], P['bunker'])[1:]
-HOME = [(MUN, "15:12"), (P['rocks'], "16:00"), (P['russell'], "16:30"), (P['menotomy'], "16:35"), (P['alewife'], "17:05"), (P['kents'], "17:25"),
-        (P['union'], "18:05"), (P['neck'], "18:35"), (P['bunker'], "18:50")]
+HOME = [(MUN, "15:15"), (P['rocks'], "16:10"), (P['russell'], "16:40"), (P['menotomy'], "16:46"), (P['alewife'], "17:20"), (P['kents'], "17:45"),
+        (P['union'], "18:30"), (P['neck'], "18:57"), (P['bunker'], "19:07")]
 HOME = [(stretch(EAST, p, p)[0], t) for p, t in HOME]
 BUNKER_SPOT = {"grenadiers": (0, 0), "laurie": (-150, 90), "pole": (150, 90), "parsons": (-150, -90), "guns": (0, 160), "r4": (150, -90), "r47": (-300, 0), "marines": (300, 0), "r23": (-280, 160)}
 for id, lag in (("grenadiers", 0), ("laurie", 3), ("pole", 5), ("parsons", 7), ("r4", 10), ("guns", 13), ("r47", 15), ("marines", 19), ("r23", 24)):
-    approach(id, HOME[0][0], plus("15:12", lag))
+    approach(id, HOME[0][0], plus("15:15", lag))
     timed(id, EAST, HOME, lag)
-    go(id, plus("18:50", lag), plus("18:57", lag), [dry(off(P['bunker'], *BUNKER_SPOT[id]))], 300, "line", "column")
-MARKS += [("guns", "16:40", "firing"), ("guns", "16:55", "column"), ("r23", "16:30", "firing"), ("r23", "17:00", "column"), ("marines", "17:35", "firing"), ("marines", "17:55", "column")]
-LOSSES += [("r4", "16:30", 10), ("r47", "16:34", 20), ("marines", "16:42", 25), ("guns", "16:46", 3), ("r23", "16:58", 20), ("r47", "17:22", 15),
-           ("r4", "17:36", 10), ("marines", "17:46", 20), ("r23", "17:52", 15)]
+    go(id, plus("19:07", lag), plus("19:14", lag), [dry(off(P['bunker'], *BUNKER_SPOT[id]))], 300, "line", "column")
+MARKS += [("guns", "16:50", "firing"), ("guns", "16:59", "column"), ("r23", "16:40", "firing"), ("r23", "17:10", "column"), ("marines", "17:55", "firing"), ("marines", "18:15", "column")]
+LOSSES += [("r4", "16:45", 10), ("r47", "16:49", 20), ("marines", "16:57", 25), ("guns", "17:01", 3), ("r23", "17:13", 20), ("r47", "17:40", 15),
+           ("r4", "17:55", 10), ("marines", "18:05", 20), ("r23", "18:12", 15)]
 
-# The militia on the road home. Reading's, Sudbury's and Woburn's men follow as far as Menotomy [INF]. The Essex
-# companies come in from the north and stand at Jason Russell's house; the companies from the south and west come up
-# from Watertown under Heath and fight along the south side of the road to Cambridge and on toward Charlestown; the
-# Cambridge companies meet the column near the Cambridge line. Pickering's regiment reaches Winter Hill as the last of
-# the column climbs Bunker Hill.
+# The militia on the road home. Reading's, Sudbury's and Woburn's men follow as far as Menotomy [INF]. Newton's
+# companies come in at Lexington (Coburn) and follow in the road behind the column to Cambridge [INF]. The Danvers,
+# Beverly and Lynn companies come in from the north and stand at Jason Russell's house; the other companies that
+# came in at Menotomy fight along the south side of the road under Heath and on toward Charlestown. Pickering's
+# regiment is on Winter Hill as the column passes Prospect Hill (Dr. Welsh, in Frothingham).
 escort("reading", EAST, HOME[:4], 32, 260); escort("sudbury", EAST, HOME[:4], 34, -260); escort("woburn", EAST, HOME[:3], 38, 320)
 RU = P['russell']
-appear("essex", "15:15", (5000, 4500), "column", h=180); move("essex", "15:16", [(4800, 2600), off(RU, -60, -40)], 0, "line", kmh=5.0)
-at("essex", "16:24", state="firing"); at("essex", "16:36", state="rout"); go("essex", "16:37", "16:48", [off(RU, -250, -550)], 0, "line", "rout")
-appear("heath", "15:00", off(P['menotomy'], -2600, -3200), "column", h=30); move("heath", "15:01", [off(P['menotomy'], -1100, -1500), off(P['menotomy'], -900, -420)], 0, "line")
+appear("essex", "15:30", (5000, 4500), "column", h=180); move("essex", "15:31", [(4800, 2600), off(RU, -60, -40)], 0, "line", kmh=5.0)
+at("essex", "16:40", state="firing"); at("essex", "16:52", state="rout"); go("essex", "16:53", "17:04", [off(RU, -250, -550)], 0, "line", "rout")
+appear("heath", "15:15", off(P['menotomy'], -2600, -3200), "column", h=30); move("heath", "15:16", [off(P['menotomy'], -1100, -1500), off(P['menotomy'], -900, -420)], 0, "line")
 HOME_M = [h for h in HOME if h[0] != HOME[4][0]]  # the militia keep off Alewife Brook's marsh: no waypoint beside its bridge
 escort("heath", EAST, HOME_M[1:4], 18, -260); escort("heath", EAST, HOME_M[3:6], 33, 300)  # south of the road to Menotomy, then north of it past Spy Pond
-appear("cambridge", "16:20", off(P['harvard'], 300, 300), "column", h=330); move("cambridge", "16:21", [off(P['alewife'], 100, -450)], 30, "line")
-at("cambridge", "17:04", state="firing"); at("cambridge", "17:18", state="line")
-escort("cambridge", EAST, HOME[5:7], 14, -260)
+appear("cambridge", "13:40", off(GR, 300, -2600), "column", h=0); move("cambridge", "13:41", [off(GR, 200, -1400)], 20, "line")
+at("cambridge", "14:30", state="skirmish")
+escort("cambridge", EAST, HOME[:7], 42, 0)  # in the road behind the rear guard, where Mackenzie has them "most numerous"
 appear("pickering", "18:25", dry(off(P["winter"], -700, 600)), "column", h=150); move("pickering", "18:26", [dry(off(P['winter'], 0, 40))], 200, "line")
-LOSSES += [("essex", "16:35", 20), ("heath", "16:50", 14), ("cambridge", "17:15", 15), ("heath", "18:20", 8)]
+LOSSES += [("essex", "16:51", 20), ("heath", "17:05", 14), ("cambridge", "18:12", 15), ("heath", "18:40", 8)]
 
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
@@ -533,28 +536,28 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
 # `when` holds a clock time the sources record, or a phrase; without one the card gives the nearest hour. Quoted words
-# are as the research note quotes them from the search engine's extracts of the pages; the rest is paraphrase.
+# are the sources' own, as the research note quotes them; the rest is paraphrase.
 mid = lambda a, b: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)]
 CHAPTERS = [
-    (START, "The bottom of the Common", "Gage sends Lieutenant Colonel Francis Smith of the 10th to Concord with the garrison's eleven grenadier and ten light infantry companies, about 700 men by the park's count, Major John Pitcairn of the Marines his second. They gather at the bottom of the Common and cross the Back Bay to Lechmere Point by boat and barge, the Navy's twenty longboats making two trips. Lieutenant Barker of the 4th puts the crossing between ten and eleven. The moon, a little past full, rose about half past nine.", mid(CM, LM), 4000, 120, "between 10 and 11 PM"),
-    ("02:00", "The march from Lechmere Point", "About 700 have gathered at Lechmere Point since ten, by the Arlington Historical Society's count; an 1880 stone in East Cambridge says 800 landed \"near this spot\". \"At 2 o'clock we began our march,\" Barker writes. The replay takes them over the marsh to the Charlestown road, west to the road through Menotomy, and on toward Lexington.", [9300, -2300], 6000, 120, "2 o'clock"),
-    ("03:10", "Pitcairn goes ahead", "About three, as the column comes into Menotomy, Smith sends Pitcairn ahead with six light infantry companies to seize the bridges at Concord, and sends back to Boston for reinforcements. Pitcairn's report puts him within two miles of Lexington at three, which a walk to the Green by five cannot match; the replay keeps three o'clock at the Menotomy line.", [6400, 300], 5000, 120, "about 3 AM"),
-    ("04:56", "Lexington Green", "Captain John Parker's company stands on the Green in two lines, 77 men by one count and more than 70 by the park's. Pitcairn's light infantry halt at Vine Brook to load, come up the road and form. About five, at sunrise or just before it, a gun goes off, perhaps by accident; no one has settled whose. Eight Lexington men are killed and ten wounded, and the company scatters.", mid(GR, off(GR, 120, -20)), 1200, 10, "about 5 AM"),
-    ("05:10", "On to Concord", "Smith comes up with the grenadiers and the other four light companies, and in the replay the column goes on along the road to Concord about twenty past five, the light infantry in front.", mid(GR, off(GR, -2500, 300)), 5000, 120, None),
-    ("07:15", "Concord", "The column comes into Concord between seven and eight, the light infantry first. One militia company shows itself as the regulars come into the centre and withdraws without firing. The Concord men go back over the North Bridge to Punkatasset Hill, where some 400 to 500 gather under Colonel James Barrett.", [-10000, 6600], 3200, 60, "between 7 and 8"),
-    ("07:45", "The bridges and the Barrett farm", "At half past seven the light infantry hold the North Bridge, the park says. Captain Laurie keeps three companies there, 96 men; Captain Parsons of the 10th takes four over it and on to Colonel Barrett's farm, about two miles, where they find gun carriages and burn them; Captain Pole of the 10th holds the South Bridge, and his men knock the trunnions off three iron 24-pounders. The grenadiers search the town. Before nine the militia come down from Punkatasset to the Muster Field on David Brown's land, and Acton's minute company comes in.", [-11300, 6500], 4600, 60, "half past 7"),
-    ("09:20", "The North Bridge", "Smoke rises over the town. Believing the regulars are burning it, the militia, nearly 400, form a column with Captain Isaac Davis's Acton company at its head and Captain Brown's and Captain Miles's Concord minute companies behind, and march down on the bridge; Laurie's men draw back to its east side. At half past nine by the park's clock, eleven by another account, the two sides fire across the river. Davis and Abner Hosmer of Acton are killed and four men wounded; three regulars are killed and more wounded, and Laurie's companies fall back to the main body in the centre.", mid(BR, off(BR, 60, -40)), 1100, 10, "half past 9"),
-    ("09:40", "Parsons comes back", "In the replay the militia hold the east bank of the river. Parsons's four companies come back from the Barrett farm and over the North Bridge unmolested, Pole's from the South Bridge, and Smith waits in the centre until about noon.", [-11300, 6800], 4200, 120, "after the fight"),
-    ("12:10", "Meriam's Corner", "About noon Smith marches for Boston. Just over a mile out, at Meriam's Corner, the column draws in its flank guards to cross the bridge over Elm Brook, and some 400 men of Reading, Chelmsford and Billerica open fire, among them the Reading minute company of Captain John Brooks, 23. One count puts as many as 1,100 militia here, Concord's and Acton's among them.", mid(ME, off(ME, -700, 0)), 3000, 30, "about noon"),
-    ("12:40", "Brooks Hill", "About a mile on, men of Sudbury and Framingham who have gathered on Brooks Hill fire into the column from the south. In the replay Parsons's companies flank the road on the north, Pole's on the south and Laurie's bring up the rear; the sources read do not give the order.", mid(P['brooks'], off(P['brooks'], 300, 100)), 2200, 30, "early afternoon"),
-    ("12:55", "Elm Brook Hill", "At one o'clock, the marker says, about 1,500 militia against 700 regulars. Where the road bends at Elm Brook Hill, the place later called the Bloody Angle, Major Loammi Baldwin's Woburn men fire from the trees and walls on the north side. The park reckons about thirty of the day's British dead fell here, and four militia; Daniel Thompson of Woburn is killed near the Hartwell Tavern.", mid(P['grave_angle'], P['hartwell']), 1900, 20, "1 PM"),
-    ("13:20", "Parker's Revenge", "Captain Parker has brought the Lexington company back up the road it held at dawn, to the edge of a wood on the slope above it, the place the park calls Parker's Revenge. It fires into the column as it passes, and one account has Smith wounded in this last ambush.", mid(P['revenge'], off(P['revenge'], 0, -200)), 1800, 30, "early afternoon"),
-    ("13:40", "The Bluff and Fiske Hill", "Below the Bluff and on Fiske Hill, between a quarter to two and a quarter past by one timeline, the regulars come down the rocky hillside into the low ground and militia hidden behind trees, rocks and fence rails on Fiske Hill open fire, near Ebenezer Fiske's house.", mid(P['bluff'], P['fiske']), 2000, 30, "1:45 to 2:15"),
-    ("14:20", "Percy at Lexington", "Percy's brigade, about 1,000 men of the 4th, 23rd and 47th, the 1st Marines and two 6-pounders, left Boston about nine over the Neck, by Roxbury and the Great Bridge into Cambridge and up the road through Menotomy. It reaches Lexington between two and three, forms on a hill just east of the centre, and its guns hold the militia off. Smith's men come in behind its line. The Munroe Tavern is Percy's headquarters and a field hospital for about an hour and a half.", [-100, 4200], 3000, 60, "between 2 and 3"),
-    ("15:10", "The road to Menotomy", "In the middle of the afternoon Percy marches for Boston with about 1,700 regulars; the replay has Smith's men ahead and Percy's regiments behind. The militia who followed from Concord keep after the column, and more companies are coming in from the towns to the south and north.", [2400, 2800], 5000, 60, None),
-    ("15:55", "Menotomy", "The head of the column reaches the Foot of the Rocks about four. Militia of thirteen towns line both sides of the road through Menotomy; Percy puts out flanking parties, clears the houses and covers the march with his field pieces. At Jason Russell's house men of Beverly, Danvers, Lynn, Salem, Dedham and Needham are caught between the flankers and the column, and Russell is shot down and bayoneted on his own doorstep. More men die in Menotomy than anywhere else that day: 25 militia, ten or more of them at Russell's house and seven from Danvers, and about 40 regulars by one count.", mid(P['rocks'], P['menotomy']), 2600, 30, "about 4 PM"),
-    ("17:20", "Kent's Lane", "Near Cambridge Percy fears a trap at the Great Bridge, the way he came, and turns off the Cambridge road into what his own map calls \"Kent's Lane through which the Troops return'd from Concord\", for Charlestown. Heath is the ranking militia general on the field; in the replay his companies from the south and west, and the Cambridge men from near their own line, keep up the fire past Prospect Hill.", mid(P['kents'], P['union']), 4200, 60, "late afternoon"),
-    ("18:45", "Charlestown Neck", "The sun sets at a quarter to seven. Percy's column crosses Charlestown Neck and climbs Bunker Hill, arriving \"between 7 and 8 in the evening\" by his report, and Heath ends the pursuit outside Charlestown. Pickering's Essex regiment, some 700, comes in sight only as the last of the regulars are marching up the hill. Gage's return gives 73 regulars killed, 174 wounded and 26 missing; the park counts the militia's loss at 49 killed, 41 wounded and 5 missing.", mid(P['neck'], P['winter']), 3200, 60, "between 7 and 8"),
+    (START, "The bottom of the Common", "Gage sends Lieutenant Colonel Francis Smith of the 10th to Concord with the garrison's eleven grenadier and ten light infantry companies, roughly 700 men, Major John Pitcairn of the Marines his second. Lieutenant Barker of the 4th, who marched, counts about 600; Concord's minister heard 800. They gather at the foot of the Common and cross the Back Bay by boat to Lechmere Point, a mile and a quarter, \"between 10 and 11 o'clock\", Barker writes; the ferrying takes nearly three hours, the park says. The moon, a few days past full, rises about ten.", mid(CM, LM), 4000, 120, "between 10 and 11 PM"),
+    ("02:00", "The march from Lechmere Point", "They land in the marsh \"wet up to the knees\", Barker writes, and \"were halted in a dirty road and stood there 'till two o'clock in the morning waiting for provisions\". \"At 2 o'clock we began our March by wading through a very long ford up to our Middles.\" Coburn traces the road: over Willis Creek, past Piper's Tavern in what is now Union Square, where by moonlight soldiers read the sign aloud, along the Milk Row road and by Beech Street into the road through Menotomy.", [9300, -2300], 6000, 120, "2 o'clock"),
+    ("03:10", "Pitcairn goes ahead", "About three the column passes through Menotomy. In its centre, Coburn writes after Smith's report, Smith sends Major Pitcairn ahead with six light infantry companies, about 200 men by the park's count, to secure the bridges beyond Concord, and sends back to Gage for reinforcements. A two o'clock start cannot reach the centre of Menotomy by three; the replay keeps Barker's two o'clock and sends Pitcairn on at the Menotomy line. Which six went is not recorded; the replay sends Laurie's and Parsons's.", [6400, 300], 5000, 120, "about 3 AM"),
+    ("04:56", "Lexington Green", "Thaddeus Bowman rides in with word that the regulars are half a mile off, and Captain John Parker's company forms on the Green: 77 men by the park's count, sixty or seventy by Coburn's, 38 in the first line as Sylvanus Wood counted them. The light infantry halt at Vine Brook to load and come on, the 4th's and 10th's companies in front. About five a shot goes off from no one knows where. In less than three minutes eight Lexington men are killed and ten wounded; a man of the 10th is wounded, Barker writes, \"nobody else hurt\".", mid(GR, off(GR, 120, -20)), 1200, 10, "about 5 AM"),
+    ("05:10", "On to Concord", "Smith comes up with the grenadiers and the other light companies. The column fires a volley and huzzas, halts about twenty minutes, and marches on along the road to Concord as the sun rises.", mid(GR, off(GR, -2500, 300)), 5000, 120, None),
+    ("07:15", "Concord", "The column comes into Concord between seven and eight, Coburn reckons. Captain Brown's minute company, sent out along the road, turns back a hundred rods ahead of it, \"the fifes and drums of both forces playing\". The light infantry climb the ridge north of the road \"in one line, upon which the Yankies quitted it without firing\", Barker writes, and the grenadiers keep the road. The Concord men fall back over the North Bridge to Punkatasset Hill, about eight.", [-10000, 6600], 3200, 60, "between 7 and 8"),
+    ("07:45", "The bridges and the Barrett farm", "At half past seven, the park says, the light infantry take the North Bridge. Six companies cross it by the count of Barker, De Bernière and Gage; the park says seven. Captain Laurie of the 43rd keeps three there, 96 men, one at the bridge and the 4th's and 10th's on the hills beyond. Captain Parsons of the 10th takes the other three, about 120 men, almost two miles on to Colonel Barrett's farm, where they burn a few gun carriages. Captain Pole of the 10th, with about a hundred, holds the South Bridge from about eight. In the town the grenadiers destroy three cannon, gun carriages and about a hundred barrels of flour. About nine the militia come down from Punkatasset to Captain Brown's pasture, the Muster Field, and Acton's minute company comes in.", [-11300, 6500], 4600, 60, "half past 7"),
+    ("09:20", "The North Bridge", "About nine the militia see smoke rise over the town and believe the regulars are burning it. Some 400, the park reckons, form a column, Major John Buttrick and Lieutenant Colonel John Robinson of Westford at its head, Captain Isaac Davis's Acton company first, then the Concord minute companies, Lincoln's and Bedford's. Laurie's companies draw back over the bridge and form in the road. At half past nine by the park's clock, nearly ten by a deposition, the regulars fire. Davis and Abner Hosmer of Acton are killed and four men wounded, and Buttrick cries \"Fire, for God's sake, fire!\" Three regulars are killed and about nine wounded, four of the eight officers there among them, and Laurie's men break back toward the centre.", mid(BR, off(BR, 60, -40)), 1100, 10, "half past 9"),
+    ("09:40", "Parsons comes back", "The militia follow a few rods and take post behind a wall on the hill east of the road; others carry Davis and Hosmer back over the bridge. Smith comes out with two or three companies to meet Laurie's men, then turns back. Parsons's companies come back from the Barrett farm and over the bridge unmolested, about an hour after the fight by Barker's reckoning and at eleven by the park's. Pole's men take up the South Bridge planks and come in, and Smith rests his men in the centre for about two hours.", [-11300, 6800], 4200, 120, "after the fight"),
+    ("12:10", "Meriam's Corner", "About noon Smith marches for Boston, flanking companies out on both sides of the road. At half past twelve, a little more than a mile out at Meriam's Corner, the Reading, Chelmsford and Billerica companies, about 500 on Coburn's rolls, come in from the Bedford road, some of them under Major John Brooks. A flank guard of 80 or 100 comes down the hill, crosses a small bridge, faces about and fires a volley that goes high; the militia's answer kills two. Ensign Lister of the 10th is shot through the elbow. By Coburn's count 1,149 fresh men join the fight here.", mid(ME, off(ME, -700, 0)), 3000, 30, "about noon"),
+    ("12:55", "Brooks Hill", "At one, the park says, the Sudbury and Framingham companies, about 400 on Coburn's rolls, meet the column on Brooks Hill, where the Brooks Road comes in, and Captain Nathaniel Cudworth's Sudbury minute company attacks below the Brooks tavern. In the replay Parsons's companies flank the road on the north, Pole's on the south and Laurie's bring up the rear; which companies flanked is not recorded.", mid(P['brooks'], off(P['brooks'], 300, 100)), 2200, 30, "about 1 PM"),
+    ("13:20", "Elm Brook Hill", "Below Brooks Hill the road crosses Tanner Brook at Lincoln Bridge and turns sharply north-east through Elm Brook Hill for about 300 yards. Major Loammi Baldwin's Woburn companies, 180 to 200 men by the park's count and 255 on Coburn's rolls, wait there, and the column is caught \"between two fires\", Foster of Reading writes: \"Eight or more of their number were killed on the spot.\" The park puts it at half past one. Near the Hartwell houses beyond, the militia lose Daniel Thompson of Woburn, Nathaniel Wyman of Billerica and Captain Jonathan Wilson of Bedford.", mid(P['grave_angle'], P['hartwell']), 1900, 20, "about half past 1"),
+    ("13:45", "Parker's Revenge", "Captain Parker has brought the Lexington company, 140 men by Coburn's count, out along the road from Lexington. Near Tabitha Nelson's house, 600 yards west of the Bluff, it fires a heavy volley into the column and falls back to a wooded rise, where the light infantry flankers engage it.", mid(P['revenge'], off(P['revenge'], 0, -200)), 1800, 30, "early afternoon"),
+    ("13:57", "The Bluff and Fiske Hill", "The road turns round the Bluff and climbs Fiske Hill, and the fire grows furious, Coburn writes. Smith is shot through the leg. At Benjamin Fiske's house on the far slope James Hayward of Acton and a regular fire at each other and both fall. \"We began to run rather than retreat in order,\" De Bernière writes. Coburn puts the column past Fiske Hill by half past one; the park's half past one at Elm Brook Hill brings it here nearer two.", mid(P['bluff'], P['fiske']), 2000, 30, "early afternoon"),
+    ("14:20", "Percy at Lexington", "Percy's brigade, about 1,000 men of the 4th, 47th and 23rd, the 1st Marines and two 6-pounders, marched from Boston \"a quarter before 9\", Mackenzie of the 23rd writes, over the Neck, by Roxbury, Brookline and the Great Bridge and up the road through Menotomy. \"About 2 o'clk I met them retiring through the Town of Lexington,\" Percy reports. \"I immediately ordered the 2 field-pieces to fire at the Rebels, and drew up the Brigade on a height.\" The first shot goes through the meeting-house. Smith's men come in behind the line, and the Munroe Tavern is Percy's headquarters and hospital. Newton's three companies come in here.", [-100, 4200], 3000, 60, "half past 2"),
+    ("15:15", "The road to Menotomy", "\"About ¼ past 3, Earl Percy having come to a resolution of returning to Boston\", Mackenzie writes, the 23rd forms the rear guard and holds near half an hour while the column moves off. \"I ordered the Grenadiers and Lgt Infy to move off first, & covered them with my Brigade, sending out very strong flanking parties,\" Percy reports. He has about 1,800 regulars; by Coburn's count some 2,000 militia follow them out of Lexington.", [2400, 2800], 5000, 60, "a quarter past 3"),
+    ("16:25", "Menotomy", "The column is over the Lexington line not far from half past four, Coburn writes, and comes down past the Foot of the Rocks into Menotomy, where 1,779 more militia come in, from Danvers, Beverly, Lynn, Brookline, Watertown, Roxbury, Dedham, Needham, Medford, Malden and Menotomy itself. At Jason Russell's house the flankers catch men of Danvers; Russell is shot at his door and bayoneted, and seven Danvers men die inside. Twenty-five militia are killed in Menotomy, half the day's dead, and at least forty regulars.", mid(P['rocks'], P['menotomy']), 2600, 30, "about half past 4"),
+    ("17:45", "The turn for Charlestown", "The column crosses the Menotomy River into Cambridge between five and six, Coburn writes. Near Watson's house the flankers come up behind a party at a pile of casks and kill Isaac Gardner of Brookline and two Cambridge men. Percy will not risk the Great Bridge, \"which might either be broken down, or require to be forced\", Mackenzie writes, and \"where the roads separate, the Column took that to the left\", by Beech Street into Somerville. The bridge's planks were up and its far end held.", [7900, -1500], 4200, 60, "between 5 and 6"),
+    ("18:45", "Charlestown Neck", "The sun sets at a quarter to seven. Along the foot of Prospect Hill the fire is hot again and Percy turns his guns on the pursuers; James Miller of Charlestown is killed there. The column crosses Charlestown Neck and \"drew up on the heights just above ... about 7 oClock in the Evening\", Mackenzie writes; \"between 7 & 8 in the even\", Percy reports. Heath stops the pursuit at Charlestown Common. Pickering's Essex regiment, 700 by Frothingham's count and 300 by Coburn's, is on Winter Hill, too late. The regulars have lost 273 by the park's count, the militia 49 killed, 41 wounded and 5 missing.", mid(P['neck'], P['winter']), 3200, 60, "between 7 and 8"),
 ]
 events = [dict(t=fmt(sec(t)), title=a, text=b, at=list(at_), view=v, speed=sp, **({"when": w} if w else {})) for t, a, b, at_, v, sp, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
@@ -575,19 +578,22 @@ battle = dict(
                british=dict(name="British regulars (Smith, Pitcairn, Percy)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
     features=features, units=units, events=events,
     outcome={"result": "The regulars reached Concord, lost the North Bridge and fought their way back to Charlestown with Percy's relief", "losses": [
-        ["british", "273 by Gage's return: 73 killed, 174 wounded and 26 missing. The park reckons about thirty of the dead fell near Elm Brook Hill; the Arlington Historical Society puts 40 killed and 80 wounded in Menotomy."],
-        ["american", "95 by the park's count: 49 killed, 41 wounded and 5 missing; another count has 93, with 39 wounded. Eight killed and ten wounded on Lexington Green, two killed and four wounded at the North Bridge, four killed near Elm Brook Hill and 25 in Menotomy."]],
-        "note": "The clock times are the officers' and the park's, good to about half an hour. Between noon and Fiske Hill and between four and seven most of them are this replay's placement, and the militia's strengths by town are a split of the 3,960 engaged except where the story gives one. The research behind it was read through a search engine's extracts of the pages, not the books."},
+        ["british", "273 by the park's count: 73 killed, 174 wounded and 26 missing. Gage's return, as Coburn prints it, adds to 272: 65 killed, 180 wounded and 27 missing. Eight or more were killed at Elm Brook Hill by Foster's count, and at least forty in Menotomy by Coburn's."],
+        ["american", "95 by the park's count and Coburn's list: 49 killed, 41 wounded and 5 missing; Frothingham has 39 wounded. Eight killed and ten wounded on Lexington Green, two killed and four wounded at the North Bridge, three killed near Elm Brook Hill and 25 in Menotomy."]],
+        "note": "The clock times are the officers', the depositions' and the park's, good to about half an hour. After Elm Brook Hill, and between the Foot of the Rocks and Charlestown Neck, the replay places the column between the recorded times. The militia's strengths are Coburn's muster-roll counts by town, except at the North Bridge, where they are the park's 400."},
     sources=[
-        "National Park Service, <a href='https://www.nps.gov/mima/' target='_blank'>Minute Man National Historical Park</a>: 'April 19, 1775' (five o'clock at Lexington, Vine Brook, half past seven at the North Bridge), the North Bridge questions (96 men, half past nine, Parsons's return), 'Meriam's Corner', 'Governor John Brooks at the Fight at Meriam's Corner', 'Elm Brook Hill', 'The Bloody Bluff', 'Fiske Hill', 'Parker's Revenge', 'The Embattled British Column', 'Captain Isaac Davis', 'Captain David Brown of Concord', 'The Muster Field', and the places pages' points.",
-        "Don N. Hagist, <a href='https://allthingsliberty.com/2022/04/the-british-soldiers-who-marched-to-concord-april-19-1775/' target='_blank'>The British Soldiers Who Marched to Concord, April 19, 1775</a>, Journal of the American Revolution (2022): eleven grenadier and ten light infantry companies. 'Eyewitness to the British Retreat from Lexington: The Timothy Pickering Letter' (2019).",
-        "American Battlefield Trust: 'Lexington and Concord' (3,960 and 1,500 engaged), 'Lexington Green: First Blood in the Pre-Dawn Gloom', 'North Bridge: First Forcible Resistance', 'Three Men from Acton', 'Colonel James Barrett Farm', 'Munroe Tavern'.",
-        "Arlington Historical Society, <a href='https://arlingtonhistorical.org/learn/articles/the-battle-of-menotomy/' target='_blank'>The Battle of Menotomy</a> and the Jason Russell House timeline; Peabody Historical Society on Gideon Foster's company; Colonial Society of Massachusetts, April Meeting 1921, on Percy's brigade; Concord Museum, 'The Shot Heard Round the World: April 19, 1775'.",
-        "Percy's report of 20 April 1775 and his map (American Heritage, 'Discovered: the first maps of the American Revolution'); Lt. John Barker's diary, in E. E. Dana, <i>The British in Boston</i> (1924); Pitcairn's and Smith's reports to Gage; Frederick Mackenzie's diary, ed. Allen French, as summarised by Discover Concord and Emerging Revolutionary War. Discover Concord and the Reading Antiquarian Society on the militia companies.",
-        "Weather and moon: Blue Hill Observatory, 'The weather on April 19, 1775'; Christian Science Monitor, 'Revolutionary Moon' (1992); Astronomy.com, 'Moonlight and Paul Revere'. Sunrise 5:13 and sunset 6:45, local mean time, from the NOAA solar formulae for Lexington.",
+        "Frank Warren Coburn, <a href='https://archive.org/details/thebattleofapril49742gut' target='_blank'>The Battle of April 19, 1775, in Lexington, Concord, Lincoln, Arlington, Cambridge, Somerville and Charlestown</a> (Lexington, 1912): the night road and Percy's road home, the times in Concord, Menotomy and Cambridge, the companies by town from the muster rolls, the losses by town, and Gage's return of the British losses from the London Gazette.",
+        "Richard Frothingham, <a href='https://archive.org/details/historyofsiegeof00frot_0' target='_blank'>History of the Siege of Boston</a> (Boston, 1849): the depositions' times, the six light companies at the North Bridge, Foster's account of Meriam's Corner and the woods beyond, Prospect Hill, Heath at Charlestown Common and Pickering's 700.",
+        "Lt. John Barker, 4th, 'A British Officer in Boston in 1775', <a href='https://archive.org/details/sim_atlantic_1877-04_39_234' target='_blank'>Atlantic Monthly</a> 39 (April 1877), the diary later edited by E. E. Dana as <i>The British in Boston</i> (1924).",
+        "Frederick Mackenzie, 23rd, <a href='https://archive.org/details/britishfusilieri0000mack' target='_blank'>A British Fusilier in Revolutionary Boston</a>, ed. Allen French (1926): the brigade order, Percy's order of march, the halt at Lexington and the rear guard.",
+        "Percy to Gage, 20 April 1775, and his draft, in <a href='https://archive.org/details/cu31924032740585' target='_blank'>Letters of Hugh, Earl Percy, from Boston and New York</a>, ed. C. K. Bolton (Boston, 1902).",
+        "Allen French, <a href='https://archive.org/details/bub_gb_LdorAAAAIAAJ' target='_blank'>The Day of Concord and Lexington</a> (Boston, 1925): the embarkation at moonrise, the landing, and the six companies at the North Bridge.",
+        "National Park Service, Minute Man National Historical Park: <a href='https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm' target='_blank'>April 19, 1775</a>, the timeline after Douglas Sabin's historiographical study, with Foster, Lister, Sutherland and Thaddeus Blood; and the place pages for Elm Brook Hill, the Bloody Bluff, Fiske Hill and the Muster Field, with Laurie's account.",
+        "Don N. Hagist, <a href='https://allthingsliberty.com/2022/04/the-british-soldiers-who-marched-to-concord-april-19-1775/' target='_blank'>The British Soldiers Who Marched to Concord, April 19, 1775</a>, Journal of the American Revolution (2022): eleven grenadier and ten light infantry companies, roughly 700 men.",
+        "Sun and moon computed for Lexington from the Astronomical Almanac's low-precision formulae: sunrise 5:13 and sunset 6:45, local mean time, and moonrise 9:53 the night before. The weather is Rev. Mr. Marett's 'Fair, windy, and cold', in Frothingham.",
         "Places: the park's points; Wikipedia's for the Battle Green, the Munroe Tavern, the Jason Russell House, Wright's Tavern, Punkatasset Hill, the Barrett farm, the Noah Brooks Tavern and the Great Bridge; the Historical Marker Project's for the Foot of the Rocks; battles/bunker-hill for Charlestown Neck and Bunker Hill.",
         "Terrain: " + T["source"] + ", 10 m, sampled to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
-        "What is reconstructed: the roads follow the modern streets through the anchors within 200 to 300 m; the night road from Lechmere Point, Kent's Lane and the road through Somerville within 300 m. The Concord, Sudbury and Assabet are traced along the DEM's valley floor, and the South Bridge is put where Main Street meets the Sudbury. Which six light companies went ahead with Pitcairn, and the light companies' strengths but Laurie's, are inferred; so is the order of march back. Every militia strength not given in the story is the note's split of the 3,960 engaged, and the losses on the map are the totals placed by the note. Not read: Fischer, <i>Paul Revere's Ride</i> (1994); Coburn, <i>The Battle of April 19, 1775</i> (1912); Frothingham (1849); the depositions.",
+        "What is reconstructed: the roads follow the modern streets through the anchors within 200 to 300 m, along the routes Coburn gives. The Concord, Sudbury and Assabet are traced along the DEM's valley floor, and the South Bridge is put where Main Street meets the Sudbury. Which six light companies went ahead with Pitcairn, which companies flanked the road back, Percy's regiments' strengths, the militia's paths across the fields and the losses on the map by unit are inferred. Not read: Fischer, <i>Paul Revere's Ride</i> (1994), in copyright; the 1775 depositions and Pitcairn's and Smith's reports in their own printings.",
     ],
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
