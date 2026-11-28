@@ -5,7 +5,7 @@
 # Every place is kept in latitude and longitude and converted once; anchors are the research note's (issue #103), and every
 # place it gives at 200 m or worse is labelled "about here". Clock times are the task force's zone time, UTC+12, the clock
 # of Alexander's Across the Reef.
-import json, math, datetime as dt
+import json, math, re, datetime as dt
 HERE = "battles/tarawa/"
 LAT0, LON0 = 1.3608, 172.9362
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
@@ -231,24 +231,24 @@ TREES_CLEAR = [[list(p) for p in [TAXI_W, APEX, TAXI_E]]]
 LOOSE = dict(loose=True)
 OOB = [
     ("hawkins", "us", "Hawkins", "Scout-Sniper Platoon, 2nd Marines, with a squad of engineers (drawn as 40)", "1st Lt. William D. Hawkins", "infantry", 40, LOOSE),
-    ("ik32", "us", "3/2", "3rd Battalion, 2nd Marines: I and K Companies, landed in amtracs on Red 1", "Maj. John F. Schoettel", "infantry", 500, LOOSE),
+    ("ik32", "us", "LT 3/2", "3rd Battalion, 2nd Marines: I and K Companies, landed in amtracs on Red 1", "Maj. John F. Schoettel", "infantry", 500, LOOSE),
     ("ryan", "us", "Ryan", "L Company, 3/2, and the strays who joined it: 'Ryan's Orphans'", "Maj. Michael P. Ryan", "infantry", 200, LOOSE),
-    ("hq32", "us", "3/2 HQ", "3rd Battalion, 2nd Marines: headquarters and fourth wave, afloat till sunset", "Maj. John F. Schoettel", "infantry", 250, LOOSE),
-    ("efg22", "us", "2/2", "2nd Battalion, 2nd Marines: E, F and G Companies, landed in amtracs on Red 2", "Lt. Col. Herbert R. Amey Jr. (killed); Lt. Col. Walter Jordan", "infantry", 400, LOOSE),
-    ("hq22", "us", "2/2 HQ", "2nd Battalion, 2nd Marines: headquarters and fourth wave, which waded in", "Lt. Col. Walter Jordan", "infantry", 300, LOOSE),
-    ("efg28", "us", "2/8", "2nd Battalion, 8th Marines: E, F and G Companies, landed in amtracs on Red 3", "Maj. Henry P. Crowe", "infantry", 500, LOOSE),
+    ("hq32", "us", "Schoettel", "3rd Battalion, 2nd Marines: headquarters and fourth wave, afloat till sunset", "Maj. John F. Schoettel", "infantry", 250, LOOSE),
+    ("efg22", "us", "LT 2/2", "2nd Battalion, 2nd Marines: E, F and G Companies, landed in amtracs on Red 2", "Lt. Col. Herbert R. Amey Jr. (killed); Lt. Col. Walter Jordan", "infantry", 400, LOOSE),
+    ("hq22", "us", "Jordan", "2nd Battalion, 2nd Marines: headquarters and fourth wave, which waded in", "Lt. Col. Walter Jordan", "infantry", 300, LOOSE),
+    ("efg28", "us", "LT 2/8", "2nd Battalion, 8th Marines: E, F and G Companies, landed in amtracs on Red 3", "Maj. Henry P. Crowe", "infantry", 500, LOOSE),
     ("hq28", "us", "Crowe", "2nd Battalion, 8th Marines: Crowe's fourth wave, which waded in", "Maj. Henry P. Crowe", "infantry", 300, LOOSE),
     ("shoup", "us", "Shoup", "2nd Marines' command group (drawn as 30)", "Col. David M. Shoup", "infantry", 30, LOOSE),
-    ("kyle", "us", "1/2", "1st Battalion, 2nd Marines, the regimental reserve", "Maj. Wood B. Kyle", "infantry", 500, LOOSE),
-    ("lt38", "us", "3/8", "3rd Battalion, 8th Marines", "Maj. Robert H. Ruud", "infantry", 900, LOOSE),
+    ("kyle", "us", "LT 1/2", "1st Battalion, 2nd Marines, the regimental reserve", "Maj. Wood B. Kyle", "infantry", 500, LOOSE),
+    ("lt38", "us", "LT 3/8", "3rd Battalion, 8th Marines", "Maj. Robert H. Ruud", "infantry", 900, LOOSE),
     ("rixab", "us", "1/10", "1st Battalion, 10th Marines: two sections each of A and B Batteries, 75 mm pack howitzers", "Lt. Col. Presley M. Rixey", "artillery", 80, dict(guns=4)),
     ("rixc", "us", "1/10 C", "1st Battalion, 10th Marines: three sections of C Battery, 75 mm pack howitzers", "Lt. Col. Presley M. Rixey", "artillery", 60, dict(guns=3)),
     ("sh3", "us", "Shermans", "C Company, Medium Tanks: the Shermans for Red 3 ('Colorado')", "", "armor", 4, {}),
     ("sh1", "us", "Shermans", "C Company, Medium Tanks: the Shermans for Red 1 ('China Gal', 'Cecilia')", "", "armor", 6, {}),
-    ("hays", "us", "1/8", "1st Battalion, 8th Marines, the division reserve", "Maj. Lawrence C. Hays Jr.", "infantry", 900, LOOSE),
-    ("jones", "us", "1/6", "1st Battalion, 6th Marines", "Maj. William K. Jones", "infantry", 900, LOOSE),
+    ("hays", "us", "LT 1/8", "1st Battalion, 8th Marines, the division reserve", "Maj. Lawrence C. Hays Jr.", "infantry", 900, LOOSE),
+    ("jones", "us", "LT 1/6", "1st Battalion, 6th Marines", "Maj. William K. Jones", "infantry", 900, LOOSE),
     ("light", "us", "Light tanks", "B Company, 2nd Tank Battalion: a platoon of light tanks", "", "armor", 6, {}),
-    ("mcleod", "us", "3/6", "3rd Battalion, 6th Marines", "Lt. Col. Kenneth F. McLeod", "infantry", 900, LOOSE),
+    ("mcleod", "us", "LT 3/6", "3rd Battalion, 6th Marines", "Lt. Col. Kenneth F. McLeod", "infantry", 900, LOOSE),
     ("ringgold", "us", "Ringgold", "USS Ringgold (DD 500), destroyer, in the lagoon (station about here)", "", "ship", 1, dict(guns=5, length=115)),
     ("dashiell", "us", "Dashiell", "USS Dashiell (DD 659), destroyer, in the lagoon (station about here)", "", "ship", 1, dict(guns=5, length=115)),
     ("doyen", "us", "Doyen", "USS Doyen (APA 1), attack transport, receiving ship for the wounded (station about here)", "", "ship", 1, dict(length=125)),
@@ -329,6 +329,7 @@ def hull(c, h, L, W):  # a craft's outline, bow toward compass heading h
     return [[round(c[0] + a * s + b * co, 1), round(c[1] + a * co - b * s, 1)] for a, b in [(-L / 2, -W / 2), (L / 2 - L / 6, -W / 2), (L / 2, 0), (L / 2 - L / 6, W / 2), (-L / 2, W / 2)]]
 
 # ---- the landings [the note §6.1] ----
+# A unit fires only while a fight the sources record goes on, so the time-lapse can hurry the hours between.
 # One landing a wave on a beach. The amtracs run in at 2.5 knots, between their speed over the lagoon (3.1 to 3.9 knots
 # from the line at 08:24 to the beaches at 09:10 to 09:22) and their crawl over the reef [INF]. The three amtrac waves are
 # split a third to each beach, 29 amtracs a beach [INF]. Boats stop at the reef's edge, where the men get out and wade.
@@ -372,6 +373,7 @@ go("efg28", D(20, "09:30"), D(20, "09:45"), [off(RED3_IN, 30, -120)], h=180, sta
 lose("ik32", D(20, "09:20"), D(20, "11:15"), 220)  # half lost in the first two hours [ATR]
 lose("efg22", D(20, "09:30"), D(20, "11:00"), 110); lose("efg22", D(20, "11:00"), D(20, "18:00"), 70)
 lose("hq22", D(20, "10:00"), D(20, "18:00"), 70); lose("efg28", D(20, "09:45"), D(20, "18:00"), 95); lose("hq28", D(20, "09:26"), D(20, "18:00"), 40)
+for id in ("ik32", "efg28", "efg22", "hq22", "ryan"): at(id, D(20, "10:45"), state="line")
 # Shoup: from his boat to an amtrac, disabled; waist-deep at the pier; ashore at noon, his CP 50 yards in [ATR]
 appear("shoup", D(20, "10:20"), off(P['pier_end'], 8, -30), 180, state="column")
 go("shoup", D(20, "10:21"), D(20, "11:50"), [off(P['pier_root'], 8, 40)], h=180, state="line", moving="column")
@@ -381,8 +383,8 @@ go("shoup", D(20, "11:51"), D(20, "12:00"), [CP], h=180)
 appear("sh3", D(20, "10:40"), edge_north(P['pier_end'][0] + 110), 180, state="column")
 go("sh3", D(20, "10:41"), D(20, "11:25"), [off(RED3_IN, 20, 60)], h=180, state="line")
 go("sh3", D(20, "11:26"), D(20, "11:45"), [off(RED3_IN, 40, -150)], h=180, state="firing")
-lose("sh3", D(20, "11:45"), D(20, "13:30"), 3)  # lost piecemeal; 'Colorado' left [ATR]
-at("sh3", D(20, "13:31"), state="line")
+lose("sh3", D(20, "11:45"), D(20, "12:30"), 3)  # lost piecemeal; 'Colorado' left [ATR]
+at("sh3", D(20, "12:31"), state="line")
 appear("sh1", D(20, "10:40"), edge_north(P['cove'][0] - 40), 180, state="column")
 go("sh1", D(20, "10:41"), D(20, "11:30"), [off(P['cove'], -40, 80)], h=180, state="line")
 go("sh1", D(20, "11:40"), D(20, "12:45"), [off(P['beak'], 120, 160), off(P['beak'], -150, 130), off(P['beak'], -300, -60), inland(off(P['beak'], -230, -180), 40)], h=150, state="line")
@@ -391,25 +393,26 @@ lose("sh1", D(20, "11:50"), D(20, "12:45"), 4)  # four founder in shell holes in
 landing("1/2's amtracs, Red 2", "lvt", "red2", 12, D(20, "11:45"), D(20, "12:00"), ["kyle"])
 KYLE0 = inland(off(P['pier_root'], -110, 0), 30)
 ashore("kyle", D(20, "12:05"), KYLE0, h=180, state="firing", men=430)
-go("kyle", D(20, "12:10"), D(20, "12:45"), [off(KYLE0, 0, -90)], h=180, state="firing", moving="skirmish")
+go("kyle", D(20, "12:10"), D(20, "12:45"), [off(KYLE0, 0, -90)], h=180, state="line", moving="skirmish")
 lose("kyle", D(20, "13:00"), D(20, "18:00"), 80); lose("kyle", D(20, "18:00"), D(21, "06:00"), -200)  # C and Weapons come in by morning [ATR; INF]
 lose("ryan", D(20, "12:05"), D(20, "12:20"), -113)
 # Ruud's 3/8 wades 600 yards: seventy percent of K and L's first wave fall; he leads the remnants ashore at 17:30 [ATR]
 landing("3/8's boats, Red 3", "boat", "red3w", 24, D(20, "11:30"), D(20, "12:30"), ["lt38"])
 LT38 = inland(off(P['pier_root'], 60, 0), 30)
-ashore("lt38", D(20, "12:45"), LT38, h=180, state="firing", men=600)
+ashore("lt38", D(20, "12:45"), LT38, h=180, state="line", men=600)
 lose("lt38", D(20, "17:30"), D(20, "17:45"), -150)
 go("lt38", D(20, "17:50"), D(20, "18:20"), [off(LT38, 40, -150)], h=150, state="line")
 # Jordan's attack to the airstrip [ATR], about 13:00 to 14:00 [INF]
-go("hq22", D(20, "13:00"), D(20, "14:00"), [off(last("hq22"), 20, -170)], h=180, state="firing", moving="skirmish")
-go("efg22", D(20, "13:00"), D(20, "14:00"), [off(last("efg22"), -60, -150)], h=180, state="firing", moving="skirmish")
+go("hq22", D(20, "13:00"), D(20, "13:40"), [off(last("hq22"), 20, -170)], h=180, state="line", moving="skirmish")
+go("efg22", D(20, "13:00"), D(20, "13:40"), [off(last("efg22"), -60, -150)], h=180, state="line", moving="skirmish")
 # Ryan, with two tanks, 500 yards beyond Red 1 by 14:15, then back to a perimeter he can hold [ATR]
 lose("sh1", D(20, "13:00"), D(20, "13:30"), 1)  # the Japanese light tank's last round [ATR]
 RYAN_FAR = inland(off(P['sw'], 0, 220), 140)
-go("ryan", D(20, "12:30"), D(20, "14:15"), [RYAN_FAR], h=180, state="firing", moving="skirmish")
-go("sh1", D(20, "12:50"), D(20, "14:15"), [off(RYAN_FAR, 60, 40)], h=180, state="firing")
-go("ryan", D(20, "15:45"), D(20, "16:45"), [inland(off(P['beak'], -230, -230), 110)], h=150, state="line", moving="retreat")
-go("sh1", D(20, "15:45"), D(20, "16:45"), [inland(off(P['beak'], -230, -300), 120)], h=150, state="line")
+go("ryan", D(20, "13:15"), D(20, "14:15"), [RYAN_FAR], h=180, state="firing", moving="skirmish")
+go("sh1", D(20, "13:15"), D(20, "14:15"), [off(RYAN_FAR, 60, 40)], h=180, state="firing")
+at("ryan", D(20, "14:45"), state="line"); at("sh1", D(20, "14:45"), state="line")
+go("ryan", D(20, "16:00"), D(20, "16:45"), [inland(off(P['beak'], -230, -230), 110)], h=150, state="line", moving="retreat")
+go("sh1", D(20, "16:00"), D(20, "16:45"), [inland(off(P['beak'], -230, -300), 120)], h=150, state="line")
 # 1/10's pack howitzers: two sections each of A and B in amtracs by late afternoon, C's three at twilight [ATR]
 landing("1/10's amtracs, Red 2", "lvt", "red2e", 4, D(20, "16:30"), D(20, "16:45"), ["rixab"])
 landing("C Battery's boats, Red 2", "boat", "red2e", 3, D(20, "17:30"), D(20, "17:40"), ["rixc"])
@@ -423,63 +426,67 @@ ashore("hq32", D(20, "18:20"), inland(off(P['r1r2'], 120, 0), 30), h=230)
 # Hays's 1/8 lands on Red 2 at 06:15, its boats on the reef; half his team reaches Shoup by 08:00 [ATR]
 landing("1/8's boats, Red 2", "boat", "red2", 24, D(21, "06:10"), D(21, "06:25"), ["hays"])
 HAYS0 = inland(off(P['r1r2'], 180, 0), 30)
-ashore("hays", D(21, "07:30"), HAYS0, h=270, state="firing", men=560)
+ashore("hays", D(21, "06:50"), HAYS0, h=270, state="firing", men=560)
 fire("rixab", D(21, "06:15"), D(21, "08:00"))
-go("hawkins", D(21, "06:15"), D(21, "07:30"), [inland(off(P['r1r2'], 120, 0), 35)], h=270, state="firing", moving="charge")
-lose("hawkins", D(21, "06:30"), D(21, "07:30"), 10)
-go("hays", D(21, "08:00"), D(21, "17:00"), [off(HAYS0, -90, -20)], h=270, state="firing", moving="skirmish")
+go("hawkins", D(21, "06:15"), D(21, "07:00"), [inland(off(P['r1r2'], 120, 0), 35)], h=270, state="firing", moving="charge")
+lose("hawkins", D(21, "06:30"), D(21, "07:00"), 10)
+at("hawkins", D(21, "07:30"), state="line")
+go("hays", D(21, "08:00"), D(21, "09:00"), [off(HAYS0, -90, -20)], h=270, state="firing", moving="skirmish")
+at("hays", D(21, "09:30"), state="line")
 lose("hays", D(21, "08:00"), D(21, "18:00"), 30)
 # Schoettel works west round the re-entrant to his companies [ATR; route INF]
-go("hq32", D(21, "09:00"), D(21, "15:00"), [off(last("hq32"), 0, -230), off(P['cove'], -60, -230), off(RED1_IN, 40, -90)], h=120, state="line")
+go("hq32", D(21, "12:00"), D(21, "14:00"), [off(last("hq32"), 0, -230), off(P['cove'], -60, -230), off(RED1_IN, 40, -90)], h=120, state="line")
 # Ryan seizes Green Beach from 11:20, after the destroyers fire on the south-west [ATR]
 SW_IN = inland(off(P['sw'], 30, 30), 90)
 lose("sh1", D(21, "05:00"), D(21, "05:30"), -1)  # 'Cecilia' repaired in the night [ATR]
 go("ryan", D(21, "11:20"), D(21, "12:20"), [off(RYAN_FAR, 0, -40), SW_IN], h=180, state="line", moving="charge")
 go("sh1", D(21, "11:20"), D(21, "12:20"), [off(SW_IN, 60, 40)], h=180, state="firing")
 at("sh1", D(21, "12:30"), state="line")
-# Kyle and Jordan across the airstrip to the south shore [ATR], about noon [INF]
+# Kyle and Jordan across the airstrip to the south shore [ATR], by about 13:00 [INF]
 SOUTH = inland(off(P['contact'], 0, 0), 60)
-go("kyle", D(21, "09:00"), D(21, "13:00"), [off(SOUTH, 40, 0)], h=180, state="firing", moving="skirmish")
-go("hq22", D(21, "09:30"), D(21, "13:00"), [off(SOUTH, -70, 60)], h=180, state="line")
-go("efg22", D(21, "09:30"), D(21, "13:00"), [off(SOUTH, 120, 70)], h=180, state="line")
-lose("kyle", D(21, "09:00"), D(21, "15:00"), 150); lose("efg22", D(21, "06:00"), D(21, "13:00"), 110)  # "Only 50 men could be accounted for" [ATR]
+go("kyle", D(21, "11:45"), D(21, "13:00"), [off(SOUTH, 40, 0)], h=180, state="firing", moving="skirmish")
+go("hq22", D(21, "12:00"), D(21, "13:00"), [off(SOUTH, -70, 60)], h=180, state="line")
+go("efg22", D(21, "12:00"), D(21, "13:00"), [off(SOUTH, 120, 70)], h=180, state="line")
+at("kyle", D(21, "13:30"), state="line")
+lose("kyle", D(21, "11:45"), D(21, "15:00"), 150); lose("efg22", D(21, "06:00"), D(21, "13:00"), 110)  # "Only 50 men could be accounted for" [ATR]
 lose("ik32", D(21, "06:00"), D(21, "18:00"), 20); lose("lt38", D(21, "06:00"), D(21, "18:00"), 60); lose("efg28", D(21, "06:00"), D(21, "18:00"), 40)
 # Jones's 1/6 by rubber boat to Green Beach, ashore at 18:00; six light tanks follow from the reef [ATR]
 landing("1/6's boats and rafts, Green Beach", "boat", "green", 20, D(21, "17:20"), D(21, "17:35"), ["jones"], h=90)
 JONES0 = inland(off(P['sw'], 0, 400), 70)
 ashore("jones", D(21, "18:00"), JONES0, h=90)
-go("jones", D(21, "18:30"), D(21, "19:30"), [inland(off(P['sw'], 140, 60), 110)], h=90, state="line")
-appear("light", D(21, "18:30"), edge_west(P['sw'][1] + 380), 90, state="column")
-go("light", D(21, "18:31"), D(21, "19:45"), [inland(off(P['sw'], 0, 380), 50)], h=90, state="line")
+go("jones", D(21, "18:20"), D(21, "19:00"), [inland(off(P['sw'], 140, 60), 110)], h=90, state="line")
+appear("light", D(21, "18:15"), edge_west(P['sw'][1] + 380), 90, state="column")
+go("light", D(21, "18:16"), D(21, "19:00"), [inland(off(P['sw'], 0, 380), 50)], h=90, state="line")
 
 # ---- 22 November ----
-fire("hays", D(22, "07:00"), D(22, "07:30"), state="firing")
-go("hays", D(22, "07:30"), D(22, "18:00"), [off(last("hays"), -60, -180)], h=300, state="firing", moving="skirmish")
+go("hays", D(22, "07:00"), D(22, "09:00"), [off(last("hays"), -60, -180)], h=300, state="firing", moving="skirmish")
+at("hays", D(22, "09:30"), state="line")
 lose("hays", D(22, "07:00"), D(22, "18:00"), 50)
 # 1/6 along the south shore from 08:00, a platoon's front, with Ryan's two Shermans; 1/2 met at 11:00 [ATR]
 go("jones", D(22, "08:00"), D(22, "11:00"), [off(SOUTH, -150, 30)], h=90, state="line", moving="charge")
-go("sh1", D(22, "07:30"), D(22, "11:00"), [off(SOUTH, -100, 90)], h=90, state="firing")
+go("sh1", D(22, "07:30"), D(22, "11:00"), [off(SOUTH, -100, 90)], h=90, state="line")
 lose("jones", D(22, "08:00"), D(22, "11:00"), 40)
 # the 8th Marines: the coconut-log emplacement and the steel pillbox at 09:30, then the bombproof [ATR]
 go("efg28", D(22, "08:30"), D(22, "09:30"), [off(P['coconut'], -40, -10)], h=90, state="firing", moving="charge")
 go("sh3", D(22, "08:30"), D(22, "09:30"), [off(P['pillbox'], -50, 0)], h=90, state="firing")
-go("lt38", D(22, "09:30"), D(22, "11:00"), [off(P['bombproof'], -70, -20)], h=90, state="firing", moving="charge")
+go("lt38", D(22, "09:30"), D(22, "10:30"), [off(P['bombproof'], -70, -20)], h=90, state="firing", moving="charge")
+for id in ("efg28", "sh3", "lt38"): at(id, D(22, "11:30"), state="line")
 lose("efg28", D(22, "08:30"), D(22, "12:00"), 60); lose("lt38", D(22, "09:30"), D(22, "12:00"), 70)
 # 3/6 streams ashore on Green Beach, established by 11:00 [ATR]
 landing("3/6's boats, Green Beach", "boat", "green", 24, D(22, "08:30"), D(22, "10:00"), ["mcleod"], h=90)
 ashore("mcleod", D(22, "11:00"), inland(off(P['sw'], 0, 340), 120), h=90)
-go("light", D(22, "11:00"), D(22, "12:00"), [inland(off(P['sw'], 0, 300), 170)], h=90, state="line")
+go("light", D(22, "11:00"), D(22, "11:30"), [inland(off(P['sw'], 0, 300), 170)], h=90, state="line")
 # 13:30: 1/6 through Kyle's lines along the south shore, the 8th Marines along the north; night lines [ATR]
 LINE_D2 = inland(P['line_d2'], 90)
-go("jones", D(22, "13:30"), D(22, "17:30"), [off(LINE_D2, -350, 0), LINE_D2], h=90, state="line", moving="skirmish")
-go("sh1", D(22, "13:30"), D(22, "17:30"), [off(LINE_D2, -90, 60)], h=90, state="line")
-lose("jones", D(22, "13:30"), D(22, "17:30"), 60)
-go("efg28", D(22, "13:30"), D(22, "17:00"), [inland(off(P['r3_end'], 0, 0), 60)], h=110, state="line", moving="skirmish")
-go("sh3", D(22, "13:30"), D(22, "17:00"), [inland(off(P['r3_end'], -110, 0), 120)], h=110, state="line")
-go("lt38", D(22, "13:30"), D(22, "17:00"), [inland(off(P['r3_end'], -200, 0), 170)], h=110, state="line", moving="skirmish")
-go("hq28", D(22, "14:00"), D(22, "17:00"), [inland(off(P['r3_end'], -330, 0), 90)], h=110, state="line")
-lose("efg28", D(22, "13:30"), D(22, "17:00"), 50); lose("lt38", D(22, "13:30"), D(22, "17:00"), 50)
-go("mcleod", D(22, "13:30"), D(22, "18:00"), [off(SOUTH, 80, 60), off(LINE_D2, -500, 40)], h=90, state="line")
+go("jones", D(22, "13:30"), D(22, "16:30"), [off(LINE_D2, -350, 0), LINE_D2], h=90, state="line", moving="skirmish")
+go("sh1", D(22, "13:30"), D(22, "16:30"), [off(LINE_D2, -90, 60)], h=90, state="line")
+lose("jones", D(22, "13:30"), D(22, "16:30"), 60)
+go("efg28", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], 0, 0), 60)], h=110, state="line", moving="skirmish")
+go("sh3", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -110, 0), 120)], h=110, state="line")
+go("lt38", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -200, 0), 170)], h=110, state="line", moving="skirmish")
+go("hq28", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -330, 0), 90)], h=110, state="line")
+lose("efg28", D(22, "13:30"), D(22, "16:00"), 50); lose("lt38", D(22, "13:30"), D(22, "16:00"), 50)
+go("mcleod", D(22, "14:00"), D(22, "16:30"), [off(SOUTH, 80, 60), off(LINE_D2, -500, 40)], h=90, state="line")
 # the night's counterattacks on 1/6's A and B Companies: 19:30, 23:00, 03:00, and 04:00 with some 300 [ATR]
 fire("rixab", D(22, "19:30"), D(23, "05:00")); fire("rixc", D(22, "19:30"), D(23, "05:00"))
 at("jones", D(22, "19:30"), state="firing"); at("jones", D(22, "21:30"), state="line"); at("jones", D(22, "23:00"), state="firing")
@@ -501,36 +508,43 @@ at("j_ca2", D(23, "05:01"), state="hidden")
 # ---- 23 November ----
 # 3/6 passes through 1/6 and drives to the tail's end by 13:00, with the tanks [ATR]
 TAIL_PATH = [inland(off(P['rw_loop'], 300, -150), 120), inland(P['se_guns'], 40), inland(off(P['se_guns'], 450, -280), 40), inland(off(P['tail_end'], -60, 40), 15)]
-go("mcleod", D(23, "06:30"), D(23, "07:45"), [off(LINE_D2, -60, 40)], h=110, state="line")
+go("mcleod", D(23, "07:00"), D(23, "07:50"), [off(LINE_D2, -60, 40)], h=110, state="line")
 go("mcleod", D(23, "08:00"), D(23, "13:00"), TAIL_PATH, h=120, state="line", moving="skirmish")
 lose("mcleod", D(23, "08:00"), D(23, "13:00"), 34)
 for id, dx in (("sh1", -40), ("sh3", 40), ("light", -80)):
     go(id, D(23, "07:00"), D(23, "07:50"), [off(LINE_D2, dx, 20 if id != "light" else -40)], h=110, state="line")
-    go(id, D(23, "08:00"), D(23, "13:00"), [off(p, dx / 2, 0) for p in TAIL_PATH[:-1]] + [off(TAIL_PATH[-1], -120, 70)], h=120, state="line")
+    go(id, D(23, "08:00"), D(23, "13:00"), TAIL_PATH[:-1] + [off(TAIL_PATH[-1], -120, 70)], h=120, state="line")
 # 1/8 from the east, 3/2 from the west and south, on the re-entrant: all over by 13:00 [ATR]
-go("hays", D(23, "08:00"), D(23, "13:00"), [off(GARRISON['j_reent'], 70, -20)], h=270, state="firing", moving="skirmish")
-go("ik32", D(23, "08:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -90, 30)], h=110, state="firing", moving="skirmish")
-go("hq32", D(23, "08:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -30, -110)], h=20, state="firing", moving="skirmish")
-lose("hays", D(23, "08:00"), D(23, "13:00"), 30); lose("ik32", D(23, "08:00"), D(23, "13:00"), 20)
+go("hays", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], 70, -20)], h=270, state="firing", moving="skirmish")
+go("ik32", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -90, 30)], h=110, state="firing", moving="skirmish")
+go("hq32", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -30, -110)], h=20, state="firing", moving="skirmish")
+lose("hays", D(23, "10:00"), D(23, "13:00"), 30); lose("ik32", D(23, "10:00"), D(23, "13:00"), 20)
 for id in ("hays", "ik32", "hq32"): at(id, D(23, "13:05"), state="line")
 
-# ---- the Japanese: each sector fires on the landings and falls as the Marines reach it [the note §2.2; INF] ----
-for id, t in (("j_reent", D(20, "09:05")), ("j_beak", D(20, "09:05")), ("j_red2", D(20, "09:15")), ("j_red3", D(20, "09:15")), ("j_green", D(20, "09:40"))):
-    at(id, t, state="firing")
-lose("j_beak", D(20, "09:10"), D(20, "14:15"), 80); lose("j_beak", D(21, "11:20"), D(21, "12:20"), 120); at("j_beak", D(21, "12:21"), state="hidden")
-lose("j_green", D(20, "12:30"), D(20, "14:15"), 70); lose("j_green", D(21, "11:00"), D(21, "12:20"), 230); at("j_green", D(21, "12:21"), state="hidden")
+# ---- the Japanese: each sector fires while the Marines fight it, and falls as they reach it [the note §2.2; INF] ----
+def fights(id, *spans):
+    for t0, t1 in spans: at(id, t0, state="firing"); at(id, t1, state="line")
+fights("j_reent", (D(20, "09:05"), D(20, "10:30")), (D(21, "06:15"), D(21, "07:30")), (D(22, "07:00"), D(22, "09:00")))
+fights("j_beak", (D(20, "09:05"), D(20, "10:30")), (D(20, "13:15"), D(20, "14:15")))
+fights("j_red2", (D(20, "09:15"), D(20, "10:30")), (D(20, "13:00"), D(20, "13:40")), (D(21, "11:45"), D(21, "13:00")))
+fights("j_red3", (D(20, "09:15"), D(20, "10:30")), (D(20, "11:30"), D(20, "12:30")), (D(22, "08:30"), D(22, "10:30")))
+fights("j_green", (D(20, "09:40"), D(20, "10:30")), (D(20, "13:15"), D(20, "14:15")))
+lose("j_beak", D(20, "09:10"), D(20, "14:15"), 80)
+at("j_beak", D(21, "11:20"), state="firing"); lose("j_beak", D(21, "11:20"), D(21, "12:20"), 120); at("j_beak", D(21, "12:21"), state="hidden")
+lose("j_green", D(20, "13:15"), D(20, "14:15"), 70)
+at("j_green", D(21, "11:00"), state="firing"); lose("j_green", D(21, "11:00"), D(21, "12:20"), 230); at("j_green", D(21, "12:21"), state="hidden")
 lose("j_reent", D(20, "09:10"), D(20, "18:00"), 20); lose("j_reent", D(21, "06:15"), D(21, "18:00"), 50); lose("j_reent", D(22, "07:00"), D(22, "18:00"), 60)
-lose("j_reent", D(23, "08:00"), D(23, "13:00"), 120); at("j_reent", D(23, "13:01"), state="hidden")
-lose("j_red2", D(20, "09:30"), D(20, "18:00"), 80); lose("j_red2", D(21, "09:00"), D(21, "13:00"), 110); lose("j_red2", D(22, "08:00"), D(22, "11:00"), 60)
-at("j_red2", D(22, "11:01"), state="hidden")
+at("j_reent", D(23, "10:00"), state="firing"); lose("j_reent", D(23, "10:00"), D(23, "13:00"), 120); at("j_reent", D(23, "13:01"), state="hidden")
+lose("j_red2", D(20, "09:30"), D(20, "18:00"), 80); lose("j_red2", D(21, "11:45"), D(21, "13:00"), 110)
+at("j_red2", D(22, "08:00"), state="firing"); lose("j_red2", D(22, "08:00"), D(22, "11:00"), 60); at("j_red2", D(22, "11:01"), state="hidden")
 lose("j_red3", D(20, "09:30"), D(20, "18:00"), 30); lose("j_red3", D(21, "08:00"), D(21, "18:00"), 30); lose("j_red3", D(22, "08:30"), D(22, "10:30"), 70)
 go("j_red3", D(22, "10:30"), D(22, "11:00"), [off(P['r3_end'], -150, -140)], h=110, state="rout", moving="rout")  # out of the bombproof, fleeing east [ATR]
 lose("j_red3", D(22, "10:30"), D(22, "11:30"), 200); at("j_red3", D(22, "11:31"), state="hidden")
-at("j_black1", D(21, "12:30"), state="firing"); lose("j_black1", D(21, "12:30"), D(21, "15:00"), 100); lose("j_black1", D(22, "08:00"), D(22, "11:00"), 250)
-at("j_black1", D(22, "11:01"), state="hidden")
-at("j_black2", D(22, "13:30"), state="firing"); lose("j_black2", D(22, "13:30"), D(22, "17:30"), 250); at("j_black2", D(22, "17:31"), state="hidden")
-at("j_east", D(22, "13:30"), state="firing"); lose("j_east", D(22, "13:30"), D(22, "18:00"), 50); lose("j_east", D(23, "08:00"), D(23, "10:30"), 100)
-at("j_east", D(23, "10:31"), state="hidden")
+fights("j_black1", (D(21, "12:30"), D(21, "13:30"))); lose("j_black1", D(21, "12:30"), D(21, "15:00"), 100)
+at("j_black1", D(22, "08:00"), state="firing"); lose("j_black1", D(22, "08:00"), D(22, "11:00"), 250); at("j_black1", D(22, "11:01"), state="hidden")
+at("j_black2", D(22, "13:30"), state="firing"); lose("j_black2", D(22, "13:30"), D(22, "16:30"), 250); at("j_black2", D(22, "16:31"), state="hidden")
+fights("j_east", (D(22, "14:30"), D(22, "16:00"))); lose("j_east", D(22, "14:30"), D(22, "16:00"), 50)
+at("j_east", D(23, "08:00"), state="firing"); lose("j_east", D(23, "08:00"), D(23, "10:30"), 100); at("j_east", D(23, "10:31"), state="hidden")
 at("j_tail", D(23, "10:30"), state="firing"); lose("j_tail", D(23, "10:30"), D(23, "13:00"), 97); at("j_tail", D(23, "13:01"), state="surrender")
 # the labourers: killed under the bombardment and through the battle, the last taken prisoner [INF round the record's totals]
 lose("j_111", D(20, "05:10"), D(20, "08:55"), 300); lose("j_111", D(20, "09:00"), D(22, "18:00"), 680); lose("j_111", D(23, "08:00"), D(23, "12:30"), 167)
@@ -550,8 +564,8 @@ for id in ("ringgold", "dashiell"):
     go(id, D(22, "16:00"), D(22, "16:30"), [off(LAGOON_W, 0, 300 if id == "ringgold" else 0)], state="line", moving="retreat")
     at(id, D(22, "16:31"), state="hidden")
 sail("doyen", D(21, "05:40"), D(21, "06:10"), off(LAGOON_W, 0, 450), (-1500, 1900), 90)
-sail("schroeder", D(22, "16:30"), D(22, "17:00"), off(LAGOON_W, 0, 150), (150, 900), 100)
-sail("sigsbee", D(22, "16:32"), D(22, "17:05"), off(LAGOON_W, 0, -150), (700, 450), 110)
+sail("schroeder", D(22, "16:30"), D(22, "17:00"), off(LAGOON_W, 0, 150), (100, 480), 100)
+sail("sigsbee", D(22, "16:32"), D(22, "17:05"), off(LAGOON_W, 0, -150), (650, 250), 110)
 for id in ("schroeder", "sigsbee"): fire(id, D(23, "03:00"), D(23, "05:00"))
 
 # ---- naval gunfire, air strikes, smoke and wrecks [ATR; aim points and spreads INF] ----
@@ -679,18 +693,56 @@ for f in features:
     if "at" in f and f.get("type") is None: assert on_land(f["at"]), (f["name"], f["at"], "a label in the water")
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
+# `when` holds the clock time Across the Reef records, UTC+12. Every figure is the research note's.
+WEST, BEAK_VIEW, RED3_VIEW = (-1300, -250), off(P['beak'], 0, -300), off(P['pier_root'], 200, -60)
 CHAPTERS = [
-    (D(20, "05:00"), "Off Betio", "Saturday 20 November 1943. The transports of Task Force 53 arrived off Tarawa Atoll shortly after midnight, and debarkation began at 3:20. Betio is less than three miles long and no broader than 800 yards, with no natural elevation higher than 10 feet. A fringing reef surrounds it.", [-200, -400], 5500, 60, "5:00 AM"),
+    (D(20, "05:00"), "Off Betio", "Saturday 20 November 1943. The transports of Task Force 53 arrived off Tarawa Atoll shortly after midnight, and debarkation began at 3:20. Betio is less than three miles long and no broader than 800 yards, and nothing on it stands higher than 10 feet. American intelligence counts about 4,800 men on it under Rear Admiral Shibasaki, some 2,600 of them first-rate naval troops. A fringing reef surrounds it. The 2nd Marine Division is to land on the north shore, from the lagoon.", [-250, -350], 5600, 60, None),
+    (D(20, "05:07"), "The Singapore guns", "At 5:07 the garrison opens fire on the task force with its 8-inch guns. The battleships Colorado and Maryland reply almost at once, and a huge fireball marks an ammunition bunker destroyed. At 5:42 Admiral Hill orders cease fire for the air strike, but the carriers have put it back 30 minutes and no one has told him.", [-250, -350], 5600, 60, "5:07 AM"),
+    (D(20, "06:05"), "The bombardment", "At 6:05 the ships open fire again, and at 6:10 the aircraft come in. The sun rises at 6:12, red through the smoke. For the next several hours battleships, cruisers and destroyers bombard Betio, though very little of their fire falls on the landing beaches themselves. At 6:48 a float plane reports the reef not covered, and the first wave of amtracs, with 700 infantrymen, leaves for the line of departure.", [-250, -350], 5600, 120, "6:05 AM"),
+    (D(20, "08:24"), "The line of departure", "The destroyers Ringgold and Dashiell have entered the lagoon behind two minesweepers, and Pursuit marks the line of departure with her searchlight. At 8:24 the amtracs cross it, 6,000 yards from the beaches, in three waves 300 yards apart: 42 LVT-1s, then 24 and 21 LVT-2s. They have fallen behind, and H-Hour is put back twice, to 9:00. The boats of the fourth and fifth waves follow.", [-500, 900], 4400, 20, "8:24 AM"),
+    (D(20, "08:55"), "The pier and the reef", "At 8:54 Admiral Hill orders the ships to cease fire, with the waves still 4,000 yards out, and the air strike strafes the beaches for five minutes. Two boats dart to the end of the long pier, and Lieutenant Hawkins's scout-snipers clear its machine guns with explosives and flamethrowers. The amtracs reach the reef and crawl over it.", [-900, 250], 2800, 20, "8:55 AM"),
+    (D(20, "09:10"), "Touchdown", "The first amtrac ashore, 'My Deloris', hits the bird's beak at 9:10; Red 3 follows at 9:17 and Red 2 at 9:22. Machine guns and 40 mm antiboat guns rake the last 200 yards, and few amtracs can climb the seawall. Within ten minutes they land more than 1,500 Marines: LT 3/2 on Red 1, LT 2/2 on Red 2 and LT 2/8 on Red 3. Only 8 of the 87 are lost in the assault.", [-1150, -150], 2500, 20, "9:10 AM"),
+    (D(20, "09:45"), "On the reef", "No boat will cross the reef today: there is not the four feet of water a loaded boat needs. The fourth waves' boats ground at its edge, and the men wade 500 to 1,000 yards under fire. Major Crowe gets LT 2/8's fourth wave ashore four minutes behind his last amtracs. Off Red 2 Lieutenant Colonel Amey is shot dead in the water, and Lieutenant Colonel Jordan takes command. Major Ryan's L Company of LT 3/2 wades in past the bird's beak and loses 35 percent.", [-1150, 50], 2600, 20, "9:45 AM"),
+    (D(20, "09:59"), "Issue in doubt", "At 9:59 Major Schoettel, still in his boat beyond the reef, signals: 'Receiving heavy fire all along beach. Unable to land all. Issue in doubt.' Shoup tells him to land on Red 2 and work west; 'We have nothing left to land.' LT 3/2's I and K Companies will lose half their men in the first two hours, much of it to the strongpoints in the re-entrant on their left. Shoup orders Major Kyle's LT 1/2, the regimental reserve, to land on Red 2.", [-1400, -200], 1800, 60, "9:59 AM"),
+    (D(20, "11:30"), "LT 3/8 wades in", "At 11:03 Shoup ordered Major Ruud's LT 3/8 to land on Red 3, east of the pier. No amtracs are left to carry it. Antiboat guns hit the boats just as their ramps drop, and the men wade 600 yards through crossfire: seventy percent of K and L Companies' first wave fall. Shoup, wounded, stands waist-deep under the pier with his radio. Four Shermans reach Red 3; Crowe waves them forward without infantry, and they are lost one by one.", [-600, 50], 1900, 20, "11:03 AM"),
+    (D(20, "12:00"), "Shoup ashore", "Shoup reaches Betio at noon and sets up his command post 50 yards in from the pier, on the blind side of a Japanese bunker still occupied. Kyle's LT 1/2 lands on Red 2 at mid-day in what amtracs can be found; antiboat guns destroy many, and five are driven west to Ryan with 113 men. Six Shermans try Red 1; turned back by the dead and wounded at the gap in the seawall, they go round the bird's beak, and four founder in shell holes.", [-1150, -150], 2300, 60, "noon"),
+    (D(20, "14:15"), "Ryan on the western end", "At 2:15 Shoup hears from Major Ryan: several hundred Marines and a pair of tanks are 500 yards beyond Red 1 on the western end, by far the best progress of the day. Ryan's group is his L Company and stragglers of every wave. With no flamethrowers or demolitions to clear the bunkers behind him, he pulls back late in the afternoon to a perimeter he can hold.", [-1650, -450], 1500, 60, "2:15 PM"),
+    (D(20, "17:30"), "Guns at twilight", "Rixey's 1/10 lands its 75 mm pack howitzers on the left of Red 2, by the pier: two sections each of A and B Batteries in the last amtracs by late afternoon, while C Battery's men carry their guns in from the reef, ashore at twilight. At 5:30 Major Ruud leads what is left of LT 3/8 ashore. General Hermle reaches the pier at 5:40.", [-800, -100], 1500, 30, "5:30 PM"),
+    (D(20, "18:15"), "The first night", "Sunset is at 6:15, and Major Schoettel lands at last. Some 5,000 Marines have stormed the beaches today, and 1,500 of them are dead, wounded or missing; the rest hold less than a quarter of a square mile. Hays's LT 1/8 spends the night in its boats at the line of departure. The counterattack General Smith fears does not come: the bombardment has cut Shibasaki's wire communications.", [-950, -300], 2600, 60, "6:15 PM"),
+    (D(21, "06:15"), "LT 1/8 on the reef", "Sunday 21 November. At 6:15 Hays's LT 1/8 lands on Red 2. Again the tide fails: the boats ground on the reef, and the men wade 500 yards, many of them far to the right, into the guns of the re-entrant. Snipers fire from wrecked amtracs and from the schooner Niminoa at the reef's edge, and Wildcats bomb her. Two of Rixey's howitzers fire on the blockhouses 125 yards away. Hays reports to Shoup at 8:00 with about half his landing team; he has lost more than 300 men.", [-1050, 50], 1900, 60, "6:15 AM"),
+    (D(21, "11:20"), "Green Beach", "On the western end Ryan has the Sherman 'Cecilia', repaired in the night, and a naval gunfire spotter with a working radio. Two destroyers in the lagoon shell the south-west corner, and at 11:20 Ryan launches a tank and infantry assault. Within the hour his patchwork force holds all of Green Beach: for the first time General Smith has a beach where fresh troops can land with their units intact.", [-1800, -500], 1700, 60, "11:20 AM"),
+    (D(21, "13:00"), "Across the airfield", "Inland from Red 2, Kyle and Jordan get men across the fire-swept airstrip to the south shore. Only 50 men of LT 2/2's rifle companies can be found, and Jordan merges them with Kyle's force. On Red 3, Crowe and Ruud fight the three big bunkers on their left flank, and a destroyer in the lagoon fires on a command bunker 50 yards ahead of the Marines.", [-800, -450], 1900, 60, None),
+    (D(21, "16:00"), "We are winning", "At 4:00 Shoup reports to General Smith: 'Casualties: many. Percentage dead: unknown. Combat efficiency: we are winning.' The Marines are no longer pinned to the beach. At 4:55 LT 2/6 lands on Bairiki, the next island east, to cut off the Japanese escaping across to it.", [-900, -350], 3000, 60, "4:00 PM"),
+    (D(21, "18:00"), "LT 1/6 on Green Beach", "Major Jones's LT 1/6 comes in from the reef in rubber rafts, towed there by landing boats: a 1,000-yard paddle. It lands north of the centre of Green Beach at 6:00, the first battalion to land on Betio essentially intact, and takes up positions behind Ryan's lines after dark. A platoon of six light tanks follows across the reef. At 8:30 Colonel Edson, the division's chief of staff, takes command ashore.", [-2350, -450], 2400, 30, "6:00 PM"),
+    (D(22, "07:00"), "The third day", "Monday 22 November. Edson's orders: LT 1/6 east along the south shore at 8:00, LT 1/8 west along the north shore at daylight against the re-entrant, the rest of the 8th Marines east. Ships and aircraft strike the eastern end at intervals from 7:00. Hays attacks at 7:00 on a three-company front, and his centre and left curve round behind the strongpoints. Jones attacks on a front of one platoon, 100 yards wide, behind Ryan's two Shermans.", [-1350, -450], 2500, 60, "7:00 AM"),
+    (D(22, "09:30"), "The bombproof", "At 9:30 a mortar crew under Major Chamberlin hits the top of the coconut-log emplacement and sets off its ammunition, and the Sherman 'Colorado' puts its 75 mm through the steel pillbox. The bombproof shelter remains. Lieutenant Bonnyman's engineers climb it under covering fire, and he is killed charging the Japanese who come out to meet them. Several hundred break out of the shelter, fleeing east, and are shot down by the dozens.", [-450, -330], 1200, 60, "9:30 AM"),
+    (D(22, "11:00"), "LT 1/6 meets LT 1/2", "In three hours LT 1/6 has taken 800 yards of the south shore, killed about 250 Japanese and reached the thin lines of LT 2/2 and LT 1/2. LT 3/6 is ashore on Green Beach, 800 yards behind. General Smith lands on Green Beach; going on by boat to the pier, he comes under machine-gun fire off the re-entrant, and his coxswain is killed.", [-1300, -600], 2000, 60, "11:00 AM"),
+    (D(22, "13:30"), "East along the south shore", "At 1:30, after an hour of naval gunfire and air strikes, LT 1/6 passes through Kyle's lines and attacks east along the narrowing south shore. A turret emplacement near the beach takes 90 minutes and a Sherman's 75 mm to overcome. The 8th Marines, the three bunkers taken, go east along the north shore and run out of steam past the end of the airfield. Jones puts a company north of the airfield to link with Crowe.", [-350, -550], 2300, 120, "1:30 PM"),
+    (D(22, "19:30"), "Counterattacks", "At 7:30 General Smith takes command ashore, with about 7,000 Marines on the island against perhaps 1,000 Japanese. At the same hour 50 Japanese slip in between LT 1/6's two companies south of the airstrip. Jones's reserve, his mortar platoon, cooks and clerks, kills them in two hours of close fighting under the pack howitzers of 1/10 and of 2/10 on Bairiki. At 11:00 a second attack comes: a noisy feint before A Company and a silent rush on B.", [-150, -650], 1500, 120, "7:30 PM"),
+    (D(23, "04:00"), "The last attack", "Tuesday 23 November. At 3:00 machine guns opened from wrecked trucks, and Marines crawled out and silenced them with grenades. At 4:00 some 300 Japanese charge A and B Companies. The howitzers on Red 2 and Bairiki and the destroyers Schroeder and Sigsbee fire across their flanks, and men fight hand to hand. In an hour it is over: 200 Japanese dead within 50 yards of the line and 125 beyond. LT 1/6 has lost 40 dead and 100 wounded.", [-50, -500], 2000, 60, "4:00 AM"),
+    (D(23, "08:00"), "To the tail", "After a systematic bombardment, McLeod's fresh LT 3/6 passes through LT 1/6 and attacks east with the tanks and flamethrowers. The night has broken the defence. Only a bunker on the north shore holds out; McLeod goes round it through the brush along the south shore and leaves a company to take it. By 1:00 LT 3/6 is at the eastern tip, having inflicted more than 450 Japanese casualties for the loss of 34 Marines.", [700, -1050], 3200, 60, None),
+    (D(23, "10:00"), "The re-entrant", "On the border of Red 1 and Red 2, Shoup sends LT 1/8 from the east and LT 3/2 from the west and south against the re-entrant strongpoints, whose antiboat guns broke up the landings of four battalions. A platoon and two 75 mm halftracks go out on the reef to pin the defenders from the lagoon. Flamethrowers and the halftracks' fire take the largest pillbox near the beach, and by 1:00 it is over.", [-1300, -330], 1200, 120, None),
+    (D(23, "13:05"), "Betio taken", "At 1:05 General Smith and Admiral Hill announce the end of organised resistance on Betio, about 76 hours after 'My Deloris' hit the seawall. Of the 4,836 Japanese on the island, 4,690 are dead; 146 are prisoners, all but 17 of them Korean labourers. The 2nd Marine Division's dead in the Gilberts are 997 Marines and 30 sailors, with 88 more missing and 2,292 wounded.", [-250, -650], 5200, 60, "1:05 PM"),
 ]
-events = [dict(t=t, title=a, text=b, at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+events = [dict(t=t, title=a, text=b, at=[round(at_[0]), round(at_[1])], view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
+    s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
+    assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
+    assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
+    assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
+    assert max(map(abs, e["at"])) + e["view"] / 4 < HALF_EXTENT + 1000, (e["title"], "a frame off the map")
+assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
 
 OUTCOME = {"result": "American victory: Betio taken in 76 hours", "losses": [
-    ["us", "The 2nd Marine Division in the Gilberts: 997 Marines and 30 sailors dead, 88 missing and presumed dead, 2,233 Marines and 59 sailors wounded, 3,407 in all (Alexander)."],
-    ["japan", "4,690 dead of the 4,836 on Betio; 146 prisoners, all but 17 of them Korean labourers (Alexander)."]],
-    "note": "Clock times are the task force's zone time, UTC+12."}
+    ["us", "The 2nd Marine Division in the Gilberts, Betio and the atoll together: 997 Marines and 30 sailors dead, 88 Marines missing and presumed dead, 2,233 Marines and 59 sailors wounded, 3,407 in all. About 1,500 of the 5,000 who landed on the first day were dead, wounded or missing by nightfall. The amtrac battalion lost all but 35 of its 125 amtracs."],
+    ["japan", "Of the 4,836 on Betio, 4,690 dead; 146 prisoners, all but 17 of them Korean labourers. One officer was taken."]],
+    "note": "Clock times are the task force's zone time, UTC+12. Off the map, LT 2/6 landed on Bairiki on 21 November and cleared the rest of the atoll by 28 November."}
 SOURCES = [
-    "Joseph H. Alexander, <a href='https://www.gutenberg.org/ebooks/48836' target='_blank'><i>Across the Reef: The Marine Assault of Tarawa</i></a> (Marines in World War II Commemorative Series, History and Museums Division, HQMC, 1993), with its maps from the 2nd Marine Division Special Action Report: the plan, the landings and their times, each day's fighting, the casualties.",
-    "Terrain: " + T["source"] + ", 30 m. A surface model of today's Betio: the port and the Nippon Causeway are cut away and the island is flattened to 1 to 3 m.",
+    "Joseph H. Alexander, <a href='https://www.gutenberg.org/ebooks/48836' target='_blank'><i>Across the Reef: The Marine Assault of Tarawa</i></a> (Marines in World War II Commemorative Series, History and Museums Division, HQMC, 1993), with its maps from the 2nd Marine Division's Special Action Report and the 6th and 8th Marines' reports: the plan, the landings and their times, each day's fighting, the casualties.",
+    "The garrison's units, Wikipedia's 'Keiji Shibazaki' and Stan Jersey's pages at tarawaontheweb.com; the long pier's 500 yards and the reef 500 to 800 yards out, Warfare History Network, 'Island hopping at Tarawa'; Shibasaki's blockhouse, Plizio Visual Lab (1.35700, 172.93200); the south-east 8-inch battery, TracesOfWar (1.349238, 172.946374); the two batteries, Dirk H. R. Spennemann's survey of 8-inch coastal guns. All seen as search summaries, not read in full.",
+    "The reef, the tide and the moon: no boat crossed the reef on any of the four days (Alexander). The Moon was at last quarter and near apogee, by the low-precision Meeus formulae; sunrise 6:12 and sunset 6:15 PM on UTC+12 from the NOAA formulae.",
+    "Terrain: " + T["source"] + ", 30 m. A surface model of today's Betio: the port and the Nippon Causeway (1985) are cut away and the island is flattened to 1 to 3 m, rising from the shore. The tail is drawn to where today's palms end; the division's 1943 intelligence map ends it about 800 m sooner.",
+    "Placed by inference, not from the sources: the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the times of 1/2's, 3/8's and 1/10's landings within the hour the record gives; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore.",
 ]
 
 battle = dict(
@@ -703,4 +755,8 @@ battle = dict(
     features=features, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
-print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(COAST), "coast points,", len(REEF), "reef corners")
+print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(COAST), "coast points,", len(REEF), "reef corners;", US_DDAY, "Americans lost on D-Day")
+# Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
+for e in events:
+    r = e["view"] / 2; inside = [u["short"] for u in units if state_at(u["id"], e["t"]) not in (None, "hidden") and abs(pose(u["id"], e["t"])[0] - e["at"][0]) <= r and abs(pose(u["id"], e["t"])[1] - e["at"][1]) <= r]
+    print(f"{e['t'][5:]} {e['title']}: {', '.join(inside)}")

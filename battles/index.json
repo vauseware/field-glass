@@ -182,6 +182,13 @@
   "runtime": 1794
  },
  {
+  "id": "tarawa",
+  "name": "Tarawa, 20–23 Nov 1943",
+  "date": "1943-11-20",
+  "war": "World War II",
+  "runtime": 2325
+ },
+ {
   "id": "omaha-beach",
   "name": "Omaha Beach, 6 Jun 1944",
   "date": "1944-06-06",
