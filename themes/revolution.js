@@ -20,6 +20,7 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, pts, INK, 7 * k, 0.9); P.stroke(g, pts, '#d8bd85', 3.5 * k); P.stroke(g, pts, INK, 0.7 * k, 0.6, [2 * k, 2 * k]); break;
     case 'trench': P.stroke(g, pts, INK, 5 * k, 0.85); P.stroke(g, pts, '#c4a574', 2.2 * k); break;
     case 'water': P.polyPath(g, pts); g.fillStyle = '#9fb4bd'; g.fill(); P.stroke(g, [...pts, pts[0]], '#2c4660', 1.4 * k); break;
+    case 'reef': P.polyPath(g, pts); g.fillStyle = 'rgba(218,214,188,0.55)'; g.fill(); P.stroke(g, [...pts, pts[0]], '#3c5d78', 1.1 * k, 0.8, [3 * k, 3 * k]); break;
     default: if (closed) { // redoubt, battery, ship, camp: an inked outline, hatched for earth and timber
       const fill = { ship: '#5a4030', camp: 'rgba(250,240,215,0.55)' }[type] ?? '#d8bd85';
       P.polyPath(g, pts); g.fillStyle = fill; g.fill();
@@ -60,6 +61,7 @@ function build(b, T, dpr) {
   P.hachures(g, dem, L, P.contourLines(dem, hiv), hiv, { step: 3.4, maxLen: 11, minSlope: 0.075, color: '#3a2714', wMin: 0.45, wMax: 1.4, aMin: 0.18, aMax: 0.62 });
   // Water over the relief, so the drowned ground and the shoreline the modern survey has filled show no contours.
   P.water(g, b, dem, L, { fill: '#9fb4bd', line: '#2c4660', lw: 1.6, liningColor: '#3c5d78', lining: [[4, 0.5], [7.5, 0.4], [11.5, 0.3], [16.5, 0.22], [23, 0.14]] });
+  P.bakeFeatures(g, b, L, feature, ['reef']);
   g.drawImage(P.woodsSheet(b, L, { lo: 0.3, hi: 0.52, color: [96, 112, 52], alpha: 0.3 }), 0, 0);
   const stamps = treeStamps();
   P.stampTrees(g, stamps, P.treePoints(b, dem, L, { scale: 1.1, lo: 0.3, hi: 0.52 }));

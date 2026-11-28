@@ -32,6 +32,7 @@ export const feature = (g, type, pts, k, closed) => {
     case 'fence': P.stroke(g, pts, INK, 0.6 * k, 0.5, [2 * k, 2 * k]); break;
     case 'works': case 'trench': P.stroke(g, bays(pts, 7 * k, 3.4 * k), RED, 2.2 * k, 0.95); wire(g, pts, k); break;
     case 'water': P.polyPath(g, pts); g.fillStyle = WATER; g.fill(); P.stroke(g, [...pts, pts[0]], BLUE, 1.2 * k); break;
+    case 'reef': P.polyPath(g, pts); g.fillStyle = 'rgba(235,232,216,0.55)'; g.fill(); P.stroke(g, [...pts, pts[0]], BLUE, 1.0 * k, 0.75, [3 * k, 3 * k]); break;
     default: if (closed) { // redoubt, battery, ship, camp
       const ship = type === 'ship';
       P.polyPath(g, pts); g.fillStyle = ship ? INK : type === 'camp' ? 'rgba(31,29,26,0.06)' : 'rgba(195,22,43,0.15)'; g.fill();
@@ -72,7 +73,7 @@ export function ground(b, T) {
   for (const [x, y] of P.treePoints(b, dem, L, { scale: 0.5, lo: 0.3, hi: 0.5 })) { g.moveTo(x + 2.4, y); g.arc(x, y, 2.4, 0, 7); g.moveTo(x, y + 2.4); g.lineTo(x, y + 4.6); }
   g.stroke();
   P.water(g, b, dem, L, { fill: WATER, line: BLUE, lw: 1.2 });
-  P.bakeFeatures(g, b, L, feature, ['creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   grid(g, b, L, size);
   return { layer: cv, iv, L };
 }

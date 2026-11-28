@@ -68,6 +68,16 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, P.offset(pts, 2.2 * k), '#14150f', 2.4 * k, 0.75); P.stroke(g, pts, '#cdc9b2', 3.6 * k, 0.95); break; // a pale earth bank and its shadow
     case 'trench': P.stroke(g, pts, '#c4c0a8', 4.6 * k, 0.75); P.stroke(g, pts, '#14150f', 2 * k, 0.95); break; // spoil thrown up either side of a dark cut
     case 'water': P.polyPath(g, pts); g.fillStyle = '#2a2f29'; g.fill(); P.stroke(g, [...pts, pts[0]], 'rgba(205,208,192,0.55)', 1.2 * k); break;
+    case 'reef': { // shallow coral flat over the dark sea, stippled inside a foaming breaker line
+      g.save();
+      P.polyPath(g, pts); g.fillStyle = 'rgba(136,148,128,0.68)'; g.fill();
+      g.setLineDash([2 * k, 4.5 * k]); P.rule(g, pts, 0.35, 5.5 * k, 'rgba(218,224,208,0.32)', 1.2 * k);
+      g.setLineDash([1.5 * k, 6 * k]); P.rule(g, pts, -0.5, 7 * k, 'rgba(46,54,44,0.28)', 1.1 * k);
+      g.setLineDash([]);
+      P.stroke(g, [...pts, pts[0]], 'rgba(235,238,228,0.3)', 4.2 * k);
+      P.stroke(g, [...pts, pts[0]], 'rgba(242,244,235,0.88)', 1.6 * k, 1, [6 * k, 3 * k]);
+      g.restore(); break;
+    }
     default: if (closed) {
       g.save();
       if (type === 'camp') { // tent lines: rows of small pale roofs
@@ -102,7 +112,7 @@ function ground(b, dem, L) {
   P.water(g, b, dem, L, { fill: '#2a2f29', line: 'rgba(205,208,192,0.55)', lw: 1.2, liningColor: '#c8cbbd', liningWidth: 0.6, lining: [[3.5, 0.22], [8, 0.1]] });
   g.globalCompositeOperation = 'multiply'; g.drawImage(P.woodsSheet(b, L, { lo: 0.3, hi: 0.36, color: [92, 98, 82], alpha: 0.9, edge: 6 }), 0, 0); g.globalCompositeOperation = 'source-over';
   P.stampTrees(g, crowns(), P.treePoints(b, dem, L, { scale: 1.6, lo: 0.3, hi: 0.36 }));
-  P.bakeFeatures(g, b, L, feature, ['creek', 'fence']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'fence']);
   P.bakeFeatures(g, b, L, feature, ['road', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   for (const f of b.features ?? []) if (f.at && !f.type && /farm|house|court|church|meeting|mill|tavern|store|hall/i.test(f.name ?? '')) { // the roofs the name stands for
     const k = Math.max(0.3, L.pxm), x = L.x(f.at[0]), y = L.y(f.at[1]) + 14 * k; // about 12 m by 9, never under a few pixels
@@ -463,10 +473,118 @@ function drop(ctx, V, D) {
   ctx.restore();
 }
 
+// A landing craft (boat) or tracked amtrac (LVT) seen from above, nose toward -y, `len` px long.
+// `state`: 0 running in (V-wake), 1 beached (ramp down), 2 hung on the reef (surf wash breaking across its bow).
+function drawCraft(ctx, lvt, len, state, night) {
+  const bw = len * (lvt ? 0.5 : 0.42), hl = len / 2, hb = bw / 2;
+  if (state === 0) { // foaming white V-wake spreading astern while under way
+    const wl = len * 1.15;
+    ctx.strokeStyle = 'rgba(238,242,232,0.78)'; ctx.lineWidth = Math.max(1.1, len * 0.08);
+    ctx.beginPath();
+    for (const k of [-1, 1]) { ctx.moveTo(k * hb * 0.7, hl); ctx.lineTo(k * (hb + wl * 0.34), hl + wl); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(238,242,232,0.3)'; ctx.lineWidth = Math.max(2.2, len * 0.16);
+    ctx.beginPath(); ctx.moveTo(0, hl); ctx.lineTo(0, hl + wl * 0.7); ctx.stroke();
+  } else if (state === 2) { // stopped short on the reef: surf breaking around its grounded bow
+    ctx.strokeStyle = 'rgba(244,246,238,0.88)'; ctx.lineWidth = Math.max(1.4, len * 0.1);
+    ctx.beginPath(); ctx.arc(0, -hl * 0.25, hb + 3.2, -Math.PI * 0.88, -Math.PI * 0.12); ctx.stroke();
+    ctx.strokeStyle = 'rgba(244,246,238,0.38)'; ctx.lineWidth = Math.max(2.6, len * 0.18);
+    ctx.beginPath(); ctx.arc(0, -hl * 0.25, hb + 4.4, -Math.PI * 0.82, -Math.PI * 0.18); ctx.stroke();
+  }
+  const outline = () => {
+    ctx.beginPath();
+    if (lvt) {
+      ctx.roundRect(-hb, -hl, bw, len, Math.max(1.2, bw * 0.18));
+    } else {
+      ctx.moveTo(-hb * 0.82, -hl); ctx.lineTo(hb * 0.82, -hl); ctx.lineTo(hb, -hl * 0.35);
+      ctx.lineTo(hb * 0.92, hl); ctx.lineTo(-hb * 0.92, hl); ctx.lineTo(-hb, -hl * 0.35); ctx.closePath();
+    }
+  };
+  if (!night) { ctx.save(); ctx.translate(1.5, 2); outline(); ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fill(); ctx.restore(); }
+  outline(); ctx.fillStyle = lvt ? '#2a3026' : '#262925'; ctx.fill();
+  ctx.lineWidth = Math.max(1.1, len * 0.07); ctx.strokeStyle = state === 2 ? '#f5eed6' : 'rgba(236,235,224,0.92)'; ctx.stroke();
+  if (lvt) { // two track bars flanking the open cargo well
+    ctx.fillStyle = '#141612'; ctx.fillRect(-hb * 0.56, -hl * 0.58, bw * 0.56, len * 0.62);
+    ctx.fillStyle = 'rgba(236,235,224,0.55)'; ctx.fillRect(-hb * 0.95, -hl * 0.72, bw * 0.16, len * 0.76); ctx.fillRect(hb * 0.79, -hl * 0.72, bw * 0.16, len * 0.76);
+  } else { // open troop well, stern coxswain box, and dropped bow ramp when beached
+    ctx.fillStyle = '#151713'; ctx.fillRect(-hb * 0.62, -hl * 0.68, bw * 0.62, len * 0.58);
+    ctx.fillStyle = 'rgba(236,235,224,0.65)'; ctx.fillRect(-hb * 0.55, hl * 0.38, bw * 0.55, len * 0.2);
+    if (state === 1) { ctx.fillStyle = 'rgba(220,218,205,0.85)'; ctx.fillRect(-hb * 0.7, -hl - len * 0.22, bw * 0.7, len * 0.2); }
+  }
+}
+
+// An amphibious landing: LVTs or landing craft running in across the sea, boats hung on the reef, and men wading ashore.
+function landing(ctx, V, D) {
+  const night = V.dark > 0.5, sx = V.sx, sy = V.sy, lvt = D.kind === 'lvt', len = P.clamp(16 * V.z, 13, 22);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < D.nCraft; i++) {
+    const o = i * 4, x = sx(D.craft[o]), y = sy(D.craft[o + 1]);
+    if (x < -40 || x > V.W + 40 || y < -40 || y > V.H + 40) continue;
+    ctx.save(); ctx.translate(x, y); ctx.rotate((D.craft[o + 2] * Math.PI) / 180);
+    drawCraft(ctx, lvt, len, D.craft[o + 3], night);
+    ctx.restore();
+  }
+  if (D.nMen) {
+    const r = Math.max(3.8, 3.2 * V.z), d = Math.max(2.6, 2.2 * V.z);
+    ctx.beginPath();
+    let anyWade = false;
+    for (let i = 0; i < D.nMen; i++) {
+      const o = i * 3;
+      if (!D.men[o + 2]) continue;
+      const x = sx(D.men[o]), y = sy(D.men[o + 1]);
+      ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); anyWade = true;
+    }
+    if (anyWade) { ctx.lineWidth = 1.1; ctx.strokeStyle = night ? 'rgba(210,220,210,0.5)' : 'rgba(240,244,236,0.82)'; ctx.stroke(); }
+    ctx.fillStyle = night ? 'rgba(214,218,200,0.85)' : 'rgba(18,20,14,0.9)';
+    for (let i = 0; i < D.nMen; i++) {
+      const o = i * 3, x = sx(D.men[o]), y = sy(D.men[o + 1]);
+      ctx.fillRect(x - d / 2, y - d / 2, d, d);
+    }
+  }
+  ctx.restore();
+}
+
+// Naval gunfire on the shore: incoming shell streaks from seaward, dark crater smudges, expanding concussion rings and bursts.
+function gunfire(ctx, V, G) {
+  const sx = V.sx, sy = V.sy, sc = Math.min(1.6, Math.max(0.75, Math.sqrt(V.z)));
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < G.nBurst; i++) {
+    const o = i * 6, x = sx(G.bursts[o]), y = sy(G.bursts[o + 1]), h = G.bursts[o + 2], age = G.bursts[o + 3], life = G.bursts[o + 4], sz = G.bursts[o + 5];
+    if (x < -120 || x > V.W + 120 || y < -120 || y > V.H + 120) continue;
+    const f = age / life;
+    if (f >= 0.06) { // blast crater & earth smudge
+      const r = (6 + 18 * f) * sz * sc;
+      ctx.fillStyle = `rgba(24,22,18,${(0.42 * (1 - f)).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    if (f >= 0.04) { // expanding shockwave ring
+      const rf = (f - 0.04) / 0.96, r = (5 + (20 + 10 * sz) * Math.sqrt(rf)) * sc, a = 1 - rf;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+      ctx.lineWidth = 2.8; ctx.strokeStyle = `rgba(14,14,10,${(0.35 * a).toFixed(3)})`; ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = `rgba(255,238,205,${(0.88 * a).toFixed(3)})`; ctx.stroke();
+    }
+    if (!Number.isNaN(h) && f < 0.36) { // incoming heavy shell streak from seaward
+      const p = f / 0.36, rad = (h * Math.PI) / 180, dx = Math.sin(rad), dy = -Math.cos(rad);
+      const tail = (1 - p) * 85 * sz, head = Math.max(0, (0.35 - p) / 0.35) * 28 * sz;
+      ctx.beginPath(); ctx.moveTo(x - dx * tail, y - dy * tail); ctx.lineTo(x - dx * head, y - dy * head);
+      ctx.lineWidth = 5; ctx.strokeStyle = `rgba(255,155,50,${(0.55 * (1 - p)).toFixed(3)})`; ctx.stroke();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = `rgba(255,248,215,${(0.95 * (1 - p)).toFixed(3)})`; ctx.stroke();
+    }
+    if (f < 0.48) { // detonation flash
+      const pf = f / 0.48, r = (24 + 12 * sz) * sc * (1 - 0.45 * pf);
+      ctx.save(); ctx.globalCompositeOperation = V.dark > 0.25 ? 'lighter' : 'source-over'; ctx.globalAlpha = 1 - pf * pf;
+      ctx.drawImage(V.sheet.flash, x - r, y - r, 2 * r, 2 * r); ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
 // An air strike: a flight of three diving across the target on the strike's heading, round and round while it lasts, each
 // with its shadow thrown down and right on the ground below. The app drops the bombs. `clock` is real seconds of play.
 function air(ctx, V, f, clock, D) {
-  if (D) return drop(ctx, V, D);
+  if (f.type === 'drop') return drop(ctx, V, D);
+  if (f.type === 'landing') return landing(ctx, V, D);
+  if (f.type === 'gunfire') return gunfire(ctx, V, D);
   const h = ((f.h ?? 0) * Math.PI) / 180, dx = Math.sin(h), dy = -Math.cos(h), R = Math.max(280, (f.spread ?? 150) * 8 * V.z);
   const cx = V.sx(f.at[0]), cy = V.sy(f.at[1]);
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -563,6 +681,8 @@ export default {
       skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',
       airstrike: () => 'Air attack: dive bombers over the target, and their bombs bursting.',
       drop: b => `Airborne landing: Dakotas over the zone, a parachute for every ${b.menPerDot} men or a Horsa glider, and the men making for their unit.`,
+      gunfire: () => 'Naval gunfire: heavy shell streaks from offshore, shock rings and smoke bursting on the shore.',
+      reef: () => 'Coral reef: pale shallow flat inside the white surf line; boats hang on the edge, LVTs cross it.',
       rout: () => 'Broken and running: the box broken and knocked askew, its counter faded.',
       surrender: () => 'Surrendered: grey and struck through.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s chinagraph.`,
@@ -576,6 +696,30 @@ export default {
       woods: g => { const st = crowns(), r = mulberry32(3); for (let i = 0; i < 16; i++) { const s = st[i % 4]; g.drawImage(s, 4 + r() * 50, r() * 20); } },
       contours: g => { const gr = g.createLinearGradient(8, 4, 56, 24); gr.addColorStop(0, '#c9c9bd'); gr.addColorStop(0.5, '#8a8b80'); gr.addColorStop(1, '#4d4f47'); g.fillStyle = gr; g.beginPath(); g.ellipse(32, 14, 26, 11, -0.2, 0, 7); g.fill(); },
       water: g => { g.fillStyle = '#2a2f29'; g.fillRect(0, 12, 64, 16); P.stroke(g, [[0, 12], [64, 12]], 'rgba(205,208,192,0.7)', 1.2); P.stroke(g, [[0, 15.5], [64, 15.5]], '#c8cbbd', 0.6, 0.25); },
+      reef: g => {
+        g.fillStyle = '#2a2f29'; g.fillRect(0, 0, 64, 28);
+        feature(g, 'reef', [[24, 2], [62, 2], [62, 26], [20, 26]], 0.7, true);
+      },
+      landing: g => {
+        g.fillStyle = '#2a2f29'; g.fillRect(0, 0, 38, 28);
+        g.fillStyle = 'rgba(136,148,128,0.68)'; g.fillRect(28, 0, 24, 28);
+        P.stroke(g, [[28, 0], [28, 28]], 'rgba(242,244,235,0.85)', 1.2, 1, [4, 2]);
+        g.save(); g.translate(16, 8); g.rotate(Math.PI / 2); drawCraft(g, true, 12, 0, false); g.restore();
+        g.save(); g.translate(29, 20); g.rotate(Math.PI / 2 + 0.3); drawCraft(g, false, 12, 2, false); g.restore();
+        g.lineWidth = 0.9; g.strokeStyle = 'rgba(240,244,236,0.85)'; g.fillStyle = '#141612';
+        for (const [x, y] of [[41, 18], [46, 22], [50, 16]]) { g.beginPath(); g.arc(x, y, 2.8, 0, 7); g.stroke(); g.fillRect(x - 1, y - 1, 2, 2); }
+      },
+      gunfire: (g, sheet) => {
+        g.lineCap = 'round';
+        for (const [x0, y0, x1, y1] of [[8, 6, 36, 15], [14, 2, 46, 11]]) {
+          g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+          g.lineWidth = 3.5; g.strokeStyle = 'rgba(255,155,50,0.55)'; g.stroke();
+          g.lineWidth = 1.3; g.strokeStyle = 'rgba(255,248,215,0.95)'; g.stroke();
+        }
+        g.drawImage(sheet.smoke.sprites[0], 34, 6, 20, 20);
+        g.beginPath(); g.arc(38, 16, 9, 0, 7); g.lineWidth = 1.3; g.strokeStyle = 'rgba(255,238,205,0.88)'; g.stroke();
+        g.drawImage(sheet.flash, 29, 7, 18, 18);
+      },
       field: g => { const p = [[8, 3], [62, 3], [62, 26], [8, 26]]; g.fillStyle = 'rgba(196,196,176,0.9)'; P.polyPath(g, p); g.fill(); P.rule(g, p, 0, 2.6, '#3e4036', 0.9, 0.35); },
       airstrike: (g, sheet) => {
         g.drawImage(sheet.flash, 34, 6, 22, 22); g.drawImage(sheet.smoke.sprites[0], 38, 4, 20, 20);

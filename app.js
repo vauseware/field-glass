@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, landingAt, gunfireAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -293,7 +293,10 @@ function step(dt) {
     if (playing && p && p.fire > 0 && p.state !== 'surrender') emit(u, p, shape(u, p, B.menPerDot), dt);
   }
   if (playing) airClock += dt;
-  if (playing) for (const f of B.features ?? []) if (f.type === 'airstrike' && t >= f.from && t < f.until) bombs(f, dt);
+  if (playing) for (const f of B.features ?? []) {
+    if (f.type === 'airstrike' && t >= f.from && t < f.until) bombs(f, dt);
+    if (f.type === 'gunfire' && t >= f.from && t < f.until) shells(f, dt);
+  }
   if (playing) for (const f of B.features ?? []) { // burning town or ship: a standing pall of smoke while the feature is active
     if (f.type !== 'smoke' || (f.from != null && t < f.from) || (f.until != null && t >= f.until)) continue;
     const wind = B.wind ?? { x: 0.8, y: 0.3 }, sp = f.spread ?? 60;
@@ -412,7 +415,12 @@ function draw() {
   drawNight(); // the ground darkens; the regiments stay readable above it
   const labels = drawUnits();
   drawSmoke(); drawLabels(labels);
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) skin.air(ctx, V, f, airClock, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) {
+    const D = f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed)
+      : f.type === 'landing' ? landingAt(f, t)
+      : f.type === 'gunfire' ? gunfireAt(f, t, airClock) : null;
+    if (f.type === 'airstrike' || D) skin.air(ctx, V, f, airClock, D);
+  }
   skin.over?.(ctx, V);
   drawPops();
 }
@@ -535,6 +543,20 @@ function bombs(f, dt) {
       const q = (pops[popN++] ??= {});
       Object.assign(q, { x, y, age: 0, side: null, dx: 0, dy: 1, art: true, k: Math.random(), life: 0.3 + Math.random() * 0.15, r: 24 + Math.random() * 10 });
     }
+  }
+}
+
+// Naval gunfire's shore plumes: drifting smoke from the active shell bursts; the skin draws the streaks, rings and flashes.
+function shells(f, dt) {
+  const G = gunfireAt(f, t, airClock);
+  if (!G?.nBurst) return;
+  const wind = B.wind ?? { x: 0.8, y: 0.3 };
+  let n = Math.floor(3 * G.rate * dt + Math.random());
+  while (n-- > 0) {
+    const o = ((Math.random() * G.nBurst) | 0) * 6, x = G.bursts[o], y = G.bursts[o + 1], sz = G.bursts[o + 5];
+    for (let i = 0; i < 3 && smoke.length < 2500; i++) smoke.push({ x: x + (Math.random() - 0.5) * 18, y: y + (Math.random() - 0.5) * 18,
+      vx: wind.x * 2 + Math.random() - 0.5, vy: wind.y * 2 + Math.random() - 0.5,
+      age: 0, life: (6 + Math.random() * 4) * sheet.smoke.life, r0: 10 * sz, r1: 54 * sz, k: Math.random() });
   }
 }
 
@@ -711,6 +733,14 @@ const LEGEND_TEXT = {
   ships: () => 'Ships: a hull for each ship, its bow the way it heads; a wake when under way.',
   airstrike: () => 'Air attack: bombs bursting round the target.',
   drop: b => `Airborne landing: aircraft over the zone, a canopy for every ${b.menPerDot} men or a glider each, and the men making for their unit.`,
+  landing: b => {
+    const kinds = new Set((b.features ?? []).filter(f => f.type === 'landing').map(f => f.kind));
+    if (kinds.has('lvt') && kinds.has('boat')) return 'Amphibious landing: LVTs crossing the reef to the beach, landing craft stopping on the reef, and men wading ashore.';
+    if (kinds.has('lvt')) return 'Amphibious landing: LVTs (amtracs) running in to the beach, and the men making for their unit.';
+    return 'Amphibious landing: landing craft running in to the beach, stopping on any reef while men wade ashore.';
+  },
+  gunfire: () => 'Naval gunfire: heavy shells from ships offshore bursting on the shore.',
+  reef: () => 'Reef or shoal: shallow water inside the surf line; boats stop at its edge, LVTs cross it.',
   skirmish: () => 'Skirmishers and open order: a chain of small pieces, one thin rank.',
   charge: () => 'A charge: the point doubled.',
   retreat: () => 'Withdrawing: the point hollow.',
@@ -728,6 +758,7 @@ const LEGEND_TEXT = {
 const FEATURE_SWATCH = { // where each feature sits in its 64 × 28 swatch
   road: [[4, 16], [30, 13], [60, 15]], creek: [[4, 18], [24, 12], [44, 16], [60, 11]], fence: [[4, 14], [60, 14]], works: [[4, 18], [24, 10], [60, 14]], trench: [[4, 10], [30, 18], [60, 14]],
   redoubt: [[14, 23], [14, 9], [26, 5], [38, 5], [50, 9], [50, 23]], camp: [[6, 6], [58, 6], [58, 22], [6, 22]], ship: [[6, 10], [54, 10], [60, 16], [50, 22], [10, 22]],
+  reef: [[6, 10], [58, 8], [58, 22], [6, 22]],
 };
 
 // A 64 × 28 swatch drawn by the skin on its own ground, at twice the pixels for sharp screens.
@@ -788,6 +819,9 @@ function buildLegend(b) {
     ...['redoubt', 'works', 'trench', 'camp', 'ship', 'road', 'creek', 'fence'].filter(k => feats.has(k)).map(k =>
       [swatch(g => skin.feature(g, k, FEATURE_SWATCH[k], 0.8, ['redoubt', 'camp', 'ship'].includes(k))), say(k)]),
     (b.water != null || feats.has('water')) && [swatch(g => L.swatch.water(g, sheet)), say('water')],
+    feats.has('reef') && [swatch(g => (L.swatch.reef ? L.swatch.reef(g, sheet) : skin.feature(g, 'reef', FEATURE_SWATCH.reef, 0.8, true))), say('reef')],
+    feats.has('landing') && L.swatch.landing && [swatch(g => L.swatch.landing(g, sheet)), say('landing')],
+    feats.has('gunfire') && L.swatch.gunfire && [swatch(g => L.swatch.gunfire(g, sheet)), say('gunfire')],
     feats.has('airstrike') && L.swatch.airstrike && [swatch(g => L.swatch.airstrike(g, sheet)), say('airstrike')],
     feats.has('drop') && L.swatch.drop && [swatch(g => L.swatch.drop(g, sheet)), say('drop')],
     b.fields?.length && [swatch(g => L.swatch.field(g, sheet)), say('field')],

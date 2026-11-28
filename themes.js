@@ -10,8 +10,8 @@
 // unit(ctx, U), ship?(ctx, U) (a ship unit's hulls in line ahead; tools/check.mjs wants it for a battle with ships, and unit
 // stands in for it only in a ?theme= preview), label: { place?(l), measure(ctx, l), draw(ctx, l) }, under?(ctx, V),
 // over?(ctx, V), fire?(ctx, V, pops, n),
-// air?(ctx, V, f, clock, D) (the aircraft of an air strike `f`, D null; or an airborne drop, D its sim.dropAt frame in world
-// metres: transports, canopies, gliders and the men walking in; clock is real seconds of play),
+// air?(ctx, V, f, clock, D) (an air strike `f`, D null; an airborne drop, D its sim.dropAt frame; an amphibious landing,
+// D its sim.landingAt frame; or naval gunfire, D its sim.gunfireAt frame; clock is real seconds of play),
 // ambient(el, sheet), clock(t) => [main html (its dial, then the time), small], hours?(t), when?(event, b) => caption time,
 // time?(t) => the time of day for the chapter list and the tick tip (else "6:30 AM"),
 // preview?(b) (recolours another war's battle shown in this skin), legend: { text, swatch, extra(b, sheet) } }.

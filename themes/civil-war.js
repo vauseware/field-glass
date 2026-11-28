@@ -29,6 +29,7 @@ const feature = (g, type, pts, k, closed) => {
       P.stroke(g, pts, INK, (type === 'works' ? 2.2 : 1.5) * k); break;
     }
     case 'water': P.polyPath(g, pts); g.fillStyle = '#c9d6e0'; g.fill(); P.stroke(g, [...pts, pts[0]], PRUSSIAN, 1.2 * k); break;
+    case 'reef': P.polyPath(g, pts); g.fillStyle = 'rgba(232,226,204,0.6)'; g.fill(); P.stroke(g, [...pts, pts[0]], PRUSSIAN, 1.0 * k, 0.75, [3 * k, 3 * k]); break;
     default: if (closed) { // redoubt, battery, ship, camp
       g.save(); P.polyPath(g, pts);
       if (type === 'ship') { g.fillStyle = INK; g.fill(); }
@@ -92,7 +93,7 @@ export function ground(b, T, s = null) {
     g.fillStyle = SEPIA; g.fillText(String(feet), 0, 0.5 * s); g.restore();
   }
   P.water(g, b, dem, L, { fill: '#c9d6e0', line: PRUSSIAN, lw: 1.4 * k, liningColor: PRUSSIAN, liningWidth: 0.6 * k, lining: [[3.5, 0.45], [7, 0.32], [11, 0.2], [16, 0.12]].map(([d, a]) => [d * k, a]) });
-  for (const types of [['creek'], ['fence'], ['road'], ['works', 'trench', 'redoubt', 'battery', 'ship', 'camp']]) P.bakeFeatures(g, b, L, feature, types, k);
+  for (const types of [['reef'], ['creek'], ['fence'], ['road'], ['works', 'trench', 'redoubt', 'battery', 'ship', 'camp']]) P.bakeFeatures(g, b, L, feature, types, k);
   g.fillStyle = INK;
   for (const f of b.features ?? []) if (f.at && !f.type && /farm|house|court|church|meeting|mill|tavern|store|hall/i.test(f.name ?? '')) { // the house the name stands for
     g.fillRect(L.x(f.at[0]) - 4 * k, L.y(f.at[1]) + 10 * s, 8 * k, 6 * k);
