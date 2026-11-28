@@ -1,5 +1,12 @@
 [
  {
+  "id": "lexington-concord",
+  "name": "Lexington and Concord, 19 Apr 1775",
+  "date": "1775-04-19",
+  "war": "American Revolutionary War",
+  "runtime": 1249
+ },
+ {
   "id": "bunker-hill",
   "name": "Bunker Hill, 17 Jun 1775",
   "date": "1775-06-17",
@@ -19,6 +26,13 @@
   "date": "1777-09-19",
   "war": "American Revolutionary War",
   "runtime": 846
+ },
+ {
+  "id": "germantown",
+  "name": "Germantown, 4 Oct 1777",
+  "date": "1777-10-04",
+  "war": "American Revolutionary War",
+  "runtime": 567
  },
  {
   "id": "monmouth",
@@ -215,5 +229,12 @@
   "date": "1944-12-18",
   "war": "World War II",
   "runtime": 2139
+ },
+ {
+  "id": "sugar-loaf",
+  "name": "Sugar Loaf Hill, 12–18 May 1945",
+  "date": "1945-05-12",
+  "war": "World War II",
+  "runtime": 1688
  }
 ]
