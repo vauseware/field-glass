@@ -5391,64 +5391,50 @@
   {
    "name": "the re-entrant",
    "at": [
-    -1216,
-    -435
+    -1343,
+    -475
    ]
   },
   {
    "name": "airfield",
    "at": [
-    -640,
-    -690
+    -840,
+    -695
    ]
   },
   {
    "name": "long pier",
    "at": [
-    -794,
-    -243
+    -780,
+    -238
    ]
   },
   {
    "name": "Burns-Philp wharf",
    "at": [
-    -264,
-    -260
+    -204,
+    -282
    ]
   },
   {
    "name": "Shibasaki's blockhouse",
    "at": [
-    -376,
-    -462
-   ]
-  },
-  {
-   "name": "bombproof (about here)",
-   "at": [
-    -660,
-    -500
+    -411,
+    -482
    ]
   },
   {
    "name": "8-inch guns",
    "at": [
-    -1840,
-    -770
+    -1820,
+    -715
    ]
   },
   {
    "name": "8-inch guns",
    "at": [
-    1092,
-    -1217
-   ]
-  },
-  {
-   "name": "BETIO",
-   "at": [
-    600,
-    -880
+    1042,
+    -1207
    ]
   },
   {
@@ -8875,7 +8861,7 @@
      "x": -1493,
      "y": -277,
      "h": 122,
-     "state": "skirmish",
+     "state": "line",
      "strength": 230
     },
     {
@@ -8911,8 +8897,7 @@
      "x": -1369,
      "y": -355
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "ryan",
@@ -8980,7 +8965,7 @@
      "x": -1855,
      "y": -281,
      "h": 177,
-     "state": "skirmish",
+     "state": "line",
      "strength": 393
     },
     {
@@ -9060,8 +9045,7 @@
      "x": -1890,
      "y": -773
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "hq32",
@@ -9127,7 +9111,7 @@
      "x": -1453,
      "y": -367,
      "h": 132,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1943-11-23 11:30",
@@ -9158,8 +9142,7 @@
      "x": -1309,
      "y": -495
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "efg22",
@@ -9221,7 +9204,7 @@
      "x": -928,
      "y": -270,
      "h": 202,
-     "state": "skirmish",
+     "state": "line",
      "strength": 210
     },
     {
@@ -9271,8 +9254,7 @@
      "x": -859,
      "y": -681
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "hq22",
@@ -9322,7 +9304,7 @@
      "x": -817,
      "y": -269,
      "h": 173,
-     "state": "skirmish",
+     "state": "line",
      "strength": 194
     },
     {
@@ -9366,8 +9348,7 @@
      "x": -1049,
      "y": -691
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "efg28",
@@ -9403,7 +9384,7 @@
      "x": -531,
      "y": -214,
      "h": 166,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1943-11-20 09:45",
@@ -9496,7 +9477,7 @@
      "x": -490,
      "y": -380,
      "h": 99,
-     "state": "skirmish",
+     "state": "line",
      "strength": 280
     },
     {
@@ -9519,8 +9500,7 @@
      "x": 76,
      "y": -471
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "hq28",
@@ -9586,8 +9566,7 @@
      "x": -190,
      "y": -374
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "shoup",
@@ -9682,7 +9661,7 @@
      "x": -799,
      "y": -268,
      "h": 180,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1943-11-20 12:45",
@@ -9720,7 +9699,7 @@
      "x": -799,
      "y": -358,
      "h": 200,
-     "state": "skirmish",
+     "state": "line",
      "strength": 550
     },
     {
@@ -9762,8 +9741,7 @@
      "x": -939,
      "y": -751
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "lt38",
@@ -9887,7 +9865,7 @@
      "x": -610,
      "y": -480,
      "h": 89,
-     "state": "skirmish",
+     "state": "line",
      "strength": 620
     },
     {
@@ -9910,8 +9888,7 @@
      "x": -122,
      "y": -470
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "rixab",
@@ -10266,7 +10243,7 @@
      "x": 1872,
      "y": -1719,
      "h": 120,
-     "state": "line",
+     "state": "column",
      "strength": 1
     },
     {
@@ -10644,7 +10621,7 @@
      "x": 1872,
      "y": -1719,
      "h": 120,
-     "state": "line",
+     "state": "column",
      "strength": 2
     },
     {
@@ -10688,7 +10665,7 @@
      "x": -974,
      "y": -268,
      "h": 257,
-     "state": "skirmish",
+     "state": "line",
      "strength": 560
     },
     {
@@ -10729,7 +10706,7 @@
      "x": -1064,
      "y": -288,
      "h": 198,
-     "state": "skirmish",
+     "state": "line",
      "strength": 530
     },
     {
@@ -10770,7 +10747,7 @@
      "x": -1124,
      "y": -468,
      "h": 307,
-     "state": "skirmish",
+     "state": "line",
      "strength": 480
     },
     {
@@ -10806,8 +10783,7 @@
      "x": -1209,
      "y": -405
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "jones",
@@ -10890,7 +10866,7 @@
      "x": -1129,
      "y": -721,
      "h": 90,
-     "state": "skirmish",
+     "state": "line",
      "strength": 860
     },
     {
@@ -11004,8 +10980,7 @@
      "x": -126,
      "y": -721
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "light",
@@ -11177,7 +11152,7 @@
      "x": 1872,
      "y": -1719,
      "h": 120,
-     "state": "line"
+     "state": "column"
     },
     {
      "t": "1943-11-23 13:30",
@@ -11281,7 +11256,7 @@
      "x": -186,
      "y": -681,
      "h": 104,
-     "state": "skirmish",
+     "state": "column",
      "strength": 900
     },
     {
@@ -11345,7 +11320,7 @@
      "x": 1992,
      "y": -1789,
      "h": 120,
-     "state": "line",
+     "state": "column",
      "strength": 866
     },
     {
@@ -11353,8 +11328,7 @@
      "x": 1992,
      "y": -1789
     }
-   ],
-   "loose": true
+   ]
   },
   {
    "id": "ringgold",
@@ -11475,23 +11449,23 @@
      "state": "firing"
     },
     {
-     "t": "1943-11-20 11:59",
+     "t": "1943-11-20 09:44",
      "x": 300,
      "y": 1250
     },
     {
-     "t": "1943-11-20 12:00",
+     "t": "1943-11-20 09:45",
      "x": 300,
      "y": 1250,
      "state": "line"
     },
     {
-     "t": "1943-11-21 08:59",
+     "t": "1943-11-21 10:49",
      "x": 300,
      "y": 1250
     },
     {
-     "t": "1943-11-21 09:00",
+     "t": "1943-11-21 10:50",
      "x": 300,
      "y": 1250,
      "state": "firing"
@@ -11519,12 +11493,34 @@
      "state": "firing"
     },
     {
-     "t": "1943-11-22 11:59",
+     "t": "1943-11-22 07:19",
      "x": 300,
      "y": 1250
     },
     {
-     "t": "1943-11-22 12:00",
+     "t": "1943-11-22 07:20",
+     "x": 300,
+     "y": 1250,
+     "state": "line"
+    },
+    {
+     "t": "1943-11-22 07:59",
+     "x": 300,
+     "y": 1250
+    },
+    {
+     "t": "1943-11-22 08:00",
+     "x": 300,
+     "y": 1250,
+     "state": "firing"
+    },
+    {
+     "t": "1943-11-22 08:19",
+     "x": 300,
+     "y": 1250
+    },
+    {
+     "t": "1943-11-22 08:20",
      "x": 300,
      "y": 1250,
      "state": "line"
@@ -11737,23 +11733,23 @@
      "state": "firing"
     },
     {
-     "t": "1943-11-20 11:59",
+     "t": "1943-11-20 09:44",
      "x": 1000,
      "y": 800
     },
     {
-     "t": "1943-11-20 12:00",
+     "t": "1943-11-20 09:45",
      "x": 1000,
      "y": 800,
      "state": "line"
     },
     {
-     "t": "1943-11-21 08:59",
+     "t": "1943-11-21 10:49",
      "x": 1000,
      "y": 800
     },
     {
-     "t": "1943-11-21 09:00",
+     "t": "1943-11-21 10:50",
      "x": 1000,
      "y": 800,
      "state": "firing"
@@ -11781,12 +11777,34 @@
      "state": "firing"
     },
     {
-     "t": "1943-11-22 11:59",
+     "t": "1943-11-22 07:19",
      "x": 1000,
      "y": 800
     },
     {
-     "t": "1943-11-22 12:00",
+     "t": "1943-11-22 07:20",
+     "x": 1000,
+     "y": 800,
+     "state": "line"
+    },
+    {
+     "t": "1943-11-22 07:59",
+     "x": 1000,
+     "y": 800
+    },
+    {
+     "t": "1943-11-22 08:00",
+     "x": 1000,
+     "y": 800,
+     "state": "firing"
+    },
+    {
+     "t": "1943-11-22 08:19",
+     "x": 1000,
+     "y": 800
+    },
+    {
+     "t": "1943-11-22 08:20",
      "x": 1000,
      "y": 800,
      "state": "line"
@@ -11969,97 +11987,97 @@
      "t": "1943-11-22 16:30",
      "x": -3150,
      "y": 1500,
-     "h": 107,
+     "h": 108,
      "state": "column"
     },
     {
      "t": "1943-11-22 16:31",
      "x": -3150,
      "y": 1500,
-     "h": 107,
+     "h": 108,
      "state": "column"
     },
     {
      "t": "1943-11-22 16:34:13",
-     "x": -2789,
-     "y": 1387,
-     "h": 107
+     "x": -2772,
+     "y": 1378,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:37:27",
-     "x": -2428,
-     "y": 1273,
-     "h": 107
+     "x": -2394,
+     "y": 1256,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:40:40",
-     "x": -2067,
-     "y": 1160,
-     "h": 107
+     "x": -2017,
+     "y": 1133,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:43:53",
-     "x": -1706,
-     "y": 1047,
-     "h": 107
+     "x": -1639,
+     "y": 1011,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:47:07",
-     "x": -1344,
-     "y": 933,
-     "h": 107
+     "x": -1261,
+     "y": 889,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:50:20",
-     "x": -983,
-     "y": 820,
-     "h": 107
+     "x": -883,
+     "y": 767,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:53:33",
-     "x": -622,
-     "y": 707,
-     "h": 107
+     "x": -506,
+     "y": 644,
+     "h": 108
     },
     {
      "t": "1943-11-22 16:56:47",
-     "x": -261,
-     "y": 593,
-     "h": 107
+     "x": -128,
+     "y": 522,
+     "h": 108
     },
     {
      "t": "1943-11-22 17:00",
-     "x": 100,
-     "y": 480,
+     "x": 250,
+     "y": 400,
      "h": 100,
      "state": "line"
     },
     {
      "t": "1943-11-23 02:59",
-     "x": 100,
-     "y": 480
+     "x": 250,
+     "y": 400
     },
     {
      "t": "1943-11-23 03:00",
-     "x": 100,
-     "y": 480,
+     "x": 250,
+     "y": 400,
      "state": "firing"
     },
     {
      "t": "1943-11-23 04:59",
-     "x": 100,
-     "y": 480
+     "x": 250,
+     "y": 400
     },
     {
      "t": "1943-11-23 05:00",
-     "x": 100,
-     "y": 480,
+     "x": 250,
+     "y": 400,
      "state": "line"
     },
     {
      "t": "1943-11-23 13:30",
-     "x": 100,
-     "y": 480
+     "x": 250,
+     "y": 400
     }
    ],
    "guns": 5,
@@ -12446,12 +12464,12 @@
      "state": "line"
     },
     {
-     "t": "1943-11-20 09:39",
+     "t": "1943-11-20 09:54",
      "x": -1848,
      "y": -611
     },
     {
-     "t": "1943-11-20 09:40",
+     "t": "1943-11-20 09:55",
      "x": -1848,
      "y": -611,
      "state": "firing"
@@ -12553,17 +12571,17 @@
      "strength": 250
     },
     {
-     "t": "1943-11-20 10:29",
+     "t": "1943-11-20 09:59",
      "x": -920,
      "y": -445,
-     "strength": 241
+     "strength": 245
     },
     {
-     "t": "1943-11-20 10:30",
+     "t": "1943-11-20 10:00",
      "x": -920,
      "y": -445,
      "state": "line",
-     "strength": 241
+     "strength": 245
     },
     {
      "t": "1943-11-20 12:59",
@@ -12684,17 +12702,17 @@
      "strength": 330
     },
     {
-     "t": "1943-11-20 10:29",
+     "t": "1943-11-20 09:59",
      "x": -450,
      "y": -410,
-     "strength": 327
+     "strength": 328
     },
     {
-     "t": "1943-11-20 10:30",
+     "t": "1943-11-20 10:00",
      "x": -450,
      "y": -410,
      "state": "line",
-     "strength": 326
+     "strength": 328
     },
     {
      "t": "1943-11-20 11:29",
@@ -13240,7 +13258,8 @@
      "x": 490,
      "y": -880
     }
-   ]
+   ],
+   "ranks": 6
   },
   {
    "id": "j_4con",
@@ -13306,7 +13325,8 @@
      "x": 1612,
      "y": -1497
     }
-   ]
+   ],
+   "ranks": 8
   }
  ],
  "events": [
@@ -13316,9 +13336,9 @@
    "text": "Saturday 20 November 1943. The transports of Task Force 53 arrived off Tarawa Atoll shortly after midnight, and debarkation began at 3:20. Betio is less than three miles long and no broader than 800 yards, and nothing on it stands higher than 10 feet. American intelligence counts about 4,800 men on it under Rear Admiral Shibasaki, some 2,600 of them first-rate naval troops. A fringing reef surrounds it. The 2nd Marine Division is to land on the north shore, from the lagoon.",
    "at": [
     -250,
-    -350
+    -650
    ],
-   "view": 5600,
+   "view": 2000,
    "speed": 60
   },
   {
@@ -13327,9 +13347,9 @@
    "text": "At 5:07 the garrison opens fire on the task force with its 8-inch guns. The battleships Colorado and Maryland reply almost at once, and a huge fireball marks an ammunition bunker destroyed. At 5:42 Admiral Hill orders cease fire for the air strike, but the carriers have put it back 30 minutes and no one has told him.",
    "at": [
     -250,
-    -350
+    -650
    ],
-   "view": 5600,
+   "view": 2000,
    "speed": 60,
    "when": "5:07 AM"
   },
@@ -13339,9 +13359,9 @@
    "text": "At 6:05 the ships open fire again, and at 6:10 the aircraft come in. The sun rises at 6:12, red through the smoke. For the next several hours battleships, cruisers and destroyers bombard Betio, though very little of their fire falls on the landing beaches themselves. At 6:48 a float plane reports the reef not covered, and the first wave of amtracs, with 700 infantrymen, leaves for the line of departure.",
    "at": [
     -250,
-    -350
+    -650
    ],
-   "view": 5600,
+   "view": 2000,
    "speed": 120,
    "when": "6:05 AM"
   },
@@ -13350,10 +13370,10 @@
    "title": "The line of departure",
    "text": "The destroyers Ringgold and Dashiell have entered the lagoon behind two minesweepers, and Pursuit marks the line of departure with her searchlight. At 8:24 the amtracs cross it, 6,000 yards from the beaches, in three waves 300 yards apart: 42 LVT-1s, then 24 and 21 LVT-2s. They have fallen behind, and H-Hour is put back twice, to 9:00. The boats of the fourth and fifth waves follow.",
    "at": [
-    -500,
-    900
+    -800,
+    400
    ],
-   "view": 4400,
+   "view": 1600,
    "speed": 20,
    "when": "8:24 AM"
   },
@@ -13365,7 +13385,7 @@
     -900,
     250
    ],
-   "view": 2800,
+   "view": 1200,
    "speed": 20,
    "when": "8:55 AM"
   },
@@ -13374,10 +13394,10 @@
    "title": "Touchdown",
    "text": "The first amtrac ashore, 'My Deloris', hits the bird's beak at 9:10; Red 3 follows at 9:17 and Red 2 at 9:22. Machine guns and 40 mm antiboat guns rake the last 200 yards, and few amtracs can climb the seawall. Within ten minutes they land more than 1,500 Marines: LT 3/2 on Red 1, LT 2/2 on Red 2 and LT 2/8 on Red 3. Only 8 of the 87 are lost in the assault.",
    "at": [
-    -1150,
-    -150
+    -1100,
+    0
    ],
-   "view": 2500,
+   "view": 900,
    "speed": 20,
    "when": "9:10 AM"
   },
@@ -13387,9 +13407,9 @@
    "text": "No boat will cross the reef today: there is not the four feet of water a loaded boat needs. The fourth waves' boats ground at its edge, and the men wade 500 to 1,000 yards under fire. Major Crowe gets LT 2/8's fourth wave ashore four minutes behind his last amtracs. Off Red 2 Lieutenant Colonel Amey is shot dead in the water, and Lieutenant Colonel Jordan takes command. Major Ryan's L Company of LT 3/2 wades in past the bird's beak and loses 35 percent.",
    "at": [
     -1150,
-    50
+    20
    ],
-   "view": 2600,
+   "view": 750,
    "speed": 20,
    "when": "9:45 AM"
   },
@@ -13398,23 +13418,23 @@
    "title": "Issue in doubt",
    "text": "At 9:59 Major Schoettel, still in his boat beyond the reef, signals: 'Receiving heavy fire all along beach. Unable to land all. Issue in doubt.' Shoup tells him to land on Red 2 and work west; 'We have nothing left to land.' LT 3/2's I and K Companies will lose half their men in the first two hours, much of it to the strongpoints in the re-entrant on their left. Shoup orders Major Kyle's LT 1/2, the regimental reserve, to land on Red 2.",
    "at": [
-    -1400,
+    -1450,
     -200
    ],
-   "view": 1800,
+   "view": 700,
    "speed": 60,
    "when": "9:59 AM"
   },
   {
-   "t": "1943-11-20 11:30",
+   "t": "1943-11-20 11:03",
    "title": "LT 3/8 wades in",
-   "text": "At 11:03 Shoup ordered Major Ruud's LT 3/8 to land on Red 3, east of the pier. No amtracs are left to carry it. Antiboat guns hit the boats just as their ramps drop, and the men wade 600 yards through crossfire: seventy percent of K and L Companies' first wave fall. Shoup, wounded, stands waist-deep under the pier with his radio. Four Shermans reach Red 3; Crowe waves them forward without infantry, and they are lost one by one.",
+   "text": "At 11:03 Shoup orders Major Ruud's LT 3/8 to land on Red 3, east of the pier. No amtracs are left to carry it. Antiboat guns hit the boats just as their ramps drop, and the men wade 600 yards through crossfire: seventy percent of K and L Companies' first wave fall. Shoup, wounded, stands waist-deep under the pier with his radio. Four Shermans reach Red 3; Crowe waves them forward without infantry, and they are lost one by one.",
    "at": [
     -600,
-    50
+    0
    ],
-   "view": 1900,
-   "speed": 20,
+   "view": 750,
+   "speed": 30,
    "when": "11:03 AM"
   },
   {
@@ -13425,7 +13445,7 @@
     -1150,
     -150
    ],
-   "view": 2300,
+   "view": 950,
    "speed": 60,
    "when": "noon"
   },
@@ -13434,10 +13454,10 @@
    "title": "Ryan on the western end",
    "text": "At 2:15 Shoup hears from Major Ryan: several hundred Marines and a pair of tanks are 500 yards beyond Red 1 on the western end, by far the best progress of the day. Ryan's group is his L Company and stragglers of every wave. With no flamethrowers or demolitions to clear the bunkers behind him, he pulls back late in the afternoon to a perimeter he can hold.",
    "at": [
-    -1650,
+    -1700,
     -450
    ],
-   "view": 1500,
+   "view": 750,
    "speed": 60,
    "when": "2:15 PM"
   },
@@ -13447,9 +13467,9 @@
    "text": "Rixey's 1/10 lands its 75 mm pack howitzers on the left of Red 2, by the pier: two sections each of A and B Batteries in the last amtracs by late afternoon, while C Battery's men carry their guns in from the reef, ashore at twilight. At 5:30 Major Ruud leads what is left of LT 3/8 ashore. General Hermle reaches the pier at 5:40.",
    "at": [
     -800,
-    -100
+    -150
    ],
-   "view": 1500,
+   "view": 650,
    "speed": 30,
    "when": "5:30 PM"
   },
@@ -13459,11 +13479,10 @@
    "text": "Sunset is at 6:15, and Major Schoettel lands at last. Some 5,000 Marines have stormed the beaches today, and 1,500 of them are dead, wounded or missing; the rest hold less than a quarter of a square mile. Hays's LT 1/8 spends the night in its boats at the line of departure. The counterattack General Smith fears does not come: the bombardment has cut Shibasaki's wire communications.",
    "at": [
     -950,
-    -300
+    -320
    ],
-   "view": 2600,
-   "speed": 60,
-   "when": "6:15 PM"
+   "view": 1000,
+   "speed": 60
   },
   {
    "t": "1943-11-21 06:15",
@@ -13471,9 +13490,9 @@
    "text": "Sunday 21 November. At 6:15 Hays's LT 1/8 lands on Red 2. Again the tide fails: the boats ground on the reef, and the men wade 500 yards, many of them far to the right, into the guns of the re-entrant. Snipers fire from wrecked amtracs and from the schooner Niminoa at the reef's edge, and Wildcats bomb her. Two of Rixey's howitzers fire on the blockhouses 125 yards away. Hays reports to Shoup at 8:00 with about half his landing team; he has lost more than 300 men.",
    "at": [
     -1050,
-    50
+    20
    ],
-   "view": 1900,
+   "view": 750,
    "speed": 60,
    "when": "6:15 AM"
   },
@@ -13485,7 +13504,7 @@
     -1800,
     -500
    ],
-   "view": 1700,
+   "view": 750,
    "speed": 60,
    "when": "11:20 AM"
   },
@@ -13494,10 +13513,10 @@
    "title": "Across the airfield",
    "text": "Inland from Red 2, Kyle and Jordan get men across the fire-swept airstrip to the south shore. Only 50 men of LT 2/2's rifle companies can be found, and Jordan merges them with Kyle's force. On Red 3, Crowe and Ruud fight the three big bunkers on their left flank, and a destroyer in the lagoon fires on a command bunker 50 yards ahead of the Marines.",
    "at": [
-    -800,
-    -450
+    -850,
+    -480
    ],
-   "view": 1900,
+   "view": 800,
    "speed": 60
   },
   {
@@ -13506,23 +13525,22 @@
    "text": "At 4:00 Shoup reports to General Smith: 'Casualties: many. Percentage dead: unknown. Combat efficiency: we are winning.' The Marines are no longer pinned to the beach. At 4:55 LT 2/6 lands on Bairiki, the next island east, to cut off the Japanese escaping across to it.",
    "at": [
     -900,
-    -350
+    -420
    ],
-   "view": 3000,
+   "view": 1200,
    "speed": 60,
    "when": "4:00 PM"
   },
   {
-   "t": "1943-11-21 18:00",
+   "t": "1943-11-21 17:45",
    "title": "LT 1/6 on Green Beach",
    "text": "Major Jones's LT 1/6 comes in from the reef in rubber rafts, towed there by landing boats: a 1,000-yard paddle. It lands north of the centre of Green Beach at 6:00, the first battalion to land on Betio essentially intact, and takes up positions behind Ryan's lines after dark. A platoon of six light tanks follows across the reef. At 8:30 Colonel Edson, the division's chief of staff, takes command ashore.",
    "at": [
     -2350,
     -450
    ],
-   "view": 2400,
-   "speed": 30,
-   "when": "6:00 PM"
+   "view": 900,
+   "speed": 30
   },
   {
    "t": "1943-11-22 07:00",
@@ -13530,9 +13548,9 @@
    "text": "Monday 22 November. Edson's orders: LT 1/6 east along the south shore at 8:00, LT 1/8 west along the north shore at daylight against the re-entrant, the rest of the 8th Marines east. Ships and aircraft strike the eastern end at intervals from 7:00. Hays attacks at 7:00 on a three-company front, and his centre and left curve round behind the strongpoints. Jones attacks on a front of one platoon, 100 yards wide, behind Ryan's two Shermans.",
    "at": [
     -1350,
-    -450
+    -480
    ],
-   "view": 2500,
+   "view": 1000,
    "speed": 60,
    "when": "7:00 AM"
   },
@@ -13541,10 +13559,10 @@
    "title": "The bombproof",
    "text": "At 9:30 a mortar crew under Major Chamberlin hits the top of the coconut-log emplacement and sets off its ammunition, and the Sherman 'Colorado' puts its 75 mm through the steel pillbox. The bombproof shelter remains. Lieutenant Bonnyman's engineers climb it under covering fire, and he is killed charging the Japanese who come out to meet them. Several hundred break out of the shelter, fleeing east, and are shot down by the dozens.",
    "at": [
-    -450,
-    -330
+    -470,
+    -360
    ],
-   "view": 1200,
+   "view": 500,
    "speed": 60,
    "when": "9:30 AM"
   },
@@ -13553,10 +13571,10 @@
    "title": "LT 1/6 meets LT 1/2",
    "text": "In three hours LT 1/6 has taken 800 yards of the south shore, killed about 250 Japanese and reached the thin lines of LT 2/2 and LT 1/2. LT 3/6 is ashore on Green Beach, 800 yards behind. General Smith lands on Green Beach; going on by boat to the pier, he comes under machine-gun fire off the re-entrant, and his coxswain is killed.",
    "at": [
-    -1300,
-    -600
+    -1250,
+    -650
    ],
-   "view": 2000,
+   "view": 800,
    "speed": 60,
    "when": "11:00 AM"
   },
@@ -13565,10 +13583,10 @@
    "title": "East along the south shore",
    "text": "At 1:30, after an hour of naval gunfire and air strikes, LT 1/6 passes through Kyle's lines and attacks east along the narrowing south shore. A turret emplacement near the beach takes 90 minutes and a Sherman's 75 mm to overcome. The 8th Marines, the three bunkers taken, go east along the north shore and run out of steam past the end of the airfield. Jones puts a company north of the airfield to link with Crowe.",
    "at": [
-    -350,
-    -550
+    -400,
+    -600
    ],
-   "view": 2300,
+   "view": 1000,
    "speed": 120,
    "when": "1:30 PM"
   },
@@ -13577,10 +13595,10 @@
    "title": "Counterattacks",
    "text": "At 7:30 General Smith takes command ashore, with about 7,000 Marines on the island against perhaps 1,000 Japanese. At the same hour 50 Japanese slip in between LT 1/6's two companies south of the airstrip. Jones's reserve, his mortar platoon, cooks and clerks, kills them in two hours of close fighting under the pack howitzers of 1/10 and of 2/10 on Bairiki. At 11:00 a second attack comes: a noisy feint before A Company and a silent rush on B.",
    "at": [
-    -150,
+    -100,
     -650
    ],
-   "view": 1500,
+   "view": 650,
    "speed": 120,
    "when": "7:30 PM"
   },
@@ -13589,10 +13607,10 @@
    "title": "The last attack",
    "text": "Tuesday 23 November. At 3:00 machine guns opened from wrecked trucks, and Marines crawled out and silenced them with grenades. At 4:00 some 300 Japanese charge A and B Companies. The howitzers on Red 2 and Bairiki and the destroyers Schroeder and Sigsbee fire across their flanks, and men fight hand to hand. In an hour it is over: 200 Japanese dead within 50 yards of the line and 125 beyond. LT 1/6 has lost 40 dead and 100 wounded.",
    "at": [
-    -50,
-    -500
+    0,
+    -300
    ],
-   "view": 2000,
+   "view": 1000,
    "speed": 60,
    "when": "4:00 AM"
   },
@@ -13604,7 +13622,7 @@
     700,
     -1050
    ],
-   "view": 3200,
+   "view": 1300,
    "speed": 60
   },
   {
@@ -13615,7 +13633,7 @@
     -1300,
     -330
    ],
-   "view": 1200,
+   "view": 500,
    "speed": 120
   },
   {
@@ -13623,10 +13641,10 @@
    "title": "Betio taken",
    "text": "At 1:05 General Smith and Admiral Hill announce the end of organised resistance on Betio, about 76 hours after 'My Deloris' hit the seawall. Of the 4,836 Japanese on the island, 4,690 are dead; 146 are prisoners, all but 17 of them Korean labourers. The 2nd Marine Division's dead in the Gilberts are 997 Marines and 30 sailors, with 88 more missing and 2,292 wounded.",
    "at": [
-    -250,
+    -150,
     -650
    ],
-   "view": 5200,
+   "view": 2000,
    "speed": 60,
    "when": "1:05 PM"
   }
