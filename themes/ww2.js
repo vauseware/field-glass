@@ -521,6 +521,43 @@ function landing(ctx, V, f, D) {
   ctx.restore();
 }
 
+// ---------- caves ----------
+
+// A cave or tunnel mouth (docs/adr/0026-cave-and-tunnel-defence.md) as the interpreter marks it on the print: the dark
+// opening, ringed in its side's chinagraph on the hill side and open the way it fires, with short ticks for the slope it is
+// cut into. While it fires, its field of fire is fanned out before it in the same pencil. Sealed, it is grey and struck
+// through. Its size is fixed in pixels, as a unit's sign is. No gallery is drawn between mouths: the record rarely gives one.
+const MOUTH = 6.5, FAN = 26; // the opening's half-width and the field of fire's reach, in px
+function mouth(ctx, x, y, a, s, wax, fan = FAN) {
+  const R = MOUTH, ring = R + 3, sealed = s === 'sealed', up = -Math.PI / 2;
+  const lines = () => { // in the mouth's frame, firing up it (-y)
+    ctx.beginPath(); ctx.arc(0, 0, ring, up + 0.28 * Math.PI, up - 0.28 * Math.PI + 2 * Math.PI);
+    for (let k = -2; k <= 2; k++) { const q = -up + k * 0.32; ctx.moveTo(Math.cos(q) * (ring + 1.5), Math.sin(q) * (ring + 1.5)); ctx.lineTo(Math.cos(q) * (ring + 5), Math.sin(q) * (ring + 5)); }
+    if (sealed) { ctx.moveTo(-ring, R * 0.6); ctx.lineTo(ring, -R * 0.6); }
+    ctx.stroke();
+    if (s !== 'firing') return;
+    ctx.beginPath();
+    for (const q of [up - 0.36, up + 0.36]) { ctx.moveTo(Math.cos(q) * ring, Math.sin(q) * ring); ctx.lineTo(Math.cos(q) * (ring + fan), Math.sin(q) * (ring + fan)); }
+    ctx.stroke(); ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.arc(0, 0, ring + fan, up - 0.36, up + 0.36); ctx.stroke(); ctx.setLineDash([]);
+  };
+  for (const [dx, dy, lw, style] of [[1, 1.5, 3.2, 'rgba(0,0,0,0.45)'], [0, 0, 2, wax]]) { // the pencil's shadow, then the wax
+    ctx.save(); ctx.translate(x + dx, y + dy); ctx.rotate(a);
+    if (!dx) { ctx.beginPath(); ctx.ellipse(0, 0, R, R * 0.78, 0, 0, 7); ctx.fillStyle = sealed ? 'rgba(150,150,138,0.95)' : 'rgba(8,9,6,0.92)'; ctx.fill(); }
+    ctx.lineWidth = lw; ctx.strokeStyle = style; lines();
+    ctx.restore();
+  }
+}
+function cave(ctx, V, f, s) {
+  const wax = s === 'sealed' ? '#a4a49a' : cur.sheet.looks.get(V.B.sides[f.side])?.wax ?? YELLOW;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [x, y, h] of f.mouths) {
+    const sx = V.sx(x), sy = V.sy(y), r = MOUTH + FAN + 12;
+    if (sx > -r && sy > -r && sx < V.W + r && sy < V.H + r) mouth(ctx, sx, sy, (h * Math.PI) / 180, s, wax);
+  }
+  ctx.restore();
+}
+
 // ---------- the bar ----------
 
 // The sector clock: red, yellow and blue five-minute sectors round the dial, with its hands at the battle's time.
@@ -573,6 +610,7 @@ export default {
   fire,
   air,
   landing,
+  cave,
   ambient(el) { // the lamp: a warm pool over the table falling off into the dark room, swaying a little on its flex (CSS)
     el.innerHTML = '<div class="lamp"></div>';
     el.firstChild.style.backgroundImage = `${P.grainURL(256, 31, [24, 22, 16], r => r * 46)}, var(--lamp)`;
@@ -607,6 +645,8 @@ export default {
       drop: b => `Airborne landing: Dakotas over the zone, a parachute for every ${b.menPerDot} men or a Horsa glider, and the men making for their unit.`,
       landing: b => `Amphibious landing: amtracs (LVTs) and landing boats running in with their wakes, a boat hung on the reef in the surf, and the men wading ashore, a speck for every ${b.menPerDot} men, ringed while in the water.`,
       reef: () => 'Reef: coral just under the surface, the surf breaking round its edge. A boat cannot cross it; an LVT can.',
+      cave: b => `Cave or tunnel mouth, ringed on the hill side, its field of fire fanned out while it fires${b.features.some(f => f.type === 'cave' && f.sealed != null) ? ', grey and struck through once sealed' : ''}. ` +
+        'Its garrison stays off the map until it comes out.',
       rout: () => 'Broken and running: the box broken and knocked askew, its counter faded.',
       surrender: () => 'Surrendered: grey and struck through.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s chinagraph.`,
@@ -640,6 +680,11 @@ export default {
         const frame = (kind, craft, men) => ({ kind, side: 's', craft: Float32Array.from(craft), nCraft: craft.length / 4, men: Float32Array.from(men), nMen: men.length / 3 });
         landing(g, V, null, frame('boat', [46, 10, 270, 1], [32, 8, 1, 24, 17, 1, 17, 7, 1, 7, 14, 0]));
         landing(g, V, null, frame('lvt', [57, 22, 270, 0], []));
+      },
+      cave: (g, sheet, side) => { // a mouth firing east across the swatch, and a quiet one facing south
+        const wax = sheet.looks.get(side).wax;
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        for (const [x, y, a, s] of [[12, 14, Math.PI / 2, 'firing'], [54, 12, Math.PI, 'quiet']]) { g.save(); g.translate(x, y); g.scale(0.72, 0.72); mouth(g, 0, 0, a, s, wax, 24); g.restore(); }
       },
     },
     extra: (b, sheet) => [

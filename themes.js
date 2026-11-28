@@ -14,6 +14,8 @@
 // metres: transports, canopies, gliders and the men walking in; clock is real seconds of play),
 // landing?(ctx, V, f, D) (an amphibious landing `f`, D its sim.landingAt frame in world metres: craft running in, stopped
 // and running out, and the men wading and walking in; tools/check.mjs wants it for a battle with a landing),
+// cave?(ctx, V, f, s) (a cave or tunnel feature `f`'s mouths, s its sim.caveAt state: 'quiet', 'firing' or 'sealed'; the
+// app draws the fire from the mouths; tools/check.mjs wants it for a battle with a cave),
 // ambient(el, sheet), clock(t) => [main html (its dial, then the time), small], hours?(t), when?(event, b) => caption time,
 // time?(t) => the time of day for the chapter list and the tick tip (else "6:30 AM"),
 // preview?(b) (recolours another war's battle shown in this skin), legend: { text, swatch, extra(b, sheet) } }.

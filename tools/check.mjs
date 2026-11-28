@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, lookAhead, followBox, easeCam,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { themeFor } from '../themes.js';
@@ -245,6 +245,38 @@ landErr(r => { for (const id of ['b1', 'b2']) r.units.find(u => u.id === id).key
 landErr(r => { delete r.features[3].until; return r; }, 'gunfire Bombardment needs at, from and until');
 landErr(r => { r.features[3].until = '06:10'; return r; }, 'gunfire Bombardment needs from before until');
 landErr(r => { r.features[3].at = [0, -1600]; return r; }, 'gunfire Bombardment: target off map (0, -1600)');
+
+// Cave and tunnel defence, on the invented ridge in tools/fixtures/caves (ADR-0026)
+const CAV = 'tools/fixtures/caves', cavRaw = JSON.parse(readFileSync(`${CAV}/battle.json`, 'utf8')), cavDem = JSON.parse(readFileSync(`${CAV}/terrain.json`, 'utf8'));
+const ridgeFix = (edit = r => r) => normalizeBattle(edit(structuredClone(cavRaw))), rf = ridgeFix(), [, ridgeCaves, knollTunnels, reverseSlope] = rf.features;
+const garrison = id => rf.units.find(x => x.id === id);
+assert.deepEqual(validate(rf, cavDem), [], 'the caves fixture is valid');
+assert.ok(themeFor(cavRaw).cave, 'the skin the fixture wears draws caves');
+assert.deepEqual(['07:10', '07:20', '08:50', '09:30', '09:50', '10:59'].map(t => caveAt(ridgeCaves, T(t))), ['quiet', 'firing', 'quiet', 'firing', 'sealed', 'sealed'],
+  'a cave is quiet, fires while a span of its fire runs, and is sealed from then on');
+assert.deepEqual([caveAt(reverseSlope, T('10:20')), caveAt({ ...reverseSlope, from: T('08:00'), until: T('10:30') }, T('07:59')), caveAt({ ...reverseSlope, until: T('10:30') }, T('10:30'))],
+  ['firing', null, null], 'a cave shows only between its from and until');
+const hiddenThrough = (u, t0, t1) => { for (let t = T(t0); t < T(t1); t += 30) if (unitAt(u, t)) return false; return true; };
+assert.ok(hiddenThrough(garrison('rg'), '07:00', '11:00'), 'a garrison the record keeps hidden stays hidden while its caves fire and after they are sealed');
+assert.ok(hiddenThrough(garrison('kg'), '07:00', '10:15') && unitAt(garrison('kg'), T('10:15')) && !unitAt(garrison('kg'), T('10:57')),
+  'the knoll garrison shows only from its first visible key, and goes back underground at its hidden key');
+const quietCave = normalizeBattle({ start: '07:00', end: '10:00', speed: 10, lapse: 600, units: [],
+  features: [{ type: 'cave', side: 'red', mouths: [[0, 0, 0]], fire: [{ from: '07:30', until: '09:30' }], sealed: '09:40' }] });
+assert.deepEqual([activity(quietCave, T('07:29'))[0], activity(quietCave, T('08:30'))[0], activity(quietCave, T('09:41'))[0]], [true, false, true],
+  'a cave opening fire or sealed holds the time-lapse, as a feature appearing does; its fire alone does not, as guns firing in place do not');
+const caveErr = (edit, ...want) => assert.deepEqual(validate(ridgeFix(edit), cavDem), want, want.join('; '));
+const ridge = r => r.features[1];
+caveErr(r => { Object.assign(r.features[3], { side: 'green', mouths: [] }); return r; }, 'cave Reverse slope: unknown side green', 'cave Reverse slope needs mouths, each [x, y, h]');
+caveErr(r => { ridge(r).mouths = [[0, 0], [0, 1300, 180]]; return r; }, 'cave Ridge caves: a mouth is [x, y, h], not [0,0]', 'cave Ridge caves: mouth off map (0, 1300)');
+caveErr(r => { Object.assign(r.features[3], { fire: [] }); return r; }, 'cave Reverse slope needs units or fire: the garrison the record names, or when it fired');
+caveErr(r => { ridge(r).fire[0].until = '07:10'; return r; }, 'cave Ridge caves: each fire needs from before until');
+caveErr(r => { ridge(r).fire[1].until = '09:55'; return r; },
+  'cave Ridge caves: fire from 9:00 AM to 9:55 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 9:50 AM)');
+caveErr(r => { ridge(r).sealed = '06:00'; return r; }, 'cave Ridge caves: sealed at 6:00 AM, outside its own time',
+  'cave Ridge caves: fire from 7:20 AM to 8:40 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 6:00 AM)',
+  'cave Ridge caves: fire from 9:00 AM to 9:45 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 6:00 AM)');
+caveErr(r => { ridge(r).units = ['rg', 'nobody', 'a']; return r; }, 'cave Ridge caves: no unit nobody', 'cave Ridge caves: a is on side blue, not red');
+caveErr(r => { r.units.find(x => x.id === 'kg').keys[1].x = 200; return r; }, 'cave Knoll tunnels: kg comes out at 10:15 AM 420 m from the nearest mouth, more than 250 m');
 console.log('sim.js: ok');
 
 let bad = 0;
@@ -261,6 +293,7 @@ for (const entry of index) {
   const skin = themeFor(raw);
   if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
   if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
+  if (battle.features?.some(f => f.type === 'cave') && !skin.cave) problems.push(`a cave, but the ${skin.id} skin draws no cave mouths (its cave hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
