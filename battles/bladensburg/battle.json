@@ -1,0 +1,2127 @@
+{
+ "id": "bladensburg",
+ "name": "Battle of Bladensburg",
+ "date": "1814-08-24",
+ "dateText": "24 August 1814",
+ "place": "Bladensburg, on the Eastern Branch of the Potomac, Maryland",
+ "origin": {
+  "lat": 38.933,
+  "lon": -76.948
+ },
+ "extent": 5000.0,
+ "start": "10:00",
+ "end": "17:15",
+ "sunrise": "05:21",
+ "sunset": "18:43",
+ "speed": 60,
+ "lapse": 1800,
+ "menPerDot": 10,
+ "water": 0.5,
+ "terrainExaggeration": 3,
+ "contourInterval": 2,
+ "trees": {
+  "density": 0.006,
+  "clear": [
+   [
+    [
+     -2500.0,
+     -2500.0
+    ],
+    [
+     -1244,
+     -2500.0
+    ],
+    [
+     -1244,
+     -81
+    ],
+    [
+     -1315,
+     -34
+    ],
+    [
+     -1357,
+     31
+    ],
+    [
+     -1406,
+     81
+    ],
+    [
+     -1424,
+     145
+    ],
+    [
+     -1410,
+     208
+    ],
+    [
+     -1432,
+     272
+    ],
+    [
+     -1440,
+     351
+    ],
+    [
+     -1380,
+     404
+    ],
+    [
+     -1308,
+     439
+    ],
+    [
+     -1237,
+     474
+    ],
+    [
+     -1155,
+     458
+    ],
+    [
+     -1090,
+     418
+    ],
+    [
+     -1019,
+     413
+    ],
+    [
+     -939,
+     396
+    ],
+    [
+     -894,
+     339
+    ],
+    [
+     -852,
+     278
+    ],
+    [
+     -818,
+     208
+    ],
+    [
+     -860,
+     139
+    ],
+    [
+     -928,
+     93
+    ],
+    [
+     -962,
+     39
+    ],
+    [
+     -1012,
+     -8
+    ],
+    [
+     -1084,
+     -25
+    ],
+    [
+     -1155,
+     -58
+    ],
+    [
+     -1244,
+     -81
+    ],
+    [
+     -1244,
+     -2500.0
+    ],
+    [
+     -768,
+     -2500.0
+    ],
+    [
+     -768,
+     -894
+    ],
+    [
+     -831,
+     -874
+    ],
+    [
+     -899,
+     -865
+    ],
+    [
+     -983,
+     -855
+    ],
+    [
+     -1028,
+     -796
+    ],
+    [
+     -1028,
+     -723
+    ],
+    [
+     -1038,
+     -660
+    ],
+    [
+     -1021,
+     -599
+    ],
+    [
+     -968,
+     -556
+    ],
+    [
+     -941,
+     -503
+    ],
+    [
+     -912,
+     -434
+    ],
+    [
+     -843,
+     -406
+    ],
+    [
+     -768,
+     -406
+    ],
+    [
+     -691,
+     -403
+    ],
+    [
+     -629,
+     -443
+    ],
+    [
+     -602,
+     -511
+    ],
+    [
+     -560,
+     -552
+    ],
+    [
+     -507,
+     -597
+    ],
+    [
+     -499,
+     -660
+    ],
+    [
+     -500,
+     -725
+    ],
+    [
+     -501,
+     -799
+    ],
+    [
+     -560,
+     -848
+    ],
+    [
+     -642,
+     -856
+    ],
+    [
+     -703,
+     -877
+    ],
+    [
+     -768,
+     -894
+    ],
+    [
+     -768,
+     -2500.0
+    ],
+    [
+     -431,
+     -2500.0
+    ],
+    [
+     -431,
+     -47
+    ],
+    [
+     -469,
+     -27
+    ],
+    [
+     -483,
+     -2
+    ],
+    [
+     -503,
+     19
+    ],
+    [
+     -502,
+     43
+    ],
+    [
+     -478,
+     62
+    ],
+    [
+     -476,
+     85
+    ],
+    [
+     -468,
+     112
+    ],
+    [
+     -424,
+     127
+    ],
+    [
+     -373,
+     133
+    ],
+    [
+     -322,
+     140
+    ],
+    [
+     -274,
+     129
+    ],
+    [
+     -242,
+     109
+    ],
+    [
+     -202,
+     100
+    ],
+    [
+     -156,
+     88
+    ],
+    [
+     -139,
+     66
+    ],
+    [
+     -125,
+     42
+    ],
+    [
+     -114,
+     16
+    ],
+    [
+     -149,
+     -5
+    ],
+    [
+     -202,
+     -15
+    ],
+    [
+     -236,
+     -29
+    ],
+    [
+     -276,
+     -41
+    ],
+    [
+     -323,
+     -40
+    ],
+    [
+     -371,
+     -44
+    ],
+    [
+     -431,
+     -47
+    ],
+    [
+     -431,
+     -2500.0
+    ],
+    [
+     50,
+     -2500.0
+    ],
+    [
+     50,
+     410
+    ],
+    [
+     34,
+     429
+    ],
+    [
+     20,
+     445
+    ],
+    [
+     6,
+     459
+    ],
+    [
+     0,
+     484
+    ],
+    [
+     -5,
+     507
+    ],
+    [
+     -18,
+     532
+    ],
+    [
+     -20,
+     562
+    ],
+    [
+     -8,
+     587
+    ],
+    [
+     3,
+     609
+    ],
+    [
+     17,
+     626
+    ],
+    [
+     36,
+     623
+    ],
+    [
+     50,
+     622
+    ],
+    [
+     67,
+     634
+    ],
+    [
+     84,
+     629
+    ],
+    [
+     97,
+     609
+    ],
+    [
+     112,
+     590
+    ],
+    [
+     119,
+     562
+    ],
+    [
+     111,
+     532
+    ],
+    [
+     105,
+     508
+    ],
+    [
+     104,
+     481
+    ],
+    [
+     94,
+     459
+    ],
+    [
+     82,
+     443
+    ],
+    [
+     69,
+     418
+    ],
+    [
+     50,
+     410
+    ],
+    [
+     50,
+     -2500.0
+    ],
+    [
+     622,
+     -2500.0
+    ],
+    [
+     622,
+     -933
+    ],
+    [
+     543,
+     -923
+    ],
+    [
+     480,
+     -924
+    ],
+    [
+     417,
+     -925
+    ],
+    [
+     365,
+     -892
+    ],
+    [
+     310,
+     -867
+    ],
+    [
+     234,
+     -842
+    ],
+    [
+     203,
+     -782
+    ],
+    [
+     221,
+     -718
+    ],
+    [
+     230,
+     -659
+    ],
+    [
+     261,
+     -607
+    ],
+    [
+     324,
+     -581
+    ],
+    [
+     367,
+     -546
+    ],
+    [
+     411,
+     -492
+    ],
+    [
+     480,
+     -478
+    ],
+    [
+     549,
+     -493
+    ],
+    [
+     620,
+     -505
+    ],
+    [
+     670,
+     -551
+    ],
+    [
+     676,
+     -618
+    ],
+    [
+     696,
+     -667
+    ],
+    [
+     731,
+     -718
+    ],
+    [
+     723,
+     -774
+    ],
+    [
+     703,
+     -830
+    ],
+    [
+     685,
+     -897
+    ],
+    [
+     622,
+     -933
+    ],
+    [
+     622,
+     -2500.0
+    ],
+    [
+     1399,
+     -2500.0
+    ],
+    [
+     1399,
+     -798
+    ],
+    [
+     1372,
+     -744
+    ],
+    [
+     1351,
+     -709
+    ],
+    [
+     1329,
+     -677
+    ],
+    [
+     1315,
+     -585
+    ],
+    [
+     1301,
+     -502
+    ],
+    [
+     1278,
+     -419
+    ],
+    [
+     1271,
+     -287
+    ],
+    [
+     1283,
+     -163
+    ],
+    [
+     1293,
+     -48
+    ],
+    [
+     1308,
+     46
+    ],
+    [
+     1333,
+     67
+    ],
+    [
+     1352,
+     104
+    ],
+    [
+     1372,
+     190
+    ],
+    [
+     1397,
+     193
+    ],
+    [
+     1419,
+     131
+    ],
+    [
+     1442,
+     76
+    ],
+    [
+     1457,
+     -35
+    ],
+    [
+     1452,
+     -177
+    ],
+    [
+     1451,
+     -288
+    ],
+    [
+     1457,
+     -405
+    ],
+    [
+     1448,
+     -515
+    ],
+    [
+     1435,
+     -614
+    ],
+    [
+     1423,
+     -742
+    ],
+    [
+     1399,
+     -798
+    ],
+    [
+     1399,
+     -2500.0
+    ],
+    [
+     2500.0,
+     -2500.0
+    ],
+    [
+     2500.0,
+     2500.0
+    ],
+    [
+     -407,
+     2500.0
+    ],
+    [
+     -407,
+     740
+    ],
+    [
+     -331,
+     739
+    ],
+    [
+     -276,
+     705
+    ],
+    [
+     -223,
+     668
+    ],
+    [
+     -178,
+     623
+    ],
+    [
+     -203,
+     568
+    ],
+    [
+     -246,
+     525
+    ],
+    [
+     -255,
+     480
+    ],
+    [
+     -287,
+     438
+    ],
+    [
+     -345,
+     413
+    ],
+    [
+     -399,
+     375
+    ],
+    [
+     -473,
+     349
+    ],
+    [
+     -546,
+     375
+    ],
+    [
+     -600,
+     413
+    ],
+    [
+     -658,
+     438
+    ],
+    [
+     -690,
+     480
+    ],
+    [
+     -699,
+     525
+    ],
+    [
+     -742,
+     568
+    ],
+    [
+     -767,
+     623
+    ],
+    [
+     -722,
+     668
+    ],
+    [
+     -669,
+     705
+    ],
+    [
+     -614,
+     739
+    ],
+    [
+     -538,
+     740
+    ],
+    [
+     -472,
+     726
+    ],
+    [
+     -407,
+     740
+    ],
+    [
+     -407,
+     2500.0
+    ],
+    [
+     -2500.0,
+     2500.0
+    ]
+   ]
+  ]
+ },
+ "wind": {
+  "x": 0.3,
+  "y": 0.2
+ },
+ "view": {
+  "x": -300,
+  "y": 0,
+  "width": 5000.0
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (Winder)",
+   "color": "#27497f",
+   "light": "#6f8fc4",
+   "dark": "#12254a"
+  },
+  "british": {
+   "name": "British (Ross)",
+   "color": "#b3331f",
+   "light": "#d87a68",
+   "dark": "#5a150c"
+  }
+ },
+ "features": [
+  {
+   "type": "water",
+   "poly": [
+    [
+     467,
+     1338
+    ],
+    [
+     378,
+     1226
+    ],
+    [
+     320,
+     1064
+    ],
+    [
+     319,
+     964
+    ],
+    [
+     349,
+     851
+    ],
+    [
+     404,
+     750
+    ],
+    [
+     460,
+     674
+    ],
+    [
+     515,
+     573
+    ],
+    [
+     570,
+     472
+    ],
+    [
+     645,
+     371
+    ],
+    [
+     719,
+     270
+    ],
+    [
+     716,
+     -6
+    ],
+    [
+     732,
+     -257
+    ],
+    [
+     748,
+     -507
+    ],
+    [
+     764,
+     -758
+    ],
+    [
+     774,
+     -1009
+    ],
+    [
+     728,
+     -1184
+    ],
+    [
+     828,
+     -1185
+    ],
+    [
+     830,
+     -1010
+    ],
+    [
+     827,
+     -759
+    ],
+    [
+     811,
+     -508
+    ],
+    [
+     801,
+     -257
+    ],
+    [
+     785,
+     -6
+    ],
+    [
+     843,
+     168
+    ],
+    [
+     819,
+     269
+    ],
+    [
+     795,
+     370
+    ],
+    [
+     746,
+     470
+    ],
+    [
+     671,
+     509
+    ],
+    [
+     609,
+     597
+    ],
+    [
+     547,
+     673
+    ],
+    [
+     479,
+     762
+    ],
+    [
+     424,
+     850
+    ],
+    [
+     388,
+     951
+    ],
+    [
+     382,
+     1051
+    ],
+    [
+     415,
+     1163
+    ],
+    [
+     529,
+     1287
+    ],
+    [
+     655,
+     1374
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "name": "the creek (Dueling Creek)",
+   "pts": [
+    [
+     -886,
+     109
+    ],
+    [
+     -719,
+     227
+    ],
+    [
+     -344,
+     52
+    ],
+    [
+     -141,
+     -22
+    ],
+    [
+     58,
+     -169
+    ],
+    [
+     184,
+     -381
+    ],
+    [
+     92,
+     -616
+    ],
+    [
+     225,
+     -874
+    ],
+    [
+     405,
+     -900
+    ],
+    [
+     730,
+     -1009
+    ]
+   ],
+   "at": [
+    84,
+    -471
+   ],
+   "rot": -68
+  },
+  {
+   "type": "road",
+   "name": "Washington Pike",
+   "pts": [
+    [
+     384,
+     606
+    ],
+    [
+     -96,
+     314
+    ],
+    [
+     -401,
+     129
+    ],
+    [
+     -822,
+     -227
+    ],
+    [
+     -1474,
+     -822
+    ],
+    [
+     -2500,
+     -1758
+    ]
+   ],
+   "at": [
+    -1109,
+    -550
+   ],
+   "rot": -43
+  },
+  {
+   "type": "road",
+   "name": "Georgetown Pike",
+   "pts": [
+    [
+     384,
+     606
+    ],
+    [
+     334,
+     631
+    ],
+    [
+     -227,
+     669
+    ],
+    [
+     -643,
+     730
+    ],
+    [
+     -768,
+     712
+    ],
+    [
+     -945,
+     639
+    ],
+    [
+     -1171,
+     594
+    ],
+    [
+     -1647,
+     584
+    ],
+    [
+     -2500,
+     590
+    ]
+   ],
+   "at": [
+    -1028,
+    577
+   ],
+   "rot": -12
+  },
+  {
+   "type": "road",
+   "name": "",
+   "pts": [
+    [
+     384,
+     606
+    ],
+    [
+     522,
+     629
+    ],
+    [
+     591,
+     650
+    ],
+    [
+     723,
+     705
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Annapolis Road",
+   "pts": [
+    [
+     723,
+     705
+    ],
+    [
+     1045,
+     699
+    ],
+    [
+     1419,
+     697
+    ],
+    [
+     1720,
+     736
+    ],
+    [
+     2500,
+     760
+    ]
+   ],
+   "at": [
+    1719,
+    781
+   ],
+   "rot": -1
+  },
+  {
+   "type": "road",
+   "name": "Baltimore Pike",
+   "pts": [
+    [
+     640,
+     670
+    ],
+    [
+     636,
+     747
+    ],
+    [
+     632,
+     998
+    ],
+    [
+     649,
+     1374
+    ],
+    [
+     660,
+     2500
+    ]
+   ],
+   "at": [
+    599,
+    1272
+   ],
+   "rot": -87
+  },
+  {
+   "type": "road",
+   "name": "River Road",
+   "pts": [
+    [
+     1460,
+     -2500
+    ],
+    [
+     1472,
+     -1380
+    ],
+    [
+     1486,
+     -666
+    ],
+    [
+     1545,
+     161
+    ],
+    [
+     1484,
+     337
+    ],
+    [
+     1284,
+     427
+    ],
+    [
+     1197,
+     440
+    ],
+    [
+     1059,
+     492
+    ],
+    [
+     1045,
+     699
+    ]
+   ],
+   "at": [
+    1431,
+    -1200
+   ],
+   "rot": -90
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     95,
+     745
+    ],
+    [
+     150,
+     755
+    ],
+    [
+     152,
+     790
+    ],
+    [
+     97,
+     784
+    ]
+   ]
+  },
+  {
+   "name": "Bladensburg",
+   "at": [
+    860,
+    820
+   ]
+  },
+  {
+   "name": "Lowndes Hill",
+   "at": [
+    1566,
+    736
+   ]
+  },
+  {
+   "name": "George Washington House",
+   "at": [
+    767,
+    930
+   ]
+  },
+  {
+   "name": "Bostwick House",
+   "at": [
+    1166,
+    463
+   ]
+  },
+  {
+   "name": "Magruder House",
+   "at": [
+    907,
+    621
+   ]
+  },
+  {
+   "name": "bridge",
+   "at": [
+    517,
+    631
+   ]
+  },
+  {
+   "name": "toll gate",
+   "at": [
+    314,
+    576
+   ]
+  },
+  {
+   "name": "mill",
+   "at": [
+    313,
+    695
+   ]
+  },
+  {
+   "name": "orchard",
+   "at": [
+    50,
+    400
+   ]
+  },
+  {
+   "name": "Wadsworth's work (about here)",
+   "at": [
+    110,
+    830
+   ]
+  },
+  {
+   "name": "Tunnicliff bridge",
+   "at": [
+    -511,
+    179
+   ]
+  },
+  {
+   "name": "brickyard",
+   "at": [
+    -1021,
+    -168
+   ]
+  },
+  {
+   "name": "Veitch's Hill",
+   "at": [
+    -414,
+    -510
+   ]
+  },
+  {
+   "name": "Stansbury's halt at dawn (about here)",
+   "at": [
+    -1520,
+    -980
+   ]
+  },
+  {
+   "name": "to Washington",
+   "at": [
+    -2170,
+    -1418
+   ],
+   "rot": -42
+  },
+  {
+   "name": "to Georgetown and Montgomery Court House",
+   "at": [
+    -2080,
+    640
+   ]
+  },
+  {
+   "name": "to Annapolis",
+   "at": [
+    2230,
+    800
+   ]
+  },
+  {
+   "name": "to Upper Marlborough",
+   "at": [
+    1600,
+    -2330
+   ],
+   "rot": -89
+  },
+  {
+   "name": "Eastern Branch",
+   "at": [
+    775,
+    -400
+   ],
+   "rot": -88
+  }
+ ],
+ "units": [
+  {
+   "id": "balt_n",
+   "side": "american",
+   "name": "Baltimore artillery, the company at Wadsworth's work north of the Georgetown road, three 6-pounders",
+   "short": "Baltimore Artillery",
+   "commander": "Capt. Joseph Myers",
+   "type": "artillery",
+   "strength": 75,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1389,
+     "y": -974,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1389,
+     "y": -974
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "balt_s",
+   "side": "american",
+   "name": "Baltimore artillery, the company in the fork of the roads, three 6-pounders",
+   "short": "Baltimore Artillery",
+   "commander": "Capt. Richard Magruder",
+   "type": "artillery",
+   "strength": 75,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1361,
+     "y": -1002,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1361,
+     "y": -1002
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "pinkney",
+   "side": "american",
+   "name": "Pinkney's riflemen, three companies of Baltimore rifles, in ambush on the battery's right",
+   "short": "Pinkney",
+   "commander": "Maj. William Pinkney (wounded)",
+   "type": "riflemen",
+   "strength": 180,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1431,
+     "y": -932,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1431,
+     "y": -932
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "barn",
+   "side": "american",
+   "name": "Two companies posted by the barn on the battery's left, guarding the road by the mill; about 100 by guess",
+   "short": "Ducker, Gorsuch",
+   "commander": "Capts. Ducker and Gorsuch",
+   "type": "infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1332,
+     "y": -1031,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1332,
+     "y": -1031
+    }
+   ]
+  },
+  {
+   "id": "md5",
+   "side": "american",
+   "name": "5th Maryland Regiment, from Baltimore",
+   "short": "5th Maryland",
+   "commander": "Lt. Col. Joseph Sterett",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1509,
+     "y": -854,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1509,
+     "y": -854
+    }
+   ]
+  },
+  {
+   "id": "schutz",
+   "side": "american",
+   "name": "2nd Regiment, Baltimore County drafted militia",
+   "short": "Schutz",
+   "commander": "Col. Jonathan Schutz",
+   "type": "militia",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1594,
+     "y": -769,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1594,
+     "y": -769
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "ragan",
+   "side": "american",
+   "name": "1st Regiment, Baltimore County drafted militia",
+   "short": "Ragan",
+   "commander": "Col. John Ragan (captured)",
+   "type": "militia",
+   "strength": 550,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -1672,
+     "y": -691,
+     "state": "line",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -1672,
+     "y": -691
+    }
+   ]
+  },
+  {
+   "id": "burch3",
+   "side": "american",
+   "name": "Burch's District artillery, three guns on the Georgetown road",
+   "short": "Burch",
+   "commander": "Capt. Benjamin Burch",
+   "type": "artillery",
+   "strength": 90,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "burch2",
+   "side": "american",
+   "name": "Burch's District artillery, two guns on the Washington road",
+   "short": "Burch",
+   "commander": "Capt. Benjamin Burch",
+   "type": "artillery",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "laval",
+   "side": "american",
+   "name": "U.S. Light Dragoons and the volunteer horse, in a ravine on the left; about 375 in all by Caldwell",
+   "short": "Laval",
+   "commander": "Lt. Col. Jacint Laval",
+   "type": "cavalry",
+   "strength": 375,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "scott",
+   "side": "american",
+   "name": "Detachments of the 36th and 38th U.S. Infantry, the only regulars on foot",
+   "short": "Scott",
+   "commander": "Lt. Col. William Scott",
+   "type": "infantry",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "dc1",
+   "side": "american",
+   "name": "1st Regiment, District of Columbia militia",
+   "short": "1st D.C.",
+   "commander": "Col. George Magruder",
+   "type": "militia",
+   "strength": 535,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "dc2",
+   "side": "american",
+   "name": "2nd Regiment, District of Columbia militia, in reserve behind Peter's battery",
+   "short": "2nd D.C.",
+   "commander": "Col. William Brent",
+   "type": "militia",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "peter",
+   "side": "american",
+   "name": "Peter's Georgetown battery, six guns",
+   "short": "Peter",
+   "commander": "Maj. George Peter",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ],
+   "guns": 6
+  },
+  {
+   "id": "rifles",
+   "side": "american",
+   "name": "Union Rifles and District Rifles",
+   "short": "Davidson, Stull",
+   "commander": "Capts. John Davidson and John Stull",
+   "type": "riflemen",
+   "strength": 230,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "waring",
+   "side": "american",
+   "name": "Waring's battalion of Maryland militia",
+   "short": "Waring",
+   "commander": "Maj. Waring",
+   "type": "militia",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "kramer",
+   "side": "american",
+   "name": "Kramer's battalion of Maryland drafted militia, in the woods by the creek",
+   "short": "Kramer",
+   "commander": "Lt. Col. Kramer",
+   "type": "militia",
+   "strength": 240,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "flotilla",
+   "side": "american",
+   "name": "Barney's flotillamen, the seamen of the burnt Chesapeake flotilla, fighting as infantry",
+   "short": "Flotillamen",
+   "commander": "Commodore Joshua Barney",
+   "type": "infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ]
+  },
+  {
+   "id": "barney",
+   "side": "american",
+   "name": "Barney's two 18-pounders, planted in the road",
+   "short": "Barney",
+   "commander": "Commodore Joshua Barney (wounded, captured)",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "miller",
+   "side": "american",
+   "name": "U.S. Marines with three 12-pounders, on Barney's right",
+   "short": "Miller",
+   "commander": "Capt. Samuel Miller (wounded)",
+   "type": "artillery",
+   "strength": 110,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": -2500,
+     "y": -1758,
+     "state": "hidden",
+     "h": 45
+    },
+    {
+     "t": "17:15",
+     "x": -2500,
+     "y": -1758
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "beall",
+   "side": "american",
+   "name": "Beall's and Hood's Annapolis militia, on Veitch's Hill",
+   "short": "Beall",
+   "commander": "Col. William D. Beall",
+   "type": "militia",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 2500,
+     "y": 760,
+     "state": "hidden",
+     "h": 270
+    },
+    {
+     "t": "17:15",
+     "x": 2500,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "id": "r85",
+   "side": "british",
+   "name": "85th Light Infantry, the head of Thornton's light brigade",
+   "short": "85th",
+   "commander": "Col. William Thornton (wounded); Lt. Col. William Wood (wounded)",
+   "type": "light_infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "lightcos",
+   "side": "british",
+   "name": "The light companies of the 4th, 21st and 44th, with the light brigade; about 300 by estimate",
+   "short": "Light companies",
+   "commander": "Maj. Jones of the 4th",
+   "type": "light_infantry",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "marines",
+   "side": "british",
+   "name": "The marine company and the Colonial Marines with the light brigade; about 150 by estimate",
+   "short": "Marines",
+   "commander": "1st Lt. Stephens RM; Capt. Reed, Colonial Marines",
+   "type": "light_infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "side": "british",
+   "name": "4th (King's Own) Foot, 1st battalion, of Brooke's brigade; about 760 by estimate",
+   "short": "4th",
+   "commander": "Maj. Faunce",
+   "type": "infantry",
+   "strength": 760,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "r44",
+   "side": "british",
+   "name": "44th (East Essex) Foot, 1st battalion, of Brooke's brigade; about 700 by estimate",
+   "short": "44th",
+   "commander": "Lt. Col. Mullins; Col. Arthur Brooke led the brigade",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "rockets",
+   "side": "british",
+   "name": "The rocket brigade: Royal Marine Artillery and seamen, three frames; about 60 by estimate",
+   "short": "Rockets",
+   "commander": "1st Lt. John Lawrence RMA",
+   "type": "artillery",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "ra",
+   "side": "british",
+   "name": "Royal Artillery: a 6-pounder and two 3-pounders; about 80 by estimate",
+   "short": "Royal Artillery",
+   "commander": "Capt. John Michell",
+   "type": "artillery",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "r21",
+   "side": "british",
+   "name": "21st (Royal North British) Fusiliers, of the 3rd Brigade, in the rear; about 900 by estimate",
+   "short": "21st",
+   "commander": "Col. Paterson",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  },
+  {
+   "id": "rm2",
+   "side": "british",
+   "name": "2nd Battalion Royal Marines, of the 3rd Brigade, in the rear; about 560 by estimate",
+   "short": "2nd Royal Marines",
+   "commander": "Maj. James Malcolm",
+   "type": "infantry",
+   "strength": 560,
+   "keys": [
+    {
+     "t": "10:00",
+     "x": 1460,
+     "y": -2500,
+     "state": "hidden",
+     "h": 0
+    },
+    {
+     "t": "17:15",
+     "x": 1460,
+     "y": -2500
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "outcome": {
+  "result": "British victory: the American army was routed, and Ross marched into Washington that night and burned the public buildings",
+  "losses": [
+   [
+    "american",
+    "Perhaps 10 to 12 killed and 30 or 40 wounded by the surgeon Catlett, 26 killed and 51 wounded by other counts, and about 100 to 120 taken, Barney among them. Ten guns were lost: two 18-pounders, five 12-pounders and three 6-pounders. The prisoners are not drawn, and the losses drawn by unit are a guess."
+   ],
+   [
+    "british",
+    "64 killed and 185 wounded by Ross's return: the 85th 15 killed and 64 wounded, the 4th 24 and 63, the 44th 14 and 35, the 21st 2 and 13, the 2nd Royal Marines 5 killed, and a few in the artillery, rockets, sappers and Colonial Marines. Gleig later claimed over 500."
+   ]
+  ],
+  "note": "About 1,500 British, by Cockburn, routed an American army of five to seven thousand, most of them militia. The British regimental strengths are estimates, about 100 either way."
+ },
+ "sources": [
+  "<i>The London Gazette Extraordinary</i>, <a href='https://www.thegazette.co.uk/London/issue/16939/page/1937/data.pdf' target='_blank'>No. 16939</a>, 27 September 1814, pp. 1937-1943, read from the page images: Ross to Bathurst, 30 August 1814, with the return of killed and wounded on the heights above Bladensburg and the ordnance taken; Cochrane to Croker, 2 September; Cockburn to Cochrane, 27 August.",
+  "<a href='https://archive.org/details/reportofcommitte00unit_26' target='_blank'><i>Report of the Committee ... to inquire into the causes and particulars of the invasion of the city of Washington</i></a> (1814; American State Papers, Military Affairs, vol. 1): Winder's report and narrative, and the statements of Stansbury, Smith, Sterett, Pinkney, Burch, Laval, Beall, Caldwell, Catlett, Law, Monroe and Minor. Read through a summarising tool, so they are quoted only in short phrases.",
+  "Joshua Barney to William Jones, Elk Ridge, 29 August 1814, as transcribed by the <a href='https://barneyfamily.org/docs/article_15.php' target='_blank'>Barney Family Historical Association</a> from Brannan's <i>Official Letters</i> (1823). Summarised.",
+  "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/bladensburg-august-24-1814' target='_blank'>Bladensburg, MD, August 24, 1814</a>, map by Steven Stanley (September 2024): the 19th-century river, roads and woods, the three American lines by unit, the British assaults and their clock times, fitted to OpenStreetMap to about 75 m.",
+  "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Bladensburg' target='_blank'>Battle of Bladensburg</a> (read 28 November 2026), for the order of battle after Gleig, Crawford, Quimby and Whitehorne, and the casualty variants; National Park Service, Star-Spangled Banner National Historic Trail, <a href='https://www.nps.gov/stsp/learn/historyculture/bladensburg.htm' target='_blank'>Bladensburg Region</a>.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, as fetched. Places from OpenStreetMap contributors (ODbL): the George Washington, Magruder, Market Master and Bostwick houses, Lowndes Hill, the Dueling Grounds marker. Sunrise and sunset computed for the place and date, local mean time.",
+  "What is reconstructed: the 1814 river, the roads, the woods and every unit's post are the ABT map's, within about 75 m; the creek is that map's line laid in the DEM's valley. Stansbury's dawn halt is placed 2.4 km down the turnpike, about here. The 44th's ford is not placed in the sources; it is drawn 450 m above the bridge. Laval's horse, Davidson's and Stull's riflemen and Waring's battalion are not on the ABT map and are placed by inference. Schutz's regiment is drawn three deep to keep its front to the map's. The British regimental strengths are a split of the brigade totals, and each regiment's losses fall on its own battalion here, though some fell in its light company. The hours before noon, the British march into the town, and the march on Washington are inferred; the American losses by unit are a guess."
+ ]
+}
