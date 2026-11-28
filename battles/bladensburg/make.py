@@ -279,6 +279,193 @@ appear("beall", START, E_EDGE, "hidden", h=270)
 for id in ("r85", "lightcos", "marines", "rockets", "ra", "r4", "r44", "r21", "rm2"):
     appear(id, START, S_EDGE, "hidden", h=0)
 
+# ---- the American posts: the ABT map's, about 75 m ----
+POST = {
+    "balt_n": ((124, 767), heading((124, 767), P['bridge'])), "balt_s": ((207, 540), heading((207, 540), P['bridge'])),
+    "pinkney": line((272, 695), (395, 497), P['bridge']), "barn": line((142, 878), (135, 815), (600, 850)),
+    "md5": line((-195, 938), (-217, 694), (300, 816)), "schutz": line((-217, 656), (-175, 512), (300, 600)),
+    "ragan": line((-160, 490), (-96, 330), (300, 420)), "burch3": ((-227, 680), 90), "burch2": ((-80, 300), heading((-80, 300), P['toll'])),
+    "laval": ((-430, 1050), 100),
+    "scott": line((-1099, 246), (-1069, 108), (-500, 200)), "dc1": line((-1045, 82), (-964, -44), (-500, 200)),
+    "dc2": line((-1135, 40), (-1057, -86), (-500, 200)), "peter": line((-957, 69), (-932, 25), (-500, 200)),
+    "rifles": ((-870, 140), 60), "waring": ((-1150, -110), 50), "kramer": line((-487, 26), (-301, -101), (-300, 150)),
+    "flotilla": line((-931, -148), (-850, -215), (-500, 100)), "barney": ((-822, -227), heading((-822, -227), P['tunnicliff'])),
+    "miller": ((-750, -300), 55), "beall": line((-611, -382), (-420, -442), (-450, 0)),
+}
+# 11:00, Stansbury retraces his steps on Winder's positive orders; the 5th forms first in the orchard about eleven
+# (Sterett), then Monroe moves it to the left of the line; the first line goes on to the battery and the fork.
+ORCH = (50, 530)
+t = move("md5", "10:40", wash(HALT, (-96, 314)) + [ORCH], h=70, state="line")
+move("md5", "11:40", [POST["md5"][0]], h=POST["md5"][1])
+for id, t0 in (("pinkney", "10:42"), ("balt_n", "10:44"), ("balt_s", "10:46"), ("barn", "10:48")):
+    p, h = POST[id]
+    route = wash(last(id), P['toll']) + ([] if id in ("pinkney", "balt_s") else geo(P['toll'], (300, 640))[1:])
+    move(id, t0, route + [p], h=h)
+for id, t0 in (("ragan", "10:50"), ("schutz", "10:55")):
+    p, h = POST[id]
+    move(id, t0, wash(last(id), (-96, 314)) + [p], h=h)
+# Burch from the lower bridge, relieved at ten; Laval with Winder; Smith's brigade, Scott and Peter; Barney "came up in a trot"
+ARRIVE = [("burch3", "11:05", 6), ("burch2", "11:06", 6), ("laval", "11:25", 8), ("scott", "11:10", PACE), ("peter", "11:13", PACE), ("dc1", "11:16", PACE),
+          ("rifles", "11:19", PACE), ("dc2", "11:22", PACE), ("waring", "11:25", PACE), ("kramer", "11:28", PACE),
+          ("barney", "11:32", 6), ("miller", "11:34", 6), ("flotilla", "11:36", 5.8)]
+for id, t0, kmh in ARRIVE:
+    p, h = POST[id]
+    at(id, plus(t0, -1), state="column")
+    if id in ("burch3", "laval"):
+        route = wash(SW_EDGE, (-96, 314)) + ([(-227, 600)] if id == "burch3" else [(-300, 700), (-430, 900)])
+    elif id == "burch2": route = wash(SW_EDGE, (-96, 314))
+    elif id == "kramer": route = wash(SW_EDGE, (-560, 0)) + [(-500, -60)]
+    else: route = wash(SW_EDGE, ahead(p, 225, 120))
+    move(id, t0, route + [p], h=h, kmh=kmh)
+
+# Beall's Annapolis men come in by the Annapolis Road, through the town and over the bridge just ahead of the British,
+# and are sent to the high hill on the right of the road: Veitch's Hill.
+at("beall", "11:24", state="column")
+move("beall", "11:25", stretch(ANNAP, E_EDGE, (723, 705)) + [(591, 650), P['bridge'], P['toll']] + wash(P['toll'], (-560, -20)) + [POST["beall"][0]], h=POST["beall"][1])
+
+# ---- the British: up the River Road from the south, onto Lowndes Hill and round Bostwick House by noon ----
+# Light brigade first, then the rockets and guns, Brooke's brigade, and the 3rd Brigade well behind.
+HILL = {"r85": ((1150, 560), 280), "lightcos": ((1230, 600), 280), "marines": ((1100, 480), 280), "rockets": ((1300, 520), 290), "ra": ((1340, 560), 290),
+        "r4": ((1440, 470), 290), "r44": ((1500, 610), 290), "r21": ((1520, 330), 300), "rm2": ((1620, 430), 300)}
+ENTER = [("lightcos", "11:00"), ("r85", "11:04"), ("marines", "11:10"), ("rockets", "11:14"), ("ra", "11:17"), ("r44", "11:20"), ("r4", "11:26"),
+         ("r21", "12:40"), ("rm2", "12:50")]
+for id, t0 in ENTER:
+    p, h = HILL[id]
+    at(id, plus(t0, -1), state="column")
+    move(id, t0, stretch(RIVER_RD, S_EDGE, (1545, 161)) + [p], h=h)
+
+# 12:10, the light brigade comes down the Annapolis Road into the town; the battery opens on it in the street
+TOWN_END = (640, 668)  # the east end of the bridge, in the town
+move("r85", "12:08", [(1059, 600), (1045, 699), (723, 705), (700, 690)], h=250, state="column")
+move("lightcos", "12:10", [(1045, 699), (723, 705), (760, 660)], h=250, state="column")
+move("marines", "12:12", [(1045, 699), (800, 690)], h=250, state="column")
+move("rockets", "12:12", [(1045, 699), P['rockets']], h=245, state="line")
+move("ra", "12:14", [(1045, 699), (723, 705), (700, 625)], h=250, state="line")
+at("rockets", "12:24", state="firing"); at("ra", "12:25", state="firing")
+for id in ("balt_n", "balt_s"): at(id, "12:15", state="firing")
+at("pinkney", "12:18", state="firing")
+# the first rush over the bridge is stopped by the battery and the riflemen
+move("r85", "12:19", [TOWN_END, P['bridge']], h=250, state="column", moving="column", kmh=5.8)
+lose("r85", "12:22", 25)
+move("r85", "12:23", [TOWN_END, (700, 690)], h=250, state="line", moving="column", kmh=5.8)
+# 12:30, after several attempts, Thornton is over (ABT), and a smaller force fords
+move("r85", "12:27", [TOWN_END, P['bridge'], P['toll'], (330, 600)], h=250, state="charge", moving="column", kmh=5.8)
+lose("r85", "12:33", 10, state="firing")
+move("lightcos", "12:29", [TOWN_END, P['bridge'], P['toll'], (330, 520)], h=230, state="firing", moving="column", kmh=5.8)
+move("marines", "12:31", [TOWN_END, P['bridge'], P['toll'], (300, 660)], h=270, state="firing", moving="column", kmh=5.8)
+# the first line gives way: the riflemen fall back on the 5th, the Baltimore guns withdraw, one spiked and left
+lose("pinkney", "12:30", 10)
+move("pinkney", "12:33", [(-60, 780)], h=90, state="line", moving="retreat", kmh=5.8)
+lose("balt_n", "12:32", 5); lose("balt_s", "12:32", 5)
+move("balt_n", "12:34", geo((300, 640), (-500, 724))[1:], h=90, state="line", moving="retreat", kmh=5.8)
+move("balt_s", "12:33", [(0, 600), (-300, 720)], h=90, state="line", moving="retreat", kmh=5.8)
+move("barn", "12:34", [(-120, 900)], h=90, state="line", moving="retreat", kmh=5.8)
+# the British light troops come on through the orchard
+move("r85", "12:38", [(40, 560)], h=255, state="firing", moving="column")
+move("lightcos", "12:37", [(80, 430)], h=250, state="firing", moving="column")
+move("marines", "12:38", [(120, 680)], h=265, state="firing", moving="column")
+
+# Brooke's brigade: the 4th over the bridge behind the light brigade; the 44th to a ford above it, onto the American left
+move("r4", "12:28", [(1045, 699), (723, 705), TOWN_END], h=250, state="column")
+move("r4", "12:43", [P['bridge'], P['toll'], (250, 560)], h=250, state="line")
+move("r44", "12:12", [(1450, 700), (1045, 699), (723, 705), (640, 690), (636, 747), (632, 998), (560, 1100)], h=270, state="column")
+move("r44", "12:41", [(470, 1100), (280, 1100), (200, 1050)], h=250, state="column", moving="column", kmh=3)
+move("r44", "12:50", [(60, 990)], h=250, state="line")
+
+# 12:45, Thornton attacks the second line. Winder sends the 5th forward; rockets fly low over Schutz and Ragan and both
+# regiments run; then the 5th, Burch's guns and Laval's horse go too. The right and centre broke first, then the left.
+for id in ("md5", "schutz", "ragan", "burch3", "burch2"): at(id, "12:40", state="firing")
+move("md5", "12:44", [(-110, 800)], h=95, state="firing", moving="line")
+move("r85", "12:45", [(-20, 520)], h=260, state="charge", moving="charge", kmh=5)
+move("lightcos", "12:45", [(-10, 380)], h=255, state="charge", moving="charge", kmh=5)
+lose("ragan", "12:47", 10); lose("schutz", "12:47", 10)
+ROUT_W = geo((-643, 730), W_EDGE)
+leave("ragan", "12:49", [(-400, 560), (-760, 700)] + ROUT_W, moving="rout", kmh=5.8)
+leave("schutz", "12:50", [(-500, 650)] + ROUT_W, moving="rout", kmh=5.8)
+lose("md5", "12:52", 10)
+move("pinkney", "12:53", [(-500, 760)], moving="retreat", kmh=5.8); leave("pinkney", "12:59", ROUT_W, moving="retreat", kmh=5)
+leave("md5", "12:55", [(-400, 760)] + ROUT_W, moving="rout", kmh=5.8)
+leave("burch3", "12:57", geo((-227, 669), W_EDGE), moving="retreat", kmh=5.8)
+leave("burch2", "12:58", wash((-80, 300), SW_EDGE), moving="retreat", kmh=5.8)
+leave("laval", "13:00", [(-700, 950), (-1200, 800)] + geo((-1171, 594), W_EDGE)[1:], moving="retreat", kmh=5)
+leave("balt_n", "12:56", ROUT_W, moving="retreat", kmh=5.8)
+leave("balt_s", "12:56", [(-643, 730)] + ROUT_W, moving="retreat", kmh=5.8)
+leave("barn", "12:56", [(-400, 900), (-643, 730)] + ROUT_W, moving="rout", kmh=5.8)
+move("r85", "12:58", [(-150, 420)], h=240, state="line", moving="line")
+move("lightcos", "12:58", [(-100, 300)], h=235, state="line", moving="line")
+move("marines", "12:50", [(-60, 640)], h=250, state="line", moving="line")
+move("r4", "12:50", [(60, 480)], h=245, state="line")
+lose("r4", "12:58", 6)
+
+# 13:00, Brooke's brigade moves along the Georgetown Pike against the left of the third line (ABT); the 44th leads
+move("r44", "13:00", [(-100, 900), (-227, 669)] + geo((-227, 669), (-945, 639))[1:] + [(-1150, 520), (-1267, 423)], h=150, state="firing")
+# 13:15, Thornton crosses the Tunnicliff bridge at Kramer, who is driven from the woods and falls back on Beall
+move("r85", "13:05", wash((-96, 314), P['tunnicliff']) + [(-470, 70)], h=225, state="charge", moving="column")
+move("marines", "13:02", wash((-96, 314), P['tunnicliff']) + [(-380, 40)], h=210, state="charge", moving="column")
+move("lightcos", "13:03", [(-250, 180), (-300, 60)], h=225, state="firing")
+at("kramer", "13:12", state="firing")
+lose("kramer", "13:18", 5)
+move("kramer", "13:20", [(-560, -280), (-470, -510)], h=17, state="line", moving="retreat", kmh=5.8)
+move("r4", "13:05", wash((-96, 314), P['tunnicliff'])[:-1] + [(-330, 180)], h=225, state="line")
+
+# Barney's 18-pounder clears the road; the light brigade tries the road three times, then the open field on his right
+for id in ("barney", "miller", "peter"): at(id, "13:15", state="firing")
+for id in ("flotilla", "dc1", "scott", "rifles"): at(id, "13:17", state="firing")
+move("r85", "13:19", [(-600, -40)], h=230, state="charge", moving="charge", kmh=5)
+lose("r85", "13:22", 15)
+move("r85", "13:23", [(-500, 40)], h=230, state="line", moving="retreat", kmh=5)
+move("r85", "13:26", [(-620, -60)], h=230, state="charge", moving="charge", kmh=5)
+lose("r85", "13:29", 15)
+move("r85", "13:30", [(-520, 20)], h=230, state="firing", moving="retreat", kmh=5)
+move("marines", "13:20", [(-470, -100), (-560, -170)], h=245, state="charge", moving="charge", kmh=5)
+lose("marines", "13:25", 6)
+move("marines", "13:26", [(-470, -110)], h=245, state="firing", moving="retreat", kmh=5)
+move("flotilla", "13:27", [ahead(POST["flotilla"][0], POST["flotilla"][1], 90)], h=POST["flotilla"][1], state="charge", moving="charge", kmh=5)
+lose("flotilla", "13:30", 10)
+move("flotilla", "13:31", [POST["flotilla"][0]], h=POST["flotilla"][1], state="firing", moving="retreat", kmh=5)
+
+# 13:30, Winder orders the third line back; only Smith's and Scott's men get the order (ABT). Barney's ammunition
+# carts go off without notice. The 44th comes in on the left of the line.
+lose("r44", "13:25", 15)
+for id in ("scott", "dc1", "dc2", "peter", "rifles", "waring"): at(id, "13:29", state="line")
+for i, id in enumerate(("scott", "dc2", "waring", "dc1", "rifles", "peter")):
+    leave(id, plus("13:31", i), wash(ahead(last(id), 225, 150), SW_EDGE), moving="retreat", kmh=5)
+move("r44", "13:33", [(-1150, 120)], h=170, state="firing")
+move("r4", "13:30", [(-600, 120)], h=225, state="firing")
+lose("r4", "13:40", 40)
+
+# 13:45, two or three hundred of the enemy go up the hill at Beall, who gives way after a shot or two
+move("lightcos", "13:32", [(-150, -100), (-300, -330)], h=270, state="firing", moving="column")
+at("beall", "13:47", state="firing")
+lose("beall", "13:49", 5)
+leave("beall", "13:50", [(-750, -700)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
+leave("kramer", "13:51", [(-800, -720)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
+move("lightcos", "13:52", [(-520, -400)], h=290, state="firing")
+lose("lightcos", "13:56", 15)
+
+# 14:00, Thornton's brigade, now under Ross, comes at Barney twice more and turns his right; the 4th and 44th close on
+# his left. Out of ammunition and shot in the thigh, Barney orders his men off, is left, and is taken.
+move("r85", "13:55", [(-700, -150)], h=230, state="charge", moving="charge", kmh=5)
+move("r4", "13:56", [(-830, -50)], h=200, state="charge", moving="charge", kmh=5)
+move("r44", "13:52", [(-1000, -130)], h=120, state="firing", moving="line")
+lose("r85", "14:00", 14); lose("r4", "14:00", 41); lose("r44", "14:00", 34); lose("lightcos", "14:00", 0)
+lose("barney", "13:58", 15); lose("miller", "13:58", 10); lose("flotilla", "13:58", 15)
+at("barney", "14:02", state="surrender", strength=20); at("miller", "14:02", state="surrender", strength=20)
+leave("flotilla", "14:03", wash((-822, -227), SW_EDGE), moving="retreat", kmh=5)
+move("lightcos", "14:02", [(-700, -330)], h=300, state="line")
+
+# ---- after: two hours' rest, the rear brigade comes up, then the march on Washington ----
+# Cockburn gives the army "about two hours rest". The order of march to the city is inferred: the 3rd Brigade, which
+# had not fought, first, then the rest; the guns, the rockets and Thornton's wounded stay at Bladensburg for this replay.
+move("r85", "14:10", [(-640, -120)], h=225, state="line"); move("marines", "14:10", [(-560, -120)], h=225, state="line")
+move("r4", "14:12", [(-760, -40)], h=225, state="line"); move("r44", "14:15", [(-930, -60)], h=200, state="line")
+at("rockets", "13:10", state="line"); at("ra", "12:50", state="line")
+move("ra", "13:05", [TOWN_END, P['toll'], (100, 560)], h=240, state="line")
+move("rockets", "14:30", [(723, 705), TOWN_END, P['toll']], h=240, state="line")
+move("r21", "15:10", [(1059, 600), (1045, 699), (723, 705), TOWN_END, P['bridge'], P['toll']] + wash(P['toll'], (-700, -125)), h=225, state="column")
+move("rm2", "15:16", [(1059, 600), (1045, 699), (723, 705), TOWN_END, P['bridge'], P['toll']] + wash(P['toll'], (-640, -70)), h=225, state="column")
+for id, t0 in (("r21", "16:00"), ("rm2", "16:04"), ("r44", "16:10"), ("r4", "16:16"), ("lightcos", "16:22"), ("marines", "16:26"), ("r85", "16:30")):
+    leave(id, t0, wash(last(id), SW_EDGE), moving="column")
 for id in KEYS:
     assert sec(KEYS[id][-1]["t"]) <= sec(END), (id, KEYS[id][-1]["t"], "after the end of the battle clock")
     if sec(KEYS[id][-1]["t"]) < sec(END): at(id, END)
