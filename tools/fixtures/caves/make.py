@@ -49,12 +49,12 @@ features = [
          fire=[{"from": "10:05", "until": "10:40"}]),
 ]
 events = [
-    dict(t="07:00", title="The fixture", text="An invented ridge for testing cave and tunnel defence. Nothing here is from the record.", at=[0, -300], view=2000, speed=20),
-    dict(t="07:20", title="Fire from the ridge", text="Two companies cross the open slope. The ridge's garrison stays in its caves; only the fire from the mouths shows where it is.", at=[0, -180], view=1100, speed=20),
-    dict(t="07:30", title="Flanking fire", text="Tunnels on the knoll open on the companies' right.", at=[300, -220], view=1300, speed=30),
-    dict(t="09:05", title="Sealing the caves", text="Engineers climb to the centre mouth and seal the ridge caves.", at=[-40, -200], view=900, speed=20),
-    dict(t="10:00", title="The crest", text="The companies go up to the crest. Caves on the reverse slope fire on them.", at=[0, 150], view=1100, speed=20),
-    dict(t="10:15", title="The sortie", text="The knoll's garrison comes out of its tunnels against B Coy's flank, then goes back underground.", at=[400, -50], view=1100, speed=20),
+    dict(t="07:00", title="The fixture", text="An invented ridge for testing cave and tunnel defence. Nothing here is from the record. The Ridge garrison and Knoll garrison are underground, not on the map.", at=[0, -300], view=2000, speed=20),
+    dict(t="07:20", title="Fire from the ridge", text="Two companies cross the open slope. The Ridge garrison fights from its caves and the Knoll garrison waits in its tunnels. Neither is on the map; only the fire from the mouths shows where they are.", at=[0, -180], view=1100, speed=20),
+    dict(t="07:30", title="Flanking fire", text="Tunnels on the knoll open on the companies' right. The Knoll garrison fires from its tunnels and the Ridge garrison from its caves. Neither is on the map.", at=[300, -220], view=1300, speed=30),
+    dict(t="09:05", title="Sealing the caves", text="Engineers climb to the centre mouth and seal the ridge caves. The Ridge garrison is sealed in and never shows. The Knoll garrison stays in its tunnels.", at=[-40, -200], view=900, speed=20),
+    dict(t="10:00", title="The crest", text="The companies go up to the crest. Caves on the reverse slope fire on them. The Ridge garrison is sealed in and the Knoll garrison is in its tunnels, so neither is on the map.", at=[0, 150], view=1100, speed=20),
+    dict(t="10:15", title="The sortie", text="The Knoll garrison comes out of its tunnels against B Coy's flank, then goes back underground. The Ridge garrison stays sealed in its caves.", at=[400, -50], view=1100, speed=20),
 ]
 battle = dict(id="caves-fixture", name="Caves fixture", date="1945-05-14", dateText="14 May 1945", place="An invented ridge", theme="ww2",
               origin=terrain["origin"], extent=EXTENT, start="07:00", end="11:00", sunrise="05:30", speed=20, lapse=600, menPerDot=10,
