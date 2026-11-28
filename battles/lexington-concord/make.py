@@ -426,7 +426,7 @@ PERCY_LINE = point(MENOTOMY_RD, 1000)  # the hill just east of the centre where 
 MUN = stretch(MENOTOMY_RD, P['munroe'], P['munroe'])[0]
 REST = {"grenadiers": off(P['munroe'], -160, 60), "laurie": off(P['munroe'], -260, -90), "pole": off(P['munroe'], -40, -170), "parsons": off(P['munroe'], 60, 140)}
 for id, lag, side, state in (("grenadiers", 0, 0, "column"), ("pole", 1, -110, "skirmish"), ("parsons", 2, 110, "skirmish"), ("laurie", 5, 0, "skirmish")):
-    approach(id, mitred([p for p, _ in dense(CONCORD_RD, RET)], side)[0] if side else RET[0][0], plus("12:03", lag))
+    approach(id, mitred([p for p, _ in dense(CONCORD_RD, RET)], side)[0] if side else RET[0][0], plus("12:03", lag), state)
     timed(id, CONCORD_RD, RET, lag, side, state, face="out")
     go(id, plus("14:15", lag + 1), plus("14:33", lag), road('menotomy', GR, PERCY_LINE)[1:] + [REST[id]], 270, "line", "column")
 MARKS += [("grenadiers", "12:26", "firing"), ("grenadiers", "12:31", "column"), ("grenadiers", "13:00", "firing"), ("grenadiers", "13:07", "column"),
@@ -447,7 +447,7 @@ appear("woburn", "11:50", (-5600, 7900), "column", h=190); move("woburn", "11:51
 for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:24", state="firing"); at(id, "12:30", state="skirmish")
 at("sudbury", "12:44", state="firing"); at("sudbury", "12:50", state="skirmish"); at("woburn", "12:58", state="firing"); at("woburn", "13:06", state="skirmish")
 # Lexington's company: from where it gathered after the morning back up the road to the slope above it.
-move("lexington", "12:35", [off(GR, -1300, 300), off(P['revenge'], 30, 30)], 190)
+move("lexington", "12:35", [off(GR, -1300, 300), off(P["revenge"], 30, 120)], 190)
 at("lexington", "13:28", state="firing"); at("lexington", "13:34", state="retreat")
 def stretch_of(a, b): return [(p, t) for p, t in RET if proj(CONCORD_RD, a) - 1 <= proj(CONCORD_RD, p) <= proj(CONCORD_RD, b) + 1]
 escort("reading", CONCORD_RD, stretch_of(ME, P['fiske']), 9, 220); escort("concord", CONCORD_RD, stretch_of(ME, P['revenge']), 11, 330)
@@ -501,10 +501,10 @@ appear("essex", "15:15", (5000, 4500), "column", h=180); move("essex", "15:16", 
 at("essex", "16:24", state="firing"); at("essex", "16:36", state="rout"); go("essex", "16:37", "16:48", [off(RU, -250, -550)], 0, "line", "rout")
 appear("heath", "15:00", off(P['menotomy'], -2600, -3200), "column", h=30); move("heath", "15:01", [off(P['menotomy'], -1100, -1500), off(P['menotomy'], -900, -420)], 0, "line")
 HOME_M = [h for h in HOME if h[0] != HOME[4][0]]  # the militia keep off Alewife Brook's marsh: no waypoint beside its bridge
-escort("heath", EAST, HOME_M[1:4], 18, -260); escort("heath", EAST, HOME_M[3:6], 27, 300)  # south of the road to Menotomy, then north of it past Spy Pond
-appear("cambridge", "16:20", off(P['harvard'], 300, 300), "column", h=330); move("cambridge", "16:21", [off(P['alewife'], 450, -420)], 330, "line")
-at("cambridge", "17:04", state="firing"); at("cambridge", "17:18", state="skirmish")
-escort("cambridge", EAST, HOME[5:7], 12, 240); move("cambridge", plus(KEYS["cambridge"][-1]["t"], 2), [off(P['prospect'], 0, 120)], 180)
+escort("heath", EAST, HOME_M[1:4], 18, -260); escort("heath", EAST, HOME_M[3:6], 33, 300)  # south of the road to Menotomy, then north of it past Spy Pond
+appear("cambridge", "16:20", off(P['harvard'], 300, 300), "column", h=330); move("cambridge", "16:21", [off(P['alewife'], 100, -450)], 30, "line")
+at("cambridge", "17:04", state="firing"); at("cambridge", "17:18", state="line")
+escort("cambridge", EAST, HOME[5:7], 14, -260)
 appear("pickering", "18:25", dry(off(P["winter"], -700, 600)), "column", h=150); move("pickering", "18:26", [dry(off(P['winter'], 0, 40))], 200, "line")
 LOSSES += [("essex", "16:35", 20), ("heath", "16:50", 14), ("cambridge", "17:15", 15), ("heath", "18:20", 8)]
 
