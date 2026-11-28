@@ -7,6 +7,24 @@
 import json, math, datetime as dt
 T = json.load(open("battles/trenton-princeton/terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2; STEP = int(SP / 2)
+# A modern pit, 24 m deep and 18 ha, north of the Princeton road at about (-3550, 7800): its cells as (row, first column,
+# last column) and a one-cell shore, filled with a smooth (harmonic) surface from the rim round them. Kept here, not
+# found by depth each run, so a second run fills the same cells and changes nothing.
+PIT_ROWS = [(39, 103, 104), (40, 102, 104), (41, 102, 104), (42, 102, 104), (43, 101, 104), (44, 99, 104), (45, 98, 102),
+            (45, 104, 104), (46, 98, 100), (46, 104, 104), (47, 98, 99)]
+def fill(mask):
+    Z = T["z"]; rim = [Z[(r + dr) * COLS + c + dc] for r, c in mask for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (r + dr, c + dc) not in mask]
+    v = {rc: sum(rim) / len(rim) for rc in mask}  # from the rim's mean, whatever the cells hold now
+    get = lambda r, c: v.get((r, c), Z[r * COLS + c])
+    for _ in range(4000):  # over-relaxed Gauss-Seidel; the result depends only on the rim, so a second run changes nothing
+        worst = 0
+        for (r, c), old in v.items():
+            new = old + 1.9 * ((get(r - 1, c) + get(r + 1, c) + get(r, c - 1) + get(r, c + 1)) / 4 - old); v[(r, c)] = new; worst = max(worst, abs(new - old))
+        if worst < 1e-4: break
+    for (r, c), val in v.items(): Z[r * COLS + c] = round(val, 1)
+before = list(T["z"])
+fill({(r + dr, c + dc) for r, a, b in PIT_ROWS for c in range(a, b + 1) for dr in (-1, 0, 1) for dc in (-1, 0, 1)})
+if T["z"] != before: json.dump(T, open("battles/trenton-princeton/terrain.json", "w"), separators=(",", ":"))
 def z(x, y):
     c, r = int((x + HALF) / SP), int((HALF - y) / SP)
     return T["z"][r * COLS + c] if 0 <= c < COLS and 0 <= r < COLS else 999
