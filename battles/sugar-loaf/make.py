@@ -180,6 +180,157 @@ place("j151", off(SL, 0, -80), 0, "hidden")
 place("jyama", off(SL, 10, -70), 0, "hidden")
 place("jito", (-300, -1450), 10, "hidden")
 
+# ---- movements ----
+# Recorded: G's tanks at 8:07 and its 215 to 75 by nightfall on 12 May; 3/29 in the line on the morning of the 13th;
+# Courtney's 45 on the summit after 20:00 on the 14th and twenty left at dawn; 7:30 on the 15th; I Company out at 15:00
+# on the 16th; the 1st Battalion 15th IMR at first light and the Yamaguchi Battalion at noon on the 17th; the 29th at
+# 8:55 and E Company's climbs from 17:00 to 18:40; D Company on top at 9:46 on the 18th, six tanks lost. Every route,
+# every place a unit stood between them and every loss split below the recorded totals is inferred.
+
+# Saturday 12 May. G goes south-east with eleven tanks; two platoons are stopped by fire. In the afternoon it goes up
+# Sugar Loaf four times in all and comes back at nightfall with 75 of its 215. A unit fires only for the half hour
+# round each move: a long stand in the `firing` state would hold the time-lapse for hours.
+appear("tk12", D(12, "07:44"), (-150, 1450), 170)
+go("tk12", D(12, "07:45"), D(12, "08:07"), [off(LINE, -30, -20)], 170)
+go("g22", D(12, "08:07"), D(12, "08:50"), [off(SL, -30, 340)], 160, state="skirmish", moving="line")
+go("tk12", D(12, "08:08"), D(12, "08:50"), [off(SL, 30, 380)], 160, state="firing")
+lose("g22", D(12, "09:15"), 25); at("g22", D(12, "09:20"), state="line"); at("tk12", D(12, "09:20"), state="line")
+go("g22", D(12, "14:30"), D(12, "14:50"), [FOOT], 175, moving="line")
+go("tk12", D(12, "14:30"), D(12, "14:50"), [off(SL, 40, 270)], 170, state="firing")
+at("tk12", D(12, "15:20"), state="line")
+at("jsl", D(12, "15:03"), state="hidden")
+CLIMBS = [("15:00", "15:15"), ("15:50", "16:05"), ("16:40", "16:55"), ("17:30", "17:45")]  # four times up, three of them "more"
+for (up, down), n in zip(CLIMBS, (30, 30, 25, 15)):
+    go("g22", D(12, up), plus(D(12, up), 5), [off(CREST, 0, 15)], 175, state="firing", moving="charge")
+    lose("g22", plus(D(12, down), -1), n)
+    go("g22", D(12, down), plus(D(12, down), 5), [FOOT], 175, state="line", moving="retreat")
+# the Japanese who "fled from their positions" when G reached the top: out of the reverse slope and off to the Horseshoe
+keys("jsl", [K(D(12, "15:04"), off(SL, 0, -45), h=200, state="retreat")])
+go("jsl", D(12, "15:05"), D(12, "15:12"), [off(HS, 20, 40)], 200, state="retreat", moving="retreat")
+hide("jsl", D(12, "15:13"))
+go("g22", D(12, "19:00"), D(12, "19:20"), [off(LINE, 20, -230)], 170, moving="retreat", strength=75)
+go("tk12", D(12, "19:00"), D(12, "19:30"), [(-150, 1450)], 0)
+hide("tk12", D(12, "19:31"))
+go("ef22", D(12, "19:30"), D(12, "20:00"), [off(LINE, -50, -190)], 170)
+
+# Sunday 13 May. 3/29 comes in east of the 22nd in the morning. In the afternoon elements of the 22nd (drawn as E and F)
+# reach the summit and are driven off by the Shuri guns and a counterattack (drawn as the Yamaguchi Battalion).
+appear("b329", D(13, "07:28"), off(P['e29'], 50, 1150), 190, "column")
+go("b329", D(13, "07:30"), D(13, "08:00"), [P['e29']], 200)
+go("ef22", D(13, "13:30"), D(13, "13:50"), [off(FOOT, -20, 10)], 175, moving="line")
+go("ef22", D(13, "13:50"), D(13, "14:00"), [off(CREST, -10, 20)], 175, state="firing", moving="charge")
+keys("jyama", [K(D(13, "14:20"), off(SL, 0, -70), h=0, state="charge")])
+go("jyama", D(13, "14:21"), D(13, "14:27"), [off(CREST, 10, -45)], 0, state="firing", moving="charge")
+lose("ef22", D(13, "14:35"), 40); lose("jyama", D(13, "14:35"), 40)
+go("ef22", D(13, "14:40"), D(13, "15:00"), [off(LINE, -50, -190)], 170, moving="retreat")
+go("jyama", D(13, "14:40"), D(13, "14:50"), [off(SL, 0, -70)], 180, state="line", moving="retreat")
+hide("jyama", D(13, "14:51"))
+
+# Monday 14 May. F goes forward behind tanks and smoke; 2/22 takes the forward slopes but cannot get over them. After
+# dark Courtney's 45 go up; twenty are left at dawn.
+appear("tk12", D(14, "13:40"), (-150, 1450), 170)
+go("tk12", D(14, "13:41"), D(14, "14:00"), [off(SL, 40, 300)], 175, state="firing")
+go("ef22", D(14, "14:00"), D(14, "14:20"), [off(FOOT, -40, 20)], 175, state="firing", moving="line")
+lose("ef22", D(14, "14:44"), 40); at("ef22", D(14, "14:45"), state="line"); at("tk12", D(14, "14:30"), state="line")
+go("tk12", D(14, "14:50"), D(14, "15:10"), [(-150, 1450)], 0)
+hide("tk12", D(14, "15:11"))
+keys("courtney", [K(D(14, "19:45"), off(FOOT, -30, 30), h=180, state="line")])
+go("courtney", D(14, "19:48"), D(14, "20:00"), [off(FOOT, -120, -30), off(CREST, -20, 5)], 180, state="firing", moving="charge")
+at("courtney", D(14, "20:20"), state="line")
+lose("courtney", D(15, "01:30"), 15); lose("courtney", D(15, "04:30"), 10)
+
+# Tuesday 15 May. 1/22 comes up behind the hill after dawn and 1/29 comes in on 3/29's left. At 7:30 the counterattack
+# (drawn as the Yamaguchi Battalion) drives the twenty off; 2/22 goes back into reserve; the 29th's two battalions press
+# on Half Moon. After dark I/3/22 crosses to the front of the hill, and the Itō Battalion comes up from the south and
+# goes to ground behind Sugar Loaf.
+go("b122", D(15, "06:40"), D(15, "07:20"), [off(SL, -30, 340)], 175)
+appear("b129", D(15, "06:38"), off(P['e29'], 350, 1150), 190, "column")
+go("b129", D(15, "06:40"), D(15, "07:20"), [off(P['e29'], 350, -30)], 200)
+keys("jyama", [K(D(15, "07:25"), off(SL, 0, -70), h=0, state="charge")])
+go("jyama", D(15, "07:26"), D(15, "07:32"), [off(CREST, 0, -10)], 0, state="firing", moving="charge")
+go("courtney", D(15, "07:32"), D(15, "07:45"), [off(SL, -30, 300)], 0, moving="retreat")
+hide("courtney", D(15, "08:00"))
+at("b122", D(15, "07:32"), state="firing"); at("b122", D(15, "07:50"), state="line")
+lose("jyama", D(15, "07:55"), 40)
+go("jyama", D(15, "08:00"), D(15, "08:10"), [off(SL, 0, -70)], 180, state="line", moving="retreat")
+hide("jyama", D(15, "08:11"))
+go("ef22", D(15, "08:15"), D(15, "08:45"), [off(LINE, -150, 450)], 180)  # 2/22 back to reserve once 1/22 is in front of the hill
+go("g22", D(15, "08:15"), D(15, "08:45"), [off(LINE, -50, 500)], 180)
+go("b329", D(15, "08:30"), D(15, "09:15"), [off(HM, 80, 440)], 200, state="firing", moving="line")
+go("b129", D(15, "08:30"), D(15, "09:15"), [off(HM, 400, 390)], 220, state="firing", moving="line")
+at("b329", D(15, "09:30"), state="line"); at("b129", D(15, "09:30"), state="line")
+lose("b122", D(15, "11:00"), 80); lose("b329", D(15, "17:00"), 80); lose("b129", D(15, "17:00"), 60)
+go("i322", D(15, "22:30"), D(15, "23:00"), [off(SL, -200, 280)], 175)
+appear("jito", D(15, "22:50"), (-300, -1450), 10, "column")
+go("jito", D(15, "22:52"), D(15, "23:15"), [off(P['asato'], -200, -150), off(HS, 30, 60)], 20)
+hide("jito", D(15, "23:16"))
+
+# Wednesday 16 May. I Company and its tanks go out at 15:00 and reach the hill; the tanks going round the flanks are
+# driven off; after close fighting on the crest I Company comes back to where it spent the night. 3/29 cannot take Half
+# Moon; 1/29 feints. After dark Sugar Loaf passes to the 29th: 2/29 comes up east of the hill and 1/22 sidesteps west.
+for id, edge, start in (("tkw", (-300, 1450), off(SL, -120, 360)), ("tke", (200, 1450), off(SL, 60, 360))):
+    appear(id, D(16, "14:40"), edge, 180)
+    go(id, D(16, "14:41"), D(16, "14:58"), [start], 175)
+go("i322", D(16, "15:00"), D(16, "15:15"), [FOOT], 175, moving="line")
+go("i322", D(16, "15:15"), D(16, "15:22"), [off(CREST, 0, 15)], 175, state="firing", moving="charge")
+at("i322", D(16, "15:50"), state="line")
+go("tkw", D(16, "15:00"), D(16, "15:30"), [off(WFLANK, 0, 120), WFLANK], 110, state="firing")
+go("tke", D(16, "15:00"), D(16, "15:30"), [off(EFLANK, 0, 120), EFLANK], 250, state="firing")
+for id, edge in (("tkw", (-300, 1450)), ("tke", (200, 1450))):
+    go(id, D(16, "15:35"), D(16, "16:00"), [off(edge, 0, -800), edge], 0, moving="retreat")
+    hide(id, D(16, "16:01"))
+lose("i322", D(16, "17:00"), 60)
+go("i322", D(16, "17:15"), D(16, "17:40"), [off(SL, -200, 280)], 175, moving="retreat")
+go("b329", D(16, "14:00"), D(16, "14:40"), [off(HM, 30, 230)], 200, state="firing", moving="line")
+lose("b329", D(16, "15:35"), 80)
+go("b329", D(16, "15:40"), D(16, "16:00"), [off(HM, 80, 440)], 200, moving="retreat")
+at("b129", D(16, "14:00"), state="firing"); at("b129", D(16, "14:30"), state="line")
+go("b122", D(16, "21:30"), D(16, "22:00"), [off(SL, -330, 300)], 170)
+for id, p in (("e229", off(SL, 300, 200)), ("d229", off(SL, 350, 320)), ("f229", off(SL, 400, 450))):
+    appear(id, D(16, "21:30"), (p[0], 1450), 190, "column")
+    go(id, D(16, "21:32"), D(16, "22:02"), [p], 200)
+
+# Thursday 17 May. At first light the 1st Battalion 15th IMR comes out and takes the top. At 8:55 the 29th attacks
+# three abreast; E Company works round to the east end of the hill. At noon the Yamaguchi Battalion counterattacks and
+# is cut down. From 17:00 to 18:40 E Company goes up three times and loses 160 men; then it comes back.
+keys("j151", [K(D(17, "05:40"), off(SL, 0, -80), h=0, state="charge")])
+go("j151", D(17, "05:41"), D(17, "05:50"), [off(CREST, 0, 10)], 0, state="firing", moving="charge")
+at("j151", D(17, "06:10"), state="line")
+lose("j151", D(17, "08:50"), 60)
+go("j151", D(17, "09:00"), D(17, "09:10"), [off(SL, 0, -80)], 180, state="line", moving="retreat")
+hide("j151", D(17, "09:11"))
+go("e229", D(17, "08:55"), D(17, "09:25"), [off(SL, 170, 100)], 230, state="firing", moving="line")
+go("b329", D(17, "08:55"), D(17, "09:40"), [off(HM, 20, 200)], 200, state="firing", moving="line")
+go("b129", D(17, "08:55"), D(17, "09:50"), [off(HM, 260, 220)], 230, state="firing", moving="line")
+at("e229", D(17, "09:45"), state="line"); at("b329", D(17, "10:00"), state="line"); at("b129", D(17, "10:10"), state="line")
+lose("b329", D(17, "15:00"), 60); lose("b129", D(17, "15:00"), 60)
+keys("jyama", [K(D(17, "11:58"), off(SL, 95, -60), h=40, state="charge")])
+go("jyama", D(17, "11:59"), D(17, "12:08"), [off(SL, 140, 40)], 45, state="firing", moving="charge")
+at("e229", D(17, "12:08"), state="firing")
+for t, n in (("12:12", 100), ("12:18", 100), ("12:24", 100), ("12:28", 80)): lose("jyama", D(17, t), n)  # cut down over a quarter hour
+go("jyama", D(17, "12:32"), D(17, "12:45"), [off(SL, 95, -60)], 220, state="line", moving="retreat")
+hide("jyama", D(17, "12:46"))
+at("e229", D(17, "12:35"), state="line")
+for (up, down), n in zip((("17:00", "17:15"), ("17:40", "17:55"), ("18:20", "18:35")), (60, 50, 50)):
+    go("e229", D(17, up), plus(D(17, up), 8), [off(CREST, 15, 0)], 240, state="firing", moving="charge")
+    lose("e229", plus(D(17, down), -1), n)
+    go("e229", D(17, down), plus(D(17, down), 6), [off(SL, 170, 100)], 240, state="line", moving="retreat")
+go("e229", D(17, "19:00"), D(17, "19:20"), [off(SL, 300, 200)], 200, moving="retreat")
+
+# Friday 18 May. A tank company goes round both flanks to fire into the reverse slopes and loses six tanks. D Company
+# goes up the east end and is on top at 9:46; it holds under the Horseshoe's mortars and is dug in about one.
+for id, edge, start, flank, h in (("tkw", (-300, 1450), off(SL, -150, 330), off(WFLANK, -20, -40), 90),
+                                  ("tke", (200, 1450), off(SL, 120, 300), off(EFLANK, 10, -50), 270)):
+    appear(id, D(18, "07:40"), edge, 180)
+    go(id, D(18, "07:41"), D(18, "08:00"), [start], 175)
+    go(id, D(18, "08:10"), D(18, "08:50"), [off(flank, 0, 150), flank], h, state="firing")
+    for t in ("09:00", "09:15", "09:30"): lose(id, D(18, t), 1)
+    at(id, D(18, "09:40"), state="line")
+go("d229", D(18, "08:30"), D(18, "09:10"), [off(SL, 170, 100)], 230, moving="line")
+go("d229", D(18, "09:25"), D(18, "09:40"), [off(SL, 80, -10)], 250, moving="line")
+go("d229", D(18, "09:40"), D(18, "09:46"), [off(CREST, 0, -10)], 270, state="firing", moving="charge")
+at("d229", D(18, "10:10"), state="line")
+
 # ---- end of the battle: every unit on the map stands to the end ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
@@ -213,6 +364,12 @@ for f in features:
     p = f.get("at") or [None]
     assert f.get("type") in ("cave", "smoke") or on_land(p), (f.get("name"), p, "a label in the water")
     for m in f.get("mouths", []): assert on_land(m[:2]), (f["name"], m, "a cave mouth in the water")
+def strength_at(id, t): return next(k["strength"] for k in reversed(KEYS[id]) if "strength" in k and sec(k["t"]) <= sec(t))
+assert BASE["g22"][6] == 215 and strength_at("g22", D(12, "19:30")) == 75, "G Company: 215 to 75 on 12 May"
+assert carried("e229", "strength") == 40, "E Company 29th lost 160 on 17 May"
+assert BASE["tkw"][6] + BASE["tke"][6] - carried("tkw", "strength") - carried("tke", "strength") == 6, "six tanks on 18 May"
+assert strength_at("courtney", D(14, "20:00")) == 45 and strength_at("courtney", D(15, "05:43")) == 20, "45 up; one officer and nineteen men at dawn"
+assert any(k["t"] == D(18, "09:46") and (k["x"], k["y"]) == (round(CREST[0]), round(CREST[1] - 10)) for k in KEYS["d229"]), "D Company on top at 9:46"
 
 events = []
 
