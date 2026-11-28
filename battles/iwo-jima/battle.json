@@ -4186,6 +4186,217 @@
    "view": 3600,
    "speed": 300,
    "when": "06:40"
+  },
+  {
+   "t": "1945-02-19 08:30",
+   "title": "The run-in",
+   "text": "Bombers, rocket ships and carrier planes, then Marine Corsairs strafing low along the beaches. The tractors cross the line of departure 4,000 yards out on time: 68 armored amtracs lead 380 troop-carrying LVTs on an easy 30-minute run, under a rolling barrage. There is no reef.",
+   "at": [
+    -200,
+    -700
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "08:30"
+  },
+  {
+   "t": "1945-02-19 09:02",
+   "title": "H-hour",
+   "text": "The waves hit the beach within two minutes of H-hour. 1/28 and 2/28 land on Green, 2/27 and 1/27 on Red, 1/23 and 2/23 on Yellow, 1/25 on Blue 1, and 3/25 fifteen minutes later beside it. The soft black sand and the terraces stop the wheels; within minutes 6,000 Marines are ashore.",
+   "at": [
+    -200,
+    -650
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "09:02"
+  },
+  {
+   "t": "1945-02-19 10:00",
+   "title": "Kuribayashi's guns",
+   "text": "Shortly after 10:00, with the beaches crowded, the guns on the heights open together: artillery, mortars and rockets registered on every beach, and fire from Suribachi on the left and the Quarry on the right. The garrisons fire from their caves and do not come out.",
+   "at": [
+    -300,
+    -600
+   ],
+   "view": 2800,
+   "speed": 60,
+   "when": "10:00"
+  },
+  {
+   "t": "1945-02-19 10:35",
+   "title": "Across the neck",
+   "text": "At 10:35 Lt. Frank Wright and a few men of B Company, 1/28, reach the west side of the island, 700 yards from Green Beach, as the strongpoints along the base of Suribachi spring to life. Iwo Jima is cut in two. 1/28 is disorganised by its rush.",
+   "at": [
+    -1300,
+    -650
+   ],
+   "view": 1000,
+   "speed": 60,
+   "when": "10:35"
+  },
+  {
+   "t": "1945-02-19 11:50",
+   "title": "The airfield's edge",
+   "text": "Before noon the 27th Marines reach the southern and western edges of the first airfield. The 23d meets two huge concrete pillboxes past the second terrace and claws several hundred yards toward the airstrip. On the right, 1/25 has gained 300 yards and 3/25 is fighting up the cliffs of the Rock Quarry.",
+   "at": [
+    150,
+    -250
+   ],
+   "view": 1900,
+   "speed": 120
+  },
+  {
+   "t": "1945-02-19 12:10",
+   "title": "3/28 lands",
+   "text": "Released at 10:39, 3/28 lands on Green at 12:10 and loses many men crossing the beach. Another battalion is needed on the right of 2/28 to face Suribachi.",
+   "at": [
+    -1150,
+    -950
+   ],
+   "view": 1000,
+   "speed": 60,
+   "when": "12:10"
+  },
+  {
+   "t": "1945-02-19 14:00",
+   "title": "The reserves",
+   "text": "Rockey called in the 26th Marines after noon, and Cates orders two battalions of the 24th Marines ashore at 14:00. The artillery follows: the 13th and 14th Marines get batteries in place before dark, though DUKWs swamp with their howitzers.",
+   "at": [
+    -100,
+    -500
+   ],
+   "view": 2400,
+   "speed": 120,
+   "when": "14:00"
+  },
+  {
+   "t": "1945-02-19 15:45",
+   "title": "Toward Suribachi",
+   "text": "At 15:45 2/28 and 3/28 are ordered to attack south and seize Suribachi. They make negligible gains against strong opposition. 3/25 reaches the top of the Quarry cliffs by nightfall, having lost 22 officers and 500 men.",
+   "at": [
+    -1350,
+    -1000
+   ],
+   "view": 1100,
+   "speed": 120,
+   "when": "15:45"
+  },
+  {
+   "t": "1945-02-19 17:45",
+   "title": "The first night",
+   "text": "Sunset. The day has cost 2,420 men; 30,000 Marines are ashore, and the 28th alone lost nearly 400 cutting the neck. All night the shells and mortars fall on the beaches. Lt. Col. Ralph Haas of 1/23 is killed in his hole. There is no counterattack.",
+   "at": [
+    -300,
+    -500
+   ],
+   "view": 3200,
+   "speed": 600
+  },
+  {
+   "t": "1945-02-20 08:30",
+   "title": "The foot of the mountain",
+   "text": "20 February, D+1, in a cold rain. At 08:30 the 28th attacks Suribachi, 2/28 on the left and 3/28 on the right, 1/28 in reserve. The tanks take most of the morning to service. The regiment overruns 40 strongpoints and gains about 200 yards, a Marine lost for every yard. A tank's round kills Colonel Atsuchi at a cave entrance; his garrison stays underground.",
+   "at": [
+    -1550,
+    -1150
+   ],
+   "view": 950,
+   "speed": 300,
+   "when": "08:30"
+  },
+  {
+   "t": "1945-02-20 13:00",
+   "title": "Across the airfield",
+   "text": "North of the neck, 1/26 and 3/27 force their way across the western runways under air bursts, and the 23d completes the capture of the airstrip, 800 yards on. On the right the 25th and 1/24 fight above the Quarry; late in the day 1/24 breaks through along the cliffs, then loses 11 men to a US air strike and 90 to an unidentified ship's salvos.",
+   "at": [
+    0,
+    600
+   ],
+   "view": 1900,
+   "speed": 300
+  },
+  {
+   "t": "1945-02-21 08:25",
+   "title": "Three battalions abreast",
+   "text": "21 February, D+2. After air strikes and artillery, the 28th attacks at 08:25: 1/28 on the west coast, 3/28 in the centre, 2/28 on the east, with seven tanks of C Company. By evening 1/28 is halfway round the mountain on the western shore, 2/28 down its eastern base and 3/28 facing the volcano: 1,000, 650 and 500 yards, for 34 killed and 153 wounded.",
+   "at": [
+    -1650,
+    -1350
+   ],
+   "view": 950,
+   "speed": 300,
+   "when": "08:25"
+  },
+  {
+   "t": "1945-02-21 11:30",
+   "title": "The 21st Marines land",
+   "text": "At 11:30 the 3d Division's 21st Marines are ordered ashore over the Yellow beaches, attached to the 4th Division. A cold rain begins in the afternoon.",
+   "at": [
+    200,
+    -200
+   ],
+   "view": 1700,
+   "speed": 300,
+   "when": "11:30"
+  },
+  {
+   "t": "1945-02-22 05:50",
+   "title": "The dawn infiltration",
+   "text": "22 February, D+3. At first light Japanese try to infiltrate the lines of 2/28 and 3/28 and are beaten off. How many is not recorded. The Suribachi garrison stays underground.",
+   "at": [
+    -1600,
+    -1400
+   ],
+   "view": 750,
+   "speed": 60
+  },
+  {
+   "t": "1945-02-22 08:35",
+   "title": "The shoulder of the mountain",
+   "text": "At 08:35 the 28th resumes the attack, three battalions abreast, in harder rain. It reaches the shoulder of Suribachi at all points, and late in the day patrols of 1/28 and 2/28 meet at Tobiishi Point, at the island's southern tip. The regiment loses 100 men. North, the 21st Marines relieve the 23d and gain 200 yards.",
+   "at": [
+    -1700,
+    -1650
+   ],
+   "view": 950,
+   "speed": 300,
+   "when": "08:35"
+  },
+  {
+   "t": "1945-02-23 08:00",
+   "title": "Schrier's patrol",
+   "text": "23 February, D+4. At 08:00 Lt. Harold Schrier leads 40 men of 2/28's E Company up the steep north face, ordered to secure the crater and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island and from the ships.",
+   "at": [
+    -1600,
+    -1450
+   ],
+   "view": 550,
+   "speed": 60,
+   "when": "08:00"
+  },
+  {
+   "t": "1945-02-23 10:20",
+   "title": "The flag",
+   "text": "At 10:20 the Stars and Stripes go up on the summit. Cheers carry across the island and the ships sound their whistles. Lowery, who photographed it, is at once in a firefight with a couple of Japanese.",
+   "at": [
+    -1620,
+    -1520
+   ],
+   "view": 450,
+   "speed": 60,
+   "when": "10:20"
+  },
+  {
+   "t": "1945-02-23 13:15",
+   "title": "The second flag",
+   "text": "About three hours later a larger flag from LST 779, beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The 28th has taken Suribachi in three days, for more than 500 men on top of nearly 400 on D-day; the battle has another month to run.",
+   "at": [
+    -1450,
+    -1400
+   ],
+   "view": 950,
+   "speed": 120
   }
  ],
  "tints": [
