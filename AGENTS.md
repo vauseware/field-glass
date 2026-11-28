@@ -1,0 +1,93 @@
+# AGENTS.md
+
+Guidance for coding agents (Claude Code, Cursor, Codex and others) working in this repository. Dave Vause owns the
+project; "Dave" below means him.
+
+Field Glass is a static browser app that replays historical battles from the written record on real terrain.
+It replays and never simulates: nothing may change the recorded outcome (ADR-0001). It is vanilla JS and Canvas 2D,
+with no framework, bundler or build step for the page. It targets a laptop with integrated graphics. Phones are out
+of scope (ADR-0012), so write no phone tests and take no phone screenshots.
+
+The README is the contract for the data format, the URL flags and every user-facing behaviour. Read it before you
+change any of them, and update it in the same PR. The ADRs in `docs/adr/` record why things work as they do.
+
+## Commands
+
+```
+npm run check                                  # validates every battle, self-checks sim.js, rewrites runtimes in battles/index.json
+python3 battles/<id>/make.py                   # regenerates battles/<id>/battle.json (run from the repo root)
+python3 tools/fetch_terrain.py LAT LON HALF_METRES COLS battles/<id>/terrain.json [--copernicus]
+node tools/motion-audit.mjs [ids] [--worst n]  # camera jolts, zoom pumps, dot hops and formation snaps per battle
+node tools/formal/opening-landing.mjs          # ADR-0009: the opening shot lands on the first Follow frame
+npm run audit:narration -- [--fit|--budget|--join] [ids]
+bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
+```
+
+`npm run check` is the test suite. It takes under a second and has no per-battle filter, so run all of it. Its
+assertions live in `tools/check.mjs`; add new sim.js tests there. Commit `battles/index.json` when the check
+changes it. There is no CI, so the check must pass locally before a PR.
+
+`npm run deploy` builds `dist/` (`tools/build.sh`) and uploads the Worker `fieldglass` to fieldglass.vause.io.
+Deploy only when Dave asks. `tools/narrate.py` spends ElevenLabs credits, so run it only when Dave asks.
+
+## Architecture
+
+- `index.html` is the shell: every panel's markup, and all CSS, including each skin's chrome under `body.theme-<id>`.
+- `sim.js` holds the timeline logic with no DOM: time parsing, unit interpolation, formations (`shape`, `dots`),
+  Follow framing (`actionBox`, `followBox`), time-lapse (`activity`, `advance`), caption paging, airborne drops and
+  `validate`. `app.js` and every tool in `tools/` import it. Put testable logic here, not in `app.js`.
+- `app.js` runs the render loop, the camera, the clock, the opening shot, narration playback, the panels and the
+  keyboard shortcuts (`SHORTCUTS`). It calls skin hooks and never asks which skin it has.
+- `themes.js` maps a battle to its skin, and its header comment is the skin hook contract (`build`, `unit`, `ship?`,
+  `feature`, `air?`, `clock`, `legend` and the rest). `themes/<war>.js` draws each war. `themes/marks.js` holds the
+  unit-state marks every skin shares (ADR-0017), and `themes/paint.js` holds the canvas helpers.
+- `splash.js` draws the start screen and exports `WARS`. The check fails a battle whose `war` has no `WARS` entry.
+- `battles/<id>/make.py` generates `battle.json`. Edit `make.py` and rerun it; never hand-edit `battle.json`.
+  `terrain.json` is the fetched DEM. `audio/` holds the narration `.m4a` files and `manifest.json`. `audio-src/` holds
+  ElevenLabs' original MP3s; git ignores it and it must never be deleted.
+- `narration.json` sets the narration voices per war, the encoding targets and the audit limits.
+  `tools/narration-check.mjs` runs inside `npm run check`; `docs/specs/narration.md` is the active spec.
+
+A new battle is data only. Do not add an engine feature for one battle; a new engine feature gets an ADR (ship
+units: ADR-0024, airborne drops: ADR-0011). Every fact in a battle needs an entry in its `sources`. Third-party data,
+sound or images go in `THIRD_PARTY.md` with their licence in the same PR.
+
+## Skills
+
+The repo's procedures are skill files in `.claude/skills/<name>/SKILL.md`. If your agent does not load skills, read
+the file and follow it. The ones you will need most:
+
+| Skill | Use it for |
+|---|---|
+| `verify-field-glass` | driving the real page in headless Chrome and capturing proof |
+| `battle-pipeline` | researching, building, reviewing and fixing a battle from its issue |
+| `battle-start` | picking the next battle from the queue |
+| `narration-audit` | checking narration scripts and audio before and after they are made |
+| `formal-verify-opening-landing` | changes to the opening shot, Follow, time-lapse or chapter times |
+| `war-skin` | designing a new war's skin |
+
+## Verifying in the browser
+
+Use `.claude/skills/verify-field-glass/fg.sh`. Do not use `npm run serve`, which takes the fixed port 8000, and do
+not open `file://` URLs. `fg.sh up <dir>` serves the working tree on a free port, `fg.sh drive <dir> <journey>` runs
+a puppeteer journey from `journeys/`, `fg.sh shot <dir> '#cowpens@07:30,play,warp' <name>` takes a still, and
+`fg.sh down <dir>` stops the server. Use a new run folder outside the repo for each run. Look at the screenshots: a
+PASS on a blank canvas proves nothing. Screenshot links take the README's URL flags (`@time`, `,play`, `,warp`,
+`,title`, `,select=<unit>`, `,legend`, `,opening`, `?theme=<skin>`).
+
+## Battle work
+
+Each battle is one GitHub issue, queued in the pinned issue #53 "Battle queue". The `battle-pipeline` skill sets the
+labels, the research note, the build steps and the review. Research notes go under `docs/plans/research/`, which git
+ignores.
+
+## Conventions
+
+- Never commit to `main`. Branch `<type>/<short-desc>` from `main` and open a PR. Do not merge, tag or deploy unless
+  Dave asks. Use Conventional Commits (`feat(skins): ...`). CONTRIBUTING.md asks for a DCO sign-off (`git commit -s`).
+- A UI change gets desktop screenshots in its PR.
+- Specs in `docs/specs/` carry `**Status:**`. On ship, move what is still true into the README or an ADR and delete
+  the spec in the same commit. Plans and handoffs stay in `docs/plans/`, which git ignores. ADRs are never edited
+  after acceptance; write a new one instead.
+- README screenshots live in `docs/screenshots/`; replace them when the UI they show changes.
+- The README, the ADRs and the code comments are written in short, plain sentences. Match that style.
