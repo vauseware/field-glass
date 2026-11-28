@@ -19,7 +19,7 @@
  "terrainExaggeration": 2,
  "contourInterval": 4,
  "trees": {
-  "density": 0.0004
+  "density": 0.00015
  },
  "fields": [
   [
@@ -757,8 +757,8 @@
   {
    "name": "the Chew house",
    "at": [
-    -462,
-    -421
+    -422,
+    -471
    ]
   },
   {
@@ -1523,7 +1523,7 @@
    "id": "pa2",
    "side": "american",
    "name": "Wayne's division, its second Pennsylvania brigade",
-   "short": "Wayne (2)",
+   "short": "Wayne's 2nd",
    "commander": "Brig. Gen. Anthony Wayne",
    "type": "infantry",
    "strength": 500,
@@ -3515,27 +3515,27 @@
      "t": "07:25",
      "x": 520,
      "y": -1880,
-     "h": 335,
+     "h": 342,
      "state": "column"
     },
     {
      "t": "07:55",
-     "x": 150,
-     "y": -1100,
+     "x": 250,
+     "y": -1050,
      "h": 320,
      "state": "firing"
     },
     {
      "t": "08:30",
-     "x": 150,
-     "y": -1100,
+     "x": 250,
+     "y": -1050,
      "strength": 820
     },
     {
      "t": "08:40",
-     "x": 150,
-     "y": -1100,
-     "h": 320,
+     "x": 250,
+     "y": -1050,
+     "h": 314,
      "state": "column"
     },
     {
@@ -3705,35 +3705,35 @@
      "state": "column"
     },
     {
-     "t": "07:26:31",
+     "t": "07:26:27",
      "x": -60,
      "y": -1700,
-     "h": 8
+     "h": 349
     },
     {
      "t": "07:45",
-     "x": 0,
+     "x": -150,
      "y": -1250,
      "h": 330,
      "state": "firing"
     },
     {
      "t": "08:00",
-     "x": 0,
+     "x": -150,
      "y": -1250,
      "strength": 1050
     },
     {
      "t": "08:30",
-     "x": 0,
+     "x": -150,
      "y": -1250,
      "strength": 1010
     },
     {
      "t": "08:40",
-     "x": 0,
+     "x": -150,
      "y": -1250,
-     "h": 335,
+     "h": 345,
      "state": "column"
     },
     {
@@ -3931,53 +3931,190 @@
      "state": "hidden"
     },
     {
-     "t": "08:40",
+     "t": "08:25",
      "x": 2659,
      "y": -4500,
      "h": 180,
      "state": "column"
     },
     {
-     "t": "08:41",
+     "t": "08:26",
      "x": 2659,
      "y": -4500,
      "h": 320,
      "state": "column"
     },
     {
-     "t": "09:16:30",
+     "t": "09:01:30",
      "x": 567,
      "y": -2007,
      "h": 307
     },
     {
-     "t": "09:21:25",
+     "t": "09:06:25",
      "x": 206,
      "y": -1737,
      "h": 328
     },
     {
-     "t": "09:38:49",
+     "t": "09:23:49",
      "x": -632,
      "y": -381,
-     "h": 335
+     "h": 342
     },
     {
-     "t": "10:00:55",
-     "x": -1500,
-     "y": 1450,
+     "t": "09:42:29",
+     "x": -1150,
+     "y": 1250,
      "h": 330,
      "state": "line"
     },
     {
      "t": "11:00",
-     "x": -1500,
-     "y": 1450
+     "x": -1150,
+     "y": 1250
     }
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "04:00",
+   "title": "Four columns in the dark",
+   "text": "Howe's army, about 9,000 men, is camped across Germantown along School House Lane and Church Lane, facing north-west, with the 2nd Light Infantry and the 40th Foot out at the head of the village. Washington has marched through a moonless night with about 11,000, 3,000 of them militia, to strike it from four roads at once: Sullivan down Germantown Road, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road by the Wissahickon, and Smallwood and Forman by the Old York road. His orders were to halt within two miles of the pickets by two and attack them precisely at five, with charged bayonets and without firing. The columns are late.",
+   "at": [
+    0,
+    300
+   ],
+   "view": 9000,
+   "speed": 120,
+   "when": "before dawn"
+  },
+  {
+   "t": "05:30",
+   "title": "Chestnut Hill",
+   "text": "The right column reaches Chestnut Hill at daybreak, Sullivan wrote: Conway's brigade at its head, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's and Maxwell's brigades, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on ahead toward the picket at Allen's house on Mount Airy.",
+   "at": [
+    -2300,
+    2500
+   ],
+   "view": 3200,
+   "speed": 60,
+   "when": "at daybreak"
+  },
+  {
+   "t": "06:00",
+   "title": "Mount Airy",
+   "text": "About sunrise the picket at Allen's house is attacked; it fires two cannon and runs. The 2nd Light Infantry stands and fights until its ammunition runs short, and the 40th Foot comes up from the Chew house to cover it. Sullivan's division forms west of the road and Wayne's on its left, and they drive the British down the street. Then a thick low fog blanks out the sun, and the smoke thickens it.",
+   "at": [
+    -1500,
+    1100
+   ],
+   "view": 3000,
+   "speed": 30,
+   "when": "about sunrise"
+  },
+  {
+   "t": "06:45",
+   "title": "Luken's Mill",
+   "text": "Greene's column, on the longer road and delayed by a countermarch, strikes the pickets at Luken's Mill about three quarters of an hour after Sullivan, by Washington's account. It drives the 1st Light Infantry's pickets out of their hasty fieldworks and goes on with Stephen's division on the right, Greene's own in the centre and McDougall's brigade on the left.",
+   "at": [
+    1350,
+    -1100
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "three quarters of an hour later"
+  },
+  {
+   "t": "07:00",
+   "title": "The Chew house",
+   "text": "As the 40th fell back, Musgrave put six of its companies, about 120 men, into Benjamin Chew's stone house, barricaded the doors and posted marksmen at the upper windows. The column has gone past it. Washington, coming up with the reserve, confers in front of the Billmeyer house and orders it taken. Maxwell's brigade makes the assaults, about ten in two hours by one account; Knox's four 3-pounders, beyond musket range, break the door and the windows but not the walls. Officers try to set the house on fire.",
+   "at": [
+    -700,
+    -250
+   ],
+   "view": 1500,
+   "speed": 20
+  },
+  {
+   "t": "07:45",
+   "title": "In the fog",
+   "text": "In a fog that lets no one see more than fifty yards, Wayne's division, pressing on east of the street, hears the guns at the Chew house behind it and turns back. Woodford's brigade of Stephen's division has turned toward the same firing and is shooting at the house from the east. Stephen's men, drifting right, come on Wayne's flank and rear and open fire; Wayne's men fire back, and break. Sullivan's men are running short of ammunition.",
+   "at": [
+    0,
+    -500
+   ],
+   "view": 2000,
+   "speed": 20
+  },
+  {
+   "t": "08:15",
+   "title": "Market Square",
+   "text": "Grey and Agnew have brought the 3rd and 4th Brigades, seven battalions, across from the left wing and up the street; Agnew is killed almost as soon as he comes into action. Grant strikes Sullivan's left with the 5th and 55th. In Greene's attack the 9th Virginia gets as far as Market Square, the centre of the British line, and is cut off. On the left McDougall is held up in rough ground and the Queen's Rangers fall on his flank. Smallwood's and Forman's militia, late on the York road, reach the Guards and the Rangers and soon go back.",
+   "at": [
+    900,
+    -1000
+   ],
+   "view": 4400,
+   "speed": 30
+  },
+  {
+   "t": "08:30",
+   "title": "The retreat",
+   "text": "Greene orders a general retreat about half past eight, and the right column goes back up the street the way it came. The 9th Virginia is surrounded on Kelly's Hill and about 400 are taken with Colonel Mathews. Nash's North Carolinians hold by the road while Sullivan's and Wayne's men go by, and a cannonball strikes Nash; he dies three days later. The 40th still holds the Chew house.",
+   "at": [
+    -200,
+    -300
+   ],
+   "view": 4200,
+   "speed": 60,
+   "when": "about half past eight"
+  },
+  {
+   "t": "09:00",
+   "title": "Cornwallis comes up",
+   "text": "Grant's men reach the Chew house and relieve Musgrave's companies, who lost 2 killed and 26 wounded in it. Cornwallis heard the firing in Philadelphia and ordered three battalions of grenadiers up; he comes himself for the end, the battalions too late. On the far right Armstrong's militia cannonaded the j\u00e4gers across the Wissahickon at Vanderin's mill and drove them back over the bridge, but did not cross; now they go back up the Ridge road.",
+   "at": [
+    -400,
+    -1800
+   ],
+   "view": 5200,
+   "speed": 60
+  },
+  {
+   "t": "10:00",
+   "title": "The pursuit",
+   "text": "The British follow up the street behind the retreat. Wayne forms a rear guard, and his guns and a detachment of dragoons check the pursuit; the fog covers the rest. The army goes on to Pennypacker's Mill, some twenty miles, by night. Washington lost 152 killed, 521 wounded and 438 taken, Howe 71 killed, 448 wounded and 14 missing. Washington blamed the fog and the Chew house.",
+   "at": [
+    -1900,
+    1800
+   ],
+   "view": 4600,
+   "speed": 120
+  }
+ ],
+ "tints": [
+  {
+   "color": "rgba(222,224,226,0.45)",
+   "from": "05:55",
+   "until": "10:00"
+  }
+ ],
+ "outcome": {
+  "result": "Washington's attack was driven off and Howe held Germantown",
+  "losses": [
+   [
+    "american",
+    "152 killed, 521 wounded and 438 captured by the order of battle's count; other accounts have 400 captured. Howe claimed about 300 killed, 600 wounded and near 400 prisoners. About 400 of the captured were the 9th Virginia."
+   ],
+   [
+    "british",
+    "71 killed, 448 wounded and 14 missing; another count has 70 killed and 451 wounded. The 2nd Light Infantry lost 73, the most of any unit, and the garrison of the Chew house 2 killed and 26 wounded. Brig. Gen. Agnew was killed."
+   ]
+  ],
+  "note": "The sources give three times inside the battle: about sunrise at Mount Airy, Greene three quarters of an hour later, and the retreat about half past eight. The rest are placed. The strengths below division level are shared out of the totals."
+ },
  "sources": [
   "George Washington, General Orders for attacking Germantown, 3 October 1777 (Founders Online; the Command Post Games transcription): the four columns and their roads, the pickets at Allen's house, Luken's Mill and Vanderin's mill, 'within two miles of the enemy's pickets ... by two OClock', 'precisely at five OClock, with charged bayonets and without firing'.",
   "Washington to Hancock, 5 October 1777, with the Founders Online notes and the Varick transcript (Library of Congress): Greene's attack 'about three Quarters of an Hour after that from the Right'; the struck sentence on a fog 'which prevented our seeing more than Fifty Yards'; Sullivan to Weare, 25 October, on reaching Chestnut Hill at daybreak and the two regiments sent against the picket.",

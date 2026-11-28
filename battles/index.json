@@ -21,6 +21,13 @@
   "runtime": 846
  },
  {
+  "id": "germantown",
+  "name": "Germantown, 4 Oct 1777",
+  "date": "1777-10-04",
+  "war": "American Revolutionary War",
+  "runtime": 567
+ },
+ {
   "id": "monmouth",
   "name": "Monmouth, 28 Jun 1778",
   "date": "1778-06-28",

@@ -87,7 +87,7 @@ features = [
     dict(type="road", name="Old York road", pts=YORK, **label_on(YORK, 0, 110)), dict(type="road", name="Church Lane", pts=CHURCH, **label_on(CHURCH, 3, -90)),
     dict(type="road", name="School House Lane", pts=SCHOOL, **label_on(SCHOOL, 0, 90)), dict(type="road", name="Ridge road", pts=RIDGE, **label_on(RIDGE, 0, 110)),
     dict(name="Chestnut Hill", at=[CH[0] + 260, CH[1] + 40]), dict(name="Mount Airy, Allen's house (about here)", at=[ALLEN[0] - 120, ALLEN[1] + 110]),
-    dict(name="the Chew house", at=[CLIV[0] + 170, CLIV[1] - 40]), dict(name="Billmeyer house", at=[BILLMEYER[0] - 190, BILLMEYER[1] + 30]),
+    dict(name="the Chew house", at=[CLIV[0] + 210, CLIV[1] - 90]), dict(name="Billmeyer house", at=[BILLMEYER[0] - 190, BILLMEYER[1] + 30]),
     dict(name="Market Square", at=[MS[0] + 190, MS[1] - 30]), dict(name="Grumblethorpe", at=[GRUM[0] + 190, GRUM[1] - 40]),
     dict(name="Luken's Mill (about here)", at=[LUKENS[0] + 30, LUKENS[1] - 110]), dict(name="Vanderin's mill (about here)", at=[VANDERIN[0] + 330, VANDERIN[1] + 30]),
     dict(name="to Whitemarsh Church and the Skippack road", at=[BETH_N[0] + 60, BETH_N[1] - 300], rot=-80),
@@ -108,7 +108,7 @@ OOB = [
     ("md1", "american", "1st Md.", "1st Maryland Brigade of Sullivan's division: the 1st, 3rd and 7th Maryland", "Col. John Hoskins Stone", "infantry", 500, {}),
     ("md2", "american", "2nd Md.", "2nd Maryland Brigade of Sullivan's division", "Maj. Gen. John Sullivan (division)", "infantry", 500, {}),
     ("pa1", "american", "Wayne", "Wayne's division, its first Pennsylvania brigade, on Sullivan's left", "Brig. Gen. Anthony Wayne", "infantry", 500, {}),
-    ("pa2", "american", "Wayne (2)", "Wayne's division, its second Pennsylvania brigade", "Brig. Gen. Anthony Wayne", "infantry", 500, {}),
+    ("pa2", "american", "Wayne's 2nd", "Wayne's division, its second Pennsylvania brigade", "Brig. Gen. Anthony Wayne", "infantry", 500, {}),
     ("nash", "american", "Nash", "North Carolina brigade, Stirling's reserve; Nash was struck by a cannonball in the retreat and died three days later", "Brig. Gen. Francis Nash", "infantry", 900, {}),
     ("maxwell", "american", "Maxwell", "New Jersey brigade, Stirling's reserve, sent to storm the Chew house", "Brig. Gen. William Maxwell", "infantry", 700, {}),
     ("knox", "american", "Knox", "Knox's four 3-pounders before the Chew house; Proctor's and McClanachan's batteries joined them", "Brig. Gen. Henry Knox", "artillery", 60, dict(guns=4)),
@@ -288,9 +288,9 @@ go("guards", "07:10", "07:25", [(1900, -1300)], 0, state="firing"); fight("guard
 go("rangers", "07:35", "07:50", [(2300, -850)], 270, state="firing")
 fight("rangers", "07:50", (20, dict(state="line", h=45)), (25, dict(state="firing", strength=385)), (50, dict(state="line", strength=370)))
 # the 3rd and 4th Brigades come across from the left wing and up the street; Agnew falls; Grant strikes Sullivan's left
-go("bde4", "07:15", "07:45", [(-60, -1700), (0, -1250)], 330, state="firing"); fight("bde4", "07:45", (15, dict(strength=1050)), (45, dict(strength=1010)))
+go("bde4", "07:15", "07:45", [(-60, -1700), (-150, -1250)], 330, state="firing"); fight("bde4", "07:45", (15, dict(strength=1050)), (45, dict(strength=1010)))
 go("bde3", "07:15", "07:50", [(-450, -1350)], 330, state="firing"); fight("bde3", "07:50", (40, dict(strength=940)))
-go("bde2", "07:25", "07:55", [(150, -1100)], 320, state="firing"); fight("bde2", "07:55", (35, dict(strength=820)))
+go("bde2", "07:25", "07:55", [(250, -1050)], 320, state="firing"); fight("bde2", "07:55", (35, dict(strength=820)))
 fight("jagers", "06:15", (0, dict(state="firing")))
 go("jagers", "06:40", "06:50", [(-2100, -3850)], 290, moving="retreat"); fight("jagers", "07:00", (0, dict(state="firing")), (120, dict(state="line", strength=390)))
 
@@ -322,7 +322,7 @@ go("li1", "08:40", "09:45", [(1300, -1000), (1250, 1000)], 0)
 go("guards", "08:40", "09:20", [(1700, -400)], 0)
 go("li2", "08:40", "09:15", [(-500, -200)], 330); go("li2", "09:16", "09:55", [(-1350, 1200)], 330); go("li2", "09:56", "10:15", [(-2300, 2400)], 320, state="firing")
 fight("li2", "10:15", (15, dict(strength=427, state="line")))
-appear("grenadiers", "08:40"); walk("grenadiers", "08:41", along(GERMANTOWN, GT_SE, ALLEN)[1:-1] + [(-1500, 1450)], 330, kmh=5.5)
+appear("grenadiers", "08:25"); walk("grenadiers", "08:26", along(GERMANTOWN, GT_SE, ALLEN)[1:-1] + [(-1150, 1250)], 330, kmh=5.5)
 for id in KEYS:
     if KEYS[id][-1]["t"] != END and carried(id, "state") != "hidden": at(id, END)
     elif KEYS[id][-1]["t"] != END: keys(id, [K(END, last(id))])
@@ -358,7 +358,35 @@ for id, side, short, name, commander, type, strength, extra in OOB:
         F = frontage(type, extra, state, men)
         for off in (0, -F / 2, F / 2): assert not wet(ahead((k["x"], k["y"]), h, 0, off)), (id, k["t"], (k["x"], k["y"]), state, off, "afloat")
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
-events = []
+
+# ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
+# `when` holds what a source says of the time; without one the card gives the nearest hour. The sources give three
+# times inside the battle: about sunrise at Mount Airy, Greene three quarters of an hour later, and the retreat about
+# half past eight. The rest are placed from the order of events and the marching distances.
+CHAPTERS = [
+    ("04:00", "Four columns in the dark", "Howe's army, about 9,000 men, is camped across Germantown along School House Lane and Church Lane, facing north-west, with the 2nd Light Infantry and the 40th Foot out at the head of the village. Washington has marched through a moonless night with about 11,000, 3,000 of them militia, to strike it from four roads at once: Sullivan down Germantown Road, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road by the Wissahickon, and Smallwood and Forman by the Old York road. His orders were to halt within two miles of the pickets by two and attack them precisely at five, with charged bayonets and without firing. The columns are late.", (0, 300), 9000, 120, "before dawn"),
+    ("05:30", "Chestnut Hill", "The right column reaches Chestnut Hill at daybreak, Sullivan wrote: Conway's brigade at its head, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's and Maxwell's brigades, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on ahead toward the picket at Allen's house on Mount Airy.", (-2300, 2500), 3200, 60, "at daybreak"),
+    ("06:00", "Mount Airy", "About sunrise the picket at Allen's house is attacked; it fires two cannon and runs. The 2nd Light Infantry stands and fights until its ammunition runs short, and the 40th Foot comes up from the Chew house to cover it. Sullivan's division forms west of the road and Wayne's on its left, and they drive the British down the street. Then a thick low fog blanks out the sun, and the smoke thickens it.", (-1500, 1100), 3000, 30, "about sunrise"),
+    ("06:45", "Luken's Mill", "Greene's column, on the longer road and delayed by a countermarch, strikes the pickets at Luken's Mill about three quarters of an hour after Sullivan, by Washington's account. It drives the 1st Light Infantry's pickets out of their hasty fieldworks and goes on with Stephen's division on the right, Greene's own in the centre and McDougall's brigade on the left.", (1350, -1100), 2600, 30, "three quarters of an hour later"),
+    ("07:00", "The Chew house", "As the 40th fell back, Musgrave put six of its companies, about 120 men, into Benjamin Chew's stone house, barricaded the doors and posted marksmen at the upper windows. The column has gone past it. Washington, coming up with the reserve, confers in front of the Billmeyer house and orders it taken. Maxwell's brigade makes the assaults, about ten in two hours by one account; Knox's four 3-pounders, beyond musket range, break the door and the windows but not the walls. Officers try to set the house on fire.", (-700, -250), 1500, 20, None),
+    ("07:45", "In the fog", "In a fog that lets no one see more than fifty yards, Wayne's division, pressing on east of the street, hears the guns at the Chew house behind it and turns back. Woodford's brigade of Stephen's division has turned toward the same firing and is shooting at the house from the east. Stephen's men, drifting right, come on Wayne's flank and rear and open fire; Wayne's men fire back, and break. Sullivan's men are running short of ammunition.", (0, -500), 2000, 20, None),
+    ("08:15", "Market Square", "Grey and Agnew have brought the 3rd and 4th Brigades, seven battalions, across from the left wing and up the street; Agnew is killed almost as soon as he comes into action. Grant strikes Sullivan's left with the 5th and 55th. In Greene's attack the 9th Virginia gets as far as Market Square, the centre of the British line, and is cut off. On the left McDougall is held up in rough ground and the Queen's Rangers fall on his flank. Smallwood's and Forman's militia, late on the York road, reach the Guards and the Rangers and soon go back.", (900, -1000), 4400, 30, None),
+    ("08:30", "The retreat", "Greene orders a general retreat about half past eight, and the right column goes back up the street the way it came. The 9th Virginia is surrounded on Kelly's Hill and about 400 are taken with Colonel Mathews. Nash's North Carolinians hold by the road while Sullivan's and Wayne's men go by, and a cannonball strikes Nash; he dies three days later. The 40th still holds the Chew house.", (-200, -300), 4200, 60, "about half past eight"),
+    ("09:00", "Cornwallis comes up", "Grant's men reach the Chew house and relieve Musgrave's companies, who lost 2 killed and 26 wounded in it. Cornwallis heard the firing in Philadelphia and ordered three battalions of grenadiers up; he comes himself for the end, the battalions too late. On the far right Armstrong's militia cannonaded the jägers across the Wissahickon at Vanderin's mill and drove them back over the bridge, but did not cross; now they go back up the Ridge road.", (-400, -1800), 5200, 60, None),
+    ("10:00", "The pursuit", "The British follow up the street behind the retreat. Wayne forms a rear guard, and his guns and a detachment of dragoons check the pursuit; the fog covers the rest. The army goes on to Pennypacker's Mill, some twenty miles, by night. Washington lost 152 killed, 521 wounded and 438 taken, Howe 71 killed, 448 wounded and 14 missing. Washington blamed the fog and the Chew house.", (-1900, 1800), 4600, 120, None),
+]
+events = [dict(t=t, title=a, text=b, at=list(at), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
+    s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.findall(r"\d+", e.get("when", ""))
+    assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
+    assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
+    assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
+assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
+TINTS = [dict(color="rgba(222,224,226,0.45)", **{"from": "05:55", "until": "10:00"})]  # the fog, from just after sunrise; when it lifted is not recorded
+OUTCOME = {"result": "Washington's attack was driven off and Howe held Germantown", "losses": [
+    ["american", "152 killed, 521 wounded and 438 captured by the order of battle's count; other accounts have 400 captured. Howe claimed about 300 killed, 600 wounded and near 400 prisoners. About 400 of the captured were the 9th Virginia."],
+    ["british", "71 killed, 448 wounded and 14 missing; another count has 70 killed and 451 wounded. The 2nd Light Infantry lost 73, the most of any unit, and the garrison of the Chew house 2 killed and 26 wounded. Brig. Gen. Agnew was killed."]],
+    "note": "The sources give three times inside the battle: about sunrise at Mount Airy, Greene three quarters of an hour later, and the retreat about half past eight. The rest are placed. The strengths below division level are shared out of the totals."}
 
 SOURCES = [
     "George Washington, General Orders for attacking Germantown, 3 October 1777 (Founders Online; the Command Post Games transcription): the four columns and their roads, the pickets at Allen's house, Luken's Mill and Vanderin's mill, 'within two miles of the enemy's pickets ... by two OClock', 'precisely at five OClock, with charged bayonets and without firing'.",
@@ -373,10 +401,22 @@ SOURCES = [
 battle = dict(
     id="germantown", name="Battle of Germantown", date="1777-10-04", dateText="4 October 1777", place="Germantown, north-west of Philadelphia, Pennsylvania",
     origin=dict(lat=LAT0, lon=LON0), extent=9000, start=START, end=END, sunrise="06:00", sunset="17:37", speed=60, menPerDot=10, water=WATER,
-    terrainExaggeration=2, contourInterval=4, trees=dict(density=0.0004), fields=FIELDS, wind=dict(x=0.3, y=-0.2), view=dict(x=-300, y=0, width=9000),
+    terrainExaggeration=2, contourInterval=4, trees=dict(density=0.00015), fields=FIELDS, wind=dict(x=0.3, y=-0.2), view=dict(x=-300, y=0, width=9000),
     sides=dict(american=dict(name="Americans (Washington)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                british=dict(name="British and Hessians (Howe)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
-    features=features, units=units, events=events, sources=SOURCES,
+    features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
 print(len(units), "units,", len(events), "events,", sum(u["strength"] for u in units if u["side"] == "american"), "Americans,", sum(u["strength"] for u in units if u["side"] == "british"), "British")
+# Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
+def where(u, t):
+    ks = [k for k in u["keys"] if sec(k["t"]) <= sec(t)]; nxt = [k for k in u["keys"] if sec(k["t"]) > sec(t)]
+    if not ks or carried_state(u, t) == "hidden": return None
+    k = ks[-1]
+    if nxt and (k["x"], k["y"]) != (nxt[0]["x"], nxt[0]["y"]):
+        f = (sec(t) - sec(k["t"])) / (sec(nxt[0]["t"]) - sec(k["t"])); return (k["x"] + f * (nxt[0]["x"] - k["x"]), k["y"] + f * (nxt[0]["y"] - k["y"]))
+    return (k["x"], k["y"])
+def carried_state(u, t): return next((k["state"] for k in reversed(u["keys"]) if sec(k["t"]) <= sec(t) and "state" in k), None)
+for e in events:
+    r = e["view"] / 2; inside = [u["id"] for u in units if (p := where(u, e["t"])) and abs(p[0] - e["at"][0]) <= r and abs(p[1] - e["at"][1]) <= r]
+    print(f"{e['t']} {e['title']}: {' '.join(inside)}")
