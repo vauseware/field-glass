@@ -4,5 +4,8 @@
   "name": "fieldglass",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist" },
-  "routes": [{ "pattern": "fieldglass.vause.io", "custom_domain": true }, { "pattern": "fieldglass.vause.io/*", "zone_name": "vause.io" }]
+  "routes": [{ "pattern": "fieldglass.vause.io", "custom_domain": true }, { "pattern": "fieldglass.vause.io/*", "zone_name": "vause.io" }],
+  "observability": {
+    "enabled": false
+  }
 }
