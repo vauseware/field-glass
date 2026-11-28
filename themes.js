@@ -12,6 +12,8 @@
 // over?(ctx, V), fire?(ctx, V, pops, n),
 // air?(ctx, V, f, clock, D) (the aircraft of an air strike `f`, D null; or an airborne drop, D its sim.dropAt frame in world
 // metres: transports, canopies, gliders and the men walking in; clock is real seconds of play),
+// landing?(ctx, V, f, D) (an amphibious landing `f`, D its sim.landingAt frame in world metres: craft running in, stopped
+// and running out, and the men wading and walking in; tools/check.mjs wants it for a battle with a landing),
 // ambient(el, sheet), clock(t) => [main html (its dial, then the time), small], hours?(t), when?(event, b) => caption time,
 // time?(t) => the time of day for the chapter list and the tick tip (else "6:30 AM"),
 // preview?(b) (recolours another war's battle shown in this skin), legend: { text, swatch, extra(b, sheet) } }.

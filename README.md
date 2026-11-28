@@ -151,7 +151,9 @@ slash for horse) and an arrow only while it moves; its men are dark specks on th
 vehicle, turned the way the unit faces, and its counter carries a tank before the name. A ship unit draws each ship's
 hull in plan, its bow the way it heads and its deckhouse filled in, with a wake astern while it is under way. Fire throws dust and a little smoke, a quarter of what black
 powder makes. An air strike is a flight of three dive bombers crossing the target, their shadows on the ground below,
-and bombs bursting round it. The last side listed draws in red and the others in
+and bombs bursting round it. An amphibious landing's craft are drawn in plan in the side's chinagraph, an LVT a box on its
+tracks and a boat square at the ramp, with a wake while under way and the surf over the ramp of a boat hung on a reef; a
+man wading wears a pale ring. A reef is pale coral with the surf breaking white along its edge. The last side listed draws in red and the others in
 yellow, unless a side sets `wax` (and `tracer`) in `battle.json`. A hollow chinagraph arrow shows where each sizeable unit
 has come from since the chapter before, a dashed 1 km grid is numbered with its UTM kilometres in the window's margins,
 and every fifth round is a tracer. Night falls blue-black with the counters and fire still lit. The story is a yellow
@@ -206,7 +208,16 @@ unit, and formations that snap.
 **Time-lapse** (on by default, key `t`) hurries through stretches where nothing moves: the clock runs
 at the battle's `lapse` rate until 90 seconds before the next movement, appearance or fight. A siege
 bombardment does not count as movement, so Yorktown's days of gunnery pass in seconds. Nor do guns or ships firing
-from where they stand.
+from where they stand. Naval gunfire counts only as it starts and stops.
+
+Naval gunfire bursts in salvos while it lasts: every second or so of play, a few shells together round an aim point
+near its target, each a gun's flash and a column of dust. Each salvo dispatches a `fieldglass:cue` event on `window`
+with `{ kind: 'salvo', x, y, shells }` in world metres, for battle sound to hear. See
+[ADR-0025](docs/adr/0025-amphibious-landings.md).
+
+`tools/fixtures/` holds test fixtures, not battles: `landing/make.py` builds an invented atoll with an LVT wave, a boat
+wave on the reef, ships and naval gunfire, which `npm run check` tests `sim.js` on. `bash tools/fixtures/stage.sh <dir>`
+copies the site into `<dir>` with the fixtures listed as battles, for screenshots of `#landing-fixture`.
 
 ## Add a battle
 
@@ -238,7 +249,7 @@ than a day; one battle uses one form throughout.
 | `units[]` | `id, side, name, short?, commander, type, strength, guns?, loose?, ranks?, length?, keys[]`; `short` is the map label; `loose` keeps a unit in open order; `ranks` defaults to 2; `length` is a ship's length in metres (default 100) |
 | `keys[]` | `{ t, x, y, h, state, strength }`; omitted fields carry forward from the previous key |
 | `events[]` | `{ t, title, text, at: [x, y], view, speed, when }` captions; the story gives `t` to the nearest hour ("About 3 PM") unless `when` holds a time the sources record; `at` and `view` (metres across) steer the auto-camera; `speed` sets the playback rate for that chapter while Follow is on (each chapter resets to the battle's `speed`); `narration` is the script read aloud, when it is not `text`; `joined: true` makes the chapter's line wait for the line before it to end, and its title and caption wait with it (docs/specs/narration.md) |
-| `features[]` | `{ type: road|creek|fence|works|trench, name, pts }` lines, `{ type: redoubt|battery|ship|camp|water, poly }` polygons (`water` draws a shoreline the modern ground no longer shows), `{ type: smoke, at, rate, spread }` a burning town or ship, `{ type: airstrike, at, spread, h, from, until }` aircraft bombing round `at` (radius `spread` m, flying on heading `h`), cosmetic like smoke, `{ type: drop, kind: para|glider, zone, h, craft, units, from, until }` an airborne landing (`zone` is the polygon where the men came down, `h` the run-in heading, `craft` the aircraft or gliders, `from` and `until` the first and last man or glider down; each of `units` must stay `hidden` until its first visible key at or after `until`, where it has formed, and is in one drop only; the skin's `air` hook draws the transports, canopies or gliders and the men walking in; [ADR-0011](docs/adr/0011-airborne-drops.md), [ADR-0013](docs/adr/0013-gliders-at-the-transports-pace.md)), or `{ name, at, rot }` labels; `from` and `until` show a feature only between those times, which is how siege lines get dug |
+| `features[]` | `{ type: road|creek|fence|works|trench, name, pts }` lines, `{ type: redoubt|battery|ship|camp|water, poly }` polygons (`water` draws a shoreline the modern ground no longer shows), `{ type: smoke, at, rate, spread }` a burning town or ship, `{ type: airstrike, at, spread, h, from, until }` aircraft bombing round `at` (radius `spread` m, flying on heading `h`), cosmetic like smoke, `{ type: drop, kind: para|glider, zone, h, craft, units, from, until }` an airborne landing (`zone` is the polygon where the men came down, `h` the run-in heading, `craft` the aircraft or gliders, `from` and `until` the first and last man or glider down; each of `units` must stay `hidden` until its first visible key at or after `until`, where it has formed, and is in one drop only; the skin's `air` hook draws the transports, canopies or gliders and the men walking in; [ADR-0011](docs/adr/0011-airborne-drops.md), [ADR-0013](docs/adr/0013-gliders-at-the-transports-pace.md)), `{ type: landing, kind: lvt|boat, beach, h, craft, units, from, until, knots? }` an amphibious landing (`beach` is a polygon across the waterline where the craft come in, `h` the run-in heading, `craft` how many, `from` and `until` the first and last craft in, `knots` their speed, 4 for an LVT and 8 for a boat by default; each craft runs in on `h` and stops at the beach, or, for a boat, at the seaward edge of a standing `reef`; its men wade in and walk to their unit; each of `units` must stay `hidden` until its first visible key at or after `until`, where it has formed, late enough for its men to wade ashore at 1 m/s, and is in one drop or landing only; the skin's `landing` hook draws it; [ADR-0025](docs/adr/0025-amphibious-landings.md)), `{ type: reef, poly }` the reef flat, which a boat cannot cross while it stands (`from` and `until` follow the tide) and an LVT can, `{ type: gunfire, at, spread, from, until, salvo? }` naval gunfire bursting in salvos of `salvo` shells (default 4) within `spread` m of `at`, cosmetic like an air strike, or `{ name, at, rot }` labels; `from` and `until` show a feature only between those times, which is how siege lines get dug |
 | `tints[]` | `{ from, until, color }` weather washes over the whole map, such as a snowstorm, fading in and out over ten minutes |
 | `trees` | `density` in trees per square metre; `clear` is a list of polygons left bare, such as a summit |
 | `fields` | polygons of cleared farmland, tinted lighter and kept free of trees |

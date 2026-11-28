@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { themeFor } from '../themes.js';
@@ -202,6 +202,49 @@ assert.ok(Math.abs(camA.x - 100) < 0.01 && Math.abs(camA.zoom - 2) < 0.001, 'and
 const camB = { x: 0, y: 0, zoom: 1 }, camC = { x: 0, y: 0, zoom: 1 }, stiff = {}, soft = {};
 for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1 / 60, 6); easeCam(soft, camC, { x: 100, y: 0, zoom: 1 }, 1 / 60); }
 assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
+
+// Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
+const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
+const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll(), [, lvtWave, boatWave] = fx.features;
+const shoreY = x => -150 - 0.00025 * x * x, REEF_EDGE = 650; // the fixture's north shore, and its reef's seaward edge out from it
+const craftAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nCraft; i++) out.push({ x: D.craft[4 * i], y: D.craft[4 * i + 1], st: D.craft[4 * i + 3] }); return out; };
+const menAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nMen; i++) out.push({ x: D.men[3 * i], y: D.men[3 * i + 1], wet: D.men[3 * i + 2] }); return out; };
+assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
+assert.ok(themeFor(fixRaw).landing, 'the skin the fixture wears draws landings');
+assert.ok(craftAt(lvtWave, '09:01').length > 10 && craftAt(lvtWave, '09:01').every(c => c.st === 0 && c.y > shoreY(c.x) + REEF_EDGE), 'LVTs on the run-in, still outside the reef');
+assert.ok(craftAt(lvtWave, '09:20').every(c => c.st === 1 && Math.abs(c.y - shoreY(c.x)) < 30) && craftAt(lvtWave, '09:20').length === 30, 'every LVT crawls over the reef and stands on the beach');
+assert.ok(menAt(lvtWave, '09:20').length > 0 && menAt(lvtWave, '09:20').every(m => !m.wet), 'the LVTs\' men get out dry on the beach');
+const onReef = craftAt(boatWave, '09:47').filter(c => c.st === 1);
+assert.ok(onReef.length > 0 && onReef.every(c => Math.abs(c.y - shoreY(c.x) - REEF_EDGE) < 8), `boats stopped short of the beach, on the reef's edge (${onReef.length} of them)`);
+assert.ok(craftAt(boatWave, '09:55').every(c => c.st === 2) && craftAt(boatWave, '09:55').length > 0, 'the boats back off and run out once their men are out');
+const wading = menAt(boatWave, '09:55').filter(m => m.wet);
+assert.ok(wading.length > 5 && wading.every(m => m.y > shoreY(m.x) + 10 && m.y < shoreY(m.x) + REEF_EDGE + 10), `men in the water between the reef and the beach (${wading.length} dots)`);
+assert.deepEqual(menAt(boatWave, '10:01'), menAt(boatWave, '10:01'), 'a landing is pure in battle time');
+const b1 = fx.units.find(u => u.id === 'b1');
+assert.ok(menAt(boatWave, '10:19:59').length > 0 && !menAt(boatWave, '10:20').length && !unitAt(b1, T('10:20') - 1) && unitAt(b1, T('10:20')), 'the unit takes over from its men at its key');
+assert.equal(landingAt(boatWave, boatWave.sea[1]), null, 'nothing once the boats are gone and the units formed');
+const lostAtSea = fx.fallen.filter(m => m.t > T('09:40') && m.t < T('10:20') && m.side === 'blue');
+assert.ok(lostAtSea.length === 7 && lostAtSea.every(m => m.y > shoreY(m.x) + 10), `the men lost on the reef fall in the water (${lostAtSea.length} markers)`);
+assert.ok(activity(fx, T('09:36'))[0], 'the boats\' run-in holds the time-lapse');
+const highTide = atoll(r => { r.features[0].until = '09:00'; return r; }), [, , floated] = highTide.features;
+assert.ok(menAt(floated, '09:55').every(m => !m.wet) && craftAt(floated, '09:47').filter(c => c.st === 1).every(c => Math.abs(c.y - shoreY(c.x)) < 30), 'once the reef no longer stands, the boats run in to the beach');
+const landErr = (edit, ...want) => assert.deepEqual(validate(atoll(edit), fixDem), want, want.join('; '));
+const second = r => r.features[2];
+landErr(r => { Object.assign(second(r), { kind: 'raft', craft: 0, h: null, until: '09:30' }); return r; },
+  'landing Second wave: kind must be lvt or boat', 'landing Second wave needs from before until', 'landing Second wave needs craft, a whole number of one or more', 'landing Second wave needs h, the heading of the run-in');
+landErr(r => { second(r).craft = 2.5; return r; }, 'landing Second wave needs craft, a whole number of one or more');
+landErr(r => { delete second(r).craft; return r; }, 'landing Second wave needs craft, a whole number of one or more');
+landErr(r => { second(r).beach = [[0, 0], [100, 0]]; return r; }, 'landing Second wave needs a beach of three or more corners');
+landErr(r => { second(r).beach[0] = [-1600, 0]; return r; }, 'landing Second wave: beach corner off map (-1600, 0)');
+landErr(r => { r.features[0].poly[0] = [0, 1700]; return r; }, 'reef Reef: polygon corner off map (0, 1700)');
+landErr(r => { second(r).units = ['b1', 'nobody', 'a1']; return r; }, 'landing Second wave: no unit nobody', 'landing Second wave: a1 is already in landing First wave');
+landErr(r => { r.units.find(u => u.id === 'b2').keys[0].state = 'line'; return r; }, 'landing Second wave: b2 is on the map when the first craft lands');
+landErr(r => { r.units.find(u => u.id === 'b2').keys[1].t = '09:45'; return r; }, 'landing Second wave: b2 forms up at 9:45 AM, before the last craft is in at 9:48 AM');
+landErr(r => { for (const id of ['b1', 'b2']) r.units.find(u => u.id === id).keys[1].t = '09:55'; return r; },
+  'landing Second wave: b1 forms up at 9:55 AM, but its last men cannot be ashore before 9:59 AM', 'landing Second wave: b2 forms up at 9:55 AM, but its last men cannot be ashore before 9:59 AM');
+landErr(r => { delete r.features[3].until; return r; }, 'gunfire Bombardment needs at, from and until');
+landErr(r => { r.features[3].until = '06:10'; return r; }, 'gunfire Bombardment needs from before until');
+landErr(r => { r.features[3].at = [0, -1600]; return r; }, 'gunfire Bombardment: target off map (0, -1600)');
 console.log('sim.js: ok');
 
 let bad = 0;
@@ -217,6 +260,7 @@ for (const entry of index) {
   problems.push(...checkNarration(dir, raw, entry.war));
   const skin = themeFor(raw);
   if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
+  if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
