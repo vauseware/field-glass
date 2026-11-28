@@ -1,0 +1,730 @@
+{
+ "id": "sugar-loaf",
+ "name": "Sugar Loaf Hill",
+ "date": "1945-05-12",
+ "dateText": "12 to 18 May 1945",
+ "place": "Sugar Loaf, Half Moon and the Horseshoe, north of Naha, Okinawa",
+ "origin": {
+  "lat": 26.2245,
+  "lon": 127.6965
+ },
+ "extent": 3000,
+ "start": "1945-05-12 07:00",
+ "end": "1945-05-18 14:00",
+ "sunrise": "05:45",
+ "sunset": "19:07",
+ "speed": 60,
+ "lapse": 3600,
+ "menPerDot": 5,
+ "water": 0.5,
+ "terrainExaggeration": 2,
+ "contourInterval": 2,
+ "trees": {
+  "density": 0.0001
+ },
+ "wind": {
+  "x": 0.5,
+  "y": 0.3
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 3000
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (6th Marine Division, Shepherd: the 22nd and 29th Marines, the 6th Tank Battalion)",
+   "color": "#3a5f9e",
+   "light": "#7d9bd0",
+   "dark": "#1d3561"
+  },
+  "japanese": {
+   "name": "Japanese (44th Independent Mixed Brigade: Mita's 15th Independent Mixed Regiment, with navy and attached battalions)",
+   "color": "#b8322a",
+   "light": "#de5d50",
+   "dark": "#5c1712"
+  }
+ },
+ "features": [
+  {
+   "name": "Sugar Loaf (Hill 52)",
+   "at": [
+    -299,
+    -177
+   ]
+  },
+  {
+   "name": "Half Moon (about here; built over)",
+   "at": [
+    401,
+    -617
+   ]
+  },
+  {
+   "name": "Horseshoe (about here; levelled)",
+   "at": [
+    -169,
+    -517
+   ]
+  },
+  {
+   "name": "Asato River",
+   "at": [
+    -49,
+    -737
+   ],
+   "rot": -8
+  },
+  {
+   "name": "to Naha",
+   "at": [
+    -1148,
+    -1113
+   ]
+  },
+  {
+   "name": "to Shuri",
+   "at": [
+    1298,
+    -468
+   ]
+  },
+  {
+   "type": "cave",
+   "name": "Sugar Loaf's reverse slope",
+   "side": "japanese",
+   "mouths": [
+    [
+     -144,
+     -237,
+     285
+    ],
+    [
+     46,
+     -242,
+     75
+    ],
+    [
+     -49,
+     -292,
+     180
+    ]
+   ],
+   "units": [
+    "j151",
+    "jyama",
+    "jsl"
+   ],
+   "fire": [
+    {
+     "from": "1945-05-12 08:10",
+     "until": "1945-05-12 11:30"
+    },
+    {
+     "from": "1945-05-12 14:50",
+     "until": "1945-05-12 19:10"
+    },
+    {
+     "from": "1945-05-13 13:50",
+     "until": "1945-05-13 15:50"
+    },
+    {
+     "from": "1945-05-14 14:00",
+     "until": "1945-05-14 17:00"
+    },
+    {
+     "from": "1945-05-14 19:50",
+     "until": "1945-05-15 08:10"
+    },
+    {
+     "from": "1945-05-16 15:10",
+     "until": "1945-05-16 18:10"
+    },
+    {
+     "from": "1945-05-17 05:40",
+     "until": "1945-05-17 06:30"
+    },
+    {
+     "from": "1945-05-17 09:20",
+     "until": "1945-05-17 19:10"
+    },
+    {
+     "from": "1945-05-18 08:20",
+     "until": "1945-05-18 10:00"
+    }
+   ]
+  },
+  {
+   "type": "cave",
+   "name": "Horseshoe positions",
+   "side": "japanese",
+   "mouths": [
+    [
+     -179,
+     -407,
+     20
+    ],
+    [
+     -109,
+     -387,
+     10
+    ],
+    [
+     -59,
+     -427,
+     35
+    ]
+   ],
+   "fire": [
+    {
+     "from": "1945-05-12 14:50",
+     "until": "1945-05-12 19:10"
+    },
+    {
+     "from": "1945-05-13 13:50",
+     "until": "1945-05-13 15:50"
+    },
+    {
+     "from": "1945-05-14 14:00",
+     "until": "1945-05-14 17:00"
+    },
+    {
+     "from": "1945-05-14 19:50",
+     "until": "1945-05-15 08:10"
+    },
+    {
+     "from": "1945-05-16 15:10",
+     "until": "1945-05-16 18:10"
+    },
+    {
+     "from": "1945-05-17 09:20",
+     "until": "1945-05-17 19:10"
+    },
+    {
+     "from": "1945-05-18 08:20",
+     "until": "1945-05-18 14:00"
+    }
+   ]
+  },
+  {
+   "type": "cave",
+   "name": "Half Moon positions",
+   "side": "japanese",
+   "mouths": [
+    [
+     331,
+     -482,
+     315
+    ],
+    [
+     401,
+     -467,
+     345
+    ],
+    [
+     471,
+     -487,
+     10
+    ]
+   ],
+   "fire": [
+    {
+     "from": "1945-05-12 14:50",
+     "until": "1945-05-12 19:10"
+    },
+    {
+     "from": "1945-05-13 08:00",
+     "until": "1945-05-13 15:50"
+    },
+    {
+     "from": "1945-05-15 08:30",
+     "until": "1945-05-15 18:00"
+    },
+    {
+     "from": "1945-05-16 14:00",
+     "until": "1945-05-16 18:10"
+    },
+    {
+     "from": "1945-05-17 08:55",
+     "until": "1945-05-17 19:10"
+    },
+    {
+     "from": "1945-05-18 08:20",
+     "until": "1945-05-18 14:00"
+    }
+   ]
+  },
+  {
+   "type": "smoke",
+   "name": "smoke screen",
+   "at": [
+    -55,
+    -137
+   ],
+   "rate": 12,
+   "spread": 180,
+   "from": "1945-05-14 14:00",
+   "until": "1945-05-14 15:00"
+  }
+ ],
+ "units": [
+  {
+   "id": "g22",
+   "side": "american",
+   "name": "G Company, 2nd Battalion, 22nd Marines",
+   "short": "G Company",
+   "commander": "Capt. Owen T. Stebbins",
+   "type": "infantry",
+   "strength": 215,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -100,
+     "y": 479,
+     "h": 170,
+     "state": "line",
+     "strength": 215
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -100,
+     "y": 479
+    }
+   ]
+  },
+  {
+   "id": "ef22",
+   "side": "american",
+   "name": "E and F Companies, 2nd Battalion, 22nd Marines",
+   "short": "E, F/2/22",
+   "commander": "Lt. Col. Horatio C. Woodhouse Jr. (2/22)",
+   "type": "infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -160,
+     "y": 679,
+     "h": 170,
+     "state": "line",
+     "strength": 400
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -160,
+     "y": 679
+    }
+   ]
+  },
+  {
+   "id": "courtney",
+   "side": "american",
+   "name": "Maj. Courtney's 45 volunteers from G and F Companies, 2/22",
+   "short": "Courtney",
+   "commander": "Maj. Henry A. Courtney Jr.",
+   "type": "infantry",
+   "strength": 45,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -85,
+     "y": -77,
+     "h": 180,
+     "state": "hidden",
+     "strength": 45
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -85,
+     "y": -77
+    }
+   ]
+  },
+  {
+   "id": "b122",
+   "side": "american",
+   "name": "1st Battalion, 22nd Marines",
+   "short": "1/22",
+   "commander": "Maj. Thomas J. Myers (killed 15 May)",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -250,
+     "y": 999,
+     "h": 180,
+     "state": "line",
+     "strength": 800
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -250,
+     "y": 999
+    }
+   ]
+  },
+  {
+   "id": "i322",
+   "side": "american",
+   "name": "I Company, 3rd Battalion, 22nd Marines",
+   "short": "I Company",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -379,
+     "y": 464,
+     "h": 170,
+     "state": "line",
+     "strength": 200
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -379,
+     "y": 464
+    }
+   ]
+  },
+  {
+   "id": "b322",
+   "side": "american",
+   "name": "3rd Battalion, 22nd Marines, with K and L Companies",
+   "short": "3/22",
+   "commander": "Lt. Col. Malcolm O. Donohoo (wounded 16 May)",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -649,
+     "y": 434,
+     "h": 160,
+     "state": "line",
+     "strength": 600
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -649,
+     "y": 434
+    }
+   ]
+  },
+  {
+   "id": "b129",
+   "side": "american",
+   "name": "1st Battalion, 29th Marines",
+   "short": "1/29",
+   "commander": "Lt. Col. Jean W. Moreau (wounded 16 May)",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 949,
+     "y": 1384,
+     "h": 200,
+     "state": "hidden",
+     "strength": 800
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 949,
+     "y": 1384
+    }
+   ]
+  },
+  {
+   "id": "b329",
+   "side": "american",
+   "name": "3rd Battalion, 29th Marines",
+   "short": "3/29",
+   "commander": "Lt. Col. Erma A. Wright",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 649,
+     "y": 1384,
+     "h": 200,
+     "state": "hidden",
+     "strength": 800
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 649,
+     "y": 1384
+    }
+   ]
+  },
+  {
+   "id": "d229",
+   "side": "american",
+   "name": "D Company, 2nd Battalion, 29th Marines",
+   "short": "D Company",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 300,
+     "y": 1450,
+     "h": 190,
+     "state": "hidden",
+     "strength": 200
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 300,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "e229",
+   "side": "american",
+   "name": "E Company, 2nd Battalion, 29th Marines",
+   "short": "E Company",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 250,
+     "y": 1450,
+     "h": 190,
+     "state": "hidden",
+     "strength": 200
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 250,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "f229",
+   "side": "american",
+   "name": "F Company, 2nd Battalion, 29th Marines",
+   "short": "F/2/29",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 350,
+     "y": 1450,
+     "h": 190,
+     "state": "hidden",
+     "strength": 200
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 350,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "tk12",
+   "side": "american",
+   "name": "Shermans of the 6th Tank Battalion with the 22nd Marines: eleven with G Company on 12 May",
+   "short": "Tanks",
+   "commander": "not named in the sources read",
+   "type": "armor",
+   "strength": 11,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -150,
+     "y": 1450,
+     "h": 170,
+     "state": "hidden",
+     "strength": 11
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -150,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "tkw",
+   "side": "american",
+   "name": "6th Tank Battalion, a platoon going round the west flank (16 and 18 May)",
+   "short": "Tanks (W)",
+   "commander": "not named in the sources read",
+   "type": "armor",
+   "strength": 7,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -300,
+     "y": 1450,
+     "h": 180,
+     "state": "hidden",
+     "strength": 7
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -300,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "tke",
+   "side": "american",
+   "name": "6th Tank Battalion, a platoon going round the east flank (16 and 18 May)",
+   "short": "Tanks (E)",
+   "commander": "not named in the sources read",
+   "type": "armor",
+   "strength": 8,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": 200,
+     "y": 1450,
+     "h": 180,
+     "state": "hidden",
+     "strength": 8
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": 200,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "jsl",
+   "side": "japanese",
+   "name": "Men of the 15th Independent Mixed Regiment on Sugar Loaf, 12 May",
+   "short": "15th IMR",
+   "commander": "Col. Seiko Mita (the regiment)",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -49,
+     "y": -277,
+     "h": 180,
+     "state": "hidden",
+     "strength": 40
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -49,
+     "y": -277
+    }
+   ]
+  },
+  {
+   "id": "j151",
+   "side": "japanese",
+   "name": "1st Battalion, 15th Independent Mixed Regiment",
+   "short": "I/15 IMR",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -49,
+     "y": -297,
+     "h": 0,
+     "state": "hidden",
+     "strength": 600
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -49,
+     "y": -297
+    }
+   ]
+  },
+  {
+   "id": "jyama",
+   "side": "japanese",
+   "name": "Yamaguchi Battalion (navy), under the 15th Independent Mixed Regiment from 13 May",
+   "short": "Yamaguchi Battalion",
+   "commander": "Yamaguchi",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -39,
+     "y": -287,
+     "h": 0,
+     "state": "hidden",
+     "strength": 500
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -39,
+     "y": -287
+    }
+   ]
+  },
+  {
+   "id": "jito",
+   "side": "japanese",
+   "name": "Itō Battalion, sent to the 15th Independent Mixed Regiment on the night of 15-16 May",
+   "short": "Itō Battalion",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1945-05-12 07:00",
+     "x": -300,
+     "y": -1450,
+     "h": 10,
+     "state": "hidden",
+     "strength": 500
+    },
+    {
+     "t": "1945-05-18 14:00",
+     "x": -300,
+     "y": -1450
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "outcome": {
+  "result": "American victory: D Company, 29th Marines, took Sugar Loaf on the morning of 18 May and held it",
+  "losses": [
+   [
+    "american",
+    "The 6th Marine Division, the ten days up to and including the capture of Sugar Loaf: 2,662 killed or wounded and 1,289 cases of combat fatigue (Okinawa: The Last Battle). G Company, 22nd Marines, 140 of its 215 on 12 May; E Company, 29th Marines, 160 on 17 May; six tanks on 18 May. Three battalion commanders and eleven company commanders of the 22nd and 29th Marines were killed or wounded."
+   ],
+   [
+    "japanese",
+    "No unit totals were found. The 6th Marine Division counted over 585 Japanese dead in its zone and estimated 446 more killed by its fire or sealed in caves and tombs; the excerpt read does not give the dates. The navy's Yamaguchi Battalion lost its commander and nearly all its men on 17 May."
+   ]
+  ],
+  "note": "Clock times are Tenth Army local time, GMT+9. The Japanese garrison is drawn only when the record brings it out of its caves; the rest of the time its cave mouths stand for it."
+ },
+ "sources": [
+  "Roy E. Appleman, James M. Burns, Russell A. Gugeler and John Stevens, <a href='https://www.history.army.mil/books/wwii/okinawa/chapter13.htm' target='_blank'><i>Okinawa: The Last Battle</i></a> (US Army in World War II, 1948), chapter XIII: G Company and the eleven tanks, the three hills, the plan for 14 May, the dawn of 15 May, the bitterest day, E Company's climbs, the tanks and D Company on 18 May, the 2,662 and 1,289.",
+  "Charles S. Nichols Jr. and Henry I. Shaw Jr., <a href='https://www.ibiblio.org/hyperwar/USMC/USMC-M-Okinawa/USMC-M-Okinawa-9.html' target='_blank'><i>Okinawa: Victory in the Pacific</i></a> (USMC, 1955), chapter IX; Benis M. Frank and Henry I. Shaw Jr., <a href='https://www.ibiblio.org/hyperwar/USMC/V/USMC-V-II-8.html' target='_blank'><i>Victory and Occupation</i></a> (USMC, 1968), part II chapter 8: Mita's regiment, the triangle of hills, I Company at 1500, the 40 percent, 0855 on 17 May, the Japanese dead.",
+  "Joseph H. Alexander, <a href='https://www.nps.gov/parkhistory/online_books/npswapa/extContent/usmc/pcn-190-003135-00/sec5a.htm' target='_blank'><i>The Final Campaign: Marines in the Victory on Okinawa</i></a> (USMC, 1996): Courtney's 45 volunteers, 7:30 on 15 May, the bitterest day, E Company's 160. The 6th Marine Division's Special Action Report, Phase III, as quoted there.",
+  "<i>Senshi Sōsho</i> vol. 11, as summarised in Japanese by <a href='https://okinawa-senshi.boy.jp/sugarloaf-n.htm' target='_blank'>okinawa-senshi.boy.jp</a> and in <a href='https://sdstudies.com/history/sugar-loaf-hill-okinawa-1945' target='_blank'>sdstudies.com</a>'s chronology of the summit; Japanese Wikipedia, 'シュガーローフの戦い' and '独立混成第15連隊': the Yamaguchi and Itō Battalions, the 1st Battalion's counterattack at first light on 17 May, the times of 14, 15, 17 and 18 May.",
+  "Secondary, for what the official histories' excerpts did not give: the National WWII Museum, 'A little hill called Sugar Loaf' (G Company's 215 and 75, 9:46); Warfare History Network, 'Sugar Loaf Hill survival', after James H. Hallas, <i>Killing Ground on Okinawa</i> (8:07, F Company's smoke, 13 May); the Sixth Marine Division association's pages (Half Moon a quarter mile south-east); Henry A. Courtney Jr.'s Medal of Honor citation; Wikipedia, 'Okinawa ground order of battle' (read 28 November 2026).",
+  "How they were read: this replay was built where the official histories' hosts could not be opened, so every source above was read through a search tool's excerpts of it, not in full. The research note on issue #102 tags each fact with the excerpt it came from.",
+  "Places: Sugar Loaf's summit from TracesOfWar and Stars and Stripes Okinawa; Half Moon and the Horseshoe from distances and bearings in the histories and the Japanese site guides, to about 150 m. Sunrise 5:45 and sunset 7:07 PM on 12 May from the NOAA formulae; new moon on 12 May.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. A surface model of today's Naha New Town: the buildings are stripped with a 30 m opening filter. Half Moon is now housing and the Horseshoe has been levelled; neither is rebuilt.",
+  "Placed by inference, not from the sources: every route and every place a unit stood between the recorded moments; every cave mouth and the way it fires; which unit made the counterattacks of 13 and 15 May; where the Itō Battalion went; the Japanese strengths (the 1st Battalion 15th IMR at 600, the Yamaguchi and Itō Battalions at 500, the men who fled Sugar Loaf on 12 May at 40); every company at 200 and battalion at 800 except G Company's 215; the losses drawn on 13, 15, 16 and 17 May beyond the recorded ones; the tanks with F Company on 14 May drawn as the same eleven; the medium tank company split into a platoon of seven and one of eight, three lost from each. Courtney's 45 are drawn apart from G and F Companies."
+ ]
+}

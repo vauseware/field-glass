@@ -1,0 +1,254 @@
+# Builds battles/sugar-loaf/battle.json and strips the buildings from terrain.json. Run from the repo root:
+# python3 battles/sugar-loaf/make.py
+# Local metres from 26.2245N 127.6965E (x east, y north), 270 m north-north-east of Sugar Loaf. The 3 km square holds
+# Sugar Loaf, Half Moon and the Horseshoe, the 22nd Marines' start line of 12 May, 3/22's ground toward Naha, the 29th
+# Marines' ground to the east and the Asato valley to the south. Shuri is off the map to the east-south-east and Naha to
+# the south-west. Every place is kept in latitude and longitude and converted once; anchors are the research note's
+# (issue #102), and every place it gives at ±150 m or worse is labelled "about here". Clock times are Tenth Army local
+# time, GMT+9, the same as Japanese standard time.
+import json, math, re, datetime as dt
+HERE = "battles/sugar-loaf/"
+LAT0, LON0 = 26.2245, 127.6965
+KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
+def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
+HALF_EXTENT = 1500
+
+# ---- terrain: the 1945 ground under Naha New Town ----
+# The Copernicus surface model carries the modern city: buildings stand up to 20 m above the ground. A grey-scale opening
+# (erode, then dilate, over a disc of 30 m radius) strips anything narrower than about 60 m and leaves the hills. Sugar
+# Loaf's top comes out at about 45 m, near the 46 m the site guides give today. Half Moon and the Horseshoe were levelled
+# for housing and are not rebuilt: no 1945 contour map was read. The cells at or below 0.5 m are the Asa River mouth and
+# the harbour edge; they stay water, and dry ground is kept above it. An opening is idempotent, so a rerun on the stripped
+# grid gives the same ground (asserted below); the surface model itself is in the terrain commit.
+WATER = 0.5
+T = json.load(open(HERE + "terrain.json"))
+COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
+assert HALF == HALF_EXTENT, "terrain.json is not the battle's extent"
+DISC = [(dr, dc) for dr in range(-3, 4) for dc in range(-3, 4) if dr * dr + dc * dc <= 9]
+def morph(Z, pick):
+    return [pick(Z[(r + dr) * COLS + c + dc] for dr, dc in DISC if 0 <= r + dr < COLS and 0 <= c + dc < COLS)
+            for r in range(COLS) for c in range(COLS)]
+def strip(Z):
+    O = morph(morph(Z, min), max)
+    return [0.2 if v <= WATER else round(max(o, WATER + 0.1), 1) for v, o in zip(Z, O)]
+GROUND = strip(T["z"])
+assert strip(GROUND) == GROUND, "the stripped ground is not stable under a rerun"
+T["z"] = GROUND
+json.dump(T, open(HERE + "terrain.json", "w"), separators=(",", ":"))
+def z(x, y):
+    c, r = int((x + HALF) / SP), int((HALF - y) / SP)
+    return GROUND[r * COLS + c] if 0 <= r < COLS and 0 <= c < COLS else None
+def on_land(p): return z(*p) is not None and z(*p) > WATER
+
+# ---- places (WGS84): the research note's anchor table ----
+PLACES = {
+    'sl': (26.22255, 127.69601),     # Sugar Loaf's summit, Asato Hill 52: TracesOfWar and Stars and Stripes, ±30 m
+    'hm': (26.21968, 127.70052),     # Half Moon: a quarter mile south-east, set on the DEM's rise, ±150 m
+    'hs': (26.22057, 127.69521),     # the Horseshoe: south to south-west, ±150 m
+    'asato': (26.21788, 127.69601),  # the Asato River's valley floor south of the hills
+    'naha': (26.2145, 127.6850), 'shuri': (26.2203, 127.7095),  # labels toward the two towns
+    'line12': (26.2288, 127.6955),   # the 22nd Marines' start line, 12 May, ±300 m
+    'r22': (26.2284, 127.6900),      # 3/22's sector toward Naha, ±400 m
+    'e29': (26.2266, 127.7025),      # 3/29 coming into the line on 13 May, ±400 m
+}
+P = {k: M(*v) for k, v in PLACES.items()}
+def off(p, dx, dy): return (p[0] + dx, p[1] + dy)
+SL, HM, HS = P['sl'], P['hm'], P['hs']
+CREST = SL                      # the summit
+FOOT = off(SL, -6, 110)         # the foot of the forward (north) slope
+WFLANK, EFLANK = off(SL, -180, -10), off(SL, 175, -20)  # where the tanks went round the hill
+
+# ---- features ----
+def label(name, p, **kw): return dict(name=name, at=list(p), **kw)
+features = [
+    label("Sugar Loaf (Hill 52)", off(SL, -250, 40)),
+    label("Half Moon (about here; built over)", off(HM, 0, -80)),
+    label("Horseshoe (about here; levelled)", off(HS, -40, -80)),
+    label("Asato River", P['asato'], rot=-8),
+    label("to Naha", P['naha']),
+    label("to Shuri", P['shuri']),
+]
+# Caves (ADR-0026). The record places the positions, not the mouths: Sugar Loaf's "concrete reverse slope positions", the
+# Horseshoe's "many mortar positions", Half Moon's caves and tunnels. Every mouth and heading is inferred. Sugar Loaf's
+# mouths cover its flanks and the reverse slope; the Horseshoe's and Half Moon's fire on Sugar Loaf's crest and flanks and
+# on the ground north of them. Each fires while an attack is on the ground it covers.
+def D(day, hm): return f"1945-05-{day:02d} {hm}"
+def spans(*pairs): return [{"from": a, "until": b} for a, b in pairs]
+SL_FIRE = spans((D(12, "08:10"), D(12, "11:30")), (D(12, "14:50"), D(12, "19:10")), (D(13, "13:50"), D(13, "15:50")),
+                (D(14, "14:00"), D(14, "17:00")), (D(14, "19:50"), D(15, "08:10")), (D(16, "15:10"), D(16, "18:10")),
+                (D(17, "05:40"), D(17, "06:30")), (D(17, "09:20"), D(17, "19:10")), (D(18, "08:20"), D(18, "10:00")))
+HS_FIRE = spans((D(12, "14:50"), D(12, "19:10")), (D(13, "13:50"), D(13, "15:50")), (D(14, "14:00"), D(14, "17:00")),
+                (D(14, "19:50"), D(15, "08:10")), (D(16, "15:10"), D(16, "18:10")), (D(17, "09:20"), D(17, "19:10")),
+                (D(18, "08:20"), D(18, "14:00")))
+HM_FIRE = spans((D(12, "14:50"), D(12, "19:10")), (D(13, "08:00"), D(13, "15:50")), (D(15, "08:30"), D(15, "18:00")),
+                (D(16, "14:00"), D(16, "18:10")), (D(17, "08:55"), D(17, "19:10")), (D(18, "08:20"), D(18, "14:00")))
+def mouth(p, h): return [p[0], p[1], h]
+features += [
+    dict(type="cave", name="Sugar Loaf's reverse slope", side="japanese",
+         mouths=[mouth(off(SL, -95, -20), 285), mouth(off(SL, 95, -25), 75), mouth(off(SL, 0, -75), 180)],
+         units=["j151", "jyama", "jsl"], fire=SL_FIRE),
+    dict(type="cave", name="Horseshoe positions", side="japanese",
+         mouths=[mouth(off(HS, -50, 30), 20), mouth(off(HS, 20, 50), 10), mouth(off(HS, 70, 10), 35)], fire=HS_FIRE),
+    dict(type="cave", name="Half Moon positions", side="japanese",
+         mouths=[mouth(off(HM, -70, 55), 315), mouth(off(HM, 0, 70), 345), mouth(off(HM, 70, 50), 10)], fire=HM_FIRE),
+    # F Company's smoke screen on 14 May, drawn as smoke over the forward slope
+    dict(type="smoke", name="smoke screen", at=list(off(FOOT, 0, -30)), rate=12, spread=180, **{"from": D(14, "14:00"), "until": D(14, "15:00")}),
+]
+
+# ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
+# Strengths are the note's: G Company's 215; 200 a company and 800 a battalion where none is recorded; the Japanese
+# battalions at 600 and 500, which the sources read do not give. Courtney's 45 are drawn apart from G and F.
+UNK = "not named in the sources read"
+OOB = [
+    ("g22", "american", "G Company", "G Company, 2nd Battalion, 22nd Marines", "Capt. Owen T. Stebbins", "infantry", 215, {}),
+    ("ef22", "american", "E, F/2/22", "E and F Companies, 2nd Battalion, 22nd Marines", "Lt. Col. Horatio C. Woodhouse Jr. (2/22)", "infantry", 400, {}),
+    ("courtney", "american", "Courtney", "Maj. Courtney's 45 volunteers from G and F Companies, 2/22", "Maj. Henry A. Courtney Jr.", "infantry", 45, {}),
+    ("b122", "american", "1/22", "1st Battalion, 22nd Marines", "Maj. Thomas J. Myers (killed 15 May)", "infantry", 800, {}),
+    ("i322", "american", "I Company", "I Company, 3rd Battalion, 22nd Marines", UNK, "infantry", 200, {}),
+    ("b322", "american", "3/22", "3rd Battalion, 22nd Marines, with K and L Companies", "Lt. Col. Malcolm O. Donohoo (wounded 16 May)", "infantry", 600, {}),
+    ("b129", "american", "1/29", "1st Battalion, 29th Marines", "Lt. Col. Jean W. Moreau (wounded 16 May)", "infantry", 800, {}),
+    ("b329", "american", "3/29", "3rd Battalion, 29th Marines", "Lt. Col. Erma A. Wright", "infantry", 800, {}),
+    ("d229", "american", "D Company", "D Company, 2nd Battalion, 29th Marines", UNK, "infantry", 200, {}),
+    ("e229", "american", "E Company", "E Company, 2nd Battalion, 29th Marines", UNK, "infantry", 200, {}),
+    ("f229", "american", "F/2/29", "F Company, 2nd Battalion, 29th Marines", UNK, "infantry", 200, {}),
+    ("tk12", "american", "Tanks", "Shermans of the 6th Tank Battalion with the 22nd Marines: eleven with G Company on 12 May", UNK, "armor", 11, {}),
+    ("tkw", "american", "Tanks (W)", "6th Tank Battalion, a platoon going round the west flank (16 and 18 May)", UNK, "armor", 7, {}),
+    ("tke", "american", "Tanks (E)", "6th Tank Battalion, a platoon going round the east flank (16 and 18 May)", UNK, "armor", 8, {}),
+    ("jsl", "japanese", "15th IMR", "Men of the 15th Independent Mixed Regiment on Sugar Loaf, 12 May", "Col. Seiko Mita (the regiment)", "infantry", 40, {}),
+    ("j151", "japanese", "I/15 IMR", "1st Battalion, 15th Independent Mixed Regiment", UNK, "infantry", 600, {}),
+    ("jyama", "japanese", "Yamaguchi Battalion", "Yamaguchi Battalion (navy), under the 15th Independent Mixed Regiment from 13 May", "Yamaguchi", "infantry", 500, {}),
+    ("jito", "japanese", "Itō Battalion", "Itō Battalion, sent to the 15th Independent Mixed Regiment on the night of 15-16 May", UNK, "infantry", 500, {}),
+]
+BASE = {row[0]: row for row in OOB}
+
+# ---- clock ----
+UTC = dt.timezone.utc
+START, END = D(12, "07:00"), D(18, "14:00")
+T0 = dt.datetime.strptime(START, "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+def sec(t): return (dt.datetime.strptime(t, "%Y-%m-%d %H:%M:%S" if t.count(":") == 2 else "%Y-%m-%d %H:%M").replace(tzinfo=UTC) - T0).total_seconds()
+def fmt(s): s = round(s); return (T0 + dt.timedelta(seconds=s)).strftime("%Y-%m-%d %H:%M" + (":%S" if s % 60 else ""))
+def plus(t, mins): return fmt(sec(t) + mins * 60)
+
+# ---- movement helpers (Ste-Mère-Église's, after Monmouth's walk) ----
+KEYS = {}
+def K(t, p, **kw): return dict(t=t, x=round(p[0]), y=round(p[1]), **kw)
+def carried(id, f): return next((k[f] for k in reversed(KEYS.get(id, [])) if f in k), None)
+def keys(id, ks):  # every leg starts where the unit stands, unless it is coming out of hiding
+    have = KEYS.setdefault(id, [])
+    if have and ks:
+        a, b = have[-1], ks[0]
+        assert sec(b["t"]) >= sec(a["t"]), (id, a["t"], b["t"], "a key before the last one: the unit is still on its way")
+        assert carried(id, "state") == "hidden" or (a["x"], a["y"]) == (b["x"], b["y"]), (id, a["t"], b["t"], "a leg must start where the unit stands")
+        if a["t"] == b["t"]: a.update({k: v for k, v in b.items() if k != "t"}); ks = ks[1:]
+    have += ks
+def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
+def heading(a, b): return round(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360)
+def hold_until(id, t0):  # stand until the minute before t0, then turn and go
+    if sec(t0) - sec(KEYS[id][-1]["t"]) > 120: keys(id, [K(plus(t0, -1), last(id))])
+def at(id, t, **kw): hold_until(id, t); keys(id, [K(t, last(id), **kw)])  # a change in place
+def place(id, p, h, state="line", strength=None): keys(id, [K(START, p, h=h, state=state, strength=strength or BASE[id][6])])
+def go(id, t0, t1, pts, h=None, state="line", moving="column", **kw):  # from where it stands along pts, arriving at t1
+    hold_until(id, t0)
+    pts = [last(id)] + [p for p in pts]; d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p)) for i, p in enumerate(pts)]
+    ks[0]["state"] = moving; ks[-1]["state"] = state; ks[-1].update(kw)
+    if h is not None: ks[-1]["h"] = h
+    keys(id, ks)
+def appear(id, t, p, h, state="line"): at(id, t, state="hidden"); keys(id, [K(plus(t, 1), p, h=h, state=state)])
+def hide(id, t): at(id, t, state="hidden")
+def lose(id, t, n): at(id, t, strength=carried(id, "strength") - n)
+
+# ---- start positions, 12 May 07:00 (the note's section 3.9) ----
+LINE = P['line12']
+place("g22", LINE, 170)
+place("ef22", off(LINE, -60, 200), 170)
+place("courtney", off(FOOT, -30, 30), 180, "hidden")
+place("b122", off(LINE, -150, 520), 180)
+place("i322", off(P['r22'], 270, 30), 170)
+place("b322", P['r22'], 160)
+place("b129", off(P['e29'], 350, 1150), 200, "hidden")
+place("b329", off(P['e29'], 50, 1150), 200, "hidden")
+place("d229", (300, 1450), 190, "hidden")
+place("e229", (250, 1450), 190, "hidden")
+place("f229", (350, 1450), 190, "hidden")
+place("tk12", (-150, 1450), 170, "hidden")
+place("tkw", (-300, 1450), 180, "hidden")
+place("tke", (200, 1450), 180, "hidden")
+place("jsl", off(SL, 0, -60), 180, "hidden")
+place("j151", off(SL, 0, -80), 0, "hidden")
+place("jyama", off(SL, 10, -70), 0, "hidden")
+place("jito", (-300, -1450), 10, "hidden")
+
+# ---- end of the battle: every unit on the map stands to the end ----
+assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
+for id in KEYS:
+    if sec(KEYS[id][-1]["t"]) < sec(END): KEYS[id].append(K(END, last(id)))
+
+# ---- assemble and check ----
+def state_at(id, t):
+    s = None
+    for k in KEYS[id]:
+        if sec(k["t"]) > sec(t): break
+        s = k.get("state", s)
+    return s
+TOP = {"infantry": 6, "armor": 30}  # km/h, the fastest any leg may go
+units = []
+for id, side, short, name, commander, type, strength0, extra in OOB:
+    ks, state = KEYS[id], None
+    for a, b in zip(ks, ks[1:]):
+        state = a.get("state", state)
+        assert sec(b["t"]) > sec(a["t"]), (id, a["t"], b["t"])
+        if state == "hidden": continue
+        moved = (a["x"], a["y"]) != (b["x"], b["y"])
+        assert not (moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
+        kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
+        assert kmh <= TOP[type], (id, a["t"], b["t"], f"{kmh:.1f} km/h")
+    state = None
+    for k in ks:
+        state = k.get("state", state)
+        assert state == "hidden" or (on_land((k["x"], k["y"])) and max(abs(k["x"]), abs(k["y"])) < HALF_EXTENT), (id, k["t"], (k["x"], k["y"]), "in the water or off the map")
+    units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength0, keys=ks, **extra))
+for f in features:
+    p = f.get("at") or [None]
+    assert f.get("type") in ("cave", "smoke") or on_land(p), (f.get("name"), p, "a label in the water")
+    for m in f.get("mouths", []): assert on_land(m[:2]), (f["name"], m, "a cave mouth in the water")
+
+events = []
+
+OUTCOME = {"result": "American victory: D Company, 29th Marines, took Sugar Loaf on the morning of 18 May and held it", "losses": [
+    ["american", "The 6th Marine Division, the ten days up to and including the capture of Sugar Loaf: 2,662 killed or wounded and 1,289 cases of combat fatigue (Okinawa: The Last Battle). G Company, 22nd Marines, 140 of its 215 on 12 May; E Company, 29th Marines, 160 on 17 May; six tanks on 18 May. Three battalion commanders and eleven company commanders of the 22nd and 29th Marines were killed or wounded."],
+    ["japanese", "No unit totals were found. The 6th Marine Division counted over 585 Japanese dead in its zone and estimated 446 more killed by its fire or sealed in caves and tombs; the excerpt read does not give the dates. The navy's Yamaguchi Battalion lost its commander and nearly all its men on 17 May."]],
+    "note": "Clock times are Tenth Army local time, GMT+9. The Japanese garrison is drawn only when the record brings it out of its caves; the rest of the time its cave mouths stand for it."}
+SOURCES = [
+    "Roy E. Appleman, James M. Burns, Russell A. Gugeler and John Stevens, <a href='https://www.history.army.mil/books/wwii/okinawa/chapter13.htm' target='_blank'><i>Okinawa: The Last Battle</i></a> (US Army in World War II, 1948), chapter XIII: G Company and the eleven tanks, the three hills, the plan for 14 May, the dawn of 15 May, the bitterest day, E Company's climbs, the tanks and D Company on 18 May, the 2,662 and 1,289.",
+    "Charles S. Nichols Jr. and Henry I. Shaw Jr., <a href='https://www.ibiblio.org/hyperwar/USMC/USMC-M-Okinawa/USMC-M-Okinawa-9.html' target='_blank'><i>Okinawa: Victory in the Pacific</i></a> (USMC, 1955), chapter IX; Benis M. Frank and Henry I. Shaw Jr., <a href='https://www.ibiblio.org/hyperwar/USMC/V/USMC-V-II-8.html' target='_blank'><i>Victory and Occupation</i></a> (USMC, 1968), part II chapter 8: Mita's regiment, the triangle of hills, I Company at 1500, the 40 percent, 0855 on 17 May, the Japanese dead.",
+    "Joseph H. Alexander, <a href='https://www.nps.gov/parkhistory/online_books/npswapa/extContent/usmc/pcn-190-003135-00/sec5a.htm' target='_blank'><i>The Final Campaign: Marines in the Victory on Okinawa</i></a> (USMC, 1996): Courtney's 45 volunteers, 7:30 on 15 May, the bitterest day, E Company's 160. The 6th Marine Division's Special Action Report, Phase III, as quoted there.",
+    "<i>Senshi Sōsho</i> vol. 11, as summarised in Japanese by <a href='https://okinawa-senshi.boy.jp/sugarloaf-n.htm' target='_blank'>okinawa-senshi.boy.jp</a> and in <a href='https://sdstudies.com/history/sugar-loaf-hill-okinawa-1945' target='_blank'>sdstudies.com</a>'s chronology of the summit; Japanese Wikipedia, 'シュガーローフの戦い' and '独立混成第15連隊': the Yamaguchi and Itō Battalions, the 1st Battalion's counterattack at first light on 17 May, the times of 14, 15, 17 and 18 May.",
+    "Secondary, for what the official histories' excerpts did not give: the National WWII Museum, 'A little hill called Sugar Loaf' (G Company's 215 and 75, 9:46); Warfare History Network, 'Sugar Loaf Hill survival', after James H. Hallas, <i>Killing Ground on Okinawa</i> (8:07, F Company's smoke, 13 May); the Sixth Marine Division association's pages (Half Moon a quarter mile south-east); Henry A. Courtney Jr.'s Medal of Honor citation; Wikipedia, 'Okinawa ground order of battle' (read 28 November 2026).",
+    "How they were read: this replay was built where the official histories' hosts could not be opened, so every source above was read through a search tool's excerpts of it, not in full. The research note on issue #102 tags each fact with the excerpt it came from.",
+    "Places: Sugar Loaf's summit from TracesOfWar and Stars and Stripes Okinawa; Half Moon and the Horseshoe from distances and bearings in the histories and the Japanese site guides, to about 150 m. Sunrise 5:45 and sunset 7:07 PM on 12 May from the NOAA formulae; new moon on 12 May.",
+    "Terrain: " + T["source"] + ". A surface model of today's Naha New Town: the buildings are stripped with a 30 m opening filter. Half Moon is now housing and the Horseshoe has been levelled; neither is rebuilt.",
+    "Placed by inference, not from the sources: every route and every place a unit stood between the recorded moments; every cave mouth and the way it fires; which unit made the counterattacks of 13 and 15 May; where the Itō Battalion went; the Japanese strengths (the 1st Battalion 15th IMR at 600, the Yamaguchi and Itō Battalions at 500, the men who fled Sugar Loaf on 12 May at 40); every company at 200 and battalion at 800 except G Company's 215; the losses drawn on 13, 15, 16 and 17 May beyond the recorded ones; the tanks with F Company on 14 May drawn as the same eleven; the medium tank company split into a platoon of seven and one of eight, three lost from each. Courtney's 45 are drawn apart from G and F Companies.",
+]
+
+battle = dict(
+    id="sugar-loaf", name="Sugar Loaf Hill", date="1945-05-12", dateText="12 to 18 May 1945",
+    place="Sugar Loaf, Half Moon and the Horseshoe, north of Naha, Okinawa",
+    origin=dict(lat=LAT0, lon=LON0), extent=2 * HALF_EXTENT, start=START, end=END, sunrise="05:45", sunset="19:07", speed=60, lapse=3600, menPerDot=5,
+    water=WATER, terrainExaggeration=2, contourInterval=2, trees=dict(density=0.0001), wind=dict(x=0.5, y=0.3),
+    view=dict(x=0, y=0, width=2 * HALF_EXTENT),
+    sides=dict(american=dict(name="Americans (6th Marine Division, Shepherd: the 22nd and 29th Marines, the 6th Tank Battalion)", color="#3a5f9e", light="#7d9bd0", dark="#1d3561"),
+               japanese=dict(name="Japanese (44th Independent Mixed Brigade: Mita's 15th Independent Mixed Regiment, with navy and attached battalions)", color="#b8322a", light="#de5d50", dark="#5c1712")),
+    features=features, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
+)
+json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
+print(len(units), "units,", len(events), "chapters,", len(features), "features")
+# Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
+def pose(id, t):
+    ks = KEYS[id]; prev = [k for k in ks if sec(k["t"]) <= sec(t)][-1]; nxt = [k for k in ks if sec(k["t"]) > sec(t)]
+    if not nxt or (prev["x"], prev["y"]) == (nxt[0]["x"], nxt[0]["y"]): return (prev["x"], prev["y"])
+    f = (sec(t) - sec(prev["t"])) / (sec(nxt[0]["t"]) - sec(prev["t"])); return (prev["x"] + f * (nxt[0]["x"] - prev["x"]), prev["y"] + f * (nxt[0]["y"] - prev["y"]))
+for e in events:
+    r = e["view"] / 2; inside = [u["id"] for u in units if state_at(u["id"], e["t"]) not in (None, "hidden") and abs(pose(u["id"], e["t"])[0] - e["at"][0]) <= r and abs(pose(u["id"], e["t"])[1] - e["at"][1]) <= r]
+    print(f"{e['t']} {e['title']}: {' '.join(inside)}")
