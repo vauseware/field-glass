@@ -222,5 +222,12 @@
   "date": "1944-12-18",
   "war": "World War II",
   "runtime": 2139
+ },
+ {
+  "id": "sugar-loaf",
+  "name": "Sugar Loaf Hill, 12–18 May 1945",
+  "date": "1945-05-12",
+  "war": "World War II",
+  "runtime": 1688
  }
 ]
