@@ -18,20 +18,23 @@ def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
 # Back River wastewater plant, the highway embankments between the lines, and the Sparrows Point slag pile (42 m). East of
 # x -1000, where the natural neck is 2 to 7 m, any ground above 7 m is a mound: it and its skirt, 30 m out over dry ground,
 # are taken out and filled from the dry ground round them (a Laplace fill, so the landfill sinks to the 3 to 5 m neck
-# about it, not to a 7 m plateau). Then inside the note's box (x -1600 to 800, y -200 to 2800) dry ground is smoothed
+# about it, not to a 7 m plateau). Then inside the note's box (x -1600 to 800, y -258 to 3617) dry ground is smoothed
 # over 250 m, blended into the untouched DEM over the box's last 200 m, so no embankment, pit or cliff is left and the
 # natural rise toward Cook's Tavern keeps its slope. Tidal marsh, under 1 m, is left as fetched. Inside the slag box
 # ground above 4 m goes to 2 m. A cell of exactly 0 is a gap to the page, so the shore's zeros go to 0.1, still water.
+# Both boxes were drawn on a grid squeezed north-south by 1.2918, before tools/fetch_terrain.py set adjustAspectRatio,
+# so their y is stretched by that here. The note's box now runs past the map's north edge, over the wastewater plant,
+# and only the north end of the slag pile is on the map.
 # The work is done once on the fetched grid and marked in terrain.json, so the script can be rerun.
 T = json.load(open(HERE + "terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
 WATER, MARSH = 0.3, 1.0  # open water is -0.3 m in the grid, tidal marsh 0.3 to 1 m, the neck 2 to 8 m
-MODERN, SLAG, CORE_X, CAP, SKIRT, RADIUS, FEATHER = (-1600, 800, -200, 2800), (-1500, 0, -3000, -2200), -1000, 7.0, 3, 12, 200
+MODERN, SLAG, CORE_X, CAP, SKIRT, RADIUS, FEATHER = (-1600, 800, -258, 3617), (-1500, 0, -3875, -2842), -1000, 7.0, 3, 12, 200
 FITTED = "1814 ground: modern mounds filled from the ground round them and smoothed by battles/baltimore/make.py"
 def cell_xy(i): r, c = divmod(i, COLS); return -HALF + (c + 0.5) * SP, HALF - (r + 0.5) * SP
 def within(box, x, y): return box[0] <= x <= box[1] and box[2] <= y <= box[3]
 if T.get("fitted") != FITTED:
-    assert "fitted" not in T, "terrain.json was fitted by an older make.py: restore the fetched grid with git show f018706:battles/baltimore/terrain.json"
+    assert "fitted" not in T, "terrain.json was fitted by an older make.py: refetch it with python3 tools/fetch_terrain.py 39.272 -76.48 3000 600 battles/baltimore/terrain.json"
     RAW = T["z"]; N = len(RAW)
     def core(i): x, y = cell_xy(i); return within(MODERN, x, y) and x >= CORE_X
     def nbrs(i): c = i % COLS; return [j for j in (i - COLS, i + COLS, i - 1, i + 1) if 0 <= j < N and abs(j % COLS - c) <= 1]
@@ -173,7 +176,7 @@ features = [
     dict(name="to Baltimore", at=[NW_EDGE[0] + 260, NW_EDGE[1] + 130], rot=-20),
     dict(name="to North Point", at=[SE_EDGE[0] - 240, SE_EDGE[1] + 150], rot=66),
 ]
-WATER_LABELS = [dict(name="Bear Creek", at=[150, -1100]), dict(name="Back River", at=[900, 2050], rot=-25), dict(name="Bread and Cheese Creek", at=[-300, 1610], rot=-28)]
+WATER_LABELS = [dict(name="Bear Creek", at=[150, -1421]), dict(name="Back River", at=[900, 2648], rot=-25), dict(name="Bread and Cheese Creek", at=[-300, 2080], rot=-28)]
 for f in features:
     if f.get("name") and "at" in f: assert not wet(f["at"]), (f["name"], f["at"], "a label in the water")
 for f in WATER_LABELS: assert wet(f["at"]), (f["name"], f["at"], "a water's name on land")
@@ -338,7 +341,7 @@ for i, id in enumerate(COLUMN[2:]):
 DEPLOY = {
     "r44": line_at((-51, 1160), (-98, 936), (-600, 1000)), "seamen": line_at((-145, 688), (-192, 460), (-600, 600)),
     "robyns": line_at((-172, 448), (-178, 223), (-600, 300)), "ra": line_at((467, 614), (514, 534), (-600, 700)),
-    "r85": ((-250, 760), 282), "lightcos": ((-300, 330), 280),
+    "r85": ((-250, 760), 282), "lightcos": ((-300, 400), 280),
     "r21": ((60, 515), 297), "rm2": ((300, 395), 297), "lewis": ((520, 300), 290), "r4": ((617, 25), 330),
 }
 OFF_ROAD = {"r44": (403, 344), "seamen": (106, 499), "robyns": (403, 344), "ra": (403, 344), "r85": (403, 344), "lightcos": (770, 216)}
@@ -352,14 +355,15 @@ for i, id in enumerate(["lightcos", "r85", "ra", "r4", "r44", "robyns", "seamen"
 at("ra", D(12, "14:30"), state="firing")
 # The 51st is ordered to form at right angles to the line on its left, facing the way the 4th is coming; the order is
 # badly carried out and it crosses the 39th, which is brought up into line on the 27th's left, with two guns beyond it.
-SECOND = {"md39": line_at((-468, 1249), (-533, 1033), (0, 1100)), "md51": ((-680, 1530), 23), "montgomery2": ((-462, 1334), 70)}
+# The 51st stands just south of the pond behind the left, so its right stays dry as it turns to run.
+SECOND = {"md39": line_at((-468, 1249), (-533, 1033), (0, 1100)), "md51": ((-680, 1500), 23), "montgomery2": ((-462, 1334), 70)}
 move("md51", D(12, "14:30"), [SECOND["md51"][0]], h=SECOND["md51"][1], kmh=2.4)
 move("md39", D(12, "14:36"), [SECOND["md39"][0]], h=SECOND["md39"][1], kmh=2.6)
 move("montgomery2", D(12, "14:32"), [(-560, 1000), SECOND["montgomery2"][0]], h=SECOND["montgomery2"][1])
 # The 4th goes round by the hollow ways and the thicket north of the road, by the ABT map's route, to a lodgement close
 # on the American left by a quarter past three.
-R4_LODGE = ((-100, 1510), line_at((-147, 1659), (-75, 1447), (-500, 1100))[1])  # the note's line, 45 m south to keep its end out of the creek
-move("r4", D(12, "14:30"), [(364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=2.4)
+R4_LODGE = line_at((-147, 1659), (-75, 1447), (-500, 1100))  # the note's line
+move("r4", D(12, "14:30"), [(640, 140), (364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=2.4)  # first round the head of a branch of Bear Creek
 
 # ---- ten minutes before three: the British line advances ----
 # The right column deploys and comes on against the 39th and 27th; the 51st delivers one random fire and runs, taking
@@ -372,7 +376,8 @@ for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles"): at(id,
 move("sadtler", D(12, "14:53"), [(-720, 650)], h=96, state="line", moving="retreat")
 LINE = {"r44": ((-330, 1085), 280), "seamen": ((-370, 860), 285), "r85": ((-470, 800), 282), "robyns": ((-400, 165), 285),
         "lightcos": ((-470, 290), 282)}
-for id, (p, h) in LINE.items(): move(id, D(12, "14:50"), [p], h=h, state="skirmish" if id == "r85" else "firing", moving="line", kmh=2)
+for id, (p, h) in LINE.items():  # Robyns's marines round the head of a branch of Bear Creek
+    move(id, D(12, "14:50"), ([(-370, 320)] if id == "robyns" else []) + [p], h=h, state="skirmish" if id == "r85" else "firing", moving="line", kmh=2)
 move("r21", D(12, "14:50"), road(last("r21"), (-430, 650))[1:], h=280, state="column", kmh=3)
 move("r21", plus(KEYS["r21"][-1]["t"], 1), [(-450, 590)], h=280, state="firing")
 move("rm2", D(12, "14:55"), road(last("rm2"), (-303, 594))[1:] + [(-430, 345)], h=280, state="firing", kmh=3)
@@ -405,8 +410,7 @@ NIGHT = {"r4": ((-850, 1330), 290), "r44": ((-950, 1170), 290), "seamen": ((-920
          "lewis": ((-600, 700), 290), "ra": ((-380, 700), 290)}
 for i, id in enumerate(NIGHT):
     t0 = plus(D(12, "15:48"), i) if id not in ("lewis", "ra") else D(12, "16:10")
-    via = [(-560, 1170), (-780, 1170)] if id == "r4" else []  # round the south of the pond behind the American left
-    move(id, t0, via + [NIGHT[id][0]], h=NIGHT[id][1], state="line", moving="line" if id not in ("lewis", "ra") else "column", kmh=2.5)
+    move(id, t0, [NIGHT[id][0]], h=NIGHT[id][1], state="line", moving="line" if id not in ("lewis", "ra") else "column", kmh=2.5)
 
 # ---- 13 September: away to Baltimore at day-break, a guard left at the meeting house ----
 detach("r21", "guard", D(13, "05:29"), (MH[0] + 60, MH[1] - 50), 120)
@@ -509,7 +513,7 @@ SOURCES = [
     "American Battlefield Trust, <a href='https://www.battlefields.org/learn/maps/north-point-sep-12-1814' target='_blank'>North Point, MD (Patapsco Neck), September 12, 1814</a>, map by Steven Stanley (2020): the 19th-century roads, woods and buildings, both sides' positions and the times of Ross's fall, the British advance, the 39th's and 51st's move and the 4th's flank march, fitted to OpenStreetMap to about 100 m.",
     "National Park Service, Fort McHenry, <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-1.htm' target='_blank'>The Battle of North Point, Part 1</a> and <a href='https://www.nps.gov/fomc/learn/historyculture/north-point-pt-2.htm' target='_blank'>Part 2</a>, and the Star-Spangled Banner National Historic Trail's <a href='https://www.nps.gov/stsp/learn/historyculture/battle-of-north-point.htm' target='_blank'>Battle of North Point</a>; Maryland DNR, North Point State Battlefield; the trail markers 'The Landing' and 'North Point Beachhead'; Wikipedia, 'Battle of North Point' and 'Battle of Bladensburg' (read 26 November 2026), for the totals and the British brigades three weeks before.",
     "Terrain: " + T["source"] + ", 10 m. The Norris Farm Landfill, the wastewater plant and the highway embankments are taken down to the ground round them and smoothed away, the tidal marsh left as it is, and the Sparrows Point slag pile lowered. Places from OpenStreetMap contributors (ODbL): the road fork, the Meeting House monument, the Randall monument, the creeks. Sunrise, sunset and the moon computed for the place and date, local mean time.",
-    "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th's left; the 5th itself, drawn about 125 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle north of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
+    "What is reconstructed: every British strength below the brigade, from the army's total and the brigades at Bladensburg, about 100 either way; the British column's hours on the road and its halt, inferred from the landing at three and the march off at seven; Gorsuch's farm, within about 600 m; the log house, 50 yards in front of the 5th's left; the 5th itself, drawn about 125 m north of the ABT map's place to put its left on the road; the burning haystack, behind the American left, since the farm the Park Service names lies in the British rear on the ABT map; the riflemen's morning at the pine wood and the American fall back after Cook's Tavern; the 51st's right angle south of the pond; the British line's course after ten to three, and the pursuit; the march of the 13th and the return of the 14th. Sadtler's Yagers are a guess at 50 out of the 5th, and the guard at the meeting house a guess at 50 out of the 21st. Lt. Stiles's gun goes out inside Heath's detachment, and the light companies' losses are counted with their regiments. Urmston's boats in Bear Creek are not drawn.",
 ]
 
 battle = dict(

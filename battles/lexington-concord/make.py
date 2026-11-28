@@ -1,4 +1,4 @@
-# Builds battles/lexington-concord/battle.json and fits terrain.json. Run from the repo root:
+# Builds battles/lexington-concord/battle.json. Run from the repo root:
 # python3 battles/lexington-concord/make.py
 # Local metres from 42.4066N 71.2238W (x east, y north). The 28 km square holds the whole road: Boston Common and
 # the Back Bay, Lechmere Point, the Charlestown road through Somerville, Menotomy, Lexington, the road through Lincoln,
@@ -13,26 +13,18 @@ LAT0, LON0 = 42.4066, -71.2238
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
 def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
 
-# ---- terrain: the fit, once ----
-# The 3DEP export squares its pixels in degrees: asked for 28 km by 28 km at 42.4 N it returns rows that span
-# 42.2363 to 42.5769 N, 37.9 km. The note's command fetches 1083 columns, so each row is 35.0 m tall; this cuts the
-# middle 800 rows and resamples the 1083 columns to 800, for an 800 x 800 grid at 35 m. It marks the grid `fitted`;
-# to change it, fetch the grid again with the note's command.
+# ---- terrain ----
 HALF, SP, N = 14000, 35.0, 800
 T = json.load(open(HERE + "terrain.json"))
-if not T.get("fitted"):
-    n, Z = T["cols"], T["z"]; dlon = HALF / KX; cell = 2 * dlon / n  # degrees per fetched pixel, both ways
-    def bilinear(fr, fc):
-        r0, c0 = max(0, min(n - 2, math.floor(fr))), max(0, min(n - 2, math.floor(fc))); v, u = fr - r0, fc - c0
-        a, b, c, d = Z[r0 * n + c0], Z[r0 * n + c0 + 1], Z[(r0 + 1) * n + c0], Z[(r0 + 1) * n + c0 + 1]
-        return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v
-    z = []
-    for r in range(N):
-        fr = (dlon - (HALF - (r + 0.5) * SP) / KY) / cell - 0.5
-        for c in range(N): z.append(round(bilinear(fr, ((-HALF + (c + 0.5) * SP) / KX + dlon) / cell - 0.5), 1))
-    T.update(cols=N, rows=N, spacing=SP, z=z, fitted="the 3DEP export's rows span 37.9 km for 28; the middle 28 km cut and resampled to 800 x 800 at 35 m (battles/lexington-concord/make.py)")
-    json.dump(T, open(HERE + "terrain.json", "w"), separators=(",", ":"))
 assert (T["cols"], T["rows"], T["spacing"]) == (N, N, SP)
+# The Mass Pike's cut across Boston Neck reads below the water line, a blue thread across the 1775 Neck; raise it to
+# just above. Only cells in this box at or under the line change, so a second run changes nothing.
+(X0, Y0), (X1, Y1) = M(42.3420, -71.0742), M(42.3490, -71.0571)
+CUT = [r * N + c for r in range(int((HALF - Y1) / SP), int((HALF - Y0) / SP) + 1)
+       for c in range(int((X0 + HALF) / SP), int((X1 + HALF) / SP) + 1) if T["z"][r * N + c] <= 1.2]
+if CUT:
+    for i in CUT: T["z"][i] = 1.3
+    json.dump(T, open(HERE + "terrain.json", "w"), separators=(",", ":"))
 def z(p):
     c, r = int((p[0] + HALF) / SP), int((HALF - p[1]) / SP)
     return T["z"][r * N + c] if 0 <= c < N and 0 <= r < N else 999
@@ -594,7 +586,7 @@ battle = dict(
         "Percy's report of 20 April 1775 and his map (American Heritage, 'Discovered: the first maps of the American Revolution'); Lt. John Barker's diary, in E. E. Dana, <i>The British in Boston</i> (1924); Pitcairn's and Smith's reports to Gage; Frederick Mackenzie's diary, ed. Allen French, as summarised by Discover Concord and Emerging Revolutionary War. Discover Concord and the Reading Antiquarian Society on the militia companies.",
         "Weather and moon: Blue Hill Observatory, 'The weather on April 19, 1775'; Christian Science Monitor, 'Revolutionary Moon' (1992); Astronomy.com, 'Moonlight and Paul Revere'. Sunrise 5:13 and sunset 6:45, local mean time, from the NOAA solar formulae for Lexington.",
         "Places: the park's points; Wikipedia's for the Battle Green, the Munroe Tavern, the Jason Russell House, Wright's Tavern, Punkatasset Hill, the Barrett farm, the Noah Brooks Tavern and the Great Bridge; the Historical Marker Project's for the Foot of the Rocks; battles/bunker-hill for Charlestown Neck and Bunker Hill.",
-        "Terrain: " + T["source"] + ". The 3DEP export squares its pixels in degrees, so its rows span 37.9 km for 28; make.py cuts and resamples the grid to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
+        "Terrain: " + T["source"] + ", 10 m, sampled to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
         "What is reconstructed: the roads follow the modern streets through the anchors within 200 to 300 m; the night road from Lechmere Point, Kent's Lane and the road through Somerville within 300 m. The Concord, Sudbury and Assabet are traced along the DEM's valley floor, and the South Bridge is put where Main Street meets the Sudbury. Which six light companies went ahead with Pitcairn, and the light companies' strengths but Laurie's, are inferred; so is the order of march back. Every militia strength not given in the story is the note's split of the 3,960 engaged, and the losses on the map are the totals placed by the note. Not read: Fischer, <i>Paul Revere's Ride</i> (1994); Coburn, <i>The Battle of April 19, 1775</i> (1912); Frothingham (1849); the depositions.",
     ],
 )

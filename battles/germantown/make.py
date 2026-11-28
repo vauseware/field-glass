@@ -1,4 +1,4 @@
-# Builds battles/germantown/battle.json and resamples terrain.json once. Run from the repo root: python3 battles/germantown/make.py
+# Builds battles/germantown/battle.json. Run from the repo root: python3 battles/germantown/make.py
 # Local metres from 40.0500N 75.1750W (x east, y north). The 9 km square holds Germantown Road from the top of Chestnut
 # Hill (-2827,3009) through Mount Airy, the Chew house (-632,-381) and Market Square (206,-1737) to the lower town; the
 # Wissahickon gorge and its mouth on the Schuylkill, where Armstrong came down the Ridge road; the Limekiln road and
@@ -11,20 +11,8 @@ LAT0, LON0 = 40.05, -75.175
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
 def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
 
-# ---- terrain: undo the export's north-south squeeze ----
-# The 3DEP service widened the request's latitude span to keep square pixels in degrees, so the fetched rows span
-# ±HALF/cos(lat) metres north-south, not ±HALF. Checked against 49 of the service's own point values: a mean error of
-# 10.9 m as fetched and 0.5 m after this resample. The rows are resampled once, linearly, and the file marked.
 T = json.load(open(HERE + "terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
-RESAMPLED = "rows resampled to true north-south metres by battles/germantown/make.py (the export spans ±HALF/cos(lat))"
-if T.get("resampled") != RESAMPLED:
-    S, Z0, out = 1 / math.cos(math.radians(T["origin"]["lat"])), T["z"], []
-    for r in range(COLS):
-        f = (HALF - (HALF - (r + 0.5) * SP) / S) / SP - 0.5; r0 = max(0, min(COLS - 2, math.floor(f))); w = f - r0
-        out += [round(Z0[r0 * COLS + c] * (1 - w) + Z0[(r0 + 1) * COLS + c] * w, 2) for c in range(COLS)]
-    T["z"], T["resampled"] = out, RESAMPLED
-    json.dump(T, open(HERE + "terrain.json", "w"))
 WATER = 5.5  # the Schuylkill is 3.3 m in the grid; nothing else in the frame is below 9 m
 def z(x, y):
     c, r = int((x + HALF) / SP), int((HALF - y) / SP)
@@ -48,7 +36,7 @@ LUKENS = (1384, -1474)     # the DEM's Wingohocking 1.2 km from Market Square, "
 VANDERIN = (-2486, -3746)  # the DEM's Wissahickon 300 m above its mouth, where the Ridge road crosses
 
 # ---- geography: lines ----
-# Creeks: D8 flow paths on the resampled grid (priority-flood fill), every fourth cell. The Wingohocking has been in a
+# Creeks: D8 flow paths on the grid (priority-flood fill), every fourth cell. The Wingohocking has been in a
 # sewer since 1879 to about 1928; its valley is still in the grid.
 WISSAHICKON = [(-4331, 3319), (-4219, 3049), (-4106, 2779), (-4264, 2509), (-4129, 2239), (-3904, 1969), (-3971, 1721), (-4084, 1496), (-3971, 1226), (-3836, 956),
                (-3679, 686), (-3634, 416), (-3409, 146), (-3296, -124), (-3139, -394), (-3161, -664), (-3049, -934), (-2936, -1204), (-2711, -1474), (-2531, -1699),
@@ -395,7 +383,7 @@ SOURCES = [
     "American History Central, 'Battle of Germantown, 1777'; Revolutionary War Journal, 'Battle of Germantown' and 'Cliveden House'; Warfare History Network; the American Battlefield Trust's Germantown map; Mount Vernon's Digital Encyclopedia; Edward J. Lowell, <i>The Hessians</i> (1884), on Cornwallis's grenadiers.",
     "Lancashire Infantry Museum, 'Fighting Fortieth': Howe to Germain, 10 October 1777, on the encampment line and the 2nd Light Infantry and 40th at the head of the village; Musgrave's six companies; the light infantry's 73 casualties.",
     "Places from the Historical Marker Project and the Historical Marker Database (the Chew house, Market Square, Grumblethorpe, Old York Road, the Church of the Brethren site), the 1901 plaque on the Billmeyer house, and Wikipedia's coordinates for the Lutheran Seminary at Mount Airy and Wissahickon station. The Philadelphia Water Department's history of the Wingohocking.",
-    "Terrain: " + T["source"] + ", 10 m, sampled to 22.5 m. The export's rows spanned 1.31 times the frame north-south; make.py resamples them, checked against the service's own point values. Creeks are flow paths on that grid. Sunrise and the moon from the NOAA and Meeus formulae for Germantown, local mean time.",
+    "Terrain: " + T["source"] + ", 10 m, sampled to 22.5 m. Creeks are flow paths on that grid. Sunrise and the moon from the NOAA and Meeus formulae for Germantown, local mean time.",
     "What is reconstructed: every source was read through search summaries, not in full. Strengths below division level are shared out of the totals. Inside the battle only 'about sunrise' at Mount Airy, Greene's 'three Quarters of an Hour' later and a retreat 'approximately 8:30' are times the sources give; the rest are placed from the order of events and marching distances. The Limekiln, York, Ridge and lane lines, Luken's Mill, Vanderin's mill and the British brigades' order along the lanes are placed, 300 to 400 m, not found on a period map. Sullivan's road is the Bethlehem road to Chestnut Hill, as the secondary accounts have it; the orders say 'Monatany road'.",
 ]
 battle = dict(
