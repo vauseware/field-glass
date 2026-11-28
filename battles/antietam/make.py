@@ -6,8 +6,7 @@
 # longitude below and converted once. Farms, the church, bridges, monuments and death sites are OpenStreetMap points; the
 # roads, the creek and the Sunken Road are OpenStreetMap ways on their 1862 lines. Pry's and Snavely's fords are placed
 # from distances and the creek's bends, within 200 to 300 m, and labelled "about here". Boteler's Ford keeps the note's
-# longitude but sits on the Potomac as the DEM draws it: the note's latitude falls 800 m south of the river, on the
-# Virginia shore. The woods are the
+# longitude and sits mid-river on the Potomac as the DEM draws it, within about 50 m of the note's latitude. The woods are the
 # research note's boxes, drawn from the anchors; the Carman-Cope base sheet that holds the 1862 outlines was not read.
 import json, math, re, datetime as dt
 HERE = "battles/antietam/"
@@ -44,7 +43,7 @@ PLACES = {
     # GNIS hill points, up to 300 m off the crest; the label goes on the DEM's summit near each
     'nicodemus_gnis': (39.48510, -77.75860), 'hauser_gnis': (39.47510, -77.75833), 'red_hill_gnis': (39.45316, -77.70027),
     # placed from distances and the creek's bends (200 to 300 m)
-    'prys_ford': (39.4760, -77.7170), 'snavely_ford': (39.4414, -77.7284), 'boteler_ford': (39.4375, -77.7807),
+    'prys_ford': (39.4760, -77.7170), 'snavely_ford': (39.4414, -77.7284), 'boteler_ford': (39.4300, -77.7807),
 }
 P = {k: M(*v) for k, v in PLACES.items()}
 NICODEMUS, HAUSER, RED_HILL = summit(P['nicodemus_gnis'], 300), summit(P['hauser_gnis'], 300), summit(P['red_hill_gnis'], 300)
@@ -211,7 +210,7 @@ features = [
     dict(name="Upper Bridge", at=[P['upper_bridge'][0] + 140, P['upper_bridge'][1] + 30]),
     dict(name="Pry's Ford (about here)", at=[P['prys_ford'][0] - 40, P['prys_ford'][1] - 100]),
     dict(name="Snavely's Ford (about here)", at=[P['snavely_ford'][0] + 230, P['snavely_ford'][1]]),
-    dict(name="Boteler's Ford (about here)", at=[P['boteler_ford'][0] + 250, P['boteler_ford'][1] + 260]),
+    dict(name="Boteler's Ford (about here)", at=[P['boteler_ford'][0] + 250, P['boteler_ford'][1] + 335]),
     dict(name="Sharpsburg", at=[P['sharpsburg'][0] - 260, P['sharpsburg'][1] + 40]),
     dict(name="Cemetery Hill", at=[P['cemetery_hill'][0] + 60, P['cemetery_hill'][1] + 80]),
     dict(name="Nicodemus Heights", at=[NICODEMUS[0] - 250, NICODEMUS[1] - 60]), dict(name="Hauser Ridge", at=[HAUSER[0], HAUSER[1] - 90]),
@@ -448,10 +447,11 @@ def along(line, a, b):  # the stretch of a road between the points on it nearest
 # Boteler's Ford: units come and go at the Maryland end, the river itself being drawn as water. The ways from it are
 # inferred: McLaws, Anderson and the withdrawal by the road to Shepherdstown and the town; A. P. Hill down the bank to
 # Millers Sawmill Road, which the note gives as his lane up to the Harpers Ferry Road.
-FORD = (P['boteler_ford'][0], P['boteler_ford'][1] + 135)
+FORD = (P['boteler_ford'][0], P['boteler_ford'][1] + 175)
 HF = L['harpers_ferry_rd']; SAW = L['sawmill_rd']
 TOWN = (-228, -810)                                              # the Harpers Ferry Road's north end, at the town
-FORD_TO_HF = [FORD, (-2200, -2700), (-1600, -2700)] + SAW[4::-1]  # the ford up to the Harpers Ferry Road at the Branch Avenue tablet
+BANK = [FORD, (-2200, -3500)] + SAW[:3:-1]                       # down the bank to Millers Sawmill Road and up it to its bend
+FORD_TO_HF = BANK + SAW[3::-1]                                   # the ford up to the Harpers Ferry Road at the Branch Avenue tablet
 HF_TO_FORD = FORD_TO_HF[::-1]
 FORD_TO_TOWN = [FORD] + along(L['shepherdstown_rd'], (-3020, -2380), L['shepherdstown_rd'][0])
 TOWN_TO_FORD = FORD_TO_TOWN[::-1]
@@ -742,7 +742,7 @@ for id, t0, end, h in (("archer", "13:35", (-110, -1520), 80), ("gregg", "13:40"
     show(id, B(t0), FORD, 60); walk(id, B(t0), *FORD_TO_HF[1:], end, h=h, kmh=4.5)
 show("rlwalker", B("13:50"), FORD, 60); walk("rlwalker", B("13:50"), *FORD_TO_HF[1:], (-230, -1700), h=80, kmh=4.5)
 for id, t0, end in (("pender", "13:55", (700, -2440)), ("field", "14:00", (260, -2630))):
-    show(id, B(t0), FORD, 60); walk(id, B(t0), *FORD_TO_HF[1:4], (-600, -2550), end, h=150, kmh=4.5)
+    show(id, B(t0), FORD, 60); walk(id, B(t0), *BANK[1:], (-600, -2550), end, h=150, kmh=4.5)
 # S. D. Lee's guns on the high ground over the Boonsboro Pike at three
 mv("sdlee", B("14:40"), B("15:00"), (100, -250), h=80, state="firing")
 fight("rlwalker", B("15:10"), B("17:30"), 360)
@@ -813,10 +813,10 @@ for n, id in enumerate(GO):
     pts = HF_TO_FORD if src[1] < -1000 else ([(-350, 500)] if src[1] > 600 else []) + TOWN_TO_FORD
     hide(id, plus(walk(id, plus(C("23:00"), n * 8), *pts, h=240, kmh=4), 5))
 for n, id in enumerate(["archer", "gregg", "branch", "rlwalker", "pender", "field"]):
-    walk(id, plus(C("23:59"), n * 10), *HF_TO_FORD[:-1], (-2500 - n * 60, -2620), h=60, kmh=3.5)
+    walk(id, plus(C("23:59"), n * 10), *HF_TO_FORD[:-1], (-2500 - n * 60, -3390), h=60, kmh=3.5)
     stand(id, E("08:30"), state="line"); hide(id, plus(walk(id, plus(E("08:30"), n * 8), FORD, h=240, kmh=3), 3))
-walk("fitzlee", C("23:00"), (-1200, -1500), (-1200, -2600), h=60, kmh=6)
-walk("fitzlee", E("06:00"), (-1600, -2700), FORD, h=240, kmh=5); hide("fitzlee", E("07:30"))
+walk("fitzlee", C("23:00"), (-1200, -1500), (-1200, -3370), h=60, kmh=6)
+walk("fitzlee", E("06:00"), (-1600, -3500), FORD, h=240, kmh=5); hide("fitzlee", E("07:30"))
 # Smith's division goes forward on the morning of the 19th and finds the field empty
 walk("smith", E("07:00"), (300, 1500), (-250, 1350), (-450, 1000), h=230, kmh=3)
 walk("irwin", E("07:10"), (100, 1300), (-250, 900), h=230, kmh=3)
@@ -901,7 +901,7 @@ battle = dict(
         "Frederick Tilberg, <i>Antietam National Battlefield Site</i>, National Park Service Historical Handbook 31 (1960, rev. 1961): the weather, the Cornfield, Sedgwick's losses, the Sunken Road, the Lower Bridge and Snavely's Ford, Hill's march and the withdrawal. National Park Service, Antietam: the Final Attack Trail timeline, 'Burnside Bridge' and 'The Final Attack'. American Battlefield Trust, 'Antietam, Final Assault'.",
         "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Antietam' target='_blank'>Battle of Antietam</a> and the Union and Confederate orders of battle (read 24 October 2026), for D. Scott Hartwig's strengths (<i>I Dread the Thought of the Place</i>, 2023) and Stephen Sears's losses (<i>Landscape Turned Red</i>, 1983). Neither book, nor Carman's manuscript, nor the Carman-Cope atlas of 1904 and 1908 was consulted.",
         "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m. Farms, the church, the bridges, monuments and the places where generals fell, the roads, Antietam Creek and the Sunken Road from OpenStreetMap (ODbL); the park avenues, the National Cemetery and the railway are later and not drawn. Sunrise and sunset from the NOAA solar formulae for Sharpsburg, local mean time.",
-        "What is reconstructed: the three woods are boxes drawn from the tablets' landmarks, not the 1862 outlines, which are on the Carman-Cope base sheet; the fences and stone walls along the Pike and the Harpers Ferry Road follow the road, not the sheet. Pry's and Snavely's fords are placed from distances and the creek's bends, within 200 to 300 m. Boteler's Ford keeps the note's longitude on the Potomac as the elevation model draws it; the note's latitude put it 800 m south of the river. The roads between the ford and the town are inferred. Positions between the tablets' times are inferred, as is every brigade strength the sources do not give: those are a division's or corps's total shared by regiments. A. P. Hill's arrival runs from 2:30 to 4 in the sources; this replay has him on the Harpers Ferry Road at 2:30 and attacking about 3:40. The 7th Maine's strength is a guess. Humphreys's division, which came up on the 18th, and Couch's, which never reached the field, are left out.",
+        "What is reconstructed: the three woods are boxes drawn from the tablets' landmarks, not the 1862 outlines, which are on the Carman-Cope base sheet; the fences and stone walls along the Pike and the Harpers Ferry Road follow the road, not the sheet. Pry's and Snavely's fords are placed from distances and the creek's bends, within 200 to 300 m. Boteler's Ford keeps the note's longitude and sits mid-river on the Potomac as the elevation model draws it, within about 50 m of the note's latitude. The roads between the ford and the town are inferred. Positions between the tablets' times are inferred, as is every brigade strength the sources do not give: those are a division's or corps's total shared by regiments. A. P. Hill's arrival runs from 2:30 to 4 in the sources; this replay has him on the Harpers Ferry Road at 2:30 and attacking about 3:40. The 7th Maine's strength is a guess. Humphreys's division, which came up on the 18th, and Couch's, which never reached the field, are left out.",
     ],
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
