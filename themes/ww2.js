@@ -68,6 +68,9 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, P.offset(pts, 2.2 * k), '#14150f', 2.4 * k, 0.75); P.stroke(g, pts, '#cdc9b2', 3.6 * k, 0.95); break; // a pale earth bank and its shadow
     case 'trench': P.stroke(g, pts, '#c4c0a8', 4.6 * k, 0.75); P.stroke(g, pts, '#14150f', 2 * k, 0.95); break; // spoil thrown up either side of a dark cut
     case 'water': P.polyPath(g, pts); g.fillStyle = '#2a2f29'; g.fill(); P.stroke(g, [...pts, pts[0]], 'rgba(205,208,192,0.55)', 1.2 * k); break;
+    case 'reef': // the coral a little under the surface, pale on the print, with the surf breaking white round its edge
+      P.polyPath(g, pts); g.fillStyle = 'rgba(178,184,166,0.62)'; g.fill();
+      P.stroke(g, [...pts, pts[0]], 'rgba(240,240,230,0.3)', 7 * k); P.stroke(g, [...pts, pts[0]], 'rgba(246,246,238,0.9)', 1.8 * k, 1, [3 * k, 3 * k]); break;
     default: if (closed) {
       g.save();
       if (type === 'camp') { // tent lines: rows of small pale roofs
@@ -102,7 +105,7 @@ function ground(b, dem, L) {
   P.water(g, b, dem, L, { fill: '#2a2f29', line: 'rgba(205,208,192,0.55)', lw: 1.2, liningColor: '#c8cbbd', liningWidth: 0.6, lining: [[3.5, 0.22], [8, 0.1]] });
   g.globalCompositeOperation = 'multiply'; g.drawImage(P.woodsSheet(b, L, { lo: 0.3, hi: 0.36, color: [92, 98, 82], alpha: 0.9, edge: 6 }), 0, 0); g.globalCompositeOperation = 'source-over';
   P.stampTrees(g, crowns(), P.treePoints(b, dem, L, { scale: 1.6, lo: 0.3, hi: 0.36 }));
-  P.bakeFeatures(g, b, L, feature, ['creek', 'fence']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'fence']);
   P.bakeFeatures(g, b, L, feature, ['road', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   for (const f of b.features ?? []) if (f.at && !f.type && /farm|house|court|church|meeting|mill|tavern|store|hall/i.test(f.name ?? '')) { // the roofs the name stands for
     const k = Math.max(0.3, L.pxm), x = L.x(f.at[0]), y = L.y(f.at[1]) + 14 * k; // about 12 m by 9, never under a few pixels
@@ -480,6 +483,44 @@ function air(ctx, V, f, clock, D) {
   ctx.restore();
 }
 
+// ---------- landings ----------
+
+// An amphibious landing (docs/adr/0025-amphibious-landings.md): each craft in plan as a ship's hull is, dark inside its
+// side's chinagraph, never under a dozen pixels long. An LVT is a box on its tracks; a boat is square at the ramp and the
+// transom, its well open. Running in or out it trails a wake; stopped on a reef the surf breaks white over its bow. Men in
+// the water wear a pale ring of disturbed water; men on the beach are specks as every unit's men are.
+const CRAFT_M = { lvt: [8, 0.42, 12], boat: [11, 0.32, 13] }; // [length in m, beam over length, the shortest drawn in px]
+function landing(ctx, V, f, D) {
+  const [m, beam, min] = CRAFT_M[D.kind], len = Math.max(min, m * V.z), b = (len * beam) / 2, wax = cur.sheet.looks.get(V.B.sides[D.side]).wax, lvt = D.kind === 'lvt';
+  const night = V.dark > 0.5, foam = 'rgba(236,235,226,0.7)';
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < D.nCraft; i++) {
+    const o = 4 * i, st = D.craft[o + 3];
+    ctx.save(); ctx.translate(V.sx(D.craft[o]), V.sy(D.craft[o + 1])); ctx.rotate((D.craft[o + 2] * Math.PI) / 180);
+    ctx.strokeStyle = foam; ctx.lineWidth = 1.2; ctx.beginPath();
+    if (st !== 1) { const wl = Math.max(10, len * 0.9); for (const k of [-1, 1]) { ctx.moveTo(k * b, len / 2); ctx.lineTo(k * (b + wl * 0.35), len / 2 + wl); } ctx.moveTo(-b - 1, -len / 2 + 2); ctx.quadraticCurveTo(0, -len / 2 - 4, b + 1, -len / 2 + 2); }
+    else if (!lvt) { ctx.moveTo(-b - 4, -len / 2 - 1); ctx.quadraticCurveTo(0, -len / 2 - 7, b + 4, -len / 2 - 1); } // hung on the reef: the surf over its ramp
+    ctx.stroke();
+    for (const [dx, dy, lw, style] of [[1, 1.5, 2.6, 'rgba(0,0,0,0.45)'], [0, 0, 1.4, wax]]) {
+      ctx.beginPath();
+      if (lvt) ctx.roundRect(-b + dx, -len / 2 + dy, 2 * b, len, b * 0.6); else { ctx.moveTo(-b * 0.85 + dx, -len / 2 + dy); ctx.lineTo(b * 0.85 + dx, -len / 2 + dy); ctx.lineTo(b + dx, len / 2 + dy); ctx.lineTo(-b + dx, len / 2 + dy); ctx.closePath(); }
+      if (!dx) { ctx.fillStyle = 'rgba(16,17,13,0.85)'; ctx.fill(); }
+      ctx.lineWidth = lw; ctx.strokeStyle = style; ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(120,124,110,0.9)'; // the open well the men stand in
+    ctx.fillRect(-b * 0.5, lvt ? -len * 0.2 : -len * 0.36, b, lvt ? len * 0.42 : len * 0.62);
+    if (lvt) { ctx.fillStyle = wax; ctx.fillRect(-b, -len / 2 + 2, 1.2, len - 4); ctx.fillRect(b - 1.2, -len / 2 + 2, 1.2, len - 4); } // its tracks
+    ctx.restore();
+  }
+  const d = Math.max(2.4, 1.8 * V.z), r = Math.max(4.5, d * 1.8);
+  ctx.beginPath();
+  for (let i = 0; i < D.nMen; i++) if (D.men[3 * i + 2]) { const x = V.sx(D.men[3 * i]), y = V.sy(D.men[3 * i + 1]); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
+  ctx.lineWidth = 1.5; ctx.strokeStyle = foam; ctx.stroke();
+  ctx.fillStyle = night ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.9)';
+  for (let i = 0; i < D.nMen; i++) ctx.fillRect(V.sx(D.men[3 * i]) - d / 2, V.sy(D.men[3 * i + 1]) - d / 2, d, d);
+  ctx.restore();
+}
+
 // ---------- the bar ----------
 
 // The sector clock: red, yellow and blue five-minute sectors round the dial, with its hands at the battle's time.
@@ -531,6 +572,7 @@ export default {
   over,
   fire,
   air,
+  landing,
   ambient(el) { // the lamp: a warm pool over the table falling off into the dark room, swaying a little on its flex (CSS)
     el.innerHTML = '<div class="lamp"></div>';
     el.firstChild.style.backgroundImage = `${P.grainURL(256, 31, [24, 22, 16], r => r * 46)}, var(--lamp)`;
@@ -563,6 +605,8 @@ export default {
       skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',
       airstrike: () => 'Air attack: dive bombers over the target, and their bombs bursting.',
       drop: b => `Airborne landing: Dakotas over the zone, a parachute for every ${b.menPerDot} men or a Horsa glider, and the men making for their unit.`,
+      landing: b => `Amphibious landing: amtracs (LVTs) and landing boats running in with their wakes, a boat hung on the reef in the surf, and the men wading ashore, a speck for every ${b.menPerDot} men, ringed while in the water.`,
+      reef: () => 'Reef: coral just under the surface, the surf breaking round its edge. A boat cannot cross it; an LVT can.',
       rout: () => 'Broken and running: the box broken and knocked askew, its counter faded.',
       surrender: () => 'Surrendered: grey and struck through.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s chinagraph.`,
@@ -588,6 +632,14 @@ export default {
         g.fillStyle = 'rgba(18,20,14,0.85)'; for (const [x, y] of [[36, 23], [44, 25], [50, 22], [58, 24]]) g.fillRect(x - 1.1, y - 1.1, 2.2, 2.2);
         const at = { sx: x => x, sy: y => y }, craft = Float32Array.of(17, 14, 70);
         for (let p = 1; p < 3; p++) fleet(g, at, DAKOTA, craft, 1, XYH, 26, PASS[p]);
+      },
+      landing: (g, sheet, side) => { // a boat on the reef's edge in the surf, an LVT running in, and men wading between
+        g.fillStyle = '#2a2f29'; g.fillRect(0, 0, 64, 28); g.fillStyle = 'rgba(178,184,166,0.62)'; g.fillRect(0, 0, 40, 28);
+        P.stroke(g, [[40, 0], [40, 28]], 'rgba(246,246,238,0.9)', 1.8, 1, [3, 3]);
+        const V = { sx: x => x, sy: y => y, z: 0, dark: 0, B: { sides: { s: side } } };
+        const frame = (kind, craft, men) => ({ kind, side: 's', craft: Float32Array.from(craft), nCraft: craft.length / 4, men: Float32Array.from(men), nMen: men.length / 3 });
+        landing(g, V, null, frame('boat', [46, 10, 270, 1], [32, 8, 1, 24, 17, 1, 17, 7, 1, 7, 14, 0]));
+        landing(g, V, null, frame('lvt', [57, 22, 270, 0], []));
       },
     },
     extra: (b, sheet) => [

@@ -19,6 +19,7 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, pts, INK, 5.5 * k, 0.95); P.stroke(g, pts, COAST, 2.4 * k); break;
     case 'trench': P.stroke(g, pts, INK, 3.5 * k, 0.9); P.stroke(g, pts, COAST, 1.4 * k); break;
     case 'water': P.polyPath(g, pts); g.fillStyle = SEA; g.fill(); P.stroke(g, [...pts, pts[0]], INK, 1.3 * k); break;
+    case 'reef': P.polyPath(g, pts); g.globalAlpha = 0.5; g.fillStyle = SEA; g.fill(); g.globalAlpha = 1; P.stroke(g, [...pts, pts[0]], INK, 1 * k, 1, [2 * k, 3 * k]); break; // shoal water, its edge pecked
     default: if (closed) { // redoubt, battery, ship, camp
       const fill = { ship: INK, camp: 'rgba(238,233,216,0.5)' }[type] ?? COAST;
       P.polyPath(g, pts); g.fillStyle = fill; g.fill();
@@ -58,7 +59,7 @@ export function ground(b, T) {
     for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2; g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * size * 1.5, cy + Math.sin(a) * size * 1.5); }
     g.globalAlpha = 0.16; g.stroke(); g.globalAlpha = 1;
   }
-  P.bakeFeatures(g, b, L, feature, ['creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   return { layer: cv, iv, L };
 }
 

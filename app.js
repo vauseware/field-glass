@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -293,7 +293,7 @@ function step(dt) {
     if (playing && p && p.fire > 0 && p.state !== 'surrender') emit(u, p, shape(u, p, B.menPerDot), dt);
   }
   if (playing) airClock += dt;
-  if (playing) for (const f of B.features ?? []) if (f.type === 'airstrike' && t >= f.from && t < f.until) bombs(f, dt);
+  if (playing) for (const f of B.features ?? []) if ((f.type === 'airstrike' || f.type === 'gunfire') && t >= f.from && t < f.until) (f.type === 'gunfire' ? salvos : bombs)(f, dt);
   if (playing) for (const f of B.features ?? []) { // burning town or ship: a standing pall of smoke while the feature is active
     if (f.type !== 'smoke' || (f.from != null && t < f.from) || (f.until != null && t >= f.until)) continue;
     const wind = B.wind ?? { x: 0.8, y: 0.3 }, sp = f.spread ?? 60;
@@ -410,6 +410,7 @@ function draw() {
   skin.under?.(ctx, V);
   drawFeatures(); drawFallen();
   drawNight(); // the ground darkens; the regiments stay readable above it
+  for (const f of B.features ?? []) if (skin.landing && f.sea && t >= f.sea[0] && t < f.sea[1]) skin.landing(ctx, V, f, landingAt(f, t)); // under the units and their labels
   const labels = drawUnits();
   drawSmoke(); drawLabels(labels);
   for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) skin.air(ctx, V, f, airClock, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
@@ -425,7 +426,7 @@ function drawFeatures() {
     if ((f.from != null && t < f.from) || (f.until != null && t >= f.until)) continue;
     const pts = f.pts ?? f.poly;
     if (pts && !isStatic(f)) skin.feature(ctx, f.type, pts.map(([x, y]) => [w2sx(x), w2sy(y)]), k, !!f.poly);
-    if (f.name && f.at && !f.air) {
+    if (f.name && f.at && !f.air && f.type !== 'gunfire') {
       const x = w2sx(f.at[0]), y = w2sy(f.at[1]);
       if (x < -300 || x > W + 300 || y < -60 || y > H + 60) continue;
       const w = skin.placeName(ctx, f, x, y) + 6;
@@ -536,6 +537,25 @@ function bombs(f, dt) {
       Object.assign(q, { x, y, age: 0, side: null, dx: 0, dy: 1, art: true, k: Math.random(), life: 0.3 + Math.random() * 0.15, r: 24 + Math.random() * 10 });
     }
   }
+}
+
+// Naval gunfire (docs/adr/0025-amphibious-landings.md): a salvo every second or so of play while it lasts, its shells
+// bursting together round an aim point within `spread` of the target, each a gun's flash and a tall column of dust and
+// smoke. Each salvo sends a `fieldglass:cue` event on window, { kind: 'salvo', x, y, shells }, for battle sound to hear.
+const salvoWait = new WeakMap();
+function salvos(f, dt) {
+  const wait = (salvoWait.get(f) ?? Math.random()) - dt;
+  if (wait > 0) return void salvoWait.set(f, wait);
+  salvoWait.set(f, 0.9 + Math.random() * 0.7);
+  const wind = B.wind ?? { x: 0.8, y: 0.3 }, sp = f.spread ?? 150, shells = f.salvo ?? 4;
+  const a = Math.random() * 2 * Math.PI, d = sp * Math.sqrt(Math.random()), ax = f.at[0] + Math.cos(a) * d, ay = f.at[1] + Math.sin(a) * d;
+  for (let i = 0; i < shells; i++) {
+    const x = ax + (Math.random() - 0.5) * Math.min(80, sp * 0.4), y = ay + (Math.random() - 0.5) * Math.min(80, sp * 0.4);
+    for (let j = 0; j < 6 && smoke.length < 2500; j++) smoke.push({ x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 14, vx: wind.x * 1.5 + Math.random() - 0.5,
+      vy: wind.y * 1.5 + Math.random() - 0.5, age: 0, life: (4 + Math.random() * 3) * sheet.smoke.life, r0: 10, r1: 45, k: Math.random() });
+    if (popN < 400) Object.assign((pops[popN++] ??= {}), { x, y, age: 0, side: null, dx: 0, dy: 1, art: true, k: Math.random(), life: 0.5 + Math.random() * 0.2, r: 20 + Math.random() * 8 });
+  }
+  dispatchEvent(new CustomEvent('fieldglass:cue', { detail: { kind: 'salvo', x: ax, y: ay, shells } }));
 }
 
 function drawPops() {
@@ -711,6 +731,9 @@ const LEGEND_TEXT = {
   ships: () => 'Ships: a hull for each ship, its bow the way it heads; a wake when under way.',
   airstrike: () => 'Air attack: bombs bursting round the target.',
   drop: b => `Airborne landing: aircraft over the zone, a canopy for every ${b.menPerDot} men or a glider each, and the men making for their unit.`,
+  landing: b => `Amphibious landing: landing craft running in, a boat stopped on the reef, and the men wading ashore, a mark for every ${b.menPerDot} men.`,
+  reef: () => 'Reef: a boat cannot cross it while it stands; an LVT can.',
+  gunfire: () => 'Naval gunfire: salvos from the ships offshore bursting on the shore.',
   skirmish: () => 'Skirmishers and open order: a chain of small pieces, one thin rank.',
   charge: () => 'A charge: the point doubled.',
   retreat: () => 'Withdrawing: the point hollow.',
@@ -728,6 +751,7 @@ const LEGEND_TEXT = {
 const FEATURE_SWATCH = { // where each feature sits in its 64 × 28 swatch
   road: [[4, 16], [30, 13], [60, 15]], creek: [[4, 18], [24, 12], [44, 16], [60, 11]], fence: [[4, 14], [60, 14]], works: [[4, 18], [24, 10], [60, 14]], trench: [[4, 10], [30, 18], [60, 14]],
   redoubt: [[14, 23], [14, 9], [26, 5], [38, 5], [50, 9], [50, 23]], camp: [[6, 6], [58, 6], [58, 22], [6, 22]], ship: [[6, 10], [54, 10], [60, 16], [50, 22], [10, 22]],
+  reef: [[0, 6], [40, 3], [64, 8], [64, 24], [36, 21], [0, 25]],
 };
 
 // A 64 × 28 swatch drawn by the skin on its own ground, at twice the pixels for sharp screens.
@@ -785,11 +809,15 @@ function buildLegend(b) {
       g.globalAlpha = 1; g.drawImage(sheet.flash, 14, 9, 14, 14);
     }), say('fire')],
     ...(L.extra?.(b, sheet) ?? []).map(([draw, text]) => [swatch(g => draw(g, s0, sheet)), text]),
-    ...['redoubt', 'works', 'trench', 'camp', 'ship', 'road', 'creek', 'fence'].filter(k => feats.has(k)).map(k =>
-      [swatch(g => skin.feature(g, k, FEATURE_SWATCH[k], 0.8, ['redoubt', 'camp', 'ship'].includes(k))), say(k)]),
+    ...['redoubt', 'works', 'trench', 'camp', 'ship', 'reef', 'road', 'creek', 'fence'].filter(k => feats.has(k)).map(k =>
+      [swatch(g => skin.feature(g, k, FEATURE_SWATCH[k], 0.8, ['redoubt', 'camp', 'ship', 'reef'].includes(k))), say(k)]),
     (b.water != null || feats.has('water')) && [swatch(g => L.swatch.water(g, sheet)), say('water')],
     feats.has('airstrike') && L.swatch.airstrike && [swatch(g => L.swatch.airstrike(g, sheet)), say('airstrike')],
     feats.has('drop') && L.swatch.drop && [swatch(g => L.swatch.drop(g, sheet)), say('drop')],
+    feats.has('landing') && L.swatch.landing && [swatch(g => L.swatch.landing(g, sheet, s0)), say('landing')],
+    feats.has('gunfire') && [swatch(g => { // a salvo bursting: three flashes in their dust
+      for (const [x, y, r] of [[20, 15, 16], [33, 10, 18], [44, 17, 15]]) { g.globalAlpha = sheet.smoke.alpha; g.drawImage(sheet.smoke.sprites[x % 4], x - r * 0.8, y - r, r * 1.6, r * 1.6); g.globalAlpha = 1; g.drawImage(sheet.flash, x - r / 2, y - r / 2, r, r); }
+    }), say('gunfire')],
     b.fields?.length && [swatch(g => L.swatch.field(g, sheet)), say('field')],
     b.trees?.density && [swatch(g => L.swatch.woods(g, sheet)), say('woods')],
     [swatch(g => L.swatch.contours(g, sheet)), say('contours')],

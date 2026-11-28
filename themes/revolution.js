@@ -20,6 +20,7 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, pts, INK, 7 * k, 0.9); P.stroke(g, pts, '#d8bd85', 3.5 * k); P.stroke(g, pts, INK, 0.7 * k, 0.6, [2 * k, 2 * k]); break;
     case 'trench': P.stroke(g, pts, INK, 5 * k, 0.85); P.stroke(g, pts, '#c4a574', 2.2 * k); break;
     case 'water': P.polyPath(g, pts); g.fillStyle = '#9fb4bd'; g.fill(); P.stroke(g, [...pts, pts[0]], '#2c4660', 1.4 * k); break;
+    case 'reef': P.polyPath(g, pts); g.globalAlpha = 0.5; g.fillStyle = '#9fb4bd'; g.fill(); g.globalAlpha = 1; P.stroke(g, [...pts, pts[0]], '#2c4660', 1 * k, 1, [2 * k, 3 * k]); break; // shoal water, its edge pecked
     default: if (closed) { // redoubt, battery, ship, camp: an inked outline, hatched for earth and timber
       const fill = { ship: '#5a4030', camp: 'rgba(250,240,215,0.55)' }[type] ?? '#d8bd85';
       P.polyPath(g, pts); g.fillStyle = fill; g.fill();
@@ -63,7 +64,7 @@ function build(b, T, dpr) {
   g.drawImage(P.woodsSheet(b, L, { lo: 0.3, hi: 0.52, color: [96, 112, 52], alpha: 0.3 }), 0, 0);
   const stamps = treeStamps();
   P.stampTrees(g, stamps, P.treePoints(b, dem, L, { scale: 1.1, lo: 0.3, hi: 0.52 }));
-  P.bakeFeatures(g, b, L, feature, ['creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'road', 'fence', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   // Layer px per screen px at the chapters' usual framing (the camera's working zoom), never under a layer px.
   const views = b.events.map(e => e.view ?? b.extent * 0.6).sort((p, r) => p - r), q = Math.max(0.7, (L.pxm * (views[views.length >> 1] ?? b.extent)) / 1100);
   const bySide = new Map();
