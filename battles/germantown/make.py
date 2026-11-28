@@ -3,8 +3,9 @@
 # Hill (-2827,3009) through Mount Airy, the Chew house (-632,-381) and Market Square (206,-1737) to the lower town; the
 # Wissahickon gorge and its mouth on the Schuylkill, where Armstrong came down the Ridge road; the Limekiln road and
 # Luken's Mill, where Greene came in; and the Old York road on the east edge. Places are kept in latitude and longitude
-# and converted once. Every fact is from the research note on issue #174, which read its sources through search
-# summaries; the strengths below division level are derived from the column totals and good to about a third.
+# and converted once. Every fact is from the second research note on issue #174, which read the letters, journals,
+# returns and the period sketch map themselves; the strengths below division level are shared out of the division
+# totals and good to about a third.
 import json, math, re
 HERE = "battles/germantown/"
 LAT0, LON0 = 40.05, -75.175
@@ -31,9 +32,11 @@ PLACES = {
 P = {k: M(*v) for k, v in PLACES.items()}
 CH, ALLEN, CLIV, MS, GRUM = P['chestnut_hill'], P['allen'], P['cliveden'], P['market'], P['grumblethorpe']
 BILLMEYER = (-700, -280)   # 6505 Germantown Ave, a block up the avenue from the Chew house
-BRETHREN = (-800, -150)    # the Church of the Brethren site north of Sharpnack Street, where Nash was struck
-LUKENS = (1384, -1474)     # the DEM's Wingohocking 1.2 km from Market Square, "three quarters of a mile along Church Lane"
+BRETHREN = (-800, -150)    # the Church of the Brethren site north of Sharpnack Street, above the Chew house, where Nash was struck
+LUKENS = (1744, -664)      # "just one mile N. E. from Market Square" (Ward): the DEM's eastern branch of the Wingohocking, 1.9 km off
 VANDERIN = (-2486, -3746)  # the DEM's Wissahickon 300 m above its mouth, where the Ridge road crosses
+# Church Lane carries School House Lane on across the street: the camp line "crossed at Right Angles" (Howe)
+YORK_CHURCH = (2892, -200)  # where Church Lane, run on from the mill, meets the Old York road
 
 # ---- geography: lines ----
 # Creeks: D8 flow paths on the grid (priority-flood fill), every fourth cell. The Wingohocking has been in a
@@ -45,15 +48,19 @@ WISSAHICKON = [(-4331, 3319), (-4219, 3049), (-4106, 2779), (-4264, 2509), (-412
 CRESHEIM = [(-956, 3431), (-821, 3161), (-934, 2891), (-1114, 2621), (-1316, 2396), (-1474, 2149), (-1721, 1924), (-1969, 1676), (-2149, 1474), (-2239, 1204), (-2284, 934),
             (-2351, 664), (-2621, 461), (-2891, 394), (-3161, 281), (-3341, 101)]
 WINGOHOCKING = [(-1024, 1204), (-776, 1339), (-506, 1159), (-259, 956), (-101, 686), (-34, 416), (101, 169), (259, -101), (371, -371), (506, -641), (461, -911), (461, -1181),
-                (574, -1406), (844, -1451), (1114, -1429), LUKENS, (1654, -1496), (1654, -1744), (1721, -2014), (1856, -2284), (2036, -2554), (2171, -2824), (2441, -2959),
+                (574, -1406), (844, -1451), (1114, -1429), (1384, -1474), (1654, -1496), (1654, -1744), (1721, -2014), (1856, -2284), (2036, -2554), (2171, -2824), (2441, -2959),
                 (2711, -2959), (2981, -3004), (3251, -3229), (3499, -3296), (3769, -3296), (4039, -3499), (4219, -3769), (4421, -3949), (4489, -3971)]
-# Roads: Germantown Road through its anchors; the rest placed from the note's descriptions, 300 to 400 m.
+# The eastern branch, the one Luken's Mill stood on (the period sketch draws the mill on a second creek from the north)
+EAST_BRANCH = [(-641, 2396), (-461, 2284), (-304, 2126), (-124, 2036), (56, 1946), (236, 1811), (371, 1631), (506, 1451), (686, 1339), (866, 1271), (1024, 1114), (1091, 934),
+               (1091, 754), (1159, 574), (1271, 394), (1316, 214), (1429, 79), (1474, -101), (1586, -259), (1654, -416), (1699, -596), LUKENS, (1811, -776), (1969, -956),
+               (2081, -1136), (2194, -1316), (2194, -1496), (2104, -1654), (2059, -1834), (1991, -2014), (1856, -2194), (1879, -2374), (2036, -2554), (2126, -2734), (2261, -2914), (2441, -2959)]
+# Roads: Germantown Road through its anchors; the rest placed from the sources' descriptions, 300 to 400 m.
 GT_NW, GT_SE, BETH_N, LIME_N, YORK_N = (-4500, 4250), (2659, -4500), (-2550, 4500), (1150, 4500), (4100, 4500)
 GERMANTOWN = [GT_NW, CH, ALLEN, CLIV, MS, GRUM, GT_SE]
 BETHLEHEM = [CH, (-2650, 3800), BETH_N]
 LIMEKILN = [LIME_N, (1250, 1500), LUKENS]
-YORK = [YORK_N, (3300, 1500), P['york_5501'], (2300, -4500)]
-CHURCH = [MS, (800, -1560), LUKENS, (2000, -1460), P['york_5501']]
+YORK = [YORK_N, (3300, 1500), YORK_CHURCH, P['york_5501'], (2300, -4500)]
+CHURCH = [MS, LUKENS, YORK_CHURCH]
 SCHOOL = [MS, (-2300, -3650)]
 RIDGE = [(-4500, -1900), (-3600, -2700), (-2900, -3450), VANDERIN, (-2000, -4100), (-1700, -4500)]
 def label_on(pts, i, off=90):  # a label beside segment i of a line, along it, `off` metres to its right-hand side
@@ -70,9 +77,10 @@ features = [
     dict(type="creek", name="Wissahickon Creek", pts=WISSAHICKON, **label_on(WISSAHICKON, 12, -110)),
     dict(type="creek", name="Cresheim Creek", pts=CRESHEIM, **label_on(CRESHEIM, 7, 90)),
     dict(type="creek", name="Wingohocking Creek (in a sewer since 1879)", pts=WINGOHOCKING, **label_on(WINGOHOCKING, 22, 110)),
+    dict(type="creek", name="east branch of the Wingohocking", pts=EAST_BRANCH, **label_on(EAST_BRANCH, 9, -100)),
     dict(type="road", name="Germantown Road", pts=GERMANTOWN, **label_on(GERMANTOWN, 2, -120)),
     dict(type="road", name="Bethlehem road", pts=BETHLEHEM), dict(type="road", name="Limekiln road", pts=LIMEKILN, **label_on(LIMEKILN, 0, 110)),
-    dict(type="road", name="Old York road", pts=YORK, **label_on(YORK, 0, 110)), dict(type="road", name="Church Lane", pts=CHURCH, **label_on(CHURCH, 3, -90)),
+    dict(type="road", name="Old York road", pts=YORK, **label_on(YORK, 0, 110)), dict(type="road", name="Church Lane", pts=CHURCH, **label_on(CHURCH, 0, 90)),
     dict(type="road", name="School House Lane", pts=SCHOOL, **label_on(SCHOOL, 0, 90)), dict(type="road", name="Ridge road", pts=RIDGE, **label_on(RIDGE, 0, 110)),
     dict(name="Chestnut Hill", at=[CH[0] + 260, CH[1] + 40]), dict(name="Mount Airy, Allen's house (about here)", at=[ALLEN[0] - 120, ALLEN[1] + 110]),
     dict(name="the Chew house", at=[CLIV[0] + 210, CLIV[1] - 90]), dict(name="Billmeyer house", at=[BILLMEYER[0] - 190, BILLMEYER[1] + 30]),
@@ -88,46 +96,46 @@ assert wet((-3800, -3130)), "the river's name is on land"
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
 # Totals: about 11,000 Americans (8,000 regulars, 3,000 militia, 200 horse) and about 9,000 British and Hessians. The
-# strengths of Sullivan's and Greene's divisions and Armstrong's militia are the order of battle's; the rest are shared
-# out of the totals and good to about a third either way.
+# division strengths are McGuire's, as the order of battle gives them; each is shared among its brigades by their
+# regiments, good to about a third. Armstrong's 1,000 is Sullivan's figure, the jägers' 300 their own journal's.
 OOB = [
-    # the right column, Sullivan's, with Washington: down the Bethlehem road to Chestnut Hill and Germantown Road
-    ("conway", "american", "Conway", "Conway's brigade, at the head of the right column; one of its regiments and one of the 2nd Maryland Brigade went ahead against the picket at Allen's house", "Brig. Gen. Thomas Conway", "infantry", 800, {}),
-    ("md1", "american", "1st Md.", "1st Maryland Brigade of Sullivan's division: the 1st, 3rd and 7th Maryland", "Col. John Hoskins Stone", "infantry", 500, {}),
-    ("md2", "american", "2nd Md.", "2nd Maryland Brigade of Sullivan's division", "Maj. Gen. John Sullivan (division)", "infantry", 500, {}),
-    ("pa1", "american", "Wayne", "Wayne's division, its first Pennsylvania brigade, on Sullivan's left", "Brig. Gen. Anthony Wayne", "infantry", 500, {}),
-    ("pa2", "american", "Wayne's 2nd", "Wayne's division, its second Pennsylvania brigade", "Brig. Gen. Anthony Wayne", "infantry", 500, {}),
-    ("nash", "american", "Nash", "North Carolina brigade, Stirling's reserve; Nash was struck by a cannonball in the retreat and died three days later", "Brig. Gen. Francis Nash", "infantry", 900, {}),
-    ("maxwell", "american", "Maxwell", "New Jersey brigade, Stirling's reserve, sent to storm the Chew house", "Brig. Gen. William Maxwell", "infantry", 700, {}),
-    ("knox", "american", "Knox", "Knox's four 3-pounders before the Chew house; Proctor's and McClanachan's batteries joined them", "Brig. Gen. Henry Knox", "artillery", 60, dict(guns=4)),
-    ("horse", "american", "Light horse", "Continental light dragoons, about 200; McLane's light horse scattered the pickets at the front", "", "cavalry", 200, {}),
+    # the right column, Sullivan's, with Washington: down the Skippack road over Chestnut Hill into Germantown
+    ("conway", "american", "Conway", "Conway's Pennsylvania brigade, at the head of the right column; one of its regiments and one of the 2nd Maryland Brigade went ahead against the picket at Allen's house, then it filed off to the right", "Brig. Gen. Thomas Conway", "infantry", 615, {}),
+    ("md1", "american", "1st Md.", "1st Maryland Brigade of Sullivan's division: the 1st, 3rd and 7th Maryland and the 1st Delaware", "Col. John Hoskins Stone", "infantry", 500, {}),
+    ("md2", "american", "2nd Md.", "2nd Maryland Brigade of Sullivan's division: the 2nd, 4th and 6th Maryland and Hazen's regiment, on the division's left", "Col. Moses Hazen", "infantry", 500, {}),
+    ("pa1", "american", "Wayne", "1st Pennsylvania Brigade of Wayne's division, east of the road on Sullivan's left", "Col. Thomas Hartley (Brig. Gen. Anthony Wayne, division)", "infantry", 770, {}),
+    ("pa2", "american", "Wayne's 2nd", "2nd Pennsylvania Brigade of Wayne's division", "Col. Richard Humpton", "infantry", 615, {}),
+    ("nash", "american", "Nash", "North Carolina brigade, Stirling's reserve; Nash was struck by a shot from the British guns leading it into action above the Chew house, and died of the wound", "Brig. Gen. Francis Nash", "infantry", 800, {}),
+    ("maxwell", "american", "Maxwell", "New Jersey brigade, Stirling's reserve, sent with four guns against the Chew house; its two regiments there lost 46", "Brig. Gen. William Maxwell", "infantry", 400, {}),
+    ("knox", "american", "Knox", "Four guns, six-pounders, brought within musket shot of the Chew house; Knox urged that it be taken, not passed", "Brig. Gen. Henry Knox", "artillery", 60, dict(guns=4)),
+    ("horse", "american", "Light horse", "Continental light dragoons, about 200: McLane's party took the picket's sentries, Moylan's regiment watched the right, Bland's covered the retreat", "", "cavalry", 200, {}),
     # the left column, Greene's: down the Limekiln road to Luken's Mill
-    ("mcdougall", "american", "McDougall", "McDougall's brigade, at the head of the left column, then on its left", "Brig. Gen. Alexander McDougall", "infantry", 900, {}),
-    ("greene", "american", "Greene", "Greene's division, the centre of the left column", "Maj. Gen. Nathanael Greene", "infantry", 1100, {}),
-    ("va9", "american", "9th Va.", "9th Virginia, of Greene's division: it reached Market Square and about 400 were taken on Kelly's Hill", "Col. George Mathews (captured)", "infantry", 400, {}),
-    ("woodford", "american", "Woodford", "Woodford's brigade of Stephen's division, which turned on the Chew house from the east", "Brig. Gen. William Woodford", "infantry", 600, {}),
-    ("scott", "american", "Scott", "Scott's brigade of Stephen's division, on the right of the left column", "Brig. Gen. Charles Scott", "infantry", 600, {}),
+    ("mcdougall", "american", "McDougall", "McDougall's Connecticut brigade, on the left of the left column; rough ground carried it east, out of the action", "Brig. Gen. Alexander McDougall", "infantry", 1000, {}),
+    ("greene", "american", "Greene", "Greene's own division, under Muhlenberg, east of the Limekiln road, less the 9th Virginia", "Brig. Gen. Peter Muhlenberg (Maj. Gen. Nathanael Greene, wing)", "infantry", 1330, {}),
+    ("va9", "american", "9th Va.", "9th Virginia, of Muhlenberg's brigade: it reached the market house and was cut off; Mathews, wounded, surrendered with about a hundred men", "Col. George Mathews (captured)", "infantry", 170, {}),
+    ("woodford", "american", "Woodford", "Woodford's brigade of Stephen's division, west of the Limekiln road; it bore right to the Chew house and its guns fired on it from the east", "Woodford absent, wounded at Brandywine", "infantry", 857, {}),
+    ("scott", "american", "Scott", "Scott's brigade of Stephen's division, next to Greene's", "Brig. Gen. Charles Scott (Maj. Gen. Adam Stephen, division)", "infantry", 643, {}),
     # the militia on the flanks
-    ("armstrong", "american", "Armstrong", "Pennsylvania militia, with guns, down the Ridge road", "Maj. Gen. John Armstrong", "militia", 1500, {}),
-    ("smallwood", "american", "Smallwood", "Maryland militia, down the Old York road", "Brig. Gen. William Smallwood", "militia", 900, {}),
+    ("armstrong", "american", "Armstrong", "Pennsylvania militia, with field guns, down the Ridge road to the Wissahickon at Vanderin's mill", "Maj. Gen. John Armstrong", "militia", 1000, {}),
+    ("smallwood", "american", "Smallwood", "Maryland militia, by the Old York road against the rear of the British right", "Brig. Gen. William Smallwood", "militia", 900, {}),
     ("forman", "american", "Forman", "New Jersey militia, with Smallwood", "Brig. Gen. David Forman", "militia", 600, {}),
     # Howe's army at Germantown: the outposts at the head of the village
-    ("li2", "british", "2nd Light Inf.", "2nd Light Infantry battalion, posted at the head of the village, its picket at Allen's house; 73 casualties, the most of any British unit", "", "light_infantry", 500, {}),
-    ("r40", "british", "40th", "40th Foot, camped by the Chew house, less the six companies Musgrave put into it", "Lt. Col. Thomas Musgrave", "infantry", 180, {}),
-    ("chew", "british", "40th, Chew house", "Six companies of the 40th Foot in the Chew house, about 120 (at most 200); they lost 2 killed and 26 wounded", "Lt. Col. Thomas Musgrave", "infantry", 120, {}),
-    # the right wing, Grant's, along Church Lane
-    ("li1", "british", "1st Light Inf.", "1st Light Infantry battalion, its pickets behind hasty fieldworks at Luken's Mill", "", "light_infantry", 500, {}),
-    ("bde1", "british", "1st Brigade", "1st Brigade, Grant's right wing", "Maj. Gen. James Grant", "infantry", 1000, {}),
-    ("bde2", "british", "2nd Brigade", "2nd Brigade, Grant's right wing; Grant struck Sullivan's left with its 5th and 55th Foot", "Maj. Gen. James Grant", "infantry", 900, {}),
-    ("guards", "british", "Guards", "Brigade of Guards, on the far right next to the Queen's Rangers", "Brig. Gen. Edward Mathew", "infantry", 1000, {}),
-    ("rangers", "british", "Queen's Rangers", "Queen's American Rangers, on the far right", "", "light_infantry", 400, {}),
+    ("li2", "british", "2nd Light Inf.", "2nd Light Infantry battalion, fourteen light companies, at the head of the village; its picket with two six-pounders at Allen's house; it lost 73, the most of any British unit", "Maj. John Maitland", "light_infantry", 500, {}),
+    ("r40", "british", "40th", "40th Foot, camped by the Chew house, less the six companies Musgrave put into it; the regiment lost 4 killed, 29 wounded and 3 missing", "Lt. Col. Thomas Musgrave", "infantry", 180, {}),
+    ("chew", "british", "40th, Chew house", "Six companies of the 40th Foot in the Chew house, about 120 men; they held it until Grey came up", "Lt. Col. Thomas Musgrave", "infantry", 120, {}),
+    # the right wing, Grant's, along Church Lane at right angles to the street
+    ("li1", "british", "1st Light Inf.", "1st Light Infantry battalion, fourteen light companies, out in front of the right wing by Luken's Mill; with the 4th Foot it held", "Lt. Col. Robert Abercromby", "light_infantry", 500, {}),
+    ("bde1", "british", "1st Brigade", "1st Brigade: the 4th, 28th and 49th Foot; the 4th lost 68", "Maj. Gen. James Grant", "infantry", 1000, {}),
+    ("bde2", "british", "2nd Brigade", "2nd Brigade: the 5th, 27th and 55th Foot; the 5th and 55th fought east of the street", "Maj. Gen. James Grant", "infantry", 900, {}),
+    ("guards", "british", "Guards", "Brigade of Guards, two battalions, the right of the line with the 27th and 28th", "Brig. Gen. Edward Mathew", "infantry", 939, {}),
+    ("rangers", "british", "Queen's Rangers", "Queen's American Rangers, out on the right toward the Old York road", "", "light_infantry", 400, {}),
     # the left wing, Knyphausen's, along School House Lane
-    ("bde4", "british", "4th Brigade", "4th Brigade of Knyphausen's left wing; Agnew was killed almost as soon as it came into action", "Brig. Gen. James Agnew (killed)", "infantry", 1100, {}),
-    ("bde3", "british", "3rd Brigade", "3rd Brigade of Knyphausen's left wing; with the 4th, seven British battalions", "Maj. Gen. Charles Grey", "infantry", 1000, {}),
-    ("hessians", "british", "Hessians", "Hessian brigade, three battalions, Knyphausen's left wing", "Maj. Gen. von Stirn", "infantry", 1500, {}),
-    ("jagers", "british", "Jägers", "Hessian jägers, at the Ridge road and School House Lane", "", "light_infantry", 400, {}),
+    ("bde4", "british", "4th Brigade", "4th Brigade: the 33rd, 37th, 46th and 64th Foot; it covered Grey's left, and Agnew was shot following him up the street", "Brig. Gen. James Agnew (killed)", "infantry", 1100, {}),
+    ("bde3", "british", "3rd Brigade", "3rd Brigade: the 15th, 17th and 44th Foot; Grey turned it on the village and relieved the Chew house", "Maj. Gen. Charles Grey", "infantry", 1000, {}),
+    ("hessians", "british", "Hessians", "Hessian regiments du Corps and Donop, formed to support the 4th Brigade's left, and a battalion of grenadiers behind the jägers; not engaged", "Maj. Gen. von Stirn", "infantry", 1500, {}),
+    ("jagers", "british", "Jägers", "Hessian jägers, about 300, at the Wissahickon bridge by Vanderin's mill", "Lt. Col. Ludwig von Wurmb", "light_infantry", 300, {}),
     # from Philadelphia
-    ("grenadiers", "british", "Grenadiers", "Grenadiers from Philadelphia: Cornwallis ordered three battalions up when he heard the firing, came up himself for the end, but the battalions came too late", "Lt. Gen. Lord Cornwallis", "infantry", 1500, {}),
+    ("grenadiers", "british", "Grenadiers", "Two British battalions and one Hessian battalion of grenadiers from Philadelphia, with a squadron of dragoons; they ran most of the way but came too late for the action", "Lt. Gen. Lord Cornwallis", "infantry", 1500, {}),
 ]
 BASE = {row[0]: row for row in OOB}
 
@@ -149,10 +157,12 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
 def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
 def at(id, t, **kw): keys(id, [K(t, last(id), **kw)])  # a change in place
 START, END = "04:00", "11:00"
-CAMP = {  # 04:00: the outposts at the head of the village, the camp along the lanes facing north-west, the jägers at the Ridge road
+CAMP = {  # 04:00: the outposts at the head of the village; the line along School House Lane and Church Lane, at right
+    # angles to the street and facing north-west; the 1st Light Infantry and the Rangers in front of the right; the
+    # jägers on the Wissahickon bridge, which they took when the news came about two
     "li2": ((-1300, 1150), 330), "r40": ((-450, -230), 330), "chew": ((-430, -300), 330),
-    "li1": ((1384, -1330), 0), "bde1": ((950, -1720), 330), "bde2": ((520, -1880), 330), "guards": ((1850, -1700), 330), "rangers": ((2450, -1250), 30),
-    "bde4": ((-113, -1978), 323), "bde3": ((-593, -2339), 323), "hessians": ((-1152, -2760), 323), "jagers": ((-2250, -3550), 290),
+    "li1": ((1450, -640), 340), "bde2": ((436, -1454), 325), "bde1": ((804, -1196), 325), "guards": ((1214, -909), 325), "rangers": ((2650, -950), 30),
+    "bde4": ((-113, -1978), 323), "bde3": ((-593, -2339), 323), "hessians": ((-1152, -2760), 323), "jagers": ((-2400, -3700), 300),
 }
 for id, (p, h) in CAMP.items(): keys(id, [K(START, p, h=h, state="line")])
 ENTRY = {  # where each column comes onto the map
@@ -202,115 +212,114 @@ for i, id in enumerate(("conway", "md1", "md2", "pa1", "pa2", "nash", "maxwell",
     t = plus("04:30", 6 * i); appear(id, t); go(id, plus(t, 1), plus(t, 60), DOWN_BETH, 150, state="column")
 # Conway's brigade goes ahead to Mount Airy and falls on the picket, then files off right to take the British left
 go("conway", "05:31", "05:55", [ABOVE_ALLEN], 140, state="line")
-fight("conway", "05:55", (5, dict(state="charge")), (10, dict(state="firing")), (25, dict(strength=780)))
+fight("conway", "05:55", (5, dict(state="charge")), (10, dict(state="firing")), (25, dict(strength=600)))
 go("conway", "06:30", "07:10", [(-1900, 600), (-1900, -300)], 150, moving="line")
 go("conway", "07:15", "07:45", [(-1600, -1000)], 140, state="firing", moving="line")
-fight("conway", "07:45", (15, dict(strength=760)), (40, dict(strength=730)))
-# Sullivan's division deploys west of the road and Wayne's east of it, and both press down past the Chew house
-for id, t0, spot, adv, front, fire in (("md1", "05:37", (-1650, 1200), (-1300, 300), (-800, -1100), (-1150, -450)), ("md2", "05:43", (-1850, 1400), (-1450, 450), (-1150, -1150), (-1350, -350))):
-    walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 150)
+fight("conway", "07:45", (15, dict(strength=585)), (40, dict(strength=570, state="line")))
+# Sullivan's division forms west of the road in Allen's Lane, its left 200 yards from the house (Howard), and presses
+# down past the Chew house to within 600 or 700 yards of School House Lane, where it halts with its cartridges spent
+ALLENS_LANE = lambda m: (round(ALLEN[0] - 0.766 * m), round(ALLEN[1] - 0.643 * m))  # the lane runs south-west from the house
+for id, t0, spot, adv, fire, front in (("md1", "05:37", ALLENS_LANE(650), (-1500, 250), (-1250, -450), (-700, -1250)),
+                                       ("md2", "05:43", ALLENS_LANE(330), (-1250, 350), (-1000, -350), (-350, -1150))):
+    walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 140)
     fight(id, "06:20", (0, dict(state="firing")), (8, dict(state="line")))
     go(id, "06:30", "06:50", [adv], 150, moving="line"); go(id, "06:51", "07:10", [fire], 150, moving="line"); go(id, "07:11", "07:35", [front], 140, state="firing", moving="line")
-    fight(id, "07:35", (25, dict(strength=470)), (50, dict(strength=440)))
-for id, t0, spot, adv, push, back, kmh in (("pa1", "05:49", (-1150, 1250), (-250, -400), (300, -1000), (-50, -550), 4.8), ("pa2", "05:55", (-950, 1350), (-50, -250), (500, -850), (150, -450), 4.6)):
+    fight(id, "07:35", (25, dict(strength=470)), (50, dict(state="line", strength=440)))
+# Wayne's division forms east of the road, passes the Chew house abreast of Sullivan and gets as far as the Green Tree
+# tavern, then hears the guns at the house behind it and turns back, and Stephen's men fire into it in the fog
+for id, t0, spot, adv, push, back, kmh in (("pa1", "05:49", (-1150, 1250), (-350, -250), (-150, -850), (-250, -450), 4.8), ("pa2", "05:55", (-950, 1350), (-100, -150), (100, -700), (0, -350), 4.6)):
     walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 150, kmh=kmh)
     go(id, "06:35", "07:05", [adv], 150, moving="line"); go(id, "07:06", "07:30", [push], 150, state="firing", moving="line")
-    at(id, "07:38", strength=480)
-    go(id, "07:40", "07:50", [back], 60, state="firing")  # Wayne hears the guns at the Chew house behind him and turns back
-    fight(id, "07:50", (10, dict(state="rout", strength=450)))  # Stephen's men fire into them in the fog
-# Stirling's reserve, Knox's guns and the horse come up behind; Washington with them to the Chew house
-walk("nash", "06:01", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-1000, 100)], 150, kmh=4.6)
+    at(id, "07:38", strength=BASE[id][6] - 20)
+    go(id, "07:40", "07:50", [back], 0, state="firing")
+    fight(id, "07:50", (10, dict(state="rout", strength=BASE[id][6] - 50)))
+# Stirling's reserve and Knox's guns come up behind; Washington with them to the Chew house. Nash is struck on the
+# street above the house leading his brigade in, and the brigade forms west of the road
+walk("nash", "06:01", along(GERMANTOWN, CH, CLIV)[1:-1] + [BRETHREN], 150, state="column", kmh=4.6)
+go("nash", "06:55", "07:10", [(-1050, -150)], 150)
 walk("maxwell", "06:07", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-760, 0)], 161, kmh=4.6)
-walk("knox", "06:13", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-900, -170)], 128, kmh=5.0)
-walk("horse", "06:19", along(GERMANTOWN, CH, ALLEN)[1:-1] + [(-1700, 1650)], 150, kmh=5.0)
-# Maxwell's assaults on the house, about ten over two hours, under the 3-pounders' fire
+walk("knox", "06:13", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-790, -300)], 117, kmh=5.0)
+walk("horse", "06:19", along(GERMANTOWN, CH, ALLEN)[1:-1] + [(-1700, 1650)], 150, kmh=5.0)  # Moylan's regiment watches the right
+# Maxwell's brigade attacks the house again and again under the fire of four six-pounders within musket shot
 assert sec(KEYS["maxwell"][-1]["t"]) < sec("07:00") and sec(KEYS["knox"][-1]["t"]) < sec("07:05")
-n = 700
+n = BASE["maxwell"][6]
 for i, t in enumerate(("07:00", "07:20", "07:40", "08:00")):
-    n -= 22
+    n -= 12 if i < 2 else 11  # its two regiments there lost 46 (Dayton)
     go("maxwell", t, plus(t, 5), [(-680, -290)], 161, state="charge", moving="charge"); at("maxwell", plus(t, 8), state="firing", strength=n)
     go("maxwell", plus(t, 10), plus(t, 15), [(-760, 0)], 161, state="line", moving="retreat")
-fight("knox", "07:05", (0, dict(state="firing")), (75, dict(strength=55)), (85, dict(state="line")))
-fight("nash", "07:00", (0, dict(state="line")))
+fight("knox", "07:05", (0, dict(state="firing")), (75, dict(strength=55)), (80, dict(state="line")))
 
-# ---- the left column: Luken's Mill three quarters of an hour after the right ----
-for id, t0, t1, top in (("mcdougall", "05:00", "06:40", (1330, -1050)), ("greene", "05:06", "06:50", (1300, -900)), ("va9", "05:10", "06:55", (1250, -1000)),
-                        ("woodford", "05:16", "07:00", (1200, -850)), ("scott", "05:22", "07:06", (1250, -800))):
-    appear(id, t0); go(id, plus(t0, 1), t1, along(LIMEKILN, LIME_N, top)[1:-1] + [top], 180, state="column")
-fight("mcdougall", "06:40", (5, dict(state="charge")), (12, dict(state="firing", strength=890)))
-go("mcdougall", "07:00", "07:25", [(1900, -950)], 160, state="firing", moving="line")
-fight("mcdougall", "07:25", (35, dict(strength=870)), (60, dict(strength=850)))
-go("greene", "07:00", "07:20", [(800, -1150)], 200, state="firing", moving="line")
-fight("greene", "07:20", (40, dict(strength=1070)), (65, dict(strength=1040)))
-go("va9", "07:05", "07:35", [(550, -1330)], 220, state="firing", moving="line"); go("va9", "07:56", "08:10", [(300, -1550)], 230, state="firing", moving="charge")
-fight("va9", "08:10", (10, dict(strength=380)), (20, dict(state="surrender")))  # surrounded at Kelly's Hill, about 400 taken with Mathews
+# ---- the left column: the Limekiln road to Luken's Mill, three quarters of an hour after the right ----
+# Stephen's division forms west of the road, Greene's own under Muhlenberg east of it, McDougall's brigade on the far left
+LIME_AT = lambda y: (round(1250 + (1500 - y) / 2164 * 494), y)  # the Limekiln road where it crosses a given y
+for id, t0, t1, top in (("mcdougall", "05:00", "06:40", (2350, -50)), ("greene", "05:06", "06:50", (2000, -250)), ("va9", "05:10", "06:55", (1780, -280)),
+                        ("woodford", "05:16", "07:00", (1150, -150)), ("scott", "05:22", "07:06", (1420, -230))):
+    appear(id, t0); go(id, plus(t0, 1), t1, along(LIMEKILN, LIME_N, LIME_AT(0))[1:] + [top], 180, state="column")
+fight("mcdougall", "06:40", (5, dict(state="line")))
+go("mcdougall", "06:50", "07:50", [(2600, -350)], 200, moving="line")  # rough ground carries it east and south, out of the action
+fight("greene", "06:50", (5, dict(state="firing")))
+go("greene", "06:56", "07:25", [(2000, -500)], 240, state="firing", moving="line")  # against the light infantry by the mill
+fight("greene", "07:25", (35, dict(strength=1300)), (65, dict(strength=1270)))
+go("va9", "07:00", "07:30", [(1300, -450)], 230, state="firing", moving="line"); go("va9", "07:50", "08:10", [(700, -600), (330, -1550)], 225, state="firing", moving="charge")
+fight("va9", "08:10", (10, dict(strength=160)), (40, dict(state="surrender", strength=100)))  # cut off at the market house; Mathews surrenders with about a hundred
 keys("va9", [K("09:30", last("va9"), state="hidden")])
-go("woodford", "07:05", "07:35", [(-250, -200)], 250, state="firing", moving="column")  # Stephen's right brigade turns on the Chew house
-fight("woodford", "07:35", (40, dict(strength=575)))
-go("scott", "07:10", "07:45", [(450, -150)], 240, state="line")  # and his other brigade drifts right in the fog onto Wayne
-fight("scott", "07:45", (5, dict(state="firing")), (15, dict(state="line", strength=575)))
+go("woodford", "07:05", "07:40", [(-250, -200)], 250, state="firing", moving="column")  # Stephen's right brigade bears right to the Chew house
+fight("woodford", "07:40", (40, dict(strength=830)))
+go("scott", "07:10", "07:45", [(450, -250)], 240, state="line")  # and his other brigade comes on Wayne's flank in the fog
+fight("scott", "07:45", (5, dict(state="firing")), (15, dict(state="line", strength=625)))
 
 # ---- the militia on the flanks ----
 appear("armstrong", "05:00"); walk("armstrong", "05:01", along(RIDGE, RIDGE[0], (-2900, -3450))[1:], 120, kmh=3.0)
-fight("armstrong", "06:15", (0, dict(state="firing")), (165, dict(state="line", strength=1490)))
-for id, t0, t1, spot, h in (("smallwood", "06:45", "08:15", (2650, -550), 220), ("forman", "06:52", "08:20", (3000, -300), 220)):
-    appear(id, t0); go(id, plus(t0, 1), t1, along(YORK, YORK_N, (2940, 0))[1:] + [spot], h, state="firing")
-fight("smallwood", "08:15", (20, dict(strength=890)))
-fight("forman", "08:20", (20, dict(strength=595)))
+fight("armstrong", "06:15", (0, dict(state="firing")), (165, dict(state="line", strength=990)))
+for id, t0, t1, spot, h in (("smallwood", "06:45", "08:30", (3100, -150), 240), ("forman", "06:52", "08:35", (3300, 150), 240)):  # up only toward the close
+    appear(id, t0); go(id, plus(t0, 1), t1, along(YORK, YORK_N, (2940, 0))[1:] + [spot], h)
 
 # ---- Howe's army ----
-# The light infantry at Mount Airy fights, runs short of ammunition and falls back down the street under the 40th's cover;
-# Musgrave puts six companies into the Chew house as the rest go by
+# The light infantry at Mount Airy fights, runs short of ammunition and falls back down the street; the 40th comes up
+# and forms beside the road to cover it, then Musgrave puts six companies into the Chew house as the rest go by
 fight("li2", "06:00", (0, dict(state="firing")), (25, dict(strength=470)))
-go("li2", "06:30", "07:00", [(-300, -800)], 150, moving="retreat"); go("li2", "07:01", "07:15", [(100, -1450)], 330)
-for id in ("r40", "chew"): go(id, "06:08", "06:22", [(-950 + 50 * (id == "chew"), 600 + 20 * (id == "chew"))], 330); at(id, "06:25", state="firing")
-go("r40", "06:35", "06:52", [(-500, -450)], 150, moving="retreat"); go("r40", "06:53", "07:12", [(150, -1450)], 330)
+go("li2", "06:30", "07:00", [(-300, -800)], 150, moving="retreat"); go("li2", "07:01", "07:15", [(100, -1450)], 330, strength=427)
+for id in ("r40", "chew"): go(id, "06:08", "06:22", [(-1230 + 60 * (id == "chew"), 620 - 40 * (id == "chew"))], 330); at(id, "06:25", state="firing")
+go("r40", "06:35", "06:52", [(-500, -450)], 150, moving="retreat"); go("r40", "06:53", "07:12", [(150, -1450)], 330, strength=168)
 go("chew", "06:35", "06:48", [CLIV], 0, state="firing", moving="retreat")
-fight("chew", "06:48", (90, dict(strength=105)), (132, dict(strength=92, state="line")))
-# the right wing stands to and meets Greene: the pickets driven from Luken's Mill, the brigades and Guards along Church Lane,
-# the Rangers onto McDougall's flank and then against Smallwood
-fight("li1", "06:45", (0, dict(state="firing")), (8, dict(strength=485)))
-go("li1", "06:55", "07:10", [(1150, -1650)], 0, moving="retreat"); fight("li1", "07:30", (0, dict(state="firing")), (55, dict(strength=465)))
-go("bde1", "07:10", "07:25", [(850, -1480)], 350, state="firing"); fight("bde1", "07:25", (60, dict(strength=950)))
-go("guards", "07:10", "07:25", [(1900, -1300)], 0, state="firing"); fight("guards", "07:25", (60, dict(strength=960)))
-go("rangers", "07:35", "07:50", [(2300, -850)], 270, state="firing")
-fight("rangers", "07:50", (20, dict(state="line", h=45)), (25, dict(state="firing", strength=385)), (50, dict(state="line", strength=370)))
-# the 3rd and 4th Brigades come across from the left wing and up the street; Agnew falls; Grant strikes Sullivan's left
-go("bde4", "07:15", "07:45", [(-60, -1700), (-150, -1250)], 330, state="firing"); fight("bde4", "07:45", (15, dict(strength=1050)), (45, dict(strength=1010)))
-go("bde3", "07:15", "07:50", [(-450, -1350)], 330, state="firing"); fight("bde3", "07:50", (40, dict(strength=940)))
-go("bde2", "07:25", "07:50", [(250, -1050)], 320, state="firing"); fight("bde2", "07:55", (35, dict(strength=820)))
+fight("chew", "06:48", (90, dict(strength=108)), (132, dict(strength=96, state="line")))  # relieved by Grey at nine
+# the right wing: the 1st Light Infantry, with the 4th Foot behind it, holds Greene at the mill; the Guards, 27th and
+# 28th, the right of the line, face two columns; the 5th and 55th go across to fight east of the street
+fight("li1", "06:45", (0, dict(state="firing", h=60)), (8, dict(strength=492)), (45, dict(strength=475)), (95, dict(strength=453)))
+go("bde1", "07:00", "07:20", [(1150, -780)], 20, state="firing"); fight("bde1", "07:20", (30, dict(strength=960)), (70, dict(strength=920)))
+go("guards", "07:10", "07:30", [(1500, -1080)], 60); at("guards", "08:00", strength=936)
+at("rangers", "08:00", strength=399)
+go("bde2", "07:25", "07:50", [(100, -950)], 320, state="firing"); fight("bde2", "07:50", (30, dict(strength=860)), (50, dict(strength=826)))
+# Grey and Agnew come up from School House Lane against Sullivan; the Hessians form on the 4th Brigade's left
+go("bde3", "07:50", "08:20", [(-150, -1380)], 20, state="firing"); fight("bde3", "08:20", (10, dict(strength=940)), (20, dict(strength=900)))
+go("bde4", "08:05", "08:25", [(-650, -1450)], 330, state="firing"); fight("bde4", "08:25", (5, dict(strength=1080)))
+go("hessians", "08:10", "08:40", [(-1150, -1750)], 330); at("hessians", "08:45", strength=1486)
 fight("jagers", "06:15", (0, dict(state="firing")))
-go("jagers", "06:40", "06:50", [(-2100, -3850)], 290, moving="retreat"); fight("jagers", "07:00", (0, dict(state="firing")), (120, dict(state="line", strength=390)))
+go("jagers", "06:40", "06:50", [(-2100, -3850)], 300, moving="retreat"); fight("jagers", "07:00", (0, dict(state="firing")), (60, dict(strength=290)))
 
-# ---- 08:30: the retreat. Greene's column goes back up the Limekiln road, Sullivan's up Germantown Road ----
-for id, t0, via in (("conway", "08:30", [(-1900, 0)]), ("md1", "08:30", [(-1150, -200)]), ("md2", "08:32", [(-1350, 200)]), ("pa2", "08:05", [(-450, -100)]),
-                    ("maxwell", "08:35", []), ("knox", "08:36", [])):
+# ---- after two hours and forty minutes: the retreat, the right up Germantown Road, the left up the Limekiln road ----
+for id, t0, via in (("conway", "08:40", [(-1900, 0)]), ("md1", "08:40", [(-1100, -300)]), ("md2", "08:42", [(-800, -100)]), ("pa1", "08:05", [(-450, 0)]), ("pa2", "08:05", [(-350, -50)]),
+                    ("maxwell", "08:45", []), ("knox", "08:30", []), ("nash", "08:45", []), ("woodford", "08:35", [(-350, 100)]), ("scott", "08:40", [(-200, 250)])):
     leave(id, t0, via + UP_GT(via[-1] if via else last(id)), BETH_N, kmh=4.6)
-go("nash", "08:31", "08:40", [BRETHREN], 150, state="firing", moving="line")  # Nash's brigade holds by the road while the others go by; Nash is struck there
-fight("nash", "08:40", (10, dict(strength=860)))
-leave("nash", "08:56", UP_GT(BRETHREN), BETH_N)
-for id, t0 in (("mcdougall", "08:30"), ("greene", "08:30"), ("woodford", "08:25"), ("scott", "08:30")):
-    leave(id, t0, [(1250, -400)] + UP_LIME((1250, -400)), LIME_N, kmh=4.6)
-leave("armstrong", "09:10", along(RIDGE, (-2900, -3450), RIDGE[0])[1:-1], RIDGE[0], kmh=3.5, moving="column")
-for id, t0 in (("smallwood", "08:45"), ("forman", "08:48")): leave(id, t0, along(YORK, last(id), YORK_N)[1:-1], YORK_N, kmh=4.6)
-# Wayne's rear guard and the horse stand at Chestnut Hill while the rest go by
-walk("pa1", "08:05", [(-450, -100)] + along(GERMANTOWN, (-450, -100), CH)[1:-1] + [(-2650, 2800)], 150, state="line", moving="retreat", kmh=4.8)
-fight("pa1", KEYS["pa1"][-1]["t"], (20, dict(state="firing")))
-walk("horse", "09:20", [(-2550, 2950)], 150)
-fight("pa1", "10:00", (25, dict(strength=440)))
-leave("pa1", "10:30", DOWN_BETH[::-1][1:-1], BETH_N, kmh=5.0, moving="column"); leave("horse", "10:30", DOWN_BETH[::-1][1:-1], BETH_N, kmh=8.0, moving="column")
-# ---- the British come up the street; Grant's men relieve the Chew house; Cornwallis comes up from Philadelphia ----
-go("bde2", "08:40", "09:00", [(-500, -330)], 330); go("bde2", "09:10", "09:50", [(-1200, 900)], 330)
-for id in ("r40",): go(id, "08:45", "09:05", [(-560, -330)], 330)
-go("bde4", "08:40", "09:15", [(-350, -500)], 330)
-go("bde3", "08:40", "09:30", [(-1150, 200)], 330); go("bde3", "09:31", "10:05", [(-1650, 1400)], 330)
-go("hessians", "08:45", "09:20", [(-1300, -2000)], 330)
-go("bde1", "08:40", "09:15", [(1000, -700)], 0)
-go("li1", "08:40", "09:45", [(1300, -1000), (1250, 1000)], 0)
-go("guards", "08:40", "09:20", [(1700, -400)], 0)
-go("li2", "08:40", "09:15", [(-500, -200)], 330); go("li2", "09:16", "09:55", [(-1350, 1200)], 330); go("li2", "09:56", "10:15", [(-2300, 2400)], 320, state="firing")
-fight("li2", "10:15", (15, dict(strength=427, state="line")))
-appear("grenadiers", "08:25"); walk("grenadiers", "08:26", along(GERMANTOWN, GT_SE, ALLEN)[1:-1] + [(-1150, 1250)], 330, kmh=5.5)
+for id, t0, via in (("greene", "08:40", [(1900, -300)]), ("mcdougall", "08:45", [(1900, -100)])):
+    leave(id, t0, via + [LIME_AT(-50)] + UP_LIME(LIME_AT(-50)), LIME_N, kmh=4.6)
+leave("horse", "09:00", along(GERMANTOWN, (-1700, 1650), CH)[1:] + along(BETHLEHEM, CH, BETH_N)[1:-1], BETH_N, kmh=8.0, moving="column")
+for id, t0 in (("smallwood", "08:50"), ("forman", "08:52")): leave(id, t0, along(YORK, last(id), YORK_N)[1:-1], YORK_N, kmh=4.6)
+# Grey turns into the village and goes up the street to the Chew house; Agnew follows and is shot on the way up
+go("bde3", "08:40", "09:00", [(-80, -1200), (-470, -560)], 340, moving="column"); go("bde3", "09:01", "09:05", [(-560, -470)], 0)
+go("bde4", "08:42", "09:00", [(-120, -1230), (-395, -764)], 330, moving="column"); at("bde4", "09:01", strength=1044)
+go("bde2", "08:40", "09:00", [(-100, -300)], 330); go("bde2", "09:10", "09:50", [(-900, 500)], 330)
+go("r40", "08:45", "09:05", [(-560, -330)], 330)
+go("li2", "08:40", "09:15", [(-500, -200)], 330); go("li2", "09:16", "09:55", [(-1350, 1200)], 330); go("li2", "09:56", "10:15", [(-2300, 2400)], 320)
+# Grant brings up the 49th with four guns beside the 4th and the right wing follows Greene's men up the Limekiln road
+go("bde1", "08:45", "09:30", [(1550, -300)], 0); go("guards", "08:45", "09:30", [(1900, -450)], 30); go("rangers", "08:45", "09:30", [(2500, 100)], 30)
+leave("li1", "09:10", [LIME_AT(-300)] + UP_LIME(LIME_AT(-300)), LIME_N, kmh=4.0, moving="column")
+# about nine the jägers retake the bridge; Armstrong marches up the Wissahickon to the Cresheim and crosses above the town
+go("jagers", "09:00", "09:15", [(-2400, -3700)], 300, state="firing"); at("jagers", "09:30", state="line")
+walk("armstrong", "09:00", [(-3600, -2700), (-3700, -1100), (-3450, 60), (-2750, 500), (-2350, 850)], 45, state="firing", moving="column", kmh=3.0)  # and engages a body of the enemy
+# Cornwallis joins Grey and leads the pursuit up the Skippack road; the grenadiers come up from Philadelphia too late
+leave("bde3", "09:15", UP_GT((-560, -470)), BETH_N, kmh=4.5, moving="column")
+appear("grenadiers", "08:25"); walk("grenadiers", "08:26", along(GERMANTOWN, GT_SE, ALLEN)[1:-1] + [(-1650, 1050)], 330, kmh=5.5)
 for id in KEYS:
     if KEYS[id][-1]["t"] != END and carried(id, "state") != "hidden": at(id, END)
     elif KEYS[id][-1]["t"] != END: keys(id, [K(END, last(id))])
@@ -348,20 +357,21 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
-# `when` holds what a source says of the time; without one the card gives the nearest hour. The sources give three
-# times inside the battle: about sunrise at Mount Airy, Greene three quarters of an hour later, and the retreat about
-# half past eight. The rest are placed from the order of events and the marching distances.
+# `when` holds what a source says of the time; without one the card gives the nearest hour. The sources give these
+# times inside the battle: the attack at daybreak or about sunrise, Greene three quarters of an hour later, two hours
+# and forty minutes of fighting, and about nine at the Wissahickon. The rest are placed from the order of events and
+# the marching distances.
 CHAPTERS = [
-    ("04:00", "Four columns in the dark", "Howe's army, about 9,000 men, is camped across Germantown along School House Lane and Church Lane, facing north-west, with the 2nd Light Infantry and the 40th Foot out at the head of the village. Washington has marched through a moonless night with about 11,000, 3,000 of them militia, to strike it from four roads at once: Sullivan down Germantown Road, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road by the Wissahickon, and Smallwood and Forman by the Old York road. His orders were to halt within two miles of the pickets by two and attack them precisely at five, with charged bayonets and without firing. The columns are late.", (0, 300), 9000, 120, "before dawn"),
-    ("05:30", "Chestnut Hill", "The right column reaches Chestnut Hill at daybreak, Sullivan wrote: Conway's brigade at its head, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's and Maxwell's brigades, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on ahead toward the picket at Allen's house on Mount Airy.", (-2300, 2500), 3200, 60, "at daybreak"),
-    ("06:00", "Mount Airy", "About sunrise the picket at Allen's house is attacked; it fires two cannon and runs. The 2nd Light Infantry stands and fights until its ammunition runs short, and the 40th Foot comes up from the Chew house to cover it. Sullivan's division forms west of the road and Wayne's on its left, and they drive the British down the street. Then a thick low fog blanks out the sun, and the smoke thickens it.", (-1500, 1100), 3000, 30, "about sunrise"),
-    ("06:45", "Luken's Mill", "Greene's column, on the longer road and delayed by a countermarch, strikes the pickets at Luken's Mill about three quarters of an hour after Sullivan, by Washington's account. It drives the 1st Light Infantry's pickets out of their hasty fieldworks and goes on with Stephen's division on the right, Greene's own in the centre and McDougall's brigade on the left.", (1350, -1100), 2600, 30, "three quarters of an hour later"),
-    ("07:00", "The Chew house", "As the 40th fell back, Musgrave put six of its companies, about 120 men, into Benjamin Chew's stone house, barricaded the doors and posted marksmen at the upper windows. The column has gone past it. Washington, coming up with the reserve, confers in front of the Billmeyer house and orders it taken. Maxwell's brigade makes the assaults, about ten in two hours by one account; Knox's four 3-pounders, beyond musket range, break the door and the windows but not the walls. Officers try to set the house on fire.", (-500, -350), 2200, 20, None),
-    ("07:45", "In the fog", "In a fog that lets no one see more than fifty yards, Wayne's division, pressing on east of the street, hears the guns at the Chew house behind it and turns back. Woodford's brigade of Stephen's division has turned toward the same firing and is shooting at the house from the east. Stephen's men, drifting right, come on Wayne's flank and rear and open fire; Wayne's men fire back, and break. Sullivan's men are running short of ammunition.", (0, -500), 2400, 20, None),
-    ("08:15", "Market Square", "Grey and Agnew have brought the 3rd and 4th Brigades, seven battalions, across from the left wing and up the street; Agnew is killed almost as soon as he comes into action. Grant strikes Sullivan's left with the 5th and 55th. In Greene's attack the 9th Virginia gets as far as Market Square, the centre of the British line, and is cut off. On the left McDougall is held up in rough ground and the Queen's Rangers fall on his flank. Smallwood's and Forman's militia, late on the York road, reach the Guards and the Rangers and soon go back.", (900, -1000), 4400, 30, None),
-    ("08:30", "The retreat", "Greene orders a general retreat about half past eight, and the right column goes back up the street the way it came. The 9th Virginia is surrounded on Kelly's Hill and about 400 are taken with Colonel Mathews. Nash's North Carolinians hold by the road while Sullivan's and Wayne's men go by, and a cannonball strikes Nash; he dies three days later. The 40th still holds the Chew house.", (-200, -300), 4200, 60, "about half past eight"),
-    ("09:00", "Cornwallis comes up", "Grant's men reach the Chew house and relieve Musgrave's companies, who lost 2 killed and 26 wounded in it. Cornwallis heard the firing in Philadelphia and ordered three battalions of grenadiers up; he comes himself for the end, the battalions too late. On the American right, Armstrong's militia cannonaded the jägers across the Wissahickon at Vanderin's mill and drove them back over the bridge, but did not cross; now they go back up the Ridge road.", (-400, -1800), 5200, 60, None),
-    ("10:00", "The pursuit", "The British follow up the street behind the retreat. Wayne forms a rear guard, and his guns and a detachment of dragoons check the pursuit; the fog covers the rest. The army goes on to Pennypacker's Mill, some twenty miles, by night. Washington lost 152 killed, 521 wounded and 438 taken, Howe 71 killed, 448 wounded and 14 missing. Washington blamed the fog and the Chew house.", (-1900, 1800), 4600, 120, None),
+    ("04:00", "Four columns in the dark", "Howe's army, about 9,000 men, lies across Germantown along School House Lane and Church Lane, a line that crosses the village street at right angles and faces north-west. The 2nd Light Infantry and the 40th Foot are out at the head of the village, the 1st Light Infantry and the Queen's Rangers in front of the right, and the jägers hold the Wissahickon bridge. Washington has marched all night with about 11,000 men, 3,000 of them militia, to strike from four roads: Sullivan over Chestnut Hill, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road, and Smallwood and Forman by the Old York road. His orders were to halt two miles from the pickets by two and to attack them precisely at five, with charged bayonets and without firing. Howe wrote that his patrols found the columns at three and the army was ordered under arms. The columns are late.", (0, 300), 9000, 120, "before dawn"),
+    ("05:30", "Chestnut Hill", "The right wing reaches Chestnut Hill at daybreak, Sullivan wrote. Conway's brigade leads, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's North Carolinians and Maxwell's New Jersey brigade, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on toward the picket at Allen's house on Mount Airy, and Captain Allen McLane's party goes ahead to take its sentries.", (-2300, 2500), 3200, 60, "at daybreak"),
+    ("06:00", "Mount Airy", "About sunrise McLane's men fall on the picket at Allen's house. Its two six-pounders fire on the advance, and it falls back on the 2nd Light Infantry, forming east of the road. Sullivan's division forms west of the road along Allen's Lane, Wayne's east of it, and Conway's brigade files off to the right. The light infantry stands for fifteen or twenty minutes, a Maryland officer recalled, then breaks and leaves its tents. The 40th Foot comes up from the Chew house and forms beside the road to cover it. The sun is soon lost in fog, and the smoke thickens it.", (-1500, 1100), 3000, 30, "about sunrise"),
+    ("06:45", "Luken's Mill", "Greene's column had four miles further to go and had to countermarch a division, and it strikes about three quarters of an hour after Sullivan, by Washington's account. It meets the 1st Light Infantry on the Limekiln road above Luken's Mill. Greene forms Stephen's division west of the road, his own division under Muhlenberg east of it, and McDougall's brigade on the far left. Sullivan wrote that regiments were stopped by a breastwork near the mill. Howe wrote that the light infantry, with the 4th Foot behind it, could not be moved.", (1600, -500), 2800, 30, "three quarters of an hour later"),
+    ("07:00", "The Chew house", "Musgrave has put six companies of the 40th, about 120 men, into Benjamin Chew's stone house and barred it. Sullivan's and Wayne's divisions are going on past it. Washington comes up with the reserve, and his officers talk it over in front of the Billmeyer house; Knox holds that a castle must not be left in the rear. Lieutenant Colonel Smith carries a flag to the house and is shot. Then Maxwell's brigade attacks it with four guns, six-pounders brought within musket shot. The shot does not break the walls, and attempts to set the house on fire fail. Nash, riding down the street at the head of his North Carolinians, is struck by a shot from the British guns above the house.", (-500, -350), 2200, 20, None),
+    ("07:45", "In the fog", "The fog is so thick at times, Washington wrote, that friend cannot be told from foe at thirty yards. Wayne's division, east of the street, hears the guns at the Chew house behind it and turns back. Woodford's brigade of Stephen's division has turned toward the same firing, and its guns fire on the house from the east. More of Stephen's men come on Wayne's flank; Wayne's men take them for the enemy and fall back. West of the street Sullivan's men are using up their cartridges.", (0, -500), 2400, 20, None),
+    ("08:15", "Market Square", "In Greene's attack the 9th Virginia, under Colonel Mathews, gets as far as the market house in the middle of the town and takes prisoners there. McDougall's brigade, on the far left, is carried east by rough ground and out of the action. On the British left Grey brings three battalions of the 3rd Brigade, and Agnew the 4th, up from School House Lane against Sullivan, and the 5th and 55th Foot come in from the right on the other side of the street. Smallwood's and Forman's militia, on the longest road, are only now coming up.", (900, -1000), 4400, 30, None),
+    ("08:40", "The retreat", "The fighting has lasted two hours and forty minutes, Washington wrote, and many in the right wing have fired all forty rounds. Sullivan's men, out of cartridges and alarmed by the firing at the Chew house behind them and a horseman's cry that they are surrounded, fall back, and no officer can rally them. The right wing goes back up the street the way it came, Greene's wing up the Limekiln road; the guns are already away. Grey turns his front to the village and drives into it. The 9th Virginia is cut off by the market house, and Mathews, wounded, surrenders with about a hundred men.", (0, -400), 4400, 60, "after two hours and forty minutes"),
+    ("09:00", "Cornwallis comes up", "Grey reaches the Chew house and relieves Musgrave. Agnew, following him up the street at the head of the 4th Brigade, is shot and dies. Grant brings the 49th and four guns up beside the 4th Foot, and the British right goes forward after Greene. Cornwallis, warned early in Philadelphia, sent two British battalions and one Hessian battalion of grenadiers with a squadron of dragoons; he reaches Germantown as the Americans are forced out and takes the head of the pursuit. The grenadiers ran most of the way but are too late. At the Wissahickon the jägers and Armstrong's militia have cannonaded each other across the gorge since daybreak; about nine the jägers retake the bridge, and Armstrong marches up the creek.", (-400, -1800), 5200, 60, None),
+    ("10:00", "The pursuit", "Cornwallis follows eight miles up the Skippack road, Howe wrote, but cannot catch them. Beyond this map, at White Marsh Church, Wayne turns on the pursuers with Colonel Bland's dragoons and guns from Stephen, and they give it up. Armstrong crosses above Germantown, runs into the enemy, and finds the army gone an hour or two before. The army goes back more than twenty miles to the Perkiomen, after a night without sleep. The returns give 152 Americans killed, 521 wounded and about 400 taken, and 71 British and Hessians killed, 450 wounded and 14 missing. Washington put the loss down to the fog.", (-2000, 1200), 6000, 120, None),
 ]
 events = [dict(t=t, title=a, text=b, at=list(at), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
@@ -370,21 +380,27 @@ for e in events:  # without `when` the card speaks the nearest hour (app.js chap
     assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
     assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
 assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
-TINTS = [dict(color="rgba(222,224,226,0.45)", **{"from": "05:55", "until": "10:00"})]  # the fog, from just after sunrise; when it lifted is not recorded
+assert sec("06:00") + sec("02:40") == sec(events[7]["t"]), "the retreat comes two hours and forty minutes after the attack about sunrise"
+# the fog: thick at daybreak (Knyphausen, Hunter), thicker after the action began (Howard), hanging long (Pickering);
+# when it lifted is not recorded
+TINTS = [dict(color="rgba(222,224,226,0.45)", **{"from": "05:30", "until": "10:00"})]
 OUTCOME = {"result": "Washington's attack was driven off and Howe held Germantown", "losses": [
-    ["american", "152 killed, 521 wounded and 438 captured by the order of battle's count; other accounts have 400 captured. Howe claimed about 300 killed, 600 wounded and near 400 prisoners. About 400 of the captured were the 9th Virginia."],
-    ["british", "71 killed, 448 wounded and 14 missing; another count has 70 killed and 451 wounded. The 2nd Light Infantry lost 73, the most of any unit, and the garrison of the Chew house 2 killed and 26 wounded. Brig. Gen. Agnew was killed."]],
-    "note": "The sources give three times inside the battle: about sunrise at Mount Airy, Greene three quarters of an hour later, and the retreat about half past eight. The rest are placed. The strengths below division level are shared out of the totals."}
+    ["american", "152 killed, 521 wounded and about 400 taken, among them some 50 officers and the 9th Virginia, by the Board of War's returns; another count has 438 taken. Howe claimed 200 to 300 killed, about 600 wounded and upwards of 400 taken. Maxwell's two New Jersey regiments lost 46 at the Chew house. Brig. Gen. Nash died of his wound."],
+    ["british", "70 killed, 450 wounded and 14 missing by Howe's return, and a dragoon killed; 24 of the wounded were Hessians. The 2nd Light Infantry lost 73, the 4th Foot 68, the 5th 56, the 15th 55, the 1st Light Infantry 47 and the 40th 36. Brig. Gen. Agnew and Lt. Col. Bird of the 15th were killed."]],
+    "note": "Clock times in the sources: Howe's patrols at three, the attack at daybreak or about sunrise, Greene three quarters of an hour later, two hours and forty minutes of fighting, and about nine at the Wissahickon. The rest are placed from the order of events and marching distances. Strengths below division level are shared out of the division totals."}
 
 SOURCES = [
-    "George Washington, General Orders for attacking Germantown, 3 October 1777 (Founders Online; the Command Post Games transcription): the four columns and their roads, the pickets at Allen's house, Luken's Mill and Vanderin's mill, 'within two miles of the enemy's pickets ... by two OClock', 'precisely at five OClock, with charged bayonets and without firing'.",
-    "Washington to Hancock, 5 October 1777, with the Founders Online notes and the Varick transcript (Library of Congress): Greene's attack 'about three Quarters of an Hour after that from the Right'; the struck sentence on a fog 'which prevented our seeing more than Fifty Yards'; Sullivan to Weare, 25 October, on reaching Chestnut Hill at daybreak and the two regiments sent against the picket.",
-    "Wikipedia, 'Battle of Germantown' and 'Battle of Germantown order of battle', and the articles on Henry Monckton, Sir George Osborn, Francis Nash and du Plessis: the totals, the division strengths, the losses, the Guards and Rangers on the right, the pursuit.",
-    "American History Central, 'Battle of Germantown, 1777'; Revolutionary War Journal, 'Battle of Germantown' and 'Cliveden House'; Warfare History Network; the American Battlefield Trust's Germantown map; Mount Vernon's Digital Encyclopedia; Edward J. Lowell, <i>The Hessians</i> (1884), on Cornwallis's grenadiers.",
-    "Lancashire Infantry Museum, 'Fighting Fortieth': Howe to Germain, 10 October 1777, on the encampment line and the 2nd Light Infantry and 40th at the head of the village; Musgrave's six companies; the light infantry's 73 casualties.",
-    "Places from the Historical Marker Project and the Historical Marker Database (the Chew house, Market Square, Grumblethorpe, Old York Road, the Church of the Brethren site), the 1901 plaque on the Billmeyer house, and Wikipedia's coordinates for the Lutheran Seminary at Mount Airy and Wissahickon station. The Philadelphia Water Department's history of the Wingohocking.",
+    "George Washington, General Orders, 3 October 1777, and letters to the President of Congress, 5 and 7 October 1777, and to John Augustine Washington, 18 October 1777, in J. C. Fitzpatrick, ed., <i>The Writings of George Washington</i>, vol. 9 (1933): the four columns and their roads; 'within two miles of the enemys pickets ... by two oClock'; 'precisely at five oClock with charged bayonets without firing'; the attack 'about Sun rise'; Greene 'about three Quarters of an Hour after'; the struck draft on a fog 'which prevented our seeing more than Fifty Yards'; 'the distance of 30 Yards'; 'two hours and 40 Minutes'.",
+    "Sir William Howe to Lord George Germain, 10 October 1777, and the return of killed, wounded and missing at Germantown, in J. Almon, <i>The Remembrancer ... for the Year 1777</i> (1778): the line of encampment 'at Right Angles' to the street; the patrols 'At three o'clock in the morning'; the attack 'Soon after the break of day'; the six companies in the stone house and four pieces of cannon; Grey, Agnew, the 5th and 55th, the 4th and 49th; Cornwallis and the grenadiers; the losses by regiment.",
+    "John Sullivan to Meshech Weare, 25 October 1777, in <i>Letters and Papers of Major-General John Sullivan</i>, vol. 1 (1930): Chestnut Hill 'at Day Break'; the two regiments sent to Mount Airy; Wayne east of the road; Stephen's division up 'near an Hour & a Quarter after the attack began'; Mathews with 'about a hundred of his men'; 'Engaged near three Hours'. With Adam Stephen to Washington, 7 October 1777, and John Eager Howard to Timothy Pickering, 29 January 1827, in J. Sparks, <i>The Writings of George Washington</i>, vol. 5 (1847).",
+    "Timothy Pickering's journal and letters, in O. Pickering, <i>The Life of Timothy Pickering</i>, vol. 1 (1867): the order of march, the six-pounders 'within musket-shot' of the Chew house, the flag, the fog and smoke 'hanging low and undissipated', the retreat 'upwards of twenty miles'.",
+    "Alfred C. Lambdin, 'The Battle of Germantown', with the editors' notes, and the diary of Robert Morton, <i>Pennsylvania Magazine of History and Biography</i> 1 (1877): McLane at the picket; the light infantry east of the road; Lieutenant Hunter; Maxwell's four guns and Knox's counsel; Nash struck leading his brigade above the Chew house; Greene's formation and McDougall's drift; Armstrong's letter, 'About nine o'clock'; Wayne's stand at White Marsh Church; the Board of War's returns.",
+    "John Montrésor's journal, <i>Collections of the New-York Historical Society</i> for 1881: 'As the day was breaking'. The Hessian jäger journal and Knyphausen's report, quoted in E. J. Lowell, <i>The Hessians</i> (1884): the jägers at the bridge, about 300; 'until about nine o'clock'. Townsend Ward, 'The Germantown Road and its Associations', <i>PMHB</i> 6 (1882): Luken's Mill 'just one mile N. E. from Market Square'.",
+    "'A Sketch of the Battle of German. Tn., 4th. October 1777, where the rebels were repulsed', manuscript map stamped Montresor, Library of Congress, gm71000932: the camp line at right angles to the street, the brigades along it, and a mill on a second creek to the north-east.",
+    "Wikipedia, 'Battle of Germantown order of battle', after T. J. McGuire, <i>The Philadelphia Campaign</i> (2006-07), and R. K. Wright, <i>The Continental Army</i> (1983): the brigades, their regiments and commanders, and the division strengths.",
+    "Places from the Historical Marker Project and the Historical Marker Database (the Chew house, Market Square, Grumblethorpe, Old York Road, the Church of the Brethren site), the 1901 plaque on the Billmeyer house, and Wikipedia's coordinates for the Lutheran Seminary on the site of Allen's house and for Wissahickon station. The Philadelphia Water Department's history of the Wingohocking.",
     "Terrain: " + T["source"] + ", 10 m, sampled to 22.5 m. Creeks are flow paths on that grid. Sunrise and the moon from the NOAA and Meeus formulae for Germantown, local mean time.",
-    "What is reconstructed: every source was read through search summaries, not in full. Strengths below division level are shared out of the totals. Inside the battle only 'about sunrise' at Mount Airy, Greene's 'three Quarters of an Hour' later and a retreat 'approximately 8:30' are times the sources give; the rest are placed from the order of events and marching distances. The Limekiln, York, Ridge and lane lines, Luken's Mill, Vanderin's mill and the British brigades' order along the lanes are placed, 300 to 400 m, not found on a period map. Sullivan's road is the Bethlehem road to Chestnut Hill, as the secondary accounts have it; the orders say 'Monatany road'.",
+    "What is reconstructed: strengths below division level are shared out of the division totals by regiments. The retreat is placed two hours and forty minutes after the attack about sunrise; the other moves inside the battle are placed from the order of events and marching distances. Luken's Mill is on the creek nearest Ward's mile; the Limekiln, York and Ridge roads, Church Lane beyond the mill and the brigades' places along the lanes are placed from the sketch map and the descriptions, 300 to 400 m. The 2nd Light Infantry's camp follows Sullivan, within a quarter mile of the picket; the sketch draws it lower, by the church in Beggarstown.",
 ]
 battle = dict(
     id="germantown", name="Battle of Germantown", date="1777-10-04", dateText="4 October 1777", place="Germantown, north-west of Philadelphia, Pennsylvania",
