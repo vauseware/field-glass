@@ -151,7 +151,7 @@
     ],
     [
      -10168,
-     7298
+     7262
     ],
     [
      -10028,
@@ -159,7 +159,7 @@
     ],
     [
      -9888,
-     7508
+     7542
     ],
     [
      -9748,
@@ -167,39 +167,39 @@
     ],
     [
      -9608,
-     7648
+     7612
     ],
     [
      -9468,
-     7788
+     7718
     ],
     [
      -9328,
-     7928
+     7858
     ],
     [
      -9188,
-     8068
+     7892
     ],
     [
      -9048,
-     8102
+     7892
     ],
     [
      -8908,
-     8208
+     7892
     ],
     [
      -8768,
-     8208
+     7892
     ],
     [
      -8628,
-     8208
+     7928
     ],
     [
      -8488,
-     8208
+     8068
     ],
     [
      -8348,
@@ -207,7 +207,7 @@
     ],
     [
      -8208,
-     8278
+     8312
     ],
     [
      -8068,
@@ -218,19 +218,19 @@
      8488
     ],
     [
-     -7858,
+     -7892,
      8628
     ],
     [
-     -7858,
+     -7892,
      8768
     ],
     [
-     -7858,
+     -7892,
      8908
     ],
     [
-     -7858,
+     -7892,
      9048
     ],
     [
@@ -246,15 +246,15 @@
      9468
     ],
     [
-     -7542,
+     -7508,
      9608
     ],
     [
-     -7542,
+     -7508,
      9748
     ],
     [
-     -7542,
+     -7508,
      9888
     ],
     [
@@ -262,11 +262,11 @@
      10028
     ],
     [
-     -7438,
+     -7402,
      10168
     ],
     [
-     -7438,
+     -7402,
      10308
     ],
     [
@@ -305,100 +305,100 @@
      3412
     ],
     [
-     -11392,
+     -11322,
      3552
     ],
     [
-     -11532,
+     -11428,
      3692
     ],
     [
-     -11672,
+     -11568,
      3832
     ],
     [
-     -11742,
+     -11708,
      3972
     ],
     [
-     -11882,
-     4112
+     -11812,
+     4078
+    ],
+    [
+     -11952,
+     4218
+    ],
+    [
+     -12058,
+     4358
+    ],
+    [
+     -12058,
+     4498
+    ],
+    [
+     -12058,
+     4638
+    ],
+    [
+     -12058,
+     4778
+    ],
+    [
+     -12058,
+     4918
     ],
     [
      -12022,
-     4252
+     5058
     ],
     [
-     -12058,
-     4392
-    ],
-    [
-     -12058,
-     4532
-    ],
-    [
-     -12058,
-     4672
-    ],
-    [
-     -12058,
-     4812
-    ],
-    [
-     -12058,
-     4952
-    ],
-    [
-     -12022,
-     5092
-    ],
-    [
-     -11882,
-     5232
+     -11918,
+     5198
     ],
     [
      -11812,
-     5372
+     5338
+    ],
+    [
+     -11778,
+     5478
     ],
     [
      -11742,
-     5512
+     5618
     ],
     [
      -11708,
-     5652
+     5758
     ],
     [
      -11708,
-     5792
+     5898
     ],
     [
-     -11708,
-     5932
-    ],
-    [
-     -11568,
+     -11602,
      5968
     ],
     [
-     -11428,
+     -11462,
      5932
     ],
     [
-     -11288,
-     6038
+     -11322,
+     6002
     ],
     [
-     -11148,
-     6178
+     -11218,
+     6108
     ],
     [
      -11112,
-     6318
+     6248
     ],
     [
-     -11182,
-     6422
+     -11148,
+     6388
     ],
     [
      -11230,
@@ -406,10 +406,10 @@
     ]
    ],
    "at": [
-    -12138,
-    4222
+    -12048,
+    4146
    ],
-   "rot": 104
+   "rot": 127
   },
   {
    "type": "creek",
@@ -444,80 +444,80 @@
      6492
     ],
     [
-     -13632,
+     -13668,
      6598
     ],
     [
-     -13492,
+     -13528,
      6632
     ],
     [
-     -13352,
+     -13388,
      6668
     ],
     [
-     -13212,
-     6702
+     -13248,
+     6668
     ],
     [
-     -13072,
+     -13108,
      6808
     ],
     [
-     -12932,
+     -12968,
      6912
     ],
     [
-     -12792,
-     7018
-    ],
-    [
-     -12652,
-     7052
-    ],
-    [
-     -12512,
-     7052
-    ],
-    [
-     -12372,
-     7088
-    ],
-    [
-     -12232,
-     7228
-    ],
-    [
-     -12092,
-     7262
-    ],
-    [
-     -11952,
-     7262
-    ],
-    [
-     -11812,
-     7122
-    ],
-    [
-     -11672,
+     -12828,
      6982
     ],
     [
+     -12688,
+     7052
+    ],
+    [
+     -12548,
+     7052
+    ],
+    [
+     -12408,
+     7088
+    ],
+    [
+     -12268,
+     7192
+    ],
+    [
+     -12128,
+     7262
+    ],
+    [
+     -11988,
+     7262
+    ],
+    [
+     -11848,
+     7158
+    ],
+    [
+     -11708,
+     7018
+    ],
+    [
      -11602,
-     6842
+     6878
     ],
     [
      -11462,
-     6702
+     6738
     ],
     [
      -11322,
-     6562
+     6598
     ],
     [
-     -11218,
-     6422
+     -11252,
+     6458
     ],
     [
      -11230,
@@ -525,10 +525,10 @@
     ]
    ],
    "at": [
-    -13380,
-    6785
+    -13388,
+    6788
    ],
-   "rot": 14
+   "rot": 0
   },
   {
    "type": "road",
@@ -875,12 +875,12 @@
      5833
     ],
     [
-     -11708,
-     5652
+     -11742,
+     5618
     ],
     [
-     -12208,
-     5752
+     -12242,
+     5718
     ]
    ]
   },
@@ -901,8 +901,8 @@
   {
    "name": "the South Bridge (about here)",
    "at": [
-    -11748,
-    5502
+    -11782,
+    5468
    ]
   },
   {
@@ -2947,47 +2947,47 @@
      "t": "1775-04-19 07:28:56",
      "x": -10702,
      "y": 5833,
-     "h": 260
+     "h": 258
     },
     {
-     "t": "1775-04-19 07:42:34",
-     "x": -11708,
-     "y": 5652,
+     "t": "1775-04-19 07:43:05",
+     "x": -11742,
+     "y": 5618,
      "h": 90
     },
     {
-     "t": "1775-04-19 07:43:22",
-     "x": -11648,
-     "y": 5652,
+     "t": "1775-04-19 07:43:53",
+     "x": -11682,
+     "y": 5618,
      "h": 260,
      "state": "line"
     },
     {
      "t": "1775-04-19 11:29",
-     "x": -11648,
-     "y": 5652
+     "x": -11682,
+     "y": 5618
     },
     {
      "t": "1775-04-19 11:30",
-     "x": -11648,
-     "y": 5652,
-     "h": 79,
+     "x": -11682,
+     "y": 5618,
+     "h": 78,
      "state": "column"
     },
     {
-     "t": "1775-04-19 11:42:51",
+     "t": "1775-04-19 11:43:23",
      "x": -10702,
      "y": 5833,
      "h": 74
     },
     {
-     "t": "1775-04-19 11:48:20",
+     "t": "1775-04-19 11:48:52",
      "x": -10305,
      "y": 5944,
      "h": 153
     },
     {
-     "t": "1775-04-19 11:50:08",
+     "t": "1775-04-19 11:50:40",
      "x": -10245,
      "y": 5824,
      "h": 90,
@@ -8078,7 +8078,7 @@
   "Percy's report of 20 April 1775 and his map (American Heritage, 'Discovered: the first maps of the American Revolution'); Lt. John Barker's diary, in E. E. Dana, <i>The British in Boston</i> (1924); Pitcairn's and Smith's reports to Gage; Frederick Mackenzie's diary, ed. Allen French, as summarised by Discover Concord and Emerging Revolutionary War. Discover Concord and the Reading Antiquarian Society on the militia companies.",
   "Weather and moon: Blue Hill Observatory, 'The weather on April 19, 1775'; Christian Science Monitor, 'Revolutionary Moon' (1992); Astronomy.com, 'Moonlight and Paul Revere'. Sunrise 5:13 and sunset 6:45, local mean time, from the NOAA solar formulae for Lexington.",
   "Places: the park's points; Wikipedia's for the Battle Green, the Munroe Tavern, the Jason Russell House, Wright's Tavern, Punkatasset Hill, the Barrett farm, the Noah Brooks Tavern and the Great Bridge; the Historical Marker Project's for the Foot of the Rocks; battles/bunker-hill for Charlestown Neck and Bunker Hill.",
-  "Terrain: USGS 3DEP via elevation.nationalmap.gov. The 3DEP export squares its pixels in degrees, so its rows span 37.9 km for 28; make.py cuts and resamples the grid to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
   "What is reconstructed: the roads follow the modern streets through the anchors within 200 to 300 m; the night road from Lechmere Point, Kent's Lane and the road through Somerville within 300 m. The Concord, Sudbury and Assabet are traced along the DEM's valley floor, and the South Bridge is put where Main Street meets the Sudbury. Which six light companies went ahead with Pitcairn, and the light companies' strengths but Laurie's, are inferred; so is the order of march back. Every militia strength not given in the story is the note's split of the 3,960 engaged, and the losses on the map are the totals placed by the note. Not read: Fischer, <i>Paul Revere's Ride</i> (1994); Coburn, <i>The Battle of April 19, 1775</i> (1912); Frothingham (1849); the depositions."
  ]
 }
