@@ -1,0 +1,1619 @@
+{
+ "id": "lexington-concord",
+ "name": "Lexington and Concord",
+ "date": "1775-04-19",
+ "dateText": "18 and 19 April 1775",
+ "place": "Lexington, Concord, Lincoln, Menotomy (Arlington), Cambridge and Charlestown, Massachusetts",
+ "origin": {
+  "lat": 42.4066,
+  "lon": -71.2238
+ },
+ "extent": 28000,
+ "start": "1775-04-18 22:00",
+ "end": "1775-04-19 20:00",
+ "sunrise": "05:13",
+ "sunset": "18:45",
+ "speed": 60,
+ "lapse": 1800,
+ "menPerDot": 5,
+ "water": 0.6,
+ "terrainExaggeration": 2,
+ "contourInterval": 5,
+ "trees": {
+  "density": 0.0001
+ },
+ "wind": {
+  "x": 0.2,
+  "y": 0.1
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 28000
+ },
+ "palette": {
+  "ground": "#aeb08a",
+  "high": "#d6d0a4",
+  "tree": "rgba(60,85,45,0.45)",
+  "water": "#7f9fc0"
+ },
+ "sides": {
+  "american": {
+   "name": "Massachusetts minute men and militia",
+   "color": "#1f55c4",
+   "light": "#4a83e6",
+   "dark": "#122c66"
+  },
+  "british": {
+   "name": "British regulars (Smith, Pitcairn, Percy)",
+   "color": "#c02a1f",
+   "light": "#e2584a",
+   "dark": "#5e1510"
+  }
+ },
+ "features": [
+  {
+   "type": "water",
+   "poly": [
+    [
+     12510,
+     -5188
+    ],
+    [
+     12551,
+     -5666
+    ],
+    [
+     12601,
+     -6100
+    ],
+    [
+     12642,
+     -6546
+    ],
+    [
+     12543,
+     -6969
+    ],
+    [
+     11861,
+     -7470
+    ],
+    [
+     11162,
+     -7770
+    ],
+    [
+     10505,
+     -7581
+    ],
+    [
+     10094,
+     -6969
+    ],
+    [
+     9683,
+     -6301
+    ],
+    [
+     9929,
+     -5677
+    ],
+    [
+     10998,
+     -5410
+    ],
+    [
+     11820,
+     -5188
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "name": "Concord River",
+   "pts": [
+    [
+     -11230,
+     6423
+    ],
+    [
+     -11078,
+     6458
+    ],
+    [
+     -10972,
+     6598
+    ],
+    [
+     -10832,
+     6702
+    ],
+    [
+     -10692,
+     6808
+    ],
+    [
+     -10552,
+     6842
+    ],
+    [
+     -10455,
+     6946
+    ],
+    [
+     -10448,
+     7088
+    ],
+    [
+     -10308,
+     7192
+    ],
+    [
+     -10168,
+     7298
+    ],
+    [
+     -10028,
+     7402
+    ],
+    [
+     -9888,
+     7508
+    ],
+    [
+     -9748,
+     7578
+    ],
+    [
+     -9608,
+     7648
+    ],
+    [
+     -9468,
+     7788
+    ],
+    [
+     -9328,
+     7928
+    ],
+    [
+     -9188,
+     8068
+    ],
+    [
+     -9048,
+     8102
+    ],
+    [
+     -8908,
+     8208
+    ],
+    [
+     -8768,
+     8208
+    ],
+    [
+     -8628,
+     8208
+    ],
+    [
+     -8488,
+     8208
+    ],
+    [
+     -8348,
+     8208
+    ],
+    [
+     -8208,
+     8278
+    ],
+    [
+     -8068,
+     8348
+    ],
+    [
+     -7928,
+     8488
+    ],
+    [
+     -7858,
+     8628
+    ],
+    [
+     -7858,
+     8768
+    ],
+    [
+     -7858,
+     8908
+    ],
+    [
+     -7858,
+     9048
+    ],
+    [
+     -7858,
+     9188
+    ],
+    [
+     -7718,
+     9328
+    ],
+    [
+     -7578,
+     9468
+    ],
+    [
+     -7542,
+     9608
+    ],
+    [
+     -7542,
+     9748
+    ],
+    [
+     -7542,
+     9888
+    ],
+    [
+     -7438,
+     10028
+    ],
+    [
+     -7438,
+     10168
+    ],
+    [
+     -7438,
+     10308
+    ],
+    [
+     -7332,
+     10448
+    ],
+    [
+     -7300,
+     10500
+    ]
+   ],
+   "at": [
+    -7943,
+    9273
+   ],
+   "rot": 45
+  },
+  {
+   "type": "creek",
+   "name": "Sudbury River",
+   "pts": [
+    [
+     -11375,
+     3000
+    ],
+    [
+     -11358,
+     3132
+    ],
+    [
+     -11322,
+     3272
+    ],
+    [
+     -11322,
+     3412
+    ],
+    [
+     -11392,
+     3552
+    ],
+    [
+     -11532,
+     3692
+    ],
+    [
+     -11672,
+     3832
+    ],
+    [
+     -11742,
+     3972
+    ],
+    [
+     -11882,
+     4112
+    ],
+    [
+     -12022,
+     4252
+    ],
+    [
+     -12058,
+     4392
+    ],
+    [
+     -12058,
+     4532
+    ],
+    [
+     -12058,
+     4672
+    ],
+    [
+     -12058,
+     4812
+    ],
+    [
+     -12058,
+     4952
+    ],
+    [
+     -12022,
+     5092
+    ],
+    [
+     -11882,
+     5232
+    ],
+    [
+     -11812,
+     5372
+    ],
+    [
+     -11742,
+     5512
+    ],
+    [
+     -11708,
+     5652
+    ],
+    [
+     -11708,
+     5792
+    ],
+    [
+     -11708,
+     5932
+    ],
+    [
+     -11568,
+     5968
+    ],
+    [
+     -11428,
+     5932
+    ],
+    [
+     -11288,
+     6038
+    ],
+    [
+     -11148,
+     6178
+    ],
+    [
+     -11112,
+     6318
+    ],
+    [
+     -11182,
+     6422
+    ],
+    [
+     -11230,
+     6423
+    ]
+   ],
+   "at": [
+    -12138,
+    4222
+   ],
+   "rot": 104
+  },
+  {
+   "type": "creek",
+   "name": "Assabet River",
+   "pts": [
+    [
+     -13980,
+     6900
+    ],
+    [
+     -14018,
+     6772
+    ],
+    [
+     -14018,
+     6632
+    ],
+    [
+     -14018,
+     6492
+    ],
+    [
+     -14018,
+     6352
+    ],
+    [
+     -13912,
+     6352
+    ],
+    [
+     -13772,
+     6492
+    ],
+    [
+     -13632,
+     6598
+    ],
+    [
+     -13492,
+     6632
+    ],
+    [
+     -13352,
+     6668
+    ],
+    [
+     -13212,
+     6702
+    ],
+    [
+     -13072,
+     6808
+    ],
+    [
+     -12932,
+     6912
+    ],
+    [
+     -12792,
+     7018
+    ],
+    [
+     -12652,
+     7052
+    ],
+    [
+     -12512,
+     7052
+    ],
+    [
+     -12372,
+     7088
+    ],
+    [
+     -12232,
+     7228
+    ],
+    [
+     -12092,
+     7262
+    ],
+    [
+     -11952,
+     7262
+    ],
+    [
+     -11812,
+     7122
+    ],
+    [
+     -11672,
+     6982
+    ],
+    [
+     -11602,
+     6842
+    ],
+    [
+     -11462,
+     6702
+    ],
+    [
+     -11322,
+     6562
+    ],
+    [
+     -11218,
+     6422
+    ],
+    [
+     -11230,
+     6423
+    ]
+   ],
+   "at": [
+    -13380,
+    6785
+   ],
+   "rot": 14
+  },
+  {
+   "type": "road",
+   "name": "the road to Concord",
+   "pts": [
+    [
+     -10305,
+     5944
+    ],
+    [
+     -9551,
+     5933
+    ],
+    [
+     -8811,
+     5911
+    ],
+    [
+     -8252,
+     5887
+    ],
+    [
+     -7578,
+     5555
+    ],
+    [
+     -6834,
+     5101
+    ],
+    [
+     -6387,
+     5332
+    ],
+    [
+     -6068,
+     5376
+    ],
+    [
+     -5935,
+     5170
+    ],
+    [
+     -5277,
+     5032
+    ],
+    [
+     -4537,
+     4920
+    ],
+    [
+     -3832,
+     4801
+    ],
+    [
+     -3394,
+     4474
+    ],
+    [
+     -2873,
+     4422
+    ],
+    [
+     -2154,
+     4497
+    ],
+    [
+     -1414,
+     4664
+    ],
+    [
+     -624,
+     4769
+    ]
+   ],
+   "at": [
+    -8808,
+    5971
+   ],
+   "rot": -2
+  },
+  {
+   "type": "road",
+   "name": "the road to Menotomy and Cambridge",
+   "pts": [
+    [
+     -624,
+     4769
+    ],
+    [
+     -197,
+     4497
+    ],
+    [
+     618,
+     3866
+    ],
+    [
+     1299,
+     3362
+    ],
+    [
+     2080,
+     2805
+    ],
+    [
+     2860,
+     2360
+    ],
+    [
+     3752,
+     1946
+    ],
+    [
+     4562,
+     1436
+    ],
+    [
+     5378,
+     1119
+    ],
+    [
+     5548,
+     968
+    ],
+    [
+     6189,
+     323
+    ],
+    [
+     7094,
+     -679
+    ],
+    [
+     7587,
+     -1124
+    ],
+    [
+     7998,
+     -1570
+    ],
+    [
+     8606,
+     -2026
+    ],
+    [
+     8631,
+     -2905
+    ],
+    [
+     8622,
+     -3696
+    ]
+   ],
+   "at": [
+    2889,
+    2423
+   ],
+   "rot": -25
+  },
+  {
+   "type": "road",
+   "name": "Kent's Lane and the road to Charlestown (about here)",
+   "pts": [
+    [
+     7998,
+     -1570
+    ],
+    [
+     8943,
+     -1926
+    ],
+    [
+     9765,
+     -2315
+    ],
+    [
+     10587,
+     -2995
+    ],
+    [
+     11162,
+     -2905
+    ],
+    [
+     11738,
+     -2649
+    ],
+    [
+     12352,
+     -2445
+    ],
+    [
+     12929,
+     -2824
+    ]
+   ],
+   "at": [
+    8973,
+    -1863
+   ],
+   "rot": -25
+  },
+  {
+   "type": "road",
+   "name": "over the marsh from Lechmere Point (about here)",
+   "pts": [
+    [
+     11902,
+     -4074
+    ],
+    [
+     11475,
+     -3607
+    ],
+    [
+     10957,
+     -3206
+    ],
+    [
+     10587,
+     -2995
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Boston Neck and the road to Roxbury, Brookline and Cambridge",
+   "pts": [
+    [
+     13135,
+     -5855
+    ],
+    [
+     13217,
+     -6078
+    ],
+    [
+     12954,
+     -6913
+    ],
+    [
+     12214,
+     -7637
+    ],
+    [
+     11697,
+     -8327
+    ],
+    [
+     11507,
+     -8605
+    ],
+    [
+     10612,
+     -8505
+    ],
+    [
+     9765,
+     -8327
+    ],
+    [
+     8803,
+     -8249
+    ],
+    [
+     8384,
+     -7191
+    ],
+    [
+     7710,
+     -5967
+    ],
+    [
+     7809,
+     -4965
+    ],
+    [
+     8285,
+     -4186
+    ],
+    [
+     8622,
+     -3696
+    ]
+   ],
+   "at": [
+    9771,
+    -8257
+   ],
+   "rot": 175
+  },
+  {
+   "type": "road",
+   "name": "the road over the North Bridge to Barrett's",
+   "pts": [
+    [
+     -10305,
+     5944
+    ],
+    [
+     -10373,
+     6390
+    ],
+    [
+     -10455,
+     6946
+    ],
+    [
+     -10603,
+     7024
+    ],
+    [
+     -10724,
+     7063
+    ],
+    [
+     -11360,
+     7280
+    ],
+    [
+     -12181,
+     7392
+    ],
+    [
+     -12904,
+     7383
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "the road to the South Bridge",
+   "pts": [
+    [
+     -10305,
+     5944
+    ],
+    [
+     -10702,
+     5833
+    ],
+    [
+     -11708,
+     5652
+    ],
+    [
+     -12208,
+     5752
+    ]
+   ]
+  },
+  {
+   "name": "Concord",
+   "at": [
+    -10305,
+    5614
+   ]
+  },
+  {
+   "name": "the North Bridge",
+   "at": [
+    -10245,
+    6986
+   ]
+  },
+  {
+   "name": "the South Bridge (about here)",
+   "at": [
+    -11748,
+    5502
+   ]
+  },
+  {
+   "name": "Punkatasset Hill",
+   "at": [
+    -10104,
+    8486
+   ]
+  },
+  {
+   "name": "the Muster Field",
+   "at": [
+    -10874,
+    7263
+   ]
+  },
+  {
+   "name": "Colonel Barrett's farm",
+   "at": [
+    -12904,
+    7533
+   ]
+  },
+  {
+   "name": "Meriam's Corner",
+   "at": [
+    -8252,
+    6027
+   ]
+  },
+  {
+   "name": "Brooks Hill (about here)",
+   "at": [
+    -6834,
+    4881
+   ]
+  },
+  {
+   "name": "Elm Brook Hill, the Bloody Angle",
+   "at": [
+    -6098,
+    5596
+   ]
+  },
+  {
+   "name": "Hartwell Tavern (about here)",
+   "at": [
+    -5705,
+    5320
+   ]
+  },
+  {
+   "name": "Parker's Revenge",
+   "at": [
+    -3832,
+    5081
+   ]
+  },
+  {
+   "name": "the Bluff",
+   "at": [
+    -3274,
+    4324
+   ]
+  },
+  {
+   "name": "Fiske Hill",
+   "at": [
+    -2713,
+    4772
+   ]
+  },
+  {
+   "name": "Lexington Green",
+   "at": [
+    -624,
+    4919
+   ]
+  },
+  {
+   "name": "Munroe Tavern",
+   "at": [
+    838,
+    3766
+   ]
+  },
+  {
+   "name": "the Foot of the Rocks",
+   "at": [
+    3572,
+    1776
+   ]
+  },
+  {
+   "name": "Jason Russell's house",
+   "at": [
+    5298,
+    889
+   ]
+  },
+  {
+   "name": "Menotomy",
+   "at": [
+    5848,
+    1268
+   ]
+  },
+  {
+   "name": "Cambridge",
+   "at": [
+    9072,
+    -3696
+   ]
+  },
+  {
+   "name": "the Great Bridge",
+   "at": [
+    7905,
+    -4326
+   ]
+  },
+  {
+   "name": "Prospect Hill",
+   "at": [
+    10718,
+    -2591
+   ]
+  },
+  {
+   "name": "Winter Hill (about here)",
+   "at": [
+    11162,
+    -1066
+   ]
+  },
+  {
+   "name": "Lechmere Point (about here)",
+   "at": [
+    12022,
+    -3874
+   ]
+  },
+  {
+   "name": "Charlestown Neck",
+   "at": [
+    12152,
+    -2285
+   ]
+  },
+  {
+   "name": "Bunker Hill",
+   "at": [
+    12929,
+    -2994
+   ]
+  },
+  {
+   "name": "Boston Common",
+   "at": [
+    13135,
+    -5675
+   ]
+  },
+  {
+   "name": "Boston Neck (about here)",
+   "at": [
+    13435,
+    -6855
+   ]
+  },
+  {
+   "name": "Roxbury",
+   "at": [
+    10612,
+    -8675
+   ]
+  },
+  {
+   "name": "Brookline (about here)",
+   "at": [
+    8803,
+    -8419
+   ]
+  },
+  {
+   "name": "the Back Bay (about here)",
+   "at": [
+    11244,
+    -6523
+   ]
+  },
+  {
+   "name": "Charles River",
+   "at": [
+    6641,
+    -4520
+   ],
+   "rot": -21
+  },
+  {
+   "name": "Mystic River",
+   "at": [
+    11491,
+    -735
+   ],
+   "rot": -34
+  },
+  {
+   "name": "Spy Pond",
+   "at": [
+    5861,
+    323
+   ]
+  },
+  {
+   "name": "Fresh Pond",
+   "at": [
+    6230,
+    -2460
+   ]
+  },
+  {
+   "name": "to Bedford",
+   "at": [
+    -7952,
+    7387
+   ]
+  },
+  {
+   "name": "to Sudbury",
+   "at": [
+    -11805,
+    3344
+   ]
+  },
+  {
+   "name": "to Woburn",
+   "at": [
+    1176,
+    7269
+   ]
+  },
+  {
+   "name": "to Watertown",
+   "at": [
+    2948,
+    -2032
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "laurie",
+   "side": "british",
+   "name": "Three light companies under Laurie, which held the North Bridge",
+   "short": "Laurie",
+   "commander": "Capt. Walter Laurie",
+   "type": "light_infantry",
+   "strength": 96,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 12702,
+     "y": -5648,
+     "state": "column",
+     "h": 330
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 12702,
+     "y": -5648
+    }
+   ]
+  },
+  {
+   "id": "parsons",
+   "side": "british",
+   "name": "Four light companies under Parsons, sent to the Barrett farm",
+   "short": "Parsons",
+   "commander": "Capt. Lawrence Parsons, 10th",
+   "type": "light_infantry",
+   "strength": 174,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 12772,
+     "y": -5768,
+     "state": "column",
+     "h": 330
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 12772,
+     "y": -5768
+    }
+   ]
+  },
+  {
+   "id": "pole",
+   "side": "british",
+   "name": "The other three light companies; Pole held the South Bridge",
+   "short": "Pole",
+   "commander": "Capt. Mundy Pole, 10th",
+   "type": "light_infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 12732,
+     "y": -5708,
+     "state": "column",
+     "h": 330
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 12732,
+     "y": -5708
+    }
+   ]
+  },
+  {
+   "id": "grenadiers",
+   "side": "british",
+   "name": "The eleven grenadier companies, Smith's main body",
+   "short": "Grenadiers",
+   "commander": "Lt. Col. Francis Smith, 10th; Maj. John Pitcairn, Marines",
+   "type": "infantry",
+   "strength": 330,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 12832,
+     "y": -5838,
+     "state": "column",
+     "h": 330
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 12832,
+     "y": -5838
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "side": "british",
+   "name": "4th Foot (King's Own), its battalion companies, in Percy's brigade",
+   "short": "4th",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 230,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 13135,
+     "y": -5915,
+     "state": "hidden",
+     "h": 200
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 13135,
+     "y": -5915
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "side": "british",
+   "name": "23rd Foot (Royal Welch Fusiliers), its battalion companies, in Percy's brigade",
+   "short": "23rd",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 230,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 13135,
+     "y": -6095,
+     "state": "hidden",
+     "h": 200
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 13135,
+     "y": -6095
+    }
+   ]
+  },
+  {
+   "id": "r47",
+   "side": "british",
+   "name": "47th Foot, its battalion companies, in Percy's brigade",
+   "short": "47th",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 230,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 13135,
+     "y": -5975,
+     "state": "hidden",
+     "h": 200
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 13135,
+     "y": -5975
+    }
+   ]
+  },
+  {
+   "id": "marines",
+   "side": "british",
+   "name": "1st Battalion of Marines, in Percy's brigade",
+   "short": "Marines",
+   "commander": "not named in the sources read",
+   "type": "infantry",
+   "strength": 280,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 13135,
+     "y": -6035,
+     "state": "hidden",
+     "h": 200
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 13135,
+     "y": -6035
+    }
+   ]
+  },
+  {
+   "id": "guns",
+   "side": "british",
+   "name": "Royal Artillery: Percy's two 6-pounders",
+   "short": "6-pounders",
+   "commander": "not named in the sources read",
+   "type": "artillery",
+   "strength": 30,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 13135,
+     "y": -5855,
+     "state": "hidden",
+     "h": 200
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 13135,
+     "y": -5855
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "lexington",
+   "side": "american",
+   "name": "Lexington's company",
+   "short": "Lexington",
+   "commander": "Capt. John Parker",
+   "type": "militia",
+   "strength": 77,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -624,
+     "y": 4889,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -624,
+     "y": 4889
+    }
+   ]
+  },
+  {
+   "id": "acton",
+   "side": "american",
+   "name": "Acton minute company",
+   "short": "Acton",
+   "commander": "Capt. Isaac Davis (killed)",
+   "type": "militia",
+   "strength": 38,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -10724,
+     "y": 7243,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -10724,
+     "y": 7243
+    }
+   ]
+  },
+  {
+   "id": "concord",
+   "side": "american",
+   "name": "Concord's two minute companies",
+   "short": "Concord",
+   "commander": "Capts. David Brown and Charles Miles",
+   "type": "militia",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -10305,
+     "y": 6064,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -10305,
+     "y": 6064
+    }
+   ]
+  },
+  {
+   "id": "bridge_cos",
+   "side": "american",
+   "name": "The other companies at the North Bridge: Concord's militia, Lincoln's and the towns round",
+   "short": "Barrett",
+   "commander": "Col. James Barrett; Maj. John Buttrick",
+   "type": "militia",
+   "strength": 262,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -10155,
+     "y": 6214,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -10155,
+     "y": 6214
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "side": "american",
+   "name": "Reading, Chelmsford and Billerica companies",
+   "short": "Reading",
+   "commander": "Capt. John Brooks, Reading minute company",
+   "type": "militia",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -8252,
+     "y": 6007,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -8252,
+     "y": 6007
+    }
+   ]
+  },
+  {
+   "id": "sudbury",
+   "side": "american",
+   "name": "Sudbury and Framingham companies",
+   "short": "Sudbury",
+   "commander": "not named in the sources read",
+   "type": "militia",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -6834,
+     "y": 5261,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -6834,
+     "y": 5261
+    }
+   ]
+  },
+  {
+   "id": "woburn",
+   "side": "american",
+   "name": "Woburn companies",
+   "short": "Woburn",
+   "commander": "Maj. Loammi Baldwin",
+   "type": "militia",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": -6098,
+     "y": 5546,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": -6098,
+     "y": 5546
+    }
+   ]
+  },
+  {
+   "id": "essex",
+   "side": "american",
+   "name": "Essex companies at Menotomy: Danvers, Peabody, Beverly and Lynn",
+   "short": "Essex",
+   "commander": "Capt. Gideon Foster and others",
+   "type": "militia",
+   "strength": 330,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 5358,
+     "y": 1179,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 5358,
+     "y": 1179
+    }
+   ]
+  },
+  {
+   "id": "heath",
+   "side": "american",
+   "name": "Companies from the south and west at Menotomy: Needham, Dedham, Watertown, Roxbury, Brookline and others",
+   "short": "Heath",
+   "commander": "Brig. Gen. William Heath",
+   "type": "militia",
+   "strength": 1050,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 5548,
+     "y": 1088,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 5548,
+     "y": 1088
+    }
+   ]
+  },
+  {
+   "id": "cambridge",
+   "side": "american",
+   "name": "Cambridge and nearby companies",
+   "short": "Cambridge",
+   "commander": "not named in the sources read",
+   "type": "militia",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 8622,
+     "y": -3576,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 8622,
+     "y": -3576
+    }
+   ]
+  },
+  {
+   "id": "pickering",
+   "side": "american",
+   "name": "Pickering's Essex regiment",
+   "short": "Pickering",
+   "commander": "Col. Timothy Pickering",
+   "type": "militia",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1775-04-18 22:00",
+     "x": 11162,
+     "y": -1116,
+     "state": "hidden",
+     "h": 180
+    },
+    {
+     "t": "1775-04-19 20:00",
+     "x": 11162,
+     "y": -1116
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "sources": [
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, fitted as make.py says."
+ ]
+}
