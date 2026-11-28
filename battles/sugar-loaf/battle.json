@@ -2872,7 +2872,224 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "1945-05-12 07:00",
+   "title": "The western anchor",
+   "text": "Saturday 12 May 1945. The 6th Marine Division has crossed the Asa River and faces the western end of the Shuri Line: Sugar Loaf, which the Japanese call Hill 52, with Half Moon to the south-east and the Horseshoe to the south-west. The three hills support one another. Col. Seiko Mita's 15th Independent Mixed Regiment holds them from caves and tunnels. Its men stay underground and off the map; the marks on the hills are cave mouths, and the fans before them show where they fire.",
+   "at": [
+    -49,
+    -17
+   ],
+   "view": 2400,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-12 08:07",
+   "title": "George Company",
+   "text": "G Company of the 2nd Battalion, 22nd Marines, 215 men under Capt. Owen Stebbins, waits for its tanks. At 8:07 they arrive and the company moves forward, south-east with eleven tanks toward the Asato River. Two of its platoons are stopped by fire from the Shuri heights and the caves.",
+   "at": [
+    -69,
+    203
+   ],
+   "view": 1300,
+   "speed": 60,
+   "when": "8:07 AM"
+  },
+  {
+   "t": "1945-05-12 15:00",
+   "title": "Sugar Loaf",
+   "text": "In the afternoon G Company goes for Sugar Loaf. As the Marines reach it a number of Japanese leave their positions. Stebbins is shot in both legs. Fire from the caves and the hills behind drives the company off the top, and it goes back up three more times.",
+   "at": [
+    -49,
+    -217
+   ],
+   "view": 800,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-12 19:00",
+   "title": "Seventy-five",
+   "text": "At nightfall G Company comes back off the hill. It began the day with 215 men and ends it with 75. The sun sets at 7:07, and the moon is new.",
+   "at": [
+    -69,
+    33
+   ],
+   "view": 1300,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-13 08:00",
+   "title": "The 29th Marines",
+   "text": "Sunday 13 May. In the morning the 3rd Battalion, 29th Marines, comes into the battle east of the 22nd. The 2nd Battalion, 22nd Marines, is dug in several hundred yards from the foot of Sugar Loaf. On the Japanese side the navy's Yamaguchi Battalion is put under Mita's regiment in front of Hill 52. Like the rest of the garrison, it is underground.",
+   "at": [
+    251,
+    233
+   ],
+   "view": 2000,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-13 14:00",
+   "title": "The summit again",
+   "text": "Elements of the 22nd Marines reach the summit again, and are driven off by artillery fire from the Shuri heights and Japanese counterattacks. The sources read do not say which; the replay draws E and F Companies going up, and the Yamaguchi Battalion coming out of its caves against them.",
+   "at": [
+    -49,
+    -197
+   ],
+   "view": 800,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-14 14:00",
+   "title": "Fox Company",
+   "text": "Monday 14 May. The 2nd Battalion, 22nd Marines, Lt. Col. Horatio Woodhouse, is to take the high ground west and north of Sugar Loaf and attack the hill from there. F Company goes forward behind tanks and a smoke screen. The battalion takes the forward slopes, but intense fire meets every move over them.",
+   "at": [
+    -49,
+    -67
+   ],
+   "view": 1000,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-14 20:00",
+   "title": "Courtney's forty-five",
+   "text": "After dark Maj. Henry Courtney, the battalion's executive officer, gathers 45 volunteers from G and F Companies and leads them up Sugar Loaf. They are on the summit after eight. The moon set early. Courtney is killed on the hill by a mortar burst; he is awarded the Medal of Honor.",
+   "at": [
+    -69,
+    -267
+   ],
+   "view": 700,
+   "speed": 30,
+   "when": "after 8 PM"
+  },
+  {
+   "t": "1945-05-15 06:00",
+   "title": "Twenty at dawn",
+   "text": "Tuesday 15 May. At dawn one officer and nineteen exhausted men hold the position on Sugar Loaf.",
+   "at": [
+    -49,
+    -187
+   ],
+   "view": 800,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-15 07:30",
+   "title": "Driven off",
+   "text": "At 7:30 a Japanese counterattack drives the last of Courtney's men off the top, half an hour before a Marine attack was due. The sources read do not name the unit; the replay draws the Yamaguchi Battalion, which held this front. A Japanese chronology keeps a small party on the summit until 11:36. The 1st Battalion, 22nd Marines, loses its commander, Maj. Thomas Myers, killed this day. The division's report calls the 15th the most bitter fighting in the 22nd Marines' history. East of the hill the 29th Marines' 1st and 3rd Battalions attack Half Moon all day and meet the same resistance.",
+   "at": [
+    151,
+    -167
+   ],
+   "view": 1600,
+   "speed": 60,
+   "when": "7:30 AM"
+  },
+  {
+   "t": "1945-05-15 23:00",
+   "title": "Reinforcements in the dark",
+   "text": "Overnight the Japanese 32nd Army sends Mita's regiment a picked battalion, the Itō Battalion. Its route and strength are not recorded; the replay brings it up the Asato valley to go to ground behind Sugar Loaf.",
+   "at": [
+    -149,
+    -717
+   ],
+   "view": 1800,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-16 15:00",
+   "title": "Item Company",
+   "text": "Wednesday 16 May. At 3:00 I Company of the 3rd Battalion, 22nd Marines, moves out with its tanks and reaches the hill without serious opposition. Tanks trying to go round the east and west flanks are taken under severe fire, and those not disabled are driven off. After close fighting on the crest the Marines fall back to where they spent the night.",
+   "at": [
+    -49,
+    -167
+   ],
+   "view": 1000,
+   "speed": 60,
+   "when": "3:00 PM"
+  },
+  {
+   "t": "1945-05-16 19:00",
+   "title": "The bitterest day",
+   "text": "East of the hill the 3rd Battalion, 29th Marines, cannot take Half Moon under fire from the village, Half Moon and Sugar Loaf itself, while the 1st feints. Lt. Col. Moreau of the 1st Battalion, 29th, and Lt. Col. Donohoo of the 3rd, 22nd, are wounded. Col. Schneider puts the 22nd Marines' combat efficiency at 40 percent. The division's veterans called the 16th their bitterest day of the campaign; one put the day's losses at about 600. Overnight the boundary moves west and Sugar Loaf passes to the 29th Marines.",
+   "at": [
+    201,
+    -117
+   ],
+   "view": 1800,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-17 05:45",
+   "title": "First light on Hill 52",
+   "text": "Thursday 17 May. At first light the 1st Battalion of Mita's regiment, its commander at its head, comes out and secures Hill 52. By the American record too, the Japanese hold the summit this morning.",
+   "at": [
+    -49,
+    -167
+   ],
+   "view": 900,
+   "speed": 30
+  },
+  {
+   "t": "1945-05-17 08:55",
+   "title": "Three battalions abreast",
+   "text": "At 8:55 the 29th Marines attack with three battalions abreast: the 1st and 3rd against Half Moon, the 2nd against Sugar Loaf from the east.",
+   "at": [
+    201,
+    -317
+   ],
+   "view": 1800,
+   "speed": 60,
+   "when": "8:55 AM"
+  },
+  {
+   "t": "1945-05-17 11:55",
+   "title": "The naval battalion",
+   "text": "At noon the navy's Yamaguchi Battalion counterattacks. Its commander and nearly all of its men are killed. Its strength is not recorded.",
+   "at": [
+    51,
+    -237
+   ],
+   "view": 800,
+   "speed": 30
+  },
+  {
+   "t": "1945-05-17 17:00",
+   "title": "Easy Company",
+   "text": "E Company of the 2nd Battalion, 29th Marines, reaches the summit after five and goes up three times by 6:40; the Army's history counts three climbs to the hilltop, the Marines' history four assaults. Each time it is thrown back. It loses 160 men and gives up the crest.",
+   "at": [
+    11,
+    -247
+   ],
+   "view": 800,
+   "speed": 30,
+   "when": "after 5 PM"
+  },
+  {
+   "t": "1945-05-18 08:00",
+   "title": "Tanks on both flanks",
+   "text": "Friday 18 May. Through mines and accurate antitank fire, which cost six tanks, a company of medium tanks reaches positions on each flank of Sugar Loaf, from which it can fire into the reverse slopes.",
+   "at": [
+    -49,
+    -197
+   ],
+   "view": 1000,
+   "speed": 60
+  },
+  {
+   "t": "1945-05-18 09:46",
+   "title": "Dog Company",
+   "text": "D Company of the 2nd Battalion, 29th Marines, goes up the hill and reaches the top at 9:46, and holds it. Mortar fire from the Horseshoe falls on Sugar Loaf, and the company is dug in by about one. In the ten days up to and including the capture of Sugar Loaf the 6th Marine Division lost 2,662 men killed or wounded and 1,289 to combat fatigue. The 4th Marines relieve the 29th the next day.",
+   "at": [
+    -29,
+    -277
+   ],
+   "view": 1000,
+   "speed": 30,
+   "when": "9:46 AM"
+  }
+ ],
  "outcome": {
   "result": "American victory: D Company, 29th Marines, took Sugar Loaf on the morning of 18 May and held it",
   "losses": [
