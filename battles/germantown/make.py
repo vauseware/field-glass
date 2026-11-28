@@ -173,7 +173,159 @@ ENTRY = {  # where each column comes onto the map
     "armstrong": RIDGE[0], "smallwood": YORK_N, "forman": YORK_N, "grenadiers": GT_SE,
 }
 for id, p in ENTRY.items(): keys(id, [K(START, p, h=180, state="hidden")])
-for id in KEYS: at(id, END)
+def march(t0, t1, pts, state="column", **kw):  # keys along a path, times spread by distance; heading follows the path
+    pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 5]
+    d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    out = []
+    for i, p in enumerate(pts):
+        h = heading(p, pts[i + 1]) if i + 1 < len(pts) else out[-1]["h"]
+        out.append(K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), p, h=h, **(dict(state=state, **kw) if i == 0 else {})))
+    return out
+def go(id, t0, t1, pts, h, state="line", moving="column", **kw):  # from where it stands along pts, arriving at t1
+    keys(id, march(t0, t1, [last(id)] + pts, moving)[:-1] + [K(t1, pts[-1], h=h, state=state, **kw)])
+def walk(id, t0, pts, h, state="line", moving="column", kmh=4.0, **kw):  # go() at a pace, arriving when the distance says
+    pts = [last(id)] + pts; d = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    go(id, t0, fmt(sec(t0) + d / (kmh / 3.6)), pts[1:], h, state, moving, **kw)
+def along(line, a, b):  # the stretch of a road between the points on it nearest a and b
+    def proj(p):
+        best = None
+        for i, (u, v) in enumerate(zip(line, line[1:])):
+            dx, dy = v[0] - u[0], v[1] - u[1]; t = max(0, min(1, ((p[0] - u[0]) * dx + (p[1] - u[1]) * dy) / (dx * dx + dy * dy or 1)))
+            q = (u[0] + t * dx, u[1] + t * dy)
+            if best is None or math.dist(p, q) < best[0]: best = (math.dist(p, q), i + t, q)
+        return best[1], best[2]
+    (sa, qa), (sb, qb) = proj(a), proj(b)
+    mid = [line[i] for i in range(math.floor(min(sa, sb)) + 1, math.ceil(max(sa, sb)))]
+    return [qa] + (mid if sa <= sb else mid[::-1]) + [qb]
+def appear(id, t): keys(id, [K(t, ENTRY[id], h=180, state="column")])
+def leave(id, t0, pts, edge, kmh=4.5, moving="retreat"):  # back along pts to the map edge at a pace, then gone
+    walk(id, t0, pts + [edge], heading(pts[-1], edge) if pts else 0, state="column", moving=moving, kmh=kmh)
+    keys(id, [K(plus(KEYS[id][-1]["t"], 1), edge, state="hidden")])
+def fight(id, t, *steps):  # a run of changes in place: (minutes after t, fields)
+    for mins, kw in steps: at(id, plus(t, mins), **kw)
+UP_GT = lambda p: along(GERMANTOWN, p, CH)[1:] + along(BETHLEHEM, CH, BETH_N)[1:-1]  # up Germantown Road and out by the Bethlehem road
+UP_LIME = lambda p: along(LIMEKILN, p, LIME_N)[1:-1]
+ABOVE_ALLEN = (round(ALLEN[0] + (CH[0] - ALLEN[0]) * 0.1), round(ALLEN[1] + (CH[1] - ALLEN[1]) * 0.1))  # 220 m up the road from Allen's house
+DOWN_BETH = along(BETHLEHEM, BETH_N, CH)[1:]
+
+# ---- the right column: the head at Chestnut Hill at daybreak, the picket at Allen's house about sunrise ----
+for i, id in enumerate(("conway", "md1", "md2", "pa1", "pa2", "nash", "maxwell", "knox", "horse")):  # six minutes apart, an hour from the edge to Chestnut Hill
+    t = plus("04:30", 6 * i); appear(id, t); go(id, plus(t, 1), plus(t, 60), DOWN_BETH, 150, state="column")
+# Conway's brigade goes ahead to Mount Airy and falls on the picket, then files off right to take the British left
+go("conway", "05:31", "05:55", [ABOVE_ALLEN], 140, state="line")
+fight("conway", "05:55", (5, dict(state="charge")), (10, dict(state="firing")), (25, dict(strength=780)))
+go("conway", "06:30", "07:10", [(-1900, 600), (-1900, -300)], 150, moving="line")
+go("conway", "07:15", "07:45", [(-1600, -1000)], 140, state="firing", moving="line")
+fight("conway", "07:45", (15, dict(strength=760)), (40, dict(strength=730)))
+# Sullivan's division deploys west of the road and Wayne's east of it, and both press down past the Chew house
+for id, t0, spot, adv, front, fire in (("md1", "05:37", (-1650, 1200), (-1300, 300), (-800, -1100), (-1150, -450)), ("md2", "05:43", (-1850, 1400), (-1450, 450), (-1150, -1150), (-1350, -350))):
+    walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 150)
+    fight(id, "06:20", (0, dict(state="firing")), (8, dict(state="line")))
+    go(id, "06:30", "06:50", [adv], 150, moving="line"); go(id, "06:51", "07:10", [fire], 150, moving="line"); go(id, "07:11", "07:35", [front], 140, state="firing", moving="line")
+    fight(id, "07:35", (25, dict(strength=470)), (50, dict(strength=440)))
+for id, t0, spot, adv, push, back, kmh in (("pa1", "05:49", (-1150, 1250), (-250, -400), (300, -1000), (-50, -550), 4.8), ("pa2", "05:55", (-950, 1350), (-50, -250), (500, -850), (150, -450), 4.6)):
+    walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 150, kmh=kmh)
+    go(id, "06:35", "07:05", [adv], 150, moving="line"); go(id, "07:06", "07:30", [push], 150, state="firing", moving="line")
+    at(id, "07:38", strength=480)
+    go(id, "07:40", "07:50", [back], 60, state="firing")  # Wayne hears the guns at the Chew house behind him and turns back
+    fight(id, "07:50", (10, dict(state="rout", strength=450)))  # Stephen's men fire into them in the fog
+# Stirling's reserve, Knox's guns and the horse come up behind; Washington with them to the Chew house
+walk("nash", "06:01", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-1000, 100)], 150, kmh=4.6)
+walk("maxwell", "06:07", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-760, 0)], 161, kmh=4.6)
+walk("knox", "06:13", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-900, -170)], 128, kmh=5.0)
+walk("horse", "06:19", along(GERMANTOWN, CH, ALLEN)[1:-1] + [(-1700, 1650)], 150, kmh=5.0)
+# Maxwell's assaults on the house, about ten over two hours, under the 3-pounders' fire
+assert sec(KEYS["maxwell"][-1]["t"]) < sec("07:00") and sec(KEYS["knox"][-1]["t"]) < sec("07:05")
+n = 700
+for i, t in enumerate(("07:00", "07:20", "07:40", "08:00")):
+    n -= 22
+    go("maxwell", t, plus(t, 5), [(-680, -290)], 161, state="charge", moving="charge"); at("maxwell", plus(t, 8), state="firing", strength=n)
+    go("maxwell", plus(t, 10), plus(t, 15), [(-760, 0)], 161, state="line", moving="retreat")
+fight("knox", "07:05", (0, dict(state="firing")), (75, dict(strength=55)), (85, dict(state="line")))
+fight("nash", "07:00", (0, dict(state="line")))
+
+# ---- the left column: Luken's Mill three quarters of an hour after the right ----
+for id, t0, t1, top in (("mcdougall", "05:00", "06:40", (1330, -1050)), ("greene", "05:06", "06:50", (1300, -900)), ("va9", "05:10", "06:55", (1250, -1000)),
+                        ("woodford", "05:16", "07:00", (1200, -850)), ("scott", "05:22", "07:06", (1250, -800))):
+    appear(id, t0); go(id, plus(t0, 1), t1, along(LIMEKILN, LIME_N, top)[1:-1] + [top], 180, state="column")
+fight("mcdougall", "06:40", (5, dict(state="charge")), (12, dict(state="firing", strength=890)))
+go("mcdougall", "07:00", "07:25", [(1900, -950)], 160, state="firing", moving="line")
+fight("mcdougall", "07:25", (35, dict(strength=870)), (60, dict(strength=850)))
+go("greene", "07:00", "07:20", [(800, -1150)], 200, state="firing", moving="line")
+fight("greene", "07:20", (40, dict(strength=1070)), (65, dict(strength=1040)))
+go("va9", "07:05", "07:35", [(500, -1250)], 220, state="firing", moving="line"); go("va9", "07:45", "08:00", [(300, -1550)], 210, state="firing", moving="charge")
+fight("va9", "08:00", (20, dict(strength=380)), (30, dict(state="surrender")))  # surrounded at Kelly's Hill, about 400 taken with Mathews
+keys("va9", [K("09:30", last("va9"), state="hidden")])
+go("woodford", "07:05", "07:35", [(-250, -200)], 250, state="firing", moving="column")  # Stephen's right brigade turns on the Chew house
+fight("woodford", "07:35", (40, dict(strength=575)))
+go("scott", "07:10", "07:45", [(450, -150)], 240, state="line")  # and his other brigade drifts right in the fog onto Wayne
+fight("scott", "07:45", (5, dict(state="firing")), (15, dict(state="line", strength=575)))
+
+# ---- the militia on the flanks ----
+appear("armstrong", "05:00"); walk("armstrong", "05:01", along(RIDGE, RIDGE[0], (-2900, -3450))[1:], 120, kmh=3.0)
+fight("armstrong", "06:15", (0, dict(state="firing")), (165, dict(state="line", strength=1490)))
+for id, t0, t1, spot, h in (("smallwood", "06:45", "08:15", (2650, -550), 220), ("forman", "06:52", "08:20", (3000, -300), 220)):
+    appear(id, t0); go(id, plus(t0, 1), t1, along(YORK, YORK_N, (2940, 0))[1:] + [spot], h, state="firing")
+fight("smallwood", "08:15", (20, dict(strength=890)))
+fight("forman", "08:20", (20, dict(strength=595)))
+
+# ---- Howe's army ----
+# The light infantry at Mount Airy fights, runs short of ammunition and falls back down the street under the 40th's cover;
+# Musgrave puts six companies into the Chew house as the rest go by
+fight("li2", "06:00", (0, dict(state="firing")), (25, dict(strength=470)))
+go("li2", "06:30", "07:00", [(-300, -800)], 150, moving="retreat"); go("li2", "07:01", "07:15", [(100, -1450)], 330)
+for id in ("r40", "chew"): go(id, "06:08", "06:22", [(-950 + 50 * (id == "chew"), 600 + 20 * (id == "chew"))], 330); at(id, "06:25", state="firing")
+go("r40", "06:35", "06:52", [(-500, -450)], 150, moving="retreat"); go("r40", "06:53", "07:12", [(150, -1450)], 330)
+go("chew", "06:35", "06:48", [CLIV], 0, state="firing", moving="retreat")
+fight("chew", "06:48", (90, dict(strength=105)), (132, dict(strength=92, state="line")))
+# the right wing stands to and meets Greene: the pickets driven from Luken's Mill, the brigades and Guards along Church Lane,
+# the Rangers onto McDougall's flank and then against Smallwood
+fight("li1", "06:45", (0, dict(state="firing")), (8, dict(strength=485)))
+go("li1", "06:55", "07:10", [(1150, -1650)], 0, moving="retreat"); fight("li1", "07:30", (0, dict(state="firing")), (55, dict(strength=465)))
+go("bde1", "07:10", "07:25", [(850, -1480)], 350, state="firing"); fight("bde1", "07:25", (60, dict(strength=950)))
+go("guards", "07:10", "07:25", [(1900, -1300)], 0, state="firing"); fight("guards", "07:25", (60, dict(strength=960)))
+go("rangers", "07:35", "07:50", [(2300, -850)], 270, state="firing")
+fight("rangers", "07:50", (20, dict(state="line", h=45)), (25, dict(state="firing", strength=385)), (50, dict(state="line", strength=370)))
+# the 3rd and 4th Brigades come across from the left wing and up the street; Agnew falls; Grant strikes Sullivan's left
+go("bde4", "07:15", "07:45", [(-60, -1700), (0, -1250)], 330, state="firing"); fight("bde4", "07:45", (15, dict(strength=1050)), (45, dict(strength=1010)))
+go("bde3", "07:15", "07:50", [(-450, -1350)], 330, state="firing"); fight("bde3", "07:50", (40, dict(strength=940)))
+go("bde2", "07:25", "07:55", [(150, -1100)], 320, state="firing"); fight("bde2", "07:55", (35, dict(strength=820)))
+fight("jagers", "06:15", (0, dict(state="firing")))
+go("jagers", "06:40", "06:50", [(-2100, -3850)], 290, moving="retreat"); fight("jagers", "07:00", (0, dict(state="firing")), (120, dict(state="line", strength=390)))
+
+# ---- 08:30: the retreat. Greene's column goes back up the Limekiln road, Sullivan's up Germantown Road ----
+for id, t0, via in (("conway", "08:30", [(-1900, 0)]), ("md1", "08:30", [(-1150, -200)]), ("md2", "08:32", [(-1350, 200)]), ("pa2", "08:05", [(-450, -100)]),
+                    ("maxwell", "08:35", []), ("knox", "08:36", [])):
+    leave(id, t0, via + UP_GT(via[-1] if via else last(id)), BETH_N, kmh=4.6)
+go("nash", "08:31", "08:40", [BRETHREN], 150, state="firing", moving="line")  # Nash's brigade holds by the road while the others go by; Nash is struck there
+fight("nash", "08:40", (10, dict(strength=860)))
+leave("nash", "08:56", UP_GT(BRETHREN), BETH_N)
+for id, t0 in (("mcdougall", "08:30"), ("greene", "08:30"), ("woodford", "08:25"), ("scott", "08:30")):
+    leave(id, t0, [(1250, -400)] + UP_LIME((1250, -400)), LIME_N, kmh=4.6)
+leave("armstrong", "09:10", along(RIDGE, (-2900, -3450), RIDGE[0])[1:-1], RIDGE[0], kmh=3.5, moving="column")
+for id, t0 in (("smallwood", "08:45"), ("forman", "08:48")): leave(id, t0, along(YORK, last(id), YORK_N)[1:-1], YORK_N, kmh=4.6)
+# Wayne's rear guard and the horse stand at Chestnut Hill while the rest go by
+walk("pa1", "08:05", [(-450, -100)] + along(GERMANTOWN, (-450, -100), CH)[1:-1] + [(-2650, 2800)], 150, state="line", moving="retreat", kmh=4.8)
+fight("pa1", KEYS["pa1"][-1]["t"], (20, dict(state="firing")))
+walk("horse", "09:20", [(-2550, 2950)], 150)
+fight("pa1", "10:00", (25, dict(strength=440)))
+leave("pa1", "10:30", DOWN_BETH[::-1][1:-1], BETH_N, kmh=5.0, moving="column"); leave("horse", "10:30", DOWN_BETH[::-1][1:-1], BETH_N, kmh=8.0, moving="column")
+# ---- the British come up the street; Grant's men relieve the Chew house; Cornwallis comes up from Philadelphia ----
+go("bde2", "08:40", "09:00", [(-500, -330)], 330); go("bde2", "09:10", "09:50", [(-1200, 900)], 330)
+for id in ("r40",): go(id, "08:45", "09:05", [(-560, -330)], 330)
+go("bde4", "08:40", "09:15", [(-350, -500)], 330)
+go("bde3", "08:40", "09:30", [(-1150, 200)], 330); go("bde3", "09:31", "10:05", [(-1650, 1400)], 330)
+go("hessians", "08:45", "09:20", [(-1300, -2000)], 330)
+go("bde1", "08:40", "09:15", [(1000, -700)], 0)
+go("li1", "08:40", "09:45", [(1300, -1000), (1250, 1000)], 0)
+go("guards", "08:40", "09:20", [(1700, -400)], 0)
+go("li2", "08:40", "09:15", [(-500, -200)], 330); go("li2", "09:16", "09:55", [(-1350, 1200)], 330); go("li2", "09:56", "10:15", [(-2300, 2400)], 320, state="firing")
+fight("li2", "10:15", (15, dict(strength=427, state="line")))
+appear("grenadiers", "08:40"); walk("grenadiers", "08:41", along(GERMANTOWN, GT_SE, ALLEN)[1:-1] + [(-1500, 1450)], 330, kmh=5.5)
+for id in KEYS:
+    if KEYS[id][-1]["t"] != END and carried(id, "state") != "hidden": at(id, END)
+    elif KEYS[id][-1]["t"] != END: keys(id, [K(END, last(id))])
 
 # ---- assemble ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
