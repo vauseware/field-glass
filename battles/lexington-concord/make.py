@@ -237,7 +237,7 @@ OOB = [
     ("lexington", "american", "Parker", "Lexington's company", "Capt. John Parker", "militia", 77, {}),
     ("acton", "american", "Davis", "Acton minute company", "Capt. Isaac Davis (killed)", "militia", 38, {}),
     ("concord", "american", "Brown", "Concord's two minute companies", "Capts. David Brown and Charles Miles", "militia", 100, {}),
-    ("bridge_cos", "american", "Barrett", "The other companies at the North Bridge: Concord's militia, Lincoln's and the towns round", "Col. James Barrett; Maj. John Buttrick", "militia", 262, {}),
+    ("bridge_cos", "american", "Buttrick", "The other companies at the North Bridge: Concord's militia, Lincoln's and the towns round", "Col. James Barrett; Maj. John Buttrick", "militia", 262, {}),
     ("reading", "american", "Reading", "Reading, Chelmsford and Billerica companies", "Capt. John Brooks, Reading minute company", "militia", 400, {}),
     ("sudbury", "american", "Sudbury", "Sudbury and Framingham companies", "not named in the sources read", "militia", 400, {}),
     ("woburn", "american", "Woburn", "Woburn companies", "Maj. Loammi Baldwin", "militia", 250, {}),
