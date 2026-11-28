@@ -2565,28 +2565,28 @@
      "t": "07:05",
      "x": 1250,
      "y": -1000,
-     "h": 252,
+     "h": 245,
      "state": "line"
     },
     {
      "t": "07:35",
-     "x": 500,
-     "y": -1250,
+     "x": 550,
+     "y": -1330,
      "h": 220,
      "state": "firing"
     },
     {
-     "t": "07:45",
-     "x": 500,
-     "y": -1250,
-     "h": 214,
+     "t": "07:56",
+     "x": 550,
+     "y": -1330,
+     "h": 229,
      "state": "charge"
     },
     {
-     "t": "08:00",
+     "t": "08:10",
      "x": 300,
      "y": -1550,
-     "h": 210,
+     "h": 230,
      "state": "firing"
     },
     {
@@ -3519,7 +3519,7 @@
      "state": "column"
     },
     {
-     "t": "07:55",
+     "t": "07:50",
      "x": 250,
      "y": -1050,
      "h": 320,
@@ -4031,10 +4031,10 @@
    "title": "The Chew house",
    "text": "As the 40th fell back, Musgrave put six of its companies, about 120 men, into Benjamin Chew's stone house, barricaded the doors and posted marksmen at the upper windows. The column has gone past it. Washington, coming up with the reserve, confers in front of the Billmeyer house and orders it taken. Maxwell's brigade makes the assaults, about ten in two hours by one account; Knox's four 3-pounders, beyond musket range, break the door and the windows but not the walls. Officers try to set the house on fire.",
    "at": [
-    -700,
-    -250
+    -500,
+    -350
    ],
-   "view": 1500,
+   "view": 2200,
    "speed": 20
   },
   {
@@ -4045,7 +4045,7 @@
     0,
     -500
    ],
-   "view": 2000,
+   "view": 2400,
    "speed": 20
   },
   {
