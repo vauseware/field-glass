@@ -15,7 +15,7 @@ def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
 # ---- terrain: fill the modern quarries with a smooth (harmonic) surface from their rims ----
 T = json.load(open(HERE + "terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
-QUARRIES = [(-700, 300, 400, 1650), (-4450, 3550, -3950, 4250), (-3700, -4300, -2200, -3200)]  # x0, y0, x1, y1 in metres
+QUARRIES = [(-500, 500, 350, 1850), (-4600, 4200, -3950, 5500), (-3500, -5300, -2050, -4300)]  # x0, y0, x1, y1 in metres, a cell outside each pit
 def fill(x0, y0, x1, y1):
     Z = T["z"]; c0, c1 = int((x0 + HALF) / SP), int((x1 + HALF) / SP); r0, r1 = int((HALF - y1) / SP), int((HALF - y0) / SP)
     rim = [Z[r * COLS + c] for r in (r0, r1) for c in range(c0, c1 + 1)] + [Z[r * COLS + c] for c in (c0, c1) for r in range(r0, r1 + 1)]
