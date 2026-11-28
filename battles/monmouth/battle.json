@@ -115,19 +115,19 @@
   [
    [
     -1240,
-    -1120
+    -1470
    ],
    [
     -760,
-    -1120
+    -1470
    ],
    [
     -760,
-    -800
+    -1050
    ],
    [
     -1240,
-    -800
+    -1050
    ]
   ],
   [
@@ -362,69 +362,73 @@
      -278
     ],
     [
-     -1500,
-     -450
+     -1631,
+     -484
     ],
     [
-     -1200,
-     -600
+     -1451,
+     -664
     ],
     [
-     -1000,
-     -680
+     -1181,
+     -862
     ],
     [
-     -750,
-     -730
+     -1114,
+     -889
     ],
     [
-     -680,
-     -820
+     -934,
+     -902
     ],
     [
-     -640,
-     -900
+     -731,
+     -1001
     ],
     [
-     -600,
-     -1000
+     -659,
+     -1091
     ],
     [
-     -500,
-     -1060
+     -592,
+     -1271
     ],
     [
-     -300,
-     -1100
+     -439,
+     -1424
     ],
     [
-     0,
-     -1100
+     -259,
+     -1492
     ],
     [
-     150,
-     -1120
+     34,
+     -1519
     ],
     [
-     170,
-     -1200
+     97,
+     -1546
     ],
     [
-     175,
-     -1300
+     169,
+     -1766
     ],
     [
-     190,
-     -1450
+     124,
+     -1946
     ],
     [
-     200,
-     -1600
+     128,
+     -2036
+    ],
+    [
+     169,
+     -2126
     ]
    ],
    "at": [
     -1200,
-    -800
+    -1050
    ],
    "rot": -30
   },
@@ -676,8 +680,8 @@
   {
    "name": "Combs Hill",
    "at": [
-    -950,
-    -990
+    -1000,
+    -1260
    ]
   },
   {
@@ -4502,46 +4506,46 @@
      "state": "column"
     },
     {
-     "t": "13:50:30",
+     "t": "13:50:15",
      "x": -1526,
      "y": 1099,
      "h": 208
     },
     {
-     "t": "14:09:44",
+     "t": "14:08:57",
      "x": -1900,
      "y": 400,
      "h": 191
     },
     {
-     "t": "14:29:29",
+     "t": "14:28:09",
      "x": -2050,
      "y": -400,
      "h": 141
     },
     {
-     "t": "14:45:01",
+     "t": "14:43:16",
      "x": -1650,
      "y": -900,
      "h": 109
     },
     {
-     "t": "14:54",
+     "t": "14:51:59",
      "x": -1300,
      "y": -1020,
-     "h": 76
+     "h": 135
     },
     {
      "t": "15:00",
      "x": -1060,
-     "y": -960,
+     "y": -1260,
      "h": 40,
      "state": "line"
     },
     {
      "t": "24:00",
      "x": -1060,
-     "y": -960
+     "y": -1260
     }
    ]
   },
@@ -4612,58 +4616,58 @@
      "state": "column"
     },
     {
-     "t": "13:52:19",
+     "t": "13:52:28",
      "x": -1526,
      "y": 1099,
      "h": 208
     },
     {
-     "t": "14:10:14",
+     "t": "14:10:39",
      "x": -1900,
      "y": 400,
      "h": 191
     },
     {
-     "t": "14:28:38",
+     "t": "14:29:20",
      "x": -2050,
      "y": -400,
      "h": 141
     },
     {
-     "t": "14:43:07",
+     "t": "14:44:01",
      "x": -1650,
      "y": -900,
      "h": 109
     },
     {
-     "t": "14:51:29",
+     "t": "14:52:30",
      "x": -1300,
      "y": -1020,
-     "h": 68
+     "h": 113
     },
     {
      "t": "15:00",
-     "x": -950,
-     "y": -880,
+     "x": -1000,
+     "y": -1150,
      "h": 35,
      "state": "line"
     },
     {
      "t": "15:15",
-     "x": -950,
-     "y": -880,
+     "x": -1000,
+     "y": -1150,
      "state": "firing"
     },
     {
      "t": "16:30",
-     "x": -950,
-     "y": -880,
+     "x": -1000,
+     "y": -1150,
      "state": "line"
     },
     {
      "t": "24:00",
-     "x": -950,
-     "y": -880
+     "x": -1000,
+     "y": -1150
     }
    ],
    "guns": 4
@@ -8157,6 +8161,6 @@
   "Garry Wheeler Stone, <a href='https://continentalline.org/CL/?p=1113' target='_blank'>What really happened at the Battle of Monmouth</a> (1995): the Dividing Brook crossed about half past twelve, ten guns a side, Greene on Combs Hill about three, Cilley against the 42nd, the heat 'would reach 96\u00b0F', the withdrawal about eleven. Jim Piecuch's review of <i>Fatal Sunday</i>, <i>Michigan War Studies Review</i> (2017): the British company strengths are inaccurate, the Washington-Lee meeting less harsh than tradition.",
   "Michael Adelberg, <a href='https://www.monmouthhistory.org/250' target='_blank'>Dead and wounded after the Battle of Monmouth</a>, Monmouth County Historical Association: the burials, the wounded left at the court house, the heat deaths. <i>Journal of the American Revolution</i>, 'Did Charles Lee disobey Washington's attack order at Monmouth?' (2024): the 27 June and pre-dawn times, Grayson's 1,500 at daylight, the court martial. <i>American Heritage</i>, 'Monmouth' (August 1976): Washington's report.",
   "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m; Freehold borough and the modern roads are left as the DEM shows them. Anchors from OpenStreetMap (ODbL) and GNIS: Englishtown, Tennent church, the Perrine, Sutfin and Craig houses, the hill points, the park's Molly Pitcher well and its Washington-meets-Lee trail, Veterans Park, the Hall of Records. Sunrise and sunset from the NOAA solar formulae for Freehold, local apparent time.",
-  "What is reconstructed: the hedgerow, the Parsonage, the Point of Woods, the 1778 bridge, the Rhea farm and Ker's house are placed from the nomination's prose, within 250 to 500 m, and labelled 'about here'. Wemrock Brook and the Middle Ravine, a branch of it, are traced from the DEM, which puts the ravine on a diagonal from the Craig farm toward the brook rather than north-south; OpenStreetMap's Wemrock Brook points did not match the valley and were not used. Of the two 'east ravines' in the sources, this plan takes the driving tour's East Morass on Weamaconk Creek at Veterans Park, since the vanguard's road and Scott's retreat 'south-west across the Spotswood Middle Brook' both cross it; the nomination's McGellaird's Brook reading would put the retreat north of the road where only Jackson's detachment was. Of the two sites for the meeting with Lee, 700 m apart, this plan takes the park's trail on the Rhea farm over the nomination's plaque at the bridge. Every afternoon clock time is Wikipedia's or inferred; the witnesses gave durations. The two-day prelude, Knyphausen's division, Morgan's riflemen at Richmond Mills and the rejoining on 29 June are off the map. Combs Hill's guns stand on the DEM's summit, 230 m north of the GNIS point. Oswald's twelve guns are drawn as eight with the column and the four that stood with the rearguard. Cilley's battalion is drawn apart from the brigades it was picked from. Scott's detachment is drawn whole in the afternoon's forward screen, where Lender and Stone have about 720 of it."
+  "What is reconstructed: the hedgerow, the Parsonage, the Point of Woods, the 1778 bridge, the Rhea farm and Ker's house are placed from the nomination's prose, within 250 to 500 m, and labelled 'about here'. Wemrock Brook and the Middle Ravine, a branch of it, are traced from the DEM, which puts the ravine on a diagonal from the Craig farm toward the brook rather than north-south; OpenStreetMap's Wemrock Brook points did not match the valley and were not used. Of the two 'east ravines' in the sources, this plan takes the driving tour's East Morass on Weamaconk Creek at Veterans Park, since the vanguard's road and Scott's retreat 'south-west across the Spotswood Middle Brook' both cross it; the nomination's McGellaird's Brook reading would put the retreat north of the road where only Jackson's detachment was. Of the two sites for the meeting with Lee, 700 m apart, this plan takes the park's trail on the Rhea farm over the nomination's plaque at the bridge. Every afternoon clock time is Wikipedia's or inferred; the witnesses gave durations. The two-day prelude, Knyphausen's division, Morgan's riflemen at Richmond Mills and the rejoining on 29 June are off the map. Combs Hill's guns stand on the DEM's summit, 60 m south of the GNIS point. Oswald's twelve guns are drawn as eight with the column and the four that stood with the rearguard. Cilley's battalion is drawn apart from the brigades it was picked from. Scott's detachment is drawn whole in the afternoon's forward screen, where Lender and Stone have about 720 of it."
  ]
 }
