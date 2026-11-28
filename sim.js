@@ -84,7 +84,7 @@ export function normalizeBattle(b) {
     for (let i = k.length - 1, turn = null; i >= 0; i--) { k[i].turn = turn; if (k[i].run === k[i]) turn = k[i]; }
   }
   const taken = new Map(); // unit id -> the drop or landing that brings it in
-  planAir(b, taken); planSea(b, taken);
+  planAir(b, taken); planSea(b, taken); planCaves(b);
   b.active = activeSpans(b);
   for (const u of b.units) planForms(b, u.keys);
   b.fallen = fallenMarkers(b);
@@ -108,6 +108,7 @@ function activeSpans(b, lead = 90) {
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) raw.push([f.from, f.from + 300]); if (f.until != null) raw.push([f.until, f.until + 300]); }
   for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men) raw.push([P.t0, P.end]); } // a drop or a landing's run-in
+  for (const f of b.features ?? []) if (f.type === 'cave') for (const s of [...f.fire.map(q => q.from), f.sealed]) if (s != null) raw.push([s, s + 300]); // a cave opening fire or sealed, as a feature appearing
   raw.sort((p, q) => p[0] - q[0]);
   const out = [];
   for (const [s, e] of raw) {
@@ -825,6 +826,54 @@ export function landingAt(f, t) {
   return D;
 }
 
+// A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights
+// from, each [x, y, h] with h the way it fires; the side that holds it; the units the record puts in it; and the spans
+// when it fires. It never moves or shows a unit. Its garrison keeps its own keys, hidden while it is underground, and a
+// unit that comes out of it while it stands comes out within SORTIE_M of a mouth.
+export const SORTIE_M = 250;
+function planCaves(b) {
+  for (const f of b.features ?? []) {
+    if (f.type !== 'cave') continue;
+    f.fire = (Array.isArray(f.fire) ? f.fire : []).map(s => ({ from: s.from == null ? null : parseTime(s.from), until: s.until == null ? null : parseTime(s.until) }));
+    if (f.sealed != null) f.sealed = parseTime(f.sealed);
+  }
+}
+// What a cave shows at battle time t: 'quiet', 'firing', 'sealed', or null outside its `from` and `until`.
+export function caveAt(f, t) {
+  if ((f.from != null && t < f.from) || (f.until != null && t >= f.until)) return null;
+  if (f.sealed != null && t >= f.sealed) return 'sealed';
+  return f.fire.some(s => s.from <= t && t < s.until) ? 'firing' : 'quiet';
+}
+function caveProblems(b, f, byId, inMap) {
+  const p = [], name = `cave ${f.name ?? ''}`.trim(), isMouth = m => Array.isArray(m) && m.length === 3 && m.every(Number.isFinite);
+  if (!b.sides[f.side]) p.push(`${name}: unknown side ${f.side}`);
+  if (!(f.mouths?.length >= 1)) p.push(`${name} needs mouths, each [x, y, h]`);
+  for (const m of f.mouths ?? []) {
+    if (!isMouth(m)) p.push(`${name}: a mouth is [x, y, h], not ${JSON.stringify(m)}`);
+    else if (!inMap(m[0], m[1])) p.push(`${name}: mouth off map (${m[0]}, ${m[1]})`);
+  }
+  if (!f.fire.length && !(f.units ?? []).length) p.push(`${name} needs units or fire: the garrison the record names, or when it fired`);
+  const t0 = f.from ?? b.startT, t1 = Math.min(f.until ?? Infinity, f.sealed ?? Infinity, b.endT);
+  if (f.sealed != null && (f.sealed < t0 || f.sealed > Math.min(f.until ?? Infinity, b.endT))) p.push(`${name}: sealed at ${fmtTime(f.sealed)}, outside its own time`);
+  for (const s of f.fire) {
+    if (s.from == null || s.until == null || !(s.from < s.until)) p.push(`${name}: each fire needs from before until`);
+    else if (s.from < t0 || s.until > t1) p.push(`${name}: fire from ${fmtTime(s.from)} to ${fmtTime(s.until)} runs outside the cave's time (shown from ${fmtTime(t0)}, sealed or gone at ${fmtTime(t1)})`);
+  }
+  const mouths = (f.mouths ?? []).filter(isMouth);
+  for (const id of f.units ?? []) {
+    const u = byId.get(id);
+    if (!u) { p.push(`${name}: no unit ${id}`); continue; }
+    if (u.side !== f.side) p.push(`${name}: ${id} is on side ${u.side}, not ${f.side}`);
+    u.keys.forEach((k, i) => { // each time the garrison comes into sight while the cave stands, it comes out of a mouth
+      const appears = k.state !== 'hidden' && (i ? u.keys[i - 1].state === 'hidden' : k.t > b.startT);
+      if (!appears || k.t < t0 || k.t >= t1 || !mouths.length) return;
+      const d = Math.min(...mouths.map(m => Math.hypot(k.x - m[0], k.y - m[1])));
+      if (d > SORTIE_M) p.push(`${name}: ${id} comes out at ${fmtTime(k.t)} ${Math.round(d)} m from the nearest mouth, more than ${SORTIE_M} m`);
+    });
+  }
+  return p;
+}
+
 // Where a unit went, as runs of [t, x, y] vertices: positions are straight lines between keys, so the keys are the
 // whole path. A hidden key ends a run where the unit was last seen; the next visible key starts another.
 export function tracks(u) {
@@ -868,7 +917,7 @@ export function validate(b, terrain) {
   // A ship keeps to the water the map draws: the ground at or below `water`, or a water polygon standing at the time.
   const grid = terrain && b.units.some(u => u.type === 'ship') ? terrainGrid(terrain, b.extent) : null, pools = (b.features ?? []).filter(f => f.type === 'water' && f.poly);
   const afloat = (x, y, t) => (b.water != null && grid.sample(grid.Z, x, y) <= b.water) || pools.some(f => (f.from ?? -Infinity) <= t && t <= (f.until ?? Infinity) && inZone(f.poly, x, y));
-  const ids = new Set();
+  const ids = new Set(), byId = new Map(b.units.map(u => [u.id, u]));
   for (const u of b.units) {
     if (ids.has(u.id)) p.push(`duplicate unit id ${u.id}`);
     ids.add(u.id);
@@ -900,6 +949,7 @@ export function validate(b, terrain) {
       else if (!inMap(f.at[0], f.at[1])) p.push(`gunfire ${f.name ?? ''}: target off map (${f.at[0]}, ${f.at[1]})`);
     }
     if (['drop', 'landing', 'reef'].includes(f.type)) p.push(...(PLANS.get(f)?.problems ?? []));
+    if (f.type === 'cave') p.push(...caveProblems(b, f, byId, inMap));
   }
   for (const e of b.events) {
     if (e.t < b.startT || e.t > b.endT) p.push(`event "${e.title}": outside battle clock`);

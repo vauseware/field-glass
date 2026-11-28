@@ -1,5 +1,5 @@
 import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength } from './sim.js';
+  captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
@@ -294,6 +294,7 @@ function step(dt) {
   }
   if (playing) airClock += dt;
   if (playing) for (const f of B.features ?? []) if ((f.type === 'airstrike' || f.type === 'gunfire') && t >= f.from && t < f.until) (f.type === 'gunfire' ? salvos : bombs)(f, dt);
+  if (playing) for (const f of B.features ?? []) if (f.type === 'cave' && caveAt(f, t) === 'firing') caveFire(f, dt);
   if (playing) for (const f of B.features ?? []) { // burning town or ship: a standing pall of smoke while the feature is active
     if (f.type !== 'smoke' || (f.from != null && t < f.from) || (f.until != null && t >= f.until)) continue;
     const wind = B.wind ?? { x: 0.8, y: 0.3 }, sp = f.spread ?? 60;
@@ -410,6 +411,7 @@ function draw() {
   skin.under?.(ctx, V);
   drawFeatures(); drawFallen();
   drawNight(); // the ground darkens; the regiments stay readable above it
+  for (const f of B.features ?? []) if (skin.cave && f.type === 'cave') { const s = caveAt(f, t); if (s) skin.cave(ctx, V, f, s); } // under a garrison coming out
   for (const f of B.features ?? []) if (skin.landing && f.sea && t >= f.sea[0] && t < f.sea[1]) skin.landing(ctx, V, f, landingAt(f, t)); // under the units and their labels
   const labels = drawUnits();
   drawSmoke(); drawLabels(labels);
@@ -556,6 +558,22 @@ function salvos(f, dt) {
     if (popN < 400) Object.assign((pops[popN++] ??= {}), { x, y, age: 0, side: null, dx: 0, dy: 1, art: true, k: Math.random(), life: 0.5 + Math.random() * 0.2, r: 20 + Math.random() * 8 });
   }
   dispatchEvent(new CustomEvent('fieldglass:cue', { detail: { kind: 'salvo', x: ax, y: ay, shells } }));
+}
+
+// Fire from a cave's mouths (docs/adr/0026-cave-and-tunnel-defence.md): each mouth a weapon firing out along its heading,
+// a flash at the mouth now and then, every fifth round a tracer where the skin draws one, and a little dust. The garrison
+// stays off the map, so this is all the viewer sees of it.
+function caveFire(f, dt) {
+  const wind = B.wind ?? { x: 0.8, y: 0.3 }, thin = (sheet.smoke.rate ?? 1) * (B.smoke ?? 1);
+  for (const [mx, my, mh] of f.mouths) {
+    let n = Math.floor(2.5 * dt + Math.random());
+    while (n-- > 0) {
+      const a = ((mh + (Math.random() - 0.5) * 40) * Math.PI) / 180, dx = Math.sin(a), dy = Math.cos(a), x = mx + dx * 4, y = my + dy * 4;
+      if (smoke.length < 2500 && Math.random() < thin) smoke.push({ x, y, vx: wind.x + dx + Math.random() - 0.5, vy: wind.y + dy + Math.random() - 0.5, age: 0,
+        life: 2.4 * sheet.smoke.life, r0: 2, r1: 9, k: Math.random() });
+      if (popN < 400) Object.assign((pops[popN++] ??= {}), { x, y, age: 0, side: f.side, dx, dy, art: false, k: Math.random(), life: 0.08 + Math.random() * 0.12, r: 4 + Math.random() * 3 });
+    }
+  }
 }
 
 function drawPops() {
@@ -734,6 +752,7 @@ const LEGEND_TEXT = {
   landing: b => `Amphibious landing: landing craft running in, a boat stopped on the reef, and the men wading ashore, a mark for every ${b.menPerDot} men.`,
   reef: () => 'Reef: a boat cannot cross it while it stands; an LVT can.',
   gunfire: () => 'Naval gunfire: salvos from the ships offshore bursting on the shore.',
+  cave: () => 'Cave or tunnel mouth, and its fire. Its garrison stays off the map until it comes out.',
   skirmish: () => 'Skirmishers and open order: a chain of small pieces, one thin rank.',
   charge: () => 'A charge: the point doubled.',
   retreat: () => 'Withdrawing: the point hollow.',
@@ -815,6 +834,7 @@ function buildLegend(b) {
     feats.has('airstrike') && L.swatch.airstrike && [swatch(g => L.swatch.airstrike(g, sheet)), say('airstrike')],
     feats.has('drop') && L.swatch.drop && [swatch(g => L.swatch.drop(g, sheet)), say('drop')],
     feats.has('landing') && L.swatch.landing && [swatch(g => L.swatch.landing(g, sheet, s0)), say('landing')],
+    feats.has('cave') && L.swatch.cave && [swatch(g => L.swatch.cave(g, sheet, b.sides[b.features.find(f => f.type === 'cave').side] ?? s0)), say('cave')],
     feats.has('gunfire') && [swatch(g => { // a salvo bursting: three flashes in their dust
       for (const [x, y, r] of [[20, 15, 16], [33, 10, 18], [44, 17, 15]]) { g.globalAlpha = sheet.smoke.alpha; g.drawImage(sheet.smoke.sprites[x % 4], x - r * 0.8, y - r, r * 1.6, r * 1.6); g.globalAlpha = 1; g.drawImage(sheet.flash, x - r / 2, y - r / 2, r, r); }
     }), say('gunfire')],
