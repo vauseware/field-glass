@@ -67,12 +67,6 @@ def stretch(pts, a, b):  # the part of a polyline between the points on it neare
     out.append(point(pts, hi))
     out = [(round(x), round(y)) for x, y in out]
     return out if s0 <= s1 else out[::-1]
-def beside(pts, off):  # a polyline `off` metres to the left of its direction of travel (negative: to the right)
-    out = []
-    for i, p in enumerate(pts):
-        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]; t = unit((b[0] - a[0], b[1] - a[1]))
-        out.append((round(p[0] - t[1] * off), round(p[1] + t[0] * off)))
-    return out
 def label_on(p, q, off=0):  # a label rotated along the line p-q at p, `off` metres to its left
     t = unit((q[0] - p[0], q[1] - p[1])); return dict(at=[round(p[0] - t[1] * off), round(p[1] + t[0] * off)], rot=round(math.degrees(math.atan2(t[1], t[0]))))
 def off(p, dx, dy): return (round(p[0] + dx), round(p[1] + dy))
@@ -101,7 +95,7 @@ PLACES = {
 P = {k: M(*v) for k, v in PLACES.items()}
 
 # ---- water ----
-WATER = 0.6  # the hydro-flattened Charles, the Mystic, Spy Pond and Fresh Pond read 0.6 m or less
+WATER = 1.2  # the hydro-flattened Charles and Mystic read 0.6 m or less, Spy Pond 0.7 and Fresh Pond 1.1
 # The Back Bay in 1775, about here: tidal flats north of Boston Neck, from the Common's west edge (Charles Street, the
 # 1775 shore) to the Brookline and Roxbury shores and the Charles. The modern ground has it filled.
 BACK_BAY = [M(*p) for p in [(42.3600, -71.0716), (42.3557, -71.0711), (42.3518, -71.0705), (42.3478, -71.0700), (42.3440, -71.0712),
@@ -113,7 +107,7 @@ def dry(p, reach=150):  # the nearest ground 15 m clear of the water within reac
     if ashore(p): return p
     return min(((p[0] + dx, p[1] + dy) for dx in range(-reach, reach + 1, 10) for dy in range(-reach, reach + 1, 10) if ashore((p[0] + dx, p[1] + dy))), key=lambda q: math.dist(p, q))
 for k in ('common', 'lechmere', 'neck'): P[k] = dry(P[k])
-BRIDGED = [P['great_bridge']]  # the Great Bridge carries the road over the Charles: a leg may cross the water within 80 m of it
+BRIDGED = [P['great_bridge'], P['alewife']]  # the Great Bridge over the Charles and the Menotomy road's bridge over Alewife Brook: a leg may cross the water within 80 m of one
 for k, p in P.items(): assert p in BRIDGED or (ashore(p) and max(map(abs, p)) < HALF), (k, p, "an anchor in the water or off the map")
 
 # ---- the Concord rivers, traced along the DEM's valley floor ----
@@ -163,7 +157,7 @@ MENOTOMY_RD = [P['green']] + LL((42.4470, -71.2262)) + [P['munroe']] + LL((42.43
 CHARLESTOWN_RD = [P['kents']] + LL((42.3893, -71.1150), (42.3858, -71.1050)) + [P['union']] + LL((42.3805, -71.0880), (42.3828, -71.0810)) + [P['neck'], P['bunker']]
 CAUSEWAY = [P['lechmere']] + LL((42.3742, -71.0842), (42.3778, -71.0905)) + [P['union']]  # from the landing over the marsh, about here
 # Boston Neck to Roxbury, Brookline, the Great Bridge and Harvard Square: Dawes's road, which Percy took out.
-NECK_RD = [P['tremont']] + LL((42.3520, -71.0630), (42.3445, -71.0662), (42.3380, -71.0752), (42.3318, -71.0815), (42.3293, -71.0838)) + [P['roxbury']] \
+NECK_RD = [P['tremont']] + LL((42.3520, -71.0630), (42.3445, -71.0662), (42.3418, -71.0683), (42.3380, -71.0752), (42.3318, -71.0815), (42.3293, -71.0838)) + [P['roxbury']] \
     + LL((42.3318, -71.1050)) + [P['brookline']] + LL((42.3420, -71.1218), (42.3530, -71.1300), (42.3620, -71.1288)) + [P['great_bridge'], P['harvard']]
 # Monument Street to the North Bridge, and over it past the Muster Field to the Barrett farm (the road Parsons took).
 BRIDGE_RD = [P['wright']] + LL((42.4640, -71.3500)) + [P['bridge']] + LL((42.4697, -71.3528)) + [off(P['muster'], 0, -60)] + LL((42.4720, -71.3620), (42.4730, -71.3720)) + [P['barrett']]
@@ -280,26 +274,247 @@ def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
 def at(id, t, **kw): keys(id, [K(t, last(id), **kw)])  # a change in place
 def appear(id, t, p, state="line", **kw): keys(id, [K(t, p, state=state, **kw)])
 
-# Where each unit stands as the night begins, or first comes on the map.
-appear("laurie", START, off(P['common'], 60, 40), "column", h=330)
-appear("pole", START, off(P['common'], 90, -20), "column", h=330)
-appear("parsons", START, off(P['common'], 130, -80), "column", h=330)
-appear("grenadiers", START, off(P['common'], 190, -150), "column", h=330)
+# Percy's brigade and the militia are off the map until they come on.
 for i, id in enumerate(("guns", "r4", "r47", "marines", "r23")):
     appear(id, START, off(P['tremont'], 0, -60 * i), "hidden", h=200)
 for id, p in (("lexington", P['green']), ("concord", P['wright']), ("bridge_cos", off(P['wright'], 150, 150)), ("acton", P['muster']),
               ("reading", P['meriam']), ("sudbury", P['brooks']), ("woburn", P['grave_angle']), ("essex", P['russell']),
               ("heath", P['menotomy']), ("cambridge", P['harvard']), ("pickering", P['winter'])):
     appear(id, START, off(p, 0, 120), "hidden", h=180)
+CROSSINGS = set()  # (unit, time) of each leg in the boats, from the Common to Lechmere Point
+PACE = 4.5  # km/h, a column of foot on the road
+def walk(t0, pts, state="column", kmh=PACE):  # keys along a path at a marching pace
+    pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 5]
+    t, out = sec(t0), []
+    for i, p in enumerate(pts):
+        if i: t += math.dist(pts[i - 1], p) / (kmh / 3.6)
+        out.append(K(fmt(t), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p), **(dict(state=state) if i == 0 else {})))
+    return out
+def hold_until(id, t0):  # stand until the minute before t0, then go
+    if sec(t0) - sec(KEYS[id][-1]["t"]) > 120: at(id, plus(t0, -1))
+def move(id, t0, pts, h=None, state="line", moving="column", kmh=PACE):  # from where it stands along pts at a pace; returns the arrival time
+    hold_until(id, t0)
+    ks = walk(t0, [last(id)] + pts, moving, kmh); ks[-1]["state"] = state
+    if h is not None: ks[-1]["h"] = h
+    keys(id, ks); return ks[-1]["t"]
+def go(id, t0, t1, pts, h=None, state="line", moving="column"):  # from where it stands along pts, arriving at t1
+    hold_until(id, t0)
+    pts = [last(id)] + [p for p in pts if math.dist(p, last(id)) > 5]
+    pts = [p for i, p in enumerate(pts) if i == 0 or math.dist(p, pts[i - 1]) > 5]
+    if len(pts) == 1: pts = pts * 2
+    d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / (d[-1] or 1)), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[max(0, i - 1)], p)) for i, p in enumerate(pts)]
+    ks = [k for i, k in enumerate(ks) if i == 0 or k["t"] != ks[i - 1]["t"]]
+    ks[0]["state"] = moving; ks[-1]["state"] = state
+    if h is not None: ks[-1]["h"] = h
+    keys(id, ks)
+def cross(id, t0, t1, p, state="line", h=None):  # over the Back Bay in the boats
+    hold_until(id, t0); CROSSINGS.add((id, fmt(sec(t0)))); go(id, t0, t1, [p], h, state)
+def road(name, a, b): return stretch(ROADS[name], a, b)
+def timed(id, line, sched, lag=0, side=0, moving="column", state=None, h=None):  # along `line` through the scheduled (point, time)s, `lag` minutes behind them, `side` metres to the left of the road
+    if side:  # beside the road through every bend, timed by distance from the first place to the last, so it cuts no corner faster than a walk
+        go(id, plus(sched[0][1], lag), plus(sched[-1][1], lag), mitred([p for p, _ in dense(line, sched)], side), None, moving, moving)
+    else:
+        for (p, t), (q, u) in zip(sched, sched[1:]): go(id, plus(t, lag), plus(u, lag), stretch(line, p, q), None, moving, moving)
+    if state: at(id, plus(sched[-1][1], lag), state=state, **({"h": h} if h is not None else {}))
+def dense(line, sched):  # the schedule with every bend of the road between its places, timed by distance
+    out = [sched[0]]
+    for (p, t), (q, u) in zip(sched, sched[1:]):
+        pts = stretch(line, p, q); d = [0]
+        for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+        out += [(pts[i], fmt(sec(t) + (sec(u) - sec(t)) * d[i] / (d[-1] or 1))) for i in range(1, len(pts) - 1) if 60 < d[i] < d[-1] - 60] + [(q, u)]
+    return out
+def mitred(pts, side):  # each point moved `side` metres to the left of the way through it, halving the turn at a corner
+    out = []
+    for i, p in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]; t = unit((b[0] - a[0], b[1] - a[1]))
+        out.append((round(p[0] - t[1] * side), round(p[1] + t[0] * side)))
+    return out
+def approach(id, p, t1, moving="column", kmh=PACE):  # from where it stands to p by t1, leaving as late as the pace allows
+    t0 = max(sec(t1) - math.dist(last(id), p) / (kmh / 3.6), sec(KEYS[id][-1]["t"]) + 60)
+    go(id, fmt(t0), t1, [p], None, moving, moving)
+def escort(id, line, sched, lag, side, moving="skirmish", state="line"):  # run beside the column for a stretch of the road
+    approach(id, mitred([p for p, _ in dense(line, sched)], side)[0], plus(sched[0][1], lag), moving)
+    timed(id, line, sched, lag, side, moving, state)
+# Changes made after the paths are laid: a loss, or a state, at a time part way along a leg.
+LOSSES, MARKS = [], []
+def insert(id, t, **kw):
+    ks, s = KEYS[id], sec(t); j = next(i for i, k in enumerate(ks) if sec(k["t"]) >= s)
+    if sec(ks[j]["t"]) == s: ks[j].update(kw); return
+    a, b = ks[j - 1], ks[j]; f = (s - sec(a["t"])) / (sec(b["t"]) - sec(a["t"]))
+    ks.insert(j, dict(t=fmt(s), x=round(a["x"] + f * (b["x"] - a["x"])), y=round(a["y"] + f * (b["y"] - a["y"])), **kw))
+def strength_at(id, s): return next((k["strength"] for k in reversed(KEYS[id]) if "strength" in k and sec(k["t"]) <= s), BASE[id][6])
+
+# ---- the night: the Common to Lechmere Point, and the march to Lexington ----
+# The light companies go over in the first lift of the boats, the grenadiers in the second [INF]; Barker crossed
+# "between 10 and 11". They wait at Lechmere Point until two.
+CM, LM, GR = P['common'], P['lechmere'], P['green']
+for i, id in enumerate(("laurie", "pole", "parsons")):
+    appear(id, START, dry(off(CM, 20 * i, -50 * i)), "column", h=320)
+    cross(id, "18 22:05", "18 22:40", dry(off(LM, -30 * i, -40 * i)), "line", 315)
+appear("grenadiers", START, dry(off(CM, 40, -170)), "column", h=320)
+cross("grenadiers", "18 22:50", "18 23:25", dry(off(LM, 40, -140)), "line", 315)
+NIGHT = CAUSEWAY + road('charlestown', P['union'], P['kents'])[1:] + road('menotomy', P['kents'], GR)[1:]
+# Two o'clock, Barker: the column leaves, the six light companies first. About three, at the Menotomy line, Smith
+# sends Pitcairn on with them to the Concord bridges; they come up the road to the Green at five.
+for i, id in enumerate(("laurie", "pole", "parsons", "grenadiers")):
+    t = move(id, plus("02:00", 2 * i), stretch(NIGHT, last(id), P['alewife'])[1:], None, "column", "column", kmh=5.0)
+    if i < 2:
+        t = move(id, plus(t, 1), stretch(NIGHT, P['alewife'], off(GR, 120 + 50 * i, -80 + 40 * i))[1:], None, "column", "column", kmh=5.6)
+        assert sec(t) <= sec("04:58"), (id, t, "Pitcairn's companies late at the Green")
+    else:
+        t = move(id, plus(t, 1), stretch(NIGHT, P['alewife'], off(GR, 380 + 60 * (i - 2), -330 - 60 * (i - 2)))[1:], None, "column", "column", kmh=5.0)
+        assert sec(t) <= sec("05:15"), (id, t, "Smith late at Lexington")
+
+# ---- five o'clock: Lexington Green ----
+# Parker's company stands on the Green; the light companies come up from the south-east, form and fire. Eight are
+# killed and ten wounded, and the company scatters north-west.
+appear("lexington", "04:40", off(GR, -40, 40), "line", h=135)
+go("laurie", "04:58", "05:00", [off(GR, 70, -30)], 310); go("pole", "04:58", "05:00", [off(GR, 120, 0)], 300)
+at("laurie", "05:00", state="firing"); at("pole", "05:00", state="firing"); at("laurie", "05:03", state="line"); at("pole", "05:03", state="line")
+LOSSES.append(("lexington", "05:01", 18)); at("lexington", "05:01", state="rout")
+go("lexington", "05:02", "05:14", [off(GR, -400, 450)], 135, "line", "rout")
+# Smith comes up; about twenty past five the column goes on along the Concord road.
+WR, BR, MU, ME = P['wright'], P['bridge'], P['muster'], P['meriam']
+ARR = {id: move(id, plus("05:20", 3 * i), road('concord', GR, WR), None, "column", "column", kmh=5.2) for i, id in enumerate(("laurie", "pole", "parsons", "grenadiers"))}
+
+# ---- Concord ----
+# Concord's companies on the ridge by the centre withdraw without firing, over the North Bridge to Punkatasset.
+appear("concord", "06:45", off(WR, 420, 160), "line", h=100); appear("bridge_cos", "06:45", off(WR, 200, 260), "line", h=100)
+for id, spot in (("concord", off(P['punkatasset'], 60, -170)), ("bridge_cos", off(P['punkatasset'], -120, -200))):
+    move(id, "07:05", road('bridge', WR, BR) + [off(BR, 80, 400), spot], 180, "line")
+# Half past seven: the light infantry take the North Bridge; Laurie's three stay, Parsons's four go on to the Barrett
+# farm; Pole holds the South Bridge; the grenadiers stand in the centre and search the town.
+move("laurie", plus(ARR["laurie"], 1), road('bridge', WR, BR) + [off(BR, -230, 80)], 290)
+move("pole", plus(ARR["pole"], 1), road('main', WR, P['south_bridge']) + [off(P['south_bridge'], 60, 0)], 260)
+move("parsons", plus(ARR["parsons"], 1), road('bridge', WR, P['barrett'])[:-1] + [off(P['barrett'], 120, -60)], 270)
+move("grenadiers", plus(ARR["grenadiers"], 1), [off(WR, 60, -40)], 90)
+# Before nine the militia come down from Punkatasset to the Muster Field; Acton's company comes in from the west.
+# Laurie's men draw back over the bridge to its east side.
+move("concord", "08:40", [off(MU, 40, -10)], 140); move("bridge_cos", "08:38", [off(MU, -70, 50)], 140)
+appear("acton", "08:15", (-13950, 8500), "column", h=110); move("acton", "08:16", [(-12600, 8300), (-11400, 7600), off(MU, 110, -60)], 140)
+move("laurie", "08:45", [BR, off(BR, 110, -30)], 270)
+# About twenty past nine smoke rises over the centre: the militia march on the bridge, Acton first. Half past nine:
+# the fight at the bridge. Laurie's companies break and run back toward the centre; the militia cross.
+for i, id in enumerate(("acton", "concord", "bridge_cos")):
+    go(id, plus("09:21", i), "09:29", road('bridge', off(MU, 0, -60), BR)[:-1] + [off(BR, -70 - 50 * i, 25 + 12 * i)], 105, "line", "column")
+at("laurie", "09:29", state="firing"); at("laurie", "09:33", state="retreat")
+for id in ("acton", "concord", "bridge_cos"): at(id, "09:30", state="firing"); at(id, "09:34", state="line")
+LOSSES += [("laurie", "09:31", 12), ("acton", "09:31", 4), ("concord", "09:31", 1), ("bridge_cos", "09:32", 1)]
+go("laurie", "09:34", "09:48", road('bridge', BR, WR)[:-1] + [off(WR, 80, 260)], 0, "line", "retreat")
+for i, id in enumerate(("acton", "concord", "bridge_cos")):
+    go(id, plus("09:36", i), plus("09:44", i), [BR, off(BR, 180 + 70 * i, 120 + 60 * i)], 200, "line", "column")
+# Parsons comes back from the Barrett farm over the bridge, unmolested, and into the centre.
+move("parsons", "10:05", road('bridge', P['barrett'], WR)[1:] + [off(WR, -80, 120)], 90)
+features.append(dict(type="smoke", at=list(off(WR, 40, 40)), rate=6, spread=60, **{"from": fmt(sec("09:10")), "until": fmt(sec("09:55"))}))
+
+# ---- noon: the march back ----
+# The column leaves about noon. The grenadiers keep the road; Parsons's companies flank it on the north, Pole's on
+# the south, Laurie's are the rear guard [INF]. Each place on the road and the time the head passes it: Meriam's
+# Corner just over a mile out, Brooks Hill a mile on, Elm Brook Hill at one (the marker), Parker's Revenge, the Bluff,
+# Fiske Hill between a quarter to two and a quarter past, and the Green.
+move("pole", "11:30", road('main', P['south_bridge'], WR)[1:] + [off(WR, 60, -120)], 90)
+RET = [(WR, "12:03"), (ME, "12:27"), (P["brooks"], "12:47"), (P["grave_angle"], "13:00"),
+       (P['revenge'], "13:30"), (P['bluff'], "13:37"), (P['fiske'], "13:45"), (GR, "14:15")]
+RET = [(stretch(CONCORD_RD, p, p)[0], t) for p, t in RET]
+PERCY_LINE = point(MENOTOMY_RD, 1000)  # the hill just east of the centre where Percy forms
+MUN = stretch(MENOTOMY_RD, P['munroe'], P['munroe'])[0]
+REST = {"grenadiers": off(P['munroe'], -160, 60), "laurie": off(P['munroe'], -260, -90), "pole": off(P['munroe'], -40, -170), "parsons": off(P['munroe'], 60, 140)}
+for id, lag, side, state in (("grenadiers", 0, 0, "column"), ("pole", 1, -110, "skirmish"), ("parsons", 2, 110, "skirmish"), ("laurie", 5, 0, "skirmish")):
+    approach(id, mitred([p for p, _ in dense(CONCORD_RD, RET)], side)[0] if side else RET[0][0], plus("12:03", lag))
+    timed(id, CONCORD_RD, RET, lag, side, state)
+    go(id, plus("14:15", lag + 1), plus("14:33", lag), road('menotomy', GR, PERCY_LINE)[1:] + [REST[id]], 270, "line", "column")
+MARKS += [("grenadiers", "12:26", "firing"), ("grenadiers", "12:31", "column"), ("grenadiers", "13:00", "firing"), ("grenadiers", "13:07", "column"),
+          ("grenadiers", "13:44", "firing"), ("grenadiers", "13:52", "column")]
+LOSSES += [("parsons", "12:30", 10), ("grenadiers", "12:29", 10), ("pole", "12:49", 6), ("laurie", "13:01", 6), ("pole", "13:04", 8), ("grenadiers", "13:04", 25),
+           ("parsons", "13:06", 8), ("grenadiers", "13:32", 10), ("parsons", "13:36", 7), ("pole", "13:41", 6), ("grenadiers", "13:50", 18), ("laurie", "13:52", 9)]
+
+# The militia on the road back. Concord's, Acton's and the bridge companies cross the fields to the high ground north
+# of Meriam's Corner; Reading, Chelmsford and Billerica come in from the Bedford road. At Meriam's Corner they fire
+# into the column as it crosses the brook, and follow it on the north side. Sudbury and Framingham come up from the
+# south to Brooks Hill; Woburn's men wait in the woods at Elm Brook Hill. Parker's company comes back to the wooded
+# slope above the road that the park calls Parker's Revenge.
+for i, id in enumerate(("acton", "concord", "bridge_cos")):
+    move(id, plus("11:35", 2 * i), [off(BR, 900, -200), off(ME, -260 + 110 * i, 230 + 30 * i)], 180)
+appear("reading", "11:30", (-7900, 8200), "column", h=190); move("reading", "11:31", [(-8000, 7000), off(ME, 160, 260)], 190)
+appear("sudbury", "11:45", (-7600, 2700), "column", h=0); move("sudbury", "11:46", [(-7200, 3900), off(P['brooks'], -120, -260)], 10)
+appear("woburn", "11:50", (-5600, 7900), "column", h=190); move("woburn", "11:51", [(-5900, 6400), off(P['grave_angle'], 60, 230)], 190)
+for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:24", state="firing"); at(id, "12:30", state="skirmish")
+at("sudbury", "12:44", state="firing"); at("sudbury", "12:50", state="skirmish"); at("woburn", "12:58", state="firing"); at("woburn", "13:06", state="skirmish")
+# Lexington's company: from where it gathered after the morning back up the road to the slope above it.
+move("lexington", "12:35", [off(GR, -1300, 300), off(P['revenge'], 30, 30)], 190)
+at("lexington", "13:28", state="firing"); at("lexington", "13:34", state="retreat")
+def stretch_of(a, b): return [(p, t) for p, t in RET if proj(CONCORD_RD, a) - 1 <= proj(CONCORD_RD, p) <= proj(CONCORD_RD, b) + 1]
+escort("reading", CONCORD_RD, stretch_of(ME, P['fiske']), 9, 230); escort("concord", CONCORD_RD, stretch_of(ME, P['revenge']), 11, 300)
+escort("acton", CONCORD_RD, stretch_of(ME, P['grave_angle']), 13, 330); escort("bridge_cos", CONCORD_RD, stretch_of(ME, P['revenge']), 15, 390)
+escort("sudbury", CONCORD_RD, stretch_of(P['brooks'], P['fiske']), 9, -240); escort("woburn", CONCORD_RD, stretch_of(P['grave_angle'], P['fiske']), 10, 260)
+go("lexington", "13:35", "13:47", [off(P['revenge'], 500, 450)], 200, "line", "retreat")
+LOSSES += [("lexington", "13:31", 2), ("concord", "12:28", 1), ("bridge_cos", "12:29", 1), ("reading", "12:28", 3), ("sudbury", "12:48", 3), ("woburn", "13:05", 4)]
+
+# ---- Percy: Boston to Lexington ----
+# About seven the brigade is drawn up by the Common; about nine it leaves over Boston Neck, by Roxbury, Brookline and
+# the Great Bridge into Cambridge and up the Menotomy road, and forms on the hill east of Lexington's centre.
+OUT = road('neck', P['tremont'], P['harvard']) + road('menotomy', P['harvard'], PERCY_LINE)[1:]
+PERCY = {"guns": (PERCY_LINE, 290), "r4": (off(PERCY_LINE, 40, -190), 290), "r47": (off(PERCY_LINE, -30, 200), 290),
+         "marines": (off(P['munroe'], 120, 170), 290), "r23": (off(P['munroe'], 220, -120), 290)}
+for i, id in enumerate(("guns", "r4", "r47", "marines", "r23")):
+    at(id, "07:00", state="line")
+    t = move(id, plus("09:00", 4 * i), OUT[1:], None, "column", "column", kmh=4.6)
+    spot, h = PERCY[id]; t = move(id, t, [spot], h, "line")
+    assert sec(t) <= sec("14:30"), (id, t, "Percy late at Lexington")
+at("guns", "14:22", state="firing"); at("guns", "14:45", state="line")
+
+# ---- the militia at Lexington, held off by the guns ----
+for id, spot in (("reading", off(GR, -900, 420)), ("sudbury", off(GR, -1000, -380)), ("woburn", off(GR, -600, 650)), ("lexington", off(GR, -300, 600))):
+    move(id, plus(KEYS[id][-1]["t"], 2), [spot], 110, "line", "skirmish")
+
+# ---- the march to Charlestown ----
+# Percy marches about a quarter past three, Smith's men ahead and his own regiments behind, the 23rd last [INF].
+# The head is at the Foot of the Rocks about four; Menotomy is the worst of it; near Cambridge Percy turns off the
+# road to the Great Bridge into Kent's Lane, past Prospect Hill to Charlestown Neck, and up Bunker Hill.
+EAST = road('menotomy', PERCY_LINE, P['kents']) + road('charlestown', P['kents'], P['bunker'])[1:]
+HOME = [(MUN, "15:12"), (P['rocks'], "16:00"), (P['russell'], "16:30"), (P['menotomy'], "16:35"), (P['alewife'], "17:05"), (P['kents'], "17:25"),
+        (P['union'], "18:05"), (P['neck'], "18:35"), (P['bunker'], "18:50")]
+HOME = [(stretch(EAST, p, p)[0], t) for p, t in HOME]
+BUNKER_SPOT = {"grenadiers": (0, 0), "laurie": (-150, 90), "pole": (150, 90), "parsons": (-150, -90), "guns": (0, 160), "r4": (150, -90), "r47": (-300, 0), "marines": (300, 0), "r23": (-280, 160)}
+for id, lag in (("grenadiers", 0), ("laurie", 3), ("pole", 5), ("parsons", 7), ("r4", 10), ("guns", 13), ("r47", 15), ("marines", 19), ("r23", 24)):
+    approach(id, HOME[0][0], plus("15:12", lag))
+    timed(id, EAST, HOME, lag)
+    go(id, plus("18:50", lag), plus("18:57", lag), [dry(off(P['bunker'], *BUNKER_SPOT[id]))], 300, "line", "column")
+MARKS += [("guns", "16:40", "firing"), ("guns", "16:55", "column"), ("r23", "16:30", "firing"), ("r23", "17:00", "column"), ("marines", "17:35", "firing"), ("marines", "17:55", "column")]
+LOSSES += [("r4", "16:30", 10), ("r47", "16:34", 20), ("marines", "16:42", 25), ("guns", "16:46", 3), ("r23", "16:58", 20), ("r47", "17:22", 15),
+           ("r4", "17:36", 10), ("marines", "17:46", 20), ("r23", "17:52", 15)]
+
+# The militia on the road home. Reading's, Sudbury's and Woburn's men follow as far as Menotomy [INF]. The Essex
+# companies come in from the north and stand at Jason Russell's house; the companies from the south and west come up
+# from Watertown under Heath and fight along the south side of the road to Cambridge and on toward Charlestown; the
+# Cambridge companies meet the column near the Cambridge line. Pickering's regiment reaches Winter Hill as the last of
+# the column climbs Bunker Hill.
+escort("reading", EAST, HOME[:4], 32, 260); escort("sudbury", EAST, HOME[:4], 34, -260); escort("woburn", EAST, HOME[:3], 38, 320)
+RU = P['russell']
+appear("essex", "15:15", (5000, 4500), "column", h=180); move("essex", "15:16", [(4800, 2600), off(RU, -60, -40)], 0, "line", kmh=5.0)
+at("essex", "16:24", state="firing"); at("essex", "16:36", state="rout"); go("essex", "16:37", "16:48", [off(RU, -250, -550)], 0, "line", "rout")
+appear("heath", "15:00", off(P['menotomy'], -2600, -3200), "column", h=30); move("heath", "15:01", [off(P['menotomy'], -1100, -1500), off(P['menotomy'], -900, -420)], 0, "line")
+HOME_M = [h for h in HOME if h[0] != HOME[4][0]]  # the militia keep off Alewife Brook's marsh: no waypoint beside its bridge
+escort("heath", EAST, HOME_M[1:4], 18, -260); escort("heath", EAST, HOME_M[3:6], 27, 300)  # south of the road to Menotomy, then north of it past Spy Pond
+appear("cambridge", "16:20", off(P['harvard'], 300, 300), "column", h=330); move("cambridge", "16:21", [off(P['alewife'], 450, -420)], 330, "line")
+at("cambridge", "17:04", state="firing"); at("cambridge", "17:18", state="skirmish")
+escort("cambridge", EAST, HOME[5:7], 12, 240); move("cambridge", plus(KEYS["cambridge"][-1]["t"], 2), [off(P['prospect'], 0, 120)], 180)
+appear("pickering", "18:25", dry(off(P["winter"], -700, 600)), "column", h=150); move("pickering", "18:26", [dry(off(P['winter'], 0, 40))], 200, "line")
+LOSSES += [("essex", "16:35", 20), ("heath", "16:50", 14), ("cambridge", "17:15", 15), ("heath", "18:20", 8)]
+
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): at(id, END)
+# The changes part way along a leg, then the losses, each a key at its time with the strength then left.
+for id, t, state in MARKS: insert(id, t, state=state)
+for id, t, n in sorted(LOSSES, key=lambda r: sec(r[1])): insert(id, t, strength=strength_at(id, sec(t)) - n)
 
 # ---- assemble and check ----
 units = []
 TOP = {"infantry": 6, "light_infantry": 6, "militia": 6, "artillery": 6}  # km/h, the fastest any leg may go
-CROSSINGS = set()  # (unit, time) of each leg in the boats, from the Common to Lechmere Point
 for id, side, short, name, commander, type, strength, extra in OOB:
     ks, state = KEYS[id], None
     for a, b in zip(ks, ks[1:]):
@@ -317,7 +532,8 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     state = None
     for k in ks:
         state = k.get("state", state)
-        assert state == "hidden" or (ashore((k["x"], k["y"])) and max(abs(k["x"]), abs(k["y"])) < HALF), (id, k["t"], (k["x"], k["y"]), "afloat or off the map")
+        on_bridge = any(math.dist((k["x"], k["y"]), c) < 80 for c in BRIDGED)
+        assert state == "hidden" or ((ashore((k["x"], k["y"])) or on_bridge) and max(abs(k["x"]), abs(k["y"])) < HALF), (id, k["t"], (k["x"], k["y"]), "afloat or off the map")
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 events = []
 
