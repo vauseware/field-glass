@@ -39,7 +39,10 @@ def box(x0, y0, x1, y1):
     (r1, c0), (r0, c1) = cell(x0, y0), cell(x1, y1)
     return {(r, c) for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)}
 before = list(T["z"])
-fill(box(*QUARRY))
+# A second pit, 14 m deep, just east of the quarry box: its cells as (row, first column, last column) and a one-cell
+# shore. It shares the box's east columns, so the two are filled together from the rim round both.
+PIT_ROWS = [(249, 282, 282), (250, 281, 283), (251, 281, 284), (252, 281, 284), (253, 282, 283)]
+fill(box(*QUARRY) | {(r + dr, c + dc) for r, a, b in PIT_ROWS for c in range(a, b + 1) for dr in (-1, 0, 1) for dc in (-1, 0, 1)})
 fill({(r + dr, c + dc) for r, a, b in LAKE_ROWS for c in range(a, b + 1) for dr in (-1, 0, 1) for dc in (-1, 0, 1)})  # the shore cells too
 assert min(T["z"]) > 0.1, min(T["z"])  # the page draws exactly 0 as missing data
 assert min(T["z"][r * COLS + c] for r, c in box(*QUARRY)) > 115, "the quarry is filled"
