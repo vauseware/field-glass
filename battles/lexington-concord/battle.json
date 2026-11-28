@@ -2,7 +2,7 @@
  "id": "lexington-concord",
  "name": "Lexington and Concord",
  "date": "1775-04-19",
- "dateText": "18 and 19 April 1775",
+ "dateText": "19 April 1775",
  "place": "Lexington, Concord, Lincoln, Menotomy (Arlington), Cambridge and Charlestown, Massachusetts",
  "origin": {
   "lat": 42.4066,
@@ -7837,8 +7837,257 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "1775-04-18 22:00",
+   "title": "The bottom of the Common",
+   "text": "Gage sends Lieutenant Colonel Francis Smith of the 10th to Concord with the garrison's eleven grenadier and ten light infantry companies, about 700 men by the park's count, Major John Pitcairn of the Marines his second. They gather at the bottom of the Common and cross the Back Bay to Lechmere Point by boat and barge, the Navy's twenty longboats making two trips. Lieutenant Barker of the 4th puts the crossing between ten and eleven. The moon, a little past full, rose about half past nine.",
+   "at": [
+    12272,
+    -4881
+   ],
+   "view": 4000,
+   "speed": 120,
+   "when": "between 10 and 11 PM"
+  },
+  {
+   "t": "1775-04-19 02:00",
+   "title": "The march from Lechmere Point",
+   "text": "About 700 have gathered at Lechmere Point since ten, by the Arlington Historical Society's count; an 1880 stone in East Cambridge says 800 landed 'near this spot'. 'At 2 o'clock we began our march,' Barker writes. The replay takes them over the marsh to the Charlestown road, west to the road through Menotomy, and on toward Lexington.",
+   "at": [
+    9300,
+    -2300
+   ],
+   "view": 6000,
+   "speed": 120,
+   "when": "2 o'clock"
+  },
+  {
+   "t": "1775-04-19 03:10",
+   "title": "Pitcairn goes ahead",
+   "text": "About three, as the column comes into Menotomy, Smith sends Pitcairn ahead with six light infantry companies to seize the bridges at Concord, and sends back to Boston for reinforcements. Pitcairn's report puts him within two miles of Lexington at three, which a walk to the Green by five cannot match; the replay keeps three o'clock at the Menotomy line.",
+   "at": [
+    6400,
+    300
+   ],
+   "view": 5000,
+   "speed": 120,
+   "when": "about 3 AM"
+  },
+  {
+   "t": "1775-04-19 04:56",
+   "title": "Lexington Green",
+   "text": "Captain John Parker's company stands on the Green in two lines, 77 men by one count and more than 70 by the park's. Pitcairn's light infantry halt at Vine Brook to load, come up the road and form. About five, at sunrise or just before it, a gun goes off, perhaps by accident; no one has settled whose. Eight Lexington men are killed and ten wounded, and the company scatters.",
+   "at": [
+    -564,
+    4759
+   ],
+   "view": 1200,
+   "speed": 10,
+   "when": "about 5 AM"
+  },
+  {
+   "t": "1775-04-19 05:10",
+   "title": "On to Concord",
+   "text": "Smith comes up with the grenadiers and the other four light companies, and in the replay the column goes on along the road to Concord about twenty past five, the light infantry in front.",
+   "at": [
+    -1874,
+    4919
+   ],
+   "view": 5000,
+   "speed": 120
+  },
+  {
+   "t": "1775-04-19 07:15",
+   "title": "Concord",
+   "text": "The column comes into Concord between seven and eight, the light infantry first. One militia company shows itself as the regulars come into the centre and withdraws without firing. The Concord men go back over the North Bridge to Punkatasset Hill, where some 400 to 500 gather under Colonel James Barrett.",
+   "at": [
+    -10000,
+    6600
+   ],
+   "view": 3200,
+   "speed": 60,
+   "when": "between 7 and 8"
+  },
+  {
+   "t": "1775-04-19 07:45",
+   "title": "The bridges and the Barrett farm",
+   "text": "At half past seven the light infantry hold the North Bridge, the park says. Captain Laurie keeps three companies there, 96 men; Captain Parsons of the 10th takes four over it and on to Colonel Barrett's farm, about two miles, where they find gun carriages and burn them; Captain Pole of the 10th holds the South Bridge, and his men knock the trunnions off three iron 24-pounders. The grenadiers search the town. Before nine the militia come down from Punkatasset to the Muster Field on David Brown's land, and Acton's minute company comes in.",
+   "at": [
+    -11300,
+    6500
+   ],
+   "view": 4600,
+   "speed": 60,
+   "when": "half past 7"
+  },
+  {
+   "t": "1775-04-19 09:20",
+   "title": "The North Bridge",
+   "text": "Smoke rises over the town. Believing the regulars are burning it, the militia, nearly 400, form a column with Captain Isaac Davis's Acton company at its head and Captain Brown's and Captain Miles's Concord minute companies behind, and march down on the bridge; Laurie's men draw back to its east side. At half past nine by the park's clock, eleven by another account, the two sides fire across the river. Davis and Abner Hosmer of Acton are killed and four men wounded; three regulars are killed and more wounded, and Laurie's companies fall back to the main body in the centre.",
+   "at": [
+    -10425,
+    6926
+   ],
+   "view": 1100,
+   "speed": 10,
+   "when": "half past 9"
+  },
+  {
+   "t": "1775-04-19 09:40",
+   "title": "Parsons comes back",
+   "text": "In the replay the militia hold the east bank of the river. Parsons's four companies come back from the Barrett farm and over the North Bridge unmolested, Pole's from the South Bridge, and Smith waits in the centre until about noon.",
+   "at": [
+    -11300,
+    6800
+   ],
+   "view": 4200,
+   "speed": 120,
+   "when": "after the fight"
+  },
+  {
+   "t": "1775-04-19 12:10",
+   "title": "Meriam's Corner",
+   "text": "About noon Smith marches for Boston. Just over a mile out, at Meriam's Corner, the column draws in its flank guards to cross the bridge over Elm Brook, and some 400 men of Reading, Chelmsford and Billerica open fire, among them the Reading minute company of Captain John Brooks, 23. One count puts as many as 1,100 militia here, Concord's and Acton's among them.",
+   "at": [
+    -8602,
+    5887
+   ],
+   "view": 3000,
+   "speed": 30,
+   "when": "about noon"
+  },
+  {
+   "t": "1775-04-19 12:40",
+   "title": "Brooks Hill",
+   "text": "About a mile on, men of Sudbury and Framingham who have gathered on Brooks Hill fire into the column from the south. In the replay Parsons's companies flank the road on the north, Pole's on the south and Laurie's bring up the rear; the sources read do not give the order.",
+   "at": [
+    -6684,
+    5191
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "early afternoon"
+  },
+  {
+   "t": "1775-04-19 12:55",
+   "title": "Elm Brook Hill",
+   "text": "At one o'clock, the marker says, about 1,500 militia against 700 regulars. Where the road bends at Elm Brook Hill, the place later called the Bloody Angle, Major Loammi Baldwin's Woburn men fire from the trees and walls on the north side. The park reckons about thirty of the day's British dead fell here, and four militia; Daniel Thompson of Woburn is killed near the Hartwell Tavern.",
+   "at": [
+    -6016,
+    5318
+   ],
+   "view": 1900,
+   "speed": 20,
+   "when": "1 PM"
+  },
+  {
+   "t": "1775-04-19 13:20",
+   "title": "Parker's Revenge",
+   "text": "Captain Parker has brought the Lexington company back up the road it held at dawn, to the edge of a wood on the slope above it, the place the park calls Parker's Revenge. It fires into the column as it passes, and one account has Smith wounded in this last ambush.",
+   "at": [
+    -3832,
+    4811
+   ],
+   "view": 1800,
+   "speed": 30,
+   "when": "early afternoon"
+  },
+  {
+   "t": "1775-04-19 13:40",
+   "title": "The Bluff and Fiske Hill",
+   "text": "Below the Bluff and on Fiske Hill, between a quarter to two and a quarter past by one timeline, the regulars come down the rocky hillside into the low ground and militia hidden behind trees, rocks and fence rails on Fiske Hill open fire, near Ebenezer Fiske's house.",
+   "at": [
+    -3134,
+    4588
+   ],
+   "view": 2000,
+   "speed": 30,
+   "when": "1:45 to 2:15"
+  },
+  {
+   "t": "1775-04-19 14:20",
+   "title": "Percy at Lexington",
+   "text": "Percy's brigade, about 1,000 men of the 4th, 23rd and 47th, the 1st Battalion of Marines and two 6-pounders, left Boston about nine over the Neck, by Roxbury and the Great Bridge into Cambridge and up the road through Menotomy. It reaches Lexington between two and three, forms on a hill just east of the centre, and its guns hold the militia off. Smith's men come in behind its line. The Munroe Tavern is Percy's headquarters and a field hospital for about an hour and a half.",
+   "at": [
+    -100,
+    4200
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "between 2 and 3"
+  },
+  {
+   "t": "1775-04-19 15:10",
+   "title": "The road to Menotomy",
+   "text": "In the middle of the afternoon Percy marches for Boston with about 1,700 regulars; the replay has Smith's men ahead and Percy's regiments behind. The militia who followed from Concord keep after the column, and more companies are coming in from the towns to the south and north.",
+   "at": [
+    2400,
+    2800
+   ],
+   "view": 5000,
+   "speed": 60
+  },
+  {
+   "t": "1775-04-19 15:55",
+   "title": "Menotomy",
+   "text": "The head of the column reaches the Foot of the Rocks about four. Militia of thirteen towns line both sides of the road through Menotomy; Percy puts out flanking parties, clears the houses and covers the march with his field pieces. At Jason Russell's house men of Beverly, Danvers, Lynn, Salem, Dedham and Needham are caught between the flankers and the column, and Russell is shot down and bayoneted on his own doorstep. More men die in Menotomy than anywhere else that day: 25 militia, ten or more of them at Russell's house and seven from Danvers, and about 40 regulars by one count.",
+   "at": [
+    4650,
+    1457
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "about 4 PM"
+  },
+  {
+   "t": "1775-04-19 17:20",
+   "title": "Kent's Lane",
+   "text": "Near Cambridge Percy fears a trap at the Great Bridge, the way he came, and turns off the Cambridge road into what his own map calls 'Kent's Lane through which the Troops return'd from Concord', for Charlestown. Heath is the ranking militia general on the field; in the replay his companies from the south and west, and Cambridge's from near their own line, keep up the fire past Prospect Hill.",
+   "at": [
+    9292,
+    -2282
+   ],
+   "view": 4200,
+   "speed": 60,
+   "when": "late afternoon"
+  },
+  {
+   "t": "1775-04-19 18:45",
+   "title": "Charlestown Neck",
+   "text": "The sun sets at a quarter to seven. Percy's column crosses Charlestown Neck and climbs Bunker Hill, arriving 'between 7 and 8 in the evening' by his report, and Heath ends the pursuit outside Charlestown. Pickering's Essex regiment, some 700, comes in sight only as the last of the regulars are marching up the hill. Gage's return gives 73 regulars killed, 174 wounded and 26 missing; the park counts the militia's loss at 49 killed, 41 wounded and 5 missing.",
+   "at": [
+    11757,
+    -1840
+   ],
+   "view": 3200,
+   "speed": 60,
+   "when": "between 7 and 8"
+  }
+ ],
+ "outcome": {
+  "result": "The regulars reached Concord, lost the North Bridge and fought their way back to Charlestown with Percy's relief",
+  "losses": [
+   [
+    "british",
+    "273 by Gage's return: 73 killed, 174 wounded and 26 missing. The park reckons about thirty of the dead fell near Elm Brook Hill; the Arlington Historical Society puts 40 killed and 80 wounded in Menotomy."
+   ],
+   [
+    "american",
+    "95 by the park's count: 49 killed, 41 wounded and 5 missing; another count has 93, with 39 wounded. Eight killed and ten wounded on Lexington Green, two killed and four wounded at the North Bridge, four killed near Elm Brook Hill and 25 in Menotomy."
+   ]
+  ],
+  "note": "The clock times are the officers' and the park's, good to about half an hour. Between noon and Fiske Hill and between four and seven most of them are this replay's placement, and the militia's strengths by town are a split of the 3,960 engaged except where the story gives one. The research behind it was read through a search engine's extracts of the pages, not the books."
+ },
  "sources": [
-  "Terrain: USGS 3DEP via elevation.nationalmap.gov, fitted as make.py says."
+  "National Park Service, <a href='https://www.nps.gov/mima/' target='_blank'>Minute Man National Historical Park</a>: 'April 19, 1775' (five o'clock at Lexington, Vine Brook, half past seven at the North Bridge), the North Bridge questions (96 men, half past nine, Parsons's return), 'Meriam's Corner', 'Governor John Brooks at the Fight at Meriam's Corner', 'Elm Brook Hill', 'The Bloody Bluff', 'Fiske Hill', 'Parker's Revenge', 'The Embattled British Column', 'Captain Isaac Davis', 'Captain David Brown of Concord', 'The Muster Field', and the places pages' points.",
+  "Don N. Hagist, <a href='https://allthingsliberty.com/2022/04/the-british-soldiers-who-marched-to-concord-april-19-1775/' target='_blank'>The British Soldiers Who Marched to Concord, April 19, 1775</a>, Journal of the American Revolution (2022): eleven grenadier and ten light infantry companies. 'Eyewitness to the British Retreat from Lexington: The Timothy Pickering Letter' (2019).",
+  "American Battlefield Trust: 'Lexington and Concord' (3,960 and 1,500 engaged), 'Lexington Green: First Blood in the Pre-Dawn Gloom', 'North Bridge: First Forcible Resistance', 'Three Men from Acton', 'Colonel James Barrett Farm', 'Munroe Tavern'.",
+  "Arlington Historical Society, <a href='https://arlingtonhistorical.org/learn/articles/the-battle-of-menotomy/' target='_blank'>The Battle of Menotomy</a> and the Jason Russell House timeline; Peabody Historical Society on Gideon Foster's company; Colonial Society of Massachusetts, April Meeting 1921, on Percy's brigade; Concord Museum, 'The Shot Heard Round the World: April 19, 1775'.",
+  "Percy's report of 20 April 1775 and his map (American Heritage, 'Discovered: the first maps of the American Revolution'); Lt. John Barker's diary, in E. E. Dana, <i>The British in Boston</i> (1924); Pitcairn's and Smith's reports to Gage; Frederick Mackenzie's diary, ed. Allen French, as summarised by Discover Concord and Emerging Revolutionary War. Discover Concord and the Reading Antiquarian Society on the militia companies.",
+  "Weather and moon: Blue Hill Observatory, 'The weather on April 19, 1775'; Christian Science Monitor, 'Revolutionary Moon' (1992); Astronomy.com, 'Moonlight and Paul Revere'. Sunrise 5:13 and sunset 6:45, local mean time, from the NOAA solar formulae for Lexington.",
+  "Places: the park's points; Wikipedia's for the Battle Green, the Munroe Tavern, the Jason Russell House, Wright's Tavern, Punkatasset Hill, the Barrett farm, the Noah Brooks Tavern and the Great Bridge; the Historical Marker Project's for the Foot of the Rocks; battles/bunker-hill for Charlestown Neck and Bunker Hill.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov. The 3DEP export squares its pixels in degrees, so its rows span 37.9 km for 28; make.py cuts and resamples the grid to 35 m. Modern ground is left as the DEM shows it, except the 1775 Back Bay, drawn about here.",
+  "What is reconstructed: the roads follow the modern streets through the anchors within 200 to 300 m; the night road from Lechmere Point, Kent's Lane and the road through Somerville within 300 m. The Concord, Sudbury and Assabet are traced along the DEM's valley floor, and the South Bridge is put where Main Street meets the Sudbury. Which six light companies went ahead with Pitcairn, and the light companies' strengths but Laurie's, are inferred; so is the order of march back. Every militia strength not given in the story is the note's split of the 3,960 engaged, and the losses on the map are the totals placed by the note. Not read: Fischer, <i>Paul Revere's Ride</i> (1994); Coburn, <i>The Battle of April 19, 1775</i> (1912); Frothingham (1849); the depositions."
  ]
 }
