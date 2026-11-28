@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, gunfireAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { themeFor } from '../themes.js';
@@ -130,6 +130,80 @@ assert.deepEqual(problems({}, [para([{ t: '13:00', x: 0, y: 0, state: 'hidden' }
 assert.deepEqual(problems({ zone: [[0, 0], [100, 0]] }), ['drop test needs a zone of three or more corners'], 'a zone is a polygon');
 assert.deepEqual(problems({ zone: [[0, 0], [2500, 0], [0, 100]] }), ['drop test: zone corner off map (2500, 0)'], 'a zone on the map');
 assert.deepEqual(problems({ kind: 'balloon', until: '13:20', craft: 0 }), ['drop test: kind must be para or glider', 'drop test needs from before until', 'drop test needs craft'], 'a kind, its times and its aircraft');
+
+// Amphibious assault: reef, landing (LVTs and boats), wading, and naval gunfire
+const beach = [[-400, -50], [400, -50], [400, 50], [-400, 50]], reefPoly = [[-500, 120], [500, 120], [500, 520], [-500, 520]];
+const marine = (id = 'mar', keys = [{ t: '08:00', x: 0, y: -120, state: 'hidden' }, { t: '09:30', x: 0, y: -120, h: 180, strength: 80, state: 'line' }]) =>
+  ({ id, side: 'a', type: 'infantry', strength: 100, keys });
+const amphBattle = (feat, units = [marine()], extra = []) => normalizeBattle({ id: 'amp', name: 'amp', date: '1943-11-20', place: 'Betio', origin: {}, extent: 4000,
+  start: '08:00', end: '11:00', menPerDot: 10, sides: { a: {} }, units,
+  features: [{ type: 'reef', name: 'betio', poly: reefPoly }, { type: 'landing', kind: 'boat', name: 'wave4', zone: beach, h: 180, from: '09:00', until: '09:15', craft: 6, units: ['mar'], ...feat }, ...extra] });
+const ab = amphBattle({}), lf = ab.features[1], mu = ab.units[0];
+assert.deepEqual(validate(ab), [], 'a well-formed boat landing on a reef');
+assert.equal(landingAt(lf, T('08:59')), null, 'no craft before landing from');
+assert.equal(landingAt(lf, T('09:30')), null, 'landing clears when the unit has formed');
+assert.deepEqual(lf.air, [T('09:00'), T('09:30')], 'landing air hook spans from launch to formed');
+assert.equal(activity(ab, T('09:20'))[0], true, 'wading to the beach holds time-lapse');
+const runIn = landingAt(lf, T('09:02'));
+assert.ok(runIn.nCraft > 0 && Array.from({ length: runIn.nCraft }, (_, i) => runIn.craft[4 * i + 3]).includes(0), 'boats are on the run-in early in the wave');
+const midWade = landingAt(lf, T('09:16'));
+assert.equal(midWade.nCraft, 6, 'all six boats present at the reef');
+assert.ok(Array.from({ length: midWade.nCraft }, (_, i) => midWade.craft[4 * i + 3]).every(s => s === 2), 'every boat in a reefed wave hangs on the reef');
+assert.ok(Array.from({ length: midWade.nCraft }, (_, i) => midWade.craft[4 * i + 1]).every(y => y > 450 && y <= 525), 'hung boats stop short of the beach at the reef edge');
+assert.ok(midWade.nMen > 0 && Array.from({ length: midWade.nMen }, (_, i) => midWade.men[3 * i + 2]).some(w => w === 1), 'men wade in the water between reef and beach');
+const marineDots = dots(mu, unitAt(mu, T('09:30')), 10), justBefore = landingAt(lf, T('09:30') - 0.01);
+assert.equal(justBefore.nMen, 8, 'eight surviving dots reach the formed unit');
+let landErr = 0; for (let i = 0; i < justBefore.nMen; i++) landErr += Math.abs(justBefore.men[3 * i] - marineDots[2 * i]) + Math.abs(justBefore.men[3 * i + 1] - marineDots[2 * i + 1]);
+assert.ok(landErr < 8 * 2, 'each wading man arrives at his dot as the unit forms');
+assert.ok(ab.fallen.length === 2 && ab.fallen.every(m => m.y > 50 && m.y < 525 && m.t >= T('09:00') && m.t <= T('09:30')), 'lost wading men leave fallen markers in the water');
+// LVTs cross the reef straight to the beach
+const lvtb = amphBattle({ kind: 'lvt', name: 'wave1' }), lvf = lvtb.features[1], lvtAt = landingAt(lvf, T('09:16'));
+assert.deepEqual(validate(lvtb), [], 'a well-formed LVT landing');
+assert.ok(Array.from({ length: lvtAt.nCraft }, (_, i) => lvtAt.craft[4 * i + 3]).every(s => s === 1), 'LVTs cross the reef and beach');
+assert.ok(Array.from({ length: lvtAt.nCraft }, (_, i) => lvtAt.craft[4 * i + 1]).every(y => y >= -50 && y <= 50), 'LVTs reach the beach zone');
+// High-tide override lets boats cross the reef; timed reef stops only while active
+const highTide = amphBattle({ reef: false }), htAt = landingAt(highTide.features[1], T('09:16'));
+assert.ok(Array.from({ length: htAt.nCraft }, (_, i) => htAt.craft[4 * i + 3]).every(s => s === 1), 'boats with reef: false clear the reef at high tide');
+const timedReef = normalizeBattle({ id: 'tr', name: 'tr', date: '1943-11-20', place: 'p', origin: {}, extent: 4000, start: '08:00', end: '12:00', menPerDot: 10, sides: { a: {} },
+  units: [marine('m1', [{ t: '08:00', x: 0, y: -120, state: 'hidden' }, { t: '11:30', x: 0, y: -120, h: 180, strength: 100, state: 'line' }])],
+  features: [{ type: 'reef', name: 'low', poly: reefPoly, from: '08:00', until: '10:00' },
+    { type: 'landing', kind: 'boat', name: 'late', zone: beach, h: 180, from: '10:30', until: '10:45', craft: 4, units: ['m1'] }] });
+assert.ok(Array.from({ length: 4 }, (_, i) => landingAt(timedReef.features[1], T('10:46')).craft[4 * i + 3]).every(s => s === 1), 'boats cross after a timed reef ends');
+// Landing & reef validation
+const lprob = (feat, units, extra) => validate(amphBattle(feat, units, extra));
+assert.deepEqual(lprob({ kind: 'raft', until: '08:50', craft: 0 }), ['landing wave4: kind must be lvt or boat', 'landing wave4 needs from before until', 'landing wave4 needs craft'], 'landing kind, times and craft');
+assert.deepEqual(lprob({ craft: 2.5 }), ['landing wave4 needs craft'], 'landing craft must be an integer');
+assert.deepEqual(lprob({ zone: [[0, 0], [100, 0]] }), ['landing wave4 needs a zone of three or more corners'], 'landing zone is a polygon');
+assert.deepEqual(lprob({ zone: [[0, 0], [2500, 0], [0, 100]] }), ['landing wave4: zone corner off map (2500, 0)'], 'landing zone on the map');
+assert.deepEqual(lprob({ run: -10 }), ['landing wave4: run must be positive'], 'landing run is positive');
+assert.deepEqual(lprob({ units: ['mar', 'ghost'] }), ['landing wave4: no unit ghost'], 'landing names existing units');
+assert.deepEqual(lprob({}, [marine('mar', [{ t: '08:00', x: 0, y: -120, state: 'hidden' }, { t: '09:10', x: 0, y: -120, state: 'line' }])]),
+  ['landing wave4: mar forms up at 9:10 AM, before the landing ends at 9:15 AM'], 'unit cannot form before landing ends');
+assert.deepEqual(validate(normalizeBattle({ id: 'rf', name: 'rf', date: '1943-11-20', place: 'p', origin: {}, extent: 1000, start: '08:00', end: '10:00', sides: {}, units: [],
+  features: [{ type: 'reef', name: 'bad', poly: [[0, 0], [600, 0], [0, 100]], from: '09:00', until: '08:30' }] })),
+  ['reef bad: corner off map (600, 0)', 'reef bad needs from before until'], 'reef off the map and bad times');
+// Naval gunfire
+const ngfShip = { id: 'bb1', side: 'a', type: 'ship', strength: 1, keys: [{ t: '08:00', x: 0, y: 1200, h: 90, state: 'firing' }] };
+const gb = normalizeBattle({ id: 'ngf', name: 'ngf', date: '1943-11-20', place: 'p', origin: {}, extent: 4000, start: '08:00', end: '10:00', sides: { a: {} }, units: [ngfShip],
+  features: [
+    { type: 'gunfire', name: 'pre', at: [0, -100], spread: 180, h: 180, from: '08:10', until: '08:40' },
+    { type: 'gunfire', name: 'call', zone: beach, ship: 'bb1', rate: 1.5, from: '08:50', until: '09:10' },
+  ] });
+assert.deepEqual(validate(gb), [], 'valid gunfire features (at+spread and zone+ship)');
+const [gf1, gf2] = gb.features;
+assert.deepEqual(gf1.air, [T('08:10'), T('08:40')], 'gunfire air hook matches from..until');
+assert.equal(gunfireAt(gf1, T('08:09:59'), 0), null, 'gunfire absent before from');
+assert.equal(gunfireAt(gf1, T('08:40'), 0), null, 'gunfire absent at and after until');
+const g1 = gunfireAt(gf1, T('08:20'), 0), g2 = gunfireAt(gf2, T('09:00'), 0.5);
+assert.ok(g1.nBurst > 0 && Array.from({ length: g1.nBurst }, (_, i) => Math.hypot(g1.bursts[6 * i], g1.bursts[6 * i + 1] + 100) <= 180.5).every(Boolean), 'gunfire bursts stay inside target spread');
+assert.ok(g2.nBurst > 0 && Array.from({ length: g2.nBurst }, (_, i) => g2.bursts[6 * i + 2]).every(h => h > 150 && h < 210), 'ship-linked gunfire aims shells from the ship to the beach');
+assert.deepEqual(validate(normalizeBattle({ id: 'gb', name: 'gb', date: '1943-11-20', place: 'p', origin: {}, extent: 1000, start: '08:00', end: '10:00', sides: { a: {} }, units: [marine()],
+  features: [
+    { type: 'gunfire', name: 'bad1', from: '09:00', until: '08:30', spread: -5, rate: 0, ship: 'mar' },
+    { type: 'gunfire', name: 'bad2', at: [700, 0], zone: [[0, 0], [100, 0]], from: '08:10', until: '08:20' },
+  ] })),
+  ['gunfire bad1 needs from before until', 'gunfire bad1 needs at or zone', 'gunfire bad1: spread must be positive', 'gunfire bad1: rate must be positive', 'gunfire bad1: no ship mar',
+    'gunfire bad2: target off map (700, 0)', 'gunfire bad2 needs a zone of three or more corners'], 'gunfire validates times, target, spread, rate and ship');
 const pb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 60, units: [{ id: 'p', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0 }, { t: '07:20', x: 0, y: 0 }, { t: '07:30', x: 100, y: 0 }, { t: '07:40', x: 100, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '07:50', at: [0, 0], view: 400, speed: 20 }, { t: '08:30', at: [0, 0], view: 400 }] });

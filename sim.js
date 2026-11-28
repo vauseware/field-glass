@@ -106,7 +106,7 @@ function activeSpans(b, lead = 90) {
     if (k.length && busy(k[k.length - 1].state)) raw.push([k[k.length - 1].t, b.endT]);
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) raw.push([f.from, f.from + 300]); if (f.until != null) raw.push([f.until, f.until + 300]); }
-  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men) raw.push([P.t0, P.end]); }
+  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men || P?.waders) raw.push([P.t0, P.end]); }
   raw.sort((p, q) => p[0] - q[0]);
   const out = [];
   for (const [s, e] of raw) {
@@ -493,16 +493,21 @@ export function fallenMarkers(b) {
 function dropFallen(b) {
   const out = [];
   for (const f of b.features ?? []) {
-    const P = PLANS.get(f), m = P?.men;
-    if (m) for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
+    const P = PLANS.get(f);
+    if (P?.men) for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
       const o = i * MAN.stride;
-      if (m[o + MAN.lost]) out.push({ t: m[o + MAN.downAt], x: m[o + MAN.landX], y: m[o + MAN.landY], side: g.side });
+      if (P.men[o + MAN.lost]) out.push({ t: P.men[o + MAN.downAt], x: P.men[o + MAN.landX], y: P.men[o + MAN.landY], side: g.side });
+    }
+    if (P?.waders) for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
+      const o = i * WADER.stride;
+      if (P.waders[o + WADER.lost]) out.push({ t: P.waders[o + WADER.shoreAt], x: P.waders[o + WADER.shoreX], y: P.waders[o + WADER.shoreY], side: g.side });
     }
   }
   return out;
 }
 
 // A drop is cosmetic: its units' keys alone say where and when each one has formed (docs/adr/0011-airborne-drops.md).
+// Amphibious landings and naval gunfire follow the same pattern (docs/adr/0025-amphibious-assault.md).
 const CANOPY_FALL_S = 90;
 const GLIDER_APPROACH_M = 1500, GLIDER_APPROACH_MAX_S = 900;
 const GLIDER_ROLL_M = 80, GLIDER_ROLL_S = 15;
@@ -514,6 +519,10 @@ const STICK_LENGTH_M = 600;
 const STREAM = { mPerRealS: 300, spacingM: 800, pastEdgeM: 600, reachM: 5000 };
 const MAN = Object.freeze({ landX: 0, landY: 1, releaseX: 2, releaseY: 3, placeX: 4, placeY: 5, downAt: 6, setOffAt: 7, arriveAt: 8, formedAt: 9, lost: 10, stride: 11 });
 const GLIDER = Object.freeze({ approachX: 0, approachY: 1, touchX: 2, touchY: 3, stopX: 4, stopY: 5, touchAt: 6, heading: 7, stride: 8 });
+const CRAFT_SPEED_MPS = 2.5, WADE_M_PER_S = 0.6, LANDING_RUN_M = 1200;
+const CRAFT = Object.freeze({ startX: 0, startY: 1, stopX: 2, stopY: 3, beachX: 4, beachY: 5, launchAt: 6, stopAt: 7, heading: 8, cant: 9, hung: 10, stride: 11 });
+const WADER = Object.freeze({ startX: 0, startY: 1, shoreX: 2, shoreY: 3, placeX: 4, placeY: 5, exitAt: 6, shoreAt: 7, arriveAt: 8, formedAt: 9, lost: 10, hung: 11, stride: 12 });
+const SALVO_PERIOD_S = 1.1, BURST_LIFE_S = 1.15, SALVO_STAGGER_S = 0.12, SALVO_SHELLS = 3, MAX_BURSTS = 48;
 const PLANS = new WeakMap();
 
 const inZone = (z, x, y) => {
@@ -521,100 +530,265 @@ const inZone = (z, x, y) => {
   for (let i = 0, j = z.length - 1; i < z.length; j = i++) { const [xi, yi] = z[i], [xj, yj] = z[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; }
   return c;
 };
+// Earliest fraction s in [0, 1] where directed segment (sx, sy) -> (bx, by) enters polygon z, or null if it misses.
+function firstReefHit(sx, sy, bx, by, z) {
+  if (inZone(z, sx, sy)) return 0;
+  const rx = bx - sx, ry = by - sy;
+  let best = Infinity;
+  for (let i = 0, n = z.length; i < n; i++) {
+    const [ax, ay] = z[i], [cx, cy] = z[(i + 1) % n], ex = cx - ax, ey = cy - ay, den = rx * ey - ry * ex;
+    if (Math.abs(den) < 1e-9) continue;
+    const qx = ax - sx, qy = ay - sy, s = (qx * ey - qy * ex) / den, u = (qx * ry - qy * rx) / den;
+    if (s >= 0 && s <= 1 && u >= 0 && u <= 1 && s < best) best = s;
+  }
+  return best <= 1 ? best : null;
+}
 const arrival = (setOffAt, formedAt, walkM, r) =>
   Math.max(setOffAt + 1, Math.min(formedAt, setOffAt + Math.max(walkM / WALK_M_PER_S, (formedAt - setOffAt) * (0.4 + 0.6 * r))));
 
 function planAir(b) {
   const byId = new Map(b.units.map(u => [u.id, u])), taken = new Map(), half = b.extent / 2;
+  const reefs = (b.features ?? []).filter(f => f.type === 'reef' && f.poly?.length >= 3);
   for (const f of b.features ?? []) {
     if (f.type === 'airstrike') f.air = [f.from, f.until];
-    if (f.type !== 'drop') continue;
-    const name = f.name ?? '', P = { problems: [] }, z = f.zone, para = f.kind === 'para', bad = s => P.problems.push(`drop ${name}${s}`);
-    PLANS.set(f, P);
-    if (!(z?.length >= 3)) bad(' needs a zone of three or more corners');
-    else if (b.extent != null) for (const [x, y] of z) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: zone corner off map (${x}, ${y})`);
-    if (!para && f.kind !== 'glider') bad(': kind must be para or glider');
-    if (!(f.from < f.until)) bad(' needs from before until');
-    if (!(f.craft >= 1)) bad(' needs craft');
-    if (P.problems.length) continue;
-
-    const groups = [];
-    for (const id of f.units ?? []) {
-      const u = byId.get(id);
-      if (!u) { bad(`: no unit ${id}`); continue; }
-      if (taken.has(id)) { bad(`: ${id} is already in drop ${taken.get(id)}`); continue; }
-      taken.set(id, name);
-      const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
-      if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the drop starts`); continue; }
-      if (ri < 0) { bad(`: ${id} never forms up`); continue; }
-      if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last of the drop is down at ${fmtTime(f.until)}`); continue; }
-      const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
-      const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
-      groups.push({ side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
-    }
-
-    const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
-    const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length;
-    let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const [x, y] of z) {
-      const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY;
-      aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c);
-      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-    }
-    const rnd = mulberry32(hash(`${name}|${f.from}`)), wl = Math.hypot(b.wind?.x ?? 0, b.wind?.y ?? 0), wx = wl && b.wind.x / wl, wy = wl && b.wind.y / wl;
-    const pointInZone = propose => {
-      for (let i = 0; i < 64; i++) { const p = i < 32 ? propose() : [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]; if (inZone(z, p[0], p[1])) return p; }
-      return [ox, oy];
-    };
-    const edge = s => { let d = Infinity; for (const [o, u] of [[ox, alongX * s], [oy, alongY * s]]) if (u) d = Math.min(d, ((u > 0 ? half : -half) - o) / u); return Math.min(d + STREAM.pastEdgeM, STREAM.reachM); };
-    const back = edge(-1), track = back + edge(1), vics = Math.ceil(track / STREAM.spacingM);
-    const nl = Math.max(1, Math.min(f.craft, Math.round((cHi - cLo) / 120))), lanes = Float64Array.from({ length: nl }, (_, i) => 0.8 * (cLo + ((cHi - cLo) * (i + 0.5)) / nl));
-    const K = para ? 0 : f.craft, gl = new Float64Array(K * GLIDER.stride);
-    for (let g = 0; g < K; g++) {
-      const tk = f.from + ((g + rnd()) / K) * (f.until - f.from), [lx, ly] = pointInZone(() => [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]);
-      const gh = h + (rnd() - 0.5) * 0.7, gx = Math.sin(gh), gy = Math.cos(gh), side = (rnd() - 0.5) * 200, o = g * GLIDER.stride;
-      gl[o + GLIDER.approachX] = lx - gx * GLIDER_APPROACH_M + acrossX * side; gl[o + GLIDER.approachY] = ly - gy * GLIDER_APPROACH_M + acrossY * side;
-      gl[o + GLIDER.touchX] = lx; gl[o + GLIDER.touchY] = ly;
-      gl[o + GLIDER.stopX] = lx + gx * GLIDER_ROLL_M; gl[o + GLIDER.stopY] = ly + gy * GLIDER_ROLL_M;
-      gl[o + GLIDER.touchAt] = tk; gl[o + GLIDER.heading] = (gh * 180) / Math.PI;
-    }
-    const len = Math.min(STICK_LENGTH_M, aHi - aLo), sticks = Float64Array.from({ length: para ? f.craft : 0 }, () => aLo + rnd() * (aHi - aLo - len));
-    const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * MAN.stride);
-    let s = 0;
-    for (const g of groups) {
-      g.i0 = s;
-      for (let j = 0, d = 0; j < g.n; j++, s++) {
-        const slot = (s + rnd()) / N, lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
-        let lx, ly, rx, ry, tl;
-        if (para) {
-          const k = slot * f.craft, st = Math.floor(k), lane = lanes[st % nl] + (rnd() - 0.5) * 50, a0 = sticks[st] + (k - st) * len + (rnd() - 0.5) * 40;
-          let tries = 0;
-          [lx, ly] = pointInZone(() => { const a = tries++ ? aLo + rnd() * (aHi - aLo) : a0; return [ox + alongX * a + acrossX * lane, oy + alongY * a + acrossY * lane]; });
-          tl = f.from + slot * (f.until - f.from);
-          rx = lx - wx * DRIFT_DOWNWIND_M - alongX * THROW_ALONG_TRACK_M; ry = ly - wy * DRIFT_DOWNWIND_M - alongY * THROW_ALONG_TRACK_M;
-        } else {
-          const o = Math.floor(slot * K) * GLIDER.stride;
-          lx = rx = gl[o + GLIDER.stopX] + (rnd() - 0.5) * 30; ly = ry = gl[o + GLIDER.stopY] + (rnd() - 0.5) * 30;
-          tl = gl[o + GLIDER.touchAt] + GLIDER_ROLL_S + GLIDER_STOP_TO_EXIT_S + rnd() * 60;
-        }
-        const dx = lost ? lx : g.dot[2 * d], dy = lost ? ly : g.dot[2 * d + 1];
-        if (!lost) d++;
-        const tg = Math.max(tl, Math.min(tl + GATHER_MIN_S + rnd() * (GATHER_MAX_S - GATHER_MIN_S), (tl + g.tu) / 2));
-        const ta = arrival(tg, g.tu, Math.hypot(dx - lx, dy - ly), rnd()), o = s * MAN.stride;
-        men[o + MAN.landX] = lx; men[o + MAN.landY] = ly; men[o + MAN.releaseX] = rx; men[o + MAN.releaseY] = ry;
-        men[o + MAN.placeX] = dx; men[o + MAN.placeY] = dy;
-        men[o + MAN.downAt] = tl; men[o + MAN.setOffAt] = tg; men[o + MAN.arriveAt] = ta; men[o + MAN.formedAt] = g.tu; men[o + MAN.lost] = +lost;
-      }
-      g.i1 = s;
-    }
-    // Transports still on their pass when the last man is down fly it out, at the speed the chapter then plays.
-    const formed = Math.max(f.until, ...groups.map(g => g.tu)), end = Math.max(formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
-    Object.assign(P, { para, until: f.until, t0: f.from - (para ? CANOPY_FALL_S : GLIDER_APPROACH_MAX_S), formed, end, ox, oy, alongX, alongY, acrossX, acrossY, h: f.h ?? 0,
-      back, track, vics, lanes, nl, gl, k: K, men, groups,
-      out: { kind: f.kind, craft: new Float32Array(vics * 3), nCraft: 0, canopies: new Float32Array(N * 3), nCanopy: 0, chutes: new Float32Array(N * 2), nChute: 0,
-        gliders: new Float32Array(K * 4), nGlider: 0, men: new Float32Array(N * 2), nMen: 0 } });
-    f.air = [P.t0, end];
+    if (f.type === 'drop') planDrop(b, f, byId, taken, half);
+    if (f.type === 'landing') planLanding(b, f, byId, taken, half, reefs);
+    if (f.type === 'gunfire') planGunfire(b, f, byId, half);
   }
+}
+
+function planDrop(b, f, byId, taken, half) {
+  const name = f.name ?? '', P = { problems: [] }, z = f.zone, para = f.kind === 'para', bad = s => P.problems.push(`drop ${name}${s}`);
+  PLANS.set(f, P);
+  if (!(z?.length >= 3)) bad(' needs a zone of three or more corners');
+  else if (b.extent != null) for (const [x, y] of z) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: zone corner off map (${x}, ${y})`);
+  if (!para && f.kind !== 'glider') bad(': kind must be para or glider');
+  if (!(f.from < f.until)) bad(' needs from before until');
+  if (!(f.craft >= 1)) bad(' needs craft');
+  if (P.problems.length) return;
+
+  const groups = [];
+  for (const id of f.units ?? []) {
+    const u = byId.get(id);
+    if (!u) { bad(`: no unit ${id}`); continue; }
+    if (taken.has(id)) { bad(`: ${id} is already in ${taken.get(id)}`); continue; }
+    taken.set(id, `drop ${name}`);
+    const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
+    if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the drop starts`); continue; }
+    if (ri < 0) { bad(`: ${id} never forms up`); continue; }
+    if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last of the drop is down at ${fmtTime(f.until)}`); continue; }
+    const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
+    const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
+    groups.push({ side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
+  }
+
+  const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
+  const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length;
+  let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const [x, y] of z) {
+    const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY;
+    aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c);
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const rnd = mulberry32(hash(`${name}|${f.from}`)), wl = Math.hypot(b.wind?.x ?? 0, b.wind?.y ?? 0), wx = wl && b.wind.x / wl, wy = wl && b.wind.y / wl;
+  const pointInZone = propose => {
+    for (let i = 0; i < 64; i++) { const p = i < 32 ? propose() : [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]; if (inZone(z, p[0], p[1])) return p; }
+    return [ox, oy];
+  };
+  const edge = s => { let d = Infinity; for (const [o, u] of [[ox, alongX * s], [oy, alongY * s]]) if (u) d = Math.min(d, ((u > 0 ? half : -half) - o) / u); return Math.min(d + STREAM.pastEdgeM, STREAM.reachM); };
+  const back = edge(-1), track = back + edge(1), vics = Math.ceil(track / STREAM.spacingM);
+  const nl = Math.max(1, Math.min(f.craft, Math.round((cHi - cLo) / 120))), lanes = Float64Array.from({ length: nl }, (_, i) => 0.8 * (cLo + ((cHi - cLo) * (i + 0.5)) / nl));
+  const K = para ? 0 : f.craft, gl = new Float64Array(K * GLIDER.stride);
+  for (let g = 0; g < K; g++) {
+    const tk = f.from + ((g + rnd()) / K) * (f.until - f.from), [lx, ly] = pointInZone(() => [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]);
+    const gh = h + (rnd() - 0.5) * 0.7, gx = Math.sin(gh), gy = Math.cos(gh), side = (rnd() - 0.5) * 200, o = g * GLIDER.stride;
+    gl[o + GLIDER.approachX] = lx - gx * GLIDER_APPROACH_M + acrossX * side; gl[o + GLIDER.approachY] = ly - gy * GLIDER_APPROACH_M + acrossY * side;
+    gl[o + GLIDER.touchX] = lx; gl[o + GLIDER.touchY] = ly;
+    gl[o + GLIDER.stopX] = lx + gx * GLIDER_ROLL_M; gl[o + GLIDER.stopY] = ly + gy * GLIDER_ROLL_M;
+    gl[o + GLIDER.touchAt] = tk; gl[o + GLIDER.heading] = (gh * 180) / Math.PI;
+  }
+  const len = Math.min(STICK_LENGTH_M, aHi - aLo), sticks = Float64Array.from({ length: para ? f.craft : 0 }, () => aLo + rnd() * (aHi - aLo - len));
+  const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * MAN.stride);
+  let s = 0;
+  for (const g of groups) {
+    g.i0 = s;
+    for (let j = 0, d = 0; j < g.n; j++, s++) {
+      const slot = (s + rnd()) / N, lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
+      let lx, ly, rx, ry, tl;
+      if (para) {
+        const k = slot * f.craft, st = Math.floor(k), lane = lanes[st % nl] + (rnd() - 0.5) * 50, a0 = sticks[st] + (k - st) * len + (rnd() - 0.5) * 40;
+        let tries = 0;
+        [lx, ly] = pointInZone(() => { const a = tries++ ? aLo + rnd() * (aHi - aLo) : a0; return [ox + alongX * a + acrossX * lane, oy + alongY * a + acrossY * lane]; });
+        tl = f.from + slot * (f.until - f.from);
+        rx = lx - wx * DRIFT_DOWNWIND_M - alongX * THROW_ALONG_TRACK_M; ry = ly - wy * DRIFT_DOWNWIND_M - alongY * THROW_ALONG_TRACK_M;
+      } else {
+        const o = Math.floor(slot * K) * GLIDER.stride;
+        lx = rx = gl[o + GLIDER.stopX] + (rnd() - 0.5) * 30; ly = ry = gl[o + GLIDER.stopY] + (rnd() - 0.5) * 30;
+        tl = gl[o + GLIDER.touchAt] + GLIDER_ROLL_S + GLIDER_STOP_TO_EXIT_S + rnd() * 60;
+      }
+      const dx = lost ? lx : g.dot[2 * d], dy = lost ? ly : g.dot[2 * d + 1];
+      if (!lost) d++;
+      const tg = Math.max(tl, Math.min(tl + GATHER_MIN_S + rnd() * (GATHER_MAX_S - GATHER_MIN_S), (tl + g.tu) / 2));
+      const ta = arrival(tg, g.tu, Math.hypot(dx - lx, dy - ly), rnd()), o = s * MAN.stride;
+      men[o + MAN.landX] = lx; men[o + MAN.landY] = ly; men[o + MAN.releaseX] = rx; men[o + MAN.releaseY] = ry;
+      men[o + MAN.placeX] = dx; men[o + MAN.placeY] = dy;
+      men[o + MAN.downAt] = tl; men[o + MAN.setOffAt] = tg; men[o + MAN.arriveAt] = ta; men[o + MAN.formedAt] = g.tu; men[o + MAN.lost] = +lost;
+    }
+    g.i1 = s;
+  }
+  // Transports still on their pass when the last man is down fly it out, at the speed the chapter then plays.
+  const formed = Math.max(f.until, ...groups.map(g => g.tu)), end = Math.max(formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
+  Object.assign(P, { para, until: f.until, t0: f.from - (para ? CANOPY_FALL_S : GLIDER_APPROACH_MAX_S), formed, end, ox, oy, alongX, alongY, acrossX, acrossY, h: f.h ?? 0,
+    back, track, vics, lanes, nl, gl, k: K, men, groups,
+    out: { kind: f.kind, craft: new Float32Array(vics * 3), nCraft: 0, canopies: new Float32Array(N * 3), nCanopy: 0, chutes: new Float32Array(N * 2), nChute: 0,
+      gliders: new Float32Array(K * 4), nGlider: 0, men: new Float32Array(N * 2), nMen: 0 } });
+  f.air = [P.t0, end];
+}
+
+// An amphibious landing: LVTs (amtracs) or landing craft (boats) running in along `h` toward `zone`. Boats stop at any
+// active `reef` polygon on their track and their men wade ashore; LVTs cross the reef to the beach.
+function planLanding(b, f, byId, taken, half, reefs) {
+  const name = f.name ?? '', P = { problems: [] }, z = f.zone, lvt = f.kind === 'lvt', bad = s => P.problems.push(`landing ${name}${s}`);
+  PLANS.set(f, P);
+  if (!(z?.length >= 3)) bad(' needs a zone of three or more corners');
+  else if (b.extent != null) for (const [x, y] of z) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: zone corner off map (${x}, ${y})`);
+  if (!lvt && f.kind !== 'boat') bad(': kind must be lvt or boat');
+  if (!(f.from < f.until)) bad(' needs from before until');
+  if (!(Number.isInteger(f.craft) && f.craft >= 1)) bad(' needs craft');
+  if (f.run != null && !(f.run > 0)) bad(': run must be positive');
+  if (P.problems.length) return;
+
+  const groups = [];
+  for (const id of f.units ?? []) {
+    const u = byId.get(id);
+    if (!u) { bad(`: no unit ${id}`); continue; }
+    if (u.type === 'ship') { bad(`: ship ${id} cannot land as troops`); continue; }
+    if (taken.has(id)) { bad(`: ${id} is already in ${taken.get(id)}`); continue; }
+    taken.set(id, `landing ${name}`);
+    const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
+    if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the landing starts`); continue; }
+    if (ri < 0) { bad(`: ${id} never forms up`); continue; }
+    if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the landing ends at ${fmtTime(f.until)}`); continue; }
+    const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
+    const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
+    groups.push({ side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
+  }
+
+  const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
+  const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length;
+  let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const [x, y] of z) {
+    const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY;
+    aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c);
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const rnd = mulberry32(hash(`landing|${name}|${f.from}`));
+  const pointInZone = propose => {
+    for (let i = 0; i < 64; i++) { const p = i < 32 ? propose() : [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]; if (inZone(z, p[0], p[1])) return p; }
+    return [ox, oy];
+  };
+  const run = f.run ?? LANDING_RUN_M, span = f.until - f.from, runS = Math.min(run / CRAFT_SPEED_MPS, span * 0.85), stagger = span - runS;
+  const stopsOnReef = f.reef ?? !lvt;
+  const activeReefs = stopsOnReef ? reefs.filter(r => (r.from == null || r.from <= f.until) && (r.until == null || r.until > f.from)) : [];
+  const K = f.craft, cr = new Float64Array(K * CRAFT.stride);
+  // Shuffled launch order so a wave's craft do not launch left-to-right across the beach.
+  const order = Array.from({ length: K }, (_, i) => i);
+  for (let i = K - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  for (let g = 0; g < K; g++) {
+    const lane = cLo + ((g + 0.25 + 0.5 * rnd()) / K) * (cHi - cLo);
+    const [bx, by] = pointInZone(() => {
+      const a = aLo + (0.08 + 0.35 * rnd()) * (aHi - aLo);
+      return [ox + alongX * a + acrossX * lane, oy + alongY * a + acrossY * lane];
+    });
+    const drift = (rnd() - 0.5) * 30, sx = bx - alongX * run + acrossX * drift, sy = by - alongY * run + acrossY * drift;
+    const segLen = Math.hypot(bx - sx, by - sy) || 1;
+    let bestHit = null;
+    for (const r of activeReefs) { const hit = firstReefHit(sx, sy, bx, by, r.poly); if (hit != null && (bestHit == null || hit < bestHit)) bestHit = hit; }
+    const hung = bestHit != null ? 1 : 0;
+    const stopF = hung ? Math.min(0.95, bestHit + (6 + rnd() * 18) / segLen) : 1;
+    const ex = sx + (bx - sx) * stopF, ey = sy + (by - sy) * stopF;
+    const slot = K > 1 ? order[g] / (K - 1) : 0, launchAt = f.from + slot * stagger;
+    const stopAt = launchAt + Math.max(1, runS * stopF), hdg = (Math.atan2(bx - sx, by - sy) * 180) / Math.PI;
+    const cant = (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 16), o = g * CRAFT.stride;
+    cr[o + CRAFT.startX] = sx; cr[o + CRAFT.startY] = sy; cr[o + CRAFT.stopX] = ex; cr[o + CRAFT.stopY] = ey;
+    cr[o + CRAFT.beachX] = bx; cr[o + CRAFT.beachY] = by; cr[o + CRAFT.launchAt] = launchAt; cr[o + CRAFT.stopAt] = stopAt;
+    cr[o + CRAFT.heading] = (hdg + 360) % 360; cr[o + CRAFT.cant] = cant; cr[o + CRAFT.hung] = hung;
+  }
+
+  const N = groups.reduce((s, g) => s + g.n, 0), waders = new Float64Array(N * WADER.stride);
+  let s = 0;
+  for (const g of groups) {
+    g.i0 = s;
+    for (let j = 0, d = 0; j < g.n; j++, s++) {
+      const lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
+      const ci = Math.floor(((s + rnd()) / Math.max(1, N)) * K) % K, co = ci * CRAFT.stride;
+      const hung = cr[co + CRAFT.hung], stopAt = cr[co + CRAFT.stopAt];
+      const sx = cr[co + CRAFT.stopX] + (rnd() - 0.5) * 16, sy = cr[co + CRAFT.stopY] + (rnd() - 0.5) * 16;
+      const bx = cr[co + CRAFT.beachX] + (rnd() - 0.5) * 18, by = cr[co + CRAFT.beachY] + (rnd() - 0.5) * 18;
+      const dx = lost ? bx : g.dot[2 * d], dy = lost ? by : g.dot[2 * d + 1];
+      if (!lost) d++;
+      const exitAt = Math.min(g.tu - 1, stopAt + 12 + rnd() * 28), avail = Math.max(1, g.tu - exitAt);
+      let shoreX = bx, shoreY = by, shoreAt = exitAt, arriveAt = g.tu;
+      if (hung) {
+        const wadeM = Math.hypot(bx - sx, by - sy), walkM = Math.hypot(dx - bx, dy - by);
+        const tWade = wadeM / (WADE_M_PER_S * (0.85 + 0.3 * rnd())), tWalk = walkM / WALK_M_PER_S;
+        const scale = tWade + tWalk > avail ? avail / (tWade + tWalk) : 1;
+        shoreAt = Math.min(g.tu, exitAt + Math.max(1, tWade * scale));
+        arriveAt = Math.min(g.tu, Math.max(shoreAt + 1, shoreAt + Math.max(tWalk * scale, (g.tu - shoreAt) * (0.35 + 0.65 * rnd()))));
+        if (lost) { // falls in the water between reef and beach
+          const rf = 0.15 + 0.75 * rnd();
+          shoreX = lerp(sx, bx, rf); shoreY = lerp(sy, by, rf); shoreAt = lerp(exitAt, shoreAt, rf); arriveAt = shoreAt;
+        }
+      } else {
+        shoreX = sx; shoreY = sy; shoreAt = exitAt;
+        arriveAt = lost ? exitAt : arrival(exitAt, g.tu, Math.hypot(dx - sx, dy - sy), rnd());
+      }
+      const o = s * WADER.stride;
+      waders[o + WADER.startX] = sx; waders[o + WADER.startY] = sy; waders[o + WADER.shoreX] = shoreX; waders[o + WADER.shoreY] = shoreY;
+      waders[o + WADER.placeX] = dx; waders[o + WADER.placeY] = dy; waders[o + WADER.exitAt] = exitAt; waders[o + WADER.shoreAt] = shoreAt;
+      waders[o + WADER.arriveAt] = arriveAt; waders[o + WADER.formedAt] = g.tu; waders[o + WADER.lost] = +lost; waders[o + WADER.hung] = hung;
+    }
+    g.i1 = s;
+  }
+  const formed = Math.max(f.until, ...groups.map(g => g.tu));
+  Object.assign(P, { kind: f.kind, t0: f.from, until: f.until, formed, end: formed, cr, k: K, waders, groups,
+    out: { kind: f.kind, craft: new Float32Array(K * 4), nCraft: 0, men: new Float32Array(N * 3), nMen: 0 } });
+  f.air = [P.t0, P.end];
+}
+
+// Naval gunfire: heavy shells from ships offshore bursting on a shore target (`at`+`spread` or `zone`) between `from` and `until`.
+function planGunfire(b, f, byId, half) {
+  const name = f.name ?? '', P = { problems: [] }, bad = s => P.problems.push(`gunfire ${name}${s}`);
+  PLANS.set(f, P);
+  if (!(f.from < f.until)) bad(' needs from before until');
+  if (!f.at && !f.zone) bad(' needs at or zone');
+  if (f.at && b.extent != null && (Math.abs(f.at[0]) > half || Math.abs(f.at[1]) > half)) bad(`: target off map (${f.at[0]}, ${f.at[1]})`);
+  if (f.zone) {
+    if (!(f.zone.length >= 3)) bad(' needs a zone of three or more corners');
+    else if (b.extent != null) for (const [x, y] of f.zone) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: zone corner off map (${x}, ${y})`);
+  }
+  if (f.spread != null && !(f.spread > 0)) bad(': spread must be positive');
+  if (f.rate != null && !(f.rate > 0)) bad(': rate must be positive');
+  let ship = null;
+  if (f.ship != null) {
+    ship = byId.get(f.ship);
+    if (!ship || ship.type !== 'ship') bad(`: no ship ${f.ship}`);
+  }
+  if (P.problems.length) return;
+  let ox, oy, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, spread = f.spread ?? 150;
+  if (f.zone) {
+    ox = f.zone.reduce((s, p) => s + p[0], 0) / f.zone.length; oy = f.zone.reduce((s, p) => s + p[1], 0) / f.zone.length;
+    for (const [x, y] of f.zone) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    spread = Math.max(40, Math.min(x1 - x0, y1 - y0) / 2);
+  } else {
+    [ox, oy] = f.at;
+  }
+  const seed = hash(`gunfire|${name}|${f.from}|${Math.round(ox)}|${Math.round(oy)}`);
+  const phase = 0.35 + (mulberry32(seed)() * 0.55);
+  const rate = f.rate ?? 1;
+  Object.assign(P, { from: f.from, until: f.until, at: [ox, oy], zone: f.zone ?? null, x0, x1, y0, y1, spread, rate, h: f.h ?? NaN, ship, seed, phase,
+    out: { bursts: new Float32Array(MAX_BURSTS * 6), nBurst: 0, rate, at: [ox, oy] } });
+  f.air = [f.from, f.until];
 }
 
 /**
@@ -632,7 +806,7 @@ function planAir(b) {
  */
 export function dropAt(f, t, clock, rate) {
   const P = PLANS.get(f);
-  if (!P?.out || t < P.t0 || t >= P.end) return null;
+  if (!P?.out || !P.men || t < P.t0 || t >= P.end) return null;
   const D = P.out, m = P.men, gl = P.gl, pace = STREAM.mPerRealS, since = t > P.until ? (t - P.until) / rate : 0;
   D.nCraft = D.nCanopy = D.nChute = D.nGlider = D.nMen = 0;
   for (let v = 0; v < P.vics; v++) {
@@ -673,6 +847,90 @@ export function dropAt(f, t, clock, rate) {
     }
   }
   return D;
+}
+
+/**
+ * Amphibious landing `f` at battle time t, in world metres, or null outside f.air. Pure in t so scrubbing and
+ * screenshot links agree. Writes into the plan's own frame and returns it; also the hook future battle sound reads.
+ * @typedef {{ kind: 'lvt'|'boat',
+ *   craft: Float32Array, nCraft: number, // [x, y, h, state] state: 0 running in, 1 beached, 2 hung on reef
+ *   men: Float32Array, nMen: number }} LandingFrame // [x, y, wading] wading: 1 in water between reef and beach, 0 on land
+ * @returns {LandingFrame | null}
+ */
+export function landingAt(f, t) {
+  const P = PLANS.get(f);
+  if (!P?.out || !P.waders || t < P.t0 || t >= P.end) return null;
+  const D = P.out, cr = P.cr, m = P.waders;
+  D.nCraft = D.nMen = 0;
+  for (let g = 0; g < P.k; g++) {
+    const o = g * CRAFT.stride, t0 = cr[o + CRAFT.launchAt], t1 = cr[o + CRAFT.stopAt];
+    if (t < t0) continue;
+    const moving = t < t1, e = moving ? (t - t0) / (t1 - t0) : 1, hung = cr[o + CRAFT.hung], w = D.nCraft++ * 4;
+    D.craft[w] = lerp(cr[o + CRAFT.startX], cr[o + CRAFT.stopX], e);
+    D.craft[w + 1] = lerp(cr[o + CRAFT.startY], cr[o + CRAFT.stopY], e);
+    D.craft[w + 2] = moving || !hung ? cr[o + CRAFT.heading] : mod(cr[o + CRAFT.heading] + cr[o + CRAFT.cant], 360);
+    D.craft[w + 3] = moving ? 0 : hung ? 2 : 1;
+  }
+  for (let gi = 0; gi < P.groups.length; gi++) {
+    const g = P.groups[gi];
+    if (t >= g.tu) continue;
+    for (let i = g.i0; i < g.i1; i++) {
+      const o = i * WADER.stride, te = m[o + WADER.exitAt], ts = m[o + WADER.shoreAt], ta = m[o + WADER.arriveAt], lost = m[o + WADER.lost];
+      if (t < te || (lost && t >= ts)) continue;
+      const w = D.nMen++ * 3;
+      if (m[o + WADER.hung] && t < ts) {
+        const e = (t - te) / Math.max(1, ts - te);
+        D.men[w] = lerp(m[o + WADER.startX], m[o + WADER.shoreX], e);
+        D.men[w + 1] = lerp(m[o + WADER.startY], m[o + WADER.shoreY], e);
+        D.men[w + 2] = 1;
+      } else {
+        const e = t >= ta ? 1 : smooth01((t - ts) / Math.max(1, ta - ts));
+        D.men[w] = lerp(m[o + WADER.shoreX], m[o + WADER.placeX], e);
+        D.men[w + 1] = lerp(m[o + WADER.shoreY], m[o + WADER.placeY], e);
+        D.men[w + 2] = 0;
+      }
+    }
+  }
+  return D;
+}
+
+/**
+ * Naval gunfire `f` at battle time t and real seconds `clock`, in world metres, or null outside [from, until).
+ * Works paused (clock = 0) and playing, and serves as the hook future battle sound reads.
+ * @typedef {{ bursts: Float32Array, nBurst: number, rate: number, at: [number, number] }} GunfireFrame
+ * // bursts stride 6: [x, y, h, age, life, size] — h is incoming shell compass heading (or NaN if vertical)
+ * @returns {GunfireFrame | null}
+ */
+export function gunfireAt(f, t, clock = 0) {
+  const P = PLANS.get(f);
+  if (!P?.out || !P.out.bursts || t < P.from || t >= P.until) return null;
+  const G = P.out, u = clock + (t - P.from) * 0.02 + P.phase, per = SALVO_PERIOD_S / P.rate;
+  const idxHi = Math.floor(u / per), idxLo = Math.max(0, Math.floor((u - BURST_LIFE_S - (SALVO_SHELLS - 1) * SALVO_STAGGER_S) / per));
+  const shipPose = P.ship ? unitAt(P.ship, t) : null;
+  G.nBurst = 0;
+  for (let idx = idxLo; idx <= idxHi; idx++) {
+    const rnd = mulberry32(P.seed ^ Math.imul(idx + 1, 2654435761));
+    let cx = P.at[0], cy = P.at[1];
+    if (P.zone) {
+      for (let k = 0; k < 32; k++) { const px = P.x0 + rnd() * (P.x1 - P.x0), py = P.y0 + rnd() * (P.y1 - P.y0); if (inZone(P.zone, px, py)) { cx = px; cy = py; break; } }
+    } else {
+      const a = rnd() * 6.283185, d = P.spread * Math.sqrt(rnd());
+      cx += Math.cos(a) * d; cy += Math.sin(a) * d;
+    }
+    const cr = Math.min(55, P.spread * 0.35);
+    for (let j = 0; j < SALVO_SHELLS; j++) {
+      const a = rnd() * 6.283185, d = cr * Math.sqrt(rnd()), sz = 0.75 + rnd() * 0.5;
+      const age = u - (idx * per + j * SALVO_STAGGER_S);
+      if (age < 0 || age >= BURST_LIFE_S || G.nBurst >= MAX_BURSTS) continue;
+      let bx = cx + Math.cos(a) * d, by = cy + Math.sin(a) * d;
+      if (P.zone) { if (!inZone(P.zone, bx, by)) { bx = cx; by = cy; } }
+      else { const dd = Math.hypot(bx - P.at[0], by - P.at[1]); if (dd > P.spread) { bx = P.at[0] + ((bx - P.at[0]) * P.spread) / dd; by = P.at[1] + ((by - P.at[1]) * P.spread) / dd; } }
+      const hdg = shipPose ? mod((Math.atan2(bx - shipPose.x, by - shipPose.y) * 180) / Math.PI, 360) : P.h;
+      const w = G.nBurst++ * 6;
+      G.bursts[w] = bx; G.bursts[w + 1] = by; G.bursts[w + 2] = hdg; G.bursts[w + 3] = age; G.bursts[w + 4] = BURST_LIFE_S; G.bursts[w + 5] = sz;
+    }
+  }
+  return G;
 }
 
 // Where a unit went, as runs of [t, x, y] vertices: positions are straight lines between keys, so the keys are the
@@ -744,7 +1002,13 @@ export function validate(b, terrain) {
     }
     if (f.type === 'smoke' && !(f.at && f.rate > 0)) p.push(`smoke feature ${f.name ?? ''} needs at and rate`);
     if (f.type === 'airstrike' && !(f.at && f.from != null && f.until != null)) p.push(`airstrike ${f.name ?? ''} needs at, from and until`);
-    if (f.type === 'drop') p.push(...(PLANS.get(f)?.problems ?? []));
+    if (f.type === 'reef') {
+      const name = f.name ?? '';
+      if (!(f.poly?.length >= 3)) p.push(`reef ${name} needs a poly of three or more corners`);
+      else for (const [x, y] of f.poly) if (!inMap(x, y)) p.push(`reef ${name}: corner off map (${x}, ${y})`);
+      if (f.from != null && f.until != null && !(f.from < f.until)) p.push(`reef ${name} needs from before until`);
+    }
+    if (f.type === 'drop' || f.type === 'landing' || f.type === 'gunfire') p.push(...(PLANS.get(f)?.problems ?? []));
   }
   for (const e of b.events) {
     if (e.t < b.startT || e.t > b.endT) p.push(`event "${e.title}": outside battle clock`);
