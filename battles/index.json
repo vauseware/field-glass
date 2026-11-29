@@ -147,18 +147,18 @@
   "runtime": 1563
  },
  {
-  "id": "chancellorsville",
-  "name": "Chancellorsville, 2–3 May 1863",
-  "date": "1863-05-02",
-  "war": "Civil War",
-  "runtime": 1179
- },
- {
   "id": "fredericksburg",
   "name": "Fredericksburg, 13 Dec 1862",
   "date": "1862-12-13",
   "war": "Civil War",
   "runtime": 1061
+ },
+ {
+  "id": "chancellorsville",
+  "name": "Chancellorsville, 2–3 May 1863",
+  "date": "1863-05-02",
+  "war": "Civil War",
+  "runtime": 1179
  },
  {
   "id": "gettysburg",
