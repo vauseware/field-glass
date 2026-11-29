@@ -53893,24 +53893,24 @@
   {
    "t": "17:30",
    "title": "The reserves",
-   "text": "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 of its men came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 119th Division, from near Roye, began to reach Vrély at 2. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.",
+   "text": "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 of its men came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.",
    "at": [
-    6000,
-    -500
+    6500,
+    1500
    ],
-   "view": 12000,
+   "view": 7000,
    "speed": 300,
    "when": "5.30 p.m."
   },
   {
    "t": "19:20",
    "title": "From Beaufort",
-   "text": "Ordered at 5.15 to attack towards Caix between the Beaufort-Caix valley and the Luce, one regiment of the 119th Division goes forward from Beaufort about 7.20, 'at sundown' in Bean's words, with little artillery, and is stopped a mile on. The British saw shelling and a counter-attack gathering at Beaufort about 8.30; the German times may be on a clock an hour ahead. The last shots are fired between 9 and 10.",
+   "text": "The 119th Division, from near Roye, began to reach Vrély at 2. Ordered at 5.15 to attack towards Caix between the Beaufort-Caix valley and the Luce, one of its regiments goes forward from Beaufort about 7.20, 'at sundown' in Bean's words, with little artillery, and is stopped a mile on. The British saw shelling and a counter-attack gathering at Beaufort about 8.30; the German times may be on a clock an hour ahead. The last shots are fired between 9 and 10.",
    "at": [
-    3700,
-    -5900
+    4300,
+    -6200
    ],
-   "view": 6000,
+   "view": 4000,
    "speed": 120,
    "when": "7.20 p.m."
   },
