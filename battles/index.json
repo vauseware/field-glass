@@ -154,6 +154,13 @@
   "runtime": 3138
  },
  {
+  "id": "chickamauga",
+  "name": "Chickamauga, 19–20 Sep 1863",
+  "date": "1863-09-19",
+  "war": "Civil War",
+  "runtime": 2203
+ }.
+ {
   "id": "wilderness",
   "name": "The Wilderness, 5–7 May 1864",
   "date": "1864-05-05",
