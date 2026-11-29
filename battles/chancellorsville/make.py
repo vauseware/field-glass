@@ -192,7 +192,7 @@ features = [
     dict(name="Fairview house", at=[FAIRVIEW[0] + 60, FAIRVIEW[1] + 60]),
     dict(name="Hazel Grove", at=[HAZEL[0] + 20, HAZEL[1] - 190]),
     dict(name="Catharine Furnace", at=[FURNACE[0] + 330, FURNACE[1] + 40]),
-    dict(name="Wellford house (about here)", at=[P['wellford'][0] + 520, P['wellford'][1] + 60]),
+    dict(name="Wellford house (about here)", at=list(P['wellford'])),
     dict(name="Chandler's house", at=[CHANDLER[0] + 120, CHANDLER[1] + 60]),
     dict(name="Dowdall's Tavern (about here)", at=[P['dowdall'][0] + 150, P['dowdall'][1] + 60]),
     dict(name="Wilderness Church", at=[P["church"][0] + 80, P["church"][1] + 150]),
@@ -229,9 +229,9 @@ OOB = [
     ("barlow", "union", "Barlow", "Barlow's brigade of von Steinwehr's division, the XI Corps' only reserve: 33rd Massachusetts, 134th, 136th New York, 73rd Ohio", "Brig. Gen. Francis C. Barlow", "infantry", 2250, {}),
     ("schimmelfennig", "union", "Schimmelfennig", "Schimmelfennig's brigade of Schurz's division: 82nd Illinois, 68th, 157th New York, 61st Ohio, 74th Pennsylvania", "Brig. Gen. Alexander Schimmelfennig", "infantry", 2300, {}),
     ("krzyzanowski", "union", "Krzyzanowski", "Krzyzanowski's brigade of Schurz's division: 58th, 119th New York, 75th Pennsylvania, 26th Wisconsin, and the 82nd Ohio", "Col. Wladimir Krzyzanowski", "infantry", 1850, {}),
-    ("dieckmann", "union", "Dieckmann", "The 13th New York Battery with Devens: two guns at the angle on the Turnpike, four at Talley's", "Capt. Julius Dieckmann", "artillery", 110, G(3)),
-    ("dilger", "union", "Dilger", "Battery I, 1st Ohio Light Artillery, by Wilderness Church", "Capt. Hubert Dilger", "artillery", 110, G(3)),
-    ("wiedrich", "union", "Wiedrich", "Battery I, 1st New York, and the XI Corps reserve under Schirmer: 2nd New York, 1st Ohio K, 1st West Virginia C, 24 guns", "Capt. Michael Wiedrich; Lt. Col. Louis Schirmer", "artillery", 430, G(6)),
+    ("dieckmann", "union", "Dieckmann", "The 13th New York Battery with Devens: two guns at the angle on the Turnpike, four at Talley's", "Dieckmann", "artillery", 110, G(3)),
+    ("dilger", "union", "Dilger", "Battery I, 1st Ohio Light Artillery, by Wilderness Church", "Dilger", "artillery", 110, G(3)),
+    ("wiedrich", "union", "Wiedrich", "Battery I, 1st New York, and the XI Corps reserve under Schirmer: 2nd New York, 1st Ohio K, 1st West Virginia C, 24 guns", "Wiedrich; Lt. Col. Louis Schirmer", "artillery", 430, G(6)),
     # III Corps, Sickles
     ("graham", "union", "Graham", "Graham's brigade of Birney's division: 57th, 63rd, 68th, 105th, 114th, 141st Pennsylvania", "Brig. Gen. Charles K. Graham", "infantry", 2500, {}),
     ("ward", "union", "Ward", "Ward's brigade of Birney's division: 20th Indiana, 3rd, 4th Maine, 38th, 40th New York, 99th Pennsylvania", "Brig. Gen. J. H. Hobart Ward", "infantry", 2500, {}),
@@ -243,7 +243,7 @@ OOB = [
     ("bowman", "union", "Bowman", "Bowman's brigade of Whipple's division: 12th New Hampshire, 84th, 110th Pennsylvania", "Col. Samuel M. Bowman", "infantry", 1300, {}),
     ("berdan", "union", "Berdan", "Berdan's brigade of Whipple's division: the 1st and 2nd U.S. Sharpshooters", "Col. Hiram Berdan", "riflemen", 900, {}),
     ("birneyguns", "union", "Birney's guns", "Birney's batteries: New Jersey B (Sims), 1st Rhode Island E (Jastram), 3rd U.S. F and K (Turnbull), 18 guns", "Capt. George E. Randolph", "artillery", 320, G(3)),
-    ("huntington", "union", "Huntington", "Whipple's batteries: the 10th and 11th New York and 1st Ohio H, 18 guns", "Capt. James F. Huntington", "artillery", 320, G(3)),
+    ("huntington", "union", "Huntington", "Whipple's batteries: the 10th and 11th New York and 1st Ohio H, 18 guns", "Huntington", "artillery", 320, G(3)),
     # XII Corps, Slocum
     ("knipe", "union", "Knipe", "Knipe's brigade of Williams's division: 5th Connecticut, 28th New York, 46th, 128th Pennsylvania", "Brig. Gen. Joseph F. Knipe", "infantry", 1500, {}),
     ("ross", "union", "Ross", "Ross's brigade of Williams's division: 20th Connecticut, 3rd Maryland, 123rd, 145th New York", "Col. Samuel Ross (wounded); Knipe", "infantry", 1900, {}),
@@ -252,7 +252,7 @@ OOB = [
     ("kane", "union", "Kane", "Kane's brigade of Geary's division: 29th, 109th, 111th, 124th, 125th Pennsylvania", "Brig. Gen. Thomas L. Kane", "infantry", 2250, {}),
     ("greene", "union", "Greene", "Greene's brigade of Geary's division: 60th, 78th, 102nd, 137th, 149th New York", "Brig. Gen. George S. Greene", "infantry", 2250, {}),
     ("best", "union", "Best", "The guns at Fairview: the XII Corps batteries and Berry's, and on the 3rd Sickles's too, 34 to 43 guns", "Capt. Clermont L. Best", "artillery", 700, G(8)),
-    ("muhlenberg", "union", "Muhlenberg", "XII Corps batteries astride the Plank Road south of the Chancellor house", "Lt. Edward D. Muhlenberg", "artillery", 220, G(3)),
+    ("muhlenberg", "union", "Muhlenberg", "XII Corps batteries astride the Plank Road south of the Chancellor house", "Muhlenberg", "artillery", 220, G(3)),
     # II Corps, Couch
     ("caldwell", "union", "Caldwell", "Caldwell's brigade of Hancock's division, with Miles's picket line: 5th New Hampshire, 61st New York, 81st, 148th Pennsylvania", "Brig. Gen. John C. Caldwell", "infantry", 1400, {}),
     ("meagher", "union", "Meagher", "The Irish Brigade, of Hancock's division: 28th Massachusetts, 63rd, 69th, 88th New York, 116th Pennsylvania", "Brig. Gen. Thomas F. Meagher", "infantry", 900, {}),
@@ -308,16 +308,16 @@ OOB = [
     ("semmes", "confederate", "Semmes", "Semmes's Georgia brigade of McLaws's division: 10th, 50th, 51st, 53rd Georgia", "Brig. Gen. Paul J. Semmes", "infantry", 1750, {}),
     ("kershaw", "confederate", "Kershaw", "Kershaw's South Carolina brigade of McLaws's division: 2nd, 3rd, 7th, 15th South Carolina, 3rd South Carolina Battalion", "Brig. Gen. Joseph B. Kershaw", "infantry", 2000, {}),
     # Stuart's cavalry
-    ("va2", "confederate", "2nd Virginia Cavalry", "The 2nd Virginia Cavalry, of Fitzhugh Lee's brigade, at the head of Jackson's column", "Col. Thomas T. Munford", "cavalry", 350, {}),
+    ("va2", "confederate", "2nd Virginia Cavalry", "The 2nd Virginia Cavalry, of Fitzhugh Lee's brigade, at the head of Jackson's column", "Col. T. T. Munford", "cavalry", 350, {}),
     ("fitzlee", "confederate", "Fitzhugh Lee", "Fitzhugh Lee's cavalry brigade: the 1st, 5th and part of the 3rd Virginia", "Brig. Gen. Fitzhugh Lee", "cavalry", 1100, {}),
     # Artillery: six units with Jackson, two with Lee
-    ("beckham", "confederate", "Beckham", "Stuart's horse artillery, 10 guns", "Maj. R. F. Beckham", "artillery", 180, G(3)),
-    ("carter", "confederate", "Carter", "Carter's battalion, Rodes's division artillery, 20 guns", "Lt. Col. Thomas H. Carter", "artillery", 360, G(5)),
-    ("pegram", "confederate", "Pegram", "Walker's battalion, A. P. Hill's division artillery, under Pegram, 20 guns", "Maj. W. J. Pegram", "artillery", 360, G(5)),
-    ("hpjones", "confederate", "H. P. Jones", "H. P. Jones's battalion, Colston's division artillery, 16 guns", "Lt. Col. Hilary P. Jones", "artillery", 290, G(4)),
+    ("beckham", "confederate", "Beckham", "Stuart's horse artillery, 10 guns", "Beckham", "artillery", 180, G(3)),
+    ("carter", "confederate", "Carter", "Carter's battalion, 20 guns", "Carter", "artillery", 360, G(5)),
+    ("pegram", "confederate", "Pegram", "Walker's battalion under Pegram, 20 guns", "Maj. W. J. Pegram", "artillery", 360, G(5)),
+    ("hpjones", "confederate", "H. P. Jones", "H. P. Jones's battalion, 16 guns", "H. P. Jones", "artillery", 290, G(4)),
     ("reserve", "confederate", "Corps reserve guns", "Brown's and McIntosh's battalions of the Second Corps reserve", "Col. Stapleton Crutchfield (wounded 2 May); Col. E. P. Alexander", "artillery", 450, G(5)),
     ("alexander", "confederate", "Alexander", "Alexander's battalion of the First Corps, 14 guns with Jackson", "Col. E. P. Alexander", "artillery", 250, G(4)),
-    ("hardaway", "confederate", "Hardaway", "Hardaway's guns in line on the Plank Road, 8 pieces", "Maj. R. A. Hardaway", "artillery", 150, G(2)),
+    ("hardaway", "confederate", "Hardaway", "Hardaway's guns in line on the Plank Road, 8 pieces", "Hardaway", "artillery", 150, G(2)),
     ("mclawsguns", "confederate", "McLaws's guns", "McLaws's guns in line on the Turnpike, 8 pieces", "McLaws's division artillery", "artillery", 150, G(2)),
 ]
 BASE = {row[0]: row for row in OOB}
@@ -690,7 +690,7 @@ walk("mcgowan", A("23:30"), (800, 1450), h=135, kmh=3.2)                        
 # The XI Corps re-forms near Chancellorsville and at dawn takes the V Corps' old line on the Mineral Spring Road
 for id, p in (("vongilsa", (2700, 2850)), ("mclean", (2950, 2980)), ("buschbeck", (3683, 3621)), ("schimmelfennig", (4400, 4050)), ("krzyzanowski", (4650, 4250)), ("dilger", (3300, 3350)), ("wiedrich", (3900, 3750))):
     if id in ("buschbeck", "dilger"): walk(id, A("23:00"), (2300, 2150), h=90, kmh=2.0)
-    walk(id, B("04:30"), *([(2190, 2537)] if last(id)[1] < 2500 else []), *road(MINERAL, CHANDLER, p), h=120, kmh=3.6)
+    walk(id, B("01:30"), *([(2190, 2537)] if last(id)[1] < 2500 else []), *road(MINERAL, CHANDLER, p), h=120, kmh=3.6)
 # The I Corps comes up in the night to the right of the new line along Hunting Run; Sykes closes on its left, Griffin from
 # Sykes to Chandler's; Mott's brigade comes up from United States Ford; Humphreys goes to the apex at Chandler's
 enter("wadsworth", B("01:00"), N_ELY, *elys(N_ELY, (377, 4387)), (150, 4700), h=250)
@@ -698,24 +698,26 @@ enter("robinson", B("01:20"), N_ELY, *elys(N_ELY, (694, 4116)), (550, 4250), h=2
 enter("doubleday", B("05:00"), N_ELY, *elys(N_ELY, (500, 4600)), (750, 4650), h=250)
 for id, p in (("ayres", (800, 3950)), ("burbank", (950, 3830)), ("orourke", (1162, 3736))): walk(id, B("01:30"), p, h=250, kmh=2.4)
 for id, p in (("barnes", (2226, 2807)), ("mcquade", (1694, 3272)), ("stockton", (1263, 3453))): walk(id, B("01:00"), *road(MINERAL, last(id), CHANDLER), (1900, 2850), p, h=240, kmh=2.4)
-for id, p in (("tyler", (2050, 3050)), ("allabach", (2219, 3164))): walk(id, B("04:00"), *road(MINERAL, last(id), (2842, 2915)), p, h=240, kmh=3.0)
-enter("mott", B("02:00"), N_US, *DOWN_US, *road(ELYS, (1777, 2935), CROSS), *pike(CROSS, (1600, 1700)), (1300, 1650), h=270)
+for id, p in (("tyler", (2050, 3050)), ("allabach", (2219, 3164))): walk(id, B("01:00"), *road(MINERAL, last(id), (2842, 2915)), p, h=240, kmh=3.0)
+enter("mott", B("00:40"), N_US, *DOWN_US, *road(ELYS, (1777, 2935), CROSS), *pike(CROSS, (1600, 1700)), (1300, 1650), h=270)
 walk("huey", A("22:00"), (2350, 2950), h=180, kmh=4)
 # the Confederates' night: Perry, Posey, Wright and Mahone close round from the furnace to the Plank Road, and McLaws's
-# brigades to the right of it; Alexander finds places for the guns; Archer comes into line on McGowan's right
+# brigades to the right of it; Alexander finds places for the guns; Archer comes into line on McGowan's right. The
+# night's moves the note does not time start together at 01:00, when the I Corps comes up, so that the night from
+# about 02:00 to daylight is still and the time-lapse runs it (note 3.8)
 walk("perry", B("00:30"), (3700, 700), DECKER, (2606, -245), (2097, -614), (1250, 200), h=20, kmh=2.4)
 for id, p in (("posey", (1650, 250)), ("wright", (2100, 350)), ("mahone", (2600, 450)), ("kershaw", (3000, 650)), ("semmes", (3400, 720)), ("wofford", (3800, 900))):
-    walk(id, B("03:00"), p, h=330 if id in ("posey", "wright", "mahone") else 300, kmh=2.4)
-walk("archer", B("00:00"), *road(BROCK, P['brock_germanna'], P['brock_pike']), *pike(P['brock_pike'], (-542, 1775)), (-200, 1300), (700, 1050), h=60, kmh=2.4)
-for id, p in (("alexander", (500, 1050)), ("pegram", (450, 1150))): walk(id, B("03:00"), (-300, 1500), p, h=90, kmh=2.4)
-for id, p in (("hpjones", (650, 1880)), ("beckham", (500, 1900)), ("carter", (420, 1830))): walk(id, B("03:30"), *pike(last(id), p), h=90, kmh=2.4)
+    walk(id, B("01:00"), p, h=330 if id in ("posey", "wright", "mahone") else 300, kmh=2.4)
+walk("archer", B("00:00"), *road(BROCK, P['brock_germanna'], P['brock_pike']), *pike(P['brock_pike'], (-542, 1775)), (-200, 1300), (700, 1050), h=60, kmh=3.0)
+for id, p in (("alexander", (500, 1050)), ("pegram", (450, 1150))): walk(id, B("01:00"), (-300, 1500), p, h=90, kmh=2.4)
+for id, p in (("hpjones", (650, 1880)), ("beckham", (500, 1900)), ("carter", (420, 1830))): walk(id, B("01:00"), *pike(last(id), p), h=90, kmh=2.4)
 for id, p in (("colquitt", (-336, 997)), ("doles", (-343, 1354)), ("ramseur", (-349, 1638)), ("oneal", (-357, 2066)), ("iverson", (-364, 2398)),
               ("warren", (372, 1012)), ("paxton", (281, 1509)), ("jones", (548, 1680)), ("nicholls", (678, 2310)),
               ("lane", (805, 1662)), ("pender", (850, 2150)), ("mcgowan", (811, 1401))):
-    walk(id, B("03:30"), p, h=90, kmh=2.4)
+    walk(id, B("01:00"), p, h=90, kmh=2.4)
 # The Union west face at daylight: Williams's division, the 3rd Maryland on the road; Carroll and Albright behind Hancock
-for id, p in (("ruger", (1150, 1400)), ("ross", (1369, 1046)), ("knipe", (1476, 1604))): walk(id, B("04:00"), p, h=270 if id != "ross" else 240, kmh=2.4)
-walk("carroll", B("04:30"), (2550, 2380), h=270, kmh=2.4); walk("albright", B("04:30"), (2650, 2250), h=270, kmh=2.4)
+for id, p in (("ruger", (1150, 1400)), ("ross", (1369, 1046)), ("knipe", (1476, 1604))): walk(id, B("01:00"), p, h=270 if id != "ross" else 240, kmh=2.4)
+walk("carroll", B("01:00"), (2550, 2380), h=270, kmh=2.4); walk("albright", B("01:00"), (2650, 2250), h=270, kmh=2.4)
 # ======== 3 May ========
 # Daylight: Hooker orders Sickles to give up Hazel Grove for Fairview. Whipple leaves first, then Birney; Graham's
 # brigade and Huntington's battery cover; Barlow rejoins his corps
@@ -825,6 +827,43 @@ for i, id in enumerate(("wofford", "semmes", "kershaw")): march_off(id, plus(B("
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
 
+# ---- Union losses (note section 4): a brigade's own figure from the return where the note gives one; otherwise the
+# corps's 1 to 3 May loss, less those brigades and its guns, shared among its other brigades that fight here in
+# proportion to strength. The moves above set when each unit loses men; this scales them to these totals. The I Corps
+# (135) never fights here, so its loss is not shown. The guns keep the small losses set above.
+BRIGADE_LOSS = {"vongilsa": 264, "mclean": 692, "buschbeck": 481, "knipe": 452, "ross": 499, "ruger": 614}
+CORPS_LOSS = {  # the return, OR p. 185
+    2412: "vongilsa mclean buschbeck barlow schimmelfennig krzyzanowski dieckmann dilger wiedrich",
+    4119: "graham ward hayman carr revere mott franklin bowman berdan birneyguns huntington",
+    2822: "knipe ross ruger candy kane greene best muhlenberg",
+    1815: "caldwell meagher zook brooke carroll hays albright comstock",
+    700: "barnes mcquade stockton ayres burbank orourke tyler allabach weed",
+    141: "huey devin",
+}
+def lost(id): return BASE[id][6] - carried(id, "strength")
+def fought(id): return any(k.get("state") in ("firing", "charge") for k in KEYS[id])
+def set_loss(id, n):  # scale the unit's falls in strength so that it loses n men in all, at the same moments
+    s0, d, ks = BASE[id][6], lost(id), KEYS[id]
+    if d:
+        for k in ks:
+            if "strength" in k: k["strength"] = s0 - round((s0 - k["strength"]) * n / d)
+        return
+    i = max(j for j, k in enumerate(ks) if k.get("state") in ("firing", "charge")) + 1  # no loss set: it falls in its last fight
+    for k in ks[i:]:
+        if "strength" in k or k is ks[i]: k["strength"] = s0 - n
+for total, ids in CORPS_LOSS.items():
+    ids = ids.split(); guns = [i for i in ids if BASE[i][5] == "artillery"]
+    share = [i for i in ids if i not in BRIGADE_LOSS and i not in guns and fought(i)]
+    left = total - sum(BRIGADE_LOSS.get(i, 0) for i in ids) - sum(lost(i) for i in guns)
+    men = sum(BASE[i][6] for i in share); exact = {i: left * BASE[i][6] / men for i in share}
+    target = {i: math.floor(v) for i, v in exact.items()}
+    for i in sorted(share, key=lambda i: exact[i] - target[i], reverse=True)[:left - sum(target.values())]: target[i] += 1
+    for i, n in {**{i: BRIGADE_LOSS[i] for i in ids if i in BRIGADE_LOSS}, **target}.items(): set_loss(i, n)
+    assert sum(lost(i) for i in ids) == total, (ids[0], sum(lost(i) for i in ids), total)
+for id in KEYS:  # strength only falls
+    s = [k["strength"] for k in KEYS[id] if "strength" in k]
+    assert all(a >= b for a, b in zip(s, s[1:])), (id, s)
+
 # ---- assemble and check ----
 units = []
 TOP = {"infantry": 6, "riflemen": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
@@ -855,7 +894,7 @@ CHAPTERS = [
     (A("05:00"), "Lee divides his army", "Hooker marched three corps up the Rappahannock and over the Rapidan, and by the afternoon of 30 April 50,000 men and 108 guns were at Chancellorsville, a brick tavern at a crossroads in the Wilderness, a dense forest filled with a tangled undergrowth. On 1 May his columns met Lee's east of the house and were ordered back. 'I have got Lee just where I want him; he must fight me on my own ground.' That night Lee and Jackson sat on discarded Federal cracker boxes where the Furnace Road leaves the Plank Road, and about midnight Stuart brought word that the Union right was 'in the air'. Before dawn they decided to turn it: Jackson takes his corps, about 30,000 men, round the Union army, and Lee holds the front with about 14,000.", [500, 500], 9600, 300, None),
     (A("07:00"), "The last meeting", "Colquitt's brigade took up the march from Aldrich's about half past five, by Bigelow's account; Rodes says eight. Rodes's division leads, then Colston's, then A. P. Hill's, each with its guns and wagons behind it, and the 2nd Virginia Cavalry in front. Two hours after sunrise Lee, standing by the roadside, watches the head of the column march by and exchanges with Jackson the last words ever to pass between them. The roads are wet enough to be easy to the feet and free from dust. The weather is fine but very warm for men in a marching column shut in by dense wood on either side.", [2700, 0], 3000, 300, "7 AM"),
     (A("08:00"), "The furnace", "About eight the column begins to cross the high open ground east of Scott's Run, near Catharine Furnace, in sight of Hazel Grove, where Birney's lookouts sit in the trees. Colquitt leaves the 23rd Georgia at the furnace to guard the flank of the column. Here the Furnace Road turns south, away from the Union line. About ten, and again about eleven, Sims's battery fires on the column from Hazel Grove at a mile and a quarter, and the troops go past the open ground at the double-quick.", [1400, 0], 3800, 300, "about 8 AM"),
-    (A("09:30"), "Hooker warns Howard", "Hooker to Howard: 'We have good reason to suppose that the enemy is moving to our right. Please advance your pickets.' Howard's XI Corps holds the right of the army along the Turnpike, from Dowdall's Tavern to the Talley farm, its pits facing south; at its end only von Gilsa's two regiments and two guns face west. At 10.50 Howard answers that from Devens's headquarters they can see a column of infantry moving westward on a road on a ridge 1½ to 2 miles south, and that he is taking measures to resist an attack from the west.", [-900, 600], 5200, 300, "9:30 AM"),
+    (A("09:30"), "Hooker warns Howard", "Hooker to Howard: 'We have good reason to suppose that the enemy is moving to our right. Please advance your pickets.' Howard's XI Corps holds the right of the army along the Turnpike, from Dowdall's Tavern to the Talley farm, its pits facing south; at its end only von Gilsa's two regiments and two guns face west. At 10.50 Howard reports to Hooker that from Devens's headquarters they can see a column of infantry moving westward on a road on a ridge 1½ to 2 miles south, and that he is taking measures to resist an attack from the west.", [-900, 600], 5200, 300, "9:30 AM"),
     (A("10:15"), "Left on the Brock Road, right into the woods", "About a quarter past ten, by this replay's reckoning, the head of the column reaches the Brock Road, turns left, south, for 450 m, and then right into a woods road: twice it turns away from the Union line, first at the furnace, then at the Brock Road. The park's two Jackson Trail roads are taken here for the route of 1863, by their names and their length: 11.4 miles from Aldrich's to the line Jackson formed, against the record's 'about 12 miles'. There is suffering for want of water and food, and men of the 27th Georgia fall out of the ranks exhausted, some fainting.", [-1300, -2600], 4200, 300, None),
     (A("12:30"), "Sickles goes for the wagons", "About noon Hooker orders Sickles to 'advance cautiously toward the road, followed by the enemy, and harass the movement as much as possible'. About half past twelve Hayman's brigade, covered by skirmishers from Berdan's and its own, pushes across Scott's Run toward the furnace; Graham follows, then Ward. Anderson has sent Posey's brigade to dislodge them, and about one its pickets are driven in. The column's guns and wagons are passing the furnace now, and its rear brigades, Thomas's and Archer's, are still to come.", [1300, -200], 3600, 120, "about 12:30 PM"),
     (A("13:30"), "Burton's farm", "About one the 2nd Virginia Cavalry, leading the column, nears the Orange Plank Road and sees a Federal vidette. Jackson rides with Fitzhugh Lee to the high ground of Burton's farm and sees a line of entrenchments along the Turnpike, and behind them soldiers in groups, laughing, chatting and smoking. 'Tell General Rodes to move across the Plank Road and halt when he gets to the old Turnpike.' About two the march goes on up the Brock Road, and Paxton's Stonewall Brigade and two of Alexander's batteries are left on the Plank Road.", [-2700, 1500], 4200, 120, "between 1 and 2 PM"),
@@ -866,7 +905,7 @@ CHAPTERS = [
     (A("18:45"), "The Buschbeck line", "East of Dowdall's Tavern Buschbeck's four regiments, parts of Schurz's and fragments of Devens's, with Dilger's guns, stand in a shallow shelter trench facing west: Bigelow puts the whole force at 4,000 men. At the Chancellor house Hooker hears the guns, and Capt. Russell, with a glass: 'My God, here they come!' Meade sends Sykes at the double-quick to cover the Ely's Ford Road. At a quarter to seven the 8th Pennsylvania Cavalry leaves Hazel Grove for the Plank Road, knowing nothing of the rout. The sun set at 6.52, and about ten past seven the Buschbeck line, the last of the XI Corps, is taken; Hamlin says the fighting there did not last over twenty minutes, Hooker an hour.", [-450, 2150], 2000, 60, "6:45 PM"),
     (A("19:30"), "Dusk: the halt, the cavalry, the guns at Hazel Grove", "Rodes's right is entangled in an abatis near the Union works east of Dowdall's, and in the confusion and darkness the advance halts about a quarter past seven. Hooker sends Berry: 'throw your men into the breach; receive the enemy on your bayonets'. Birney, Whipple and Williams are called back from the furnace. The 8th Pennsylvania Cavalry meets Confederates on its track, gallops to the Plank Road, turns left into a murderous volley and breaks east through the woods to Fairview. At Hazel Grove a stampede of wagons, cattle and men runs through the guns, and then 22 guns firing canister drive back a regiment that comes out of the woods. Buschbeck reaches Fairview with about 1,000 men; the XI Corps has lost nine of its 36 guns.", [700, 1550], 2400, 60, "7:30 PM"),
     (A("21:15"), "Jackson shot", "The moon is full. Hill's division has come up the road, and Lane's brigade has deployed on either side of it just in advance of Slocum's log works. 'Push right ahead, Lane; right ahead,' Jackson tells him, and to Hill: 'Press them; cut them off from the United States Ford, Hill; press them.' Jackson rides out in front of Lane's line with Hill and his staff to listen, turns back and leaves the road for the woods on its north side. Firing breaks out on the skirmish line, and the 18th North Carolina, warned of cavalry, fires at the horsemen not more than 20 paces away. Jackson receives three balls at once, two in the left arm. At half past nine Best's guns at Fairview fire canister down the road by the light of the moon; the litter is dropped twice, and A. P. Hill is hit soon after. To Pender: 'You must hold your ground, General Pender.'", [1000, 1850], 1800, 60, "about 9:15 PM"),
-    (B("00:00"), "Sickles's midnight attack; Stuart takes command", "Between twelve and one Sickles attacks from Hazel Grove toward the Plank Road with Ward's and Hayman's brigades, bayonets fixed and muskets uncapped. Lane: 'Sickles' command rushed upon us.' The right of the attack charges a XII Corps battery, and Williams's and Berry's lines fire on it; it retakes a gun and three caissons and falls back. Stuart has come from Ely's Ford and taken command of Jackson's corps, and McGowan forms on Lane's right. In the night the I Corps comes up along Hunting Run and Hooker's last line is laid out behind the army. At three Lee writes to Stuart: 'Endeavor, therefore, to dispossess them of Chancellorsville, which will permit the union of the whole army.'", [1000, 1600], 1800, 60, "midnight"),
+    (B("00:00"), "Sickles's midnight attack; Stuart takes command", "Between twelve and one Sickles attacks from Hazel Grove toward the Plank Road with Ward's and Hayman's brigades, bayonets fixed and muskets uncapped. Lane: 'Sickles' command rushed upon us.' The right of the attack charges a XII Corps battery, and Williams's and Berry's lines fire on it; it retakes a gun and three caissons and falls back. Stuart has come from Ely's Ford and taken command of Jackson's corps, and McGowan forms on Lane's right. In the night the I Corps comes up along Hunting Run and Hooker's last line is laid out behind the army. At three Lee writes to Stuart: 'Endeavor, therefore, to dispossess them of Chancellorsville, which will permit the union of the whole army.'", [1000, 1600], 1800, 120, "midnight"),
     (B("05:00"), "Hooker gives up Hazel Grove", "At daylight Hooker rides to Hazel Grove and orders Sickles to give it up and fall back to Fairview: Whipple's division leaves first, then Birney's, with Graham's brigade and Huntington's battery covering. Barlow rejoins the XI Corps, now in the V Corps' old line on the Mineral Spring Road. Stuart has Heth's division in front, Colston's second and Rodes's third, about 1,300 yards deep; Archer has come into line on the right before dawn. Bigelow counts about 21,500 Union infantry at Fairview and Hazel Grove against Stuart's 26,500. A mist lies over the field.", [1100, 1450], 2000, 60, "daylight"),
     (B("06:00"), "Stuart's first line; Archer on Hazel Grove", "Lane begins a wheel to straighten the line, and McGowan and Archer take the order for one to attack and go straight forward; Stuart orders the whole line to advance. Hancock puts it at half past five, Rodes at six. Archer's brigade comes through a dense pine thicket onto the open field at Hazel Grove and takes the rear guard's guns, three of them from Huntington's batteries, then turns against Ross's line and is sharply repulsed. McGowan, after a musketry duel of about half an hour with Ruger, is thrown back in disorder to Slocum's log works. Lane breaks the 3rd Maryland at the road and takes a gun, and two New Jersey regiments of Mott's brigade stop him.", [1000, 1450], 1600, 60, "about 6 AM"),
     (B("07:26"), "Thirty guns; Berry killed; French's charge", "As the sun lifts the mist, Stuart sees that Hazel Grove is a fine place for guns and orders thirty there; they enfilade the southern front of the XII Corps, about twenty more fire from the Plank Road, and Best has forty at Fairview. Crossing the road to speak to Mott, Berry is shot from a tree by a sharpshooter and dies at 7.26. Pender and Thomas turn his left and his regiments break one after another; Thomas goes on, breaks Hays's right and takes Hays prisoner. Then French's division charges west from the plain, Carroll's western regiments first, and drives Thomas and Pender back over the works: Stuart's first line is completely shattered. Revere marches the larger part of nine regiments off the field to United States Ford.", [1400, 2000], 1800, 60, "7:26 AM"),
@@ -893,7 +932,7 @@ SOURCES = [
     "National Park Service, Fredericksburg and Spotsylvania National Military Park: <a href='https://www.nps.gov/frsp/learn/historyculture/chist.htm' target='_blank'>The Battle of Chancellorsville</a>.",
     "Wikipedia, 'Battle of Chancellorsville' (read 29 November 2026), for the variant totals. Sears's <i>Chancellorsville</i>, Furgurson, Hamlin and Hotchkiss were not consulted.",
     "Terrain: USGS 3DEP elevation at 10 m, sampled to 25 m. Roads, the unfinished railroad bed, the streams and the park's markers from OpenStreetMap (ODbL). Sunrise and sunset from the NOAA solar formulae, local mean time; the moon was full on the night of 2 May.",
-    "What is reconstructed: the brigade strengths are estimates, each corps's or division's infantry shared out by regiments, and the gun units' men are estimates too; losses are spread over each unit's fights, and where the return gives no brigade figure the loss is an estimate. The ten clearings are boxes from the anchors and the maps. Jackson's march is one column on the park's Jackson Trail roads, its head on the record's times and the brigades behind it at lags the note infers; the march, the furnace fight, the night lines and the positions east of the crossroads are placed from the reports' words, to within 250 to 400 m. Hooker's last line on the Mineral Spring Road is drawn from the Trust's map.",
+    "What is reconstructed: the brigade strengths are estimates, each corps's or division's infantry shared out by regiments, and the gun units' men are estimates too; losses are spread over each unit's fights; where the return gives no brigade figure, the Union brigades share their corps's loss for 1 to 3 May in proportion to strength, and that loss is an estimate. The I Corps never fights here, so its 135 are not shown, and the Confederate losses are estimates throughout. The night moves the record does not time start together at 1 a.m. The ten clearings are boxes from the anchors and the maps. Jackson's march is one column on the park's Jackson Trail roads, its head on the record's times and the brigades behind it at lags the note infers; the march, the furnace fight, the night lines and the positions east of the crossroads are placed from the reports' words, to within 250 to 400 m. Hooker's last line on the Mineral Spring Road is drawn from the Trust's map.",
 ]
 
 battle = dict(
