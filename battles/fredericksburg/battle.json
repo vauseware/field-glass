@@ -1749,7 +1749,7 @@
    "side": "union",
    "name": "French's skirmish line: the 4th and 8th Ohio and the 1st Delaware",
    "short": "French's skirmishers",
-   "commander": "Col. John S. Mason",
+   "commander": "Brig. Gen. William H. French",
    "type": "infantry",
    "strength": 700,
    "keys": [
@@ -5516,7 +5516,7 @@
    "side": "union",
    "name": "The batteries at the edge of the town: Dickenson's, Battery E, 4th U.S., then Kusserow's, Waterman's, Phillips's and Buckley's",
    "short": "town batteries",
-   "commander": "II and IX Corps artillery",
+   "commander": "Dickenson, then Kusserow, Waterman, Phillips and Buckley",
    "type": "artillery",
    "strength": 500,
    "keys": [
@@ -8142,7 +8142,7 @@
    "side": "confederate",
    "name": "Pelham's two guns of the horse artillery, a Blakely rifle and a Napoleon",
    "short": "Pelham",
-   "commander": "Maj. John Pelham",
+   "commander": "Pelham",
    "type": "artillery",
    "strength": 50,
    "keys": [
@@ -8205,7 +8205,7 @@
    "side": "confederate",
    "name": "The fifteen guns under Pelham in the afternoon: Poague's, Watson's, Smith's, Garber's, Dance's and the Louisiana Guard",
    "short": "Pelham",
-   "commander": "Maj. John Pelham",
+   "commander": "Pelham",
    "type": "artillery",
    "strength": 375,
    "keys": [
@@ -8302,7 +8302,7 @@
   {
    "t": "11:00",
    "title": "The guns on Prospect Hill",
-   "text": "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins two of the twelve guns beyond the railroad are disabled and the twelve are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.",
+   "text": "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins Wooding's and Caskie's rifles are disabled, and the twelve guns beyond the railroad are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.",
    "at": [
     850,
     -2750
@@ -8421,7 +8421,7 @@
   {
    "t": "17:00",
    "title": "Getty in the dark, and the day's end",
-   "text": "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and its left gets within a few yards of the south end of the wall before fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.",
+   "text": "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and nears the south end of the wall. Hawkins said its left got within about 10 yards; his regiments say 20 and 60. Fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.",
    "at": [
     -1500,
     1950
