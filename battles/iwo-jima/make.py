@@ -3,8 +3,9 @@
 # Local metres from 24.7643N 141.3051E (x east, y north). The 5 km square holds Mount Suribachi and Tobiishi Point, the
 # neck the 28th Marines crossed, the seven landing beaches from Green to Blue 2, Airfield No. 1, the Rock Quarry and the
 # East Boat Basin, and the south ends of Airfield No. 2's runways. Places are the research note's (issue #101): the
-# beaches, lines and airfields read off Closing In's maps and georeferenced to the surface model, within 100 to 150 m,
-# so anything placed from them is labelled "about here". Times are the record's, on UTC+9; no source read names the zone.
+# beaches and the 28th's lines read off Closing In's maps, and Airfield No. 1 and the corps' lines north of the neck
+# from Bartley's map IV, each georeferenced to the surface model within 100 to 150 m. Airfield No. 2 is worse than
+# 200 m and is labelled "about here". Times are the record's, on UTC+9; no source read names the zone.
 import json, math, re
 import datetime as dt
 HERE = "battles/iwo-jima/"
@@ -108,7 +109,31 @@ LINE_D1 = line((24.75632, 141.28755), (24.75434, 141.28816), (24.75307, 141.2899
 LINE_D2 = line((24.75217, 141.28459), (24.75283, 141.28762), (24.75206, 141.28940), (24.75067, 141.29006), (24.74894, 141.29011), (24.74830, 141.29030))
 LINE_D3W = line((24.75054, 141.28434), (24.74970, 141.28522), (24.74742, 141.28525), (24.74667, 141.28593), (24.74602, 141.28642))
 BDY_5_4 = line((24.75942, 141.30536), (24.76200, 141.30393), (24.76386, 141.30228), (24.76634, 141.30135), (24.76935, 141.30114), (24.77235, 141.30153), (24.77478, 141.30260))
-AF1 = [line((24.76215, 141.29849), (24.76853, 141.30716)), line((24.77109, 141.30107), (24.76356, 141.30263))]
+# The corps' line at dark north of the neck, D+1 to D+4, west coast to east coast, traced from Bartley's map IV within
+# about 150 m [note §1.4], and where each crosses the 5th/4th Division boundary (later 26/21) and the 23/25 boundary
+# (later 21/24). The 5th Division holds the line west of the first crossing, the 23d (the 21st from 22 February)
+# between the two, and the 25th (the 24th from 23 February) east of the second.
+LINE_N1 = line((24.77277, 141.29443), (24.77319, 141.29760), (24.77331, 141.29921), (24.77357, 141.30232), (24.77356, 141.30430), (24.77325, 141.30605),
+               (24.77262, 141.30752), (24.77155, 141.31045), (24.77118, 141.31208), (24.77195, 141.31389), (24.77285, 141.31528), (24.77351, 141.31670),
+               (24.77255, 141.31945), (24.77121, 141.32006), (24.77013, 141.32022))
+LINE_N2 = line((24.77842, 141.29485), (24.77845, 141.29638), (24.77844, 141.29795), (24.77817, 141.29947), (24.77787, 141.30106), (24.77758, 141.30261),
+               (24.77724, 141.30517), (24.77642, 141.30668), (24.77502, 141.30710), (24.77285, 141.30768), (24.77269, 141.30950), (24.77280, 141.31098),
+               (24.77315, 141.31274), (24.77380, 141.31454), (24.77474, 141.31604), (24.77552, 141.31736), (24.77481, 141.32007), (24.77321, 141.32078),
+               (24.77167, 141.32089), (24.77008, 141.32130))
+LINE_N3 = line((24.77842, 141.29485), (24.77845, 141.29638), (24.77844, 141.29795), (24.77829, 141.30013), (24.77800, 141.30272), (24.77780, 141.30419),
+               (24.77748, 141.30571), (24.77675, 141.30705), (24.77523, 141.30784), (24.77392, 141.30895), (24.77317, 141.31064), (24.77332, 141.31294),
+               (24.77410, 141.31454), (24.77513, 141.31593), (24.77597, 141.31748), (24.77601, 141.31897), (24.77541, 141.32039), (24.77412, 141.32126),
+               (24.77176, 141.32214), (24.77036, 141.32266), (24.76989, 141.32286))
+LINE_N4 = line((24.77893, 141.29476), (24.77880, 141.29762), (24.77866, 141.30043), (24.77794, 141.30528), (24.77738, 141.30672), (24.77610, 141.30765),
+               (24.77391, 141.30956), (24.77339, 141.31139), (24.77545, 141.31302), (24.77648, 141.31447), (24.77712, 141.31595), (24.77734, 141.31746),
+               (24.77728, 141.31928), (24.77666, 141.32220), (24.77600, 141.32369), (24.77487, 141.32493), (24.77348, 141.32520), (24.77203, 141.32512),
+               (24.77090, 141.32500))
+LINES_N = {20: (LINE_N1, line((24.77356, 141.30217), (24.77147, 141.31086))), 21: (LINE_N2, line((24.77734, 141.30430), (24.77277, 141.31104))),
+           22: (LINE_N3, line((24.77770, 141.30461), (24.77305, 141.31112))), 23: (LINE_N4, line((24.77802, 141.30489), (24.77342, 141.31129)))}
+# Airfield No. 1 from map IV, within 150 m: the main runway south-west to north-east, 1,560 m, to the 23/25 boundary, and
+# the second runway from its north tip south-south-east [note §1.2, §1.4]. Airfield No. 2 from Closing In's map, worse
+# than 200 m: the maps disagree [note §1.2].
+AF1 = [line((24.76255, 141.29809), (24.77073, 141.31062)), line((24.77327, 141.30289), (24.76555, 141.30565))]
 AF2 = [line((24.77693, 141.30788), (24.78346, 141.32061)), line((24.77999, 141.31349), (24.77963, 141.32100))]
 BEACHES = [("GREEN", 'green_sw', 'green_red1'), ("RED 1", 'green_red1', 'red1_red2'), ("RED 2", 'red1_red2', 'red2_yel1'), ("YELLOW 1", 'red2_yel1', 'yel1_yel2'),
            ("YELLOW 2", 'yel1_yel2', 'yel2_blue1'), ("BLUE 1", 'yel2_blue1', 'blue1_blue2'), ("BLUE 2", 'blue1_blue2', 'blue2_ne')]
@@ -137,14 +162,29 @@ def onland(p, toward):  # p, or the first point on the way to `toward` that is d
     raise AssertionError(("no dry ground between", p, toward))
 SUMMIT = P['summit']; INLAND = (-200, 200)  # a point well inside the island, to pull a place off the water's edge
 def land(p): return onland(p, SUMMIT if math.dist(p, SUMMIT) < 700 else INLAND)  # a place for a unit: off the water's edge
+def cut(pts, p):  # a polyline split at the point on it nearest p
+    best = None
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2; g = max(0, min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2))
+        q = (a[0] + g * (b[0] - a[0]), a[1] + g * (b[1] - a[1]))
+        if best is None or math.dist(p, q) < best[0]: best = (math.dist(p, q), i, q)
+    _, i, q = best
+    return pts[:i + 1] + [q], [q] + pts[i + 1:]
+def zone(day, z):  # a day's line north of the neck in one zone: 0 the 5th Division's, 1 the 23d's or 21st's, 2 the 25th's or 24th's
+    pts, (c1, c2) = LINES_N[day]; west, rest = cut(pts, c1); mid, east = cut(rest, c2)
+    return (west, mid, east)[z]
+def slot(day, z, k, n, back=0):  # the k-th of n battalions spaced evenly along their zone's line, `back` metres behind it
+    pts = zone(day, z); f = (k + 0.5) / n; p = at_frac(pts, f)
+    face = (heading(at_frac(pts, max(0, f - 0.02)), at_frac(pts, min(1, f + 0.02))) - 90) % 360  # west to east, so the front is to the left
+    return (towards(p, face + 180, back) if back else p), round(face)
 
 # ---- features ----
 features = []
 def label(name, p, **kw): p = land(p); features.append(dict(name=name, at=[round(p[0]), round(p[1])], **kw))
 for i, rw in enumerate(AF1): features.append(dict(type="road", name="Airfield No. 1" if i == 0 else "", pts=[list(p) for p in rw]))
 for i, rw in enumerate(AF2): features.append(dict(type="road", name="Airfield No. 2" if i == 0 else "", pts=[[round(x), round(y)] for x, y in rw]))
-label("AIRFIELD No. 1", off(at_frac(AF1[0], 0.62), -150, 40), rot=90 - heading(*AF1[0]))
-label("AIRFIELD No. 2", off(at_frac(AF2[1], 0.3), 0, -90), rot=0)
+label("AIRFIELD No. 1", off(at_frac(AF1[0], 0.4), 70, -90), rot=90 - heading(*AF1[0]))
+label("AIRFIELD No. 2, about here", off(at_frac(AF2[1], 0.3), 0, -90), rot=0)
 label("MOUNT SURIBACHI", towards(SUMMIT, 255, 330))
 label("Tobiishi Point", onland(P['tobiishi'], SUMMIT))
 label("Rock Quarry", onland(off(P['quarry'], -40, 60), INLAND))
@@ -153,40 +193,43 @@ for name, *_ in BEACHES:  # each beach's name on the sand until the first waves 
     label(name, ashore(name, 0.5, 45), until=D(19, "09:20"), rot=90 - heading(beach(name)[0], beach(name)[1]))
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
-# A battalion is drawn at 900 [note §2.1, INF]; the 21st Marines as one unit of 2,700; the garrisons hidden [note §2.2].
+# A battalion is drawn at 918, the table of organization F-100's 37 officers and 881 men: no source gives a landing
+# strength [note §2.1; GS App. F]. The 21st Marines are one unit of three such battalions, 2,754. The garrisons stay
+# hidden [note §2.2].
+BN = 918
 LOOSE = dict(loose=True)
 OOB = [
     # 5th Marine Division, Maj. Gen. Keller E. Rockey
-    ("b128", "us", "1/28", "1st Battalion, 28th Marines (LT-128)", "Lt. Col. Jackson B. Butterfield", "infantry", 900, {}),
-    ("b228", "us", "2/28", "2d Battalion, 28th Marines (LT-228)", "Lt. Col. Chandler W. Johnson", "infantry", 900, {}),
-    ("b328", "us", "3/28", "3d Battalion, 28th Marines (LT-328)", "Lt. Col. Charles E. Shepard Jr.", "infantry", 900, {}),
+    ("b128", "us", "1/28", "1st Battalion, 28th Marines (LT-128)", "Lt. Col. Jackson B. Butterfield", "infantry", BN, {}),
+    ("b228", "us", "2/28", "2d Battalion, 28th Marines (LT-228)", "Lt. Col. Chandler W. Johnson", "infantry", BN, {}),
+    ("b328", "us", "3/28", "3d Battalion, 28th Marines (LT-328)", "Lt. Col. Charles E. Shepard Jr.", "infantry", BN, {}),
     ("schrier", "us", "Schrier", "3d Platoon (reinforced), Company E, 2d Battalion, 28th Marines: the 40-man patrol", "1st Lt. Harold G. Schrier", "infantry", 40, LOOSE),
     ("c5tk", "us", "C/5 Tanks", "Company C, 5th Tank Battalion: seven tanks with the 28th Marines on 21 February", "", "armor", 7, {}),
-    ("b127", "us", "1/27", "1st Battalion, 27th Marines", "Lt. Col. John A. Butler", "infantry", 900, {}),
-    ("b227", "us", "2/27", "2d Battalion, 27th Marines", "Maj. John W. Antonelli", "infantry", 900, {}),
-    ("b327", "us", "3/27", "3d Battalion, 27th Marines", "Lt. Col. Donn J. Robertson", "infantry", 900, {}),
-    ("b126", "us", "1/26", "1st Battalion, 26th Marines", "Col. Chester B. Graham, regiment", "infantry", 900, {}),
-    ("b226", "us", "2/26", "2d Battalion, 26th Marines", "Col. Chester B. Graham, regiment", "infantry", 900, {}),
-    ("b326", "us", "3/26", "3d Battalion, 26th Marines", "Col. Chester B. Graham, regiment", "infantry", 900, {}),
+    ("b127", "us", "1/27", "1st Battalion, 27th Marines", "Lt. Col. John A. Butler", "infantry", BN, {}),
+    ("b227", "us", "2/27", "2d Battalion, 27th Marines", "Maj. John W. Antonelli", "infantry", BN, {}),
+    ("b327", "us", "3/27", "3d Battalion, 27th Marines", "Lt. Col. Donn J. Robertson", "infantry", BN, {}),
+    ("b126", "us", "1/26", "1st Battalion, 26th Marines", "Lt. Col. Daniel C. Pollock", "infantry", BN, {}),
+    ("b226", "us", "2/26", "2d Battalion, 26th Marines", "Lt. Col. Joseph P. Sayers (wounded 23 February), then Maj. Amedeo Rea", "infantry", BN, {}),
+    ("b326", "us", "3/26", "3d Battalion, 26th Marines", "Lt. Col. Tom M. Trotti (killed 22 February), then Capt. Richard M. Cook", "infantry", BN, {}),
     ("art13", "us", "13th Marines", "13th Marines (artillery), 105 mm batteries (drawn as twelve howitzers)", "Col. James D. Waller", "artillery", 180, dict(guns=12)),
     # 4th Marine Division, Maj. Gen. Clifton B. Cates
-    ("b123", "us", "1/23", "1st Battalion, 23d Marines", "Lt. Col. Ralph Haas (killed the night of D-day)", "infantry", 900, {}),
-    ("b223", "us", "2/23", "2d Battalion, 23d Marines", "Maj. Robert H. Davidson", "infantry", 900, {}),
-    ("b125", "us", "1/25", "1st Battalion, 25th Marines", "Lt. Col. Hollis W. Mustain", "infantry", 900, {}),
-    ("b325", "us", "3/25", "3d Battalion, 25th Marines", "Lt. Col. Justice M. Chambers (wounded 22 February), then Capt. James Headley", "infantry", 900, {}),
-    ("b124", "us", "1/24", "1st Battalion, 24th Marines", "Col. Walter I. Jordan, regiment", "infantry", 900, {}),
-    ("b224", "us", "2/24", "2d Battalion, 24th Marines", "Col. Walter I. Jordan, regiment", "infantry", 900, {}),
-    ("b324", "us", "3/24", "3d Battalion, 24th Marines", "Col. Walter I. Jordan, regiment", "infantry", 900, {}),
-    ("art14", "us", "14th Marines", "14th Marines (artillery), batteries ashore (drawn as twelve howitzers)", "Col. Louis G. DeHaven", "artillery", 180, dict(guns=12)),
+    ("b123", "us", "1/23", "1st Battalion, 23d Marines", "Lt. Col. Ralph Haas (killed the night of D-day)", "infantry", BN, {}),
+    ("b223", "us", "2/23", "2d Battalion, 23d Marines", "Maj. Robert H. Davidson", "infantry", BN, {}),
+    ("b125", "us", "1/25", "1st Battalion, 25th Marines", "Lt. Col. Hollis U. Mustain (killed 21 February), then Maj. Fenton J. Mee", "infantry", BN, {}),
+    ("b325", "us", "3/25", "3d Battalion, 25th Marines", "Lt. Col. Justice M. Chambers (wounded 22 February), then Capt. James C. Headley", "infantry", BN, {}),
+    ("b124", "us", "1/24", "1st Battalion, 24th Marines", "Maj. Paul S. Treitel", "infantry", BN, {}),
+    ("b224", "us", "2/24", "2d Battalion, 24th Marines", "Lt. Col. Richard Rothwell", "infantry", BN, {}),
+    ("b324", "us", "3/24", "3d Battalion, 24th Marines", "Lt. Col. Alexander A. Vandegrift Jr. (wounded 23 February), then Maj. Doyle A. Stout", "infantry", BN, {}),
+    ("art14", "us", "14th Marines", "14th Marines (artillery): 2/14's twelve howitzers near Yellow 1 on D-day", "Col. Louis G. DeHaven", "artillery", 180, dict(guns=12)),
     # 3d Marine Division
-    ("r21", "us", "21st Marines", "21st Marines, 3d Marine Division, attached to the 4th Marine Division (drawn as 2,700)", "Col. Hartnoll J. Withers", "infantry", 2700, {}),
+    ("r21", "us", "21st Marines", "21st Marines, 3d Marine Division, attached to the 4th Marine Division (drawn as three battalions of 918)", "Col. Hartnoll J. Withers", "infantry", 3 * BN, {}),
     # Navy
     ("lst779", "us", "LST 779", "USS LST-779, beached near the base of the volcano", "", "ship", 1, dict(length=100)),
     # Japanese: the record shows them as fire; the garrisons stay underground [note §2.2]
-    ("jsuri", "japan", "Suribachi garrison", "Mount Suribachi's garrison: the 312th Independent Infantry Battalion with naval troops and guns, about 2,000", "Col. Kanehiko Atsuchi (killed 20 February)", "infantry", 2000, {}),
+    ("jsuri", "japan", "Suribachi garrison", "Mount Suribachi's garrison: the 312th Independent Infantry Battalion with naval troops and guns, about 2,000", "Col. Kanehiko Atsuchi (killed 20 or 21 February)", "infantry", 2000, {}),
     ("j309", "japan", "309th Battalion", "309th Independent Infantry Battalion and a Naval Land Force unit, the southern sector (drawn as 800)", "", "infantry", 800, {}),
     ("j145", "japan", "1/145", "1st Battalion, 145th Infantry Regiment, north-east of Airfield No. 1 (drawn as 800)", "", "infantry", 800, {}),
-    ("jinf", "japan", "Infiltrators", "Japanese infiltrators from Suribachi's caves at dawn on 22 February (numbers not recorded; drawn as 40)", "", "infantry", 40, LOOSE),
+    ("jinf", "japan", "Infiltrators", "Japanese infiltrators on the night of 21 to 22 February: about 60 killed in front of 2/28", "", "infantry", 60, LOOSE),
 ]
 BASE = {row[0]: row for row in OOB}
 
@@ -239,9 +282,10 @@ def landing(name, kind, on, f0, f1, t0, t1, craft, units, **kw):
     features.append(dict(type="landing", kind=kind, name=name, beach=beach_poly(on, f0, f1), h=beach(on)[4], craft=craft, units=units, **{"from": t0, "until": t1}, **kw))
 def formed(id, t, p, h, state="line"): appear(id, t, land(p), h, state=state)
 
-# H-hour: the eight assault battalions [note §1.3: the landing plan's boxes]. First craft in at 09:02 [ROW]; 380 LVTs
-# over eight battalions, 47 each [CI; CALC]; 3/25 from 09:15 [CI]. Each forms 150 to 250 m inland [INF].
-ASSAULT = [("b228", "GREEN", 0.0, 0.5, "09:02", "09:10"), ("b128", "GREEN", 0.5, 1.0, "09:02", "09:10"), ("b227", "RED 1", 0.0, 1.0, "09:02", "09:10"),
+# H-hour: the eight assault battalions [note §1.3: the landing plan's boxes]. The first wave in at 09:02 [BAR p. 52];
+# 380 LVTs over eight battalions, 47 each [CI; CALC]; 3/25 from 09:15 [CI]; 2/28 behind 1/28 from 09:35 [GS p. 510].
+# Each forms 150 to 250 m inland [INF].
+ASSAULT = [("b228", "GREEN", 0.0, 0.5, "09:35", "09:45"), ("b128", "GREEN", 0.5, 1.0, "09:02", "09:10"), ("b227", "RED 1", 0.0, 1.0, "09:02", "09:10"),
            ("b127", "RED 2", 0.0, 1.0, "09:02", "09:10"), ("b123", "YELLOW 1", 0.0, 1.0, "09:02", "09:10"), ("b223", "YELLOW 2", 0.0, 1.0, "09:02", "09:10"),
            ("b125", "BLUE 1", 0.0, 0.5, "09:02", "09:10"), ("b325", "BLUE 1", 0.5, 1.0, "09:15", "09:20")]
 for id, on, f0, f1, t0, t1 in ASSAULT:
@@ -249,133 +293,178 @@ for id, on, f0, f1, t0, t1 in ASSAULT:
     formed(id, plus(D(19, t1), 15), ashore(on, (f0 + f1) / 2, 170), beach(on)[4], state="column")
 
 # ---- the 28th Marines [note §3.1 to §3.6] ----
-# 1/28 strikes across the neck: Lt. Frank Wright and a few men of B Company at the west side at 10:35 [ROW]; at dark
-# the north half of the neck line, facing Suribachi, its right on the west coast. 2/28 goes south-west toward the
+# 1/28 strikes across the neck: men of B Company reach the western shore at 10:35 [GS p. 510]; at dark the north half
+# of the neck line, facing Suribachi, its right on the west coast. 2/28, ashore from 09:35, goes south-west toward the
 # mountain's foot and holds the line's south end by the beach.
 go("b128", D(19, "09:26"), D(19, "10:35"), [onland(at_frac(NECK, 0.82), INLAND)], h=225, state="firing", moving="charge")
-go("b228", D(19, "09:26"), D(19, "10:40"), [at_frac(NECK, 0.1)], h=225, state="firing", moving="column")
-lose("b128", D(19, "09:30"), D(19, "11:00"), 120); lose("b228", D(19, "09:30"), D(19, "11:00"), 70)
-# 3/28 released at 10:39 and landed at 12:10 [ROW]; boats, in on the right of 2/28 by 15:45
-landing("3/28 on Green", "boat", "GREEN", 0.2, 0.9, D(19, "12:10"), D(19, "12:20"), 24, ["b328"])
-formed("b328", D(19, "12:40"), ashore("GREEN", 0.5, 120), 300, state="column")
-lose("b328", D(19, "12:40"), D(19, "13:30"), 50)  # "many casualties were suffered in crossing the beach" [ROW]
-go("b328", D(19, "13:00"), D(19, "15:00"), [at_frac(NECK, 0.42)], h=225)
+go("b228", D(19, "10:01"), D(19, "11:00"), [at_frac(NECK, 0.1)], h=225, state="firing", moving="column")
+lose("b128", D(19, "09:30"), D(19, "11:00"), 120); lose("b228", D(19, "10:00"), D(19, "11:00"), 70)
+# 3/28 ordered ashore at 12:10; its boats away ten minutes later, all ashore by 13:06 [BAR p. 55; GS p. 512]
+landing("3/28 on Green", "boat", "GREEN", 0.2, 0.9, D(19, "12:20"), D(19, "13:06"), 24, ["b328"])
+formed("b328", D(19, "13:15"), ashore("GREEN", 0.5, 120), 300, state="column")
+lose("b328", D(19, "13:15"), D(19, "14:00"), 50)
+go("b328", D(19, "13:16"), D(19, "15:00"), [at_frac(NECK, 0.42)], h=225)
 go("b128", D(19, "11:00"), D(19, "12:30"), [at_frac(NECK, 0.78)], h=225)
-# 15:45: 2/28 and 3/28 attack south; negligible advances [ROW]
-fire("b228", D(19, "15:45"), D(19, "17:30")); fire("b328", D(19, "15:45"), D(19, "17:30"))
-lose("b128", D(19, "11:00"), D(19, "17:30"), 100); lose("b228", D(19, "15:45"), D(19, "17:30"), 60)
-# D+1, 08:30: 2/28 on the left, 3/28 on the right, 1/28 in reserve; about 200 yards by dark, a Marine lost for each [GS; CI]
+# The attack south set for 15:45 is called off as too late; 2/28 goes forward about 17:00, gains about 150 yards and
+# pulls back to tie in with 3/28, which holds [GS p. 512-513]
+P228 = last("b228")
+go("b228", D(19, "17:00"), D(19, "17:20"), [towards(P228, heading(P228, SUMMIT), 137)], h=225, state="firing", moving="firing")
+go("b228", D(19, "17:25"), D(19, "17:45"), [P228], h=225)
+lose("b128", D(19, "11:00"), D(19, "17:30"), 85); lose("b228", D(19, "17:00"), D(19, "17:45"), 60)  # 385 in all [GS p. 545]
+# D+1, 08:30: 2/28 on the left, 3/28 on the right, 1/28 in reserve; 200 yards by 17:00 for 162 casualties [BAR p. 69-71]
 go("b228", D(20, "08:30"), D(20, "16:30"), [at_frac(LINE_D1, 0.78)], h=225, state="line", moving="firing")
 go("b328", D(20, "08:30"), D(20, "16:30"), [onland(at_frac(LINE_D1, 0.3), INLAND)], h=210, state="line", moving="firing")
 go("b128", D(20, "08:30"), D(20, "10:00"), [at_frac(NECK, 0.62)], h=225)
-lose("b228", D(20, "08:30"), D(20, "16:30"), 100); lose("b328", D(20, "08:30"), D(20, "16:30"), 100)
+lose("b228", D(20, "08:30"), D(20, "16:30"), 81); lose("b328", D(20, "08:30"), D(20, "16:30"), 81)
 # D+2, 08:25: 1/28 on the west coast, 3/28 in the centre, 2/28 on the east; by evening a semicircle: 1/28 halfway round
-# on the western shore (1,000 yards), 2/28 down the eastern base (650), 3/28 facing the volcano (500) [GS]
+# on the western shore (1,000 yards), 2/28 down the eastern base (650), 3/28 facing the volcano (500) [GS p. 536]
 go("b128", D(21, "08:25"), D(21, "16:30"), [onland(at_frac(LINE_D2, 0.06), SUMMIT)], h=170, state="line", moving="firing")
 go("b328", D(21, "08:25"), D(21, "16:30"), [at_frac(LINE_D2, 0.38)], h=190, state="line", moving="firing")
 go("b228", D(21, "08:25"), D(21, "16:30"), [at_frac(LINE_D2, 0.88)], h=250, state="line", moving="firing")
 lose("b128", D(21, "08:25"), D(21, "16:30"), 70); lose("b228", D(21, "08:25"), D(21, "16:30"), 60); lose("b328", D(21, "08:25"), D(21, "16:30"), 57)
-# D+3, 08:35, three abreast; the shoulder at all points; patrols of 1/28 and 2/28 meet at Tobiishi Point late [ROW; CI]
+# D+3, three abreast; the ring round the mountain by 16:30, but for 400 yards of the west coast [BAR p. 76]. The hour
+# of the attack is not recorded: 08:35 [ROW, unconfirmed]. D+3 and D+4 together cost 170, the rest of 519 [GS p. 545;
+# CALC]; the split between the days is not recorded, so 130 and 40 [INF]
 go("b128", D(22, "08:35"), D(22, "16:30"), [onland(at_frac(LINE_D3W, 0.55), SUMMIT)], h=100, state="line", moving="firing")
 go("b228", D(22, "08:35"), D(22, "16:30"), [onland(towards(SUMMIT, 150, 300), SUMMIT)], h=300, state="line", moving="firing")
 go("b328", D(22, "08:35"), D(22, "16:30"), [onland(towards(SUMMIT, 0, 230), SUMMIT)], h=180, state="line", moving="firing")
-for id, n in (("b128", 33), ("b228", 34), ("b328", 33)): lose(id, D(22, "08:35"), D(22, "16:30"), n)
-# D+4: Schrier's patrol leaves 2/28 at 08:00 and works up the north face; the flag at 10:20 [CI]
+for id, n in (("b128", 43), ("b228", 44), ("b328", 43)): lose(id, D(22, "08:35"), D(22, "16:30"), n)
+# D+4: Schrier assembles 40 men at 08:00 [GS p. 540] and works up the north face; the rim at about 10:15 [BAR p. 76],
+# the flag at 10:20 [BAR p. 76; GS p. 542]
 go("b228", D(23, "06:30"), D(23, "07:30"), [onland(towards(SUMMIT, 30, 280), SUMMIT)], h=210)
 appear("schrier", D(23, "08:00"), towards(SUMMIT, 30, 260), 210, state="column")
 CLIMB = [towards(SUMMIT, 20, 190), towards(SUMMIT, 10, 120), towards(SUMMIT, 5, 60), SUMMIT]
 go("schrier", D(23, "08:01"), D(23, "10:15"), CLIMB, h=200, state="skirmish", moving="skirmish")
-fire("schrier", D(23, "10:22"), D(23, "10:40"), state="line")  # Lowery's firefight just after the flag [CI]
-for id, n in (("b128", 10), ("b228", 11), ("b328", 11)): lose(id, D(23, "08:00"), D(23, "13:00"), n)  # the rest of 519 [CALC]
+fire("schrier", D(23, "10:22"), D(23, "10:40"), state="line")  # Lowery's firefight just after the flag [GS p. 542]
+for id, n in (("b128", 13), ("b228", 14), ("b328", 13)): lose(id, D(23, "08:00"), D(23, "13:00"), n)
 
-# ---- tanks and artillery [note §2.1, §3.2, §3.3] ----
-landing("C/5 Tanks on Red 1", "boat", "RED 1", 0.1, 0.6, D(19, "10:30"), D(19, "10:40"), 2, ["c5tk"], knots=6)
-formed("c5tk", D(19, "11:00"), ashore("RED 1", 0.3, 150), 300)
-go("c5tk", D(20, "11:30"), D(20, "12:30"), [onland(off(at_frac(LINE_D1, 0.75), 60, 120), INLAND)], h=225, state="firing")  # "most of the morning" to service [CI]
+# ---- tanks and artillery [note §2.1, §3.1, §3.2, §3.3] ----
+landing("C/5 Tanks on Red 1", "boat", "RED 1", 0.1, 0.6, D(19, "11:30"), D(19, "11:40"), 2, ["c5tk"], knots=6)  # about 11:30 [GS p. 512]
+formed("c5tk", D(19, "12:00"), ashore("RED 1", 0.3, 150), 300)
+go("c5tk", D(20, "11:00"), D(20, "12:00"), [onland(off(at_frac(LINE_D1, 0.75), 60, 120), INLAND)], h=225, state="firing")  # "At 1100, the tanks came forward" [BAR p. 70]
 go("c5tk", D(21, "08:30"), D(21, "11:00"), [onland(off(at_frac(LINE_D2, 0.38), 40, 160), INLAND)], h=200, state="firing")
 at("c5tk", D(21, "16:30"), state="line")
-landing("13th Marines on Red 1", "boat", "RED 1", 0.3, 0.9, D(19, "14:00"), D(19, "14:20"), 12, ["art13"])
-formed("art13", D(19, "14:50"), ashore("RED 1", 0.6, 120), 300)
+# 3/13 ashore at 14:00 at the north end of Green, its guns in by 17:45 [GS p. 515-516]
+landing("13th Marines on Green", "boat", "GREEN", 0.6, 1.0, D(19, "14:00"), D(19, "14:20"), 12, ["art13"])
+formed("art13", D(19, "14:50"), ashore("GREEN", 0.8, 120), 300)
 go("art13", D(19, "15:00"), D(19, "15:40"), [onland(off(at_frac(NECK, 0.15), 380, 220), INLAND)], h=240)  # beside the 28th's command post [CI; INF]
 fire("art13", D(20, "07:30"), D(20, "08:30")); fire("art13", D(21, "07:40"), D(21, "08:25")); fire("art13", D(22, "08:00"), D(22, "08:35"))
-landing("14th Marines on Yellow 2", "boat", "YELLOW 2", 0.2, 0.9, D(19, "15:00"), D(19, "15:20"), 12, ["art14"])
-formed("art14", D(19, "15:50"), ashore("YELLOW 2", 0.5, 160), 330)
-fire("art14", D(20, "07:30"), D(20, "08:30")); fire("art14", D(21, "07:30"), D(21, "08:10")); fire("art14", D(22, "07:30"), D(22, "08:10")); fire("art14", D(23, "07:30"), D(23, "08:00"))
+# 2/14's twelve howitzers in position near Yellow 1 "Shortly before dusk" [GS p. 522]; the hour they landed is not given [INF]
+landing("14th Marines on Yellow 1", "boat", "YELLOW 1", 0.2, 0.9, D(19, "16:30"), D(19, "16:45"), 12, ["art14"])
+formed("art14", D(19, "17:30"), ashore("YELLOW 1", 0.5, 160), 330)
+fire("art14", D(20, "07:30"), D(20, "08:30")); fire("art14", D(21, "07:40"), D(21, "08:10")); fire("art14", D(22, "07:30"), D(22, "08:10")); fire("art14", D(23, "07:00"), D(23, "07:30"))
 
-# ---- the 27th and 26th Marines [note §3.6] ----
+# ---- north of the neck: the 27th, 26th, 23d, 25th, 24th and 21st Marines [note §1.4, §3.6] ----
+# On D-day the battalions go onto the D-day line [CI-FL]. From D+1 each evening's front battalions stand on that day's
+# line from map IV, in their regiment's zone, spaced evenly (`slot`), and the reserves 200 to 400 m behind [INF].
+# Who held which part of a zone, and how each day's advance ran between the recorded hours, is not recorded [INF].
 def dday(f): return at_frac(DDAY, f)
-go("b227", D(19, "09:26"), D(19, "10:30"), [onland(off(dday(0.13), 0, -150), INLAND)], h=330, state="line")  # pinned at 10:42 [CI]; the airfield's western edge before noon [CI]
-go("b127", D(19, "09:26"), D(19, "10:30"), [off(dday(0.3), 60, -200)], h=0, state="line")  # its southern edge
+def to_slot(id, t0, t1, day, z, k, n, back=0, **kw): p, h = slot(day, z, k, n, back); go(id, t0, t1, [p], h=h, **kw)
+ATTACK = dict(state="line", moving="firing")
+# The 27th: 2/27 on the left (Red 1) and 1/27 (Red 2) to the southern and western edges of the airfield before noon
+# [CI]; 3/27 lands in reserve at 11:30 and follows 2/27 at 200 yards [BAR p. 58]; its beach is not given, so Red 1 [INF]
+go("b227", D(19, "09:26"), D(19, "10:30"), [onland(off(dday(0.13), 0, -150), INLAND)], h=330, state="line")  # pinned at 10:42 [CI]
+go("b127", D(19, "09:26"), D(19, "10:30"), [off(dday(0.3), 60, -200)], h=0, state="line")
+landing("3/27 on Red 1", "boat", "RED 1", 0.0, 0.5, D(19, "11:30"), D(19, "11:40"), 24, ["b327"])
+formed("b327", D(19, "11:55"), ashore("RED 1", 0.3, 150), 320)
+go("b327", D(19, "12:00"), D(19, "13:30"), [off(last("b227"), 0, -180)], h=330)
 go("b227", D(19, "14:00"), D(19, "15:40"), [dday(0.1)], h=10); go("b127", D(19, "14:00"), D(19, "15:40"), [dday(0.28)], h=10)
-lose("b227", D(19, "09:30"), D(19, "17:30"), 200); lose("b127", D(19, "09:30"), D(19, "17:30"), 200)
-landing("3/27 on Red 2", "boat", "RED 2", 0.1, 0.9, D(19, "16:30"), D(19, "16:40"), 24, ["b327"])  # late afternoon [CI]
-formed("b327", D(19, "17:00"), ashore("RED 2", 0.5, 150), 320)
-go("b327", D(19, "17:05"), D(19, "17:30"), [off(dday(0.2), 20, -250)], h=0); lose("b327", D(19, "17:00"), D(19, "17:30"), 60)
-landing("26th Marines on Red 1", "boat", "RED 1", 0.1, 0.9, D(19, "13:30"), D(19, "14:00"), 36, ["b126", "b226", "b326"])  # after noon [CI; INF]
-for i, id in enumerate(("b126", "b226", "b326")):
-    formed(id, D(19, "14:20"), ashore("RED 1", 0.2 + 0.3 * i, 200 + 60 * i), 330)
-    lose(id, D(19, "14:20"), D(19, "15:20"), 60)
-go("b126", D(19, "14:30"), D(19, "15:40"), [off(dday(0.05), 80, -260)], h=10)
-go("b226", D(19, "14:30"), D(19, "15:40"), [off(dday(0.15), 40, -420)], h=10)
-go("b326", D(19, "14:30"), D(19, "15:40"), [off(dday(0.25), 0, -400)], h=10)
-# D+1: 1/26 and 3/27 across the western runways [CI], about 350 m [INF], drawn after noon so the morning follows the 28th
-go("b126", D(20, "12:30"), D(20, "16:30"), [off(dday(0.06), 40, 350)], h=10, state="line", moving="firing")
-go("b327", D(20, "12:30"), D(20, "16:30"), [off(dday(0.22), 0, 350)], h=10, state="line", moving="firing")
-lose("b126", D(20, "12:30"), D(20, "16:30"), 150); lose("b327", D(20, "12:30"), D(20, "16:30"), 150)
-# D+2: no gain recorded; 150 m [INF]
-go("b126", D(21, "12:30"), D(21, "16:30"), [off(dday(0.06), 40, 500)], h=10, state="line", moving="firing")
-go("b327", D(21, "12:30"), D(21, "16:30"), [off(dday(0.22), 0, 500)], h=10, state="line", moving="firing")
-# D+3: the 26th relieves the 27th, its battalions abreast 1, 2, 3 from the west [GS]
-go("b226", D(22, "07:00"), D(22, "09:00"), [off(dday(0.14), 40, 560)], h=10)
-go("b326", D(22, "07:00"), D(22, "09:00"), [off(dday(0.22), 120, 540)], h=10)
-go("b327", D(22, "09:00"), D(22, "11:00"), [off(dday(0.2), 0, -120)], h=10)
-go("b127", D(22, "09:00"), D(22, "11:00"), [off(dday(0.28), 0, -100)], h=10); go("b227", D(22, "09:00"), D(22, "11:00"), [off(dday(0.12), 0, -100)], h=10)
-# D+4: the 26th attacks about 200 yards and withdraws to its jump-off [GS]
+go("b327", D(19, "14:00"), D(19, "15:40"), [off(dday(0.1), 0, -180)], h=10)
+lose("b227", D(19, "09:30"), D(19, "17:30"), 200); lose("b127", D(19, "09:30"), D(19, "17:30"), 200); lose("b327", D(19, "12:00"), D(19, "17:30"), 60)
+# The 26th: released at 09:55; 1/26 ashore over Red 1 by 15:00 and the regiment, a battalion at a time, by 17:32; it
+# assembles at the southern tip of Airfield No. 1 [BAR p. 58; GS p. 515]. The hours of 2/26 and 3/26 are inferred.
+AF1_TIP = AF1[0][0]
+for id, t0, t1, fm, dx, dy in (("b126", "14:30", "15:00", "15:10", -170, 90), ("b226", "15:00", "16:15", "16:25", -40, -90), ("b326", "16:15", "17:30", "17:40", 230, 0)):
+    landing(f"{BASE[id][2]} on Red 1", "boat", "RED 1", 0.1, 0.9, D(19, t0), D(19, t1), 12, [id])
+    formed(id, D(19, fm), ashore("RED 1", 0.5, 200), 330)
+    go(id, plus(D(19, fm), 5), plus(D(19, fm), 60), [off(AF1_TIP, dx, dy)], h=10)
+    lose(id, D(19, fm), plus(D(19, fm), 60), 60)
+# D+1: 1/26 (attached to the 27th) and 3/27 attack at 08:30 over the open ground west of the airfield, gain 800 yards,
+# and dig in from its north-west edge to the coast, 1/26 having dropped back 200 yards; 1/27 behind 3/27 [BAR p. 80]
+go("b126", D(20, "08:30"), D(20, "14:00"), [off(slot(20, 0, 0, 2)[0], 0, 180)], h=0, state="firing", moving="firing")
+to_slot("b126", D(20, "14:30"), D(20, "16:30"), 20, 0, 0, 2)
+to_slot("b327", D(20, "08:30"), D(20, "16:30"), 20, 0, 1, 2, **ATTACK)
+to_slot("b127", D(20, "09:30"), D(20, "17:00"), 20, 0, 1, 2, back=300)
+lose("b126", D(20, "08:30"), D(20, "16:30"), 150); lose("b327", D(20, "08:30"), D(20, "16:30"), 150)
+# D+2: jump-off at 08:10; almost 1,000 yards by 13:40; dug in at 17:45 with three battalions on line [BAR p. 84-86].
+# The third is 1/27 here [INF]; 2/27 comes up behind
+to_slot("b126", D(21, "08:10"), D(21, "13:40"), 21, 0, 0, 3, **ATTACK)
+to_slot("b327", D(21, "08:10"), D(21, "13:40"), 21, 0, 1, 3, **ATTACK)
+to_slot("b127", D(21, "08:10"), D(21, "13:40"), 21, 0, 2, 3, **ATTACK)
+to_slot("b227", D(21, "09:00"), D(21, "11:30"), 21, 0, 1, 3, back=350)
+lose("b126", D(21, "08:10"), D(21, "13:40"), 100); lose("b327", D(21, "08:10"), D(21, "13:40"), 100); lose("b127", D(21, "08:10"), D(21, "13:40"), 100)
+# D+3: the 26th moves out at daybreak and relieves the 27th, 1, 2 and 3 abreast from the left [BAR p. 88]; the 27th's
+# battalions go 200 to 400 m behind [INF]
+to_slot("b226", D(22, "06:00"), D(22, "08:30"), 22, 0, 1, 3); to_slot("b326", D(22, "06:00"), D(22, "08:30"), 22, 0, 2, 3)
+to_slot("b227", D(22, "08:30"), D(22, "10:00"), 22, 0, 0, 3, back=300)
+to_slot("b327", D(22, "08:40"), D(22, "10:30"), 22, 0, 1, 3, back=300); to_slot("b127", D(22, "08:40"), D(22, "10:30"), 22, 0, 2, 3, back=300)
+# D+4: the attack at 07:30 [BAR p. 92]; the 26th goes about 200 yards and withdraws to its jump-off [GS p. 561]
 for id in ("b126", "b226", "b326"):
-    p = last(id); go(id, D(23, "08:00"), D(23, "10:30"), [off(p, 0, 180)], h=10, state="firing", moving="firing")
-    go(id, D(23, "11:00"), D(23, "13:00"), [p], h=10); lose(id, D(23, "08:00"), D(23, "13:00"), 60)
+    p = last(id); go(id, D(23, "07:30"), D(23, "10:30"), [off(p, 0, 180)], h=carried(id, "h"), state="firing", moving="firing")
+    go(id, D(23, "11:00"), D(23, "13:30"), [p], h=carried(id, "h")); lose(id, D(23, "07:30"), D(23, "13:30"), 60)
 
-# ---- the 23d, 25th, 24th and 21st Marines [note §3.6] ----
-go("b123", D(19, "09:26"), D(19, "10:30"), [off(ashore("YELLOW 1", 0.5, 330), 0, 0)], h=320, state="line")  # the two pillboxes past the second terrace [CI]
+# The 23d and 24th: 1/23 and 2/23 to the D-day line; 2/24, ordered ashore at 16:15, lands over Yellow 2 by about 16:50,
+# goes inland about 700 yards and relieves 2/23 by 18:00, just short of the airfield [BAR p. 61; GS p. 519]
+go("b123", D(19, "09:26"), D(19, "10:30"), [ashore("YELLOW 1", 0.5, 330)], h=320, state="line")  # the two pillboxes past the second terrace [CI]
 go("b223", D(19, "09:26"), D(19, "10:30"), [ashore("YELLOW 2", 0.5, 320)], h=330, state="line")
 go("b123", D(19, "12:00"), D(19, "16:00"), [dday(0.45)], h=345); go("b223", D(19, "12:00"), D(19, "16:00"), [dday(0.6)], h=345)
 lose("b123", D(19, "09:30"), D(19, "17:30"), 200); lose("b223", D(19, "09:30"), D(19, "17:30"), 200)
-go("b125", D(19, "09:26"), D(19, "10:00"), [ashore("BLUE 1", 0.25, 420)], h=330, state="firing")  # 300 yards in the first half hour [CI]
+landing("2/24 on Yellow 2", "boat", "YELLOW 2", 0.1, 0.9, D(19, "16:45"), D(19, "16:50"), 24, ["b224"])
+formed("b224", D(19, "17:00"), ashore("YELLOW 2", 0.5, 150), 330)
+go("b224", D(19, "17:01"), D(19, "18:00"), [dday(0.6)], h=345)
+go("b223", D(19, "17:55"), D(19, "18:30"), [off(dday(0.6), -60, -250)], h=345)
+# The 25th: 1/25 300 yards in by 09:35 [GS p. 519]; L/3/25 on top of the Quarry at about 18:30 [BAR p. 62]; 1/24 lands
+# over Yellow 2 and Blue 1 by 17:00 and relieves 3/25 by 23:30 [BAR p. 63]; 3/24 lands by 19:00 and goes a short way
+# inland of Blue 2 [BAR p. 63]. 1/24's and 3/24's first boats' hours are not given [INF]
+go("b125", D(19, "09:26"), D(19, "10:00"), [ashore("BLUE 1", 0.25, 420)], h=330, state="firing")
 go("b125", D(19, "12:00"), D(19, "16:00"), [dday(0.73)], h=345)
-go("b325", D(19, "09:36"), D(19, "17:20"), [onland(dday(0.93), INLAND)], h=60, state="firing")  # onto the top of the Quarry cliffs by nightfall [CI]
+go("b325", D(19, "09:36"), D(19, "18:30"), [onland(dday(0.93), INLAND)], h=60, state="firing")
 lose("b125", D(19, "09:30"), D(19, "17:30"), 200); lose("b325", D(19, "09:35"), D(19, "17:30"), 522)  # 22 officers and 500 men [CI]
-landing("1/24 on Blue 1", "boat", "BLUE 1", 0.1, 0.9, D(19, "14:00"), D(19, "14:15"), 24, ["b124"])  # ordered to land at 14:00 [CI]
-formed("b124", D(19, "14:35"), ashore("BLUE 1", 0.5, 200), 330)
-landing("2/24 on Yellow 2", "boat", "YELLOW 2", 0.1, 0.9, D(19, "14:20"), D(19, "14:40"), 24, ["b224"])
-formed("b224", D(19, "15:00"), ashore("YELLOW 2", 0.5, 230), 330)
-landing("3/24 on Blue 1", "boat", "BLUE 1", 0.1, 0.9, D(19, "17:00"), D(19, "17:10"), 24, ["b324"])  # "several hours later" [CI]
-formed("b324", D(19, "17:30"), ashore("BLUE 1", 0.5, 150), 330)
+landing("1/24 on Yellow 2 and Blue 1", "boat", "BLUE 1", 0.0, 0.5, D(19, "15:30"), D(19, "17:00"), 24, ["b124"])
+formed("b124", D(19, "17:10"), ashore("BLUE 1", 0.2, 200), 330)
+landing("3/24 on Blue 2", "boat", "BLUE 2", 0.1, 0.6, D(19, "18:30"), D(19, "18:45"), 24, ["b324"])
+formed("b324", D(19, "19:00"), ashore("BLUE 2", 0.35, 150), 330)
 for id in ("b124", "b224", "b324"): lose(id, KEYS[id][-1]["t"], plus(KEYS[id][-1]["t"], 40), 60)
-go("b124", D(19, "15:00"), D(19, "17:00"), [off(dday(0.8), -60, -220)], h=20)
-go("b224", D(19, "15:30"), D(19, "17:00"), [off(dday(0.52), 0, -250)], h=10)
-# D+1: the 23d takes the airstrip and gains 800 yards [CI]; the 25th and 1/24 above the Quarry, 1/24 through late [CI]
-go("b123", D(20, "12:30"), D(20, "16:30"), [off(dday(0.45), -60, 720)], h=0, state="line", moving="firing")
-go("b223", D(20, "12:30"), D(20, "16:30"), [off(dday(0.6), -80, 700)], h=0, state="line", moving="firing")
-lose("b123", D(20, "12:30"), D(20, "16:30"), 150); lose("b223", D(20, "12:30"), D(20, "16:30"), 150)
-go("b124", D(20, "08:30"), D(20, "11:00"), [onland(off(dday(0.88), 0, 150), INLAND)], h=30, state="firing")
-go("b124", D(20, "14:00"), D(20, "17:00"), [onland(off(dday(0.97), -60, 360), INLAND)], h=30, state="line", moving="firing")
-lose("b124", D(20, "08:30"), D(20, "17:00"), 101)  # 11 by a US air strike and 90 by a ship's salvos [CI]
-go("b125", D(20, "08:30"), D(20, "16:30"), [off(dday(0.73), -40, 200)], h=0, state="line", moving="firing")
-go("b325", D(20, "09:00"), D(20, "16:30"), [onland(off(dday(0.92), -60, 220), INLAND)], h=20, state="line", moving="firing")
-# D+2: the 21st Marines land over Yellow from 11:30 and come up behind the 23d [GS]; elsewhere about 150 m [INF]
-landing("21st Marines on Yellow", "boat", "YELLOW 1", 0.0, 1.0, D(21, "11:30"), D(21, "12:10"), 48, ["r21"])
-formed("r21", D(21, "12:40"), ashore("YELLOW 1", 0.6, 200), 330)
-go("r21", D(21, "13:00"), D(21, "15:30"), [off(dday(0.52), 0, 200)], h=0)
-for id in ("b123", "b223"): go(id, D(21, "12:30"), D(21, "16:30"), [off(last(id), 0, 150)], h=0, state="line", moving="firing")
-# D+3: the 21st relieves the 23d and gains 200 net yards [CI]; Chambers wounded [CI]
-go("r21", D(22, "07:00"), D(22, "08:30"), [off(dday(0.52), 0, 900)], h=0)
-go("r21", D(22, "08:30"), D(22, "16:30"), [off(dday(0.52), 0, 1080)], h=0, state="line", moving="firing")
-lose("r21", D(22, "08:30"), D(22, "16:30"), 250)
-go("b123", D(22, "09:00"), D(22, "11:00"), [off(dday(0.45), 0, 200)], h=0); go("b223", D(22, "09:00"), D(22, "11:00"), [off(dday(0.6), 0, 150)], h=0)
+QTOP = last("b325")
+go("b124", D(19, "21:00"), D(19, "23:30"), [off(QTOP, -40, -40)], h=40)
+go("b325", D(19, "23:30"), D(19, "23:59"), [off(dday(0.88), -60, -220)], h=20)
+# D+1: the attack at 08:30 [GS p. 549]. The 23d crosses the airfield, about 500 yards, by noon past its northern
+# limits; at 16:30 its reserve, 1/23 and 2/23, moves forward [BAR p. 80-81; GS p. 549]. The attack in front of them is
+# drawn as 2/24, which holds the 23d's line from D-day evening [INF]. The 25th gains 200 to 300 yards [GS p. 550]; 1/24
+# on the Quarry loses 11 to a US air strike and about 90 to a cruiser's salvos [BAR p. 82; GS p. 550-551]
+to_slot("b224", D(20, "08:30"), D(20, "16:30"), 20, 1, 0, 1, back=200, **ATTACK)
+to_slot("b123", D(20, "16:30"), D(20, "17:45"), 20, 1, 0, 2); to_slot("b223", D(20, "16:30"), D(20, "17:45"), 20, 1, 1, 2)
+lose("b224", D(20, "08:30"), D(20, "16:30"), 150); lose("b123", D(20, "16:30"), D(20, "17:45"), 50); lose("b223", D(20, "16:30"), D(20, "17:45"), 50)
+to_slot("b125", D(20, "08:30"), D(20, "16:30"), 20, 2, 0, 2, **ATTACK)
+fire("b124", D(20, "08:30"), D(20, "11:00"))
+to_slot("b124", D(20, "14:00"), D(20, "17:00"), 20, 2, 1, 2, **ATTACK)
+lose("b124", D(20, "08:30"), D(20, "17:00"), 101)
+to_slot("b325", D(20, "09:00"), D(20, "16:30"), 20, 2, 0, 1, back=300)
+# D+2: the attack at 08:10; the 4th Division consolidates at 17:00 [BAR p. 84-85]
+to_slot("b123", D(21, "08:10"), D(21, "17:00"), 21, 1, 0, 2, **ATTACK); to_slot("b223", D(21, "08:10"), D(21, "17:00"), 21, 1, 1, 2, **ATTACK)
+to_slot("b224", D(21, "09:00"), D(21, "17:00"), 21, 1, 0, 1, back=300)
+to_slot("b125", D(21, "08:10"), D(21, "17:00"), 21, 2, 0, 2, **ATTACK); to_slot("b124", D(21, "08:10"), D(21, "17:00"), 21, 2, 1, 2, **ATTACK)
+to_slot("b325", D(21, "09:00"), D(21, "17:00"), 21, 2, 0, 1, back=300)
+# The 21st Marines: ordered ashore over Yellow at 11:30; the first boats at 12:00, all three battalions ashore by 17:20 to
+# 18:00, assembled near the edge of Airfield No. 1 [BAR p. 86-87; GS p. 555-556]
+landing("21st Marines on Yellow", "boat", "YELLOW 1", 0.0, 1.0, D(21, "12:00"), D(21, "17:30"), 48, ["r21"])
+formed("r21", D(21, "18:00"), off(at_frac(AF1[0], 0.65), 100, -110), 330)
+# D+3: from 05:00 the 21st relieves the 23d, done about 11:30, and gains 50 to 250 yards by 17:00 [GS p. 556-558; BAR
+# p. 88-89]; the 23d goes back to reserve near Airfield No. 1 [INF]. Chambers of 3/25 is wounded [BAR p. 91]
+to_slot("r21", D(22, "05:00"), D(22, "11:30"), 22, 1, 0, 1, back=80)
+to_slot("r21", D(22, "11:30"), D(22, "17:00"), 22, 1, 0, 1, **ATTACK)
+lose("r21", D(22, "11:30"), D(22, "17:00"), 250)
+go("b123", D(22, "11:30"), D(22, "14:00"), [off(at_frac(AF1[0], 0.75), -150, 120)], h=0); go("b223", D(22, "11:30"), D(22, "14:00"), [off(at_frac(AF1[0], 0.85), -100, 160)], h=0)
+to_slot("b125", D(22, "08:30"), D(22, "16:30"), 22, 2, 0, 2, **ATTACK); to_slot("b124", D(22, "08:30"), D(22, "16:30"), 22, 2, 1, 2, **ATTACK)
 lose("b325", D(22, "08:30"), D(22, "16:30"), 60)
-# D+4: 2/21 reaches the edge of Airfield No. 2 and is forced back [GS]
-p21 = last("r21"); go("r21", D(23, "08:00"), D(23, "10:30"), [off(p21, 40, 180)], h=0, state="firing", moving="firing")
-go("r21", D(23, "11:00"), D(23, "13:00"), [p21], h=0); lose("r21", D(23, "08:00"), D(23, "13:00"), 150)
+# D+4: the 24th relieves the 25th before 06:00 [BAR p. 91], gains up to 300 yards and digs in about 15:00 [BAR p. 92];
+# 2/24 takes 1/25's place [INF]. The 21st attacks at 07:30; at 13:27 2/21's assault company reaches the edge of
+# Airfield No. 2 and is forced back [BAR p. 92]
+to_slot("b224", D(23, "04:00"), D(23, "05:50"), 22, 2, 0, 2, back=40)
+to_slot("b125", D(23, "05:50"), D(23, "06:30"), 22, 2, 0, 2, back=300)
+to_slot("b224", D(23, "07:30"), D(23, "14:00"), 23, 2, 0, 2, **ATTACK); to_slot("b124", D(23, "07:30"), D(23, "14:00"), 23, 2, 1, 2, **ATTACK)
+p21 = last("r21"); go("r21", D(23, "07:30"), D(23, "13:27"), [off(p21, 40, 180)], h=carried("r21", "h"), state="firing", moving="firing")
+to_slot("r21", D(23, "13:28"), D(23, "14:00"), 23, 1, 0, 1); lose("r21", D(23, "07:30"), D(23, "14:00"), 150)
 
 # ---- LST 779 beached near the base of the volcano on the 23rd [CI; time INF] ----
 A, B, _, nG, hG = beach("GREEN")
@@ -384,7 +473,7 @@ KEYS["lst779"][-1]["t"] = START
 appear("lst779", D(23, "06:30"), (LST_BEACHED[0] + nG[0] * 900, LST_BEACHED[1] + nG[1] * 900), hG, state="column")
 go("lst779", D(23, "06:31"), D(23, "07:00"), [LST_BEACHED], h=hG, state="line", moving="column")
 
-# ---- the Japanese: caves, the hidden garrisons and the dawn infiltrators [note §2.2, §6.3] ----
+# ---- the Japanese: caves, the hidden garrisons and the night infiltrators [note §2.2, §6.3] ----
 for id, p in (("jsuri", towards(SUMMIT, 0, 100)), ("j309", off(dday(0.45), 0, 600)), ("j145", off(dday(0.6), 0, 1300))):
     KEYS[id][-1].update(x=round(p[0]), y=round(p[1]))
 def mouths(ring, r, bearings):  # mouths round Suribachi's summit at radius r, each facing out from it
@@ -403,10 +492,10 @@ cave("Blockhouses across the neck", "japan", NECK_MOUTHS, units=["jsuri"], fire=
 # Suribachi's foot: "nearly 70 camouflaged concrete blockhouses" [CI], sealed as the D+2 line passes them [DERIVED]
 cave("Blockhouses round the foot", "japan", mouths("foot", 330, (300, 340, 20, 60, 95)), units=["jsuri"],
      fire=[(D(19, "09:30"), D(19, "17:30")), (D(20, "08:30"), D(20, "17:00")), (D(21, "08:25"), D(21, "15:30"))], sealed=D(21, "16:30"))
-# The slopes: "another 50 ... within the first hundred feet of elevation. Then came the caves" [CI]; the infiltrators
-# come out of these at dawn on D+3 [ROW; INF]; sealed as the 28th reached the shoulder at all points [CI]
+# The slopes: "another 50 ... within the first hundred feet of elevation. Then came the caves" [CI]; the night's
+# infiltrators against 2/28 come out of these [INF]; sealed as the 28th reached the shoulder at all points [CI]
 cave("Caves on the slopes", "japan", mouths("slopes", 210, (320, 10, 50, 100)), units=["jsuri", "jinf"],
-     fire=[(D(19, "09:30"), D(19, "17:30")), (D(20, "08:30"), D(20, "17:00")), (D(21, "08:25"), D(21, "17:00")), (D(22, "05:40"), D(22, "06:10")), (D(22, "08:35"), D(22, "15:30"))],
+     fire=[(D(19, "09:30"), D(19, "17:30")), (D(20, "08:30"), D(20, "17:00")), (D(21, "08:25"), D(21, "17:00")), (D(21, "21:00"), D(21, "21:45")), (D(22, "08:35"), D(22, "15:30"))],
      sealed=D(22, "16:30"))
 # The crater: the observers who watched the landing from Suribachi [CI]; quiet after the 22nd, sealed after the flag [INF]
 cave("Caves near the crater", "japan", mouths("crater", 90, (30, 90)), units=["jsuri"],
@@ -422,15 +511,18 @@ cave("Above the Quarry", "japan", [[q[0], q[1], 220] for q in QH], units=["j309"
 # The main cross-island line north of Airfield No. 1 [CI-JD]: south of the 23d's D+1 line sealed that day, the rest standing [INF]
 cave("Defences north of Airfield No. 1", "japan", [[*off(dday(f), 0, dy), 180] for f, dy in ((0.06, 260), (0.2, 300), (0.36, 330), (0.5, 340), (0.62, 330))],
      units=["j309"], fire=[(D(19, "10:00"), D(19, "17:30")), (D(20, "08:30"), D(20, "15:00"))], sealed=D(20, "16:00"))
-cave("Positions south of Airfield No. 2", "japan", [[*off(dday(f), dx, dy), h] for f, dx, dy, h in ((0.06, 0, 880, 170), (0.22, 0, 900, 180), (0.45, -60, 1460, 190), (0.6, -60, 1460, 200), (0.75, 0, 1180, 220))],
+# The positions the corps faced from D+1, 150 m in front of the D+4 line in each zone [INF]
+FRONT = [slot(23, z, k, n, back=-150) for z, k, n in ((0, 0, 2), (0, 1, 2), (1, 0, 2), (1, 1, 2), (2, 0, 1))]
+cave("Positions south of Airfield No. 2", "japan", [[*p, (h + 180) % 360] for p, h in FRONT],
      units=["j145"], fire=[(D(20, "08:30"), D(20, "17:00")), (D(21, "08:30"), D(21, "17:00")), (D(22, "08:30"), D(22, "17:00")), (D(23, "08:00"), D(23, "12:00"))])
-# The infiltrators: out of the slope caves at first light on the 22nd against 2/28 and 3/28, and destroyed [ROW; INF]
-SLOPE_N = next(f for f in features if f.get("name") == "Caves on the slopes")["mouths"][1]
+# The infiltrators: after dark on the 21st about 60 come against 2/28 on the east side, and the mortar men kill them
+# [BAR p. 76; GS p. 537-538]; the hour is not given [INF], nor where they came from [INF: the slope caves nearest 2/28]
+SLOPE_E = next(f for f in features if f.get("name") == "Caves on the slopes")["mouths"][3]
 KEYS["jinf"][-1]["t"] = START
-appear("jinf", D(22, "05:40"), (SLOPE_N[0], SLOPE_N[1] + 30), 0, state="charge")
-go("jinf", D(22, "05:41"), D(22, "05:55"), [towards(last("b328"), 180, 60)], h=0, state="firing", moving="charge")
-lose("jinf", D(22, "05:55"), D(22, "06:08"), 36)
-at("jinf", D(22, "06:08"), state="rout"); at("jinf", D(22, "06:12"), state="hidden")
+appear("jinf", D(21, "21:00"), (SLOPE_E[0], SLOPE_E[1]), 90, state="charge")
+P228 = last("b228"); go("jinf", D(21, "21:01"), D(21, "21:15"), [towards(P228, heading(P228, SLOPE_E[:2]), 70)], h=heading(SLOPE_E[:2], P228), state="firing", moving="charge")
+lose("jinf", D(21, "21:15"), D(21, "21:45"), 60)
+at("jinf", D(21, "21:45"), state="rout"); at("jinf", D(21, "21:50"), state="hidden")
 
 # ---- naval gunfire and air strikes [note §6.3] ----
 def gunfire(name, p, spread, t0, t1, salvo=4): features.append(dict(type="gunfire", name=name, at=[round(p[0]), round(p[1])], spread=spread, salvo=salvo, **{"from": t0, "until": t1}))
@@ -444,7 +536,7 @@ gunfire("Naval gunfire on the Quarry", off(P['quarry'], 40, 120), 200, D(19, "11
 gunfire("Naval gunfire on Suribachi, D+1", towards(SUMMIT, 0, 260), 220, D(20, "07:30"), D(20, "08:30"))
 gunfire("Naval gunfire for 1/28", towards(SUMMIT, 290, 280), 180, D(21, "08:25"), D(21, "12:00"))
 def airstrike(name, p, spread, h, t0, t1): features.append(dict(type="airstrike", name=name, at=[round(p[0]), round(p[1])], spread=spread, h=h, **{"from": t0, "until": t1}))
-airstrike("Corsairs on the beaches", ashore("RED 2", 0.5, 150), 700, 50, D(19, "08:00"), D(19, "08:25"))
+airstrike("Corsairs on the beaches", ashore("RED 2", 0.5, 150), 700, 50, D(19, "08:05"), D(19, "08:25"))  # 08:05 to 08:25 [BAR p. 49]
 airstrike("Air strike on Suribachi's foot", towards(SUMMIT, 0, 300), 250, 90, D(21, "07:40"), D(21, "08:20"))
 
 # ---- weather: cold rain on D+1, from noon on D+2, harder on D+3 [CI; GS; INF on the hours] ----
@@ -483,10 +575,11 @@ def strength(id, t): return next((k["strength"] for k in reversed(KEYS[id]) if s
 # The figures the note gives
 def lost(ids, t0, t1): return sum(strength(i, t0) - strength(i, t1) for i in ids)
 R28 = ("b128", "b228", "b328")
-assert lost(R28, D(19, "09:00"), D(19, "23:59")) == 400, "the 28th's D-day 400 [CI]"
-assert lost(R28, D(20, "00:00"), D(23, "14:00")) == 519, "the 28th's 519 from D+1 to D+4 [GS]"
-assert lost(R28, D(21, "00:00"), D(21, "23:59")) == 187 and lost(R28, D(22, "06:30"), D(22, "23:59")) == 100, "D+2 34 killed, 153 wounded [GS]; D+3 100 [ROW]"
-assert strength("b325", D(19, "18:00")) == 900 - 522, "3/25: 22 officers and 500 men by nightfall [CI]"
+assert lost(R28, D(19, "09:00"), D(19, "23:59")) == 385, "the 28th's D-day 385 [GS p. 545]"
+assert lost(R28, D(20, "00:00"), D(23, "14:00")) == 519, "the 28th's 519 from D+1 to D+4 [GS p. 545]"
+assert lost(R28, D(20, "00:00"), D(20, "23:59")) == 162, "D+1: 2 officers killed and 6 wounded, 27 men killed and 127 wounded [BAR p. 71]"
+assert lost(R28, D(21, "00:00"), D(21, "23:59")) == 187, "D+2: 34 killed and 153 wounded [GS p. 536]"
+assert strength("b325", D(19, "18:00")) == BN - 522, "3/25: 22 officers and 500 men by nightfall [CI]"
 assert strength("c5tk", D(21, "12:00")) == 7, "seven tanks of C Company [GS]"
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
@@ -525,39 +618,39 @@ CHAPTERS = [
      (-300, -700), 3600, 300, "06:40"),
     (D(19, "08:30"), "The run-in", "Bombers, rocket ships and carrier planes, then Marine Corsairs strafing low along the beaches. The tractors cross the line of departure 4,000 yards out on time: 68 armored amtracs lead 380 troop-carrying LVTs on an easy 30-minute run, under a rolling barrage. There is no reef.",
      (-200, -700), 3000, 60, "08:30"),
-    (D(19, "09:02"), "H-hour", "The waves hit the beach within two minutes of H-hour. 1/28 and 2/28 land on Green, 2/27 and 1/27 on Red, 1/23 and 2/23 on Yellow, 1/25 on Blue 1, and 3/25 fifteen minutes later beside it. The soft black sand and the terraces stop the wheels; within minutes 6,000 Marines are ashore.",
+    (D(19, "09:02"), "H-hour", "The waves hit the beach within two minutes of H-hour. 1/28 lands on Green, with 2/28 behind it from 09:35, 2/27 and 1/27 on Red, 1/23 and 2/23 on Yellow, 1/25 on Blue 1, and 3/25 fifteen minutes later beside it. The soft black sand and the terraces stop the wheels; within minutes 6,000 Marines are ashore.",
      (-200, -650), 2600, 30, "09:02"),
     (D(19, "10:00"), "Kuribayashi's guns", "Shortly after 10:00, with the beaches crowded, the guns on the heights open together: artillery, mortars and rockets registered on every beach, and fire from Suribachi on the left and the Quarry on the right. The garrisons fire from their caves and do not come out.",
      (-300, -600), 2800, 60, "10:00"),
-    (D(19, "10:35"), "Across the neck", "At 10:35 Lt. Frank Wright and a few men of B Company, 1/28, reach the west side of the island, 700 yards from Green Beach, as the strongpoints along the base of Suribachi spring to life. Iwo Jima is cut in two. 1/28 is disorganised by its rush.",
+    (D(19, "10:35"), "Across the neck", "At 10:35 men of B Company, 1/28, reach the western shore, 700 yards across from Green Beach, as the strongpoints along the base of Suribachi spring to life. The island is cut in two.",
      (-1300, -650), 1000, 60, "10:35"),
-    (D(19, "11:50"), "The airfield's edge", "Before noon the 27th Marines reach the southern and western edges of the first airfield. The 23d meets two huge concrete pillboxes past the second terrace and claws several hundred yards toward the airstrip. On the right, 1/25 has gained 300 yards and 3/25 is fighting up the cliffs of the Rock Quarry.",
+    (D(19, "11:50"), "The airfield's edge", "Before noon the 27th Marines reach the southern and western edges of the first airfield. The 23d meets two huge concrete pillboxes past the second terrace and claws several hundred yards toward the airstrip. On the right, 1/25 has gained 300 yards and 3/25 is fighting up the cliffs of the Rock Quarry. At 11:30 3/27 lands and follows 2/27, and Company C's tanks come ashore on Red 1.",
      (150, -250), 1900, 120, None),
-    (D(19, "12:10"), "3/28 lands", "Released at 10:39, 3/28 lands on Green at 12:10 and loses many men crossing the beach. Another battalion is needed on the right of 2/28 to face Suribachi.",
+    (D(19, "12:10"), "3/28 lands", "At 12:10 3/28 is ordered ashore on Green. Its boats leave ten minutes later, and all of it is ashore by 13:06. It goes into the line beside 2/28, facing Suribachi.",
      (-1150, -950), 1000, 60, "12:10"),
-    (D(19, "14:00"), "The reserves", "Rockey called in the 26th Marines after noon, and Cates orders two battalions of the 24th Marines ashore at 14:00. The artillery follows: the 13th and 14th Marines get batteries in place before dark, though DUKWs swamp with their howitzers.",
+    (D(19, "14:00"), "The reserves", "The 26th Marines, released to the 5th Division at 09:55, land over Red 1 a battalion at a time: 1/26 is ashore by 15:00 and the regiment by 17:32. Cates orders two battalions of the 24th Marines ashore at 14:00; 2/24 is ashore by 16:50 and 1/24 by 17:00. The artillery follows: the 13th and 14th Marines get batteries in place before dark, though DUKWs swamp with their howitzers.",
      (-100, -500), 2400, 120, "14:00"),
-    (D(19, "15:45"), "Toward Suribachi", "At 15:45 2/28 and 3/28 are ordered to attack south and seize Suribachi. They make negligible gains against strong opposition. 3/25 reaches the top of the Quarry cliffs by nightfall, having lost 22 officers and 500 men.",
+    (D(19, "15:45"), "Toward Suribachi", "2/28 and 3/28 are to attack south toward Suribachi at 15:45, but it is too late in the day. 2/28 goes forward about 17:00, gains about 150 yards and pulls back to tie in with 3/28. On the right, 3/25's L Company reaches the top of the Quarry at about 18:30; the battalion has lost 22 officers and 500 men.",
      (-1350, -1000), 1100, 120, "15:45"),
-    (D(19, "17:45"), "The first night", "Sunset. The day has cost 2,420 men; 30,000 Marines are ashore, and the 28th alone lost nearly 400 cutting the neck. All night the shells and mortars fall on the beaches. Lt. Col. Ralph Haas of 1/23 is killed in his hole. There is no counterattack.",
+    (D(19, "17:45"), "The first night", "Sunset. The day has cost 2,420 men; 30,000 Marines are ashore, and the 28th alone lost 385 cutting the neck. All night the shells and mortars fall on the beaches. Lt. Col. Ralph Haas of 1/23 is killed in his hole. Shortly after 23:00 a barge with 39 Japanese tries to land on the west coast; 1/28's riflemen kill them all. There is no counterattack.",
      (-300, -500), 3200, 600, None),
-    (D(20, "08:30"), "The foot of the mountain", "20 February, D+1, in a cold rain. At 08:30 the 28th attacks Suribachi, 2/28 on the left and 3/28 on the right, 1/28 in reserve. The tanks take most of the morning to service. The regiment overruns 40 strongpoints and gains about 200 yards, a Marine lost for every yard. A tank's round kills Colonel Atsuchi at a cave entrance; his garrison stays underground.",
+    (D(20, "08:30"), "The foot of the mountain", "20 February, D+1, in a cold rain. At 08:30 the 28th attacks Suribachi, 2/28 on the left and 3/28 on the right, 1/28 in reserve. The tanks take most of the morning to service and come forward at 11:00. The regiment closes nearly 40 caves and gains about 200 yards for 162 casualties. Colonel Atsuchi is killed this day or the next; his garrison stays underground.",
      (-1550, -1150), 950, 300, "08:30"),
-    (D(20, "13:00"), "Across the airfield", "North of the neck, 1/26 and 3/27 force their way across the western runways under air bursts, and the 23d completes the capture of the airstrip, 800 yards on. On the right the 25th and 1/24 fight above the Quarry; late in the day 1/24 breaks through along the cliffs, then loses 11 men to a US air strike and 90 to an unidentified ship's salvos.",
-     (0, 600), 1900, 300, None),
+    (D(20, "13:00"), "Across the airfield", "North of the neck, 1/26 and 3/27 advance 800 yards over the open ground west of the airfield and dig in from its north-west edge to the coast. The 23d crosses the airfield, about 500 yards. On the right the 25th and 1/24 fight above the Quarry; late in the day 1/24 breaks through along the cliffs, then loses 11 men to a US air strike and 90 to an unidentified ship's salvos.",
+     (-50, 450), 2400, 300, None),
     (D(21, "08:25"), "Three battalions abreast", "21 February, D+2. After air strikes and artillery, the 28th attacks at 08:25: 1/28 on the west coast, 3/28 in the centre, 2/28 on the east, with seven tanks of C Company. By evening 1/28 is halfway round the mountain on the western shore, 2/28 down its eastern base and 3/28 facing the volcano: 1,000, 650 and 500 yards, for 34 killed and 153 wounded.",
      (-1650, -1350), 950, 300, "08:25"),
-    (D(21, "11:30"), "The 21st Marines land", "At 11:30 the 3d Division's 21st Marines are ordered ashore over the Yellow beaches, attached to the 4th Division. A cold rain begins in the afternoon.",
+    (D(21, "11:30"), "The 21st Marines land", "At 11:30 the 3d Division's 21st Marines are ordered ashore over the Yellow beaches, attached to the 4th Division. They land through the afternoon, all ashore by 18:00, in a 19-knot wind and six-foot surf.",
      (200, -200), 1700, 300, "11:30"),
-    (D(22, "05:50"), "The dawn infiltration", "22 February, D+3. At first light Japanese try to infiltrate the lines of 2/28 and 3/28 and are beaten off. How many is not recorded. The Suribachi garrison stays underground.",
-     (-1600, -1400), 750, 60, None),
-    (D(22, "08:35"), "The shoulder of the mountain", "At 08:35 the 28th resumes the attack, three battalions abreast, in harder rain. It reaches the shoulder of Suribachi at all points, and late in the day patrols of 1/28 and 2/28 meet at Tobiishi Point, at the island's southern tip. The regiment loses 100 men. North, the 21st Marines relieve the 23d and gain 200 yards.",
-     (-1700, -1650), 950, 300, "08:35"),
-    (D(23, "08:00"), "Schrier's patrol", "23 February, D+4. At 08:00 Lt. Harold Schrier leads 40 men of 2/28's E Company up the steep north face, ordered to secure the crater and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island and from the ships.",
+    (D(21, "21:00"), "The night infiltrations", "After dark Japanese twice try to infiltrate the 28th's lines. The mortar men kill some 60 in front of 2/28, and C Company kills 28 moving north along the western beach. The Suribachi garrison stays underground.",
+     (-1500, -1620), 750, 60, None),
+    (D(22, "08:45"), "The shoulder of the mountain", "22 February, D+3. The 28th resumes the attack, three battalions abreast, in a cold, driving rain. It reaches the shoulder of Suribachi at all points, and patrols from the east and west coasts meet at Tobiishi Point, the island's southern tip. By 16:30 the mountain is surrounded but for 400 yards of the west coast. North, the 21st Marines relieve the 23d and gain 200 yards.",
+     (-1700, -1650), 950, 300, None),
+    (D(23, "08:00"), "Schrier's patrol", "23 February, D+4. At 08:00 Lt. Harold Schrier assembles 40 men of 2/28's E Company to climb the steep north face, ordered to secure the crater and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island and from the ships.",
      (-1600, -1450), 550, 60, "08:00"),
     (D(23, "10:20"), "The flag", "At 10:20 the Stars and Stripes go up on the summit. Cheers carry across the island and the ships sound their whistles. Lowery, who photographed it, is at once in a firefight with a couple of Japanese.",
      (-1620, -1520), 450, 60, "10:20"),
-    (D(23, "13:15"), "The second flag", "About three hours later a larger flag from LST 779, beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The 28th has taken Suribachi in three days, for more than 500 men on top of nearly 400 on D-day; the battle has another month to run.",
+    (D(23, "13:15"), "The second flag", "About three hours later a larger flag from LST 779, beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The 28th has taken Suribachi in three days, for more than 500 men on top of 385 on D-day; the battle has another month to run.",
      (-1450, -1400), 950, 120, None),
 ]
 events = [dict(t=t, title=a, text=b, at=[round(at_[0]), round(at_[1])], view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
@@ -570,16 +663,17 @@ for e in events:  # without `when` the card speaks the nearest hour, so it must 
 assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
 
 OUTCOME = {"result": "The 28th Marines took Mount Suribachi on 23 February; the battle for Iwo Jima went on until late March", "losses": [
-    ["us", "2,420 in V Amphibious Corps on D-day: 501 killed, 1,755 wounded, 47 dead of wounds, 18 missing and 99 combat fatigue. The 28th Marines lost nearly 400 crossing the neck on D-day and 519 more from 20 to 23 February. 3/25 lost 22 officers and 500 men at the Quarry on D-day."],
-    ["japan", "Most of Atsuchi's 2,000 on Suribachi were killed by 23 February; Atsuchi himself on the 20th. Their number is not recorded."]],
+    ["us", "2,420 in V Amphibious Corps on D-day: 501 killed, 1,755 wounded, 47 dead of wounds, 18 missing and 99 combat fatigue. The 28th Marines lost 385 crossing the neck on D-day and 519 more from 20 to 23 February (Bartley gives 510). 3/25 lost 22 officers and 500 men at the Quarry on D-day."],
+    ["japan", "1,231 of Suribachi's garrison were counted dead by 23 February, and hundreds more were sealed inside caves and blockhouses. Atsuchi died on the 20th or 21st."]],
     "note": "The garrisons fought from caves and tunnels and are drawn as the cave mouths they fired from, not as counters. Times are the record's; no source read names the zone, and the replay takes them as UTC+9. The fight for the rest of the island, off this map, lasted until 26 March."}
 SOURCES = [
     "Joseph H. Alexander, <i>Closing In: Marines in the Seizure of Iwo Jima</i> (Marines in World War II Commemorative Series, USMC History and Museums Division, 1994), read in its <a href='https://github.com/GITenberg/Closing-In-Marines-in-the-Seizure-of-Iwo-Jima_49080' target='_blank'>Project Gutenberg text</a>: the plan, the landing, the guns at 10:00, the neck, the reserves, Suribachi's defences and garrison, D+1 to D+4, the flags, and D-day's losses. Its maps by E. L. Wilson (Landing Plan; VAC Front Lines D-Day with the 28th's lines for D+1 to D+3; Japanese Defense Sectors) were georeferenced to the ground within 100 to 150 m.",
-    "The 28th Marines' D-day report, transcribed in <a href='https://www.recordsofwar.com/iwojimahistory/daily/Dday.htm' target='_blank'>The Iwo Jima Operation's daily summaries</a> (recordsofwar.com), with D+3: 09:02 on Green, 10:35 at the west side, 3/28's 12:10 landing, the 15:45 attack, the D+3 attack at 08:35, the dawn infiltration and the day's losses. Read through search summaries.",
-    "George W. Garand and Truman R. Strobridge, <a href='https://www.ibiblio.org/hyperwar/USMC/IV/USMC-IV-VI-5.html' target='_blank'><i>Western Pacific Operations</i></a> (History of U.S. Marine Corps Operations in World War II, vol. IV, 1971), Part VI: the D+1 and D+2 attacks, the battalions' gains and losses on 21 February, C Company's seven tanks, the 21st Marines' landing, the 519 casualties. Read through search summaries.",
-    "Whitman S. Bartley, <a href='https://www.ibiblio.org/hyperwar/USMC/USMC-M-IwoJima/index.html' target='_blank'><i>Iwo Jima: Amphibious Epic</i></a> (1954), and the Naval History and Heritage Command's <a href='https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-042/h-042-1.html' target='_blank'>H-Gram 042</a>: the bombardment at 06:40, the Japanese strength, the patrols of 23 February. Read through search summaries.",
+    "Whitman S. Bartley, <a href='https://www.ibiblio.org/hyperwar/USMC/USMC-M-IwoJima/index.html' target='_blank'><i>Iwo Jima: Amphibious Epic</i></a> (USMC Historical Branch, 1954), read in full on HyperWar: chapters 1 to 5 and Appendices II to VI. The bombardment at 06:40, the first wave at 09:02, 3/28's and the reserves' landings, the 26th's release at 09:55, 2/24, 1/24 and 3/24, L/3/25 on the Quarry at 18:30, the barge at 23:15, the D+1 attack and its 162 casualties, the corps' attacks on D+1 to D+4 and their hours, the night infiltrations of 21 to 22 February, the ring round Suribachi by 16:30 on 22 February, the patrols and the flag at 10:20 on the 23rd, and the Japanese order of battle. Its map IV, \"Progress of the Attack, VAC Front Lines D-Day--D-plus 5\", was georeferenced within about 150 m: Airfield No. 1 and the corps' lines north of the neck for D+1 to D+4 are traced from it.",
+    "George W. Garand and Truman R. Strobridge, <a href='https://www.ibiblio.org/hyperwar/USMC/IV/index.html' target='_blank'><i>Western Pacific Operations</i></a> (History of U.S. Marine Corps Operations in World War II, vol. IV, 1971), read in full on HyperWar: Part VI chapters 4 to 6 and Appendices F and G. 2/28 at 09:35, B Company at the west shore at 10:35, the 15:45 attack called off, C Company's tanks at 11:30, the 13th and 14th Marines' batteries, the 28th's D-day 385 and its 519 from D+1 to D+4, the D+2 gains and losses, the 21st Marines' landing, the 1,231 Japanese dead counted, and the battalion commanders [App. G]. Each battalion is drawn at the table-of-organization strength of 918, 37 officers and 881 men [App. F], not a landing strength, which no source read gives.",
+    "Samuel Eliot Morison, <a href='https://www.ibiblio.org/hyperwar/USN/USN-Ops-XIV/USN-XIV-3.html' target='_blank'><i>Victory in the Pacific, 1945</i></a> (History of United States Naval Operations in World War II, vol. XIV, 1960), chapter 3, read on HyperWar: the bombardment at 06:40, \"Land the Landing Force\" at 06:45, the line of departure 4,000 yards out, the first wave away at 08:30 and H-hour.",
+    "The 28th Marines' D-day and D+3 reports, transcribed in <a href='https://www.recordsofwar.com/iwojimahistory/daily/Dday.htm' target='_blank'>The Iwo Jima Operation's daily summaries</a> (recordsofwar.com), read only through search summaries: the hour of the 28th's attack on 22 February, 08:35, which the books do not give.",
     "Terrain: " + T["source"] + ", 30 m. A surface model of 2010 to 2015. The island has risen since 1945; the coast is drawn where the 1945 map puts it, and the land the sea has given up since is drawn as sea. Heights near the coast are today's.",
-    "Placed by inference, not from the sources: every cave mouth (no source read places a single one); the beaches' landing craft counts and forming-up times; the reserves' and artillery's landing times and beaches; the other regiments' positions after D-day, from the yards they gained; battalion strengths of 900; the dawn infiltrators' number. 3/27's beach is Red 2 here; Closing In says Blue.",
+    "Placed by inference, not from the sources: every cave mouth (no source read places a single one); the beaches' landing craft counts and forming-up times; the first boats' hours of 1/24, 3/24, 2/26, 3/26 and 2/14; each battalion's place along its regiment's stretch of the day's line, the reserves 200 to 400 m behind, and how each day's advance ran between the recorded hours; 2/24 drawn leading the 23d's attack on 20 February and relieving 1/25 on the 23rd; 1/27 as the 27th's third battalion on line on 21 February; the hour of the night infiltration; the split of the 28th's 170 casualties between 22 and 23 February. 3/27's beach is not recorded; Red 1 behind 2/27 is inferred. Battalion strengths are the table of organization's 918. The northern regiments' lines after D-day are traced from Bartley's map IV, within about 150 m.",
 ]
 battle = dict(
     id="iwo-jima", name="Iwo Jima", date="1945-02-19", dateText="19 to 23 February 1945", place="Iwo Jima, Volcano Islands, Japan",
