@@ -63,8 +63,10 @@ def read_tiff(buf):
 def fetch(lat, lon, half, cols):
     dlat = half / 111320.0
     dlon = half / (111320.0 * math.cos(math.radians(lat)))
+    # adjustAspectRatio=false: without it the service keeps pixels square in degrees and widens the latitude span
+    # by 1/cos(lat), which squeezes the grid north-south.
     q = dict(bbox=f"{lon-dlon},{lat-dlat},{lon+dlon},{lat+dlat}", bboxSR=4326, imageSR=4326,
-             size=f"{cols},{cols}", format="tiff", pixelType="F32", noData=0,
+             size=f"{cols},{cols}", format="tiff", pixelType="F32", noData=0, adjustAspectRatio="false",
              interpolation="RSP_BilinearInterpolation", f="image")
     with urllib.request.urlopen(SERVICE + "?" + urllib.parse.urlencode(q), timeout=120) as r:
         w, h, z = read_tiff(r.read())

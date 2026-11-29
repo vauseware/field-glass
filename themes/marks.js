@@ -86,3 +86,13 @@ export function vehicles(ctx, U, room, draw) {
   const gap = D.length > 2 ? Math.hypot(D[2] - D[0], D[3] - D[1]) : room, step = Math.max(1, Math.ceil(room / Math.max(gap, 0.5))) * 2;
   for (let i = 0; i < D.length; i += step) { ctx.save(); ctx.translate(D[i], D[i + 1]); ctx.rotate(U.a); draw(); ctx.restore(); }
 }
+// Where a ship unit's hulls lie in line ahead down its body, in its own frame: the lead ship's bow at y = -2, the line
+// running back to y = h + 1, a place for each ship. Each hull is at least `min` px long, so a lone ship reads at map scale,
+// and where hulls would overlap only every second or third is drawn, as vehicles() thins tanks. { len, bows (the y of each
+// drawn hull's bow, its stern len further back), end (where the last drawn ends) }.
+export function hullPlan(U, min) {
+  const n = Math.max(1, Math.round(U.p.strength)), slot = (U.h + 3) / n, len = Math.max(min, slot / 1.4), step = Math.ceil((len * 1.2) / slot);
+  const bows = [];
+  for (let i = 0; i < n; i += step) bows.push(-2 + i * slot);
+  return { len, bows, end: bows.at(-1) + len };
+}

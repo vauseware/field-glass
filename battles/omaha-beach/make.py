@@ -317,14 +317,14 @@ OOB = [
     ("r115_3", "us", "3/115", "3rd Battalion, 115th Infantry", "Col. Eugene N. Slappey, regiment", "infantry", 870, {}),
     ("r26_2", "us", "2/26", "2nd Battalion, 26th Infantry", "Col. John F. R. Seitz, regiment", "infantry", 870, {}),
     ("r26_3", "us", "3/26", "3rd Battalion, 26th Infantry", "Col. John F. R. Seitz, regiment", "infantry", 870, {}),
-    # Fire Support Group "O": destroyers, each drawn with four guns
-    ("dd_mccook", "us", "McCook", "USS McCook, destroyer, supporting the 29th Division", "", "artillery", 60, dict(guns=4)),
-    ("dd_carmick", "us", "Carmick", "USS Carmick, destroyer, supporting the 29th Division", "", "artillery", 60, dict(guns=4)),
-    ("dd_frankford", "us", "Frankford", "USS Frankford, destroyer, the squadron's flagship, supporting the 1st Division", "Capt. Harry Sanders, squadron", "artillery", 60, dict(guns=4)),
-    ("dd_doyle", "us", "Doyle", "USS Doyle, destroyer, supporting the 1st Division", "", "artillery", 60, dict(guns=4)),
-    ("dd_harding", "us", "Harding", "USS Harding, destroyer, supporting the 1st Division", "", "artillery", 60, dict(guns=4)),
-    ("dd_baldwin", "us", "Baldwin", "USS Baldwin, destroyer, supporting the 1st Division", "", "artillery", 60, dict(guns=4)),
-    ("dd_emmons", "us", "Emmons", "USS Emmons, destroyer, supporting the 1st Division", "", "artillery", 60, dict(guns=4)),
+    # Fire Support Group "O": destroyers of 106 m, each drawn with four guns
+    ("dd_mccook", "us", "McCook", "USS McCook, destroyer, supporting the 29th Division", "", "ship", 1, dict(guns=4, length=106)),
+    ("dd_carmick", "us", "Carmick", "USS Carmick, destroyer, supporting the 29th Division", "", "ship", 1, dict(guns=4, length=106)),
+    ("dd_frankford", "us", "Frankford", "USS Frankford, destroyer, the squadron's flagship, supporting the 1st Division", "Capt. Harry Sanders, squadron", "ship", 1, dict(guns=4, length=106)),
+    ("dd_doyle", "us", "Doyle", "USS Doyle, destroyer, supporting the 1st Division", "", "ship", 1, dict(guns=4, length=106)),
+    ("dd_harding", "us", "Harding", "USS Harding, destroyer, supporting the 1st Division", "", "ship", 1, dict(guns=4, length=106)),
+    ("dd_baldwin", "us", "Baldwin", "USS Baldwin, destroyer, supporting the 1st Division", "", "ship", 1, dict(guns=4, length=106)),
+    ("dd_emmons", "us", "Emmons", "USS Emmons, destroyer, supporting the 1st Division", "", "ship", 1, dict(guns=4, length=106)),
     # Germans: the 916th Grenadier Regiment's coast defence sector 2, with III./726 attached, and its reserves
     ("wn60", "german", "WN 60", "Widerstandsnest 60 at F-1: a 7.5 cm gun, mortars, a 2 cm Flak 38 (40 men drawn)", "", "artillery", 40, dict(guns=1)),
     ("wn61", "german", "WN 61", "Widerstandsnest 61 on Fox Green: an 8.8 cm gun (more than 20 men)", "", "artillery", 20, dict(guns=1)),
@@ -475,15 +475,12 @@ cross("t745b", "16:31", "16:50"); move("t745b", "19:00", along(SHINGLE, last("t7
 # division's sectors. Which two closed in is not recorded either: drawn as Carmick and Doyle, which went to 800 yards.
 STATIONS = {"dd_mccook": ((-3300, 2350), 1500), "dd_carmick": (BOUNDS[1], 2000), "dd_harding": ((400, 200), 2500), "dd_frankford": ((1300, -300), 2100),
             "dd_baldwin": ((1950, -620), 2700), "dd_doyle": ((2600, -720), 1800), "dd_emmons": ((3700, -1080), 2300)}
-for id, (p, w) in STATIONS.items():
-    st = to_line(p, w); appear(id, START, st, heading(st, p))
+for id, (p, w) in STATIONS.items():  # on station each lies along the shore, its bow to the east
+    st = to_line(p, w); appear(id, START, st, ALONG)
     fire(id, "05:50", "06:27"); at(id, "08:00", state="firing")
-    if id in ("dd_carmick", "dd_doyle"):
-        close = to_line(p, 900); go(id, "10:00", "10:06", [close], h=heading(close, p), state="firing", moving="firing")
-        go(id, "11:00", "11:06", [st], h=heading(st, p), state="firing", moving="firing")
-        for a, b, c in (("05:30", "10:00", st), ("10:06", "11:00", close), ("11:06", END, st)):
-            features.append(dict(type="ship", poly=hull(c, ALONG, 106, 11), **{"from": a, "until": b}))
-    else: features.append(dict(type="ship", poly=hull(st, ALONG, 106, 11), **{"from": START}))
+    if id in ("dd_carmick", "dd_doyle"):  # in and out bow first, lying along the shore again at each end
+        close = to_line(p, 900); go(id, "10:00", "10:06", [close], h=ALONG, state="firing", moving="firing")
+        go(id, "11:00", "11:06", [st], h=ALONG, state="firing", moving="firing")
     at(id, "14:00", state="line")
 AFLOAT = {id: END for id in STATIONS} | {"t741dd": "06:29"}
 

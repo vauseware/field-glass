@@ -10,7 +10,7 @@ AX = 51                                   # ridge axis bearing; s = metres from 
 A = (math.sin(math.radians(AX)), math.cos(math.radians(AX)))
 P = (A[1], -A[0])                         # unit vector to the south-east, perpendicular to the ridge
 S0 = (-218, -185)
-CREST = [(-60, -45), (0, -40), (50, -20), (100, 0), (350, 0), (400, 25), (450, 40), (600, 40)]  # crest offset from the axis, from the DEM
+CREST = [(-60, -12), (0, -12), (50, 0), (100, 5), (200, 10), (300, 0), (400, 5), (450, 20), (500, 30)]  # crest offset from the axis, from the DEM
 def dc(s):
     for (s1, d1), (s2, d2) in zip(CREST, CREST[1:]):
         if s <= s2: return d1 + (d2 - d1) * max(0, s - s1) / (s2 - s1)
@@ -109,10 +109,10 @@ battle = dict(
     sides=dict(patriot=dict(name="Patriots (Campbell)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                loyalist=dict(name="Loyalists (Ferguson)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
     features=[dict(type="road", name="Colonial road", pts=ROAD),
-              dict(type="creek", name="Buck Hill Branch", pts=[(-189, 96), (-92, 136), (20, 160), (132, 176), (300, 225), (450, 375), (600, 525), (720, 720), (820, 900)]),
-              dict(type="creek", name="stream on the south side", pts=[(90, -290), (240, -380), (375, -450), (450, -675), (525, -750), (675, -900)]),
+              dict(type="creek", name="Buck Hill Branch", pts=[(-169, 144), (-106, 204), (-69, 219), (31, 181), (194, 196), (306, 281), (441, 419), (494, 519), (586, 594), (639, 831), (689, 931), (744, 994)]),
+              dict(type="creek", name="stream on the south side", pts=[(94, -381), (169, -469), (319, -519), (391, -559), (424, -644), (434, -756), (494, -819), (526, -906), (581, -994)]),
               dict(name="Colonial road to the Ridge Road", at=[-760, 250], rot=-12), dict(name="to Yorkville", at=[720, -800], rot=75),
-              dict(name="Hambright's Gap", at=[260, 300]), dict(name="Buck Hill Branch", at=[520, 470], rot=45), dict(name="Centennial Monument (1880)", at=[-250, -230]),
+              dict(name="Hambright's Gap", at=[260, 300]), dict(name="Buck Hill Branch", at=[520, 575], rot=45), dict(name="Centennial Monument (1880)", at=[-250, -230]),
               dict(name="U.S. Monument (1909)", at=[44, 50]), dict(name="Ferguson fell", at=[200, 100]), dict(name="Ferguson's grave", at=[215, 30]),
               dict(name="Chronicle fell", at=[260, 190]), dict(name="Hoover monument", at=[-411, -130]), dict(name="Visitor Center", at=[354, -140]),
               dict(name="horses left here", at=[-650, 150]), dict(name="Ferguson's camp and wagons", at=[118, 126])],

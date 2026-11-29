@@ -69,15 +69,17 @@ def label_on(p, q, off=0):  # a label rotated along the line p-q at p, `off` met
 
 # ---- the river ----
 # Both banks are traced from the 3DEP DEM's hydro-flattened river surface (0.1 to 0.3 m west of x 2100, 3.0 to 3.2 m
-# east of it, a later survey), every 225 m, and run on past the map's edges. The river is 690 m across at the line.
-NBANK = [(-4650, 1594), (-4489, 1530), (-4264, 1440), (-4039, 1350), (-3814, 1170), (-3589, 1080), (-3364, 1012), (-3139, 878), (-2914, 765), (-2689, 630),
-         (-2464, 495), (-2239, 360), (-2014, 202), (-1789, 45), (-1564, -68), (-1339, -202), (-1114, -360), (-889, -472), (-664, -585), (-439, -698), (-214, -788),
-         (11, -922), (236, -990), (461, -1080), (686, -1148), (911, -1192), (1136, -1238), (1361, -1282), (1586, -1305), (1811, -1372), (2261, -1418), (2486, -1350),
-         (2711, -1350), (2936, -1282), (3161, -1282), (3386, -1328), (3611, -1372), (3836, -1395), (4061, -1418), (4286, -1440), (4650, -1476)]
-SBANK = [(-4650, 859), (-4489, 810), (-4264, 742), (-4039, 630), (-3814, 518), (-3589, 382), (-3364, 248), (-3139, 90), (-2914, -45), (-2689, -180), (-2464, -315),
-         (-2239, -428), (-2014, -562), (-1789, -720), (-1564, -878), (-1339, -990), (-1114, -1102), (-889, -1215), (-664, -1328), (-439, -1418), (-214, -1508),
-         (11, -1598), (236, -1688), (461, -1755), (686, -1822), (911, -1868), (1136, -1890), (1361, -1912), (1586, -1912), (1811, -1890), (2261, -1958), (2486, -1958),
-         (2711, -1958), (2936, -1935), (3161, -1912), (3386, -1935), (3611, -1958), (3836, -2002), (4061, -2025), (4286, -2070), (4650, -2143)]
+# east of it, a later survey), every 225 m, and run on past the map's edges. The river is about 710 m across at the line.
+NBANK = [(-4650, 1839), (-4489, 1766), (-4264, 1662), (-4039, 1558), (-3814, 1350), (-3589, 1246), (-3364, 1168), (-3139, 1013), (-2914, 883), (-2689, 727),
+         (-2464, 571), (-2239, 415), (-2014, 233), (-1789, 52), (-1564, -78), (-1339, -233), (-1114, -415), (-889, -545), (-664, -675), (-439, -805),
+         (-214, -909), (11, -1064), (236, -1142), (461, -1246), (686, -1325), (911, -1376), (1136, -1429), (1361, -1479), (1586, -1506), (1811, -1583),
+         (2261, -1636), (2486, -1558), (2711, -1558), (2936, -1479), (3161, -1479), (3386, -1533), (3611, -1583), (3836, -1610), (4061, -1636), (4286, -1662),
+         (4650, -1703)]
+SBANK = [(-4650, 991), (-4489, 935), (-4264, 856), (-4039, 727), (-3814, 598), (-3589, 441), (-3364, 286), (-3139, 104), (-2914, -52), (-2689, -208),
+         (-2464, -364), (-2239, -494), (-2014, -649), (-1789, -831), (-1564, -1013), (-1339, -1142), (-1114, -1272), (-889, -1402), (-664, -1533), (-439, -1636),
+         (-214, -1740), (11, -1844), (236, -1948), (461, -2025), (686, -2103), (911, -2156), (1136, -2181), (1361, -2206), (1586, -2206), (1811, -2181),
+         (2261, -2260), (2486, -2260), (2711, -2260), (2936, -2233), (3161, -2206), (3386, -2233), (3611, -2260), (3836, -2310), (4061, -2337), (4286, -2389),
+         (4650, -2473)]
 # The line meets the 1815 bank at A, 200 ft beyond the park's river edge by the National Register nomination; the river
 # has taken that strip since, with Batteries 1 to 3 and the redoubt. Along the canal U runs inland and V downstream,
 # toward the British.
@@ -139,21 +141,21 @@ PLACES = {  # OpenStreetMap, and the historical marker in the median of St. Bern
 P = {k: M(*v) for k, v in PLACES.items()}
 DLR = P['delaronde']
 VILLERE = (3400, -450)                   # "about 1-1/2 miles east of the De La Ronde Oaks", under the refinery; within 600 m
-MOUTH = (3420, -1260)                    # where Villeré's canal, cut through on 6 January, meets the river
-LANDING = (4300, -2150)                  # Thornton's landing, "about a thousand yards" below the canal's mouth
+MOUTH = (3420, -1454)                    # where Villeré's canal, cut through on 6 January, meets the river
+LANDING = (4300, -2481)                  # Thornton's landing, "about a thousand yards" below the canal's mouth
 MACARTY = line(103, 180)                 # Jackson's headquarters, 180 m behind Battery 2; within 200 m
 REDOUBT = (A[0] + 45 * V[0] + 18 * U[0], A[1] + 45 * V[1] + 18 * U[1])  # on the bank in front of the line's right
 BATT_D = [21, 103, 149, 167, 341, 374, 548, 603]  # Latour's distances from the bank, metres
-R0 = (-1790, -728)                       # Morgan's line meets the river, by the Jourdan plaque, 200 m in
+R0 = (-1790, -840)                       # Morgan's line meets the river, by the Jourdan plaque, 200 m in
 def mline(s, f=0): return (R0[0] - s * U[0] + f * V[0], R0[1] - s * U[1] + f * V[1])  # s m back from the river along Raguet's canal
-PATTERSON = (-1930, -680)                # "behind the levee in front of Jourdan's plantation", behind Morgan's line; within 400 m
-PICKET = (-380, -1540)                   # Arnaud's picket, "about a mile below Morgan's line"; within 500 m
+PATTERSON = (-1930, -785)                # "behind the levee in front of Jourdan's plantation", behind Morgan's line; within 400 m
+PICKET = (-380, -1777)                   # Arnaud's picket, "about a mile below Morgan's line"; within 500 m
 ROAD_E, ROAD_W, LEVEE = offset(BANK, 50), offset(SBANK, -50), offset(BANK, 20)
 def road(a, b, R=ROAD_E): return stretch(R, a, b)
 def on_road(x, R=ROAD_E): return point(R, proj(R, (x, next(p[1] for p in R if p[0] >= x))))[0]
 ENTRY_E, ENTRY_W = on_road(-4470), on_road(-4470, ROAD_W)
 LOUISIANA_AT = (lambda p: (p[0] - 0.53 * 130, p[1] - 0.85 * 130))(on_road(-1000, BANK))
-CAROLINA = (2350, -1520)                 # the Carolina's station off the British camp, 130 m out
+CAROLINA = (2350, -1754)                 # the Carolina's station off the British camp, 130 m out
 BR_BATT = {"brL": front(100, 560), "brC": front(400, 560), "brR": front(700, 560)}  # 1 January, 600 yards out
 
 # ---- fields: cane on the plain, in strips running back from the river every 600 m, one boundary on the canal ----
@@ -190,8 +192,8 @@ features = [
     dict(type="works", name="a double row of logs in the wood", pts=[line(WOOD_D, 10), line(1588, 10)], **label_on(line(1330), line(1450), 60), **{"from": WORKS}),
     *[dict(type="battery", poly=rect(line(d, 6), HUS, 24, 14), **{"from": WORKS}) for d in BATT_D],
     dict(type="redoubt", name="redoubt (about here)", poly=rect(REDOUBT, HUS, 26, 20), at=[round(REDOUBT[0] + 75), round(REDOUBT[1] - 20)], **{"from": WORKS}),
-    dict(type="works", name="the levee (about here)", pts=LEVEE, **label_on((-3100, 905), (-2900, 790), 22)),
-    dict(type="road", name="the river road", pts=ROAD_E, **label_on((-3600, 1210), (-3400, 1130), 40)),
+    dict(type="works", name="the levee (about here)", pts=LEVEE, **label_on((-3100, 1044), (-2900, 912), 22)),
+    dict(type="road", name="the river road", pts=ROAD_E, **label_on((-3600, 1396), (-3400, 1304), 40)),
     dict(type="road", pts=ROAD_W),
     dict(type="creek", name="Raguet's old canal", pts=[R0, mline(1830)], **label_on(mline(1100), mline(1300), 40)),
     dict(type="trench", name="Morgan's line (about here)", pts=[R0, mline(183)], at=[round(mline(200)[0] - 160), round(mline(200)[1] + 20)]),
@@ -201,8 +203,8 @@ features = [
     CAROLINA_HULL := dict(type="ship", poly=hull(CAROLINA, 60, 13, 90), **{"until": D(27, "08:30")}),
     dict(type="smoke", at=list(CAROLINA), rate=10, spread=50, **{"from": D(27, "07:20"), "until": D(27, "11:00")}),
     dict(type="ship", poly=hull(LOUISIANA_AT, 60, 13, 120), **{"from": D(28, "06:00"), "until": D(28, "18:00")}),
-    dict(name="Mississippi River", **label_on((-2300, -120), (-2000, -310))),
-    dict(name="Mississippi River", **label_on((2600, -1680), (2900, -1680))),
+    dict(name="Mississippi River", **label_on((-2300, -138), (-2000, -358))),
+    dict(name="Mississippi River", **label_on((2600, -1939), (2900, -1939))),
     dict(name="cypress swamp", at=[-2600, 2300]), dict(name="cypress swamp", at=[1200, 2300]), dict(name="the wood", at=[-3200, -3300]),
     dict(name="Macarty house, Jackson's headquarters (about here)", at=[round(MACARTY[0] - 270), round(MACARTY[1] + 310)]),
     dict(name="Chalmette plantation", at=list(map(round, front(650, 300)))),
@@ -213,7 +215,7 @@ features = [
     dict(name="National Cemetery (1864)", at=[round((P['cemetery_river'][0] + P['cemetery_rear'][0]) / 2) + 150, round((P['cemetery_river'][1] + P['cemetery_rear'][1]) / 2)]),
     dict(name="Jourdan's plantation", at=[P['jourdan'][0] - 300, P['jourdan'][1] - 220]),
     dict(name="Thornton's landing (about here)", at=[LANDING[0] - 380, LANDING[1] - 120], **{"from": D(8, "05:30")}),
-    dict(name="to New Orleans, six miles", **label_on((-4300, 1730), (-4100, 1650), 60)),
+    dict(name="to New Orleans, six miles", **label_on((-4300, 1996), (-4100, 1904), 60)),
     dict(name="to the head of Villeré's canal and Bayou Bienvenu", at=[3450, 4330]),
 ]
 for f in features:
@@ -417,7 +419,7 @@ for id, t, p in (("r7", "12:00", (1550, 100)), ("r43", "12:06", (1850, -50))):
 for id, n in (("r85", 298), ("r4", 672), ("r21", 725), ("r93", 775), ("r44", 427), ("wi1", 755), ("wi5", 570)): regroup(id, D(7, "18:00"), n)
 move("r85", D(7, "19:00"), [MOUTH], h=200)
 for id in ("seamen", "rmar"): appear(id, D(7, "22:00"), (MOUTH[0] + (60 if id == "seamen" else 120), MOUTH[1] + 40), h=200)
-appear("arnaud", D(7, "18:00"), PICKET, h=heading(PICKET, (500, -1700)))
+appear("arnaud", D(7, "18:00"), PICKET, h=heading(PICKET, (500, -1962)))
 appear("ross", D(7, "18:00"), REDOUBT, h=HUS)
 at("patterson3", D(7, "18:00"), state="hidden"); appear("patterson", D(7, "18:00"), PATTERSON, h=PATTERSON_H)
 at("r95", D(7, "18:00"), state="hidden")
@@ -474,7 +476,7 @@ t_pk = move("r85", D(8, "06:00"), road(on_road(LANDING[0], ROAD_W), on_road(PICK
 move("seamen", D(8, "06:03"), road(on_road(LANDING[0] + 80, ROAD_W), on_road(PICKET[0] + 380, ROAD_W), ROAD_W), h=290, kmh=3.5)
 move("rmar", D(8, "06:10"), road(on_road(LANDING[0] + 40, ROAD_W), on_road(PICKET[0] + 500, ROAD_W), ROAD_W), h=290, kmh=3.5)
 keys("arnaud", [K(plus(t_pk, 2), PICKET, state="firing")]); move("arnaud", plus(t_pk, 10), [mline(250, -40)], h=HUS, moving="retreat", kmh=5)
-ATTACK_W = {"r85": mline(150, 140), "seamen": mline(40, 170), "rmar": mline(560, 120)}
+ATTACK_W = {"r85": mline(150, 140), "seamen": mline(80, 170), "rmar": mline(560, 120)}
 for id, p in ATTACK_W.items(): move(id, plus(t_pk, 14), [p], h=HBR, state="firing", kmh=3.5)
 t_hit = max(KEYS[id][-1]["t"] for id in ATTACK_W)
 for id in ("morgan", "morgan_guns", "davis", "arnaud", "patterson"): at(id, plus(t_hit, -10) if id != "patterson" else t_hit, state="firing")
@@ -526,22 +528,22 @@ CHAPTERS = [
     (D(23, "21:30"), "The British fall back", "The Carolina stops firing about nine. Latour has the British falling back about half past nine and the fighting over by ten; Keane's despatch says half past twelve, which Latour rejects. The 93rd comes up later in the night. Americans lost 24 killed, 115 wounded and 74 missing; the British 46 killed, 167 wounded and 64 missing, 277 in all. The British report gives 305, and Latour about 400.", [1600, -750], 3000, 120, "about half past 9"),
     (D(24, "04:00"), "Back to the Rodriguez Canal", "At four in the morning Jackson draws back about two miles to the Rodriguez Canal, a disused millrace on the boundary between the Macarty and Chalmette plantations, 10 to 20 feet wide and 4 to 8 feet deep. It runs from the river back into the swamp. On the 24th his men cut the levee to flood the ground in front; the river falls and the flooding fails.", [-500, -200], 4800, 120, "4 AM"),
     (D(24, "09:00"), "Line Jackson", "Behind the canal the men build a wall of mud, driving fence rails into the soil and piling earth against them; the ground is too wet for trenches. Latour gives it as much as twenty feet thick at the top though hardly five feet high, and in the wood a double row of logs with two feet of earth between. He measures 815 toises, about a mile, somewhat more than half of it from the river to the wood. It is drawn here as it stood by 8 January, with its eight batteries; it grew over the fortnight. Jackson's headquarters are in the Macarty house, behind the right.", [-1350, 450], 2300, 120, None),
-    (D(27, "07:00"), "The Carolina burned", "At seven on the morning of the 27th a British battery opens on the Carolina with hot shot, and burns her.", [2100, -1300], 2400, 60, "7 AM"),
+    (D(27, "07:00"), "The Carolina burned", "At seven on the morning of the 27th a British battery opens on the Carolina with hot shot, and burns her.", [2100, -1500], 2400, 60, "7 AM"),
     (D(28, "08:30"), "The reconnaissance in force", "On the 28th, as soon as the mist clears, the British come on in two columns, one by the river and one by the swamp, with skirmishers between. The Louisiana, which fires upwards of eight hundred shot today, and the batteries on the line break the river column. On the swamp flank Hutchinson's Tennessee detachment is driven in. Pakenham calls the attack off. The Americans lose 7 killed and 8 or 10 wounded; the British 16 killed, 38 wounded and 2 missing by one count, 9 killed and 8 wounded by another, and two to three hundred by Latour's guess.", [-900, 200], 3200, 60, "as soon as the mist cleared"),
     (D(1, "08:00"), "The artillery duel", "Overnight the British have built batteries about 600 yards from the line: two 12-pounders on the left, eight 18-pounders and 24-pounder carronades in the centre, and eight more pieces on the right. They open in fog, during breakfast by one account, and their first target is the Macarty house. Across the river Patterson has had guns ashore behind the levee since 29 December.", [-1350, 100], 2700, 120, "during breakfast"),
     (D(1, "13:00"), "The duel ends", "By noon the British fire has slackened and by one it has stopped, by the park handbook; Latour has it going on until about three. On the line the 32-pounder of Battery 4, a 24-pounder and a 12-pounder are disabled and two caissons blown up; all three guns are firing again by the 8th. Cotton bales tried in the works catch fire. A British probe on the swamp flank is driven off by Coffee. At three Pakenham calls off the assault. The Americans lose 11 killed and 23 wounded, the British 32 killed, 44 wounded and 2 missing. Once Patterson's battery opens across the river, the British camp moves back from the bank.", [-900, 250], 3400, 120, "1 PM"),
     (D(6, "12:00"), "Reinforcements", "On 4 January some 2,250 Kentucky militia reach Jackson, only 550 of them armed. The order of battle, which this map draws, gives Adair's two regiments 526, or 462, and Harrison's battalion 305; those counts do not square with the 550. On the 6th the British finish the cut from Villeré's canal to the river, and Lambert arrives with the 7th and 43rd; about 8,000 British troops have landed. Across the river Morgan's Louisiana militia hold a line on Raguet's old canal, about 200 yards of it dug, with one 12-pounder and two 6-pounders. The canal runs some 2,000 yards back to the wood.", [0, -400], 7600, 300, None),
-    (D(8, "01:00"), "The night of the 7th", "Through the night Thornton's boats are dragged along the canal to the river. A dam fails, and the crossing loses four or five hours by Lambert's account, about eight by Thornton's. At one in the morning Patterson learns that the British have launched barges.", [2800, -1500], 4000, 120, "1 AM"),
-    (D(8, "05:30"), "Over the river", "Only by half past five are Thornton's first 500 men over, landing about a thousand yards below the point intended; in all about a third of the planned force crosses, 298 of the 85th with seamen and marines. Davis's Kentuckians reached Morgan's line at four after a five-mile march: about 500 set out and about 250 armed men arrived. The counts for this bank disagree: the order of battle gives Morgan's brigade 640, the returns 546 on this bank, and Latour no more than 800 effective, against Thornton's claim of 1,500. The map draws the brigade's 640 and Davis's 250.", [1200, -1900], 6800, 60, "half past 5"),
+    (D(8, "01:00"), "The night of the 7th", "Through the night Thornton's boats are dragged along the canal to the river. A dam fails, and the crossing loses four or five hours by Lambert's account, about eight by Thornton's. At one in the morning Patterson learns that the British have launched barges.", [2800, -1731], 4000, 120, "1 AM"),
+    (D(8, "05:30"), "Over the river", "Only by half past five are Thornton's first 500 men over, landing about a thousand yards below the point intended; in all about a third of the planned force crosses, 298 of the 85th with seamen and marines. Davis's Kentuckians reached Morgan's line at four after a five-mile march: about 500 set out and about 250 armed men arrived. The counts for this bank disagree: the order of battle gives Morgan's brigade 640, the returns 546 on this bank, and Latour no more than 800 effective, against Thornton's claim of 1,500. The map draws the brigade's 640 and Davis's 250.", [1200, -2193], 6800, 60, "half past 5"),
     (D(8, "06:00"), "Dawn", "Dawn, Latour writes, 'discovered to us the enemy occupying two-thirds of the space between the wood and the Mississippi'. Jackson has about 3,200 men on the parapet out of about 4,000; the returns give 4,698 on this bank and 546 across the river. Gibbs's brigade is to attack toward Battery 7, Keane's by the river, with Lambert's in reserve. The sun will not be up until about seven, and there is fog.", [-1150, 250], 2300, 30, None),
     (D(8, "06:20"), "The rocket", "At twenty past six a signal rocket goes up; Latour saw 'a Congreve rocket' go off 'from the skirt of the wood, in the direction of the river'. The British guns open on the Macarty house. The 44th, which was to carry the fascines and ladders, has gone to the wrong place, and they are fetched after the column is already moving. The fascines are nine or ten inches thick and four feet long, the ladders ten to twelve feet.", [-1150, 300], 1900, 20, "6:20 AM"),
     (D(8, "06:30"), "The redoubt", "By the river Rennie's light companies of the 4th and 21st come along the bank and take the unfinished redoubt in front of the line, held by a company of the 7th under Lieutenant Ross. The line fires into it, and they are shot down there; Rennie is killed.", [-1620, -40], 900, 20, "about half past 6"),
     (D(8, "06:35"), "Gibbs's column", "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose 164 men by the returns.", [-1250, 450], 1300, 20, "soon after half past 6"),
     (D(8, "06:45"), "Pakenham", "Pakenham is hit in the knee and then 'fatally in the body', and falls 'in the arms of major M'Dougall'. Gibbs is mortally wounded and Keane carried off wounded soon after. Latour says the grape that killed Pakenham came from Battery 8's twelve-pounder, though his own list gives that battery a small brass carronade; the park handbook calls it 'the Mysterious Gun'. The attack has broken after about twenty-five minutes, and the columns fall back to rally about four hundred yards out.", [-1150, 350], 1800, 30, "about a quarter to 7"),
     (D(8, "07:00"), "Lambert", "Lambert, now in command, sends part of the reserve forward, then halts it. The 7th and 43rd lie down in the stubble about 650 yards from the line, where the edition of Dickson's journal counts 182 casualties, the loss drawn here. The regimental returns give the 7th 102 and the 43rd 218 for the day, but they also count companies not drawn: two of the 7th with Keane, and light companies of both with Jones on the swamp flank.", [-1000, 150], 2600, 60, None),
-    (D(8, "08:00"), "The west bank", "Across the river Thornton has come up the bank; no clock time for it is recorded. He turns Arnaud's picket of 100, then Davis's Kentuckians, and Morgan's line breaks. Patterson's battery, its fire masked by the militia, spikes its guns and the crews withdraw. Thornton is wounded and Gubbins takes command. Humbert, sent across with 400 reinforcements, is rebuffed by Morgan.", [-1300, -1500], 3600, 60, None),
+    (D(8, "08:00"), "The west bank", "Across the river Thornton has come up the bank; no clock time for it is recorded. He turns Arnaud's picket of 100, then Davis's Kentuckians, and Morgan's line breaks. Patterson's battery, its fire masked by the militia, spikes its guns and the crews withdraw. Thornton is wounded and Gubbins takes command. Humbert, sent across with 400 reinforcements, is rebuffed by Morgan.", [-1300, -1731], 3600, 60, None),
     (D(8, "08:30"), "Half past eight", "By half past eight the musketry has stopped, by Latour; the British guns stop at nine. Remini puts the British loss at 2,037: 291 killed, 1,262 wounded and 484 missing. By the regimental returns the 21st lost 461, 236 of them missing, the 4th 351 and the 44th 278. The 4th's and 21st's returns include their light companies with Rennie; how the loss splits between Rennie's party and the regiments is a guess here. On this bank the Americans lost 11 killed and 23 wounded.", [-1150, 300], 2600, 60, "half past 8"),
-    (D(8, "10:00"), "Gubbins recalled", "About ten Lambert learns of the success across the river by a rocket from Gubbins. Dickson advises that about two thousand men would be needed to hold the battery, and Lambert orders Gubbins back.", [-300, -1100], 6400, 120, "about 10"),
+    (D(8, "10:00"), "Gubbins recalled", "About ten Lambert learns of the success across the river by a rocket from Gubbins. Dickson advises that about two thousand men would be needed to hold the battery, and Lambert orders Gubbins back.", [-300, -1269], 6400, 120, "about 10"),
     (NIGHT, "Back to camp", "The American batteries stopped firing at two in the afternoon, and a truce was agreed for burying the dead; Jackson wrote on the 9th that 'upwards of three hundred' had already been handed over for burial. The British army stayed where it was until night. Now it goes back to its camp.", [200, 100], 4400, 120, "after dark"),
     (D(8, "18:15"), "Ghent", "The British leave Villeré's by 19 January, leaving behind, by a letter of Lambert's, 80 men wounded too badly to be taken home, and the last are back aboard the fleet on the 27th. Butler's return of 16 January gives the American loss on 8 January as 71: 13 killed, 39 wounded and 19 missing. The treaty that ended the war had been signed at Ghent on 24 December, the day after the night battle. Over the whole campaign Butler counted 333 Americans killed, wounded and missing; the British official returns give 2,459.", [0, -300], 9000, 120, None),
 ]

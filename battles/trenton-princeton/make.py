@@ -7,6 +7,24 @@
 import json, math, datetime as dt
 T = json.load(open("battles/trenton-princeton/terrain.json"))
 COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2; STEP = int(SP / 2)
+# A modern pit, 24 m deep and 18 ha, north of the Princeton road at about (-3550, 7800): its cells as (row, first column,
+# last column) and a one-cell shore, filled with a smooth (harmonic) surface from the rim round them. Kept here, not
+# found by depth each run, so a second run fills the same cells and changes nothing.
+PIT_ROWS = [(39, 103, 104), (40, 102, 104), (41, 102, 104), (42, 102, 104), (43, 101, 104), (44, 99, 104), (45, 98, 102),
+            (45, 104, 104), (46, 98, 100), (46, 104, 104), (47, 98, 99)]
+def fill(mask):
+    Z = T["z"]; rim = [Z[(r + dr) * COLS + c + dc] for r, c in mask for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (r + dr, c + dc) not in mask]
+    v = {rc: sum(rim) / len(rim) for rc in mask}  # from the rim's mean, whatever the cells hold now
+    get = lambda r, c: v.get((r, c), Z[r * COLS + c])
+    for _ in range(4000):  # over-relaxed Gauss-Seidel; the result depends only on the rim, so a second run changes nothing
+        worst = 0
+        for (r, c), old in v.items():
+            new = old + 1.9 * ((get(r - 1, c) + get(r + 1, c) + get(r, c - 1) + get(r, c + 1)) / 4 - old); v[(r, c)] = new; worst = max(worst, abs(new - old))
+        if worst < 1e-4: break
+    for (r, c), val in v.items(): Z[r * COLS + c] = round(val, 1)
+before = list(T["z"])
+fill({(r + dr, c + dc) for r, a, b in PIT_ROWS for c in range(a, b + 1) for dr in (-1, 0, 1) for dc in (-1, 0, 1)})
+if T["z"] != before: json.dump(T, open("battles/trenton-princeton/terrain.json", "w"), separators=(",", ":"))
 def z(x, y):
     c, r = int((x + HALF) / SP), int((HALF - y) / SP)
     return T["z"][r * COLS + c] if 0 <= c < COLS and 0 <= r < COLS else 999
@@ -35,7 +53,7 @@ def river(centre, search=900, tol=1.5, maxhalf=320):  # a water polygon from the
             L.append((round(x + px * a), round(y + py * a))); R.append((round(x + px * b), round(y + py * b)))
     return L + R[::-1]
 DELAWARE = river([(-10950, 2900), (-9900, 1800), (-8773, 1136), (-7500, -255), (-6000, -1900), (-4500, -3540), (-3000, -5180), (-2000, -6280), (-1114, -7250), (-600, -7900),
-                  (-278, -8300), (-700, -8900), (-1300, -9500), (-1500, -10200), (-1600, -10950)], search=250, tol=1.2, maxhalf=260)  # through the two Trenton bridges
+                  (-278, -8300), (-110, -8900), (230, -9500), (420, -10150), (660, -10950)], search=250, tol=1.2, maxhalf=260)  # through the two Trenton bridges
 ASSUNPINK = [low(*p) for p in [(6454, -111), (5600, -1500), (4700, -2800), (3600, -4300), (2300, -5800)]] + [(1300, -6800), (764, -7236), (85, -7525), (-425, -8015)]
 STONY = [low(*p) for p in [(4600, 4500), (5500, 5200), (6326, 5399), (6556, 4865), (7400, 4500), (8500, 4300), (9600, 4700), (10950, 5200)]]
 SHABAKUNK = [low(*p) for p in [(3200, -2400), (2100, -2800), (1061, -3228), (-300, -4100), (-1600, -4900), (-2900, -5600)]]

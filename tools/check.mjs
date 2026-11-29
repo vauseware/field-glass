@@ -1,10 +1,11 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, lookAhead, followBox, easeCam,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { ERAS, ear, listen, gunPool, airPool, LONG } from '../sound.js';
+import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -49,6 +50,25 @@ const tb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units:
 assert.equal(dots(tanks, unitAt(tanks, parseTime('07:10')), 20).length, 34, 'armor: a dot per tank whatever menPerDot is');
 assert.deepEqual([shape(tanks, unitAt(tanks, parseTime('07:00')), 20).F, shape(tanks, unitAt(tanks, parseTime('07:10')), 20).F], [4, 850], 'armor: one tank wide in column, 50 m a tank in line');
 assert.equal(tb.fallen.length, 5, 'armor: a marker per tank lost');
+const ships = (type = 'ship') => ({ id: 's', side: 'a', type, strength: 3, length: 120, guns: 4, keys: [{ t: '07:00', x: 0, y: 0, h: 90, state: 'column' }, { t: '07:10', x: 1000, y: 0, state: 'firing' }, { t: '07:20', strength: 1 }] });
+const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units: [ships()] }), [squadron] = sb.units;
+const lineAhead = t => { const { ranks, F, rankD } = shape(squadron, unitAt(squadron, parseTime(t)), 20); return [ranks, F, Math.round(ranks * rankD)]; };
+assert.deepEqual([lineAhead('07:05'), lineAhead('07:10')], [[3, 15, 504], [3, 15, 504]], 'ships: three in line ahead under way or firing, a beam wide, each a length and four tenths astern of the one before');
+assert.equal(sb.fallen.length, 2, 'ships: a marker per ship lost');
+const firingHolds = type => activity(normalizeBattle({ start: '07:00', end: '08:00', units: [ships(type)] }), parseTime('07:15'))[0];
+assert.deepEqual([firingHolds('ship'), firingHolds('infantry')], [false, true], 'a ship firing in place does not hold the time-lapse, as a line of foot would');
+const sea = { cols: 10, rows: 10, spacing: 100, z: Array.from({ length: 100 }, (_, i) => (i % 10 < 5 ? 1 : 20)) }; // the west half under water, the east half 20 m up
+const shipProblems = (keys, more = {}) => validate(normalizeBattle({ id: 'f', name: 'f', date: '1944-06-06', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '08:00', water: 2,
+  sides: { a: {} }, units: [{ id: 'dd', side: 'a', type: 'ship', strength: 1, keys, ...more }],
+  features: [{ type: 'water', name: 'flood', poly: [[200, -100], [400, -100], [400, 100], [200, 100]], from: '07:00', until: '07:30' }] }), sea);
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, h: 90, state: 'line' }, { t: '07:20', x: -300, y: 300, state: 'column' }, { t: '07:40', state: 'hidden' }]), [], 'a ship afloat');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, state: 'line' }, { t: '07:10', x: 300, y: 300 }]), ['dd@7:10 AM: a ship on dry land (300, 300)'], 'a ship on dry land');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0 }, { t: '07:30', x: 300, y: 0 }, { t: '07:31' }]), ['dd@7:31 AM: a ship on dry land (300, 0)'],
+  'a water polygon floats a ship up to and at its until, and not after');
+assert.deepEqual(shipProblems([{ t: '07:00', x: -300, y: 0, state: 'firing' }, { t: '07:10', state: 'rout' }]), ['dd@7:10 AM: a ship cannot rout'], 'a ship does not rout');
+assert.deepEqual([shipProblems([{ t: '07:00', x: -300, y: 0 }], { strength: 1.5 }), shipProblems([{ t: '07:00', x: -300, y: 0, strength: 0 }])],
+  [['dd: a ship\'s strength counts whole ships'], ['dd: a ship unit starts with one ship or more']], 'a ship unit counts whole ships, one or more at the start');
+assert.deepEqual(shipProblems([]), ['dd: no keys'], 'a ship unit needs keys');
 assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '08:00', sides: {}, units: [],
   features: [{ type: 'airstrike', name: 'Stukas', at: [0, 0], from: '07:10' }] })), ['airstrike Stukas needs at, from and until'], 'an air strike needs its times');
 assert.deepEqual(normalizeBattle({ start: '07:00', end: '08:00', units: [], features: [{ type: 'airstrike', at: [0, 0], from: '07:10', until: '07:20' }] }).features[0].air,
@@ -183,6 +203,81 @@ assert.ok(Math.abs(camA.x - 100) < 0.01 && Math.abs(camA.zoom - 2) < 0.001, 'and
 const camB = { x: 0, y: 0, zoom: 1 }, camC = { x: 0, y: 0, zoom: 1 }, stiff = {}, soft = {};
 for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1 / 60, 6); easeCam(soft, camC, { x: 100, y: 0, zoom: 1 }, 1 / 60); }
 assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
+
+// Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
+const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
+const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll(), [, lvtWave, boatWave] = fx.features;
+const shoreY = x => -150 - 0.00025 * x * x, REEF_EDGE = 650; // the fixture's north shore, and its reef's seaward edge out from it
+const craftAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nCraft; i++) out.push({ x: D.craft[4 * i], y: D.craft[4 * i + 1], st: D.craft[4 * i + 3] }); return out; };
+const menAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nMen; i++) out.push({ x: D.men[3 * i], y: D.men[3 * i + 1], wet: D.men[3 * i + 2] }); return out; };
+assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
+assert.ok(themeFor(fixRaw).landing, 'the skin the fixture wears draws landings');
+assert.ok(craftAt(lvtWave, '09:01').length > 10 && craftAt(lvtWave, '09:01').every(c => c.st === 0 && c.y > shoreY(c.x) + REEF_EDGE), 'LVTs on the run-in, still outside the reef');
+assert.ok(craftAt(lvtWave, '09:20').every(c => c.st === 1 && Math.abs(c.y - shoreY(c.x)) < 30) && craftAt(lvtWave, '09:20').length === 30, 'every LVT crawls over the reef and stands on the beach');
+assert.ok(menAt(lvtWave, '09:20').length > 0 && menAt(lvtWave, '09:20').every(m => !m.wet), 'the LVTs\' men get out dry on the beach');
+const onReef = craftAt(boatWave, '09:47').filter(c => c.st === 1);
+assert.ok(onReef.length > 0 && onReef.every(c => Math.abs(c.y - shoreY(c.x) - REEF_EDGE) < 8), `boats stopped short of the beach, on the reef's edge (${onReef.length} of them)`);
+assert.ok(craftAt(boatWave, '09:55').every(c => c.st === 2) && craftAt(boatWave, '09:55').length > 0, 'the boats back off and run out once their men are out');
+const wading = menAt(boatWave, '09:55').filter(m => m.wet);
+assert.ok(wading.length > 5 && wading.every(m => m.y > shoreY(m.x) + 10 && m.y < shoreY(m.x) + REEF_EDGE + 10), `men in the water between the reef and the beach (${wading.length} dots)`);
+assert.deepEqual(menAt(boatWave, '10:01'), menAt(boatWave, '10:01'), 'a landing is pure in battle time');
+const b1 = fx.units.find(u => u.id === 'b1');
+assert.ok(menAt(boatWave, '10:19:59').length > 0 && !menAt(boatWave, '10:20').length && !unitAt(b1, T('10:20') - 1) && unitAt(b1, T('10:20')), 'the unit takes over from its men at its key');
+assert.equal(landingAt(boatWave, boatWave.sea[1]), null, 'nothing once the boats are gone and the units formed');
+const lostAtSea = fx.fallen.filter(m => m.t > T('09:40') && m.t < T('10:20') && m.side === 'blue');
+assert.ok(lostAtSea.length === 7 && lostAtSea.every(m => m.y > shoreY(m.x) + 10), `the men lost on the reef fall in the water (${lostAtSea.length} markers)`);
+assert.ok(activity(fx, T('09:36'))[0], 'the boats\' run-in holds the time-lapse');
+const highTide = atoll(r => { r.features[0].until = '09:00'; return r; }), [, , floated] = highTide.features;
+assert.ok(menAt(floated, '09:55').every(m => !m.wet) && craftAt(floated, '09:47').filter(c => c.st === 1).every(c => Math.abs(c.y - shoreY(c.x)) < 30), 'once the reef no longer stands, the boats run in to the beach');
+const landErr = (edit, ...want) => assert.deepEqual(validate(atoll(edit), fixDem), want, want.join('; '));
+const second = r => r.features[2];
+landErr(r => { Object.assign(second(r), { kind: 'raft', craft: 0, h: null, until: '09:30' }); return r; },
+  'landing Second wave: kind must be lvt or boat', 'landing Second wave needs from before until', 'landing Second wave needs craft, a whole number of one or more', 'landing Second wave needs h, the heading of the run-in');
+landErr(r => { second(r).craft = 2.5; return r; }, 'landing Second wave needs craft, a whole number of one or more');
+landErr(r => { delete second(r).craft; return r; }, 'landing Second wave needs craft, a whole number of one or more');
+landErr(r => { second(r).beach = [[0, 0], [100, 0]]; return r; }, 'landing Second wave needs a beach of three or more corners');
+landErr(r => { second(r).beach[0] = [-1600, 0]; return r; }, 'landing Second wave: beach corner off map (-1600, 0)');
+landErr(r => { r.features[0].poly[0] = [0, 1700]; return r; }, 'reef Reef: polygon corner off map (0, 1700)');
+landErr(r => { second(r).units = ['b1', 'nobody', 'a1']; return r; }, 'landing Second wave: no unit nobody', 'landing Second wave: a1 is already in landing First wave');
+landErr(r => { r.units.find(u => u.id === 'b2').keys[0].state = 'line'; return r; }, 'landing Second wave: b2 is on the map when the first craft lands');
+landErr(r => { r.units.find(u => u.id === 'b2').keys[1].t = '09:45'; return r; }, 'landing Second wave: b2 forms up at 9:45 AM, before the last craft is in at 9:48 AM');
+landErr(r => { for (const id of ['b1', 'b2']) r.units.find(u => u.id === id).keys[1].t = '09:55'; return r; },
+  'landing Second wave: b1 forms up at 9:55 AM, but its last men cannot be ashore before 9:59 AM', 'landing Second wave: b2 forms up at 9:55 AM, but its last men cannot be ashore before 9:59 AM');
+landErr(r => { delete r.features[3].until; return r; }, 'gunfire Bombardment needs at, from and until');
+landErr(r => { r.features[3].until = '06:10'; return r; }, 'gunfire Bombardment needs from before until');
+landErr(r => { r.features[3].at = [0, -1600]; return r; }, 'gunfire Bombardment: target off map (0, -1600)');
+
+// Cave and tunnel defence, on the invented ridge in tools/fixtures/caves (ADR-0026)
+const CAV = 'tools/fixtures/caves', cavRaw = JSON.parse(readFileSync(`${CAV}/battle.json`, 'utf8')), cavDem = JSON.parse(readFileSync(`${CAV}/terrain.json`, 'utf8'));
+const ridgeFix = (edit = r => r) => normalizeBattle(edit(structuredClone(cavRaw))), rf = ridgeFix(), [, ridgeCaves, knollTunnels, reverseSlope] = rf.features;
+const garrison = id => rf.units.find(x => x.id === id);
+assert.deepEqual(validate(rf, cavDem), [], 'the caves fixture is valid');
+assert.ok(themeFor(cavRaw).cave, 'the skin the fixture wears draws caves');
+assert.deepEqual(['07:10', '07:20', '08:50', '09:30', '09:50', '10:59'].map(t => caveAt(ridgeCaves, T(t))), ['quiet', 'firing', 'quiet', 'firing', 'sealed', 'sealed'],
+  'a cave is quiet, fires while a span of its fire runs, and is sealed from then on');
+assert.deepEqual([caveAt(reverseSlope, T('10:20')), caveAt({ ...reverseSlope, from: T('08:00'), until: T('10:30') }, T('07:59')), caveAt({ ...reverseSlope, until: T('10:30') }, T('10:30'))],
+  ['firing', null, null], 'a cave shows only between its from and until');
+const hiddenThrough = (u, t0, t1) => { for (let t = T(t0); t < T(t1); t += 30) if (unitAt(u, t)) return false; return true; };
+assert.ok(hiddenThrough(garrison('rg'), '07:00', '11:00'), 'a garrison the record keeps hidden stays hidden while its caves fire and after they are sealed');
+assert.ok(hiddenThrough(garrison('kg'), '07:00', '10:15') && unitAt(garrison('kg'), T('10:15')) && !unitAt(garrison('kg'), T('10:57')),
+  'the knoll garrison shows only from its first visible key, and goes back underground at its hidden key');
+const quietCave = normalizeBattle({ start: '07:00', end: '10:00', speed: 10, lapse: 600, units: [],
+  features: [{ type: 'cave', side: 'red', mouths: [[0, 0, 0]], fire: [{ from: '07:30', until: '09:30' }], sealed: '09:40' }] });
+assert.deepEqual([activity(quietCave, T('07:29'))[0], activity(quietCave, T('08:30'))[0], activity(quietCave, T('09:41'))[0]], [true, false, true],
+  'a cave opening fire or sealed holds the time-lapse, as a feature appearing does; its fire alone does not, as guns firing in place do not');
+const caveErr = (edit, ...want) => assert.deepEqual(validate(ridgeFix(edit), cavDem), want, want.join('; '));
+const ridge = r => r.features[1];
+caveErr(r => { Object.assign(r.features[3], { side: 'green', mouths: [] }); return r; }, 'cave Reverse slope: unknown side green', 'cave Reverse slope needs mouths, each [x, y, h]');
+caveErr(r => { ridge(r).mouths = [[0, 0], [0, 1300, 180]]; return r; }, 'cave Ridge caves: a mouth is [x, y, h], not [0,0]', 'cave Ridge caves: mouth off map (0, 1300)');
+caveErr(r => { Object.assign(r.features[3], { fire: [] }); return r; }, 'cave Reverse slope needs units or fire: the garrison the record names, or when it fired');
+caveErr(r => { ridge(r).fire[0].until = '07:10'; return r; }, 'cave Ridge caves: each fire needs from before until');
+caveErr(r => { ridge(r).fire[1].until = '09:55'; return r; },
+  'cave Ridge caves: fire from 9:00 AM to 9:55 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 9:50 AM)');
+caveErr(r => { ridge(r).sealed = '06:00'; return r; }, 'cave Ridge caves: sealed at 6:00 AM, outside its own time',
+  'cave Ridge caves: fire from 7:20 AM to 8:40 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 6:00 AM)',
+  'cave Ridge caves: fire from 9:00 AM to 9:45 AM runs outside the cave\'s time (shown from 7:00 AM, sealed or gone at 6:00 AM)');
+caveErr(r => { ridge(r).units = ['rg', 'nobody', 'a']; return r; }, 'cave Ridge caves: no unit nobody', 'cave Ridge caves: a is on side blue, not red');
+caveErr(r => { r.units.find(x => x.id === 'kg').keys[1].x = 200; return r; }, 'cave Knoll tunnels: kg comes out at 10:15 AM 420 m from the nearest mouth, more than 250 m');
 console.log('sim.js: ok');
 
 // sound.js: the overhead ear, what the mix hears, and which takes a gun or an aircraft resolves to.
@@ -261,6 +356,10 @@ for (const entry of index) {
   const problems = validate(battle, terrain);
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
   problems.push(...checkNarration(dir, raw, entry.war));
+  const skin = themeFor(raw);
+  if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
+  if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
+  if (battle.features?.some(f => f.type === 'cave') && !skin.cave) problems.push(`a cave, but the ${skin.id} skin draws no cave mouths (its cave hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);

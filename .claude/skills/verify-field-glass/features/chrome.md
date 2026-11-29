@@ -37,7 +37,7 @@ Preconditions:
 ## Gotchas
 
 - On a battle with no narration, or one being dragged or scrubbed, the page showing depends on the battle time only, not the speed: scrub back and the earlier page shows. While a line is read, the page follows the voice, and with Follow on the clock holds at the chapter's end until the line ends.
-- `laptop.cjs` and `stacking.cjs` test the chrome too: no scroll, nothing covered, 16 px text, 44 px targets, and the unit tip and card above the caption strip and tick tip.
+- `laptop.cjs` and `stacking.cjs` test the chrome too: no scroll, nothing covered, 16 px text (the K and L key caps 12 px, ADR-0023), 44 px targets, and the unit tip and card above the caption strip and tick tip.
 - The strip is held at its tallest page for the chapter, so a short last page leaves space under it.
 - After a click on Immersive the pointer rests on Leave immersive, and a hover keeps it opaque. Move the pointer away before timing the fade. A keyboard focus ring keeps it opaque too.
 - Headless Chrome grants full screen and grows the page to the screen's size; a screenshot then is 1920 px wide.

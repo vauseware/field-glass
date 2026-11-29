@@ -2,7 +2,7 @@
 
 export const SPEEDS = [1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200];
 export const STATES = ['hidden', 'column', 'line', 'skirmish', 'firing', 'charge', 'retreat', 'rout', 'surrender'];
-export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor'];
+export const TYPES = ['infantry', 'light_infantry', 'militia', 'riflemen', 'cavalry', 'artillery', 'armor', 'ship'];
 export const STATE_TEXT = { column: 'in column', line: 'in line', skirmish: 'skirmishing', firing: 'firing', charge: 'charging', retreat: 'withdrawing', rout: 'routed', surrender: 'surrendered' };
 
 // "HH:MM[:SS]" is seconds into the day. "YYYY-MM-DD HH:MM[:SS]" (a T also separates) is seconds since 1970,
@@ -83,7 +83,8 @@ export function normalizeBattle(b) {
     for (let i = 0; i < k.length; i++) k[i].run = i && k[i].state === k[i - 1].state ? k[i - 1].run : k[i];
     for (let i = k.length - 1, turn = null; i >= 0; i--) { k[i].turn = turn; if (k[i].run === k[i]) turn = k[i]; }
   }
-  planAir(b);
+  const taken = new Map(); // unit id -> the drop or landing that brings it in
+  planAir(b, taken); planSea(b, taken); planCaves(b);
   b.active = activeSpans(b);
   for (const u of b.units) planForms(b, u.keys);
   b.fallen = fallenMarkers(b);
@@ -92,12 +93,12 @@ export function normalizeBattle(b) {
 
 const BUSY = new Set(['skirmish', 'firing', 'charge', 'retreat', 'rout']);
 // Stretches of battle time when something moves, fights, or appears, merged, with `lead` seconds in front
-// so the time-lapse slows down before it happens. Artillery firing alone does not count: a siege
+// so the time-lapse slows down before it happens. Guns or ships firing alone do not count: a siege
 // bombardment runs for days.
 function activeSpans(b, lead = 90) {
   const raw = [];
   for (const u of b.units) {
-    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery';
+    const k = u.keys, busy = s => BUSY.has(s) && u.type !== 'artillery' && u.type !== 'ship';
     for (let i = 0; i + 1 < k.length; i++) {
       const a = k[i], c = k[i + 1];
       if (a.state === 'hidden') { if (c.state !== 'hidden') raw.push([c.t, c.t + 60]); continue; }
@@ -106,7 +107,8 @@ function activeSpans(b, lead = 90) {
     if (k.length && busy(k[k.length - 1].state)) raw.push([k[k.length - 1].t, b.endT]);
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) raw.push([f.from, f.from + 300]); if (f.until != null) raw.push([f.until, f.until + 300]); }
-  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men) raw.push([P.t0, P.end]); }
+  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men) raw.push([P.t0, P.end]); } // a drop or a landing's run-in
+  for (const f of b.features ?? []) if (f.type === 'cave') for (const s of [...f.fire.map(q => q.from), f.sealed]) if (s != null) raw.push([s, s + 300]); // a cave opening fire or sealed, as a feature appearing
   raw.sort((p, q) => p[0] - q[0]);
   const out = [];
   for (const [s, e] of raw) {
@@ -410,16 +412,21 @@ export function easeCam(state, cam, aim, dt, stiff = SPRING) {
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }
 
-// An armor unit's strength counts vehicles, not men: a dot for each vehicle and a casualty marker for each one lost.
-export const perDot = (u, mpd) => (u.type === 'armor' ? 1 : mpd);
+// An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
+// each one lost.
+export const perDot = (u, mpd) => (u.type === 'armor' || u.type === 'ship' ? 1 : mpd);
+// A ship's length in metres; its beam is an eighth of it.
+export const shipLength = u => u.length ?? 100;
 
 // One state's footprint: dot count, ranks, frontage (m), rank depth (m), and `files`, the dots across the front. Files
 // are ~0.7 m for foot, 1 m for horse; tanks keep about 50 m apart in line and 30 m nose to tail on a road. A formation
 // that is `deep` keeps its files and grows or shrinks by the rank; any other keeps its ranks and changes by the file,
-// where `files` follows the strength without rounding, so a line that loses men closes up smoothly.
+// where `files` follows the strength without rounding, so a line that loses men closes up smoothly. Ships keep in line
+// ahead whatever their state, a beam wide, each a hull's length and four tenths of one astern of the ship before.
 function footprint(u, s, men, mpd) {
   const nd = Math.max(1, Math.ceil(men / mpd)), n = Math.max(1, men / mpd);
   if (u.type === 'artillery') return { nd, ranks: 2, F: (u.guns ?? 1) * 14, rankD: 4, files: Math.max(1, n / 2) };
+  if (u.type === 'ship') return { nd, ranks: nd, F: shipLength(u) / 8, rankD: shipLength(u) * 1.4, files: 1, deep: true };
   if (u.type === 'armor') {
     if (s === 'column') return { nd, ranks: nd, F: 4, rankD: 30, files: 1, deep: true };
     if (s === 'rout') return { nd, ranks: Math.ceil(nd / 3), F: n * 40, rankD: 40, files: 3, deep: true };
@@ -482,6 +489,7 @@ export function fallenMarkers(b) {
     }
   }
   out.push(...dropFallen(b));
+  for (const f of b.features ?? []) if (f.type === 'landing') out.push(...(PLANS.get(f)?.fallen ?? []));
   return out.sort((p, q) => p.t - q.t);
 }
 
@@ -489,7 +497,7 @@ function dropFallen(b) {
   const out = [];
   for (const f of b.features ?? []) {
     const P = PLANS.get(f), m = P?.men;
-    if (m) for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
+    if (m && f.type === 'drop') for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
       const o = i * MAN.stride;
       if (m[o + MAN.lost]) out.push({ t: m[o + MAN.downAt], x: m[o + MAN.landX], y: m[o + MAN.landY], side: g.side });
     }
@@ -519,8 +527,8 @@ const inZone = (z, x, y) => {
 const arrival = (setOffAt, formedAt, walkM, r) =>
   Math.max(setOffAt + 1, Math.min(formedAt, setOffAt + Math.max(walkM / WALK_M_PER_S, (formedAt - setOffAt) * (0.4 + 0.6 * r))));
 
-function planAir(b) {
-  const byId = new Map(b.units.map(u => [u.id, u])), taken = new Map(), half = b.extent / 2;
+function planAir(b, taken) {
+  const byId = new Map(b.units.map(u => [u.id, u])), half = b.extent / 2;
   for (const f of b.features ?? []) {
     if (f.type === 'airstrike') f.air = [f.from, f.until];
     if (f.type !== 'drop') continue;
@@ -537,8 +545,8 @@ function planAir(b) {
     for (const id of f.units ?? []) {
       const u = byId.get(id);
       if (!u) { bad(`: no unit ${id}`); continue; }
-      if (taken.has(id)) { bad(`: ${id} is already in drop ${taken.get(id)}`); continue; }
-      taken.set(id, name);
+      if (taken.has(id)) { bad(`: ${id} is already in ${taken.get(id)}`); continue; }
+      taken.set(id, `drop ${name}`);
       const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
       if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the drop starts`); continue; }
       if (ri < 0) { bad(`: ${id} never forms up`); continue; }
@@ -670,6 +678,202 @@ export function dropAt(f, t, clock, rate) {
   return D;
 }
 
+// An amphibious landing is cosmetic as a drop is: its units' keys alone say where and when each one has formed
+// (docs/adr/0025-amphibious-landings.md). Each craft runs in on the landing's heading `h` and stops at the beach, or, for
+// a boat, at the seaward edge of a reef standing at that time. Its men get out, wade to the beach if the craft stopped
+// short of it, and walk to their places in the formed unit. An LVT crawls over a reef; a boat cannot.
+const KNOT = 0.5144; // m/s
+const CRAFT = { lvt: { knots: 4 }, boat: { knots: 8 } };
+const RUN_M = 3000, RUN_PAST_EDGE_M = 200, SCAN_M = 5; // the longest run-in drawn; how far past the map edge one starts; the scan step
+const EXIT_S = 20, EXIT_SPREAD_S = 40; // men start to leave a craft this long after it stops, over this long
+const UNLOAD_S = 90, BACK_M = 60, BACK_M_PER_S = 1; // a boat lies this long, backs off stern first, then turns and runs out
+const WADE_M_PER_S = 0.5, WADE_MAX_M_PER_S = 1; // a man wading in chest-deep water under fire; the fastest the check allows
+const LAND = Object.freeze({ exitX: 0, exitY: 1, shoreX: 2, shoreY: 3, placeX: 4, placeY: 5, exitAt: 6, ashoreAt: 7, setOffAt: 8, arriveAt: 9, formedAt: 10, goneAt: 11, stride: 12 });
+const BOAT = Object.freeze({ stopX: 0, stopY: 1, stopAt: 2, run: 3, reef: 4, stride: 5 });
+
+function planSea(b, taken) {
+  const byId = new Map(b.units.map(u => [u.id, u])), half = b.extent / 2, reefs = (b.features ?? []).filter(f => f.type === 'reef');
+  const onMap = (poly, bad, what) => { if (!(poly?.length >= 3)) bad(` needs a ${what} of three or more corners`); else if (b.extent != null) for (const [x, y] of poly) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: ${what} corner off map (${x}, ${y})`); };
+  for (const f of reefs) { const P = { problems: [] }; PLANS.set(f, P); onMap(f.poly, s => P.problems.push(`reef ${f.name ?? ''}${s}`), 'polygon'); }
+  for (const f of b.features ?? []) {
+    if (f.type !== 'landing') continue;
+    const name = f.name ?? '', P = { problems: [] }, z = f.beach, lvt = f.kind === 'lvt', bad = s => P.problems.push(`landing ${name}${s}`);
+    PLANS.set(f, P);
+    onMap(z, bad, 'beach');
+    if (!lvt && f.kind !== 'boat') bad(': kind must be lvt or boat');
+    if (!(f.from < f.until)) bad(' needs from before until');
+    if (!(Number.isInteger(f.craft) && f.craft >= 1)) bad(' needs craft, a whole number of one or more');
+    if (typeof f.h !== 'number') bad(' needs h, the heading of the run-in');
+    if (P.problems.length) continue;
+
+    const groups = [];
+    for (const id of f.units ?? []) {
+      const u = byId.get(id);
+      if (!u) { bad(`: no unit ${id}`); continue; }
+      if (taken.has(id)) { bad(`: ${id} is already in ${taken.get(id)}`); continue; }
+      taken.set(id, `landing ${name}`);
+      const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
+      if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the first craft lands`); continue; }
+      if (ri < 0) { bad(`: ${id} never forms up`); continue; }
+      if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last craft is in at ${fmtTime(f.until)}`); continue; }
+      const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
+      const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
+      groups.push({ id, side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
+    }
+    if (!groups.length) { if (!(f.units ?? []).length) bad(' needs units'); continue; }
+
+    // The beach in the run-in's frame: `a` along the heading, `c` across it, from the beach's middle.
+    const h = (f.h * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
+    const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length, at = (a, c) => [ox + alongX * a + acrossX * c, oy + alongY * a + acrossY * c];
+    let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity;
+    for (const [x, y] of z) { const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY; aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c); }
+    const toEdge = (x, y, dx, dy) => { let d = Infinity; for (const [o, v] of [[x, dx], [y, dy]]) if (v) d = Math.min(d, ((v > 0 ? half : -half) - o) / v); return Math.max(0, d); };
+    const rnd = mulberry32(hash(`${name}|${f.from}`)), K = f.craft, speed = (f.knots ?? CRAFT[f.kind].knots) * KNOT, boats = new Float64Array(K * BOAT.stride), lanes = new Float64Array(K);
+    for (let q = 0; q < K; q++) {
+      const tk = f.from + rnd() * (f.until - f.from), w = (cHi - cLo) * 0.9, c = cLo + (cHi - cLo) * 0.05 + (w * (q + 0.5 + (rnd() - 0.5) * 0.6)) / K;
+      const standing = lvt ? [] : reefs.filter(r => (r.from ?? -Infinity) <= tk && tk < (r.until ?? Infinity) && r.poly?.length >= 3);
+      let beach = null, reef = null;
+      for (let a = aLo - RUN_M; a <= aHi && beach == null; a += SCAN_M) {
+        const [x, y] = at(a, c);
+        if (reef == null && standing.some(r => inZone(r.poly, x, y))) reef = a;
+        if (inZone(z, x, y)) beach = a;
+      }
+      beach ??= (aLo + aHi) / 2;
+      const stop = reef != null && reef < beach ? reef : beach, [sx, sy] = at(stop, c), o = q * BOAT.stride;
+      boats[o + BOAT.stopX] = sx; boats[o + BOAT.stopY] = sy; boats[o + BOAT.stopAt] = tk; boats[o + BOAT.reef] = stop < beach ? beach - stop : 0;
+      boats[o + BOAT.run] = Math.min(RUN_M, toEdge(sx, sy, -alongX, -alongY) + RUN_PAST_EDGE_M);
+      lanes[q] = c;
+    }
+
+    const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * LAND.stride), fallen = [];
+    let s = 0;
+    for (const g of groups) {
+      g.i0 = s;
+      let late = -Infinity;
+      for (let j = 0, d = 0; j < g.n; j++, s++) {
+        const q = Math.min(K - 1, Math.floor(((s + rnd()) / N) * K)), ob = q * BOAT.stride, wade = boats[ob + BOAT.reef], lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
+        const ja = (rnd() - 0.5) * 6, jc = (rnd() - 0.5) * 8, ex = boats[ob + BOAT.stopX] + alongX * ja + acrossX * jc, ey = boats[ob + BOAT.stopY] + alongY * ja + acrossY * jc;
+        const shx = ex + alongX * wade, shy = ey + alongY * wade, te = boats[ob + BOAT.stopAt] + EXIT_S + rnd() * EXIT_SPREAD_S;
+        late = Math.max(late, te + wade / WADE_MAX_M_PER_S);
+        const ta = te + Math.min(wade / WADE_M_PER_S, Math.max(0, g.tu - te) * 0.7), px = lost ? shx : g.dot[2 * d], py = lost ? shy : g.dot[2 * d + 1];
+        if (!lost) d++;
+        const tg = Math.max(ta, Math.min(ta + GATHER_MIN_S * rnd(), (ta + g.tu) / 2)), tr = arrival(tg, g.tu, Math.hypot(px - shx, py - shy), rnd()), o = s * LAND.stride;
+        // A man lost is shot down in the water on his way in, or on the beach just after he lands.
+        const tl = lost ? (wade ? te + rnd() * (ta - te) : te + rnd() * 30) : g.tu;
+        if (lost) { const e = ta > te ? Math.min(1, (tl - te) / (ta - te)) : 1; fallen.push({ t: tl, x: ex + (shx - ex) * e, y: ey + (shy - ey) * e, side: g.side }); }
+        men[o + LAND.exitX] = ex; men[o + LAND.exitY] = ey; men[o + LAND.shoreX] = shx; men[o + LAND.shoreY] = shy; men[o + LAND.placeX] = px; men[o + LAND.placeY] = py;
+        men[o + LAND.exitAt] = te; men[o + LAND.ashoreAt] = ta; men[o + LAND.setOffAt] = tg; men[o + LAND.arriveAt] = tr; men[o + LAND.formedAt] = g.tu; men[o + LAND.goneAt] = tl;
+      }
+      g.i1 = s;
+      if (late > g.tu) bad(`: ${g.id} forms up at ${fmtTime(g.tu)}, but its last men cannot be ashore before ${fmtTime(Math.ceil(late / 60) * 60)}`);
+    }
+    const formed = Math.max(f.until, ...groups.map(g => g.tu));
+    let t0 = Infinity, end = formed;
+    for (let q = 0; q < K; q++) {
+      const o = q * BOAT.stride, tk = boats[o + BOAT.stopAt], run = boats[o + BOAT.run] / speed;
+      t0 = Math.min(t0, tk - run);
+      if (!lvt) end = Math.max(end, tk + UNLOAD_S + BACK_M / BACK_M_PER_S + run);
+    }
+    Object.assign(P, { lvt, t0, end, formed, speed, h: f.h, alongX, alongY, k: K, boats, men, groups, fallen,
+      out: { kind: f.kind, side: groups[0].side, craft: new Float32Array(K * 4), nCraft: 0, men: new Float32Array(N * 3), nMen: 0 } });
+    f.sea = [t0, end];
+  }
+}
+
+/**
+ * Landing `f` at battle time t, in world metres, or null outside f.sea. Pure in t, so scrubbing and screenshot links work.
+ * Writes into the plan's own frame and returns it: read it before the next call for the same landing.
+ * @typedef {{ kind: 'lvt'|'boat', side: string,
+ *   craft: Float32Array, nCraft: number, // [x, y, h, state] each craft: state 0 running in, 1 stopped (beached or on the reef), 2 running out
+ *   men: Float32Array, nMen: number }} LandingFrame // [x, y, wet] a dot's men out of their craft: wet 1 wading, 0 on the beach
+ * @returns {LandingFrame | null}
+ */
+export function landingAt(f, t) {
+  const P = PLANS.get(f);
+  if (!P?.out || t < P.t0 || t >= P.end) return null;
+  const D = P.out, B = P.boats, m = P.men, v = P.speed;
+  D.nCraft = D.nMen = 0;
+  for (let q = 0; q < P.k; q++) {
+    const o = q * BOAT.stride, tk = B[o + BOAT.stopAt], run = B[o + BOAT.run];
+    if (t < tk - run / v) continue;
+    let d = 0, h = P.h, st = 1; // d: metres back out to sea from where it stopped
+    if (t < tk) { d = (tk - t) * v; st = 0; }
+    else if (P.lvt) { if (t >= P.formed) continue; }
+    else if (t >= tk + UNLOAD_S) {
+      const e = t - tk - UNLOAD_S, back = BACK_M / BACK_M_PER_S;
+      st = 2;
+      if (e < back) d = e * BACK_M_PER_S; // stern first, off the reef or the sand
+      else { d = BACK_M + (e - back) * v; h = (P.h + 180) % 360; if (d > run) continue; }
+    }
+    const w = D.nCraft++ * 4;
+    D.craft[w] = B[o + BOAT.stopX] - P.alongX * d; D.craft[w + 1] = B[o + BOAT.stopY] - P.alongY * d; D.craft[w + 2] = h; D.craft[w + 3] = st;
+  }
+  for (const g of P.groups) {
+    if (t >= g.tu) continue;
+    for (let i = g.i0; i < g.i1; i++) {
+      const o = i * LAND.stride, te = m[o + LAND.exitAt], ta = m[o + LAND.ashoreAt];
+      if (t < te || t >= m[o + LAND.goneAt]) continue;
+      const w = D.nMen++ * 3;
+      if (t < ta) {
+        const e = (t - te) / (ta - te);
+        D.men[w] = m[o + LAND.exitX] + (m[o + LAND.shoreX] - m[o + LAND.exitX]) * e; D.men[w + 1] = m[o + LAND.exitY] + (m[o + LAND.shoreY] - m[o + LAND.exitY]) * e; D.men[w + 2] = 1;
+        continue;
+      }
+      const tg = m[o + LAND.setOffAt], tr = m[o + LAND.arriveAt], e = t <= tg ? 0 : t >= tr ? 1 : smooth01((t - tg) / (tr - tg));
+      D.men[w] = m[o + LAND.shoreX] + (m[o + LAND.placeX] - m[o + LAND.shoreX]) * e; D.men[w + 1] = m[o + LAND.shoreY] + (m[o + LAND.placeY] - m[o + LAND.shoreY]) * e; D.men[w + 2] = 0;
+    }
+  }
+  return D;
+}
+
+// A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights
+// from, each [x, y, h] with h the way it fires; the side that holds it; the units the record puts in it; and the spans
+// when it fires. It never moves or shows a unit. Its garrison keeps its own keys, hidden while it is underground, and a
+// unit that comes out of it while it stands comes out within SORTIE_M of a mouth.
+export const SORTIE_M = 250;
+function planCaves(b) {
+  for (const f of b.features ?? []) {
+    if (f.type !== 'cave') continue;
+    f.fire = (Array.isArray(f.fire) ? f.fire : []).map(s => ({ from: s.from == null ? null : parseTime(s.from), until: s.until == null ? null : parseTime(s.until) }));
+    if (f.sealed != null) f.sealed = parseTime(f.sealed);
+  }
+}
+// What a cave shows at battle time t: 'quiet', 'firing', 'sealed', or null outside its `from` and `until`.
+export function caveAt(f, t) {
+  if ((f.from != null && t < f.from) || (f.until != null && t >= f.until)) return null;
+  if (f.sealed != null && t >= f.sealed) return 'sealed';
+  return f.fire.some(s => s.from <= t && t < s.until) ? 'firing' : 'quiet';
+}
+function caveProblems(b, f, byId, inMap) {
+  const p = [], name = `cave ${f.name ?? ''}`.trim(), isMouth = m => Array.isArray(m) && m.length === 3 && m.every(Number.isFinite);
+  if (!b.sides[f.side]) p.push(`${name}: unknown side ${f.side}`);
+  if (!(f.mouths?.length >= 1)) p.push(`${name} needs mouths, each [x, y, h]`);
+  for (const m of f.mouths ?? []) {
+    if (!isMouth(m)) p.push(`${name}: a mouth is [x, y, h], not ${JSON.stringify(m)}`);
+    else if (!inMap(m[0], m[1])) p.push(`${name}: mouth off map (${m[0]}, ${m[1]})`);
+  }
+  if (!f.fire.length && !(f.units ?? []).length) p.push(`${name} needs units or fire: the garrison the record names, or when it fired`);
+  const t0 = f.from ?? b.startT, t1 = Math.min(f.until ?? Infinity, f.sealed ?? Infinity, b.endT);
+  if (f.sealed != null && (f.sealed < t0 || f.sealed > Math.min(f.until ?? Infinity, b.endT))) p.push(`${name}: sealed at ${fmtTime(f.sealed)}, outside its own time`);
+  for (const s of f.fire) {
+    if (s.from == null || s.until == null || !(s.from < s.until)) p.push(`${name}: each fire needs from before until`);
+    else if (s.from < t0 || s.until > t1) p.push(`${name}: fire from ${fmtTime(s.from)} to ${fmtTime(s.until)} runs outside the cave's time (shown from ${fmtTime(t0)}, sealed or gone at ${fmtTime(t1)})`);
+  }
+  const mouths = (f.mouths ?? []).filter(isMouth);
+  for (const id of f.units ?? []) {
+    const u = byId.get(id);
+    if (!u) { p.push(`${name}: no unit ${id}`); continue; }
+    if (u.side !== f.side) p.push(`${name}: ${id} is on side ${u.side}, not ${f.side}`);
+    u.keys.forEach((k, i) => { // each time the garrison comes into sight while the cave stands, it comes out of a mouth
+      const appears = k.state !== 'hidden' && (i ? u.keys[i - 1].state === 'hidden' : k.t > b.startT);
+      if (!appears || k.t < t0 || k.t >= t1 || !mouths.length) return;
+      const d = Math.min(...mouths.map(m => Math.hypot(k.x - m[0], k.y - m[1])));
+      if (d > SORTIE_M) p.push(`${name}: ${id} comes out at ${fmtTime(k.t)} ${Math.round(d)} m from the nearest mouth, more than ${SORTIE_M} m`);
+    });
+  }
+  return p;
+}
+
 // Where a unit went, as runs of [t, x, y] vertices: positions are straight lines between keys, so the keys are the
 // whole path. A hidden key ends a run where the unit was last seen; the next visible key starts another.
 export function tracks(u) {
@@ -690,13 +894,30 @@ export function eventAt(b, t) {
   return e;
 }
 
+// A terrain.json grid as the map reads it (themes/paint.js makeDem): a cell of 0 is a gap, filled with the lowest height
+// there is, and sample(A, x, y) reads A, any grid of the terrain's shape, bilinearly at world metres on a map E across.
+export function terrainGrid(T, E) {
+  const { cols, rows, spacing } = T, clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let zmin = Infinity, zmax = -Infinity;
+  for (const v of T.z) if (v) { if (v < zmin) zmin = v; if (v > zmax) zmax = v; }
+  const sample = (A, x, y) => {
+    const fc = clamp((x + E / 2) / spacing - 0.5, 0, cols - 1.001), fr = clamp((E / 2 - y) / spacing - 0.5, 0, rows - 1.001);
+    const c = Math.floor(fc), r = Math.floor(fr), u = fc - c, v = fr - r, i = r * cols + c;
+    return (A[i] * (1 - u) + A[i + 1] * u) * (1 - v) + (A[i + cols] * (1 - u) + A[i + cols + 1] * u) * v;
+  };
+  return { Z: Float32Array.from(T.z, v => v || zmin), zmin, zmax, sample };
+}
+
 // Data problems as strings; empty means valid. Call after normalizeBattle.
 export function validate(b, terrain) {
   const p = [];
   for (const k of ['id', 'name', 'date', 'place', 'origin', 'extent', 'start', 'end', 'sides', 'units']) if (b[k] == null) p.push(`missing ${k}`);
   if (p.length) return p;
   const half = b.extent / 2, inMap = (x, y) => Math.abs(x) <= half && Math.abs(y) <= half;
-  const ids = new Set();
+  // A ship keeps to the water the map draws: the ground at or below `water`, or a water polygon standing at the time.
+  const grid = terrain && b.units.some(u => u.type === 'ship') ? terrainGrid(terrain, b.extent) : null, pools = (b.features ?? []).filter(f => f.type === 'water' && f.poly);
+  const afloat = (x, y, t) => (b.water != null && grid.sample(grid.Z, x, y) <= b.water) || pools.some(f => (f.from ?? -Infinity) <= t && t <= (f.until ?? Infinity) && inZone(f.poly, x, y));
+  const ids = new Set(), byId = new Map(b.units.map(u => [u.id, u]));
   for (const u of b.units) {
     if (ids.has(u.id)) p.push(`duplicate unit id ${u.id}`);
     ids.add(u.id);
@@ -708,6 +929,13 @@ export function validate(b, terrain) {
       if (k.t < b.startT || k.t > b.endT) p.push(`${u.id}@${fmtTime(k.t)}: outside battle clock`);
       if (k.state !== 'hidden' && !inMap(k.x, k.y)) p.push(`${u.id}@${fmtTime(k.t)}: off map (${k.x}, ${k.y})`);
     }
+    if (u.type !== 'ship') continue;
+    if (![u.strength, ...u.keys.map(k => k.strength)].every(s => Number.isInteger(s) && s >= 0)) p.push(`${u.id}: a ship's strength counts whole ships`);
+    else if (u.keys[0]?.strength < 1) p.push(`${u.id}: a ship unit starts with one ship or more`);
+    for (const k of u.keys) {
+      if (['skirmish', 'charge', 'rout'].includes(k.state)) p.push(`${u.id}@${fmtTime(k.t)}: a ship cannot ${k.state}`);
+      if (grid && k.state !== 'hidden' && !afloat(k.x, k.y, k.t)) p.push(`${u.id}@${fmtTime(k.t)}: a ship on dry land (${k.x}, ${k.y})`);
+    }
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) {
     for (const key of ['from', 'until']) {
@@ -715,7 +943,13 @@ export function validate(b, terrain) {
     }
     if (f.type === 'smoke' && !(f.at && f.rate > 0)) p.push(`smoke feature ${f.name ?? ''} needs at and rate`);
     if (f.type === 'airstrike' && !(f.at && f.from != null && f.until != null)) p.push(`airstrike ${f.name ?? ''} needs at, from and until`);
-    if (f.type === 'drop') p.push(...(PLANS.get(f)?.problems ?? []));
+    if (f.type === 'gunfire') {
+      if (!(f.at && f.from != null && f.until != null)) p.push(`gunfire ${f.name ?? ''} needs at, from and until`);
+      else if (!(f.from < f.until)) p.push(`gunfire ${f.name ?? ''} needs from before until`);
+      else if (!inMap(f.at[0], f.at[1])) p.push(`gunfire ${f.name ?? ''}: target off map (${f.at[0]}, ${f.at[1]})`);
+    }
+    if (['drop', 'landing', 'reef'].includes(f.type)) p.push(...(PLANS.get(f)?.problems ?? []));
+    if (f.type === 'cave') p.push(...caveProblems(b, f, byId, inMap));
   }
   for (const e of b.events) {
     if (e.t < b.startT || e.t > b.endT) p.push(`event "${e.title}": outside battle clock`);

@@ -1,5 +1,5 @@
 // Drawing helpers the skins share: the elevation model, contours, line work, trees, water, sprites. DOM canvas only.
-import { hash, mulberry32 } from '../sim.js';
+import { hash, mulberry32, terrainGrid } from '../sim.js';
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
@@ -25,10 +25,7 @@ function inPoly(x, y, poly) {
 // Elevation with gaps filled, slope, and a hillshade lit from the north-west, all per DEM cell; `sample` reads any of
 // them bilinearly at world metres.
 export function makeDem(b, T) {
-  const { cols, rows, spacing } = T, E = b.extent, ex = b.terrainExaggeration ?? 2;
-  let zmin = Infinity, zmax = -Infinity;
-  for (const v of T.z) if (v) { if (v < zmin) zmin = v; if (v > zmax) zmax = v; }
-  const Z = Float32Array.from(T.z, v => v || zmin);
+  const { cols, rows, spacing } = T, E = b.extent, ex = b.terrainExaggeration ?? 2, { Z, zmin, zmax, sample } = terrainGrid(T, E);
   const at = (r, c) => Z[clamp(r, 0, rows - 1) * cols + clamp(c, 0, cols - 1)];
   const n = rows * cols, shade = new Float32Array(n), GX = new Float32Array(n), GY = new Float32Array(n);
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -37,11 +34,6 @@ export function makeDem(b, T) {
     const ax = gx * ex, ay = gy * ex;
     shade[i] = Math.max(0, (0.5 * ax - 0.5 * ay + 0.707) / Math.hypot(ax, ay, 1));
   }
-  const sample = (A, x, y) => {
-    const fc = clamp((x + E / 2) / spacing - 0.5, 0, cols - 1.001), fr = clamp((E / 2 - y) / spacing - 0.5, 0, rows - 1.001);
-    const c = Math.floor(fc), r = Math.floor(fr), u = fc - c, v = fr - r, i = r * cols + c;
-    return (A[i] * (1 - u) + A[i + 1] * u) * (1 - v) + (A[i + cols] * (1 - u) + A[i + cols + 1] * u) * v;
-  };
   return { Z, cols, rows, spacing, zmin, zmax, shade, GX, GY, sample, E, ex, water: b.water };
 }
 

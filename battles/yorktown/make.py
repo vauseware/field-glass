@@ -184,8 +184,10 @@ WMBG_MAIN = [(-2650, 560), (-2388, 413), (-1856, -32), (-1100, -380), (-501, -59
 WMBG_RIVER = [(-2650, 1500), (-2000, 1300), (-1500, 1050), (-1100, 985), (-900, 780), (-700, 600), (-436, 509), (-150, 470)]
 MOORE_RD = [(-130, -1150), (600, -1150), (1240, -1115), (1400, -900), (1692, -806)]
 YT_CREEK = [(-470, -330), (-440, -200), (-520, -100), (-580, 0), (-680, 100), (-800, 230), (-900, 400), (-860, 560), (-880, 700)]
-BEAVERDAM = [(-1620, -3050), (-1400, -2300), (-1280, -2100), (-1220, -1900), (-1120, -1700), (-1100, -1300), (-1140, -1100), (-1280, -900), (-1440, -700), (-1500, -400), (-1450, 0), (-1420, 500), (-1400, 1000)]
-WORMLEY = [(1000, -1250), (1060, -1000), (1080, -800), (1110, -600), (1120, -320)]
+BEAVERDAM = [(-1438, -3050), (-1390, -2970), (-1365, -2940), (-1302, -2730), (-1242, -2450), (-1150, -2310), (-1130, -2230), (-1110, -2110), (-1110, -1530), (-1146, -1330),
+             (-1234, -1190), (-1390, -1010), (-1442, -850), (-1522, -730), (-1570, -510), (-1558, -430), (-1482, -330), (-1450, -250), (-1450, 70), (-1490, 470), (-1434, 790),
+             (-1350, 990), (-1362, 1090), (-1410, 1210)]
+WORMLEY = [(990, -1530), (994, -1450), (1070, -1310), (1050, -1150), (1110, -890), (1070, -770), (1054, -590), (1126, -470), (1130, -370)]
 def sq(cx, cy, s=36): return [(cx - s / 2, cy - s / 2), (cx + s / 2, cy - s / 2), (cx + s / 2, cy + s / 2), (cx - s / 2, cy + s / 2)]
 def ship(cx, cy, L=48, W=14, rot=0):
     import math; c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
@@ -210,7 +212,7 @@ features = [
     dict(type="road", name="York-Hampton road (Surrender Road)", pts=HAMPTON, at=[-200, -1650], rot=85),
     dict(type="road", name="main road from Williamsburg", pts=WMBG_MAIN, at=[-1950, 120], rot=25), dict(type="road", name="river road from Williamsburg", pts=WMBG_RIVER, at=[-1800, 1230], rot=-20),
     dict(type="road", name="to Moore's mill dam and the Moore House", pts=MOORE_RD, at=[600, -1200]),
-    dict(type="creek", name="Yorktown Creek", pts=YT_CREEK, at=[-760, 150], rot=-55), dict(type="creek", name="Beaverdam Creek", pts=BEAVERDAM, at=[-1180, -1500], rot=80), dict(type="creek", name="Wormley Creek", pts=WORMLEY, at=[1180, -850], rot=80),
+    dict(type="creek", name="Yorktown Creek", pts=YT_CREEK, at=[-760, 150], rot=-55), dict(type="creek", name="Beaverdam Creek", pts=BEAVERDAM, at=[-1180, -1880], rot=80), dict(type="creek", name="Wormley Creek", pts=WORMLEY, at=[1180, -1070], rot=80),
     dict(type="ship", name="Charon, 44 guns", poly=ship(-650, 1080, rot=20), at=[-650, 1140], until=D(10, "22:00")), dict(type="ship", name="Guadeloupe", poly=ship(-480, 1090, L=40, rot=20), at=[-480, 1150], until=D(9, "18:00")),
     *[dict(type="ship", poly=ship(x, y, L=30, W=10, rot=r)) for x, y, r in [(120, 720, 30), (260, 640, 30), (380, 560, 25), (-150, 880, 20)]],
     dict(type="ship", name="sunken transports", poly=ship(500, 420, L=30, W=10, rot=30), at=[560, 470]),

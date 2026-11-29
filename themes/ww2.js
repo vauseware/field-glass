@@ -68,6 +68,9 @@ const feature = (g, type, pts, k, closed) => {
     case 'works': P.stroke(g, P.offset(pts, 2.2 * k), '#14150f', 2.4 * k, 0.75); P.stroke(g, pts, '#cdc9b2', 3.6 * k, 0.95); break; // a pale earth bank and its shadow
     case 'trench': P.stroke(g, pts, '#c4c0a8', 4.6 * k, 0.75); P.stroke(g, pts, '#14150f', 2 * k, 0.95); break; // spoil thrown up either side of a dark cut
     case 'water': P.polyPath(g, pts); g.fillStyle = '#2a2f29'; g.fill(); P.stroke(g, [...pts, pts[0]], 'rgba(205,208,192,0.55)', 1.2 * k); break;
+    case 'reef': // the coral a little under the surface, pale on the print, with the surf breaking white round its edge
+      P.polyPath(g, pts); g.fillStyle = 'rgba(178,184,166,0.62)'; g.fill();
+      P.stroke(g, [...pts, pts[0]], 'rgba(240,240,230,0.3)', 7 * k); P.stroke(g, [...pts, pts[0]], 'rgba(246,246,238,0.9)', 1.8 * k, 1, [3 * k, 3 * k]); break;
     default: if (closed) {
       g.save();
       if (type === 'camp') { // tent lines: rows of small pale roofs
@@ -102,7 +105,7 @@ function ground(b, dem, L) {
   P.water(g, b, dem, L, { fill: '#2a2f29', line: 'rgba(205,208,192,0.55)', lw: 1.2, liningColor: '#c8cbbd', liningWidth: 0.6, lining: [[3.5, 0.22], [8, 0.1]] });
   g.globalCompositeOperation = 'multiply'; g.drawImage(P.woodsSheet(b, L, { lo: 0.3, hi: 0.36, color: [92, 98, 82], alpha: 0.9, edge: 6 }), 0, 0); g.globalCompositeOperation = 'source-over';
   P.stampTrees(g, crowns(), P.treePoints(b, dem, L, { scale: 1.6, lo: 0.3, hi: 0.36 }));
-  P.bakeFeatures(g, b, L, feature, ['creek', 'fence']);
+  P.bakeFeatures(g, b, L, feature, ['reef', 'creek', 'fence']);
   P.bakeFeatures(g, b, L, feature, ['road', 'works', 'trench', 'redoubt', 'battery', 'ship', 'camp']);
   for (const f of b.features ?? []) if (f.at && !f.type && /farm|house|court|church|meeting|mill|tavern|store|hall/i.test(f.name ?? '')) { // the roofs the name stands for
     const k = Math.max(0.3, L.pxm), x = L.x(f.at[0]), y = L.y(f.at[1]) + 14 * k; // about 12 m by 9, never under a few pixels
@@ -285,6 +288,43 @@ function unit(ctx, U) {
   ctx.restore();
 }
 
+// A ship as the table shows it: each hull of its line in plan, pointed at the bow and square at the stern, dark on the print
+// inside its side's chinagraph with its deckhouse filled in, after the pencil's shadow as every unit is. Under way two lines
+// of wake spread astern of the last, broken when withdrawing; struck, the hull is grey and crossed out. No men and no sign:
+// the counter is its label.
+// HULL is the shortest hull drawn, in px; the wake runs six tenths of a hull astern, 16 px at the least.
+const HULL = 28, WAKE = { march: [], retreat: [3.5, 4.5] }, wakeLen = len => Math.max(16, len * 0.6);
+function ship(ctx, U) {
+  const st = M.state(U), wax = U.gone ? '#a4a49a' : cur.sheet.looks.get(U.side).wax, { len, bows, end } = M.hullPlan(U, HULL), b = Math.max(2.8, len / 16);
+  const hull = () => { // widest a little abaft the bow's run, drawing in to a transom
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(b, len * 0.15, b, len * 0.45); ctx.quadraticCurveTo(b, len * 0.85, b * 0.7, len); ctx.lineTo(-b * 0.7, len);
+    ctx.quadraticCurveTo(-b, len * 0.85, -b, len * 0.45); ctx.quadraticCurveTo(-b, len * 0.15, 0, 0); ctx.closePath();
+  };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [dx, dy, lw, style] of [[1, 1.5, 3, 'rgba(0,0,0,0.45)'], [0, 0, 1.8, wax]]) {
+    ctx.save(); ctx.translate(U.x + dx, U.y + dy); ctx.rotate(U.a); ctx.lineWidth = lw; ctx.strokeStyle = style;
+    for (const y of bows) {
+      ctx.save(); ctx.translate(0, y); hull();
+      if (!dx) { ctx.fillStyle = 'rgba(16,17,13,0.85)'; ctx.fill(); }
+      ctx.stroke();
+      if (!dx) { // the deckhouse, and a gun forward and aft
+        ctx.fillStyle = wax; ctx.fillRect(-b * 0.45, len * 0.3, b * 0.9, len * 0.3);
+        ctx.beginPath(); ctx.arc(0, len * 0.18, b * 0.4, 0, 7); ctx.arc(0, len * 0.8, b * 0.4, 0, 7); ctx.fill();
+      }
+      if (U.gone) { ctx.beginPath(); ctx.moveTo(-b - 4, len * 0.62); ctx.lineTo(b + 4, len * 0.38); ctx.stroke(); }
+      ctx.restore();
+    }
+    if (WAKE[st]) {
+      ctx.setLineDash(WAKE[st]); ctx.beginPath();
+      const wl = wakeLen(len);
+      for (const k of [-1, 1]) { ctx.moveTo(k * b * 0.7, end + 2); ctx.lineTo(k * (b + 2 + wl * 0.2), end + 2 + wl); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 // A unit's counter: a painted block, darker along its foot for its thickness, with the side's chinagraph colour down its
 // left edge and its name stencilled on it, its shadow baked in; an armor counter carries a tank before the name. Painted
 // once per size and kept.
@@ -309,7 +349,11 @@ function counterFor(l) {
   return S.counters.get(key) ?? S.counters.set(key, counter(l.text.toUpperCase(), S.looks.get(l.U.side), fs, mil, gone, S.dpr, l.U.type === 'armor')).get(key);
 }
 const label = {
-  place(l) { const U = l.U, d = Math.min(U.h, 30) + 27; l.x = U.x - Math.sin(U.a) * d; l.y = U.y + Math.cos(U.a) * d; }, // behind the unit's rear, clear of the sign on its front
+  place(l) { // behind the unit's rear, clear of the sign on its front; a ship's clear of its hulls and wake whichever way it heads
+    const U = l.U, k = U.type === 'ship' && counterFor(l), s = Math.sin(U.a), c = Math.cos(U.a);
+    const P = k && M.hullPlan(U, HULL), d = k ? P.end + (WAKE[M.state(U)] ? wakeLen(P.len) + 2 : 0) + (Math.abs(s) * k.w + Math.abs(c) * k.h) / 2 + 4 : Math.min(U.h, 30) + 27;
+    l.x = U.x - s * d; l.y = U.y + c * d;
+  },
   measure: (ctx, l) => { const k = counterFor(l); return [k.w + 6, k.h + 6]; },
   draw(ctx, l) { // laid by hand: each counter a few degrees off true
     const k = counterFor(l), a = ((Math.abs(hash(l.u.id)) % 100) / 100 - 0.5) * 0.12;
@@ -439,6 +483,81 @@ function air(ctx, V, f, clock, D) {
   ctx.restore();
 }
 
+// ---------- landings ----------
+
+// An amphibious landing (docs/adr/0025-amphibious-landings.md): each craft in plan as a ship's hull is, dark inside its
+// side's chinagraph, never under a dozen pixels long. An LVT is a box on its tracks; a boat is square at the ramp and the
+// transom, its well open. Running in or out it trails a wake; stopped on a reef the surf breaks white over its bow. Men in
+// the water wear a pale ring of disturbed water; men on the beach are specks as every unit's men are.
+const CRAFT_M = { lvt: [8, 0.42, 12], boat: [11, 0.32, 13] }; // [length in m, beam over length, the shortest drawn in px]
+function landing(ctx, V, f, D) {
+  const [m, beam, min] = CRAFT_M[D.kind], len = Math.max(min, m * V.z), b = (len * beam) / 2, wax = cur.sheet.looks.get(V.B.sides[D.side]).wax, lvt = D.kind === 'lvt';
+  const night = V.dark > 0.5, foam = 'rgba(236,235,226,0.7)';
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < D.nCraft; i++) {
+    const o = 4 * i, st = D.craft[o + 3];
+    ctx.save(); ctx.translate(V.sx(D.craft[o]), V.sy(D.craft[o + 1])); ctx.rotate((D.craft[o + 2] * Math.PI) / 180);
+    ctx.strokeStyle = foam; ctx.lineWidth = 1.2; ctx.beginPath();
+    if (st !== 1) { const wl = Math.max(10, len * 0.9); for (const k of [-1, 1]) { ctx.moveTo(k * b, len / 2); ctx.lineTo(k * (b + wl * 0.35), len / 2 + wl); } ctx.moveTo(-b - 1, -len / 2 + 2); ctx.quadraticCurveTo(0, -len / 2 - 4, b + 1, -len / 2 + 2); }
+    else if (!lvt) { ctx.moveTo(-b - 4, -len / 2 - 1); ctx.quadraticCurveTo(0, -len / 2 - 7, b + 4, -len / 2 - 1); } // hung on the reef: the surf over its ramp
+    ctx.stroke();
+    for (const [dx, dy, lw, style] of [[1, 1.5, 2.6, 'rgba(0,0,0,0.45)'], [0, 0, 1.4, wax]]) {
+      ctx.beginPath();
+      if (lvt) ctx.roundRect(-b + dx, -len / 2 + dy, 2 * b, len, b * 0.6); else { ctx.moveTo(-b * 0.85 + dx, -len / 2 + dy); ctx.lineTo(b * 0.85 + dx, -len / 2 + dy); ctx.lineTo(b + dx, len / 2 + dy); ctx.lineTo(-b + dx, len / 2 + dy); ctx.closePath(); }
+      if (!dx) { ctx.fillStyle = 'rgba(16,17,13,0.85)'; ctx.fill(); }
+      ctx.lineWidth = lw; ctx.strokeStyle = style; ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(120,124,110,0.9)'; // the open well the men stand in
+    ctx.fillRect(-b * 0.5, lvt ? -len * 0.2 : -len * 0.36, b, lvt ? len * 0.42 : len * 0.62);
+    if (lvt) { ctx.fillStyle = wax; ctx.fillRect(-b, -len / 2 + 2, 1.2, len - 4); ctx.fillRect(b - 1.2, -len / 2 + 2, 1.2, len - 4); } // its tracks
+    ctx.restore();
+  }
+  const d = Math.max(2.4, 1.8 * V.z), r = Math.max(4.5, d * 1.8);
+  ctx.beginPath();
+  for (let i = 0; i < D.nMen; i++) if (D.men[3 * i + 2]) { const x = V.sx(D.men[3 * i]), y = V.sy(D.men[3 * i + 1]); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
+  ctx.lineWidth = 1.5; ctx.strokeStyle = foam; ctx.stroke();
+  ctx.fillStyle = night ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.9)';
+  for (let i = 0; i < D.nMen; i++) ctx.fillRect(V.sx(D.men[3 * i]) - d / 2, V.sy(D.men[3 * i + 1]) - d / 2, d, d);
+  ctx.restore();
+}
+
+// ---------- caves ----------
+
+// A cave or tunnel mouth (docs/adr/0026-cave-and-tunnel-defence.md) as the interpreter marks it on the print: the dark
+// opening, ringed in its side's chinagraph on the hill side and open the way it fires, with short ticks for the slope it is
+// cut into. While it fires, its field of fire is fanned out before it in the same pencil. Sealed, it is grey and struck
+// through. Its size is fixed in pixels, as a unit's sign is. No gallery is drawn between mouths: the record rarely gives one.
+const MOUTH = 6.5, FAN = 26; // the opening's half-width and the field of fire's reach, in px
+function mouth(ctx, x, y, a, s, wax, fan = FAN) {
+  const R = MOUTH, ring = R + 3, sealed = s === 'sealed', up = -Math.PI / 2;
+  const lines = () => { // in the mouth's frame, firing up it (-y)
+    ctx.beginPath(); ctx.arc(0, 0, ring, up + 0.28 * Math.PI, up - 0.28 * Math.PI + 2 * Math.PI);
+    for (let k = -2; k <= 2; k++) { const q = -up + k * 0.32; ctx.moveTo(Math.cos(q) * (ring + 1.5), Math.sin(q) * (ring + 1.5)); ctx.lineTo(Math.cos(q) * (ring + 5), Math.sin(q) * (ring + 5)); }
+    if (sealed) { ctx.moveTo(-ring, R * 0.6); ctx.lineTo(ring, -R * 0.6); }
+    ctx.stroke();
+    if (s !== 'firing') return;
+    ctx.beginPath();
+    for (const q of [up - 0.36, up + 0.36]) { ctx.moveTo(Math.cos(q) * ring, Math.sin(q) * ring); ctx.lineTo(Math.cos(q) * (ring + fan), Math.sin(q) * (ring + fan)); }
+    ctx.stroke(); ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.arc(0, 0, ring + fan, up - 0.36, up + 0.36); ctx.stroke(); ctx.setLineDash([]);
+  };
+  for (const [dx, dy, lw, style] of [[1, 1.5, 3.2, 'rgba(0,0,0,0.45)'], [0, 0, 2, wax]]) { // the pencil's shadow, then the wax
+    ctx.save(); ctx.translate(x + dx, y + dy); ctx.rotate(a);
+    if (!dx) { ctx.beginPath(); ctx.ellipse(0, 0, R, R * 0.78, 0, 0, 7); ctx.fillStyle = sealed ? 'rgba(150,150,138,0.95)' : 'rgba(8,9,6,0.92)'; ctx.fill(); }
+    ctx.lineWidth = lw; ctx.strokeStyle = style; lines();
+    ctx.restore();
+  }
+}
+function cave(ctx, V, f, s) {
+  const wax = s === 'sealed' ? '#a4a49a' : cur.sheet.looks.get(V.B.sides[f.side])?.wax ?? YELLOW;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [x, y, h] of f.mouths) {
+    const sx = V.sx(x), sy = V.sy(y), r = MOUTH + FAN + 12;
+    if (sx > -r && sy > -r && sx < V.W + r && sy < V.H + r) mouth(ctx, sx, sy, (h * Math.PI) / 180, s, wax);
+  }
+  ctx.restore();
+}
+
 // ---------- the bar ----------
 
 // The sector clock: red, yellow and blue five-minute sectors round the dial, with its hands at the battle's time.
@@ -485,10 +604,13 @@ export default {
   under(ctx, V) { cur.dark = V.dark; grid(ctx, V); arrows(ctx, V); },
   fallen: { color: s => cur.sheet.looks.get(s).wax, mark(ctx, x, y, d) { const k = d * 0.6; ctx.moveTo(x - k, y); ctx.lineTo(x + k, y); ctx.moveTo(x, y - k); ctx.lineTo(x, y + k); } },
   unit,
+  ship,
   label,
   over,
   fire,
   air,
+  landing,
+  cave,
   ambient(el) { // the lamp: a warm pool over the table falling off into the dark room, swaying a little on its flex (CSS)
     el.innerHTML = '<div class="lamp"></div>';
     el.firstChild.style.backgroundImage = `${P.grainURL(256, 31, [24, 22, 16], r => r * 46)}, var(--lamp)`;
@@ -521,6 +643,10 @@ export default {
       skirmish: () => 'Skirmishers and open order: one thin, spread-out rank.',
       airstrike: () => 'Air attack: dive bombers over the target, and their bombs bursting.',
       drop: b => `Airborne landing: Dakotas over the zone, a parachute for every ${b.menPerDot} men or a Horsa glider, and the men making for their unit.`,
+      landing: b => `Amphibious landing: amtracs (LVTs) and landing boats running in with their wakes, a boat hung on the reef in the surf, and the men wading ashore, a speck for every ${b.menPerDot} men, ringed while in the water.`,
+      reef: () => 'Reef: coral just under the surface, the surf breaking round its edge. A boat cannot cross it; an LVT can.',
+      cave: b => `Cave or tunnel mouth, ringed on the hill side, its field of fire fanned out while it fires${b.features.some(f => f.type === 'cave' && f.sealed != null) ? ', grey and struck through once sealed' : ''}. ` +
+        'Its garrison stays off the map until it comes out.',
       rout: () => 'Broken and running: the box broken and knocked askew, its counter faded.',
       surrender: () => 'Surrendered: grey and struck through.',
       fallen: b => `Where men fell: a small cross for every ${b.menPerDot} men a unit lost, in that side’s chinagraph.`,
@@ -546,6 +672,19 @@ export default {
         g.fillStyle = 'rgba(18,20,14,0.85)'; for (const [x, y] of [[36, 23], [44, 25], [50, 22], [58, 24]]) g.fillRect(x - 1.1, y - 1.1, 2.2, 2.2);
         const at = { sx: x => x, sy: y => y }, craft = Float32Array.of(17, 14, 70);
         for (let p = 1; p < 3; p++) fleet(g, at, DAKOTA, craft, 1, XYH, 26, PASS[p]);
+      },
+      landing: (g, sheet, side) => { // a boat on the reef's edge in the surf, an LVT running in, and men wading between
+        g.fillStyle = '#2a2f29'; g.fillRect(0, 0, 64, 28); g.fillStyle = 'rgba(178,184,166,0.62)'; g.fillRect(0, 0, 40, 28);
+        P.stroke(g, [[40, 0], [40, 28]], 'rgba(246,246,238,0.9)', 1.8, 1, [3, 3]);
+        const V = { sx: x => x, sy: y => y, z: 0, dark: 0, B: { sides: { s: side } } };
+        const frame = (kind, craft, men) => ({ kind, side: 's', craft: Float32Array.from(craft), nCraft: craft.length / 4, men: Float32Array.from(men), nMen: men.length / 3 });
+        landing(g, V, null, frame('boat', [46, 10, 270, 1], [32, 8, 1, 24, 17, 1, 17, 7, 1, 7, 14, 0]));
+        landing(g, V, null, frame('lvt', [57, 22, 270, 0], []));
+      },
+      cave: (g, sheet, side) => { // a mouth firing east across the swatch, and a quiet one facing south
+        const wax = sheet.looks.get(side).wax;
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        for (const [x, y, a, s] of [[12, 14, Math.PI / 2, 'firing'], [54, 12, Math.PI, 'quiet']]) { g.save(); g.translate(x, y); g.scale(0.72, 0.72); mouth(g, 0, 0, a, s, wax, 24); g.restore(); }
       },
     },
     extra: (b, sheet) => [

@@ -1,5 +1,12 @@
 [
  {
+  "id": "lexington-concord",
+  "name": "Lexington and Concord, 19 Apr 1775",
+  "date": "1775-04-19",
+  "war": "American Revolutionary War",
+  "runtime": 1276
+ },
+ {
   "id": "bunker-hill",
   "name": "Bunker Hill, 17 Jun 1775",
   "date": "1775-06-17",
@@ -19,6 +26,13 @@
   "date": "1777-09-19",
   "war": "American Revolutionary War",
   "runtime": 846
+ },
+ {
+  "id": "germantown",
+  "name": "Germantown, 4 Oct 1777",
+  "date": "1777-10-04",
+  "war": "American Revolutionary War",
+  "runtime": 580
  },
  {
   "id": "monmouth",
@@ -63,6 +77,13 @@
   "runtime": 1086
  },
  {
+  "id": "queenston-heights",
+  "name": "Queenston Heights, 13 Oct 1812",
+  "date": "1812-10-13",
+  "war": "War of 1812",
+  "runtime": 1180
+ },
+ {
   "id": "chippawa",
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",
@@ -77,11 +98,25 @@
   "runtime": 1302
  },
  {
+  "id": "bladensburg",
+  "name": "Bladensburg, 24 Aug 1814",
+  "date": "1814-08-24",
+  "war": "War of 1812",
+  "runtime": 673
+ },
+ {
+  "id": "baltimore",
+  "name": "Baltimore: North Point, 12–14 Sep 1814",
+  "date": "1814-09-12",
+  "war": "War of 1812",
+  "runtime": 821
+ },
+ {
   "id": "new-orleans",
   "name": "New Orleans, 23 Dec 1814 – 8 Jan 1815",
   "date": "1814-12-23",
   "war": "War of 1812",
-  "runtime": 1403
+  "runtime": 1410
  },
  {
   "id": "first-manassas",
@@ -140,6 +175,20 @@
   "runtime": 1978
  },
  {
+  "id": "saint-mihiel",
+  "name": "Saint-Mihiel, 12–16 Sep 1918",
+  "date": "1918-09-12",
+  "war": "World War I",
+  "runtime": 1545
+ },
+ {
+  "id": "meuse-argonne",
+  "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
+  "date": "1918-09-26",
+  "war": "World War I",
+  "runtime": 2698
+ },
+ {
   "id": "sidi-bou-zid",
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
@@ -154,11 +203,25 @@
   "runtime": 1794
  },
  {
+  "id": "tarawa",
+  "name": "Tarawa, 20–23 Nov 1943",
+  "date": "1943-11-20",
+  "war": "World War II",
+  "runtime": 2448
+ },
+ {
   "id": "omaha-beach",
   "name": "Omaha Beach, 6 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
   "runtime": 1049
+ },
+ {
+  "id": "sainte-mere-eglise",
+  "name": "Ste-Mère-Église, 6–9 Jun 1944",
+  "date": "1944-06-06",
+  "war": "World War II",
+  "runtime": 2167
  },
  {
   "id": "arnhem",
@@ -173,5 +236,19 @@
   "date": "1944-12-18",
   "war": "World War II",
   "runtime": 2139
+ },
+ {
+  "id": "iwo-jima",
+  "name": "Iwo Jima, 19–23 Feb 1945",
+  "date": "1945-02-19",
+  "war": "World War II",
+  "runtime": 1724
+ },
+ {
+  "id": "sugar-loaf",
+  "name": "Sugar Loaf Hill, 12–18 May 1945",
+  "date": "1945-05-12",
+  "war": "World War II",
+  "runtime": 2242
  }
 ]
