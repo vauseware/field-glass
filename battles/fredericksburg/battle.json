@@ -1085,7 +1085,7 @@
    ]
   },
   {
-   "name": "Chatham (the Lacy house), Sumner's headquarters",
+   "name": "Chatham, Sumner's headquarters",
    "at": [
     -759,
     3627
@@ -1134,17 +1134,10 @@
    ]
   },
   {
-   "name": "Innis house",
-   "at": [
-    -1863,
-    2211
-   ]
-  },
-  {
    "name": "Marye's Hill",
    "at": [
-    -2130,
-    2420
+    -2170,
+    2470
    ]
   },
   {
@@ -1261,7 +1254,7 @@
      "h": 247
     },
     {
-     "t": "12:13:32",
+     "t": "12:13:33",
      "x": -1078,
      "y": 2408,
      "h": 261
@@ -1270,7 +1263,15 @@
      "t": "12:20:41",
      "x": -1250,
      "y": 2380,
-     "h": 261
+     "h": 261,
+     "state": "line"
+    },
+    {
+     "t": "12:21:41",
+     "x": -1250,
+     "y": 2380,
+     "h": 261,
+     "state": "line"
     },
     {
      "t": "12:45",
@@ -1368,7 +1369,15 @@
      "t": "12:49:42",
      "x": -1583,
      "y": 2558,
-     "h": 230
+     "h": 230,
+     "state": "line"
+    },
+    {
+     "t": "12:50:42",
+     "x": -1583,
+     "y": 2558,
+     "h": 230,
+     "state": "line"
     },
     {
      "t": "13:00",
@@ -1466,7 +1475,15 @@
      "t": "12:53:28",
      "x": -1250,
      "y": 2380,
-     "h": 246
+     "h": 246,
+     "state": "line"
+    },
+    {
+     "t": "12:54:28",
+     "x": -1250,
+     "y": 2380,
+     "h": 246,
+     "state": "line"
     },
     {
      "t": "13:10",
@@ -1558,7 +1575,15 @@
      "t": "13:26:10",
      "x": -1583,
      "y": 2558,
-     "h": 288
+     "h": 288,
+     "state": "line"
+    },
+    {
+     "t": "13:27:10",
+     "x": -1583,
+     "y": 2558,
+     "h": 288,
+     "state": "line"
     },
     {
      "t": "13:35",
@@ -1619,7 +1644,15 @@
      "t": "13:03:58",
      "x": -1583,
      "y": 2558,
-     "h": 210
+     "h": 210,
+     "state": "line"
+    },
+    {
+     "t": "13:04:58",
+     "x": -1583,
+     "y": 2558,
+     "h": 210,
+     "state": "line"
     },
     {
      "t": "13:20",
@@ -1680,7 +1713,15 @@
      "t": "13:14:19",
      "x": -1583,
      "y": 2558,
-     "h": 270
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "13:15:19",
+     "x": -1583,
+     "y": 2558,
+     "h": 270,
+     "state": "line"
     },
     {
      "t": "13:25",
@@ -1827,7 +1868,15 @@
      "t": "12:14:45",
      "x": -1250,
      "y": 2380,
-     "h": 263
+     "h": 263,
+     "state": "line"
+    },
+    {
+     "t": "12:15:45",
+     "x": -1250,
+     "y": 2380,
+     "h": 263,
+     "state": "line"
     },
     {
      "t": "12:30",
@@ -1910,13 +1959,13 @@
      "state": "column"
     },
     {
-     "t": "12:13:55",
+     "t": "12:13:54",
      "x": -922,
      "y": 2491,
      "h": 242
     },
     {
-     "t": "12:20:28",
+     "t": "12:20:27",
      "x": -1078,
      "y": 2408,
      "h": 261
@@ -1925,7 +1974,15 @@
      "t": "12:26:55",
      "x": -1250,
      "y": 2380,
-     "h": 252
+     "h": 252,
+     "state": "line"
+    },
+    {
+     "t": "12:27:55",
+     "x": -1250,
+     "y": 2380,
+     "h": 252,
+     "state": "line"
     },
     {
      "t": "12:42",
@@ -2008,7 +2065,7 @@
      "state": "column"
     },
     {
-     "t": "12:37:39",
+     "t": "12:37:40",
      "x": -1087,
      "y": 2824,
      "h": 242
@@ -2017,7 +2074,15 @@
      "t": "12:55:08",
      "x": -1583,
      "y": 2558,
-     "h": 230
+     "h": 230,
+     "state": "line"
+    },
+    {
+     "t": "12:56:08",
+     "x": -1583,
+     "y": 2558,
+     "h": 230,
+     "state": "line"
     },
     {
      "t": "13:00",
@@ -2088,19 +2153,19 @@
      "state": "line"
     },
     {
-     "t": "12:29",
+     "t": "11:14",
      "x": -480,
      "y": 820
     },
     {
-     "t": "12:30",
+     "t": "11:15",
      "x": -480,
      "y": 820,
      "h": 112,
      "state": "column"
     },
     {
-     "t": "13:10",
+     "t": "11:55",
      "x": 250,
      "y": 520,
      "h": 240,
@@ -2131,19 +2196,19 @@
      "state": "line"
     },
     {
-     "t": "12:34",
+     "t": "11:19",
      "x": -300,
      "y": 650
     },
     {
-     "t": "12:35",
+     "t": "11:20",
      "x": -300,
      "y": 650,
      "h": 114,
      "state": "column"
     },
     {
-     "t": "13:15",
+     "t": "12:00",
      "x": 430,
      "y": 330,
      "h": 240,
@@ -2174,19 +2239,19 @@
      "state": "line"
     },
     {
-     "t": "12:39",
+     "t": "11:24",
      "x": -180,
      "y": 900
     },
     {
-     "t": "12:40",
+     "t": "11:25",
      "x": -180,
      "y": 900,
      "h": 124,
      "state": "column"
     },
     {
-     "t": "13:20",
+     "t": "12:05",
      "x": 120,
      "y": 700,
      "h": 240,
@@ -2245,7 +2310,7 @@
      "x": -1150,
      "y": 2000,
      "h": 288,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "14:00",
@@ -2333,7 +2398,7 @@
      "x": -1300,
      "y": 2150,
      "h": 256,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "13:30",
@@ -2555,20 +2620,26 @@
      "state": "column"
     },
     {
-     "t": "13:18:13",
+     "t": "13:20",
      "x": 650,
      "y": -200,
-     "h": 161
-    },
-    {
-     "t": "13:58",
-     "x": 1150,
-     "y": -1650,
      "h": 225,
      "state": "column"
     },
     {
-     "t": "14:00",
+     "t": "13:39",
+     "x": 650,
+     "y": -200
+    },
+    {
+     "t": "13:40",
+     "x": 650,
+     "y": -200,
+     "h": 161,
+     "state": "column"
+    },
+    {
+     "t": "14:05",
      "x": 1150,
      "y": -1650,
      "h": 187,
@@ -3067,50 +3138,50 @@
      "state": "hidden"
     },
     {
-     "t": "13:59",
+     "t": "10:59",
      "x": 0,
      "y": 4600
     },
     {
-     "t": "14:00",
+     "t": "11:00",
      "x": 0,
      "y": 4400,
      "h": 220,
      "state": "column"
     },
     {
-     "t": "14:01",
+     "t": "11:01",
      "x": 0,
      "y": 4400,
      "h": 225,
      "state": "column"
     },
     {
-     "t": "14:28:29",
+     "t": "11:28:29",
      "x": -700,
      "y": 3700,
      "h": 245
     },
     {
-     "t": "14:37:13",
+     "t": "11:37:13",
      "x": -985,
      "y": 3566,
      "h": 262
     },
     {
-     "t": "14:42:16",
+     "t": "11:42:16",
      "x": -1165,
      "y": 3542,
      "h": 215
     },
     {
-     "t": "14:46:23",
+     "t": "11:46:23",
      "x": -1250,
      "y": 3420,
      "h": 203
     },
     {
-     "t": "14:50",
+     "t": "11:50",
      "x": -1300,
      "y": 3300,
      "h": 200,
@@ -3141,50 +3212,50 @@
      "state": "hidden"
     },
     {
-     "t": "14:09",
+     "t": "11:09",
      "x": 0,
      "y": 4600
     },
     {
-     "t": "14:10",
+     "t": "11:10",
      "x": 0,
      "y": 4400,
      "h": 220,
      "state": "column"
     },
     {
-     "t": "14:11",
+     "t": "11:11",
      "x": 0,
      "y": 4400,
      "h": 225,
      "state": "column"
     },
     {
-     "t": "14:36:13",
+     "t": "11:36:13",
      "x": -700,
      "y": 3700,
      "h": 245
     },
     {
-     "t": "14:44:15",
+     "t": "11:44:15",
      "x": -985,
      "y": 3566,
      "h": 262
     },
     {
-     "t": "14:48:53",
+     "t": "11:48:53",
      "x": -1165,
      "y": 3542,
      "h": 215
     },
     {
-     "t": "14:52:40",
+     "t": "11:52:40",
      "x": -1250,
      "y": 3420,
      "h": 200
     },
     {
-     "t": "15:00",
+     "t": "12:00",
      "x": -1350,
      "y": 3150,
      "h": 200,
@@ -3215,45 +3286,33 @@
      "state": "hidden"
     },
     {
-     "t": "12:30",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "12:31",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "13:21:22",
-     "x": -200,
-     "y": 3000,
-     "h": 189
-    },
-    {
-     "t": "13:41:58",
+     "t": "12:55",
      "x": -300,
      "y": 2400,
-     "h": 241
+     "h": 200,
+     "state": "column"
     },
     {
-     "t": "13:47:24",
+     "t": "12:56",
+     "x": -300,
+     "y": 2400,
+     "h": 241,
+     "state": "column"
+    },
+    {
+     "t": "13:07:45",
      "x": -440,
      "y": 2322,
      "h": 258
     },
     {
-     "t": "13:52:36",
+     "t": "13:18:59",
      "x": -590,
      "y": 2290,
      "h": 286
     },
     {
-     "t": "14:00",
+     "t": "13:35",
      "x": -800,
      "y": 2350,
      "h": 240,
@@ -3283,7 +3342,7 @@
      "x": -1300,
      "y": 2150,
      "h": 265,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "15:35",
@@ -3323,45 +3382,33 @@
      "state": "hidden"
     },
     {
-     "t": "12:40",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "12:41",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "13:31:22",
-     "x": -200,
-     "y": 3000,
-     "h": 189
-    },
-    {
-     "t": "13:51:58",
+     "t": "13:05",
      "x": -300,
      "y": 2400,
-     "h": 241
+     "h": 200,
+     "state": "column"
     },
     {
-     "t": "13:57:24",
+     "t": "13:06",
+     "x": -300,
+     "y": 2400,
+     "h": 241,
+     "state": "column"
+    },
+    {
+     "t": "13:17:45",
      "x": -440,
      "y": 2322,
      "h": 258
     },
     {
-     "t": "14:02:36",
+     "t": "13:28:59",
      "x": -590,
      "y": 2290,
      "h": 286
     },
     {
-     "t": "14:10",
+     "t": "13:45",
      "x": -800,
      "y": 2350,
      "h": 240,
@@ -3391,7 +3438,7 @@
      "x": -1300,
      "y": 2150,
      "h": 278,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "16:00",
@@ -3431,45 +3478,33 @@
      "state": "hidden"
     },
     {
-     "t": "12:50",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "12:51",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
-     "state": "column"
-    },
-    {
-     "t": "13:41:22",
-     "x": -200,
-     "y": 3000,
-     "h": 189
-    },
-    {
-     "t": "14:01:58",
+     "t": "13:15",
      "x": -300,
      "y": 2400,
-     "h": 241
+     "h": 200,
+     "state": "column"
     },
     {
-     "t": "14:07:24",
+     "t": "13:16",
+     "x": -300,
+     "y": 2400,
+     "h": 241,
+     "state": "column"
+    },
+    {
+     "t": "13:27:45",
      "x": -440,
      "y": 2322,
      "h": 258
     },
     {
-     "t": "14:12:36",
+     "t": "13:38:59",
      "x": -590,
      "y": 2290,
      "h": 286
     },
     {
-     "t": "14:20",
+     "t": "13:55",
      "x": -800,
      "y": 2350,
      "h": 240,
@@ -3485,7 +3520,7 @@
      "x": -800,
      "y": 2350,
      "h": 335,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "16:29:51",
@@ -3823,44 +3858,32 @@
     },
     {
      "t": "14:30",
-     "x": 300,
-     "y": 4400,
+     "x": -300,
+     "y": 2400,
      "h": 200,
      "state": "column"
     },
     {
      "t": "14:31",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
+     "x": -300,
+     "y": 2400,
+     "h": 241,
      "state": "column"
     },
     {
-     "t": "15:10:03",
-     "x": -200,
-     "y": 3000,
-     "h": 189
-    },
-    {
-     "t": "15:26:02",
-     "x": -300,
-     "y": 2400,
-     "h": 241
-    },
-    {
-     "t": "15:30:14",
+     "t": "14:42:45",
      "x": -440,
      "y": 2322,
      "h": 258
     },
     {
-     "t": "15:34:16",
+     "t": "14:53:59",
      "x": -590,
      "y": 2290,
      "h": 286
     },
     {
-     "t": "15:40",
+     "t": "15:10",
      "x": -800,
      "y": 2350,
      "h": 240,
@@ -3895,7 +3918,7 @@
      "x": -1450,
      "y": 2200,
      "h": 291,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "16:22",
@@ -3964,44 +3987,32 @@
     },
     {
      "t": "14:40",
-     "x": 300,
-     "y": 4400,
+     "x": -300,
+     "y": 2400,
      "h": 200,
      "state": "column"
     },
     {
      "t": "14:41",
-     "x": 300,
-     "y": 4400,
-     "h": 200,
+     "x": -300,
+     "y": 2400,
+     "h": 241,
      "state": "column"
     },
     {
-     "t": "15:20:03",
-     "x": -200,
-     "y": 3000,
-     "h": 189
-    },
-    {
-     "t": "15:36:02",
-     "x": -300,
-     "y": 2400,
-     "h": 241
-    },
-    {
-     "t": "15:40:14",
+     "t": "14:52:45",
      "x": -440,
      "y": 2322,
      "h": 258
     },
     {
-     "t": "15:44:16",
+     "t": "15:03:59",
      "x": -590,
      "y": 2290,
      "h": 286
     },
     {
-     "t": "15:50",
+     "t": "15:20",
      "x": -800,
      "y": 2350,
      "h": 240,
@@ -4036,7 +4047,7 @@
      "x": -1400,
      "y": 2280,
      "h": 279,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "16:58",
@@ -4289,7 +4300,7 @@
    "id": "taylor",
    "side": "union",
    "name": "Taylor's brigade of Gibbon's division: 13th Massachusetts, 83rd New York (9th Militia), 97th New York, 11th and 88th Pennsylvania",
-   "short": "Taylor",
+   "short": "N. Taylor",
    "commander": "Brig. Gen. Nelson Taylor, then Col. Samuel H. Leonard",
    "type": "infantry",
    "strength": 1300,
@@ -4311,7 +4322,7 @@
      "x": 480,
      "y": -1110,
      "h": 184,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "09:40",
@@ -4330,7 +4341,7 @@
      "x": 450,
      "y": -1600,
      "h": 201,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "13:15",
@@ -4392,7 +4403,7 @@
      "x": 690,
      "y": -1350,
      "h": 223,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "09:40",
@@ -4411,7 +4422,7 @@
      "x": 556,
      "y": -1494,
      "h": 230,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "13:15",
@@ -4473,7 +4484,7 @@
      "x": 900,
      "y": -1590,
      "h": 310,
-     "state": "column"
+     "state": "line"
     },
     {
      "t": "09:40",
@@ -5409,18 +5420,6 @@
      "state": "line"
     },
     {
-     "t": "12:30",
-     "x": -150,
-     "y": 4150,
-     "state": "firing"
-    },
-    {
-     "t": "16:40",
-     "x": -150,
-     "y": 4150,
-     "state": "line"
-    },
-    {
      "t": "19:00",
      "x": -150,
      "y": 4150
@@ -5445,18 +5444,6 @@
      "state": "line"
     },
     {
-     "t": "12:30",
-     "x": -450,
-     "y": 3150,
-     "state": "firing"
-    },
-    {
-     "t": "16:40",
-     "x": -450,
-     "y": 3150,
-     "state": "line"
-    },
-    {
      "t": "19:00",
      "x": -450,
      "y": 3150
@@ -5478,18 +5465,6 @@
      "x": 300,
      "y": 1750,
      "h": 250,
-     "state": "line"
-    },
-    {
-     "t": "12:30",
-     "x": 300,
-     "y": 1750,
-     "state": "firing"
-    },
-    {
-     "t": "16:40",
-     "x": 300,
-     "y": 1750,
      "state": "line"
     },
     {
@@ -6305,7 +6280,7 @@
    "id": "ransom",
    "side": "confederate",
    "name": "Ransom's brigade: 24th, 25th, 35th and 49th North Carolina",
-   "short": "Ransom",
+   "short": "Ransom's brigade",
    "commander": "Brig. Gen. Robert Ransom Jr.",
    "type": "infantry",
    "strength": 1900,
@@ -6505,18 +6480,6 @@
      "state": "line"
     },
     {
-     "t": "12:30",
-     "x": -2430,
-     "y": 640,
-     "state": "firing"
-    },
-    {
-     "t": "16:40",
-     "x": -2430,
-     "y": 640,
-     "state": "line"
-    },
-    {
      "t": "19:00",
      "x": -2430,
      "y": 640
@@ -6538,18 +6501,6 @@
      "x": -2250,
      "y": 2950,
      "h": 100,
-     "state": "line"
-    },
-    {
-     "t": "12:30",
-     "x": -2250,
-     "y": 2950,
-     "state": "firing"
-    },
-    {
-     "t": "16:40",
-     "x": -2250,
-     "y": 2950,
      "state": "line"
     },
     {
@@ -7316,28 +7267,28 @@
      "state": "column"
     },
     {
-     "t": "09:39:09",
+     "t": "09:38:56",
      "x": 995,
      "y": -3908,
-     "h": 316
+     "h": 313
     },
     {
      "t": "09:50",
-     "x": 500,
+     "x": 450,
      "y": -3400,
      "h": 40,
      "state": "line"
     },
     {
      "t": "13:29",
-     "x": 500,
+     "x": 450,
      "y": -3400
     },
     {
      "t": "13:30",
-     "x": 500,
+     "x": 450,
      "y": -3400,
-     "h": 358,
+     "h": 3,
      "state": "charge"
     },
     {
@@ -7398,7 +7349,8 @@
      "x": 350,
      "y": -2800
     }
-   ]
+   ],
+   "ranks": 3
   },
   {
    "id": "hoke",
@@ -7436,28 +7388,28 @@
      "state": "column"
     },
     {
-     "t": "09:52:20",
+     "t": "09:50:53",
      "x": 995,
      "y": -3908,
-     "h": 305
+     "h": 285
     },
     {
      "t": "10:00",
-     "x": 700,
-     "y": -3700,
+     "x": 520,
+     "y": -3780,
      "h": 40,
      "state": "line"
     },
     {
      "t": "13:34",
-     "x": 700,
-     "y": -3700
+     "x": 520,
+     "y": -3780
     },
     {
      "t": "13:35",
-     "x": 700,
-     "y": -3700,
-     "h": 5,
+     "x": 520,
+     "y": -3780,
+     "h": 16,
      "state": "column"
     },
     {
@@ -7532,32 +7484,32 @@
      "state": "column"
     },
     {
-     "t": "09:27:47",
+     "t": "09:27:04",
      "x": 995,
      "y": -3908,
-     "h": 309
+     "h": 312
     },
     {
      "t": "09:40",
-     "x": 250,
-     "y": -3300,
+     "x": 150,
+     "y": -3150,
      "h": 40,
      "state": "line"
     },
     {
      "t": "13:31",
-     "x": 250,
-     "y": -3300
+     "x": 150,
+     "y": -3150
     },
     {
      "t": "13:32",
-     "x": 250,
-     "y": -3300,
-     "h": 354,
+     "x": 150,
+     "y": -3150,
+     "h": 9,
      "state": "charge"
     },
     {
-     "t": "13:44:35",
+     "t": "13:41:55",
      "x": 200,
      "y": -2850,
      "h": 20
@@ -7620,28 +7572,28 @@
      "state": "column"
     },
     {
-     "t": "10:02:01",
+     "t": "10:02:23",
      "x": 995,
      "y": -3908,
-     "h": 338
+     "h": 319
     },
     {
      "t": "10:10",
-     "x": 850,
-     "y": -3550,
+     "x": 760,
+     "y": -3640,
      "h": 40,
      "state": "line"
     },
     {
      "t": "13:39",
-     "x": 850,
-     "y": -3550
+     "x": 760,
+     "y": -3640
     },
     {
      "t": "13:40",
-     "x": 850,
-     "y": -3550,
-     "h": 324,
+     "x": 760,
+     "y": -3640,
+     "h": 334,
      "state": "column"
     },
     {
@@ -7766,15 +7718,15 @@
    "keys": [
     {
      "t": "08:00",
-     "x": -150,
-     "y": -3850,
+     "x": -350,
+     "y": -3980,
      "h": 40,
      "state": "line"
     },
     {
      "t": "19:00",
-     "x": -150,
-     "y": -3850
+     "x": -350,
+     "y": -3980
     }
    ],
    "ranks": 4
@@ -7790,15 +7742,15 @@
    "keys": [
     {
      "t": "08:00",
-     "x": 180,
-     "y": -4110,
+     "x": -20,
+     "y": -4190,
      "h": 40,
      "state": "line"
     },
     {
      "t": "19:00",
-     "x": 180,
-     "y": -4110
+     "x": -20,
+     "y": -4190
     }
    ],
    "ranks": 4
@@ -7814,15 +7766,15 @@
    "keys": [
     {
      "t": "08:00",
-     "x": 510,
-     "y": -4070,
+     "x": 310,
+     "y": -4080,
      "h": 40,
      "state": "line"
     },
     {
      "t": "19:00",
-     "x": 510,
-     "y": -4070
+     "x": 310,
+     "y": -4080
     }
    ],
    "ranks": 4
@@ -7838,15 +7790,15 @@
    "keys": [
     {
      "t": "08:00",
-     "x": 840,
-     "y": -4330,
+     "x": 640,
+     "y": -4290,
      "h": 40,
      "state": "line"
     },
     {
      "t": "19:00",
-     "x": 840,
-     "y": -4330
+     "x": 640,
+     "y": -4290
     }
    ],
    "ranks": 4
@@ -7862,15 +7814,15 @@
    "keys": [
     {
      "t": "08:00",
-     "x": 1170,
-     "y": -4290,
+     "x": 970,
+     "y": -4180,
      "h": 40,
      "state": "line"
     },
     {
      "t": "19:00",
-     "x": 1170,
-     "y": -4290
+     "x": 970,
+     "y": -4180
     }
    ],
    "ranks": 4
@@ -8328,10 +8280,10 @@
    "title": "Meade moves out",
    "text": "Franklin sends one division, Meade's Pennsylvania Reserves, which Meade put at 4,500 men at the very most. At half past eight it crosses the Smithfield ravine in the fog, goes down the river 700 or 800 yards, turns sharp right and crosses the Bowling Green road, its men pulling down the hedges and bridging the drains. At nine Gibbon's division advances on its right and lies down halfway over the field, Taylor's brigade in front. Between nine and ten Meade forms his column of attack on the rise beyond the road: Sinclair's brigade in line facing the railroad, Magilton's 300 paces behind, Feger Jackson's by the flank on the left, the batteries between the first two lines.",
    "at": [
-    1500,
-    -1800
+    1450,
+    -1700
    ],
-   "view": 3500,
+   "view": 2000,
    "speed": 60,
    "when": "8:30 AM"
   },
@@ -8340,10 +8292,10 @@
    "title": "Pelham's gun",
    "text": "About ten the fog lifts. Pelham, with two guns of the horse artillery at the junction of the Bowling Green road and the road to Hamilton's, opens on Meade's left and rear. His Blakely rifle is soon disabled and he fights on with one Napoleon. Feger Jackson's brigade faces left, two sides of a square with Sinclair's, and Simpson's, Cooper's and Ransom's batteries turn on him. He holds up the division for the better part of an hour, until his ammunition runs low. Doubleday's division deploys on the left, Rogers's brigade on the Bowling Green road and the Iron Brigade between the road and the river, and pushes south about half a mile.",
    "at": [
-    1650,
-    -2250
+    1600,
+    -2350
    ],
-   "view": 2600,
+   "view": 1300,
    "speed": 60,
    "when": "about 10 AM"
   },
@@ -8352,10 +8304,10 @@
    "title": "The guns on Prospect Hill",
    "text": "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins two of the twelve guns beyond the railroad are disabled and the twelve are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.",
    "at": [
-    900,
-    -2350
+    850,
+    -2750
    ],
-   "view": 3000,
+   "view": 1400,
    "speed": 60,
    "when": "about 11 AM"
   },
@@ -8364,10 +8316,10 @@
    "title": "French leaves the town",
    "text": "In the town Couch had Sumner's order at a quarter past eight to seize the heights behind it, and the fog lifted there about ten. French's skirmishers went out about half past eleven and lay down under a bank at the swale. A few minutes before twelve Kimball's brigade leaves Princess Anne Street, files over the canal ditch, 15 feet wide, by the bridge near the depot, forms under a low bluff with its right on Hanover Street and its left on the Telegraph road, and goes up over mud and fences without firing. The Washington Artillery opens on it about half past twelve, with Cobb's Georgians in the Sunken Road and Cooke's North Carolinians on the crest. A fourth of the brigade falls and Kimball is hit; it stops at the swale, the wall 150 yards beyond. Andrews's and Palmer's brigades follow and stop on the same line. North of Hanover Street the 24th North Carolina holds a ditch on Cobb's left; here Cobb's line is drawn on over it.",
    "at": [
-    -1500,
-    2400
+    -1450,
+    2450
    ],
-   "view": 2200,
+   "view": 1000,
    "speed": 30,
    "when": "noon"
   },
@@ -8376,10 +8328,10 @@
    "title": "Hancock: Zook, the Irish Brigade, Caldwell",
    "text": "Hancock's division follows French, its brigades 200 paces apart. Zook's goes first, from Caroline Street past the depot and over the crest nearest the enemy; his dead are later found within 25 paces of the wall, and the 53rd Pennsylvania and 57th New York hold houses within 60 yards of it. The Irish Brigade comes next: its right waits about half an hour under fire while the rest cross a single bridge over the ditch, then the line goes over two fences to the third. Then Caldwell's brigade, whose men get within 40 yards; Caldwell is wounded. At one Couch orders Hancock and French to storm the wall. Hancock took in 5,006 men and lost 2,013, by his own report.",
    "at": [
-    -1650,
-    2300
+    -1700,
+    2350
    ],
-   "view": 1600,
+   "view": 800,
    "speed": 30,
    "when": "about 12:30 PM"
   },
@@ -8389,9 +8341,9 @@
    "text": "About one, by most reports, Meade's division goes in. Sinclair's brigade crosses the open ground into the tongue of wood, drives the skirmishers back to the railroad and goes up the slope through the gap, then obliques right onto Lane's flank; his 37th and 28th North Carolina fight at 150 yards until their cartridges are gone, and fall back. Feger Jackson's brigade and part of Magilton's turn left on Archer, whose 19th Georgia and 14th Tennessee give way; the 7th Reserves take the 19th Georgia's flag. Feger Jackson is killed in front of Archer's line. The leading regiments cross the crest and the military road and strike Gregg's brigade; Orr's Rifles break and Gregg is mortally wounded. On Meade's right Gibbon's brigades go forward toward the wood.",
    "at": [
     500,
-    -2450
+    -2500
    ],
-   "view": 2400,
+   "view": 1000,
    "speed": 30,
    "when": "about 1 PM"
   },
@@ -8400,10 +8352,10 @@
    "title": "Howard, and Sturgis by the railroad",
    "text": "At Marye's Heights Howard's division deploys at ten past one. Owen's brigade goes in left of Hanover Street over a ploughed field, at the double, to within 100 yards of the wall near a small brick house, drawn here as the Stratton house. Hall's brigade, under 800 men after the street fight of the 11th, deploys right of the street, the only Union line north of it, with two of Sully's regiments on its right. On the left, by the railroad, Sturgis's division has gone in between noon and one by its regiments' watches: Ferrero's brigade forms near the brick-kilns and crosses the plain south of the Telegraph road, stopping well short of the wall, where it stays under fire six and a half hours; Nagle's follows. About one Cobb is shot in the Sunken Road. Kershaw brings his South Carolinians into the road and up to Marye's house and takes command there. Cooke is wounded, and Ransom brings his own regiments up to the crest. In the road the men stand four deep.",
    "at": [
-    -1700,
+    -1720,
     2250
    ],
-   "view": 2000,
+   "view": 900,
    "speed": 30,
    "when": "1:10 PM"
   },
@@ -8413,9 +8365,9 @@
    "text": "Archer's call for help reached Early about noon. About half past one Early's division counter-attacks: Atkinson's Georgians straight at the gap, J. A. Walker's brigade on their left at the double, Hoke's on their right to Archer's relief, Hays's behind, and Brockenbrough's 47th Virginia and 22nd Battalion across from the right. At a quarter to two Root's brigade charges on Gibbon's front, crosses the railroad and enters the wood on Lane's front; Thomas's Georgians come down from the military road and, with Lane's 7th and part of the 18th North Carolina, drive it out. Meade's men, nearly half of them down, go back over the railroad, and the Georgians and Virginians follow them across the open ground to within 30 yards of Birney's guns. J. A. Walker stops on the railroad in the gap; Hoke takes Archer's place when Archer's cartridges run out.",
    "at": [
     650,
-    -2400
+    -2450
    ],
-   "view": 2800,
+   "view": 1200,
    "speed": 30,
    "when": "about 1:30 PM"
   },
@@ -8425,9 +8377,9 @@
    "text": "Ward takes three of his regiments, the 38th and 40th New York and the 4th Maine, 800 men, through Meade's broken regiments to the railroad's ditch, and loses over 300 of them in less than five minutes. Berry's brigade and the canister of the batteries stop the Georgians. Robinson's brigade, over the river about one, comes up at the run; its 114th and 63rd Pennsylvania charge and drive them back to their works, taking a colonel and 60 men. Atkinson is wounded and taken. About half past two Gibbon is wounded and his division goes back to the Bowling Green road; Meade re-forms beyond it and goes back to the Smithfield ravine, and Sickles's division comes up in Gibbon's place. Meade's division has lost 1,770 men, about 40 per cent, by his report, and Gibbon's 1,249. The Sixth Corps, on the plain to the right, has not moved.",
    "at": [
     900,
-    -2000
+    -2050
    ],
-   "view": 2800,
+   "view": 1200,
    "speed": 30
   },
   {
@@ -8436,9 +8388,9 @@
    "text": "About three Brooks sends the 4th New Jersey of Torbert's brigade, about 300 rifles, with the 15th beside it, to take the railroad cut where the line crosses the deep ravine of Deep Run. They take it and about 25 prisoners, of a Georgia and a North Carolina regiment, and six companies of the 23rd follow. Law sends the 57th and 54th North Carolina out of the wood behind Latimer's guns. The 57th drives them off the railroad and goes on to within 300 yards of the Bowling Green road, is taken in flank from the wood along the run, and comes back to the railroad.",
    "at": [
     -600,
-    -700
+    -750
    ],
-   "view": 2200,
+   "view": 1100,
    "speed": 30,
    "when": "about 3 PM"
   },
@@ -8447,10 +8399,10 @@
    "title": "Griffin, and Hazard's guns",
    "text": "McLaws timed one repulse at a quarter to three, and the attacks came, he wrote, no more than fifteen minutes apart. Griffin's division crossed the bridge at the lower town about one. About three it goes in over Sturgis's ground, Barnes's brigade first, then Sweitzer's from the brick-yard, and gains little or nothing. About half past three Hazard's battery, six Napoleons, goes out Hanover Street over the ditch bridge and unlimbers within 150 yards of the wall; it loses 16 men and 15 horses. At twenty to four Alexander is ordered to relieve the Washington Artillery on Marye's Hill, and his nine guns gallop into its pits under heavy fire. The reports put the change anywhere from four o'clock to sunset.",
    "at": [
-    -1650,
-    2200
+    -1700,
+    2250
    ],
-   "view": 2000,
+   "view": 900,
    "speed": 30,
    "when": "about 3:30 PM"
   },
@@ -8459,10 +8411,10 @@
    "title": "Humphreys at sunset",
    "text": "Humphreys's division, about 4,500 strong, was ordered across from the Phillips house at half past two and forms in a ravine across the Telegraph road. About half past four Allabach's brigade goes some 200 yards to the men lying down, lies down too, and is then got up to charge with the bayonet; it gets within about 50 yards of the wall, and at one point, Allabach said, within 12 paces. The sun sets at twenty to five. In the dusk Tyler's brigade, 2,199 men, charges over the same men in front of the brick house and breaks about 50 yards on; McLaws and Kershaw both saw the strongest column come out of the ravine about five. Just before sundown Stockton's brigade goes forward from the railroad to about 500 yards from the enemy. French's division and Zook's brigade, out of cartridges, went back to the town between four and half past.",
    "at": [
-    -1650,
+    -1700,
     2250
    ],
-   "view": 1800,
+   "view": 800,
    "speed": 30,
    "when": "4:30 PM"
   },
@@ -8471,10 +8423,10 @@
    "title": "Getty in the dark, and the day's end",
    "text": "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and its left gets within a few yards of the south end of the wall before fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.",
    "at": [
-    -1450,
+    -1500,
     1950
    ],
-   "view": 2600,
+   "view": 1100,
    "speed": 30,
    "when": "about 5 PM"
   }

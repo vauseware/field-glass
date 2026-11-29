@@ -130,15 +130,14 @@ features = [
     dict(name="Rappahannock River", **label_on(RIVER[10], RIVER[11], 0)),
     dict(name="Fredericksburg", at=[-1200, 3100]),
     dict(name="Stafford Heights", at=[250, 2400]),
-    dict(name="Chatham (the Lacy house), Sumner's headquarters", at=at(P['chatham'])),
+    dict(name="Chatham, Sumner's headquarters", at=at(P['chatham'])),
     dict(name="upper pontoon bridges", at=[-1080, 3640]),
     dict(name="middle pontoon bridge (about here)", at=[-330, 2400]),
     dict(name="Franklin's bridges (about here)", at=[1150, 330]),
     dict(name="railroad depot", at=at(P['depot'], -60, -70)),
     dict(name="Stratton house (about here)", at=at(P['stratton'])),
     dict(name="Brompton (the Marye house)", at=at(P['brompton'])),
-    dict(name="Innis house", at=at(P['innis'])),
-    dict(name="Marye's Hill", at=[-2130, 2420]), dict(name="Willis' Hill", at=at(P['willis'], -40, -70)),
+    dict(name="Marye's Hill", at=[-2170, 2470]), dict(name="Willis' Hill", at=at(P['willis'], -40, -70)),
     dict(name="Lee's Hill", at=at(P['lees_hill'], 0, 90)), dict(name="Howison's Hill", at=at(P['howison'], 0, -90)),
     dict(name="Taylor's Hill (about here)", at=at(P['taylors_hill'])),
     dict(name="brick-kilns (about here)", at=at(P['kilns'])),
@@ -205,7 +204,7 @@ OOB = [
     ("phelps", "union", "Phelps", "Phelps's brigade of Doubleday's division", "Col. Walter Phelps", "infantry", 1400, {}),
     ("gavin", "union", "Gavin", "Gavin's brigade of Doubleday's division", "Col. James Gavin", "infantry", 1400, {}),
     ("meredith", "union", "Iron Brigade", "The Iron Brigade of Doubleday's division: 2nd, 6th and 7th Wisconsin, 19th Indiana, 24th Michigan", "Brig. Gen. Solomon Meredith, then Col. Lysander Cutler", "infantry", 1400, {}),
-    ("taylor", "union", "Taylor", "Taylor's brigade of Gibbon's division: 13th Massachusetts, 83rd New York (9th Militia), 97th New York, 11th and 88th Pennsylvania", "Brig. Gen. Nelson Taylor, then Col. Samuel H. Leonard", "infantry", 1300, {}),
+    ("taylor", "union", "N. Taylor", "Taylor's brigade of Gibbon's division: 13th Massachusetts, 83rd New York (9th Militia), 97th New York, 11th and 88th Pennsylvania", "Brig. Gen. Nelson Taylor, then Col. Samuel H. Leonard", "infantry", 1300, {}),
     ("lyle", "union", "Lyle", "Lyle's brigade of Gibbon's division: 12th Massachusetts, 26th New York, 90th and 136th Pennsylvania", "Col. Peter Lyle", "infantry", 1300, {}),
     ("root", "union", "Root", "Root's brigade of Gibbon's division: 16th Maine, 94th, 104th and 105th New York, 107th Pennsylvania", "Col. Adrian R. Root", "infantry", 1400, {}),
     ("sinclair", "union", "Sinclair", "Sinclair's brigade of Meade's Pennsylvania Reserves: 1st Rifles (Bucktails), 1st, 2nd and 6th Reserves, 121st Pennsylvania", "Col. William Sinclair (wounded), then Col. William McCandless", "infantry", 1500, {}),
@@ -247,7 +246,7 @@ OOB = [
     ("kershaw", "confederate", "Kershaw", "Kershaw's brigade of McLaws's Division: 2nd, 3rd, 7th, 8th and 15th South Carolina, 3rd South Carolina Battalion", "Brig. Gen. Joseph B. Kershaw", "infantry", 2000, R3),
     ("barksdale", "confederate", "Barksdale", "Barksdale's Mississippi brigade of McLaws's Division: 13th, 17th, 18th and 21st Mississippi", "Brig. Gen. William Barksdale", "infantry", 1900, {}),
     ("semmes", "confederate", "Semmes", "Semmes's brigade of McLaws's Division, in reserve behind Lee's Hill", "Brig. Gen. Paul J. Semmes", "infantry", 1900, {}),
-    ("ransom", "confederate", "Ransom", "Ransom's brigade: 24th, 25th, 35th and 49th North Carolina", "Brig. Gen. Robert Ransom Jr.", "infantry", 1900, R3),
+    ("ransom", "confederate", "Ransom's brigade", "Ransom's brigade: 24th, 25th, 35th and 49th North Carolina", "Brig. Gen. Robert Ransom Jr.", "infantry", 1900, R3),
     ("cooke", "confederate", "Cooke", "Cooke's brigade of Ransom's Division: 27th, 48th, 46th and 15th North Carolina", "Brig. Gen. John R. Cooke (wounded), then Col. Edward D. Hall", "infantry", 1950, R3),
     ("walton", "confederate", "Washington Artillery", "The Washington Artillery, nine guns in pits on Marye's Hill", "Col. James B. Walton", "artillery", 225, guns(9)),
     ("alexander", "confederate", "Alexander", "Alexander's battalion: the nine guns of Woolfolk, Moody and Jordan that relieved the Washington Artillery", "Alexander", "artillery", 225, guns(9)),
@@ -303,7 +302,7 @@ OOB = [
 DEPTH = {**{id: 4 for id in ("poe", "christ", "leasure", "carr", "ghall", "revere", "piatt", "carroll", "buchanan", "gandrews", "warren", "cake", "russell", "pratt",
                              "whiting", "vinton", "cochrane", "devens", "rowley", "torbert", "rodes", "doles", "colquitt", "iverson", "grimes", "semmes")},
          **{id: 3 for id in ("wilcox", "mahone", "featherston", "wright", "perry", "garnett", "armistead", "kemper", "jenkins", "corse", "robertson", "gtanderson", "benning",
-                             "paxton", "jrjones", "ewarren", "pendleton", "barksdale", "hoke", "hays", "jwalker", "thomas", "gregg", "law")}}
+                             "paxton", "jrjones", "ewarren", "pendleton", "barksdale", "hoke", "atkinson", "hays", "jwalker", "thomas", "gregg", "law")}}
 OOB = [(*row[:7], dict(row[7], ranks=DEPTH[row[0]])) if row[0] in DEPTH else row for row in OOB]
 BASE = {row[0]: row for row in OOB}
 assert len(BASE) == len(OOB)
@@ -396,7 +395,7 @@ AT_START = {
     "cabins_guns": (P['cabins'], 45), "brock_guns": ((-290, -1430), 45),
     # Taliaferro behind Hill's left, D. H. Hill in the third line behind Early; Stuart on the plain to the right
     **{id: ((-1350 + 300 * i, -2250 - 120 * i - (180 if i % 2 else 0)), 40) for i, id in enumerate(["paxton", "jrjones", "ewarren", "pendleton"])},
-    **{id: ((-150 + 330 * i, -3850 - 110 * i - (150 if i % 2 else 0)), 40) for i, id in enumerate(["rodes", "doles", "colquitt", "iverson", "grimes"])},
+    **{id: ((-350 + 330 * i, -3980 - 50 * i - (160 if i % 2 else 0)), 40) for i, id in enumerate(["rodes", "doles", "colquitt", "iverson", "grimes"])},
     "fitzlee": ((1800, -3700), 20), "whflee": ((2400, -4000), 20), "pelham": ((1950, -3450), 20),
 }
 COLUMN = {"zook", "meagher", "caldwell", "kimball", "andrews", "palmer", "skirm", "sully", "owen", "hall", "hazard",
@@ -448,9 +447,9 @@ mv("magilton", "08:35", "09:40", *ROUTE, (1320, -1880), h=225)
 mv("fjackson", "08:40", "09:50", *ROUTE, (1340, -2260), h=225, state="column")
 mv("meade_guns", "08:45", "09:55", *ROUTE, (1230, -2010), h=225)
 # Nine: Gibbon advances on Meade's right and lies down halfway over the field, Taylor in front, Lyle second, Root third.
-mv("taylor", "09:00", "09:40", (450, -1600), h=225)
-mv("lyle", "09:00", "09:40", (556, -1494), h=225)
-mv("root", "09:00", "09:40", (662, -1388), h=225)
+mv("taylor", "09:00", "09:40", (450, -1600), h=225, moving="line")
+mv("lyle", "09:00", "09:40", (556, -1494), h=225, moving="line")
+mv("root", "09:00", "09:40", (662, -1388), h=225, moving="line")
 mv("gibbon_guns", "09:00", "09:30", (700, -1740), h=225)
 # About ten the fog lifts and Pelham opens with two guns from the road junction on Meade's left and rear. The Third
 # Brigade faces left; Meade's guns turn on him. He goes about eleven, his ammunition low.
@@ -496,12 +495,12 @@ fight("archer", "13:12", "13:50", 1483)
 fight("gregg", "13:35", "13:52", 1537)
 # Gibbon goes forward on Meade's right at one: Taylor to a short way from the wood, its left in confusion, Lyle within
 # 50 yards of it; at a quarter to two Root charges over the railroad into the wood on Lane's front.
-mv("taylor", "13:00", "13:15", rail((250, -2100), 110), h=225, state="firing")
-mv("lyle", "13:00", "13:15", rail((60, -1900), 50), h=225, state="firing")
+mv("taylor", "13:00", "13:15", rail((250, -2100), 110), h=225, state="firing", moving="line")
+mv("lyle", "13:00", "13:15", rail((60, -1900), 50), h=225, state="firing", moving="line")
 mv("root", "13:45", "13:58", rail((25, -1965), -60), h=225, state="firing", moving="charge")
 # Half past one: Early's counter-attack. Atkinson straight at the gap, J. A. Walker on his left at the double, Hoke on his
 # right to Archer's relief, Hays behind; Brockenbrough's 47th and 22nd come across behind Archer.
-for id, t0, p, h in (("jwalker", "09:20", (250, -3300), 40), ("atkinson", "09:30", (500, -3400), 40), ("hoke", "09:40", (700, -3700), 40), ("hays", "09:50", (850, -3550), 40),
+for id, t0, p, h in (("jwalker", "09:20", (150, -3150), 40), ("atkinson", "09:30", (450, -3400), 40), ("hoke", "09:40", (520, -3780), 40), ("hays", "09:50", (760, -3640), 40),
                      ("latimer", "09:55", (600, -3600), 40)):
     show(id, t0, (955, -4440), 0); mv(id, plus(t0, 1), plus(t0, 20), P['hamilton'], p, h=h)
 mv("atkinson", "13:30", "13:52", (480, -2800), rail((600, -2450)), h=40, state="charge", moving="charge")
@@ -524,8 +523,9 @@ fight("berry", "14:00", "14:20", 2250, h=270)
 mv("ward3", "13:50", "14:04", rail((380, -2260), 25), h=225, state="firing", moving="charge")
 stand("ward3", "14:09", strength=490); mv("ward3", "14:10", "14:28", (1250, -1560), h=225, moving="retreat")
 mv("robinson", "12:50", "13:05", FRANKLIN_E, FRANKLIN_W, h=200, state="column")
-mv("robinson", "13:06", "13:58", OFF_FRANKLIN, (1150, -1650), h=225, state="column")
-mv("robinson", "14:00", "14:12", (1120, -1880), h=225, state="charge", moving="charge")
+mv("robinson", "13:06", "13:20", OFF_FRANKLIN, h=225, state="column")
+mv("robinson", "13:40", "14:05", (1150, -1650), h=225, state="column")
+mv("robinson", "14:05", "14:12", (1120, -1880), h=225, state="charge", moving="charge")
 mv("robinson", "14:12", "14:28", (760, -2260), h=225, state="firing", moving="charge")
 mv("atkinson", "14:12", "14:30", rail((600, -2450)), (350, -2800), h=40, state="line", moving="retreat", strength=1310)
 mv("brock_b", "14:12", "14:40", (900, -2700), (1080, -3330), h=40, moving="retreat")
@@ -551,7 +551,7 @@ for id, p, t0 in (("sinclair", (1600, -1450), "14:30"), ("magilton", (1750, -140
 for id, p, t0 in (("carr", (550, -1150), "13:00"), ("ghall", (725, -1350), "13:08"), ("revere", (900, -1550), "13:16")):
     mv(id, t0, plus(t0, 15), FRANKLIN_E, FRANKLIN_W, h=200, state="column"); mv(id, plus(t0, 16), "14:45", OFF_FRANKLIN, p, h=225)
 # Burns's division guards Franklin's bridges in the afternoon.
-for id, p, t0 in (("poe", (250, 520), "12:30"), ("christ", (430, 330), "12:35"), ("leasure", (120, 700), "12:40")):
+for id, p, t0 in (("poe", (250, 520), "11:15"), ("christ", (430, 330), "11:20"), ("leasure", (120, 700), "11:25")):
     mv(id, t0, plus(t0, 40), p, h=240)
 # About three, at Deep Run: Brooks sends the 4th New Jersey, with the 15th, to the railroad cut where it crosses the run.
 # Law's 57th and 54th North Carolina come out of the wood behind Latimer's guns, drive them off, go on to within 300
@@ -577,8 +577,13 @@ for id in ("doubleday_guns", "meade_guns", "birney_guns", "gibbon_guns", "deruss
 # ---- the north end: Marye's Heights (the note's 3.3) ----
 # Brigades stopped before the wall stand at fixed places in two rows: (fraction of the way along the front from the
 # ditch's north end, metres in front of it). The Stratton house is 0.61 along and 110 m out.
-def go_in(id, t0, t1, via, f, d, strength=None, t_fire=None):  # from the town by a ditch bridge to its place before the wall, then firing
-    mv(id, t0, t1, *via, before_wall(f, d), h=FACE + 180, state="firing", moving="column")
+def go_in(id, t0, t1, via, f, d, strength=None, t_fire=None):  # in column from the town over a ditch bridge, then in line to its place before the wall, firing
+    to = before_wall(f, d)
+    if via:
+        d1 = sum(math.dist(a, b) for a, b in zip([last(id)] + via, via)); d2 = math.dist(via[-1], to)
+        tm = fmt(sec(t0) + (sec(t1) - sec(t0)) * d1 / (d1 + d2))
+        mv(id, t0, tm, *via, h=heading(via[-1], to), state="line", moving="column"); t0 = plus(tm, 1)
+    mv(id, t0, t1, to, h=FACE + 180, state="firing", moving="line")
     if strength: stand(id, t_fire or plus(t1, 20), strength=strength)
 BY_TELEGRAPH = [P['telegraph_pa'], P['ditch_telegraph'], (-1250, 2380)]
 BY_HANOVER = [P['hanover_pa'], P['ditch_hanover']]
@@ -618,8 +623,8 @@ go_in("nagle", "13:30", "14:00", [], 0.93, 310, 2178, "15:00")
 fight("town_guns", "13:00", "16:00")
 # Griffin crosses the bridge at the lower town about one; his head is in the city at two. About three Barnes goes in over
 # Sturgis's ground, then Sweitzer from the brick-yard; little or nothing is gained.
-for id, t0 in (("barnes", "12:30"), ("sweitzer", "12:40"), ("stockton", "12:50")):
-    show(id, t0, (300, 4400), 200); mv(id, plus(t0, 1), plus(t0, 90), *TO_MIDDLE, h=240)
+for id, t0 in (("barnes", "12:55"), ("sweitzer", "13:05"), ("stockton", "13:15")):
+    show(id, t0, TO_MIDDLE[1], 200); mv(id, plus(t0, 1), plus(t0, 40), *TO_MIDDLE[2:], h=240)
 mv("barnes", "15:00", "15:15", P['kilns'], h=255)
 go_in("barnes", "15:16", "15:35", [], 0.88, 150, 1859, "16:30")
 mv("sweitzer", "15:20", "15:40", P['kilns'], h=255)
@@ -638,17 +643,17 @@ mv("alexander", "15:50", "16:15", (-1995, 2195), h=FACE, state="firing")
 # Allabach goes 200 yards to the men lying down, then is got up to charge with the bayonet; at sunset Tyler charges over
 # the same men in front of the brick house and breaks about 50 yards on.
 for id, t0 in (("allabach", "14:30"), ("tyler", "14:40")):
-    show(id, t0, (300, 4400), 200); mv(id, plus(t0, 1), plus(t0, 70), *TO_MIDDLE, h=240)
+    show(id, t0, TO_MIDDLE[1], 200); mv(id, plus(t0, 1), plus(t0, 40), *TO_MIDDLE[2:], h=240)
 mv("allabach", "15:45", "16:05", (-1450, 2200), h=255)
-mv("allabach", "16:10", "16:22", before_wall(0.62, 200), h=FACE + 180)
+mv("allabach", "16:10", "16:22", before_wall(0.62, 200), h=FACE + 180, moving="line")
 mv("allabach", "16:30", "16:38", before_wall(0.62, 50), h=FACE + 180, state="firing", moving="charge")
 mv("allabach", "16:42", "16:55", before_wall(0.62, 190), h=FACE + 180, moving="retreat", strength=1737)
 mv("tyler", "15:55", "16:20", (-1400, 2280), h=255)
-mv("tyler", "16:45", "16:58", before_wall(0.60, 260), h=FACE + 180)
+mv("tyler", "16:45", "16:58", before_wall(0.60, 260), h=FACE + 180, moving="line")
 mv("tyler", "17:00", "17:08", before_wall(0.60, 50), h=FACE + 180, state="firing", moving="charge")
 mv("tyler", "17:12", "17:30", (-1400, 2280), h=FACE + 180, moving="retreat", strength=1743)
 # Just before sundown Stockton goes forward from the railroad, his left on a small white house, to about 500 yards from the enemy.
-mv("stockton", "16:25", "16:50", P['depot'], (-1375, 2050), h=255)
+mv("stockton", "16:25", "16:50", P['depot'], (-1375, 2050), h=255, moving="line")
 # About five, in the dark: Hawkins's brigade of Getty's division from the river bank below the town over the railroad
 # cut, the slough and the canal cut, its left to within a few yards of the south end of the wall; it breaks in about
 # seven minutes. Harland follows to the foot of a steep hill behind the railroad and stops.
@@ -661,11 +666,9 @@ mv("kemper", "14:00", "15:00", (-2350, 1850), h=FACE)
 mv("jenkins", "14:05", "15:05", (-2500, 1650), h=FACE)
 mv("nagle", "17:10", "17:35", (-1150, 2000), (-700, 1950), h=240, moving="retreat")
 mv("ferrero", "18:30", "18:55", (-1150, 2050), (-760, 2080), h=240, moving="retreat")
-for id in ("cabell", "tompkins", "rtyler", "hays_guns"): fight(id, "12:30", "16:40")
-fight("anderson_guns", "12:30", "16:40")
 # Whipple's division and Sykes's regulars come over the upper bridges in the afternoon; the regulars are placed on the
 # south side of the town about a quarter past five.
-for id, t0, p in (("piatt", "14:00", (-1300, 3300)), ("carroll", "14:10", (-1350, 3150))):
+for id, t0, p in (("piatt", "11:00", (-1300, 3300)), ("carroll", "11:10", (-1350, 3150))):
     show(id, t0, (0, 4400), 220); mv(id, plus(t0, 1), plus(t0, 50), *TO_UPPER, p, h=200)
 for id, t0, p in (("buchanan", "14:00", (-900, 2150)), ("gandrews", "14:30", (-780, 2000)), ("warren", "15:00", (-1000, 2250))):
     show(id, t0, (0, 4400), 220); mv(id, plus(t0, 1), plus(t0, 80), *TO_UPPER, (-1300, 3100), h=153)
@@ -714,19 +717,19 @@ assert not BAD, "\n".join(map(str, BAD))
 # summariser, so no caption quotes one; each paraphrases the note.
 CHAPTERS = [
     ("08:00", "Fog on the Rappahannock", "On the 11th Burnside's engineers spent the day trying to finish a bridge at the town under rifle fire from Barksdale's Mississippians in the houses, until men of the 7th Michigan crossed in pontoon boats about three; the bridge was done at sunset. The 12th went in marching over the bridges. Now six pontoon bridges carry the Army of the Potomac onto the plain and into the town, about 114,000 men engaged. Lee's army, 78,513 present for duty on the 10th, holds the heights behind them for six miles, from Taylor's Hill to Hamilton's Crossing. Burnside's order, written at five to six this morning and in Franklin's hands by a quarter to eight, is to send out at least a division to seize the heights near Captain Hamilton's. A dense fog lies on the river plain.", (0, 0), 9000, 60, None),
-    ("08:30", "Meade moves out", "Franklin sends one division, Meade's Pennsylvania Reserves, which Meade put at 4,500 men at the very most. At half past eight it crosses the Smithfield ravine in the fog, goes down the river 700 or 800 yards, turns sharp right and crosses the Bowling Green road, its men pulling down the hedges and bridging the drains. At nine Gibbon's division advances on its right and lies down halfway over the field, Taylor's brigade in front. Between nine and ten Meade forms his column of attack on the rise beyond the road: Sinclair's brigade in line facing the railroad, Magilton's 300 paces behind, Feger Jackson's by the flank on the left, the batteries between the first two lines.", (1500, -1800), 3500, 60, "8:30 AM"),
-    ("10:00", "Pelham's gun", "About ten the fog lifts. Pelham, with two guns of the horse artillery at the junction of the Bowling Green road and the road to Hamilton's, opens on Meade's left and rear. His Blakely rifle is soon disabled and he fights on with one Napoleon. Feger Jackson's brigade faces left, two sides of a square with Sinclair's, and Simpson's, Cooper's and Ransom's batteries turn on him. He holds up the division for the better part of an hour, until his ammunition runs low. Doubleday's division deploys on the left, Rogers's brigade on the Bowling Green road and the Iron Brigade between the road and the river, and pushes south about half a mile.", (1650, -2250), 2600, 60, "about 10 AM"),
-    ("11:00", "The guns on Prospect Hill", "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins two of the twelve guns beyond the railroad are disabled and the twelve are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.", (900, -2350), 3000, 60, "about 11 AM"),
-    ("12:00", "French leaves the town", "In the town Couch had Sumner's order at a quarter past eight to seize the heights behind it, and the fog lifted there about ten. French's skirmishers went out about half past eleven and lay down under a bank at the swale. A few minutes before twelve Kimball's brigade leaves Princess Anne Street, files over the canal ditch, 15 feet wide, by the bridge near the depot, forms under a low bluff with its right on Hanover Street and its left on the Telegraph road, and goes up over mud and fences without firing. The Washington Artillery opens on it about half past twelve, with Cobb's Georgians in the Sunken Road and Cooke's North Carolinians on the crest. A fourth of the brigade falls and Kimball is hit; it stops at the swale, the wall 150 yards beyond. Andrews's and Palmer's brigades follow and stop on the same line. North of Hanover Street the 24th North Carolina holds a ditch on Cobb's left; here Cobb's line is drawn on over it.", (-1500, 2400), 2200, 30, "noon"),
-    ("12:30", "Hancock: Zook, the Irish Brigade, Caldwell", "Hancock's division follows French, its brigades 200 paces apart. Zook's goes first, from Caroline Street past the depot and over the crest nearest the enemy; his dead are later found within 25 paces of the wall, and the 53rd Pennsylvania and 57th New York hold houses within 60 yards of it. The Irish Brigade comes next: its right waits about half an hour under fire while the rest cross a single bridge over the ditch, then the line goes over two fences to the third. Then Caldwell's brigade, whose men get within 40 yards; Caldwell is wounded. At one Couch orders Hancock and French to storm the wall. Hancock took in 5,006 men and lost 2,013, by his own report.", (-1650, 2300), 1600, 30, "about 12:30 PM"),
-    ("13:00", "Meade goes through", "About one, by most reports, Meade's division goes in. Sinclair's brigade crosses the open ground into the tongue of wood, drives the skirmishers back to the railroad and goes up the slope through the gap, then obliques right onto Lane's flank; his 37th and 28th North Carolina fight at 150 yards until their cartridges are gone, and fall back. Feger Jackson's brigade and part of Magilton's turn left on Archer, whose 19th Georgia and 14th Tennessee give way; the 7th Reserves take the 19th Georgia's flag. Feger Jackson is killed in front of Archer's line. The leading regiments cross the crest and the military road and strike Gregg's brigade; Orr's Rifles break and Gregg is mortally wounded. On Meade's right Gibbon's brigades go forward toward the wood.", (500, -2450), 2400, 30, "about 1 PM"),
-    ("13:10", "Howard, and Sturgis by the railroad", "At Marye's Heights Howard's division deploys at ten past one. Owen's brigade goes in left of Hanover Street over a ploughed field, at the double, to within 100 yards of the wall near a small brick house, drawn here as the Stratton house. Hall's brigade, under 800 men after the street fight of the 11th, deploys right of the street, the only Union line north of it, with two of Sully's regiments on its right. On the left, by the railroad, Sturgis's division has gone in between noon and one by its regiments' watches: Ferrero's brigade forms near the brick-kilns and crosses the plain south of the Telegraph road, stopping well short of the wall, where it stays under fire six and a half hours; Nagle's follows. About one Cobb is shot in the Sunken Road. Kershaw brings his South Carolinians into the road and up to Marye's house and takes command there. Cooke is wounded, and Ransom brings his own regiments up to the crest. In the road the men stand four deep.", (-1700, 2250), 2000, 30, "1:10 PM"),
-    ("13:30", "Root's charge and Early's counter-attack", "Archer's call for help reached Early about noon. About half past one Early's division counter-attacks: Atkinson's Georgians straight at the gap, J. A. Walker's brigade on their left at the double, Hoke's on their right to Archer's relief, Hays's behind, and Brockenbrough's 47th Virginia and 22nd Battalion across from the right. At a quarter to two Root's brigade charges on Gibbon's front, crosses the railroad and enters the wood on Lane's front; Thomas's Georgians come down from the military road and, with Lane's 7th and part of the 18th North Carolina, drive it out. Meade's men, nearly half of them down, go back over the railroad, and the Georgians and Virginians follow them across the open ground to within 30 yards of Birney's guns. J. A. Walker stops on the railroad in the gap; Hoke takes Archer's place when Archer's cartridges run out.", (650, -2400), 2800, 30, "about 1:30 PM"),
-    ("14:00", "Birney holds the road", "Ward takes three of his regiments, the 38th and 40th New York and the 4th Maine, 800 men, through Meade's broken regiments to the railroad's ditch, and loses over 300 of them in less than five minutes. Berry's brigade and the canister of the batteries stop the Georgians. Robinson's brigade, over the river about one, comes up at the run; its 114th and 63rd Pennsylvania charge and drive them back to their works, taking a colonel and 60 men. Atkinson is wounded and taken. About half past two Gibbon is wounded and his division goes back to the Bowling Green road; Meade re-forms beyond it and goes back to the Smithfield ravine, and Sickles's division comes up in Gibbon's place. Meade's division has lost 1,770 men, about 40 per cent, by his report, and Gibbon's 1,249. The Sixth Corps, on the plain to the right, has not moved.", (900, -2000), 2800, 30, None),
-    ("15:00", "Deep Run", "About three Brooks sends the 4th New Jersey of Torbert's brigade, about 300 rifles, with the 15th beside it, to take the railroad cut where the line crosses the deep ravine of Deep Run. They take it and about 25 prisoners, of a Georgia and a North Carolina regiment, and six companies of the 23rd follow. Law sends the 57th and 54th North Carolina out of the wood behind Latimer's guns. The 57th drives them off the railroad and goes on to within 300 yards of the Bowling Green road, is taken in flank from the wood along the run, and comes back to the railroad.", (-600, -700), 2200, 30, "about 3 PM"),
-    ("15:30", "Griffin, and Hazard's guns", "McLaws timed one repulse at a quarter to three, and the attacks came, he wrote, no more than fifteen minutes apart. Griffin's division crossed the bridge at the lower town about one. About three it goes in over Sturgis's ground, Barnes's brigade first, then Sweitzer's from the brick-yard, and gains little or nothing. About half past three Hazard's battery, six Napoleons, goes out Hanover Street over the ditch bridge and unlimbers within 150 yards of the wall; it loses 16 men and 15 horses. At twenty to four Alexander is ordered to relieve the Washington Artillery on Marye's Hill, and his nine guns gallop into its pits under heavy fire. The reports put the change anywhere from four o'clock to sunset.", (-1650, 2200), 2000, 30, "about 3:30 PM"),
-    ("16:30", "Humphreys at sunset", "Humphreys's division, about 4,500 strong, was ordered across from the Phillips house at half past two and forms in a ravine across the Telegraph road. About half past four Allabach's brigade goes some 200 yards to the men lying down, lies down too, and is then got up to charge with the bayonet; it gets within about 50 yards of the wall, and at one point, Allabach said, within 12 paces. The sun sets at twenty to five. In the dusk Tyler's brigade, 2,199 men, charges over the same men in front of the brick house and breaks about 50 yards on; McLaws and Kershaw both saw the strongest column come out of the ravine about five. Just before sundown Stockton's brigade goes forward from the railroad to about 500 yards from the enemy. French's division and Zook's brigade, out of cartridges, went back to the town between four and half past.", (-1650, 2250), 1800, 30, "4:30 PM"),
-    ("17:00", "Getty in the dark, and the day's end", "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and its left gets within a few yards of the south end of the wall before fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.", (-1450, 1950), 2600, 30, "about 5 PM"),
+    ("08:30", "Meade moves out", "Franklin sends one division, Meade's Pennsylvania Reserves, which Meade put at 4,500 men at the very most. At half past eight it crosses the Smithfield ravine in the fog, goes down the river 700 or 800 yards, turns sharp right and crosses the Bowling Green road, its men pulling down the hedges and bridging the drains. At nine Gibbon's division advances on its right and lies down halfway over the field, Taylor's brigade in front. Between nine and ten Meade forms his column of attack on the rise beyond the road: Sinclair's brigade in line facing the railroad, Magilton's 300 paces behind, Feger Jackson's by the flank on the left, the batteries between the first two lines.", (1450, -1700), 2000, 60, "8:30 AM"),
+    ("10:00", "Pelham's gun", "About ten the fog lifts. Pelham, with two guns of the horse artillery at the junction of the Bowling Green road and the road to Hamilton's, opens on Meade's left and rear. His Blakely rifle is soon disabled and he fights on with one Napoleon. Feger Jackson's brigade faces left, two sides of a square with Sinclair's, and Simpson's, Cooper's and Ransom's batteries turn on him. He holds up the division for the better part of an hour, until his ammunition runs low. Doubleday's division deploys on the left, Rogers's brigade on the Bowling Green road and the Iron Brigade between the road and the river, and pushes south about half a mile.", (1600, -2350), 1300, 60, "about 10 AM"),
+    ("11:00", "The guns on Prospect Hill", "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins two of the twelve guns beyond the railroad are disabled and the twelve are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.", (850, -2750), 1400, 60, "about 11 AM"),
+    ("12:00", "French leaves the town", "In the town Couch had Sumner's order at a quarter past eight to seize the heights behind it, and the fog lifted there about ten. French's skirmishers went out about half past eleven and lay down under a bank at the swale. A few minutes before twelve Kimball's brigade leaves Princess Anne Street, files over the canal ditch, 15 feet wide, by the bridge near the depot, forms under a low bluff with its right on Hanover Street and its left on the Telegraph road, and goes up over mud and fences without firing. The Washington Artillery opens on it about half past twelve, with Cobb's Georgians in the Sunken Road and Cooke's North Carolinians on the crest. A fourth of the brigade falls and Kimball is hit; it stops at the swale, the wall 150 yards beyond. Andrews's and Palmer's brigades follow and stop on the same line. North of Hanover Street the 24th North Carolina holds a ditch on Cobb's left; here Cobb's line is drawn on over it.", (-1450, 2450), 1000, 30, "noon"),
+    ("12:30", "Hancock: Zook, the Irish Brigade, Caldwell", "Hancock's division follows French, its brigades 200 paces apart. Zook's goes first, from Caroline Street past the depot and over the crest nearest the enemy; his dead are later found within 25 paces of the wall, and the 53rd Pennsylvania and 57th New York hold houses within 60 yards of it. The Irish Brigade comes next: its right waits about half an hour under fire while the rest cross a single bridge over the ditch, then the line goes over two fences to the third. Then Caldwell's brigade, whose men get within 40 yards; Caldwell is wounded. At one Couch orders Hancock and French to storm the wall. Hancock took in 5,006 men and lost 2,013, by his own report.", (-1700, 2350), 800, 30, "about 12:30 PM"),
+    ("13:00", "Meade goes through", "About one, by most reports, Meade's division goes in. Sinclair's brigade crosses the open ground into the tongue of wood, drives the skirmishers back to the railroad and goes up the slope through the gap, then obliques right onto Lane's flank; his 37th and 28th North Carolina fight at 150 yards until their cartridges are gone, and fall back. Feger Jackson's brigade and part of Magilton's turn left on Archer, whose 19th Georgia and 14th Tennessee give way; the 7th Reserves take the 19th Georgia's flag. Feger Jackson is killed in front of Archer's line. The leading regiments cross the crest and the military road and strike Gregg's brigade; Orr's Rifles break and Gregg is mortally wounded. On Meade's right Gibbon's brigades go forward toward the wood.", (500, -2500), 1000, 30, "about 1 PM"),
+    ("13:10", "Howard, and Sturgis by the railroad", "At Marye's Heights Howard's division deploys at ten past one. Owen's brigade goes in left of Hanover Street over a ploughed field, at the double, to within 100 yards of the wall near a small brick house, drawn here as the Stratton house. Hall's brigade, under 800 men after the street fight of the 11th, deploys right of the street, the only Union line north of it, with two of Sully's regiments on its right. On the left, by the railroad, Sturgis's division has gone in between noon and one by its regiments' watches: Ferrero's brigade forms near the brick-kilns and crosses the plain south of the Telegraph road, stopping well short of the wall, where it stays under fire six and a half hours; Nagle's follows. About one Cobb is shot in the Sunken Road. Kershaw brings his South Carolinians into the road and up to Marye's house and takes command there. Cooke is wounded, and Ransom brings his own regiments up to the crest. In the road the men stand four deep.", (-1720, 2250), 900, 30, "1:10 PM"),
+    ("13:30", "Root's charge and Early's counter-attack", "Archer's call for help reached Early about noon. About half past one Early's division counter-attacks: Atkinson's Georgians straight at the gap, J. A. Walker's brigade on their left at the double, Hoke's on their right to Archer's relief, Hays's behind, and Brockenbrough's 47th Virginia and 22nd Battalion across from the right. At a quarter to two Root's brigade charges on Gibbon's front, crosses the railroad and enters the wood on Lane's front; Thomas's Georgians come down from the military road and, with Lane's 7th and part of the 18th North Carolina, drive it out. Meade's men, nearly half of them down, go back over the railroad, and the Georgians and Virginians follow them across the open ground to within 30 yards of Birney's guns. J. A. Walker stops on the railroad in the gap; Hoke takes Archer's place when Archer's cartridges run out.", (650, -2450), 1200, 30, "about 1:30 PM"),
+    ("14:00", "Birney holds the road", "Ward takes three of his regiments, the 38th and 40th New York and the 4th Maine, 800 men, through Meade's broken regiments to the railroad's ditch, and loses over 300 of them in less than five minutes. Berry's brigade and the canister of the batteries stop the Georgians. Robinson's brigade, over the river about one, comes up at the run; its 114th and 63rd Pennsylvania charge and drive them back to their works, taking a colonel and 60 men. Atkinson is wounded and taken. About half past two Gibbon is wounded and his division goes back to the Bowling Green road; Meade re-forms beyond it and goes back to the Smithfield ravine, and Sickles's division comes up in Gibbon's place. Meade's division has lost 1,770 men, about 40 per cent, by his report, and Gibbon's 1,249. The Sixth Corps, on the plain to the right, has not moved.", (900, -2050), 1200, 30, None),
+    ("15:00", "Deep Run", "About three Brooks sends the 4th New Jersey of Torbert's brigade, about 300 rifles, with the 15th beside it, to take the railroad cut where the line crosses the deep ravine of Deep Run. They take it and about 25 prisoners, of a Georgia and a North Carolina regiment, and six companies of the 23rd follow. Law sends the 57th and 54th North Carolina out of the wood behind Latimer's guns. The 57th drives them off the railroad and goes on to within 300 yards of the Bowling Green road, is taken in flank from the wood along the run, and comes back to the railroad.", (-600, -750), 1100, 30, "about 3 PM"),
+    ("15:30", "Griffin, and Hazard's guns", "McLaws timed one repulse at a quarter to three, and the attacks came, he wrote, no more than fifteen minutes apart. Griffin's division crossed the bridge at the lower town about one. About three it goes in over Sturgis's ground, Barnes's brigade first, then Sweitzer's from the brick-yard, and gains little or nothing. About half past three Hazard's battery, six Napoleons, goes out Hanover Street over the ditch bridge and unlimbers within 150 yards of the wall; it loses 16 men and 15 horses. At twenty to four Alexander is ordered to relieve the Washington Artillery on Marye's Hill, and his nine guns gallop into its pits under heavy fire. The reports put the change anywhere from four o'clock to sunset.", (-1700, 2250), 900, 30, "about 3:30 PM"),
+    ("16:30", "Humphreys at sunset", "Humphreys's division, about 4,500 strong, was ordered across from the Phillips house at half past two and forms in a ravine across the Telegraph road. About half past four Allabach's brigade goes some 200 yards to the men lying down, lies down too, and is then got up to charge with the bayonet; it gets within about 50 yards of the wall, and at one point, Allabach said, within 12 paces. The sun sets at twenty to five. In the dusk Tyler's brigade, 2,199 men, charges over the same men in front of the brick house and breaks about 50 yards on; McLaws and Kershaw both saw the strongest column come out of the ravine about five. Just before sundown Stockton's brigade goes forward from the railroad to about 500 yards from the enemy. French's division and Zook's brigade, out of cartridges, went back to the town between four and half past.", (-1700, 2250), 800, 30, "4:30 PM"),
+    ("17:00", "Getty in the dark, and the day's end", "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and its left gets within a few yards of the south end of the wall before fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.", (-1500, 1950), 1100, 30, "about 5 PM"),
 ]
 events = [dict(t=t, title=a, text=b, at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
