@@ -47609,154 +47609,66 @@
      "t": "08:00",
      "x": -4600,
      "y": -200,
-     "h": 129,
+     "h": 110,
      "state": "line"
     },
     {
-     "t": "10:10",
-     "x": -3753,
-     "y": -898,
-     "h": 127,
-     "state": "line"
+     "t": "09:49",
+     "x": -4600,
+     "y": -200
     },
     {
-     "t": "10:20",
-     "x": -2981,
-     "y": -1476,
-     "h": 127,
-     "state": "line"
-    },
-    {
-     "t": "10:30",
-     "x": -2209,
-     "y": -2054,
-     "h": 165,
-     "state": "line"
-    },
-    {
-     "t": "10:39:32",
-     "x": -1919,
-     "y": -3132,
-     "h": 164,
-     "state": "line"
-    },
-    {
-     "t": "10:40",
-     "x": -1904,
-     "y": -3184,
-     "h": 163,
-     "state": "line"
-    },
-    {
-     "t": "10:49:05",
-     "x": -1602,
-     "y": -4190,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "10:50",
-     "x": -1602,
-     "y": -4296,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "10:57:43",
-     "x": -1602,
-     "y": -5190,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "11:00",
-     "x": -1602,
-     "y": -5454,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "11:06:22",
-     "x": -1602,
-     "y": -6190,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "11:10",
-     "x": -1602,
-     "y": -6611,
-     "h": 180,
-     "state": "line"
-    },
-    {
-     "t": "11:15",
-     "x": -1602,
-     "y": -7190,
-     "h": 156,
-     "state": "line"
-    },
-    {
-     "t": "11:20",
-     "x": -1477,
-     "y": -7465,
-     "h": 156,
-     "state": "line"
-    },
-    {
-     "t": "11:25",
-     "x": -1352,
-     "y": -7740,
-     "h": 317,
-     "state": "line"
-    },
-    {
-     "t": "11:28",
-     "x": -1352,
-     "y": -7740
-    },
-    {
-     "t": "11:29",
-     "x": -1352,
-     "y": -7740,
-     "h": 317,
-     "state": "line"
-    },
-    {
-     "t": "11:30",
-     "x": -1352,
-     "y": -7740,
-     "h": 0,
-     "state": "line"
-    },
-    {
-     "t": "11:40",
-     "x": -1346,
-     "y": -6688,
-     "h": 0,
-     "state": "line"
-    },
-    {
-     "t": "11:50",
-     "x": -1341,
-     "y": -5635,
-     "h": 335,
+     "t": "09:50",
+     "x": -4600,
+     "y": -200,
+     "h": 128,
      "state": "column"
     },
     {
-     "t": "12:10",
+     "t": "10:08:20",
+     "x": -3828,
+     "y": -811,
+     "h": 128
+    },
+    {
+     "t": "10:26:40",
+     "x": -3056,
+     "y": -1423,
+     "h": 128
+    },
+    {
+     "t": "10:45",
+     "x": -2284,
+     "y": -2034,
+     "h": 161,
+     "state": "column"
+    },
+    {
+     "t": "11:07:56",
+     "x": -1892,
+     "y": -3167,
+     "h": 161
+    },
+    {
+     "t": "11:30:52",
+     "x": -1500,
+     "y": -4300,
+     "h": 180
+    },
+    {
+     "t": "11:50",
      "x": -1500,
      "y": -5300,
      "h": 110,
      "state": "line"
     },
     {
-     "t": "12:24",
+     "t": "12:04",
      "x": -1500,
      "y": -5300
     },
     {
-     "t": "12:25",
+     "t": "12:05",
      "x": -1500,
      "y": -5300,
      "state": "column"
@@ -47831,132 +47743,94 @@
      "t": "08:10",
      "x": -4850,
      "y": -650,
-     "h": 121,
+     "h": 110,
      "state": "line",
      "strength": 16
     },
     {
-     "t": "10:20",
-     "x": -3870,
-     "y": -1248,
+     "t": "09:59",
+     "x": -4850,
+     "y": -650,
+     "strength": 16
+    },
+    {
+     "t": "10:00",
+     "x": -4850,
+     "y": -650,
      "h": 118,
-     "state": "line",
+     "state": "column",
      "strength": 16
     },
     {
-     "t": "10:30",
-     "x": -2964,
-     "y": -1726,
+     "t": "10:18:20",
+     "x": -3845,
+     "y": -1178,
      "h": 118,
-     "state": "line",
      "strength": 16
     },
     {
-     "t": "10:40",
-     "x": -2059,
-     "y": -2204,
-     "h": 119,
-     "state": "line",
-     "strength": 16
-    },
-    {
-     "t": "10:45",
-     "x": -1380,
-     "y": -2576,
-     "strength": 16
-    },
-    {
-     "t": "10:47:30",
-     "x": -1040,
-     "y": -2762,
-     "h": 120,
-     "state": "line",
-     "strength": 16
-    },
-    {
-     "t": "10:50",
-     "x": -775,
-     "y": -2913,
-     "h": 120,
-     "state": "line",
+     "t": "10:36:40",
+     "x": -2839,
+     "y": -1706,
+     "h": 118,
      "strength": 16
     },
     {
      "t": "10:55",
-     "x": -244,
-     "y": -3216,
-     "h": 120,
-     "state": "line",
+     "x": -1834,
+     "y": -2234,
+     "h": 123,
+     "state": "column",
      "strength": 16
     },
     {
-     "t": "11:00",
-     "x": 286,
-     "y": -3519,
-     "h": 120,
-     "state": "line",
+     "t": "11:14:33",
+     "x": -889,
+     "y": -2839,
+     "h": 123,
      "strength": 15
     },
     {
-     "t": "11:02:30",
-     "x": 552,
-     "y": -3670,
-     "h": 120,
-     "state": "line",
+     "t": "11:34:06",
+     "x": 55,
+     "y": -3445,
+     "h": 123,
      "strength": 15
     },
     {
-     "t": "11:10",
-     "x": 1348,
-     "y": -4124,
+     "t": "11:53:39",
+     "x": 1000,
+     "y": -4050,
      "h": 102,
-     "state": "line",
-     "strength": 15
+     "strength": 14
     },
     {
-     "t": "11:17:30",
-     "x": 2073,
-     "y": -4274,
+     "t": "12:04:19",
+     "x": 1600,
+     "y": -4175,
      "h": 102,
-     "state": "line",
-     "strength": 15
+     "strength": 13
     },
     {
-     "t": "11:20",
-     "x": 2314,
-     "y": -4324,
-     "h": 102,
-     "state": "line",
-     "strength": 15
-    },
-    {
-     "t": "11:25",
-     "x": 2798,
-     "y": -4424,
-     "h": 282,
-     "state": "column",
-     "strength": 15
-    },
-    {
-     "t": "11:45",
+     "t": "12:15",
      "x": 2200,
      "y": -4300,
      "h": 110,
      "state": "line",
-     "strength": 14
-    },
-    {
-     "t": "11:59",
-     "x": 2200,
-     "y": -4300,
      "strength": 13
     },
     {
-     "t": "12:00",
+     "t": "12:29",
+     "x": 2200,
+     "y": -4300,
+     "strength": 12
+    },
+    {
+     "t": "12:30",
      "x": 2200,
      "y": -4300,
      "state": "column",
-     "strength": 13
+     "strength": 12
     },
     {
      "t": "14:00",
@@ -48232,13 +48106,13 @@
      "strength": 39
     },
     {
-     "t": "07:29",
+     "t": "06:59",
      "x": 0,
      "y": 0,
      "strength": 39
     },
     {
-     "t": "07:30",
+     "t": "07:00",
      "x": -9850,
      "y": 2450,
      "h": 85,
@@ -48246,63 +48120,63 @@
      "strength": 39
     },
     {
-     "t": "07:40:09",
+     "t": "07:13:22",
      "x": -8854,
      "y": 2534,
      "h": 85,
      "strength": 39
     },
     {
-     "t": "07:50:19",
+     "t": "07:26:44",
      "x": -7858,
      "y": 2618,
      "h": 85,
      "strength": 39
     },
     {
-     "t": "08:00:28",
+     "t": "07:40:06",
      "x": -6861,
      "y": 2702,
      "h": 85,
      "strength": 39
     },
     {
-     "t": "08:10:38",
+     "t": "07:53:28",
      "x": -5865,
      "y": 2786,
      "h": 85,
      "strength": 39
     },
     {
-     "t": "08:20:47",
+     "t": "08:06:50",
      "x": -4869,
      "y": 2870,
      "h": 89,
      "strength": 39
     },
     {
-     "t": "08:28:02",
+     "t": "08:16:21",
      "x": -4157,
      "y": 2888,
      "h": 89,
      "strength": 39
     },
     {
-     "t": "08:35:16",
+     "t": "08:25:52",
      "x": -3445,
      "y": 2906,
      "h": 89,
      "strength": 39
     },
     {
-     "t": "08:43:50",
+     "t": "08:37:09",
      "x": -2602,
      "y": 2926,
      "h": 141,
      "strength": 39
     },
     {
-     "t": "08:54:25",
+     "t": "08:51:04",
      "x": -1951,
      "y": 2113,
      "h": 141,
@@ -48312,197 +48186,78 @@
      "t": "09:05",
      "x": -1300,
      "y": 1300,
-     "h": 105,
-     "state": "line",
-     "strength": 39
-    },
-    {
-     "t": "09:13:20",
-     "x": -377,
-     "y": 1061,
      "h": 103,
-     "state": "line",
+     "state": "column",
      "strength": 39
     },
     {
-     "t": "09:15",
-     "x": -271,
-     "y": 1036,
+     "t": "09:18:20",
+     "x": -517,
+     "y": 1117,
      "h": 103,
-     "state": "line",
      "strength": 39
     },
     {
-     "t": "09:25",
-     "x": 367,
-     "y": 886,
+     "t": "09:31:40",
+     "x": 267,
+     "y": 933,
      "h": 103,
-     "state": "line",
-     "strength": 39
-    },
-    {
-     "t": "09:26:40",
-     "x": 473,
-     "y": 861,
-     "h": 103,
-     "state": "line",
-     "strength": 39
-    },
-    {
-     "t": "09:35",
-     "x": 1004,
-     "y": 736,
-     "h": 103,
-     "state": "line",
-     "strength": 39
-    },
-    {
-     "t": "09:40",
-     "x": 1323,
-     "y": 661,
-     "h": 68,
-     "state": "line",
-     "strength": 39
-    },
-    {
-     "t": "09:44",
-     "x": 1363,
-     "y": 677,
-     "h": 100,
-     "state": "line",
      "strength": 39
     },
     {
      "t": "09:45",
-     "x": 1363,
-     "y": 677,
-     "h": 109,
-     "state": "line",
+     "x": 1050,
+     "y": 750,
+     "h": 105,
+     "state": "column",
      "strength": 39
     },
     {
-     "t": "09:50",
-     "x": 1854,
-     "y": 510,
-     "h": 109,
-     "state": "line",
+     "t": "09:58:20",
+     "x": 2017,
+     "y": 483,
+     "h": 105,
      "strength": 39
     },
     {
-     "t": "09:55",
-     "x": 2346,
-     "y": 344,
-     "h": 109,
-     "state": "line",
+     "t": "10:11:40",
+     "x": 2983,
+     "y": 217,
+     "h": 105,
      "strength": 39
     },
     {
-     "t": "10:00",
-     "x": 2838,
-     "y": 177,
-     "h": 109,
-     "state": "line",
+     "t": "10:25",
+     "x": 3950,
+     "y": -50,
+     "h": 100,
+     "state": "firing",
      "strength": 39
-    },
-    {
-     "t": "10:05",
-     "x": 3330,
-     "y": 10,
-     "h": 109,
-     "state": "line",
-     "strength": 38
-    },
-    {
-     "t": "10:10",
-     "x": 3821,
-     "y": -157,
-     "h": 109,
-     "state": "line",
-     "strength": 38
-    },
-    {
-     "t": "10:15",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
-     "state": "line",
-     "strength": 38
-    },
-    {
-     "t": "10:19",
-     "x": 4313,
-     "y": -323,
-     "strength": 37
-    },
-    {
-     "t": "10:20",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
-     "state": "line",
-     "strength": 37
-    },
-    {
-     "t": "10:29",
-     "x": 4313,
-     "y": -323,
-     "strength": 36
-    },
-    {
-     "t": "10:30",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
-     "state": "line",
-     "strength": 36
-    },
-    {
-     "t": "10:39",
-     "x": 4313,
-     "y": -323,
-     "strength": 36
-    },
-    {
-     "t": "10:40",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
-     "state": "line",
-     "strength": 36
-    },
-    {
-     "t": "10:43",
-     "x": 4313,
-     "y": -323,
-     "strength": 36
     },
     {
      "t": "10:44",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
-     "state": "line",
+     "x": 3950,
+     "y": -50,
      "strength": 36
     },
     {
      "t": "10:45",
-     "x": 4313,
-     "y": -323,
-     "h": 100,
+     "x": 3950,
+     "y": -50,
      "state": "line",
      "strength": 36
     },
     {
      "t": "10:59",
-     "x": 4313,
-     "y": -323,
+     "x": 3950,
+     "y": -50,
      "strength": 36
     },
     {
      "t": "11:00",
-     "x": 4313,
-     "y": -323,
-     "h": 309,
+     "x": 3950,
+     "y": -50,
+     "h": 311,
      "state": "column",
      "strength": 36
     },
@@ -48882,79 +48637,79 @@
      "state": "line"
     },
     {
-     "t": "16:29",
+     "t": "12:59",
      "x": 8298,
      "y": 3191
     },
     {
-     "t": "16:30",
+     "t": "13:00",
      "x": 8298,
      "y": 3191,
      "h": 269,
      "state": "column"
     },
     {
-     "t": "16:33:38",
+     "t": "13:03:38",
      "x": 7935,
      "y": 3183,
      "h": 269
     },
     {
-     "t": "16:34:20",
+     "t": "13:04:20",
      "x": 7865,
      "y": 3182,
      "h": 269
     },
     {
-     "t": "16:36:50",
+     "t": "13:06:50",
      "x": 7614,
      "y": 3176,
      "h": 268
     },
     {
-     "t": "16:37:05",
+     "t": "13:07:05",
      "x": 7589,
      "y": 3175,
      "h": 269
     },
     {
-     "t": "16:43:42",
+     "t": "13:13:42",
      "x": 6927,
      "y": 3160,
      "h": 269
     },
     {
-     "t": "16:50:19",
+     "t": "13:20:19",
      "x": 6265,
      "y": 3146,
      "h": 266
     },
     {
-     "t": "16:50:28",
+     "t": "13:20:28",
      "x": 6250,
      "y": 3145,
      "h": 269
     },
     {
-     "t": "16:52:48",
+     "t": "13:22:48",
      "x": 6018,
      "y": 3141,
      "h": 268
     },
     {
-     "t": "16:53:03",
+     "t": "13:23:03",
      "x": 5993,
      "y": 3140,
      "h": 268
     },
     {
-     "t": "16:55:08",
+     "t": "13:25:08",
      "x": 5784,
      "y": 3134,
      "h": 269
     },
     {
-     "t": "17:00",
+     "t": "13:30",
      "x": 5297,
      "y": 3123,
      "h": 265,
@@ -49308,49 +49063,49 @@
      "state": "line"
     },
     {
-     "t": "16:29",
+     "t": "12:59",
      "x": 7296,
      "y": 3169
     },
     {
-     "t": "16:30",
+     "t": "13:00",
      "x": 7296,
      "y": 3169,
      "h": 269,
      "state": "column"
     },
     {
-     "t": "16:43:27",
+     "t": "13:13:27",
      "x": 6265,
      "y": 3146,
      "h": 266
     },
     {
-     "t": "16:43:39",
+     "t": "13:13:39",
      "x": 6250,
      "y": 3145,
      "h": 269
     },
     {
-     "t": "16:46:41",
+     "t": "13:16:41",
      "x": 6018,
      "y": 3141,
      "h": 268
     },
     {
-     "t": "16:47",
+     "t": "13:17",
      "x": 5993,
      "y": 3140,
      "h": 268
     },
     {
-     "t": "16:49:44",
+     "t": "13:19:44",
      "x": 5784,
      "y": 3134,
      "h": 269
     },
     {
-     "t": "17:00",
+     "t": "13:30",
      "x": 4997,
      "y": 3116,
      "h": 265,
@@ -49726,7 +49481,7 @@
   {
    "id": "f153",
    "side": "french",
-   "name": "French 153rd Division, with two battalions of light tanks: its part on the map, in outline",
+   "name": "French 153rd Division, with two battalions of light tanks: its part on the map, in outline (strength not found)",
    "short": "153rd Division",
    "commander": "",
    "type": "infantry",
@@ -49952,7 +49707,7 @@
   {
    "id": "g43",
    "side": "german",
-   "name": "43rd Reserve Division (R.I.R. 201, 202, 203): its regiment still in line north of the Somme, at Sailly-Laurette, the III/137th marching to relieve it at zero",
+   "name": "43rd Reserve Division (R.I.R. 201, 202, 203): its regiment still in line north of the Somme, the III/137th marching to relieve it at zero",
    "short": "43rd Reserve Division",
    "commander": "",
    "type": "infantry",
@@ -50023,7 +49778,7 @@
   {
    "id": "g265",
    "side": "german",
-   "name": "Reserve Infantry Regiment 265 (108th Division), north of the river since 6 August",
+   "name": "Reserve Infantry Regiment 265 (108th Division), north of the river since 6 August (strength not found)",
    "short": "R.I.R. 265",
    "commander": "",
    "type": "infantry",
@@ -50196,7 +49951,7 @@
   {
    "id": "gspur",
    "side": "german",
-   "name": "The batteries north of the Somme: the 8th Battery of F.A.R. 13 and at least eight more by Chipilly (one gun drawn for each)",
+   "name": "The batteries north of the Somme: the 8th Battery of F.A.R. 13 and at least eight more by Chipilly (one gun drawn for each; men not found)",
    "short": "the guns on the spur",
    "commander": "",
    "type": "artillery",
@@ -50264,7 +50019,7 @@
   {
    "id": "g97",
    "side": "german",
-   "name": "III Battalion, I.R. 97 (108th Division), in line on 1,200 yards",
+   "name": "III Battalion, I.R. 97 (108th Division), in line on 1,200 yards (strength not found)",
    "short": "III/97th",
    "commander": "",
    "type": "infantry",
@@ -50335,7 +50090,7 @@
   {
    "id": "g97s",
    "side": "german",
-   "name": "I.R. 97 (108th Division): two companies of the support battalion and its headquarters, and the I/97th's reserve companies by Cerisy",
+   "name": "I.R. 97 (108th Division): two companies of the support battalion and its headquarters, and the I/97th's reserve companies by Cerisy (strength not found)",
    "short": "I.R. 97",
    "commander": "",
    "type": "infantry",
@@ -50820,7 +50575,7 @@
   {
    "id": "gmorc",
    "side": "german",
-   "name": "Thirteen batteries or parts of batteries in the Morcourt valley, with camps (one gun drawn for each)",
+   "name": "Thirteen batteries or parts of batteries in the Morcourt valley, with camps (one gun drawn for each; men not found)",
    "short": "Morcourt valley batteries",
    "commander": "",
    "type": "artillery",
@@ -51278,7 +51033,7 @@
   {
    "id": "gfar79",
    "side": "german",
-   "name": "Field Artillery Regiment 79: four batteries in the Cerisy valley between Marcelcave and Warfusée (one gun drawn for each)",
+   "name": "Field Artillery Regiment 79: four batteries in the Cerisy valley between Marcelcave and Warfusée (one gun drawn for each; men not found)",
    "short": "F.A.R. 79",
    "commander": "",
    "type": "artillery",
@@ -52047,7 +51802,7 @@
   {
    "id": "g14br",
    "side": "german",
-   "name": "14th Bavarian Division: a resting battalion, driven through Beaucourt by the Canadian cavalry",
+   "name": "14th Bavarian Division: a resting battalion, driven through Beaucourt by the Canadian cavalry (strength not found)",
    "short": "14th Bavarian rest battalion",
    "commander": "",
    "type": "infantry",
@@ -52205,7 +51960,7 @@
   {
    "id": "gbtty",
    "side": "german",
-   "name": "The field battery a thousand yards south of Beaucourt Wood: two guns in corn stooks, two in a sunken road",
+   "name": "The field battery a thousand yards south of Beaucourt Wood: two guns in corn stooks, two in a sunken road (men not found)",
    "short": "field battery",
    "commander": "",
    "type": "artillery",
@@ -52288,7 +52043,7 @@
   {
    "id": "grgun",
    "side": "german",
-   "name": "A railway gun on a broad-gauge spur, still firing, in a train of three",
+   "name": "A railway gun, still firing, in the middle of the broad-gauge one of three trains",
    "short": "railway gun",
    "commander": "",
    "type": "artillery",
@@ -53822,7 +53577,7 @@
   {
    "t": "12:10",
    "title": "The 4th Canadian Division",
-   "text": "The Canadian 4th Division, over the Luce since 5.20 and ready on the Moreuil-Démuin road at 10.30, goes forward at 12.10 with the 30 Mark V* of the 1st Tank Battalion, each carrying infantry machine-gunners. It halts on the Mézières-Ignaucourt road until 1.30 to let the tanks through. Ahead of it the Canadian Cavalry Brigade entered Fresnoy, 'almost empty', which the Germans took back, and Beaucourt, with about 300 prisoners; at noon the Royal Canadian Dragoons lie 1,000 yards north-west of Beaucourt and attack on foot. The 1st Reserve Division, whose counter-attack groups came down the Roye road at 5.20, has come up since 10.30 on a line from Fresnoy to Beaucourt Wood, and Regiment Bellmann holds the wood. Brutinel's Independent Force of motor machine guns and cyclists works along the Roye road.",
+   "text": "The Canadian 4th Division, which began to move at 5.20, crossed the Luce at Domart and Démuin, and was ready on the Moreuil-Démuin road at 10.30, goes forward at 12.10 with the 30 Mark V* of the 1st Tank Battalion, each carrying infantry machine-gunners. It halts on the Mézières-Ignaucourt road until 1.30 to let the tanks through. Ahead of it the Canadian Cavalry Brigade entered Fresnoy, 'almost empty', which the Germans took back, and Beaucourt, with about 300 prisoners; at noon the Royal Canadian Dragoons lie 1,000 yards north-west of Beaucourt and attack on foot. The 1st Reserve Division, whose counter-attack groups came down the Roye road at 5.20, has come up since 10.30 on a line from Fresnoy to Beaucourt Wood, and Regiment Bellmann holds the wood. Brutinel's Independent Force of motor machine guns and cyclists works along the Roye road.",
    "at": [
     -3000,
     -5000
@@ -53893,7 +53648,7 @@
   {
    "t": "17:30",
    "title": "The reserves",
-   "text": "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 of its men came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.",
+   "text": "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 Germans came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.",
    "at": [
     6500,
     1500
@@ -53976,6 +53731,6 @@
   "canadiansoldiers.com, 'Amiens' (read 28 November 2026), for G. W. L. Nicholson's Canadian losses and some battalion times; Wikipedia, 'Battle of Amiens (1918)', for the tank and aircraft totals and the French and German losses (Fuller, Kearsey, Clodfelter), and its pages on the German 27th, 117th, 119th and 1st Reserve Divisions; <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (Washington, 1920) for the 13th and 41st Divisions.",
   "Places and ground: OpenStreetMap contributors (ODbL), Overpass API, bbox 49.7507,2.4557,49.9393,2.7483, fetched 2026-11-29, for the villages, woods, the Somme and its canal and ponds, the Luce, the roads and the Amiens-Chaulnes railway. The roads are today's: the Roye road is drawn on its modern line, which runs south of Beaucourt and Le Quesnel. The A29 motorway is left out. Sunrise 5.28 and sunset 8.22, British summer time, from the NOAA formulae; the moon a day old. Timeanddate.com for the summer-time changes of 1918.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 28.6 m. A surface model: woods and villages stand a few metres proud.",
-  "What is reconstructed. No trench map was read, so the front lines, the inner and outer Amiens lines and the Green and Red Lines are traced from the texts to 400 or 500 m, and Hamon, Rifle, Cayeux, Malard, Celestins, Gressaire, Buchanan and Pieuret Woods, Courcelles, La Flaque, the White House and Card Copse are placed from the texts and labelled 'about here'. A brigade is one block at the middle of what its battalions did, and its strength is the July average on the books; a cavalry brigade is drawn as 1,500 men. The German strengths marked in the units' names as not found, the Independent Force's 1,000, the billets of the 109th Division's regiments, which 117th and 225th regiment held where, the German batteries' places, the hours of the cavalry's and the reserves' approach marches, the 7th Dragoon Guards' charge at about 11, the battery that burnt the Mark V* at about 2, and where the tanks rallied are inferred. The French are drawn in outline from a two-page note in the British history. The 6th, 10th, 13th and 14th Australian Brigades, the 55th Brigade at the north edge, the 2nd Cavalry Division, the 32nd and 17th Divisions in reserve and the 1st Reserve Division's third regiment, east of Arvillers, are left out. The section of four tanks that went with the French is not drawn. The armoured cars are drawn as tanks, since there is no armoured-car type. The R.A.F. is in the story only."
+  "What is reconstructed. No trench map was read, so the front lines, the inner and outer Amiens lines and the Green and Red Lines are traced from the texts to 400 or 500 m, and Hamon, Rifle, Cayeux, Malard, Celestins, Gressaire, Buchanan and Pieuret Woods, Courcelles, La Flaque, the White House and Card Copse are placed from the texts and labelled 'about here'. A brigade is one block at the middle of what its battalions did, and its strength is the July average on the books; a cavalry brigade is drawn as 1,500 men. The strengths marked in the units' names as not found, German and French, where the 43rd Reserve Division's regiment north of the Somme stood, the Independent Force's 1,000, the billets of the 109th Division's regiments, which 117th and 225th regiment held where, the German batteries' places, the hours of the cavalry's and the reserves' approach marches, the 7th Dragoon Guards' charge at about 11, the battery that burnt the Mark V* at about 2, and where the tanks rallied are inferred. The French are drawn in outline from a two-page note in the British history. The 6th, 10th, 13th and 14th Australian Brigades, the 55th Brigade at the north edge, the 2nd Cavalry Division, the 32nd and 17th Divisions in reserve and the 1st Reserve Division's third regiment, east of Arvillers, are left out. The section of four tanks that went with the French is not drawn. The armoured cars are drawn as tanks, since there is no armoured-car type. The R.A.F. is in the story only."
  ]
 }

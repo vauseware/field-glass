@@ -318,26 +318,26 @@ OOB = [
     # the French First Army (Debeney), XXXI Corps: its part on the map, in outline
     ("f42a", "french", "42nd Division", "French 42nd Division (Deville), its left: regiments and strength not found, drawn in outline", "Gén. Deville", "infantry", 2000, {}),
     ("f42b", "french", "42nd Division", "French 42nd Division (Deville), its right: regiments and strength not found, drawn in outline", "Gén. Deville", "infantry", 2000, {}),
-    ("f153", "french", "153rd Division", "French 153rd Division, with two battalions of light tanks: its part on the map, in outline", "", "infantry", 2000, {}),
+    ("f153", "french", "153rd Division", "French 153rd Division, with two battalions of light tanks: its part on the map, in outline (strength not found)", "", "infantry", 2000, {}),
     # the German Second Army (Marwitz): north of the Somme
     ("g27", "german", "27th Div.", "27th (Württemberg) Division, fresh: a regiment's worth of it, the rest north of the map", "", "infantry", 2400, {}),
-    ("g43", "german", "43rd Reserve Division", "43rd Reserve Division (R.I.R. 201, 202, 203): its regiment still in line north of the Somme, at Sailly-Laurette, the III/137th marching to relieve it at zero", "", "infantry", 500, {}),
-    ("g265", "german", "R.I.R. 265", "Reserve Infantry Regiment 265 (108th Division), north of the river since 6 August", "", "infantry", 1000, {}),
-    ("gspur", "german", "the guns on the spur", "The batteries north of the Somme: the 8th Battery of F.A.R. 13 and at least eight more by Chipilly (one gun drawn for each)", "", "artillery", 400, dict(guns=8)),
+    ("g43", "german", "43rd Reserve Division", "43rd Reserve Division (R.I.R. 201, 202, 203): its regiment still in line north of the Somme, the III/137th marching to relieve it at zero", "", "infantry", 500, {}),
+    ("g265", "german", "R.I.R. 265", "Reserve Infantry Regiment 265 (108th Division), north of the river since 6 August (strength not found)", "", "infantry", 1000, {}),
+    ("gspur", "german", "the guns on the spur", "The batteries north of the Somme: the 8th Battery of F.A.R. 13 and at least eight more by Chipilly (one gun drawn for each; men not found)", "", "artillery", 400, dict(guns=8)),
     # south of the Somme: the line divisions, north to south
-    ("g97", "german", "III/97th", "III Battalion, I.R. 97 (108th Division), in line on 1,200 yards", "", "infantry", 300, {}),
-    ("g97s", "german", "I.R. 97", "I.R. 97 (108th Division): two companies of the support battalion and its headquarters, and the I/97th's reserve companies by Cerisy", "", "infantry", 400, {}),
+    ("g97", "german", "III/97th", "III Battalion, I.R. 97 (108th Division), in line on 1,200 yards (strength not found)", "", "infantry", 300, {}),
+    ("g97s", "german", "I.R. 97", "I.R. 97 (108th Division): two companies of the support battalion and its headquarters, and the I/97th's reserve companies by Cerisy (strength not found)", "", "infantry", 400, {}),
     ("g55", "german", "I.R. 55", "Infantry Regiment 55 (13th Division), its forward battalions", "", "infantry", 700, {}),
     ("g13", "german", "I.R. 13", "Infantry Regiment 13 (13th Division), its forward battalions", "", "infantry", 700, {}),
     ("g15", "german", "I.R. 15", "Infantry Regiment 15 (13th Division), its forward battalions", "Maj. von Bila", "infantry", 700, {}),
     ("g55r", "german", "I/55th and III/15th", "The 13th Division's resting battalions I/55th and III/15th", "", "infantry", 570, {}),
     ("g13r", "german", "I/13th and II/203rd", "The I/13th and the II/203rd, the 13th Division's counter-attack battalion, with remnants", "", "infantry", 450, {}),
-    ("gmorc", "german", "Morcourt valley batteries", "Thirteen batteries or parts of batteries in the Morcourt valley, with camps (one gun drawn for each)", "", "artillery", 600, dict(guns=13)),
+    ("gmorc", "german", "Morcourt valley batteries", "Thirteen batteries or parts of batteries in the Morcourt valley, with camps (one gun drawn for each; men not found)", "", "artillery", 600, dict(guns=13)),
     ("g152", "german", "I.R. 152", "Infantry Regiment 152 (41st Division), at Warfusée", "", "infantry", 970, {}),
     ("g152r", "german", "II/152nd", "II Battalion, I.R. 152, resting, with a field gun", "", "infantry", 480, {}),
     ("g18", "german", "I.R. 18", "Infantry Regiment 18 (41st Division): the 715 men forward", "", "infantry", 715, {}),
     ("g148", "german", "I.R. 148", "Infantry Regiment 148 (41st Division), south of the railway", "", "infantry", 1000, {}),
-    ("gfar79", "german", "F.A.R. 79", "Field Artillery Regiment 79: four batteries in the Cerisy valley between Marcelcave and Warfusée (one gun drawn for each)", "", "artillery", 300, dict(guns=4)),
+    ("gfar79", "german", "F.A.R. 79", "Field Artillery Regiment 79: four batteries in the Cerisy valley between Marcelcave and Warfusée (one gun drawn for each; men not found)", "", "artillery", 300, dict(guns=4)),
     ("g117a", "german", "117th Division", "117th Division, fresh: R.I.R. 11, R.I.R. 22 and I.R. 157 (which held where is not known), the south of its front", "Gen. Hoefer", "infantry", 2400, {}),
     ("g117b", "german", "117th Division", "117th Division, fresh: R.I.R. 11, R.I.R. 22 and I.R. 157 (which held where is not known), the north of its front", "Gen. Hoefer", "infantry", 2400, {}),
     ("g117r", "german", "117th rest battalions", "117th Division: the three resting battalions, two from Harbonnières and one from Guillaucourt", "", "infantry", 2400, {}),
@@ -346,10 +346,10 @@ OOB = [
     ("g225c", "german", "225th Division", "225th Division, its left, 1,000 yards into the French sector", "", "infantry", 800, {}),
     ("g225s", "german", "225th school", "A scratch force of 500 from the 225th Division's school and transport", "", "infantry", 500, {}),
     ("g14b", "german", "14th Bavarian", "14th Bavarian Division, facing the French (strength not found)", "", "infantry", 800, {}),
-    ("g14br", "german", "14th Bavarian rest battalion", "14th Bavarian Division: a resting battalion, driven through Beaucourt by the Canadian cavalry", "", "infantry", 400, {}),
+    ("g14br", "german", "14th Bavarian rest battalion", "14th Bavarian Division: a resting battalion, driven through Beaucourt by the Canadian cavalry (strength not found)", "", "infantry", 400, {}),
     ("gbell", "german", "Regiment Bellmann", "Regiment Bellmann: the 192nd Division's three resting battalions, and a battalion of the 1st Reserve Division", "", "infantry", 1200, {}),
-    ("gbtty", "german", "field battery", "The field battery a thousand yards south of Beaucourt Wood: two guns in corn stooks, two in a sunken road", "", "artillery", 100, dict(guns=4)),
-    ("grgun", "german", "railway gun", "A railway gun on a broad-gauge spur, still firing, in a train of three", "", "artillery", 60, dict(guns=1)),
+    ("gbtty", "german", "field battery", "The field battery a thousand yards south of Beaucourt Wood: two guns in corn stooks, two in a sunken road (men not found)", "", "artillery", 100, dict(guns=4)),
+    ("grgun", "german", "railway gun", "A railway gun, still firing, in the middle of the broad-gauge one of three trains", "", "artillery", 60, dict(guns=1)),
     # the reserves that came up
     ("g1ra", "german", "1st Reserve Division", "1st Reserve Division (R.I.R. 1, R.I.R. 3, R.I.R. 59): its southern regiment", "", "infantry", 1500, {}),
     ("g1rb", "german", "1st Reserve Division", "1st Reserve Division: its northern regiment", "", "infantry", 1500, {}),
@@ -368,6 +368,7 @@ BASE = {row[0]: row for row in OOB}
 assert len(BASE) == len(OOB), "a duplicate unit id"
 HEAVY = {id for id, *_ in OOB if id.startswith("t")}  # Mark V and Mark V*, slower than the whippets and the cars
 CARS = {"acn", "acs"}  # armoured cars on a road [GK]
+WHIPPETS = {"w3c", "w3s", "w6c", "w6"}  # "7 miles an hour" on a road and "not more than half this" across country
 
 # ---- the clock: 8 August 1918, British summer time (GMT+1) ----
 def sec(t): h, m, *s = map(int, t.split(':')); return h * 3600 + m * 60 + (s[0] if s else 0)
@@ -714,13 +715,15 @@ fire("gspur", "08:20", "12:45")
 # between Wiencourt and Bayonvillers at 9.40 (the brigade's report says 8.30 and 9.15, an hour early).
 for kid, t0, y in (("kbays", "07:20", 2650), ("k5dg", "07:25", 2850)):
     appear(kid, t0, (W, y), 90); go(kid, t0, "09:00", along(ROMAN, (W, y), (-2600, 2900))[1:] + [(-1300, 1500 + (y - 2650))], h=110, state="column")
-appear("w6", "07:30", (W, 2450), 90); go("w6", "07:30", "09:05", along(ROMAN, (W, 2450), (-2600, 2850))[1:] + [(-1300, 1300)], h=110, state="column")
+appear("w6", "07:00", (W, 2450), 90); go("w6", "07:00", "09:05", along(ROMAN, (W, 2450), (-2600, 2850))[1:] + [(-1300, 1300)], h=110, state="column")
 go("kbays", "09:00", "09:40", [(1250, 900)], h=110, state="line"); go("k5dg", "09:00", "09:40", [(1250, 1150)], h=95, state="line")
-escort("w6", "kbays", "09:05", "09:40", ahead=150, right=200)
+# The whippets made "not more than half" of 7 miles an hour across country and "could not keep up with horses": they
+# follow the Bays at their own pace and come up after the charge [INF].
+go("w6", "09:05", "09:45", [(1050, 750)], h=110, state="line")
 # The Queen's Bays' right squadron south-west of Harbonnieres, where two troops charged a transport escort and took or
 # killed 46, and held there with the whippets, three of which were lost.
 charge("kbays", "09:45", "10:15", (4200, -100), h=100); fire("kbays", "10:15", "10:45"); lose("kbays", "09:45", "12:00", 80)
-escort("w6", "kbays", "09:40", "10:45", ahead=150, right=200); lose("w6", "10:00", "10:30", 3)
+go("w6", "09:45", "10:25", [(3950, -50)], h=100, state="line"); fire("w6", "10:25", "10:45"); lose("w6", "10:25", "10:45", 3)
 # The 5th Dragoon Guards, ordered at 10 north of Harbonnieres between the village and Buchanan Wood to the Blue Line and
 # no farther than the Vauvillers-Framerville road: the old line empty, the railway-gun train taken with three field
 # batteries and a hospital, round the north and east of Vauvillers to a defended copse south of it, and back on the
@@ -772,21 +775,22 @@ advance("a8", "10:50", "11:30", [(5800, 1700)], 100); lose("a8", "08:40", "11:30
 # second objective".
 go("kcdn", "10:00", "10:30", [P['ignaucourt']], h=150, state="column"); go("k7", "10:10", "10:40", [off(P['ignaucourt'], 150, -150)], h=150, state="column")
 go("k6", "10:20", "10:50", [off(P['ignaucourt'], -150, -250)], h=150, state="column")
-escort("w3c", "kcdn", "10:00", "10:30", ahead=-150); escort("w3s", "k7", "10:10", "10:40", ahead=-150)
+# The whippets, slower than the horses across country, cross after them and follow at their own pace [INF].
+go("w3c", "09:50", "10:45", [off(P['ignaucourt'], -150, 150)], h=150, state="line"); go("w3s", "10:00", "10:55", [off(P['ignaucourt'], 300, -50)], h=150, state="line")
 # The Canadian Cavalry Brigade with 14 whippets: touch with Brutinel's force on the Roye road; into Fresnoy, "almost
 # empty", which the Germans retook; into Beaucourt, about 300 prisoners. At noon the R.C.D. lay 1,000 yards north-west of
 # Beaucourt and attacked on foot, relieved by infantry at 3.
 go("kcdn", "10:30", "11:15", [(-1500, -4300), (-1500, -7300)], h=180, state="column"); charge("kcdn", "11:15", "11:25", (-1250, -7850), h=170)
 charge("kcdn", "11:30", "11:50", off(P['beaucourt'], -100, 0), h=10); go("kcdn", "11:50", "12:00", [(-1800, -5150)], h=110, state="line")
 fire("kcdn", "12:00", "15:00"); fall_back("kcdn", "15:00", "15:30", [(-2500, -4600)], h=110); lose("kcdn", "11:15", "15:00", 150)
-escort("w3c", "kcdn", "10:30", "11:50", ahead=150); go("w3c", "11:50", "12:10", [(-1500, -5300)], h=110, state="line")
+go("w3c", "10:45", "11:50", [(-1500, -4300), (-1500, -5300)], h=110, state="line")
 appear("g14br", "09:30", P['beaucourt'], 290, state="line"); give_up("g14br", "11:50")
 # The 7th Cavalry Brigade: the 7th Dragoon Guards charged machine-gunners on the south edge of Cayeux Wood and galloped
 # through it, 12 machine guns and a field battery; the 17th Lancers held the wood with K Battery R.H.A. and by 2.35 held
 # the brigade's sector "just short of the third objective". The whippets' company lost seven.
 go("k7", "10:40", "11:10", [(1200, -4150)], h=110, state="line"); charge("k7", "11:10", "11:25", (2650, -4450), h=80)
 fire("k7", "11:25", "12:00"); go("k7", "14:00", "14:35", [(3000, -4650)], h=120, state="line"); lose("k7", "11:10", "12:00", 120)
-escort("w3s", "k7", "10:40", "11:25", ahead=150); go("w3s", "11:25", "11:45", [(2200, -4300)], h=110, state="line"); lose("w3s", "10:45", "14:00", 7)
+go("w3s", "10:55", "12:15", [(1000, -4050), (2200, -4300)], h=110, state="line"); lose("w3s", "10:55", "14:00", 7)
 # The 6th Cavalry Brigade in reserve (Claude Wood, which the note does not place); the Royals sent up at 1.
 go("k6", "10:50", "11:30", [(-1500, -3000)], h=130, state="line"); go("k6", "13:00", "14:00", [(1800, -4800)], h=120, state="line"); lose("k6", "13:00", "16:00", 30)
 # The 9th Cavalry Brigade by Villers-Bretonneux and Marcelcave, its head at Guillaucourt at 11 (held until 11.15); the
@@ -889,7 +893,7 @@ fire("g265", "19:30", "20:00")
 # The 107th Division from south of Peronne by lorry up the Roman road: from Foucaucourt at 1, stopped on the line
 # Framerville-Proyart about 1,000 yards from the old Amiens line (Bean: R.I.R. 227 and 232 probably between 3 and 4).
 # From Proyart, 400 Germans came out of the dip in mid-afternoon; the R.H.A. opened, 150 ran back and the rest dug in
-# half a mile from the 48th's posts.
+# half a mile from the 48th's posts. The note does not say whose men they were, so no unit is drawn as them.
 appear("g107a", "13:30", along(ROMAN, (E, 3300), (E, 3300))[0], 260); go("g107a", "13:30", "15:30", along(ROMAN, (E, 3300), (8300, 3150))[1:] + [(7000, 2250)], h=260, state="line")
 appear("g107b", "13:40", along(ROMAN, (E, 3250), (E, 3250))[0], 260); go("g107b", "13:40", "15:00", along(ROMAN, (E, 3250), (8600, 3200))[1:] + [off(P['proyart'], 100, -100)], h=250)
 go("g107b", "15:00", "15:30", [(6700, 4000)], h=250, state="line"); fire("g107b", "15:30", "15:45")
@@ -926,8 +930,9 @@ fire("g1ra", "17:30", "17:45"); fire("g1ra", "19:30", "19:45"); fall_back("g1ra"
 # ---- the cars come back; the tanks rally ----
 # Both parties of cars patrolled east of the Blue Line "for some hours"; as late as 4.30 a Fourth Army staff car drove to
 # La Flaque before it was fired on. Nine of the twelve were out of action by night, slightly damaged. When they came in
-# is not recorded [INF].
-for cid, x in (("acn", 5300), ("acs", 5000)): go(cid, "16:30", "17:00", along(ROMAN, last(cid), (x, 3000))[1:], h=265, state="column")
+# is not recorded: they are drawn back behind the Blue Line by 1.30, before the 107th Division comes up the same road,
+# since the note gives no meeting between them [INF].
+for cid, x in (("acn", 5300), ("acs", 5000)): go(cid, "13:00", "13:30", along(ROMAN, last(cid), (x, 3000))[1:], h=265, state="column")
 # The 39 whippets with the Queen's Bays pull back off the open ground [INF]; the 14th Tank Battalion rallied behind
 # Marcelcave. Every other tank unit closes up where its work ended [INF].
 go("w6", "11:00", "11:40", [(3600, 250)], h=270, state="column")
@@ -979,6 +984,8 @@ for id in KEYS: assert state_at(id, END) not in BUSY, (id, state_at(id, END), "a
 # ---- assemble and check ----
 for id in KEYS:
     if carried(id, "state") != "hidden" and sec(KEYS[id][-1]["t"]) < sec(END): KEYS[id].append(K(END, last(id)))
+LANES = [l for k, v in ROADS.items() if k != "rail" for l in v]
+def on_road(a, b): return all(dist_to(LANES, p) < 40 for p in (a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b))
 TOP = {"infantry": 6, "artillery": 6, "cavalry": 15, "armor": 12}  # km/h, the fastest any leg may go: foot, the gun teams, horse at a canter, a whippet on a road (7 mph)
 units = []
 for id, side, short, name, commander, type, strength0, extra in OOB:
@@ -992,6 +999,7 @@ for id, side, short, name, commander, type, strength0, extra in OOB:
         assert not (moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
         kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
         assert kmh <= (8 if id in HEAVY else 25 if id in CARS else TOP[type]), (id, a["t"], b["t"], f"{kmh:.1f} km/h")  # a Mark V made under 5 mph
+        if id in WHIPPETS and moved: assert kmh <= (11.3 if on_road((a["x"], a["y"]), (b["x"], b["y"])) else 5.6), (id, a["t"], b["t"], f"{kmh:.1f} km/h: a whippet across country")
     state, wet = None, []
     for k in ks:
         state = k.get("state", state)
@@ -1021,13 +1029,13 @@ CHAPTERS = [
     ("10:30", "Across the Luce", "About 10.30 the 3rd Cavalry Division crosses the Luce at Ignaucourt, 'just as the Canadian infantry were reaching the second objective'. Up the valley the 1st Canadian Brigade's tanks have silenced Ignaucourt and Cancelette Wood, and at 10.40 the Germans are 'on the run' and the tanks take Cayeux. To the south the 7th Canadian Brigade comes up to the Red Line between 10.20 and 11, a platoon of the Royal Canadian Regiment in the east edge of Mézières. The whippets make '7 miles an hour' on a road and 'not more than half this' across country: they cannot keep up with the horses, and the horses cannot follow them under fire.", (-500, -3500), 7000, 30, "10.30 a.m."),
     ("10:45", "Framerville", "Beyond the old Amiens line the armoured cars are loose. They shot up the dumps at La Flaque and disabled a train, and two miles further east they split. Two cars under Rollings and two under Herd went to Framerville and shot up a transport column; by pigeon at 10.30 and 11.05, 'Australian flag hoisted at 11.15 on German Corps H.Q.' Whose headquarters it was, Bean is not sure. By 10.40 two cars were in Proyart, where they 'machine-gunned soldiers sitting at breakfast'. Past Harbonnières the 5th Dragoon Guards found the old line empty. Beyond it stands a railway gun 'which was actually shooting'; an aeroplane bombed its engine, and its crew is taken. The squadrons ride round the north and east of Vauvillers to a defended copse south of it, then fall back on the Australians: 'little more than an hour', for 2 officers, 56 men and 122 horses.", (7000, 2300), 6500, 60, None),
     ("11:15", "Harbonnières", "The 15th Australian Brigade, with the Queen's Bays and a tank, takes the valley south-west of Harbonnières and the village 'towards 11', and the 59th Battalion puts the Australian flag on the church tower. South-west of the village two troops of the Bays charged a transport escort, took or killed 46, and held on there with the whippets. The 8th Australian Brigade did not wait for its Mark V* tanks: its patrols found the old line empty, and by 11.30 its battalions are on it. On the right the 15th throws back a flank to the railway, because the Canadians are not yet up. South of the railway the I and II/376th, sent over it at 9.15, met the cavalry and whippets from Guillaucourt, and at 11 'their scattered line broke'.", (4700, 300), 5000, 60, None),
-    ("12:10", "The 4th Canadian Division", "The Canadian 4th Division, over the Luce since 5.20 and ready on the Moreuil-Démuin road at 10.30, goes forward at 12.10 with the 30 Mark V* of the 1st Tank Battalion, each carrying infantry machine-gunners. It halts on the Mézières-Ignaucourt road until 1.30 to let the tanks through. Ahead of it the Canadian Cavalry Brigade entered Fresnoy, 'almost empty', which the Germans took back, and Beaucourt, with about 300 prisoners; at noon the Royal Canadian Dragoons lie 1,000 yards north-west of Beaucourt and attack on foot. The 1st Reserve Division, whose counter-attack groups came down the Roye road at 5.20, has come up since 10.30 on a line from Fresnoy to Beaucourt Wood, and Regiment Bellmann holds the wood. Brutinel's Independent Force of motor machine guns and cyclists works along the Roye road.", (-3000, -5000), 7000, 60, "12.10 p.m."),
+    ("12:10", "The 4th Canadian Division", "The Canadian 4th Division, which began to move at 5.20, crossed the Luce at Domart and Démuin, and was ready on the Moreuil-Démuin road at 10.30, goes forward at 12.10 with the 30 Mark V* of the 1st Tank Battalion, each carrying infantry machine-gunners. It halts on the Mézières-Ignaucourt road until 1.30 to let the tanks through. Ahead of it the Canadian Cavalry Brigade entered Fresnoy, 'almost empty', which the Germans took back, and Beaucourt, with about 300 prisoners; at noon the Royal Canadian Dragoons lie 1,000 yards north-west of Beaucourt and attack on foot. The 1st Reserve Division, whose counter-attack groups came down the Roye road at 5.20, has come up since 10.30 on a line from Fresnoy to Beaucourt Wood, and Regiment Bellmann holds the wood. Brutinel's Independent Force of motor machine guns and cyclists works along the Roye road.", (-3000, -5000), 7000, 60, "12.10 p.m."),
     ("12:30", "Beside the Somme", "Beside the river the old Amiens line is taken last. The 48th Battalion went at 10.55, three of its Mark V* already hit at Hope Wood. Its right company walked onto the line unopposed; the centre and left crossed the third valley under fire from eight batteries north of the Somme, and the whole objective was taken by 12.10 for about 60 casualties. At 12.30 the 16th Battalion 'rushed the old trenches', with 200 prisoners and 12 machine guns, but its patrols find Méricourt full of Germans, and its left is brought back 600 yards to the 15th Battalion on the river by Morcourt. The guns across the river have fired into the Australian flank since 8.20. The Australian guns were forbidden to answer until about 11, because the III Corps kept reporting its objectives taken; at 12.30 they begin on Chipilly.", (4600, 5300), 5000, 120, "12.30 p.m."),
     ("13:15", "Caix", "Behind the cavalry the 2nd Canadian Brigade left the Red Line about noon and met no organised resistance; its 10th Battalion is on the Blue Line east of Caix at 1.15, the 7th at 2.35. The 9th Cavalry Brigade's head waited at Guillaucourt from 11 to 11.15; then the 19th and 15th Hussars galloped for the Blue Line and reached it about 1, the nine whippets covering them. The cavalry had 'no orders from the Cavalry Corps to go farther'. Before 1.30 the Australian Corps has every objective but on its two flanks. At 1.15 the 57th Battalion asks its neighbours to go on with it; they cannot, and no order comes.", (3600, -2600), 5000, 120, "1.15 p.m."),
     ("14:00", "Le Quesnel", "Ten tanks of the 1st Tank Battalion's A Company make for Le Quesnel. 'Nine received direct hits at 70 yards range from a field battery, a thousand yards south of Beaucourt Wood': two guns hidden in corn stooks and two in a sunken road. Six of B Company pass north of the wood to the Blue Line and bring their machine-gunners back 1,500 yards; four more reach it about 3.30. The 11th Canadian Brigade is stopped before Beaucourt Wood beside the cavalry, two of the 54th Battalion's three tanks on fire. The Royals of the 6th Cavalry Brigade were sent up at 1.", (-300, -5300), 4000, 60, None),
     ("15:00", "Chipilly holds", "North of the river the Chipilly spur, with 'splendid all-round observation, extending westwards as far as Corbie', has not been taken. At intervals until 2.25 Chipilly was 'invisible through churning shell-smoke', and the German batteries gave up two of their sites, which the 58th Division occupied. At 3 the 2/2nd London of the 173rd Brigade attacks from Malard Wood without a bombardment, cancelled on a false air report. It meets 'a storm of bullets' from Chipilly and Gressaire Wood and falls back to the wood. The 53rd Brigade's men cut off west of Gressaire Wood were ordered back at 10.30, and scattered.", (2800, 8100), 4500, 120, "3 p.m."),
     ("16:30", "Beaucourt Wood", "About 4.30 the 11th Canadian Brigade's 54th and 102nd Battalions, with the 75th, 'rushed the wood' and hold its southern edge down to the Roye road. The German account has the wood's defenders fall back on Le Quesnel 'about 2.15 p.m.'; its times may be on a clock an hour ahead. The 12th Canadian Brigade left a company against the north of the wood, where Tait of the 78th won the Victoria Cross, and its 78th and 38th Battalions reach the 7th Cavalry Brigade's line on the south edge of Cayeux Wood about 4.45. That brigade's 7th Dragoon Guards had charged machine-gunners there and galloped through the wood, taking 12 machine guns and a field battery, and the 17th Lancers have held it since.", (900, -5300), 6000, 60, "4.30 p.m."),
-    ("17:30", "The reserves", "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 of its men came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.", (6500, 1500), 7000, 300, "5.30 p.m."),
+    ("17:30", "The reserves", "The German reserves have been coming up all afternoon. The 107th Division came by lorry up the Roman road from south of Péronne, advanced from Foucaucourt at 1, and stopped on a line from Framerville to Proyart about 1,000 yards short of the old Amiens line. In mid-afternoon 400 Germans came out of the dip at Proyart; the R.H.A. opened on them, and 150 ran back. The 243rd Division's head reaches Proyart at 5.30. The 109th Division, alarmed at 6 this morning in its billets at Vauvillers, Framerville and Vrély, now holds three miles from Framerville to the Luce. The 6th Canadian Brigade, which left the Red Line about 4.30, reaches the Blue Line 'without incident' and finds no Australians on its left. Towards 6 Foch visits Haig and hears of 'over 15,000 prisoners'.", (6500, 1500), 7000, 300, "5.30 p.m."),
     ("19:20", "From Beaufort", "The 119th Division, from near Roye, began to reach Vrély at 2. Ordered at 5.15 to attack towards Caix between the Beaufort-Caix valley and the Luce, one of its regiments goes forward from Beaufort about 7.20, 'at sundown' in Bean's words, with little artillery, and is stopped a mile on. The British saw shelling and a counter-attack gathering at Beaufort about 8.30; the German times may be on a clock an hour ahead. The last shots are fired between 9 and 10.", (4300, -6200), 4000, 120, "7.20 p.m."),
     ("21:00", "Night", "Between 9.15 and 9.30 the French take Fresnoy from the south, west and east; they took Mézières at 3, with the 153rd Division's light tanks. The night line runs on the old Amiens line from the river by Morcourt to east of Harbonnières, back to the railway, east of Caix, along the south edges of Cayeux Wood and Beaucourt Wood to the Roye road, and back along the road to the White House. Le Quesnel and Chipilly are still German: north of the Somme the 175th Brigade attacked at 7.30, 'nothing effected', and the 2/10th London went forward to the road elbow north-west of Chipilly, to hold it until midnight. The Fourth Army has lost, 'as near as can be computed', under nine thousand men; the German Second Army 650 to 700 officers and 26,000 to 27,000 men, more than two-thirds of them prisoners, and more than 400 guns. The 75th Battalion is in Le Quesnel by 5.30 next morning. Ludendorff called the 8th 'the black day of the German Army'.", (2500, -1000), 14000, 120, None),
 ]
@@ -1054,7 +1062,7 @@ SOURCES = [
     "canadiansoldiers.com, 'Amiens' (read 28 November 2026), for G. W. L. Nicholson's Canadian losses and some battalion times; Wikipedia, 'Battle of Amiens (1918)', for the tank and aircraft totals and the French and German losses (Fuller, Kearsey, Clodfelter), and its pages on the German 27th, 117th, 119th and 1st Reserve Divisions; <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (Washington, 1920) for the 13th and 41st Divisions.",
     "Places and ground: OpenStreetMap contributors (ODbL), " + O["source"].split(", ", 1)[1] + ", for the villages, woods, the Somme and its canal and ponds, the Luce, the roads and the Amiens-Chaulnes railway. The roads are today's: the Roye road is drawn on its modern line, which runs south of Beaucourt and Le Quesnel. The A29 motorway is left out. Sunrise 5.28 and sunset 8.22, British summer time, from the NOAA formulae; the moon a day old. Timeanddate.com for the summer-time changes of 1918.",
     "Terrain: " + T["source"] + ", 30 m, sampled to 28.6 m. A surface model: woods and villages stand a few metres proud.",
-    "What is reconstructed. No trench map was read, so the front lines, the inner and outer Amiens lines and the Green and Red Lines are traced from the texts to 400 or 500 m, and Hamon, Rifle, Cayeux, Malard, Celestins, Gressaire, Buchanan and Pieuret Woods, Courcelles, La Flaque, the White House and Card Copse are placed from the texts and labelled 'about here'. A brigade is one block at the middle of what its battalions did, and its strength is the July average on the books; a cavalry brigade is drawn as 1,500 men. The German strengths marked in the units' names as not found, the Independent Force's 1,000, the billets of the 109th Division's regiments, which 117th and 225th regiment held where, the German batteries' places, the hours of the cavalry's and the reserves' approach marches, the 7th Dragoon Guards' charge at about 11, the battery that burnt the Mark V* at about 2, and where the tanks rallied are inferred. The French are drawn in outline from a two-page note in the British history. The 6th, 10th, 13th and 14th Australian Brigades, the 55th Brigade at the north edge, the 2nd Cavalry Division, the 32nd and 17th Divisions in reserve and the 1st Reserve Division's third regiment, east of Arvillers, are left out. The section of four tanks that went with the French is not drawn. The armoured cars are drawn as tanks, since there is no armoured-car type. The R.A.F. is in the story only.",
+    "What is reconstructed. No trench map was read, so the front lines, the inner and outer Amiens lines and the Green and Red Lines are traced from the texts to 400 or 500 m, and Hamon, Rifle, Cayeux, Malard, Celestins, Gressaire, Buchanan and Pieuret Woods, Courcelles, La Flaque, the White House and Card Copse are placed from the texts and labelled 'about here'. A brigade is one block at the middle of what its battalions did, and its strength is the July average on the books; a cavalry brigade is drawn as 1,500 men. The strengths marked in the units' names as not found, German and French, where the 43rd Reserve Division's regiment north of the Somme stood, the Independent Force's 1,000, the billets of the 109th Division's regiments, which 117th and 225th regiment held where, the German batteries' places, the hours of the cavalry's and the reserves' approach marches, the 7th Dragoon Guards' charge at about 11, the battery that burnt the Mark V* at about 2, and where the tanks rallied are inferred. The French are drawn in outline from a two-page note in the British history. The 6th, 10th, 13th and 14th Australian Brigades, the 55th Brigade at the north edge, the 2nd Cavalry Division, the 32nd and 17th Divisions in reserve and the 1st Reserve Division's third regiment, east of Arvillers, are left out. The section of four tanks that went with the French is not drawn. The armoured cars are drawn as tanks, since there is no armoured-car type. The R.A.F. is in the story only.",
 ]
 FOG = "rgba(222,225,230,{})"
 TINTS = [dict(color=FOG.format(0.45), **{"from": START, "until": "06:10"}), dict(color=FOG.format(0.28), **{"from": "06:10", "until": "08:00"}),
