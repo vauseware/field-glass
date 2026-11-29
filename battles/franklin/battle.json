@@ -1,0 +1,2189 @@
+{
+ "id": "franklin",
+ "name": "Battle of Franklin",
+ "date": "1864-11-30",
+ "dateText": "30 November 1864",
+ "place": "Franklin, Williamson County, Tennessee",
+ "origin": {
+  "lat": 35.907,
+  "lon": -86.87
+ },
+ "extent": 6000,
+ "start": "1864-11-30 15:00",
+ "end": "1864-12-01 03:00",
+ "sunrise": "06:52",
+ "sunset": "16:46",
+ "speed": 60,
+ "menPerDot": 10,
+ "water": 189.5,
+ "terrainExaggeration": 2,
+ "contourInterval": 3,
+ "smoke": 1.1,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    -2950,
+    -120
+   ],
+   [
+    -1400,
+    -280
+   ],
+   [
+    -1350,
+    -1500
+   ],
+   [
+    -950,
+    -1680
+   ],
+   [
+    -500,
+    -1600
+   ],
+   [
+    -150,
+    -1500
+   ],
+   [
+    600,
+    -1450
+   ],
+   [
+    850,
+    -1300
+   ],
+   [
+    850,
+    -100
+   ],
+   [
+    650,
+    500
+   ],
+   [
+    480,
+    760
+   ],
+   [
+    420,
+    960
+   ],
+   [
+    -420,
+    1010
+   ],
+   [
+    -700,
+    940
+   ],
+   [
+    -1000,
+    1000
+   ],
+   [
+    -1600,
+    660
+   ],
+   [
+    -2300,
+    280
+   ],
+   [
+    -2950,
+    30
+   ]
+  ],
+  [
+   [
+    850,
+    -1300
+   ],
+   [
+    1650,
+    -1350
+   ],
+   [
+    1700,
+    -700
+   ],
+   [
+    850,
+    -700
+   ]
+  ],
+  [
+   [
+    850,
+    -250
+   ],
+   [
+    1700,
+    -300
+   ],
+   [
+    1500,
+    0
+   ],
+   [
+    1150,
+    220
+   ],
+   [
+    850,
+    420
+   ]
+  ],
+  [
+   [
+    -1000,
+    1060
+   ],
+   [
+    -420,
+    1060
+   ],
+   [
+    400,
+    1000
+   ],
+   [
+    150,
+    1450
+   ],
+   [
+    -150,
+    2050
+   ],
+   [
+    -700,
+    2150
+   ],
+   [
+    -950,
+    1700
+   ]
+  ],
+  [
+   [
+    -2950,
+    300
+   ],
+   [
+    -1700,
+    300
+   ],
+   [
+    -1700,
+    2400
+   ],
+   [
+    -2950,
+    2400
+   ]
+  ],
+  [
+   [
+    1000,
+    1500
+   ],
+   [
+    2900,
+    1500
+   ],
+   [
+    2900,
+    2900
+   ],
+   [
+    1000,
+    2900
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.5,
+  "y": 0.3
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 6000
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Schofield)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Hood)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "features": [
+  {
+   "type": "road",
+   "name": "Columbia pike",
+   "pts": [
+    [
+     -955,
+     -2968
+    ],
+    [
+     -813,
+     -2473
+    ],
+    [
+     -667,
+     -1930
+    ],
+    [
+     -617,
+     -1462
+    ],
+    [
+     -564,
+     -957
+    ],
+    [
+     -500,
+     -451
+    ],
+    [
+     -438,
+     61
+    ],
+    [
+     -378,
+     556
+    ],
+    [
+     -310,
+     1002
+    ],
+    [
+     -207,
+     1562
+    ],
+    [
+     100,
+     2010
+    ]
+   ],
+   "at": [
+    -443,
+    -715
+   ],
+   "rot": -83
+  },
+  {
+   "type": "road",
+   "name": "Lewisburg pike",
+   "pts": [
+    [
+     56,
+     1534
+    ],
+    [
+     86,
+     1031
+    ],
+    [
+     215,
+     943
+    ],
+    [
+     728,
+     592
+    ],
+    [
+     1240,
+     209
+    ],
+    [
+     1497,
+     116
+    ],
+    [
+     1889,
+     -226
+    ],
+    [
+     1878,
+     -768
+    ],
+    [
+     1842,
+     -1212
+    ],
+    [
+     1796,
+     -1645
+    ],
+    [
+     1811,
+     -2109
+    ],
+    [
+     1849,
+     -2548
+    ],
+    [
+     2002,
+     -2982
+    ]
+   ],
+   "at": [
+    1720,
+    -1418
+   ],
+   "rot": -84
+  },
+  {
+   "type": "road",
+   "name": "Carter's Creek pike",
+   "pts": [
+    [
+     100,
+     2010
+    ],
+    [
+     -215,
+     1844
+    ],
+    [
+     -1101,
+     970
+    ],
+    [
+     -1586,
+     646
+    ],
+    [
+     -2025,
+     304
+    ],
+    [
+     -2498,
+     43
+    ],
+    [
+     -2942,
+     -180
+    ]
+   ],
+   "at": [
+    -2213,
+    86
+   ],
+   "rot": -29
+  },
+  {
+   "type": "road",
+   "name": "Nashville and Decatur Railroad",
+   "pts": [
+    [
+     -273,
+     -2991
+    ],
+    [
+     27,
+     -2456
+    ],
+    [
+     -85,
+     -1970
+    ],
+    [
+     -162,
+     -1462
+    ],
+    [
+     61,
+     -901
+    ],
+    [
+     94,
+     -424
+    ],
+    [
+     161,
+     64
+    ],
+    [
+     199,
+     577
+    ],
+    [
+     215,
+     943
+    ],
+    [
+     223,
+     1094
+    ],
+    [
+     391,
+     1562
+    ],
+    [
+     615,
+     2031
+    ],
+    [
+     640,
+     2130
+    ],
+    [
+     1088,
+     2535
+    ]
+   ],
+   "at": [
+    -12,
+    -656
+   ],
+   "rot": -86
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     100,
+     2010
+    ],
+    [
+     300,
+     2120
+    ],
+    [
+     480,
+     2190
+    ],
+    [
+     480,
+     2300
+    ],
+    [
+     430,
+     2420
+    ],
+    [
+     420,
+     2990
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "wagon bridge (about here)",
+   "pts": [
+    [
+     480,
+     2190
+    ],
+    [
+     480,
+     2295
+    ]
+   ],
+   "at": [
+    230,
+    2240
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     470,
+     900
+    ],
+    [
+     330,
+     870
+    ],
+    [
+     205,
+     890
+    ],
+    [
+     0,
+     950
+    ],
+    [
+     -235,
+     985
+    ],
+    [
+     -296,
+     1024
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -318,
+     1036
+    ],
+    [
+     -430,
+     1045
+    ],
+    [
+     -700,
+     1040
+    ],
+    [
+     -1040,
+     1030
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1040,
+     1030
+    ],
+    [
+     -1000,
+     1150
+    ],
+    [
+     -950,
+     1700
+    ],
+    [
+     -750,
+     2200
+    ],
+    [
+     -520,
+     2550
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -298,
+     1088
+    ],
+    [
+     -440,
+     1090
+    ],
+    [
+     -560,
+     1095
+    ]
+   ]
+  },
+  {
+   "type": "fence",
+   "name": "Wagner's outpost line",
+   "pts": [
+    [
+     -900,
+     600
+    ],
+    [
+     -385,
+     530
+    ],
+    [
+     100,
+     600
+    ]
+   ],
+   "at": [
+    -131,
+    486
+   ],
+   "rot": -8
+  },
+  {
+   "type": "fence",
+   "name": "Osage orange hedge (about here)",
+   "pts": [
+    [
+     -100,
+     900
+    ],
+    [
+     450,
+     840
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     895,
+     1945
+    ],
+    [
+     990,
+     1955
+    ],
+    [
+     1015,
+     2060
+    ],
+    [
+     925,
+     2075
+    ]
+   ]
+  },
+  {
+   "type": "smoke",
+   "at": [
+    150,
+    1900
+   ],
+   "rate": 0.6,
+   "spread": 120,
+   "from": "1864-11-30 22:00",
+   "until": "1864-12-01 00:00"
+  },
+  {
+   "type": "smoke",
+   "at": [
+    640,
+    2130
+   ],
+   "rate": 0.8,
+   "spread": 40,
+   "from": "1864-12-01 02:30",
+   "until": "1864-12-01 03:00"
+  },
+  {
+   "type": "smoke",
+   "at": [
+    480,
+    2190
+   ],
+   "rate": 0.8,
+   "spread": 40,
+   "from": "1864-12-01 02:30",
+   "until": "1864-12-01 03:00"
+  },
+  {
+   "name": "Franklin",
+   "at": [
+    -60,
+    2100
+   ]
+  },
+  {
+   "name": "Carter house",
+   "at": [
+    -469,
+    1160
+   ]
+  },
+  {
+   "name": "Carter cotton gin (about here)",
+   "at": [
+    65,
+    945
+   ]
+  },
+  {
+   "name": "Lotz house",
+   "at": [
+    -112,
+    1229
+   ]
+  },
+  {
+   "name": "Carnton, the McGavock house",
+   "at": [
+    1052,
+    -372
+   ]
+  },
+  {
+   "name": "Fort Granger",
+   "at": [
+    1210,
+    2030
+   ]
+  },
+  {
+   "name": "Winstead Hill",
+   "at": [
+    -1202,
+    -2135
+   ]
+  },
+  {
+   "name": "Breezy Hill",
+   "at": [
+    -447,
+    -2408
+   ]
+  },
+  {
+   "name": "Neely house (about here)",
+   "at": [
+    -410,
+    -1750
+   ]
+  },
+  {
+   "name": "Privet Knob (about here)",
+   "at": [
+    -795,
+    -15
+   ]
+  },
+  {
+   "name": "Bostick place (about here)",
+   "at": [
+    -920,
+    640
+   ]
+  },
+  {
+   "name": "McGavock's Ford (about here)",
+   "at": [
+    1400,
+    -10
+   ]
+  },
+  {
+   "name": "Harpeth River",
+   "at": [
+    -200,
+    2480
+   ],
+   "rot": -20
+  },
+  {
+   "name": "Harpeth River",
+   "at": [
+    2150,
+    -1150
+   ],
+   "rot": -80
+  },
+  {
+   "name": "to Nashville",
+   "at": [
+    560,
+    2870
+   ],
+   "rot": -85
+  }
+ ],
+ "units": [
+  {
+   "id": "stiles",
+   "side": "union",
+   "name": "Stiles's (Henderson's) brigade: 120th, 63rd, 128th Indiana in line, the 112th Illinois in reserve",
+   "short": "Stiles",
+   "commander": "Col. Israel N. Stiles",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 385,
+     "y": 888,
+     "h": 170,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 385,
+     "y": 888
+    }
+   ],
+   "ranks": 6
+  },
+  {
+   "id": "casement",
+   "side": "union",
+   "name": "Casement's brigade: 65th Indiana, 65th Illinois, 124th Indiana in line, the 5th Tennessee in reserve",
+   "short": "Casement",
+   "commander": "Col. John S. Casement",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 85,
+     "y": 920,
+     "h": 192,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 85,
+     "y": 920
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "reilly",
+   "side": "union",
+   "name": "Reilly's brigade, the front line: the 100th Ohio on the pike, 250 men, and the 104th Ohio",
+   "short": "Reilly",
+   "commander": "Brig. Gen. James W. Reilly",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -215,
+     "y": 998,
+     "h": 199,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -215,
+     "y": 998
+    }
+   ],
+   "ranks": 2
+  },
+  {
+   "id": "reilly2",
+   "side": "union",
+   "name": "Reilly's brigade, the second line: 12th and 16th Kentucky, 8th Tennessee, and the new 175th Ohio behind them",
+   "short": "Reilly's second line",
+   "commander": "Brig. Gen. James W. Reilly",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -218,
+     "y": 1083,
+     "h": 190,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -218,
+     "y": 1083
+    }
+   ],
+   "ranks": 6
+  },
+  {
+   "id": "strickland",
+   "side": "union",
+   "name": "Strickland's brigade, the front line: 50th Ohio on the pike, 72nd Illinois",
+   "short": "Strickland",
+   "commander": "Col. Silas A. Strickland",
+   "type": "infantry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -458,
+     "y": 1037,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -458,
+     "y": 1037
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "strickland2",
+   "side": "union",
+   "name": "Strickland's brigade, the second line on the retrenchment: 44th Missouri, 183rd Ohio",
+   "short": "Strickland's second line",
+   "commander": "Col. Silas A. Strickland",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -433,
+     "y": 1092,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -433,
+     "y": 1092
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "moore",
+   "side": "union",
+   "name": "Moore's brigade, one thin line: 111th Ohio, 129th Indiana, 107th Illinois, 23rd Michigan, 118th Ohio, 80th Indiana, left to right",
+   "short": "Moore",
+   "commander": "Col. Orlando H. Moore",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -825,
+     "y": 1036,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -825,
+     "y": 1036
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "grose",
+   "side": "union",
+   "name": "Grose's brigade of Kimball's division: 84th, 30th, 9th Indiana, 75th, 80th, 84th Illinois, 77th Pennsylvania",
+   "short": "Grose",
+   "commander": "Brig. Gen. William Grose",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -980,
+     "y": 1360,
+     "h": 265,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -980,
+     "y": 1360
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "kirby",
+   "side": "union",
+   "name": "Kirby's brigade of Kimball's division: 21st, 38th Illinois, 31st, 81st Indiana, 90th, 101st Ohio",
+   "short": "Kirby",
+   "commander": "Col. Isaac M. Kirby",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -880,
+     "y": 1850,
+     "h": 288,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -880,
+     "y": 1850
+    }
+   ],
+   "ranks": 2
+  },
+  {
+   "id": "whitaker",
+   "side": "union",
+   "name": "Whitaker's brigade of Kimball's division: 35th Indiana, 21st, 23rd Kentucky, 40th, 45th, 51st Ohio, 96th Illinois",
+   "short": "Whitaker",
+   "commander": "Brig. Gen. Walter C. Whitaker",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -660,
+     "y": 2325,
+     "h": 302,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -660,
+     "y": 2325
+    }
+   ],
+   "ranks": 2
+  },
+  {
+   "id": "lane",
+   "side": "union",
+   "name": "Lane's brigade of Wagner's division, 1,666 on 29 November: 100th Illinois, 40th, 57th Indiana, 28th Kentucky, 26th, 97th Ohio",
+   "short": "Lane",
+   "commander": "Col. John Q. Lane",
+   "type": "infantry",
+   "strength": 1666,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -665,
+     "y": 564,
+     "h": 189,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -665,
+     "y": 564
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "conrad",
+   "side": "union",
+   "name": "Conrad's brigade of Wagner's division, about half of it recruits and drafted men: 15th Missouri, 51st, 79th, 42nd Illinois, 64th, 65th Ohio",
+   "short": "Conrad",
+   "commander": "Col. Joseph Conrad",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -140,
+     "y": 566,
+     "h": 172,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -140,
+     "y": 566
+    }
+   ],
+   "ranks": 2
+  },
+  {
+   "id": "opdycke",
+   "side": "union",
+   "name": "Opdycke's brigade of Wagner's division: 36th, 44th, 73rd, 74th and 88th Illinois, 125th Ohio, 24th Wisconsin",
+   "short": "Opdycke",
+   "commander": "Col. Emerson Opdycke",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -330,
+     "y": 1310,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -330,
+     "y": 1310
+    }
+   ],
+   "ranks": 6
+  },
+  {
+   "id": "beatty",
+   "side": "union",
+   "name": "Beatty's brigade of Wood's division (Knefler's in Wikipedia's list)",
+   "short": "Beatty",
+   "commander": "Brig. Gen. Samuel Beatty",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1000,
+     "y": 2250,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1000,
+     "y": 2250
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "streight",
+   "side": "union",
+   "name": "Streight's brigade of Wood's division",
+   "short": "Streight",
+   "commander": "Col. Abel D. Streight",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 300,
+     "y": 2650,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 300,
+     "y": 2650
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "post",
+   "side": "union",
+   "name": "Post's brigade of Wood's division",
+   "short": "Post",
+   "commander": "Col. P. Sidney Post",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -200,
+     "y": 2800,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -200,
+     "y": 2800
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "thomasson",
+   "side": "union",
+   "name": "1st Kentucky Battery, in the works left of the Columbia pike",
+   "short": "1st Kentucky",
+   "commander": "Capt. Theodore S. Thomasson",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -280,
+     "y": 1025,
+     "h": 190,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -280,
+     "y": 1025
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "baldwin",
+   "side": "union",
+   "name": "6th Ohio Battery, the section at the cotton gin salient",
+   "short": "6th Ohio",
+   "commander": "Lt. Aaron P. Baldwin",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -235,
+     "y": 1005,
+     "h": 190,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -235,
+     "y": 1005
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "baldwin2",
+   "side": "union",
+   "name": "6th Ohio Battery, the section left of the Lewisburg pike",
+   "short": "6th Ohio",
+   "commander": "Lt. Aaron P. Baldwin",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 350,
+     "y": 880,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 350,
+     "y": 880
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "burdick",
+   "side": "union",
+   "name": "20th Ohio Battery, by the Carter house",
+   "short": "20th Ohio",
+   "commander": "Lt. John S. Burdick (mortally wounded)",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -370,
+     "y": 1075,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -370,
+     "y": 1075
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "ziegler",
+   "side": "union",
+   "name": "Battery B, Pennsylvania Light Artillery, on Ruger's right at the Carter's Creek pike",
+   "short": "Battery B",
+   "commander": "Capt. Jacob Ziegler",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -1020,
+     "y": 1050,
+     "h": 200,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -1020,
+     "y": 1050
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "canby",
+   "side": "union",
+   "name": "Battery M, 4th U.S. Artillery, on the knoll at the extreme left",
+   "short": "Battery M",
+   "commander": "Lt. Samuel Canby",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 400,
+     "y": 920,
+     "h": 190,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 400,
+     "y": 920
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "marshall",
+   "side": "union",
+   "name": "Battery G, 1st Ohio Light Artillery, four guns by the railroad",
+   "short": "Battery G",
+   "commander": "Capt. Alexander Marshall",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 250,
+     "y": 930,
+     "h": 190,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 250,
+     "y": 930
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "mitchell",
+   "side": "union",
+   "name": "Mitchell's section of Battery G, 1st Ohio, out with Wagner on the outpost line",
+   "short": "Mitchell's section",
+   "commander": "Capt. Alexander Marshall",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -390,
+     "y": 535,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -390,
+     "y": 535
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "white",
+   "side": "union",
+   "name": "Bridges' Illinois Battery, in reserve by the pike",
+   "short": "Bridges' Illinois",
+   "commander": "Lt. Lyman A. White",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -200,
+     "y": 1230,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -200,
+     "y": 1230
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "scovill",
+   "side": "union",
+   "name": "Battery A, 1st Ohio Light Artillery",
+   "short": "Battery A",
+   "commander": "Lt. Charles W. Scovill (wounded)",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -180,
+     "y": 1290,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -180,
+     "y": 1290
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "cockerill",
+   "side": "union",
+   "name": "Battery D, 1st Ohio Light Artillery, 3-inch rifles in Fort Granger",
+   "short": "Battery D",
+   "commander": "Capt. Giles J. Cockerill",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 950,
+     "y": 2010,
+     "h": 170,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 950,
+     "y": 2010
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "croxton",
+   "side": "union",
+   "name": "Croxton's cavalry brigade: 8th Iowa, 4th Kentucky Mounted Infantry, 2nd Michigan, 1st Tennessee",
+   "short": "Croxton",
+   "commander": "Brig. Gen. John T. Croxton",
+   "type": "cavalry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1800,
+     "y": -60,
+     "h": 160,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1800,
+     "y": -60
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "scott",
+   "side": "confederate",
+   "name": "Scott's brigade of Loring's division",
+   "short": "Scott",
+   "commander": "Brig. Gen. Thomas M. Scott (wounded)",
+   "type": "infantry",
+   "strength": 880,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1692,
+     "y": -422,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1692,
+     "y": -422
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "featherston",
+   "side": "confederate",
+   "name": "Featherston's brigade of Loring's division",
+   "short": "Featherston",
+   "commander": "Brig. Gen. Winfield S. Featherston",
+   "type": "infantry",
+   "strength": 1130,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1412,
+     "y": -550,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1412,
+     "y": -550
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "adams",
+   "side": "confederate",
+   "name": "Adams's brigade of Loring's division",
+   "short": "Adams",
+   "commander": "Brig. Gen. John Adams (killed)",
+   "type": "infantry",
+   "strength": 1380,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1476,
+     "y": -686,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1476,
+     "y": -686
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "quarles",
+   "side": "confederate",
+   "name": "Quarles's brigade of Walthall's division",
+   "short": "Quarles",
+   "commander": "Brig. Gen. William A. Quarles (wounded, captured)",
+   "type": "infantry",
+   "strength": 680,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1115,
+     "y": -686,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1115,
+     "y": -686
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "reynolds",
+   "side": "confederate",
+   "name": "Reynolds's brigade of Walthall's division",
+   "short": "Reynolds",
+   "commander": "Brig. Gen. Daniel H. Reynolds",
+   "type": "infantry",
+   "strength": 430,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 835,
+     "y": -814,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 835,
+     "y": -814
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "shelley",
+   "side": "confederate",
+   "name": "Cantey's brigade of Walthall's division",
+   "short": "Shelley",
+   "commander": "Brig. Gen. Charles M. Shelley",
+   "type": "infantry",
+   "strength": 920,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1038,
+     "y": -886,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1038,
+     "y": -886
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "cockrell",
+   "side": "confederate",
+   "name": "Cockrell's Missouri brigade of French's division, 696 in the fight",
+   "short": "Cockrell",
+   "commander": "Brig. Gen. Francis M. Cockrell (wounded)",
+   "type": "infantry",
+   "strength": 696,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 450,
+     "y": -990,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 450,
+     "y": -990
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "sears",
+   "side": "confederate",
+   "name": "Sears's brigade of French's division",
+   "short": "Sears",
+   "commander": "Brig. Gen. Claudius W. Sears",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 513,
+     "y": -1126,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 513,
+     "y": -1126
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "govan",
+   "side": "confederate",
+   "name": "Govan's brigade of Cleburne's division",
+   "short": "Govan",
+   "commander": "Brig. Gen. Daniel C. Govan",
+   "type": "infantry",
+   "strength": 1050,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -627,
+     "y": -1560,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -627,
+     "y": -1560
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "granbury",
+   "side": "confederate",
+   "name": "Granbury's Texas brigade of Cleburne's division",
+   "short": "Granbury",
+   "commander": "Brig. Gen. Hiram B. Granbury (killed)",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -640,
+     "y": -1680,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -640,
+     "y": -1680
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "lowrey",
+   "side": "confederate",
+   "name": "Lowrey's brigade of Cleburne's division",
+   "short": "Lowrey",
+   "commander": "Brig. Gen. Mark P. Lowrey",
+   "type": "infantry",
+   "strength": 1050,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -653,
+     "y": -1800,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -653,
+     "y": -1800
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "gordon",
+   "side": "confederate",
+   "name": "Gordon's (Vaughan's) brigade of Brown's division",
+   "short": "Gordon",
+   "commander": "Brig. Gen. George W. Gordon (captured)",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -666,
+     "y": -1920,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -666,
+     "y": -1920
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "gist",
+   "side": "confederate",
+   "name": "Gist's brigade of Brown's division",
+   "short": "Gist",
+   "commander": "Brig. Gen. States Rights Gist (killed)",
+   "type": "infantry",
+   "strength": 1150,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -697,
+     "y": -2040,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -697,
+     "y": -2040
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "strahl",
+   "side": "confederate",
+   "name": "Strahl's brigade of Brown's division",
+   "short": "Strahl",
+   "commander": "Brig. Gen. Otho F. Strahl (killed)",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -729,
+     "y": -2160,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -729,
+     "y": -2160
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "jcarter",
+   "side": "confederate",
+   "name": "Carter's (Maney's) brigade of Brown's division",
+   "short": "J. C. Carter",
+   "commander": "Brig. Gen. John C. Carter (mortally wounded)",
+   "type": "infantry",
+   "strength": 850,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -761,
+     "y": -2280,
+     "h": 0,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -761,
+     "y": -2280
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "hrjackson",
+   "side": "confederate",
+   "name": "Jackson's brigade of Bate's division",
+   "short": "H. R. Jackson",
+   "commander": "Brig. Gen. Henry R. Jackson",
+   "type": "infantry",
+   "strength": 880,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -1300,
+     "y": -2600,
+     "h": 340,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -1300,
+     "y": -2600
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "tbsmith",
+   "side": "confederate",
+   "name": "Tyler's brigade of Bate's division",
+   "short": "T. B. Smith",
+   "commander": "Brig. Gen. Thomas Benton Smith",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -1300,
+     "y": -2720,
+     "h": 340,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -1300,
+     "y": -2720
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "bullock",
+   "side": "confederate",
+   "name": "Finley's brigade of Bate's division",
+   "short": "Bullock",
+   "commander": "Col. Robert Bullock (wounded)",
+   "type": "infantry",
+   "strength": 570,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -1300,
+     "y": -2840,
+     "h": 340,
+     "state": "column"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -1300,
+     "y": -2840
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "deas",
+   "side": "confederate",
+   "name": "Deas's brigade of Johnson's division",
+   "short": "Deas",
+   "commander": "Brig. Gen. Zachariah C. Deas (wounded)",
+   "type": "infantry",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -955,
+     "y": -2968,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -955,
+     "y": -2968
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "manigault",
+   "side": "confederate",
+   "name": "Manigault's brigade of Johnson's division",
+   "short": "Manigault",
+   "commander": "Brig. Gen. Arthur M. Manigault (wounded)",
+   "type": "infantry",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -955,
+     "y": -2968,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -955,
+     "y": -2968
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "sharp",
+   "side": "confederate",
+   "name": "Sharp's brigade of Johnson's division",
+   "short": "Sharp",
+   "commander": "Brig. Gen. Jacob H. Sharp (wounded)",
+   "type": "infantry",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -955,
+     "y": -2968,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -955,
+     "y": -2968
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "brantley",
+   "side": "confederate",
+   "name": "Brantley's brigade of Johnson's division",
+   "short": "Brantley",
+   "commander": "Brig. Gen. William F. Brantley",
+   "type": "infantry",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -955,
+     "y": -2968,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -955,
+     "y": -2968
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "clayton",
+   "side": "confederate",
+   "name": "Clayton's division: Stovall's, Gibson's and Holtzclaw's brigades, up after 24 miles and not engaged",
+   "short": "Clayton",
+   "commander": "Maj. Gen. Henry D. Clayton",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -955,
+     "y": -2968,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -955,
+     "y": -2968
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "guibor1",
+   "side": "confederate",
+   "name": "A section of Guibor's Missouri battery, between Loring and Walthall",
+   "short": "Guibor",
+   "commander": "Capt. Henry Guibor",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 1267,
+     "y": -616,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 1267,
+     "y": -616
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "guibor2",
+   "side": "confederate",
+   "name": "A section of Guibor's Missouri battery, between Walthall and French",
+   "short": "Guibor",
+   "commander": "Capt. Henry Guibor",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 683,
+     "y": -884,
+     "h": 335,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 683,
+     "y": -884
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "guibor3",
+   "side": "confederate",
+   "name": "A section of Guibor's Missouri battery, between French and Cheatham",
+   "short": "Guibor",
+   "commander": "Capt. Henry Guibor",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 50,
+     "y": -1220,
+     "h": 340,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 50,
+     "y": -1220
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "presstman",
+   "side": "confederate",
+   "name": "A second battery of six guns (Presstman's; the name is uncertain), with Cheatham",
+   "short": "2nd battery",
+   "commander": "",
+   "type": "artillery",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -610,
+     "y": -1700,
+     "h": 0,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -610,
+     "y": -1700
+    }
+   ],
+   "guns": 6
+  },
+  {
+   "id": "rucker",
+   "side": "confederate",
+   "name": "Rucker's brigade of Chalmers's division",
+   "short": "Rucker",
+   "commander": "Col. Edmund W. Rucker",
+   "type": "cavalry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -2300,
+     "y": 350,
+     "h": 50,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -2300,
+     "y": 350
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "biffle",
+   "side": "confederate",
+   "name": "Biffle's brigade, with part of Dibrell's, of Chalmers's division",
+   "short": "Biffle",
+   "commander": "Col. Jacob B. Biffle",
+   "type": "cavalry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": -2300,
+     "y": 700,
+     "h": 50,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": -2300,
+     "y": 700
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "buford",
+   "side": "confederate",
+   "name": "Buford's division, Bell's and Crossland's brigades, dismounted between Loring's right and the river",
+   "short": "Buford",
+   "commander": "Brig. Gen. Abraham Buford",
+   "type": "cavalry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-11-30 15:00",
+     "x": 2050,
+     "y": -550,
+     "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "1864-12-01 03:00",
+     "x": 2050,
+     "y": -550
+    }
+   ],
+   "ranks": 4
+  }
+ ],
+ "events": []
+}
