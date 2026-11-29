@@ -1,0 +1,771 @@
+{
+ "id": "thames",
+ "name": "The Thames",
+ "date": "1813-10-05",
+ "dateText": "5 October 1813",
+ "place": "Near Moraviantown, on the Thames, Upper Canada (Ontario)",
+ "origin": {
+  "lat": 42.5648,
+  "lon": -81.9385
+ },
+ "extent": 2800,
+ "start": "13:45",
+ "end": "17:00",
+ "sunrise": "06:01",
+ "sunset": "17:35",
+ "speed": 30,
+ "menPerDot": 5,
+ "water": 183.5,
+ "terrainExaggeration": 3,
+ "contourInterval": 1,
+ "trees": {
+  "density": 0.004
+ },
+ "wind": {
+  "x": 0.4,
+  "y": 0.3
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 2800
+ },
+ "sides": {
+  "american": {
+   "name": "Americans (Harrison, Shelby)",
+   "color": "#27497f",
+   "light": "#6f8fc4",
+   "dark": "#12254a"
+  },
+  "british": {
+   "name": "British and First Nations (Procter, Tecumseh)",
+   "color": "#b3331f",
+   "light": "#d87a68",
+   "dark": "#5a150c"
+  }
+ },
+ "features": [
+  {
+   "type": "road",
+   "name": "the road to Detroit",
+   "pts": [
+    [
+     -1415,
+     -828
+    ],
+    [
+     -1263,
+     -776
+    ],
+    [
+     -985,
+     -676
+    ],
+    [
+     -929,
+     -655
+    ],
+    [
+     -854,
+     -633
+    ],
+    [
+     -234,
+     -482
+    ],
+    [
+     -166,
+     -457
+    ],
+    [
+     74,
+     -411
+    ],
+    [
+     99,
+     -408
+    ],
+    [
+     165,
+     -401
+    ],
+    [
+     222,
+     -391
+    ],
+    [
+     278,
+     -375
+    ],
+    [
+     333,
+     -351
+    ],
+    [
+     413,
+     -318
+    ],
+    [
+     510,
+     -277
+    ],
+    [
+     556,
+     -242
+    ],
+    [
+     588,
+     -208
+    ],
+    [
+     602,
+     -196
+    ],
+    [
+     629,
+     -134
+    ],
+    [
+     634,
+     -112
+    ],
+    [
+     640,
+     -86
+    ],
+    [
+     656,
+     -11
+    ],
+    [
+     673,
+     62
+    ],
+    [
+     686,
+     92
+    ],
+    [
+     703,
+     120
+    ],
+    [
+     724,
+     143
+    ],
+    [
+     819,
+     218
+    ],
+    [
+     837,
+     255
+    ],
+    [
+     855,
+     248
+    ],
+    [
+     1160,
+     348
+    ],
+    [
+     1290,
+     401
+    ],
+    [
+     1402,
+     465
+    ]
+   ],
+   "at": [
+    -999,
+    -633
+   ],
+   "rot": 18
+  },
+  {
+   "name": "Thames River",
+   "at": [
+    -761,
+    -704
+   ],
+   "rot": 13
+  },
+  {
+   "name": "Thames River",
+   "at": [
+    965,
+    212
+   ],
+   "rot": 7
+  },
+  {
+   "name": "small swamp (about here)",
+   "at": [
+    40,
+    -195
+   ],
+   "rot": 13
+  },
+  {
+   "name": "great swamp (about here)",
+   "at": [
+    -250,
+    380
+   ]
+  },
+  {
+   "name": "great swamp",
+   "at": [
+    701,
+    701
+   ]
+  },
+  {
+   "name": "great swamp",
+   "at": [
+    -1001,
+    751
+   ]
+  },
+  {
+   "name": "to Moraviantown, 2 miles",
+   "at": [
+    1141,
+    394
+   ],
+   "rot": 22
+  },
+  {
+   "name": "to Sherman's and Detroit",
+   "at": [
+    -1249,
+    -819
+   ],
+   "rot": 19
+  },
+  {
+   "name": "Tecumseh monument (modern)",
+   "at": [
+    691,
+    135
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "b41",
+   "side": "british",
+   "name": "41st Foot, 1st Battalion with men of the 2nd: the front line, in open order and in clusters",
+   "short": "41st, front line",
+   "commander": "Lt. Col. William Evans commanded the 41st; who led the front line is not recorded",
+   "type": "infantry",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 447,
+     "y": -295,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "13:58",
+     "x": 447,
+     "y": -295,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "14:00",
+     "x": 378,
+     "y": -247,
+     "h": 245,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 378,
+     "y": -247
+    }
+   ],
+   "ranks": 1
+  },
+  {
+   "id": "b41lt",
+   "side": "british",
+   "name": "41st Foot, light company, on the right of the front line by the small swamp",
+   "short": "41st light coy",
+   "commander": "Lt. Hailes, 'the only officer with us'",
+   "type": "light_infantry",
+   "strength": 45,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 477,
+     "y": -285,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "13:58",
+     "x": 477,
+     "y": -285,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "14:01",
+     "x": 334,
+     "y": -167,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 334,
+     "y": -167
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "b41res",
+   "side": "british",
+   "name": "41st Foot, grenadiers and part of No. 1 company: the second line, 200 yards back, the men behind trees",
+   "short": "41st, second line",
+   "commander": "Lt. Col. Augustus Warburton, second in command",
+   "type": "infantry",
+   "strength": 130,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 507,
+     "y": -270,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "14:00",
+     "x": 507,
+     "y": -270,
+     "h": 245,
+     "state": "column"
+    },
+    {
+     "t": "14:03",
+     "x": 531,
+     "y": -211,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 531,
+     "y": -211
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "bbull",
+   "side": "british",
+   "name": "Men of the 41st who got away through the wood: about fifty, with a single officer",
+   "short": "Bullock's party",
+   "commander": "Lt. Richard Bullock, 41st grenadiers",
+   "type": "infantry",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 500,
+     "y": -171,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "bgun",
+   "side": "british",
+   "name": "One 6-pounder on the road; it did not fire",
+   "short": "6-pdr",
+   "commander": "Lt. Gardiner, 41st",
+   "type": "artillery",
+   "strength": 10,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 634,
+     "y": -112,
+     "h": 230,
+     "state": "column"
+    },
+    {
+     "t": "13:50",
+     "x": 634,
+     "y": -112,
+     "h": 230,
+     "state": "column"
+    },
+    {
+     "t": "13:50:43",
+     "x": 629,
+     "y": -134,
+     "h": 193,
+     "state": "column"
+    },
+    {
+     "t": "13:52:50",
+     "x": 602,
+     "y": -196,
+     "h": 204,
+     "state": "column"
+    },
+    {
+     "t": "13:53:25",
+     "x": 588,
+     "y": -208,
+     "h": 229,
+     "state": "column"
+    },
+    {
+     "t": "13:54:53",
+     "x": 556,
+     "y": -242,
+     "h": 223,
+     "state": "column"
+    },
+    {
+     "t": "13:56:42",
+     "x": 510,
+     "y": -277,
+     "h": 233,
+     "state": "column"
+    },
+    {
+     "t": "14:00",
+     "x": 413,
+     "y": -318,
+     "h": 245,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 413,
+     "y": -318
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "bdrag",
+   "side": "british",
+   "name": "Canadian Light Dragoons, with Procter and his staff; 'did not exceed 20' by Bullock, 40 by Harrison",
+   "short": "Dragoons",
+   "commander": "Maj. Gen. Henry Procter rode with them",
+   "type": "cavalry",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 436,
+     "y": -303,
+     "h": 245,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 436,
+     "y": -303
+    }
+   ]
+  },
+  {
+   "id": "itec",
+   "side": "british",
+   "name": "Tecumseh's warriors, the left of the First Nations line, on the neck between the swamps",
+   "short": "Tecumseh",
+   "commander": "Tecumseh (Shawnee)",
+   "type": "riflemen",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": 216,
+     "y": -67,
+     "h": 205,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": 216,
+     "y": -67
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "iosh",
+   "side": "british",
+   "name": "Oshawahnah's warriors, the right of the First Nations line, along the great swamp",
+   "short": "Oshawahnah",
+   "commander": "Oshawahnah (Chippewa)",
+   "type": "riflemen",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -184,
+     "y": 50,
+     "h": 200,
+     "state": "line"
+    },
+    {
+     "t": "17:00",
+     "x": -184,
+     "y": 50
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "umr1",
+   "side": "american",
+   "name": "Kentucky Mounted Volunteers, 1st Battalion, with Maj. Suggett's spies in front",
+   "short": "Johnson's 1st Bn",
+   "commander": "Lt. Col. James Johnson; Maj. DeVall Payne",
+   "type": "cavalry",
+   "strength": 480,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "umr2",
+   "side": "american",
+   "name": "Kentucky Mounted Volunteers, 2nd Battalion",
+   "short": "Johnson's 2nd Bn",
+   "commander": "Col. Richard M. Johnson, then Maj. David Thompson",
+   "type": "cavalry",
+   "strength": 450,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "ufh",
+   "side": "american",
+   "name": "The Forlorn Hope: twenty riders ahead of the 2nd Battalion",
+   "short": "Forlorn Hope",
+   "commander": "Col. Richard M. Johnson and William Whitley",
+   "type": "cavalry",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "u27",
+   "side": "american",
+   "name": "27th U.S. Infantry, detachment, 'about one hundred and twenty', between the road and the river",
+   "short": "27th U.S.",
+   "commander": "Col. George Paul",
+   "type": "infantry",
+   "strength": 120,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "utr1",
+   "side": "american",
+   "name": "1st Kentucky volunteers, Trotter's own regiment, right of the front line",
+   "short": "1st Ky (Trotter)",
+   "commander": "Col. George Trotter, commanding the brigade",
+   "type": "militia",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "utr2",
+   "side": "american",
+   "name": "2nd Kentucky volunteers, left of the front line",
+   "short": "2nd Ky (Donaldson)",
+   "commander": "Lt. Col. John Donaldson",
+   "type": "militia",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "uking",
+   "side": "american",
+   "name": "King's brigade: 5th Kentucky (Renick) and 7th Kentucky (Taul), the second line",
+   "short": "King",
+   "commander": "Brig. Gen. John E. King",
+   "type": "militia",
+   "strength": 335,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "uchi",
+   "side": "american",
+   "name": "Chiles's brigade: 3rd Kentucky (Poague) and 4th Kentucky (Mountjoy), the reserve",
+   "short": "Chiles",
+   "commander": "Brig. Gen. David Chiles",
+   "type": "militia",
+   "strength": 335,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "ucal",
+   "side": "american",
+   "name": "Caldwell's brigade, right of Desha's division, facing the great swamp",
+   "short": "Caldwell",
+   "commander": "Brig. Gen. Samuel Caldwell",
+   "type": "militia",
+   "strength": 335,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "uall",
+   "side": "american",
+   "name": "Allen's brigade: 6th Kentucky (Davenport) and 8th Kentucky (Calloway), Desha's division",
+   "short": "Allen",
+   "commander": "Brig. Gen. James Allen",
+   "type": "militia",
+   "strength": 335,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "usim",
+   "side": "american",
+   "name": "Simrall's regiment, the extreme left",
+   "short": "Simrall",
+   "commander": "Col. James Simrall",
+   "type": "militia",
+   "strength": 165,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "uwood",
+   "side": "american",
+   "name": "Two 6-pounders; 'having no use for them in the action'",
+   "short": "Wood's guns",
+   "commander": "Maj. Eleazer D. Wood, Engineers",
+   "type": "artillery",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "upayne",
+   "side": "american",
+   "name": "The pursuit of Procter: about sixty of the mounted regiment",
+   "short": "Payne",
+   "commander": "Maj. DeVall Payne",
+   "type": "cavalry",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "13:45",
+     "x": -1402,
+     "y": -824,
+     "h": 70,
+     "state": "hidden"
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "sources": []
+}
