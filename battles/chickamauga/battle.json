@@ -2364,7 +2364,7 @@
      "t": "1863-09-19 09:45",
      "x": 1250,
      "y": 1320,
-     "state": "skirmish",
+     "state": "firing",
      "h": 135
     },
     {
@@ -2661,7 +2661,7 @@
      "x": 150,
      "y": 1250,
      "h": 100,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 18:15",
@@ -2764,7 +2764,7 @@
    "id": "jbeatty",
    "side": "union",
    "name": "John Beatty's brigade of Negley's division: 104th Illinois, 42nd, 88th Indiana, 15th Kentucky",
-   "short": "J. Beatty",
+   "short": "John Beatty",
    "commander": "Brig. Gen. John Beatty",
    "type": "infantry",
    "strength": 1198,
@@ -3269,7 +3269,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "sirwell",
@@ -3483,7 +3484,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "negley_art",
@@ -3587,7 +3589,7 @@
      "x": -450,
      "y": 2330,
      "h": 45,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-20 09:30",
@@ -3989,7 +3991,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "croxton",
@@ -4347,7 +4350,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "vanderveer",
@@ -4603,7 +4607,7 @@
      "x": -550,
      "y": 1760,
      "h": 60,
-     "state": "firing",
+     "state": "line",
      "strength": 1122
     },
     {
@@ -4772,7 +4776,7 @@
      "x": 852,
      "y": 2374,
      "h": 110,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 15:14",
@@ -4803,7 +4807,7 @@
      "x": -560,
      "y": 870,
      "h": 180,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 20:02",
@@ -4852,13 +4856,26 @@
      "state": "line"
     },
     {
-     "t": "1863-09-20 12:30",
+     "t": "1863-09-20 13:05",
      "x": -1600,
      "y": 1420,
      "state": "firing"
     },
     {
-     "t": "1863-09-20 18:30",
+     "t": "1863-09-20 13:45",
+     "x": -1600,
+     "y": 1420,
+     "state": "line",
+     "strength": 190
+    },
+    {
+     "t": "1863-09-20 16:40",
+     "x": -1600,
+     "y": 1420,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 18:00",
      "x": -1600,
      "y": 1420,
      "state": "line",
@@ -5045,7 +5062,7 @@
    "id": "eking",
    "side": "union",
    "name": "Edward King's brigade of Reynolds's division: 68th, 75th, 101st Indiana, 105th Ohio",
-   "short": "E. King",
+   "short": "Edward King",
    "commander": "Col. Edward A. King (killed on the 20th), then Col. Milton S. Robinson",
    "type": "infantry",
    "strength": 1600,
@@ -5606,7 +5623,7 @@
      "x": -750,
      "y": 300,
      "h": 90,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 14:50",
@@ -5755,7 +5772,7 @@
      "t": "1863-09-19 14:20",
      "x": -400,
      "y": -1400,
-     "state": "skirmish",
+     "state": "firing",
      "h": 90
     },
     {
@@ -6167,10 +6184,23 @@
      "x": -720,
      "y": -1230,
      "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-19 14:15",
+     "x": -720,
+     "y": -1230,
      "state": "firing"
     },
     {
-     "t": "1863-09-19 14:00",
+     "t": "1863-09-19 15:30",
+     "x": -720,
+     "y": -1230,
+     "state": "line",
+     "strength": 185
+    },
+    {
+     "t": "1863-09-19 16:30",
      "x": -720,
      "y": -1230,
      "state": "firing"
@@ -6224,7 +6254,7 @@
      "x": -1100,
      "y": -300,
      "h": 90,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-20 11:30",
@@ -7137,10 +7167,23 @@
      "x": -60,
      "y": 900,
      "h": 110,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 12:55",
+     "x": -60,
+     "y": 900,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-19 14:45",
+     "x": -60,
+     "y": 900,
+     "state": "line",
+     "strength": 285
+    },
+    {
+     "t": "1863-09-19 18:15",
      "x": -60,
      "y": 900,
      "state": "firing"
@@ -7787,7 +7830,7 @@
      "x": -900,
      "y": -1650,
      "h": 80,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 16:15",
@@ -8131,7 +8174,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "harker",
@@ -8477,7 +8521,7 @@
      "x": -850,
      "y": -1480,
      "h": 80,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 15:20",
@@ -8486,7 +8530,7 @@
      "state": "firing"
     },
     {
-     "t": "1863-09-19 17:30",
+     "t": "1863-09-19 16:50",
      "x": -850,
      "y": -1480,
      "state": "line",
@@ -8592,7 +8636,33 @@
      "x": -1380,
      "y": 1580,
      "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-20 13:05",
+     "x": -1380,
+     "y": 1580,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 13:45",
+     "x": -1380,
+     "y": 1580,
+     "state": "line",
+     "strength": 130
+    },
+    {
+     "t": "1863-09-20 16:40",
+     "x": -1380,
+     "y": 1580,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 18:00",
+     "x": -1380,
+     "y": 1580,
+     "state": "line",
+     "strength": 120
     },
     {
      "t": "1863-09-20 19:07",
@@ -9404,7 +9474,7 @@
      "x": -300,
      "y": 300,
      "h": 100,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 12:40",
@@ -9413,7 +9483,7 @@
      "state": "firing"
     },
     {
-     "t": "1863-09-19 16:30",
+     "t": "1863-09-19 14:20",
      "x": -300,
      "y": 300,
      "state": "line",
@@ -9507,7 +9577,7 @@
    "id": "sbeatty",
    "side": "union",
    "name": "Samuel Beatty's brigade of Van Cleve's division: 79th Indiana, 9th, 17th Kentucky, 19th Ohio",
-   "short": "S. Beatty",
+   "short": "Samuel Beatty",
    "commander": "Brig. Gen. Samuel Beatty",
    "type": "infantry",
    "strength": 1384,
@@ -9786,7 +9856,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "dick",
@@ -10257,19 +10328,21 @@
      "x": -400,
      "y": -60,
      "h": 90,
-     "state": "firing"
+     "state": "line"
     },
     {
-     "t": "1863-09-19 15:39",
+     "t": "1863-09-19 14:00",
      "x": -400,
-     "y": -60
+     "y": -60,
+     "state": "firing"
     },
     {
      "t": "1863-09-19 15:40",
      "x": -400,
      "y": -60,
-     "h": 294,
-     "state": "retreat"
+     "state": "retreat",
+     "strength": 300,
+     "h": 294
     },
     {
      "t": "1863-09-19 16:05",
@@ -10508,7 +10581,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "mitchell",
@@ -10669,7 +10743,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "steedman_art",
@@ -10728,7 +10803,33 @@
      "x": -1880,
      "y": 1530,
      "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-20 14:05",
+     "x": -1880,
+     "y": 1530,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 14:40",
+     "x": -1880,
+     "y": 1530,
+     "state": "line",
+     "strength": 200
+    },
+    {
+     "t": "1863-09-20 16:40",
+     "x": -1880,
+     "y": 1530,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 18:00",
+     "x": -1880,
+     "y": 1530,
+     "state": "line",
+     "strength": 190
     },
     {
      "t": "1863-09-20 18:04",
@@ -10949,6 +11050,12 @@
      "y": 1400,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -520,
+     "y": 1400,
+     "state": "line"
     }
    ]
   },
@@ -10956,7 +11063,7 @@
    "id": "psmith",
    "side": "confederate",
    "name": "Preston Smith's brigade of Cheatham's division: 11th, 12th-47th, 13th-154th, 29th Tennessee",
-   "short": "P. Smith",
+   "short": "Preston Smith",
    "commander": "Brig. Gen. Preston Smith (killed on the 19th), then Col. Alfred J. Vaughan",
    "type": "infantry",
    "strength": 1500,
@@ -11431,7 +11538,20 @@
      "x": 950,
      "y": -300,
      "h": 300,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-19 12:00",
+     "x": 950,
+     "y": -300,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-19 13:15",
+     "x": 950,
+     "y": -300,
+     "state": "line",
+     "strength": 500
     },
     {
      "t": "1863-09-19 13:19",
@@ -11494,7 +11614,7 @@
    "id": "lpolk",
    "side": "confederate",
    "name": "Lucius Polk's brigade of Cleburne's division: 1st Arkansas, 3rd-5th Confederate, 2nd, 35th, 48th Tennessee",
-   "short": "L. Polk",
+   "short": "Lucius Polk",
    "commander": "Brig. Gen. Lucius E. Polk",
    "type": "infantry",
    "strength": 1350,
@@ -11674,6 +11794,12 @@
      "y": 1750,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -480,
+     "y": 1750,
+     "state": "line"
     }
    ]
   },
@@ -11878,6 +12004,12 @@
      "y": 1100,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -350,
+     "y": 1100,
+     "state": "line"
     }
    ]
   },
@@ -12047,6 +12179,12 @@
      "y": 1350,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -200,
+     "y": 1350,
+     "state": "line"
     }
    ]
   },
@@ -12140,7 +12278,7 @@
      "x": 700,
      "y": 1300,
      "h": 270,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-20 10:00",
@@ -12277,6 +12415,12 @@
      "y": 1880,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -250,
+     "y": 1880,
+     "state": "line"
     }
    ]
   },
@@ -12419,6 +12563,12 @@
      "y": 2320,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -555,
+     "y": 2320,
+     "state": "line"
     }
    ]
   },
@@ -12560,6 +12710,12 @@
      "y": 2000,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -400,
+     "y": 2000,
+     "state": "line"
     }
    ]
   },
@@ -12647,6 +12803,13 @@
      "y": 2600,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 10:50",
+     "x": 100,
+     "y": 2600,
+     "state": "line",
+     "strength": 266
     }
    ],
    "guns": 3
@@ -13012,6 +13175,12 @@
      "y": 2050,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -150,
+     "y": 2050,
+     "state": "line"
     }
    ]
   },
@@ -13299,6 +13468,12 @@
      "y": 2750,
      "h": 240,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -450,
+     "y": 2750,
+     "state": "line"
     }
    ]
   },
@@ -13522,6 +13697,12 @@
      "y": 2550,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -500,
+     "y": 2550,
+     "state": "line"
     }
    ]
   },
@@ -13564,7 +13745,20 @@
      "x": 1550,
      "y": 150,
      "h": 330,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-19 11:30",
+     "x": 1550,
+     "y": 150,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-19 12:15",
+     "x": 1550,
+     "y": 150,
+     "state": "line",
+     "strength": 200
     },
     {
      "t": "1863-09-19 20:49",
@@ -13640,13 +13834,13 @@
      "x": 1750,
      "y": 1250,
      "h": 270,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-19 07:30",
      "x": 1750,
      "y": 1250,
-     "state": "skirmish",
+     "state": "firing",
      "h": 270
     },
     {
@@ -13743,13 +13937,13 @@
      "x": 1850,
      "y": 2020,
      "h": 270,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-19 09:30",
      "x": 1850,
      "y": 2020,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-19 10:15",
@@ -13783,7 +13977,7 @@
      "x": 1450,
      "y": 720,
      "h": 290,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-19 14:49",
@@ -13847,7 +14041,7 @@
      "t": "1863-09-20 12:00",
      "x": 1000,
      "y": 2800,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-20 13:00",
@@ -13873,7 +14067,13 @@
      "x": 100,
      "y": 2850,
      "h": 270,
-     "state": "skirmish"
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": 100,
+     "y": 2850,
+     "state": "line"
     }
    ]
   },
@@ -13954,7 +14154,7 @@
      "t": "1863-09-20 12:00",
      "x": 700,
      "y": 3100,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-09-20 13:00",
@@ -13980,7 +14180,13 @@
      "x": -150,
      "y": 3050,
      "h": 270,
-     "state": "skirmish"
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -150,
+     "y": 3050,
+     "state": "line"
     }
    ]
   },
@@ -14168,7 +14374,8 @@
      "state": "line",
      "strength": 1307
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "deas",
@@ -14339,7 +14546,8 @@
      "state": "line",
      "strength": 1197
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "manigault",
@@ -14511,7 +14719,8 @@
      "state": "line",
      "strength": 1309
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "hindman_art",
@@ -14618,7 +14827,33 @@
      "x": -2100,
      "y": 700,
      "h": 20,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-20 13:57",
+     "x": -2100,
+     "y": 700,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 14:40",
+     "x": -2100,
+     "y": 700,
+     "state": "line",
+     "strength": 290
+    },
+    {
+     "t": "1863-09-20 16:05",
+     "x": -2100,
+     "y": 700,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 16:40",
+     "x": -2100,
+     "y": 700,
+     "state": "line",
+     "strength": 290
     }
    ],
    "guns": 3
@@ -14802,6 +15037,12 @@
      "y": 960,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -250,
+     "y": 960,
+     "state": "line"
     }
    ]
   },
@@ -14988,6 +15229,12 @@
      "y": 760,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -300,
+     "y": 760,
+     "state": "line"
     }
    ]
   },
@@ -15181,6 +15428,12 @@
      "y": 600,
      "h": 270,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 19:40",
+     "x": -420,
+     "y": 600,
+     "state": "line"
     }
    ]
   },
@@ -15248,7 +15501,7 @@
      "x": 650,
      "y": -150,
      "h": 270,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-19 14:00",
@@ -15257,7 +15510,7 @@
      "state": "firing"
     },
     {
-     "t": "1863-09-19 16:30",
+     "t": "1863-09-19 16:00",
      "x": 650,
      "y": -150,
      "state": "line",
@@ -15396,13 +15649,14 @@
      "state": "line",
      "strength": 1278
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "jkelly",
    "side": "confederate",
    "name": "Kelly's brigade of Preston's division: 5th Kentucky, 58th North Carolina, 63rd Virginia",
-   "short": "Kelly",
+   "short": "John Kelly",
    "commander": "Col. John H. Kelly",
    "type": "infantry",
    "strength": 876,
@@ -15509,7 +15763,8 @@
      "state": "line",
      "strength": 553
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "trigg",
@@ -15673,7 +15928,8 @@
      "state": "line",
      "strength": 911
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "preston_art",
@@ -15733,7 +15989,7 @@
      "x": -900,
      "y": 300,
      "h": 330,
-     "state": "firing"
+     "state": "line"
     },
     {
      "t": "1863-09-20 16:00",
@@ -15818,7 +16074,7 @@
      "state": "firing"
     },
     {
-     "t": "1863-09-20 17:30",
+     "t": "1863-09-20 13:50",
      "x": -450,
      "y": 470,
      "state": "line",
@@ -16598,7 +16854,33 @@
      "x": -1950,
      "y": 650,
      "h": 20,
+     "state": "line"
+    },
+    {
+     "t": "1863-09-20 13:57",
+     "x": -1950,
+     "y": 650,
      "state": "firing"
+    },
+    {
+     "t": "1863-09-20 14:40",
+     "x": -1950,
+     "y": 650,
+     "state": "line",
+     "strength": 235
+    },
+    {
+     "t": "1863-09-20 16:05",
+     "x": -1950,
+     "y": 650,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 16:40",
+     "x": -1950,
+     "y": 650,
+     "state": "line",
+     "strength": 235
     }
    ],
    "guns": 3
@@ -17016,7 +17298,7 @@
      "state": "firing"
     },
     {
-     "t": "1863-09-20 17:00",
+     "t": "1863-09-20 12:30",
      "x": -500,
      "y": 500,
      "state": "line",
@@ -17160,7 +17442,20 @@
      "strength": 1504
     },
     {
-     "t": "1863-09-20 18:00",
+     "t": "1863-09-20 14:30",
+     "x": -1350,
+     "y": 980,
+     "state": "line",
+     "strength": 1425
+    },
+    {
+     "t": "1863-09-20 16:05",
+     "x": -1350,
+     "y": 980,
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 16:40",
      "x": -1350,
      "y": 980,
      "state": "line",
@@ -17336,7 +17631,7 @@
   {
    "t": "1863-09-19 13:00",
    "title": "The Winfrey and Brock fields",
-   "text": "Cheatham's division, across Dalton's Ford since seven, passes Walker's left and attacks north-west: Wright on the left, Smith in the centre, Jackson on the right, Strahl and Maney behind. Jackson drives Croxton near the Winfrey farm. Johnson's division, which left Crawfish Spring about sunrise, reached the Kelly field about noon and goes in beside Baird, Baldwin on the left and Willich on the right, Dodge behind. Palmer's division, called from the mills about noon, attacks south-east from near the Poe field in echelon, Hazen, Cruft and Grose, and engages about half past twelve. Van Cleve forms on Grose's right; his 79th Indiana takes Carnes's battery, sent in on Wright's left with no support, and Wright falls back.",
+   "text": "Cheatham's division, across Dalton's Ford since seven, passes Walker's left and attacks north-west: Wright on the left, Preston Smith in the centre, Jackson on the right, Strahl and Maney behind. Jackson drives Croxton near the Winfrey farm. Johnson's division, which left Crawfish Spring about sunrise, reached the Kelly field about noon and goes in beside Baird, Baldwin on the left and Willich on the right, Dodge behind. Palmer's division, called from the mills about noon, attacks south-east from near the Poe field in echelon, Hazen, Cruft and Grose, and engages about half past twelve. Van Cleve forms on Grose's right; his 79th Indiana takes Carnes's battery, sent in on Wright's left with no support, and Wright falls back.",
    "at": [
     500,
     450
@@ -17384,7 +17679,7 @@
   {
    "t": "1863-09-19 16:30",
    "title": "The gap is closed",
-   "text": "Negley arrives from Glass's Mill at 4:25, and Negley, Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks; Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.",
+   "text": "Negley arrives from Glass's Mill at 4:25. He, Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.",
    "at": [
     -500,
     -500
@@ -17396,7 +17691,7 @@
   {
    "t": "1863-09-19 18:00",
    "title": "Cleburne at sunset",
-   "text": "Cleburne crossed Thedford's Ford late in the afternoon and formed behind Liddell and Cheatham, his right near Jay's Mill. After sunset he attacks west, Jackson and Smith of Cheatham's on his left, and strikes Johnson and Baird round the Winfrey field under a half moon. Baldwin is killed leading the 6th Indiana; two of Baird's brigades fire into each other; Dodge loses most of the 77th Pennsylvania and half the 79th Illinois; Preston Smith rides into Dodge's line and is shot. Willich has a written order to fall back at half past six. Polk's brigade halts nearly nine, and the fight closes between nine and ten. Johnson and Baird go back into the Kelly field line, and Cleburne holds the Winfrey field.",
+   "text": "Cleburne crossed Thedford's Ford late in the afternoon and formed behind Liddell and Cheatham, his right near Jay's Mill. After sunset he attacks west, Jackson and Preston Smith of Cheatham's on his left, and strikes Johnson and Baird round the Winfrey field under a half moon. Baldwin is killed leading the 6th Indiana; two of Baird's brigades fire into each other; Dodge loses most of the 77th Pennsylvania and half the 79th Illinois; Preston Smith rides into Dodge's line and is shot. Willich has a written order to fall back at half past six. Lucius Polk's brigade halts nearly nine, and the fight closes between nine and ten. Johnson and Baird go back into the Kelly field line, and Cleburne holds the Winfrey field.",
    "at": [
     900,
     1050
@@ -17432,7 +17727,7 @@
   {
    "t": "1863-09-20 09:30",
    "title": "Breckinridge attacks",
-   "text": "Breckinridge advances at half past nine, Adams on the right, Stovall in the centre, Helm on the left; the reports put it anywhere from half past eight to ten. Helm's three left regiments pass just north of the breastworks and are raked by King's regulars and Scribner's brigade. Helm is mortally wounded, two charges fail, and his brigade falls back 200 yards. Stovall and Adams go on, break Beatty's thin line at the McDonald house, where Bridges loses two guns, reach the LaFayette Road and wheel south, Adams west of it and Stovall east.",
+   "text": "Breckinridge advances at half past nine, Adams on the right, Stovall in the centre, Helm on the left; the reports put it anywhere from half past eight to ten. Helm's three left regiments pass just north of the breastworks and are raked by King's regulars and Scribner's brigade. Helm is mortally wounded, two charges fail, and his brigade falls back 200 yards. Stovall and Adams go on, break John Beatty's thin line at the McDonald house, where Bridges loses two guns, reach the LaFayette Road and wheel south, Adams west of it and Stovall east.",
    "at": [
     0,
     2250
@@ -17444,7 +17739,7 @@
   {
    "t": "1863-09-20 10:10",
    "title": "Stovall in the Kelly field",
-   "text": "Stovall brushes past the Federal left and reaches the north edge of the Kelly field. Van Derveer, called from the reserve, comes into the field north of Kelly's house facing east, wheels left and charges over a quarter of a mile into the woods, Willich and part of Grose's brigade with him; the fight lasts perhaps fifteen or twenty minutes. West of the road Stanley's brigade meets Adams, who is wounded and taken. Cleburne attacks the works about ten: Polk is checked within 175 yards, Wood crosses the open ground near Poe's house and loses five hundred men in minutes, and Deshler holds a low ridge 200 yards out. Breckinridge is back where he started about eleven. Then Govan comes round the Union left and is run off by Grose, Willich, Stanley and Barnes; about noon Gist's brigade goes in where Helm did and Colquitt falls within thirty minutes, and Walthall attacks on its left and is repulsed.",
+   "text": "Stovall brushes past the Federal left and reaches the north edge of the Kelly field. Van Derveer, called from the reserve, comes into the field north of Kelly's house facing east, wheels left and charges over a quarter of a mile into the woods, Willich and part of Grose's brigade with him; the fight lasts perhaps fifteen or twenty minutes. West of the road Stanley's brigade meets Adams, who is wounded and taken. Cleburne attacks the works about ten: Lucius Polk is checked within 175 yards, Wood crosses the open ground near Poe's house and loses five hundred men in minutes, and Deshler holds a low ridge 200 yards out. Breckinridge is back where he started about eleven. Then Govan comes round the Union left and is run off by Grose, Willich, Stanley and Barnes; about noon Gist's brigade goes in where Helm did and Colquitt falls within thirty minutes, and Walthall attacks on its left and is repulsed.",
    "at": [
     -200,
     1700
@@ -17492,7 +17787,7 @@
   {
    "t": "1863-09-20 12:15",
    "title": "The Dyer field",
-   "text": "Johnson's line was on the ridge west of the Dyer field a few minutes before noon. Sugg's, Perry's and Robertson's brigades wheel north up the field and take the Union guns on its west side, fifteen of the twenty-six cannon on the ridge. Van Cleve's two brigades, marching for Thomas, are run over: Dick's is overwhelmed and Beatty's forced back. Rosecrans is swept off his knoll and rides by the Dry Valley road for McFarland's Gap and Chattanooga, McCook and Crittenden after him, and Davis's and Sheridan's men go west over the ridge. Harker, halted as he left the Dyer field, forms across its north end and counter-attacks about half past twelve, and Law's and Johnson's men break back over the field. Hood, riding to rally them, is shot in the right thigh.",
+   "text": "Johnson's line was on the ridge west of the Dyer field a few minutes before noon. Sugg's, Perry's and Robertson's brigades wheel north up the field and take the Union guns on its west side, fifteen of the twenty-six cannon on the ridge. Van Cleve's two brigades, marching for Thomas, are run over: Dick's is overwhelmed and Samuel Beatty's forced back. Rosecrans is swept off his knoll and rides by the Dry Valley road for McFarland's Gap and Chattanooga, McCook and Crittenden after him, and Davis's and Sheridan's men go west over the ridge. Harker, halted as he left the Dyer field, forms across its north end and counter-attacks about half past twelve, and Law's and Johnson's men break back over the field. Hood, riding to rally them, is shot in the right thigh.",
    "at": [
     -1350,
     600
@@ -17540,7 +17835,7 @@
   {
    "t": "1863-09-20 16:30",
    "title": "Gracie and Kelly",
-   "text": "Preston's division, ordered forward from near the Brotherton cabin about four, assaults about half past: Gracie on the right against Hill 1 and Harker's, Hazen's and Stanley's brigades, Kelly on the left between Hills 2 and 3 against Van Derveer and Whitaker. Gracie gets a hold on the crest and loses 725 of his 2,003 men in an hour and a half. Trigg follows.",
+   "text": "Preston's division, ordered forward from near the Brotherton cabin about four, assaults about half past: Gracie on the right against Hill 1 and Harker's, Hazen's and Stanley's brigades, John Kelly on the left between Hills 2 and 3 against Van Derveer and Whitaker. Gracie gets a hold on the crest and loses 725 of his 2,003 men in an hour and a half. Trigg follows.",
    "at": [
     -1550,
     1200
@@ -17552,7 +17847,7 @@
   {
    "t": "1863-09-20 17:00",
    "title": "Thomas withdraws",
-   "text": "Polk ordered a general advance at half past three, and the right wing goes in between four and five. Thomas orders the withdrawal from the Kelly field: Grose has the order at a quarter to five, Palmer about five, Cruft at 5:12, and Thomas's report sends it at half past five. Reynolds goes first, north up the LaFayette Road, and Thomas points at Liddell's men across it: 'There, they are; clear them out.' Turchin charges, Edward King's brigade behind him, and takes over 200 prisoners. Palmer, Johnson and Baird follow across the Kelly field and the road under fire and west through the woods to the McFarland's Gap road, and Baird loses many prisoners. Polk's brigade takes the first line of works and reaches the road a little before dark; Gibson halts about 70 yards west of it.",
+   "text": "Polk ordered a general advance at half past three, and the right wing goes in between four and five. Thomas orders the withdrawal from the Kelly field: Grose has the order at a quarter to five, Palmer about five, Cruft at 5:12, and Thomas's report sends it at half past five. Reynolds goes first, north up the LaFayette Road, and Thomas points at Liddell's men across it: 'There, they are; clear them out.' Turchin charges, Edward King's brigade behind him, and takes over 200 prisoners. Palmer, Johnson and Baird follow across the Kelly field and the road under fire and west through the woods to the McFarland's Gap road, and Baird loses many prisoners. Lucius Polk's brigade takes the first line of works and reaches the road a little before dark; Gibson halts about 70 yards west of it.",
    "at": [
     -450,
     1950
@@ -17564,7 +17859,7 @@
   {
    "t": "1863-09-20 18:15",
    "title": "Trigg in the dusk",
-   "text": "The sun set at six. Steedman, out of ammunition, withdraws, and Mitchell is ordered to Rossville at half past six; the 22nd Michigan and 89th Ohio stay on the hill. Trigg, held back until half past two, comes round Kelly's left up a ravine to the top of the hill in the dusk and takes them, and the 21st Ohio, left to hold with 'cold steel', gives up about seven. The 35th Ohio fires the last volley after dark. Thomas's order to Wood and Van Derveer to withdraw reaches them about seven. 'It was moonlight when the last fire ceased.'",
+   "text": "The sun set at six. Steedman, out of ammunition, withdraws, and Mitchell is ordered to Rossville at half past six; the 22nd Michigan and 89th Ohio stay on the hill. Trigg, held back until half past two, comes round John Kelly's left up a ravine to the top of the hill in the dusk and takes them, and the 21st Ohio, left to hold with 'cold steel', gives up about seven. The 35th Ohio fires the last volley after dark. Thomas's order to Wood and Van Derveer to withdraw reaches them about seven. 'It was moonlight when the last fire ceased.'",
    "at": [
     -1800,
     1350
