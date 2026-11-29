@@ -6108,5 +6108,167 @@
    "ranks": 4
   }
  ],
- "events": []
+ "events": [
+  {
+   "t": "1864-11-30 15:00",
+   "title": "Franklin, 3 PM",
+   "text": "Last night Schofield's army marched past Hood's at Spring Hill, and Cox's division reached Franklin an hour before dawn. The Harpeth is at its back with no wagon bridge: the railroad bridge has been planked, and a second bridge laid on the posts of the old county bridge. Schofield has ordered the army over the river at six if it is not attacked. Cox's men hold a line of works from the river round to the river below the town, and Wagner has left two brigades, Lane's and Conrad's, about a third of a mile in front of it. Two miles south, Hood's army is forming at the foot of Winstead Hill, and about three Cheatham sends Bate's division round by the left to the Carter's Creek pike.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 6000,
+   "speed": 60,
+   "when": "3 PM"
+  },
+  {
+   "t": "1864-11-30 15:30",
+   "title": "Hold as long as possible",
+   "text": "About half past three the enemy comes on in three lines and drives in the pickets. Conrad asks whether he is to hold the outpost line. Wagner tells him to hold it as long as possible, and the sergeants are put behind the line with bayonets fixed to keep the men in place; about half of Conrad's brigade are recruits and drafted men. Opdycke would not stay out there: since about half past two his brigade has been massed 200 yards behind the Carter house.",
+   "at": [
+    -400,
+    650
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "about 3.30 PM"
+  },
+  {
+   "t": "1864-11-30 15:45",
+   "title": "The line steps off",
+   "text": "Hood's line advances, eighteen brigades on a front that runs from the Harpeth to near Privet Knob, nearly 20,000 men by one count. They have two miles of open ground to cross, and the defenders can see the whole of it. Bands are playing. It is a bright, warm afternoon with an hour of sun left. Cheatham's corps comes straight up both sides of the Columbia pike; Stewart's comes down between the pike and the river at a quick step.",
+   "at": [
+    0,
+    -400
+   ],
+   "view": 5000,
+   "speed": 30
+  },
+  {
+   "t": "1864-11-30 16:00",
+   "title": "The guns open",
+   "text": "At four the 1st Kentucky battery, beside the pike, opens with percussion shell on a column 1,700 yards out. The 6th Ohio and 20th Ohio open with it. Across the river, Battery D's rifles in Fort Granger take Stewart's lines in the flank, and Battery M on the knoll by the Lewisburg pike opens at shell range. Squeezed between the river and the pike, Stewart's front closes from more than a mile to under half a mile, and his divisions fall into a column of brigades.",
+   "at": [
+    300,
+    0
+   ],
+   "view": 4000,
+   "speed": 30,
+   "when": "4 PM"
+  },
+  {
+   "t": "1864-11-30 16:15",
+   "title": "The outpost",
+   "text": "Cleburne's division strikes Conrad east of the pike and Brown's strikes Lane west of it, and Stewart's left overlaps Conrad's left. Conrad's men fire, and after the second volley the enemy falls back under a small hill, re-forms and comes on again; the 79th Illinois, 212 men, holds its fire to 150 yards. After about a quarter of an hour of firing both brigades break for the works, a third of a mile back, with the enemy among them, and each later says the other broke first. The men in the works cannot fire without hitting their own. Mitchell's section of Battery G comes in firing canister.",
+   "at": [
+    -400,
+    650
+   ],
+   "view": 1500,
+   "speed": 20
+  },
+  {
+   "t": "1864-11-30 16:30",
+   "title": "The break at the Carter house",
+   "text": "The fugitives and Cleburne's and Brown's men pour through the gap left for the wagons in the pike and over the works on both sides of it. East of the pike the 1st Kentucky's gunners are driven from their four guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment by the Carter buildings, and the 20th Ohio's guns are overrun for a time. Opdycke's brigade charges from behind the Carter house across the pike, and Reilly's second line, the 12th and 16th Kentucky with the 8th Tennessee and the 175th Ohio, goes into the breach east of it. The fighting is hand to hand. Every Confederate inside the works east of the pike is killed or taken, Gordon among the prisoners, and the Kentucky battery's guns are worked again by volunteers.",
+   "at": [
+    -320,
+    1060
+   ],
+   "view": 900,
+   "speed": 10,
+   "when": "about 4.30 PM"
+  },
+  {
+   "t": "1864-11-30 16:45",
+   "title": "The hedge and the railroad cut",
+   "text": "Loring's division comes against Stiles and Casement in three lines. The first is stopped at the Osage orange hedge, and part of the second reaches the 128th Indiana's works and plants a colour there; the bearer is killed. By the railroad cut the 120th Indiana is enfiladed. The guns on the knoll and in Fort Granger cross their fire on Stewart's men, and Scott is disabled by a shell. Walthall's line reaches the abatis just east of the pike, and Quarles is wounded. John Adams rides at Casement's works; his horse falls astride the parapet and he dies there. Casement's brigade loses 19 men. The sun sets at a quarter to five.",
+   "at": [
+    200,
+    840
+   ],
+   "view": 1600,
+   "speed": 20
+  },
+  {
+   "t": "1864-11-30 17:00",
+   "title": "Bate on the Carter's Creek pike",
+   "text": "Bate's division has marched round the hills by the left, about a mile farther than Brown, and strikes about five, almost dark. His right passes Lane's empty barricade to the works where Gist's and Carter's men already lie, his centre hits Moore's thin line, and his left, beyond the Carter's Creek pike, laps round Kimball's line and stops 150 yards short. Two companies of the 183rd Ohio in Moore's centre give way, and Moore fills the gap. Colours are planted twice on the 23rd Michigan's works. Tod Carter, of T. B. Smith's staff, is shot about 500 feet from his father's house. To the north Chalmers's dismounted cavalry come within sixty yards of Kimball's works and go no farther.",
+   "at": [
+    -950,
+    1050
+   ],
+   "view": 1800,
+   "speed": 20,
+   "when": "about 5 PM"
+  },
+  {
+   "t": "1864-11-30 17:15",
+   "title": "The cotton gin",
+   "text": "At the salient by the Carter cotton gin, Cleburne's division, and French's and Walthall's men on its right, come at the works again and again; the 100th Ohio, 250 men, counts six distinct charges. The 6th Ohio's two guns there fire some 550 rounds, and a gunner kills a man in the embrasure with an axe. Cleburne is killed a few rods from the works, and Granbury with him. Cockrell's Missouri brigade loses 419 of its 696 men. An hour after the fight began, Stiles's front is clear. It is dark.",
+   "at": [
+    -200,
+    960
+   ],
+   "view": 900,
+   "speed": 30
+  },
+  {
+   "t": "1864-11-30 18:45",
+   "title": "Johnson's Division, in the dark",
+   "text": "S. D. Lee puts it about an hour after dark: Johnson's division comes up behind Cheatham's line and goes in west of the Carter house against Strickland's and Moore's works, Deas's, Manigault's, Sharp's and Brantley's brigades. Sharp's men take three stands of colours; Brantley's, under a severe enfilade, lose most. Deas and Manigault are wounded. It is thrown back after a single assault. In the ditch in front of the works Brown's division has no general officer left, and in places the two lines are three or four rods apart. The men in the ditch load and pass up muskets to those who fire.",
+   "at": [
+    -600,
+    950
+   ],
+   "view": 1500,
+   "speed": 30
+  },
+  {
+   "t": "1864-11-30 21:00",
+   "title": "Nine o'clock",
+   "text": "About nine the firing dies. The Fourth Corps journal counted four vigorous assaults and six or seven weak attempts by seven; others counted eleven or thirteen. Most of the batteries have gone back over the river since seven. Cleburne, Adams, Gist, Granbury and Strahl are dead and Carter is dying; Brown, Cockrell, Deas, Manigault, Quarles, Scott and Sharp are wounded, and Gordon is a prisoner. Stanley was shot through the neck at the centre. Off the map to the east, Wilson's cavalry has driven Jackson's division back over the Harpeth by seven.",
+   "at": [
+    -320,
+    1000
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "about 9 PM"
+  },
+  {
+   "t": "1864-12-01 00:00",
+   "title": "Over the Harpeth",
+   "text": "At twelve the army leaves its works. Cox's division crosses by the railroad bridge and Ruger's by the wagon bridge below it; of the Fourth Corps, Wagner's division goes first and Kimball's after it. Skirmishers stay in the works an hour longer. The picket line is over by half past two and the bridges are fired, and by three every Union soldier is off the south bank. Wood's division waits on the north bank as the rear guard, and Schofield's column is inside the works at Nashville by noon. The Union lost 2,326, nearly half of them missing from the two outpost brigades. Hood put his own loss at 4,500; Schofield, from the burials and the hospitals, at 6,252.",
+   "at": [
+    350,
+    1900
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "midnight"
+  }
+ ],
+ "outcome": {
+  "result": "Hood's assault failed; Schofield held his works until midnight and withdrew over the Harpeth to Nashville",
+  "losses": [
+   [
+    "union",
+    "2,326 by Schofield's return: 189 killed, 1,033 wounded, 1,104 missing, nearly half of them from Lane's and Conrad's brigades. Modern work suggests the killed were undercounted. Stanley wounded."
+   ],
+   [
+    "confederate",
+    "4,500 killed, wounded and prisoners by Hood's report; 6,252 by Schofield's count of 1,750 buried, 3,800 wounded in hospital and 702 prisoners; 4,220 killed and wounded by the army's medical director. Cleburne, Adams, Gist, Granbury and Strahl killed, Carter mortally wounded, Gordon captured; 33 colours taken."
+   ]
+  ],
+  "note": "Most of the battle was fought in dusk and dark: the sun set at 4.46 by local time, with no moon. Hood used two batteries."
+ },
+ "sources": [
+  "U.S. War Department, <i>The War of the Rebellion: Official Records of the Union and Confederate Armies</i>, Series I, vol. 45, part 1 (Washington, 1894), read in the Internet Archive's text (<a href='https://archive.org/details/warofrebellionco0045unit_v9s6' target='_blank'>warofrebellionco0045unit_v9s6</a>): the reports of Schofield, Cox, Stanley, Wood, Wagner, Opdycke, Lane, Conrad, Ruger, Moore, Strickland, Reilly, Casement, Stiles, Bridges and the batteries, Wilson, Croxton and Hatch; Hood, Stewart, Loring, Walthall, French, S. D. Lee, Johnson, Bate, Capers, Forrest and Chalmers; the Fourth Corps journal and the returns of 6 November and 10 December.",
+  "Jacob D. Cox, <a href='https://archive.org/details/battleoffranklin00coxj' target='_blank'><i>The Battle of Franklin, Tennessee, November 30, 1864: A Monograph</i></a> (New York, 1897): the ground, the works, the cotton gin, the hedge and the abatis, the batteries' places, each regiment's place in the line, and the night.",
+  "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Franklin' target='_blank'>Battle of Franklin</a>, <a href='https://en.wikipedia.org/wiki/Franklin_Union_order_of_battle' target='_blank'>Franklin Union order of battle</a> and <a href='https://en.wikipedia.org/wiki/Franklin_Confederate_order_of_battle' target='_blank'>Franklin Confederate order of battle</a> (read 29 November 2026), which follow Jacobson and Rupp, Sword and Welcher: the brigade losses, the generals and the medical director's count.",
+  "American Battlefield Trust, <a href='https://www.battlefields.org/learn/civil-war/battles/franklin' target='_blank'>Franklin</a> and <a href='https://www.battlefields.org/learn/articles/10-facts-battle-franklin' target='_blank'>10 Facts: The Battle of Franklin</a>: Opdycke's place, the cotton gin's foundation and Tod Carter.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 15 m. A modern quarry pit in the south-west hills is filled from the ground round it; the Harpeth is drawn where the DEM's channel lies at or below 189.5 m. Places from OpenStreetMap contributors (ODbL): the Carter and Lotz houses, the knoll at the Collins farm, Winstead and Breezy Hills, Carnton, Figuers Bluff, the three pikes and the railroad. Sunrise and sunset from the NOAA solar formulae for the place and date, local mean time.",
+  "What is reconstructed: no map of the battle was read, so the trace of the works and every unit's place are from the reports' words with OpenStreetMap and the DEM, within 60 to 300 m; the works at the Carter's Creek pike, Kimball's line and the Union left between the railroad cut and the river are the weakest. Only Lane's 1,666, Cockrell's 696, the 100th Ohio's 250 and the 79th Illinois's 212 are recorded strengths; the rest are estimates, and Cleburne's and Brown's losses are estimated at a third to a half. The watches disagree by an hour on when the blow fell; the times most reports share are used, each within a quarter of an hour, and Johnson's attack is placed from 'about one hour after dark'. Bate's route round the hills, the Confederate brigade order in Cleburne's and Loring's divisions, the firing of Guibor's sections in support of the advance, the routes to the two bridges and the Nashville pike north of the river are inferred. Guibor's battery is drawn as three sections and Battery G's section with Wagner apart from the rest. Fort Granger stands on the bluff top, 100 m east of the OpenStreetMap node. The second Confederate battery's name, Presstman's, is uncertain. The cavalry fight at Hughes's Ford, beyond the map's south-east corner, is told but not drawn."
+ ]
 }
