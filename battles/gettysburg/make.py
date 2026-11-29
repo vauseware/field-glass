@@ -633,7 +633,15 @@ UP_EMM = road('emmitsburg', S_EMM, EMM_CODORI)
 UP_TANEY = road('taneytown', S_TANEY, ROAD['taneytown'][-2])
 DOWN_PIKE = road('chambersburg', W_PIKE, HERR_PIKE)
 IN_PIKE = road('baltimore', SE_PIKE, GRANITE_E)       # the Baltimore Pike from the south-east edge to Granite Schoolhouse Lane
-PIKE_BRIDGE = (2250, -1000)                              # the Pike over Rock Creek
+def crossing(a, b):  # where two polylines first cross
+    for (x1, y1), (x2, y2) in zip(a, a[1:]):
+        for (x3, y3), (x4, y4) in zip(b, b[1:]):
+            d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+            if d:
+                t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d; u = ((x1 - x3) * (y1 - y2) - (y1 - y3) * (x1 - x2)) / d
+                if 0 <= t <= 1 and 0 <= u <= 1: return (round(x1 + t * (x2 - x1)), round(y1 + t * (y2 - y1)))
+    raise AssertionError("the lines do not cross")
+PIKE_BRIDGE = crossing(ROAD['baltimore'], CREEK['rock'])  # the Pike over Rock Creek, where the drawn lines meet
 THROUGH_TOWN = [(-150, 1950), DIAMOND, (420, 1600), FOOT]  # Chambersburg Street, the Diamond, Baltimore Street
 NORTH_OF_TOWN = [DIAMOND, (330, 2700)]
 UP_CARLISLE = road('carlisle', N_CARL, (-150, 4700)) + [(-450, 4300)]
