@@ -90,7 +90,7 @@ features = [
     dict(name="Tallapoosa River", at=[-900, 450], rot=-60), dict(name="Tallapoosa River", at=[560, -200], rot=-70),
     dict(name="Cotton Patch Hill", at=[205, 760]),
     dict(name="Newyaucau (burnt), about here", at=[P['newyaucau'][0], P['newyaucau'][1] - 80]),
-    dict(name="where Montgomery fell, about here", at=[P['montgomery'][0] + 20, P['montgomery'][1] - 45]),
+    dict(name="Montgomery fell, about here", at=[P['montgomery'][0] + 30, P['montgomery'][1] - 95]),
     dict(name="to Jackson's camp, 6 miles", at=[-980, 1440]),
     dict(name="to the Little Island ford, 3 miles", at=[-1180, -560]),
     dict(name="to Emuckfau", at=[-1280, 1330]),
@@ -121,8 +121,8 @@ OOB = [
     ("rear", "american", "rear guard", "The rear guard, with the wagons, pack horses and wounded", "", "militia", 80, {}),
     # Coffee's detachment outside the bend, about 1,300
     ("dyer", "american", "Dyer", "Tennessee Volunteer Mounted Gunmen, Coffee's brigade, in the line of battle", "Col. Robert Dyer; Brig. Gen. John Coffee", "cavalry", 270, {}),
-    ("dyer_bank", "american", "Dyer (the bank)", "A third of Coffee's mounted gunmen, posted round the bend at noon", "Brig. Gen. John Coffee", "cavalry", 130, {}),
-    ("brown", "american", "Brown", "East Tennessee Volunteer Mounted Gunmen, placed under Coffee", "Col. John Brown", "cavalry", 200, {}),
+    ("dyer_bank", "american", "gunmen on the bank", "A third of Coffee's mounted gunmen, posted round the bend at noon", "Brig. Gen. John Coffee", "cavalry", 130, {}),
+    ("brown", "american", "Brown's gunmen", "East Tennessee Volunteer Mounted Gunmen, placed under Coffee", "Col. John Brown", "cavalry", 200, {}),
     ("hammond", "american", "Hammond", "Hammond's rangers, on the bank opposite the upper end of the wall", "Capt. Eli Hammond", "riflemen", 50, LOOSE),
     ("russell", "american", "Russell's spies", "Russell's company of spies, part of whom crossed with the Cherokee", "Capt. William Russell", "riflemen", 50, LOOSE),
     ("bean", "american", "Bean", "Lt. Bean's forty men, sent to the island", "Lt. Jesse Bean", "riflemen", 40, LOOSE),
@@ -262,15 +262,15 @@ RS_BANK = dict(oakchaya=(-200, 30), newyaucau=P['last_stand'], oakfuskee=(-600, 
 for id, p in RS_BANK.items():
     mv(id, "13:00", "14:00", p, h=heading(RS_BACK[id], p), moving="rout", state="line", strength=round(BASE[id][6] * 0.5))
     down_to(id, "15:30", 0.66 if id == "newyaucau" else 0.33)
-mv("us39", "13:00", "14:00", (-150, -180), h=215); mv("us39", "14:00", "15:00", (-358, -361), h=230)
-mv("bunch", "13:00", "14:00", (-60, -140), h=215); mv("bunch", "14:00", "15:00", (-250, -480), h=220, strength=strength("bunch") - 9)
-mv("advance", "13:02", "14:00", (-40, -240), h=210); mv("advance", "14:00", "15:00", (-200, -560), h=215)
-mv("allison", "13:00", "14:00", (-180, 20), h=230); mv("allison", "14:00", "15:00", (-330, -60), h=230, strength=strength("allison") - 9)
-mv("mcmurry", "13:00", "14:00", (90, -120), h=200); mv("mcmurry", "14:00", "15:00", (20, -300), h=200, strength=strength("mcmurry") - 7)
-mv("gordon", "13:00", "13:50", (130, -20), h=190); mv("gordon", "14:00", "15:00", (-50, -420), h=210)
-mv("copeland", "13:05", "14:15", (40, -200), h=210); mv("copeland", "14:15", "15:30", (-150, -550), h=220, strength=strength("copeland") - 8)
-mv("cherokee_x", "13:05", "14:00", (-300, -330), h=200); mv("cherokee_x", "14:00", "15:30", (-420, -560), h=210, strength=BASE["cherokee_x"][6] - 54)
-mv("russell", "13:05", "14:00", (-180, -420), h=200); mv("russell", "14:00", "15:30", (-250, -620), h=200, strength=BASE["russell"][6] - 12)
+mv("us39", "13:00", "14:00", (-150, -180), moving="line", h=215); mv("us39", "14:00", "15:00", (-358, -361), moving="line", h=230)
+mv("bunch", "13:00", "14:00", (-60, -140), moving="line", h=215); mv("bunch", "14:00", "15:00", (-250, -480), moving="line", h=220, strength=strength("bunch") - 9)
+mv("advance", "13:02", "14:00", (-40, -240), moving="line", h=210); mv("advance", "14:00", "15:00", (-200, -560), moving="line", h=215)
+mv("allison", "13:00", "14:00", (-180, 20), moving="line", h=230); mv("allison", "14:00", "15:00", (-330, -60), moving="line", h=230, strength=strength("allison") - 9)
+mv("mcmurry", "13:00", "14:00", (90, -120), moving="line", h=200); mv("mcmurry", "14:00", "15:00", (20, -300), moving="line", h=200, strength=strength("mcmurry") - 7)
+mv("gordon", "13:00", "13:50", (130, -20), moving="line", h=190); mv("gordon", "14:00", "15:00", (-50, -420), moving="line", h=210)
+mv("copeland", "13:05", "14:15", (40, -200), moving="line", h=210); mv("copeland", "14:15", "15:30", (-150, -550), moving="line", h=220, strength=strength("copeland") - 8)
+mv("cherokee_x", "13:05", "14:00", (-300, -330), moving="line", h=200); mv("cherokee_x", "14:00", "15:30", (-420, -560), moving="line", h=210, strength=BASE["cherokee_x"][6] - 54)
+mv("russell", "13:05", "14:00", (-180, -420), moving="line", h=200); mv("russell", "14:00", "15:30", (-250, -620), moving="line", h=200)
 for id in ("cherokee", "creeks", "bean", "hammond", "brown", "dyer_bank"): fire(id, "12:50", "15:30")
 lose("creeks", "15:30", 16)
 
@@ -296,6 +296,10 @@ for id, p in JOIN.items():
     arr = walk(id, plus(KEYS[id][-1]["t"], 1), P['coffee_cross'], kmh=4, state="column")
     walk(id, plus(arr, 1), p, kmh=4, h=200)
 
+# The Cherokee set fire to some of the town's buildings; at dusk torches are thrown down the steeps onto the last party
+features += [dict(type="smoke", at=list(P['tohopeka']), rate=6, spread=150, **{"from": "12:12", "until": "15:00"}),
+             dict(type="smoke", at=list(P['last_stand']), rate=4, spread=80, **{"from": "17:40", "until": "18:50"})]
+
 # ---- assemble ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 TOP = {"infantry": 6, "light_infantry": 6, "militia": 6, "riflemen": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
@@ -315,21 +319,62 @@ for id, side, short, name, commander, type, men, extra in OOB:
         prev = (k, state)
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=men, keys=ks, **extra))
 
+# Chapters: (time, title, text, camera centre, metres across, playback speed, clock time the sources record or None).
+# The recorded clocks are Jackson's "about 10 o'clock" and "half past ten", and Coffee's "seven Oclock P.M."; 12:30
+# for the storm and 3:30 for the end of the heavy fighting are the park's. The rest are the note's placements.
 CHAPTERS = [
-    (START, "The bend of the Tallapoosa", "Tohopeka, in a bend of the Tallapoosa.", [0, -100], 2600, 300, None),
+    (START, "The bend of the Tallapoosa", "In a bend of the Tallapoosa River the Red Sticks have built Tohopeka, a new town of refugees and warriors from six towns: Newyaucau, Oakfuskee, Oakchaya, Eufaula, Fish Ponds and Hillabee. Across the neck they have raised a breastwork of logs, from five to eight feet high and nearly 400 yards long, with a double row of port-holes, so laid that no army could come at it without a double and cross fire. About 1,000 warriors under Menawa of Oakfuskee stand behind it, only perhaps a third of them with a musket or rifle, and some 350 women and children are in the town. Jackson camped six miles off last night. At half past six Coffee marched with 700 mounted men and about 600 Cherokee and Lower Creek allies, to cross the river at a ford about three miles below. No source gives a place or a number for any one town's warriors: the Red Stick units here carry town names only so that they can be drawn.", [-150, -150], 2900, 120, None),
+    ("10:15", "Jackson at the neck", "Jackson left Fort Williams on the 24th and cut fifty-two and a half miles of road over the ridges. He reaches the bend about ten with about 2,000 men: the 39th US Infantry and the East and West Tennessee militia, and two guns, a six- and a three-pounder. With the infantry he goes on slowly and in order along the point of land, and forms his first line about 400 yards from the wall. South-west of the bend Coffee's column has crossed the river and turned up it, bearing away from its cliffs. Within half a mile of the village the Red Sticks raise a yell, and Coffee draws up his men in line of battle in an open, hilly wood.", [80, 440], 900, 30, "about 10 o'clock"),
+    ("10:30", "The guns open", "At half past ten Jackson plants his artillery on a small rise, by his three reports 80 to 200 yards from the wall, and opens a brisk fire on its centre. Captain Bradford of the infantry, his chief engineer, directs the guns of Captain Parrish's company. The musketry and rifles join in, with occasional intermissions, for about two hours. The balls pass through the logs without shaking the wall, and kill a few of the defenders. Eleven of Parrish's men are wounded. Coffee is within a quarter of a mile of the river when the cannon begin. He halts his line to face the Oakfuskee villages, eight miles down the river, and sends the Indians forward to take the bank in secret.", [20, 250], 1100, 30, "half past 10"),
+    ("11:00", "The bend is closed", "Coffee closes the bend from outside. The Cherokee regiment, about 500 under Colonel Gideon Morgan and its chief, Colonel Richard Brown, and 100 Lower Creeks under Major William McIntosh line the south bank round the toe. Captain Hammond's rangers take post on the far bank opposite the upper end of the wall. Lieutenant Bean takes forty men to the island below, to keep the Red Sticks from taking refuge there. In the bend Jackson's line closes from 400 to about 300 yards, and the guns keep firing.", [-150, -450], 2400, 60, None),
+    ("12:00", "The Cherokee cross", "The cannon fire grows general and heavy, and it stirs the Indians on the bank. Three Cherokee, led by Tuq-qua, The Whale, swim over first for the canoes that lie on the far shore in considerable numbers, and bring them back. More Cherokee and part of Russell's spies embark and land in the bend; Morgan and Captain Kerr are among the first over. They go into the village and drive the Red Sticks up from the river toward the wall, set fire to some of the buildings, and open a spirited fire on the back of the breastwork. They are too few to carry it. Coffee posts about a third of his mounted men round the bend in their place. The park puts the crossing at noon; no report gives the clock.", [-380, -520], 1000, 20, None),
+    ("12:30", "The storm", "Jackson decides to take the works by storm. His men have waited impatiently for the order and hail it with cheers; a drum roll sends them forward. The 39th, led by Colonel Williams and Major Montgomery, goes at the centre with the advance guard. Bunch's companies are on the right, and Gordon's spies and McMurry's company on the left. For a few minutes they fight muzzle to muzzle through the port-holes, and many of the Red Sticks' balls are welded to the bayonets. Montgomery leaps onto the wall, calls on his men to follow, and falls dead with a bullet in his head. Ensign Sam Houston takes a barbed arrow in the thigh. Then the troops are over. The park gives the time; no report does, and Carroll's map notes would put it about an hour later.", [40, 170], 700, 12, "about 12:30"),
+    ("13:00", "Over the wall", "The Red Sticks leave the wall. Some hide in the brush and timber that lie thick over the peninsula; others leap down the banks and hide along the cliffs. The heaviest fighting moves to the high ground in the middle of the peninsula as the Cherokee come up from the burning town. Not one, Lossing writes, asks for quarter. The 39th has lost 17 killed and 55 wounded by Jackson's return, among them Lieutenants Moulton and Somerville killed.", [-150, -150], 1300, 30, None),
+    ("14:00", "The river", "The Red Sticks try to cross the river at every point of the bend, and, Coffee writes, not one escapes. Those who swim for the island are sunk by Bean's men before they reach its bank. Hammond's rangers on the far shore kill a large share of those later found dead under the bank; Quartermaster Haskell fires at least fifty rounds with them. Coffee puts the Red Sticks buried under the water at 250 to 300.", [-200, -250], 2000, 60, None),
+    ("15:30", "Under the bluff", "The heaviest fighting ends about half past three, by the park's account, but the firing goes on until dark. A good number have taken refuge under the river bluffs. Jackson sends the interpreter forward with a flag; he is fired on and badly wounded in the breast. A cannon is brought up, to little effect. Jackson calls for volunteers, and Houston is the first to step out; he takes two bullets in the shoulder. The record does not fix the place: this replay puts it under the west bluff, within 300 m.", [-360, -150], 900, 60, "around 3:30"),
+    ("18:15", "Darkness", "Lighted torches are thrown down the steeps and the brush catches. The battle, Jackson writes, went on with severity for about five hours, until the darkness of the night suspended it; 'it was dark before we finished killing them,' he tells his wife. The sun sets at 6:16. Menawa, wounded seven times, lies among the dead and gets away by canoe after dark.", [-330, -150], 1200, 60, "sunset, about 6:15"),
+    ("19:00", "The count", "Coffee joins the main army at seven, having marched round by Newyaucau and crossed above the bend. Officers count 557 Red Sticks dead on the peninsula, and Coffee puts 250 to 300 more in the river. Jackson thinks not more than twenty escaped; the park says about 200 of the thousand lived. About 350 women and children are taken. Jackson's loss is 26 white men killed and 107 wounded, 18 Cherokee killed and 36 wounded, and 5 friendly Creeks killed and 11 wounded. 'I lament that two or three women and children were killed by accident,' he writes; later writers say more were. On 9 August the Treaty of Fort Jackson ends the Creek War, and the Creeks cede over 20 million acres.", [150, 250], 2000, 30, "7 PM"),
 ]
 events = [dict(t=t, title=a, text=b, at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+for e in events:  # without `when` the card speaks the nearest hour, so it must be near the frame's clock
+    hh = [n % 12 or 12 for n in (sec(e["t"]) // 3600, sec(e["t"]) // 3600 + 1)]
+    num = re.search(r"\d+", e.get("when", ""))
+    assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
+    assert "when" in e or abs(sec(e["t"]) - math.floor(sec(e["t"]) / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
 
 battle = dict(
     id="horseshoe-bend", name="Battle of Horseshoe Bend", date="1814-03-27", dateText="27 March 1814",
     place="Tohopeka, in the Horseshoe Bend of the Tallapoosa River, Alabama",
     origin=dict(lat=LAT0, lon=LON0), extent=3000, start=START, end=END, sunrise="05:55", sunset="18:16", speed=30, lapse=1800, menPerDot=5,
     water=WATER, terrainExaggeration=2, contourInterval=2, smoke=1, trees=dict(density=0.003, clear=CLEAR),
-    wind=dict(x=0.4, y=0.3), view=dict(x=0, y=-100, width=3000),
+    wind=dict(x=0.4, y=0.3), view=dict(x=-150, y=-150, width=3000),
     sides=dict(american=dict(name="Jackson's army, with Cherokee and Lower Creek allies", color="#27497f", light="#6f8fc4", dark="#12254a"),
                redstick=dict(name="Red Sticks (Menawa)", color="#a2421c", light="#d0805c", dark="#52200c")),
     features=features, units=units, events=events,
-    sources=["Terrain: " + T["source"] + " at 10 m."],
+    outcome={"result": "Jackson's victory: Tohopeka taken and the Red Sticks destroyed; the Creek War ended at the Treaty of Fort Jackson", "losses": [
+        ["american", "49 killed and 154 wounded by Jackson's return: 26 white men killed and 107 wounded, 18 Cherokee killed and 36 wounded, 5 friendly Creeks killed and 11 wounded. The 39th Infantry lost 17 killed and 55 wounded, the artillery company 11 wounded. Later counts differ: Eaton has 55 and 146."],
+        ["redstick", "557 left dead on the peninsula, counted by officers, and 250 to 300 in the river by Coffee's estimate. Jackson put the whole at not less than 800, Coffee at 850 to 900. Jackson thought not more than twenty escaped; the park says about 200 of the 1,000 lived. About 350 women and children were taken prisoner, with three warriors."]],
+        "note": "The record gives only totals: 2,000 with Jackson, 700 mounted men and 600 allies with Coffee, 1,000 Red Sticks. The strengths by regiment and by town are this replay's split of them."},
+    sources=[
+        "Andrew Jackson to Thomas Pinckney, 28 March 1814; to Governor Willie Blount, 31 March 1814; and to Rachel Jackson, 1 April 1814; and John Coffee to Jackson, 1 April 1814, as transcribed by <a href='https://www.nps.gov/hobe/learn/historyculture/index.htm' target='_blank'>Horseshoe Bend National Military Park</a> from <i>The Papers of Andrew Jackson</i>, vol. III, and Bassett, <i>Correspondence of Andrew Jackson</i>, vol. I: the times, the strengths, the guns, the storm, the river and the returns. Coffee to Mary Coffee, 1 April 1814, in the Tennessee State Library and Archives exhibit <i>The Creek War</i>.",
+        "Beth Wheeler Byrd, <a href='https://npshistory.com/publications/hobe/clr.pdf' target='_blank'><i>Horseshoe Bend National Military Park Cultural Landscape Report</i></a> (NPS, 2013): the breastwork, Gun Hill, the island, the town, the 1814 battle maps of Cheatham, Carroll and the \"Jackson\" sketch, and the park's times of 12:30 and 3:30. Keith S. Hébert and Kathryn H. Braund, <i>Administrative History: Horseshoe Bend National Military Park</i> (NPS, 2019). NPS, <i>Horseshoe Bend National Military Park</i> visitor folder (1971), with a longer Jackson report to Pinckney.",
+        "NPS Harpers Ferry Center, the Horseshoe Bend park map: the barricade, the guns and both armies' lines, fitted to OpenStreetMap to about 40 m.",
+        "Ove Jensen, <a href='https://encyclopediaofalabama.org/article/battle-of-horseshoe-bend/' target='_blank'>Battle of Horseshoe Bend</a>, <i>Encyclopedia of Alabama</i> (2007, updated 2025). Tennessee State Library and Archives, <i>Regimental Histories of Tennessee Units During the War of 1812</i>. NPS, <i>Muster Rolls from the Battle of Horseshoe Bend</i>. Ethan Moore, <i>Spring 1814: The Battle of Horseshoe Bend</i> (NPS). NPS Teaching with Historic Places, <i>The Battle of Horseshoe Bend: Collision of Cultures</i>.",
+        "John Reid and John Henry Eaton, <a href='https://archive.org/details/lifeofandrewjack00eatorich' target='_blank'><i>The Life of Andrew Jackson</i></a> (1824): the brush and the cliffs, the flag, the torches. Reid was Jackson's aide. Benson J. Lossing, <i>The Pictorial Field-Book of the War of 1812</i> (1868): Montgomery, Houston, the last stand. Wikipedia and the American Battlefield Trust for cross-checks.",
+        "Terrain: " + T["source"] + " at 10 m; the river runs where it ran in 1814. Places from OpenStreetMap contributors (ODbL): the park's tour road and its stops. Sunrise and sunset from the NOAA solar formulae for the bend, local mean time.",
+        "What is reconstructed: the regiments' and the towns' strengths are a split of the recorded totals; no source places any one town's warriors. The 39th's 430 is from Williams's report that a sixth of his men were hit. The wall's line is from the park's map, its zigzag and its bow toward the village from the 1814 sketches. The guns stand on Gun Hill's south brow, 125 yards from the mapped wall; Jackson gave 80, 150 to 200, and 80 to 300 yards. The Cherokee crossing is placed from Carroll's sketch and the park's tour stop, within 150 m; Coffee's posts on the bank, his line and his ride back at dusk are inferred from one sentence each. The last stand is placed under the west bluff, within 300 m. The storm is at the park's 12:30; Carroll's notes would put it nearer 1:40. Coffee's own two killed and ten wounded are not drawn apart from Jackson's return.",
+    ],
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
 print(len(units), "units,", len(events), "events,", len(features), "features,", sum(u["strength"] for u in units if u["side"] == "american"), "American and allied,", sum(u["strength"] for u in units if u["side"] == "redstick"), "Red Sticks")
+# Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
+def pos(u, t):
+    st, k0 = "line", None
+    for k in u["keys"]:
+        if sec(k["t"]) > sec(t): break
+        st = k.get("state", st); k0 = k
+    if not k0 or st == "hidden": return None
+    return (k0["x"], k0["y"])
+for e in events:
+    r = e["view"] / 2
+    print(e["t"], e["title"] + ":", " ".join(u["id"] for u in units if (p := pos(u, e["t"])) and abs(p[0] - e["at"][0]) <= r and abs(p[1] - e["at"][1]) <= r))
