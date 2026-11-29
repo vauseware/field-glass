@@ -367,7 +367,588 @@ for id in BASE:
     else: KEYS[id] = [K(START, (0, 0), h=0, state="hidden")]  # off the map: Polk, Breckinridge, Lew Wallace, Buell
 
 # ==== MOVEMENTS ====
+# Places the note gives only as metres (3.1 to 3.7) are kept as metres; they are the note's [DERIVED] placements.
+def along(line, a, b):  # the stretch of a road between the points on it nearest a and b
+    def proj(p):
+        best = None
+        for i, (u, v) in enumerate(zip(line, line[1:])):
+            dx, dy = v[0] - u[0], v[1] - u[1]; f = max(0, min(1, ((p[0] - u[0]) * dx + (p[1] - u[1]) * dy) / (dx * dx + dy * dy or 1)))
+            q = (u[0] + f * dx, u[1] + f * dy)
+            if best is None or math.dist(p, q) < best[0]: best = (math.dist(p, q), i + f, q)
+        return best[1], best[2]
+    (sa, qa), (sb, qb) = proj(a), proj(b)
+    mid = [line[i] for i in range(math.floor(min(sa, sb)) + 1, math.ceil(max(sa, sb)))]
+    return [qa] + (mid if sa <= sb else mid[::-1]) + [qb]
+EDGE_S = (-1950, -3480)  # where the Corinth road leaves the map for Corinth [note 3.1]
+EDGE_SE = (-420, -3480)  # south of the Bark road at the Gladden road
+NORTH_IN = P['lw_entry']  # Lew Wallace's road at the Snake Creek bottom, about here
+LANDING_UP = (2150, 1600)  # where Buell's men come up from the boats [note 6.3]
+UP_CORINTH = along(CORINTH, EDGE_S, (-1239, -1371))  # the Corinth road from the south edge to the woods south of Rhea Field
+CORINTH_TO_CHURCH = along(CORINTH, EDGE_S, P['church'])
+BARK_EAST = along(BARK, P['forks'], P['bark_x_gladden'])
+GLADDEN_N = along(EAST_CORINTH, P['bark_x_gladden'], (121, -1237))
+def enter(id, t, path, kmh=3.5, h=None, state="line"):  # come on at the first point of path, in column, and march along it
+    appear(id, t, path[0], heading(path[0], path[1]))
+    return walk(id, plus(t, 1), path[1:], h=h, state=state, kmh=kmh)
 
+# ---- 6 April, first light: Fraley Field [note 3.2] ----
+# Powell's five companies left Peabody's camp at 3 by the Reconnoitering road; at 4:55 they are fired on part way
+# across Fraley Field by Hardcastle's battalion and trade fire for an hour from the east side of the field.
+KEYS["powell"][0]["state"] = "column"
+go("powell", A("04:31"), A("04:55"), [(-1330, -1525)], h=245, state="skirmish")
+at("hardcastle", A("04:55"), state="skirmish")
+at("powell", A("06:30"), state="line"); fall_back("powell", A("06:31"), A("07:05"), [(-700, -1250)], h=215, state="skirmish")
+go("powell", A("07:06"), A("07:25"), [(-470, -1170)], h=215); hide("powell", A("07:30"))  # back in Peabody's line on the ridge
+hide("hardcastle", A("06:40"))  # Wood's line passes through its skirmishers
+
+# ---- 06:30: the lines step off [note 3.2]; Hardee's four brigades in front, Bragg's five 730 m behind ----
+# Cleburne on the left comes against Sherman's camps across Shiloh Branch; his brigade splits on the stream, and the
+# 6th Mississippi and 23rd Tennessee go into Rhea Field three times against the 53rd Ohio and Waterhouse's battery.
+go("cleburne", A("06:30"), A("07:15"), [(-1750, -1300), (-1300, -980)], h=40, state="firing", moving="line")
+for t0 in ("07:30", "08:15", "09:00"):
+    charge("cleburne", A(t0), plus(A(t0), 10), (-1060, -760), h=40)
+    fall_back("cleburne", plus(A(t0), 15), plus(A(t0), 30), [(-1300, -980)], h=40, state="firing")
+charge("cleburne", A("09:30"), A("09:55"), (-1050, -480), h=30)
+go("cleburne", A("10:00"), A("10:30"), [(-1150, -200)], h=20, state="line")
+charge("cleburne", A("11:00"), A("11:15"), (-1150, 230), h=10); at("cleburne", A("11:30"), state="line")
+lose("cleburne", A("07:15"), A("10:00"), 500); lose("cleburne", A("11:00"), A("11:30"), 200)
+go("cleburne", A("13:45"), A("14:30"), [(-750, 850)], h=30); at("cleburne", A("14:31"), state="line")
+# Wood, with Shaver, against Peabody's ridge; at 9 the camps; at 11 Wood breaks Marsh and takes Burrows's battery
+go("wood", A("06:30"), A("07:30"), [(-1200, -1700), (-820, -1440)], h=40, state="firing", moving="line")
+charge("wood", A("08:30"), A("08:45"), (-560, -1130), h=40); charge("wood", A("09:00"), A("09:12"), (-420, -860), h=30, state="line")
+go("wood", A("09:30"), A("10:30"), [(-350, -250)], h=0)
+charge("wood", A("11:00"), A("11:12"), (-470, 240), h=350); at("wood", A("11:20"), state="line")
+go("wood", A("11:25"), A("11:45"), [(-60, 160)], h=70, state="firing"); at("wood", A("12:15"), state="line")
+lose("wood", A("07:30"), A("09:12"), 300); lose("wood", A("11:00"), A("12:00"), 160)
+# Shaver fires on Moore's 21st Missouri from the west side of Seay Field, then attacks Peabody's ridge; Hardee orders a
+# charge, Peabody is shot dead, and at 9 the camps go. At 11 Shaver breaks Hare; at half past eleven he leads about
+# 3,500 men at the Sunken Road between the two Corinth roads and stalls at the edge of the field.
+go("shaver", A("06:30"), A("06:50"), [(-1260, -1810)], h=60, state="firing", moving="line"); at("shaver", A("07:15"), state="line")
+go("shaver", A("07:16"), A("07:40"), [(-700, -1460)], h=30, state="firing", moving="line")
+charge("shaver", A("08:30"), A("08:45"), (-520, -1220), h=30); charge("shaver", A("09:00"), A("09:15"), (-300, -930), h=20, state="line")
+go("shaver", A("09:30"), A("10:30"), [(-200, -250)], h=0)
+charge("shaver", A("11:00"), A("11:10"), (-230, 160), h=0); at("shaver", A("11:15"), state="line")
+go("shaver", A("11:16"), A("11:28"), [(90, 90)], h=60)
+charge("shaver", A("11:30"), A("11:40"), (290, 140), h=50); fall_back("shaver", A("11:45"), A("12:00"), [(90, 90)], h=50)
+lose("shaver", A("06:50"), A("09:15"), 300); lose("shaver", A("11:00"), A("12:00"), 120)
+# Gladden comes up the Gladden road to Spain Field at 8 and falls into disorder in the swampy ground under Miller's fire;
+# about half past eight a shell takes Gladden's arm and Adams takes the brigade. At 9 Prentiss's camps are lost.
+go("gladden", A("06:30"), A("08:00"), [(-300, -2300), (190, -1720)], h=15, state="firing", moving="line")
+charge("gladden", A("09:00"), A("09:15"), (420, -1150), h=15, state="line")
+go("gladden", A("09:30"), A("10:00"), [(800, -820)], h=15, state="firing"); at("gladden", A("10:30"), state="line")
+lose("gladden", A("08:00"), A("09:15"), 380); lose("gladden", A("10:00"), A("10:30"), 60)
+# Bragg's line follows: Pond on the left toward Owl Creek, Anderson up the Corinth road, Gibson, Jackson, Chalmers
+go("pond", A("06:30"), A("08:30"), [(-2400, -1000)], h=20, moving="line")
+go("pond", A("09:30"), A("10:30"), [(-2150, -150)], h=30)
+go("anderson", A("06:30"), A("08:15"), [(-1700, -1900), (-1300, -1150)], h=30, moving="line")
+charge("anderson", A("08:30"), A("08:45"), (-1180, -700), h=20); at("anderson", A("09:25"), state="firing")
+charge("anderson", A("09:30"), A("09:50"), (-1100, -380), h=20); go("anderson", A("10:00"), A("10:30"), [(-950, -150)], h=10)
+charge("anderson", A("11:00"), A("11:15"), (-960, 110), h=10); at("anderson", A("11:30"), state="line")
+lose("anderson", A("08:30"), A("10:00"), 160); lose("anderson", A("11:00"), A("11:30"), 60)
+go("gibson_r", A("06:30"), A("09:00"), [(-900, -2200), (-250, -1550)], h=20, moving="line")
+go("gibson_r", A("10:30"), A("11:30"), [(280, -260)], h=30)
+go("jackson", A("06:30"), A("08:45"), [(-500, -2500), (-60, -1760)], h=15, moving="line")
+go("chalmers", A("06:30"), A("08:30"), [(150, -2600), (540, -1720)], h=10, state="firing", moving="line")
+charge("chalmers", A("09:00"), A("09:15"), (620, -1220), h=10, state="line")
+lose("chalmers", A("08:30"), A("09:15"), 80)
+go("jackson", A("09:00"), A("09:20"), [(300, -1300)], h=15)
+# 9:30: told by Lockett that a Union "division" stands on the far left, Johnston sends Jackson and Chalmers round to the
+# right, toward Lick Creek; they are formed with a battery by 10 and attack Stuart at 11 on the line from McCuller's
+# Field to Larkin Bell Field. The 71st Ohio breaks at once; the 55th Illinois and 54th Ohio hold the ridge behind
+# their camps until about 2.
+go("chalmers", A("09:30"), A("10:15"), [(850, -1550), (1500, -1600), (2000, -1500)], h=0)
+go("jackson", A("09:30"), A("10:15"), [(600, -1600), (1300, -1650), (1450, -1420)], h=5)
+charge("chalmers", A("11:00"), A("11:15"), (2000, -1220), h=0); go("chalmers", A("11:30"), A("11:50"), [(1950, -900)], h=350, state="firing")
+charge("jackson", A("11:00"), A("11:15"), (1450, -1080), h=5); at("jackson", A("11:30"), state="line")
+lose("chalmers", A("11:00"), A("14:30"), 140); lose("jackson", A("11:00"), A("11:30"), 80)
+# Polk's corps comes up the Corinth road in column; its head passes Beauregard at the forks at 7:04. Russell goes
+# through Rhea Field at a quarter to nine and Johnson after him, once Polk's battery has unlimbered there at 9.
+enter("russell", A("06:52"), UP_CORINTH, kmh=3.6, h=20)
+enter("stewart", A("07:00"), UP_CORINTH[:-1] + [(-1350, -1300)], kmh=3.6, h=20)
+enter("johnson", A("07:08"), UP_CORINTH[:-1] + [(-1450, -1250)], kmh=3.6, h=20)
+enter("stephens", A("07:15"), UP_CORINTH[:-1] + [(-1150, -1550), (-700, -700), (-150, 0), (-60, 300)], kmh=3.0, h=70)
+enter("ca_polk", A("07:20"), UP_CORINTH[:-1] + [(-1200, -1250)], kmh=3.6, h=20)
+go("russell", A("08:15"), A("08:44"), [(-1100, -1010)], h=20)
+charge("russell", A("08:45"), A("09:00"), (-960, -760), h=20); at("russell", A("09:28"), state="firing")
+charge("russell", A("09:30"), A("09:50"), (-960, -460), h=20)
+go("russell", A("10:00"), A("10:20"), [(-800, -260)], h=330, state="firing")  # the 12th and 13th Tennessee swing round Hildebrand's left
+charge("russell", A("11:00"), A("11:15"), (-790, 100), h=10); at("russell", A("11:30"), state="line")
+lose("russell", A("08:45"), A("10:40"), 300); lose("russell", A("11:00"), A("11:30"), 70)
+go("ca_polk", A("08:40"), A("09:00"), [(-980, -800)], h=20, state="firing"); at("ca_polk", A("10:00"), state="line")
+go("ca_polk", A("10:30"), A("11:00"), [(-700, -60)], h=10, state="firing"); at("ca_polk", A("12:30"), state="line")
+go("johnson", A("08:50"), A("09:10"), [(-1080, -950)], h=20)
+charge("johnson", A("09:15"), A("09:30"), (-980, -650), h=20); at("johnson", A("10:00"), state="line")
+go("johnson", A("10:00"), A("10:30"), [(-1020, -240)], h=10)
+charge("johnson", A("11:00"), A("11:15"), (-1080, 60), h=10); at("johnson", A("11:30"), state="line")  # Johnson is wounded near the church about 11
+lose("johnson", A("09:15"), A("10:00"), 300); lose("johnson", A("11:00"), A("11:30"), 120)
+go("stewart", A("09:00"), A("09:40"), [(-700, -700)], h=20); go("stewart", A("10:30"), A("10:50"), [(-450, -260)], h=20)
+charge("stewart", A("11:00"), A("11:10"), (-300, 20), h=20)  # the 4th Tennessee takes a gun of McAllister's battery in Review Field
+go("stewart", A("11:30"), A("11:45"), [(-10, 40)], h=60, state="firing"); at("stewart", A("12:10"), state="line")
+lose("stewart", A("11:00"), A("12:10"), 220)
+# Cheatham sends Stephens across Duncan Field at the Sunken Road about half past ten; it gets half way and is driven back
+charge("stephens", A("10:15"), A("10:28"), (150, 330), h=80); fall_back("stephens", A("10:30"), A("10:45"), [(-60, 300)], h=80)
+lose("stephens", A("10:15"), A("10:45"), 120)
+# Hardee's and Bragg's guns
+go("ca_hardee", A("06:40"), A("07:40"), [(-760, -1380)], h=30, state="firing"); at("ca_hardee", A("09:00"), state="line")  # Swett's battery on Shaver's right
+go("ca_hardee", A("09:30"), A("10:15"), [(-430, -330)], h=10, state="firing"); at("ca_hardee", A("11:15"), state="line")
+go("ca_bragg", A("07:00"), A("09:00"), [(-900, -1600)], h=25); go("ca_bragg", A("09:30"), A("10:30"), [(-250, -650)], h=20, state="firing"); at("ca_bragg", A("12:00"), state="line")
+go("ca_gage", A("06:30"), A("08:30"), [(150, -2650), (490, -1790)], h=10, state="firing")
+go("ca_gage", A("09:30"), A("10:15"), [(850, -1620), (1500, -1680), (1900, -1600)], h=0); at("ca_gage", A("11:00"), state="firing")
+go("ca_gage", A("11:30"), A("11:50"), [(1880, -1000)], h=350, state="firing"); at("ca_gage", A("14:15"), state="line")
+# the cavalry: Clanton on the right front, Forrest at the Lick Creek fords, Wharton on the left [note 3.1]
+go("clanton", A("06:30"), A("07:30"), [(900, -2450)], h=20); go("clanton", A("09:40"), A("10:30"), [(2200, -1750)], h=0)
+go("wharton", A("06:30"), A("08:00"), [(-2700, -800)], h=20); go("wharton", A("11:00"), A("12:00"), [(-2300, 400)], h=40)
+
+# ---- the Union camps: Prentiss's division [note 3.2] ----
+# Miller forms 300 yards in front of his camp on the south side of Spain Field at 6 (Reed). Peabody forms the 25th
+# Missouri and 12th Michigan on a slight ridge south of his camps about half past seven, and is back on his camp line
+# about 8. Both camps are lost at 9, and the two brigades stream north; about a thousand men rally with the 23rd
+# Missouri on Hurlbut's right, on the Sunken Road. The rest go back to the landing.
+go("miller", A("06:00"), A("06:30"), [(300, -1500)], h=200)
+fire("miller", A("08:00"), A("09:00"))
+rout("miller", A("09:01"), A("09:25"), [(560, -400)], h=20); hide("miller", A("09:30"))
+lose("miller", A("08:00"), A("09:00"), 200); lose("miller", A("09:00"), A("09:25"), 250)
+go("peabody", A("07:05"), A("07:30"), [(-450, -1150)], h=215, state="firing")
+fall_back("peabody", A("08:00"), A("08:15"), [(-360, -900)], h=215, state="firing")
+rout("peabody", A("09:01"), A("10:00"), [(100, -300), (900, 900), (1500, 1450)], h=40); hide("peabody", A("10:05"))
+lose("peabody", A("07:30"), A("09:00"), 340); lose("peabody", A("09:00"), A("09:40"), 381)
+go("a_pren", A("06:30"), A("07:00"), [(250, -1250)], h=200); fire("a_pren", A("07:30"), A("09:00"))
+fall_back("a_pren", A("09:01"), A("09:30"), [(720, -160)], h=225); lose("a_pren", A("08:30"), A("09:00"), 40)
+appear("prentiss", A("09:30"), (650, -60), 225, state="line")
+
+# ---- Sherman's camps: Rhea Field, the church [note 3.2, 3.3] ----
+# At 7 Sherman rides to the 53rd Ohio's line in Rhea Field and is hit in the hand. The camps hold until the general
+# attack at half past nine; at 10 Russell's Tennesseans turn Hildebrand's left, the 57th and 77th Ohio break, and
+# Sherman orders his division back to the Hamburg and Purdy road.
+go("hildebrand", A("06:45"), A("07:00"), [(-930, -630)], h=200, state="firing")
+fall_back("hildebrand", A("09:30"), A("09:45"), [(-950, -320)], h=200, state="firing")
+rout("hildebrand", A("10:00"), A("10:20"), [(-1000, 380)], h=180); at("hildebrand", A("10:30"), state="line")
+lose("hildebrand", A("07:00"), A("10:00"), 250); lose("hildebrand", A("10:00"), A("10:20"), 60)
+go("buckland", A("07:10"), A("07:30"), [(-1400, -280)], h=190); fire("buckland", A("08:00"), A("10:00"))
+fall_back("buckland", A("10:01"), A("10:30"), [(-1200, 420)], h=190)
+lose("buckland", A("08:00"), A("10:00"), 120)
+go("mcdowell", A("07:10"), A("07:30"), [(-1900, 150)], h=190)
+go("mcdowell", A("10:00"), A("10:30"), [(-1600, 360)], h=210)
+fire("a_sher", A("07:00"), A("10:00")); fall_back("a_sher", A("10:01"), A("10:30"), [(-900, 400)], h=190)
+lose("a_sher", A("09:30"), A("10:00"), 20)
+# McClernand's brigades come forward: Raith behind Hildebrand; Hare, Marsh and Veatch to the Hamburg and Purdy road
+go("raith", A("08:00"), A("08:30"), [(-800, -100)], h=190); fire("raith", A("09:30"), A("10:30"))
+fall_back("raith", A("10:31"), A("10:45"), [(-835, 240)], h=190); lose("raith", A("09:30"), A("10:30"), 120)
+walk("hare", A("08:00"), [(-250, 1000), (-250, 260)], h=190)
+go("marsh", A("10:00"), A("10:30"), [(-520, 330)], h=190)
+walk("veatch", A("08:00"), [(500, 1100), (-300, 900), (-500, 560)], h=190)  # Veatch is already on the march to Sherman at 8
+go("a_mcc", A("08:30"), A("09:00"), [(-420, 160)], h=190); fire("a_mcc", A("10:00"), A("11:10"))
+
+# ---- 10:30 to 11:30: the second line breaks [note 3.3] ----
+# Behr's battery gallops through Buckland and is abandoned. At 11 the attack comes in: Wood breaks Marsh, Shaver
+# breaks Hare, Raith is shot in the leg. By 11:20 the Confederates hold the Hamburg and Purdy road; McDowell, cut off
+# at Ben Howell Field by Pond, goes back north and joins McClernand at half past eleven.
+fire("buckland", A("11:00"), A("11:20")); fire("hildebrand", A("11:00"), A("11:20")); fire("raith", A("11:00"), A("11:15"))
+fire("marsh", A("11:00"), A("11:10")); fire("hare", A("11:00"), A("11:10")); fire("veatch", A("11:00"), A("11:20"))
+lose("buckland", A("11:00"), A("11:20"), 40); lose("hildebrand", A("11:00"), A("11:20"), 20); lose("raith", A("11:00"), A("11:15"), 150)
+lose("marsh", A("11:00"), A("11:10"), 230); lose("hare", A("11:00"), A("11:10"), 200); lose("veatch", A("11:00"), A("11:20"), 150)
+rout("marsh", A("11:11"), A("11:50"), [(0, 1250)], h=200); rout("hare", A("11:11"), A("11:50"), [(100, 1320)], h=200)
+fall_back("raith", A("11:16"), A("12:00"), [(-150, 1350)], h=200); fall_back("veatch", A("11:21"), A("12:00"), [(-300, 1180)], h=200)
+fall_back("buckland", A("11:21"), A("12:00"), [(-500, 1450)], h=200); fall_back("hildebrand", A("11:21"), A("12:00"), [(-650, 1550)], h=200)
+fall_back("a_sher", A("11:15"), A("12:00"), [(-600, 1400)], h=200); fall_back("a_mcc", A("11:11"), A("12:00"), [(-100, 1350)], h=200)
+lose("a_mcc", A("11:00"), A("11:10"), 30)
+go("pond", A("10:31"), A("11:15"), [(-1640, 250)], h=40, state="firing")
+fire("mcdowell", A("11:00"), A("11:20")); lose("mcdowell", A("11:00"), A("11:20"), 150)
+fall_back("mcdowell", A("11:21"), A("11:45"), [(-1100, 950)], h=200); go("mcdowell", A("11:46"), A("12:10"), [(-800, 1500)], h=200)
+at("pond", A("11:30"), state="line"); go("pond", A("11:31"), A("12:30"), [(-1350, 850)], h=40)
+lose("pond", A("11:15"), A("11:30"), 60)
+
+# ---- the Sunken Road forms [note 3.3] ----
+# W. H. L. Wallace has Tuttle and Sweeny on the road by 9 and in position behind a brush-covered fence at 10: Tuttle's
+# four Iowa regiments along the Sunken Road east of Duncan Field, Sweeny's 58th and 7th Illinois on his right.
+# Hurlbut's three brigades are under arms at 8: Williams goes to the south side of the Peach Orchard field and back to
+# its north side after half past nine, Lauman to the Sunken Road on his right. McArthur forms on Hurlbut's left, east
+# of the Peach Orchard, about half past ten.
+go("tuttle", A("09:00"), A("10:00"), [(1000, 1300), (650, 600), (420, 180)], h=225)
+go("sweeny", A("09:00"), A("09:50"), [(700, 1300), (300, 700), (250, 420)], h=235)
+go("a_whlw", A("09:05"), A("10:00"), [(1000, 1300), (500, 500), (470, 340)], h=225)
+walk("williams", A("08:30"), [(950, 0), (950, -480)], h=180); go("williams", A("09:45"), A("10:00"), [(1000, -230)], h=190)
+walk("lauman", A("08:30"), [(1200, 300), (760, -250)], h=210)
+walk("a_hurl", A("08:35"), [(1100, 300), (1080, -140)], h=200)
+walk("mcarthur", A("09:35"), [(900, 1200), (1150, 200), (1250, -330)], h=190)
+fire("stuart", A("07:00"), A("07:01")); go("stuart", A("07:30"), A("08:00"), [(1750, -1050)], h=190)
+fire("a_hurl", A("09:30"), A("15:00")); fire("a_pren", A("10:00"), A("16:00")); fire("a_whlw", A("10:00"), A("16:30"))
+fire("sweeny", A("10:00"), A("10:30")); fire("tuttle", A("10:00"), A("10:30"))
+lose("sweeny", A("10:00"), A("10:30"), 60); lose("tuttle", A("10:00"), A("10:30"), 20)
+# Stuart: the 71st Ohio breaks at once, and the 55th Illinois and 54th Ohio hold a ridge 400 m north until about 2
+fire("stuart", A("11:00"), A("11:10")); fall_back("stuart", A("11:11"), A("11:30"), [(1750, -560)], h=190, state="firing")
+at("stuart", A("14:15"), state="line"); fall_back("stuart", A("14:16"), A("15:15"), [(1950, 300), (1950, 1000)], h=0)
+go("stuart", A("15:16"), A("15:50"), [(1850, 1500), (1880, 1730)], h=200)
+lose("stuart", A("11:00"), A("11:30"), 200); lose("stuart", A("11:30"), A("14:15"), 280)
+
+# ---- noon to half past two: Jones Field, the Hornets' Nest, the Peach Orchard [note 3.3, 3.4] ----
+# Trabue passes the church about half past eleven and comes up on the left; Bowen and Statham, sent round to the right,
+# form south of the Peach Orchard, Bowen under Johnston's personal direction.
+enter("trabue", A("09:40"), CORINTH_TO_CHURCH, kmh=3.0)
+go("trabue", A("11:30"), A("12:00"), [(-1100, 520)], h=20, state="firing")
+GLADDEN_PATH = UP_CORINTH[:2] + BARK_EAST[1:] + GLADDEN_N[1:]
+enter("bowen", A("09:00"), [EDGE_S] + along(CORINTH, EDGE_S, P['forks'])[1:] + BARK_EAST[1:] + GLADDEN_N[1:] + [(550, -1050), (950, -880)], kmh=3.0, h=15)
+enter("statham", A("09:10"), [EDGE_S] + along(CORINTH, EDGE_S, P['forks'])[1:] + BARK_EAST[1:] + GLADDEN_N[1:] + [(450, -1100), (750, -850)], kmh=3.0, h=15)
+enter("ca_breck", A("09:20"), [EDGE_S] + along(CORINTH, EDGE_S, P['forks'])[1:] + BARK_EAST[1:] + GLADDEN_N[1:] + [(450, -1200), (850, -1000)], kmh=3.0, h=15)
+# Bragg sends Gibson at the Sunken Road through a thicket at noon; he goes in four times, the last at 2. In the second
+# the leaves catch fire. Grant visits Prentiss at a quarter past twelve: "maintain that position at all hazards".
+for t0 in ("12:00", "12:30", "13:00", "14:00"):
+    charge("gibson_r", A(t0), plus(A(t0), 10), (470, -30), h=40)
+    fall_back("gibson_r", plus(A(t0), 15), plus(A(t0), 25), [(280, -260)], h=40)
+lose("gibson_r", A("12:00"), A("14:25"), 560)
+for id in ("tuttle", "prentiss", "sweeny"): fire(id, A("11:30"), A("14:30"))
+lose("tuttle", A("11:30"), A("14:30"), 90); lose("prentiss", A("11:30"), A("14:30"), 180); lose("sweeny", A("11:30"), A("14:30"), 240)
+fire("lauman", A("12:00"), A("15:00")); lose("lauman", A("12:00"), A("15:00"), 200)
+# Sherman and McClernand counter-attack from Jones Field at half past twelve and halt at Woolf Field; McClernand retakes
+# his 2nd Brigade's camp and takes Cobb's Kentucky battery. Trabue, Anderson, Johnson and Stewart hold them.
+for id, p in (("buckland", (-650, 830)), ("hildebrand", (-760, 900)), ("mcdowell", (-880, 880)), ("a_sher", (-700, 1000)),
+              ("hare", (-250, 650)), ("marsh", (-440, 600)), ("raith", (-100, 700)), ("veatch", (-330, 760)), ("a_mcc", (-300, 950))):
+    go(id, A("12:30"), A("13:30"), [p], h=200, state="firing", moving="line"); at(id, A("14:00"), state="line")
+for id, p in (("anderson", (-760, 380)), ("johnson", (-930, 430)), ("stewart", (-470, 330)), ("russell", (-650, 300))):
+    go(id, A("12:10"), A("12:30"), [p], h=20, state="firing"); at(id, A("13:45"), state="line")
+for id, n in (("buckland", 30), ("hildebrand", 10), ("mcdowell", 140), ("hare", 100), ("marsh", 80), ("raith", 60), ("veatch", 150), ("trabue", 260),
+              ("anderson", 80), ("johnson", 140), ("stewart", 80), ("russell", 100)):
+    lose(id, A("12:30"), A("14:00"), n)
+at("trabue", A("13:45"), state="line")
+# Bowen and Jackson push McArthur to the north-east corner of the Peach Orchard at half past twelve
+go("jackson", A("12:00"), A("12:20"), [(1320, -680)], h=330, state="firing")
+go("bowen", A("12:10"), A("12:28"), [(1150, -700)], h=10, state="firing")
+fire("mcarthur", A("12:30"), A("12:45")); fall_back("mcarthur", A("12:46"), A("13:00"), [(1150, -200)], h=170, state="firing")
+fire("williams", A("12:30"), A("14:30"))
+go("ca_breck", A("12:00"), A("12:30"), [(900, -700)], h=10, state="firing"); at("ca_breck", A("16:30"), state="line")
+# Two o'clock: Stephens, Statham, Bowen, Jackson and Chalmers go in together, Johnston, Breckinridge and Governor Harris
+# leading. Stephens is driven back; Statham pushes Hurlbut; Bowen and Jackson break Stuart's men and turn McArthur.
+go("stephens", A("12:30"), A("13:45"), [(300, -450), (850, -700)], h=20)
+charge("stephens", A("14:00"), A("14:10"), (910, -500), h=20); fall_back("stephens", A("14:12"), A("14:25"), [(850, -700)], h=20)
+charge("statham", A("14:00"), A("14:15"), (920, -560), h=15)
+charge("bowen", A("14:00"), A("14:15"), (1230, -420), h=10); charge("jackson", A("14:00"), A("14:15"), (1380, -400), h=10)
+charge("chalmers", A("14:15"), A("14:30"), (1850, -560), h=350, state="line")
+lose("statham", A("14:00"), A("14:45"), 250); lose("bowen", A("12:30"), A("14:15"), 220); lose("jackson", A("12:30"), A("14:15"), 160)
+lose("stephens", A("14:00"), A("14:25"), 100); lose("williams", A("12:30"), A("14:30"), 300); lose("mcarthur", A("12:30"), A("14:30"), 300)
+fall_back("mcarthur", A("14:16"), A("14:45"), [(1150, 120)], h=190)
+# Sherman and McClernand, near breaking, fall back to Jones Field; at half past two McClernand crosses Tilghman Branch
+for id, p in (("buckland", (-500, 1450)), ("hildebrand", (-650, 1550)), ("mcdowell", (-800, 1550)), ("a_sher", (-600, 1400)),
+              ("hare", (100, 1300)), ("marsh", (0, 1230)), ("raith", (-150, 1350)), ("veatch", (-300, 1180)), ("a_mcc", (-100, 1350))):
+    fall_back(id, A("14:01"), A("14:30"), [p], h=200)
+for id, p in (("hare", (360, 1300)), ("marsh", (260, 1430)), ("raith", (320, 1560)), ("veatch", (200, 1220)), ("a_mcc", (400, 1450))):
+    go(id, A("14:31"), A("15:00"), [p], h=250)
+for id, p in (("buckland", (300, 1700)), ("hildebrand", (250, 1800)), ("mcdowell", (220, 1900)), ("a_sher", (420, 1650))):
+    go(id, A("14:40"), A("15:15"), [p], h=250)
+for id, p in (("anderson", (-450, 950)), ("johnson", (-650, 1000)), ("stewart", (-250, 750)), ("russell", (-850, 1050)), ("trabue", (-1050, 1200))):
+    go(id, A("14:00"), A("14:40"), [p], h=20)
+
+# ---- half past two: Johnston dies; Maney breaks the Peach Orchard line [note 3.4] ----
+# Johnston is hit behind the right knee and dies in a gully about half past two. Maney takes the 1st, 9th and 19th
+# Tennessee across the Peach Orchard and breaks the line; Williams's brigade under Pugh goes back.
+charge("stephens", A("14:30"), A("14:45"), (1000, -170), h=20)
+charge("statham", A("14:30"), A("14:45"), (950, -300), h=15)
+charge("shaver", A("14:30"), A("14:40"), (330, 130), h=50); fall_back("shaver", A("14:42"), A("14:55"), [(90, 90)], h=50)
+lose("shaver", A("14:30"), A("14:55"), 100)
+fall_back("williams", A("14:31"), A("14:50"), [(974, 90)], h=190, state="firing"); at("williams", A("15:00"), state="line")
+lose("williams", A("14:30"), A("15:00"), 100)
+
+# ---- 3 to half past 4: Hurlbut gives way; the guns gather at Duncan Field [note 3.4] ----
+# Anderson's attack about 3 is the eighth and last by infantry at the Sunken Road. Ruggles reaches Duncan Field about
+# 3, and the guns are massed on its west side from half past three; Hurlbut's troops have gone, and at 4 Prentiss
+# swings his line back to face east. Hurlbut is at the siege guns at 4.
+go("anderson", A("14:41"), A("14:58"), [(100, 250)], h=70)
+charge("anderson", A("15:00"), A("15:10"), (300, 260), h=70); fall_back("anderson", A("15:12"), A("15:25"), [(100, 250)], h=70)
+lose("anderson", A("15:00"), A("15:25"), 80); fire("tuttle", A("15:00"), A("15:25")); fire("sweeny", A("15:00"), A("15:25"))
+for id, p in (("williams", (850, 750)), ("lauman", (900, 700)), ("mcarthur", (1150, 750)), ("a_hurl", (1050, 800))):
+    fall_back(id, A("15:01") if id != "williams" else A("15:01"), A("15:30"), [p], h=200)
+for id, p in (("williams", (1180, 1790)), ("lauman", (1000, 1820)), ("mcarthur", (1350, 1770)), ("a_hurl", (1090, 1800))):
+    go(id, A("15:31"), A("16:00"), [p], h=200)
+lose("a_hurl", A("14:30"), A("15:30"), 94); lose("lauman", A("15:00"), A("15:30"), 100); lose("mcarthur", A("15:00"), A("15:30"), 80)
+for id, p in (("ca_polk", (60, 160)), ("ca_hardee", (60, 420)), ("ca_bragg", (40, 300))):
+    go(id, A("15:00"), A("15:28"), [p], h=80); hide(id, A("15:30"))
+appear("ca_rug1", A("15:30"), (45, 430), 85, state="line"); appear("ca_rug2", A("15:30"), (60, 190), 75, state="line")
+fire("ca_rug1", A("16:00"), A("17:20")); fire("ca_rug2", A("16:00"), A("17:20"))
+go("statham", A("15:00"), A("15:30"), [(950, 60)], h=330, state="firing"); at("statham", A("16:00"), state="line")
+go("stephens", A("15:15"), A("16:00"), [(900, 260)], h=300, state="firing"); at("stephens", A("16:20"), state="line")
+go("gladden", A("15:00"), A("15:40"), [(980, -250)], h=0); go("bowen", A("15:00"), A("16:00"), [(1250, 250)], h=0)
+go("jackson", A("15:00"), A("16:30"), [(1400, 400)], h=0); go("chalmers", A("14:40"), A("16:30"), [(1900, 300)], h=0)
+go("ca_gage", A("14:40"), A("16:30"), [(1850, 200)], h=0)
+at("prentiss", A("16:00"), h=120, state="firing")
+# the gunboats: Tyler a mile above the landing from 9:25, firing on the batteries on the Union left from 2:50 to 3:50;
+# at 4 Lexington joins her three-quarters of a mile above the landing and they silence a battery in thirty minutes
+go("tyler", A("09:25"), A("09:45"), [(2400, 0)], h=180); fire("tyler", A("14:50"), A("15:50"), fire=0.5)
+go("tyler", A("15:51"), A("16:00"), [(2330, 400)], h=200, state="firing"); at("tyler", A("16:30"), state="line")
+appear("lexington", A("15:30"), (2440, 3400), 180); go("lexington", A("15:31"), A("16:00"), [(2440, 2200), (2330, 560)], h=200, state="firing"); at("lexington", A("16:30"), state="line")
+
+# ---- half past 4: the Hornets' Nest breaks; Pond's blue coats [note 3.4] ----
+# A general attack strikes the Sunken Road; Sweeny's regiments go first; W. H. L. Wallace orders his division out and
+# is shot through the head. Four of his regiments never get the order. On the far left Pond and Wharton charge the line
+# east of Tilghman Branch and are driven off; Pond's Louisianans, in blue, are fired on by their own side.
+for id, p in (("shaver", (330, 120)), ("wood", (200, 340)), ("gibson_r", (480, -20)), ("anderson", (290, 260))):
+    charge(id, A("16:30"), A("16:45"), p, h=60)
+for id, n in (("shaver", 0), ("wood", 100), ("gibson_r", 0), ("anderson", 0)): lose(id, A("16:30"), A("16:45"), n)
+fire("tuttle", A("16:30"), A("17:00")); fire("prentiss", A("16:30"), A("17:00"))
+lose("tuttle", A("16:30"), A("17:00"), 72); lose("prentiss", A("16:30"), A("17:00"), 120); lose("sweeny", A("16:00"), A("16:30"), 328)
+fire("sweeny", A("16:00"), A("16:30"))
+fall_back("sweeny", A("16:31"), A("17:20"), [(700, 640)], h=225); fall_back("a_whlw", A("16:31"), A("17:10"), [(1440, 1770)], h=200)
+fall_back("a_pren", A("16:15"), A("16:45"), [(1760, 1740)], h=200)
+go("pond", A("14:00"), A("15:30"), [(-1000, 1300), (-200, 1380)], h=80); go("wharton", A("14:00"), A("16:10"), [(-1000, 1650), (-260, 1520)], h=80)
+charge("pond", A("16:30"), A("16:40"), (120, 1370), h=80); fall_back("pond", A("16:42"), A("17:00"), [(-220, 1450)], h=80)
+charge("wharton", A("16:30"), A("16:40"), (100, 1480), h=80); fall_back("wharton", A("16:42"), A("17:00"), [(-500, 1700)], h=80)
+lose("pond", A("16:30"), A("17:00"), 360)
+for id in ("hare", "marsh", "raith", "veatch"): fire(id, A("16:30"), A("16:45"))
+lose("hare", A("16:30"), A("16:45"), 0)
+
+# ---- 5 to half past 5: Hell's Hollow [note 3.4] ----
+# Prentiss orders a retreat at 5; Tuttle gets the 2nd and 7th Iowa out. At half past five the Confederate wings close
+# behind the line in Hell's Hollow, and Prentiss gives up with about 2,200 men. The escaped regiments go on to the
+# landing; the missing are drawn off as they march away as prisoners.
+fall_back("tuttle", A("17:01"), A("17:25"), [(700, 560)], h=45); fall_back("prentiss", A("17:01"), A("17:25"), [(760, 520)], h=45)
+for id in ("tuttle", "prentiss", "sweeny"): at(id, A("17:30"), state="surrender")
+for id, p in (("shaver", (560, 380)), ("wood", (520, 640)), ("gibson_r", (650, 340)), ("stephens", (900, 520)), ("statham", (920, 420)), ("gladden", (980, 300)), ("anderson", (440, 500))):
+    go(id, A("17:00"), A("17:28"), [p], h=heading(p, P['hells_hollow']), state="firing", moving="charge"); at(id, A("17:40"), state="line")
+for id, p in (("tuttle", (1980, 1700)), ("sweeny", (1530, 1760))):
+    hide(id, A("17:50")); appear(id, A("17:51"), p, 200, state="line")
+lose("tuttle", A("17:50"), A("17:51"), 676); lose("sweeny", A("17:50"), A("17:51"), 619)
+hide("prentiss", A("19:00"))
+# Sherman and McClernand on the Hamburg and Savannah road at 5: the north arm of Grant's last line
+for id, p in (("hare", (720, 1960)), ("marsh", (660, 2060)), ("raith", (600, 2160)), ("veatch", (800, 1860)), ("a_mcc", (660, 2240)),
+              ("buckland", (620, 2330)), ("hildebrand", (570, 2420)), ("mcdowell", (520, 2510)), ("a_sher", (600, 2280))):
+    go(id, A("17:00"), A("17:30"), [p], h=250)
+go("a_reserve", A("16:30"), A("17:00"), [(1270, 1780)], h=200)
+
+# ---- 6: the last line and Dill Branch [note 3.4] ----
+# Webster has 52 guns along the north rim of Dill Branch. At 5:35 both gunboats open off the ravine's mouth. Chalmers
+# and Jackson go down into Dill Branch and up its north side into the guns and the shells, and come back; Jackson's
+# men have no cartridges. Nelson has about 600 men in line west of the river, in front of the log house.
+go("tyler", A("17:20"), A("17:35"), [(2300, 1110)], h=200, state="firing"); at("tyler", A("18:25"), state="line")
+go("lexington", A("17:20"), A("17:35"), [(2270, 920)], h=200, state="firing"); at("lexington", A("18:10"), state="line")
+for id in ("a_siege", "a_reserve", "a_hurl", "a_whlw", "a_pren", "a_mcc", "a_sher"): fire(id, A("17:30"), A("18:30"))
+go("chalmers", A("17:00"), A("17:45"), [(1800, 940)], h=0); go("ca_gage", A("17:00"), A("17:45"), [(1750, 880)], h=0, state="firing")
+go("jackson", A("17:00"), A("17:45"), [(1435, 975)], h=0)
+go("gladden", A("17:41"), A("17:59"), [(1150, 950)], h=0, state="firing"); go("anderson", A("17:41"), A("17:59"), [(1050, 1000)], h=0, state="firing")
+go("bowen", A("17:00"), A("17:45"), [(1560, 740)], h=0)
+go("trabue", A("15:30"), A("18:00"), [(300, 900), (900, 800), (1700, 770), (1950, 760)], h=0)
+charge("chalmers", A("18:00"), A("18:10"), (1800, 1150), h=0); charge("jackson", A("18:00"), A("18:10"), (1450, 1140), h=0)
+rout("chalmers", A("18:15"), A("18:30"), [(1800, 900)], h=180); rout("jackson", A("18:15"), A("18:30"), [(1430, 900)], h=180)
+lose("chalmers", A("18:00"), A("18:30"), 120); lose("jackson", A("18:00"), A("18:30"), 140)
+for id in ("gladden", "anderson", "ca_gage"): at(id, A("18:15"), state="line")
+lose("gladden", A("17:45"), A("18:15"), 160); lose("anderson", A("17:45"), A("18:15"), 0)
+for id in ("ca_rug1", "ca_rug2"): hide(id, A("18:05"))
+for id in ("ca_polk", "ca_hardee", "ca_bragg"): appear(id, A("18:05"), (50, 300), 200, state="column")
+appear("ammen", A("17:45"), LANDING_UP, 270, state="column"); go("ammen", A("17:46"), A("18:00"), [(1900, 1620)], h=200, state="firing"); at("ammen", A("18:25"), state="line")
+reset("ammen", A("17:45"), 600); lose("ammen", A("18:00"), A("18:25"), 10)
+fire("tuttle", A("18:00"), A("18:20")); fire("sweeny", A("18:00"), A("18:20"))
+
+# ---- the night [note 3.6] ----
+# Shortly after 6 Beauregard calls off the fighting. Lew Wallace's division comes down the River road about a quarter
+# past seven and bivouacs facing west on the Hamburg and Savannah road. All of Nelson's division is across by 9:
+# Ammen on the bluffs 300 yards forward, Bruce between, Hazen on the right south of the siege guns. Crittenden is
+# ashore by 11 along the Corinth road behind Nelson. Rain from 10. The Confederates: Hardee's men south of Sarah Bell's
+# field, Chalmers in Stuart's camps, Breckinridge in the centre, Bragg in the west around Sherman's camps, Polk back
+# near his bivouac of 5 April; Pond did not get the word and stays west of Tilghman Branch; Trabue in McDowell's camps.
+for id, p, h in (("smith_ml", (300, 2150), 230), ("thayer", (330, 2420), 230), ("whittlesey", (380, 2700), 250), ("a_lw", (420, 2250), 250)):
+    appear(id, A("18:45"), NORTH_IN, 160); go(id, A("18:46"), A("19:45"), [(390, 2540), p], h=h)
+appear("bruce", A("18:30"), LANDING_UP, 270); go("bruce", A("18:31"), A("19:15"), [(1650, 1500)], h=200)
+appear("hazen", A("20:30"), LANDING_UP, 270); go("hazen", A("20:31"), A("21:00"), [(1300, 1560)], h=200)
+go("ammen", A("20:45"), A("21:00"), [(2000, 1450)], h=200); reset("ammen", A("21:00"), 1876)
+appear("boyle", A("21:30"), LANDING_UP, 270); go("boyle", A("21:31"), A("22:00"), [(1200, 1830)], h=200)
+appear("ws_smith", A("22:30"), LANDING_UP, 270); go("ws_smith", A("22:31"), A("22:55"), [(1550, 1640)], h=200)
+appear("a_mend", A("22:00"), LANDING_UP, 270); go("a_mend", A("22:01"), A("22:25"), [(1250, 1700)], h=200)
+appear("a_bart", A("22:15"), LANDING_UP, 270); go("a_bart", A("22:16"), A("22:40"), [(1400, 1680)], h=200)
+NIGHT = {  # where each Confederate brigade lies on the night of the 6th
+    "russell": (-1600, -2480), "stewart": (-1850, -2560), "johnson": (-1500, -2700), "stephens": (-1900, -2850), "ca_polk": (-1700, -2650),
+    "cleburne": (-1150, -250), "anderson": (-1000, -330), "gibson_r": (-1300, -420), "ca_bragg": (-300, 1950),
+    "wood": (600, -800), "shaver": (780, -880), "gladden": (950, -700), "jackson": (950, -960), "chalmers": (1540, -760), "ca_gage": (1480, -820), "ca_hardee": (700, -1000),
+    "bowen": (300, -480), "statham": (480, -600), "ca_breck": (400, -700), "trabue": (-1900, 250), "pond": (-190, 2050),
+    "wharton": (-1300, 1500), "clanton": (1900, -1700), "forrest": (1800, -2100),
+}
+for id, p in NIGHT.items():
+    if math.dist(last(id), p) > 20: walk(id, A("18:40") if id not in ("pond",) else A("18:00"), dense([last(id), p], 800)[1:], h=heading(last(id), p) if id in ("russell", "stewart", "johnson", "stephens", "ca_polk") else 20, kmh=3.0)
+# the gunboats through the night: Tyler a shell every 10 minutes from 9 to 1, then Lexington, back from Crump's, a
+# shell every 15 minutes from 1 to 5, immediately above the landing
+fire("tyler", A("21:00"), B("01:00"), fire=0.05)
+go("lexington", A("19:59"), A("20:20"), [(2440, 2200), (2440, 3400)], h=0); hide("lexington", A("20:25"))
+appear("lexington", B("00:40"), (2440, 3400), 180); go("lexington", B("00:41"), B("01:00"), [(2440, 2200), (2380, 1450)], h=180, state="firing")
+at("lexington", B("01:00"), fire=0.05); at("lexington", B("05:00"), state="line")
+go("tyler", B("01:01"), B("01:15"), [(2400, 1570)], h=0)
+
+# ---- 4 a.m. on the 7th: the strength each brigade has on Monday morning [note 4] ----
+# Beauregard claimed fewer than 20,000 men in line on Sunday night: each Confederate brigade starts Monday at about 45%
+# of its strength, except Cleburne's 800, Wood's 650 and Gladden's 224, which are recorded. Grant's five divisions lost
+# 10,648 and left up to 10,000 stragglers under the bluff: each brigade starts at about half its present.
+MONDAY = {id: round(BASE[id][6] * 0.45) for id in ("russell", "stewart", "johnson", "stephens", "gibson_r", "anderson", "pond", "chalmers", "jackson", "shaver", "trabue", "bowen", "statham")}
+MONDAY.update(cleburne=800, wood=650, gladden=224)
+MONDAY.update({id: round(BASE[id][6] / 2) for id in ("hare", "marsh", "raith", "tuttle", "mcarthur", "sweeny", "williams", "veatch", "lauman", "mcdowell", "stuart", "hildebrand", "buckland")})
+def lost_by(id, t): return sum(n for a, b, n in LOSS.get(id, []) if sec(b) <= sec(t))
+for id, n in MONDAY.items():
+    left = BASE[id][6] - lost_by(id, B("04:00"))
+    n = min(n, left); MONDAY[id] = n
+    hide(id, B("04:00")); appear(id, B("04:01"), last(id), carried(id, "h"), state="line"); reset(id, B("04:01"), n)
+appear("rousseau", B("05:00"), LANDING_UP, 270); appear("a_terr", B("05:00"), LANDING_UP, 270)
+
+# ==== 7 APRIL ====
+# 5: Nelson's three brigades advance south from Dill Branch against pickets; at 7 he halts at Cloud Field for
+# Crittenden, whose two brigades come up on his right. At daylight Lew Wallace's batteries open on Ketchum's battery
+# across Tilghman Branch, and at half past six Wallace crosses: Smith from Perry Field, Thayer in echelon behind,
+# Whittlesey on the right toward Owl Creek. Pond gives way and is sent to the rear.
+go("ammen", B("05:00"), B("07:00"), [(1900, 1100), (1600, 700)], h=200, moving="line")
+go("bruce", B("05:00"), B("07:00"), [(1500, 1100), (1250, 760)], h=200, moving="line")
+go("hazen", B("05:00"), B("07:00"), [(1200, 1200), (950, 860)], h=200, moving="line")
+go("boyle", B("06:00"), B("07:00"), [(700, 870)], h=210); go("ws_smith", B("06:00"), B("07:00"), [(1000, 1300), (520, 980)], h=210)
+go("a_terr", B("05:01"), B("06:30"), [(1300, 720)], h=200); go("a_mend", B("05:30"), B("07:00"), [(1100, 760)], h=200)
+go("a_bart", B("06:00"), B("07:00"), [(600, 950)], h=210)
+fire("a_lw", B("05:40"), B("06:30")); fire("ca_bragg", B("05:40"), B("06:30")); fire("pond", B("06:00"), B("06:30"))
+go("smith_ml", B("06:30"), B("08:00"), [(150, 1950), (-300, 1650)], h=220); go("thayer", B("06:40"), B("08:00"), [(150, 2200), (-100, 1950)], h=220)
+go("whittlesey", B("06:30"), B("08:00"), [(100, 2500), (-450, 2250)], h=220); go("a_lw", B("06:40"), B("08:00"), [(150, 2100), (-100, 1800)], h=220)
+fall_back("pond", B("06:31"), B("07:30"), [(-900, 650)], h=20); fall_back("ca_bragg", B("06:31"), B("07:30"), [(-850, 550)], h=20)
+lose("pond", B("06:00"), B("06:30"), 60)
+# Confederates come up to the line Hardee, Breckinridge, Polk and Bragg hold from Owl Creek to Lick Creek by half past ten
+for id, p in (("russell", (-980, 1150)), ("stewart", (680, -520)), ("stephens", (730, -680)), ("ca_polk", (-700, 700))):
+    walk(id, B("05:30"), dense([last(id), p], 900)[1:], h=30, kmh=2.5)
+for id, p in (("cleburne", (-480, 800)), ("shaver", (-430, 840)), ("anderson", (-210, 330)), ("trabue", (0, 200)), ("statham", (220, 60)),
+              ("bowen", (360, -130)), ("jackson", (1050, -800)), ("chalmers", (1560, -940)), ("gladden", (1300, -880)), ("ca_hardee", (450, -450)), ("ca_breck", (150, -100))):
+    walk(id, B("05:30") if id not in ("cleburne", "shaver") else B("06:00"), dense([last(id), p], 900)[1:], h=30, kmh=2.5)
+# 8: Wood's 650 men and Gibson counter-attack Wallace at the south end of Jones Field until Sherman comes up. Nelson is
+# in Wicker Field under artillery and musketry from Sarah Bell's field and fights at long range for an hour and a half.
+walk("wood", B("05:00"), [(-200, 400), (-420, 1250)], h=20, kmh=2.5); walk("gibson_r", B("05:00"), [(-700, 600), (-250, 1250)], h=20, kmh=2.5)
+charge("wood", B("08:00"), B("08:10"), (-330, 1470), h=20); charge("gibson_r", B("08:00"), B("08:10"), (-180, 1440), h=20)
+fire("smith_ml", B("08:00"), B("09:00")); lose("smith_ml", B("08:00"), B("09:00"), 60)
+fall_back("wood", B("09:00"), B("09:30"), [(-950, 1100)], h=30, state="firing"); fall_back("gibson_r", B("09:00"), B("09:30"), [(-380, 870)], h=30, state="firing")
+lose("wood", B("08:00"), B("09:30"), 100); lose("gibson_r", B("08:00"), B("09:30"), 60)
+for id, p in (("ammen", (1700, 100)), ("bruce", (1320, 110)), ("hazen", (1000, 160)), ("a_mend", (1150, 230)), ("a_terr", (1250, 250))):
+    go(id, B("07:20"), B("08:00"), [p], h=200, state="firing"); at(id, B("09:30"), state="line")
+for id in ("stewart", "stephens", "bowen", "jackson", "gladden", "ca_hardee", "ca_breck", "statham"): fire(id, B("08:00"), B("09:30"))
+lose("bruce", B("08:00"), B("09:30"), 40); lose("hazen", B("08:00"), B("09:30"), 80); lose("stephens", B("08:00"), B("09:30"), 40); lose("stewart", B("08:00"), B("09:30"), 40)
+# McCook: Rousseau forms on Crittenden's right in front of the 3rd Iowa camp about 8, Kirk behind him; at 9 Rousseau
+# fights Trabue until about 11. Hardee takes the Confederate right, Breckinridge the centre, Polk and Bragg the left.
+walk("rousseau", B("05:01"), [(1400, 1500), (700, 700)], h=210, kmh=2.5)
+appear("kirk", B("08:00"), LANDING_UP, 270); walk("kirk", B("08:01"), [(1400, 1500), (780, 820)], h=210)
+go("rousseau", B("09:00"), B("09:30"), [(300, 600)], h=210, state="firing"); fire("trabue", B("09:30"), B("11:00")); fire("anderson", B("09:30"), B("11:00"))
+lose("rousseau", B("09:30"), B("11:00"), 160); lose("trabue", B("09:30"), B("11:00"), 120); lose("anderson", B("09:30"), B("11:00"), 40)
+# 10 to 10:30: Buell's line goes forward, Nelson to the north end of Sarah Bell's field and Crittenden to the Sunken
+# Road; Grant's army moves forward en masse, McClernand on Sherman's left and Hurlbut on McClernand's
+for id, p in (("ammen", (2020, -500)), ("bruce", (1700, -320)), ("hazen", (1350, -10)), ("ws_smith", (800, 290)), ("boyle", (650, 350)), ("a_bart", (700, 450)), ("a_terr", (1500, -150))):
+    go(id, B("10:00"), B("10:30"), [p], h=210, moving="line")
+fire("boyle", B("10:30"), B("11:00")); fire("ws_smith", B("10:30"), B("11:00")); fire("statham", B("10:30"), B("11:00")); fire("bowen", B("10:30"), B("11:00"))
+lose("boyle", B("10:30"), B("11:00"), 100); lose("statham", B("10:30"), B("11:00"), 90); lose("bowen", B("10:30"), B("11:00"), 60)
+GRANT_1030 = (("veatch", (560, 950)), ("hare", (450, 1000)), ("williams", (360, 1040)), ("raith", (270, 1080)), ("marsh", (170, 1120)),
+              ("lauman", (330, 1210)), ("buckland", (180, 1420)), ("mcdowell", (60, 1560)), ("hildebrand", (-30, 1660)), ("stuart", (-120, 1770)),
+              ("a_mcc", (450, 1150)), ("a_sher", (100, 1650)))
+for id, p in GRANT_1030: walk(id, B("08:30"), [p], h=230, kmh=2.0)
+walk("tuttle", B("08:30"), [(2000, 1300), (2050, -350)], h=200, kmh=3.0)  # the 2nd Iowa goes to Ammen
+# 10:30: Bragg orders Cleburne to attack; his 800 are routed, and only 58 of the 15th Arkansas rally
+charge("cleburne", B("10:30"), B("10:40"), (-350, 1100), h=20); rout("cleburne", B("10:41"), B("11:00"), [(-700, 450)], h=200)
+lose("cleburne", B("10:30"), B("11:00"), 343)
+# 11: Bruce and Ammen charge across Sarah Bell's field to the Davis wheat field; Hazen's 41st Ohio takes and spikes a
+# battery, holds it a few minutes and comes back in disorder to Wicker Field. Hardee's counter-attack with Moore's
+# makeshift brigade walks into Ammen's fire; Ammen, checked near the river, is reinforced by the 2nd Iowa.
+charge("bruce", B("11:00"), B("11:20"), (900, -600), h=230); charge("hazen", B("11:00"), B("11:12"), (1000, -450), h=210)
+rout("hazen", B("11:20"), B("11:40"), [(974, 60)], h=30); fire("ammen", B("11:00"), B("11:40")); fire("tuttle", B("11:00"), B("11:40"))
+charge("jackson", B("11:00"), B("11:15"), (1450, -650), h=60); rout("jackson", B("11:16"), B("11:40"), [(1000, -1000)], h=230)
+for id, n in (("bruce", 120), ("hazen", 220), ("ammen", 60), ("jackson", 164), ("stephens", 60), ("stewart", 50), ("bowen", 40)):
+    lose(id, B("11:00"), B("11:40"), n)
+fall_back("stephens", B("11:20"), B("11:50"), [(500, -950)], h=30); fall_back("stewart", B("11:20"), B("11:50"), [(300, -800)], h=30)
+fall_back("bowen", B("11:20"), B("11:50"), [(0, -500)], h=30); fall_back("statham", B("11:20"), B("11:50"), [(-150, -250)], h=30)
+fall_back("trabue", B("11:01"), B("11:30"), [(-300, -100)], h=30, state="firing"); fall_back("anderson", B("11:01"), B("11:30"), [(-500, 150)], h=30)
+fall_back("bruce", B("11:40"), B("12:00"), [(1150, 20)], h=210)
+go("rousseau", B("11:01"), B("11:30"), [(50, 320)], h=230, state="firing")
+# Noon: Crittenden follows Trabue to the Hamburg and Purdy road and is shelled back to Duncan Field. McCook's whole
+# division is up; Kirk relieves Rousseau behind Water Oaks Pond. Cheatham, come up from his bivouac, stops Sherman and
+# McClernand south of Jones Field with Shaver, and Bragg forms a line at Water Oaks Pond.
+go("boyle", B("11:05"), B("11:40"), [(250, -380)], h=210, state="firing"); go("ws_smith", B("11:05"), B("11:40"), [(450, -420)], h=210, state="firing")
+fall_back("boyle", B("11:45"), B("12:15"), [(450, 230)], h=210); fall_back("ws_smith", B("11:45"), B("12:15"), [(620, 180)], h=210)
+lose("boyle", B("11:05"), B("12:15"), 100); lose("ws_smith", B("11:05"), B("12:15"), 192)
+enter("johnson", B("10:30"), [(-1500, -2700)] + along(CORINTH, (-1450, -2200), P['church'])[1:] + [(-750, 400), (-560, 880)], kmh=3.5, h=30)
+go("kirk", B("11:30"), B("12:00"), [(-400, 520)], h=240); go("rousseau", B("12:00"), B("12:20"), [(150, 520)], h=240)
+appear("gibson_u", B("12:00"), LANDING_UP, 270); walk("gibson_u", B("12:01"), [(1300, 1500), (600, 500), (-150, 450)], h=250)
+for id, p in (("russell", (-900, 280)), ("wood", (-820, 230)), ("anderson", (-600, 330)), ("gibson_r", (-480, 380)), ("pond", (-1050, -50)), ("ca_bragg", (-750, 150)), ("ca_polk", (-650, 200))):
+    go(id, B("11:40"), B("12:30"), [p], h=40)
+go("cleburne", B("11:30"), B("12:20"), [(-760, 180)], h=40)
+for id in ("johnson", "shaver"): fire(id, B("12:00"), B("13:30"))
+# Noon to 2: Wallace, Sherman and McClernand fight Bragg's line for two hours; Beauregard leads units in himself
+for id, p in (("smith_ml", (-700, 1000)), ("thayer", (-900, 1100)), ("whittlesey", (-450, 1000)), ("a_lw", (-650, 1250))):  # Whittlesey is moved from Owl Creek to the left
+    go(id, B("11:00"), B("12:00"), [p], h=200, state="firing"); at(id, B("14:00"), state="line")
+for id, p in (("veatch", (300, 700)), ("hare", (100, 750)), ("williams", (-50, 800)), ("raith", (-200, 850)), ("marsh", (-350, 900)),
+              ("lauman", (-500, 980)), ("buckland", (-650, 1050)), ("mcdowell", (-800, 1150)), ("hildebrand", (-900, 1250)), ("stuart", (-1000, 1350)),
+              ("a_mcc", (-100, 950)), ("a_sher", (-700, 1300))):
+    go(id, B("11:00"), B("12:00"), [p], h=210, state="firing"); at(id, B("14:00"), state="line")
+for id, n in (("smith_ml", 60), ("thayer", 60), ("whittlesey", 35), ("veatch", 130), ("hare", 110), ("williams", 127), ("raith", 105), ("marsh", 115),
+              ("lauman", 88), ("buckland", 63), ("mcdowell", 131), ("hildebrand", 16), ("stuart", 70), ("russell", 139), ("wood", 85), ("anderson", 14),
+              ("gibson_r", 62), ("johnson", 180), ("shaver", 173), ("ca_bragg", 0)):
+    lose(id, B("12:00"), B("14:00"), n)
+for id in ("russell", "anderson", "gibson_r", "cleburne", "ca_bragg", "ca_polk"): fire(id, B("12:30"), B("14:00"))
+fire("wood", B("12:30"), B("13:25"))
+# 1: Ammen reaches Stuart's camp, is driven out, and retakes it at 2. Beauregard begins to prepare the withdrawal.
+go("ammen", B("12:30"), B("13:00"), [(1560, -760)], h=210, state="firing")
+charge("chalmers", B("13:05"), B("13:15"), (1550, -800), h=0); fall_back("ammen", B("13:15"), B("13:30"), [(1700, -560)], h=210, state="firing")
+charge("ammen", B("14:00"), B("14:12"), (1540, -760), h=210); fall_back("chalmers", B("14:00"), B("14:15"), [(1450, -1150)], h=0)
+lose("chalmers", B("13:05"), B("14:15"), 105); lose("ammen", B("13:00"), B("14:15"), 60); lose("gladden", B("12:30"), B("14:00"), 100)
+go("bruce", B("12:30"), B("14:00"), [(1100, -720)], h=210, state="firing"); go("hazen", B("12:30"), B("14:00"), [(820, -700)], h=210, state="firing")
+go("boyle", B("13:00"), B("14:00"), [(450, -480)], h=210, state="firing"); go("ws_smith", B("13:00"), B("14:00"), [(265, -429)], h=210, state="firing")
+go("a_mend", B("12:00"), B("14:00"), [(950, -500)], h=210, state="firing"); go("a_bart", B("12:00"), B("14:00"), [(500, -300)], h=210, state="firing")
+go("a_terr", B("12:00"), B("14:00"), [(1300, -600)], h=210, state="firing")
+# 1:30: McCook comes west from Duncan Field along the Corinth road into the flank of Bragg's line. Wood's brigade
+# charges through Water Oaks Pond and is pushed back across it; the 34th Illinois goes directly through the pond.
+charge("wood", B("13:30"), B("13:40"), (-650, 430), h=40); fall_back("wood", B("13:42"), B("13:55"), [(-820, 230)], h=40)
+charge("kirk", B("13:45"), B("14:00"), (-700, 330), h=250); go("gibson_u", B("13:30"), B("14:00"), [(-500, 250)], h=250, state="firing")
+go("rousseau", B("13:30"), B("14:00"), [(-560, 470)], h=250, state="firing")
+lose("wood", B("13:30"), B("14:00"), 0); lose("kirk", B("13:30"), B("14:30"), 346); lose("gibson_u", B("13:30"), B("14:30"), 247); lose("rousseau", B("13:30"), B("14:30"), 151)
+# 2: Beauregard orders the retreat; Breckinridge forms the rear guard near the church. Wood's Union division lands and
+# only Wagner's brigade is engaged, for a few minutes. Half past two: Union troops cross the Hamburg and Purdy road;
+# Beauregard leads Pond's brigade in a last charge, and the 38th Tennessee charges at the church to cover the retreat.
+charge("pond", B("14:30"), B("14:40"), (-900, 260), h=40); fall_back("pond", B("14:42"), B("15:00"), [(-1100, -300)], h=200)
+lose("pond", B("14:30"), B("15:00"), 114)
+for id, p in (("trabue", (-1000, -330)), ("statham", (-850, -420)), ("bowen", (-1150, -450))):
+    go(id, B("14:00"), B("14:45"), [p], h=40)
+appear("wagner", B("14:00"), LANDING_UP, 270); walk("wagner", B("14:01"), [(1300, 1500), (600, 500), (200, 330)], h=230, kmh=3.0)
+RETREAT_W = along(CORINTH, P['church'], EDGE_S)  # the Corinth road past the church
+RETREAT_C = along(EAST_CORINTH, P['hp_x_ec'], P['bark_x_gladden']) + [EDGE_SE]  # past Spain Field to the Bark road
+RETREAT_E = [(1000, -1500), (300, -2300)] + along(EAST_CORINTH, (-100, -2500), P['bark_x_gladden'])[1:] + [EDGE_SE]  # Chalmers by Locust Grove Branch
+def withdraw(id, t, route, kmh=3.0):  # retreat onto the route at its nearest point and off the south edge
+    i = min(range(len(route)), key=lambda j: math.dist(last(id), route[j]))
+    walk(id, t, [route[i]] + route[i + 1:], moving="retreat", state="column", kmh=kmh); hide(id, plus(KEYS[id][-1]["t"], 2))
+for id in ("russell", "wood", "anderson", "gibson_r", "cleburne", "johnson", "shaver", "pond", "ca_bragg", "ca_polk", "wharton"):
+    withdraw(id, B("14:31") if id != "pond" else B("15:01"), RETREAT_W)
+for id in ("stewart", "stephens", "ca_hardee", "ca_breck"): withdraw(id, B("14:15"), RETREAT_C)
+for id in ("chalmers", "jackson", "gladden", "ca_gage", "clanton", "forrest"): withdraw(id, B("14:20"), RETREAT_E)
+# Breckinridge's rear guard: south of Shiloh Branch by 4, at the forks of the Bark and Corinth roads for the night
+for id, p, q in (("trabue", (-1100, -900), (-1650, -2700)), ("statham", (-950, -1000), (-1550, -2650)), ("bowen", (-1250, -950), (-1800, -2650))):
+    go(id, B("15:00"), B("16:00"), [p], h=20); go(id, B("16:01"), B("17:00"), [q], h=20)
+lose("trabue", B("14:30"), B("16:00"), 120); lose("statham", B("14:30"), B("16:00"), 119)
+# The Union line crosses the Hamburg and Purdy road at half past two, and by 4 the Union divisions are back in their
+# camps and halt there; Lew Wallace is beyond Shiloh Branch. Buell's divisions halt south of the road.
+CAMP = {"mcdowell": (-1900, 250), "buckland": (-1450, -150), "hildebrand": (-880, -480), "a_sher": (-900, -200), "raith": (-600, 150),
+        "marsh": (-455, 557), "hare": (-300, 1650), "a_mcc": (-350, 720), "veatch": P['veatch_hq'], "williams": (850, 750), "lauman": (1434, 678),
+        "stuart": P['stuart_hq'], "tuttle": P['tuttle_hq']}
+for id, p in CAMP.items(): walk(id, B("14:30"), dense([last(id), p], 800)[1:], h=200, kmh=3.0)
+for id, p in (("mcarthur", P['mcarthur_hq']), ("sweeny", P['sweeny_hq'])): walk(id, B("14:30"), [p], h=200, kmh=3.0)
+for id, p in (("smith_ml", (-1700, -500)), ("thayer", (-1900, -300)), ("whittlesey", (-1550, -700)), ("a_lw", (-1700, -250))):
+    walk(id, B("14:30"), dense([last(id), p], 800)[1:], h=200, kmh=2.5)
+for id, p in (("ammen", (1600, -1150)), ("bruce", (1100, -1150)), ("hazen", (750, -1050)), ("boyle", (450, -950)), ("ws_smith", (150, -800)),
+              ("rousseau", (-600, -150)), ("kirk", (-800, 0)), ("gibson_u", (-450, -150)), ("a_mend", (900, -900)), ("a_bart", (300, -700)), ("a_terr", (1300, -1000))):
+    go(id, B("14:30"), B("15:30"), [p], h=210)
+fire("wagner", plus(KEYS["wagner"][-1]["t"], 2), plus(KEYS["wagner"][-1]["t"], 10)); lose("wagner", plus(KEYS["wagner"][-1]["t"], 2), plus(KEYS["wagner"][-1]["t"], 10), 4)
+hide("lexington", B("08:00"))  # off with the wounded to the hospital boats
+# Gage's battery is not separately recorded on the 7th; it goes with Chalmers.
+
+# the rest of each brigade's losses, over the hours it was hardest pressed, so each total is the note's (2.1 to 2.3)
+for id, t0, t1, n in (
+        ("hare", A("13:30"), A("14:30"), 170), ("marsh", A("13:30"), A("14:30"), 160), ("raith", A("13:30"), A("14:30"), 100), ("a_mcc", A("13:30"), A("14:00"), 10),
+        ("veatch", A("13:30"), A("14:30"), 200), ("mcdowell", A("13:30"), A("14:30"), 230), ("buckland", A("13:30"), A("14:30"), 60), ("a_sher", A("11:00"), A("11:20"), 10),
+        ("mcarthur", A("14:16"), A("14:45"), 200), ("a_whlw", A("10:00"), A("16:30"), 63), ("williams", A("10:00"), A("12:30"), 160), ("lauman", A("15:01"), A("15:30"), 70),
+        ("stewart", A("09:00"), A("09:40"), 127), ("stephens", A("14:30"), A("14:45"), 171), ("gladden", A("10:00"), A("10:30"), 129), ("jackson", A("14:15"), A("14:30"), 100),
+        ("trabue", A("17:30"), A("18:00"), 100), ("bowen", A("14:15"), A("14:45"), 200), ("statham", A("15:00"), A("16:00"), 200),
+        ("smith_ml", B("12:00"), B("14:00"), 12), ("thayer", B("12:00"), B("14:00"), 62), ("a_lw", B("05:40"), B("06:30"), 6),
+        ("hazen", B("12:30"), B("14:00"), 106), ("bruce", B("12:30"), B("14:00"), 18), ("boyle", B("13:00"), B("14:00"), 63),
+        ("a_mend", B("08:00"), B("09:30"), 6), ("a_bart", B("10:30"), B("11:00"), 2), ("a_terr", B("08:00"), B("09:30"), 14),
+        ("trabue", B("11:01"), B("11:30"), 200), ("bowen", B("13:00"), B("14:00"), 104), ("statham", B("12:00"), B("14:00"), 150)):
+    lose(id, t0, t1, n)
+
+# Each brigade's killed, wounded and missing over both days, from the Staff Ride Handbook's appendices (Bruce's from
+# the Official Records); every unit's losses above add up to its row [note 2.1 to 2.3]
+ROW = dict(hare=580, marsh=585, raith=535, a_mcc=40, tuttle=858, mcarthur=580, sweeny=1247, a_whlw=63, smith_ml=132, thayer=122, whittlesey=35, a_lw=6,
+           williams=687, veatch=630, lauman=458, a_hurl=94, mcdowell=651, stuart=550, hildebrand=356, buckland=313, a_sher=30, peabody=721, miller=450,
+           ammen=130, hazen=406, bruce=178, boyle=263, ws_smith=192, a_mend=6, a_bart=2, rousseau=311, kirk=346, gibson_u=247, a_terr=14, wagner=4,
+           russell=609, stewart=517, johnson=740, stephens=491, gibson_r=682, anderson=434, pond=594, gladden=829, chalmers=445, jackson=644, shaver=693,
+           cleburne=1043, wood=745, trabue=800, bowen=624, statham=809)
+SHORT = {id: n - sum(x for _, _, x in LOSS.get(id, [])) for id, n in ROW.items()}
+assert not any(SHORT.values()), ({k: v for k, v in SHORT.items() if v}, "losses that do not add up to the note's")
 # ---- strengths: each unit's losses fall evenly over their span ----
 def pose(id, t):
     ks = KEYS[id]; a = max((k for k in ks if sec(k["t"]) <= sec(t)), key=lambda k: sec(k["t"])); b = next((k for k in ks if sec(k["t"]) > sec(t)), None)
