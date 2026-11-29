@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, LONG } from '../sound.js';
+import { ERAS, ear, listen, gunPool, airPool, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
@@ -286,6 +286,10 @@ console.log('sim.js: ok');
   assert.ok(near.gain > far.gain && near.cutoff > far.cutoff && near.wet < far.wet, `zoomed out, the field is further below: quieter, darker, wetter (${near.cutoff.toFixed(0)} Hz against ${far.cutoff.toFixed(0)} Hz)`);
   assert.ok(edge.cutoff < near.cutoff, 'a source off to the side is further than one under the listener');
   assert.ok(plane.gain > far.gain && plane.cutoff > far.cutoff, 'aircraft fly up near the listener, so they are heard closer than the ground');
+  assert.ok(far.wet <= 0.2 && near.wet <= 0.1, `the reverb stays a touch: ${near.wet.toFixed(2)} near, ${far.wet.toFixed(2)} far`);
+  const come = doppler(-700, 300), over = doppler(0, 300), gone = doppler(700, 300);
+  assert.ok(come.rate > 1.2 && over.rate === 1 && gone.rate < 0.85, `an aircraft's pitch falls as it goes by (${come.rate.toFixed(2)}, 1, ${gone.rate.toFixed(2)})`);
+  assert.ok(over.near === 1 && come.near < 0.5 && gone.near < 0.5, 'and it is loudest as it crosses');
   const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 10, sides: { a: {}, b: {} }, sound: { kit: { a: 'us', b: 'de' } }, units: [
     { id: 'line', side: 'a', type: 'infantry', strength: 500, keys: [{ t: '07:00', x: -100, y: 0, state: 'firing' }] },
     { id: 'guns', side: 'b', type: 'artillery', strength: 20, keys: [{ t: '07:00', x: 100, y: 0, state: 'firing' }] },

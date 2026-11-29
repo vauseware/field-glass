@@ -13,6 +13,13 @@ const LONG = new Set(['air', 'transport']); // an aircraft take may run to 30 s 
 const NAVAL = /^(USS|HMS)\b|gunboat|schooner|sloop|floating batter|^the louisiana|^the transport/i;
 const GAP = 1.5, MAX_GUNS = 3; // seconds before a pool can fire again; gun voices at once
 const PASS = 7; // real seconds per pass of a drawn air strike: themes/ww2.js air() flies the flight across the target every 7 s
+// The Doppler shift of a drone take: each aircraft of the flight passes at SPEED m/s, CLOSEST m from the listener at
+// the most, so its pitch falls as it goes by. Pass takes were recorded going by and keep their own shift.
+const SOUND = 343, SPEED = 110;
+export function doppler(x, closest) { // x: the aircraft's distance along its track past the crossing, in metres
+  const r = Math.hypot(x, closest);
+  return { rate: SOUND / (SOUND + (SPEED * x) / r), near: closest / r };
+}
 
 // ---------- the ear: pure, so tools/check.mjs can test it ----------
 
@@ -28,7 +35,7 @@ export function ear(h, span, air = false, height = 0.6) {
     r,
     gain: Math.min(1, (MILE / r) ** 0.5),
     cutoff: Math.max(450, Math.min(9000, 9000 * (MILE / r) ** 0.9)),
-    wet: Math.max(0.1, Math.min(0.6, 0.15 + 0.12 * Math.log2(r / MILE))),
+    wet: Math.max(0.03, Math.min(0.2, 0.06 + 0.05 * Math.log2(r / MILE))), // Dave, 2026-11-28: the first mix had too much reverb
   };
 }
 
@@ -82,11 +89,11 @@ export function credits(lib, era, b) {
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const dB = x => 10 ** (x / 20);
-function impulse(c) { // a wide, dark tail: a valley's echo heard from high up
-  const n = c.sampleRate * 3.5, buf = c.createBuffer(2, n, c.sampleRate);
+function impulse(c) { // a short, dark tail: open ground heard from high up, about 2 s to fall 60 dB
+  const n = c.sampleRate * 2.2, buf = c.createBuffer(2, n, c.sampleRate);
   for (let ch = 0; ch < 2; ch++) {
     const d = buf.getChannelData(ch); let y = 0;
-    for (let i = 0; i < n; i++) { const t = i / c.sampleRate; y += 0.08 * ((Math.random() * 2 - 1) - y); d[i] = y * Math.exp(-t * 1.6) * Math.min(1, t / 0.04) * 4; }
+    for (let i = 0; i < n; i++) { const t = i / c.sampleRate; y += 0.08 * ((Math.random() * 2 - 1) - y); d[i] = y * Math.exp(-t * 3.2) * Math.min(1, t / 0.04) * 4; }
   }
   return buf;
 }
@@ -151,9 +158,30 @@ export function soundFor(b, era, lib) {
     }
   }
 
+  // A drone take is the flight going by in turn: one sweep per crossing of the drawn flight, from one pass before it to
+  // one pass after. Its pitch falls through the crossing (Doppler), its level swells to it, and it pans along the
+  // strike's heading. Sweeps overlap by half, so the engines never stop. Each reads a fresh span of the take, never
+  // `loop = true`: AAC pads its ends, which would click.
+  function sweep(S, a, m, tk, lvl) {
+    const now = c.currentTime, T0 = Math.max(now, tk - PASS), T1 = tk + PASS, N = 49;
+    const closest = Math.max(150, Math.min(600, a.r)), h = ((a.f.h ?? 0) * Math.PI) / 180, R = Math.max(280, (a.f.spread ?? 150) * 8 * a.z);
+    const rate = new Float32Array(N), gain = new Float32Array(N), pan = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const t = T0 + (i / (N - 1)) * (T1 - T0), d = doppler(SPEED * (t - tk), closest);
+      rate[i] = d.rate; gain[i] = lvl * d.near * Math.sin((Math.PI * (t - tk + PASS)) / (2 * PASS));
+      pan[i] = Math.max(-0.9, Math.min(0.9, (a.sx + Math.sin(h) * (2 * (t - tk) / PASS) * R - a.W2) / a.W2));
+    }
+    const dur = bufs.get(m).duration, need = (T1 - T0) * Math.max(...rate) + 0.5;
+    const v = voice('air', m, a, 0, T0, { rate: rate[0], offset: Math.random() * Math.max(0, dur - need) });
+    v.src.playbackRate.setValueCurveAtTime(rate, T0, T1 - T0);
+    v.g.gain.setValueCurveAtTime(gain, T0, T1 - T0);
+    v.p.pan.setValueCurveAtTime(pan, T0, T1 - T0);
+    v.src.stop(T1 + 0.05);
+    S.sweeps.push({ v, at: T0, end: T1 });
+  }
+
   // Aircraft. A flyby take is timed so its loudest moment comes as the drawn flight crosses the target, and pans with
-  // the flight along the strike's heading. A drone take (the steady engines of a flight circling) loops under the passes,
-  // crossfading two sources, never `loop = true`: AAC pads its ends, which would click.
+  // the flight along the strike's heading. A drone take sweeps by under the passes (see sweep).
   function hearAir(list, clock) {
     const now = c.currentTime, live = new Set();
     for (const a of list) {
@@ -161,9 +189,9 @@ export function soundFor(b, era, lib) {
       if (!pool.length) { gaps.add(`air ${a.aircraft ?? `"${a.f.name}"`}`); continue; }
       live.add(a.f);
       let S = strikes.get(a.f);
-      if (!S) strikes.set(a.f, (S = { passes: pool.filter(m => m.kind === 'pass'), drones: pool.filter(m => m.kind !== 'pass'), crossing: -1, scheduled: [], drone: null }));
+      if (!S) strikes.set(a.f, (S = { passes: pool.filter(m => m.kind === 'pass'), drones: pool.filter(m => m.kind !== 'pass'), crossing: -1, scheduled: [], swept: null, sweeps: [] }));
+      const phase = clock / PASS + 0.03, n = Math.floor(phase - 0.5) + 1, tc = now + (n + 0.5 - phase) * PASS;
       if (S.passes.length) {
-        const phase = clock / PASS + 0.03, n = Math.floor(phase - 0.5) + 1, tc = now + (n + 0.5 - phase) * PASS;
         if (n !== S.crossing) {
           const m = pick(S.passes, `air|${a.aircraft}`);
           if (m) {
@@ -179,26 +207,29 @@ export function soundFor(b, era, lib) {
         S.scheduled = S.scheduled.filter(x => x.end > now);
       }
       if (S.drones.length) {
-        const L = S.drone ?? (S.drone = { until: 0, v: null });
-        if (now > L.until - 2.5) {
+        // The sweep for this crossing, and the next one ahead, so the overlap is in place before it is needed.
+        for (let k = S.swept === null ? n : S.swept + 1; k <= n + 1; k++) {
           const m = pick(S.drones, `drone|${a.aircraft}`);
-          if (m) {
-            const at = Math.max(now, L.until - 2), v = voice('air', m, a, 0, at), lvl = a.gain * (S.passes.length ? dB(-6) : 1);
-            v.g.gain.setValueAtTime(0, at); v.g.gain.linearRampToValueAtTime(lvl, at + (L.v ? 2 : 1));
-            if (L.v) { L.v.g.gain.setValueAtTime(L.v.g.gain.value, at); L.v.g.gain.linearRampToValueAtTime(0, at + 2); L.v.src.stop(at + 2.1); }
-            L.v = v; L.until = at + bufs.get(m).duration;
-          }
+          if (!m) break;
+          sweep(S, a, m, tc + (k - n) * PASS, a.gain * (S.passes.length ? dB(-6) : 1));
+          S.swept = k;
         }
-        if (L.v) { L.v.p.pan.setTargetAtTime(a.pan * 0.8, now, 0.5); L.v.lp.frequency.setTargetAtTime(a.cutoff, now, 0.5); L.v.w.gain.setTargetAtTime(a.wet, now, 0.5); }
+        S.sweeps = S.sweeps.filter(x => x.end > now);
+        for (const x of S.sweeps) { x.v.lp.frequency.setTargetAtTime(a.cutoff, now, 0.5); x.v.w.gain.setTargetAtTime(a.wet, now, 0.5); }
       }
     }
     for (const [f, S] of strikes) if (!live.has(f)) endStrike(f, S);
   }
-  // The strike is over: a pass already sounding rings out; one not yet begun is called off; the drone fades.
+  // The strike is over: a pass already sounding rings out; one not yet begun is called off; the drone sweeps fade.
   function endStrike(f, S, hard = false) {
     const now = c.currentTime;
     for (const x of S.scheduled) if (x.at > now + 0.02 || hard) { x.v.g.gain.setTargetAtTime(0, now, 0.15); x.v.src.stop(now + 0.6); }
-    if (S.drone?.v) { S.drone.v.g.gain.cancelScheduledValues(now); S.drone.v.g.gain.setTargetAtTime(0, now, hard ? 0.15 : 0.6); S.drone.v.src.stop(now + 3); }
+    for (const x of S.sweeps) {
+      if (x.at > now + 0.02) { x.v.src.stop(now); continue; }
+      const g = x.v.g.gain;
+      if (!g.cancelAndHoldAtTime) { x.v.src.stop(now + 0.05); continue; } // no way to break into a running curve: cut it
+      g.cancelAndHoldAtTime(now); g.setTargetAtTime(0, now, hard ? 0.15 : 0.6); x.v.src.stop(now + 3);
+    }
     strikes.delete(f);
   }
   const apply = () => { if (c) master.gain.setTargetAtTime(level.on ? level.volume ** 2 : 0, c.currentTime, 0.05); };
