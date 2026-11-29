@@ -147,6 +147,13 @@
   "runtime": 1563
  },
  {
+  "id": "fredericksburg",
+  "name": "Fredericksburg, 13 Dec 1862",
+  "date": "1862-12-13",
+  "war": "Civil War",
+  "runtime": 1061
+ },
+ {
   "id": "gettysburg",
   "name": "Gettysburg, 1–3 Jul 1863",
   "date": "1863-07-01",
