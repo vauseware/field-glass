@@ -1,0 +1,3308 @@
+{
+ "id": "chancellorsville",
+ "name": "Chancellorsville",
+ "date": "1863-05-02",
+ "dateText": "2 and 3 May 1863",
+ "place": "Chancellorsville, Spotsylvania County, Virginia",
+ "origin": {
+  "lat": 38.294,
+  "lon": -77.6615
+ },
+ "extent": 10000,
+ "start": "1863-05-02 05:00",
+ "end": "1863-05-03 13:00",
+ "sunrise": "05:02",
+ "sunset": "18:52",
+ "speed": 60,
+ "lapse": 7200,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 5,
+ "smoke": 1.2,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    1450,
+    1050
+   ],
+   [
+    2900,
+    1050
+   ],
+   [
+    2900,
+    2100
+   ],
+   [
+    1450,
+    2100
+   ]
+  ],
+  [
+   [
+    1800,
+    2300
+   ],
+   [
+    2500,
+    2300
+   ],
+   [
+    2500,
+    2900
+   ],
+   [
+    1800,
+    2900
+   ]
+  ],
+  [
+   [
+    550,
+    750
+   ],
+   [
+    1150,
+    750
+   ],
+   [
+    1150,
+    1300
+   ],
+   [
+    550,
+    1300
+   ]
+  ],
+  [
+   [
+    -1400,
+    1500
+   ],
+   [
+    -150,
+    1500
+   ],
+   [
+    -150,
+    2700
+   ],
+   [
+    -1400,
+    2700
+   ]
+  ],
+  [
+   [
+    -2150,
+    1750
+   ],
+   [
+    -1400,
+    1750
+   ],
+   [
+    -1400,
+    2300
+   ],
+   [
+    -2150,
+    2300
+   ]
+  ],
+  [
+   [
+    -2300,
+    1100
+   ],
+   [
+    -1750,
+    1100
+   ],
+   [
+    -1750,
+    1600
+   ],
+   [
+    -2300,
+    1600
+   ]
+  ],
+  [
+   [
+    -3300,
+    2700
+   ],
+   [
+    -2700,
+    2700
+   ],
+   [
+    -2700,
+    3050
+   ],
+   [
+    -3300,
+    3050
+   ]
+  ],
+  [
+   [
+    900,
+    -1200
+   ],
+   [
+    2300,
+    -1200
+   ],
+   [
+    2300,
+    -350
+   ],
+   [
+    900,
+    -350
+   ]
+  ],
+  [
+   [
+    3900,
+    550
+   ],
+   [
+    4500,
+    550
+   ],
+   [
+    4500,
+    1100
+   ],
+   [
+    3900,
+    1100
+   ]
+  ],
+  [
+   [
+    3800,
+    -1150
+   ],
+   [
+    4300,
+    -1150
+   ],
+   [
+    4300,
+    -700
+   ],
+   [
+    3800,
+    -700
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.5,
+  "y": 0.2
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 10000
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Hooker)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Lee)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "name": "Scott's Run",
+   "pts": [
+    [
+     -1830,
+     365
+    ],
+    [
+     -1349,
+     381
+    ],
+    [
+     -1137,
+     -102
+    ],
+    [
+     -559,
+     -27
+    ],
+    [
+     -125,
+     278
+    ],
+    [
+     357,
+     675
+    ],
+    [
+     644,
+     620
+    ],
+    [
+     1070,
+     284
+    ],
+    [
+     1212,
+     109
+    ],
+    [
+     1198,
+     -185
+    ],
+    [
+     1345,
+     -529
+    ],
+    [
+     1214,
+     -767
+    ],
+    [
+     1211,
+     -946
+    ],
+    [
+     1338,
+     -1044
+    ],
+    [
+     1293,
+     -1237
+    ],
+    [
+     1683,
+     -1603
+    ],
+    [
+     1751,
+     -1852
+    ],
+    [
+     2038,
+     -1924
+    ],
+    [
+     2217,
+     -2316
+    ],
+    [
+     2397,
+     -2929
+    ],
+    [
+     2316,
+     -3209
+    ],
+    [
+     2980,
+     -3475
+    ],
+    [
+     3131,
+     -3833
+    ],
+    [
+     3624,
+     -3962
+    ],
+    [
+     3422,
+     -4365
+    ],
+    [
+     3340,
+     -5000
+    ]
+   ],
+   "at": [
+    1339,
+    -1067
+   ],
+   "rot": 74
+  },
+  {
+   "type": "creek",
+   "name": "Lewis Run",
+   "pts": [
+    [
+     -3163,
+     1940
+    ],
+    [
+     -2310,
+     1718
+    ],
+    [
+     -1820,
+     1375
+    ],
+    [
+     -1471,
+     1371
+    ],
+    [
+     -1260,
+     1542
+    ],
+    [
+     -1020,
+     1376
+    ],
+    [
+     -683,
+     1284
+    ],
+    [
+     -292,
+     1090
+    ],
+    [
+     232,
+     948
+    ],
+    [
+     464,
+     659
+    ]
+   ],
+   "at": [
+    -1004,
+    1340
+   ],
+   "rot": 24
+  },
+  {
+   "type": "creek",
+   "name": "Hunting Run",
+   "pts": [
+    [
+     -1211,
+     2184
+    ],
+    [
+     -806,
+     2245
+    ],
+    [
+     -693,
+     2645
+    ],
+    [
+     -373,
+     2864
+    ],
+    [
+     -109,
+     3170
+    ],
+    [
+     16,
+     3447
+    ],
+    [
+     108,
+     3797
+    ],
+    [
+     -14,
+     3997
+    ],
+    [
+     496,
+     4657
+    ],
+    [
+     700,
+     5000
+    ]
+   ],
+   "at": [
+    -76,
+    3510
+   ],
+   "rot": -71
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     1777,
+     2590
+    ],
+    [
+     1549,
+     2610
+    ],
+    [
+     1022,
+     2839
+    ],
+    [
+     920,
+     3289
+    ],
+    [
+     1010,
+     4261
+    ],
+    [
+     1119,
+     4371
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     3779,
+     -205
+    ],
+    [
+     4339,
+     57
+    ],
+    [
+     4802,
+     183
+    ],
+    [
+     5000,
+     230
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     3204,
+     483
+    ],
+    [
+     3481,
+     866
+    ],
+    [
+     3474,
+     1139
+    ],
+    [
+     3753,
+     1367
+    ],
+    [
+     4073,
+     1479
+    ],
+    [
+     4313,
+     1786
+    ],
+    [
+     4658,
+     1880
+    ],
+    [
+     4932,
+     2262
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -2833,
+     -1747
+    ],
+    [
+     -2208,
+     -2275
+    ],
+    [
+     -1540,
+     -2250
+    ],
+    [
+     -846,
+     -2028
+    ],
+    [
+     -319,
+     -1753
+    ],
+    [
+     271,
+     -1534
+    ],
+    [
+     899,
+     -1447
+    ],
+    [
+     1343,
+     -1283
+    ]
+   ]
+  },
+  {
+   "type": "trench",
+   "name": "Unfinished railroad",
+   "pts": [
+    [
+     5000,
+     -1460
+    ],
+    [
+     4467,
+     -1439
+    ],
+    [
+     2408,
+     -1295
+    ],
+    [
+     -331,
+     -1671
+    ],
+    [
+     -1372,
+     -2129
+    ],
+    [
+     -1690,
+     -2195
+    ],
+    [
+     -2007,
+     -2151
+    ],
+    [
+     -2595,
+     -1877
+    ],
+    [
+     -3801,
+     -1291
+    ],
+    [
+     -4295,
+     -1205
+    ],
+    [
+     -5000,
+     -1400
+    ]
+   ],
+   "at": [
+    1024,
+    -1374
+   ],
+   "rot": -8
+  },
+  {
+   "type": "road",
+   "name": "Orange Turnpike",
+   "pts": [
+    [
+     5000,
+     280
+    ],
+    [
+     4867,
+     352
+    ],
+    [
+     3102,
+     1299
+    ],
+    [
+     2383,
+     1590
+    ],
+    [
+     2209,
+     1614
+    ],
+    [
+     721,
+     1873
+    ],
+    [
+     -542,
+     1775
+    ],
+    [
+     -964,
+     1811
+    ],
+    [
+     -1207,
+     1826
+    ],
+    [
+     -1624,
+     1946
+    ],
+    [
+     -2629,
+     2769
+    ],
+    [
+     -3795,
+     3118
+    ],
+    [
+     -4160,
+     3220
+    ],
+    [
+     -5000,
+     3360
+    ]
+   ],
+   "at": [
+    -3244,
+    2838
+   ],
+   "rot": 17
+  },
+  {
+   "type": "road",
+   "name": "Orange Plank Road",
+   "pts": [
+    [
+     -964,
+     1811
+    ],
+    [
+     -993,
+     1728
+    ],
+    [
+     -1566,
+     1381
+    ],
+    [
+     -2706,
+     1098
+    ],
+    [
+     -3161,
+     1071
+    ],
+    [
+     -3985,
+     914
+    ],
+    [
+     -4183,
+     775
+    ],
+    [
+     -4634,
+     444
+    ],
+    [
+     -5000,
+     80
+    ]
+   ],
+   "at": [
+    -2940,
+    1194
+   ],
+   "rot": -3
+  },
+  {
+   "type": "road",
+   "name": "Orange Plank Road",
+   "pts": [
+    [
+     2383,
+     1590
+    ],
+    [
+     2388,
+     1203
+    ],
+    [
+     2551,
+     767
+    ],
+    [
+     3194,
+     95
+    ],
+    [
+     3251,
+     35
+    ],
+    [
+     4035,
+     -921
+    ],
+    [
+     4437,
+     -1140
+    ],
+    [
+     4785,
+     -1203
+    ],
+    [
+     5000,
+     -1150
+    ]
+   ],
+   "at": [
+    3699,
+    -343
+   ],
+   "rot": 50
+  },
+  {
+   "type": "road",
+   "name": "Furnace Road",
+   "pts": [
+    [
+     3194,
+     95
+    ],
+    [
+     2805,
+     39
+    ],
+    [
+     2606,
+     -245
+    ],
+    [
+     2097,
+     -614
+    ],
+    [
+     1161,
+     -592
+    ]
+   ],
+   "at": [
+    2293,
+    -349
+   ],
+   "rot": -36
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     1161,
+     -592
+    ],
+    [
+     1093,
+     -893
+    ],
+    [
+     1215,
+     -1217
+    ],
+    [
+     1378,
+     -1451
+    ],
+    [
+     1377,
+     -1628
+    ],
+    [
+     1187,
+     -1863
+    ],
+    [
+     811,
+     -2176
+    ],
+    [
+     633,
+     -2579
+    ],
+    [
+     331,
+     -2757
+    ],
+    [
+     163,
+     -2991
+    ],
+    [
+     52,
+     -3043
+    ],
+    [
+     -540,
+     -2737
+    ],
+    [
+     -879,
+     -2934
+    ],
+    [
+     -1135,
+     -2991
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Jackson's route",
+   "pts": [
+    [
+     -1215,
+     -3436
+    ],
+    [
+     -1571,
+     -3398
+    ],
+    [
+     -2152,
+     -2634
+    ],
+    [
+     -2275,
+     -2448
+    ],
+    [
+     -2326,
+     -2241
+    ],
+    [
+     -2458,
+     -2098
+    ],
+    [
+     -2516,
+     -1913
+    ],
+    [
+     -2486,
+     -1822
+    ],
+    [
+     -2778,
+     -1574
+    ],
+    [
+     -2647,
+     -1359
+    ],
+    [
+     -2686,
+     -1177
+    ],
+    [
+     -3098,
+     -630
+    ]
+   ],
+   "at": [
+    -1949,
+    -3083
+   ],
+   "rot": 53
+  },
+  {
+   "type": "road",
+   "name": "Brock Road",
+   "pts": [
+    [
+     -625,
+     -5000
+    ],
+    [
+     -613,
+     -4453
+    ],
+    [
+     -792,
+     -4066
+    ],
+    [
+     -1231,
+     -3738
+    ],
+    [
+     -1215,
+     -3436
+    ],
+    [
+     -1135,
+     -2991
+    ],
+    [
+     -1150,
+     -2857
+    ],
+    [
+     -1514,
+     -2371
+    ],
+    [
+     -1664,
+     -1701
+    ],
+    [
+     -1781,
+     -1444
+    ],
+    [
+     -2302,
+     -973
+    ],
+    [
+     -3098,
+     -630
+    ],
+    [
+     -3174,
+     -508
+    ],
+    [
+     -3496,
+     -275
+    ],
+    [
+     -3599,
+     -50
+    ],
+    [
+     -3874,
+     149
+    ],
+    [
+     -3964,
+     278
+    ],
+    [
+     -4183,
+     775
+    ],
+    [
+     -4158,
+     961
+    ],
+    [
+     -4172,
+     1288
+    ],
+    [
+     -4092,
+     1543
+    ],
+    [
+     -4118,
+     2032
+    ],
+    [
+     -3982,
+     2505
+    ],
+    [
+     -3967,
+     2594
+    ],
+    [
+     -4160,
+     3220
+    ]
+   ],
+   "at": [
+    -3767,
+    -136
+   ],
+   "rot": 48
+  },
+  {
+   "type": "road",
+   "name": "Ely's Ford Road",
+   "pts": [
+    [
+     2383,
+     1590
+    ],
+    [
+     2291,
+     2330
+    ],
+    [
+     2190,
+     2537
+    ],
+    [
+     1853,
+     2804
+    ],
+    [
+     1777,
+     2935
+    ],
+    [
+     1636,
+     3132
+    ],
+    [
+     1349,
+     3251
+    ],
+    [
+     1148,
+     3416
+    ],
+    [
+     1043,
+     3581
+    ],
+    [
+     799,
+     3733
+    ],
+    [
+     731,
+     3845
+    ],
+    [
+     694,
+     4116
+    ],
+    [
+     377,
+     4387
+    ],
+    [
+     -90,
+     5000
+    ]
+   ],
+   "at": [
+    816,
+    3629
+   ],
+   "rot": 40
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     1777,
+     2935
+    ],
+    [
+     1688,
+     3391
+    ],
+    [
+     1700,
+     3740
+    ],
+    [
+     1630,
+     3974
+    ],
+    [
+     1647,
+     4135
+    ],
+    [
+     1746,
+     4316
+    ],
+    [
+     2126,
+     4722
+    ],
+    [
+     2250,
+     5000
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     2101,
+     2615
+    ],
+    [
+     1484,
+     2405
+    ],
+    [
+     896,
+     1867
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     2533,
+     1506
+    ],
+    [
+     3161,
+     1457
+    ],
+    [
+     3403,
+     1553
+    ],
+    [
+     3476,
+     1769
+    ],
+    [
+     3865,
+     2147
+    ],
+    [
+     4136,
+     2311
+    ],
+    [
+     4240,
+     2454
+    ],
+    [
+     4859,
+     2735
+    ],
+    [
+     5000,
+     2850
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Catharpin Road",
+   "pts": [
+    [
+     4035,
+     -921
+    ],
+    [
+     3797,
+     -977
+    ],
+    [
+     3529,
+     -1294
+    ],
+    [
+     3419,
+     -1713
+    ],
+    [
+     3307,
+     -1904
+    ],
+    [
+     3327,
+     -2413
+    ],
+    [
+     3114,
+     -2948
+    ],
+    [
+     2597,
+     -3474
+    ],
+    [
+     2192,
+     -3783
+    ],
+    [
+     1864,
+     -4167
+    ],
+    [
+     1381,
+     -4465
+    ],
+    [
+     152,
+     -4646
+    ],
+    [
+     -144,
+     -4769
+    ],
+    [
+     -500,
+     -5000
+    ]
+   ],
+   "at": [
+    3323,
+    -2721
+   ],
+   "rot": -68
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     878,
+     1075
+    ],
+    [
+     616,
+     1134
+    ],
+    [
+     520,
+     1505
+    ],
+    [
+     584,
+     1708
+    ],
+    [
+     582,
+     1890
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     1282,
+     755
+    ],
+    [
+     1259,
+     343
+    ],
+    [
+     1140,
+     93
+    ],
+    [
+     1161,
+     -592
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     2108,
+     2583
+    ],
+    [
+     2842,
+     2915
+    ],
+    [
+     3213,
+     3326
+    ],
+    [
+     3683,
+     3621
+    ],
+    [
+     4105,
+     3867
+    ],
+    [
+     4600,
+     4200
+    ],
+    [
+     5000,
+     4500
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "to United States Ford",
+   "pts": [
+    [
+     1746,
+     4316
+    ],
+    [
+     2126,
+     4722
+    ]
+   ],
+   "at": [
+    2016,
+    4444
+   ],
+   "rot": -47
+  },
+  {
+   "type": "road",
+   "name": "to Fredericksburg",
+   "pts": [
+    [
+     4867,
+     352
+    ],
+    [
+     3102,
+     1299
+    ]
+   ],
+   "at": [
+    3932,
+    729
+   ],
+   "rot": 28
+  },
+  {
+   "type": "road",
+   "name": "to Fredericksburg",
+   "pts": [
+    [
+     4437,
+     -1140
+    ],
+    [
+     4785,
+     -1203
+    ]
+   ],
+   "at": [
+    4591,
+    -1280
+   ],
+   "rot": 10
+  },
+  {
+   "type": "road",
+   "name": "to Orange Court House",
+   "pts": [
+    [
+     -4183,
+     775
+    ],
+    [
+     -4634,
+     444
+    ]
+   ],
+   "at": [
+    -4474,
+    698
+   ],
+   "rot": -36
+  },
+  {
+   "type": "road",
+   "name": "to Todd's Tavern",
+   "pts": [
+    [
+     -613,
+     -4453
+    ],
+    [
+     -792,
+     -4066
+    ]
+   ],
+   "at": [
+    -802,
+    -4306
+   ],
+   "rot": 65
+  },
+  {
+   "name": "to Wilderness Tavern",
+   "at": [
+    -4560,
+    3480
+   ],
+   "rot": -10
+  },
+  {
+   "name": "to Ely's Ford",
+   "at": [
+    -40,
+    4700
+   ],
+   "rot": -52
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -400,
+     1790
+    ],
+    [
+     -963,
+     1820
+    ],
+    [
+     -1624,
+     1950
+    ],
+    [
+     -2000,
+     2280
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -363,
+     2777
+    ],
+    [
+     -311,
+     2226
+    ],
+    [
+     -287,
+     1654
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     750,
+     2240
+    ],
+    [
+     750,
+     1920
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     750,
+     1830
+    ],
+    [
+     800,
+     1300
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     800,
+     1300
+    ],
+    [
+     1150,
+     1150
+    ],
+    [
+     1507,
+     788
+    ],
+    [
+     1919,
+     1091
+    ],
+    [
+     2260,
+     1169
+    ],
+    [
+     2500,
+     1150
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     2650,
+     1150
+    ],
+    [
+     2850,
+     1350
+    ],
+    [
+     2900,
+     1950
+    ],
+    [
+     2800,
+     2400
+    ]
+   ],
+   "from": "1863-05-02 02:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     2108,
+     2583
+    ],
+    [
+     2842,
+     2915
+    ],
+    [
+     3213,
+     3326
+    ],
+    [
+     3683,
+     3621
+    ],
+    [
+     4105,
+     3867
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     2606,
+     -245
+    ],
+    [
+     2805,
+     39
+    ],
+    [
+     3194,
+     95
+    ],
+    [
+     3577,
+     281
+    ],
+    [
+     3940,
+     573
+    ],
+    [
+     4243,
+     738
+    ],
+    [
+     4500,
+     1500
+    ]
+   ],
+   "from": "1863-05-02 05:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     1300,
+     1900
+    ],
+    [
+     1380,
+     2450
+    ]
+   ],
+   "from": "1863-05-02 21:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     1600,
+     1150
+    ],
+    [
+     1650,
+     1750
+    ]
+   ],
+   "from": "1863-05-02 20:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     694,
+     4116
+    ],
+    [
+     1148,
+     3416
+    ],
+    [
+     1636,
+     3132
+    ],
+    [
+     2108,
+     2583
+    ]
+   ],
+   "from": "1863-05-03 00:00"
+  },
+  {
+   "name": "Chancellorsville",
+   "at": [
+    2643,
+    1420
+   ]
+  },
+  {
+   "name": "Chancellor house",
+   "at": [
+    2293,
+    1712
+   ]
+  },
+  {
+   "name": "Fairview house",
+   "at": [
+    1668,
+    1532
+   ]
+  },
+  {
+   "name": "Hazel Grove",
+   "at": [
+    898,
+    885
+   ]
+  },
+  {
+   "name": "Catharine Furnace",
+   "at": [
+    1491,
+    -552
+   ]
+  },
+  {
+   "name": "Wellford house (about here)",
+   "at": [
+    1672,
+    -991
+   ]
+  },
+  {
+   "name": "Chandler's house",
+   "at": [
+    2228,
+    2643
+   ]
+  },
+  {
+   "name": "Dowdall's Tavern (about here)",
+   "at": [
+    -310,
+    1862
+   ]
+  },
+  {
+   "name": "Wilderness Church",
+   "at": [
+    -719,
+    2120
+   ]
+  },
+  {
+   "name": "Talley house (about here)",
+   "at": [
+    -1702,
+    1972
+   ]
+  },
+  {
+   "name": "Hawkins house (about here)",
+   "at": [
+    -1131,
+    2532
+   ]
+  },
+  {
+   "name": "Burton farm (about here)",
+   "at": [
+    -2012,
+    1441
+   ]
+  },
+  {
+   "name": "Luckett's (about here)",
+   "at": [
+    -3204,
+    3063
+   ]
+  },
+  {
+   "name": "Decker's",
+   "at": [
+    3454,
+    -25
+   ]
+  },
+  {
+   "name": "Aldrich's",
+   "at": [
+    4265,
+    -801
+   ]
+  },
+  {
+   "name": "McGee house (about here)",
+   "at": [
+    4248,
+    876
+   ]
+  },
+  {
+   "name": "Slocum's log works (about here)",
+   "at": [
+    690,
+    2377
+   ]
+  },
+  {
+   "name": "Mineral Spring Road (about here)",
+   "at": [
+    3500,
+    3300
+   ],
+   "rot": -33
+  }
+ ],
+ "units": [
+  {
+   "id": "vongilsa",
+   "side": "union",
+   "name": "Von Gilsa's brigade of Devens's division: 41st, 45th, 54th New York, 153rd Pennsylvania",
+   "short": "von Gilsa",
+   "commander": "Col. Leopold von Gilsa",
+   "type": "infantry",
+   "strength": 1470,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -2100,
+     "y": 2525,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -2100,
+     "y": 2525
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "mclean",
+   "side": "union",
+   "name": "McLean's brigade of Devens's division: 17th Connecticut, 25th, 55th, 75th, 107th Ohio",
+   "short": "McLean",
+   "commander": "Brig. Gen. Nathaniel C. McLean",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -1800,
+     "y": 2030,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -1800,
+     "y": 2030
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "buschbeck",
+   "side": "union",
+   "name": "Buschbeck's brigade of von Steinwehr's division: 29th, 154th New York, 27th, 73rd Pennsylvania",
+   "short": "Buschbeck",
+   "commander": "Col. Adolphus Buschbeck",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -470,
+     "y": 1640,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -470,
+     "y": 1640
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "barlow",
+   "side": "union",
+   "name": "Barlow's brigade of von Steinwehr's division, the XI Corps' only reserve: 33rd Massachusetts, 134th, 136th New York, 73rd Ohio",
+   "short": "Barlow",
+   "commander": "Brig. Gen. Francis C. Barlow",
+   "type": "infantry",
+   "strength": 2250,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -350,
+     "y": 2150,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -350,
+     "y": 2150
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "schimmelfennig",
+   "side": "union",
+   "name": "Schimmelfennig's brigade of Schurz's division: 82nd Illinois, 68th, 157th New York, 61st Ohio, 74th Pennsylvania",
+   "short": "Schimmelfennig",
+   "commander": "Brig. Gen. Alexander Schimmelfennig",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -1215,
+     "y": 1880,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -1215,
+     "y": 1880
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "krzyzanowski",
+   "side": "union",
+   "name": "Krzyzanowski's brigade of Schurz's division: 58th, 119th New York, 75th Pennsylvania, 26th Wisconsin, and the 82nd Ohio",
+   "short": "Krzyzanowski",
+   "commander": "Col. Wladimir Krzyzanowski",
+   "type": "infantry",
+   "strength": 1850,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -1300,
+     "y": 2750,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -1300,
+     "y": 2750
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "dieckmann",
+   "side": "union",
+   "name": "The 13th New York Battery with Devens: two guns at the angle on the Turnpike, four at Talley's",
+   "short": "Dieckmann",
+   "commander": "Capt. Julius Dieckmann",
+   "type": "artillery",
+   "strength": 110,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -2050,
+     "y": 2480,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -2050,
+     "y": 2480
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "dilger",
+   "side": "union",
+   "name": "Battery I, 1st Ohio Light Artillery, by Wilderness Church",
+   "short": "Dilger",
+   "commander": "Capt. Hubert Dilger",
+   "type": "artillery",
+   "strength": 110,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -765,
+     "y": 1945,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -765,
+     "y": 1945
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "wiedrich",
+   "side": "union",
+   "name": "Battery I, 1st New York, and the XI Corps reserve under Schirmer: 2nd New York, 1st Ohio K, 1st West Virginia C, 24 guns",
+   "short": "Wiedrich",
+   "commander": "Capt. Michael Wiedrich; Lt. Col. Louis Schirmer",
+   "type": "artillery",
+   "strength": 430,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -250,
+     "y": 2100,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -250,
+     "y": 2100
+    }
+   ],
+   "guns": 6
+  },
+  {
+   "id": "graham",
+   "side": "union",
+   "name": "Graham's brigade of Birney's division: 57th, 63rd, 68th, 105th, 114th, 141st Pennsylvania",
+   "short": "Graham",
+   "commander": "Brig. Gen. Charles K. Graham",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 720,
+     "y": 990,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 720,
+     "y": 990
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ward",
+   "side": "union",
+   "name": "Ward's brigade of Birney's division: 20th Indiana, 3rd, 4th Maine, 38th, 40th New York, 99th Pennsylvania",
+   "short": "Ward",
+   "commander": "Brig. Gen. J. H. Hobart Ward",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 990,
+     "y": 1180,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 990,
+     "y": 1180
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "hayman",
+   "side": "union",
+   "name": "Hayman's brigade of Birney's division: 17th Maine, 3rd, 5th Michigan, 1st, 37th New York",
+   "short": "Hayman",
+   "commander": "Col. Samuel B. Hayman",
+   "type": "infantry",
+   "strength": 2100,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 860,
+     "y": 1110,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 860,
+     "y": 1110
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "carr",
+   "side": "union",
+   "name": "Carr's brigade of Berry's division: 1st, 11th, 16th Massachusetts, 11th New Jersey, 26th Pennsylvania",
+   "short": "Carr",
+   "commander": "Brig. Gen. Joseph B. Carr; Col. William Blaisdell",
+   "type": "infantry",
+   "strength": 2100,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2150,
+     "y": 1950,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2150,
+     "y": 1950
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "revere",
+   "side": "union",
+   "name": "The Excelsior Brigade, of Berry's division: 70th, 71st, 72nd, 73rd, 74th, 120th New York",
+   "short": "Revere",
+   "commander": "Brig. Gen. Joseph W. Revere",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2250,
+     "y": 2100,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2250,
+     "y": 2100
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "mott",
+   "side": "union",
+   "name": "Mott's brigade of Berry's division: 5th, 6th, 7th, 8th New Jersey, 2nd New York, 115th Pennsylvania",
+   "short": "Mott",
+   "commander": "Brig. Gen. Gershom Mott (wounded); Col. William J. Sewell",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2223,
+     "y": 4940,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2223,
+     "y": 4940
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "franklin",
+   "side": "union",
+   "name": "Franklin's brigade of Whipple's division: 86th, 124th New York, 122nd Pennsylvania",
+   "short": "Franklin",
+   "commander": "Col. Emlen Franklin",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2000,
+     "y": 1900,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2000,
+     "y": 1900
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "bowman",
+   "side": "union",
+   "name": "Bowman's brigade of Whipple's division: 12th New Hampshire, 84th, 110th Pennsylvania",
+   "short": "Bowman",
+   "commander": "Col. Samuel M. Bowman",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2100,
+     "y": 1800,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2100,
+     "y": 1800
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "berdan",
+   "side": "union",
+   "name": "Berdan's brigade of Whipple's division: the 1st and 2nd U.S. Sharpshooters",
+   "short": "Berdan",
+   "commander": "Col. Hiram Berdan",
+   "type": "riflemen",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2200,
+     "y": 1720,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2200,
+     "y": 1720
+    }
+   ],
+   "ranks": 4,
+   "loose": true
+  },
+  {
+   "id": "birneyguns",
+   "side": "union",
+   "name": "Birney's batteries: New Jersey B (Sims), 1st Rhode Island E (Jastram), 3rd U.S. F and K (Turnbull), 18 guns",
+   "short": "Birney's guns",
+   "commander": "Capt. George E. Randolph",
+   "type": "artillery",
+   "strength": 320,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 871,
+     "y": 1025,
+     "h": 160,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 871,
+     "y": 1025
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "huntington",
+   "side": "union",
+   "name": "Whipple's batteries: the 10th and 11th New York and 1st Ohio H, 18 guns",
+   "short": "Huntington",
+   "commander": "Capt. James F. Huntington",
+   "type": "artillery",
+   "strength": 320,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2050,
+     "y": 1700,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2050,
+     "y": 1700
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "knipe",
+   "side": "union",
+   "name": "Knipe's brigade of Williams's division: 5th Connecticut, 28th New York, 46th, 128th Pennsylvania",
+   "short": "Knipe",
+   "commander": "Brig. Gen. Joseph F. Knipe",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 760,
+     "y": 1750,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 760,
+     "y": 1750
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ross",
+   "side": "union",
+   "name": "Ross's brigade of Williams's division: 20th Connecticut, 3rd Maryland, 123rd, 145th New York",
+   "short": "Ross",
+   "commander": "Col. Samuel Ross (wounded); Knipe",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 900,
+     "y": 1350,
+     "h": 225,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 900,
+     "y": 1350
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ruger",
+   "side": "union",
+   "name": "Ruger's brigade of Williams's division: 27th Indiana, 2nd Massachusetts, 13th New Jersey, 107th New York, 3rd Wisconsin",
+   "short": "Ruger",
+   "commander": "Brig. Gen. Thomas H. Ruger",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 1250,
+     "y": 1000,
+     "h": 200,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 1250,
+     "y": 1000
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "candy",
+   "side": "union",
+   "name": "Candy's brigade of Geary's division: 5th, 7th, 29th, 66th Ohio, 28th, 147th Pennsylvania",
+   "short": "Candy",
+   "commander": "Col. Charles Candy",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2330,
+     "y": 1160,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2330,
+     "y": 1160
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "kane",
+   "side": "union",
+   "name": "Kane's brigade of Geary's division: 29th, 109th, 111th, 124th, 125th Pennsylvania",
+   "short": "Kane",
+   "commander": "Brig. Gen. Thomas L. Kane",
+   "type": "infantry",
+   "strength": 2250,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2025,
+     "y": 1007,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2025,
+     "y": 1007
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "greene",
+   "side": "union",
+   "name": "Greene's brigade of Geary's division: 60th, 78th, 102nd, 137th, 149th New York",
+   "short": "Greene",
+   "commander": "Brig. Gen. George S. Greene",
+   "type": "infantry",
+   "strength": 2250,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 1650,
+     "y": 900,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 1650,
+     "y": 900
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "best",
+   "side": "union",
+   "name": "The guns at Fairview: the XII Corps batteries and Berry's, and on the 3rd Sickles's too, 34 to 43 guns",
+   "short": "Best",
+   "commander": "Capt. Clermont L. Best",
+   "type": "artillery",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 1640,
+     "y": 1430,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 1640,
+     "y": 1430
+    }
+   ],
+   "guns": 8
+  },
+  {
+   "id": "muhlenberg",
+   "side": "union",
+   "name": "XII Corps batteries astride the Plank Road south of the Chancellor house",
+   "short": "Muhlenberg",
+   "commander": "Lt. Edward D. Muhlenberg",
+   "type": "artillery",
+   "strength": 220,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2400,
+     "y": 1250,
+     "h": 180,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2400,
+     "y": 1250
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "caldwell",
+   "side": "union",
+   "name": "Caldwell's brigade of Hancock's division, with Miles's picket line: 5th New Hampshire, 61st New York, 81st, 148th Pennsylvania",
+   "short": "Caldwell",
+   "commander": "Brig. Gen. John C. Caldwell",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2750,
+     "y": 1460,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2750,
+     "y": 1460
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "meagher",
+   "side": "union",
+   "name": "The Irish Brigade, of Hancock's division: 28th Massachusetts, 63rd, 69th, 88th New York, 116th Pennsylvania",
+   "short": "Meagher",
+   "commander": "Brig. Gen. Thomas F. Meagher",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2223,
+     "y": 4940,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2223,
+     "y": 4940
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "zook",
+   "side": "union",
+   "name": "Zook's brigade of Hancock's division: 52nd, 57th, 66th New York, 140th Pennsylvania",
+   "short": "Zook",
+   "commander": "Brig. Gen. Samuel K. Zook",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2820,
+     "y": 2050,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2820,
+     "y": 2050
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "brooke",
+   "side": "union",
+   "name": "Brooke's brigade of Hancock's division: 27th Connecticut, 2nd Delaware, 64th New York, 53rd, 145th Pennsylvania",
+   "short": "Brooke",
+   "commander": "Col. John R. Brooke",
+   "type": "infantry",
+   "strength": 1750,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2820,
+     "y": 1730,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2820,
+     "y": 1730
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "carroll",
+   "side": "union",
+   "name": "Carroll's brigade of French's division: 14th Indiana, 24th, 28th New Jersey, 4th, 8th Ohio, 7th West Virginia",
+   "short": "Carroll",
+   "commander": "Col. Samuel S. Carroll",
+   "type": "infantry",
+   "strength": 2100,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2450,
+     "y": 2380,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2450,
+     "y": 2380
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "hays",
+   "side": "union",
+   "name": "Hays's brigade of French's division: 14th Connecticut, 12th New Jersey, 108th New York, 130th Pennsylvania",
+   "short": "Hays",
+   "commander": "Brig. Gen. William Hays (captured 3 May)",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2280,
+     "y": 2280,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2280,
+     "y": 2280
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "albright",
+   "side": "union",
+   "name": "Albright's brigade of French's division: 1st Delaware, 132nd Pennsylvania",
+   "short": "Albright",
+   "commander": "Col. Charles Albright",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2420,
+     "y": 2180,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2420,
+     "y": 2180
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "comstock",
+   "side": "union",
+   "name": "II Corps batteries: 1st New York B (Pettit), 4th U.S. C, 1st U.S. I (Kirby), 4th U.S. A and others",
+   "short": "II Corps guns",
+   "commander": "II Corps artillery",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2650,
+     "y": 1620,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2650,
+     "y": 1620
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "barnes",
+   "side": "union",
+   "name": "Barnes's brigade of Griffin's division: 2nd Maine, 18th, 22nd Massachusetts, 1st Michigan, 13th, 25th New York, 118th Pennsylvania",
+   "short": "Barnes",
+   "commander": "Brig. Gen. James Barnes",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3050,
+     "y": 3150,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3050,
+     "y": 3150
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "mcquade",
+   "side": "union",
+   "name": "McQuade's brigade of Griffin's division: 9th, 32nd Massachusetts, 4th Michigan, 14th New York, 62nd Pennsylvania",
+   "short": "McQuade",
+   "commander": "Col. James McQuade",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3250,
+     "y": 3330,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3250,
+     "y": 3330
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "stockton",
+   "side": "union",
+   "name": "Stockton's brigade of Griffin's division: 20th Maine, 16th Michigan, 12th, 17th, 44th New York, 83rd Pennsylvania",
+   "short": "Stockton",
+   "commander": "Col. Thomas B. W. Stockton",
+   "type": "infantry",
+   "strength": 2200,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3450,
+     "y": 3480,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3450,
+     "y": 3480
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ayres",
+   "side": "union",
+   "name": "Ayres's brigade of Sykes's division: battalions of the 3rd, 4th, 12th, 14th U.S.",
+   "short": "Ayres",
+   "commander": "Brig. Gen. Romeyn B. Ayres",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2350,
+     "y": 2700,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2350,
+     "y": 2700
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "burbank",
+   "side": "union",
+   "name": "Burbank's brigade of Sykes's division: battalions of the 2nd, 6th, 7th, 10th, 11th, 17th U.S.",
+   "short": "Burbank",
+   "commander": "Col. Sidney Burbank",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2550,
+     "y": 2790,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2550,
+     "y": 2790
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "orourke",
+   "side": "union",
+   "name": "O'Rorke's brigade of Sykes's division: 5th, 140th, 146th New York",
+   "short": "O'Rorke",
+   "commander": "Col. Patrick H. O'Rorke",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2750,
+     "y": 2870,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2750,
+     "y": 2870
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "tyler",
+   "side": "union",
+   "name": "Tyler's brigade of Humphreys's division: 91st, 126th, 129th, 134th Pennsylvania",
+   "short": "Tyler",
+   "commander": "Brig. Gen. Erastus B. Tyler",
+   "type": "infantry",
+   "strength": 1711,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3950,
+     "y": 3800,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3950,
+     "y": 3800
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "allabach",
+   "side": "union",
+   "name": "Allabach's brigade of Humphreys's division: 123rd, 131st, 133rd, 155th Pennsylvania",
+   "short": "Allabach",
+   "commander": "Col. Peter H. Allabach",
+   "type": "infantry",
+   "strength": 1973,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 4200,
+     "y": 3950,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 4200,
+     "y": 3950
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "weed",
+   "side": "union",
+   "name": "The V Corps artillery, 56 guns in line at Chandler's on the 3rd",
+   "short": "Weed",
+   "commander": "Capt. Stephen H. Weed",
+   "type": "artillery",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2450,
+     "y": 2600,
+     "h": 120,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2450,
+     "y": 2600
+    }
+   ],
+   "guns": 9
+  },
+  {
+   "id": "wadsworth",
+   "side": "union",
+   "name": "Wadsworth's division of the I Corps: Phelps's, Cutler's, Paul's and Meredith's brigades, 19 regiments",
+   "short": "Wadsworth",
+   "commander": "Brig. Gen. James S. Wadsworth",
+   "type": "infantry",
+   "strength": 7700,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -44,
+     "y": 4940,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -44,
+     "y": 4940
+    }
+   ]
+  },
+  {
+   "id": "robinson",
+   "side": "union",
+   "name": "Robinson's division of the I Corps: Root's, Baxter's and Leonard's brigades, 13 regiments",
+   "short": "Robinson",
+   "commander": "Brig. Gen. John C. Robinson",
+   "type": "infantry",
+   "strength": 5250,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -44,
+     "y": 4940,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -44,
+     "y": 4940
+    }
+   ]
+  },
+  {
+   "id": "doubleday",
+   "side": "union",
+   "name": "Doubleday's division of the I Corps: Rowley's and Stone's brigades, 7 regiments",
+   "short": "Doubleday",
+   "commander": "Maj. Gen. Abner Doubleday",
+   "type": "infantry",
+   "strength": 2850,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": -44,
+     "y": 4940,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": -44,
+     "y": 4940
+    }
+   ]
+  },
+  {
+   "id": "huey",
+   "side": "union",
+   "name": "The 8th Pennsylvania Cavalry of Devin's brigade",
+   "short": "8th Pennsylvania Cavalry",
+   "commander": "Maj. Pennock Huey",
+   "type": "cavalry",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2450,
+     "y": 1750,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2450,
+     "y": 1750
+    }
+   ]
+  },
+  {
+   "id": "devin",
+   "side": "union",
+   "name": "Devin's brigade, the 6th New York and 17th Pennsylvania Cavalry, with Martin's 6th New York Battery",
+   "short": "Devin",
+   "commander": "Col. Thomas C. Devin; Brig. Gen. Alfred Pleasonton",
+   "type": "cavalry",
+   "strength": 720,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2550,
+     "y": 1830,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2550,
+     "y": 1830
+    }
+   ]
+  },
+  {
+   "id": "ramseur",
+   "side": "confederate",
+   "name": "Ramseur's North Carolina brigade of Rodes's division: 2nd, 4th, 14th, 30th North Carolina",
+   "short": "Ramseur",
+   "commander": "Brig. Gen. Stephen D. Ramseur",
+   "type": "infantry",
+   "strength": 1509,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2950,
+     "y": 450,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2950,
+     "y": 450
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "iverson",
+   "side": "confederate",
+   "name": "Iverson's North Carolina brigade of Rodes's division: 5th, 12th, 20th, 23rd North Carolina",
+   "short": "Iverson",
+   "commander": "Brig. Gen. Alfred Iverson",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3050,
+     "y": 330,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3050,
+     "y": 330
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "mahone",
+   "side": "confederate",
+   "name": "Mahone's Virginia brigade of Anderson's division: 6th, 12th, 16th, 41st, 61st Virginia",
+   "short": "Mahone",
+   "commander": "Brig. Gen. William Mahone",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3000,
+     "y": 250,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3000,
+     "y": 250
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "posey",
+   "side": "confederate",
+   "name": "Posey's Mississippi brigade of Anderson's division: 12th, 16th, 19th, 48th Mississippi",
+   "short": "Posey",
+   "commander": "Brig. Gen. Carnot Posey",
+   "type": "infantry",
+   "strength": 1350,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2900,
+     "y": 380,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2900,
+     "y": 380
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "wright",
+   "side": "confederate",
+   "name": "Wright's Georgia brigade of Anderson's division: 3rd, 22nd, 48th Georgia, 2nd Georgia Battalion",
+   "short": "Wright",
+   "commander": "Brig. Gen. Ambrose R. Wright",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 2900,
+     "y": 0,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 2900,
+     "y": 0
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "perry",
+   "side": "confederate",
+   "name": "Perry's Florida brigade of Anderson's division: 2nd, 5th, 8th Florida",
+   "short": "Perry",
+   "commander": "Brig. Gen. Edward A. Perry",
+   "type": "infantry",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 4500,
+     "y": 1500,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 4500,
+     "y": 1500
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "wofford",
+   "side": "confederate",
+   "name": "Wofford's Georgia brigade of McLaws's division: 16th, 18th, 24th Georgia, Cobb's and Phillips's Legions",
+   "short": "Wofford",
+   "commander": "Brig. Gen. William T. Wofford",
+   "type": "infantry",
+   "strength": 2150,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 4250,
+     "y": 950,
+     "h": 290,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 4250,
+     "y": 950
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "semmes",
+   "side": "confederate",
+   "name": "Semmes's Georgia brigade of McLaws's division: 10th, 50th, 51st, 53rd Georgia",
+   "short": "Semmes",
+   "commander": "Brig. Gen. Paul J. Semmes",
+   "type": "infantry",
+   "strength": 1750,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3950,
+     "y": 560,
+     "h": 300,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3950,
+     "y": 560
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "kershaw",
+   "side": "confederate",
+   "name": "Kershaw's South Carolina brigade of McLaws's division: 2nd, 3rd, 7th, 15th South Carolina, 3rd South Carolina Battalion",
+   "short": "Kershaw",
+   "commander": "Brig. Gen. Joseph B. Kershaw",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3700,
+     "y": 150,
+     "h": 300,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3700,
+     "y": 150
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "pegram",
+   "side": "confederate",
+   "name": "Walker's battalion, A. P. Hill's division artillery, under Pegram, 20 guns",
+   "short": "Pegram",
+   "commander": "Maj. W. J. Pegram",
+   "type": "artillery",
+   "strength": 360,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3400,
+     "y": 500,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3400,
+     "y": 500
+    }
+   ],
+   "guns": 5
+  },
+  {
+   "id": "hardaway",
+   "side": "confederate",
+   "name": "Hardaway's guns in line on the Plank Road, 8 pieces",
+   "short": "Hardaway",
+   "commander": "Maj. R. A. Hardaway",
+   "type": "artillery",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 3050,
+     "y": 250,
+     "h": 315,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 3050,
+     "y": 250
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "mclawsguns",
+   "side": "confederate",
+   "name": "McLaws's guns in line on the Turnpike, 8 pieces",
+   "short": "McLaws's guns",
+   "commander": "McLaws's division artillery",
+   "type": "artillery",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "1863-05-02 05:00",
+     "x": 4100,
+     "y": 760,
+     "h": 290,
+     "state": "line"
+    },
+    {
+     "t": "1863-05-03 13:00",
+     "x": 4100,
+     "y": 760
+    }
+   ],
+   "guns": 2
+  }
+ ],
+ "events": []
+}
