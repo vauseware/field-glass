@@ -84,6 +84,13 @@
   "runtime": 1180
  },
  {
+  "id": "horseshoe-bend",
+  "name": "Horseshoe Bend, 27 Mar 1814",
+  "date": "1814-03-27",
+  "war": "War of 1812",
+  "runtime": 121
+ },
+ {
   "id": "chippawa",
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",

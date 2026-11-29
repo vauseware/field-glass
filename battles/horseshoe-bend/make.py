@@ -106,15 +106,15 @@ assert not CLASH, ("labels on labels", CLASH)
 CLEAR = [[WALL(0, 10), WALL(1, 10), WALL(1, 260), WALL(0, 260)], quad(-640, -680, -300, -460), quad(850, 420, 1450, 820)]
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
-LOOSE = dict(loose=True)
+LOOSE, R3 = dict(loose=True), dict(ranks=3)  # three ranks: the storming line packs onto a wall 375 m long
 OOB = [
     # Jackson's army at the neck, about 2,000
-    ("us39", "american", "39th Infantry", "39th US Infantry, which led the storm", "Col. John Williams; Maj. Lemuel P. Montgomery (killed)", "infantry", 430, {}),
-    ("advance", "american", "advance guard", "The advance guard, in front of the regulars", "Adjutant Sitler", "light_infantry", 100, LOOSE),
+    ("us39", "american", "39th Infantry", "39th US Infantry, which led the storm", "Col. John Williams; Maj. Lemuel P. Montgomery (killed)", "infantry", 430, R3),
+    ("advance", "american", "advance guard", "The advance guard, in front of the regulars", "Adjutant Sitler", "light_infantry", 100, {}),
     ("gordon", "american", "Gordon's spies", "Capt. Gordon's company of spies, on the left of the line", "Capt. Gordon", "riflemen", 50, LOOSE),
-    ("bunch", "american", "Bunch", "A few companies of the 2nd East Tennessee Militia, Doherty's brigade, on the right", "Col. Samuel Bunch", "militia", 200, {}),
-    ("allison", "american", "Allison", "1st East Tennessee Militia, Doherty's brigade, on the right", "Col. Ewen Allison", "militia", 350, {}),
-    ("mcmurry", "american", "McMurry", "Part of the 1st West Tennessee Militia, Johnston's brigade, on the left", "Capt. James McMurry (Col. Richard C. Napier's regiment)", "militia", 200, {}),
+    ("bunch", "american", "Bunch", "A few companies of the 2nd East Tennessee Militia, Doherty's brigade, on the right", "Col. Samuel Bunch", "militia", 200, R3),
+    ("allison", "american", "Allison", "1st East Tennessee Militia, Doherty's brigade, on the right", "Col. Ewen Allison", "militia", 350, R3),
+    ("mcmurry", "american", "McMurry", "Part of the 1st West Tennessee Militia, Johnston's brigade, on the left", "Capt. James McMurry (Col. Richard C. Napier's regiment)", "militia", 200, R3),
     ("copeland", "american", "Copeland", "3rd Tennessee Militia, Johnston's brigade, in reserve", "Col. Stephen Copeland", "militia", 350, {}),
     ("cheatham", "american", "Cheatham", "2nd Tennessee Militia, in reserve", "Col. Archer Cheatham", "militia", 300, {}),
     ("guns", "american", "Parrish's guns", "The artillery company: one 6-pounder and one 3-pounder", "Capt. Joel Parrish; Capt. Bradford, chief engineer", "artillery", 40, dict(guns=2)),
@@ -156,37 +156,164 @@ def keys(id, ks):  # every leg starts where the unit stands, unless it is coming
         assert carried(id, "state") == "hidden" or (a["x"], a["y"]) == (b["x"], b["y"]), (id, a["t"], b["t"], "a leg must start where the unit stands")
     KEYS[id] = KEYS.get(id, []) + ks
 def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
-def at(id, t, **kw): keys(id, [K(t, last(id), **kw)])
+def at(id, t, **kw):  # a key where it stands; at the time of its last key, that key takes the change
+    if KEYS[id][-1]["t"] == t: KEYS[id][-1].update(kw)
+    else: keys(id, [K(t, last(id), **kw)])
 def stand(id, t, p, h, state="line", **kw): keys(id, [K(t, p, h=h, state=state, **kw)])
+def strength(id): return carried(id, "strength")
+def lose(id, t, n, **kw): at(id, t, strength=strength(id) - n, **kw)
+def down_to(id, t, frac, **kw): at(id, t, strength=round(BASE[id][6] * frac), **kw)
+def mv(id, t0, t1, *pts, h=None, state="line", moving="column", **kw):  # from where it stands at t0 to the last point at t1, times spread by distance
+    pts = [last(id)] + [p for p in pts]; d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), p, h=heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p)) for i, p in enumerate(pts)]
+    ks[0]["state"] = moving; ks[-1]["state"] = state; ks[-1].update(kw)
+    if h is not None: ks[-1]["h"] = h
+    if KEYS[id][-1]["t"] == ks[0]["t"]: KEYS[id][-1].update(ks.pop(0)); KEYS[id] += ks  # it starts where it stands
+    else: keys(id, ks)
+def walk(id, t0, *pts, kmh=3.0, **kw):  # mv() at a pace from t0; returns the arrival time
+    d = sum(math.dist(a, b) for a, b in zip([last(id)] + list(pts), pts)); t1 = fmt(sec(t0) + d / (kmh / 3.6))
+    mv(id, t0, t1, *pts, **kw); return t1
+def enter(id, t, p, *pts, **kw):  # hidden till t, comes on at p and marches on
+    stand(id, START, p, heading(p, pts[0]), state="hidden"); stand(id, t, p, heading(p, pts[0]), state="column"); return walk(id, plus(t, 0.5), *pts, **kw)
+def fire(id, t0, t1, after="line", **kw): at(id, t0, state="firing", **kw); at(id, t1, state=after)
 
-# Where each unit stands at nine: the Red Sticks behind the wall and at the town; Jackson's and Coffee's columns are
-# still on the march, off the map.
-RS_WALL = dict(oakchaya=0.12, newyaucau=0.32, oakfuskee=0.5, eufaula=0.68, fishponds=0.88)
+# ---- the Red Sticks behind the wall and at the town ----
+RS_WALL = dict(oakchaya=0.1, newyaucau=0.3, oakfuskee=0.5, eufaula=0.7, fishponds=0.9)
 for id, f in RS_WALL.items(): stand(id, START, WALL(f, -14), WALL_H)
 stand("hillabee", START, (-20, -20), WALL_H)
 stand("town", START, P['tohopeka'], 20)
-for id in BASE:
-    if id not in KEYS: stand(id, START, P['j_edge'] if BASE[id][1] == "american" and list(BASE).index(id) < 10 else P['c_edge'], 135, state="hidden")
+
+# ---- 09:30 to 10:30: Jackson's column comes in from the north-west and forms across the neck ----
+# The head reaches Cotton Patch Hill about ten, "slowly and in order"; each regiment then files to its place in the
+# first line, 400 yards from the wall. Bunch and Allison on the right, the 39th in the centre with the advance guard in
+# front, McMurry and Gordon on the left; Copeland left rear, Cheatham right rear.
+FACE = (WALL_H + 180) % 360
+LINE1 = dict(allison=(145, 0), bunch=(65, 0), advance=(0, -60), us39=(0, 0), mcmurry=(-85, 0), gordon=(-170, 0),
+             copeland=(-100, 160), cheatham=(110, 160), rear=(0, 330))
+ORDER = [("advance", "09:30"), ("gordon", "09:32"), ("us39", "09:34"), ("bunch", "09:37"), ("allison", "09:39"), ("mcmurry", "09:42"),
+         ("guns", "09:44"), ("copeland", "09:46"), ("cheatham", "09:49"), ("rear", "09:52")]
+for id, t in ORDER:
+    arr = enter(id, t, P['j_edge'], *JACKSON_TRACK[1:3], kmh=2.0, state="column")
+    if id == "guns": walk(id, arr, P['guns'], kmh=3.0, h=FACE, state="line")
+    else: walk(id, arr, slot(P['line1'], FACE, *LINE1[id]), kmh=3.0, h=FACE, state="line")
+# ---- 09:30 to 10:30: Coffee's column comes in from the west, forms line within half a mile of the village about ten
+# past ten, and goes on to within a quarter mile of the river as the guns open ----
+C_ORDER = [("hammond", "09:30"), ("russell", "09:31"), ("dyer", "09:32"), ("dyer_bank", "09:35"), ("brown", "09:37"), ("bean", "09:39"),
+           ("cherokee", "09:41"), ("cherokee_x", "09:44"), ("creeks", "09:47")]
+C_HALF, C_FACE = (-950, -1030), 30
+C_SLOT = dict(dyer=(0, 0), dyer_bank=(110, 0), brown=(-130, 0), hammond=(0, -50), russell=(80, -50), bean=(-80, -50),
+              cherokee=(-420, 30), cherokee_x=(-420, 110), creeks=(260, 60))
+for id, t in C_ORDER:
+    arr = enter(id, t, P['c_edge'], (-1000, -1000), kmh=3.0 if BASE[id][5] == "cavalry" else 2.5, state="column")
+    walk(id, max(arr, "10:00"), slot(C_HALF, C_FACE, *C_SLOT[id]), kmh=2.5, h=C_FACE, state="line")
+for id, (u, b) in C_SLOT.items(): mv(id, "10:12", "10:30", slot(P['coffee_line'], C_FACE, u, b), h=C_FACE, moving="line")
+# He halts the line against the Oakfuskee villages down the river, and sends the Indians forward to take the bank
+for id in ("dyer", "dyer_bank", "brown"): at(id, "10:36", h=250)
+
+# ---- 10:30 to 12:30: the guns on Gun Hill, two hours of fire with intermissions; the line closes to 300 yards ----
+at("guns", "10:30", state="firing"); lose("guns", "11:30", 6); lose("guns", "12:20", 5); at("guns", "12:30", state="line")
+for id in ("advance", "gordon"): fire(id, "10:30", "10:50")
+for id in ("us39", "bunch", "allison", "mcmurry"): fire(id, "10:31", "10:45")
+for id, (u, b) in LINE1.items(): mv(id, "11:25", "11:35", slot(P['line2'], FACE, u, b), h=FACE)
+for id in ("advance", "gordon", "us39", "bunch", "allison", "mcmurry"): fire(id, "11:45", "12:28")
+for id in RS_WALL: at(id, "10:32", state="firing"); down_to(id, "12:30", 0.9)
+# Coffee's Indians take the bank round the toe; Hammond's rangers go round to the east bank opposite the upper end of
+# the wall; Bean takes forty men round by the west bank and over to the island
+mv("cherokee", "10:32", "11:00", ((P['bank_w'][0] + P['bank_e'][0]) / 2, -828), h=0)
+mv("cherokee_x", "10:34", "11:00", (-480, -880), h=0)
+mv("russell", "10:34", "11:00", (-430, -890), h=0)
+mv("creeks", "10:36", "11:00", (-120, -805), h=350)
+walk("hammond", "10:32", (100, -900), (450, -500), (430, -100), P['hammond'], kmh=3.6, h=230)
+walk("bean", "10:31", (-900, -800), (-850, -200), (-650, 150), (-470, 230), kmh=4.8, h=90)
+mv("bean", "10:56", "11:04", P['bean_island'], h=90, moving="column")
+fire("hammond", "11:05", "11:20")
+
+# ---- 12:00: the Cherokee swim for the canoes and cross; Tohopeka burns ----
+for id in ("cherokee_x", "russell"):
+    mv(id, "11:52", "11:58", (P['launch'][0] + (40 if id == "russell" else 0), P['launch'][1] + 10), h=0)
+    mv(id, "12:00", "12:10", (P['landing'][0] + (40 if id == "russell" else 0), P['landing'][1]), h=10, moving="column")
+    mv(id, "12:10", "12:16", (P['tohopeka'][0] + (60 if id == "russell" else 0), P['tohopeka'][1] + 20), h=20, moving="charge", state="firing")
+fire("town", "12:06", "12:14", after="retreat")
+mv("town", "12:14", "12:26", (-300, -380), (-150, -120), h=200, moving="retreat", state="firing", strength=80)
+mv("cherokee_x", "12:17", "12:27", (-358, -361), (-220, -190), h=40, moving="line", state="firing", strength=185)
+mv("russell", "12:17", "12:27", (-300, -400), (-150, -260), h=30, moving="line", state="firing")
+mv("hillabee", "12:18", "12:22", (-60, -60), h=220, state="firing")
+# Coffee posts a third of his men round the bend once the Indians have crossed: Brown on the west bluff, part of
+# Dyer's on the east bank
+walk("brown", "12:15", (-900, -800), P['post_bluff'], kmh=6, h=80)
+walk("dyer_bank", "12:15", (100, -900), (400, -600), P['post_east'], kmh=6, h=270)
+
+# ---- 12:30: the storm. Eight minutes muzzle to muzzle at the port-holes, then over the works ----
+W_SLOT = dict(allison=0.14, bunch=0.33, advance=0.46, us39=0.66, mcmurry=0.9, gordon=0.9)
+for id, f in W_SLOT.items(): mv(id, "12:30", "12:34", WALL(f, 14 + (30 if id == "gordon" else 0)), h=FACE, moving="charge", state="firing")
+lose("us39", "12:38", 40); lose("allison", "12:38", 6); lose("bunch", "12:38", 6); lose("mcmurry", "12:38", 5)
+for id, f in W_SLOT.items(): mv(id, "12:40", "12:50", WALL(f, -100 + (30 if id == "gordon" else 0)), h=FACE, moving="charge", state="line", **({"strength": strength("us39") - 32} if id == "us39" else {}))
+mv("cheatham", "12:36", "12:50", WALL(0.5, 60), h=FACE)
+mv("copeland", "12:40", "12:58", WALL(0.75, 40), h=FACE)
+# The Red Sticks leave the wall and go down the peninsula into the brush and timber, and to the banks
+RS_BACK = dict(oakchaya=(-150, -20), newyaucau=(-220, -110), oakfuskee=(-110, -160), eufaula=(10, -150), fishponds=(70, -80), hillabee=(-150, -200), town=(-260, -300))
+for id, p in RS_BACK.items(): mv(id, "12:40", "12:52", p, h=FACE, moving="retreat", state="rout", strength=round(strength(id) * 0.85))
+fire("cherokee_x", "12:40", "13:00"); fire("russell", "12:40", "13:00")
+
+# ---- 13:00 to 15:30: down the peninsula to the banks. Not one would ask for quarter; those who swam were shot from
+# the island and both shores ----
+RS_BANK = dict(oakchaya=(-200, 30), newyaucau=P['last_stand'], oakfuskee=(-600, -450), eufaula=(80, -250), fishponds=(170, -30), hillabee=(-300, -650), town=(-350, -690))
+for id, p in RS_BANK.items():
+    mv(id, "13:00", "14:00", p, h=heading(RS_BACK[id], p), moving="rout", state="line", strength=round(BASE[id][6] * 0.5))
+    down_to(id, "15:30", 0.66 if id == "newyaucau" else 0.33)
+mv("us39", "13:00", "14:00", (-150, -180), h=215); mv("us39", "14:00", "15:00", (-358, -361), h=230)
+mv("bunch", "13:00", "14:00", (-60, -140), h=215); mv("bunch", "14:00", "15:00", (-250, -480), h=220, strength=strength("bunch") - 9)
+mv("advance", "13:02", "14:00", (-40, -240), h=210); mv("advance", "14:00", "15:00", (-200, -560), h=215)
+mv("allison", "13:00", "14:00", (-180, 20), h=230); mv("allison", "14:00", "15:00", (-330, -60), h=230, strength=strength("allison") - 9)
+mv("mcmurry", "13:00", "14:00", (90, -120), h=200); mv("mcmurry", "14:00", "15:00", (20, -300), h=200, strength=strength("mcmurry") - 7)
+mv("gordon", "13:00", "13:50", (130, -20), h=190); mv("gordon", "14:00", "15:00", (-50, -420), h=210)
+mv("copeland", "13:05", "14:15", (40, -200), h=210); mv("copeland", "14:15", "15:30", (-150, -550), h=220, strength=strength("copeland") - 8)
+mv("cherokee_x", "13:05", "14:00", (-300, -330), h=200); mv("cherokee_x", "14:00", "15:30", (-420, -560), h=210, strength=BASE["cherokee_x"][6] - 54)
+mv("russell", "13:05", "14:00", (-180, -420), h=200); mv("russell", "14:00", "15:30", (-250, -620), h=200, strength=BASE["russell"][6] - 12)
+for id in ("cherokee", "creeks", "bean", "hammond", "brown", "dyer_bank"): fire(id, "12:50", "15:30")
+lose("creeks", "15:30", 16)
+
+# ---- 15:30 to 18:15: the last stand under the bluff. The flag is fired on; a gun is brought up to little effect;
+# torches are thrown down the steeps and the brush burns ----
+fire("newyaucau", "15:32", "16:45")
+mv("allison", "15:30", "15:40", (-360, -70), h=225, state="firing"); at("allison", "16:45", state="line")
+mv("us39", "15:30", "15:45", (-420, -320), h=355, state="firing"); at("us39", "16:45", state="line")
+walk("guns", "15:35", (-120, 120), (-260, -40), kmh=2.5, h=230, state="line"); fire("guns", "16:10", "16:35")
+down_to("newyaucau", "16:45", 0.4); down_to("newyaucau", "18:00", 0.13); down_to("newyaucau", "18:30", 0)
+for id in RS_BANK:
+    if id != "newyaucau": down_to(id, "18:30", 0)
+for id in RS_BANK: at(id, "18:35", state="hidden")
+
+# ---- 18:20 to 19:00: Coffee is called in, rides round by Newyaucau, crosses above the bend and joins the army ----
+RIDE = [(450, -500), (450, -100), (480, 150), (750, 450), (860, 560)]
+JOIN = dict(dyer=(400, 700), dyer_bank=(330, 640), brown=(470, 770), hammond=(290, 580))
+walk("brown", "18:20", (-900, -800), (-420, -1080), (100, -900), *RIDE, kmh=8)
+walk("dyer", "18:30", (100, -900), *RIDE, kmh=6)
+walk("dyer_bank", "18:36", (450, -200), *RIDE[2:], kmh=5)
+walk("hammond", "18:38", *RIDE[2:], kmh=3)
+for id, p in JOIN.items():
+    arr = walk(id, plus(KEYS[id][-1]["t"], 1), P['coffee_cross'], kmh=4, state="column")
+    walk(id, plus(arr, 1), p, kmh=4, h=200)
 
 # ---- assemble ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 TOP = {"infantry": 6, "light_infantry": 6, "militia": 6, "riflemen": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
 units = []
-for id, side, short, name, commander, type, strength, extra in OOB:
-    ks = KEYS[id]
-    for a, b in zip(ks, ks[1:]):
-        assert sec(b["t"]) > sec(a["t"]), (id, a["t"], b["t"])
-        moved = (a["x"], a["y"]) != (b["x"], b["y"])
-        assert not (moved and a.get("state", carried(id, "state")) != "hidden" and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
-    vis = [k for k in ks]
-    state = "line"
-    for i, k in enumerate(ks):
+for id, side, short, name, commander, type, men, extra in OOB:
+    ks, state, prev = KEYS[id], "line", None
+    for k in ks:
         state = k.get("state", state)
         assert state == "hidden" or on_land((k["x"], k["y"])), (id, k["t"], (k["x"], k["y"]), z(k["x"], k["y"]), "off the map or in the river")
-        if i and state != "hidden" and ks[i - 1].get("state", "") != "hidden":
-            a = ks[i - 1]; kmh = math.dist((a["x"], a["y"]), (k["x"], k["y"])) / (sec(k["t"]) - sec(a["t"])) * 3.6
-            assert kmh <= TOP[type], (id, a["t"], k["t"], f"{kmh:.1f} km/h")
-    units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
+        if prev:
+            a, was = prev; dt = sec(k["t"]) - sec(a["t"]); moved = (a["x"], a["y"]) != (k["x"], k["y"])
+            assert dt > 0, (id, a["t"], k["t"], "keys out of order")
+            if was != "hidden" and state != "hidden":
+                assert not (moved and dt > 3 * 3600), (id, a["t"], k["t"], "a march leg over three hours")
+                kmh = math.dist((a["x"], a["y"]), (k["x"], k["y"])) / dt * 3.6
+                assert kmh <= TOP[type], (id, a["t"], k["t"], f"{kmh:.1f} km/h")
+        prev = (k, state)
+    units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=men, keys=ks, **extra))
 
 CHAPTERS = [
     (START, "The bend of the Tallapoosa", "Tohopeka, in a bend of the Tallapoosa.", [0, -100], 2600, 300, None),
@@ -195,12 +322,12 @@ events = [dict(t=t, title=a, text=b, at=at_, view=v, speed=s, **({"when": w} if 
 
 battle = dict(
     id="horseshoe-bend", name="Battle of Horseshoe Bend", date="1814-03-27", dateText="27 March 1814",
-    place="Tohopeka, in the Horseshoe Bend of the Tallapoosa River, Mississippi Territory (Alabama)",
+    place="Tohopeka, in the Horseshoe Bend of the Tallapoosa River, Alabama",
     origin=dict(lat=LAT0, lon=LON0), extent=3000, start=START, end=END, sunrise="05:55", sunset="18:16", speed=30, lapse=1800, menPerDot=5,
     water=WATER, terrainExaggeration=2, contourInterval=2, smoke=1, trees=dict(density=0.003, clear=CLEAR),
     wind=dict(x=0.4, y=0.3), view=dict(x=0, y=-100, width=3000),
     sides=dict(american=dict(name="Jackson's army, with Cherokee and Lower Creek allies", color="#27497f", light="#6f8fc4", dark="#12254a"),
-               redstick=dict(name="Red Sticks (Upper Creeks), Menawa", color="#a2421c", light="#d0805c", dark="#52200c")),
+               redstick=dict(name="Red Sticks (Menawa)", color="#a2421c", light="#d0805c", dark="#52200c")),
     features=features, units=units, events=events,
     sources=["Terrain: " + T["source"] + " at 10 m."],
 )
