@@ -760,14 +760,14 @@
     },
     {
      "t": "16:09",
-     "x": 1402,
+     "x": 1400.0,
      "y": 465,
      "h": 60,
      "state": "retreat"
     },
     {
      "t": "16:10",
-     "x": 1402,
+     "x": 1400.0,
      "y": 465,
      "h": 60,
      "state": "hidden"
@@ -916,20 +916,20 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:20",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:21:27",
+     "t": "14:21:26",
      "x": -1263,
      "y": -776,
      "h": 71,
@@ -943,14 +943,14 @@
      "state": "column"
     },
     {
-     "t": "14:24:57",
+     "t": "14:24:56",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "14:25:43",
+     "t": "14:25:42",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1059,20 +1059,20 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:22",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:23:27",
+     "t": "14:23:26",
      "x": -1263,
      "y": -776,
      "h": 71,
@@ -1086,14 +1086,14 @@
      "state": "column"
     },
     {
-     "t": "14:26:57",
+     "t": "14:26:56",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "14:27:43",
+     "t": "14:27:42",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1202,7 +1202,7 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
@@ -1263,41 +1263,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:40",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:42:25",
+     "t": "14:42:23",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "14:47:16",
+     "t": "14:47:15",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:48:15",
+     "t": "14:48:14",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "14:49:32",
+     "t": "14:49:31",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1356,41 +1356,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:47:25",
+     "t": "14:47:23",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "14:52:16",
+     "t": "14:52:15",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:53:15",
+     "t": "14:53:14",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "14:54:32",
+     "t": "14:54:31",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1456,41 +1456,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:50",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:52:25",
+     "t": "14:52:23",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "14:57:16",
+     "t": "14:57:15",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:58:15",
+     "t": "14:58:14",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "14:59:32",
+     "t": "14:59:31",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1571,41 +1571,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "14:57",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "14:59:25",
+     "t": "14:59:23",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "15:04:16",
+     "t": "15:04:15",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:05:15",
+     "t": "15:05:14",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "15:06:32",
+     "t": "15:06:31",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1657,20 +1657,20 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "15:05",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:07:22",
+     "t": "15:07:21",
      "x": -1263,
      "y": -776,
      "h": 71,
@@ -1691,7 +1691,7 @@
      "state": "column"
     },
     {
-     "t": "15:14:22",
+     "t": "15:14:21",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1722,41 +1722,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "15:00",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:02:25",
+     "t": "15:02:23",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "15:07:16",
+     "t": "15:07:15",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:08:15",
+     "t": "15:08:14",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "15:09:32",
+     "t": "15:09:31",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1794,20 +1794,20 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "15:08",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:10:22",
+     "t": "15:10:21",
      "x": -1263,
      "y": -776,
      "h": 71,
@@ -1828,7 +1828,7 @@
      "state": "column"
     },
     {
-     "t": "15:17:22",
+     "t": "15:17:21",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1866,20 +1866,20 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "15:12",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:14:22",
+     "t": "15:14:21",
      "x": -1263,
      "y": -776,
      "h": 71,
@@ -1900,7 +1900,7 @@
      "state": "column"
     },
     {
-     "t": "15:21:22",
+     "t": "15:21:21",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -1952,41 +1952,41 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
     },
     {
      "t": "15:15",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:17:26",
+     "t": "15:17:25",
      "x": -1263,
      "y": -776,
      "h": 71,
      "state": "column"
     },
     {
-     "t": "15:22:20",
+     "t": "15:22:19",
      "x": -985,
      "y": -676,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "15:23:19",
+     "t": "15:23:18",
      "x": -929,
      "y": -655,
      "h": 69,
      "state": "column"
     },
     {
-     "t": "15:24:37",
+     "t": "15:24:36",
      "x": -854,
      "y": -633,
      "h": 74,
@@ -2018,7 +2018,7 @@
    "keys": [
     {
      "t": "13:45",
-     "x": -1402,
+     "x": -1400.0,
      "y": -824,
      "h": 70,
      "state": "hidden"
@@ -2165,14 +2165,14 @@
     },
     {
      "t": "16:38",
-     "x": 1402,
+     "x": 1400.0,
      "y": 465,
      "h": 60,
      "state": "column"
     },
     {
      "t": "16:39",
-     "x": 1402,
+     "x": 1400.0,
      "y": 465,
      "h": 60,
      "state": "hidden"
@@ -2180,6 +2180,164 @@
    ]
   }
  ],
- "events": [],
- "sources": []
+ "events": [
+  {
+   "t": "13:45",
+   "title": "The Thames, 5 October 1813",
+   "text": "Perry beat the British squadron on Lake Erie on 10 September, and Procter left Sandwich on the 27th to fall back up the Thames. Harrison followed from Sandwich on 2 October with about 3,500 men. This morning the Americans took the boats that carried the 41st's spare ammunition, so the men have only what is in their pouches, and by noon the whole army was over the river at Arnold's Mill. At one o'clock the 41st, marching for Moraviantown, was within two miles of the village. It has halted on the road in a beech wood, the men sitting on logs.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 2800,
+   "speed": 30
+  },
+  {
+   "t": "14:00",
+   "title": "Across the road",
+   "text": "Stragglers from the boats say the enemy is within a mile with many horse. The 41st is ordered to form across the road and does so in confusion: a front line of something under 200 men in open order, from the river to the small swamp, the light company on its right; and the grenadiers and part of No. 1 company 200 yards back, the men behind trees, under Warburton. One 6-pounder stands on the road. The adjutant's state gives the 41st 367 of all ranks. Tecumseh's warriors hold the neck between the small swamp and the great one, about 500 by the modern count and over a thousand by Harrison's. They will wait two hours.",
+   "at": [
+    300,
+    -150
+   ],
+   "view": 1100,
+   "speed": 30
+  },
+  {
+   "t": "14:50",
+   "title": "The Kentuckians come up",
+   "text": "Johnson's advance takes a British waggoner, who says the enemy is formed about 300 yards ahead. Johnson and Maj. Suggett's spies go forward to look, and the mounted regiment halts and forms in order of battle between the river and the first swamp. Harrison comes up. Behind on the road comes the rest of his army, by his letter an aggregate something above three thousand: Governor Isaac Shelby's Kentucky volunteers and a detachment of the 27th U.S. Infantry. McAfee, who was there, put it at less than 2,500.",
+   "at": [
+    -350,
+    -400
+   ],
+   "view": 1900,
+   "speed": 30
+  },
+  {
+   "t": "15:10",
+   "title": "Harrison's order of battle",
+   "text": "Trotter's brigade of five hundred forms the front line, its right on the road and its left over the small swamp; King's brigade stands 150 yards behind it, and Chiles's waits in the road as the reserve. Desha's division, Caldwell's and Allen's brigades and Simrall's regiment, is bent back on the left to face the great swamp, and Shelby takes post at the angle. Col. Paul's 27th, about 120 regulars, takes the narrow strip between the road and the river. Maj. Wood's two 6-pounders come up the road; Harrison has no use for them.",
+   "at": [
+    -300,
+    -250
+   ],
+   "view": 1600,
+   "speed": 30
+  },
+  {
+   "t": "15:45",
+   "title": "A change of plan",
+   "text": "Maj. Wood reports the British drawn up in open order. Harrison gives up turning the warriors' right and orders the mounted regiment to charge the British line: 'The American backwoodsmen ride better in the woods than any other people.' Johnson said in 1834 that the charge was his own request. He finds room between the river and the swamp for one battalion only. His brother James takes the 1st Battalion at the British in four columns, and Johnson takes the 2nd through the small swamp against the warriors.",
+   "at": [
+    50,
+    -230
+   ],
+   "view": 1100,
+   "speed": 30
+  },
+  {
+   "t": "16:00",
+   "title": "The charge",
+   "text": "A few minutes before four Tecumseh passes along the British line and presses each officer's hand. About four o'clock the bugles sound. The 1st Battalion takes a distant volley and the horses at the heads of the columns recoil; a second volley; then the columns get moving and go through the front line. It falls back on the second line, which fires an irregular volley, and before a third round can be fired the horsemen break through its left. 'In one minute the contest in front was over,' Harrison wrote.",
+   "at": [
+    330,
+    -260
+   ],
+   "view": 650,
+   "speed": 5,
+   "when": "4 PM"
+  },
+  {
+   "t": "16:02",
+   "title": "The Forlorn Hope",
+   "text": "On the left Johnson rides ahead of the 2nd Battalion along the neck between the swamps with twenty men, William Whitley among them. The warriors hold their fire till the heads of the columns are within a few paces. The advance is nearly all cut down, fifteen of the twenty by the park's count, and Johnson is hit in the hip and thigh. He orders his men to dismount and fight on foot.",
+   "at": [
+    120,
+    -110
+   ],
+   "view": 550,
+   "speed": 5
+  },
+  {
+   "t": "16:04",
+   "title": "The 41st lays down its arms",
+   "text": "The horsemen wheel and fire into the rear of the British lines, and the 41st lays down its arms. The gun is taken without firing: loaded and laid, Procter wrote, without a single round of ammunition, by Richardson. Three Americans are wounded here. Procter, behind the second line, rode off with his staff and the dragoons at the very start of the action; he wrote that he tried to rally the men first. About fifty get away through the wood, with Lt. Bullock the only officer among them.",
+   "at": [
+    491,
+    -230
+   ],
+   "view": 550,
+   "speed": 5
+  },
+  {
+   "t": "16:12",
+   "title": "Tecumseh falls",
+   "text": "On the neck a fierce fight goes on for seven or eight minutes. Shelby sends up part of Donaldson's regiment, and the warriors further right come forward against the angle and for a moment make an impression on it. Then Tecumseh is killed, at the point Johnson charged, and the left of the warriors' line gives way into the great swamp. Who killed him is not known: Johnson, Whitley and Pte. David King each have a claim. Nor is the place he fell; Lossing's guide in 1860 refused to show him the spot.",
+   "at": [
+    60,
+    -90
+   ],
+   "view": 750,
+   "speed": 5
+  },
+  {
+   "t": "16:15",
+   "title": "The fight along the swamp",
+   "text": "Maj. Thompson takes command of the 2nd Battalion; Johnson has been carried off. A scattering, running fire goes on along the swamp in front of Desha's division, with occasional remissions, for nearly half an hour, as Oshawahnah's warriors hold its edge. Shelby orders Simrall's regiment up on their right and King's brigade up to the front line; neither arrives before the warriors go. On the British right the light company, cut off, tries to get away through the wood, comes out on the road, sees the prisoners and the horsemen coming back, and about twenty of them give up to Shelby.",
+   "at": [
+    -150,
+    -20
+   ],
+   "view": 1500,
+   "speed": 20
+  },
+  {
+   "t": "16:30",
+   "title": "After Procter",
+   "text": "At fully half past four, by Young, Maj. Payne and about sixty men ride after Procter. They go six miles past Moraviantown, and a few go on till dark and take Procter's carriage and his papers. Procter himself escapes, in Harrison's words by the fleetness of his horse. Six brass guns are taken at the head of the town, three of them trophies of Saratoga and Yorktown that Hull had given up at Detroit.",
+   "at": [
+    851,
+    150
+   ],
+   "view": 1500,
+   "speed": 20,
+   "when": "4:30 PM"
+  },
+  {
+   "t": "16:50",
+   "title": "The field at dusk",
+   "text": "Harrison counts 12 British killed and 22 wounded, 601 regulars taken with those caught in the boats and the pursuit, and 33 warriors found upon the ground; his own loss 7 killed and 22 wounded, five of whom have since died. McAfee gives the mounted regiment alone 17 killed and 30 wounded. Moraviantown is burnt on the 7th, and Procter is court-martialled. Tecumseh's confederacy ends with him.",
+   "at": [
+    0,
+    -100
+   ],
+   "view": 2800,
+   "speed": 30
+  }
+ ],
+ "outcome": {
+  "result": "American victory: the 41st taken and Tecumseh killed",
+  "losses": [
+   [
+    "american",
+    "29 by Harrison's letter: 7 killed and 22 wounded, five of whom died. McAfee's journal has 10 killed and 35 wounded, and his history 17 killed and 30 wounded in the mounted regiment alone; the park's panels give 12 killed and 17 wounded."
+   ],
+   [
+    "british",
+    "Harrison: 12 British killed, 22 wounded and 601 regulars taken, counting men caught in the boats and in the pursuit; Bullock: 12 of the 41st killed and 36 wounded. The British return lists 634 of all ranks lost in the retreat and the action. Harrison found 33 warriors dead upon the ground; a British count gives 16 with Tecumseh."
+   ]
+  ],
+  "note": "About fifty men of the 41st got away through the wood with Lt. Bullock. The clock times are officers' watches and later memory, good to about a quarter of an hour."
+ },
+ "sources": [
+  "William Henry Harrison to the Secretary of War, Detroit, 9 October 1813, in Logan Esarey, ed., <a href='https://archive.org/details/governors-messages-and-letters-harrison-v-2' target='_blank'><i>Messages and Letters of William Henry Harrison</i></a>, vol. II (Indiana Historical Commission, 1922), pp. 557-565: the march, Arnold's Mill by nine and the crossing by twelve, the order of battle, the open order, the charge, the returns.",
+  "Procter to de Rottenburg, 23 October and 16 November 1813; Prevost to Bathurst, 30 October; the General Order of 24 November, in William Wood, ed., <a href='https://archive.org/details/publicationsofch02unse' target='_blank'><i>Select British Documents of the Canadian War of 1812</i></a>, vol. II (Champlain Society, 1923), pp. 294-296 and 322-341.",
+  "John Richardson, <a href='https://archive.org/details/in.ernet.dli.2015.168702' target='_blank'><i>War of 1812</i></a> (1842), ed. A. C. Casselman (Toronto, 1902), ch. XI, pp. 204-242, with Lt. Richard Bullock's letter of 6 December 1813 and an officer's memoranda of 3 to 5 October: one o'clock, the forming, the 41st's state in the field, the two lines, the light company, four o'clock. Richardson, a volunteer of 16 in the light company, wrote 29 years later.",
+  "Robert B. McAfee, <a href='https://archive.org/details/historyoflatewar00mcafe' target='_blank'><i>History of the Late War in the Western Country</i></a> (Lexington, 1816), pp. 412-430, by a captain in Johnson's regiment: the swamps, the waggoner, the two battalions, the fire at a few paces, the seven or eight minutes, the half hour along the swamp.",
+  "Benson J. Lossing, <a href='https://archive.org/details/pictorialfieldbo00lossuoft' target='_blank'><i>The Pictorial Field-Book of the War of 1812</i></a> (1868), pp. 549-561, with his map and his visit of 1860. Bennett H. Young, <a href='https://archive.org/details/battleofthamesin00youn' target='_blank'><i>The Battle of the Thames</i></a> (Filson Club, 1903): the Kentucky regiments, the Forlorn Hope, half past four. Katherine B. Coutts, 'Thamesville and the Battle of the Thames', Ontario Historical Society <i>Papers and Records</i> IX (1910): the lots and the relics.",
+  "The Tecumseh Parkway interpretive panels (Municipality of Chatham-Kent), the Historic Sites and Monuments Board and Ontario Heritage Trust plaques, as transcribed with their positions at the <a href='https://www.hmdb.org/m.asp?m=71410' target='_blank'>Historical Marker Database</a>; Carl Benn's background paper for the Ontario Heritage Trust (2013). Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_the_Thames' target='_blank'>Battle of the Thames</a> (read 29 November 2026), for Sugden's and Antal's figures; their books were not consulted.",
+  "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Resampled to 10 m. The surface model's modern woodlots and buildings are taken down to the plain, and the swamps, long drained, are lowered a little so the contours draw their edges. The river and the Longwoods Road from OpenStreetMap contributors (ODbL), with the monument. The road round the bend follows the lot fronts of the Gore of Zone in the Ontario lot fabric: contains information licensed under the Open Government Licence - Ontario. Sunrise and sunset computed for the place and date, in local mean time.",
+  "What is reconstructed: no mark on the field dates from 1813. The British front line is placed across the old road at the corner of Lots 4 and 5, where the relics were found, from Harrison's two to three hundred yards to the swamp and Young's straight thousand feet of road; it could stand 250 m either way along the road, and the British distances to Moraviantown would put it nearer the monument or beyond it. The second line is Bullock's 200 yards behind. The small swamp and the great swamp's edge are drawn from Harrison, McAfee and Lossing's map, within 150 to 200 m. The American lines, the order the brigades came up, and every clock time but one o'clock, four and half past four are placed from the sources' distances and durations. The 41st is split into its two lines and the light company, the warriors into Tecumseh's 200 and Oshawahnah's 300, and the mounted regiment's 950 into its battalions, by estimate; the other Kentucky regiments are an even share of Harrison's 3,000. The mounted men who fought on foot are still drawn as horse."
+ ]
 }
