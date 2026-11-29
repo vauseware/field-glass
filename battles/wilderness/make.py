@@ -175,7 +175,7 @@ features = [
     dict(type="road", name="to Orange Court House", pts=PL[1:3], **label_on(PL[1], PL[3], 110)),
     dict(type="road", name="to Parker's Store", pts=PS_ROAD[3:5], **label_on(PS_ROAD[3], PS_ROAD[5], 110)),
     dict(name="to Germanna Ford", at=[GP[1][0] + 520, GP[1][1] - 120]),
-    dict(name="to Chancellorsville", at=[E_TP[0] + 50, E_TP[1] + 150]),
+    dict(name="to Chancellorsville", at=[2450, 1600], rot=-22),  # clear of the scale of feet in the corner
     # the works, as they were thrown up
     dict(type="works", pts=[(-2319, 1494), (-2620, 1980), (-3070, 2630)], **{"from": A("14:30")}),
     dict(type="works", pts=EWELL_N[:4], **{"from": A("09:00")}),
@@ -199,14 +199,12 @@ features = [
     dict(name="Wilderness Tavern", at=[TAVERN[0] + 80, TAVERN[1] + 60]),
     dict(name="Grant's headquarters", at=[P['grant_hq'][0] - 260, P['grant_hq'][1] + 130]),
     dict(name="Chewning farm", at=[CHEWNING[0], CHEWNING[1] + 60]),
-    dict(name="Widow Tapp's field", at=[TAPP[0] - 300, TAPP[1] + 230]),
+    dict(name="Widow Tapp's field", at=[TAPP[0] - 250, TAPP[1] + 180]),
     dict(name="Tapp house (about here)", at=[P['tapp_house'][0] + 40, P['tapp_house'][1] + 60]),
-    dict(name="Poague's guns (about here)", at=[P['poague'][0] - 250, P['poague'][1] - 120]),
+    dict(name="Poague's guns (about here)", at=[P['poague'][0] - 300, P['poague'][1] - 170]),
     dict(name="Parker's Store", at=[PARKER[0], PARKER[1] + 60]),
     dict(name="Gordon's field (about here)", at=[P['gordon_field'][0], P['gordon_field'][1] + 220]),
     dict(name="Barlow's high ground (about here)", at=[P['barlow_hill'][0] + 250, P['barlow_hill'][1] - 380]),
-    dict(name="Longstreet wounded", at=[P['longstreet'][0] - 330, P['longstreet'][1] + 30]),
-    dict(name="Wadsworth falls", at=[P['wadsworth'][0], P['wadsworth'][1] + 130]),
 ]
 for f in features:
     if "at" in f: assert on_land(f["at"]) and on_map(f["at"], 50), (f.get("name"), f["at"], "a label off the map or off the land")
@@ -863,6 +861,8 @@ def march_off(id, t0, pts, gone):  # at a walk along pts from t0; hidden on reac
     else: ks.append(K(fmt(t + 60), pts[-1], state="hidden"))
     keys(id, ks)
 SOUTH = lambda a: pike(a, TAVERN) + TAVERN_TO_JUNCTION + brock(JUNCTION, SE_BR)
+for i, id in enumerate(("leonard", "denison", "stone", "rice", "baxter")):  # the V Corps brigades already on the Brock Road go first
+    march_off(id, plus(C("20:30"), 6 * i), brock(last(id), SE_BR), SE_BR)
 for i, id in enumerate(("cutler", "mccandless", "fisher", "sweitzer", "ayres", "bartlett", "wainwright")):
     a = last(id); onto = min(TP, key=lambda p: math.dist(p, a))
     march_off(id, plus(C("20:30"), 8 * i), [onto] + SOUTH(onto), SE_BR)
@@ -890,6 +890,7 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     for k in ks:
         state = k.get("state", state)
         assert state == "hidden" or on_land((k["x"], k["y"])), (id, k["t"], (k["x"], k["y"]), "off the map or off the land")
+    if type == "infantry": extra = dict(ranks=4, **extra)  # the brigades fought in two lines of regiments, so four ranks deep
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 
 # Chapters: (time, title, text, camera centre, metres across, playback speed, clock time the sources record or None).
