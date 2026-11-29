@@ -550,8 +550,84 @@ for id, side, short, name, commander, type, strength, extra in OOB:
 assert not BAD, "\n".join(map(str, BAD))
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
+# `when` holds a clock time the sources record; without one the card gives the nearest hour. Times are Allied; Hesse's
+# German clock is an hour ahead and is quoted only after an hour is taken off.
 CHAPTERS = [
-    ("00:00", "Midnight on the Marne", "The US 3rd Division holds the south bank of the Marne from Château-Thierry to the Surmelin.", [0, 0], 9000, 60, "midnight"),
+    ("00:00", "Midnight on the Marne", "The US 3rd Division, Major General Joseph T. Dickman, holds the south bank of the Marne east of Château-Thierry. "
+     "Here the 38th Infantry, Colonel Ulysses G. McAlexander, holds from Mézy station to the river 600 metres west of Varennes and the Surmelin valley behind it; the 30th from Mézy to Fossoy; the 7th beyond. "
+     "Each has outposts on the river and the railway, the Aqueduct Line on the slope and the Woods Line on the plateau, in rifle pits and shallow trenches. "
+     "On the right the French 125th Division holds the Jaulgonne loop, with four companies of the US 28th Division in its railway trenches. "
+     "The French learned the date on 11 July and the hour from prisoners taken on the evening of the 14th. At 11.45 p.m. the American guns opened a counter-preparation on the river and the roads to it, for half an hour.", [0, 0], 9000, 60, "midnight"),
+    ("00:10", "Ten past midnight", "At 12.10 the German guns open, as scheduled; prisoners will speak of eighty-four batteries on the Surmelin valley. "
+     "Rapid fire runs until about 1.55, then a moderately heavy schedule, with tear and sneezing gas on the forward areas and lethal gas on the supports and reserves. "
+     "The 38th has its masks on by 12.15 and goes to slit trench and splinter-proof; its river platoons, 50 yards from the enemy, are untouched. "
+     "The 30th's 2nd Battalion is caught at the south edge of the Bois d'Aigremont on its way to relieve the 1st, and the 7th has two battalions in one battalion's shelter. "
+     "On the north bank the counter-preparation has caught a battalion of the 398th in the open and dispersed over half of it.", [0, 0], 9000, 300, "12.10 a.m."),
+    ("01:50", "Boats and footbridges", "At 1.50 the Germans begin building bridges and ferries. About two there is a sudden increase of machine-gun and rifle fire along the river, and at 2.10 the first German infantry set foot on the south bank. "
+     "They come down to the river in the dark at five places: the 398th opposite Company B, 30th; the 6th Grenadiers both sides of Mézy; the 5th Grenadiers at the Jaulgonne loop; the 175th over its east side; the 128th against the French. "
+     "The 5th Grenadiers' I Battalion is caught on the narrow path down to the river and leaves its pontoons 100 metres short of the Marne; Companies E and H beat off and destroy the boats, H more than twenty boat loads. "
+     "The crossing places are drawn about here.", [-500, 2000], 6500, 120, "1.50 a.m."),
+    ("02:40", "The grenadiers at Mézy", "Grenadier Regiment 6 crosses on both sides of Mézy, on the front of Company G, 38th, and Company C, 30th, in boats and on a light floating footbridge before Company G. It is on the south bank by 2.40 and takes most of Mézy before dawn. "
+     "Half of each river company of the 38th is on the bank and half on the railway; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. "
+     "At three McAlexander tells the brigade: 'No rifle fire thus far. Hvy. shelling from midnight on. All wire communications cut.' "
+     "By 3.30 the grenadiers lie at the foot of the railway fill east of the station. Company G's second platoon, Lieutenant Mercer M. Phillips, killed, is fought out to a man; its third and fourth hold the forward edge.", [-900, 1600], 2500, 60, "2.40 a.m."),
+    ("03:50", "The barrage moves", "At 3.50 the German rolling barrage starts from the railway, 100 metres in three minutes. Only the 175th is ready to follow it, and the 6th Grenadiers lose it. "
+     "Company E's flank had touched the French 131st until four; now the French fall back. "
+     "At four the I Battalion of the 47th crosses on its bridge at the east end of the Mont-Saint-Père island. Company C, 30th, stops it 200 metres south of the river, and the survivors go back to the north bank. "
+     "Its III Battalion, sent to a ferry west of Mézy, never reaches it: machine guns at Mézy and the ruined bridge scatter it in the woods north of Chartèves.", [-1600, 1500], 4000, 60, "3.50 a.m."),
+    ("04:15", "Companies G and H", "At 4.15 Companies G and H counter-attack the grenadiers and drive them back across the river; the remnants reach the north bank at five. "
+     "Platoons of H go toward Mézy and come back with 42 prisoners. Captain Jesse W. Wooldridge's sweep between the railway and the river drives 185 over the line, and Sergeant Nunley's from the right brings in 76. "
+     "From 4.15 the American guns fire again by quarter-hours until broad daylight. Company G loses half its men this day.", [-700, 1500], 2500, 60, "4.15 a.m."),
+    ("04:30", "Behind Company E", "At four the 5th Grenadiers' Fusilier Battalion, over in two pontoons below Jaulgonne and through Varennes station after a short fight, comes along the road round the foot of the hill east of Moulins, behind Company E, with the II Battalion after it. "
+     "At 4.30 Company F, Captain Thomas C. Reid, goes down the hill to meet them, Lieutenant Ralph Eberlin and then Lieutenant Carl C. Cramer leading the bayonet charges, and after several counter-attacks holds the hillside. "
+     "Kurt Hesse of the 5th Grenadiers saw them come: 'in the high grain field, one can see storm columns advance, dressed in brown - Americans! ... Our men come running back.'", [450, 1300], 3000, 60, "4.30 a.m."),
+    ("05:00", "From the railway", "By five the 398th is on the railway with both flanks open; it has overrun the forward platoons of Company B, 30th. The 30th's machine guns still hold by the destroyed bridge below Mont-Saint-Père and on the railway west of Le Ru Chailly farm. "
+     "Shortly after five it attacks from the railway: its 1st Battalion south against the 30th and 7th, its 2nd and 3rd south-east toward the woods. "
+     "The platoons of Companies I and F, 7th, under Lieutenants E. W. Gray and A. H. Baker, are destroyed where they stand on the railway by Le Ru Chailly. "
+     "About five an artillery observer reports the enemy crossing at Gland and Mézy; nothing crossed at Gland.", [-2200, 300], 3500, 60, "5 a.m."),
+    ("05:15", "The ridge", "On the crest east of Moulin Ruiné the 175th presses south. As soon as it is light Company F can see German boats crossing in front of Marcilly and Barzy. "
+     "At 5.15 Company B, 38th, calls in its working details round Paroy. The enemy is seen coming out of the wood north-east of Paroy, and Company B, with part of Company D, takes position south of Launay in a fire fight. "
+     "About 5.45 both captains see French and American machine-gunners falling back along the hill east of the Paroy-Launay road.", [900, -300], 4500, 60, "5.15 a.m."),
+    ("07:00", "Three fronts", "At 5.55 the battalion orders B and D to the Aqueduct Line; the order reaches them about 6.55, and they move out about seven through Paroy. "
+     "McAlexander has been committing his 3rd Battalion since six. It holds the Woods Line north and north-east of Connigis, and in the forenoon drives off Germans who have got into the ravine east of Launay. "
+     "At eight he tells the brigade: 'Send reserves soon as possible. My lines have held but those on both flanks are reported to have withdrawn.' At 8.30: 'Captured few hundred Germans. Protect my flanks.' "
+     "About eight the Pennsylvania companies try to fight their way back to their brigade, 3.5 km south; most are killed or taken.", [500, -600], 5500, 120, "about 7 a.m."),
+    ("08:45", "The 47th crosses", "At 8.10 the 47th's II and III Battalions are sent over the Mont-Saint-Père bridge to enter the line between the 6th Grenadiers and the 398th. The Germans do not yet know that the 6th Grenadiers have been thrown back across the river. "
+     "About 8.45 the II Battalion crosses and makes for the railway, reaching out east for the 6th Grenadiers and west for the 398th; the III does not cross. "
+     "About eight the 30th's platoon in Mézy, its Stokes mortars and machine guns came out of the village to the railway between the station and the road from the south.", [-1700, 1500], 3000, 60, "about 8.45 a.m."),
+    ("09:00", "Stopped at Fossoy", "The 398th's 1st Battalion outflanks Le Ru Chailly farm, and by nine it is stopped at the northern edge of Fossoy and the woods to the east by Companies I and F of the 7th. The 7th holds from the highway east of Fossoy round the village to the railway embankment north-west of it. "
+     "The 2nd and 3rd Battalions stop a short distance in front of Companies D, K and A, 30th. Patrols reach the woods east of Fossoy and south of La Herbennerie, and the woods north of Crézancy, which Company D had left believing itself outflanked; a German company of about forty gets into Crézancy. "
+     "By nine the 398th's attack is over. The 3rd Battalion, 4th Infantry, less Company I, is put on the march to the Bois d'Aigremont.", [-2300, -200], 3500, 120, "9 a.m."),
+    ("10:30", "Behind Mézy", "At 10.30 McAlexander: 'Div. Comdr. orders counter attack by all units. Co. K cover ground between Aqueduct and St. Eugene-Crezancy road. Co. I north thru Surmelin Valley.' "
+     "About then Wooldridge, with scarcely a score of unwounded men, joins the 30th's detachment by the station: thirty riflemen under Lieutenant Marsh, twelve Stokes mortarmen under Lieutenant Winant, and his own cooks and clerks. "
+     "Behind rock piles just back of Mézy they break an attack from the left rear by a body he puts at 300, and are fired on from a wood 800 yards behind them that the Germans had fortified that morning.", [-1000, 1100], 2500, 60, "about 10.30 a.m."),
+    ("10:37", "Moulin Ruiné", "In the forenoon Companies B and D counter-attack the 175th near Moulin Ruiné and clear that part of the division's sector. Major Harry J. Keeley finds Captain William Freihoff with both about 300 yards east of it, two machine guns taken; one history puts the attack at nine and its prisoners at about 400. "
+     "By 10.37 the German 36th Division's right has been driven back to a line from Moulin Ruiné to the west edge of Varennes and north-west to the river, and its reserves are ordered west from Reuilly and Sauvigny. "
+     "Keeley calls B and D back to the Aqueduct Line, facing east and south-east, by 12.15. One German company under Lieutenant Oberg goes 4 km up the east slope of the Surmelin valley and holds out until evening.", [1100, 900], 3500, 60, "10.37 a.m."),
+    ("11:00", "Back to the railway", "Shortly before eleven Major Fred L. Walker, believing his river platoons destroyed, orders the 1st Battalion, 30th, back to the Bois d'Aigremont, and Company K goes back to the Woods Line. "
+     "At eleven the 398th is struck on both flanks from Mézy and Fossoy and goes back to the railway, which it holds by two, leaving machine guns at Le Ru Chailly farm. "
+     "The 30th's platoons still on the bank, taken in the rear and fired on by their own guns, come away with Lieutenant James H. Gay: they take a large detachment of the 47th on the railway west of Mézy and another party in the fields south of it, about 150 prisoners with a major among them.", [-2000, 800], 4000, 120, "11 a.m."),
+    ("12:15", "Noon", "About 12.15 the 47th's II Battalion is on the railway west of Mézy, its left company turned to face the village, in touch with the 398th. B and D are back on the Aqueduct Line facing east. "
+     "At noon the French 73rd Division is ordered to counter-attack from behind the 3rd Division, north-east across the Surmelin.", [0, 0], 9000, 300, "about 12.15 p.m."),
+    ("14:20", "Hold them to the high ground", "At 2.15 the 1st Battalion, 38th, is told to put a company on the west bank of the Surmelin north of Crézancy, facing east; Company D goes, and holds until about eight. Companies I and K turn to face east along the creek. "
+     "At 2.20 McAlexander to Major Guy I. Rowe: 'Withdraw to Aqueduct line and place two Cos. along Surmelin between Moulin and Paroy in conjunction with K, the other Cos. to face E. and N. to prevent infiltration and hold enemy to high ground till night.' "
+     "At 2.50 the 36th Division puts all three battalions of the 175th in line and the 10th Landwehr Division's 372nd Infantry is ordered over the river at Passy.", [600, 300], 5500, 120, "2.20 p.m."),
+    ("15:00", "The Bois d'Aigremont", "At three, by the Battle Monuments Commission, or one by the regiment's own history, the 1st Battalion, 7th Infantry, attacks from Grèves farm through the Bois d'Aigremont toward Fossoy and Mézy. Shellfire breaks it up in the wood; Captain Newell B. Fiske is killed at the head of Company B, and two companies reach Fossoy after dark. "
+     "All afternoon the 36th Division attacks the 38th's right flank with three regiments in line, and cannot take the west slope of the high ridge south of Varennes. "
+     "Company M faces east toward Les Étangs farm and beats off an attack when the French lose the farm; Company L fights in the ravine east of Launay.", [-2100, -2200], 4000, 120, "3 p.m."),
+    ("16:30", "Off the river", "About 4.30 the 38th's river companies come away in two groups at once. Company H, then Company G, go south along the Surmelin to the stream near Paroy, with the 30th's detachment and Stokes mortars, which have held the southern outskirts of Mézy against the 47th until now. "
+     "Company E goes up the slope east of Moulins to B and F. By now the regiment has fought on its front and both flanks. "
+     "Late in the afternoon Company A, 30th, leaves its wood for the reserve, and the Aqueduct Line in the 30th's sector is empty.", [0, 500], 4000, 60, "about 4.30 p.m."),
+    ("18:30", "The order to go back", "At 6.30 the German command cancels the attack its two divisions were to make at 9.30 to take the Surmelin valley: the 36th Division is to organize for defence and the 10th to go back over the Marne. The 5th Grenadiers hold the woods at the Surmelin's mouth north-east of Moulins. "
+     "At seven the 47th's III Battalion crosses and occupies Mézy, and its II puts an outpost in the woods north of Crézancy. "
+     "Patrols of Company M, 7th, find La Bretonnerie, Le Ru Chailly and the woods east of Fossoy free of the enemy.", [0, 0], 9000, 300, "6.30 p.m."),
+    ("19:30", "Les Étangs", "At 7.30 the French 73rd Division's counter-attack meets a German attack and makes very little progress, but French troops retake Les Étangs farm and join hands with Company M, 38th. Where it started from is not recorded; it is drawn coming up the east side of the valley. "
+     "About eight the 30th goes forward again: Company A, 38th, to the woods south-west of Crézancy, Company G, 30th, to the woods east of Fossoy, Company I, 30th, into Fossoy. "
+     "At nine the 1st Battalion, 38th, goes to the Woods Line; Company B stays on the hill west of Moulin Ruiné. The sun set at 8.46.", [1500, -1700], 4500, 120, "7.30 p.m."),
+    ("23:00", "The Rock of the Marne", "At eleven the 38th's 2nd Battalion goes into reserve, G and H to the woods south-west of Saint-Eugène. At midnight its front is the 3rd Battalion east of Launay and Companies B, E and F on the hill east of Moulins; to its front and left the Germans are going back over the Marne. "
+     "West of Reims the Germans gained about 8 km on the 15th, except where the 3rd Division stood. The division lost 3,151 killed and wounded from 15 to 17 July, nearly all on the 15th: the 7th 730, the 30th 659, the 38th 632. "
+     "On the 17th the 111th Infantry reached the river line again; on the 18th the French Tenth and Sixth Armies attacked between Soissons and Château-Thierry, and on the 22nd the 38th crossed the Marne at Mézy. "
+     "It was McAlexander's 'Rock of the Marne'. Hesse: 'It was the severest defeat of the war! ... never have I seen so many dead.'", [0, 0], 9000, 300, "11 p.m."),
 ]
 events = [dict(t=t, title=a, text=b, at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
@@ -562,9 +638,25 @@ for e in events:  # without `when` the card speaks the nearest hour (app.js chap
     assert on_map(e["at"]) and e["view"] <= 2 * HALF_EXTENT, (e["title"], "a frame off the map")
 assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
 
-OUTCOME = {"result": "American defensive victory: the 3rd Division held the Surmelin valley and threw back the crossings in front of Mézy", "losses": [
-    ["american", "To come."], ["german", "To come."]]}
-SOURCES = ["Terrain: " + T["source"] + ", 30 m, sampled to 22.5 m.", O["source"]]
+OUTCOME = {"result": "American defensive victory: the 3rd Division held the Surmelin valley and threw the crossings at Mézy back over the river", "losses": [
+    ["american", "The 3rd Division lost 3,151 from 15 to 17 July, nearly all on the 15th: 662 killed, 102 died of wounds and 2,387 wounded; the table counts no prisoners or missing. The 7th Infantry lost 730, the 30th 659, the 38th 632, the 6th Engineers 307 and the 10th Field Artillery 202. The 30th's French citation gives 25 officers and 1,400 men, which must count the gassed and missing. The four Pennsylvania companies lost several hundred men; Company C, 110th, 24 killed, 48 wounded and 65 taken."],
+    ["german", "No total was found. Grenadier Regiment 5 left more than 60 per cent of the men it led to battle dead or wounded, by Hesse; Grenadier Regiment 6 'encountered a superior foe and was annihilated'. The prisoner counts (a few hundred to the 38th by 8.30, about 400 to Companies B and D, about 150 to Gay) overlap and are not added."],
+    ["french", "Not found in the sources read."]],
+    "note": "German strengths are not recorded: a battalion is drawn at about 650. The companies, the crossing places, the Aqueduct and Woods Lines and the French positions are placed from the text, not from a map of 1918. All times are Allied, an hour behind the German clock."}
+def a(url, text): return f"<a href='{url}' target='_blank'>{text}</a>"
+SOURCES = [
+    "American Battle Monuments Commission, " + a("https://archive.org/details/3dDivisionSummaryOfOperationsInTheWorldWar", "<i>3d Division, Summary of Operations in the World War</i>") + " (1944): the core source, written from the American unit reports and the German war diaries, with every time in Allied time; its casualty and strength tables.",
+    "American Battle Monuments Commission, " + a("https://archive.org/details/americanarmiesba00wash", "<i>American Armies and Battlefields in Europe</i>") + " (1938), pp. 59-63 and 96.",
+    a("https://archive.org/details/historyofthirddi00unse", "<i>History of the Third Division, United States Army, in the World War</i>") + " (Andernach-on-the-Rhine, 1919): the 7th, 30th and 38th Infantry, the 3rd Field Artillery Brigade and the 1st Battalion, 10th Field Artillery.",
+    "Jesse W. Wooldridge, " + a("https://archive.org/details/giantsofmarnesto00wool", "<i>The Giants of the Marne: A Story of McAlexander and His Regiment</i>") + " (1923): Company G, Major Keeley's report of Companies B and D, and the 38th's field messages with their times.",
+    "Stephen C. McGeorge and Mason W. Watson, " + a("https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo106475/pdf/GOVPUB-D114-PURL-gpo106475.pdf", "<i>The Marne, 15 July-6 August 1918</i>") + ", U.S. Army Campaigns of World War I (Center of Military History).",
+    "Kurt Hesse, adjutant of Grenadier Regiment 5, from <i>Das Marne-Drama des 15. Juli 1918</i>, in Charles F. Horne ed., <i>Source Records of the Great War</i>, vol. VI (1923), as reproduced at " + a("http://www.firstworldwar.com/diaries/secondmarne.htm", "firstworldwar.com") + "; his times are an hour ahead and are converted here.",
+    "War Department, " + a("https://archive.org/details/historiesoftwohu00unit", "<i>Histories of Two Hundred and Fifty-One Divisions of the German Army</i>") + " (1920); H. G. Proctor, " + a("https://archive.org/details/irondivisionnati00proc", "<i>The Iron Division</i>") + " (1919), for the four Pennsylvania companies.",
+    "Places from OpenStreetMap contributors (ODbL), the IGN gazetteer (BD TOPO place names) and the IGN 1:50,000 map of about 1950; the Marne is OpenStreetMap's riverbank, and the woods are OpenStreetMap's on the plateaux and slopes, the valley's post-war plantations and gravel pits left out. " + O["source"] + ". Sunrise and sunset computed for the place and date, Allied summer time.",
+    "Placed by inference, not from the sources: every crossing place; the German start positions on the north bank; the French battalions and their line of retreat; the 73rd Division's start line; the Aqueduct Line (±300 m) and the Woods Line (±400 m); Le Souvrien farm and Battery B; the 398th going back over the river in the evening; the 175th's battalions on the ridge after ten. The 1st Battalion, 7th Infantry, is drawn whole reaching Fossoy, where two of its companies did.",
+    "Terrain: " + T["source"] + ", 30 m, sampled to 22.5 m. A surface model: the woods and villages stand a few metres proud of the ground.",
+]
+TINTS = [dict(color="rgba(225,228,232,0.3)", **{"from": "03:30", "until": "07:00"})]  # mist on the river from dawn; when it cleared is inferred
 battle = dict(
     id="second-marne", name="Second Battle of the Marne", date="1918-07-15", dateText="15 July 1918",
     place="Mézy and the Surmelin valley, east of Château-Thierry, Aisne, France",
@@ -573,8 +665,18 @@ battle = dict(
     sides=dict(american=dict(name="Americans (3rd Division, Dickman; four companies of the 28th Division)", color="#2a55a0", light="#7090c8", dark="#15305e"),
                french=dict(name="French (125th and 73rd Divisions)", color="#6d8fb5", light="#a9c0dc", dark="#36506e"),
                german=dict(name="Germans (XXIII Reserve Corps, von Kathen)", color="#4a4a42", light="#8c8c80", dark="#22221e")),
-    features=features + SMOKE, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
+    features=features + SMOKE, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
 print(len(units), "units,", len(events), "events,", len(features), "features,", len(FIELDS), "fields,", len(WOODS), "woods")
-print("crossings:", X)
+# Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
+def where(u, t):
+    ks = [k for k in u["keys"] if sec(k["t"]) <= sec(t)]
+    if not ks or next((k["state"] for k in reversed(ks) if "state" in k), None) == "hidden": return None
+    k = ks[-1]; nxt = [k2 for k2 in u["keys"] if sec(k2["t"]) > sec(t)]
+    if nxt and (k["x"], k["y"]) != (nxt[0]["x"], nxt[0]["y"]):
+        f = (sec(t) - sec(k["t"])) / (sec(nxt[0]["t"]) - sec(k["t"])); return (k["x"] + f * (nxt[0]["x"] - k["x"]), k["y"] + f * (nxt[0]["y"] - k["y"]))
+    return (k["x"], k["y"])
+for e in events:
+    r = e["view"] / 2; inside_ = [u["id"] for u in units if (p := where(u, e["t"])) and abs(p[0] - e["at"][0]) <= r and abs(p[1] - e["at"][1]) <= r]
+    print(f"{e['t']} {e['title']}: {' '.join(inside_)}")
