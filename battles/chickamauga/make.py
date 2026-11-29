@@ -440,7 +440,596 @@ for id in BASE:
     if id in AT_START: p, h = AT_START[id]; appear(id, START, p, h)
     else: appear(id, START, (0, 0), 0, state="hidden")
 
-# @@MOVEMENTS@@
+# ======== 19 September ========
+# Positions between the recorded times are inferred, from the note's places at the times it gives; its places are ±150 m
+# unless it says wider. The reports' clocks differ by up to an hour, and the replay keeps the staff ride handbook's.
+WG = P['widow_glenn']
+GK_N = [(-1480, -587), (-1295, -458), (-1102, -337), (-1033, 60), (-1067, 169), (-938, 869)]  # Glenn-Kelly Road north from Widow Glenn's
+def up_lfr(a, b): return road('lafayette', a, b)
+
+# ---- Jay's Mill, 07:30. Before sunrise Davidson's cavalry chased Dan McCook's pickets from the spring at the mill ----
+mv("davidson", A("07:00"), A("07:25"), (1750, 1250), h=270, state="skirmish")
+# Brannan marches east: Croxton to the woods west of Jay's Mill, Van Derveer north to McDonald's and out the Reed's
+# Bridge Road with Connell behind him
+walk("croxton", A("06:53"), (-89, 1941), (600, 1500), (1500, 1250), h=90)
+walk("vanderveer", A("07:00"), P['mcdonald_x'], *road('reeds', P['mcdonald_x'], (1500, 2120)), h=110)
+walk("connell", A("07:10"), (-494, 2242), P['mcdonald_x'], *road('reeds', P['mcdonald_x'], (1100, 2280)), h=110)
+walk("brannan_art", A("07:15"), (-494, 2242), P['mcdonald_x'], *road('reeds', P['mcdonald_x'], (850, 2370)), h=110, state="firing")
+fight("croxton", A("07:30"), A("09:05"), 150, h=90); fight("davidson", A("07:30"), A("09:00"), 30, state="skirmish", h=270)
+back("davidson", A("09:00"), A("09:30"), (2250, 900), h=300)
+# ---- 09:00: Wilson's brigade comes up onto Croxton's right; Forrest takes Dibrell and Ector against Van Derveer ----
+walk("wilson", A("08:30"), (1810, -20), (1700, 600), (1450, 950), h=330)
+charge("wilson", A("09:00"), A("09:20"), (1330, 1090), h=330)
+back("croxton", A("09:10"), A("09:30"), (1250, 1250), h=180, state="firing")
+enter("dibrell", A("09:00"), (2600, 1750), 270); walk("dibrell", A("09:00"), (2250, 1900), (1850, 2020), h=270, state="skirmish", kmh=4)
+fight("dibrell", A("09:30"), A("10:15"), 60, state="skirmish"); back("dibrell", A("10:15"), A("10:40"), (2250, 1700), h=270)
+enter("armstrong", A("09:00"), (2650, 1400), 270); walk("armstrong", A("09:00"), (2500, 1450), h=270, kmh=4)
+walk("ector", A("08:40"), (1810, -20), (2056, 812), (2199, 1387), (1950, 1830), h=290)
+charge("ector", A("09:35"), A("09:50"), (1720, 1960), h=290); fight("ector", A("09:50"), A("10:20"), 220)
+back("ector", A("10:20"), A("10:50"), (2150, 1350), h=290)
+fight("vanderveer", A("09:30"), A("10:20"), 120, h=90); fight("connell", A("09:40"), A("10:20"), 30, h=90)
+# Baird goes in from the Kelly field: King left, Scribner right, Starkweather behind. Scribner drives Wilson; King takes
+# Croxton's place facing south-east, and Croxton goes back for ammunition.
+walk("king", A("08:45"), (300, 1450), (1250, 1320), h=135)
+walk("scribner", A("08:50"), (400, 950), (1300, 820), h=150)
+walk("starkweather", A("08:55"), (400, 1050), (950, 1030), h=120)
+walk("baird_art", A("09:00"), (400, 1100), (750, 1150), h=120, state="firing")
+fight("wilson", A("09:20"), A("09:30"), 80)
+charge("scribner", A("09:30"), A("09:45"), (1430, 700), h=160); fight("scribner", A("09:45"), A("10:00"), 60)
+back("wilson", A("09:45"), A("10:15"), (1650, 250), h=330, loss=150)
+back("croxton", A("09:45"), A("10:15"), (600, 1700), h=110, moving="column")
+fight("king", A("09:45"), A("11:30"), 40, h=135, state="skirmish")
+# ---- 11:30: Liddell's division comes north through the Winfrey field and breaks Baird's three brigades in turn ----
+walk("govan", A("10:55"), (1810, -20), (1150, 300), h=0)
+walk("walthall", A("11:00"), (2000, 0), (1550, 450), h=0)
+walk("liddell_art", A("11:05"), (1810, -20), (1550, 150), h=330, state="firing")
+charge("govan", A("11:30"), A("11:45"), (1330, 640), h=20)
+charge("walthall", A("11:30"), A("11:55"), (1480, 1120), h=330)
+fight("scribner", A("11:35"), A("11:45"), 250, h=200)
+rout("scribner", A("11:45"), A("12:30"), (400, 1000), (-750, 1000), h=90, loss=150)
+fight("baird_art", A("11:30"), A("11:50"), 60); back("baird_art", A("11:50"), A("12:30"), (-650, 1150), h=90)
+charge("govan", A("11:50"), A("12:00"), (1100, 950), h=330)
+fight("starkweather", A("11:45"), A("11:55"), 150, h=150)
+rout("starkweather", A("11:55"), A("12:40"), (-750, 1200), h=90, loss=150)
+fight("king", A("11:55"), A("12:02"), 250, h=150)
+rout("king", A("12:02"), A("12:30"), (1350, 1950), (950, 2330), h=90, loss=200)
+charge("walthall", A("12:02"), A("12:15"), (1400, 1780), h=0)
+stand("vanderveer", A("12:05"), h=180, state="firing"); fight("vanderveer", A("12:05"), A("12:40"), 250, h=180)
+mv("connell", A("12:00"), A("12:12"), (1150, 1980), h=180, state="firing"); fight("connell", A("12:12"), A("12:40"), 130)
+fight("walthall", A("12:15"), A("12:35"), 280); back("walthall", A("12:35"), A("13:05"), (1600, 350), h=0, loss=100)
+charge("croxton", A("12:00"), A("12:15"), (900, 1350), h=140)
+charge("govan", A("12:00"), A("12:10"), (1150, 1150), h=0); fight("govan", A("12:10"), A("12:25"), 200, h=320)
+back("govan", A("12:25"), A("13:00"), (1350, 150), h=0, loss=100)
+charge("croxton", A("12:25"), A("12:40"), (980, 900), h=170)
+# ---- 12:00 to 13:00: Cheatham comes up past Walker's left; Johnson's division comes in beside Baird ----
+for id, p, t in (("wright", (650, -1700), "09:00"), ("psmith", (850, -1800), "09:05"), ("jackson", (1050, -1900), "09:10"),
+                 ("strahl", (800, -2050), "09:15"), ("maney", (1000, -2150), "09:20"), ("cheatham_art", (700, -1950), "09:25")):
+    appear(id, A(t), p, 0)
+walk("wright", A("10:45"), (700, -550), h=320)
+walk("psmith", A("10:50"), (1000, -400), h=320)
+walk("jackson", A("10:55"), (1300, -250), h=320)
+walk("strahl", A("11:00"), (950, -750), h=320)
+walk("maney", A("11:05"), (1300, -600), h=320)
+walk("cheatham_art", A("11:10"), (950, -300), h=300, state="firing")
+mv("jackson", A("12:00"), A("12:35"), (1050, 620), h=320, state="firing")
+mv("psmith", A("12:00"), A("12:35"), (550, 330), h=310, state="firing")
+mv("wright", A("12:00"), A("12:35"), (300, -60), h=290, state="firing")
+mv("strahl", A("12:00"), A("12:40"), (820, -100), h=310)
+mv("maney", A("12:00"), A("12:40"), (1150, 250), h=320)
+fight("croxton", A("12:40"), A("12:50"), 300, h=160); back("croxton", A("12:50"), A("13:20"), (400, 1550), h=330, loss=100)
+# Johnson's division from Crawfish Spring by Widow Glenn's and the Glenn-Kelly Road to the Kelly field, about noon
+for id, t, p in (("baldwin", "10:00", (-400, 1450)), ("willich", "10:06", (-430, 1250)), ("dodge", "10:12", (-520, 1350)), ("johnson_art", "10:18", (-560, 1180))):
+    enter(id, A(t), S_CRAWFISH, 30); walk(id, A(t), WG, *GK_N, p, h=90)
+walk("baldwin", A("12:20"), (450, 1050), h=110)
+walk("willich", A("12:22"), (550, 760), h=110)
+walk("dodge", A("12:25"), (300, 560), h=130)
+walk("johnson_art", A("12:30"), (-60, 900), h=110, state="firing")
+fight("baldwin", A("12:50"), A("14:45"), 150); fight("willich", A("12:50"), A("14:45"), 200); fight("dodge", A("13:00"), A("14:45"), 100)
+fight("jackson", A("12:40"), A("14:00"), 350)
+# Palmer, called from the mills, comes up the road and attacks south-east from near the Poe field, Hazen left, Cruft, Grose right
+walk("hazen", A("11:25"), *up_lfr(last("hazen"), (-573, 426)), (-300, 600), (150, 450), h=120, kmh=4)
+walk("cruft", A("11:20"), *up_lfr(last("cruft"), (-606, 185)), (100, 150), h=110, kmh=4)
+walk("grose", A("11:15"), *up_lfr(last("grose"), (-630, -150)), (50, -150), h=100, kmh=4)
+walk("palmer_art", A("11:30"), *up_lfr(last("palmer_art"), (-590, 300)), (-300, 300), h=100, kmh=4, state="firing")
+fight("hazen", A("12:30"), A("15:00"), 300); fight("cruft", A("12:35"), A("16:00"), 150); fight("grose", A("12:40"), A("15:45"), 200)
+fight("psmith", A("12:35"), A("15:00"), 250); fight("wright", A("12:35"), A("13:40"), 150)
+# ---- 13:00 to 14:00: Van Cleve forms on Grose's right; Carnes's battery goes in on Wright's left and is taken ----
+walk("sbeatty", A("12:35"), *up_lfr(last("sbeatty"), (-640, -250)), (-100, -230), h=90, kmh=3.8)
+walk("dick", A("12:40"), *up_lfr(last("dick"), (-620, 100)), (-150, 100), h=90, kmh=3.8)
+walk("vc_art", A("12:45"), *up_lfr(last("vc_art"), (-630, -100)), (-400, -60), h=90, kmh=3.8, state="firing")
+mv("cheatham_art", A("13:20"), A("13:32"), (150, -330), h=280, state="firing"); fight("cheatham_art", A("13:32"), A("13:50"), 60)
+charge("sbeatty", A("13:40"), A("13:52"), (80, -300), h=100); back("sbeatty", A("13:58"), A("14:10"), (-100, -230), h=90, moving="column")
+back("cheatham_art", A("13:50"), A("14:15"), (800, -400), h=280, loss=20)
+back("wright", A("13:50"), A("14:15"), (700, -450), h=290, loss=100)
+fight("sbeatty", A("14:10"), A("15:35"), 120); fight("dick", A("14:00"), A("15:35"), 80)
+# Barnes, ordered up at half past one, to a wood three-quarters of a mile to Van Cleve's right
+walk("barnes", A("13:30"), *up_lfr(last("barnes"), (-680, -1600)), (-350, -1150), h=90)
+# ---- 14:00: Maney relieves Jackson and holds forty-five minutes; Johnson's division, Dibrell on Maney's right ----
+mv("maney", A("13:45"), A("14:00"), (1000, 650), h=320, state="firing")
+back("jackson", A("14:00"), A("14:25"), (1300, 200), h=320, loss=40)
+mv("dibrell", A("13:30"), A("14:00"), (1450, 720), h=290, state="skirmish")
+fight("maney", A("14:00"), A("14:45"), 250)
+charge("baldwin", A("14:45"), A("15:05"), (800, 800), h=110); charge("willich", A("14:45"), A("15:05"), (650, 500), h=120)
+charge("dodge", A("14:45"), A("15:05"), (500, 250), h=130)
+back("maney", A("14:45"), A("15:10"), (1350, 300), h=320, loss=80)
+back("dibrell", A("14:50"), A("15:20"), (1750, 300), h=300, loss=20)
+fight("baldwin", A("15:05"), A("16:00"), 60); fight("willich", A("15:05"), A("16:00"), 60); fight("dodge", A("15:05"), A("16:00"), 40)
+# Stewart, sent north from Thedford's Ford near noon, forms behind Strahl and attacks west along the Brotherton Road:
+# Clayton first for near an hour, then Brown
+walk("brown", A("06:00"), (700, -2450), h=0); walk("bate", A("06:05"), (1050, -2450), h=0); walk("stewart_art", A("06:10"), (900, -2700), h=0)
+walk("clayton", A("12:00"), (900, -1500), (950, -300), (960, 60), h=270)
+walk("brown", A("12:10"), (950, -1500), (1050, -300), (1080, 0), h=270)
+walk("bate", A("12:20"), (1150, -1500), (1200, -350), (1100, -250), h=270)
+walk("stewart_art", A("12:15"), (950, -1600), (900, -500), (650, -150), h=270, state="firing")
+charge("clayton", A("14:00"), A("14:25"), (150, 100), h=270); fight("clayton", A("14:25"), A("14:50"), 350)
+back("clayton", A("14:50"), A("15:10"), (600, 150), h=270, loss=40)
+mv("brown", A("14:30"), A("14:50"), (450, 120), h=270); charge("brown", A("14:50"), A("15:05"), (150, 150), h=270)
+fight("brown", A("15:05"), A("15:35"), 200)
+# ---- 14:00: Davis's division, up from Crawfish Spring by Widow Glenn's, goes east over the road north of Viniard's ----
+for id, t in (("heg", "12:15"), ("carlin", "12:21"), ("davis_art", "12:27")): enter(id, A(t), S_CRAWFISH, 30)
+walk("heg", A("12:15"), WG, (-900, -950), (-350, -1050), h=90)
+walk("carlin", A("12:21"), WG, (-1000, -1300), (-400, -1400), h=90)
+walk("davis_art", A("12:27"), WG, (-1000, -1150), (-720, -1230), h=90, state="firing")
+mv("gregg", A("13:50"), A("14:15"), (-150, -1150), h=290, state="firing")
+fight("heg", A("14:00"), A("15:00"), 250, h=100); fight("gregg", A("14:15"), A("15:00"), 250)
+fight("carlin", A("14:20"), A("15:30"), 120, h=90, state="skirmish")
+# Reynolds came up the Crawfish Spring road in the morning and took post north-east of Widow Glenn's; at two he goes to
+# Palmer's support: Turchin relieves Hazen at three, King goes in on Van Cleve's right, the guns to the Brotherton ridge
+for id, t, p in (("eking", "08:00", (-1400, -700)), ("turchin", "08:06", (-1300, -800)), ("reynolds_art", "08:12", (-1500, -650))):
+    enter(id, A(t), S_CRAWFISH, 30); walk(id, A(t), WG, p, h=60)
+walk("reynolds_art", A("14:10"), (-1102, -337), (-1033, 60), (-750, 300), h=90, state="firing")
+walk("turchin", A("14:20"), (-1102, -337), (-1033, 60), (-606, 185), (150, 450), h=120)
+walk("eking", A("14:22"), (-1033, 60), (-606, 185), (-150, -450), h=110)
+back("hazen", A("15:00"), A("15:20"), (-300, 600), (-450, 700), h=90, moving="column")
+fight("turchin", A("15:00"), A("16:00"), 80)
+fight("eking", A("15:05"), A("15:40"), 150, h=100)
+# ---- 15:00 to 16:00: Bushrod Johnson attacks west. Gregg drives Heg over the road; two of McNair's regiments go into
+# the Glenn field and are thrown back by Wilder's flank fire and Lilly's guns ----
+charge("gregg", A("15:00"), A("15:25"), (-640, -1050), h=270); fight("gregg", A("15:25"), A("16:00"), 200)
+back("heg", A("15:00"), A("15:25"), (-950, -1000), h=90, loss=150, state="firing")
+walk("mcnair", A("15:00"), (-250, -1150), h=270, kmh=4)
+charge("mcnair", A("15:20"), A("15:40"), (-850, -900), h=280)
+fight("wilder", A("15:35"), A("16:50"), 50, h=40)
+fight("mcnair", A("15:40"), A("15:48"), 150)
+rout("mcnair", A("15:48"), A("16:10"), (-300, -950), h=270, loss=60)
+mv("fulton", A("15:00"), A("15:40"), (-300, -600), h=290, state="firing")
+charge("fulton", A("15:45"), A("16:05"), (-700, -350), (-760, -110), h=0)
+walk("bj_art", A("14:20"), (-50, -1100), h=270, state="firing")
+# Wood leaves Lee and Gordon's Mills: Buell forms north of the Viniard house, Harker goes on up the road and two
+# regiments fire into Fulton's rear
+walk("buell", A("14:30"), *up_lfr(last("buell"), (-673, -1381)), (-650, -1260), h=90)
+walk("harker", A("15:00"), *up_lfr(last("harker"), (-645, -560)), (-680, -480), h=0, kmh=4)
+walk("wood_art", A("14:40"), *up_lfr(last("wood_art"), (-680, -1600)), (-850, -1480), h=80, state="firing")
+fight("harker", A("16:05"), A("16:25"), 40, h=0)
+fight("fulton", A("16:05"), A("16:15"), 120)
+rout("fulton", A("16:15"), A("16:45"), (-100, -350), h=270, loss=60)
+# Bate breaks Van Cleve; Clayton, rearmed, gets into the Dyer field; Stewart's men are beyond the road
+charge("bate", A("15:30"), A("15:55"), (-100, -230), (-750, -150), h=270)
+rout("sbeatty", A("15:40"), A("16:10"), (-760, 230), (-1400, 450), h=270, loss=80)
+rout("dick", A("15:40"), A("16:10"), (-780, 330), (-1350, 250), h=270, loss=80)
+back("vc_art", A("15:40"), A("16:05"), (-1300, 350), h=90, loss=20)
+back("eking", A("15:40"), A("16:00"), (-780, 280), h=90, loss=60, state="firing")
+charge("clayton", A("15:35"), A("16:00"), (-600, 300), (-1000, 300), h=270)
+charge("brown", A("15:35"), A("16:00"), (-860, 150), h=270)
+fight("bate", A("15:55"), A("16:45"), 350); fight("brown", A("16:00"), A("16:45"), 100); fight("clayton", A("16:00"), A("16:40"), 150)
+# ---- 15:30 to 17:00: Law's division at Viniard's. Robertson and Benning drive Carlin and Buell out of the field to the
+# ditch, where Wilder's Spencers and Lilly's canister stop them. Trigg goes in on Robertson's left, toward the cornfield.
+charge("robertson", A("15:30"), A("16:00"), (-400, -1250), h=255); charge("robertson", A("16:00"), A("16:15"), (-780, -1380), h=270)
+charge("benning", A("15:30"), A("16:05"), (-500, -1050), (-780, -1150), h=265)
+fight("carlin", A("15:30"), A("15:45"), 200); rout("carlin", A("15:45"), A("16:10"), (-1150, -1400), h=90, loss=80)
+fight("buell", A("15:30"), A("15:45"), 150); back("buell", A("15:45"), A("16:10"), (-1050, -1150), h=90, loss=100)
+fight("robertson", A("16:15"), A("16:45"), 250); fight("benning", A("16:05"), A("16:45"), 250)
+mv("trigg", A("15:15"), A("15:45"), (-350, -1650), h=300, state="firing"); fight("trigg", A("15:45"), A("17:00"), 120)
+fight("barnes", A("15:30"), A("16:00"), 150, h=100); back("barnes", A("16:00"), A("16:15"), (-600, -1050), h=90, loss=40)
+fight("davis_art", A("14:00"), A("17:30"), 30); fight("wood_art", A("15:20"), A("17:30"), 20)
+# Davis and Wood counter-attack several times; Heg is mortally wounded
+charge("carlin", A("16:30"), A("16:50"), (-620, -1400), h=90); fight("carlin", A("16:50"), A("17:30"), 120)
+charge("heg", A("16:30"), A("16:50"), (-650, -1000), h=90); fight("heg", A("16:50"), A("17:30"), 200)
+charge("buell", A("16:30"), A("16:50"), (-700, -1250), h=90); fight("buell", A("16:50"), A("17:30"), 100)
+# ---- 16:00 to 17:00: Law's brigade drives Grose and Cruft; Turchin and Cruft strike back into its flank ----
+charge("sheffield", A("15:40"), A("16:00"), (60, -220), h=320)
+back("grose", A("15:45"), A("16:05"), (-350, 300), h=60, loss=150)
+fight("sheffield", A("16:00"), A("16:30"), 200)
+mv("turchin", A("16:00"), A("16:25"), (100, -50), h=200, state="firing"); fight("turchin", A("16:25"), A("17:00"), 150)
+mv("cruft", A("16:00"), A("16:20"), (-100, -40), h=220, state="firing"); fight("cruft", A("16:20"), A("17:00"), 80)
+back("sheffield", A("16:30"), A("17:00"), (400, -450), h=320, loss=100)
+walk("turchin", A("17:00"), (-300, 600), (-430, 1150), h=90); walk("cruft", A("17:05"), (-300, 600), (-300, 1300), h=90)
+# Negley, from Glass's Mill, arrives at 16:25; Brannan, marched south from the left about three, and Reynolds close on
+# Stewart's flanks, and Stewart goes back east of the road
+for id, t in (("jbeatty", "15:00"), ("stanley", "14:58"), ("sirwell", "15:10"), ("negley_art", "15:15")): enter(id, A(t), S_CRAWFISH, 30)
+walk("jbeatty", A("15:00"), WG, (-1480, -587), (-1102, -337), (-900, 60), h=60)
+walk("stanley", A("14:58"), WG, (-1480, -587), (-1102, -337), (-1020, -60), h=50)
+walk("sirwell", A("15:10"), WG, (-1480, -587), (-1200, -300), h=50)
+walk("negley_art", A("15:15"), WG, (-1480, -587), (-1260, -400), h=50, state="firing")
+walk("vanderveer", A("15:00"), (-89, 1941), (-500, 1100), (-450, 680), h=180)
+walk("connell", A("15:05"), (-89, 1941), (-560, 1100), (-700, 720), h=180)
+walk("croxton", A("15:10"), (-300, 1100), (-330, 820), h=180)
+walk("brannan_art", A("15:15"), (-89, 1941), (-500, 1200), (-560, 870), h=180, state="firing")
+walk("king", A("14:30"), (-200, 2000), (-700, 1300), h=90)
+charge("vanderveer", A("16:30"), A("16:45"), (-560, 360), h=200); fight("vanderveer", A("16:45"), A("17:15"), 200)
+charge("connell", A("16:30"), A("16:45"), (-760, 440), h=190); fight("connell", A("16:45"), A("17:15"), 80)
+charge("croxton", A("16:30"), A("16:45"), (-320, 470), h=180); fight("croxton", A("16:45"), A("17:15"), 150)
+charge("jbeatty", A("16:30"), A("16:45"), (-800, 180), h=45); fight("jbeatty", A("16:45"), A("17:15"), 40)
+charge("stanley", A("16:30"), A("16:45"), (-900, 300), h=60); fight("stanley", A("16:45"), A("17:15"), 40)
+charge("eking", A("16:30"), A("16:50"), (-600, -100), h=80); fight("eking", A("16:50"), A("17:15"), 80)
+fight("reynolds_art", A("14:50"), A("17:00"), 20); fight("palmer_art", A("12:40"), A("16:30"), 30); fight("negley_art", A("16:25"), A("17:15"), 0)
+back("clayton", A("16:40"), A("17:50"), (300, 0), h=270, loss=50)
+back("brown", A("16:45"), A("17:30"), (100, 200), h=270, loss=50)
+back("bate", A("16:45"), A("17:50"), (100, -200), h=270, loss=100)
+fight("stewart_art", A("14:00"), A("16:30"), 20); fight("bj_art", A("14:40"), A("16:30"), 20)
+# ---- 16:30 to 18:00: Sheridan comes up from the mills. Bradley drives the enemy over the road and retakes the 8th
+# Indiana's guns; Laiboldt follows at half past four; Lytle stays at the mills. Robertson is recalled about sunset. ----
+for id, t, p in (("bradley", "15:20", (-1460, -3700)), ("laiboldt", "15:20", (-1520, -3800)), ("lytle", "15:20", (-1560, -3600)), ("sheridan_art", "15:25", (-1600, -3750))):
+    appear(id, A(t), p, 30, state="column")
+walk("bradley", A("15:25"), *up_lfr((-1460, -3660), (-690, -1560)), h=90, kmh=4)
+walk("sheridan_art", A("15:30"), *up_lfr((-1460, -3660), (-760, -1900)), (-900, -1650), h=80, kmh=4, state="firing")
+charge("bradley", A("16:05"), A("16:25"), (-350, -1320), h=90); fight("bradley", A("16:25"), A("17:30"), 300)
+back("robertson", A("16:45"), A("17:15"), (-350, -1200), h=255, loss=100); back("benning", A("16:45"), A("17:15"), (-300, -1000), h=255, loss=100)
+walk("laiboldt", A("16:30"), *up_lfr((-1460, -3660), (-760, -1900)), (-900, -1850), h=80, kmh=4); fight("laiboldt", A("17:15"), A("17:45"), 30)
+stand("lytle", A("15:30"), h=90, state="line")
+fight("sheridan_art", A("16:15"), A("17:45"), 10)
+back("robertson", A("17:50"), A("18:20"), (150, -900), h=270); back("benning", A("17:50"), A("18:20"), (300, -650), h=270)
+back("trigg", A("17:30"), A("18:00"), (0, -1700), h=300)
+# Hindman's division, over Hunt's Ford about three, forms on Hood's left
+for id, t, p in (("deas", "14:40", (150, -2850)), ("manigault", "14:45", (250, -2850)), ("anderson", "14:50", (420, -3000)), ("hindman_art", "14:55", (200, -2900))):
+    appear(id, A(t), p, 0, state="column")
+walk("deas", A("14:45"), (200, -1750), h=290); walk("manigault", A("14:50"), (350, -2000), h=290)
+walk("anderson", A("14:55"), (500, -1850), h=290); walk("hindman_art", A("15:00"), (450, -1650), h=290)
+# Johnson re-forms about 600 yards east of the road behind log works
+walk("fulton", A("17:00"), (-50, 150), h=270); walk("gregg", A("16:30"), (-100, -400), (50, 0), h=270)
+walk("mcnair", A("16:30"), (-50, 350), h=270); walk("bj_art", A("17:00"), (200, 250), h=270)
+# ---- 16:30 to 18:00: Cleburne crosses Thedford's Ford and forms behind Liddell and Cheatham, his right near Jay's Mill ----
+CLEBURNE_IN = [THEDFORD, (950, -2000), (1000, -1250), (1300, -500), (1650, 300)]
+for id, t, p in (("lpolk", "16:00", (1650, 1250)), ("swood", "16:08", (1600, 800)), ("deshler", "16:16", (1550, 350)), ("cleburne_art", "16:24", (1750, 700))):
+    enter(id, A(t), (1000, -3200), 0); walk(id, A(t), *CLEBURNE_IN, p, h=270, kmh=3.8)
+# Johnson and Baird draw together round the Winfrey field: Baird's three brigades rallied west of the road come back
+# out to Johnson's left
+walk("scribner", A("15:20"), (300, 1150), (850, 1100), h=110)
+walk("starkweather", A("15:25"), (300, 1300), (650, 1300), h=100)
+walk("king", A("15:30"), (100, 1450), (450, 1450), h=100)
+walk("baird_art", A("15:35"), (150, 1250), h=100, state="firing")
+# ---- 18:00 to 21:00: Cleburne's attack at sunset, Jackson and Smith of Cheatham's on his left ----
+charge("lpolk", A("18:00"), A("18:40"), (800, 1350), h=270); fight("lpolk", A("18:40"), A("19:30"), 250)
+charge("swood", A("18:00"), A("18:40"), (950, 950), h=270); fight("swood", A("18:40"), A("19:30"), 150)
+charge("deshler", A("18:00"), A("18:40"), (1000, 580), h=280); fight("deshler", A("18:40"), A("19:30"), 60)
+fight("cleburne_art", A("18:00"), A("19:30"), 10)
+charge("jackson", A("18:00"), A("18:40"), (850, 650), h=300); fight("jackson", A("18:40"), A("19:30"), 80)
+mv("psmith", A("15:00"), A("15:30"), (900, 200), h=300)
+charge("psmith", A("18:00"), A("18:40"), (600, 380), h=300); fight("psmith", A("18:40"), A("19:30"), 150)
+for id, loss in (("baldwin", 300), ("willich", 150), ("dodge", 350), ("scribner", 100), ("starkweather", 100), ("king", 50)):
+    fight(id, A("18:15"), A("19:30"), loss)
+fight("baird_art", A("18:15"), A("19:30"), 20); fight("johnson_art", A("12:55"), A("19:30"), 30)
+# Johnson and Baird go back into the Kelly field line; Cleburne holds the Winfrey field. Polk halts a mile and a quarter on.
+charge("lpolk", A("19:30"), A("20:45"), (350, 1450), h=270, state="line")
+charge("swood", A("19:30"), A("20:45"), (350, 1050), h=270, state="line")
+charge("deshler", A("19:30"), A("20:45"), (450, 650), h=270, state="line")
+charge("jackson", A("19:30"), A("20:30"), (700, 600), h=280, state="line")
+charge("psmith", A("19:30"), A("20:30"), (500, 350), h=280, state="line")
+
+# ---- the night. Breckinridge crosses Alexander's Bridge and bivouacs a mile and a half beyond it; the Union army
+# closes on the Kelly field and builds its breastworks from three to daylight; Davis moves at three ----
+for id, t, p in (("helm", "21:30", (1250, 450)), ("stovall", "21:36", (1330, 600)), ("adams", "21:42", (1400, 760)), ("breck_art", "21:48", (1480, 520))):
+    enter(id, A(t), (2400, -1150), 300); walk(id, A(t), (2008, -521), (1810, -20), p, h=280, kmh=3)
+NIGHT = {  # the 20th's lines at the breastworks, the note's places at nine
+    "dodge": (-300, 2050), "king": (-130, 1950), "scribner": (-60, 1800), "starkweather": (-130, 1650), "baird_art": (-250, 1850),
+    "baldwin": (-200, 1500), "willich": (-420, 1500), "johnson_art": (-350, 1650),
+    "cruft": (-270, 1330), "hazen": (-340, 1180), "grose": (-450, 1250), "palmer_art": (-400, 1350),
+    "turchin": (-450, 1030), "eking": (-570, 930), "reynolds_art": (-600, 1080),
+    "croxton": (-680, 800), "connell": (-690, 580), "vanderveer": (-900, 800), "brannan_art": (-820, 680),
+    "jbeatty": (-850, 520), "stanley": (-880, 330), "sirwell": (-900, 120), "negley_art": (-1000, 320),
+}
+H20 = {"dodge": 60, "king": 60, "turchin": 110, "eking": 150}
+for i, (id, p) in enumerate(NIGHT.items()):
+    t0 = A("19:45") if id in ("baldwin", "willich", "dodge", "scribner", "starkweather", "king", "baird_art", "johnson_art") else A("20:00")
+    walk(id, plus(t0, i % 5), p, h=H20.get(id, 90))
+# The rest of the Union army goes to its places for the 20th in the night: Wood to the reserve by the Dyer field,
+# Van Cleve's two brigades and his guns to the ridge west of it, Davis to a wooded hill north of the Crawfish Spring road
+# at three, Sheridan round Widow Glenn's, Wilder to the slope a quarter mile south of it
+for id, t, p in (("barnes", "19:00", (-1300, -250)), ("harker", "19:05", (-1250, -50)), ("buell", "19:10", (-1350, 120)), ("wood_art", "19:15", (-1400, -120)),
+                 ("sbeatty", "19:20", (-1650, 350)), ("dick", "19:25", (-1650, 150)), ("vc_art", "19:30", (-1560, 520)),
+                 ("lytle", "20:00", (-1650, -950)), ("laiboldt", "20:10", (-1500, -700)), ("bradley", "20:15", (-1800, -800)), ("sheridan_art", "20:20", (-1600, -830))):
+    walk(id, A(t), p, h=90)
+walk("wilder", A("20:30"), (-1800, -1350), h=90)
+for id, t, p in (("carlin", "03:00", (-1450, -1300)), ("heg", "03:05", (-1550, -1200)), ("davis_art", "03:10", (-1600, -1350))):
+    walk(id, B(t), p, h=60)
+# The Confederate army sleeps where it fought; Johnson's, Law's and Hindman's men, and Stewart's, take their places for
+# the 20th in the night
+for id, t, p in (("sheffield", "21:00", (350, 250)), ("robertson", "21:05", (500, 100)), ("benning", "21:10", (500, 400))):
+    walk(id, A(t), p, h=270)
+walk("brown", A("21:00"), (-50, 600), h=270); walk("bate", A("21:05"), (50, 850), h=225); walk("clayton", A("21:10"), (150, 600), h=270)
+walk("stewart_art", A("21:15"), (300, 700), h=270)
+walk("deas", A("21:00"), (-100, -400), h=270); walk("manigault", A("21:05"), (-150, -900), h=270)
+walk("anderson", A("21:10"), (150, -650), h=270); walk("hindman_art", A("21:15"), (100, -400), h=270)
+walk("trigg", A("21:00"), (-250, -1500), h=280); walk("jkelly", A("21:05"), (-100, -1900), h=280); walk("gracie", A("21:10"), (0, -2200), h=280)
+walk("preston_art", A("21:15"), (100, -1800), h=280); walk("williams_art", A("21:20"), (-100, -1300), h=280)
+for id, p in (("maney", (950, 400)), ("wright", (700, 300)), ("strahl", (850, 250)), ("cheatham_art", (1000, 550))):
+    walk(id, A("20:40"), p, h=300)
+for id, p in (("govan", (1350, 200)), ("walthall", (1600, 400)), ("ector", (1750, 900)), ("wilson", (1700, 500)),
+              ("walker_art", (1900, 300)), ("liddell_art", (1700, 150))):
+    walk(id, A("20:50"), p, h=300)
+walk("davidson", A("21:00"), (2300, 1450), h=300); walk("dibrell", A("21:05"), (2300, 1700), h=300); walk("armstrong", A("21:10"), (2450, 1650), h=300)
+# Kershaw's and Humphreys's brigades come on the field at one to two in the morning
+for id, t, p in (("kershaw", "01:00", (1300, -100)), ("humphreys", "01:10", (1250, -350))):
+    enter(id, B(t), (2400, -1150), 300); walk(id, B(t), (2008, -521), p, h=280, kmh=3)
+
+# ======== 20 September ========
+# Gist's brigade reaches Alexander's Bridge about sunrise; Walker's corps moves to the right from about six
+enter("gist", B("06:00"), (2400, -1150), 300); walk("gist", B("06:00"), (2008, -521), (1810, -20), (1400, 900), (1100, 1850), h=270)
+for id, p, t in (("ector", (1100, 2100), "06:00"), ("wilson", (1250, 1950), "06:05"), ("govan", (1350, 2150), "06:10"),
+                 ("walthall", (1350, 1800), "06:15"), ("walker_art", (1500, 2000), "06:20"), ("liddell_art", (1500, 1850), "06:25")):
+    walk(id, B(t), p, h=270)
+# Forrest's three brigades go north of the Reed's Bridge Road on Breckinridge's right
+walk("armstrong", B("07:00"), (700, 3100), h=270, kmh=6); walk("dibrell", B("07:05"), (1000, 2800), h=270, kmh=6)
+walk("davidson", B("07:10"), (1250, 3050), h=270, kmh=6)
+# Breckinridge forms facing west, 700 yards east of the works, his right across the Reed's Bridge Road
+walk("helm", B("07:45"), (550, 1950), h=270, kmh=3); walk("stovall", B("07:45"), (550, 2250), h=270, kmh=3)
+walk("adams", B("07:45"), (550, 2550), h=270, kmh=3); walk("breck_art", B("07:50"), (750, 2250), h=270, kmh=3, state="firing")
+# Cleburne on his left; Deshler put on Bate's right about nine
+walk("lpolk", B("08:00"), (550, 1600), h=270); walk("swood", B("08:05"), (500, 1250), h=270)
+walk("deshler", B("08:30"), (450, 950), h=270); walk("cleburne_art", B("08:10"), (700, 1300), h=270, state="firing")
+walk("jackson", B("08:00"), (900, 700), h=280); walk("psmith", B("08:05"), (750, 500), h=280)
+# At 06:30 Rosecrans orders Negley to Thomas's left; Negley sends John Beatty's brigade, which reaches Baird about seven
+# and is pushed out toward the McDonald house, Bridges's guns with it. Wood comes down to relieve Negley.
+walk("jbeatty", B("06:30"), (-938, 869), (-703, 1763), (-494, 2242), (-400, 2520), h=45)
+walk("negley_art", B("06:35"), (-938, 869), (-703, 1763), (-450, 2330), h=45, state="firing")
+walk("stanley", B("08:40"), (-938, 869), (-703, 1763), (-750, 2000), h=0)
+walk("sirwell", B("08:45"), (-1100, 600), (-1300, 850), h=180)
+for id, p, t in (("barnes", (-850, 520), "08:40"), ("harker", (-880, 330), "08:45"), ("buell", (-900, 120), "08:50"), ("wood_art", (-1000, 300), "08:55")):
+    walk(id, B(t), p, h=90)
+# Kershaw is ordered into reserve behind Hood at nine, Humphreys on his left about ten
+walk("kershaw", B("09:00"), (800, 200), h=270); walk("humphreys", B("09:30"), (800, 0), h=270)
+# Davis "near 10 a.m." into the timber on Wood's right
+walk("carlin", B("09:35"), (-1150, -600), (-950, -150), h=90); walk("heg", B("09:40"), (-1250, -600), (-1150, -150), h=90)
+walk("davis_art", B("09:40"), (-1250, -700), (-1100, -300), h=90, state="firing")
+# ---- 09:30: Breckinridge attacks. Helm's left regiments come in just north of the breastworks and are raked by King's
+# regulars and Scribner; Helm falls and his brigade goes back 200 yards. Stovall and Adams break Beatty's thin line at
+# the McDonald house, reach the road and wheel south. ----
+charge("helm", B("09:30"), B("09:50"), (-20, 2010), h=270); fight("helm", B("09:50"), B("10:30"), 300)
+back("helm", B("10:30"), B("10:45"), (180, 2000), h=270, loss=120)
+fight("king", B("09:45"), B("10:45"), 60, h=60); fight("scribner", B("09:45"), B("10:45"), 40, h=90)
+charge("stovall", B("09:30"), B("09:55"), (-300, 2500), h=270); fight("jbeatty", B("09:50"), B("10:00"), 80)
+fight("negley_art", B("09:30"), B("10:00"), 30)
+rout("jbeatty", B("10:00"), B("10:30"), (-700, 1900), h=90, loss=80)
+back("negley_art", B("10:00"), B("10:30"), (-750, 1700), h=90, moving="column")
+charge("stovall", B("10:00"), B("10:20"), (-400, 2150), h=180)
+charge("adams", B("09:30"), B("10:00"), (-350, 2800), h=270); charge("adams", B("10:00"), B("10:20"), (-750, 2330), h=180)
+mv("breck_art", B("09:50"), B("10:20"), (100, 2600), h=270, state="firing")
+# Van Derveer, called from the reserve, comes into the field north of Kelly's house, wheels left and charges a quarter
+# mile into the woods, Willich and part of Grose with him; Stanley meets Adams west of the road, and Adams is taken
+walk("vanderveer", B("09:55"), (-700, 1300), (-480, 1600), h=0)
+charge("vanderveer", B("10:15"), B("10:30"), (-380, 2120), (-250, 2330), h=20)
+charge("willich", B("10:15"), B("10:30"), (-330, 2000), h=20); charge("grose", B("10:15"), B("10:35"), (-560, 1950), h=10)
+fight("stovall", B("10:20"), B("10:35"), 150); back("stovall", B("10:35"), B("11:00"), (550, 2250), h=270, loss=100)
+fight("vanderveer", B("10:30"), B("10:45"), 200)
+charge("stanley", B("10:20"), B("10:30"), (-750, 2160), h=0); fight("stanley", B("10:30"), B("10:45"), 60)
+fight("adams", B("10:20"), B("10:35"), 200); back("adams", B("10:35"), B("11:05"), (-430, 2850), (550, 2550), h=270, loss=100)
+back("vanderveer", B("10:50"), B("11:10"), (-450, 1950), h=60, moving="column")
+back("willich", B("10:45"), B("11:00"), (-420, 1650), h=60, moving="column"); back("grose", B("10:45"), B("11:00"), (-500, 1700), h=60, moving="column")
+# ---- 10:00 to 12:00: Cleburne attacks the works. Polk is checked within 175 yards; Wood crosses the open ground near
+# Poe's house and loses five hundred in minutes; Deshler holds a low ridge 200 yards out until half past one. ----
+charge("lpolk", B("10:00"), B("10:15"), (0, 1700), h=270); fight("lpolk", B("10:15"), B("11:00"), 200)
+back("lpolk", B("11:00"), B("11:15"), (300, 1650), h=270)
+charge("swood", B("10:00"), B("10:20"), (-250, 900), h=250); fight("swood", B("10:20"), B("10:35"), 400)
+back("swood", B("10:35"), B("10:50"), (150, 950), h=250, loss=50)
+charge("deshler", B("10:00"), B("10:15"), (-100, 1250), h=280); fight("deshler", B("10:15"), B("13:30"), 300)
+fight("cleburne_art", B("10:00"), B("12:00"), 20)
+for id in ("cruft", "hazen", "baldwin", "starkweather", "turchin"): fight(id, B("10:05"), B("12:00"), 40)
+# Govan attacks the Union left round the north end, forces Van Derveer back, and is run off by Grose, Willich, Stanley and
+# Barnes, come up from Wood's line
+charge("govan", B("11:00"), B("11:20"), (-300, 2400), h=260)
+back("vanderveer", B("11:20"), B("11:30"), (-550, 1760), h=60, loss=60, state="firing")
+charge("grose", B("11:20"), B("11:35"), (-480, 2180), h=20); charge("willich", B("11:20"), B("11:35"), (-300, 2230), h=20)
+charge("stanley", B("11:15"), B("11:30"), (-600, 2330), h=60)
+fight("govan", B("11:20"), B("11:45"), 350); back("govan", B("11:45"), B("12:15"), (600, 2300), h=270, loss=100)
+back("grose", B("11:45"), B("12:15"), (-450, 1300), h=90, moving="column"); back("willich", B("11:45"), B("12:10"), (-420, 1650), h=90, moving="column")
+# Gist's brigade under Colquitt goes in about noon where Helm did, and Colquitt falls; Walthall attacks on its left
+charge("gist", B("11:45"), B("12:05"), (-20, 2000), h=270); fight("gist", B("12:05"), B("12:35"), 300)
+back("gist", B("12:35"), B("12:55"), (400, 2000), h=270, loss=30)
+charge("walthall", B("12:00"), B("12:20"), (0, 1820), h=270); fight("walthall", B("12:20"), B("12:40"), 250)
+back("walthall", B("12:40"), B("13:00"), (500, 1850), h=270, loss=50)
+fight("king", B("11:50"), B("12:40"), 40); fight("scribner", B("12:00"), B("12:40"), 30); fight("dodge", B("11:50"), B("12:40"), 40)
+back("deshler", B("13:30"), B("13:50"), (300, 1200), h=280, loss=58)
+# ---- 10:45: the order to Wood, "close up on Reynolds as fast as possible, and support him". Brannan stands between
+# them, so Wood pulls out and marches north behind Brannan, Barnes and Harker first, Buell last. ----
+walk("barnes", B("11:00"), (-938, 869), (-703, 1763), (-550, 2100), h=45, kmh=4)
+fight("barnes", B("11:25"), B("11:45"), 30)
+walk("harker", B("11:02"), (-1000, 700), h=0, kmh=4, state="column")
+mv("buell", B("11:08"), B("11:20"), (-950, 330), h=0, state="column", moving="column")
+walk("wood_art", B("11:10"), (-1050, 450), h=0, kmh=4, state="column")
+# Stewart attacks into the Poe field on Bragg's direct order, Wood's brigade with him; his left crosses the road
+charge("brown", B("11:00"), B("11:12"), (-540, 620), h=270); fight("brown", B("11:12"), B("11:25"), 200)
+back("brown", B("11:25"), B("11:45"), (0, 600), h=270, loss=50)
+charge("bate", B("11:00"), B("11:12"), (-350, 960), h=260); fight("bate", B("11:12"), B("11:25"), 150)
+back("bate", B("11:25"), B("11:45"), (100, 850), h=225, loss=50)
+charge("clayton", B("11:02"), B("11:15"), (-300, 650), h=270); fight("clayton", B("11:15"), B("11:25"), 150)
+back("clayton", B("11:25"), B("11:45"), (150, 600), h=270, loss=40)
+charge("swood", B("11:00"), B("11:15"), (-300, 800), h=260); fight("swood", B("11:15"), B("11:25"), 150)
+back("swood", B("11:25"), B("11:45"), (250, 1000), h=260, loss=40)
+fight("croxton", B("11:00"), B("11:20"), 50); fight("eking", B("11:00"), B("11:25"), 60, h=120)
+# ---- 11:10: Longstreet's column steps off: three divisions, eight brigades, five lines deep. Johnson goes over the
+# road past the Brotherton cabin and into the gap; McNair pushes through Connell's fire; Fulton and Sugg rout Buell as
+# he files out; Connell's brigade breaks and Church's guns are lost. Benning veers north and stalls in the Poe field. ----
+charge("mcnair", B("11:10"), B("11:25"), (-600, 420), h=270); fight("mcnair", B("11:25"), B("11:30"), 120)
+charge("mcnair", B("11:30"), B("11:45"), (-1100, 460), h=270); charge("mcnair", B("11:45"), B("11:55"), (-1450, 500), h=270)
+charge("fulton", B("11:10"), B("11:25"), (-640, 190), h=270); charge("fulton", B("11:25"), B("11:45"), (-1150, 200), h=270)
+charge("fulton", B("11:45"), B("11:57"), (-1550, 220), h=270)
+charge("gregg", B("11:12"), B("11:27"), (-620, 50), h=270); charge("gregg", B("11:27"), B("11:45"), (-1150, 100), h=270)
+fight("buell", B("11:20"), B("11:25"), 250)
+rout("buell", B("11:25"), B("11:55"), (-1300, 700), (-1400, 1200), h=0, loss=150)
+fight("connell", B("11:15"), B("11:25"), 150); rout("connell", B("11:25"), B("12:00"), (-1000, 900), (-1450, 1200), (-1640, 1270), h=180, loss=120)
+fight("brannan_art", B("11:20"), B("11:30"), 80); back("brannan_art", B("11:30"), B("12:05"), (-1100, 1000), (-1600, 1420), h=180, moving="rout")
+back("croxton", B("11:30"), B("12:05"), (-1000, 1050), (-1580, 1320), h=180, loss=200)
+back("wood_art", B("11:25"), B("12:00"), (-1350, 1100), (-1400, 1560), h=180, loss=40, moving="rout")
+mv("sheffield", B("11:15"), B("11:30"), (-600, 260), h=270, state="charge", moving="charge"); charge("sheffield", B("11:30"), B("11:50"), (-1150, 350), h=270)
+mv("robertson", B("11:17"), B("11:32"), (-600, 120), h=270, state="charge", moving="charge"); charge("robertson", B("11:32"), B("11:52"), (-1150, 250), h=270)
+charge("benning", B("11:15"), B("11:35"), (-200, 450), (-500, 500), h=330); fight("benning", B("11:35"), B("17:00"), 150)
+fight("croxton", B("12:05"), B("12:10"), 0, after="line")
+# ---- 11:20 to 12:00: Hindman on Johnson's left. Deas and Anderson strike Carlin and Martin as Davis moves into Wood's
+# place, and both break. Laiboldt, sent in in column across the south Dyer field, is broken. Lytle, come from Widow
+# Glenn's, stands on the hill at the south-west of the Dyer field and is killed. ----
+charge("deas", B("11:20"), B("11:35"), (-700, -300), h=270); charge("deas", B("11:35"), B("11:50"), (-1000, -200), h=270)
+charge("anderson", B("11:25"), B("11:40"), (-650, -450), h=270); charge("anderson", B("11:40"), B("12:00"), (-1150, -400), h=270)
+charge("manigault", B("11:20"), B("11:35"), (-650, -900), h=270); charge("manigault", B("11:35"), B("11:55"), (-1420, -900), h=270)
+mv("hindman_art", B("11:30"), B("11:45"), (-550, -400), h=270, state="firing"); fight("hindman_art", B("11:45"), B("13:00"), 10)
+mv("carlin", B("11:20"), B("11:32"), (-900, 150), h=90, state="firing"); fight("carlin", B("11:32"), B("11:42"), 200)
+mv("heg", B("11:22"), B("11:35"), (-1100, 0), h=90, state="firing"); fight("heg", B("11:35"), B("11:45"), 150)
+fight("davis_art", B("11:30"), B("11:45"), 40)
+walk("laiboldt", B("11:30"), (-1300, -250), (-1150, -60), h=60, state="column"); fight("laiboldt", B("11:45"), B("11:52"), 200)
+walk("lytle", B("11:30"), (-1650, -360), h=90); fight("lytle", B("11:45"), B("12:05"), 300)
+mv("bradley", B("11:35"), B("11:45"), (-1600, -520), h=60, state="firing"); fight("bradley", B("11:45"), B("11:58"), 120)
+fight("sheridan_art", B("11:40"), B("12:00"), 40)
+fight("deas", B("11:50"), B("12:00"), 150); charge("deas", B("12:00"), B("12:15"), (-1500, -320), h=270); fight("deas", B("12:15"), B("12:30"), 150)
+fight("anderson", B("12:00"), B("12:15"), 60)
+# The right goes west over the ridge to the Dry Valley road and north toward McFarland's Gap, off the map
+DRY_OUT = road('dry_valley', (-1890, 499), W_DRY)
+rout("carlin", B("11:42"), B("12:12"), (-1600, 100), (-1890, 499), h=320, loss=100); off("carlin", B("12:12"), *DRY_OUT, kmh=4)
+rout("heg", B("11:45"), B("12:15"), (-1700, 0), (-1890, 470), h=320, loss=80); off("heg", B("12:15"), *DRY_OUT, kmh=4)
+rout("davis_art", B("11:45"), B("12:15"), (-1700, -300), (-1900, 430), h=320); off("davis_art", B("12:15"), *DRY_OUT, kmh=4)
+rout("laiboldt", B("11:52"), B("12:22"), (-1700, -100), (-1890, 499), h=320, loss=80); off("laiboldt", B("12:22"), *DRY_OUT, kmh=4)
+rout("lytle", B("12:05"), B("12:35"), (-1880, -100), (-1900, 450), h=330, loss=100); off("lytle", B("12:35"), *DRY_OUT, kmh=4)
+rout("bradley", B("11:58"), B("12:25"), (-1900, -300), (-1950, 450), h=330, loss=80); off("bradley", B("12:25"), *DRY_OUT, kmh=4)
+back("sheridan_art", B("12:00"), B("12:25"), (-1880, -200), (-1920, 470), h=330, moving="rout"); off("sheridan_art", B("12:25"), *DRY_OUT, kmh=4)
+# Manigault's three left regiments, crossing the Widow Glenn field, are struck by Wilder and driven back over the road.
+# Dana stops Wilder's charge into Longstreet's flank, and he leaves about four for Chattanooga Valley.
+mv("wilder", B("11:30"), B("11:40"), (-1700, -1100), h=45, state="firing"); fight("manigault", B("11:55"), B("12:05"), 250)
+rout("manigault", B("12:05"), B("12:35"), (-650, -1000), (-300, -900), h=270, loss=100)
+fight("wilder", B("11:40"), B("12:20"), 30)
+off("wilder", B("16:00"), (-2600, -1150), (-4440, -1250), kmh=5.5)
+# ---- 11:45 to 12:15: Johnson is on the ridge west of the Dyer field a few minutes before noon. Sugg, Law's brigade
+# and Robertson wheel north up the field and take the guns on its west side; Van Cleve's two brigades, marching for
+# Thomas, are run over; Rosecrans is swept off his knoll and rides for McFarland's Gap. ----
+charge("gregg", B("11:45"), B("12:10"), (-1350, 450), (-1450, 700), h=0)
+charge("sheffield", B("11:50"), B("12:15"), (-1300, 760), h=0); charge("robertson", B("11:52"), B("12:15"), (-1250, 560), h=0)
+walk("sbeatty", B("11:30"), (-1550, 650), h=0, state="column"); walk("dick", B("11:32"), (-1500, 430), h=0, state="column")
+fight("sbeatty", B("11:55"), B("12:00"), 120); back("sbeatty", B("12:00"), B("12:25"), (-1700, 1000), (-1540, 1360), h=180, loss=60)
+fight("dick", B("11:55"), B("12:00"), 120); rout("dick", B("12:00"), B("12:30"), (-2000, 650), (-2134, 856), h=300, loss=60)
+off("dick", B("12:30"), *road('dry_valley', (-2134, 856), W_DRY), kmh=4)
+fight("vc_art", B("11:50"), B("12:00"), 80); back("vc_art", B("12:00"), B("12:30"), (-2000, 700), (-2134, 856), h=300, moving="rout")
+off("vc_art", B("12:30"), *road('dry_valley', (-2134, 856), W_DRY), kmh=4)
+fight("gregg", B("12:10"), B("12:25"), 80); fight("sheffield", B("12:15"), B("12:30"), 60); fight("robertson", B("12:15"), B("12:30"), 60)
+# ---- 12:00 to 13:00: Harker, halted as he left the Dyer field, forms across its north end and counter-attacks; Law's
+# and Johnson's men break back over the field and Hood is shot. Kershaw comes up through the gap and charges across
+# the field, and Harker falls back over the spur to Snodgrass Hill. ----
+mv("harker", B("11:40"), B("11:50"), (-1250, 900), h=180, state="line")
+charge("harker", B("12:25"), B("12:40"), (-1250, 700), h=180)
+back("sheffield", B("12:35"), B("12:55"), (-900, 450), h=270, loss=120); back("robertson", B("12:35"), B("12:55"), (-850, 300), h=270, loss=100)
+back("gregg", B("12:30"), B("12:50"), (-1150, 400), h=270, loss=60)
+back("harker", B("12:50"), B("13:00"), (-1250, 900), h=180, state="firing")
+walk("kershaw", B("11:00"), (-600, 200), (-1100, 250), h=0); walk("humphreys", B("11:05"), (-600, 50), (-1000, 150), h=0)
+charge("kershaw", B("12:45"), B("13:00"), (-1300, 1000), h=0)
+back("harker", B("13:00"), B("13:20"), (-1300, 1420), h=170, loss=80, state="firing")
+mv("humphreys", B("12:50"), B("13:05"), (-1050, 1000), h=0)
+# ---- 12:00 to 13:30: Horseshoe Ridge fills. Brannan swings his right back to the ridge with what is left of Connell
+# and Croxton; Harker in the Snodgrass yard with part of Buell; Stanley's brigade under Stoughton, Samuel Beatty's men
+# and Sirwell's 21st Ohio extend the line west over the hills. Negley gathers the guns behind the hill and takes them
+# off toward McFarland's Gap about half past one. ----
+walk("stanley", B("11:45"), (-1000, 1700), (HILL1[0] + 20, HILL1[1] + 10), h=180)
+walk("sirwell", B("11:20"), (-1600, 1100), (HILL3[0] + 80, HILL3[1] - 10), h=180)
+walk("buell", B("12:00"), (-1340, 1530), h=180)
+walk("wood_art", B("12:05"), (-1380, 1580), h=180, state="firing")
+walk("negley_art", B("11:45"), (-1100, 1750), (-1400, 1720), h=180)
+off("negley_art", B("13:30"), (-1300, 2300), (-1300, 2870), *road('mcfarland', (-1300, 2870), W_MCFARLAND))
+fight("brannan_art", B("12:30"), B("18:30"), 60)
+# ---- 13:00: Kershaw assaults three times up the slope from the ravine, falls back 250 yards and stays pinned;
+# Humphreys finds the hill entrenched and is let off ----
+charge("kershaw", B("13:05"), B("13:15"), (-1350, 1200), h=0); fight("kershaw", B("13:15"), B("13:45"), 250)
+back("kershaw", B("13:45"), B("13:55"), (-1350, 980), h=0, loss=80, state="firing"); fight("kershaw", B("13:55"), B("18:00"), 150)
+for id in ("harker", "stanley", "croxton", "connell", "sbeatty"): fight(id, B("13:05"), B("13:45"), 40)
+# ---- 13:30 to 14:00: Granger marches from McAfee's Church about eleven with Steedman's two brigades, down the road
+# under Forrest's guns, then west of it past the Cloud house and down through the Snodgrass field ----
+STEEDMAN_IN = [(-800, 4440), (-950, 3400), (-1054, 2836), (-1200, 1900), (-1700, 1600)]
+enter("whitaker", B("12:45"), STEEDMAN_IN[0], 190); walk("whitaker", B("12:45"), *STEEDMAN_IN[1:], (-1960, 1520), h=180, kmh=4)
+enter("mitchell", B("12:52"), STEEDMAN_IN[0], 190); walk("mitchell", B("12:52"), *STEEDMAN_IN[1:], (-2120, 1430), h=180, kmh=4)
+enter("steedman_art", B("12:58"), STEEDMAN_IN[0], 190); walk("steedman_art", B("12:58"), *STEEDMAN_IN[1:], (-1880, 1530), h=180, kmh=4, state="firing")
+fight("armstrong", B("12:00"), B("13:00"), 10, state="skirmish"); fight("dibrell", B("12:00"), B("13:00"), 10, state="skirmish")
+# ---- 14:00: Bushrod Johnson, from the ridge near Vittetoe's, attacks the west end of the ridge, Sugg right, Fulton
+# left, McNair behind. Fulton gains the crest and is turning Brannan's flank when Steedman's brigades come over the top,
+# Whitaker left and Mitchell right, and throw him back. ----
+walk("gregg", B("13:05"), (-1700, 500), (-1850, 920), h=10)
+walk("fulton", B("13:00"), (-2100, 650), (-2150, 920), h=20)
+walk("mcnair", B("13:10"), (-2000, 760), h=20)
+walk("bj_art", B("13:00"), (-600, 300), (-1950, 650), h=20, state="firing")
+walk("hindman_art", B("13:05"), (-1900, 450), (-2100, 700), h=20, state="firing")
+charge("fulton", B("13:57"), B("14:07"), (-2080, 1180), h=20); charge("gregg", B("14:00"), B("14:10"), (-1850, 1150), h=10)
+charge("whitaker", B("14:05"), B("14:20"), (HILL3[0] - 20, HILL3[1] + 10), h=180); charge("mitchell", B("14:05"), B("14:20"), (SPUR_W[0], SPUR_W[1] + 20), h=190)
+fight("fulton", B("14:07"), B("14:20"), 150); back("fulton", B("14:20"), B("14:35"), (-2150, 880), h=20, loss=40)
+fight("gregg", B("14:10"), B("14:30"), 150); back("gregg", B("14:30"), B("14:45"), (-1850, 900), h=10, loss=30)
+fight("whitaker", B("14:20"), B("14:40"), 450); fight("mitchell", B("14:20"), B("14:40"), 150)
+fight("sirwell", B("13:55"), B("14:30"), 60)
+# ---- 14:00 to 15:00: a lull on the left wing. Van Derveer, hearing the firing, leaves the Kelly field and goes in
+# between Brannan and Steedman; Hazen comes over from Palmer about three to Harker's support. ----
+walk("vanderveer", B("14:06"), (-1000, 1700), (-1350, 1650), (-1600, 1500), (-1770, 1260), h=180)
+walk("hazen", B("14:45"), (-700, 1400), (-1220, 1480), h=150)
+# ---- 15:00 to 16:00: Anderson comes up on Kershaw's left and attacks; Deas and Manigault swing right onto Johnson's
+# left at half past three; all go in again a little after four and fail ----
+walk("anderson", B("14:35"), (-1300, 300), (-1560, 950), h=0)
+charge("anderson", B("15:00"), B("15:12"), (-1580, 1170), h=0); fight("anderson", B("15:12"), B("15:30"), 150)
+back("anderson", B("15:30"), B("15:40"), (-1560, 950), h=0, loss=30)
+walk("deas", B("15:05"), (-2000, 300), (-2300, 850), h=20)
+walk("manigault", B("14:40"), (-1500, -300), (-2000, 300), (-2450, 780), h=20)
+for id, p in (("anderson", (-1580, 1170)), ("deas", (-2250, 1100)), ("manigault", (-2380, 1000)), ("fulton", (-2100, 1130)), ("gregg", (-1850, 1130))):
+    q = last(id); charge(id, B("16:05"), B("16:18"), p, h=15); fight(id, B("16:18"), B("16:40"), 120 if id != "manigault" else 80)
+    back(id, B("16:40"), B("16:52"), q, h=15, loss=30)
+for id in ("whitaker", "mitchell", "vanderveer", "sirwell", "stanley", "connell", "croxton", "sbeatty", "harker", "hazen"):
+    fight(id, B("15:00"), B("16:40"), 60 if id in ("whitaker", "vanderveer") else 30)
+# ---- 16:30 to 18:00: Preston, ordered forward from near the Brotherton cabin, assaults: Gracie on the right against
+# Hill 1, Harker, Hazen and Stanley; Kelly on the left between Hills 2 and 3. Trigg, held back until half past two,
+# follows. Longstreet came back from Bragg about three and ordered Preston up. ----
+walk("gracie", B("14:50"), (-300, -1000), (-550, 150), h=300)
+walk("jkelly", B("14:55"), (-400, -1000), (-650, 0), h=300)
+walk("trigg", B("14:30"), (-500, -600), (-700, -150), h=300)
+walk("preston_art", B("14:50"), (-500, -500), (-900, 300), h=330, state="firing")
+walk("gracie", B("16:00"), (-1050, 450), (-1250, 1050), h=330)
+walk("jkelly", B("16:00"), (-1200, 450), (-1700, 1000), h=0)
+walk("trigg", B("16:10"), (-1300, 500), (-1850, 880), h=10)
+charge("gracie", B("16:30"), B("16:40"), (-1420, 1220), h=330); fight("gracie", B("16:40"), B("18:00"), 725)
+charge("jkelly", B("16:30"), B("16:40"), (-1760, 1160), h=0); fight("jkelly", B("16:40"), B("18:30"), 300)
+for id, loss in (("harker", 100), ("hazen", 120), ("stanley", 60), ("vanderveer", 120), ("whitaker", 150), ("croxton", 60), ("connell", 40), ("sirwell", 40)):
+    fight(id, B("16:40"), B("18:00"), loss)
+fight("preston_art", B("16:00"), B("18:00"), 10)
+# Williams's guns: "Buckner's battery of 12 guns raked the enemy line"; placed at the south end of the Poe field, firing
+# north into the Kelly field salient [inferred]
+walk("williams_art", B("12:15"), (-300, -500), (-450, 470), h=0, state="firing"); fight("williams_art", B("13:00"), B("17:30"), 10)
+# ---- 16:00 to 18:00: Polk orders a general advance; the right wing goes in. Thomas orders the withdrawal: Reynolds
+# goes first, north up the road, and Turchin clears Liddell's men from across it; Palmer, Johnson and Baird follow
+# across the Kelly field and the road under fire, west through the woods to the McFarland's Gap road. ----
+walk("govan", B("16:39"), (-600, 2600), h=200); walk("walthall", B("16:40"), (-650, 2400), h=200)
+walk("turchin", B("16:58"), (-540, 1700), (-520, 2100), h=0, kmh=4.5)
+charge("turchin", B("17:15"), B("17:30"), (-560, 2430), h=0); fight("turchin", B("17:30"), B("17:40"), 60)
+back("govan", B("17:25"), B("17:45"), (-100, 2800), h=200, loss=200); back("walthall", B("17:30"), B("17:45"), (-200, 2600), h=200, loss=100)
+walk("eking", B("17:05"), (-560, 1700), (-560, 2330), h=0, kmh=4)
+TO_GAP = [(-900, 2600), (-1054, 2836)] + road('mcfarland', (-1054, 2836), W_MCFARLAND)
+off("turchin", B("17:40"), *TO_GAP); off("eking", B("17:45"), *TO_GAP); off("reynolds_art", B("17:10"), (-600, 1700), *TO_GAP)
+THRU_WOODS = [(-700, 1700), (-1000, 2100)] + TO_GAP[1:]
+for id, t, loss in (("grose", "16:50", 50), ("cruft", "17:12", 50), ("palmer_art", "17:05", 20), ("barnes", "17:20", 40),
+                    ("baldwin", "17:30", 80), ("willich", "17:32", 60), ("johnson_art", "17:35", 20), ("dodge", "17:40", 80),
+                    ("jbeatty", "17:40", 60), ("starkweather", "17:45", 150), ("scribner", "17:48", 200), ("king", "17:50", 250), ("baird_art", "17:52", 20)):
+    stand(id, B(t), strength=carried(id, "strength") - loss); off(id, plus(B(t), 1), *THRU_WOODS)
+charge("lpolk", B("16:30"), B("16:50"), (-150, 1700), h=270); charge("lpolk", B("17:20"), B("17:50"), (-480, 1750), h=270)
+charge("jackson", B("17:00"), B("17:20"), (-250, 1300), h=270); charge("jackson", B("17:20"), B("17:50"), (-520, 1400), h=270)
+charge("adams", B("17:00"), B("17:30"), (-300, 2350), h=270); charge("adams", B("17:30"), B("17:55"), (-555, 2320), h=270)
+charge("stovall", B("17:00"), B("17:40"), (-400, 2000), h=270); charge("helm", B("17:00"), B("17:40"), (-250, 1880), h=270)
+charge("swood", B("17:00"), B("17:40"), (-350, 1100), h=270); charge("deshler", B("17:00"), B("17:40"), (-200, 1350), h=270)
+charge("brown", B("17:00"), B("17:40"), (-300, 760), h=270); charge("clayton", B("17:00"), B("17:40"), (-420, 600), h=270)
+charge("bate", B("17:00"), B("17:40"), (-250, 960), h=270)
+charge("gist", B("17:00"), B("17:40"), (-150, 2050), h=270); charge("walthall", B("17:50"), B("18:10"), (-500, 2550), h=270)
+charge("govan", B("17:50"), B("18:10"), (-450, 2750), h=240)
+mv("armstrong", B("17:00"), B("17:40"), (-150, 3050), h=270, state="skirmish"); mv("dibrell", B("17:00"), B("17:40"), (100, 2850), h=270, state="skirmish")
+# ---- 18:00 to 19:30: Steedman, out of ammunition, withdraws; the 22nd Michigan and 89th Ohio stay on the hill. Trigg
+# comes round Kelly's left up a ravine in the dusk and takes them and the 21st Ohio. Thomas orders Wood and Van Derveer
+# off about seven. ----
+RIDGE_OUT = [(-1500, 2300), (-1700, 2900)] + road('mcfarland', (-1700, 2900), W_MCFARLAND)
+stand("whitaker", B("18:00"), strength=carried("whitaker", "strength") - 300); off("whitaker", B("18:01"), (-1950, 1700), *RIDGE_OUT)
+off("mitchell", B("18:30"), (-2100, 1700), *RIDGE_OUT); off("steedman_art", B("18:05"), *RIDGE_OUT)
+charge("trigg", B("18:15"), B("18:50"), (-1950, 1150), (HILL3[0] + 20, HILL3[1] - 30), h=0); fight("trigg", B("18:50"), B("19:05"), 60)
+fight("sirwell", B("18:00"), B("19:00"), 120); stand("sirwell", B("19:00"), strength=carried("sirwell", "strength") - 150)
+off("sirwell", B("19:01"), (-1800, 1700), *RIDGE_OUT)
+for id, t in (("vanderveer", "19:00"), ("harker", "19:02"), ("hazen", "19:04"), ("buell", "19:06"), ("wood_art", "19:08"), ("stanley", "19:10"),
+              ("sbeatty", "19:12"), ("connell", "19:14"), ("croxton", "19:16"), ("brannan_art", "19:20")):
+    off(id, B(t), (last(id)[0], last(id)[1] + 400), *RIDGE_OUT)
+# Johnson draws back 250 yards on the ridge nearly eight; the Army of Tennessee sleeps where it fought
+for id in ("fulton", "gregg", "mcnair"): back(id, B("19:45"), B("19:55"), (last(id)[0], last(id)[1] - 230), h=20)
+
 
 # ---- assemble and check ----
 units = []
