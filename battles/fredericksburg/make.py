@@ -136,7 +136,7 @@ features = [
     dict(name="Franklin's bridges (about here)", at=[1150, 330]),
     dict(name="railroad depot", at=at(P['depot'], -60, -70)),
     dict(name="Stratton house", at=at(P['stratton'])),
-    dict(name="Brompton (the Marye house)", at=at(P['brompton'])),
+    dict(name="Marye house", at=at(P['brompton'])),  # Brompton; the short name keeps it clear of the Stratton house's label
     dict(name="Marye's Hill", at=[-2170, 2470]), dict(name="Willis' Hill", at=at(P['willis'], -40, -70)),
     dict(name="Lee's Hill", at=at(P['lees_hill'], 0, 90)), dict(name="Howison's Hill", at=at(P['howison'], 0, -90)),
     dict(name="Taylor's Hill (about here)", at=at(P['taylors_hill'])),
