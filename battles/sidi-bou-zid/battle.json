@@ -42,6 +42,7 @@
    ],
    "spread": 1000,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-14 10:00",
    "until": "1943-02-14 11:00"
   },
@@ -54,6 +55,7 @@
    ],
    "spread": 700,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-14 11:25",
    "until": "1943-02-14 11:45"
   },
@@ -66,6 +68,7 @@
    ],
    "spread": 900,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-14 12:15",
    "until": "1943-02-14 12:40"
   },
@@ -78,6 +81,7 @@
    ],
    "spread": 700,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-14 13:50",
    "until": "1943-02-14 14:10"
   },
@@ -90,6 +94,7 @@
    ],
    "spread": 700,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-14 16:00",
    "until": "1943-02-14 16:20"
   },
@@ -102,6 +107,7 @@
    ],
    "spread": 900,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-15 13:40",
    "until": "1943-02-15 14:00"
   },
@@ -114,6 +120,7 @@
    ],
    "spread": 900,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-15 14:40",
    "until": "1943-02-15 15:00"
   },
@@ -126,6 +133,7 @@
    ],
    "spread": 900,
    "h": 255,
+   "aircraft": "Ju 87",
    "from": "1943-02-15 16:30",
    "until": "1943-02-15 16:50"
   },
@@ -4417,5 +4425,11 @@
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. GLO-30 sampled at 100 m over a 36 km square; it is a surface model, so the modern town of Sidi Bouzid and its irrigated farms show. Places from OpenStreetMap and the 1943 grid references; the roads are drawn straight between them, not traced.",
   "Clock: the times as recorded, read as a GMT+1 clock, which fits 'light not yet sufficient' at 6:30; sunrise 7:10 and sunset 18:02 are computed for 14 February on that assumption.",
   "What is reconstructed: every unit strength except the tank counts Howe and the reports give (German tank counts split Howe's divisional totals across the kampfgruppen); the three batteries of four howitzers each, their places along the road, which left when, and where each was caught; the times and places of the Stukas over the 17th FA; the routes between recorded places; how tank losses fell between companies; the German units at the capture on 17 February; and the hours of the fighting on 16 February."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "german": "de"
+  }
+ }
 }

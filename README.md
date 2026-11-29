@@ -62,7 +62,7 @@ its title, for screenshots. See [ADR-0009](docs/adr/0009-opening-shot.md).
 
 The chrome keeps to the edges of the map (see [ADR-0014](docs/adr/0014-battle-chrome-lower-third.md) and
 [ADR-0015](docs/adr/0015-info-drawer-and-immersive-mode.md) and [ADR-0021](docs/adr/0021-key-labels-closers-and-the-way-out.md)).
-The bar docks to the foot: **All battles** (a house), the K and L key caps, then Play, the scrubber, **Settings** (a gear), **Full screen**
+The bar docks to the foot: **All battles** (a house), the line "K = shortcuts, L = legend", then Play, the scrubber, **Settings** (a gear), **Sound** (a speaker), **Full screen**
 and **Immersive**. A tick above the groove marks each chapter, the current one taller in
 the skin's accent, and the pointer on the scrubber names the nearest chapter and its time in a tip just above the bar;
 a click still seeks. The battle's title sits in a chip at the top left. Its info button opens a 460 px drawer down the
@@ -87,6 +87,7 @@ lists them from `SHORTCUTS` in `app.js`:
 | `f` | Follow action on or off |
 | `t` | Time-lapse on or off |
 | `c` | Chapter titles on or off |
+| `m` | Battle sound on or off |
 | `i` | Immersive mode on or off |
 | `l` | The Legend |
 | `k` | The keyboard shortcuts |
@@ -108,7 +109,7 @@ and [ADR-0020](docs/adr/0020-speed-under-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
 (key `c`) and **Captions**, and three volume sliders, Sound, Music and Narration (`localStorage` key
 `fieldglass.volume`). Narration sets the level of the voice that reads a narrated battle; at zero nothing is read.
-Sound and Music only store their values until battle sound ships. The browser keeps
+Sound sets the level of the battle sound, and the speaker on the bar or `m` mutes it (`fieldglass.sound`); Music only stores its value. Battle sound is heard as from above the field, a layer at a time: so far aircraft, matched to the type each air strike names, and artillery (`sound.js`, `docs/specs/battle-sound.md`). Add `?mixer` to the address for a fader per layer. The browser keeps
 Chapter titles and Captions for every battle (`fieldglass.titles`, `fieldglass.captions`). When play runs into a
 chapter, a row is clicked or the page opens, the chapter's name fades in just above the strip, or the bar with
 Captions off, on a soft band of the skin's paper: 0.6 s in, 2 s held, 1 s out on the page's clock. A drag of the

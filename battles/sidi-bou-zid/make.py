@@ -225,7 +225,7 @@ de("rebaou", "21st Pz at Rebaou", "Non-motorised units of the 21st Panzer Divisi
 
 # Stukas: cosmetic, never moving a unit. Recorded: Sidi Bou Zid 10:00-11:00; the CCA guns and command post around noon; the 17th FA
 # repeatedly in the afternoon (times and places inferred); on CCC at 13:40, about 14:40 (on the village) and 16:30 on the 15th.
-def stuka(name, at, t0, t1, spread=700, h=255): return dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
+def stuka(name, at, t0, t1, spread=700, h=255): return dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, aircraft="Ju 87", **{"from": t0, "until": t1})  # aircraft: the recording the sound plays (sounds/ww2/manifest.json)
 features = [
     stuka("Stukas on Sidi Bou Zid", SBZ, D(14, "10:00"), D(14, "11:00"), 1000),
     stuka("Stukas on the 17th FA", R1, D(14, "11:25"), D(14, "11:45")),
@@ -316,5 +316,7 @@ WHEN = {"Frühlingswind": "4:00 AM", "Out of Faïd Pass": "6:30 AM", "Hightower 
         "The decision is yours": "2:30 PM", "Off the hills": "about 10 PM", "Caught on the plain": "about 7:00 AM"}  # chapter times the sources record; the story gives the others to the nearest hour
 for e in battle["events"]:
     if e["title"] in WHEN: e["when"] = WHEN[e["title"]]
+# Sound kits (docs/specs/battle-sound.md): which nation's weapons each side is heard with.
+battle["sound"] = {"kit": {"american": "us", "german": "de"}}
 json.dump(battle, open("battles/sidi-bou-zid/battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "american" for u in units), "US,", sum(u["side"] == "german" for u in units), "German ),", len(events), "events,", len(features), "features")

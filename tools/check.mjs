@@ -1,9 +1,10 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
+import { ERAS, ear, listen, gunPool, airPool, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
@@ -279,7 +280,72 @@ caveErr(r => { ridge(r).units = ['rg', 'nobody', 'a']; return r; }, 'cave Ridge 
 caveErr(r => { r.units.find(x => x.id === 'kg').keys[1].x = 200; return r; }, 'cave Knoll tunnels: kg comes out at 10:15 AM 420 m from the nearest mouth, more than 250 m');
 console.log('sim.js: ok');
 
+// sound.js: the overhead ear, what the mix hears, and which takes a gun or an aircraft resolves to.
+{
+  const near = ear(0, 3000), far = ear(0, 30000), edge = ear(2000, 3000), plane = ear(0, 30000, true);
+  assert.ok(near.gain > far.gain && near.cutoff > far.cutoff && near.wet < far.wet, `zoomed out, the field is further below: quieter, darker, wetter (${near.cutoff.toFixed(0)} Hz against ${far.cutoff.toFixed(0)} Hz)`);
+  assert.ok(edge.cutoff < near.cutoff, 'a source off to the side is further than one under the listener');
+  assert.ok(plane.gain > far.gain && plane.cutoff > far.cutoff, 'aircraft fly up near the listener, so they are heard closer than the ground');
+  const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 10, sides: { a: {}, b: {} }, sound: { kit: { a: 'us', b: 'de' } }, units: [
+    { id: 'line', side: 'a', type: 'infantry', strength: 500, keys: [{ t: '07:00', x: -100, y: 0, state: 'firing' }] },
+    { id: 'guns', side: 'b', type: 'artillery', strength: 20, keys: [{ t: '07:00', x: 100, y: 0, state: 'firing' }] },
+    { id: 'howitzers', side: 'a', type: 'artillery', name: 'A battalion, 155 mm howitzers', strength: 12, keys: [{ t: '07:00', x: -300, y: 0, state: 'firing' }] },
+    { id: 'ship', side: 'a', type: 'artillery', name: 'USS Doyle, destroyer', strength: 4, keys: [{ t: '07:00', x: 0, y: -200, state: 'firing' }] },
+    { id: 'tanks', side: 'a', type: 'armor', strength: 15, keys: [{ t: '07:00', x: 0, y: 100, state: 'firing' }] },
+  ], features: [{ type: 'airstrike', name: 'Stukas', aircraft: 'Ju 87', at: [400, 0], spread: 500, h: 90, from: '07:10', until: '07:20' }] });
+  const view = { sx: x => x * 0.5 + 500, sy: y => 300 - y * 0.5, W: 1000, H: 600 };
+  const hear = (t, era = 'ww2') => { for (const u of sb.units) u.pose = unitAt(u, T(t)); return listen(sb, era, T(t), sb.units, view); };
+  const a = hear('07:05'), ids = a.guns.map(g => g.unit.id).sort();
+  assert.deepEqual(ids, ['guns', 'howitzers', 'tanks'], `guns and, in the World Wars, tanks are heard; infantry and ships are not yet (${ids})`);
+  assert.ok(a.guns.find(g => g.unit.id === 'howitzers').pan < 0 && a.guns.find(g => g.unit.id === 'guns').pan > 0, 'each gun pans to its side of the screen');
+  assert.equal(a.air.length, 0, 'no aircraft before the strike');
+  assert.deepEqual(hear('07:05', 'percussion').guns.map(g => g.unit.id).sort(), ['guns', 'howitzers'], 'before the World Wars a tank is not heard firing');
+  const s = hear('07:15');
+  assert.ok(s.air.length === 1 && s.air[0].aircraft === 'Ju 87' && s.air[0].pan > 0, 'the strike is heard as its aircraft, where it is');
+  const lib = { ww2: [
+    { cue: 'gun', kit: 'us', units: ['artillery'], match: '155 mm', file: '155.m4a' }, { cue: 'gun', kit: 'us', units: ['artillery'], match: '105 mm', file: '105.m4a' },
+    { cue: 'gun', kit: 'us', units: ['armor'], file: '75.m4a' }, { cue: 'gun', kit: 'us', file: 'close.m4a', parked: 'recorded close' },
+    { cue: 'air', aircraft: 'Ju 87', kind: 'drone', file: 'ju87.m4a' }, { cue: 'air', aircraft: 'Bf 109', kind: 'pass', file: 'bf109.m4a' } ] };
+  const files = (u, kit) => gunPool(lib, 'ww2', sb.units.find(x => x.id === u), kit).map(m => m.file);
+  assert.deepEqual(files('howitzers', 'us'), ['155.m4a'], 'a gun whose name gives its calibre plays that calibre');
+  assert.deepEqual(files('guns', 'us'), ['155.m4a', '105.m4a'], 'a gun with no calibre plays any take for its type, and never a parked one');
+  assert.deepEqual(files('tanks', 'us'), ['75.m4a'], 'a tank plays the tank gun');
+  assert.deepEqual(files('guns', 'de'), [], "and a German gun never plays an American one");
+  assert.deepEqual(airPool(lib, 'ww2', 'Ju 87').map(m => m.file), ['ju87.m4a'], 'an aircraft plays its own type');
+  assert.deepEqual([airPool(lib, 'ww2', 'Typhoon'), airPool(lib, 'ww2', null)], [[], []], 'an aircraft with no recording of its type, or no type, is silent');
+}
+console.log('sound.js: ok');
+
+// The sound library (docs/specs/battle-sound.md): every take is there, allowed, short and small; a parked take says why;
+// an aircraft take names its type and how it plays. Gaps are listed, not failed: the mix is built up as recordings are found.
 let bad = 0;
+{
+  const LICENCE = /^(own|CC0-1\.0|PD|CC-BY-\d\.\d|CC-BY-SA-\d\.\d)$/, eras = ['common', ...new Set(Object.values(ERAS))], gaps = [], lib = {};
+  for (const era of eras) {
+    const path = `sounds/${era}/manifest.json`, problems = [];
+    if (!existsSync(path)) { console.log(`sounds/${era}: no manifest`); continue; }
+    const m = (lib[era] = JSON.parse(readFileSync(path, 'utf8')));
+    for (const e of m) {
+      if (e.synth) continue; // the audition page's generators: no layer of the mix plays one
+      if (!existsSync(`sounds/${era}/${e.file}`)) { problems.push(`${e.file}: missing`); continue; }
+      if (!LICENCE.test(e.licence ?? '')) problems.push(`${e.file}: licence ${e.licence} not allowed`);
+      const long = LONG.has(e.cue), kb = statSync(`sounds/${era}/${e.file}`).size / 1024;
+      if (e.seconds > (long ? 30 : 10) + 0.05) problems.push(`${e.file}: ${e.seconds} s, over ${long ? 30 : 10} s`);
+      if (kb > (long ? 500 : 200)) problems.push(`${e.file}: ${kb.toFixed(0)} KB, over ${long ? 500 : 200} KB`);
+      if ('parked' in e && !(typeof e.parked === 'string' && e.parked)) problems.push(`${e.file}: a parked take says why`);
+      if (e.cue === 'air' && !e.parked && !(e.aircraft && ['pass', 'drone'].includes(e.kind))) problems.push(`${e.file}: an aircraft take names its aircraft and its kind (pass or drone)`);
+      if (e.kind === 'pass' && !(e.peak >= 0 && e.peak <= e.seconds)) problems.push(`${e.file}: a pass gives the second it is loudest (peak)`);
+    }
+    console.log(`sounds/${era}: ${m.length} takes, ${m.filter(e => e.parked).length} parked${problems.length ? '' : ', ok'}`);
+    for (const p of problems) console.log('  ! ' + p);
+    bad += problems.length;
+  }
+  for (const entry of JSON.parse(readFileSync('battles/index.json', 'utf8'))) {
+    const era = ERAS[entry.war], b = JSON.parse(readFileSync(`battles/${entry.id}/battle.json`, 'utf8'));
+    for (const f of b.features ?? []) if (f.type === 'airstrike' && !airPool(lib, era, f.aircraft).length) gaps.push(`${entry.id} "${f.name}"${f.aircraft ? ` (${f.aircraft})` : ''}`);
+  }
+  if (gaps.length) console.log(`air strikes with no recording of their aircraft, silent until one is found: ${gaps.join(', ')}`);
+}
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
 for (const entry of index) {
   const { id } = entry;
