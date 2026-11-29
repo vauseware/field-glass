@@ -1,0 +1,3359 @@
+{
+ "id": "wilderness",
+ "name": "The Wilderness",
+ "date": "1864-05-05",
+ "dateText": "5 to 7 May 1864",
+ "place": "The Wilderness, Orange and Spotsylvania Counties, Virginia",
+ "origin": {
+  "lat": 38.303,
+  "lon": -77.733
+ },
+ "extent": 9000,
+ "start": "1864-05-05 06:00",
+ "end": "1864-05-07 22:00",
+ "sunrise": "04:58",
+ "sunset": "18:56",
+ "speed": 60,
+ "lapse": 7200,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 5,
+ "smoke": 1.2,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    -2300,
+    1200
+   ],
+   [
+    -1950,
+    1200
+   ],
+   [
+    -1950,
+    1800
+   ],
+   [
+    -2300,
+    1800
+   ]
+  ],
+  [
+   [
+    -1900,
+    450
+   ],
+   [
+    -1500,
+    450
+   ],
+   [
+    -1500,
+    850
+   ],
+   [
+    -1900,
+    850
+   ]
+  ],
+  [
+   [
+    -1400,
+    150
+   ],
+   [
+    -1050,
+    150
+   ],
+   [
+    -1050,
+    450
+   ],
+   [
+    -1400,
+    450
+   ]
+  ],
+  [
+   [
+    -500,
+    1100
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    600,
+    2300
+   ],
+   [
+    -500,
+    2300
+   ]
+  ],
+  [
+   [
+    600,
+    2200
+   ],
+   [
+    1200,
+    2200
+   ],
+   [
+    1200,
+    2600
+   ],
+   [
+    600,
+    2600
+   ]
+  ],
+  [
+   [
+    -1250,
+    -1350
+   ],
+   [
+    -750,
+    -1350
+   ],
+   [
+    -750,
+    -850
+   ],
+   [
+    -1250,
+    -850
+   ]
+  ],
+  [
+   [
+    300,
+    -1350
+   ],
+   [
+    1100,
+    -1350
+   ],
+   [
+    1100,
+    -850
+   ],
+   [
+    300,
+    -850
+   ]
+  ],
+  [
+   [
+    500,
+    -1650
+   ],
+   [
+    1000,
+    -1650
+   ],
+   [
+    1000,
+    -1350
+   ],
+   [
+    500,
+    -1350
+   ]
+  ],
+  [
+   [
+    950,
+    -450
+   ],
+   [
+    1400,
+    -450
+   ],
+   [
+    1400,
+    -200
+   ],
+   [
+    950,
+    -200
+   ]
+  ],
+  [
+   [
+    -2350,
+    -3250
+   ],
+   [
+    -1900,
+    -3250
+   ],
+   [
+    -1900,
+    -2950
+   ],
+   [
+    -2350,
+    -2950
+   ]
+  ],
+  [
+   [
+    -2900,
+    2800
+   ],
+   [
+    -2550,
+    2800
+   ],
+   [
+    -2550,
+    3050
+   ],
+   [
+    -2900,
+    3050
+   ]
+  ],
+  [
+   [
+    3000,
+    -2000
+   ],
+   [
+    3600,
+    -2000
+   ],
+   [
+    3600,
+    -1500
+   ],
+   [
+    3000,
+    -1500
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.6,
+  "y": 0.1
+ },
+ "view": {
+  "x": -100,
+  "y": 0,
+  "width": 8600
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Grant, Meade)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Lee)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "name": "Wilderness Run",
+   "pts": [
+    [
+     -496,
+     1146
+    ],
+    [
+     341,
+     1683
+    ],
+    [
+     545,
+     2276
+    ],
+    [
+     577,
+     2415
+    ],
+    [
+     975,
+     3039
+    ],
+    [
+     1496,
+     3717
+    ],
+    [
+     1660,
+     4671
+    ]
+   ],
+   "at": [
+    963,
+    3118
+   ],
+   "rot": -55
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -2429,
+     472
+    ],
+    [
+     -1562,
+     806
+    ],
+    [
+     -1017,
+     956
+    ],
+    [
+     -496,
+     1146
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -3230,
+     -795
+    ],
+    [
+     -1368,
+     -351
+    ],
+    [
+     -326,
+     828
+    ],
+    [
+     -321,
+     1084
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     50,
+     -144
+    ],
+    [
+     -181,
+     181
+    ],
+    [
+     -193,
+     290
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -5434,
+     483
+    ],
+    [
+     -4946,
+     1472
+    ],
+    [
+     -4470,
+     2415
+    ],
+    [
+     -4306,
+     2482
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     1987,
+     -1188
+    ],
+    [
+     2700,
+     -2048
+    ],
+    [
+     3409,
+     -2755
+    ],
+    [
+     3687,
+     -3087
+    ]
+   ]
+  },
+  {
+   "type": "trench",
+   "name": "Unfinished railroad",
+   "pts": [
+    [
+     -5488,
+     -4304
+    ],
+    [
+     -4575,
+     -4047
+    ],
+    [
+     -3743,
+     -3805
+    ],
+    [
+     -2985,
+     -3591
+    ],
+    [
+     -2044,
+     -3324
+    ],
+    [
+     -549,
+     -2899
+    ],
+    [
+     383,
+     -2634
+    ],
+    [
+     1290,
+     -2373
+    ],
+    [
+     1825,
+     -2236
+    ],
+    [
+     2059,
+     -2208
+    ],
+    [
+     2209,
+     -2227
+    ],
+    [
+     2441,
+     -2294
+    ],
+    [
+     2769,
+     -2446
+    ],
+    [
+     3032,
+     -2568
+    ],
+    [
+     3718,
+     -2906
+    ],
+    [
+     4009,
+     -3051
+    ],
+    [
+     4237,
+     -3155
+    ],
+    [
+     4554,
+     -3200
+    ]
+   ],
+   "at": [
+    -1266,
+    -3217
+   ],
+   "rot": -16
+  },
+  {
+   "type": "road",
+   "name": "Orange Turnpike",
+   "pts": [
+    [
+     -4936,
+     734
+    ],
+    [
+     -4513,
+     856
+    ],
+    [
+     -3974,
+     1014
+    ],
+    [
+     -3601,
+     1122
+    ],
+    [
+     -3219,
+     1235
+    ],
+    [
+     -2860,
+     1341
+    ],
+    [
+     -2491,
+     1447
+    ],
+    [
+     -2387,
+     1477
+    ],
+    [
+     -2009,
+     1586
+    ],
+    [
+     -1142,
+     1835
+    ],
+    [
+     -840,
+     1918
+    ],
+    [
+     -28,
+     2151
+    ],
+    [
+     134,
+     2240
+    ],
+    [
+     229,
+     2326
+    ],
+    [
+     451,
+     2312
+    ],
+    [
+     537,
+     2361
+    ],
+    [
+     889,
+     2402
+    ],
+    [
+     1247,
+     2354
+    ],
+    [
+     1847,
+     2237
+    ],
+    [
+     2604,
+     1941
+    ],
+    [
+     3298,
+     1613
+    ]
+   ],
+   "at": [
+    -3622,
+    1211
+   ],
+   "rot": -16
+  },
+  {
+   "type": "road",
+   "name": "Germanna Plank Road",
+   "pts": [
+    [
+     -1230,
+     4899
+    ],
+    [
+     -994,
+     4525
+    ],
+    [
+     -724,
+     4196
+    ],
+    [
+     -131,
+     3353
+    ],
+    [
+     429,
+     2585
+    ],
+    [
+     589,
+     2483
+    ],
+    [
+     889,
+     2402
+    ],
+    [
+     790,
+     2223
+    ]
+   ],
+   "at": [
+    -338,
+    3838
+   ],
+   "rot": 55
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     888,
+     2402
+    ],
+    [
+     790,
+     2223
+    ],
+    [
+     2264,
+     1503
+    ],
+    [
+     4170,
+     250
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Orange Plank Road",
+   "pts": [
+    [
+     -4863,
+     -3667
+    ],
+    [
+     -4248,
+     -3703
+    ],
+    [
+     -3879,
+     -3714
+    ],
+    [
+     -3636,
+     -3666
+    ],
+    [
+     -3318,
+     -3499
+    ],
+    [
+     -3055,
+     -3364
+    ],
+    [
+     -2641,
+     -3239
+    ],
+    [
+     -2208,
+     -3111
+    ],
+    [
+     -1818,
+     -2995
+    ],
+    [
+     -1303,
+     -2845
+    ],
+    [
+     -876,
+     -2719
+    ],
+    [
+     -553,
+     -2590
+    ],
+    [
+     -223,
+     -2376
+    ],
+    [
+     95,
+     -2169
+    ],
+    [
+     306,
+     -1924
+    ],
+    [
+     499,
+     -1675
+    ],
+    [
+     875,
+     -1327
+    ],
+    [
+     1208,
+     -988
+    ],
+    [
+     1383,
+     -797
+    ],
+    [
+     1607,
+     -557
+    ],
+    [
+     1808,
+     -403
+    ],
+    [
+     2049,
+     -229
+    ],
+    [
+     2277,
+     -78
+    ],
+    [
+     2582,
+     -17
+    ],
+    [
+     3082,
+     70
+    ],
+    [
+     3432,
+     86
+    ],
+    [
+     3916,
+     189
+    ],
+    [
+     4187,
+     257
+    ]
+   ],
+   "at": [
+    -601,
+    -2450
+   ],
+   "rot": -28
+  },
+  {
+   "type": "road",
+   "name": "Brock Road",
+   "pts": [
+    [
+     2265,
+     1503
+    ],
+    [
+     2201,
+     1316
+    ],
+    [
+     2124,
+     1032
+    ],
+    [
+     2146,
+     699
+    ],
+    [
+     2129,
+     455
+    ],
+    [
+     2069,
+     268
+    ],
+    [
+     2092,
+     -109
+    ],
+    [
+     2049,
+     -229
+    ],
+    [
+     2237,
+     -574
+    ],
+    [
+     2352,
+     -837
+    ],
+    [
+     2567,
+     -994
+    ],
+    [
+     2699,
+     -1194
+    ],
+    [
+     2872,
+     -1394
+    ],
+    [
+     3084,
+     -1525
+    ],
+    [
+     3249,
+     -1697
+    ],
+    [
+     3573,
+     -1785
+    ],
+    [
+     3826,
+     -1909
+    ],
+    [
+     4056,
+     -2062
+    ],
+    [
+     4307,
+     -2296
+    ],
+    [
+     4487,
+     -2494
+    ],
+    [
+     4594,
+     -2754
+    ],
+    [
+     4704,
+     -3164
+    ]
+   ],
+   "at": [
+    3385,
+    -1549
+   ],
+   "rot": 28
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     128,
+     1826
+    ],
+    [
+     90,
+     1620
+    ],
+    [
+     -290,
+     1190
+    ],
+    [
+     -660,
+     790
+    ],
+    [
+     -1000,
+     510
+    ],
+    [
+     -1210,
+     280
+    ],
+    [
+     -1150,
+     -300
+    ],
+    [
+     -994,
+     -1097
+    ],
+    [
+     -1500,
+     -2000
+    ],
+    [
+     -2115,
+     -3102
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1950,
+     1600
+    ],
+    [
+     -1920,
+     2280
+    ],
+    [
+     -1830,
+     2520
+    ],
+    [
+     -1680,
+     2980
+    ],
+    [
+     -1220,
+     4420
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "to Todd's Tavern",
+   "pts": [
+    [
+     4307,
+     -2296
+    ],
+    [
+     4487,
+     -2494
+    ]
+   ],
+   "at": [
+    4194,
+    -2356
+   ],
+   "rot": 45
+  },
+  {
+   "type": "road",
+   "name": "to Orange Court House",
+   "pts": [
+    [
+     -4513,
+     856
+    ],
+    [
+     -3974,
+     1014
+    ]
+   ],
+   "at": [
+    -4026,
+    883
+   ],
+   "rot": -16
+  },
+  {
+   "type": "road",
+   "name": "to Orange Court House",
+   "pts": [
+    [
+     -4248,
+     -3703
+    ],
+    [
+     -3879,
+     -3714
+    ]
+   ],
+   "at": [
+    -3949,
+    -3575
+   ],
+   "rot": -3
+  },
+  {
+   "type": "road",
+   "name": "to Parker's Store",
+   "pts": [
+    [
+     -660,
+     790
+    ],
+    [
+     -1000,
+     510
+    ]
+   ],
+   "at": [
+    -860,
+    454
+   ],
+   "rot": -43
+  },
+  {
+   "name": "to Germanna Ford",
+   "at": [
+    -474,
+    4405
+   ]
+  },
+  {
+   "name": "to Chancellorsville",
+   "at": [
+    3348,
+    1763
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -2319,
+     1494
+    ],
+    [
+     -2620,
+     1980
+    ],
+    [
+     -3070,
+     2630
+    ]
+   ],
+   "from": "1864-05-05 14:30"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -2321,
+     1496
+    ],
+    [
+     -2250,
+     1402
+    ],
+    [
+     -2027,
+     1299
+    ],
+    [
+     -1807,
+     1240
+    ]
+   ],
+   "from": "1864-05-05 09:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1807,
+     1240
+    ],
+    [
+     -1670,
+     1072
+    ],
+    [
+     -1583,
+     830
+    ],
+    [
+     -1461,
+     631
+    ],
+    [
+     -1400,
+     371
+    ]
+   ],
+   "from": "1864-05-05 14:30"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1750,
+     1900
+    ],
+    [
+     -1650,
+     1350
+    ]
+   ],
+   "from": "1864-05-05 07:30"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1650,
+     1350
+    ],
+    [
+     -1584,
+     1196
+    ],
+    [
+     -1559,
+     1024
+    ],
+    [
+     -1050,
+     1080
+    ],
+    [
+     -540,
+     1137
+    ]
+   ],
+   "from": "1864-05-05 15:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1980,
+     1870
+    ],
+    [
+     -2180,
+     2040
+    ],
+    [
+     -2320,
+     2280
+    ],
+    [
+     -2490,
+     2580
+    ],
+    [
+     -2520,
+     2780
+    ]
+   ],
+   "from": "1864-05-05 17:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -910,
+     1990
+    ],
+    [
+     -600,
+     2540
+    ],
+    [
+     -230,
+     3030
+    ]
+   ],
+   "from": "1864-05-06 21:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     2110,
+     650
+    ],
+    [
+     2120,
+     455
+    ],
+    [
+     2060,
+     268
+    ],
+    [
+     2075,
+     -109
+    ],
+    [
+     2030,
+     -228
+    ],
+    [
+     2215,
+     -575
+    ],
+    [
+     2330,
+     -840
+    ],
+    [
+     2545,
+     -1000
+    ],
+    [
+     2680,
+     -1200
+    ],
+    [
+     2840,
+     -1400
+    ],
+    [
+     3050,
+     -1540
+    ],
+    [
+     3230,
+     -1720
+    ],
+    [
+     3300,
+     -1850
+    ],
+    [
+     3420,
+     -1820
+    ]
+   ],
+   "from": "1864-05-05 15:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     1400,
+     -300
+    ],
+    [
+     1430,
+     -700
+    ],
+    [
+     1480,
+     -1000
+    ],
+    [
+     1500,
+     -1250
+    ]
+   ],
+   "from": "1864-05-06 18:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1400,
+     371
+    ],
+    [
+     -1288,
+     188
+    ],
+    [
+     -947,
+     -35
+    ],
+    [
+     -862,
+     -345
+    ],
+    [
+     -988,
+     -672
+    ],
+    [
+     -823,
+     -914
+    ],
+    [
+     -549,
+     -1049
+    ],
+    [
+     -169,
+     -910
+    ],
+    [
+     314,
+     -1002
+    ],
+    [
+     564,
+     -1042
+    ],
+    [
+     733,
+     -916
+    ],
+    [
+     942,
+     -890
+    ],
+    [
+     1208,
+     -988
+    ]
+   ],
+   "from": "1864-05-07 06:00"
+  },
+  {
+   "type": "smoke",
+   "at": [
+    -2130,
+    1540
+   ],
+   "rate": 0.8,
+   "spread": 140,
+   "from": "1864-05-05 14:00",
+   "until": "1864-05-05 20:00"
+  },
+  {
+   "type": "smoke",
+   "at": [
+    1700,
+    -500
+   ],
+   "rate": 0.7,
+   "spread": 260,
+   "from": "1864-05-06 10:00",
+   "until": "1864-05-07 12:00"
+  },
+  {
+   "type": "smoke",
+   "at": [
+    2080,
+    -380
+   ],
+   "rate": 1.6,
+   "spread": 200,
+   "from": "1864-05-06 15:45",
+   "until": "1864-05-06 18:00"
+  },
+  {
+   "name": "Saunders Field",
+   "at": [
+    -2227,
+    1242
+   ]
+  },
+  {
+   "name": "Higgerson farm",
+   "at": [
+    -1720,
+    727
+   ]
+  },
+  {
+   "name": "Jones field (about here)",
+   "at": [
+    -1100,
+    150
+   ]
+  },
+  {
+   "name": "Lacy house (Ellwood)",
+   "at": [
+    188,
+    1886
+   ]
+  },
+  {
+   "name": "Wilderness Tavern",
+   "at": [
+    968,
+    2462
+   ]
+  },
+  {
+   "name": "Grant's headquarters",
+   "at": [
+    -353,
+    2319
+   ]
+  },
+  {
+   "name": "Chewning farm",
+   "at": [
+    -994,
+    -1037
+   ]
+  },
+  {
+   "name": "Widow Tapp's field",
+   "at": [
+    429,
+    -738
+   ]
+  },
+  {
+   "name": "Tapp house (about here)",
+   "at": [
+    900,
+    -1000
+   ]
+  },
+  {
+   "name": "Poague's guns (about here)",
+   "at": [
+    200,
+    -1270
+   ]
+  },
+  {
+   "name": "Parker's Store",
+   "at": [
+    -2115,
+    -3042
+   ]
+  },
+  {
+   "name": "Gordon's field (about here)",
+   "at": [
+    -2720,
+    3140
+   ]
+  },
+  {
+   "name": "Barlow's high ground (about here)",
+   "at": [
+    3500,
+    -2080
+   ]
+  },
+  {
+   "name": "Longstreet wounded",
+   "at": [
+    1295,
+    -529
+   ]
+  },
+  {
+   "name": "Wadsworth falls",
+   "at": [
+    1303,
+    -736
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "miles",
+   "side": "union",
+   "name": "Miles's brigade of Barlow's division: 26th Michigan, 61st New York, 81st, 140th, 183rd Pennsylvania",
+   "short": "Miles",
+   "commander": "Col. Nelson A. Miles",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "smyth",
+   "side": "union",
+   "name": "The Irish Brigade, of Barlow's division: 28th Massachusetts, 63rd, 69th, 88th New York, 116th Pennsylvania",
+   "short": "Smyth",
+   "commander": "Col. Thomas A. Smyth",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "frank",
+   "side": "union",
+   "name": "Frank's brigade of Barlow's division: 39th, 52nd, 57th, 111th, 125th, 126th New York",
+   "short": "Frank",
+   "commander": "Col. Paul Frank",
+   "type": "infantry",
+   "strength": 2050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "brooke",
+   "side": "union",
+   "name": "Brooke's brigade of Barlow's division: 2nd Delaware, 64th, 66th New York, 53rd, 145th, 148th Pennsylvania",
+   "short": "Brooke",
+   "commander": "Col. John R. Brooke",
+   "type": "infantry",
+   "strength": 2050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "webb",
+   "side": "union",
+   "name": "Webb's brigade of Gibbon's division: 19th Maine, 15th, 19th, 20th Massachusetts, 7th Michigan, 42nd, 59th, 82nd New York",
+   "short": "Webb",
+   "commander": "Brig. Gen. Alexander S. Webb",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "owen",
+   "side": "union",
+   "name": "Owen's brigade of Gibbon's division: 152nd New York, 69th, 71st, 72nd, 106th Pennsylvania",
+   "short": "Owen",
+   "commander": "Brig. Gen. Joshua T. Owen",
+   "type": "infantry",
+   "strength": 1700,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "carroll",
+   "side": "union",
+   "name": "Carroll's brigade of Gibbon's division: 14th Connecticut, 1st Delaware, 14th Indiana, 12th New Jersey, 10th New York Battalion, 108th New York, 4th, 8th Ohio, 7th West Virginia",
+   "short": "Carroll",
+   "commander": "Col. Samuel S. Carroll (wounded, stayed)",
+   "type": "infantry",
+   "strength": 3050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "ward",
+   "side": "union",
+   "name": "Ward's brigade of Birney's division: 20th Indiana, 3rd Maine, 40th, 86th, 124th New York, 99th, 110th, 141st Pennsylvania, 2nd U.S. Sharpshooters",
+   "short": "Ward",
+   "commander": "Brig. Gen. J. H. Hobart Ward",
+   "type": "infantry",
+   "strength": 3050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "hays",
+   "side": "union",
+   "name": "Hays's brigade of Birney's division: 4th, 17th Maine, 3rd, 5th Michigan, 93rd New York, 57th, 63rd, 105th Pennsylvania, 1st U.S. Sharpshooters",
+   "short": "Hays",
+   "commander": "Brig. Gen. Alexander Hays (killed 5 May); Col. John S. Crocker",
+   "type": "infantry",
+   "strength": 3050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "mcallister",
+   "side": "union",
+   "name": "McAllister's brigade of Mott's division: 1st, 16th Massachusetts, 5th, 6th, 7th, 8th, 11th New Jersey, 26th, 115th Pennsylvania",
+   "short": "McAllister",
+   "commander": "Col. Robert McAllister",
+   "type": "infantry",
+   "strength": 3050,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "brewster",
+   "side": "union",
+   "name": "The Excelsior Brigade, of Mott's division: 11th Massachusetts, 70th to 74th, 120th New York, 84th Pennsylvania",
+   "short": "Brewster",
+   "commander": "Col. William R. Brewster",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "tidball",
+   "side": "union",
+   "name": "The II Corps artillery on Barlow's high ground: all its batteries but one and a section",
+   "short": "Tidball",
+   "commander": "Col. John C. Tidball",
+   "type": "artillery",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ],
+   "guns": 8
+  },
+  {
+   "id": "ayres",
+   "side": "union",
+   "name": "Ayres's brigade of Griffin's division: 140th, 146th New York, 91st, 155th Pennsylvania, and battalions of the 2nd, 11th, 12th, 14th, 17th U.S.",
+   "short": "Ayres",
+   "commander": "Brig. Gen. Romeyn B. Ayres",
+   "type": "infantry",
+   "strength": 3000,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -1710,
+     "y": 1830,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -1710,
+     "y": 1830
+    }
+   ]
+  },
+  {
+   "id": "sweitzer",
+   "side": "union",
+   "name": "Sweitzer's brigade of Griffin's division: 9th, 22nd, 32nd Massachusetts, 4th Michigan, 62nd Pennsylvania",
+   "short": "Sweitzer",
+   "commander": "Col. Jacob B. Sweitzer",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -1530,
+     "y": 1420,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -1530,
+     "y": 1420
+    }
+   ]
+  },
+  {
+   "id": "bartlett",
+   "side": "union",
+   "name": "Bartlett's brigade of Griffin's division: 20th Maine, 18th Massachusetts, 1st, 16th Michigan, 44th New York, 83rd, 118th Pennsylvania",
+   "short": "Bartlett",
+   "commander": "Brig. Gen. Joseph J. Bartlett (wounded)",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -1680,
+     "y": 1570,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -1680,
+     "y": 1570
+    }
+   ]
+  },
+  {
+   "id": "leonard",
+   "side": "union",
+   "name": "Leonard's brigade of Robinson's division, Lyle's from 6 May: 16th Maine, 13th, 39th Massachusetts, 104th New York",
+   "short": "Leonard",
+   "commander": "Col. Samuel H. Leonard; Col. Peter Lyle",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -850,
+     "y": 2080,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -850,
+     "y": 2080
+    }
+   ]
+  },
+  {
+   "id": "baxter",
+   "side": "union",
+   "name": "Baxter's brigade of Robinson's division, with Wadsworth from the evening of the 5th: 12th Massachusetts, 83rd, 97th New York, 11th, 88th, 90th Pennsylvania",
+   "short": "Baxter",
+   "commander": "Brig. Gen. Henry Baxter (wounded 6 May); Col. Richard Coulter",
+   "type": "infantry",
+   "strength": 2150,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -800,
+     "y": 1720,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -800,
+     "y": 1720
+    }
+   ]
+  },
+  {
+   "id": "denison",
+   "side": "union",
+   "name": "The Maryland Brigade, of Robinson's division: 1st, 4th, 7th, 8th Maryland",
+   "short": "Denison",
+   "commander": "Col. Andrew W. Denison",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -610,
+     "y": 1570,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -610,
+     "y": 1570
+    }
+   ]
+  },
+  {
+   "id": "mccandless",
+   "side": "union",
+   "name": "McCandless's brigade of Crawford's Pennsylvania Reserves: 1st, 2nd, 6th, 7th, 11th, 13th Reserves",
+   "short": "McCandless",
+   "commander": "Col. William McCandless",
+   "type": "infantry",
+   "strength": 2150,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -1000,
+     "y": 510,
+     "h": 210,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -1000,
+     "y": 510
+    }
+   ]
+  },
+  {
+   "id": "fisher",
+   "side": "union",
+   "name": "Fisher's brigade of Crawford's Pennsylvania Reserves: 5th, 8th, 10th, 12th Reserves",
+   "short": "Fisher",
+   "commander": "Col. Joseph W. Fisher",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -800,
+     "y": 680,
+     "h": 230,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -800,
+     "y": 680
+    }
+   ]
+  },
+  {
+   "id": "cutler",
+   "side": "union",
+   "name": "The Iron Brigade, of Wadsworth's division: 7th, 19th Indiana, 24th Michigan, 1st New York Sharpshooters Battalion, 2nd, 6th, 7th Wisconsin",
+   "short": "Cutler",
+   "commander": "Brig. Gen. Lysander Cutler",
+   "type": "infantry",
+   "strength": 3350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -290,
+     "y": 1190,
+     "h": 230,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -290,
+     "y": 1190
+    }
+   ]
+  },
+  {
+   "id": "rice",
+   "side": "union",
+   "name": "Rice's brigade of Wadsworth's division: 76th, 84th (14th Brooklyn), 95th, 147th New York, 56th Pennsylvania",
+   "short": "Rice",
+   "commander": "Brig. Gen. James C. Rice; Col. J. William Hofmann on the 6th afternoon",
+   "type": "infantry",
+   "strength": 2400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -150,
+     "y": 1350,
+     "h": 210,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -150,
+     "y": 1350
+    }
+   ]
+  },
+  {
+   "id": "stone",
+   "side": "union",
+   "name": "Stone's Pennsylvania brigade of Wadsworth's division: 121st, 142nd, 143rd, 149th, 150th Pennsylvania",
+   "short": "Stone",
+   "commander": "Col. Roy Stone (disabled 6 May); Col. Edward S. Bragg",
+   "type": "infantry",
+   "strength": 2400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": 20,
+     "y": 1520,
+     "h": 200,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": 20,
+     "y": 1520
+    }
+   ]
+  },
+  {
+   "id": "wainwright",
+   "side": "union",
+   "name": "The V Corps artillery in the fields west of the Lacy house",
+   "short": "Wainwright",
+   "commander": "Col. Charles S. Wainwright",
+   "type": "artillery",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -140,
+     "y": 1770,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -140,
+     "y": 1770
+    }
+   ],
+   "guns": 9
+  },
+  {
+   "id": "winslow",
+   "side": "union",
+   "name": "Winslow's section of Battery D, 1st New York Light Artillery, which went into Saunders Field",
+   "short": "Winslow",
+   "commander": "Lt. Winslow",
+   "type": "artillery",
+   "strength": 30,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -330,
+     "y": 1880,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -330,
+     "y": 1880
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "brown",
+   "side": "union",
+   "name": "The New Jersey Brigade, of Wright's division: 1st, 2nd, 3rd, 4th, 10th, 15th New Jersey",
+   "short": "Brown",
+   "commander": "Col. Henry W. Brown",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "upton",
+   "side": "union",
+   "name": "Upton's brigade of Wright's division: 5th Maine, 121st New York, 95th, 96th Pennsylvania",
+   "short": "Upton",
+   "commander": "Col. Emory Upton",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "russell",
+   "side": "union",
+   "name": "Russell's brigade of Wright's division: 6th Maine, 49th, 119th Pennsylvania, 5th Wisconsin",
+   "short": "Russell",
+   "commander": "Brig. Gen. David A. Russell",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "shaler",
+   "side": "union",
+   "name": "Shaler's brigade of Wright's division: 65th, 67th, 122nd New York, part of the 82nd Pennsylvania",
+   "short": "Shaler",
+   "commander": "Brig. Gen. Alexander Shaler (captured 6 May); Col. Nelson Cross",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "wheaton",
+   "side": "union",
+   "name": "Wheaton's brigade of Getty's division: 62nd New York, 93rd, 98th, 102nd, 139th Pennsylvania",
+   "short": "Wheaton",
+   "commander": "Brig. Gen. Frank Wheaton",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "lgrant",
+   "side": "union",
+   "name": "The Vermont Brigade, of Getty's division: 2nd, 3rd, 4th, 5th, 6th Vermont",
+   "short": "L. Grant",
+   "commander": "Col. Lewis A. Grant",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "neill",
+   "side": "union",
+   "name": "Neill's brigade of Getty's division, detached to Wright on the 5th: 7th Maine, 43rd, 49th, 77th New York, 61st Pennsylvania",
+   "short": "Neill",
+   "commander": "Brig. Gen. Thomas H. Neill",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "eustis",
+   "side": "union",
+   "name": "Eustis's brigade of Getty's division: 7th, 10th, 37th Massachusetts, 2nd Rhode Island",
+   "short": "Eustis",
+   "commander": "Brig. Gen. Henry L. Eustis",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "morris",
+   "side": "union",
+   "name": "Morris's brigade of Ricketts's division: 14th New Jersey, 106th, 151st New York, 87th Pennsylvania, 10th Vermont",
+   "short": "Morris",
+   "commander": "Brig. Gen. William H. Morris",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "seymour",
+   "side": "union",
+   "name": "Seymour's brigade of Ricketts's division: 6th Maryland, 110th, 122nd, 126th Ohio, part of the 67th, 138th Pennsylvania",
+   "short": "Seymour",
+   "commander": "Brig. Gen. Truman Seymour (captured 6 May); Col. Benjamin F. Smith",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "plankguns",
+   "side": "union",
+   "name": "The guns on the Plank Road: a section of Ricketts's battery with Getty on the 5th, Dow's battery on the 6th; drawn as one section",
+   "short": "Plank Road guns",
+   "commander": "Ricketts's section; then Dow's battery",
+   "type": "artillery",
+   "strength": 60,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "carruth",
+   "side": "union",
+   "name": "Carruth's brigade of Stevenson's division: 35th, 56th, 57th, 59th Massachusetts, 4th, 10th U.S.",
+   "short": "Carruth",
+   "commander": "Col. Sumner Carruth (sun-struck 6 May); Col. Jacob P. Gould",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "leasure",
+   "side": "union",
+   "name": "Leasure's brigade of Stevenson's division: 3rd Maryland, 21st Massachusetts, 100th Pennsylvania",
+   "short": "Leasure",
+   "commander": "Col. Daniel Leasure",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "bliss",
+   "side": "union",
+   "name": "Bliss's brigade of Potter's division: 36th, 58th Massachusetts, 51st New York, 45th, 48th Pennsylvania, 7th Rhode Island",
+   "short": "Bliss",
+   "commander": "Col. Zenas R. Bliss (sun-struck 6 May); Col. John I. Curtin",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "sgriffin",
+   "side": "union",
+   "name": "Simon Griffin's brigade of Potter's division: 31st, 32nd Maine, 6th, 9th, 11th New Hampshire, 17th Vermont",
+   "short": "S. Griffin",
+   "commander": "Col. Simon G. Griffin",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "hartranft",
+   "side": "union",
+   "name": "Hartranft's brigade of Willcox's division: 2nd, 8th, 17th, 27th Michigan, 109th New York, 51st Pennsylvania",
+   "short": "Hartranft",
+   "commander": "Col. John F. Hartranft",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "christ",
+   "side": "union",
+   "name": "Christ's brigade of Willcox's division: 1st Michigan Sharpshooters, 20th Michigan, 79th New York, 60th Ohio, 50th Pennsylvania",
+   "short": "Christ",
+   "commander": "Col. Benjamin C. Christ",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "kitching",
+   "side": "union",
+   "name": "Kitching's brigade of the Artillery Reserve, heavy artillery serving as infantry: 6th and 15th New York Heavy Artillery",
+   "short": "Kitching",
+   "commander": "Col. J. Howard Kitching",
+   "type": "infantry",
+   "strength": 2400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -924,
+     "y": 4440,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -924,
+     "y": 4440
+    }
+   ]
+  },
+  {
+   "id": "ny5cav",
+   "side": "union",
+   "name": "The 5th New York Cavalry of Wilson's division, fighting on foot with Spencer carbines",
+   "short": "5th New York Cavalry",
+   "commander": "Lt. Col. John Hammond",
+   "type": "cavalry",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -2115,
+     "y": -3102,
+     "h": 260,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -2115,
+     "y": -3102
+    }
+   ]
+  },
+  {
+   "id": "jones",
+   "side": "confederate",
+   "name": "Jones's brigade of Johnson's division: 21st, 25th, 42nd, 44th, 48th, 50th Virginia",
+   "short": "Jones",
+   "commander": "Brig. Gen. John M. Jones (killed 5 May); Col. William A. Witcher",
+   "type": "infantry",
+   "strength": 1850,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 80,
+     "state": "column"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "steuart",
+   "side": "confederate",
+   "name": "Steuart's brigade of Johnson's division: 1st, 3rd North Carolina, 10th, 23rd, 37th Virginia",
+   "short": "Steuart",
+   "commander": "Brig. Gen. George H. Steuart",
+   "type": "infantry",
+   "strength": 1610,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "stonewall",
+   "side": "confederate",
+   "name": "The Stonewall Brigade, of Johnson's division: 2nd, 4th, 5th, 27th, 33rd Virginia",
+   "short": "Stonewall",
+   "commander": "Brig. Gen. James A. Walker",
+   "type": "infantry",
+   "strength": 1320,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "stafford",
+   "side": "confederate",
+   "name": "Stafford's Louisiana brigade of Johnson's division: 1st, 2nd, 10th, 14th, 15th Louisiana",
+   "short": "Stafford",
+   "commander": "Brig. Gen. Leroy A. Stafford (mortally wounded 5 May); Col. Zebulon York",
+   "type": "infantry",
+   "strength": 705,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "battle",
+   "side": "confederate",
+   "name": "Battle's Alabama brigade of Rodes's division: 3rd, 5th, 6th, 12th, 61st Alabama",
+   "short": "C. A. Battle",
+   "commander": "Brig. Gen. Cullen A. Battle",
+   "type": "infantry",
+   "strength": 1810,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "doles",
+   "side": "confederate",
+   "name": "Doles's Georgia brigade of Rodes's division: 4th, 12th, 44th Georgia",
+   "short": "Doles",
+   "commander": "Brig. Gen. George Doles",
+   "type": "infantry",
+   "strength": 1365,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "daniel",
+   "side": "confederate",
+   "name": "Daniel's North Carolina brigade of Rodes's division: 32nd, 43rd, 45th, 53rd North Carolina, 2nd North Carolina Battalion",
+   "short": "Daniel",
+   "commander": "Brig. Gen. Junius Daniel",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "ramseur",
+   "side": "confederate",
+   "name": "Ramseur's North Carolina brigade of Rodes's division, left on picket on the 5th: 2nd, 4th, 14th, 30th North Carolina",
+   "short": "Ramseur",
+   "commander": "Brig. Gen. Stephen D. Ramseur",
+   "type": "infantry",
+   "strength": 1440,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "johnston",
+   "side": "confederate",
+   "name": "Johnston's North Carolina brigade, up from Hanover Junction on the 6th: 5th, 12th, 20th, 23rd North Carolina",
+   "short": "Johnston",
+   "commander": "Brig. Gen. Robert D. Johnston",
+   "type": "infantry",
+   "strength": 1320,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "gordon",
+   "side": "confederate",
+   "name": "Gordon's Georgia brigade of Early's division: 13th, 26th, 31st, 38th, 60th, 61st Georgia",
+   "short": "Gordon",
+   "commander": "Brig. Gen. John B. Gordon",
+   "type": "infantry",
+   "strength": 2270,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "pegram",
+   "side": "confederate",
+   "name": "Pegram's Virginia brigade of Early's division: 13th, 31st, 49th, 52nd, 58th Virginia",
+   "short": "Pegram",
+   "commander": "Brig. Gen. John Pegram (wounded 5 May); Col. John S. Hoffman",
+   "type": "infantry",
+   "strength": 1520,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "hays_la",
+   "side": "confederate",
+   "name": "Hays's Louisiana brigade of Early's division: 5th, 6th, 7th, 8th, 9th Louisiana",
+   "short": "Hays",
+   "commander": "Brig. Gen. Harry T. Hays",
+   "type": "infantry",
+   "strength": 900,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "nelson",
+   "side": "confederate",
+   "name": "Second Corps guns: Nelson's battalion on the turnpike on the 5th, then by Higgerson's; Milledge's battery was posted in front of Jones and withdrawn",
+   "short": "Nelson",
+   "commander": "Nelson's battalion",
+   "type": "artillery",
+   "strength": 250,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "carter",
+   "side": "confederate",
+   "name": "The Second Corps guns Carter massed on the far left on the 6th",
+   "short": "Carter",
+   "commander": "Carter",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ],
+   "guns": 5
+  },
+  {
+   "id": "kirkland",
+   "side": "confederate",
+   "name": "Kirkland's North Carolina brigade of Heth's division: 11th, 26th, 44th, 47th, 52nd North Carolina",
+   "short": "Kirkland",
+   "commander": "Brig. Gen. William W. Kirkland",
+   "type": "infantry",
+   "strength": 2150,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "cooke",
+   "side": "confederate",
+   "name": "Cooke's North Carolina brigade of Heth's division: 15th, 27th, 46th, 48th North Carolina",
+   "short": "Cooke",
+   "commander": "Brig. Gen. John R. Cooke",
+   "type": "infantry",
+   "strength": 1960,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "davis",
+   "side": "confederate",
+   "name": "Davis's brigade of Heth's division: 2nd, 11th, 26th, 42nd Mississippi, 55th North Carolina, 1st Confederate Battalion",
+   "short": "Davis",
+   "commander": "Col. John M. Stone",
+   "type": "infantry",
+   "strength": 1690,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "walker",
+   "side": "confederate",
+   "name": "Walker's Virginia brigade with Archer's, of Heth's division: 40th, 47th, 55th Virginia, 22nd Virginia Battalion; 13th Alabama, 1st, 7th, 14th Tennessee",
+   "short": "Walker",
+   "commander": "Brig. Gen. Henry H. Walker",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "mcgowan",
+   "side": "confederate",
+   "name": "McGowan's South Carolina brigade of Wilcox's division: 1st, 12th, 13th, 14th South Carolina, 1st South Carolina Rifles",
+   "short": "McGowan",
+   "commander": "Brig. Gen. Samuel McGowan",
+   "type": "infantry",
+   "strength": 2230,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "scales",
+   "side": "confederate",
+   "name": "Scales's North Carolina brigade of Wilcox's division: 13th, 16th, 22nd, 34th, 38th North Carolina",
+   "short": "Scales",
+   "commander": "Brig. Gen. Alfred M. Scales",
+   "type": "infantry",
+   "strength": 1735,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "lane",
+   "side": "confederate",
+   "name": "Lane's North Carolina brigade of Wilcox's division: 7th, 18th, 28th, 33rd, 37th North Carolina",
+   "short": "Lane",
+   "commander": "Brig. Gen. James H. Lane",
+   "type": "infantry",
+   "strength": 2350,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "thomas",
+   "side": "confederate",
+   "name": "Thomas's Georgia brigade of Wilcox's division: 14th, 35th, 45th, 49th Georgia",
+   "short": "Thomas",
+   "commander": "Brig. Gen. Edward L. Thomas",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "mahone",
+   "side": "confederate",
+   "name": "Mahone's Virginia brigade of R. H. Anderson's division: 6th, 12th, 16th, 41st, 61st Virginia",
+   "short": "Mahone",
+   "commander": "Brig. Gen. William Mahone",
+   "type": "infantry",
+   "strength": 1805,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "perrin",
+   "side": "confederate",
+   "name": "Perrin's Alabama brigade of R. H. Anderson's division: 8th, 9th, 10th, 11th, 14th Alabama",
+   "short": "Perrin",
+   "commander": "Brig. Gen. Abner Perrin",
+   "type": "infantry",
+   "strength": 1635,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "harris",
+   "side": "confederate",
+   "name": "Harris's Mississippi brigade of R. H. Anderson's division: 12th, 16th, 19th, 48th Mississippi",
+   "short": "Harris",
+   "commander": "Brig. Gen. Nathaniel H. Harris",
+   "type": "infantry",
+   "strength": 1395,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "arwright",
+   "side": "confederate",
+   "name": "A. R. Wright's Georgia brigade of R. H. Anderson's division: 3rd, 22nd, 48th Georgia, 2nd Georgia Battalion",
+   "short": "A. R. Wright",
+   "commander": "Brig. Gen. Ambrose R. Wright",
+   "type": "infantry",
+   "strength": 1685,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "eperry",
+   "side": "confederate",
+   "name": "E. A. Perry's Florida brigade of R. H. Anderson's division: 2nd, 5th, 8th Florida",
+   "short": "E. A. Perry",
+   "commander": "Brig. Gen. Edward A. Perry (wounded 6 May)",
+   "type": "infantry",
+   "strength": 610,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "poague",
+   "side": "confederate",
+   "name": "Poague's battalion at the Widow Tapp farm, 12 guns",
+   "short": "Poague",
+   "commander": "Poague",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ],
+   "guns": 12
+  },
+  {
+   "id": "cutts",
+   "side": "confederate",
+   "name": "Third Corps guns at the Chewning farm on the 6th: Pegram's and Cutts's battalions",
+   "short": "Cutts",
+   "commander": "Pegram's and Cutts's battalions",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ],
+   "guns": 6
+  },
+  {
+   "id": "henagan",
+   "side": "confederate",
+   "name": "Kershaw's old South Carolina brigade, of Kershaw's division: 2nd, 3rd, 7th, 8th, 15th South Carolina, 3rd South Carolina Battalion",
+   "short": "Henagan",
+   "commander": "Col. John W. Henagan",
+   "type": "infantry",
+   "strength": 1590,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "humphreys",
+   "side": "confederate",
+   "name": "Humphreys's Mississippi brigade of Kershaw's division: 13th, 17th, 18th, 21st Mississippi",
+   "short": "Humphreys",
+   "commander": "Brig. Gen. Benjamin G. Humphreys",
+   "type": "infantry",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "bryan",
+   "side": "confederate",
+   "name": "Bryan's Georgia brigade of Kershaw's division: 10th, 50th, 51st, 53rd Georgia",
+   "short": "Bryan",
+   "commander": "Brig. Gen. Goode Bryan",
+   "type": "infantry",
+   "strength": 1025,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "wofford",
+   "side": "confederate",
+   "name": "Wofford's Georgia brigade of Kershaw's division: 16th, 18th, 24th Georgia, Cobb's and Phillips's Legions, 3rd Georgia Sharpshooters Battalion",
+   "short": "Wofford",
+   "commander": "Brig. Gen. William T. Wofford",
+   "type": "infantry",
+   "strength": 1615,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "gregg",
+   "side": "confederate",
+   "name": "The Texas Brigade, of Field's division: 3rd Arkansas, 1st, 4th, 5th Texas",
+   "short": "Gregg",
+   "commander": "Brig. Gen. John Gregg",
+   "type": "infantry",
+   "strength": 850,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "benning",
+   "side": "confederate",
+   "name": "Benning's Georgia brigade of Field's division: 2nd, 15th, 17th, 20th Georgia",
+   "short": "Benning",
+   "commander": "Brig. Gen. Henry L. Benning (wounded 6 May); Col. Dudley M. DuBose",
+   "type": "infantry",
+   "strength": 995,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "side": "confederate",
+   "name": "Law's Alabama brigade of Field's division, under Perry: 4th, 15th, 44th, 47th, 48th Alabama",
+   "short": "W. F. Perry",
+   "commander": "Col. William F. Perry",
+   "type": "infantry",
+   "strength": 1255,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "ganderson",
+   "side": "confederate",
+   "name": "G. T. Anderson's Georgia brigade of Field's division: 7th, 8th, 9th, 11th, 59th Georgia",
+   "short": "G. T. Anderson",
+   "commander": "Brig. Gen. George T. Anderson",
+   "type": "infantry",
+   "strength": 1390,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  },
+  {
+   "id": "jenkins",
+   "side": "confederate",
+   "name": "Jenkins's South Carolina brigade of Field's division: 1st, 5th, 6th South Carolina, 2nd South Carolina Rifles, Palmetto Sharpshooters",
+   "short": "Jenkins",
+   "commander": "Brig. Gen. Micah Jenkins (killed 6 May); Col. John Bratton",
+   "type": "infantry",
+   "strength": 1590,
+   "keys": [
+    {
+     "t": "1864-05-05 06:00",
+     "x": -4440,
+     "y": 877,
+     "h": 0,
+     "state": "hidden"
+    },
+    {
+     "t": "1864-05-07 22:00",
+     "x": -4440,
+     "y": 877
+    }
+   ]
+  }
+ ],
+ "events": []
+}
