@@ -1670,8 +1670,8 @@
   {
    "name": "Poe house (about here)",
    "at": [
-    -1140,
-    740
+    -80,
+    640
    ]
   },
   {
@@ -1719,8 +1719,8 @@
   {
    "name": "Hill 2",
    "at": [
-    -1630,
-    1140
+    -1650,
+    1115
    ]
   },
   {
@@ -1754,7 +1754,7 @@
   {
    "name": "Viniard house",
    "at": [
-    -246,
+    -196,
     -1504
    ]
   },
@@ -1932,7 +1932,7 @@
      "x": 1430,
      "y": 700,
      "state": "line",
-     "strength": 1819
+     "strength": 1826
     },
     {
      "t": "1863-09-19 11:34",
@@ -1951,7 +1951,7 @@
      "x": 1430,
      "y": 700,
      "state": "rout",
-     "strength": 1569,
+     "strength": 1606,
      "h": 286
     },
     {
@@ -1966,7 +1966,7 @@
      "y": 1000,
      "h": 90,
      "state": "line",
-     "strength": 1419
+     "strength": 1473
     },
     {
      "t": "1863-09-19 15:19",
@@ -2004,7 +2004,7 @@
      "x": 850,
      "y": 1100,
      "state": "line",
-     "strength": 1319
+     "strength": 1385
     },
     {
      "t": "1863-09-19 19:46",
@@ -2037,7 +2037,7 @@
      "x": -60,
      "y": 1800,
      "state": "line",
-     "strength": 1279
+     "strength": 1350
     },
     {
      "t": "1863-09-20 12:00",
@@ -2050,13 +2050,13 @@
      "x": -60,
      "y": 1800,
      "state": "line",
-     "strength": 1249
+     "strength": 1323
     },
     {
      "t": "1863-09-20 17:48",
      "x": -60,
      "y": 1800,
-     "strength": 1049
+     "strength": 1147
     },
     {
      "t": "1863-09-20 17:49",
@@ -2174,7 +2174,7 @@
      "x": 950,
      "y": 1030,
      "state": "rout",
-     "strength": 1450,
+     "strength": 1446,
      "h": 276
     },
     {
@@ -2183,7 +2183,7 @@
      "y": 1200,
      "h": 90,
      "state": "line",
-     "strength": 1300
+     "strength": 1292
     },
     {
      "t": "1863-09-19 15:24",
@@ -2221,7 +2221,7 @@
      "x": 650,
      "y": 1300,
      "state": "line",
-     "strength": 1200
+     "strength": 1189
     },
     {
      "t": "1863-09-19 19:47",
@@ -2253,13 +2253,13 @@
      "x": -130,
      "y": 1650,
      "state": "line",
-     "strength": 1160
+     "strength": 1148
     },
     {
      "t": "1863-09-20 17:45",
      "x": -130,
      "y": 1650,
-     "strength": 1010
+     "strength": 994
     },
     {
      "t": "1863-09-20 17:46",
@@ -2372,7 +2372,7 @@
      "x": 1250,
      "y": 1320,
      "state": "line",
-     "strength": 1473
+     "strength": 1475
     },
     {
      "t": "1863-09-19 11:54",
@@ -2391,7 +2391,7 @@
      "x": 1250,
      "y": 1320,
      "state": "rout",
-     "strength": 1223,
+     "strength": 1240,
      "h": 9
     },
     {
@@ -2406,7 +2406,7 @@
      "y": 2330,
      "h": 90,
      "state": "line",
-     "strength": 1023
+     "strength": 1051
     },
     {
      "t": "1863-09-19 14:29",
@@ -2469,7 +2469,7 @@
      "x": 450,
      "y": 1450,
      "state": "line",
-     "strength": 973
+     "strength": 1004
     },
     {
      "t": "1863-09-19 19:45",
@@ -2502,7 +2502,7 @@
      "x": -130,
      "y": 1950,
      "state": "line",
-     "strength": 913
+     "strength": 947
     },
     {
      "t": "1863-09-20 11:50",
@@ -2515,13 +2515,13 @@
      "x": -130,
      "y": 1950,
      "state": "line",
-     "strength": 873
+     "strength": 910
     },
     {
      "t": "1863-09-20 17:50",
      "x": -130,
      "y": 1950,
-     "strength": 623
+     "strength": 674
     },
     {
      "t": "1863-09-20 17:51",
@@ -2579,7 +2579,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "baird_art",
@@ -2836,7 +2837,7 @@
      "x": -800,
      "y": 180,
      "state": "line",
-     "strength": 1158
+     "strength": 1150
     },
     {
      "t": "1863-09-19 20:03",
@@ -2905,7 +2906,7 @@
      "x": -400,
      "y": 2520,
      "state": "rout",
-     "strength": 1078,
+     "strength": 1055,
      "h": 206
     },
     {
@@ -2914,13 +2915,13 @@
      "y": 1900,
      "h": 90,
      "state": "line",
-     "strength": 998
+     "strength": 960
     },
     {
      "t": "1863-09-20 17:40",
      "x": -700,
      "y": 1900,
-     "strength": 938
+     "strength": 888
     },
     {
      "t": "1863-09-20 17:41",
@@ -3057,7 +3058,7 @@
      "x": -900,
      "y": 300,
      "state": "line",
-     "strength": 1160
+     "strength": 1163
     },
     {
      "t": "1863-09-19 19:59",
@@ -3128,7 +3129,7 @@
      "x": -750,
      "y": 2160,
      "state": "line",
-     "strength": 1100
+     "strength": 1107
     },
     {
      "t": "1863-09-20 11:14",
@@ -3185,7 +3186,7 @@
      "x": -1450,
      "y": 1310,
      "state": "line",
-     "strength": 1060
+     "strength": 1069
     },
     {
      "t": "1863-09-20 15:00",
@@ -3198,14 +3199,14 @@
      "x": -1450,
      "y": 1310,
      "state": "firing",
-     "strength": 1030
+     "strength": 1041
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1450,
      "y": 1310,
      "state": "line",
-     "strength": 970
+     "strength": 985
     },
     {
      "t": "1863-09-20 19:09",
@@ -3397,7 +3398,7 @@
      "x": -1880,
      "y": 1300,
      "state": "line",
-     "strength": 1540
+     "strength": 1560
     },
     {
      "t": "1863-09-20 15:00",
@@ -3410,21 +3411,21 @@
      "x": -1880,
      "y": 1300,
      "state": "firing",
-     "strength": 1510
+     "strength": 1540
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1880,
      "y": 1300,
      "state": "firing",
-     "strength": 1470
+     "strength": 1514
     },
     {
      "t": "1863-09-20 19:00",
      "x": -1880,
      "y": 1300,
      "state": "line",
-     "strength": 1200
+     "strength": 1334
     },
     {
      "t": "1863-09-20 19:01",
@@ -3756,7 +3757,7 @@
      "x": 1101,
      "y": 2283,
      "state": "line",
-     "strength": 1308
+     "strength": 1317
     },
     {
      "t": "1863-09-19 11:59",
@@ -3782,7 +3783,7 @@
      "x": 1150,
      "y": 1980,
      "state": "line",
-     "strength": 1178
+     "strength": 1224
     },
     {
      "t": "1863-09-19 15:04",
@@ -3839,7 +3840,7 @@
      "x": -760,
      "y": 440,
      "state": "line",
-     "strength": 1098
+     "strength": 1167
     },
     {
      "t": "1863-09-19 20:00",
@@ -3871,7 +3872,7 @@
      "x": -690,
      "y": 580,
      "state": "rout",
-     "strength": 948,
+     "strength": 1060,
      "h": 316
     },
     {
@@ -3892,7 +3893,7 @@
      "y": 1270,
      "h": 180,
      "state": "line",
-     "strength": 828
+     "strength": 974
     },
     {
      "t": "1863-09-20 13:05",
@@ -3905,7 +3906,7 @@
      "x": -1640,
      "y": 1270,
      "state": "line",
-     "strength": 788
+     "strength": 946
     },
     {
      "t": "1863-09-20 15:00",
@@ -3918,14 +3919,14 @@
      "x": -1640,
      "y": 1270,
      "state": "firing",
-     "strength": 758
+     "strength": 925
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1640,
      "y": 1270,
      "state": "line",
-     "strength": 718
+     "strength": 896
     },
     {
      "t": "1863-09-20 19:13",
@@ -4042,7 +4043,7 @@
      "x": 1500,
      "y": 1250,
      "state": "line",
-     "strength": 2129
+     "strength": 2149
     },
     {
      "t": "1863-09-19 09:09",
@@ -4125,7 +4126,7 @@
      "x": 980,
      "y": 900,
      "state": "retreat",
-     "strength": 1829,
+     "strength": 1888,
      "h": 318
     },
     {
@@ -4134,7 +4135,7 @@
      "y": 1550,
      "h": 330,
      "state": "line",
-     "strength": 1729
+     "strength": 1801
     },
     {
      "t": "1863-09-19 15:09",
@@ -4185,7 +4186,7 @@
      "x": -320,
      "y": 470,
      "state": "line",
-     "strength": 1579
+     "strength": 1671
     },
     {
      "t": "1863-09-19 19:59",
@@ -4217,7 +4218,7 @@
      "x": -680,
      "y": 800,
      "state": "line",
-     "strength": 1529
+     "strength": 1628
     },
     {
      "t": "1863-09-20 11:29",
@@ -4243,14 +4244,14 @@
      "y": 1320,
      "h": 180,
      "state": "firing",
-     "strength": 1329
+     "strength": 1454
     },
     {
      "t": "1863-09-20 12:10",
      "x": -1580,
      "y": 1320,
      "state": "line",
-     "strength": 1329
+     "strength": 1454
     },
     {
      "t": "1863-09-20 13:05",
@@ -4263,7 +4264,7 @@
      "x": -1580,
      "y": 1320,
      "state": "line",
-     "strength": 1289
+     "strength": 1419
     },
     {
      "t": "1863-09-20 15:00",
@@ -4276,14 +4277,14 @@
      "x": -1580,
      "y": 1320,
      "state": "firing",
-     "strength": 1259
+     "strength": 1393
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1580,
      "y": 1320,
      "state": "line",
-     "strength": 1199
+     "strength": 1341
     },
     {
      "t": "1863-09-20 19:15",
@@ -4412,7 +4413,7 @@
      "x": 1499,
      "y": 2118,
      "state": "line",
-     "strength": 1668
+     "strength": 1692
     },
     {
      "t": "1863-09-19 12:04",
@@ -4431,7 +4432,7 @@
      "x": 1499,
      "y": 2118,
      "state": "line",
-     "strength": 1418
+     "strength": 1491
     },
     {
      "t": "1863-09-19 14:59",
@@ -4488,7 +4489,7 @@
      "x": -560,
      "y": 360,
      "state": "line",
-     "strength": 1218
+     "strength": 1331
     },
     {
      "t": "1863-09-19 20:01",
@@ -4564,7 +4565,7 @@
      "x": -250,
      "y": 2330,
      "state": "line",
-     "strength": 1018
+     "strength": 1170
     },
     {
      "t": "1863-09-20 10:49",
@@ -4603,7 +4604,7 @@
      "y": 1760,
      "h": 60,
      "state": "firing",
-     "strength": 958
+     "strength": 1122
     },
     {
      "t": "1863-09-20 14:05",
@@ -4653,14 +4654,14 @@
      "x": -1770,
      "y": 1260,
      "state": "firing",
-     "strength": 898
+     "strength": 1074
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1770,
      "y": 1260,
      "state": "line",
-     "strength": 778
+     "strength": 978
     },
     {
      "t": "1863-09-20 18:59",
@@ -4723,7 +4724,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "brannan_art",
@@ -4959,7 +4961,7 @@
      "x": -1020,
      "y": -1450,
      "state": "line",
-     "strength": 1950
+     "strength": 1922
     },
     {
      "t": "1863-09-19 20:29",
@@ -5004,7 +5006,7 @@
      "x": -1700,
      "y": -1100,
      "state": "line",
-     "strength": 1920
+     "strength": 1875
     },
     {
      "t": "1863-09-20 15:59",
@@ -5128,7 +5130,7 @@
      "x": -150,
      "y": -450,
      "state": "retreat",
-     "strength": 1450,
+     "strength": 1393,
      "h": 319
     },
     {
@@ -5137,7 +5139,7 @@
      "y": 280,
      "h": 90,
      "state": "firing",
-     "strength": 1390
+     "strength": 1310
     },
     {
      "t": "1863-09-19 16:29",
@@ -5163,7 +5165,7 @@
      "x": -600,
      "y": -100,
      "state": "line",
-     "strength": 1310
+     "strength": 1199
     },
     {
      "t": "1863-09-19 20:02",
@@ -5201,7 +5203,7 @@
      "x": -570,
      "y": 930,
      "state": "line",
-     "strength": 1250
+     "strength": 1116
     },
     {
      "t": "1863-09-20 17:04",
@@ -5374,7 +5376,7 @@
      "x": 150,
      "y": 450,
      "state": "column",
-     "strength": 1520,
+     "strength": 1517,
      "h": 186
     },
     {
@@ -5389,7 +5391,7 @@
      "x": 100,
      "y": -50,
      "state": "column",
-     "strength": 1370,
+     "strength": 1361,
      "h": 328
     },
     {
@@ -5435,7 +5437,7 @@
      "x": -450,
      "y": 1030,
      "state": "line",
-     "strength": 1330
+     "strength": 1319
     },
     {
      "t": "1863-09-20 16:57",
@@ -5486,7 +5488,7 @@
      "x": -560,
      "y": 2430,
      "state": "column",
-     "strength": 1270,
+     "strength": 1257,
      "h": 297
     },
     {
@@ -5761,14 +5763,14 @@
      "x": -400,
      "y": -1400,
      "state": "firing",
-     "strength": 1095
+     "strength": 1120
     },
     {
      "t": "1863-09-19 15:45",
      "x": -400,
      "y": -1400,
      "state": "rout",
-     "strength": 895,
+     "strength": 961,
      "h": 270
     },
     {
@@ -5777,7 +5779,7 @@
      "y": -1400,
      "h": 90,
      "state": "line",
-     "strength": 815
+     "strength": 897
     },
     {
      "t": "1863-09-19 16:30",
@@ -5798,7 +5800,7 @@
      "x": -620,
      "y": -1400,
      "state": "line",
-     "strength": 695
+     "strength": 802
     },
     {
      "t": "1863-09-20 02:59",
@@ -5868,7 +5870,7 @@
      "x": -900,
      "y": 150,
      "state": "rout",
-     "strength": 495,
+     "strength": 643,
      "h": 266
     },
     {
@@ -5883,7 +5885,7 @@
      "y": 499,
      "h": 326,
      "state": "column",
-     "strength": 395
+     "strength": 564
     },
     {
      "t": "1863-09-20 12:18:29",
@@ -5976,7 +5978,7 @@
      "x": -350,
      "y": -1050,
      "state": "retreat",
-     "strength": 968,
+     "strength": 1008,
      "h": 275
     },
     {
@@ -5985,7 +5987,7 @@
      "y": -1000,
      "h": 90,
      "state": "firing",
-     "strength": 818
+     "strength": 883
     },
     {
      "t": "1863-09-19 16:30",
@@ -6006,7 +6008,7 @@
      "x": -650,
      "y": -1000,
      "state": "line",
-     "strength": 618
+     "strength": 715
     },
     {
      "t": "1863-09-20 03:04",
@@ -6076,7 +6078,7 @@
      "x": -1100,
      "y": 0,
      "state": "rout",
-     "strength": 468,
+     "strength": 589,
      "h": 270
     },
     {
@@ -6091,7 +6093,7 @@
      "y": 470,
      "h": 328,
      "state": "column",
-     "strength": 388
+     "strength": 522
     },
     {
      "t": "1863-09-20 12:21:51",
@@ -6386,7 +6388,7 @@
      "x": 550,
      "y": 760,
      "state": "charge",
-     "strength": 1400,
+     "strength": 1372,
      "h": 159
     },
     {
@@ -6401,7 +6403,7 @@
      "x": 650,
      "y": 500,
      "state": "line",
-     "strength": 1340
+     "strength": 1304
     },
     {
      "t": "1863-09-19 18:15",
@@ -6414,7 +6416,7 @@
      "x": 650,
      "y": 500,
      "state": "line",
-     "strength": 1190
+     "strength": 1133
     },
     {
      "t": "1863-09-19 19:45",
@@ -6515,7 +6517,7 @@
      "t": "1863-09-20 17:32",
      "x": -420,
      "y": 1650,
-     "strength": 1130
+     "strength": 1065
     },
     {
      "t": "1863-09-20 17:33",
@@ -6682,7 +6684,7 @@
      "x": 300,
      "y": 560,
      "state": "charge",
-     "strength": 1030,
+     "strength": 1042,
      "h": 147
     },
     {
@@ -6697,7 +6699,7 @@
      "x": 500,
      "y": 250,
      "state": "line",
-     "strength": 990
+     "strength": 1007
     },
     {
      "t": "1863-09-19 18:15",
@@ -6710,7 +6712,7 @@
      "x": 500,
      "y": 250,
      "state": "line",
-     "strength": 640
+     "strength": 699
     },
     {
      "t": "1863-09-19 19:44",
@@ -6742,13 +6744,13 @@
      "x": -300,
      "y": 2050,
      "state": "line",
-     "strength": 600
+     "strength": 664
     },
     {
      "t": "1863-09-20 17:40",
      "x": -300,
      "y": 2050,
-     "strength": 520
+     "strength": 594
     },
     {
      "t": "1863-09-20 17:41",
@@ -6915,7 +6917,7 @@
      "x": 450,
      "y": 1050,
      "state": "charge",
-     "strength": 1450,
+     "strength": 1465,
      "h": 126
     },
     {
@@ -6930,7 +6932,7 @@
      "x": 800,
      "y": 800,
      "state": "line",
-     "strength": 1390
+     "strength": 1411
     },
     {
      "t": "1863-09-19 18:15",
@@ -6943,7 +6945,7 @@
      "x": 800,
      "y": 800,
      "state": "line",
-     "strength": 1090
+     "strength": 1140
     },
     {
      "t": "1863-09-19 19:44",
@@ -6975,13 +6977,13 @@
      "x": -200,
      "y": 1500,
      "state": "line",
-     "strength": 1050
+     "strength": 1104
     },
     {
      "t": "1863-09-20 17:30",
      "x": -200,
      "y": 1500,
-     "strength": 970
+     "strength": 1032
     },
     {
      "t": "1863-09-20 17:31",
@@ -7323,7 +7325,7 @@
      "x": -1650,
      "y": -360,
      "state": "rout",
-     "strength": 1030,
+     "strength": 985,
      "h": 319
     },
     {
@@ -7338,7 +7340,7 @@
      "y": 450,
      "h": 330,
      "state": "column",
-     "strength": 930
+     "strength": 870
     },
     {
      "t": "1863-09-20 12:42:02",
@@ -7443,7 +7445,7 @@
      "x": -900,
      "y": -1850,
      "state": "line",
-     "strength": 1300
+     "strength": 1292
     },
     {
      "t": "1863-09-19 20:09",
@@ -7500,7 +7502,7 @@
      "x": -1150,
      "y": -60,
      "state": "rout",
-     "strength": 1100,
+     "strength": 1041,
      "h": 266
     },
     {
@@ -7515,7 +7517,7 @@
      "y": 499,
      "h": 326,
      "state": "column",
-     "strength": 1020
+     "strength": 941
     },
     {
      "t": "1863-09-20 12:28:29",
@@ -7633,7 +7635,7 @@
      "x": -350,
      "y": -1320,
      "state": "line",
-     "strength": 1030
+     "strength": 1020
     },
     {
      "t": "1863-09-19 20:14",
@@ -7678,7 +7680,7 @@
      "x": -1600,
      "y": -520,
      "state": "rout",
-     "strength": 910,
+     "strength": 896,
      "h": 306
     },
     {
@@ -7693,7 +7695,7 @@
      "y": 450,
      "h": 336,
      "state": "column",
-     "strength": 830
+     "strength": 813
     },
     {
      "t": "1863-09-20 12:31:41",
@@ -7938,7 +7940,7 @@
      "x": -650,
      "y": -1260,
      "state": "retreat",
-     "strength": 1295,
+     "strength": 1315,
      "h": 285
     },
     {
@@ -7947,7 +7949,7 @@
      "y": -1150,
      "h": 90,
      "state": "line",
-     "strength": 1195
+     "strength": 1228
     },
     {
      "t": "1863-09-19 16:29",
@@ -7973,7 +7975,7 @@
      "x": -700,
      "y": -1250,
      "state": "line",
-     "strength": 1095
+     "strength": 1141
     },
     {
      "t": "1863-09-19 19:09",
@@ -8032,7 +8034,7 @@
      "x": -950,
      "y": 330,
      "state": "rout",
-     "strength": 845,
+     "strength": 924,
      "h": 317
     },
     {
@@ -8047,7 +8049,7 @@
      "y": 1200,
      "h": 0,
      "state": "line",
-     "strength": 695
+     "strength": 794
     },
     {
      "t": "1863-09-20 11:59",
@@ -8208,7 +8210,7 @@
      "x": -680,
      "y": -480,
      "state": "line",
-     "strength": 1360
+     "strength": 1346
     },
     {
      "t": "1863-09-19 19:04",
@@ -8325,14 +8327,14 @@
      "y": 1420,
      "h": 170,
      "state": "firing",
-     "strength": 1280
+     "strength": 1238
     },
     {
      "t": "1863-09-20 13:45",
      "x": -1300,
      "y": 1420,
      "state": "line",
-     "strength": 1240
+     "strength": 1184
     },
     {
      "t": "1863-09-20 15:00",
@@ -8345,14 +8347,14 @@
      "x": -1300,
      "y": 1420,
      "state": "firing",
-     "strength": 1210
+     "strength": 1143
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1300,
      "y": 1420,
      "state": "line",
-     "strength": 1110
+     "strength": 1008
     },
     {
      "t": "1863-09-20 19:01",
@@ -8415,7 +8417,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "wood_art",
@@ -8725,7 +8728,7 @@
      "x": 100,
      "y": 150,
      "state": "column",
-     "strength": 1130,
+     "strength": 1144,
      "h": 226
     },
     {
@@ -8740,7 +8743,7 @@
      "x": -100,
      "y": -40,
      "state": "line",
-     "strength": 1050
+     "strength": 1072
     },
     {
      "t": "1863-09-19 17:04",
@@ -8797,13 +8800,13 @@
      "x": -270,
      "y": 1330,
      "state": "line",
-     "strength": 1010
+     "strength": 1035
     },
     {
      "t": "1863-09-20 17:12",
      "x": -270,
      "y": 1330,
-     "strength": 960
+     "strength": 990
     },
     {
      "t": "1863-09-20 17:13",
@@ -8861,7 +8864,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "hazen",
@@ -8945,7 +8949,7 @@
      "x": 150,
      "y": 450,
      "state": "column",
-     "strength": 1167,
+     "strength": 1161,
      "h": 288
     },
     {
@@ -8991,7 +8995,7 @@
      "x": -340,
      "y": 1180,
      "state": "line",
-     "strength": 1127
+     "strength": 1120
     },
     {
      "t": "1863-09-20 14:44",
@@ -9023,14 +9027,14 @@
      "x": -1220,
      "y": 1480,
      "state": "firing",
-     "strength": 1097
+     "strength": 1089
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1220,
      "y": 1480,
      "state": "line",
-     "strength": 977
+     "strength": 967
     },
     {
      "t": "1863-09-20 19:03",
@@ -9093,7 +9097,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "grose",
@@ -9165,7 +9170,7 @@
      "x": 50,
      "y": -150,
      "state": "retreat",
-     "strength": 1485,
+     "strength": 1427,
      "h": 318
     },
     {
@@ -9174,7 +9179,7 @@
      "y": 300,
      "h": 60,
      "state": "line",
-     "strength": 1335
+     "strength": 1233
     },
     {
      "t": "1863-09-19 19:59",
@@ -9275,7 +9280,7 @@
      "t": "1863-09-20 16:50",
      "x": -450,
      "y": 1300,
-     "strength": 1285
+     "strength": 1168
     },
     {
      "t": "1863-09-20 16:51",
@@ -9333,7 +9338,8 @@
      "y": 3925,
      "state": "hidden"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "palmer_art",
@@ -9599,7 +9605,7 @@
      "x": -100,
      "y": -230,
      "state": "line",
-     "strength": 1264
+     "strength": 1296
     },
     {
      "t": "1863-09-19 15:39",
@@ -9625,7 +9631,7 @@
      "y": 450,
      "h": 270,
      "state": "line",
-     "strength": 1184
+     "strength": 1237
     },
     {
      "t": "1863-09-19 19:19",
@@ -9676,7 +9682,7 @@
      "x": -1550,
      "y": 650,
      "state": "retreat",
-     "strength": 1064,
+     "strength": 1149,
      "h": 337
     },
     {
@@ -9691,7 +9697,7 @@
      "y": 1360,
      "h": 180,
      "state": "line",
-     "strength": 1004
+     "strength": 1104
     },
     {
      "t": "1863-09-20 13:05",
@@ -9704,7 +9710,7 @@
      "x": -1540,
      "y": 1360,
      "state": "line",
-     "strength": 964
+     "strength": 1075
     },
     {
      "t": "1863-09-20 15:00",
@@ -9717,7 +9723,7 @@
      "x": -1540,
      "y": 1360,
      "state": "line",
-     "strength": 934
+     "strength": 1053
     },
     {
      "t": "1863-09-20 19:11",
@@ -9852,7 +9858,7 @@
      "x": -150,
      "y": 100,
      "state": "line",
-     "strength": 1042
+     "strength": 1056
     },
     {
      "t": "1863-09-19 15:39",
@@ -9878,7 +9884,7 @@
      "y": 250,
      "h": 270,
      "state": "line",
-     "strength": 962
+     "strength": 991
     },
     {
      "t": "1863-09-19 19:24",
@@ -9929,7 +9935,7 @@
      "x": -1500,
      "y": 430,
      "state": "rout",
-     "strength": 842,
+     "strength": 892,
      "h": 294
     },
     {
@@ -9944,7 +9950,7 @@
      "y": 856,
      "h": 306,
      "state": "column",
-     "strength": 782
+     "strength": 843
     },
     {
      "t": "1863-09-20 12:52:23",
@@ -10037,7 +10043,7 @@
      "x": -350,
      "y": -1150,
      "state": "retreat",
-     "strength": 1090,
+     "strength": 1068,
      "h": 292
     },
     {
@@ -10046,7 +10052,7 @@
      "y": -1050,
      "h": 90,
      "state": "line",
-     "strength": 1050
+     "strength": 1022
     },
     {
      "t": "1863-09-19 18:59",
@@ -10128,13 +10134,13 @@
      "x": -550,
      "y": 2100,
      "state": "line",
-     "strength": 1020
+     "strength": 987
     },
     {
      "t": "1863-09-20 17:20",
      "x": -550,
      "y": 2100,
-     "strength": 980
+     "strength": 941
     },
     {
      "t": "1863-09-20 17:21",
@@ -10424,7 +10430,7 @@
      "x": -1980,
      "y": 1320,
      "state": "line",
-     "strength": 2227
+     "strength": 2055
     },
     {
      "t": "1863-09-20 15:00",
@@ -10437,14 +10443,14 @@
      "x": -1980,
      "y": 1320,
      "state": "firing",
-     "strength": 2167
+     "strength": 1973
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1980,
      "y": 1320,
      "state": "line",
-     "strength": 1717
+     "strength": 1351
     },
     {
      "t": "1863-09-20 18:01",
@@ -10587,7 +10593,7 @@
      "x": -2170,
      "y": 1190,
      "state": "line",
-     "strength": 1086
+     "strength": 852
     },
     {
      "t": "1863-09-20 15:00",
@@ -10600,7 +10606,7 @@
      "x": -2170,
      "y": 1190,
      "state": "line",
-     "strength": 1056
+     "strength": 775
     },
     {
      "t": "1863-09-20 18:29",
@@ -10854,7 +10860,7 @@
      "x": 1050,
      "y": 620,
      "state": "retreat",
-     "strength": 935,
+     "strength": 920,
      "h": 149
     },
     {
@@ -10863,7 +10869,7 @@
      "y": 200,
      "h": 320,
      "state": "line",
-     "strength": 895
+     "strength": 878
     },
     {
      "t": "1863-09-19 17:59",
@@ -10889,7 +10895,7 @@
      "x": 850,
      "y": 650,
      "state": "charge",
-     "strength": 815,
+     "strength": 795,
      "h": 252
     },
     {
@@ -11568,7 +11574,7 @@
      "x": 800,
      "y": 1350,
      "state": "charge",
-     "strength": 1100,
+     "strength": 1011,
      "h": 283
     },
     {
@@ -11621,7 +11627,7 @@
      "x": 0,
      "y": 1700,
      "state": "retreat",
-     "strength": 900,
+     "strength": 740,
      "h": 99
     },
     {
@@ -11755,7 +11761,7 @@
      "x": 950,
      "y": 950,
      "state": "charge",
-     "strength": 1600,
+     "strength": 1603,
      "h": 279
     },
     {
@@ -11808,7 +11814,7 @@
      "x": -250,
      "y": 900,
      "state": "retreat",
-     "strength": 1200,
+     "strength": 1210,
      "h": 83
     },
     {
@@ -11817,7 +11823,7 @@
      "y": 950,
      "h": 250,
      "state": "line",
-     "strength": 1150
+     "strength": 1161
     },
     {
      "t": "1863-09-20 10:59",
@@ -11843,7 +11849,7 @@
      "x": -300,
      "y": 800,
      "state": "retreat",
-     "strength": 1000,
+     "strength": 1013,
      "h": 70
     },
     {
@@ -11852,7 +11858,7 @@
      "y": 1000,
      "h": 260,
      "state": "line",
-     "strength": 960
+     "strength": 974
     },
     {
      "t": "1863-09-20 16:59",
@@ -12242,7 +12248,7 @@
      "x": -20,
      "y": 2010,
      "state": "retreat",
-     "strength": 1113,
+     "strength": 1077,
      "h": 93
     },
     {
@@ -12251,7 +12257,7 @@
      "y": 2000,
      "h": 270,
      "state": "line",
-     "strength": 993
+     "strength": 942
     },
     {
      "t": "1863-09-20 16:59",
@@ -12371,7 +12377,7 @@
      "x": -750,
      "y": 2330,
      "state": "retreat",
-     "strength": 1002,
+     "strength": 916,
      "h": 32
     },
     {
@@ -12386,7 +12392,7 @@
      "y": 2550,
      "h": 270,
      "state": "line",
-     "strength": 902
+     "strength": 773
     },
     {
      "t": "1863-09-20 16:59",
@@ -12525,7 +12531,7 @@
      "x": -400,
      "y": 2150,
      "state": "retreat",
-     "strength": 747,
+     "strength": 693,
      "h": 84
     },
     {
@@ -12534,7 +12540,7 @@
      "y": 2250,
      "h": 270,
      "state": "line",
-     "strength": 647
+     "strength": 557
     },
     {
      "t": "1863-09-20 16:59",
@@ -12722,7 +12728,7 @@
      "x": 1720,
      "y": 1960,
      "state": "retreat",
-     "strength": 830,
+     "strength": 514,
      "h": 145
     },
     {
@@ -12838,7 +12844,7 @@
      "x": 1330,
      "y": 1090,
      "state": "line",
-     "strength": 1120
+     "strength": 990
     },
     {
      "t": "1863-09-19 09:44",
@@ -12858,7 +12864,7 @@
      "y": 250,
      "h": 330,
      "state": "line",
-     "strength": 970
+     "strength": 595
     },
     {
      "t": "1863-09-19 20:49",
@@ -12977,7 +12983,7 @@
      "x": -20,
      "y": 2000,
      "state": "retreat",
-     "strength": 680,
+     "strength": 675,
      "h": 90
     },
     {
@@ -12986,7 +12992,7 @@
      "y": 2000,
      "h": 270,
      "state": "line",
-     "strength": 650
+     "strength": 644
     },
     {
      "t": "1863-09-20 16:59",
@@ -13157,7 +13163,7 @@
      "x": 1150,
      "y": 1150,
      "state": "retreat",
-     "strength": 1390,
+     "strength": 1442,
      "h": 169
     },
     {
@@ -13166,7 +13172,7 @@
      "y": 150,
      "h": 0,
      "state": "line",
-     "strength": 1290
+     "strength": 1369
     },
     {
      "t": "1863-09-19 20:50",
@@ -13225,7 +13231,7 @@
      "x": -300,
      "y": 2400,
      "state": "retreat",
-     "strength": 940,
+     "strength": 1110,
      "h": 96
     },
     {
@@ -13234,7 +13240,7 @@
      "y": 2300,
      "h": 270,
      "state": "line",
-     "strength": 840
+     "strength": 1037
     },
     {
      "t": "1863-09-20 16:38",
@@ -13273,7 +13279,7 @@
      "y": 2800,
      "h": 200,
      "state": "line",
-     "strength": 640
+     "strength": 889
     },
     {
      "t": "1863-09-20 17:49",
@@ -13380,7 +13386,7 @@
      "x": 1400,
      "y": 1780,
      "state": "retreat",
-     "strength": 1310,
+     "strength": 1338,
      "h": 172
     },
     {
@@ -13389,7 +13395,7 @@
      "y": 350,
      "h": 0,
      "state": "line",
-     "strength": 1210
+     "strength": 1248
     },
     {
      "t": "1863-09-19 20:50",
@@ -13448,7 +13454,7 @@
      "x": 0,
      "y": 1820,
      "state": "retreat",
-     "strength": 960,
+     "strength": 1024,
      "h": 87
     },
     {
@@ -13457,7 +13463,7 @@
      "y": 1850,
      "h": 270,
      "state": "line",
-     "strength": 910
+     "strength": 979
     },
     {
      "t": "1863-09-20 16:39",
@@ -13496,7 +13502,7 @@
      "y": 2600,
      "h": 200,
      "state": "line",
-     "strength": 810
+     "strength": 889
     },
     {
      "t": "1863-09-20 17:49",
@@ -14070,7 +14076,7 @@
      "x": -1150,
      "y": -400,
      "state": "line",
-     "strength": 1805
+     "strength": 1779
     },
     {
      "t": "1863-09-20 14:34",
@@ -14116,7 +14122,7 @@
      "x": -1580,
      "y": 1170,
      "state": "retreat",
-     "strength": 1655,
+     "strength": 1565,
      "h": 175
     },
     {
@@ -14125,7 +14131,7 @@
      "y": 950,
      "h": 0,
      "state": "line",
-     "strength": 1625
+     "strength": 1522
     },
     {
      "t": "1863-09-20 16:04",
@@ -14151,7 +14157,7 @@
      "x": -1580,
      "y": 1170,
      "state": "retreat",
-     "strength": 1505,
+     "strength": 1350,
      "h": 175
     },
     {
@@ -14160,7 +14166,7 @@
      "y": 950,
      "h": 15,
      "state": "line",
-     "strength": 1475
+     "strength": 1307
     }
    ]
   },
@@ -14256,7 +14262,7 @@
      "x": -1000,
      "y": -200,
      "state": "charge",
-     "strength": 1792,
+     "strength": 1694,
      "h": 257
     },
     {
@@ -14271,7 +14277,7 @@
      "x": -1500,
      "y": -320,
      "state": "line",
-     "strength": 1642
+     "strength": 1445
     },
     {
      "t": "1863-09-20 15:04",
@@ -14322,7 +14328,7 @@
      "x": -2250,
      "y": 1100,
      "state": "retreat",
-     "strength": 1522,
+     "strength": 1247,
      "h": 191
     },
     {
@@ -14331,7 +14337,7 @@
      "y": 850,
      "h": 15,
      "state": "line",
-     "strength": 1492
+     "strength": 1197
     }
    ]
   },
@@ -14422,7 +14428,7 @@
      "x": -1420,
      "y": -900,
      "state": "rout",
-     "strength": 1606,
+     "strength": 1559,
      "h": 97
     },
     {
@@ -14437,7 +14443,7 @@
      "y": -900,
      "h": 270,
      "state": "line",
-     "strength": 1506
+     "strength": 1440
     },
     {
      "t": "1863-09-20 14:39",
@@ -14494,7 +14500,7 @@
      "x": -2380,
      "y": 1000,
      "state": "retreat",
-     "strength": 1426,
+     "strength": 1345,
      "h": 198
     },
     {
@@ -14503,7 +14509,7 @@
      "y": 780,
      "h": 15,
      "state": "line",
-     "strength": 1396
+     "strength": 1309
     }
    ]
   },
@@ -14713,7 +14719,7 @@
      "x": -750,
      "y": -150,
      "state": "retreat",
-     "strength": 735,
+     "strength": 766,
      "h": 93
     },
     {
@@ -14722,7 +14728,7 @@
      "y": -200,
      "h": 270,
      "state": "line",
-     "strength": 635
+     "strength": 674
     },
     {
      "t": "1863-09-19 21:04",
@@ -14767,7 +14773,7 @@
      "x": -350,
      "y": 960,
      "state": "retreat",
-     "strength": 485,
+     "strength": 538,
      "h": 104
     },
     {
@@ -14776,7 +14782,7 @@
      "y": 850,
      "h": 225,
      "state": "line",
-     "strength": 435
+     "strength": 492
     },
     {
      "t": "1863-09-20 16:59",
@@ -14884,7 +14890,7 @@
      "x": 150,
      "y": 150,
      "state": "charge",
-     "strength": 1010,
+     "strength": 1050,
      "h": 270
     },
     {
@@ -14899,7 +14905,7 @@
      "x": -860,
      "y": 150,
      "state": "retreat",
-     "strength": 910,
+     "strength": 970,
      "h": 87
     },
     {
@@ -14908,7 +14914,7 @@
      "y": 200,
      "h": 270,
      "state": "line",
-     "strength": 860
+     "strength": 930
     },
     {
      "t": "1863-09-19 20:59",
@@ -14953,7 +14959,7 @@
      "x": -540,
      "y": 620,
      "state": "retreat",
-     "strength": 660,
+     "strength": 770,
      "h": 92
     },
     {
@@ -14962,7 +14968,7 @@
      "y": 600,
      "h": 270,
      "state": "line",
-     "strength": 610
+     "strength": 730
     },
     {
      "t": "1863-09-20 16:59",
@@ -15056,7 +15062,7 @@
      "x": 150,
      "y": 100,
      "state": "retreat",
-     "strength": 1100,
+     "strength": 1166,
      "h": 84
     },
     {
@@ -15065,7 +15071,7 @@
      "y": 150,
      "h": 270,
      "state": "line",
-     "strength": 1060
+     "strength": 1133
     },
     {
      "t": "1863-09-19 15:34",
@@ -15097,7 +15103,7 @@
      "x": -1000,
      "y": 300,
      "state": "retreat",
-     "strength": 910,
+     "strength": 1011,
      "h": 103
     },
     {
@@ -15106,7 +15112,7 @@
      "y": 0,
      "h": 270,
      "state": "line",
-     "strength": 860
+     "strength": 970
     },
     {
      "t": "1863-09-19 21:09",
@@ -15151,7 +15157,7 @@
      "x": -300,
      "y": 650,
      "state": "retreat",
-     "strength": 710,
+     "strength": 849,
      "h": 96
     },
     {
@@ -15160,7 +15166,7 @@
      "y": 600,
      "h": 270,
      "state": "line",
-     "strength": 670
+     "strength": 816
     },
     {
      "t": "1863-09-20 17:00",
@@ -15501,7 +15507,7 @@
      "x": -1760,
      "y": 1160,
      "state": "line",
-     "strength": 576
+     "strength": 553
     }
    ]
   },
@@ -15545,7 +15551,7 @@
      "x": -350,
      "y": -1650,
      "state": "line",
-     "strength": 1079
+     "strength": 1007
     },
     {
      "t": "1863-09-19 17:29",
@@ -15665,7 +15671,7 @@
      "x": -1940,
      "y": 1280,
      "state": "line",
-     "strength": 1019
+     "strength": 911
     }
    ]
   },
@@ -15886,7 +15892,7 @@
      "x": -760,
      "y": -110,
      "state": "rout",
-     "strength": 749,
+     "strength": 777,
      "h": 110
     },
     {
@@ -15895,7 +15901,7 @@
      "y": -350,
      "h": 270,
      "state": "line",
-     "strength": 689
+     "strength": 731
     },
     {
      "t": "1863-09-19 16:59",
@@ -15998,7 +16004,7 @@
      "x": -2080,
      "y": 1180,
      "state": "retreat",
-     "strength": 539,
+     "strength": 615,
      "h": 193
     },
     {
@@ -16007,7 +16013,7 @@
      "y": 880,
      "h": 20,
      "state": "line",
-     "strength": 499
+     "strength": 584
     },
     {
      "t": "1863-09-20 16:04",
@@ -16033,7 +16039,7 @@
      "x": -2100,
      "y": 1130,
      "state": "retreat",
-     "strength": 379,
+     "strength": 492,
      "h": 191
     },
     {
@@ -16042,7 +16048,7 @@
      "y": 880,
      "h": 15,
      "state": "line",
-     "strength": 349
+     "strength": 469
     },
     {
      "t": "1863-09-20 19:44",
@@ -16063,7 +16069,8 @@
      "h": 20,
      "state": "line"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "gregg",
@@ -16105,7 +16112,7 @@
      "x": -150,
      "y": -1150,
      "state": "charge",
-     "strength": 1102,
+     "strength": 1186,
      "h": 282
     },
     {
@@ -16120,7 +16127,7 @@
      "x": -640,
      "y": -1050,
      "state": "line",
-     "strength": 902
+     "strength": 1053
     },
     {
      "t": "1863-09-19 16:29",
@@ -16191,7 +16198,7 @@
      "x": -1450,
      "y": 700,
      "state": "line",
-     "strength": 822
+     "strength": 1000
     },
     {
      "t": "1863-09-20 12:29",
@@ -16211,7 +16218,7 @@
      "y": 400,
      "h": 270,
      "state": "line",
-     "strength": 762
+     "strength": 960
     },
     {
      "t": "1863-09-20 13:04",
@@ -16262,7 +16269,7 @@
      "x": -1850,
      "y": 1150,
      "state": "retreat",
-     "strength": 612,
+     "strength": 861,
      "h": 180
     },
     {
@@ -16271,7 +16278,7 @@
      "y": 900,
      "h": 10,
      "state": "line",
-     "strength": 582
+     "strength": 841
     },
     {
      "t": "1863-09-20 16:04",
@@ -16297,7 +16304,7 @@
      "x": -1850,
      "y": 1130,
      "state": "retreat",
-     "strength": 462,
+     "strength": 761,
      "h": 180
     },
     {
@@ -16306,7 +16313,7 @@
      "y": 900,
      "h": 15,
      "state": "line",
-     "strength": 432
+     "strength": 741
     },
     {
      "t": "1863-09-20 19:44",
@@ -16327,7 +16334,8 @@
      "h": 20,
      "state": "line"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "mcnair",
@@ -16497,7 +16505,8 @@
      "h": 20,
      "state": "line"
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "bj_art",
@@ -16724,7 +16733,8 @@
      "state": "line",
      "strength": 850
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "robertson",
@@ -16882,7 +16892,8 @@
      "state": "line",
      "strength": 820
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "benning",
@@ -17011,7 +17022,8 @@
      "state": "line",
      "strength": 830
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "kershaw",
@@ -17136,7 +17148,7 @@
      "x": -1350,
      "y": 1200,
      "state": "retreat",
-     "strength": 1600,
+     "strength": 1588,
      "h": 180
     },
     {
@@ -17145,16 +17157,17 @@
      "y": 980,
      "h": 0,
      "state": "firing",
-     "strength": 1520
+     "strength": 1504
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1350,
      "y": 980,
      "state": "line",
-     "strength": 1370
+     "strength": 1346
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "humphreys",
@@ -17258,11 +17271,353 @@
      "x": -1050,
      "y": 1000,
      "h": 0,
-     "state": "line"
+     "state": "firing"
+    },
+    {
+     "t": "1863-09-20 13:20",
+     "x": -1050,
+     "y": 1000,
+     "state": "line",
+     "strength": 1714
     }
-   ]
+   ],
+   "ranks": 4
   }
  ],
- "events": [],
- "sources": []
+ "events": [
+  {
+   "t": "1863-09-19 06:00",
+   "title": "The armies in the woods",
+   "text": "Bragg's army came over West Chickamauga Creek yesterday and in the night. Bushrod Johnson's column, with Forrest, drove Minty's cavalry over Reed's Bridge and was across about four; Wilder held Alexander's Bridge and fell back toward the Viniard farm at five. In the night Thomas marched the XIV Corps from Crawfish Spring past Widow Glenn's to the Kelly farm, the head of his column there about daylight. Dan McCook's brigade, at the Reed's Bridge Road at dark, took 22 prisoners of McNair's brigade. The field is forest with farms cut into it, and no one in it can see far.",
+   "at": [
+    300,
+    -300
+   ],
+   "view": 8000,
+   "speed": 300,
+   "when": "6 AM"
+  },
+  {
+   "t": "1863-09-19 07:30",
+   "title": "Jay's Mill",
+   "text": "Before sunrise a scout of the 1st Georgia Cavalry found Dan McCook's men at the spring by Jay's Mill, and Davidson's brigade chased them into the woods. McCook was gone by seven, telling Thomas that one Confederate brigade was cut off west of the creek. Brannan marches east to take it. About half past seven Croxton meets Davidson's dismounted troopers in the woods west of the mill. Van Derveer goes north to McDonald's and out the Reed's Bridge Road, Connell behind him.",
+   "at": [
+    1100,
+    1700
+   ],
+   "view": 3200,
+   "speed": 60,
+   "when": "about 7:30 AM"
+  },
+  {
+   "t": "1863-09-19 09:00",
+   "title": "Baird goes in",
+   "text": "About nine Walker sends Wilson's brigade up the Alexander's Bridge and Jay's Mill Roads onto Croxton's right, and Croxton gives ground several hundred yards. Forrest takes Ector's brigade, without Walker's knowledge, and Dibrell's dismounted troopers against Van Derveer on the Reed's Bridge Road; both attacks fail. Baird comes out of the Kelly field with two brigades abreast and one behind. King's regulars take Croxton's place facing south-east, Scribner comes up on Croxton's right and drives Wilson, and Croxton goes back for ammunition.",
+   "at": [
+    1300,
+    1400
+   ],
+   "view": 2800,
+   "speed": 120,
+   "when": "about 9 AM"
+  },
+  {
+   "t": "1863-09-19 11:30",
+   "title": "Liddell breaks Baird",
+   "text": "Liddell's division, Govan on the left and Walthall on the right, comes north across the Brotherton Road and through the Winfrey field. It breaks Scribner, who loses Van Pelt's six Parrotts, then Starkweather, then King's regulars, who lose Burnham's Battery H. Scribner and Starkweather run back over the LaFayette Road. King's men run through Van Derveer's line on the Reed's Bridge Road; Van Derveer and Connell stop Walthall, the 9th Ohio retakes Battery H, and Croxton comes back on Govan's flank. Liddell goes back across the Brotherton Road. Liddell put his attack at a quarter past twelve; the 2nd Minnesota's watch, an hour ahead, put the end of the fight at half past eleven.",
+   "at": [
+    1150,
+    1300
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "about 11:30 AM"
+  },
+  {
+   "t": "1863-09-19 13:00",
+   "title": "The Winfrey and Brock fields",
+   "text": "Cheatham's division, across Dalton's Ford since seven, passes Walker's left and attacks north-west: Wright on the left, Smith in the centre, Jackson on the right, Strahl and Maney behind. Jackson drives Croxton near the Winfrey farm. Johnson's division, which left Crawfish Spring about sunrise, reached the Kelly field about noon and goes in beside Baird, Baldwin on the left and Willich on the right, Dodge behind. Palmer's division, called from the mills about noon, attacks south-east from near the Poe field in echelon, Hazen, Cruft and Grose, and engages about half past twelve. Van Cleve forms on Grose's right; his 79th Indiana takes Carnes's battery, sent in on Wright's left with no support, and Wright falls back.",
+   "at": [
+    500,
+    450
+   ],
+   "view": 3200,
+   "speed": 30,
+   "when": "about 1 PM"
+  },
+  {
+   "t": "1863-09-19 14:00",
+   "title": "The Brotherton Road and Viniard's",
+   "text": "Maney relieves Jackson about two, Dibrell's troopers on his right, and holds only forty-five minutes before Johnson's division drives him and retakes the Winfrey field. Stewart, sent north from Thedford's Ford near noon, attacks west along the Brotherton Road: Clayton first, near an hour, losing nearly 400 men, then Brown. To the south Davis's division, up from Crawfish Spring by Widow Glenn's, goes east over the LaFayette Road north of Viniard's, Heg on the left and Carlin on the right, and Heg meets Gregg's brigade of Bushrod Johnson's division. Davis put the first contact at half past twelve and Johnson at two.",
+   "at": [
+    -50,
+    -450
+   ],
+   "view": 3400,
+   "speed": 30,
+   "when": "about 2 PM"
+  },
+  {
+   "t": "1863-09-19 15:00",
+   "title": "Bushrod Johnson crosses the road",
+   "text": "Turchin relieves Hazen about three, and Edward King's brigade goes in on Van Cleve's right; the 75th Indiana stays with Harris's and Swallow's batteries on the ridge over the road in the Brotherton field. Bushrod Johnson's division attacks west. Gregg drives Heg across the LaFayette Road and is badly wounded. The 39th North Carolina and 25th Arkansas of McNair's brigade pass Gregg's left 200 yards into the Glenn field and are thrown back by Wilder's flank fire and Lilly's guns. Wood leaves Lee and Gordon's Mills at three, Buell to form north of the Viniard house and Harker to go on up the road.",
+   "at": [
+    -600,
+    -1100
+   ],
+   "view": 3200,
+   "speed": 30,
+   "when": "3 PM"
+  },
+  {
+   "t": "1863-09-19 15:30",
+   "title": "Bate breaks Van Cleve",
+   "text": "Bate goes in about half past three and breaks Van Cleve, whose men and Hazen's stand a moment behind Reynolds's guns on the Brotherton ridge before they are driven west. Clayton, rearmed, gets into the Dyer field, and Stewart's men are 200 or 300 yards beyond the road; at 4:25 Garfield writes of a gap in the line. Fulton crosses the road south of Stewart and swings north against Van Cleve's right, until two of Harker's regiments fire into his rear and drive him back over the road. At Viniard's, Robertson's Texans and Benning's Georgians drive Carlin and Buell out of the field to the ditch, where Wilder's Spencers and Lilly's canister, about 200 rounds at 70 to 350 yards, stop them. Trigg goes in on Robertson's left.",
+   "at": [
+    -600,
+    -650
+   ],
+   "view": 3400,
+   "speed": 30,
+   "when": "about 3:30 PM"
+  },
+  {
+   "t": "1863-09-19 16:30",
+   "title": "The gap is closed",
+   "text": "Negley arrives from Glass's Mill at 4:25, and Negley, Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks; Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.",
+   "at": [
+    -500,
+    -500
+   ],
+   "view": 3800,
+   "speed": 60,
+   "when": "4:30 PM"
+  },
+  {
+   "t": "1863-09-19 18:00",
+   "title": "Cleburne at sunset",
+   "text": "Cleburne crossed Thedford's Ford late in the afternoon and formed behind Liddell and Cheatham, his right near Jay's Mill. After sunset he attacks west, Jackson and Smith of Cheatham's on his left, and strikes Johnson and Baird round the Winfrey field under a half moon. Baldwin is killed leading the 6th Indiana; two of Baird's brigades fire into each other; Dodge loses most of the 77th Pennsylvania and half the 79th Illinois; Preston Smith rides into Dodge's line and is shot. Willich has a written order to fall back at half past six. Polk's brigade halts nearly nine, and the fight closes between nine and ten. Johnson and Baird go back into the Kelly field line, and Cleburne holds the Winfrey field.",
+   "at": [
+    900,
+    1050
+   ],
+   "view": 2800,
+   "speed": 120,
+   "when": "6 PM"
+  },
+  {
+   "t": "1863-09-19 23:00",
+   "title": "The night",
+   "text": "Breckinridge, up from Glass's Mill, crossed Alexander's Bridge near sunset and bivouacs a mile and a half beyond it. Longstreet reached Bragg about eleven, and Bragg divides his army into two wings, Polk's on the right and Longstreet's on the left. Polk's order for an attack at daylight, written at half past eleven, never reaches Hill. Rosecrans holds a council at Widow Glenn's, and his orders go out at a quarter to midnight. The night falls into the 30s. From three to daylight Thomas's men build a breastwork of logs and rails round the Kelly field. Kershaw's and Humphreys's brigades come on the field between one and two.",
+   "at": [
+    0,
+    600
+   ],
+   "view": 8000,
+   "speed": 600,
+   "when": "11 PM"
+  },
+  {
+   "t": "1863-09-20 06:30",
+   "title": "Fog and frost",
+   "text": "A heavy frost, and a heavy fog over the field, thickest near the creek and thickened by smoke from the burning woods; it is gone by midmorning. Bragg ordered the attack for day dawn. At 6:30 Rosecrans orders Negley to Thomas's left, and at 6:35 McCook to fill Negley's place. Negley cannot leave until he is relieved and sends John Beatty's brigade, which reaches Baird about seven and is pushed out toward the McDonald house. Wood's division comes down to relieve him. Hill reads Polk's order at 7:25 while his men draw rations, and Bragg rides up about eight.",
+   "at": [
+    -500,
+    1300
+   ],
+   "view": 4200,
+   "speed": 300,
+   "when": "6:30 AM"
+  },
+  {
+   "t": "1863-09-20 09:30",
+   "title": "Breckinridge attacks",
+   "text": "Breckinridge advances at half past nine, Adams on the right, Stovall in the centre, Helm on the left; the reports put it anywhere from half past eight to ten. Helm's three left regiments pass just north of the breastworks and are raked by King's regulars and Scribner's brigade. Helm is mortally wounded, two charges fail, and his brigade falls back 200 yards. Stovall and Adams go on, break Beatty's thin line at the McDonald house, where Bridges loses two guns, reach the LaFayette Road and wheel south, Adams west of it and Stovall east.",
+   "at": [
+    0,
+    2250
+   ],
+   "view": 2400,
+   "speed": 30,
+   "when": "9:30 AM"
+  },
+  {
+   "t": "1863-09-20 10:10",
+   "title": "Stovall in the Kelly field",
+   "text": "Stovall brushes past the Federal left and reaches the north edge of the Kelly field. Van Derveer, called from the reserve, comes into the field north of Kelly's house facing east, wheels left and charges over a quarter of a mile into the woods, Willich and part of Grose's brigade with him; the fight lasts perhaps fifteen or twenty minutes. West of the road Stanley's brigade meets Adams, who is wounded and taken. Cleburne attacks the works about ten: Polk is checked within 175 yards, Wood crosses the open ground near Poe's house and loses five hundred men in minutes, and Deshler holds a low ridge 200 yards out. Breckinridge is back where he started about eleven. Then Govan comes round the Union left and is run off by Grose, Willich, Stanley and Barnes; about noon Gist's brigade goes in where Helm did and Colquitt falls within thirty minutes, and Walthall attacks on its left and is repulsed.",
+   "at": [
+    -200,
+    1700
+   ],
+   "view": 3200,
+   "speed": 30,
+   "when": "about 10 AM"
+  },
+  {
+   "t": "1863-09-20 10:45",
+   "title": "The order to Wood",
+   "text": "Rosecrans is stripping his right for Thomas: at 10:10 McCook to withdraw the right, at 10:30 Sheridan to Thomas, at 10:45 Van Cleve. Brannan, asked for, stays, but a staff officer tells Rosecrans he has gone. Major Frank Bond writes to Wood about 10:45: 'The general commanding directs that you close up on Reynolds as fast as possible, and support him.' Wood has it about eleven. Brannan stands between him and Reynolds, so Wood pulls his division out of the line and marches north behind Brannan, Barnes and Harker first, Buell last.",
+   "at": [
+    -750,
+    600
+   ],
+   "view": 2600,
+   "speed": 20,
+   "when": "10:45 AM"
+  },
+  {
+   "t": "1863-09-20 11:10",
+   "title": "Longstreet's column",
+   "text": "Stewart, on Bragg's direct order, attacked into the Poe field about eleven, Wood's brigade of Cleburne's with him; his left briefly crossed the road before he was thrown back, Brown wounded. At ten minutes past eleven Longstreet's column steps off, three divisions and eight brigades five lines deep, some 10,000 to 11,000 men. Bushrod Johnson's division goes 600 yards through the woods, over the LaFayette Road past the Brotherton cabin and into the gap. McNair meets Connell's fire and pushes through; Fulton and Sugg rout Buell as he files out; Connell's brigade breaks, and Church's battery loses its guns. Benning, in the second line, veers north onto Brannan's flank and stalls at the south end of the Poe field for the day.",
+   "at": [
+    -650,
+    250
+   ],
+   "view": 2400,
+   "speed": 20,
+   "when": "11:10 AM"
+  },
+  {
+   "t": "1863-09-20 11:30",
+   "title": "Hindman, Lytle and Wilder",
+   "text": "Hindman advances on Johnson's left about 11:20. Deas and Anderson strike Carlin and Martin as Davis moves to fill Wood's place, and both brigades break. Laiboldt, sent in at half past eleven in column across the south Dyer field, is broken. Lytle, come from Widow Glenn's, makes a stand on the hill at the south-west of the Dyer field and is killed; Walworth is driven from the woods to the south. Manigault's three left regiments, crossing the Widow Glenn field, are struck by Wilder and the 39th Indiana and driven back across the road, and Trigg does not come up on Manigault's left.",
+   "at": [
+    -1200,
+    -500
+   ],
+   "view": 2600,
+   "speed": 20,
+   "when": "11:30 AM"
+  },
+  {
+   "t": "1863-09-20 12:15",
+   "title": "The Dyer field",
+   "text": "Johnson's line was on the ridge west of the Dyer field a few minutes before noon. Sugg's, Perry's and Robertson's brigades wheel north up the field and take the Union guns on its west side, fifteen of the twenty-six cannon on the ridge. Van Cleve's two brigades, marching for Thomas, are run over: Dick's is overwhelmed and Beatty's forced back. Rosecrans is swept off his knoll and rides by the Dry Valley road for McFarland's Gap and Chattanooga, McCook and Crittenden after him, and Davis's and Sheridan's men go west over the ridge. Harker, halted as he left the Dyer field, forms across its north end and counter-attacks about half past twelve, and Law's and Johnson's men break back over the field. Hood, riding to rally them, is shot in the right thigh.",
+   "at": [
+    -1350,
+    600
+   ],
+   "view": 2400,
+   "speed": 30,
+   "when": "about 12:15 PM"
+  },
+  {
+   "t": "1863-09-20 13:00",
+   "title": "Kershaw against Snodgrass Hill",
+   "text": "Kershaw, called forward about eleven, came up through the gap and charges across the 800 yards of the Dyer field, and Harker falls back over the spur to Snodgrass Hill about one. Horseshoe Ridge has filled since noon: Brannan swung his right back half a mile to it with what is left of Connell's and Croxton's brigades, Harker stands in two lines in the Snodgrass yard with part of Buell's, and Stanley's brigade, Samuel Beatty's men and the 21st Ohio with its Colt rifles extend the line west over the hills. Kershaw's brigade goes three times up the slope from the ravine, falls back 250 yards and stays pinned. Humphreys finds the hill entrenched and is let off. Negley gathers some fifty guns behind the hill and takes them off toward McFarland's Gap about half past one.",
+   "at": [
+    -1450,
+    1200
+   ],
+   "view": 2200,
+   "speed": 60,
+   "when": "1 PM"
+  },
+  {
+   "t": "1863-09-20 14:00",
+   "title": "Steedman on the ridge",
+   "text": "Granger heard the guns at McAfee's Church at half past ten and marched about eleven with Steedman's two brigades, down the LaFayette Road under Forrest's guns for two miles, then west of it past the Cloud house. He reports to Thomas between one and three by the reports, about two by the handbook's reckoning, and brings 95,000 rounds. Bushrod Johnson, from the ridge near Vittetoe's, attacks the west end of the ridge a few minutes before two, Sugg on the right, Fulton on the left, McNair behind. Fulton gains the crest and is turning Brannan's flank when Steedman's brigades, Whitaker on the left and Mitchell on the right, come over the top and throw him back in twenty minutes. Steedman holds Hill 3 and the spur west of it until sunset.",
+   "at": [
+    -1950,
+    1250
+   ],
+   "view": 2000,
+   "speed": 20,
+   "when": "about 2 PM"
+  },
+  {
+   "t": "1863-09-20 15:00",
+   "title": "Bragg refuses Longstreet",
+   "text": "A lull on the left wing; about two Longstreet and Buckner had lunch. Bragg calls Longstreet to him and refuses him troops from Polk's wing, and Longstreet is back about three and orders Preston up. Van Derveer left the Kelly field on hearing the firing about two and went in between Brannan and Steedman at half past; Hazen comes over from Palmer about three to Harker's support. Anderson's brigade comes up on Kershaw's left about three and attacks; Deas and Manigault swing right onto Johnson's left at half past three, and all go in again a little after four and fail. Garfield reaches Thomas from Rossville about four with Rosecrans's leave to fall back.",
+   "at": [
+    -1750,
+    800
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "3 PM"
+  },
+  {
+   "t": "1863-09-20 16:30",
+   "title": "Gracie and Kelly",
+   "text": "Preston's division, ordered forward from near the Brotherton cabin about four, assaults about half past: Gracie on the right against Hill 1 and Harker's, Hazen's and Stanley's brigades, Kelly on the left between Hills 2 and 3 against Van Derveer and Whitaker. Gracie gets a hold on the crest and loses 725 of his 2,003 men in an hour and a half. Trigg follows.",
+   "at": [
+    -1550,
+    1200
+   ],
+   "view": 1800,
+   "speed": 30,
+   "when": "4:30 PM"
+  },
+  {
+   "t": "1863-09-20 17:00",
+   "title": "Thomas withdraws",
+   "text": "Polk ordered a general advance at half past three, and the right wing goes in between four and five. Thomas orders the withdrawal from the Kelly field: Grose has the order at a quarter to five, Palmer about five, Cruft at 5:12, and Thomas's report sends it at half past five. Reynolds goes first, north up the LaFayette Road, and Thomas points at Liddell's men across it: 'There, they are; clear them out.' Turchin charges, Edward King's brigade behind him, and takes over 200 prisoners. Palmer, Johnson and Baird follow across the Kelly field and the road under fire and west through the woods to the McFarland's Gap road, and Baird loses many prisoners. Polk's brigade takes the first line of works and reaches the road a little before dark; Gibson halts about 70 yards west of it.",
+   "at": [
+    -450,
+    1950
+   ],
+   "view": 2800,
+   "speed": 30,
+   "when": "about 5 PM"
+  },
+  {
+   "t": "1863-09-20 18:15",
+   "title": "Trigg in the dusk",
+   "text": "The sun set at six. Steedman, out of ammunition, withdraws, and Mitchell is ordered to Rossville at half past six; the 22nd Michigan and 89th Ohio stay on the hill. Trigg, held back until half past two, comes round Kelly's left up a ravine to the top of the hill in the dusk and takes them, and the 21st Ohio, left to hold with 'cold steel', gives up about seven. The 35th Ohio fires the last volley after dark. Thomas's order to Wood and Van Derveer to withdraw reaches them about seven. 'It was moonlight when the last fire ceased.'",
+   "at": [
+    -1800,
+    1350
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "after sunset"
+  },
+  {
+   "t": "1863-09-20 19:30",
+   "title": "The road to Rossville",
+   "text": "The firing stops between half past seven and eight by Hindman's watch, at seven by Boynton's. Wood, Brannan and Steedman march north-west to the McFarland's Gap road and Rossville; Palmer is there at 8:40, Wood about ten and Brannan about midnight. Bushrod Johnson draws back 250 yards on the ridge near eight. The Army of Tennessee sleeps where it fought, and Liddell's scouts find the Union army gone at ten.",
+   "at": [
+    -2200,
+    2500
+   ],
+   "view": 4500,
+   "speed": 120,
+   "when": "7:30 PM"
+  },
+  {
+   "t": "1863-09-20 21:00",
+   "title": "The field is Bragg's",
+   "text": "The Union army has lost 16,170 men: 1,657 killed, 9,756 wounded and 4,757 missing. The Confederate army has lost 18,454: 2,312 killed, 14,674 wounded and 1,468 missing. Lytle, Heg, Baldwin and Edward King are killed or mortally wounded on the Union side, and Helm, Deshler, Preston Smith and Colquitt on the Confederate; ten Confederate generals are killed or wounded, Hood losing his leg. Bragg claims over 8,000 prisoners and 51 guns; Rosecrans acknowledges 39. The siege of Chattanooga follows.",
+   "at": [
+    -300,
+    300
+   ],
+   "view": 8500,
+   "speed": 60,
+   "when": "9 PM"
+  }
+ ],
+ "outcome": {
+  "result": "Confederate victory: Longstreet breaks the Union right, Thomas holds Horseshoe Ridge until dark, and the Union army withdraws to Rossville",
+  "losses": [
+   [
+    "union",
+    "16,170 by the revised return: 1,657 killed, 9,756 wounded, 4,757 missing; 15,851 in Rosecrans's first return. Lytle killed, and Heg, Baldwin and Edward King, colonels commanding brigades; Starkweather, Bradley, Croxton and Stanley wounded. Rosecrans acknowledged 39 guns lost."
+   ],
+   [
+    "confederate",
+    "18,454: 2,312 killed, 14,674 wounded, 1,468 missing. Helm, Deshler and Preston Smith killed or mortally wounded, and Colquitt; Hood, who lost his leg, Gregg, McNair, Brown and Adams, captured, among the wounded. Bragg claimed over 8,000 prisoners and 51 guns."
+   ]
+  ],
+  "note": "About 62,000 Union and 67,300 Confederate troops by the staff ride handbook's count, Longstreet's men included. Croxton's brigade lost 938, King's regulars 839 of 1,513, Gracie's 725 of 2,003 in an hour and a half, and Whitaker's 1,326 of 2,677."
+ },
+ "sources": [
+  "<i>The War of the Rebellion: Official Records of the Union and Confederate Armies</i>, Series I, vol. 30, parts 1 and 2 (Washington, 1890), read in the Internet Archive's text: the reports of Rosecrans, Thomas, Baird, Brannan, Reynolds, Wood, Palmer, Van Cleve, Granger, Sheridan, Davis and their brigade commanders; of Bragg, Polk, Hill, Cleburne, Breckinridge, Walker, Liddell, Longstreet, Hindman, Stewart, Preston, Bushrod Johnson, Kershaw and theirs; the strengths, the clock times and the casualty returns.",
+  "William Glenn Robertson, Edward P. Shanahan, John I. Boxberger and George E. Knapp, <i>Staff Ride Handbook for the Battle of Chickamauga, 18-20 September 1863</i> (Combat Studies Institute, 1992): the stands of both days with their times, the armies' strengths, the guns, the weather and the moon. Where the reports' clocks differ, the replay keeps the handbook's.",
+  "Edward P. Shanahan, <i>Chickamauga Staff Ride Briefing Book</i> (Office of Army Reserve History, 1993, printing of 2003): the narrative of both days and the casualty table.",
+  "Wikipedia, 'Battle of Chickamauga' and its Union and Confederate orders of battle (read 28 November 2026), which follow the <i>Official Records</i> and Cozzens, Woodworth, Robertson and Tucker; American Battlefield Trust, 'Chickamauga', for the armies' strengths and losses. Cozzens, Powell's <i>Maps of Chickamauga</i>, the park commission's atlas of 1901 and the War Department tablets on the field were not consulted.",
+  "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m. Houses, bridges, the mills, the road junctions and the line of West Chickamauga Creek from OpenStreetMap (ODbL); the creek is traced along the DEM's trench through those points. Fort Oglethorpe, the park's tour roads and the modern subdivisions are not drawn. Sunrise and sunset from the NOAA solar formulae, local mean time.",
+  "What is reconstructed: the fields are boxes from the road junctions and the reports' words, within about 150 m, in a forest that covered the rest of the field; positions between the recorded times are inferred, as are the routes through the woods. Fourteen Union and thirteen Confederate brigade strengths are estimates within about 15 per cent, from the division totals; each division's batteries are drawn as one unit, a gun for a battery. Thedford's and Dalton's Fords, the Alexander and Poe houses and both commanders' headquarters are placed from words. Brannan's line on the 20th is put on Poe Road, west of the LaFayette Road. Horseshoe Ridge's three hills are the DEM's crests, numbered east to west. Williams's guns are placed at the south end of the Poe field, firing into the Kelly field salient. Brigade losses are spread across each day's fights."
+ ]
 }

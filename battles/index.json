@@ -147,6 +147,13 @@
   "runtime": 3138
  },
  {
+  "id": "chickamauga",
+  "name": "Chickamauga, 19–20 Sep 1863",
+  "date": "1863-09-19",
+  "war": "Civil War",
+  "runtime": 2215
+ },
+ {
   "id": "fort-fisher",
   "name": "Fort Fisher, 13–15 Jan 1865",
   "date": "1865-01-13",
