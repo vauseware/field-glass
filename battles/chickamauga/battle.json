@@ -1,0 +1,3460 @@
+{
+ "id": "chickamauga",
+ "name": "Chickamauga",
+ "date": "1863-09-19",
+ "dateText": "19 to 20 September 1863",
+ "place": "Chickamauga Creek, Walker County, Georgia",
+ "origin": {
+  "lat": 34.916,
+  "lon": -85.254
+ },
+ "extent": 9000,
+ "start": "1863-09-19 06:00",
+ "end": "1863-09-20 21:00",
+ "sunrise": "05:45",
+ "sunset": "18:01",
+ "speed": 60,
+ "lapse": 7200,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 3,
+ "smoke": 1.2,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    -750,
+    2250
+   ],
+   [
+    -150,
+    2250
+   ],
+   [
+    -150,
+    2750
+   ],
+   [
+    -750,
+    2750
+   ]
+  ],
+  [
+   [
+    -560,
+    950
+   ],
+   [
+    -400,
+    950
+   ],
+   [
+    -220,
+    2150
+   ],
+   [
+    -490,
+    2150
+   ]
+  ],
+  [
+   [
+    -600,
+    491
+   ],
+   [
+    -300,
+    491
+   ],
+   [
+    -300,
+    925
+   ],
+   [
+    -600,
+    925
+   ]
+  ],
+  [
+   [
+    -900,
+    0
+   ],
+   [
+    -640,
+    0
+   ],
+   [
+    -640,
+    450
+   ],
+   [
+    -900,
+    450
+   ]
+  ],
+  [
+   [
+    -600,
+    0
+   ],
+   [
+    -450,
+    0
+   ],
+   [
+    -450,
+    450
+   ],
+   [
+    -600,
+    450
+   ]
+  ],
+  [
+   [
+    -1500,
+    -350
+   ],
+   [
+    -1050,
+    -350
+   ],
+   [
+    -1050,
+    300
+   ],
+   [
+    -1500,
+    300
+   ]
+  ],
+  [
+   [
+    -1450,
+    300
+   ],
+   [
+    -1000,
+    300
+   ],
+   [
+    -1000,
+    1000
+   ],
+   [
+    -1450,
+    1000
+   ]
+  ],
+  [
+   [
+    -1424,
+    1411
+   ],
+   [
+    -986,
+    1411
+   ],
+   [
+    -986,
+    1881
+   ],
+   [
+    -1424,
+    1881
+   ]
+  ],
+  [
+   [
+    100,
+    -100
+   ],
+   [
+    450,
+    -100
+   ],
+   [
+    450,
+    400
+   ],
+   [
+    100,
+    400
+   ]
+  ],
+  [
+   [
+    800,
+    300
+   ],
+   [
+    1200,
+    300
+   ],
+   [
+    1200,
+    800
+   ],
+   [
+    800,
+    800
+   ]
+  ],
+  [
+   [
+    2050,
+    1250
+   ],
+   [
+    2350,
+    1250
+   ],
+   [
+    2350,
+    1500
+   ],
+   [
+    2050,
+    1500
+   ]
+  ],
+  [
+   [
+    -670,
+    -1750
+   ],
+   [
+    -250,
+    -1750
+   ],
+   [
+    -250,
+    -1250
+   ],
+   [
+    -670,
+    -1250
+   ]
+  ],
+  [
+   [
+    -1000,
+    -1700
+   ],
+   [
+    -700,
+    -1700
+   ],
+   [
+    -700,
+    -1250
+   ],
+   [
+    -1000,
+    -1250
+   ]
+  ],
+  [
+   [
+    -1100,
+    -1200
+   ],
+   [
+    -700,
+    -1200
+   ],
+   [
+    -700,
+    -700
+   ],
+   [
+    -1100,
+    -700
+   ]
+  ],
+  [
+   [
+    -1600,
+    -1150
+   ],
+   [
+    -1200,
+    -1150
+   ],
+   [
+    -1200,
+    -700
+   ],
+   [
+    -1600,
+    -700
+   ]
+  ],
+  [
+   [
+    1900,
+    -900
+   ],
+   [
+    2300,
+    -900
+   ],
+   [
+    2300,
+    -300
+   ],
+   [
+    1900,
+    -300
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.4,
+  "y": 0.2
+ },
+ "view": {
+  "x": -300,
+  "y": 300,
+  "width": 8500
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Rosecrans)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Bragg)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "tints": [
+  {
+   "color": "rgba(170,170,166,0.18)",
+   "from": "1863-09-19 12:00",
+   "until": "1863-09-19 18:30"
+  },
+  {
+   "color": "rgba(214,216,218,0.42)",
+   "from": "1863-09-20 05:15",
+   "until": "1863-09-20 09:30"
+  }
+ ],
+ "features": [
+  {
+   "type": "creek",
+   "name": "West Chickamauga Creek",
+   "pts": [
+    [
+     -843.75,
+     -4500
+    ],
+    [
+     -844,
+     -4489
+    ],
+    [
+     -799,
+     -4444
+    ],
+    [
+     -799,
+     -4241
+    ],
+    [
+     -821,
+     -4219
+    ],
+    [
+     -821,
+     -4151
+    ],
+    [
+     -844,
+     -4129
+    ],
+    [
+     -844,
+     -4039
+    ],
+    [
+     -911,
+     -3971
+    ],
+    [
+     -1001,
+     -3971
+    ],
+    [
+     -1046,
+     -3926
+    ],
+    [
+     -1046,
+     -3791
+    ],
+    [
+     -1114,
+     -3724
+    ],
+    [
+     -1114,
+     -3634
+    ],
+    [
+     -1159,
+     -3611
+    ],
+    [
+     -1136,
+     -3589
+    ],
+    [
+     -1136,
+     -3544
+    ],
+    [
+     -979,
+     -3386
+    ],
+    [
+     -934,
+     -3386
+    ],
+    [
+     -844,
+     -3341
+    ],
+    [
+     -776,
+     -3274
+    ],
+    [
+     -776,
+     -3206
+    ],
+    [
+     -731,
+     -3139
+    ],
+    [
+     -709,
+     -2981
+    ],
+    [
+     -596,
+     -2981
+    ],
+    [
+     -506,
+     -2936
+    ],
+    [
+     -439,
+     -2869
+    ],
+    [
+     -371,
+     -2869
+    ],
+    [
+     -214,
+     -2936
+    ],
+    [
+     -146,
+     -2936
+    ],
+    [
+     -146,
+     -2914
+    ],
+    [
+     -79,
+     -2846
+    ],
+    [
+     -79,
+     -2801
+    ],
+    [
+     -34,
+     -2711
+    ],
+    [
+     -34,
+     -2621
+    ],
+    [
+     -11,
+     -2599
+    ],
+    [
+     -11,
+     -2464
+    ],
+    [
+     -146,
+     -2464
+    ],
+    [
+     -169,
+     -2486
+    ],
+    [
+     -169,
+     -2464
+    ],
+    [
+     -146,
+     -2419
+    ],
+    [
+     -34,
+     -2306
+    ],
+    [
+     101,
+     -2239
+    ],
+    [
+     124,
+     -2261
+    ],
+    [
+     124,
+     -2419
+    ],
+    [
+     146,
+     -2441
+    ],
+    [
+     146,
+     -2554
+    ],
+    [
+     169,
+     -2576
+    ],
+    [
+     169,
+     -2644
+    ],
+    [
+     304,
+     -2756
+    ],
+    [
+     371,
+     -2779
+    ],
+    [
+     439,
+     -2846
+    ],
+    [
+     461,
+     -2846
+    ],
+    [
+     529,
+     -2936
+    ],
+    [
+     596,
+     -2936
+    ],
+    [
+     619,
+     -2959
+    ],
+    [
+     776,
+     -2959
+    ],
+    [
+     844,
+     -3004
+    ],
+    [
+     934,
+     -3004
+    ],
+    [
+     1001,
+     -3094
+    ],
+    [
+     1294,
+     -3094
+    ],
+    [
+     1474,
+     -2801
+    ],
+    [
+     1766,
+     -2486
+    ],
+    [
+     1766,
+     -2419
+    ],
+    [
+     1744,
+     -2396
+    ],
+    [
+     1721,
+     -2306
+    ],
+    [
+     1699,
+     -2284
+    ],
+    [
+     1586,
+     -2284
+    ],
+    [
+     1519,
+     -2216
+    ],
+    [
+     1519,
+     -2171
+    ],
+    [
+     1406,
+     -2036
+    ],
+    [
+     1406,
+     -1924
+    ],
+    [
+     1429,
+     -1879
+    ],
+    [
+     1541,
+     -1766
+    ],
+    [
+     1654,
+     -1699
+    ],
+    [
+     1699,
+     -1654
+    ],
+    [
+     1699,
+     -1609
+    ],
+    [
+     1631,
+     -1519
+    ],
+    [
+     1519,
+     -1586
+    ],
+    [
+     1474,
+     -1519
+    ],
+    [
+     1474,
+     -1451
+    ],
+    [
+     1429,
+     -1406
+    ],
+    [
+     1339,
+     -1361
+    ],
+    [
+     1294,
+     -1361
+    ],
+    [
+     1226,
+     -1249
+    ],
+    [
+     1159,
+     -1181
+    ],
+    [
+     1136,
+     -1136
+    ],
+    [
+     1136,
+     -1046
+    ],
+    [
+     1226,
+     -934
+    ],
+    [
+     1361,
+     -911
+    ],
+    [
+     1384,
+     -889
+    ],
+    [
+     1451,
+     -889
+    ],
+    [
+     1541,
+     -956
+    ],
+    [
+     1654,
+     -956
+    ],
+    [
+     1676,
+     -979
+    ],
+    [
+     1789,
+     -979
+    ],
+    [
+     1834,
+     -934
+    ],
+    [
+     1879,
+     -934
+    ],
+    [
+     1991,
+     -1024
+    ],
+    [
+     2081,
+     -1024
+    ],
+    [
+     2104,
+     -1046
+    ],
+    [
+     2284,
+     -1024
+    ],
+    [
+     2554,
+     -799
+    ],
+    [
+     2689,
+     -731
+    ],
+    [
+     2801,
+     -619
+    ],
+    [
+     2869,
+     -596
+    ],
+    [
+     2959,
+     -529
+    ],
+    [
+     3004,
+     -529
+    ],
+    [
+     3049,
+     -484
+    ],
+    [
+     3139,
+     -439
+    ],
+    [
+     3274,
+     -304
+    ],
+    [
+     3364,
+     -259
+    ],
+    [
+     3476,
+     -259
+    ],
+    [
+     3544,
+     -191
+    ],
+    [
+     3611,
+     -34
+    ],
+    [
+     3656,
+     11
+    ],
+    [
+     3769,
+     11
+    ],
+    [
+     3791,
+     -11
+    ],
+    [
+     3836,
+     -11
+    ],
+    [
+     3881,
+     34
+    ],
+    [
+     3881,
+     304
+    ],
+    [
+     3814,
+     461
+    ],
+    [
+     3724,
+     551
+    ],
+    [
+     3701,
+     551
+    ],
+    [
+     3656,
+     506
+    ],
+    [
+     3611,
+     506
+    ],
+    [
+     3611,
+     596
+    ],
+    [
+     3634,
+     619
+    ],
+    [
+     3409,
+     844
+    ],
+    [
+     3364,
+     866
+    ],
+    [
+     3026,
+     889
+    ],
+    [
+     2824,
+     1046
+    ],
+    [
+     2824,
+     1114
+    ],
+    [
+     2936,
+     1226
+    ],
+    [
+     2959,
+     1271
+    ],
+    [
+     2959,
+     1361
+    ],
+    [
+     3026,
+     1429
+    ],
+    [
+     3026,
+     1451
+    ],
+    [
+     3049,
+     1474
+    ],
+    [
+     3274,
+     1474
+    ],
+    [
+     3319,
+     1519
+    ],
+    [
+     3319,
+     1609
+    ],
+    [
+     3341,
+     1631
+    ],
+    [
+     3341,
+     1856
+    ],
+    [
+     3274,
+     1969
+    ],
+    [
+     3274,
+     2014
+    ],
+    [
+     3229,
+     2081
+    ],
+    [
+     3229,
+     2126
+    ],
+    [
+     3161,
+     2239
+    ],
+    [
+     2936,
+     2441
+    ],
+    [
+     2936,
+     2576
+    ],
+    [
+     2981,
+     2621
+    ],
+    [
+     2981,
+     2666
+    ],
+    [
+     3071,
+     2756
+    ],
+    [
+     3094,
+     2756
+    ],
+    [
+     3184,
+     2869
+    ],
+    [
+     3184,
+     2914
+    ],
+    [
+     3139,
+     2959
+    ],
+    [
+     3139,
+     3004
+    ],
+    [
+     3094,
+     3049
+    ],
+    [
+     3094,
+     3094
+    ],
+    [
+     3049,
+     3116
+    ],
+    [
+     2981,
+     3184
+    ],
+    [
+     2981,
+     3206
+    ],
+    [
+     3049,
+     3274
+    ],
+    [
+     3229,
+     3274
+    ],
+    [
+     3409,
+     3161
+    ],
+    [
+     3589,
+     3161
+    ],
+    [
+     3634,
+     3116
+    ],
+    [
+     3656,
+     3026
+    ],
+    [
+     3679,
+     3004
+    ],
+    [
+     3769,
+     3004
+    ],
+    [
+     3791,
+     3026
+    ],
+    [
+     3791,
+     3116
+    ],
+    [
+     3814,
+     3161
+    ],
+    [
+     3859,
+     3206
+    ],
+    [
+     3949,
+     3206
+    ],
+    [
+     3971,
+     3229
+    ],
+    [
+     3971,
+     3274
+    ],
+    [
+     3904,
+     3341
+    ],
+    [
+     3904,
+     3386
+    ],
+    [
+     3949,
+     3454
+    ],
+    [
+     3949,
+     3589
+    ],
+    [
+     3926,
+     3611
+    ],
+    [
+     3926,
+     3656
+    ],
+    [
+     3994,
+     3724
+    ],
+    [
+     3994,
+     3769
+    ],
+    [
+     4016,
+     3791
+    ],
+    [
+     4016,
+     3994
+    ],
+    [
+     3994,
+     4016
+    ],
+    [
+     3994,
+     4061
+    ],
+    [
+     4084,
+     4151
+    ],
+    [
+     4084,
+     4219
+    ],
+    [
+     3881,
+     4399
+    ],
+    [
+     3881.25,
+     4500
+    ]
+   ],
+   "at": [
+    3634,
+    386
+   ],
+   "rot": 0
+  },
+  {
+   "type": "road",
+   "name": "LaFayette Road",
+   "pts": [
+    [
+     -1600,
+     -4500
+    ],
+    [
+     -1463,
+     -3662
+    ],
+    [
+     -1334,
+     -3421
+    ],
+    [
+     -799,
+     -2088
+    ],
+    [
+     -671,
+     -1705
+    ],
+    [
+     -673,
+     -1381
+    ],
+    [
+     -606,
+     185
+    ],
+    [
+     -573,
+     426
+    ],
+    [
+     -596,
+     925
+    ],
+    [
+     -494,
+     2242
+    ],
+    [
+     -436,
+     2848
+    ],
+    [
+     -438,
+     3213
+    ],
+    [
+     -440,
+     4500
+    ]
+   ],
+   "at": [
+    -749,
+    -2151
+   ],
+   "rot": -68
+  },
+  {
+   "type": "road",
+   "name": "Reed's Bridge Road",
+   "pts": [
+    [
+     -436,
+     2848
+    ],
+    [
+     1413,
+     2168
+    ],
+    [
+     2302,
+     1645
+    ],
+    [
+     3304,
+     1538
+    ]
+   ],
+   "at": [
+    907,
+    2418
+   ],
+   "rot": 20
+  },
+  {
+   "type": "road",
+   "name": "Alexander's Bridge Road",
+   "pts": [
+    [
+     -494,
+     2242
+    ],
+    [
+     -89,
+     1941
+    ],
+    [
+     863,
+     775
+    ],
+    [
+     1810,
+     -20
+    ],
+    [
+     2008,
+     -521
+    ],
+    [
+     2221,
+     -1024
+    ]
+   ],
+   "at": [
+    1265,
+    359
+   ],
+   "rot": 40
+  },
+  {
+   "type": "road",
+   "name": "Brotherton Road",
+   "pts": [
+    [
+     -606,
+     185
+    ],
+    [
+     863,
+     775
+    ],
+    [
+     2199,
+     1387
+    ]
+   ],
+   "at": [
+    1639,
+    1065
+   ],
+   "rot": -25
+  },
+  {
+   "type": "road",
+   "name": "Jay's Mill Road",
+   "pts": [
+    [
+     2302,
+     1645
+    ],
+    [
+     2199,
+     1387
+    ],
+    [
+     2056,
+     812
+    ],
+    [
+     1810,
+     -20
+    ]
+   ],
+   "at": [
+    2069,
+    1114
+   ],
+   "rot": -76
+  },
+  {
+   "type": "road",
+   "name": "Viniard-Alexander Road",
+   "pts": [
+    [
+     -673,
+     -1381
+    ],
+    [
+     668,
+     -1059
+    ],
+    [
+     2008,
+     -521
+    ]
+   ],
+   "at": [
+    1279,
+    -749
+   ],
+   "rot": -22
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -669,
+     -1655
+    ],
+    [
+     -1130,
+     -1440
+    ],
+    [
+     -1681,
+     -952
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1480,
+     -587
+    ],
+    [
+     -1295,
+     -458
+    ],
+    [
+     -1102,
+     -337
+    ],
+    [
+     -1033,
+     60
+    ],
+    [
+     -1067,
+     169
+    ],
+    [
+     -938,
+     869
+    ],
+    [
+     -703,
+     1763
+    ],
+    [
+     -494,
+     2242
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -608,
+     250
+    ],
+    [
+     -1067,
+     169
+    ],
+    [
+     -1462,
+     214
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -998,
+     1273
+    ],
+    [
+     -1497,
+     1034
+    ],
+    [
+     -2113,
+     700
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Dry Valley road",
+   "pts": [
+    [
+     -1642,
+     -912
+    ],
+    [
+     -1511,
+     -618
+    ],
+    [
+     -1651,
+     -182
+    ],
+    [
+     -1890,
+     499
+    ],
+    [
+     -2134,
+     856
+    ],
+    [
+     -3340,
+     1734
+    ],
+    [
+     -4500,
+     2580
+    ]
+   ],
+   "at": [
+    -2835,
+    1292
+   ],
+   "rot": 36
+  },
+  {
+   "type": "road",
+   "name": "McFarland's Gap road",
+   "pts": [
+    [
+     -436,
+     2848
+    ],
+    [
+     -1054,
+     2836
+    ],
+    [
+     -1888,
+     2965
+    ],
+    [
+     -2711,
+     3275
+    ],
+    [
+     -3932,
+     3734
+    ],
+    [
+     -4500,
+     3948
+    ]
+   ],
+   "at": [
+    -2321,
+    3064
+   ],
+   "rot": 21
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1683,
+     -953
+    ],
+    [
+     -3254,
+     -4500
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "name": "Thomas's breastworks",
+   "pts": [
+    [
+     -597,
+     926
+    ],
+    [
+     -315,
+     1433
+    ],
+    [
+     -89,
+     1943
+    ],
+    [
+     -350,
+     2050
+    ]
+   ],
+   "from": "1863-09-20 05:00",
+   "at": [
+    0,
+    1300
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -50,
+     -200
+    ],
+    [
+     -50,
+     500
+    ]
+   ],
+   "from": "1863-09-19 18:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -930,
+     0
+    ],
+    [
+     -880,
+     600
+    ]
+   ],
+   "from": "1863-09-20 07:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1450,
+     -1100
+    ],
+    [
+     -1800,
+     -650
+    ]
+   ],
+   "from": "1863-09-20 07:00"
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1350,
+     1340
+    ],
+    [
+     -1470,
+     1300
+    ],
+    [
+     -1630,
+     1230
+    ],
+    [
+     -1960,
+     1310
+    ]
+   ],
+   "from": "1863-09-20 13:00"
+  },
+  {
+   "type": "fence",
+   "pts": [
+    [
+     -1000,
+     -1700
+    ],
+    [
+     -1000,
+     -1250
+    ]
+   ],
+   "until": "1863-09-20 06:00"
+  },
+  {
+   "type": "trench",
+   "name": "the ditch",
+   "pts": [
+    [
+     -900,
+     -1250
+    ],
+    [
+     -800,
+     -1550
+    ]
+   ],
+   "at": [
+    -760,
+    -1450
+   ]
+  },
+  {
+   "type": "smoke",
+   "at": [
+    -640,
+    700
+   ],
+   "rate": 0.8,
+   "spread": 25,
+   "from": "1863-09-20 10:00",
+   "until": "1863-09-20 15:00"
+  },
+  {
+   "name": "McDonald house",
+   "at": [
+    -877,
+    2782
+   ]
+  },
+  {
+   "name": "Kelly house",
+   "at": [
+    -779,
+    1394
+   ]
+  },
+  {
+   "name": "Kelly field",
+   "at": [
+    -340,
+    1750
+   ]
+  },
+  {
+   "name": "Poe house (about here)",
+   "at": [
+    -1140,
+    740
+   ]
+  },
+  {
+   "name": "Brotherton house",
+   "at": [
+    -1016,
+    270
+   ]
+  },
+  {
+   "name": "Dyer house",
+   "at": [
+    -1463,
+    124
+   ]
+  },
+  {
+   "name": "Dyer field",
+   "at": [
+    -1230,
+    650
+   ]
+  },
+  {
+   "name": "Snodgrass house",
+   "at": [
+    -1179,
+    1563
+   ]
+  },
+  {
+   "name": "Horseshoe Ridge",
+   "at": [
+    -1670,
+    1420
+   ]
+  },
+  {
+   "name": "Hill 1",
+   "at": [
+    -1410,
+    1230
+   ]
+  },
+  {
+   "name": "Hill 2",
+   "at": [
+    -1630,
+    1140
+   ]
+  },
+  {
+   "name": "Hill 3",
+   "at": [
+    -1960,
+    1220
+   ]
+  },
+  {
+   "name": "Vittetoe house",
+   "at": [
+    -2176,
+    611
+   ]
+  },
+  {
+   "name": "Bloody Pond",
+   "at": [
+    -2032,
+    -615
+   ]
+  },
+  {
+   "name": "Widow Glenn's",
+   "at": [
+    -2013,
+    -993
+   ]
+  },
+  {
+   "name": "Viniard house",
+   "at": [
+    -246,
+    -1504
+   ]
+  },
+  {
+   "name": "Lee and Gordon's Mills",
+   "at": [
+    -643,
+    -3656
+   ]
+  },
+  {
+   "name": "Rosecrans's headquarters (about here)",
+   "at": [
+    -1900,
+    -100
+   ]
+  },
+  {
+   "name": "Winfrey field",
+   "at": [
+    1000,
+    870
+   ]
+  },
+  {
+   "name": "Brock field",
+   "at": [
+    275,
+    -170
+   ]
+  },
+  {
+   "name": "Jay's Mill",
+   "at": [
+    2501,
+    1329
+   ]
+  },
+  {
+   "name": "Reed's Bridge",
+   "at": [
+    3308,
+    1440
+   ]
+  },
+  {
+   "name": "Alexander's Bridge",
+   "at": [
+    2223,
+    -1125
+   ]
+  },
+  {
+   "name": "Alexander house (about here)",
+   "at": [
+    2530,
+    -481
+   ]
+  },
+  {
+   "name": "Dalton's Ford (about here)",
+   "at": [
+    -450,
+    -2700
+   ]
+  },
+  {
+   "name": "Thedford's Ford (about here)",
+   "at": [
+    1150,
+    -3250
+   ]
+  },
+  {
+   "name": "Bragg's headquarters (about here)",
+   "at": [
+    1380,
+    -2670
+   ]
+  },
+  {
+   "name": "to Rossville",
+   "at": [
+    -210,
+    4360
+   ],
+   "rot": -90
+  },
+  {
+   "name": "to McFarland's Gap",
+   "at": [
+    -4110,
+    3975
+   ]
+  },
+  {
+   "name": "to Crawfish Spring",
+   "at": [
+    -3557,
+    -4360
+   ]
+  },
+  {
+   "name": "Missionary Ridge",
+   "at": [
+    -3500,
+    -300
+   ],
+   "rot": -60
+  }
+ ],
+ "units": [
+  {
+   "id": "scribner",
+   "side": "union",
+   "name": "Scribner's brigade of Baird's division: 38th Indiana, 2nd, 33rd, 94th Ohio, 10th Wisconsin",
+   "short": "Scribner",
+   "commander": "Col. Benjamin F. Scribner",
+   "type": "infantry",
+   "strength": 1879,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -430,
+     "y": 1050,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "starkweather",
+   "side": "union",
+   "name": "Starkweather's brigade of Baird's division: 24th Illinois, 79th Pennsylvania, 1st, 21st Wisconsin",
+   "short": "Starkweather",
+   "commander": "Brig. Gen. John C. Starkweather (wounded)",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -450,
+     "y": 900,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "king",
+   "side": "union",
+   "name": "King's brigade of regulars, Baird's division: 1st Battalions of the 15th, 16th, 18th and 19th US, 2nd Battalion 18th US",
+   "short": "King",
+   "commander": "Brig. Gen. John H. King",
+   "type": "infantry",
+   "strength": 1513,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -400,
+     "y": 1250,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "baird_art",
+   "side": "union",
+   "name": "Baird's batteries: 4th Indiana, A 1st Michigan (Van Pelt, killed), H 5th US (Burnham, mortally wounded)",
+   "short": "Baird's guns",
+   "commander": "Baird",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -520,
+     "y": 1050,
+     "h": 90,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "jbeatty",
+   "side": "union",
+   "name": "John Beatty's brigade of Negley's division: 104th Illinois, 42nd, 88th Indiana, 15th Kentucky",
+   "short": "J. Beatty",
+   "commander": "Brig. Gen. John Beatty",
+   "type": "infantry",
+   "strength": 1198,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "stanley",
+   "side": "union",
+   "name": "Stanley's brigade of Negley's division: 19th Illinois, 11th Michigan, 18th Ohio",
+   "short": "Stanley",
+   "commander": "Col. Timothy R. Stanley (wounded), then Col. William L. Stoughton",
+   "type": "infantry",
+   "strength": 1200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "sirwell",
+   "side": "union",
+   "name": "Sirwell's brigade of Negley's division: 37th Indiana, 21st, 74th Ohio, 78th Pennsylvania; the 21st Ohio carried Colt revolving rifles",
+   "short": "Sirwell",
+   "commander": "Col. William Sirwell",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "negley_art",
+   "side": "union",
+   "name": "Negley's batteries: Bridges's Illinois, G and M 1st Ohio",
+   "short": "Negley's guns",
+   "commander": "Negley",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "connell",
+   "side": "union",
+   "name": "Connell's brigade of Brannan's division: 82nd Indiana, 17th, 31st Ohio",
+   "short": "Connell",
+   "commander": "Col. John M. Connell",
+   "type": "infantry",
+   "strength": 1338,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -500,
+     "y": 2150,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "croxton",
+   "side": "union",
+   "name": "Croxton's brigade of Brannan's division: 10th, 74th Indiana, 4th, 10th Kentucky, 14th Ohio",
+   "short": "Croxton",
+   "commander": "Col. John T. Croxton (wounded on the 20th), then Col. William H. Hays",
+   "type": "infantry",
+   "strength": 2279,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -500,
+     "y": 1850,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "vanderveer",
+   "side": "union",
+   "name": "Van Derveer's brigade of Brannan's division: 87th Indiana, 2nd Minnesota, 9th, 35th Ohio",
+   "short": "Van Derveer",
+   "commander": "Col. Ferdinand Van Derveer",
+   "type": "infantry",
+   "strength": 1788,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -480,
+     "y": 2500,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "brannan_art",
+   "side": "union",
+   "name": "Brannan's batteries: D 1st Michigan (Church), C 1st Ohio, I 4th US (Smith)",
+   "short": "Brannan's guns",
+   "commander": "Brannan",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -560,
+     "y": 2150,
+     "h": 90,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "wilder",
+   "side": "union",
+   "name": "Wilder's mounted infantry of Reynolds's division: 92nd, 98th, 123rd Illinois, 17th, 72nd Indiana, with Spencer rifles, and Lilly's 18th Indiana Battery",
+   "short": "Wilder",
+   "commander": "Col. John T. Wilder",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1020,
+     "y": -1450,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "eking",
+   "side": "union",
+   "name": "Edward King's brigade of Reynolds's division: 68th, 75th, 101st Indiana, 105th Ohio",
+   "short": "E. King",
+   "commander": "Col. Edward A. King (killed on the 20th), then Col. Milton S. Robinson",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "turchin",
+   "side": "union",
+   "name": "Turchin's brigade of Reynolds's division: 18th Kentucky, 11th, 36th, 92nd Ohio",
+   "short": "Turchin",
+   "commander": "Brig. Gen. John B. Turchin",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "reynolds_art",
+   "side": "union",
+   "name": "Reynolds's batteries: 19th Indiana (Harris), 21st Indiana (Andrew)",
+   "short": "Reynolds's guns",
+   "commander": "Reynolds",
+   "type": "artillery",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "carlin",
+   "side": "union",
+   "name": "Carlin's brigade of Davis's division: 21st, 38th Illinois, 81st Indiana, 101st Ohio",
+   "short": "Carlin",
+   "commander": "Brig. Gen. William P. Carlin",
+   "type": "infantry",
+   "strength": 1215,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "heg",
+   "side": "union",
+   "name": "Heg's brigade of Davis's division: 25th, 35th Illinois, 8th Kansas, 15th Wisconsin",
+   "short": "Heg",
+   "commander": "Col. Hans C. Heg (mortally wounded on the 19th), then Col. John A. Martin",
+   "type": "infantry",
+   "strength": 1218,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "davis_art",
+   "side": "union",
+   "name": "Davis's batteries: 2nd Minnesota, 8th Wisconsin",
+   "short": "Davis's guns",
+   "commander": "Davis",
+   "type": "artillery",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "willich",
+   "side": "union",
+   "name": "Willich's brigade of Johnson's division: 89th Illinois, 32nd Indiana, 15th, 49th Ohio",
+   "short": "Willich",
+   "commander": "Brig. Gen. August Willich",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "dodge",
+   "side": "union",
+   "name": "Dodge's brigade of Johnson's division: 79th Illinois, 29th, 30th Indiana, 77th Pennsylvania",
+   "short": "Dodge",
+   "commander": "Col. Joseph B. Dodge",
+   "type": "infantry",
+   "strength": 1130,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "baldwin",
+   "side": "union",
+   "name": "Baldwin's brigade of Johnson's division: 6th Indiana, 5th Kentucky, 1st, 93rd Ohio",
+   "short": "Baldwin",
+   "commander": "Col. Philemon P. Baldwin (killed on the 19th), then Col. William W. Berry",
+   "type": "infantry",
+   "strength": 1600,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "johnson_art",
+   "side": "union",
+   "name": "Johnson's batteries: A 1st Ohio (Goodspeed), 20th Ohio, 5th Indiana",
+   "short": "Johnson's guns",
+   "commander": "R. W. Johnson",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "lytle",
+   "side": "union",
+   "name": "Lytle's brigade of Sheridan's division: 36th, 88th Illinois, 21st Michigan, 24th Wisconsin",
+   "short": "Lytle",
+   "commander": "Brig. Gen. William H. Lytle (killed on the 20th), then Col. Silas Miller",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "laiboldt",
+   "side": "union",
+   "name": "Laiboldt's brigade of Sheridan's division: 44th, 73rd Illinois, 2nd, 15th Missouri",
+   "short": "Laiboldt",
+   "commander": "Col. Bernard Laiboldt",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "bradley",
+   "side": "union",
+   "name": "Bradley's brigade of Sheridan's division: 22nd, 27th, 42nd, 51st Illinois",
+   "short": "Bradley",
+   "commander": "Col. Luther P. Bradley (wounded on the 19th), then Col. Nathan H. Walworth",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "sheridan_art",
+   "side": "union",
+   "name": "Sheridan's batteries: 11th Indiana, G 1st Missouri, C 1st Illinois",
+   "short": "Sheridan's guns",
+   "commander": "Sheridan",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "buell",
+   "side": "union",
+   "name": "Buell's brigade of Wood's division: 100th Illinois, 58th Indiana, 13th Michigan, 26th Ohio",
+   "short": "Buell",
+   "commander": "Col. George P. Buell",
+   "type": "infantry",
+   "strength": 1445,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1250,
+     "y": -3450,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "harker",
+   "side": "union",
+   "name": "Harker's brigade of Wood's division: 3rd Kentucky, 64th, 65th, 125th Ohio",
+   "short": "Harker",
+   "commander": "Col. Charles G. Harker",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1380,
+     "y": -3600,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "wood_art",
+   "side": "union",
+   "name": "Wood's batteries: 8th Indiana (Estep), 6th Ohio (Bradley)",
+   "short": "Wood's guns",
+   "commander": "Wood",
+   "type": "artillery",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1420,
+     "y": -3500,
+     "h": 90,
+     "state": "line"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "cruft",
+   "side": "union",
+   "name": "Cruft's brigade of Palmer's division: 31st Indiana, 1st, 2nd Kentucky, 90th Ohio",
+   "short": "Cruft",
+   "commander": "Brig. Gen. Charles Cruft",
+   "type": "infantry",
+   "strength": 1280,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -950,
+     "y": -2900,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "hazen",
+   "side": "union",
+   "name": "Hazen's brigade of Palmer's division: 9th Indiana, 6th Kentucky, 41st, 124th Ohio",
+   "short": "Hazen",
+   "commander": "Brig. Gen. William B. Hazen",
+   "type": "infantry",
+   "strength": 1467,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -850,
+     "y": -2650,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "grose",
+   "side": "union",
+   "name": "Grose's brigade of Palmer's division: 84th Illinois, 36th Indiana, 23rd Kentucky, 6th, 24th Ohio",
+   "short": "Grose",
+   "commander": "Col. William Grose",
+   "type": "infantry",
+   "strength": 1685,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -800,
+     "y": -2350,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "palmer_art",
+   "side": "union",
+   "name": "Palmer's batteries: B and F 1st Ohio, H and M 4th US",
+   "short": "Palmer's guns",
+   "commander": "Palmer",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1000,
+     "y": -2700,
+     "h": 90,
+     "state": "line"
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "sbeatty",
+   "side": "union",
+   "name": "Samuel Beatty's brigade of Van Cleve's division: 79th Indiana, 9th, 17th Kentucky, 19th Ohio",
+   "short": "S. Beatty",
+   "commander": "Brig. Gen. Samuel Beatty",
+   "type": "infantry",
+   "strength": 1384,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1150,
+     "y": -3150,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "dick",
+   "side": "union",
+   "name": "Dick's brigade of Van Cleve's division: 44th, 86th Indiana, 13th, 59th Ohio",
+   "short": "Dick",
+   "commander": "Col. George F. Dick",
+   "type": "infantry",
+   "strength": 1122,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -950,
+     "y": -2500,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "barnes",
+   "side": "union",
+   "name": "Barnes's brigade of Van Cleve's division: 35th Indiana, 8th, 21st Kentucky, 51st, 99th Ohio",
+   "short": "Barnes",
+   "commander": "Col. Sidney M. Barnes",
+   "type": "infantry",
+   "strength": 1240,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1250,
+     "y": -3300,
+     "h": 90,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "vc_art",
+   "side": "union",
+   "name": "Van Cleve's batteries: 7th Indiana, 26th Pennsylvania, 3rd Wisconsin",
+   "short": "Van Cleve's guns",
+   "commander": "Van Cleve",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -1250,
+     "y": -3050,
+     "h": 90,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "whitaker",
+   "side": "union",
+   "name": "Whitaker's brigade of Steedman's division: 96th, 115th Illinois, 84th Indiana, 40th Ohio, with the 22nd Michigan and 89th Ohio attached",
+   "short": "Whitaker",
+   "commander": "Brig. Gen. Walter C. Whitaker",
+   "type": "infantry",
+   "strength": 2677,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "mitchell",
+   "side": "union",
+   "name": "Mitchell's brigade of Steedman's division: 78th Illinois, 98th, 113th, 121st Ohio",
+   "short": "Mitchell",
+   "commander": "Col. John G. Mitchell",
+   "type": "infantry",
+   "strength": 1236,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "steedman_art",
+   "side": "union",
+   "name": "Steedman's batteries: 18th Ohio, M 1st Illinois",
+   "short": "Steedman's guns",
+   "commander": "Steedman",
+   "type": "artillery",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "jackson",
+   "side": "confederate",
+   "name": "Jackson's brigade of Cheatham's division: 2nd/1st, 5th Georgia, 2nd Georgia Sharpshooters, 5th, 8th Mississippi",
+   "short": "Jackson",
+   "commander": "Brig. Gen. John K. Jackson",
+   "type": "infantry",
+   "strength": 1285,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "psmith",
+   "side": "confederate",
+   "name": "Preston Smith's brigade of Cheatham's division: 11th, 12th-47th, 13th-154th, 29th Tennessee",
+   "short": "P. Smith",
+   "commander": "Brig. Gen. Preston Smith (killed on the 19th), then Col. Alfred J. Vaughan",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "maney",
+   "side": "confederate",
+   "name": "Maney's brigade of Cheatham's division: 1st-27th, 4th, 6th-9th Tennessee, 24th Tennessee Sharpshooters",
+   "short": "Maney",
+   "commander": "Brig. Gen. George Maney",
+   "type": "infantry",
+   "strength": 1177,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "wright",
+   "side": "confederate",
+   "name": "Wright's brigade of Cheatham's division: 8th, 16th, 28th, 38th, 51st-52nd Tennessee",
+   "short": "Wright",
+   "commander": "Brig. Gen. Marcus J. Wright",
+   "type": "infantry",
+   "strength": 1252,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "strahl",
+   "side": "confederate",
+   "name": "Strahl's brigade of Cheatham's division: 4th-5th, 19th, 24th, 31st, 33rd Tennessee",
+   "short": "Strahl",
+   "commander": "Brig. Gen. Otho F. Strahl",
+   "type": "infantry",
+   "strength": 1149,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "cheatham_art",
+   "side": "confederate",
+   "name": "Cheatham's batteries under Maj. Melancthon Smith: Carnes's, Scogin's, Scott's, Smith's, Stanford's",
+   "short": "Cheatham's guns",
+   "commander": "Maj. Melancthon Smith",
+   "type": "artillery",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 5
+  },
+  {
+   "id": "lpolk",
+   "side": "confederate",
+   "name": "Lucius Polk's brigade of Cleburne's division: 1st Arkansas, 3rd-5th Confederate, 2nd, 35th, 48th Tennessee",
+   "short": "L. Polk",
+   "commander": "Brig. Gen. Lucius E. Polk",
+   "type": "infantry",
+   "strength": 1350,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "swood",
+   "side": "confederate",
+   "name": "Wood's brigade of Cleburne's division: 16th, 33rd, 45th Alabama, 18th Alabama Battalion, 32nd-45th Mississippi",
+   "short": "S. A. M. Wood",
+   "commander": "Brig. Gen. S. A. M. Wood",
+   "type": "infantry",
+   "strength": 1750,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "deshler",
+   "side": "confederate",
+   "name": "Deshler's brigade of Cleburne's division: 19th-24th Arkansas, 6th-10th-15th Texas, 17th-18th-24th-25th Texas Cavalry (dismounted)",
+   "short": "Deshler",
+   "commander": "Brig. Gen. James Deshler (killed on the 20th), then Col. Roger Q. Mills",
+   "type": "infantry",
+   "strength": 1783,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "cleburne_art",
+   "side": "confederate",
+   "name": "Cleburne's batteries under Maj. T. R. Hotchkiss: Calvert's (Key), Douglas's, Semple's",
+   "short": "Cleburne's guns",
+   "commander": "Maj. T. R. Hotchkiss (wounded)",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "helm",
+   "side": "confederate",
+   "name": "Helm's Kentucky brigade of Breckinridge's division: 41st Alabama, 2nd, 4th, 6th, 9th Kentucky",
+   "short": "Helm",
+   "commander": "Brig. Gen. Benjamin H. Helm (mortally wounded on the 20th), then Col. Joseph H. Lewis",
+   "type": "infantry",
+   "strength": 1413,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "adams",
+   "side": "confederate",
+   "name": "Adams's brigade of Breckinridge's division: 32nd Alabama, 13th-20th, 16th-25th, 19th Louisiana, 14th Louisiana Battalion",
+   "short": "Adams",
+   "commander": "Brig. Gen. Daniel W. Adams (wounded and captured on the 20th), then Col. Randall L. Gibson",
+   "type": "infantry",
+   "strength": 1202,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "stovall",
+   "side": "confederate",
+   "name": "Stovall's brigade of Breckinridge's division: 1st-3rd, 4th Florida, 47th Georgia, 60th North Carolina",
+   "short": "Stovall",
+   "commander": "Brig. Gen. Marcellus A. Stovall",
+   "type": "infantry",
+   "strength": 897,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "breck_art",
+   "side": "confederate",
+   "name": "Breckinridge's batteries under Maj. Rice E. Graves: Cobb's, Mebane's, Slocomb's",
+   "short": "Breckinridge's guns",
+   "commander": "Maj. Rice E. Graves (mortally wounded)",
+   "type": "artillery",
+   "strength": 266,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "ector",
+   "side": "confederate",
+   "name": "Ector's brigade of Walker's division: Stone's Alabama and Pound's Mississippi Sharpshooters, 29th North Carolina, 9th, 10th, 14th, 32nd Texas",
+   "short": "Ector",
+   "commander": "Brig. Gen. Matthew D. Ector",
+   "type": "infantry",
+   "strength": 1050,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 1900,
+     "y": -300,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "wilson",
+   "side": "confederate",
+   "name": "Wilson's brigade of Walker's division: 25th, 29th, 30th Georgia, 1st Georgia Sharpshooters, 4th Louisiana Battalion",
+   "short": "Wilson",
+   "commander": "Col. Claudius C. Wilson",
+   "type": "infantry",
+   "strength": 1200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 1750,
+     "y": -600,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "gist",
+   "side": "confederate",
+   "name": "Gist's brigade of Walker's division, up on the 20th: 46th Georgia, 8th Georgia Battalion, 24th South Carolina",
+   "short": "Gist's",
+   "commander": "Col. Peyton H. Colquitt (killed), then Lt. Col. Leroy Napier",
+   "type": "infantry",
+   "strength": 980,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "walker_art",
+   "side": "confederate",
+   "name": "Howell's battery of Walker's division",
+   "short": "Walker's guns",
+   "commander": "Walker",
+   "type": "artillery",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 1950,
+     "y": -500,
+     "h": 300,
+     "state": "line"
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "govan",
+   "side": "confederate",
+   "name": "Liddell's own brigade: 2nd-15th, 5th-13th, 6th-7th, 8th Arkansas, 1st Louisiana",
+   "short": "Govan",
+   "commander": "Col. Daniel C. Govan",
+   "type": "infantry",
+   "strength": 1590,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 2050,
+     "y": -650,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "walthall",
+   "side": "confederate",
+   "name": "Walthall's brigade of Liddell's division: 24th, 27th, 29th, 30th, 34th Mississippi",
+   "short": "Walthall",
+   "commander": "Brig. Gen. Edward C. Walthall",
+   "type": "infantry",
+   "strength": 1590,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 2200,
+     "y": -400,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "liddell_art",
+   "side": "confederate",
+   "name": "Liddell's batteries under Capt. Charles Swett: Fowler's, the Warren Light Artillery",
+   "short": "Liddell's guns",
+   "commander": "Capt. Charles Swett",
+   "type": "artillery",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 2150,
+     "y": -600,
+     "h": 300,
+     "state": "line"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "davidson",
+   "side": "confederate",
+   "name": "Davidson's cavalry brigade: 1st, 6th Georgia, 6th North Carolina, Rucker's Legion",
+   "short": "Davidson",
+   "commander": "Brig. Gen. Henry B. Davidson",
+   "type": "cavalry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 2150,
+     "y": 1150,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "dibrell",
+   "side": "confederate",
+   "name": "Dibrell's cavalry brigade: 4th, 8th, 9th, 10th, 11th Tennessee",
+   "short": "Dibrell",
+   "commander": "Col. George G. Dibrell",
+   "type": "cavalry",
+   "strength": 1200,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "armstrong",
+   "side": "confederate",
+   "name": "Armstrong's cavalry brigade: 3rd Arkansas, 2nd Kentucky, 6th Tennessee",
+   "short": "Armstrong's",
+   "commander": "Col. James T. Wheeler",
+   "type": "cavalry",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "anderson",
+   "side": "confederate",
+   "name": "Anderson's brigade of Hindman's division: 7th, 9th, 10th, 41st, 44th Mississippi",
+   "short": "Anderson",
+   "commander": "Brig. Gen. Patton Anderson",
+   "type": "infantry",
+   "strength": 1865,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "deas",
+   "side": "confederate",
+   "name": "Deas's brigade of Hindman's division: 19th, 22nd, 25th, 39th, 50th Alabama",
+   "short": "Deas",
+   "commander": "Brig. Gen. Zachariah C. Deas",
+   "type": "infantry",
+   "strength": 1942,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "manigault",
+   "side": "confederate",
+   "name": "Manigault's brigade of Hindman's division: 24th, 28th, 34th Alabama, 10th-19th South Carolina",
+   "short": "Manigault",
+   "commander": "Brig. Gen. Arthur M. Manigault",
+   "type": "infantry",
+   "strength": 1856,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "hindman_art",
+   "side": "confederate",
+   "name": "Hindman's batteries: Garrity's, Dent's, Waters's",
+   "short": "Hindman's guns",
+   "commander": "Hindman",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "bate",
+   "side": "confederate",
+   "name": "Bate's brigade of Stewart's division: 58th Alabama, 37th Georgia, 4th Georgia Sharpshooters, 15th-37th, 20th Tennessee",
+   "short": "Bate",
+   "commander": "Brig. Gen. William B. Bate",
+   "type": "infantry",
+   "strength": 1085,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 1150,
+     "y": -3200,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "brown",
+   "side": "confederate",
+   "name": "Brown's brigade of Stewart's division: 18th, 26th, 32nd, 45th Tennessee, 23rd Tennessee Battalion",
+   "short": "Brown",
+   "commander": "Brig. Gen. John C. Brown (wounded on the 20th), then Col. Edmund C. Cook",
+   "type": "infantry",
+   "strength": 1210,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 950,
+     "y": -3200,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "clayton",
+   "side": "confederate",
+   "name": "Clayton's brigade of Stewart's division: 18th, 36th, 38th Alabama",
+   "short": "Clayton",
+   "commander": "Brig. Gen. Henry D. Clayton",
+   "type": "infantry",
+   "strength": 1450,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 850,
+     "y": -2550,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "stewart_art",
+   "side": "confederate",
+   "name": "Stewart's batteries under Maj. J. W. Eldridge: 1st Arkansas, Dawson's, the Eufaula Artillery",
+   "short": "Stewart's guns",
+   "commander": "Maj. J. W. Eldridge",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 1050,
+     "y": -3250,
+     "h": 0,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "gracie",
+   "side": "confederate",
+   "name": "Gracie's brigade of Preston's division: 43rd Alabama, Hilliard's Legion (four battalions), 63rd Tennessee",
+   "short": "Gracie",
+   "commander": "Brig. Gen. Archibald Gracie",
+   "type": "infantry",
+   "strength": 2003,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -20,
+     "y": -2100,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "jkelly",
+   "side": "confederate",
+   "name": "Kelly's brigade of Preston's division: 5th Kentucky, 58th North Carolina, 63rd Virginia",
+   "short": "Kelly",
+   "commander": "Col. John H. Kelly",
+   "type": "infantry",
+   "strength": 876,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -250,
+     "y": -2300,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "trigg",
+   "side": "confederate",
+   "name": "Trigg's brigade of Preston's division: 1st Florida Cavalry (dismounted), 6th, 7th Florida, 54th Virginia",
+   "short": "Trigg",
+   "commander": "Col. Robert C. Trigg",
+   "type": "infantry",
+   "strength": 1199,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 250,
+     "y": -2150,
+     "h": 300,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "preston_art",
+   "side": "confederate",
+   "name": "Leyden's battalion, Preston's division artillery",
+   "short": "Leyden's guns",
+   "commander": "Leyden",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 150,
+     "y": -1980,
+     "h": 300,
+     "state": "line"
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "williams_art",
+   "side": "confederate",
+   "name": "Williams's battalion, Buckner's corps reserve artillery",
+   "short": "Williams's guns",
+   "commander": "Williams",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": -150,
+     "y": -2000,
+     "h": 300,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "fulton",
+   "side": "confederate",
+   "name": "Johnson's own brigade, under Fulton: 17th, 23rd, 25th, 44th Tennessee",
+   "short": "Fulton",
+   "commander": "Col. John S. Fulton",
+   "type": "infantry",
+   "strength": 869,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 250,
+     "y": -1050,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "gregg",
+   "side": "confederate",
+   "name": "Gregg's brigade of Johnson's division: 3rd, 10th, 30th, 41st, 50th Tennessee, 1st Tennessee Battalion, 7th Texas",
+   "short": "Gregg",
+   "commander": "Brig. Gen. John Gregg (wounded on the 19th), then Col. Cyrus A. Sugg",
+   "type": "infantry",
+   "strength": 1352,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 220,
+     "y": -1400,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "mcnair",
+   "side": "confederate",
+   "name": "McNair's brigade of Johnson's division: 1st, 2nd Arkansas Mounted Rifles, 25th, 4th-31st Arkansas, 39th North Carolina",
+   "short": "McNair",
+   "commander": "Brig. Gen. Evander McNair (wounded on the 20th), then Col. David Coleman",
+   "type": "infantry",
+   "strength": 1207,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 550,
+     "y": -1250,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "bj_art",
+   "side": "confederate",
+   "name": "Johnson's batteries: Everett's, Bledsoe's, Culpeper's",
+   "short": "Johnson's guns",
+   "commander": "B. R. Johnson",
+   "type": "artillery",
+   "strength": 255,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 420,
+     "y": -1130,
+     "h": 270,
+     "state": "line"
+    }
+   ],
+   "guns": 3
+  },
+  {
+   "id": "sheffield",
+   "side": "confederate",
+   "name": "Law's Alabama brigade of Hood's division: 4th, 15th, 44th, 47th, 48th Alabama",
+   "short": "Law's",
+   "commander": "Col. James L. Sheffield on the 19th, Col. William F. Perry on the 20th",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 350,
+     "y": -450,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "robertson",
+   "side": "confederate",
+   "name": "Robertson's Texas brigade of Hood's division: 3rd Arkansas, 1st, 4th, 5th Texas",
+   "short": "Robertson",
+   "commander": "Brig. Gen. Jerome B. Robertson",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 350,
+     "y": -750,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "benning",
+   "side": "confederate",
+   "name": "Benning's Georgia brigade of Hood's division: 2nd, 15th, 17th, 20th Georgia",
+   "short": "Benning",
+   "commander": "Brig. Gen. Henry L. Benning",
+   "type": "infantry",
+   "strength": 1330,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 500,
+     "y": -600,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "kershaw",
+   "side": "confederate",
+   "name": "Kershaw's South Carolina brigade of McLaws's division: 2nd, 3rd, 7th, 8th, 15th South Carolina, 3rd South Carolina Battalion",
+   "short": "Kershaw",
+   "commander": "Brig. Gen. Joseph B. Kershaw",
+   "type": "infantry",
+   "strength": 1850,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "humphreys",
+   "side": "confederate",
+   "name": "Humphreys's Mississippi brigade of McLaws's division: 13th, 17th, 18th, 21st Mississippi",
+   "short": "Humphreys",
+   "commander": "Brig. Gen. Benjamin G. Humphreys",
+   "type": "infantry",
+   "strength": 1850,
+   "keys": [
+    {
+     "t": "1863-09-19 06:00",
+     "x": 0,
+     "y": 0,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "sources": []
+}
