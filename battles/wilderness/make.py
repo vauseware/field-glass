@@ -354,7 +354,521 @@ for id, *_ in OOB:
     if id in OPEN: p, h, s = OPEN[id]; appear(id, START, p, h, s)
     else: appear(id, START, W_TP if BASE[id][1] == "confederate" else N_GP, 0, "hidden")
 
-# @@MOVEMENTS@@
+def mv(id, t0, t1, *pts, h=None, state="line", moving="column", loss=0, **kw):  # from where it stands at t0 to the last point at t1, times spread by distance
+    if loss: kw["strength"] = carried(id, "strength") - loss
+    pts = path_from(id, pts)
+    if len(pts) < 2: return stand(id, t1, state=state, **({"h": h} if h is not None else {}), **kw)
+    d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state=moving)]
+    for i in range(1, len(pts) - 1): ks.append(K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), pts[i], h=heading(pts[i], pts[i + 1])))
+    ks.append(K(t1, pts[-1], h=heading(pts[-2], pts[-1]) if h is None else h, state=state, **kw))
+    keys(id, ks)
+PACE = 3.6  # km/h, a column of foot on a narrow wooded road in the heat
+def walk(id, t0, *pts, h=None, state="line", kmh=PACE, **kw):  # at a marching pace from t0; returns the arrival time
+    pts = path_from(id, pts); t = sec(t0)
+    ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state="column")]
+    for i in range(1, len(pts)):
+        t += math.dist(pts[i - 1], pts[i]) / (kmh / 3.6)
+        ks.append(K(fmt(t), pts[i], h=heading(pts[i], pts[i + 1]) if i + 1 < len(pts) else (h if h is not None else heading(pts[i - 1], pts[i]))))
+    ks[-1].update(state=state, **kw); keys(id, ks); return ks[-1]["t"]
+def enter(id, t, p, *pts, h=None, state="line", kmh=PACE, **kw):  # comes on at p, hidden till then, and marches on
+    appear(id, t, p, heading(p, pts[0]) if pts else 0)
+    return walk(id, plus(t, 1), *pts, h=h, state=state, kmh=kmh, **kw) if pts else t
+def fight(id, t0, t1, loss=0, h=None, after="line", state="firing"):  # firing from t0, or its arrival if later, to t1 where it stands, losing `loss` men
+    t0 = max(t0, KEYS[id][-1]["t"], key=sec)
+    stand(id, t0, state=state, **({"h": h} if h is not None else {})); stand(id, t1, state=after, strength=carried(id, "strength") - loss)
+def charge(id, t0, t1, *pts, h=None, loss=0, state="firing"): mv(id, t0, t1, *pts, h=h, state=state, moving="charge", loss=loss)
+def back(id, t0, t1, *pts, h=None, loss=0, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="retreat", loss=loss)
+def rout(id, t0, t1, *pts, h=None, loss=0, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="rout", loss=loss)
+def road(line, a, b): return along(line, a, b)[1:]
+# The roads as marching routes
+GP_IN = road(GP, N_GP, TAVERN)                                   # the Germanna Plank Road from the north edge to the tavern
+TAVERN_TO_JUNCTION = [GP[-1], BROCK_N] + road(BR, BROCK_N, JUNCTION)  # "out on the plank road for a mile and then took the Brock road"
+BROCK_UP = road(BR, SE_BR, JUNCTION)                              # up the Brock Road from the south-east edge
+PIKE_IN = road(TP, W_TP, (-2700, 1380))                            # the turnpike from the west edge to the head of Saunders Field
+PLANK_IN = road(PL, W_PL, PARKER)                                  # the Plank Road from the west edge to Parker's Store
+def plank(a, b): return road(PL, a, b)
+def pike(a, b): return road(TP, a, b)
+def brock(a, b): return road(BR, a, b)
+CM_IN = CM_ROAD[::-1]                                              # the Culpeper Mine Road, south from the north edge
+
+# ======== 5 May ========
+# Griffin across the turnpike, facing west, his pickets at Saunders Field; his breastworks begun about half past seven
+for id in ("ayres", "bartlett", "sweitzer"): stand(id, A("07:30"))
+# Crawford sets out at six toward Parker's Store and is on the Chewning knoll by about eight; Wadsworth follows
+mv("mccandless", START, A("07:50"), (-1210, 280), (-1150, -300), (-950, -1000), h=240)
+mv("fisher", START, A("08:05"), (-1000, 510), (-1210, 280), (-1150, -300), (-1100, -1130), h=230)
+mv("cutler", START, A("07:00"), (-660, 790), h=230); mv("rice", START, A("07:10"), (-290, 1190), (-500, 950), h=220); mv("stone", START, A("07:10"), (90, 1620), (-200, 1300), h=220)
+# Johnson's division leads Ewell's corps down the turnpike, Jones's brigade in front, and deploys skirmishers at six
+walk("jones", START, *PIKE_IN, (-2300, 1250), h=80, kmh=2.4)
+enter("steuart", A("06:15"), W_TP, *PIKE_IN, (-2290, 1580), h=90, kmh=2.4)
+enter("stafford", A("06:30"), W_TP, *PIKE_IN, (-2260, 1770), h=90, kmh=2.4)
+enter("stonewall", A("06:45"), W_TP, *PIKE_IN[:-1], (-2560, 2010), h=80, kmh=2.4)  # "down a left-hand road", the Culpeper Mine Road
+# Milledge's battery is posted on the right of the road in front of Jones, then withdrawn
+enter("nelson", A("07:30"), W_TP, *PIKE_IN, (-2200, 1400), h=80, state="line")
+mv("nelson", A("10:00"), A("10:20"), (-2700, 1380), h=80)
+# Rodes, then Early, come up behind; their places at noon are the ABT turnpike map's
+enter("battle", A("09:00"), W_TP, *PIKE_IN, (-2620, 1450), h=80)
+enter("doles", A("09:10"), W_TP, *PIKE_IN, (-2200, 1200), (-1880, 1220), h=80)
+enter("daniel", A("09:20"), W_TP, *PIKE_IN, (-2300, 1100), (-2070, 1040), h=80)
+enter("gordon", A("10:00"), W_TP, *PIKE_IN[:-1], (-2630, 1010), h=80)
+enter("hays_la", A("10:10"), W_TP, *PIKE_IN[:-2], (-3070, 1460), h=80)
+enter("pegram", A("10:20"), W_TP, *PIKE_IN[:-3], (-3300, 1200), h=80)
+# Hill on the Plank Road: the 5th New York Cavalry rides west from Parker's Store, meets the head of Heth's division and
+# falls back fighting on foot, to the intersection about noon; Kirkland's brigade leads
+mv("ny5cav", START, A("06:40"), *road(PL, PARKER, (-3300, -3495)), h=250, state="skirmish")
+def cav_back(t, p): mv("ny5cav", KEYS["ny5cav"][-1]["t"], t, *plank(last("ny5cav"), p), h=250, state="skirmish", moving="skirmish")
+cav_back(A("08:20"), (-2400, -3170)); cav_back(A("09:30"), (-875, -2716)); cav_back(A("10:30"), (306, -1922)); cav_back(A("11:05"), (1207, -987)); cav_back(A("11:25"), (1880, -360))
+stand("ny5cav", A("11:30"), state="line"); walk("ny5cav", A("12:10"), *plank(last("ny5cav"), (2579, -17)), kmh=8); hide("ny5cav", A("12:30"))
+HETH = [("kirkland", 0), ("cooke", 12), ("davis", 24), ("walker", 36)]
+for id, lag in HETH:
+    t0 = plus(A("07:00"), lag)
+    appear(id, t0, W_PL, 90)
+    mv(id, plus(t0, 1), plus(A("08:30"), lag), *road(PL, W_PL, (-2400, -3170))[1:], h=80, state="column")
+    mv(id, plus(A("08:30"), lag), plus(A("09:40"), lag), *plank(last(id), (-875, -2716)), h=60, state="column")
+    mv(id, plus(A("09:40"), lag), plus(A("10:45"), lag), *plank(last(id), (306, -1922)), h=40, state="column")
+    mv(id, plus(A("10:45"), lag), plus(A("11:22"), lag), *plank(last(id), (1207, -987)), h=45, state="column")
+# Getty: at Wilderness Tavern from about eight, massed; at half past ten Neill goes to Wright
+for id, t, spot in (("wheaton", "08:00", (760, 2290)), ("lgrant", "08:08", (980, 2470)), ("eustis", "08:16", (1110, 2300)), ("neill", "08:24", (790, 2510)), ("plankguns", "08:30", (900, 2320))):
+    enter(id, A(t), N_GP, *GP_IN, spot, h=180)
+walk("neill", A("10:40"), *pike(TAVERN, (-839, 1916)), h=270)
+# Meade sends Getty to the crossroads. Getty and his staff stand on it under fire until Wheaton comes up at the
+# double-quick and fires a volley; the dead are 30 yards from the crossroads. Then Eustis north of the Plank Road,
+# Wheaton astride it and the Vermont Brigade south of it, along the Brock Road
+walk("wheaton", A("10:44"), TAVERN, *TAVERN_TO_JUNCTION, kmh=5.0, h=250)
+walk("plankguns", A("10:50"), TAVERN, *TAVERN_TO_JUNCTION, (2070, -200), kmh=4.4, h=250)
+walk("lgrant", A("10:48"), TAVERN, *TAVERN_TO_JUNCTION, kmh=4.4, h=240)
+walk("eustis", A("10:52"), TAVERN, *TAVERN_TO_JUNCTION, kmh=4.4, h=250)
+mv("kirkland", A("11:22"), A("11:31"), (1605, -556), (1850, -380), h=50, state="firing", moving="skirmish")
+fight("wheaton", A("11:31"), A("11:45"), loss=40, h=250)
+mv("wheaton", A("11:46"), A("12:00"), (2000, -250), h=245)
+back("kirkland", A("11:40"), A("12:00"), (1600, -560), loss=60)
+mv("lgrant", A("11:50"), A("12:10"), (1984, -439), h=230)
+mv("eustis", A("11:55"), A("12:15"), (2090, -120), (2075, 40), h=250)
+# Heth forms 300 paces in front of the Brock Road: Davis north, Cooke astride the road, Walker south, Kirkland behind
+for id, spot, h in (("davis", (1500, -240), 60), ("cooke", (1750, -500), 60), ("walker", (1990, -750), 40)): mv(id, KEYS[id][-1]["t"], A("12:45"), *plank(last(id), (1605, -556))[:-1], spot, h=h)
+mv("kirkland", A("12:15"), A("12:40"), (1500, -700), h=60)
+# Poague's guns reach the opening to the left of the road about midday: the Tapp farm
+enter("poague", A("10:10"), W_PL, *road(PL, W_PL, (874, -1325))[1:], P['poague'], h=60)
+# Wilcox follows near Parker's Store at noon and is sent north toward the Chewning farm, to reach for Ewell
+WILCOX = [("mcgowan", "11:00", (-350, -700)), ("scales", "11:12", (-600, -620)), ("lane", "11:24", (-850, -760)), ("thomas", "11:36", (-120, -560))]
+for id, t, spot in WILCOX:
+    enter(id, A(t), W_PL, *road(PL, W_PL, (498, -1673))[1:], (300, -1100), spot, h=30)
+# Third Corps guns wait at Parker's Store
+enter("cutts", A("12:00"), W_PL, *PLANK_IN[1:], (-1950, -3000), h=60)
+
+# The V Corps gets into position, nine to one; Wadsworth on Griffin's left with McCandless; Denison behind Cutler
+mv("cutler", A("09:30"), A("11:30"), (-1110, 1360), h=270); mv("stone", A("09:40"), A("11:40"), (-830, 1070), h=265); mv("rice", A("09:50"), A("11:50"), (-740, 690), h=265)
+mv("denison", A("10:30"), A("11:50"), (-960, 1460), h=270)
+walk("mccandless", A("11:15"), (-1150, -300), (-1220, 330), h=270, kmh=2.4)
+walk("fisher", A("12:00"), (-1150, -300), (-1210, 280), (-1000, 510), (-660, 790), (-150, 1100), h=270, kmh=3)
+# Saunders Field, 1 PM. Ayres goes in north of the turnpike with Winslow's two guns and drives Steuart; Stafford strikes
+# his right and throws him back. South of the road Bartlett, Sweitzer behind him, breaks Jones's brigade; Jones is killed
+walk("winslow", A("12:40"), *pike((-330, 1880), (-2040, 1590)), h=270, state="firing", kmh=4.5)
+charge("ayres", A("13:00"), A("13:20"), (-2150, 1700), h=260)
+charge("bartlett", A("13:00"), A("13:15"), (-2050, 1450), h=260)
+charge("sweitzer", A("13:05"), A("13:25"), (-2000, 1420), h=260)
+back("steuart", A("13:20"), A("13:35"), (-2500, 1650), loss=150)
+charge("bartlett", A("13:16"), A("13:35"), (-2500, 1300), h=255, loss=150)
+rout("jones", A("13:18"), A("13:45"), (-2850, 1150), loss=450, h=80)
+charge("ayres", A("13:21"), A("13:32"), (-2290, 1660), h=260, loss=200)
+charge("stafford", A("13:30"), A("13:42"), (-2180, 1790), h=150, loss=80)
+back("ayres", A("13:40"), A("14:05"), (-1760, 1810), h=270, loss=450)
+back("bartlett", A("13:50"), A("14:15"), (-1720, 1580), h=270, loss=350)
+back("sweitzer", A("13:55"), A("14:15"), (-1500, 1440), h=270, loss=120)
+mv("stafford", A("13:50"), A("14:10"), (-2260, 1770), h=90)
+# Higgerson's field. Wadsworth goes forward at one: Cutler breaks into Jones's and Doles's line south of the field; Stone
+# sticks in the marsh of Mill Branch; Rice drifts right across Daniel's front. Gordon forms at right angles to the road,
+# breaks the line in his front and turns on its flanks; Stone gives way, Cutler fights his way back, Daniel turns Rice,
+# and McCandless, cut off near the Jones field, loses the 7th Pennsylvania Reserves
+charge("cutler", A("13:00"), A("13:30"), (-1750, 1250), h=260, state="firing")
+back("doles", A("13:25"), A("13:40"), (-2150, 1180), loss=180)
+charge("cutler", A("13:31"), A("13:45"), (-2000, 1150), h=260, loss=150)
+mv("stone", A("13:00"), A("13:25"), (-1150, 930), h=265, state="firing")
+mv("rice", A("13:00"), A("13:35"), (-1500, 780), h=290, state="firing")
+fight("mccandless", A("13:00"), A("13:45"), loss=60, h=250)
+walk("gordon", A("13:20"), (-2300, 900), (-2040, 770), h=60, kmh=4)
+charge("gordon", A("13:45"), A("14:05"), (-1620, 480), h=60, loss=120)
+rout("stone", A("13:55"), A("14:40"), (-1000, 1000), (-250, 950), loss=420)
+charge("daniel", A("13:50"), A("14:10"), (-1700, 980), h=90, loss=150)
+rout("rice", A("14:05"), A("14:55"), (-1100, 850), (-450, 900), loss=480)
+back("cutler", A("13:55"), A("14:50"), (-1500, 1250), (-400, 1170), loss=650)
+rout("mccandless", A("14:10"), A("15:05"), (-1000, 650), (-250, 1060), loss=380)
+mv("doles", A("14:15"), A("14:40"), (-1840, 1230), h=90)
+mv("daniel", A("14:20"), A("14:45"), (-1640, 930), h=90)
+mv("gordon", A("14:30"), A("15:00"), (-1900, 650), h=60)
+# The Union attackers fall back about two; both sides go back to their breastworks, and the field burns. Winslow's two
+# guns are left between the lines; Steuart and Battle take them in a counter-attack and bring them off after dark
+stand("winslow", A("13:50"), state="surrender", strength=20)
+charge("battle", A("14:00"), A("14:20"), (-2200, 1470), h=80, loss=100)
+mv("battle", A("14:40"), A("15:00"), (-2130, 1400), h=80)
+mv("steuart", A("14:00"), A("14:25"), (-2300, 1620), h=80)
+mv("jones", A("14:30"), A("15:00"), (-2320, 1230), h=80)
+# Ewell's line, right to left: Daniel, Doles, Battle; Steuart, Walker's Stonewall Brigade, Stafford; then Early's
+mv("stonewall", A("15:00"), A("15:30"), (-2440, 1820), h=70)
+mv("stafford", A("15:10"), A("15:45"), (-2620, 2110), h=70)
+walk("hays_la", A("15:30"), (-2900, 1900), (-2740, 2330), h=80)
+walk("pegram", A("15:40"), (-3100, 1800), (-2950, 2520), h=90)
+# the V Corps goes back to the Lacy fields; Fisher is there before it
+mv("fisher", A("15:00"), A("15:20"), (-150, 1150), h=250)
+mv("denison", A("15:00"), A("15:30"), (-880, 1700), h=270)
+
+# The crossroads. Hancock rides up and his divisions come up the Brock Road from the south-east edge: Birney's head is at
+# the junction about two, then Mott, then Barlow and the guns to the high ground on the left, then Gibbon's brigades
+for id, t, spot, h in (("ward", "13:00", (2230, -560), 240), ("hays", "13:10", (2320, -480), 240),
+                       ("mcallister", "13:30", (2380, -870), 230), ("brewster", "13:40", (2480, -800), 230),
+                       ("carroll", "14:30", (2200, -40), 250), ("owen", "14:40", (2260, -260), 245)):
+    enter(id, A(t), SE_BR, *brock(SE_BR, spot), spot, h=h)
+for id, t, spot, h in (("frank", "14:15", (3100, -1580), 240), ("miles", "14:20", (3260, -1720), 220), ("tidball", "14:25", (3200, -1780), 240),
+                       ("smyth", "14:30", (3380, -1850), 230), ("brooke", "14:35", (3150, -1830), 230)):
+    enter(id, A(t), SE_BR, *brock(SE_BR, P['barlow_hill'])[:-1], spot, h=h)
+enter("webb", A("16:02"), SE_BR, *brock(SE_BR, (2200, -500)), h=240)
+# Getty attacks at a quarter past four and meets Heth's line about 300 paces in front of the Brock Road; a section of
+# Ricketts's battery goes down the road with the line
+charge("eustis", A("16:15"), A("16:30"), (1720, -110), h=235)
+charge("wheaton", A("16:15"), A("16:30"), (1880, -370), h=240)
+charge("lgrant", A("16:15"), A("16:30"), (2000, -610), h=210)
+mv("plankguns", A("16:20"), A("16:35"), *plank((2070, -200), (1900, -380)), h=240, state="firing")
+for id in ("davis", "cooke", "walker", "kirkland"): stand(id, A("16:28"), state="firing")
+# Carroll goes in on the right of the road at half past four, Owen a few minutes later astride it; Birney sends Hays to
+# Getty's right and Ward behind the Vermont Brigade, and Mott's two brigades go in on the left
+charge("carroll", A("16:30"), A("16:50"), (1780, 40), h=240)
+charge("owen", A("16:36"), A("16:55"), (1950, -300), h=240)
+walk("hays", A("16:30"), (2200, -100), (1700, 120), h=235, state="line")
+mv("ward", A("16:35"), A("16:55"), (2100, -720), h=220)
+charge("mcallister", A("16:40"), A("17:00"), (2150, -980), h=235)
+charge("brewster", A("16:45"), A("17:05"), (2250, -1030), h=235)
+# Hays's brigade attacks on Getty's right at five; Hays is killed rallying the 63rd Pennsylvania
+charge("hays", A("17:00"), A("17:12"), (1560, 30), h=235, loss=450)
+# Walker's brigade breaks Mott's line from its left: first the Excelsior Brigade, then McAllister, back to the works
+charge("walker", A("17:00"), A("17:10"), (2120, -900), h=60, loss=120)
+rout("brewster", A("17:08"), A("17:25"), (2520, -800), loss=200)
+rout("mcallister", A("17:12"), A("17:30"), (2400, -880), loss=220)
+mv("walker", A("17:25"), A("17:45"), (1990, -750), h=40)
+# Wilcox is called back from the Chewning farm; part of his division passes through Heth. Which brigade went where is
+# not in the record read: McGowan on the road, Scales south of it, Thomas north, Lane last on the far right
+for id, t, spot, h in (("mcgowan", "16:40", (1650, -470), 60), ("scales", "16:45", (1720, -800), 50), ("thomas", "16:50", (1400, -150), 30), ("lane", "17:00", (1950, -1050), 40)):
+    walk(id, A(t), (300, -1000), (874, -1325), (1207, -987), (1381, -796), spot, h=h, kmh=4.2)
+# About half past five the enemy charges and forces the line back 50 yards, and plants a colour at one of Ricketts's
+# guns; Grant's and Wheaton's men, or the 14th Indiana and 8th Ohio, take it back
+charge("cooke", A("17:30"), A("17:40"), (1820, -440), h=60, loss=180)
+back("wheaton", A("17:30"), A("17:40"), (1920, -340), h=240, loss=350)
+fight("plankguns", A("17:35"), A("17:50"), loss=10)
+back("cooke", A("17:45"), A("17:58"), (1750, -500), h=60, loss=60)
+fight("mcgowan", A("17:30"), A("19:45"), loss=300, h=60)
+fight("scales", A("17:40"), A("19:45"), loss=250, h=50)
+fight("lane", A("18:10"), A("18:30"), loss=150, h=40)
+fight("davis", A("16:30"), A("19:30"), loss=350, h=60)
+fight("walker", A("17:50"), A("19:30"), loss=200, h=40)
+fight("kirkland", A("16:30"), A("18:30"), loss=150, h=60)
+fight("cooke", A("17:58"), A("19:30"), loss=200, h=60)
+fight("carroll", A("16:50"), A("19:45"), loss=500, h=240)
+fight("owen", A("16:55"), A("19:30"), loss=300, h=240)
+fight("hays", A("17:12"), A("18:30"), loss=300, h=235)
+fight("ward", A("17:00"), A("19:30"), loss=250, h=220)
+fight("eustis", A("16:30"), A("18:00"), loss=380, h=235)
+fight("lgrant", A("16:30"), A("18:00"), loss=650, h=210)
+fight("wheaton", A("17:40"), A("18:00"), loss=60, h=240)
+# By six Getty's division is fought out and pulls back; the II Corps holds the whole front. Webb came up about five and
+# relieves part of Mott
+back("wheaton", A("18:00"), A("18:20"), (2060, -150), h=245)
+back("eustis", A("18:00"), A("18:25"), (2080, 60), h=250)
+back("lgrant", A("18:05"), A("18:25"), (2030, -380), h=230)
+mv("plankguns", A("18:05"), A("18:20"), (2070, -200), h=240)
+charge("webb", A("17:15"), A("17:35"), (2160, -820), h=240, state="firing")
+fight("webb", A("17:35"), A("19:45"), loss=250, h=240)
+# The Irish Brigade and Brooke's attack the enemy's right vigorously and drive his line for some distance
+for id, t, spot in (("smyth", "17:40", (2400, -900)), ("brooke", "17:45", (2480, -1040))): walk(id, A(t), *brock(last(id), (2564, -993)), spot, h=250, kmh=4.2)
+charge("smyth", A("18:30"), A("18:50"), (2050, -1000), h=260); charge("brooke", A("18:30"), A("18:50"), (2150, -1150), h=260)
+back("lane", A("18:30"), A("18:55"), (1750, -1080), h=60)
+fight("smyth", A("18:50"), A("20:00"), loss=250, h=260); fight("brooke", A("18:50"), A("20:00"), loss=200, h=260)
+fight("lane", A("18:55"), A("19:45"), loss=150, h=60)
+mv("frank", A("18:30"), A("19:00"), (2600, -1000), h=240)
+# Wadsworth, with Baxter's brigade, goes through the woods for Hill's left. It is late. He drives Thomas back and halts
+# in the dark within half a mile of the Plank Road, facing south-west
+mv("cutler", A("17:30"), A("19:00"), (400, 700), (1250, 100), h=225, state="skirmish")
+mv("rice", A("17:35"), A("19:05"), (300, 500), (1450, -50), h=225, state="skirmish")
+mv("stone", A("17:40"), A("19:10"), (300, 800), (1150, 280), h=225)
+mv("baxter", A("17:00"), A("19:15"), (-200, 1450), (500, 800), (1360, 210), h=225)
+back("thomas", A("19:00"), A("19:40"), (1150, -350), h=40, loss=200)
+for id in ("cutler", "rice"): stand(id, A("19:30"), state="line")
+# North of the turnpike: Wright's brigades come down the Culpeper Mine Road about three, Seymour's with them
+for id, t, spot, h in (("upton", "14:00", (-1980, 1870), 270), ("russell", "14:08", (-2180, 2040), 270), ("brown", "14:16", (-2270, 2390), 260), ("seymour", "14:24", (-2560, 2660), 250)):
+    enter(id, A(t), N_CM, *CM_IN[1:-1], spot, h=h)
+mv("neill", A("14:20"), A("15:20"), (-1700, 2050), (-2450, 2450), h=260)
+enter("morris", A("12:00"), N_GP, *GP_IN, *pike(TAVERN, (134, 2238)), (60, 2050), h=270)
+# Stafford's and the Stonewall Brigade's counter-attack late in the afternoon; Stafford is mortally wounded
+charge("stafford", A("16:30"), A("16:45"), (-2380, 2110), h=100, loss=80); charge("stonewall", A("16:30"), A("16:45"), (-2250, 1880), h=80, loss=90)
+fight("russell", A("16:40"), A("17:10"), loss=120, h=270); fight("upton", A("16:40"), A("17:10"), loss=150, h=270)
+back("stafford", A("16:50"), A("17:10"), (-2620, 2110), h=70); back("stonewall", A("16:50"), A("17:10"), (-2440, 1820), h=70)
+# About five Seymour drives in the skirmishers; about six he attacks to take the enemy in flank, but the enemy lies
+# behind log works and reaches beyond him. The fighting closes at dusk with a fierce attack on Pegram's brigade
+mv("seymour", A("17:00"), A("17:20"), (-2650, 2620), h=245, state="skirmish")
+charge("seymour", A("18:00"), A("18:20"), (-2780, 2560), h=240, loss=150)
+for id in ("brown", "neill", "russell", "upton"): fight(id, A("18:00"), A("18:40"), loss=100)
+fight("seymour", A("18:20"), A("18:50"), loss=180)
+for id in ("pegram", "hays_la", "stafford", "stonewall"): fight(id, A("18:00"), A("19:00"), loss={"pegram": 220, "hays_la": 80}.get(id, 40))
+back("seymour", A("18:50"), A("19:15"), (-2560, 2660), h=250)
+# Night. Ramseur comes up with the picket regiments; Gordon moves to the far left. Hill's men sleep where they stand
+enter("ramseur", A("19:00"), W_TP, *PIKE_IN, (-2550, 1300), h=80)
+walk("gordon", A("22:00"), (-2600, 1000), (-2750, 1400), (-3000, 2000), (-3150, 2600), h=110)
+stand("winslow", A("20:30"), state="hidden")
+mv("nelson", A("21:00"), A("21:40"), (-2300, 1100), (-1800, 760), h=90)
+mv("hays", A("18:30"), A("19:00"), (1700, 120), h=235)
+mv("carroll", A("19:50"), A("20:10"), (1700, -150), h=240)
+# Hill's two divisions settle where the note's dawn table has them, and do not re-form or entrench
+for id, spot, h in (("scales", (1450, -900), 60), ("mcgowan", (1350, -700), 60), ("lane", (1250, -1050), 60), ("kirkland", (1100, -150), 40),
+                    ("cooke", (900, -450), 50), ("davis", (800, -650), 50), ("walker", (700, -900), 60)):
+    mv(id, A("20:00"), A("20:40"), spot, h=h)
+# The V Corps and the VI Corps settle into the lines the ABT map of the 6th shows
+for id, spot, h in (("upton", (-2060, 1880), 270), ("russell", (-2230, 2050), 280), ("neill", (-2320, 2280), 280), ("seymour", (-2490, 2580), 280),
+                    ("brown", (-2070, 2350), 270), ("morris", (-1490, 1830), 270), ("bartlett", (-1750, 1770), 270), ("ayres", (-1410, 1480), 270),
+                    ("sweitzer", (-1420, 1360), 260), ("mccandless", (-580, 1420), 260), ("fisher", (-500, 1300), 250)):
+    mv(id, A("21:00"), A("21:45"), spot, h=h)
+
+# ======== 6 May ========
+# Before dawn Hancock forms on the Plank Road: Birney's own division and Mott's in front, Getty's behind them in two
+# lines on both sides of the road, Carroll and Owen in support, Webb in the works, Gibbon with Barlow's division on the left
+for id, spot, h in (("ward", (1750, -600), 250), ("hays", (1850, -760), 250), ("mcallister", (1950, -950), 250), ("brewster", (2060, -1060), 250),
+                    ("eustis", (1950, -250), 250), ("wheaton", (1975, -420), 250), ("lgrant", (2000, -600), 250), ("owen", (2060, -330), 250),
+                    ("webb", (2200, -500), 250), ("smyth", (2850, -1350), 240), ("brooke", (2950, -1450), 240), ("miles", (3250, -1700), 230)):
+    mv(id, B("04:00"), B("04:45"), spot, h=h)
+# Ramseur goes to the extreme right of Ewell's line; Carter masses guns on the far left
+walk("ramseur", B("04:30"), (-2300, 1100), (-1700, 700), (-1400, 300), h=90)
+enter("carter", B("05:00"), W_TP, *PIKE_IN[:-3], (-3200, 2350), h=80)
+# The turnpike: Ewell attacks Sedgwick north of the road at a quarter to five and the V Corps is fighting from half past
+# four, but the enemy is entrenched and little impression is made
+for id in ("upton", "russell", "neill", "seymour"): fight(id, B("04:45"), B("05:45"), loss=30)
+for id in ("stafford", "stonewall", "hays_la", "pegram", "gordon"): fight(id, B("04:45"), B("05:45"), loss=20)
+for id in ("ayres", "bartlett"): fight(id, B("04:30"), B("05:30"), loss=40)
+# At seven Seymour's and Shaler's brigades attack and are stopped a few rods short of the works
+enter("shaler", B("06:00"), N_CM, (-1680, 2980), (-2520, 2780), h=240, kmh=4)
+charge("seymour", B("07:00"), B("07:15"), (-2650, 2520), h=260, loss=200); charge("shaler", B("07:00"), B("07:15"), (-2700, 2730), h=260, loss=100)
+fight("hays_la", B("07:05"), B("07:30"), loss=40); fight("gordon", B("07:05"), B("07:30"), loss=30)
+back("seymour", B("07:20"), B("07:40"), (-2490, 2580), h=280); back("shaler", B("07:20"), B("07:40"), (-2520, 2780), h=250)
+# Burnside's 2nd Division crosses Wilderness Run about daylight and pushes down the Parker's Store road to the edge of
+# the timber toward the Chewning farm, under a brisk artillery and infantry fire
+TO_PS = road(GP, N_GP, (429, 2582)) + [(228, 2323), (134, 2238), LACY, (90, 1620), (-290, 1190)]
+for id, t, spot, h in (("sgriffin", "04:00", (-450, 330), 220), ("bliss", "04:10", (-290, 610), 210), ("hartranft", "04:20", (-180, 950), 215), ("christ", "04:30", (-40, 1150), 210)):
+    enter(id, B(t), N_GP, *TO_PS, spot, h=h)
+walk("cutts", B("05:00"), (-1500, -2000), (-1000, -1050), h=20)
+fight("cutts", B("06:00"), B("09:45")); fight("sgriffin", B("06:00"), B("09:45"), loss=60); fight("bliss", B("06:00"), B("09:45"), loss=40)
+# Kitching's heavy artillerymen march from the Lacy house to join Wadsworth
+enter("kitching", B("05:00"), N_GP, *GP_IN, *pike(TAVERN, (134, 2238)), LACY, (600, 800), (1300, -300), h=220)
+
+# Hancock's attack at five. Ward hits Scales and drives him; McGowan falls back to the Tapp farm; Wadsworth smashes into
+# the north flank of Heth's line at Kirkland's brigade. The enemy is driven through the forest about a mile and a quarter
+charge("ward", B("05:00"), B("05:15"), (1500, -950), h=245); charge("hays", B("05:00"), B("05:18"), (1500, -1120), h=245)
+charge("mcallister", B("05:00"), B("05:20"), (1650, -1280), h=245); charge("brewster", B("05:02"), B("05:22"), (1760, -1380), h=245)
+charge("wheaton", B("05:00"), B("05:20"), (1550, -650), h=245, state="line"); charge("lgrant", B("05:00"), B("05:20"), (1650, -900), h=245, state="line")
+charge("eustis", B("05:00"), B("05:20"), (1550, -400), h=245, state="line")
+charge("cutler", B("05:00"), B("05:15"), (1050, -100), h=215); charge("rice", B("05:02"), B("05:18"), (1250, -250), h=215)
+mv("baxter", B("05:05"), B("05:25"), (1150, 0), h=215); mv("stone", B("05:05"), B("05:25"), (950, 150), h=215)
+rout("scales", B("05:12"), B("05:45"), (700, -1250), loss=350); rout("kirkland", B("05:15"), B("05:45"), (550, -650), loss=350)
+back("mcgowan", B("05:18"), B("05:50"), (800, -1100), loss=250); back("lane", B("05:20"), B("05:50"), (650, -1450), loss=150)
+back("thomas", B("05:15"), B("05:45"), (650, -700), loss=100); back("cooke", B("05:20"), B("05:50"), (500, -850), loss=100)
+back("davis", B("05:22"), B("05:50"), (400, -1000), loss=80); back("walker", B("05:25"), B("05:55"), (350, -1300), loss=80)
+mv("ward", B("05:20"), B("05:50"), (1050, -1450), h=250, state="firing"); mv("hays", B("05:22"), B("05:52"), (900, -1550), h=250, state="firing")
+mv("mcallister", B("05:25"), B("05:55"), (1250, -1600), h=250); mv("brewster", B("05:25"), B("05:55"), (1400, -1700), h=250)
+mv("wheaton", B("05:25"), B("05:55"), (1200, -980), h=245); mv("lgrant", B("05:25"), B("05:55"), (1350, -1250), h=245); mv("eustis", B("05:25"), B("05:55"), (1350, -700), h=245)
+mv("carroll", B("05:00"), B("05:50"), (1250, -500), h=240, moving="charge"); mv("owen", B("05:05"), B("05:55"), (1450, -880), h=245)
+mv("rice", B("05:20"), B("05:50"), (1150, -650), h=220); mv("baxter", B("05:30"), B("05:55"), (950, -400), h=210)
+# Just before six Wadsworth comes out of the trees at the north-east corner of the Tapp farm; Poague's 12 guns fire on him
+# and he goes back into the woods. Ward's and Hays's brigades come into the clearing south of the road, and Poague turns
+# his guns on them; Birney's lead line pauses to re-form
+mv("cutler", B("05:20"), B("05:52"), (1050, -850), h=225)
+fight("poague", B("05:50"), B("06:40"), loss=30)
+back("cutler", B("05:58"), B("06:12"), (1200, -600), h=225, loss=120)
+for id in ("ward", "hays"): fight(id, B("05:52"), B("06:30"), loss=80)
+# About six Longstreet comes straight up the Plank Road in a column, at the double-quick from Parker's Store. Kershaw files
+# right, Henagan's left on the road; the broken divisions of Heth and Wilcox go back through his ranks
+ON_PLANK = plank(PARKER, (600, -1580))
+for id, t, spot, h in (("henagan", "05:22", (700, -1500), 60), ("humphreys", "05:30", (800, -1360), 60), ("bryan", "05:38", (650, -1720), 70)):
+    enter(id, B(t), PARKER, *ON_PLANK, spot, h=h, kmh=5.5)
+for id, t, spot in (("gregg", "05:45", (500, -1050)), ("benning", "05:52", (420, -980)), ("law", "06:00", (560, -940)), ("ganderson", "06:10", (250, -1120)), ("jenkins", "06:20", (150, -1380))):
+    enter(id, B(t), PARKER, *ON_PLANK[:-1], spot, h=70, kmh=5.5)
+for id, spot in (("kirkland", (-150, -800)), ("cooke", (250, -650)), ("davis", (0, -1000)), ("walker", (-100, -1200)), ("thomas", (200, -450)),
+                 ("mcgowan", (100, -1250)), ("scales", (-50, -1500)), ("lane", (150, -1650))):
+    rout(id, B("06:05"), B("06:40"), spot, h=60) if id in ("scales", "kirkland") else back(id, B("06:05"), B("06:40"), spot, h=60)
+# North of the road Field sends in the Texas Brigade from the march; Lee rides forward with it until the men turn him
+# back. Half of it falls. Benning follows and is cut up; Perry's Alabamians form a line and a stalemate sets in
+charge("gregg", B("06:30"), B("06:45"), (1100, -800), h=70); fight("gregg", B("06:45"), B("07:00"), loss=425)
+back("gregg", B("07:00"), B("07:15"), (700, -950), h=70)
+charge("benning", B("06:50"), B("07:02"), (1050, -760), h=70); fight("benning", B("07:02"), B("07:15"), loss=450)
+back("benning", B("07:15"), B("07:30"), (650, -900), h=70)
+charge("law", B("07:05"), B("07:20"), (1100, -780), h=60, state="line")
+fight("eustis", B("06:30"), B("07:00"), loss=150); fight("wheaton", B("06:30"), B("07:00"), loss=150); fight("rice", B("06:30"), B("07:00"), loss=100)
+# Webb comes up from the left about six and relieves Getty's men, who go back to the Brock Road; Getty is shot
+walk("webb", B("06:00"), (2000, -350), (1450, -830), h=250, state="firing", kmh=4)
+back("eustis", B("07:00"), B("07:30"), (2080, 420), h=250); back("wheaton", B("07:05"), B("07:30"), (2120, 150), h=250); back("lgrant", B("07:00"), B("07:30"), (2050, 140), h=250, loss=200)
+# At seven Kershaw charges with his whole command and drives the enemy over half a mile, to the line of their temporary
+# works, where reserves meet him. Birney puts in Owen and Carroll
+charge("henagan", B("07:00"), B("07:30"), (1300, -1080), h=60, loss=150); charge("humphreys", B("07:00"), B("07:30"), (1250, -920), h=60, loss=100)
+charge("bryan", B("07:05"), B("07:35"), (1400, -1260), h=60, loss=100)
+for id, spot in (("ward", (1450, -980)), ("hays", (1520, -1120)), ("mcallister", (1700, -1250)), ("brewster", (1800, -1380))):
+    back(id, B("07:10"), B("07:40"), spot, h=245, loss={"ward": 250, "hays": 300}.get(id, 60))
+mv("owen", B("07:15"), B("07:40"), (1500, -1000), h=245, state="firing"); mv("carroll", B("07:15"), B("07:40"), (1350, -600), h=240, state="firing")
+# At seven Hancock orders Gibbon to attack the enemy's right with Barlow's division; only Frank's brigade goes
+charge("frank", B("07:05"), B("08:00"), (2300, -1150), (1900, -1300), h=270, state="firing")
+fight("frank", B("08:00"), B("09:00"), loss=150, after="line")
+# North of the road the Iron Brigade is stopped at a stream in a ravine. Kitching's heavy artillerymen come down from the
+# north and the 15th Alabama, 450 men, routs them; Perry's whole brigade joins in and routs all four of Wadsworth's
+# brigades: Cutler's and Stone's fall back north-east toward the Lacy house, Baxter's and Rice's down the Plank Road
+charge("law", B("07:30"), B("07:45"), (1300, -450), h=50, state="firing", loss=150)
+rout("kitching", B("07:32"), B("08:05"), (1700, 350), loss=400); walk("kitching", B("08:10"), (2350, 250), h=250)
+rout("cutler", B("07:40"), B("08:20"), (600, 500), loss=250); rout("cutler", B("08:20"), B("09:20"), (-100, 1250), h=230)
+rout("stone", B("07:40"), B("08:20"), (900, 700), loss=200)
+back("baxter", B("07:45"), B("08:25"), (1700, -350), (2150, -150), h=250, loss=250); back("rice", B("07:45"), B("08:25"), (1700, -250), (2150, 0), h=250, loss=150)
+mv("law", B("08:00"), B("08:30"), (1150, -620), h=60)
+# The line settles east of the Tapp field, about 900 m from the junction
+# At eight Stevenson's division of Burnside's corps reports at the intersection; Wadsworth's men are placed under Hancock
+for id, t, spot in (("carruth", "06:15", (2120, -300)), ("leasure", "06:22", (2260, -420))):
+    enter(id, B(t), N_GP, *GP_IN, *TAVERN_TO_JUNCTION, spot, h=250, kmh=4)
+# R. H. Anderson's division comes up the Plank Road; Wofford, the rear guard of the trains, comes up from Parker's Store
+for id, t, spot in (("mahone", "07:30", (900, -1450)), ("perrin", "07:45", (450, -1250)), ("harris", "08:00", (300, -900)), ("arwright", "08:15", (200, -1150)), ("eperry", "08:30", (400, -700))):
+    enter(id, B(t), W_PL, *road(PL, W_PL, (498, -1673))[1:], spot, h=60)
+enter("wofford", B("08:00"), PARKER, *ON_PLANK, (760, -1560), h=60)
+# At 8.50 Birney's, Stevenson's, Mott's and Wadsworth's divisions advance again along the Plank Road, with Webb, Carroll
+# and Owen, and are very furiously engaged; it regains ground south of the road. Brooke goes out the Brock Road after a
+# report of infantry on it, which was several hundred convalescents
+for id, spot, h in (("ward", (1460, -950), 245), ("hays", (1500, -1060), 240), ("mcallister", (1750, -1200), 235), ("brewster", (1650, -1120), 240),
+                    ("carruth", (1400, -880), 245), ("lgrant", (1560, -1010), 240), ("baxter", (1430, -520), 235), ("rice", (1500, -380), 235)):
+    charge(id, B("08:50"), B("09:20"), spot, h=h, loss=60)
+for id in ("webb", "carroll", "owen"): fight(id, B("08:50"), B("09:40"), loss=80)
+for id in ("humphreys", "henagan", "bryan", "law"): fight(id, B("08:55"), B("09:40"), loss=50)
+for id in ("ward", "hays", "mcallister", "brewster", "carruth", "lgrant", "baxter", "rice"): fight(id, B("09:20"), B("09:45"), loss=30)
+walk("brooke", B("09:00"), *brock((2950, -1450), (3822, -1907)), h=150); walk("brooke", B("11:00"), *brock((3822, -1907), (2950, -1450)), h=240)
+# Burnside is ordered to the left, to attack the enemy on Hancock's right. Potter goes by the left flank through a dense
+# and almost impenetrable undergrowth, with confusion and delay, to an open field north of the Tapp farm
+for id, spot, h in (("sgriffin", (1100, -230), 200), ("bliss", (1290, -240), 200), ("hartranft", (940, -370), 200), ("christ", (1230, -350), 200)):
+    a = last(id)
+    mv(id, B("10:00"), B("11:20"), (a[0] + (spot[0] - a[0]) * 0.4, a[1] + (spot[1] - a[1]) * 0.4 + 150), h=h, moving="column", state="column")
+    mv(id, B("11:21"), B("12:40"), (a[0] + (spot[0] - a[0]) * 0.8, a[1] + (spot[1] - a[1]) * 0.8 + 60), h=h, moving="column", state="column")
+    mv(id, B("12:41"), B("13:30"), spot, h=h)
+# Ten o'clock: Lee's engineer finds the unfinished railroad running past the Union left, unguarded. Longstreet's chief of
+# staff takes G. T. Anderson's, Mahone's and Wofford's brigades round by it; they form on the railroad facing north,
+# Anderson on the right, Mahone in the centre, Wofford on the left
+walk("ganderson", B("10:00"), (700, -1500), (700, -2540), *road(RR, (700, -2540), (2000, -2210)), (2000, -2170), h=0, kmh=4.2)
+walk("mahone", B("10:05"), (800, -2520), *road(RR, (800, -2520), (1780, -2240)), (1780, -2200), h=0, kmh=4.2)
+walk("wofford", B("10:10"), (700, -2540), *road(RR, (700, -2540), (1550, -2300)), (1550, -2260), h=0, kmh=4.2)
+# Eleven o'clock: the flank attack. Frank's brigade, out of ammunition, goes first, then McAllister, then the rest of Mott's
+# division, then the Vermont Brigade; by noon Longstreet's lead units reach the Plank Road
+charge("ganderson", B("11:00"), B("11:15"), (1980, -1380), h=350); charge("mahone", B("11:00"), B("11:15"), (1780, -1380), h=0); charge("wofford", B("11:00"), B("11:15"), (1560, -1420), h=10)
+rout("frank", B("11:12"), B("11:45"), (2310, -700), loss=250)
+rout("mcallister", B("11:20"), B("11:55"), (2170, -460), loss=90); rout("brewster", B("11:25"), B("12:00"), (2230, -500), loss=70)
+back("lgrant", B("11:35"), B("12:10"), (2030, -380), (2050, 140), h=250, loss=150)
+for id, spot in (("hays", (2180, -290)), ("ward", (2050, -320)), ("carruth", (2110, 650))): back(id, B("11:40"), B("12:30"), spot, h=250, loss=100)
+charge("ganderson", B("11:16"), B("12:00"), (1900, -420), h=0, loss=100); charge("mahone", B("11:16"), B("12:00"), (1620, -630), h=0, loss=100)
+charge("wofford", B("11:16"), B("12:15"), (1450, -480), h=10, loss=100)
+fight("ganderson", B("12:00"), B("12:30")); fight("mahone", B("12:00"), B("12:30"))
+# Wadsworth is shot from his horse leading a counter-attack north of the road. Carroll, shortly after noon, sees the enemy
+# coming round the left, changes front and fights them for some twenty minutes
+charge("rice", B("11:55"), B("12:05"), (1350, -720), h=230, loss=100); rout("rice", B("12:08"), B("13:00"), (2380, 20), loss=150)
+fight("carroll", B("12:05"), B("12:25"), h=180, loss=200); back("carroll", B("12:25"), B("13:00"), (2140, 20), h=250)
+back("webb", B("12:00"), B("12:40"), (2080, -60), h=250, loss=120); back("owen", B("12:05"), B("12:45"), (2020, -70), h=250, loss=100)
+back("baxter", B("12:00"), B("13:10"), (1900, -500), (2400, -900), (2650, -1080), h=250, loss=100)
+# About half past twelve Longstreet rides east on the Plank Road at the head of Jenkins's brigade to attack the Brock Road.
+# Mahone's men, drawn up 60 yards from the road, fire a volley into the head of the column: Jenkins is killed and
+# Longstreet badly wounded
+walk("jenkins", B("11:50"), *plank((600, -1580), (1520, -650)), h=60, kmh=4.4)
+stand("jenkins", B("12:30"), state="firing", strength=carried("jenkins", "strength") - 60); stand("jenkins", B("12:34"), state="line")
+# By two every Union brigade is back in the Brock Road works. Robinson reports with Lyle's and Denison's brigades and two
+# regiments of heavy artillery; Stone's brigade, now Irvin's, comes in from the woods
+DOWN_BROCK = lambda spot: [(-839, 1916)] + pike((-839, 1916), TAVERN) + TAVERN_TO_JUNCTION[:2] + brock(BROCK_N, spot)
+walk("denison", B("11:00"), *DOWN_BROCK((2060, 280)), h=250); walk("leonard", B("11:05"), *DOWN_BROCK((2250, 350)), h=250)
+walk("stone", B("11:30"), (1700, 300), (2400, -220), h=250, kmh=2.5)
+for id, spot in (("eustis", (2080, 470)), ("wheaton", (2200, 150)), ("miles", (2840, -1220)), ("smyth", (3000, -1450)), ("brooke", (2610, -860))): mv(id, B("12:40"), B("13:20"), spot, h=250)
+mv("plankguns", B("12:00"), B("12:30"), (2120, -200), h=250)
+# Leasure's brigade sweeps the front from left to right, its right about 100 paces from the works, across the Plank Road
+# and back
+mv("leasure", B("13:00"), B("13:25"), (2470, -1080), h=0)
+mv("leasure", B("13:30"), B("14:05"), (2400, -1000), (2150, -620), (1960, -260), (1990, 280), h=0, moving="line")
+mv("leasure", B("14:10"), B("14:35"), (2300, -220), h=250)
+for id in ("mcallister", "brewster", "frank", "ward"): stand(id, B("13:30"), h=250)
+# Burnside's three brigades reach the Confederate north flank about half past one, eight hours late, and attack at two
+# against Perry's Alabamians, who are well entrenched across a swampy ravine; two more charges are made
+for id, spot in (("harris", (870, -540)), ("davis", (1040, -600)), ("benning", (1310, -640)), ("eperry", (1410, -400)), ("law", (1210, -580))):
+    mv(id, B("12:40"), B("13:30"), spot, h=20)
+for i, (id, dy) in enumerate((("sgriffin", -120), ("bliss", -120), ("hartranft", -100), ("christ", -110))):
+    for n, t in enumerate(("14:00", "14:25", "14:45")):
+        a = last(id); charge(id, B(t), plus(B(t), 6), (a[0], a[1] + dy), h=200, loss=70 + 20 * n)
+        back(id, plus(B(t), 10), plus(B(t), 16), a, h=200)
+for id in ("harris", "davis", "law", "benning", "eperry"): fight(id, B("14:00"), B("15:00"), loss={"eperry": 150, "harris": 120}.get(id, 60))
+# Lee, directing on the Plank Road himself, masses his brigades for an attack on the Brock Road works
+for id, spot in (("mahone", (1630, -360)), ("perrin", (1570, -440)), ("henagan", (1700, -560)), ("ganderson", (1860, -610)), ("jenkins", (1930, -780)),
+                 ("wofford", (2170, -1000)), ("bryan", (2140, -1140)), ("humphreys", (1440, -910)), ("arwright", (1270, -1070)), ("gregg", (1070, -1000)), ("cooke", (650, -800))):
+    mv(id, max(B("14:30"), KEYS[id][-1]["t"], key=sec), B("15:45"), spot, h={"cooke": 0, "gregg": 60}.get(id, 70))
+mv("davis", B("15:15"), B("15:55"), (1600, -250), h=70)
+# Quarter past four: the assault. The enemy comes up to the edge of the abatis, less than 100 paces from the first line, and
+# halts and fires; the front works are on fire, and the smoke blows into the defenders' faces
+ASSAULT = {"mahone": (1930, -150), "perrin": (1940, -330), "henagan": (2060, -500), "ganderson": (2110, -580), "jenkins": (2200, -760), "wofford": (2440, -960), "bryan": (2560, -1150),
+           "davis": (1900, -260), "humphreys": (1800, -650), "arwright": (1650, -900)}
+for id, spot in ASSAULT.items(): charge(id, B("16:15"), B("16:30"), spot, h=70)
+for id in ASSAULT: fight(id, B("16:30"), B("16:45"), loss=50)
+for id in ("owen", "webb", "carroll", "lgrant", "ward", "hays", "mcallister", "brewster", "frank", "brooke", "baxter", "leasure", "stone"): fight(id, B("16:30"), B("16:45"), loss=40)
+fight("plankguns", B("16:30"), B("17:05"))
+# After half an hour part of Mott's division and Ward's brigade give way and retire in disorder toward Chancellorsville.
+# Davis's, Henagan's and G. T. Anderson's brigades go through the gap and take the works; Carroll moves by the left flank
+# and then forward at the double-quick and retakes them. By five the line is restored
+rout("ward", B("16:46"), B("17:05"), *plank((2050, -320), (2850, -40)), loss=150); rout("mcallister", B("16:46"), B("17:05"), *plank((2170, -460), (2950, 40))[:-1], (2950, -150), loss=60)
+rout("brewster", B("16:47"), B("17:06"), *plank((2230, -500), (2950, 40))[:-1], (2900, -250), loss=60)
+for id, spot in (("henagan", (2140, -400)), ("ganderson", (2180, -470)), ("davis", (2100, -320))): charge(id, B("16:47"), B("16:55"), spot, h=70, loss=100)
+charge("carroll", B("16:55"), B("17:05"), (2150, -150), (2170, -330), h=200)
+for id in ("henagan", "ganderson", "davis"): fight(id, B("16:55"), B("17:05"), loss=60)
+fight("carroll", B("17:05"), B("17:15"), loss=80)
+# They fall back to the line they hold through the 7th, about 600 m west of the Brock Road
+LINE7 = {"davis": (1400, -230), "mahone": (1420, -330), "perrin": (1400, -450), "henagan": (1420, -600), "ganderson": (1440, -720), "jenkins": (1460, -850),
+         "humphreys": (1300, -820), "wofford": (1470, -990), "bryan": (1500, -1150), "arwright": (1300, -1080)}
+for id, spot in LINE7.items(): back(id, B("17:06") if id in ("henagan", "ganderson", "davis") else B("16:50"), B("17:40"), spot, h=70)
+for id, spot in (("ward", (2050, -320)), ("mcallister", (2170, -460)), ("brewster", (2230, -520))): walk(id, B("17:30"), *plank(last(id), (2280, -100))[:-1], spot, h=250)
+mv("carroll", B("17:20"), B("17:40"), (2140, 20), h=250)
+# Gordon's flank attack. He found in the morning that the Union right rested in the woods unprotected; Early opposed it;
+# Ewell ordered it after examination late in the day. Gordon forms in an open field 400 yards from the flank, Johnston's
+# brigade on his left, and goes in nearly at sunset; the men in front are cooking and working on their entrenchments
+enter("johnston", B("13:00"), W_TP, *PIKE_IN[:-3], (-3300, 1300), h=80)
+walk("gordon", B("17:20"), (-2720, 2880), h=150); walk("johnston", B("17:15"), (-3150, 2000), (-2320, 2910), h=160)
+charge("gordon", B("18:30"), B("18:50"), (-2450, 2560), h=150, loss=20); charge("johnston", B("18:30"), B("19:00"), (-2100, 2620), h=160, loss=20)
+rout("shaler", B("18:38"), B("19:50"), (-1700, 2900), (-230, 3030), loss=450, h=270)
+rout("seymour", B("18:48"), B("19:55"), (-1600, 2700), (-400, 2850), loss=380, h=270)
+charge("gordon", B("18:51"), B("19:20"), (-2270, 2320), h=150, loss=30, state="firing"); charge("johnston", B("19:01"), B("19:25"), (-1950, 2480), h=160)
+mv("pegram", B("18:45"), B("19:15"), (-2550, 2500), h=90, moving="charge", state="firing")
+fight("neill", B("18:50"), B("19:40"), h=330, loss=400); fight("brown", B("18:55"), B("19:40"), loss=60, h=330)
+for id in ("gordon", "johnston", "pegram"): stand(id, B("19:45"), state="line")
+# Warren sends Crawford at the double-quick; Hancock, called on between seven and eight, sends Getty's division. The VI
+# Corps falls back a mile and more to a new line from the turnpike north-east
+mv("mccandless", B("19:00"), B("19:30"), (-1050, 2000), h=300, moving="charge"); mv("fisher", B("19:05"), B("19:35"), (-950, 2200), h=300, moving="charge")
+for id, spot in (("upton", (-900, 2000)), ("russell", (-800, 2250)), ("neill", (-650, 2450)), ("brown", (-500, 2650)), ("morris", (-620, 2100))):
+    back(id, B("20:00"), B("21:00"), spot, h=290)
+for id, spot in (("seymour", (-350, 2850)), ("shaler", (-230, 3030))): mv(id, B("20:20"), B("21:00"), spot, h=290)
+UP_TO_PIKE = lambda a: brock(a, BROCK_N) + [GP[-1], TAVERN] + pike(TAVERN, (-28, 2149))
+walk("wheaton", B("19:45"), *UP_TO_PIKE((2200, 150)), (-400, 2350), h=290, kmh=4); walk("eustis", B("19:50"), *UP_TO_PIKE((2080, 470)), (-250, 2600), h=290, kmh=4)
+
+# ======== 7 May ========
+# Three-quarters of a mile of burning woods separate the armies. A skirmish line of the Vermont Brigade and a
+# reconnaissance by Birney find that the enemy does not hold the Plank Road in force for some distance
+mv("lgrant", C("07:00"), C("07:30"), (1750, 0), h=250, state="skirmish", moving="skirmish"); back("lgrant", C("09:00"), C("09:30"), (2050, 140), h=250)
+mv("ward", C("07:10"), C("07:40"), (1720, -450), h=250, state="skirmish", moving="skirmish"); back("ward", C("09:10"), C("09:40"), (2050, -320), h=250)
+# Half past eight: Warren's V Corps leaves its works and marches down the Brock Road behind Hancock's line, and Sedgwick
+# moves east on the turnpike toward Chancellorsville an hour later. At ten the columns are still on the road
+def march_off(id, t0, pts, gone):  # at a walk along pts from t0; hidden on reaching the edge, or still marching at the end
+    pts = path_from(id, pts); t = sec(t0); ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state="column")]
+    for a, b in zip(pts, pts[1:]):
+        dt_ = math.dist(a, b) / (PACE / 3.6)
+        if t + dt_ >= sec(END) - 60:
+            f = (sec(END) - 60 - t) / dt_
+            if f > 0.05: ks.append(K(fmt(sec(END) - 60), (a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])), h=heading(a, b)))
+            break
+        t += dt_; ks.append(K(fmt(t), b, h=heading(a, b)))
+    else: ks.append(K(fmt(t + 60), pts[-1], state="hidden"))
+    keys(id, ks)
+SOUTH = lambda a: pike(a, TAVERN) + TAVERN_TO_JUNCTION + brock(JUNCTION, SE_BR)
+for i, id in enumerate(("cutler", "mccandless", "fisher", "sweitzer", "ayres", "bartlett", "wainwright")):
+    a = last(id); onto = min(TP, key=lambda p: math.dist(p, a))
+    march_off(id, plus(C("20:30"), 8 * i), [onto] + SOUTH(onto), SE_BR)
+for i, id in enumerate(("morris", "upton", "russell", "neill", "wheaton", "brown", "eustis", "seymour", "shaler")):
+    a = last(id); onto = (-28, 2149)
+    march_off(id, plus(C("21:30"), 3 * i), [onto] + pike(onto, E_TP), E_TP)
 
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
