@@ -344,7 +344,221 @@ for id, *_ in OOB:
     if id in OPEN: p, h, s = OPEN[id]; appear(id, START, p, h, s)
     else: appear(id, START, COLUMBIA[0], 0, "hidden")  # Lee's divisions, on the pike south of the map
 
-# ==== MOVEMENTS ====
+def path_from(id, pts):
+    out = [last(id)] + [tuple(p) for p in pts]
+    return [p for i, p in enumerate(out) if i == 0 or math.dist(p, out[i - 1]) > 5]
+def mv(id, t0, t1, *pts, h=None, state="line", moving="column", loss=0, **kw):  # from where it stands at t0 to the last point at t1, times spread by distance
+    if loss: kw["strength"] = carried(id, "strength") - loss
+    pts = path_from(id, pts)
+    if len(pts) < 2: return stand(id, t1, state=state, **({"h": h} if h is not None else {}), **kw)
+    d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state=moving)]
+    for i in range(1, len(pts) - 1): ks.append(K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), pts[i], h=heading(pts[i], pts[i + 1])))
+    ks.append(K(t1, pts[-1], h=heading(pts[-2], pts[-1]) if h is None else h, state=state, **kw))
+    keys(id, ks)
+PACE = 3.6  # km/h, a column of foot on the road
+def walk(id, t0, *pts, h=None, state="line", kmh=PACE, **kw):  # at a marching pace from t0; returns the arrival time
+    pts = path_from(id, pts); t = sec(t0)
+    ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state="column")]
+    for i in range(1, len(pts)):
+        t += math.dist(pts[i - 1], pts[i]) / (kmh / 3.6)
+        ks.append(K(fmt(t), pts[i], h=heading(pts[i], pts[i + 1]) if i + 1 < len(pts) else (h if h is not None else heading(pts[i - 1], pts[i]))))
+    ks[-1].update(state=state, **kw); keys(id, ks); return ks[-1]["t"]
+def enter(id, t, p, *pts, h=None, state="line", kmh=PACE, **kw):  # comes on at p, hidden till then, and marches on
+    appear(id, t, p, heading(p, pts[0]) if pts else 0)
+    return walk(id, plus(t, 1), *pts, h=h, state=state, kmh=kmh, **kw) if pts else t
+def fight(id, t0, t1, loss=0, h=None, after="line", state="firing"):  # firing from t0, or its arrival if later, to t1 where it stands, losing `loss` men
+    t0 = max(t0, KEYS[id][-1]["t"], key=sec)
+    stand(id, t0, state=state, **({"h": h} if h is not None else {})); stand(id, t1, state=after, strength=carried(id, "strength") - loss)
+def charge(id, t0, t1, *pts, h=None, loss=0, state="firing"): mv(id, t0, t1, *pts, h=h, state=state, moving="charge", loss=loss)
+def advance(id, t0, t1, *pts, h=None, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="line")
+def back(id, t0, t1, *pts, h=None, loss=0, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="retreat", loss=loss)
+def rout(id, t0, t1, *pts, h=None, loss=0, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="rout", loss=loss)
+def road(line, a, b): return along(line, a, b)[1:]
+# The way out at midnight: by the pike or the Carter's Creek pike to the square and over the wagon bridge, or along the
+# railroad and over its bridge; then north off the map for Nashville. Hidden on reaching the edge.
+def over_wagon(id, t0, via=COLUMBIA):
+    hide(id, plus(walk(id, t0, *road(via, last(id), SQUARE), TO_BRIDGE[1], *WAGON_BRIDGE, NASHVILLE[1], (420, 2950), state="column"), 1))
+# The railroad north of the Lewisburg pike runs along the river's edge on the DEM, so the way to its bridge is through
+# the town just west of it [INF]
+RAIL_WAY = [(86, 1031), (56, 1534), (300, 1720), (520, 1960), RAILROAD[-3]]
+def over_rail(id, t0):
+    hide(id, plus(walk(id, t0, *RAIL_WAY, *RR_BRIDGE, (780, 2300), (720, 2600), (650, 2950), state="column"), 1))
+
+# ---- 15:00 to 15:45: Bate's flank march, Cheatham forms, Croxton falls back (note 3.2, 3.3, 3.6) ----
+# "About 3 o'clock" Cheatham sends Bate by the left flank round the hills to the Carter's Creek pike, to guide on the
+# Bostick house; the route goes through the hollows north of the hill mass [INF]. He forms H. R. Jackson's brigade on
+# the right and T. B. Smith's on the left, Bullock's in support, then moves Bullock's to the left beyond the pike.
+BATE_ROUTE = [(-1500, -1200), (-1300, -300), (-1750, 330)]
+walk("hrjackson", START, *BATE_ROUTE, (-1665, 265), h=52, kmh=2.6)
+walk("tbsmith", plus(START, 5), *BATE_ROUTE, (-1835, 435), h=58, kmh=2.6)
+walk("bullock", plus(START, 10), *BATE_ROUTE, (-1856, 244), h=52, kmh=2.6)
+mv("bullock", A("16:33"), A("16:45"), (-1950, 640), h=55)
+# Cheatham's two divisions come over Winstead Hill by the pike and form at its foot: Cleburne east of the pike, his
+# left on it, Granbury's and Govan's in front and Lowrey's behind; Brown west of it, Gordon's on the pike and Gist's on
+# his left, Strahl's behind Gordon and Carter's behind Gist (which of Cleburne's front brigades was by the pike is [GK])
+CHEATHAM = {'govan': (-140, -1350), 'granbury': (-420, -1450), 'lowrey': (-280, -1560),
+            'gordon': (-760, -1490), 'gist': (-1020, -1460), 'strahl': (-760, -1640), 'jcarter': (-1020, -1610)}
+for i, (id, p) in enumerate(CHEATHAM.items()): mv(id, plus(START, 5 + 2 * i), A("15:38"), p, h=0)
+# Croxton's cavalry, pressed by infantry since two, falls back down the Lewisburg pike; Buford's dismounted men drive
+# his rear guard over McGavock's Ford, and he goes off east to the fight at Hughes's Ford
+mv("buford", A("15:35"), A("15:55"), (1700, -20), h=320)
+fight("buford", A("15:55"), A("16:15"))
+back("croxton", A("15:40"), A("15:50"), FORD_LINE[0], h=40, state="retreat")
+mv("croxton", A("15:51"), A("16:00"), FORD_LINE[1], h=80, state="column", moving="column")
+walk("croxton", A("16:01"), (2300, 280), (2950, 350), state="column", kmh=8); hide("croxton", A("16:30"))
+# Wood's division north of the river: Beatty's brigade is started for Hughes's Ford at 15:30 and sent instead to the
+# left flank of the fort at 15:45
+mv("beatty", A("15:30"), A("15:45"), (1250, 2200), h=90)
+mv("beatty", A("15:46"), A("16:00"), (1100, 2000), h=180)
+# Scovill takes his guns to the right of the pike with the 20th Ohio at 15:30
+mv("scovill", A("15:30"), A("15:40"), (-400, 1110), h=180)
+
+# ---- 15:45: the line steps off (note 3.3) ----
+# Cleburne and Brown come straight up both sides of the pike, 1,950 m to the outpost in about 25 minutes
+OUT = {'granbury': (-290, 430), 'govan': (0, 470), 'gordon': (-480, 420), 'gist': (-760, 470),
+       'lowrey': (-170, 300), 'strahl': (-560, 300), 'jcarter': (-850, 330)}
+for id, t in (('granbury', "16:08"), ('govan', "16:08"), ('gordon', "16:08"), ('gist', "16:10")):
+    advance(id, A("15:45"), A(t), OUT[id], h=0); charge(id, A(t), plus(A(t), 2), (OUT[id][0], OUT[id][1] + 20), h=0)
+for id, t in (('lowrey', "16:15"), ('strahl', "16:15"), ('jcarter', "16:16")): advance(id, A("15:46"), A(t), OUT[id], h=0)
+# Stewart's Corps comes north-west down the funnel between the river and the pike, re-forming once on the way; the
+# front closes from 1,900 m to about 750 m, a column of brigades. Shelley's brigade takes Reynolds's place in front
+# when Reynolds goes round a brier thicket
+STEWART = {  # (halfway, at the halt; the front of the works or the hedge; time there)
+    'scott': ((900, 50), (400, 815), "16:20"), 'featherston': ((830, 150), (230, 830), "16:20"),
+    'adams': ((800, 80), (90, 885), "16:30"), 'quarles': ((560, -100), (-40, 910), "16:28"),
+    'shelley': ((520, -170), (-70, 870), "16:30"), 'reynolds': ((420, -80), (60, 760), "16:35"),
+    'sears': ((350, 300), (-120, 860), "16:32"),
+}
+for id, (half, front, t) in STEWART.items():
+    advance(id, A("15:45"), A("16:05"), half, h=320); stand(id, A("16:10"))
+    charge(id, A("16:10"), A(t), front, h=340 if front[0] > 0 else 0, state="firing" if id != "reynolds" else "line")
+advance("cockrell", A("15:45"), A("16:10"), (280, 430), h=330)  # French's left overlaps Conrad's left at the outpost
+fight("cockrell", A("16:10"), A("16:20"), after="firing")
+charge("cockrell", A("16:20"), A("16:27"), (-150, 925), h=350)
+for id in ("guibor1", "guibor2", "guibor3"): fight(id, A("15:50"), A("16:20"))  # [INF] firing in support of the advance
+# Johnson's division comes up the pike behind the gap, and Clayton's by half past four after a march of 24 miles
+for i, (id, y) in enumerate((('deas', -2050), ('manigault', -2170), ('sharp', -2290), ('brantley', -2410))):
+    enter(id, plus(A("15:45"), 4 * i), COLUMBIA[0], *road(COLUMBIA, COLUMBIA[0], on_pike(y)), h=0, state="column")
+enter("clayton", A("16:05"), COLUMBIA[0], *road(COLUMBIA, COLUMBIA[0], on_pike(-1550)), h=0, state="column")
+# The second battery goes up to the slope of Privet Knob, where Cheatham has his headquarters
+walk("presstman", A("15:50"), *road(COLUMBIA, last("presstman"), on_pike(0)), (-650, 30), h=0)
+
+# ---- 16:00 to 16:30: the guns open, the outpost breaks, the break at the Carter house (note 3.3, 3.4) ----
+for id in ("thomasson", "baldwin", "baldwin2", "canby", "marshall", "cockerill", "burdick", "scovill"): stand(id, A("16:00"), state="firing")
+fight("thomasson", A("16:00"), A("16:20"))           # at 1,700 yards; then masked by the men running in
+fight("mitchell", A("16:08"), A("16:20"))
+fight("lane", A("16:10"), A("16:20"), loss=60, after="firing")
+fight("conrad", A("16:10"), A("16:20"), loss=50, after="firing")
+for id in ("granbury", "govan", "gordon", "gist"): fight(id, A("16:10"), A("16:20"), after="firing")
+# After about a quarter of an hour both outpost brigades run for the works, the enemy among them; Lane's men are held
+# up by the locust abatis. The section with Wagner comes in firing canister
+rout("lane", A("16:20"), A("16:30"), (-560, 1040), (-480, 1330), loss=450, h=180, state="rout")
+rout("conrad", A("16:20"), A("16:30"), (-200, 1000), (-130, 1330), loss=300, h=180, state="rout")
+back("mitchell", A("16:20"), A("16:26"), (-290, 1060), loss=7, h=180, state="line")
+charge("granbury", A("16:20"), A("16:27"), (-265, 968), h=0)
+charge("govan", A("16:20"), A("16:27"), (-150, 945), h=10)
+charge("gordon", A("16:20"), A("16:27"), (-330, 1070), h=0)      # through the gap in the pike, to the Carter house yard
+charge("gist", A("16:20"), A("16:28"), (-560, 1012), h=10)
+charge("lowrey", A("16:22"), A("16:33"), (-200, 905), h=0)
+charge("strahl", A("16:22"), A("16:34"), (-450, 1010), h=0)
+charge("jcarter", A("16:22"), A("16:36"), (-650, 1012), h=10)
+# The break: east of the pike the 100th Ohio's right is pushed back over the works and the 1st Kentucky's gunners are
+# driven from their guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment,
+# and the 20th Ohio's guns by the Carter house are overrun for a time
+back("reilly", A("16:25"), A("16:27"), (-205, 1045), loss=30, h=199, state="firing")
+stand("thomasson", A("16:25"), state="line", strength=93)
+back("strickland", A("16:24"), A("16:28"), (-480, 1100), loss=120, h=180, state="firing")
+fight("strickland2", A("16:25"), A("21:00"), loss=273)
+fight("burdick", A("16:00"), A("16:26"), after="line"); stand("burdick", A("16:27"), strength=87)
+# Opdycke's charge from behind the Carter house across the pike, and Reilly's second line into the breach east of it
+charge("opdycke", A("16:30"), A("16:36"), (-330, 1095), h=180)
+charge("reilly2", A("16:30"), A("16:34"), (-195, 1015), h=195)
+charge("reilly", A("16:31"), A("16:35"), (-215, 998), h=199)
+back("gordon", A("16:31"), A("16:40"), (-380, 1012), h=0, state="firing", loss=150)  # driven out of the yard to the outer ditch
+fight("thomasson", A("16:36"), A("19:00"), loss=3)    # the guns retaken and worked by volunteers
+fight("burdick", A("16:40"), A("21:00"))
+fight("mitchell", A("16:30"), A("19:00"))
+# Brown's and Cleburne's brigades stay in the ditch of the main works until nine, the two lines in places a few rods
+# apart; Cleburne's and French's men come at the salient by the gin again and again
+for id, loss in (('granbury', 400), ('govan', 400), ('lowrey', 350), ('gordon', 250), ('gist', 450), ('strahl', 350), ('jcarter', 350)):
+    fight(id, A("16:27"), A("21:00"), loss=loss)
+for id, loss in (('reilly', 89), ('reilly2', 114), ('strickland', 138), ('opdycke', 206), ('moore', 122)):
+    fight(id, A("16:30"), A("21:00"), loss=loss)
+# Union guns on the left and in the fort; the rifles in Fort Granger fire until dark
+fight("baldwin", A("16:00"), A("20:00")); fight("baldwin2", A("16:00"), A("20:00"))
+fight("canby", A("16:00"), A("20:00"), loss=9); fight("marshall", A("16:00"), A("19:00"), loss=5)
+fight("cockerill", A("16:00"), A("17:15")); fight("scovill", A("16:00"), A("19:00"))
+fight("ziegler", A("16:45"), A("19:00"))
+
+# ---- 16:20 to 17:45: the Union left (note 3.5) ----
+fight("stiles", A("16:20"), A("17:15"), loss=83)
+fight("casement", A("16:20"), A("17:45"), loss=19)    # the firing kept up until dark
+for id, loss, until in (('scott', 187, "17:15"), ('featherston', 352, "17:15"), ('reynolds', 102, "17:15"),
+                        ('adams', 337, "17:45"), ('quarles', 286, "17:45"), ('shelley', 190, "17:45"),
+                        ('cockrell', 419, "17:45"), ('sears', 233, "17:45")):
+    fight(id, KEYS[id][-1]["t"], A(until), loss=loss, state="firing" if id != "reynolds" else "firing")
+# At the end of an hour Stiles's front is clear: Loring's brigades go back to the outpost line
+back("scott", A("17:15"), A("17:35"), (260, 600), h=340)
+back("featherston", A("17:16"), A("17:36"), (90, 620), h=340)
+
+# ---- 16:25 to 17:40: the Union right, Bate and Chalmers (note 3.6) ----
+# Chalmers's whole line advances on foot at 4.30 against Kimball and comes within sixty yards; a line shows on the
+# ridge before Kirby and Whitaker about sunset and two or three volleys send it back
+advance("rucker", A("16:30"), A("16:48"), (-1180, 1480), h=80)
+fight("rucker", A("16:48"), A("17:00"), loss=70)
+back("rucker", A("17:00"), A("17:20"), (-1900, 1250), h=60)
+advance("biffle", A("16:28"), A("16:46"), (-1180, 1950), h=100)
+fight("biffle", A("16:46"), A("16:55"), loss=46)
+back("biffle", A("16:55"), A("17:15"), (-2000, 1700), h=80)
+fight("grose", A("16:45"), A("17:20"), loss=37)
+fight("kirby", A("16:46"), A("17:00"), loss=14)
+fight("whitaker", A("16:46"), A("17:01"), loss=9)
+# Bate strikes about five, almost dark: his right passes Lane's empty barricade to the works where Gist's and Carter's
+# men lie, his centre hits Moore, his left beyond the Carter's Creek pike laps Grose and stops 150 yards short. The
+# right holds until morning; the left is driven back to the Bostick hill
+advance("hrjackson", A("16:40"), A("16:55"), (-880, 800), h=52); charge("hrjackson", A("16:55"), A("17:00"), (-760, 995), h=20)
+advance("tbsmith", A("16:40"), A("16:55"), (-1050, 820), h=58); charge("tbsmith", A("16:55"), A("17:00"), (-930, 1000), h=20)
+advance("bullock", A("16:46"), A("16:57"), (-1350, 1000), h=55); charge("bullock", A("16:57"), A("17:03"), (-1140, 1200), h=80)
+fight("hrjackson", A("17:00"), A("21:00"), loss=130)
+fight("tbsmith", A("17:00"), A("17:30"), loss=80, after="firing"); back("tbsmith", A("17:30"), A("17:45"), (-900, 720), loss=30, h=20)
+fight("bullock", A("17:03"), A("17:20"), loss=50, after="firing"); back("bullock", A("17:20"), A("17:40"), (-1100, 760), loss=29, h=40)
+# The second battery on the slope of Privet Knob, and later on the Bostick knoll
+fight("presstman", A("16:20"), A("17:00"))
+walk("presstman", A("17:00"), BOSTICK, h=20); fight("presstman", A("17:12"), A("19:00"))
+# The outpost brigades re-form behind the centre and go back into the line: Conrad's rallied and fought until the end,
+# and Lane's fought from the works
+stand("lane", A("16:50"), state="line", h=180); mv("lane", A("16:55"), A("17:10"), (-640, 1110), h=180)
+stand("conrad", A("16:50"), state="line", h=180); mv("conrad", A("16:55"), A("17:10"), (-120, 1120), h=195)
+fight("lane", A("17:10"), A("21:00"), loss=128)
+fight("conrad", A("17:10"), A("21:00"), loss=47)
+# Clayton's division moves up at sundown behind Cheatham and halts just beyond musket range; Stovall's brigade holds
+# the old outpost line
+walk("clayton", A("16:46"), *road(COLUMBIA, last("clayton"), on_pike(400)), (-400, 470), h=0)
+
+# ---- about 18:15 to 19:00: Johnson's division, about one hour after dark (note 3.4) ----
+JOHNSON = {'deas': ((-450, 650), (-450, 975), 119), 'manigault': ((-630, 660), (-620, 980), 91),
+           'sharp': ((-810, 670), (-800, 990), 120), 'brantley': ((-990, 680), (-960, 995), 237)}
+for i, (id, (form, front, loss)) in enumerate(JOHNSON.items()):
+    walk(id, plus(A("17:20"), 2 * i), *road(COLUMBIA, last(id), on_pike(300)), form, h=0, kmh=4)
+    charge(id, A("18:30"), plus(A("18:40"), i), front, h=0)
+    fight(id, plus(A("18:40"), i), A("19:05"), loss=loss, after="firing")
+    back(id, A("19:05"), A("19:25"), form, h=0)
+
+# ---- 19:00 to 03:00: the guns go over the river, and the army withdraws at midnight (note 3.4, 3.7) ----
+for id in ("thomasson", "mitchell", "white", "scovill"): over_wagon(id, A("19:00"))
+over_wagon("ziegler", A("19:00"), via=CARTERS_CREEK)
+over_rail("marshall", A("19:00"))
+for id in ("canby", "baldwin2", "baldwin"): over_rail(id, A("20:00"))
+over_wagon("burdick", A("21:30"))
+over_wagon("lane", A("23:00")); over_wagon("conrad", A("23:30"))
+# At twelve: Cox's division by the railroad bridge, Ruger's by the wagon bridge; of the Fourth Corps Wagner's first,
+# then Kimball's
+for i, id in enumerate(("stiles", "casement", "reilly", "reilly2")): over_rail(id, plus(B("00:00"), 5 * i))
+over_wagon("opdycke", B("00:00"))
+for i, id in enumerate(("strickland2", "strickland", "moore")): over_wagon(id, plus(B("00:05"), 6 * i))
+for i, id in enumerate(("grose", "kirby", "whitaker")): over_wagon(id, plus(B("00:40"), 10 * i), via=CARTERS_CREEK)
 
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
