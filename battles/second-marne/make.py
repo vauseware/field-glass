@@ -207,8 +207,8 @@ def smoke(what, at_, t0, t1, rate=8, spread=300): SMOKE.append(dict(type="smoke"
 
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
 # A rifle company is "about 250" [CMH]; German strengths are not recorded, so a battalion is drawn at about 650, the
-# note's figure. French battalions are about 600 [the note]. A battery of four 75s is about 150 men [the 10th Field
-# Artillery's 1,400 divided by nine batteries].
+# note's figure. French battalions are about 600 [the note]. The note gives no battery strength, so a battery of four
+# 75s is drawn at 150 and its name gives no figure.
 R38, R30, R7 = "38th Infantry", "30th Infantry", "7th Infantry"
 OOB = [
     # 38th Infantry, Col. Ulysses G. McAlexander: the Mézy station to the river 600 m west of Varennes, and south to Saint-Eugène
@@ -226,7 +226,7 @@ OOB = [
     ("m38", "american", "Co. M", f"Company M, 3rd Battalion, {R38}: in bivouac north-east of Connigis (about 250)", "Capt. R. G. Woodside", "infantry", 250, {}),
     # 30th Infantry, Col. Edmund L. Butts: just north-west of Fossoy to the island opposite Mézy
     ("b30", "american", "Co. B, 30th", f"Company B, 1st Battalion, {R30}: the outpost zone from Le Ru Chailly farm to the Mont-Saint-Père island (about 250)", "", "infantry", 250, {}),
-    ("c30", "american", "Co. C, 30th", f"Company C, 1st Battalion, {R30}: the outpost zone from the island to Mézy, less its platoon in Mézy (about 190); 1st Lt. James H. Gay brought about a hundred of them in", "1st Lt. James H. Gay", "infantry", 190, {}),
+    ("c30", "american", "Co. C, 30th", f"Company C, 1st Battalion, {R30}: the outpost zone from the island to Mézy, less its platoon in Mézy (about 190); 1st Lt. James H. Gay brought in about a hundred men of Company C and the Machine Gun Company", "", "infantry", 190, {}),
     ("mezy30", "american", "Mézy detachment", f"A platoon of Company C, {R30}, in Mézy (about 60), with the Stokes mortar platoon (twelve men) and machine guns", "Lt. Winant (Stokes mortars)", "infantry", 72, {}),
     ("a30", "american", "Co. A, 30th", f"Company A, 1st Battalion, {R30}: the Aqueduct Line in the wood east of Le Ru Chailly (about 250)", "", "infantry", 250, {}),
     ("k30", "american", "Co. K, 30th", f"Company K, {R30}: the Aqueduct Line in the wood north-west of Crézancy (about 250)", "", "infantry", 250, {}),
@@ -239,14 +239,14 @@ OOB = [
     ("bn3_4", "american", "3/4th Inf.", "3rd Battalion, 4th Infantry, less Company I, attached to the 30th Infantry about 9 a.m. (about 750)", "", "infantry", 750, {}),
     # 7th Infantry, Col. Thomas M. Anderson Jr.: opposite Gland to due west of La Bretonnerie
     ("bn3_7", "american", "3/7th Inf.", f"3rd Battalion, {R7} (Companies M, L and I, less a platoon of I): the outpost zone, being relieved (about 690)", "", "infantry", 690, {}),
-    ("bn2_7", "american", "2/7th Inf.", f"2nd Battalion, {R7}, relieving the 3rd when the bombardment came, less a platoon of F (about 690)", "", "infantry", 690, {}),
+    ("bn2_7", "american", "2/7th Inf.", f"2nd Battalion, {R7}, relieving the 3rd when the bombardment came, less a platoon of F (about 940)", "", "infantry", 940, {}),
     ("plat7", "american", "Gray, Baker", f"A platoon of Company I and a platoon of Company F, {R7}, on the railway by Le Ru Chailly (about 120)", "2nd Lts. E. W. Gray and A. H. Baker", "infantry", 120, {}),
     ("dk7", "american", "Cos. D, K, 7th", f"Companies D and K, {R7}: the Aqueduct Line (about 500)", "", "infantry", 500, {}),
     ("bn1_7", "american", "1/7th Inf.", f"1st Battalion, {R7} (Companies A, B and C), at Grèves farm (about 750)", "Capt. Newell B. Fiske, Company B (killed)", "infantry", 750, {}),
     # 1st Battalion, 10th Field Artillery (75 mm), in support of the 38th
-    ("bat_a", "american", "Btry A, 10th F.A.", "Battery A, 10th Field Artillery, at Janvier farm: four 75s (about 150)", "", "artillery", 150, dict(guns=4)),
-    ("bat_b", "american", "Btry B, 10th F.A.", "Battery B, 10th Field Artillery, at Le Souvrien farm, which is not placed: about here (about 150)", "", "artillery", 150, dict(guns=4)),
-    ("bat_c", "american", "Btry C, 10th F.A.", "Battery C, 10th Field Artillery, near the crest at the north-west edge of Saint-Eugène: four 75s (about 150)", "", "artillery", 150, dict(guns=4)),
+    ("bat_a", "american", "Btry A, 10th F.A.", "Battery A, 10th Field Artillery, at Janvier farm: four 75s, strength not recorded", "", "artillery", 150, dict(guns=4)),
+    ("bat_b", "american", "Btry B, 10th F.A.", "Battery B, 10th Field Artillery, at Le Souvrien farm, which is not placed: about here; strength not recorded", "", "artillery", 150, dict(guns=4)),
+    ("bat_c", "american", "Btry C, 10th F.A.", "Battery C, 10th Field Artillery, near the crest at the north-west edge of Saint-Eugène: four 75s, strength not recorded", "", "artillery", 150, dict(guns=4)),
     # 28th Division companies with the French, distributed by platoons in the railway trenches
     ("l109", "american", "Co. L, 109th", "Company L, 109th Infantry, 28th Division, back of Courtemont-Varennes (about 250)", "Capt. James B. Cousart", "infantry", 250, dict(ranks=1)),
     ("m109", "american", "Co. M, 109th", "Company M, 109th Infantry, 28th Division, below Passy-sur-Marne (about 250)", "Capt. Edward P. Mackey", "infantry", 250, dict(ranks=1)),
@@ -260,9 +260,9 @@ OOB = [
     ("fr73_1", "french", "73rd Div. (Fr.)", "The French 73rd Division's counter-attack; its regiments and start line are not recorded, drawn as two battalions (about 600)", "", "infantry", 600, {}),
     ("fr73_2", "french", "73rd Div. (Fr.)", "The French 73rd Division's counter-attack (about 600)", "", "infantry", 600, {}),
     # German XXIII Reserve Corps, Gen. von Kathen. 10th Division, west of the Surmelin
-    ("g6_1", "german", "I/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing west of Mézy (about 650)", "", "infantry", 650, {}),
-    ("g6_2", "german", "II/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing north-east of Mézy before Company G (about 650)", "", "infantry", 650, {}),
-    ("g6_3", "german", "III/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g6_1", "german", "6th Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing west of Mézy (about 650)", "", "infantry", 650, {}),
+    ("g6_2", "german", "6th Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing north-east of Mézy before Company G (about 650)", "", "infantry", 650, {}),
+    ("g6_3", "german", "6th Gren.", "A battalion of Grenadier Regiment 6, 10th Division (about 650)", "", "infantry", 650, {}),
     ("g398_1", "german", "I/398", "1st Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
     ("g398_2", "german", "II/398", "2nd Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
     ("g398_3", "german", "III/398", "3rd Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
@@ -274,12 +274,12 @@ OOB = [
     ("g5_1", "german", "I/5 Gren.", "I Battalion, Grenadier Regiment 5, 36th Division, on the right (about 650)", "", "infantry", 650, {}),
     ("g5_f", "german", "Fus./5 Gren.", "Fusilier Battalion, Grenadier Regiment 5, 36th Division, on the left; two of its companies broken up before it crossed (about 650)", "", "infantry", 650, {}),
     ("g5_2", "german", "II/5 Gren.", "II Battalion, Grenadier Regiment 5, 36th Division, following the Fusiliers (about 650)", "Rittmeister von Plehwe", "infantry", 650, {}),
-    ("g175_1", "german", "I/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
-    ("g175_2", "german", "II/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
-    ("g175_3", "german", "III/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
-    ("g128_1", "german", "I/128", "A battalion of Infantry Regiment 128, 36th Division, against the French (about 650)", "", "infantry", 650, {}),
-    ("g128_2", "german", "II/128", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
-    ("g128_3", "german", "III/128", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g175_1", "german", "175th I.R.", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g175_2", "german", "175th I.R.", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g175_3", "german", "175th I.R.", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g128_1", "german", "128th I.R.", "A battalion of Infantry Regiment 128, 36th Division, against the French (about 650)", "", "infantry", 650, {}),
+    ("g128_2", "german", "128th I.R.", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g128_3", "german", "128th I.R.", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
     ("g372", "german", "372nd I.R.", "Infantry Regiment 372, 10th Landwehr Division, ordered over at Passy at 2.50 p.m.; drawn as one battalion (about 650)", "", "infantry", 650, {}),
 ]
 BASE = {row[0]: row for row in OOB}
@@ -294,7 +294,7 @@ AT_START = {
     "b30": ((-2560, 860), 305, "line"), "c30": ((-1600, 1640), 10, "line"), "mezy30": ((-1050, 1520), 0, "line"),
     "a30": ((-2050, 180), 330, "line"), "k30": ((-1300, -80), 340, "line"), "d30": ((-820, 120), 350, "line"),
     "i30": ((-2350, -1700), 340, "line"), "l30": ((-1150, -1900), 340, "line"), "m30": ((-1750, -1580), 340, "line"),
-    "bn2_30": ((-2400, -3300), 20, "column"), "g30": ((-2200, -3250), 20, "column"), "bn3_4": ((-4480, -1640), 80, "hidden"),
+    "bn2_30": ((-1750, -2180), 20, "column"), "g30": ((-1450, -2170), 20, "column"), "bn3_4": ((-4480, -1640), 80, "hidden"),
     "bn3_7": ((-3560, -1020), 320, "line"), "bn2_7": ((-3180, -560), 300, "line"), "plat7": ((-2780, 560), 300, "line"),
     "dk7": ((-2950, -1350), 320, "line"), "bn1_7": (off(P['greves'], 0, 60), 0, "line"),
     "bat_a": (off(P['janvier'], 0, 60), 340, "line"), "bat_b": ((-500, -2250), 0, "line"), "bat_c": ((700, -3450), 0, "line"),
@@ -368,7 +368,7 @@ def recross(id, t0, k, pre, post, **kw):  # fall back to a crossing, over it in 
 CPREP = [P['chartevès'], off(P['msp'], 0, 80), (-400, 2500), (300, 2900), off(P['barzy'], 0, 50), (3400, 1200)]
 for p in CPREP: smoke("the American counter-preparation", p, START, "00:15", rate=8, spread=250); smoke("the counter-preparation again, by quarter-hours", p, "04:15", "05:30", rate=4, spread=250)
 # The German bombardment from 00:10, rapid fire until about 1.55, then a moderately heavy schedule with gas
-BOMB = [(-2500, 850), (-1300, 1320), (-400, 1210), (300, 1450), P['moulins'], (-150, 300), (0, -700), (300, -1600), (-2000, -1700), (-1500, -2700), (-2400, -3300), (-3200, -800), (900, -2300)]
+BOMB = [(-2500, 850), (-1300, 1320), (-400, 1210), (300, 1450), P['moulins'], (-150, 300), (0, -700), (300, -1600), (-2000, -1700), (-1500, -2700), (-1650, -2150), (-3200, -800), (900, -2300)]
 for p in BOMB: smoke("the German bombardment", p, "00:10", "01:55", rate=12, spread=350); smoke("the German bombardment, lighter", p, "01:55", "03:50", rate=5, spread=350)
 for id in ("bat_a", "bat_b", "bat_c"): fire(id, START, "00:15"); fire(id, "04:15", "05:30")
 # The 398th assembled on the north bank at midnight; the counter-preparation dispersed over half of one battalion
@@ -431,9 +431,13 @@ go("g5_2", "03:45", "04:20", [(1300, 2000), (780, 1620)], h=210, state="firing")
 # Companies G and H counter-attack at 4.15 and drive the 6th Grenadiers back over the river by five
 go("g38", "04:15", "04:40", [(-800, 1640)], h=0, state="firing", moving="charge", strength=150); go("g38", "05:05", "05:30", [(-800, 1215)], h=0, strength=125)
 go("h38", "04:15", "04:40", [(-640, 1460)], h=300, state="firing", moving="charge", strength=215); go("h38", "05:05", "05:25", [(-350, 1210)], h=0, strength=210)
-hide("g6_2", plus(recross("g6_2", "04:16", 'mezy_e', [(-780, 1700)], [(-800, 2150)], strength=200), 5))
-hide("g6_3", plus(recross("g6_3", "04:20", 'mezy_e', [(-620, 1700)], [(-650, 2150)], strength=250), 5))
-at("g6_1", "04:15", state="firing", strength=450); hide("g6_1", plus(recross("g6_1", "04:25", 'mezy_w', [(-1300, 1700)], [(-1250, 2120)], strength=300), 5))
+def thrown_back(id, t0, k, pre, post, strength):  # fighting back to the crossing from t0, over it from 4.52, on the north bank at five
+    go(id, t0, "04:51", pre + [X[k][1]], state="column", moving="retreat")
+    go(id, "04:52", "05:00", [X[k][0]], state="column", moving="column")
+    hide(id, plus(move(id, "05:01", post, h=0, state="retreat", moving="column", strength=strength), 5))
+thrown_back("g6_2", "04:16", 'mezy_e', [(-780, 1700)], [(-800, 2150)], 200)
+thrown_back("g6_3", "04:20", 'mezy_e', [(-620, 1700)], [(-650, 2150)], 250)
+at("g6_1", "04:15", state="firing", strength=450); thrown_back("g6_1", "04:25", 'mezy_w', [(-1300, 1700)], [(-1250, 2120)], 300)
 # Company F down the hill at 4.30 and, after several counter-attacks, holding the hillside east of Moulins
 go("f38", "04:30", "04:45", [(480, 1120)], h=0, state="firing", moving="charge"); at("f38", "06:00", state="line", strength=170)
 move("g5_f", "04:40", [(800, 1800)], h=30, state="line", moving="retreat", strength=300); move("g5_2", "04:45", [(1050, 2000)], h=210, moving="retreat", strength=520)
@@ -446,7 +450,7 @@ go("g398_1", "05:10", "08:30", [(-2550, 330), (-2700, -250)], h=200, state="firi
 go("g398_2", "05:15", "08:00", [(-2200, 650), (-1750, 380)], h=150, state="firing"); at("g398_2", "09:00", state="line", strength=230)
 go("g398_3", "05:20", "08:00", [(-1900, 800), (-1250, 480)], h=150, state="firing"); at("g398_3", "09:00", state="line", strength=470)
 go("bn3_7", "06:40", "07:30", [(-3000, -450)], h=10, state="firing"); go("bn2_7", "06:40", "07:20", [(-2620, -780)], h=40, state="firing")
-at("bn3_7", "09:00", state="line", strength=640); at("bn2_7", "09:00", state="line", strength=650)
+at("bn3_7", "09:00", state="line", strength=640); at("bn2_7", "09:00", state="line", strength=880)
 move("d30", "07:30", [(-900, -1950)], h=340)  # the Aqueduct Line evacuated under the belief that it was outflanked
 # the 175th follows the barrage, 100 m in three minutes, up the Moulins ridge and down on Paroy and Launay
 go("g175_1", "03:50", "05:15", [(1500, 800), (800, -250)], h=200, state="firing"); go("g175_1", "05:16", "05:45", [(800, -550)], h=200, state="firing")
@@ -479,7 +483,7 @@ go("g38", "10:15", "10:28", [(-1000, 1150)], h=300, state="firing"); at("g38", "
 move("k30", "10:40", [(-1300, -1750)], h=340)
 go("g398_1", "11:00", "14:00", [(-2780, 560)], h=160, moving="retreat"); go("g398_2", "11:00", "14:00", [(-2560, 830)], h=150, moving="retreat"); go("g398_3", "11:00", "14:00", [(-2050, 1180)], h=150, moving="retreat")
 move("c30", "11:00", [(-1430, 1420)], h=0, state="firing"); at("g47_det", "11:15", state="surrender"); hide("g47_det", "12:30")
-move("c30", "11:30", [(-1150, 1000), (-850, 250)], h=0, strength=100)
+move("c30", "11:30", [(-1150, 1000), (-850, 250), (-1550, -1300)], h=340, strength=100)  # in with its prisoners, then back to the Bois d'Aigremont on Walker's order
 fire("mezy30", "12:30", "16:25"); fire("g47_2", "12:30", "16:25")
 
 # ---- 14:00 to 23:30: off the river ----
@@ -568,7 +572,7 @@ CHAPTERS = [
      "The 5th Grenadiers' I Battalion is caught on the narrow path down to the river and leaves its pontoons 100 metres short of the Marne; Companies E and H beat off and destroy the boats, H more than twenty boat loads. "
      "The crossing places are drawn about here.", [-500, 2000], 6500, 120, "1.50 a.m."),
     ("02:40", "The grenadiers at Mézy", "Grenadier Regiment 6 crosses on both sides of Mézy, on the front of Company G, 38th, and Company C, 30th, in boats and on a light floating footbridge before Company G. It is on the south bank by 2.40 and takes most of Mézy before dawn. "
-     "Half of each river company of the 38th is on the bank and half on the railway; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. "
+     "Company G has one platoon of its four on the river bank, and Companies H and E two each; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. "
      "At three McAlexander tells the brigade: 'No rifle fire thus far. Hvy. shelling from midnight on. All wire communications cut.' "
      "By 3.30 the grenadiers lie at the foot of the railway fill east of the station. Company G's second platoon, Lieutenant Mercer M. Phillips, killed, is fought out to a man; its third and fourth hold the forward edge.", [-900, 1600], 2500, 60, "2.40 a.m."),
     ("03:50", "The barrage moves", "At 3.50 the German rolling barrage starts from the railway, 100 metres in three minutes. Only the 175th is ready to follow it, and the 6th Grenadiers lose it. "

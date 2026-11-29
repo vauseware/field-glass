@@ -12196,8 +12196,8 @@
   {
    "type": "smoke",
    "at": [
-    -2400,
-    -3300
+    -1650,
+    -2150
    ],
    "rate": 12,
    "spread": 350,
@@ -12207,8 +12207,8 @@
   {
    "type": "smoke",
    "at": [
-    -2400,
-    -3300
+    -1650,
+    -2150
    ],
    "rate": 5,
    "spread": 350,
@@ -13398,9 +13398,9 @@
   {
    "id": "c30",
    "side": "american",
-   "name": "Company C, 1st Battalion, 30th Infantry: the outpost zone from the island to M\u00e9zy, less its platoon in M\u00e9zy (about 190); 1st Lt. James H. Gay brought about a hundred of them in",
+   "name": "Company C, 1st Battalion, 30th Infantry: the outpost zone from the island to M\u00e9zy, less its platoon in M\u00e9zy (about 190); 1st Lt. James H. Gay brought in about a hundred men of Company C and the Machine Gun Company",
    "short": "Co. C, 30th",
-   "commander": "1st Lt. James H. Gay",
+   "commander": "",
    "type": "infantry",
    "strength": 190,
    "keys": [
@@ -13469,14 +13469,20 @@
      "t": "11:49:41",
      "x": -850,
      "y": 250,
-     "h": 0,
+     "h": 204
+    },
+    {
+     "t": "12:15:12",
+     "x": -1550,
+     "y": -1300,
+     "h": 340,
      "state": "line",
      "strength": 100
     },
     {
      "t": "23:30",
-     "x": -850,
-     "y": 250
+     "x": -1550,
+     "y": -1300
     }
    ]
   },
@@ -13837,21 +13843,21 @@
    "keys": [
     {
      "t": "00:00",
-     "x": -2400,
-     "y": -3300,
+     "x": -1750,
+     "y": -2180,
      "h": 20,
      "state": "column"
     },
     {
      "t": "00:40",
-     "x": -2400,
-     "y": -3300,
+     "x": -1750,
+     "y": -2180,
      "state": "line"
     },
     {
      "t": "23:30",
-     "x": -2400,
-     "y": -3300
+     "x": -1750,
+     "y": -2180
     }
    ]
   },
@@ -13866,25 +13872,25 @@
    "keys": [
     {
      "t": "00:00",
-     "x": -2200,
-     "y": -3250,
+     "x": -1450,
+     "y": -2170,
      "h": 20,
      "state": "column"
     },
     {
      "t": "19:59",
-     "x": -2200,
-     "y": -3250
+     "x": -1450,
+     "y": -2170
     },
     {
      "t": "20:00",
-     "x": -2200,
-     "y": -3250,
-     "h": 9,
+     "x": -1450,
+     "y": -2170,
+     "h": 346,
      "state": "column"
     },
     {
-     "t": "20:38:16",
+     "t": "20:22:14",
      "x": -1800,
      "y": -730,
      "h": 0,
@@ -13999,11 +14005,11 @@
   {
    "id": "bn2_7",
    "side": "american",
-   "name": "2nd Battalion, 7th Infantry, relieving the 3rd when the bombardment came, less a platoon of F (about 690)",
+   "name": "2nd Battalion, 7th Infantry, relieving the 3rd when the bombardment came, less a platoon of F (about 940)",
    "short": "2/7th Inf.",
    "commander": "",
    "type": "infantry",
-   "strength": 690,
+   "strength": 940,
    "keys": [
     {
      "t": "00:00",
@@ -14036,7 +14042,7 @@
      "x": -2620,
      "y": -780,
      "state": "line",
-     "strength": 650
+     "strength": 880
     },
     {
      "t": "23:30",
@@ -14181,7 +14187,7 @@
   {
    "id": "bat_a",
    "side": "american",
-   "name": "Battery A, 10th Field Artillery, at Janvier farm: four 75s (about 150)",
+   "name": "Battery A, 10th Field Artillery, at Janvier farm: four 75s, strength not recorded",
    "short": "Btry A, 10th F.A.",
    "commander": "",
    "type": "artillery",
@@ -14228,7 +14234,7 @@
   {
    "id": "bat_b",
    "side": "american",
-   "name": "Battery B, 10th Field Artillery, at Le Souvrien farm, which is not placed: about here (about 150)",
+   "name": "Battery B, 10th Field Artillery, at Le Souvrien farm, which is not placed: about here; strength not recorded",
    "short": "Btry B, 10th F.A.",
    "commander": "",
    "type": "artillery",
@@ -14275,7 +14281,7 @@
   {
    "id": "bat_c",
    "side": "american",
-   "name": "Battery C, 10th Field Artillery, near the crest at the north-west edge of Saint-Eug\u00e8ne: four 75s (about 150)",
+   "name": "Battery C, 10th Field Artillery, near the crest at the north-west edge of Saint-Eug\u00e8ne: four 75s, strength not recorded",
    "short": "Btry C, 10th F.A.",
    "commander": "",
    "type": "artillery",
@@ -14973,7 +14979,7 @@
    "id": "g6_1",
    "side": "german",
    "name": "A battalion of Grenadier Regiment 6, 10th Division, crossing west of M\u00e9zy (about 650)",
-   "short": "I/6 Gren.",
+   "short": "6th Gren.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -15053,33 +15059,41 @@
      "state": "retreat"
     },
     {
-     "t": "04:27:25",
+     "t": "04:39:57",
      "x": -1300,
      "y": 1700,
      "h": 303
     },
     {
-     "t": "04:29:13",
+     "t": "04:51",
      "x": -1400,
      "y": 1765,
      "h": 303,
      "state": "column"
     },
     {
-     "t": "04:30:13",
+     "t": "04:52",
      "x": -1400,
      "y": 1765,
      "h": 0,
      "state": "column"
     },
     {
-     "t": "04:32:01",
+     "t": "05:00",
      "x": -1400,
      "y": 1885,
-     "h": 33
+     "h": 0,
+     "state": "column"
     },
     {
-     "t": "04:36:12",
+     "t": "05:01",
+     "x": -1400,
+     "y": 1885,
+     "h": 33,
+     "state": "column"
+    },
+    {
+     "t": "05:05:11",
      "x": -1250,
      "y": 2120,
      "h": 0,
@@ -15087,7 +15101,7 @@
      "strength": 300
     },
     {
-     "t": "04:41:12",
+     "t": "05:10:11",
      "x": -1250,
      "y": 2120,
      "state": "hidden"
@@ -15098,7 +15112,7 @@
    "id": "g6_2",
    "side": "german",
    "name": "A battalion of Grenadier Regiment 6, 10th Division, crossing north-east of M\u00e9zy before Company G (about 650)",
-   "short": "II/6 Gren.",
+   "short": "6th Gren.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -15171,33 +15185,41 @@
      "state": "retreat"
     },
     {
-     "t": "04:21:29",
+     "t": "04:42:09",
      "x": -780,
      "y": 1700,
      "h": 14
     },
     {
-     "t": "04:23:20",
+     "t": "04:51",
      "x": -750,
      "y": 1820,
      "h": 14,
      "state": "column"
     },
     {
-     "t": "04:24:20",
+     "t": "04:52",
      "x": -750,
      "y": 1820,
      "h": 0,
      "state": "column"
     },
     {
-     "t": "04:26:04",
+     "t": "05:00",
      "x": -750,
      "y": 1935,
-     "h": 347
+     "h": 0,
+     "state": "column"
     },
     {
-     "t": "04:29:22",
+     "t": "05:01",
+     "x": -750,
+     "y": 1935,
+     "h": 347,
+     "state": "column"
+    },
+    {
+     "t": "05:04:19",
      "x": -800,
      "y": 2150,
      "h": 0,
@@ -15205,7 +15227,7 @@
      "strength": 200
     },
     {
-     "t": "04:34:22",
+     "t": "05:09:19",
      "x": -800,
      "y": 2150,
      "state": "hidden"
@@ -15216,7 +15238,7 @@
    "id": "g6_3",
    "side": "german",
    "name": "A battalion of Grenadier Regiment 6, 10th Division (about 650)",
-   "short": "III/6 Gren.",
+   "short": "6th Gren.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -15289,33 +15311,41 @@
      "state": "retreat"
     },
     {
-     "t": "04:26:07",
+     "t": "04:41:37",
      "x": -620,
      "y": 1700,
      "h": 313
     },
     {
-     "t": "04:28:46",
+     "t": "04:51",
      "x": -750,
      "y": 1820,
      "h": 313,
      "state": "column"
     },
     {
-     "t": "04:29:46",
+     "t": "04:52",
      "x": -750,
      "y": 1820,
      "h": 0,
      "state": "column"
     },
     {
-     "t": "04:31:30",
+     "t": "05:00",
      "x": -750,
      "y": 1935,
-     "h": 25
+     "h": 0,
+     "state": "column"
     },
     {
-     "t": "04:35:03",
+     "t": "05:01",
+     "x": -750,
+     "y": 1935,
+     "h": 25,
+     "state": "column"
+    },
+    {
+     "t": "05:04:33",
      "x": -650,
      "y": 2150,
      "h": 0,
@@ -15323,7 +15353,7 @@
      "strength": 250
     },
     {
-     "t": "04:40:03",
+     "t": "05:09:33",
      "x": -650,
      "y": 2150,
      "state": "hidden"
@@ -16689,7 +16719,7 @@
    "id": "g175_1",
    "side": "german",
    "name": "A battalion of Infantry Regiment 175, 36th Division (about 650)",
-   "short": "I/175",
+   "short": "175th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -16856,7 +16886,7 @@
    "id": "g175_2",
    "side": "german",
    "name": "A battalion of Infantry Regiment 175, 36th Division (about 650)",
-   "short": "II/175",
+   "short": "175th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -17043,7 +17073,7 @@
    "id": "g175_3",
    "side": "german",
    "name": "A battalion of Infantry Regiment 175, 36th Division (about 650)",
-   "short": "III/175",
+   "short": "175th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -17165,7 +17195,7 @@
    "id": "g128_1",
    "side": "german",
    "name": "A battalion of Infantry Regiment 128, 36th Division, against the French (about 650)",
-   "short": "I/128",
+   "short": "128th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -17279,7 +17309,7 @@
    "id": "g128_2",
    "side": "german",
    "name": "A battalion of Infantry Regiment 128, 36th Division (about 650)",
-   "short": "II/128",
+   "short": "128th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -17368,7 +17398,7 @@
    "id": "g128_3",
    "side": "german",
    "name": "A battalion of Infantry Regiment 128, 36th Division (about 650)",
-   "short": "III/128",
+   "short": "128th I.R.",
    "commander": "",
    "type": "infantry",
    "strength": 650,
@@ -17564,7 +17594,7 @@
   {
    "t": "02:40",
    "title": "The grenadiers at M\u00e9zy",
-   "text": "Grenadier Regiment 6 crosses on both sides of M\u00e9zy, on the front of Company G, 38th, and Company C, 30th, in boats and on a light floating footbridge before Company G. It is on the south bank by 2.40 and takes most of M\u00e9zy before dawn. Half of each river company of the 38th is on the bank and half on the railway; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. At three McAlexander tells the brigade: 'No rifle fire thus far. Hvy. shelling from midnight on. All wire communications cut.' By 3.30 the grenadiers lie at the foot of the railway fill east of the station. Company G's second platoon, Lieutenant Mercer M. Phillips, killed, is fought out to a man; its third and fourth hold the forward edge.",
+   "text": "Grenadier Regiment 6 crosses on both sides of M\u00e9zy, on the front of Company G, 38th, and Company C, 30th, in boats and on a light floating footbridge before Company G. It is on the south bank by 2.40 and takes most of M\u00e9zy before dawn. Company G has one platoon of its four on the river bank, and Companies H and E two each; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. At three McAlexander tells the brigade: 'No rifle fire thus far. Hvy. shelling from midnight on. All wire communications cut.' By 3.30 the grenadiers lie at the foot of the railway fill east of the station. Company G's second platoon, Lieutenant Mercer M. Phillips, killed, is fought out to a man; its third and fourth hold the forward edge.",
    "at": [
     -900,
     1600
