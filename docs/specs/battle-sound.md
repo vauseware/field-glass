@@ -344,6 +344,14 @@ Dave chose on 2026-11-15:
     Halifax tugs, labelled.
 17. Sidi Bou Zid is the first battle the mix is tuned on.
 
+Dave chose on 2026-11-28, after the first listen to Sidi Bou Zid:
+
+18. Less reverb. The reverb send is at most 20% for the most distant sound, and the tail falls 60 dB in
+    about 2 s.
+19. Aircraft have Doppler. A drone take plays as the flight going by, one sweep per crossing of the drawn
+    flight: its pitch falls through the crossing as for an aircraft at 110 m/s, its level swells to the
+    crossing, and it pans along the strike's heading. A fly-by take keeps the Doppler it was recorded with.
+
 ## Open: music
 
 Not decided. No AI-generated music. If music comes in, it plays in the opening shot and in quiet
