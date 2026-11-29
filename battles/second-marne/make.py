@@ -396,14 +396,14 @@ for id, p in (("g398_1", (-2720, 640)), ("g398_2", (-2560, 850)), ("g398_3", (-2
 appear("g5_1", "01:40", (0, 2400), 135); go("g5_1", "01:42", "02:05", [(230, 2000)], h=135, state="firing")
 at("g5_1", "03:30", strength=350); move("g5_1", "03:31", [(0, 2450)], h=315, state="retreat", moving="retreat"); hide("g5_1", "04:15")
 appear("g5_f", "01:40", (500, 3000), 150, strength=450); go("g5_f", "01:42", "02:25", over('fus'), state="column", strength=400)
-go("g5_f", "02:26", "02:45", [(880, 2600)], h=110, state="firing"); fire("fr131_1", "02:20", "03:10")
+go("g5_f", "02:26", "02:45", [(880, 2600)], h=110, state="firing"); fire("fr131_1", "02:20", "03:45")
 go("g5_f", "02:50", "03:05", [(1080, 2620)], h=90, state="firing", strength=380)
 appear("g5_2", "02:20", (420, 3120), 150); go("g5_2", "02:22", "03:00", over('fus'), state="column"); go("g5_2", "03:01", "03:25", [(1000, 2560)], h=150, state="line")
 # Infantry Regiment 175 over the east side of the loop on schedule, on its start line between Varennes and Reuilly before 3.50
 for id, (t0, t1), p in (("g175_1", ("01:50", "02:15"), (1900, 1500)), ("g175_2", ("02:15", "02:40"), (2250, 1150)), ("g175_3", ("02:40", "03:05"), (2600, 760))):
     appear(id, plus(t0, -30), AT_START[id][0], 250); go(id, plus(t0, -28), t0, [X['r175'][0]], state="column"); go(id, plus(t0, 1), t1, [X['r175'][1]], state="column")
     move(id, plus(t1, 1), [p], h=220)
-fire("fr131_3", "02:00", "03:05")
+fire("fr131_3", "02:00", "03:45")
 # Infantry Regiment 128 against the French and the Pennsylvania companies, in twenty-man boats
 appear("g128_1", "01:50", (3350, 1100), 210); go("g128_1", "01:52", "02:30", [(3170, 600)] + over('r128'), state="column"); go("g128_1", "02:31", "02:50", [(2950, 330)], h=240, state="firing")
 appear("g128_2", "01:55", (3800, 800), 200); go("g128_2", "01:57", "02:40", over('passy'), state="column"); go("g128_2", "02:41", "02:55", [(3650, -20)], h=230, state="firing")
@@ -413,9 +413,9 @@ for id in ("l109", "m109", "b110"): fire(id, "02:45", "07:30", strength=110)
 
 # ---- 03:50 to 05:00: the barrage moves; the French go; the grenadiers thrown back ----
 # the French 131st off the railway, south and south-east over the ridge, gone from the centre by six; no record where it stopped
-move("fr131_1", "03:15", [(1250, 1750), (1750, 600), (2350, -900), (2700, -2300)], moving="retreat"); hide("fr131_1", "06:00")
-move("fr131_2", "03:30", [(1800, 1900), (2350, 200), (2750, -1700)], moving="retreat"); hide("fr131_2", "06:00")
-move("fr131_3", "03:10", [(2500, 1500), (2800, -300), (3050, -2100)], moving="retreat"); hide("fr131_3", "06:00")
+move("fr131_1", "03:50", [(1250, 1750), (1750, 600), (2350, -900), (2700, -2300)], moving="retreat"); hide("fr131_1", "06:00")
+move("fr131_2", "03:50", [(1800, 1900), (2350, 200), (2750, -1700)], moving="retreat"); hide("fr131_2", "06:00")
+move("fr131_3", "03:50", [(2500, 1500), (2800, -300), (3050, -2100)], moving="retreat"); hide("fr131_3", "06:00")
 move("fr125_1", "03:45", [(3000, -1500), (3300, -4450)], moving="retreat"); hide("fr125_1", "05:40")
 move("fr125_2", "03:45", [(3800, -1500), (3900, -4450)], moving="retreat"); hide("fr125_2", "05:40")
 # Infantry Regiment 47: the I Battalion over its bridge at four and stopped 200 m south of the river; the III scattered
@@ -614,7 +614,7 @@ CHAPTERS = [
      "At 2.50 the 36th Division puts all three battalions of the 175th in line and the 10th Landwehr Division's 372nd Infantry is ordered over the river at Passy.", [600, 300], 5500, 120, "2.20 p.m."),
     ("15:00", "The Bois d'Aigremont", "At three, by the Battle Monuments Commission, or one by the regiment's own history, the 1st Battalion, 7th Infantry, attacks from Grèves farm through the Bois d'Aigremont toward Fossoy and Mézy. Shellfire breaks it up in the wood; Captain Newell B. Fiske is killed at the head of Company B, and two companies reach Fossoy after dark. "
      "All afternoon the 36th Division attacks the 38th's right flank with three regiments in line, and cannot take the west slope of the high ridge south of Varennes. "
-     "Company M faces east toward Les Étangs farm and beats off an attack when the French lose the farm; Company L fights in the ravine east of Launay.", [-2100, -2200], 4000, 120, "3 p.m."),
+     "Company M faces east toward Les Étangs farm and beats off an attack when the French lose the farm; Company L fights in the ravine east of Launay.", [-1950, -3000], 2000, 120, "3 p.m."),
     ("16:30", "Off the river", "About 4.30 the 38th's river companies come away in two groups at once. Company H, then Company G, go south along the Surmelin to the stream near Paroy, with the 30th's detachment and Stokes mortars, which have held the southern outskirts of Mézy against the 47th until now. "
      "Company E goes up the slope east of Moulins to B and F. By now the regiment has fought on its front and both flanks. "
      "Late in the afternoon Company A, 30th, leaves its wood for the reserve, and the Aqueduct Line in the 30th's sector is empty.", [0, 500], 4000, 60, "about 4.30 p.m."),

@@ -14554,43 +14554,43 @@
      "state": "firing"
     },
     {
-     "t": "03:10",
+     "t": "03:45",
      "x": 820,
      "y": 2300,
      "state": "line"
     },
     {
-     "t": "03:14",
+     "t": "03:49",
      "x": 820,
      "y": 2300
     },
     {
-     "t": "03:15",
+     "t": "03:50",
      "x": 820,
      "y": 2300,
      "h": 142,
      "state": "retreat"
     },
     {
-     "t": "03:25:28",
+     "t": "04:00:28",
      "x": 1250,
      "y": 1750,
      "h": 157
     },
     {
-     "t": "03:44:17",
+     "t": "04:19:17",
      "x": 1750,
      "y": 600,
      "h": 158
     },
     {
-     "t": "04:08:31",
+     "t": "04:43:31",
      "x": 2350,
      "y": -900,
      "h": 166
     },
     {
-     "t": "04:30:10",
+     "t": "05:05:10",
      "x": 2700,
      "y": -2300,
      "h": 166,
@@ -14621,31 +14621,31 @@
      "state": "line"
     },
     {
-     "t": "03:29",
+     "t": "03:49",
      "x": 1500,
      "y": 2760
     },
     {
-     "t": "03:30",
+     "t": "03:50",
      "x": 1500,
      "y": 2760,
      "h": 161,
      "state": "retreat"
     },
     {
-     "t": "03:43:40",
+     "t": "04:03:40",
      "x": 1800,
      "y": 1900,
      "h": 162
     },
     {
-     "t": "04:10:28",
+     "t": "04:30:28",
      "x": 2350,
      "y": 200,
      "h": 168
     },
     {
-     "t": "04:39:35",
+     "t": "04:59:35",
      "x": 2750,
      "y": -1700,
      "h": 168,
@@ -14687,37 +14687,37 @@
      "state": "firing"
     },
     {
-     "t": "03:05",
+     "t": "03:45",
      "x": 2380,
      "y": 2380,
      "state": "line"
     },
     {
-     "t": "03:09",
+     "t": "03:49",
      "x": 2380,
      "y": 2380
     },
     {
-     "t": "03:10",
+     "t": "03:50",
      "x": 2380,
      "y": 2380,
      "h": 172,
      "state": "retreat"
     },
     {
-     "t": "03:23:19",
+     "t": "04:03:19",
      "x": 2500,
      "y": 1500,
      "h": 171
     },
     {
-     "t": "03:50:42",
+     "t": "04:30:42",
      "x": 2800,
      "y": -300,
      "h": 172
     },
     {
-     "t": "04:17:57",
+     "t": "04:57:57",
      "x": 3050,
      "y": -2100,
      "h": 172,
@@ -17734,10 +17734,10 @@
    "title": "The Bois d'Aigremont",
    "text": "At three, by the Battle Monuments Commission, or one by the regiment's own history, the 1st Battalion, 7th Infantry, attacks from Gr\u00e8ves farm through the Bois d'Aigremont toward Fossoy and M\u00e9zy. Shellfire breaks it up in the wood; Captain Newell B. Fiske is killed at the head of Company B, and two companies reach Fossoy after dark. All afternoon the 36th Division attacks the 38th's right flank with three regiments in line, and cannot take the west slope of the high ridge south of Varennes. Company M faces east toward Les \u00c9tangs farm and beats off an attack when the French lose the farm; Company L fights in the ravine east of Launay.",
    "at": [
-    -2200,
-    -1600
+    -1950,
+    -3000
    ],
-   "view": 4000,
+   "view": 2000,
    "speed": 120,
    "when": "3 p.m."
   },
