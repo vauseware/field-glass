@@ -1,0 +1,391 @@
+# Builds battles/second-marne/battle.json. Run from the repo root: python3 battles/second-marne/make.py
+# Local metres from 49.0550N 3.5200E (x east, y north). The 9 km square holds the east half of the US 3rd Division's
+# front on 15 July 1918: Mézy, Moulins and the Surmelin valley, the Moulins ridge, the Jaulgonne loop of the Marne, the
+# Bois d'Aigremont and Fossoy, Gland on the west edge and Sauvigny on the east. Places are the research note's anchor
+# table (OpenStreetMap, the IGN gazetteer, the IGN 1:50,000 map of about 1950), kept in latitude and longitude and
+# converted once; lines are the note's, in local metres. Every place the note gives at 200 m or worse is labelled
+# "about here". The Marne is OpenStreetMap's six riverbank ways and the woods are the OpenStreetMap woods the note keeps
+# (osm.json, from fetch_osm.py). Clock times are Allied (French) summer time, GMT+1; German times are an hour ahead.
+import json, math, re
+
+HERE = "battles/second-marne/"
+LAT0, LON0 = 49.0550, 3.5200
+KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
+def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
+HALF_EXTENT = 4500
+WATER = 50  # below the DEM's lowest cell (54 m): the river's surface and the flood plain differ by a few metres, so the Marne is a polygon
+
+# ---- terrain ----
+T = json.load(open(HERE + "terrain.json"))
+COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
+assert HALF == HALF_EXTENT, "terrain.json is not the battle's extent"
+Z = [round(max(v, 0.1), 2) for v in T["z"]]  # the page reads exactly 0 as missing data; this DEM has none
+if Z != T["z"]: T["z"] = Z; json.dump(T, open(HERE + "terrain.json", "w"), separators=(",", ":"))
+def z(x, y):
+    c, r = int((x + HALF) / SP), int((HALF - y) / SP)
+    return T["z"][r * COLS + c] if 0 <= c < COLS and 0 <= r < COLS else None
+def inside(x, y, poly):
+    c = False
+    for i in range(len(poly)):
+        (xa, ya), (xb, yb) = poly[i], poly[i - 1]
+        if (ya > y) != (yb > y) and x < xa + (xb - xa) * (y - ya) / (yb - ya): c = not c
+    return c
+
+# ---- OpenStreetMap (ODbL): the Marne and the woods ----
+O = json.load(open(HERE + "osm.json"))
+RIVER = [[tuple(p) for p in r["poly"]] for r in O["river"]]
+RBOX = [(min(x for x, _ in r), max(x for x, _ in r), min(y for _, y in r), max(y for _, y in r)) for r in RIVER]
+def wet(p): return any(b[0] <= p[0] <= b[1] and b[2] <= p[1] <= b[3] and inside(*p, r) for b, r in zip(RBOX, RIVER))
+def on_map(p, margin=0): return max(map(abs, p)) < HALF_EXTENT - margin
+def on_land(p): return on_map(p) and z(*p) is not None and z(*p) > WATER and not wet(p)
+# The woods the note keeps (its section 1.5): the plateau woods (the Bois d'Aigremont block, the Moulins ridge from Moulin
+# Ruiné through the Bois Brûlé to Les Étangs and the Bois de Condé, the Bois de la Jute), the north-bank woods above
+# Chartèves and Jaulgonne, the slope woods north of the Paris-Metz road (north-west of Crézancy, the Bois de Bressay,
+# east of Fossoy, east of Le Ru Chailly), and the strip between the river and the railway west of Mézy. The rest of
+# OpenStreetMap's woods on the valley floor are post-war plantations and the gravel pits are not drawn.
+KEEP = {"r283776.0", "r18169111.2", "r13415309.0",  # Moulins ridge and Bois de Condé; Bois d'Aigremont block; Jaulgonne and Chartèves woods
+        "w42126700", "w382828717", "w1204246486", "w167609465",  # north-west of Crézancy; Bois de Bressay; the two woods east of Fossoy
+        "w1204246483", "w1328095267", "w1328095268",  # the wood east of Le Ru Chailly (Company A, 30th)
+        "w1204965495", "w1204965496", "w1204965498", "w1204965499", "w1204965501"}  # west of Mézy, river to railway
+WOODS = {w["id"]: [tuple(p) for p in w["poly"]] for w in O["woods"] if w["id"] in KEEP}
+assert set(WOODS) == KEEP, KEEP - set(WOODS)
+
+# ---- places (WGS84), from the note's anchor table ----
+PLACES = {
+    'mezy': (49.06904, 3.50571), 'station': (49.06670, 3.50602), 'tuileries': (49.06613, 3.50442), 'moulins': (49.06073, 3.52139),
+    'moulins_br': (49.05997, 3.51641), 'moulin_ruine': (49.0613, 3.5361), 'h219': (49.0630, 3.5463), 'f_trench': (49.0617, 3.5262),
+    'mouth': (49.0689, 3.5200), 'right38': (49.0730, 3.5262), 'varennes': (49.07296, 3.54100), 'v_station': (49.07897, 3.53536),
+    'j_bridge': (49.07685, 3.53173), 'jaulgonne': (49.08839, 3.53223), 'courtemont': (49.07262, 3.55083), 'barzy': (49.08620, 3.55234),
+    'marcilly': (49.08017, 3.55929), 'reuilly': (49.05866, 3.56016), 'passy': (49.06058, 3.57126), 'sauvigny': (49.05429, 3.57606),
+    'crezancy': (49.04755, 3.51044), 'paroy': (49.04835, 3.52320), 'launay': (49.04448, 3.52745), 'chanet': (49.03268, 3.52080),
+    'connigis': (49.03165, 3.53076), 'connigis_ch': (49.03391, 3.53182), 'st_eugene': (49.02257, 3.53167), 'mousset': (49.02195, 3.52709),
+    'janvier': (49.03262, 3.55005), 'etangs': (49.04140, 3.54942), 'jute': (49.02527, 3.51462), 'brule': (49.05550, 3.54045),
+    'fossoy': (49.04895, 3.48070), 'ru_chailly': (49.05782, 3.48370), 'bretonnerie': (49.05347, 3.48834), 'herbennerie': (49.04253, 3.47475),
+    'rocq': (49.03377, 3.48281), 'aigremont': (49.03965, 3.49136), 'greves': (49.02088, 3.49542), 'gland': (49.04830, 3.46293),
+    'msp': (49.07575, 3.49072), 'msp_bridge': (49.0728, 3.4958), 'island_e': (49.0724, 3.4890), 'island_mezy': (49.0725, 3.5053),
+    'chartevès': (49.07450, 3.50607), 'crossroads': (49.0614, 3.5026), 'bressay': (49.0554, 3.5089), 'nw_crezancy': (49.0538, 3.5023),
+    'e_fossoy': (49.0512, 3.4957), 'e_ru_chailly': (49.0563, 3.4926), 'conde': (49.0338, 3.5770), 'charmes': (49.01837, 3.46225),
+}
+P = {k: M(*v) for k, v in PLACES.items()}
+def off(p, dx=0, dy=0): return (round(p[0] + dx), round(p[1] + dy))
+
+# ---- lines (local metres, from the note's section 1.3; OpenStreetMap simplified to about 60 m) ----
+MARNE = [(-4500, -1270), (-3910, -1217), (-3512, -661), (-3181, 224), (-3118, 581), (-2585, 1722), (-2389, 1896), (-1997, 1976), (-1421, 1811),
+         (-1242, 1889), (-557, 1859), (0, 1545), (205, 1595), (542, 2098), (856, 3223), (1304, 3506), (1485, 3529), (2130, 3315), (2483, 2848),
+         (2833, 1730), (2998, 681), (3233, 354), (4005, 85), (4500, 250)]  # the centre line, for crossings
+SURMELIN = [(0, 1545), (-96, 646), (-253, 569), (-299, 355), (-34, -387), (0, -946), (245, -2034), (676, -2800), (734, -3316), (1087, -3467), (2525, -4504)]
+RAIL = [(-4500, -1410), (-3728, -1245), (-3198, -721), (-2840, 485), (-2390, 1047), (-1616, 1361), (-493, 1193), (32, 1295), (481, 1665), (934, 2516),
+        (1499, 2803), (2034, 2734), (2463, 2385), (2613, 2052), (2884, 690), (3305, 185), (4062, 44), (4500, 170)]
+BRANCH = [(-777, 1235), (-461, 934), (-154, -1356), (595, -2833), (728, -3372)]
+PARIS_METZ = [(-4500, -1610), (-3202, -1423), (-2719, -982), (-1939, -669), (52, -580), (76, 545), (268, 1079), (612, 1505), (1673, 1994), (2165, 1979),
+              (2595, 809), (2580, 493), (3113, -222), (4012, -672), (4500, -450)]
+D4_MEZY = [(-789, -625), (-880, 35), (-1266, 713), (-1135, 1448), (-1758, 1734)]
+RU_CHAILLY_RD = [P['ru_chailly'], (-1900, 500), (-1266, 713), (-700, 620), P['moulins_br']]  # from M50, through the crossroads to the Moulins bridge
+D4_SOUTH = [(-757, -616), (-106, -2310), (410, -2650), (628, -3395)]
+D85 = [(60, -575), (328, -623), (926, -2524)]
+D3_NORTH = [(-4500, -900), (-3490, -83), (-2701, 1703), (-2276, 2183), (-1838, 2244)]
+CHARTEVES_RD = [(-1354, 2329), (53, 2109), (854, 3635)]
+RAIL_LINE = [(-2840, 485), (-2390, 1047), (-1616, 1361), (-493, 1193), (32, 1295), (481, 1665)]  # the outpost zone's main line, on the fill
+AQ_7 = [(-3281, -1711), (-2611, -987)]  # the Aqueduct Line, three traces the note derives from the places ABMC names on it, ±300 m
+AQ_30 = [(-2200, 100), (-1300, -50), (-800, 150)]
+AQ_38 = [(-300, 300), (100, 450), (500, 650), (900, 720)]
+WOODS_LINE = [P['janvier'], P['connigis_ch'], P['chanet'], (-900, -2000), (-2000, -1400), P['rocq'], P['charmes']]  # ±400 m
+F_TRENCH = [(350, 950), (500, 550)]  # Company F's echelon, facing east, ±200 m
+
+# ---- fields: all the open ground, in farm-sized parcels that each take their own furrows (after Belleau Wood) ----
+def hashf(i, j, s=0): return ((i * 73856093 ^ j * 19349663 ^ s * 83492791) & 0xffff) / 0xffff
+CELL, PARCEL, NP = 50, 900, 6
+SEEDS = {(i, j): (i * PARCEL + (hashf(i, j, 1) - 0.5) * PARCEL * 0.8, j * PARCEL + (hashf(i, j, 2) - 0.5) * PARCEL * 0.8) for i in range(-NP, NP + 1) for j in range(-NP, NP + 1)}
+def parcel(x, y): return min(SEEDS, key=lambda k: math.hypot(SEEDS[k][0] - x, SEEDS[k][1] - y))
+WBOX = {k: (min(x for x, _ in w), max(x for x, _ in w), min(y for _, y in w), max(y for _, y in w)) for k, w in WOODS.items()}
+def in_wood(p): return any(b[0] <= p[0] <= b[1] and b[2] <= p[1] <= b[3] and inside(*p, WOODS[k]) for k, b in WBOX.items())
+N = 2 * HALF_EXTENT // CELL
+cells = {}
+for j in range(N):
+    for i in range(N):
+        x, y = -HALF_EXTENT + (i + 0.5) * CELL, -HALF_EXTENT + (j + 0.5) * CELL
+        if not in_wood((x, y)): cells.setdefault(parcel(x, y), set()).add((i, j))
+def area(r): return sum(r[i][0] * r[(i + 1) % len(r)][1] - r[(i + 1) % len(r)][0] * r[i][1] for i in range(len(r))) / 2
+def dp(pts, tol):
+    if len(pts) < 3: return pts
+    (x0, y0), (x1, y1) = pts[0], pts[-1]; Ln = math.hypot(x1 - x0, y1 - y0) or 1
+    dist = [abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0)) / Ln for x, y in pts]
+    k = max(range(len(pts)), key=dist.__getitem__)
+    return [pts[0], pts[-1]] if dist[k] <= tol else dp(pts[:k + 1], tol)[:-1] + dp(pts[k:], tol)
+def rings(S):  # boundary edges with the open cell on the left, linked into loops: outer rings run anticlockwise, holes clockwise
+    E = {}
+    for i, j in S:
+        for (di, dj), e0, e1 in (((0, -1), (i, j), (i + 1, j)), ((1, 0), (i + 1, j), (i + 1, j + 1)), ((0, 1), (i + 1, j + 1), (i, j + 1)), ((-1, 0), (i, j + 1), (i, j))):
+            if (i + di, j + dj) not in S: E.setdefault(e0, []).append(e1)
+    out = []
+    while E:
+        s = next(iter(E)); ring = [s]; p = s
+        while True:
+            q = E[p].pop()
+            if not E[p]: del E[p]
+            if q == s: break
+            ring.append(q); p = q
+        r = [(-HALF_EXTENT + u * CELL, -HALF_EXTENT + v * CELL) for u, v in ring]
+        k = max(range(len(r)), key=lambda n: math.hypot(r[n][0] - r[0][0], r[n][1] - r[0][1]))
+        out.append(dp(r[:k + 1], 30)[:-1] + dp(r[k:] + [r[0]], 30)[:-1])
+    return out
+FIELDS = []
+for key in sorted(cells):
+    rs = rings(cells[key]); outer = [r for r in rs if area(r) > 20000]
+    for o in outer:
+        for hole in (r for r in rs if area(r) < -10000 and inside(*r[0], o)):  # bridged in, so even-odd and non-zero fills both leave it out
+            k = min(range(len(o)), key=lambda n: math.hypot(o[n][0] - hole[0][0], o[n][1] - hole[0][1]))
+            o[:] = o[:k + 1] + hole + [hole[0]] + o[k:]
+        FIELDS.append([(round(x), round(y)) for x, y in o])
+
+# ---- the clock: 15 July 1918, Allied summer time ----
+def sec(t): h, m, *s = map(int, t.split(':')); return h * 3600 + m * 60 + (s[0] if s else 0)
+def fmt(s): s = int(round(s)); return f"{s // 3600:02d}:{s % 3600 // 60:02d}" + (f":{s % 60:02d}" if s % 60 else "")
+def plus(t, mins): return fmt(sec(t) + mins * 60)
+START, END = "00:00", "23:30"
+
+# ---- crossings: each a short span over the river, north bank first; a leg may cross the water only on one ----
+def ahead(p, h, d): r = math.radians(h); return (p[0] + d * math.sin(r), p[1] + d * math.cos(r))
+def span(c, h, pad=25):  # the stretch of water nearest c on the line through it along heading h, from bank to bank
+    wets = [d for d in range(-400, 401, 5) if wet(ahead(c, h, d))]
+    assert wets, (c, h, "no water on this line")
+    d0 = min(wets, key=abs); a = b = d0
+    while wet(ahead(c, h, a - 5)): a -= 5
+    while wet(ahead(c, h, b + 5)): b += 5
+    return [tuple(round(v) for v in ahead(c, h, d)) for d in (a - pad, b + pad)]  # [north bank, south bank]
+X = {  # the note's crossing places, all inferred (section 3.2), with the heading from the north bank to the south
+    'mezy_w': span((-1400, 1840), 180), 'mezy_e': span((-750, 1865), 180), 'r398': span((-2850, 1150), 115), 'i47': span(P['island_e'], 170),
+    'fus': span((780, 2700), 106), 'r175': span((2600, 2500), 253), 'r128': span((3140, 520), 234), 'passy': span((3700, 190), 199),
+}
+BRIDGES = list(X.values())
+def on_bridge(q): return any(math.dist(q, (a[0] + f / 20 * (b[0] - a[0]), a[1] + f / 20 * (b[1] - a[1]))) < 40 for a, b in BRIDGES for f in range(21))
+
+# ---- features ----
+def label(name, p, dx=0, dy=0, **kw): return dict(name=name, at=[round(p[0] + dx), round(p[1] + dy)], **kw)
+def line(type, name, pts, at=None, rot=0, **kw): return dict(type=type, name=name, pts=[list(map(round, p)) for p in pts], **(dict(at=list(at), rot=rot) if at else {}), **kw)
+features = [dict(type="water", poly=[list(p) for p in r]) for r in RIVER]
+features += [
+    line("creek", "the Surmelin", SURMELIN, at=(-330, -300), rot=-75),
+    line("road", "the Paris-Strasbourg railway", RAIL, at=(-3530, -890), rot=-50), line("road", "", BRANCH),
+    line("road", "the Paris-Metz road", PARIS_METZ, at=(-3600, -1530), rot=-8), line("road", "", D4_MEZY), line("road", "", RU_CHAILLY_RD),
+    line("road", "", D4_SOUTH), line("road", "", D85), line("road", "", D3_NORTH), line("road", "", CHARTEVES_RD),
+    line("trench", "the railway: the outpost zone's main line", RAIL_LINE, at=(-1900, 1190), rot=-22),
+    line("trench", "Aqueduct Line (about here)", AQ_7), line("trench", "Aqueduct Line (about here)", AQ_30, at=(-1600, -150), rot=5),
+    line("trench", "Aqueduct Line (about here)", AQ_38, at=(250, 380), rot=25),
+    line("trench", "Woods Line (about here)", WOODS_LINE, at=(-550, -2350), rot=-25), line("trench", "", F_TRENCH),
+]
+# the German bridges and ferries: shown from 01:50, when their building began; the 47th's bridge from 04:00
+features += [line("road", "", X['mezy_e'], **{"from": "02:10"}), line("road", "", X['i47'], **{"from": "03:55"})]
+LABELS = [
+    ("Mézy", P['mezy'], -60, 120), ("Mézy station", P['station'], 180, -70), ("Les Tuileries", P['tuileries'], -170, -60),
+    ("Moulins", P['moulins'], 190, -40), ("Crézancy", P['crezancy'], 0, -140), ("Paroy", P['paroy'], 160, -60), ("Launay", P['launay'], 170, -40),
+    ("Le Chanet", P['chanet'], 0, -110), ("Connigis", P['connigis'], 0, -130), ("Saint-Eugène", P['st_eugene'], 0, -130), ("Le Mousset", P['mousset'], -180, -60),
+    ("Janvier farm", P['janvier'], 0, -110), ("Les Étangs farm", P['etangs'], 0, 110), ("Fossoy", P['fossoy'], 0, -130),
+    ("Le Ru Chailly farm", P['ru_chailly'], -60, -110), ("La Bretonnerie", P['bretonnerie'], 120, -100), ("La Herbennerie", P['herbennerie'], 0, -110),
+    ("Le Rocq", P['rocq'], 0, -110), ("Grèves farm", P['greves'], 0, -110), ("Gland", P['gland'], 0, 120), ("Mont-Saint-Père", P['msp'], 0, 130),
+    ("Chartèves", P['chartevès'], 0, 120), ("Jaulgonne", P['jaulgonne'], 0, 130), ("Varennes", P['varennes'], 90, -110),
+    ("Varennes-Jaulgonne station", P['v_station'], 250, 60), ("Courtemont", P['courtemont'], 120, 100), ("Barzy-sur-Marne", P['barzy'], 0, 120),
+    ("Marcilly", P['marcilly'], 160, 60), ("Reuilly", P['reuilly'], 160, -60), ("Passy-sur-Marne", P['passy'], 0, 120), ("Sauvigny", P['sauvigny'], 0, -120),
+    ("Bois d'Aigremont", P['aigremont'], 0, -150), ("Bois de Bressay", P['bressay'], 120, -80), ("Bois de la Jute", P['jute'], 0, -100),
+    ("Bois Brûlé", P['brule'], 0, -100), ("Bois de Condé", P['conde'], -100, 150), ("Bois des Tuileries", (-1107, 876), 0, -90),
+    ("Moulin Ruiné (about here)", P['moulin_ruine'], 0, 110), ("Moulins ridge", P['h219'], 150, -260),
+]
+features += [label(n, p, dx, dy) for n, p, dx, dy in LABELS]
+WATER_LABELS = [  # names on the river itself
+    label("the Marne", (-3120, 380), rot=-70), label("the Marne", (1080, 3380), rot=-20), label("destroyed bridge", P['msp_bridge'], 0, 20),
+    label("boats (about here)", X['mezy_w'][0], 0, -40, **{"from": "01:50"}), label("footbridge (about here)", X['mezy_e'][0], 120, -40, **{"from": "02:10"}),
+    label("bridges and ferries (about here)", X['r398'][0], 30, 0, **{"from": "01:50"}), label("the 47th's bridge (about here)", X['i47'][0], -40, -40, **{"from": "03:55"}),
+    label("pontoons (about here)", X['fus'][0], 0, 0, **{"from": "02:00"}), label("boats (about here)", X['r175'][0], 0, 0, **{"from": "01:50"}),
+    label("boats (about here)", X['r128'][0], 0, 0, **{"from": "02:00"}),
+]
+features += WATER_LABELS
+for f in features:
+    if f.get("name") and "at" in f and f not in WATER_LABELS: assert on_land(f["at"]), (f["name"], f["at"], "a label in the water or off the map")
+    if "at" in f: assert on_map(f["at"], 100), (f.get("name"), f["at"], "a label off the map")
+SMOKE = []
+def smoke(what, at_, t0, t1, rate=8, spread=300): SMOKE.append(dict(type="smoke", at=list(map(round, at_)), rate=rate, spread=spread, **{"from": t0, "until": t1}))  # `what` is for the reader
+
+# ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
+# A rifle company is "about 250" [CMH]; German strengths are not recorded, so a battalion is drawn at about 650, the
+# note's figure. French battalions are about 600 [the note]. A battery of four 75s is about 150 men [the 10th Field
+# Artillery's 1,400 divided by nine batteries].
+R38, R30, R7 = "38th Infantry", "30th Infantry", "7th Infantry"
+OOB = [
+    # 38th Infantry, Col. Ulysses G. McAlexander: the Mézy station to the river 600 m west of Varennes, and south to Saint-Eugène
+    ("g38", "american", "Co. G", f"Company G, 2nd Battalion, {R38}: a platoon on the river bank, one on the forward edge of the railway fill, one behind it, one on the spur track (about 250)", "Capt. Jesse W. Wooldridge", "infantry", 250, {}),
+    ("h38", "american", "Co. H", f"Company H, 2nd Battalion, {R38}: two platoons on the bank, two on the railway (about 250)", "", "infantry", 250, {}),
+    ("e38", "american", "Co. E", f"Company E, 2nd Battalion, {R38}: two platoons on the bank, two on the railway, east of the Surmelin's mouth (about 250)", "Lt. Howard Ross", "infantry", 250, {}),
+    ("f38", "american", "Co. F", f"Company F, 2nd Battalion, {R38}: in echelon east of Moulins, facing east (about 250)", "Capt. Thomas C. Reid", "infantry", 250, {}),
+    ("b38", "american", "Co. B", f"Company B, 1st Battalion, {R38}: billeted in Paroy, 2 officers and 100 men out on working parties (about 250)", "Capt. William Freihoff", "infantry", 250, {}),
+    ("d38", "american", "Co. D", f"Company D, 1st Battalion, {R38}: billeted in Launay (about 250)", "Capt. Shelby Ledford", "infantry", 250, {}),
+    ("a38", "american", "Co. A, 38th", f"Company A, 1st Battalion, {R38}, with the 30th Infantry in the Bois d'Aigremont (about 250)", "1st Lt. J. B. White", "infantry", 250, {}),
+    ("c38", "american", "Co. C, 38th", f"Company C, 1st Battalion, {R38}, with the 30th Infantry in the Bois d'Aigremont (about 250)", "Capt. Hanon F. Combs", "infantry", 250, {}),
+    ("i38", "american", "Co. I", f"Company I, 3rd Battalion, {R38}: the Woods Line across the Surmelin valley (about 250)", "", "infantry", 250, {}),
+    ("k38", "american", "Co. K", f"Company K, 3rd Battalion, {R38}: the Woods Line across the Surmelin valley (about 250)", "Capt. R. G. Moss", "infantry", 250, {}),
+    ("l38", "american", "Co. L", f"Company L, 3rd Battalion, {R38}: in bivouac north-east of Connigis (about 250)", "1st Lt. F. L. Rodgers", "infantry", 250, {}),
+    ("m38", "american", "Co. M", f"Company M, 3rd Battalion, {R38}: in bivouac north-east of Connigis (about 250)", "Capt. R. G. Woodside", "infantry", 250, {}),
+    # 30th Infantry, Col. Edmund L. Butts: just north-west of Fossoy to the island opposite Mézy
+    ("b30", "american", "Co. B, 30th", f"Company B, 1st Battalion, {R30}: the outpost zone from Le Ru Chailly farm to the Mont-Saint-Père island (about 250)", "", "infantry", 250, {}),
+    ("c30", "american", "Co. C, 30th", f"Company C, 1st Battalion, {R30}: the outpost zone from the island to Mézy, less its platoon in Mézy (about 190); 1st Lt. James H. Gay brought about a hundred of them in", "1st Lt. James H. Gay", "infantry", 190, {}),
+    ("mezy30", "american", "Mézy detachment", f"A platoon of Company C, {R30}, in Mézy (about 60), with the Stokes mortar platoon (twelve men) and machine guns", "Lt. Winant (Stokes mortars)", "infantry", 72, {}),
+    ("a30", "american", "Co. A, 30th", f"Company A, 1st Battalion, {R30}: the Aqueduct Line in the wood east of Le Ru Chailly (about 250)", "", "infantry", 250, {}),
+    ("k30", "american", "Co. K, 30th", f"Company K, {R30}: the Aqueduct Line in the wood north-west of Crézancy (about 250)", "", "infantry", 250, {}),
+    ("d30", "american", "Co. D, 30th", f"Company D, 1st Battalion, {R30}: the Aqueduct Line in the woods north of Crézancy (about 250)", "", "infantry", 250, {}),
+    ("i30", "american", "Co. I, 30th", f"Company I, 3rd Battalion, {R30}: the Woods Line in the Bois d'Aigremont (about 250)", "", "infantry", 250, {}),
+    ("l30", "american", "Co. L, 30th", f"Company L, 3rd Battalion, {R30}: the Woods Line in the Bois d'Aigremont (about 250)", "", "infantry", 250, {}),
+    ("m30", "american", "Co. M, 30th", f"Company M, 3rd Battalion, {R30}: the Woods Line in the Bois d'Aigremont (about 250)", "", "infantry", 250, {}),
+    ("bn2_30", "american", "2/30th Inf.", f"2nd Battalion, {R30} (Companies E, F and H): the reserve, caught by the bombardment at the south edge of the Bois d'Aigremont on its way to relieve the 1st (about 750)", "Maj. Sylvester", "infantry", 750, {}),
+    ("g30", "american", "Co. G, 30th", f"Company G, 2nd Battalion, {R30} (about 250)", "", "infantry", 250, {}),
+    ("bn3_4", "american", "3/4th Inf.", "3rd Battalion, 4th Infantry, less Company I, attached to the 30th Infantry about 9 a.m. (about 750)", "", "infantry", 750, {}),
+    # 7th Infantry, Col. Thomas M. Anderson Jr.: opposite Gland to due west of La Bretonnerie
+    ("bn3_7", "american", "3/7th Inf.", f"3rd Battalion, {R7} (Companies M, L and I, less a platoon of I): the outpost zone, being relieved (about 690)", "", "infantry", 690, {}),
+    ("bn2_7", "american", "2/7th Inf.", f"2nd Battalion, {R7}, relieving the 3rd when the bombardment came, less a platoon of F (about 690)", "", "infantry", 690, {}),
+    ("plat7", "american", "Gray, Baker", f"A platoon of Company I and a platoon of Company F, {R7}, on the railway by Le Ru Chailly (about 120)", "2nd Lts. E. W. Gray and A. H. Baker", "infantry", 120, {}),
+    ("dk7", "american", "Cos. D, K, 7th", f"Companies D and K, {R7}: the Aqueduct Line (about 500)", "", "infantry", 500, {}),
+    ("bn1_7", "american", "1/7th Inf.", f"1st Battalion, {R7} (Companies A, B and C), at Grèves farm (about 750)", "Capt. Newell B. Fiske, Company B (killed)", "infantry", 750, {}),
+    # 1st Battalion, 10th Field Artillery (75 mm), in support of the 38th
+    ("bat_a", "american", "Btry A, 10th F.A.", "Battery A, 10th Field Artillery, at Janvier farm: four 75s (about 150)", "", "artillery", 150, dict(guns=4)),
+    ("bat_b", "american", "Btry B, 10th F.A.", "Battery B, 10th Field Artillery, at Le Souvrien farm, which is not placed: about here (about 150)", "", "artillery", 150, dict(guns=4)),
+    ("bat_c", "american", "Btry C, 10th F.A.", "Battery C, 10th Field Artillery, near the crest at the north-west edge of Saint-Eugène: four 75s (about 150)", "", "artillery", 150, dict(guns=4)),
+    # 28th Division companies with the French, distributed by platoons in the railway trenches
+    ("l109", "american", "Co. L, 109th", "Company L, 109th Infantry, 28th Division, back of Courtemont-Varennes (about 250)", "Capt. James B. Cousart", "infantry", 250, dict(ranks=1)),
+    ("m109", "american", "Co. M, 109th", "Company M, 109th Infantry, 28th Division, below Passy-sur-Marne (about 250)", "Capt. Edward P. Mackey", "infantry", 250, dict(ranks=1)),
+    ("b110", "american", "Co. B, 110th", "Company B, 110th Infantry, 28th Division, near Sauvigny (about 250)", "Capt. William Fish", "infantry", 250, dict(ranks=1)),
+    # the French 125th Division, Gen. Antoine Diebold, on the 38th's right; and the 73rd Division's counter-attack
+    ("fr131_1", "french", "131st (Fr.)", "A battalion of the French 131st Infantry, 125th Division, on the railway in the Jaulgonne loop; where each battalion stood is not recorded (about 600)", "Gen. Antoine Diebold (division)", "infantry", 600, {}),
+    ("fr131_2", "french", "131st (Fr.)", "A battalion of the French 131st Infantry, 125th Division (about 600)", "", "infantry", 600, {}),
+    ("fr131_3", "french", "131st (Fr.)", "A battalion of the French 131st Infantry, 125th Division, by Courtemont (about 600)", "", "infantry", 600, {}),
+    ("fr125_1", "french", "125th Div. (Fr.)", "A battalion of a second regiment of the French 125th Division, by Reuilly; the regiment is not named in the sources read (about 600)", "", "infantry", 600, {}),
+    ("fr125_2", "french", "125th Div. (Fr.)", "A battalion of a second regiment of the French 125th Division, by Sauvigny (about 600)", "", "infantry", 600, {}),
+    ("fr73_1", "french", "73rd Div. (Fr.)", "The French 73rd Division's counter-attack; its regiments and start line are not recorded, drawn as two battalions (about 600)", "", "infantry", 600, {}),
+    ("fr73_2", "french", "73rd Div. (Fr.)", "The French 73rd Division's counter-attack (about 600)", "", "infantry", 600, {}),
+    # German XXIII Reserve Corps, Gen. von Kathen. 10th Division, west of the Surmelin
+    ("g6_1", "german", "I/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing west of Mézy (about 650)", "", "infantry", 650, {}),
+    ("g6_2", "german", "II/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division, crossing north-east of Mézy before Company G (about 650)", "", "infantry", 650, {}),
+    ("g6_3", "german", "III/6 Gren.", "A battalion of Grenadier Regiment 6, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g398_1", "german", "I/398", "1st Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g398_2", "german", "II/398", "2nd Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g398_3", "german", "III/398", "3rd Battalion, Infantry Regiment 398, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g47_1", "german", "I/47", "1st Battalion, Infantry Regiment 47, 10th Division (about 650)", "", "infantry", 650, {}),
+    ("g47_2", "german", "II/47", "2nd Battalion, Infantry Regiment 47, 10th Division (about 500)", "", "infantry", 500, {}),
+    ("g47_det", "german", "47th detachment", "A detachment of Infantry Regiment 47 taken on the railway west of Mézy and in the fields south of it: about 150 prisoners, a major among them", "", "infantry", 150, {}),
+    ("g47_3", "german", "III/47", "3rd Battalion, Infantry Regiment 47, 10th Division (about 650)", "", "infantry", 650, {}),
+    # 36th Division, east of the Surmelin
+    ("g5_1", "german", "I/5 Gren.", "I Battalion, Grenadier Regiment 5, 36th Division, on the right (about 650)", "", "infantry", 650, {}),
+    ("g5_f", "german", "Fus./5 Gren.", "Fusilier Battalion, Grenadier Regiment 5, 36th Division, on the left; two of its companies broken up before it crossed (about 650)", "", "infantry", 650, {}),
+    ("g5_2", "german", "II/5 Gren.", "II Battalion, Grenadier Regiment 5, 36th Division, following the Fusiliers (about 650)", "Rittmeister von Plehwe", "infantry", 650, {}),
+    ("g175_1", "german", "I/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g175_2", "german", "II/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g175_3", "german", "III/175", "A battalion of Infantry Regiment 175, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g128_1", "german", "I/128", "A battalion of Infantry Regiment 128, 36th Division, against the French (about 650)", "", "infantry", 650, {}),
+    ("g128_2", "german", "II/128", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g128_3", "german", "III/128", "A battalion of Infantry Regiment 128, 36th Division (about 650)", "", "infantry", 650, {}),
+    ("g372", "german", "372nd I.R.", "Infantry Regiment 372, 10th Landwehr Division, ordered over at Passy at 2.50 p.m.; drawn as one battalion (about 650)", "", "infantry", 650, {}),
+]
+BASE = {row[0]: row for row in OOB}
+assert len(BASE) == len(OOB)
+
+# ---- where each unit stands at midnight: ((x, y), heading, state) ----
+NB = "hidden"  # the Germans are hidden in the woods on the north bank until they come down to the river
+AT_START = {
+    "g38": ((-800, 1215), 0, "line"), "h38": ((-350, 1210), 0, "line"), "e38": ((240, 1460), 320, "line"), "f38": (P['f_trench'], 90, "line"),
+    "b38": (P['paroy'], 30, "line"), "d38": (P['launay'], 30, "line"), "a38": ((-1450, -1700), 20, "line"), "c38": ((-1150, -1800), 20, "line"),
+    "i38": ((350, -2420), 0, "line"), "k38": ((-250, -2400), 0, "line"), "l38": ((1100, -2250), 30, "line"), "m38": ((1350, -2150), 30, "line"),
+    "b30": ((-2560, 860), 305, "line"), "c30": ((-1600, 1640), 10, "line"), "mezy30": ((-1050, 1520), 0, "line"),
+    "a30": ((-2050, 180), 330, "line"), "k30": ((-1300, -80), 340, "line"), "d30": ((-820, 120), 350, "line"),
+    "i30": ((-2350, -1700), 340, "line"), "l30": ((-1150, -1900), 340, "line"), "m30": ((-1750, -1580), 340, "line"),
+    "bn2_30": ((-2400, -3300), 20, "column"), "g30": ((-2200, -3250), 20, "column"), "bn3_4": ((-4480, -1640), 80, "hidden"),
+    "bn3_7": ((-3560, -1020), 320, "line"), "bn2_7": ((-3180, -560), 300, "line"), "plat7": ((-2780, 560), 300, "line"),
+    "dk7": ((-2950, -1350), 320, "line"), "bn1_7": (off(P['greves'], 0, 60), 0, "line"),
+    "bat_a": (off(P['janvier'], 0, 60), 340, "line"), "bat_b": ((-500, -2250), 0, "line"), "bat_c": ((700, -3450), 0, "line"),
+    "l109": ((2660, 1600), 60, "line"), "m109": ((3700, 105), 10, "line"), "b110": ((4250, 70), 10, "line"),
+    "fr131_1": ((820, 2300), 290, "line"), "fr131_2": ((1500, 2760), 0, "line"), "fr131_3": ((2380, 2380), 50, "line"),
+    "fr125_1": ((2880, 600), 70, "line"), "fr125_2": ((3500, 160), 10, "line"), "fr73_1": ((1200, -3300), 30, "hidden"), "fr73_2": ((2300, -3000), 0, "hidden"),
+    "g6_1": (P['chartevès'], 180, NB), "g6_2": ((-850, 2250), 180, NB), "g6_3": ((-600, 2250), 180, NB),
+    "g398_1": ((-3350, 900), 115, NB), "g398_2": ((-3250, 1100), 115, NB), "g398_3": ((-3450, 1250), 115, NB),
+    "g47_1": (P['msp'], 170, NB), "g47_2": (P['msp'], 170, NB), "g47_det": (P['msp'], 170, NB), "g47_3": (P['msp'], 170, NB),
+    "g5_1": ((0, 2400), 135, NB), "g5_f": ((500, 3000), 110, NB), "g5_2": ((400, 3150), 110, NB),
+    "g175_1": (P['barzy'], 250, NB), "g175_2": (P['marcilly'], 250, NB), "g175_3": ((2700, 3200), 250, NB),
+    "g128_1": ((3350, 1100), 230, NB), "g128_2": ((3800, 800), 200, NB), "g128_3": ((4200, 650), 200, NB), "g372": (P['passy'], 200, NB),
+}
+assert set(AT_START) == set(BASE), set(AT_START) ^ set(BASE)
+
+# ---- movement ----
+KEYS = {}
+def K(t, p, **kw): return dict(t=t, x=round(p[0]), y=round(p[1]), **kw)
+def carried(id, f): return next((k[f] for k in reversed(KEYS.get(id, [])) if f in k), {"state": "line", "strength": BASE[id][6]}.get(f))
+def keys(id, ks):  # every leg starts where the unit stands, unless it is coming out of hiding
+    have = KEYS.setdefault(id, [])
+    if have and ks:
+        a, b = have[-1], ks[0]
+        assert sec(b["t"]) >= sec(a["t"]), (id, a["t"], b["t"], "a key before the last one: the unit is still on its way")
+        assert carried(id, "state") == "hidden" or (a["x"], a["y"]) == (b["x"], b["y"]), (id, a["t"], b["t"], "a leg must start where the unit stands")
+        if a["t"] == b["t"]: a.update({k: v for k, v in b.items() if k != "t"}); ks = ks[1:]
+    have += ks
+for id, (p, h, state) in AT_START.items(): keys(id, [K(START, p, h=h, state=state)])
+
+# ---- assemble and check ----
+for id in KEYS:
+    if carried(id, "state") != "hidden" and sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, (KEYS[id][-1]["x"], KEYS[id][-1]["y"]))])
+assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
+def frontage(type, extra, state, men):  # the width the page's shape() gives a unit's front, in metres
+    if type == "artillery": return extra.get("guns", 1) * 14
+    if state == "column": return 8
+    if state == "rout": return max(10, men * 0.25)
+    if state == "skirmish": return max(10, men * 2.5)
+    if extra.get("loose"): return max(10, men * 1.5)
+    return max(4, men / extra.get("ranks", 2) * 0.7)
+units, BAD = [], []
+TOP = {"infantry": 6, "artillery": 8}  # km/h, the fastest any leg may go
+for id, side, short, name, commander, type, strength, extra in OOB:
+    ks, state = KEYS[id], None
+    for a, b in zip(ks, ks[1:]):
+        state = a.get("state", state)
+        assert sec(b["t"]) > sec(a["t"]), (id, a["t"], b["t"])
+        if state == "hidden": continue
+        moved = (a["x"], a["y"]) != (b["x"], b["y"])
+        if moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600: BAD.append((id, a["t"], b["t"], "a march leg over three hours"))
+        kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
+        if kmh > TOP[type]: BAD.append((id, a["t"], b["t"], f"{kmh:.1f} km/h"))
+        wade = [q for f in (i / 20 for i in range(1, 20)) if not on_land(q := (a["x"] + f * (b["x"] - a["x"]), a["y"] + f * (b["y"] - a["y"]))) and not on_bridge(q)]
+        if wade: BAD.append((id, a["t"], b["t"], tuple(map(round, wade[0])), "a leg through the water"))
+    state, h, men = None, None, strength
+    for k in ks:  # the centre and both ends of the front stay on land at every key
+        state, h, men = k.get("state", state), k.get("h", h), k.get("strength", men)
+        if state == "hidden": continue
+        F = frontage(type, extra, state, men)
+        for o in (0, -F / 2, F / 2):
+            q = ahead((k["x"], k["y"]), (h + 90) % 360, o)
+            if not on_land(q) and not on_bridge(q): BAD.append((id, k["t"], (k["x"], k["y"]), state, round(o), "in the water or off the map"))
+    units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
+assert not BAD, "\n".join(map(str, BAD))
+
+# ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
+CHAPTERS = [
+    ("00:00", "Midnight on the Marne", "The US 3rd Division holds the south bank of the Marne from Château-Thierry to the Surmelin.", [0, 0], 9000, 60, "midnight"),
+]
+events = [dict(t=t, title=a, text=b, at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
+    s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
+    assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
+    assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
+    assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (SPEEDS)")
+    assert on_map(e["at"]) and e["view"] <= 2 * HALF_EXTENT, (e["title"], "a frame off the map")
+assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
+
+OUTCOME = {"result": "American defensive victory: the 3rd Division held the Surmelin valley and threw back the crossings in front of Mézy", "losses": [
+    ["american", "To come."], ["german", "To come."]]}
+SOURCES = ["Terrain: " + T["source"] + ", 30 m, sampled to 22.5 m.", O["source"]]
+battle = dict(
+    id="second-marne", name="Second Battle of the Marne", date="1918-07-15", dateText="15 July 1918",
+    place="Mézy and the Surmelin valley, east of Château-Thierry, Aisne, France",
+    origin=dict(lat=LAT0, lon=LON0), extent=2 * HALF_EXTENT, start=START, end=END, sunrise="04:57", sunset="20:46", speed=60, lapse=3600, menPerDot=10,
+    water=WATER, terrainExaggeration=2, contourInterval=10, trees=dict(density=0.006), fields=FIELDS, wind=dict(x=0.4, y=0.3), view=dict(x=0, y=0, width=2 * HALF_EXTENT),
+    sides=dict(american=dict(name="Americans (3rd Division, Dickman; four companies of the 28th Division)", color="#2a55a0", light="#7090c8", dark="#15305e"),
+               french=dict(name="French (125th and 73rd Divisions)", color="#6d8fb5", light="#a9c0dc", dark="#36506e"),
+               german=dict(name="Germans (XXIII Reserve Corps, von Kathen)", color="#4a4a42", light="#8c8c80", dark="#22221e")),
+    features=features + SMOKE, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
+)
+json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
+print(len(units), "units,", len(events), "events,", len(features), "features,", len(FIELDS), "fields,", len(WOODS), "woods")
+print("crossings:", X)
