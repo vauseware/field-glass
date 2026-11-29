@@ -290,7 +290,7 @@ OOB = [
     ("k5dg", "british", "5th Dragoon Guards", "5th Dragoon Guards (1st Cavalry Brigade)", "", "cavalry", 500, {}),
     ("k2", "british", "2nd Cavalry", "2nd Cavalry Brigade (1st Cavalry Division)", "Br.-Gen. A. Lawson", "cavalry", 1500, {}),
     # tanks (Tank Corps: IV Tank Brigade with the Canadians, V with the Australians), whippets and armoured cars
-    ("t5b", "british", "5th Tanks, B Coy", "B Company, 5th Tank Battalion: Mark V", "", "armor", 13, {}),
+    ("t5b", "british", "5th Tanks, B Coy", "B Company, 5th Tank Battalion: Mark V, 13 less the section of four that went with the French (not drawn)", "", "armor", 9, {}),
     ("t5a", "british", "5th Tanks, A Coy", "A Company, 5th Tank Battalion: Mark V", "", "armor", 14, {}),
     ("t5c", "british", "5th Tanks, C Coy", "C Company, 5th Tank Battalion: Mark V", "", "armor", 14, {}),
     ("t4", "british", "4th Tanks", "B and C Companies, 4th Tank Battalion: Mark V", "", "armor", 28, {}),
@@ -302,9 +302,11 @@ OOB = [
     ("t13", "british", "13th Tanks", "13th Tank Battalion: Mark V", "", "armor", 24, {}),
     ("tw15", "british", "2nd wave tanks", "2nd and 13th Tank Battalions, second wave, with the 15th Brigade: Mark V", "", "armor", 12, {}),
     ("tw8", "british", "2nd wave tanks", "2nd and 13th Tank Battalions, second wave, with the 8th Brigade: Mark V", "", "armor", 12, {}),
-    ("t8", "british", "8th Tanks", "8th Tank Battalion: Mark V", "", "armor", 24, {}),
+    ("t8", "british", "8th Tanks", "8th Tank Battalion: Mark V, with the 12th Brigade and the 13th and 14th Battalions", "", "armor", 18, {}),
+    ("t8b", "british", "8th Tanks", "8th Tank Battalion: the Mark V with the 15th Battalion", "", "armor", 6, {}),
     ("t15a", "british", "15th Tanks", "15th Tank Battalion, the half with the 5th Australian Division: Mark V*", "", "armor", 18, {}),
-    ("t15b", "british", "15th Tanks", "15th Tank Battalion, the half with the 4th Australian Division: Mark V*", "", "armor", 18, {}),
+    ("t15b", "british", "15th Tanks", "15th Tank Battalion: the nine Mark V* for the 48th Battalion", "", "armor", 9, {}),
+    ("t15c", "british", "15th Tanks", "15th Tank Battalion: the eight Mark V* for the 16th Battalion", "", "armor", 8, {}),
     ("t10c", "british", "10th Tanks, C Coy", "C Company, 10th Tank Battalion: Mark V", "", "armor", 12, {}),
     ("t10ab", "british", "10th Tanks, A and B", "A and B Companies, 10th Tank Battalion: Mark V", "", "armor", 24, {}),
     ("w3c", "british", "whippets", "3rd (Light) Tank Battalion: the whippets with the Canadian Cavalry Brigade", "", "armor", 14, {}),
@@ -319,6 +321,7 @@ OOB = [
     ("f153", "french", "153rd Division", "French 153rd Division, with two battalions of light tanks: its part on the map, in outline", "", "infantry", 2000, {}),
     # the German Second Army (Marwitz): north of the Somme
     ("g27", "german", "27th Div.", "27th (Württemberg) Division, fresh: a regiment's worth of it, the rest north of the map", "", "infantry", 2400, {}),
+    ("g43", "german", "43rd Reserve Division", "43rd Reserve Division (R.I.R. 201, 202, 203): its regiment still in line north of the Somme, at Sailly-Laurette, the III/137th marching to relieve it at zero", "", "infantry", 500, {}),
     ("g265", "german", "R.I.R. 265", "Reserve Infantry Regiment 265 (108th Division), north of the river since 6 August", "", "infantry", 1000, {}),
     ("gspur", "german", "the guns on the spur", "The batteries north of the Somme: the 8th Battery of F.A.R. 13 and at least eight more by Chipilly (one gun drawn for each)", "", "artillery", 400, dict(guns=8)),
     # south of the Somme: the line divisions, north to south
@@ -364,6 +367,7 @@ OOB = [
 BASE = {row[0]: row for row in OOB}
 assert len(BASE) == len(OOB), "a duplicate unit id"
 HEAVY = {id for id, *_ in OOB if id.startswith("t")}  # Mark V and Mark V*, slower than the whippets and the cars
+CARS = {"acn", "acs"}  # armoured cars on a road [GK]
 
 # ---- the clock: 8 August 1918, British summer time (GMT+1) ----
 def sec(t): h, m, *s = map(int, t.split(':')); return h * 3600 + m * 60 + (s[0] if s else 0)
@@ -418,7 +422,7 @@ def rout(id, t0, t1, pts, h=None, state="line"): go(id, t0, t1, pts, h=h, state=
 def give_up(id, t, gone=40): at(id, t, state="surrender"); hide(id, plus(t, gone))  # taken prisoner, then marched to the cages
 LOSS = {}  # id: [(t0, t1, men)], losses falling evenly over each span
 def lose(id, t0, t1, n): LOSS.setdefault(id, []).append((t0, t1, n))
-def smoke(name, at_, t0, t1, rate=8, spread=250): features.append(dict(type="smoke", name=name, at=list(map(round, at_)), rate=rate, spread=spread, **{"from": t0, "until": t1}))
+def smoke(what, at_, t0, t1, rate=8, spread=250): features.append(dict(type="smoke", at=list(map(round, at_)), rate=rate, spread=spread, **{"from": t0, "until": t1}))  # `what` is for the reader of this file; a named smoke would print a label
 def pose(id, t):
     ks = KEYS[id]; a = max((k for k in ks if sec(k["t"]) <= sec(t)), key=lambda k: sec(k["t"])); b = next((k for k in ks if sec(k["t"]) > sec(t)), None)
     if b is None: return (a["x"], a["y"])
@@ -429,8 +433,9 @@ def ahead_of(p, h, d): r = math.radians(h); return (round(p[0] + d * math.sin(r)
 def side_of(p, h, d): r = math.radians(h); return (round(p[0] + d * math.cos(r)), round(p[1] - d * math.sin(r)))  # d metres to the right
 def escort(tid, iid, t0, t1, ahead=200, right=0, state="line", every=10):  # a tank unit keeps station on its infantry
     times = sorted({sec(k["t"]) for k in KEYS[iid] if sec(t0) < sec(k["t"]) <= sec(t1)} | set(range(sec(t0) + every * 60, sec(t1), every * 60)) | {sec(t1)})
+    h = h_at(iid, t1)  # one heading for the offset, so a turn of the infantry does not swing the tanks sideways
     for s in times:
-        t = fmt(s); h = h_at(iid, t); p = side_of(ahead_of(pose(iid, t), h, ahead), h, right)
+        t = fmt(s); p = side_of(ahead_of(pose(iid, t), h, ahead), h, right)
         if math.dist(p, last(tid)) < 30: at(tid, t, h=h, state=state)
         else: go(tid, KEYS[tid][-1]["t"], t, [p], h=h, state=state, moving=state)
 for id in BASE: KEYS[id] = [K(START, (0, 0), h=0, state="hidden")]
@@ -451,9 +456,10 @@ for id, p, h, st in [
     ("b2_10", (-650, 7600), 95, "line"), ("b174", (-400, 8150), 95, "line"), ("b36", (-150, 8800), 95, "line"), ("b53", (150, 9400), 95, "line"),
     ("b173", (-1100, 8700), 95, "column"), ("b175", (-1600, 8300), 95, "column"),
     ("t5b", (-7350, -4050), 110, "column"), ("t5a", (-7861, -3095), 120, "column"), ("t5c", (-7600, -2650), 100, "column"),
-    ("t4", (-7650, -1000), 95, "column"), ("t14", (-5850, 700), 125, "column"), ("t2", (-4400, 2000), 120, "column"),
+    ("t4", (-7650, -1000), 95, "column"), ("t14", (-5850, 700), 125, "column"), ("t14b", (-6900, 700), 110, "column"), ("t2", (-4400, 2000), 120, "column"),
     ("t13", (-2750, 4550), 115, "column"), ("tw15", (-5800, 2050), 110, "column"), ("tw8", (-5650, 3500), 110, "column"),
-    ("t8", (-4300, 4950), 110, "column"), ("t15a", (-6200, 2700), 110, "column"), ("t15b", (-4900, 5300), 110, "column"),
+    ("t8", (-4300, 4950), 110, "column"), ("t8b", (-3800, 5650), 110, "column"), ("t15a", (-6200, 2700), 110, "column"),
+    ("t15b", (-4900, 5300), 110, "column"), ("t15c", (-4500, 6000), 110, "column"), ("g43", (450, 7700), 270, "line"),
     ("t10c", (-900, 7850), 95, "column"), ("t10ab", (-500, 9100), 95, "column"),
     ("f42a", (-7800, -5200), 100, "line"), ("f42b", (-8100, -6400), 100, "line"),
     ("g27", (1100, 9450), 265, "line"), ("g265", (500, 7950), 280, "line"), ("gspur", (3900, 7700), 230, "line"),
@@ -466,6 +472,468 @@ for id, p, h, st in [
 ]: appear(id, START, p, h, st)
 
 # ==== MOVEMENTS ====
+# Section 3 of the note. A brigade is drawn as one block at the middle of what its battalions did, so a key is where
+# the brigade's weight was, to a few hundred metres. Times the note records are written beside the key; the rest are
+# placed between them at a walk [INF].
+def along(line, a, b):  # the stretch of a road between the points on it nearest a and b
+    def proj(p):
+        best = None
+        for i, (u, v) in enumerate(zip(line, line[1:])):
+            dx, dy = v[0] - u[0], v[1] - u[1]; f = max(0, min(1, ((p[0] - u[0]) * dx + (p[1] - u[1]) * dy) / (dx * dx + dy * dy or 1)))
+            q = (u[0] + f * dx, u[1] + f * dy)
+            if best is None or math.dist(p, q) < best[0]: best = (math.dist(p, q), i + f, q)
+        return best[1], best[2]
+    (sa, qa), (sb, qb) = proj(a), proj(b)
+    mid = [line[i] for i in range(math.floor(min(sa, sb)) + 1, math.ceil(max(sa, sb)))]
+    return [qa] + (mid if sa <= sb else mid[::-1]) + [qb]
+
+# ---- 3.30 to 4.20: the tapes in the mist ----
+# About 3.30 a German bombardment fell by the Villers-Bretonneux railway for three-quarters of an hour, covering a raid
+# ("Ernte") by I.R. 148 just south of the railway that found the trenches empty: 20 to 30 Australian casualties.
+fire("g148", "03:30", "04:15"); lose("a7", "03:30", "04:15", 15); lose("a15", "03:30", "04:15", 10)
+fire("g265", "03:40", "03:45")  # 3.40: the second bombardment, north of the Somme, about five minutes
+# B Company, 5th Tank Battalion, over the Luce at Thennes by 2.45: three ditched and one gassed on the way up. The tanks
+# began to move at 4.08 in second gear.
+lose("t5b", "03:35", "04:05", 4)
+
+# ---- 4.20: zero. The Canadian 3rd Division and the French ----
+# The 9th Canadian Brigade from the Hourges bridgehead: round the north of Rifle Wood by 5.30, the wood cleared 7.30,
+# Hamon Wood and the Green Line by 7.30, the 58th through Demuin by 6.30 and Courcelles by 7.05.
+advance("c9", "04:20", "05:30", [(-6800, -3850)], 120); fire("c9", "05:30", "07:10")
+advance("c9", "07:10", "07:45", [(-4350, -4000)], 110); lose("c9", "04:30", "07:45", 400)
+fire("g225b", "04:25", "07:20"); lose("g225b", "04:25", "07:20", 150); give_up("g225b", "07:30")
+# A Company, 5th Tank Battalion, in file on the Roye road at Domart bridge: the last tank hit 150 yards past the bridge
+# four minutes after zero; ditched in the swamp, six more hit before Hamon Wood; six remained.
+go("t5a", "04:08", "04:24", along(ROYE, P['domart_bridge'], off(P['domart_bridge'], 150, -110)), state="column")
+lose("t5a", "04:23", "04:25", 1)
+go("t5a", "04:25", "04:50", along(ROYE, off(P['domart_bridge'], 150, -110), P['hourges'])[1:], state="line")
+escort("t5a", "c9", "04:50", "07:45", ahead=150, right=500); lose("t5a", "04:55", "07:30", 7)
+go("t5b", "04:08", "04:20", [(-7150, -3950)], h=120, state="line"); escort("t5b", "c9", "04:20", "07:45", ahead=200, right=-200)
+# The 8th Canadian Brigade: the 1st C.M.R. took Hangard, the 2nd went through, over the Luce at Demuin on a crib by
+# 6.30, the Green Line with eight tanks. The 1st C.M.R. lost 63 and took 375 prisoners.
+advance("c8", "04:20", "05:00", [(-6600, -2500)], 100); fire("c8", "05:00", "05:15")
+advance("c8", "05:15", "06:30", [P['demuin']], 100); advance("c8", "06:30", "07:15", [(-3550, -2650)], 100); lose("c8", "04:40", "07:15", 150)
+fire("g225a", "04:25", "05:05"); lose("g225a", "04:25", "05:05", 100); give_up("g225a", "05:10")
+go("t5c", "04:08", "04:20", [(-7200, -2500)], h=100, state="line"); escort("t5c", "c8", "04:20", "07:15", ahead=200); lose("t5c", "04:30", "07:15", 6)
+# The 7th Canadian Brigade over the Luce on footbridges from 5.20, all across by 6.45 under the slopes by Rifle Wood,
+# then up behind the Green Line.
+go("c7", "05:20", "06:45", [(-7900, -3300), (-7100, -4400)], h=110); go("c7", "07:00", "08:15", [(-5800, -4500), (-4650, -4650)], h=110)
+# The French 42nd Division beside them: 600 yards forward at zero, then a wait for its barrage until 5.23 (the XXXI
+# Corps' infantry went at 5.05); its first objective at 7.30. Its lines and hours beyond are not in the note [INF].
+advance("f42a", "04:20", "04:40", [(-7250, -5200)], 100); advance("f42b", "04:20", "04:40", [(-7550, -6400)], 100)
+advance("f42a", "05:23", "07:30", [(-5600, -5600)], 100); advance("f42b", "05:23", "07:30", [(-5900, -6800)], 100)
+fire("g225c", "05:05", "07:15"); lose("g225c", "05:05", "07:15", 100); give_up("g225c", "07:25")
+fire("g14b", "05:05", "07:20"); lose("g14b", "05:05", "07:20", 100); rout("g14b", "07:20", "08:10", [(-4300, -6300)], h=290)
+lose("f42a", "05:23", "07:30", 150); lose("f42b", "05:23", "07:30", 150)
+advance("f42b", "07:40", "08:40", [(-4850, -6750)], 90)  # Villers-aux-Erables, with one Canadian tank
+
+# ---- the Canadian 1st and 2nd Divisions to the Green Line ----
+# The 3rd Canadian Brigade: the 13th through Hangard Wood, the 14th and tanks through Morgemont Wood, the 16th by the
+# Luce to Aubercourt; a trench north of Aubercourt held them three-quarters of an hour; the Green Line soon after 8.
+advance("c3", "04:20", "05:15", [(-6350, -750)], 95); fire("c3", "05:15", "05:45")
+advance("c3", "05:45", "06:30", [(-5250, -850)], 100); fire("c3", "06:30", "06:45")
+advance("c3", "06:45", "07:05", [(-4200, -1450)], 110); fire("c3", "07:05", "07:50")
+advance("c3", "07:50", "08:15", [(-2950, -1600)], 100); lose("c3", "04:30", "08:15", 500)
+fire("g117a", "04:25", "05:20"); lose("g117a", "04:25", "05:20", 300); give_up("g117a", "05:30")
+fire("g117b", "04:25", "06:40"); lose("g117b", "04:25", "06:40", 300); give_up("g117b", "06:45")
+go("t4", "04:00", "04:20", [(-7450, -950)], h=95, state="line"); lose("t4", "04:05", "04:20", 1)
+escort("t4", "c3", "04:20", "08:15", ahead=200); lose("t4", "04:30", "08:10", 9)
+go("c1", "05:00", "08:15", [(-6900, -250), (-5200, -350), (-3300, -1250)], h=100)
+# The 4th Canadian Brigade: the 19th with the 21st into Marcelcave as the heavy barrage lifted at 6.23, the Green Line
+# by 7; the 18th, under fire from Morgemont and Cancelette Woods, at 7.45.
+advance("c4", "04:20", "05:30", [(-4250, 650)], 115); advance("c4", "05:30", "06:23", [(-2250, 350)], 100)
+fire("c4", "06:23", "07:00"); advance("c4", "07:00", "07:45", [(-1350, 250)], 100); lose("c4", "04:30", "07:45", 400)
+fire("g148", "04:25", "04:55"); lose("g148", "04:25", "04:55", 200); give_up("g148", "05:00")
+go("t14", "04:08", "04:20", [(-5300, 650)], h=125, state="line"); escort("t14", "c4", "04:20", "07:45", ahead=200); lose("t14", "04:30", "07:30", 7); go("t14", "08:00", "08:45", [(-2700, 650)], h=270, state="column")
+go("c5", "05:00", "08:15", [(-4400, 300), (-1700, 300)], h=100)
+go("t14b", "05:00", "08:30", [(-4300, 150), (-1500, 150)], h=100)
+
+# ---- the Australian first wave ----
+# The 7th Australian Brigade: posts, wire, the main line 300 yards west of Card Copse (Gaby, V.C.), the north edge of
+# Marcelcave shortly after 6, the Green Line 6.25 to 6.55. Of I.R. 18's 715 men forward, 58 escaped.
+advance("a7", "04:20", "05:00", [(-3400, 1750)], 115); fire("a7", "05:00", "05:20")
+advance("a7", "05:20", "06:05", [(-2000, 900)], 110); advance("a7", "06:05", "06:40", [(-200, 1700)], 100); lose("a7", "04:25", "06:40", 285)
+fire("g18", "04:25", "05:05"); give_up("g18", "05:10")
+fire("gfar79", "04:25", "04:30"); fire("gfar79", "05:50", "06:10"); give_up("gfar79", "06:15")
+go("t2", "04:08", "04:20", [(-3850, 2150)], h=120, state="line"); lose("t2", "04:09", "04:12", 1)
+escort("t2", "a7", "04:20", "06:40", ahead=200, right=-300); lose("t2", "04:30", "06:40", 4)
+# The 5th Australian Brigade: the 19th and 20th took the inner Amiens line, the 17th and 18th went through either side
+# of Warfusee; two of I.R. 152's battalion headquarters taken at its west end about 7; the Green Line about 7.10.
+advance("a5", "04:20", "05:30", [(-1850, 3000)], 110); fire("a5", "05:30", "06:00")
+advance("a5", "06:00", "06:50", [P['warfusee']], 95); advance("a5", "06:50", "07:10", [(750, 3150)], 100); lose("a5", "04:25", "07:10", 250)
+fire("g152", "04:25", "05:15"); lose("g152", "04:25", "05:15", 120); rout("g152", "05:15", "05:35", [(-1350, 2950)], h=290)
+fire("g152", "05:35", "06:50"); lose("g152", "05:35", "06:50", 80); give_up("g152", "07:00")
+fire("g15", "04:25", "05:00"); lose("g15", "04:25", "05:00", 150); rout("g15", "05:00", "06:30", [(-600, 3300), (450, 3000)], h=280)
+give_up("g15", "07:15")  # its commander, Maj. von Bila, mortally wounded at the east end of Lamotte
+# The 9th Australian Brigade: the 34th had cleared Accroche Wood by 5; over Gailly Ridge; into the long valley 5.45;
+# the Green Line between 6.50 and 7.15.
+advance("a9", "04:20", "05:00", [(-1700, 4700)], 115); fire("a9", "05:00", "05:10")
+advance("a9", "05:10", "05:45", [(-300, 4550)], 105); advance("a9", "05:45", "07:00", [(1200, 4600)], 100); lose("a9", "04:25", "07:00", 200)
+fire("g13", "04:25", "05:00"); lose("g13", "04:25", "05:00", 150); give_up("g13", "05:05")
+go("t13", "04:08", "04:20", [(-2300, 4550)], h=115, state="line"); escort("t13", "a9", "04:20", "07:00", ahead=200); lose("t13", "04:30", "07:00", 6)
+# The 11th Australian Brigade: the 44th over Gailly Ridge, the 41st through it to meet the III/97th's headquarters at
+# "Spur Fork", the 42nd on the flats; a company of the 42nd on the Green Line 6.10, the 41st digging by 7.
+advance("a11", "04:20", "05:30", [(200, 6150)], 105); advance("a11", "05:30", "06:40", [(1800, 6050)], 100); lose("a11", "04:25", "06:40", 150)
+fire("g97", "04:25", "05:00"); lose("g97", "04:25", "05:00", 50); give_up("g97", "05:15")
+fire("g55", "04:25", "05:15"); lose("g55", "04:25", "05:15", 150); give_up("g55", "05:30")
+
+# ---- north of the Somme: the III Corps ----
+# The 2/10th London surprised Sailly-Laurette, cleared by 6.30 and the church by 7, then the quarry and the sunken road
+# beyond: by 9.30 a thousand yards on, with 285 prisoners, 98 machine guns and 23 trench mortars, its guns on Chipilly.
+advance("b2_10", "04:20", "05:30", [(150, 7650)], 90); fire("b2_10", "05:30", "07:00")
+advance("b2_10", "07:00", "09:30", [(1100, 8000)], 100); lose("b2_10", "05:30", "09:30", 150)
+fire("g43", "04:25", "06:25"); lose("g43", "04:25", "06:25", 50); give_up("g43", "06:30")
+# The 174th Brigade, the 6th London with one tank fighting the whole way, a line east of Malard Wood about 8; Germans
+# in the wood until the afternoon. The 10th Tank Battalion's C Company came up late in the mist.
+advance("b174", "04:20", "06:30", [(1400, 8250)], 95); fire("b174", "06:30", "07:15")
+advance("b174", "07:15", "08:00", [(2950, 8250)], 100); lose("b174", "04:30", "08:00", 300)
+go("t10c", "05:00", "06:40", [(1100, 8150)], h=95, state="line"); escort("t10c", "b174", "06:40", "08:00", ahead=-150); lose("t10c", "06:00", "10:00", 6)
+fire("g265", "04:25", "06:00"); fall_back("g265", "06:00", "07:20", [(2600, 8650)], h=250); fire("g265", "07:20", "13:00"); lose("g265", "04:25", "13:00", 150)
+# The 36th and 53rd Brigades regained the ground lost on the 6th, stuck in the old British front line until the
+# 10th Essex carried them on; the 8th Royal Berkshire on its first objective about 7.40, half a mile short of Gressaire
+# Wood; a party of the 10th Essex took two batteries at breakfast at the wood's edge and dug in by 8.
+advance("b36", "04:20", "05:30", [(400, 8800)], 95); fire("b36", "05:30", "06:40"); advance("b36", "06:40", "07:40", [(1500, 8950)], 95)
+advance("b53", "04:20", "05:30", [(700, 9350)], 95); fire("b53", "05:30", "06:40"); advance("b53", "06:40", "08:00", [(2850, 9150)], 95)
+lose("b36", "04:30", "07:40", 250); lose("b53", "04:30", "10:30", 200)
+go("t10ab", "04:20", "05:00", [(350, 9200)], h=95, state="line"); escort("t10ab", "b53", "05:00", "08:00", ahead=150); lose("t10ab", "05:30", "11:00", 13)
+fire("g27", "04:25", "07:40"); lose("g27", "04:25", "07:40", 200); fall_back("g27", "07:40", "08:30", [(2700, 9550)], h=255)
+# The 173rd Brigade through Malard Wood behind the 174th lost the barrage on leaving it; at 8.45 a false report that the
+# final objective was reached.
+go("b173", "05:00", "08:30", [(800, 8600), (2350, 8700)], h=95, state="line"); fire("b173", "08:30", "09:30")
+# The 53rd Brigade's men west of Gressaire Wood, two German batteries 500 yards off, were ordered back at 10.30 and
+# scattered.
+fire("b53", "09:30", "10:30"); fall_back("b53", "10:30", "11:15", [(1500, 9350)], h=95)
+fire("g27", "09:30", "10:30")
+
+# ---- 7 to 8.20: the pause on the Green Line; the second wave forms behind it ----
+# The 4th and 5th Australian Divisions came up behind the Green Line; the 15th Brigade had been either side of
+# Villers-Bretonneux at 3, the 8th between the town and Vaire Wood.
+go("a15", "05:30", "08:10", [(-3900, 1700), (-1000, 1050)], h=110)
+go("a8", "05:30", "08:10", [(-3800, 3100), (-100, 2500)], h=110)
+go("a12", "05:30", "08:10", [(-2800, 3900), (550, 3700)], h=105)
+go("a48", "05:40", "08:15", [(-2900, 4300), (300, 4000)], h=105)
+go("a4", "05:30", "08:10", [(-2000, 5000), (950, 5000)], h=100)
+go("a15b", "05:30", "08:10", [(-1700, 5600), (1300, 5700)], h=95)
+go("a16", "05:40", "08:15", [(-2300, 5300), (500, 5300)], h=100)
+for tid, pts in [("tw15", [(-4000, 1500), (-800, 950)]), ("tw8", [(-3900, 2900), (100, 2400)]), ("t8", [(-2700, 4400), (800, 4500)]),
+                 ("t8b", [(-1900, 5500), (1500, 5800)]), ("t15b", [(-3000, 4700), (200, 4200)]), ("t15c", [(-2600, 5500), (400, 5400)]),
+                 ("t15a", [(-4000, 2200), (-1500, 1300)])]:
+    go(tid, "05:30", "08:10", pts, h=105, state="line")
+# The armoured cars: the first entered Warfusee at 7.40, towed over the wreckage by tanks.
+appear("acn", "07:00", along(ROMAN, (-5400, 2700), (-5400, 2700))[0], 85); appear("acs", "07:00", along(ROMAN, (-5600, 2700), (-5600, 2700))[0], 85)
+for cid in ("acn", "acs"): go(cid, "07:00", "07:40", along(ROMAN, last(cid), P['warfusee'])[1:], h=85, state="column")
+# The cavalry. The Canadian Cavalry Brigade left Longueau, west of the map, at 5.40 for Cachy, the 3rd Cavalry
+# Division behind it; towards 8 on to the valley east of Morgemont Wood, which still had Germans in it.
+for kid, t0, y in (("kcdn", "06:35", 700), ("k7", "06:45", 500), ("k6", "06:55", 300)):
+    appear(kid, t0, (W, y), 90); go(kid, t0, plus(t0, 25), [off(P['cachy'], 0, y - 700)], h=100, state="column")
+go("kcdn", "07:00", "08:00", [(-4450, -450)], h=110, state="line"); go("k7", "07:10", "08:10", [(-4700, -900)], h=110, state="line")
+go("k6", "07:20", "08:20", [(-4950, -1350)], h=110, state="line")
+appear("w3c", "06:50", (W, 900), 90); go("w3c", "06:50", "08:00", [P['cachy'], (-4600, -200)], h=110, state="line")
+appear("w3s", "07:00", (W, 400), 90); go("w3s", "07:00", "08:10", [off(P['cachy'], 0, -300), (-4850, -650)], h=110, state="line")
+# The 4th Canadian Division began to move at 5.20, over the Luce at Domart and Demuin, to the Moreuil-Demuin road,
+# ready there at 10.30 with the 30 Mark V* of the 1st Tank Battalion.
+appear("c11", "05:20", (W, -1300), 95); go("c11", "05:20", "08:00", [(-8700, -2500), P['domart_bridge'], P['hourges']], h=120)
+go("c11", "08:00", "10:30", [(-6100, -4700)], h=120, state="line")
+appear("c12", "05:30", (W, -600), 95); go("c12", "05:30", "08:30", [(-7000, -1300), (-5000, -2400), P['demuin']], h=120)
+go("c12", "08:30", "10:30", [(-5300, -3700)], h=120, state="line")
+appear("c10", "05:40", (W, -900), 95); go("c10", "05:40", "08:40", [(-7300, -1600), (-5300, -2500)], h=120)
+go("c10", "08:40", "10:30", [(-5900, -3500)], h=120)
+appear("t1a", "05:30", (W, -1800), 95); go("t1a", "05:30", "08:30", [(-8600, -2700), P['domart_bridge'], P['hourges']], h=120)
+go("t1a", "08:30", "10:30", [(-5900, -4350)], h=120, state="line")
+appear("t1b", "05:40", (W, -1000), 95); go("t1b", "05:40", "08:40", [(-7100, -1500), (-5100, -2500), P['demuin']], h=120)
+go("t1b", "08:40", "10:30", [(-5100, -3500)], h=120, state="line")
+
+# ---- 8.20: through the first wave, no barrage, tanks ahead and field guns close behind ----
+# The 7th Canadian Brigade left the Green Line at 8.20 with 19 tanks: Wheelbarrow and Jean Woods cleared, a platoon of
+# the R.C.R. into the east edge of Mezieres, the 42nd took two howitzer batteries, the 49th held in Cerfs Wood; on the
+# Red Line 10.20 to 11.00. Eight tanks reached it.
+advance("c7", "08:20", "09:20", [(-3800, -5300)], 115); fire("c7", "09:20", "09:50"); advance("c7", "09:50", "10:40", [(-2450, -5250)], 105)
+lose("c7", "08:30", "10:40", 400)
+for tid, r, n in (("t5a", 500, 3), ("t5b", 0, 3), ("t5c", -500, 5)):
+    go(tid, "07:50", "08:15", [side_of(ahead_of((-4650, -4650), 110, 200), 110, r)], h=110, state="line")
+    escort(tid, "c7", "08:15", "10:40", ahead=200, right=r); lose(tid, "08:30", "10:40", n)
+fire("g14b", "09:00", "09:50"); lose("g14b", "09:00", "09:50", 50); give_up("g14b", "10:00")
+# The 1st Canadian Brigade went ten to twenty minutes after 8.20 up the Luce valley; tanks silenced Ignaucourt and
+# Cancelette Wood; at 10.40 the Germans were "on the run" and the tanks took Cayeux; the Red Line by 11, the left an hour
+# later. The 4th Tank Battalion lost two at Lemaire Wood; eleven survived.
+advance("c1", "08:35", "09:30", [(-2250, -1850)], 105); fire("c1", "09:30", "09:50")
+advance("c1", "09:50", "10:40", [(-450, -2450)], 110); advance("c1", "10:40", "11:00", [(300, -2550)], 110); lose("c1", "08:40", "11:00", 350)
+escort("t4", "c1", "08:30", "11:00", ahead=200); lose("t4", "08:40", "11:00", 7)
+# The 5th Canadian Brigade through the 4th at 8.20, ten tanks a quarter of an hour later; the valley west of Wiencourt
+# full of infantry and heavy guns, Snipe and Pieuret Woods raked; Wiencourt by 9.20, Guillaucourt half an hour later
+# with nine whippets; the Red Line without further resistance.
+advance("c5", "08:20", "08:50", [(-450, 200)], 100); fire("c5", "08:50", "09:05")
+advance("c5", "09:05", "09:20", [(650, 100)], 100); advance("c5", "09:20", "09:50", [(1900, -250)], 105)
+advance("c5", "09:50", "10:15", [(2750, -350)], 100); lose("c5", "08:40", "10:15", 300)
+escort("t14b", "c5", "08:35", "10:15", ahead=200); lose("t14b", "08:45", "10:15", 4)
+appear("w6c", "08:00", (-4000, 500), 100); go("w6c", "08:00", "09:30", [(-1000, -200), (800, -350)], h=110, state="line")
+go("w6c", "09:30", "09:50", [(1900, -450)], h=110, state="line"); go("w6c", "09:50", "10:15", [(3100, -500)], h=110, state="line")
+go("w6c", "10:15", "10:25", [(3600, -900)], h=120, state="line"); fire("w6c", "10:25", "10:40"); lose("w6c", "10:25", "10:40", 1)
+# The 117th Division's resting battalions, two from Harbonnieres and one from Guillaucourt, united east and south-east of
+# Wiencourt and were attacked shortly after 9 by tanks, aircraft and infantry; the northern battalion gave way first.
+appear("g117r", "06:30", (4700, 0), 270); go("g117r", "06:30", "08:30", [(1300, -500)], h=280)
+fire("g117r", "09:05", "09:30"); lose("g117r", "09:05", "09:35", 600); rout("g117r", "09:30", "10:30", [(3500, -1900), (5300, -2800)], h=290)
+# The 15th Australian Brigade through the 2nd Division at 8.20: a 5.9-inch battery and a field battery taken with
+# tanks; halted near 9 for its own heavy guns; the 1st Cavalry Brigade and the whippets through about 9.20; a factory
+# north of Guillaucourt by 9.55; the Red Line 10.15.
+advance("a15", "08:20", "09:00", [(1300, 700)], 110); at("a15", "09:20")
+advance("a15", "09:20", "09:55", [(2100, 300)], 110); advance("a15", "09:55", "10:15", [(3150, 800)], 100)
+escort("tw15", "a15", "08:20", "10:15", ahead=200)
+# The 8th Australian Brigade: six tanks hit in quick succession by a field battery half a mile off and a seventh charging
+# it, three more by a battery in Bayonvillers, "leaving only two"; several hundred prisoners in the Morcourt valley; the
+# 31st at Buchanan Wood 10.25, the 30th on the Red Line 10.40.
+advance("a8", "08:20", "08:55", [(1100, 2250)], 105); fire("a8", "08:55", "09:10")
+advance("a8", "09:10", "09:45", [(2300, 2250)], 100); advance("a8", "09:45", "10:40", [(4250, 2450)], 100)
+escort("tw8", "a8", "08:20", "10:40", ahead=200); lose("tw8", "08:45", "08:57", 7); lose("tw8", "09:30", "09:45", 3)
+# The 12th Australian Brigade across the Morcourt valley with the R.H.A. firing down it: 29 guns taken; the 46th on the
+# plateau beyond about 10, the 45th on its Red Line at 10.19.
+advance("a12", "08:20", "09:40", [(3500, 4000)], 100); fire("a12", "09:40", "09:55"); advance("a12", "09:55", "10:19", [(4400, 3950)], 100)
+escort("t8", "a12", "08:20", "09:40", ahead=200, right=600)
+fire("gmorc", "08:40", "09:50"); give_up("gmorc", "10:00", 60)
+fire("g55r", "09:30", "10:00"); lose("g55r", "09:30", "10:00", 100); rout("g55r", "10:00", "10:45", [(4600, 5400), (5600, 5900)], h=60); hide("g55r", "10:50")
+appear("g152r", "06:00", P['la_flaque'], 270); go("g152r", "06:00", "08:00", along(ROMAN, P['la_flaque'], (3950, 3200))[1:], h=260, state="line")
+fire("g152r", "09:00", "10:00"); lose("g152r", "09:00", "10:00", 100); give_up("g152r", "10:05")
+# The 17th Armoured Car Battalion along the Roman road behind the British heavy shells, firing into the Morcourt valley
+# about 9.30 ahead of the infantry.
+for cid, d in (("acn", 0), ("acs", -60)):
+    go(cid, "08:50", "09:30", along(ROMAN, last(cid), (4300 + d, 3250))[1:], h=85, state="line"); fire(cid, "09:30", "09:45")
+# The 4th Australian Brigade under fire from across the Somme from 8.20: the 13th on the Red Line spur by 10; the 14th,
+# five of its six tanks hit, into Morcourt from the west, 300 prisoners, the Red Line by 10.20; the 15th with six tanks
+# cleared Cerisy, then was held south-east of it until about 2.
+advance("a4", "08:20", "10:00", [(3600, 5000)], 95); advance("a4", "10:00", "10:20", [(4000, 5150)], 90); lose("a4", "08:30", "10:20", 150)
+escort("t8", "a4", "09:40", "10:20", ahead=200, right=300); lose("t8", "09:00", "10:15", 5)
+advance("a15b", "08:20", "09:15", [(2450, 6350)], 80); fire("a15b", "09:15", "09:45"); advance("a15b", "09:45", "10:05", [(2900, 6100)], 120)
+fire("a15b", "10:05", "13:55"); lose("a15b", "09:00", "13:55", 100)
+escort("t8b", "a15b", "08:20", "09:45", ahead=150); lose("t8b", "09:20", "10:00", 6)
+fire("g97s", "08:20", "09:20"); lose("g97s", "08:20", "09:20", 80)
+fall_back("g97s", "09:20", "10:40", [(3100, 5450), (4500, 5550), (5100, 6550)], h=250)
+fire("gspur", "08:20", "12:45")
+
+# ---- 9 to noon: the cavalry, the armoured cars and the railway gun ----
+# The 1st Cavalry Brigade from the west: through the 15th Brigade about 9.20 south of Bayonvillers, past the dumps
+# between Wiencourt and Bayonvillers at 9.40 (the brigade's report says 8.30 and 9.15, an hour early).
+for kid, t0, y in (("kbays", "07:20", 2650), ("k5dg", "07:25", 2850)):
+    appear(kid, t0, (W, y), 90); go(kid, t0, "09:00", along(ROMAN, (W, y), (-2600, 2900))[1:] + [(-1300, 1500 + (y - 2650))], h=110, state="column")
+appear("w6", "07:30", (W, 2450), 90); go("w6", "07:30", "09:05", along(ROMAN, (W, 2450), (-2600, 2850))[1:] + [(-1300, 1300)], h=110, state="column")
+go("kbays", "09:00", "09:40", [(1250, 900)], h=110, state="line"); go("k5dg", "09:00", "09:40", [(1250, 1150)], h=95, state="line")
+escort("w6", "kbays", "09:05", "09:40", ahead=150, right=200)
+# The Queen's Bays' right squadron south-west of Harbonnieres, where two troops charged a transport escort and took or
+# killed 46, and held there with the whippets, three of which were lost.
+charge("kbays", "09:45", "10:15", (4200, -100), h=100); fire("kbays", "10:15", "10:45"); lose("kbays", "09:45", "12:00", 80)
+escort("w6", "kbays", "09:40", "10:45", ahead=150, right=200); lose("w6", "10:00", "10:30", 3)
+# The 5th Dragoon Guards, ordered at 10 north of Harbonnieres between the village and Buchanan Wood to the Blue Line and
+# no farther than the Vauvillers-Framerville road: the old line empty, the railway-gun train taken with three field
+# batteries and a hospital, round the north and east of Vauvillers to a defended copse south of it, and back on the
+# Australians. "The whole incident had lasted little more than an hour"; 2 officers, 56 men and 122 horses lost.
+go("k5dg", "09:40", "10:00", [(4650, 1450)], h=90, state="line")
+charge("k5dg", "10:00", "10:20", (5900, 1250), h=110); charge("k5dg", "10:20", "10:35", off(RAILGUN, 0, 150), h=120)
+charge("k5dg", "10:35", "10:50", (7250, 1050), h=90); charge("k5dg", "10:50", "11:05", (7900, 350), h=180)
+charge("k5dg", "11:05", "11:15", (7450, -300), h=270); fire("k5dg", "11:15", "11:25"); fall_back("k5dg", "11:25", "11:45", [(5650, 450)], h=90)
+lose("k5dg", "10:20", "11:40", 58)
+fire("grgun", "10:15", "10:30"); give_up("grgun", "10:35", 90)
+# The armoured cars fired on the dumps at La Flaque and disabled a train; two miles east of it they fired up and down the
+# Herleville-Chuignes valley and split. South: two cars under Rollings and two under Herd to Framerville, pigeons at
+# 10.30 and 11.05, "Australian flag hoisted at 11.15 on German Corps H.Q.". North: by 10.40 two cars in Proyart, four
+# more through it, on to Chuignolles. At 10.35 cars ran into retiring transport at Foucaucourt, east of the map.
+for cid in ("acn", "acs"):
+    go(cid, "09:45", "09:55", along(ROMAN, last(cid), P['la_flaque'])[1:], h=85, state="line"); fire(cid, "09:55", "10:05")
+    go(cid, "10:05", "10:15", along(ROMAN, P['la_flaque'], (9600, 3200))[1:], h=85, state="line")
+go("acs", "10:15", "10:28", [off(P['framerville'], 100, 50)], h=230, state="firing"); at("acs", "11:15", state="line")
+go("acs", "11:15", "11:40", along(ROMAN, (8000, 3000), (7300, 3000)), h=85, state="line")
+go("acn", "10:15", "10:22", along(ROMAN, (9600, 3200), (E, 3300))[1:], h=80, state="firing"); go("acn", "10:25", "10:40", [off(P['proyart'], 150, 0)], h=300, state="firing")
+go("acn", "10:40", "11:05", [(9300, 5500)], h=60, state="line"); go("acn", "11:15", "11:45", [along(ROMAN, (8300, 3100), (8300, 3100))[0]], h=250, state="line")
+smoke("La Flaque: the German dumps", P['la_flaque'], "09:55", "13:00", rate=6, spread=200)
+smoke("the railway-gun train, its engine bombed", RAILGUN, "10:20", "12:30", rate=5, spread=150)
+smoke("an ammunition train blown up west of Framerville", off(P['framerville'], -600, 150), "10:30", "14:00", rate=6, spread=200)
+# The 109th Division, alarmed at 6 in billets at Vauvillers, Framerville and Vrely [which regiment where is INF]. At
+# 9.15 the I and II/376th were sent over the railway to the Canadian front; at 11 their scattered line broke and went
+# back past Caix. The II/Gren. 2 was sent to hold Harbonnieres; R.I.R. 26 was "halted a little in rear ... munching
+# breakfasts" when the cavalry and tanks came; the III/376th fought the cavalry either side of Vauvillers.
+appear("g376", "06:00", P['vauvillers'], 270); go("g376", "09:15", "10:30", [(5200, -1300), (3300, -1700)], h=280, state="line")
+fire("g376", "10:30", "11:00"); lose("g376", "10:30", "11:00", 150); rout("g376", "11:00", "11:40", [(4600, -3650)], h=290)
+appear("g376c", "06:00", off(P['vauvillers'], -100, 150), 270); go("g376c", "09:30", "10:30", [(7350, -300)], h=290, state="line")
+fire("g376c", "10:50", "11:30"); lose("g376c", "10:50", "11:30", 80)
+appear("g2gr", "06:00", P['framerville'], 250); go("g2gr", "08:30", "09:45", [(5350, 450)], h=270, state="line")
+fire("g2gr", "10:40", "11:00"); lose("g2gr", "10:40", "11:00", 150); fall_back("g2gr", "11:00", "11:45", [(7000, 0)], h=260)
+appear("g26r", "06:00", P['vrely'], 0); go("g26r", "06:00", "10:00", [P['rosieres'], (7700, -800)], h=280, state="line")
+fire("g26r", "10:50", "11:20"); lose("g26r", "10:50", "11:20", 100)
+appear("g225s", "08:45", (5500, -300), 270, state="line"); fire("g225s", "10:30", "11:00"); lose("g225s", "10:30", "11:00", 100)
+rout("g225s", "11:00", "11:30", [(6400, -1600)], h=280)
+# The 15th Australian Brigade, with the Bays and a tank, took the valley south-west of Harbonnieres and the village
+# "towards 11"; the 59th put the Australian flag on the church tower. Then the Blue Line, except on the right, where a
+# flank was thrown back to the railway because the Canadians were not up.
+advance("a15", "10:15", "10:40", [(4500, 400)], 100); fire("a15", "10:40", "11:00")
+advance("a15", "11:00", "11:30", [(5450, -50)], 100); advance("a15", "11:30", "11:45", [(5250, -450)], 150); lose("a15", "08:30", "11:45", 250)
+escort("tw15", "a15", "10:15", "11:00", ahead=200)
+# The 8th Brigade did not wait for its Mark V*: patrols found the old line empty and the two battalions "had marched up
+# to it" by 11 (occupied by 11.30).
+advance("a8", "10:50", "11:30", [(5800, 1700)], 100); lose("a8", "08:40", "11:30", 250)
+# The 3rd Cavalry Division crossed the Luce at Ignaucourt about 10.30, "just as the Canadian infantry were reaching the
+# second objective".
+go("kcdn", "10:00", "10:30", [P['ignaucourt']], h=150, state="column"); go("k7", "10:10", "10:40", [off(P['ignaucourt'], 150, -150)], h=150, state="column")
+go("k6", "10:20", "10:50", [off(P['ignaucourt'], -150, -250)], h=150, state="column")
+escort("w3c", "kcdn", "10:00", "10:30", ahead=-150); escort("w3s", "k7", "10:10", "10:40", ahead=-150)
+# The Canadian Cavalry Brigade with 14 whippets: touch with Brutinel's force on the Roye road; into Fresnoy, "almost
+# empty", which the Germans retook; into Beaucourt, about 300 prisoners. At noon the R.C.D. lay 1,000 yards north-west of
+# Beaucourt and attacked on foot, relieved by infantry at 3.
+go("kcdn", "10:30", "11:15", [(-1500, -4300), (-1500, -7300)], h=180, state="column"); charge("kcdn", "11:15", "11:25", (-1250, -7850), h=170)
+charge("kcdn", "11:30", "11:50", off(P['beaucourt'], -100, 0), h=10); go("kcdn", "11:50", "12:00", [(-1800, -5150)], h=110, state="line")
+fire("kcdn", "12:00", "15:00"); fall_back("kcdn", "15:00", "15:30", [(-2500, -4600)], h=110); lose("kcdn", "11:15", "15:00", 150)
+escort("w3c", "kcdn", "10:30", "11:50", ahead=150); go("w3c", "11:50", "12:10", [(-1500, -5300)], h=110, state="line")
+appear("g14br", "09:30", P['beaucourt'], 290, state="line"); give_up("g14br", "11:50")
+# The 7th Cavalry Brigade: the 7th Dragoon Guards charged machine-gunners on the south edge of Cayeux Wood and galloped
+# through it, 12 machine guns and a field battery; the 17th Lancers held the wood with K Battery R.H.A. and by 2.35 held
+# the brigade's sector "just short of the third objective". The whippets' company lost seven.
+go("k7", "10:40", "11:10", [(1200, -4150)], h=110, state="line"); charge("k7", "11:10", "11:25", (2650, -4450), h=80)
+fire("k7", "11:25", "12:00"); go("k7", "14:00", "14:35", [(3000, -4650)], h=120, state="line"); lose("k7", "11:10", "12:00", 120)
+escort("w3s", "k7", "10:40", "11:25", ahead=150); go("w3s", "11:25", "11:45", [(2200, -4300)], h=110, state="line"); lose("w3s", "10:45", "14:00", 7)
+# The 6th Cavalry Brigade in reserve (Claude Wood, which the note does not place); the Royals sent up at 1.
+go("k6", "10:50", "11:30", [(-1500, -3000)], h=130, state="line"); go("k6", "13:00", "14:00", [(1800, -4800)], h=120, state="line"); lose("k6", "13:00", "16:00", 30)
+# The 9th Cavalry Brigade by Villers-Bretonneux and Marcelcave, its head at Guillaucourt at 11 (held until 11.15); the
+# 19th and 15th Hussars galloped to the Blue Line, which they reached about 1. The nine whippets covered them.
+appear("k9", "08:00", (W, 2450), 90); go("k9", "08:00", "11:00", along(ROMAN, (W, 2450), P['villers_b'])[1:] + [(-4500, 1700), (-2000, 700), P['guillaucourt']], h=110, state="column")
+go("k9", "11:15", "12:30", [(3100, -1300)], h=130, state="column"); charge("k9", "12:30", "13:00", (4350, -2400), h=130); lose("k9", "12:30", "14:00", 100)
+escort("w6c", "k9", "11:15", "13:00", ahead=-200)
+# The 2nd Cavalry Brigade followed to Guillaucourt and filled the gap east of Caix between the 7th and 9th.
+appear("k2", "08:30", (W, 2650), 90); go("k2", "08:30", "11:45", along(ROMAN, (W, 2650), P['villers_b'])[1:] + [(-4500, 1500), (-2000, 500), off(P['guillaucourt'], -400, 0)], h=110, state="column")
+go("k2", "13:15", "14:15", [(3800, -3750)], h=110, state="line"); lose("k2", "13:30", "15:00", 30)
+# Brutinel's Independent Force on the Roye road, between the Red and Blue Lines.
+appear("cif", "09:00", P['domart_bridge'], 120); go("cif", "09:00", "10:30", along(ROYE, P['domart_bridge'], P['white_house'])[1:], h=120, state="column")
+go("cif", "10:30", "11:30", along(ROYE, P['white_house'], (-1200, -5900))[1:], h=120, state="line"); lose("cif", "11:00", "16:00", 50)
+# The 1st Reserve Division: counter-attack groups down the Roye road at 5.20; two regiments round Le Quesnel about 8.30;
+# ordered at 9.46 to the line Fresnoy-Beaucourt and advanced 10.15 to 10.30 under shell and air attack; touch with the
+# cavalry about noon, on a line from 400 yards south of Fresnoy to the north end of Beaucourt Wood.
+appear("g1ra", "05:20", along(ROYE, (3600, S), (3600, S))[0], 330); go("g1ra", "05:20", "08:30", along(ROYE, (3600, S), (2000, -7800))[1:] + [(1500, -8100)], h=290)
+appear("g1rb", "05:30", along(ROYE, (3600, S), (3600, S))[0], 330); go("g1rb", "05:30", "08:30", along(ROYE, (3600, S), (2500, -7400))[1:] + [(2400, -7300)], h=290)
+go("g1ra", "10:15", "11:10", [(-900, -7800)], h=285, state="line"); go("g1rb", "10:15", "11:15", [(-400, -6600)], h=285, state="line")
+fire("g1ra", "11:15", "12:00"); lose("g1ra", "11:15", "12:00", 50)
+appear("gbell", "09:00", P['beaucourt_wood'], 290, state="line"); fire("gbell", "11:30", "12:00")
+appear("gbtty", "10:30", off(P['beaucourt_wood'], 0, -910), 290, state="line")
+
+# ---- 11 to 2: the Blue Line, and the 4th Canadian Division ----
+# The 48th Battalion: three of its Mark V* hit at Hope Wood before the start; it went at 10.55, the right company onto
+# the line unopposed, the centre and left across the third valley under fire from eight batteries north of the Somme;
+# the whole objective by 12.10, about 60 casualties. The I/13th and II/203rd and remnants on the old line from the Roman
+# road north were shelled from 11 and wiped out or driven off by the 48th and 16th.
+advance("a48", "08:20", "10:25", [(4300, 3650)], 100); advance("a48", "10:55", "12:10", [(5800, 3750)], 95); lose("a48", "10:55", "12:10", 60)
+escort("t15b", "a48", "08:20", "10:25", ahead=200); lose("t15b", "10:15", "10:45", 3); escort("t15b", "a48", "10:55", "12:10", ahead=200); lose("t15b", "11:00", "12:00", 3)
+appear("g13r", "10:00", (6600, 4700), 250); go("g13r", "10:00", "10:30", [(5800, 4350)], h=260, state="line"); fire("g13r", "11:00", "12:30")
+lose("g13r", "11:00", "12:30", 150); rout("g13r", "12:30", "13:00", [(5150, 6500)], h=250)
+# The 16th Battalion: four tanks at its start on the chalk-banked road by 10.25; under fire from flank and rear it
+# "rushed the old trenches" at 12.30 with 200 prisoners and 12 machine guns; Mericourt "full of the enemy"; the left
+# brought back 600 yards to the 15th Battalion on the river by Morcourt; at 1.30 two tanks set their machine-gunners in
+# the line on Hill 81. Four of its eight tanks broke down; the rest were soon all knocked out.
+advance("a16", "08:20", "10:25", [(4250, 5400)], 95); charge("a16", "12:00", "12:30", (5450, 5500), h=80); fire("a16", "12:30", "12:45")
+advance("a16", "12:45", "13:00", [(5200, 5250)], 60); lose("a16", "10:30", "13:00", 100)
+escort("t15c", "a16", "08:20", "10:25", ahead=200); lose("t15c", "09:00", "10:20", 4); escort("t15c", "a16", "10:25", "13:30", ahead=150); lose("t15c", "13:30", "14:30", 4)
+# The 2nd Canadian Brigade left the Red Line about noon behind the cavalry, no organised resistance: the 10th on the
+# Blue Line east of Caix at 1.15, the 7th at 2.35.
+go("c2", "07:00", "11:45", [(-6800, -300), (-4800, -900), (-2300, -1700), (-200, -2300)], h=105)
+advance("c2", "12:00", "13:15", [(3450, -3050)], 100); advance("c2", "13:15", "14:35", [(4050, -3050)], 95); lose("c2", "12:30", "14:35", 150)
+# The 109th's broken battalions and Hoefer's remnants of four divisions on a new line south of the railway.
+fall_back("g376", "13:00", "13:40", [(5600, -3600)], h=290); go("g376c", "12:30", "13:00", [(6700, -1100)], h=280, state="line")
+go("g26r", "12:00", "13:00", [(7600, 1100)], h=260, state="line")
+# Mark V* and dismounted Bays strengthened the 5th Division's right when a flare warned of a counter-attack about noon;
+# none came.
+go("t15a", "08:20", "11:00", [(1500, 700), (3300, 700)], h=110, state="line"); go("t15a", "11:30", "12:00", [(5100, -650)], h=150, state="line")
+go("kbays", "11:30", "12:00", [(4950, -800)], h=150, state="line")
+# The 4th Canadian Division went at 12.10, halted on the Mezieres-Ignaucourt road until 1.30 to let the tanks through.
+# Ten tanks of A Company made for Le Quesnel; "nine received direct hits at 70 yards range from a field battery, a
+# thousand yards south of Beaucourt Wood". Six of B Company passed north of the wood to the Blue Line and brought their
+# machine-gunners back 1,500 yards; four more reached it about 3.30.
+advance("c11", "12:10", "13:00", [(-2950, -5000)], 110); advance("c12", "12:10", "13:00", [(-2700, -4000)], 110)
+go("c10", "12:10", "13:30", [(-2600, -3400)], h=110, state="line")
+go("t1a", "12:10", "13:00", [(-2850, -4750)], h=110, state="line"); go("t1a", "13:30", "14:00", [(-200, -6400)], h=120, state="line")
+fire("t1a", "14:00", "14:10"); lose("t1a", "13:58", "14:10", 9); fire("gbtty", "13:55", "14:15")
+go("t1b", "12:10", "13:00", [(-2700, -4250)], h=110, state="line"); go("t1b", "13:30", "15:00", [(500, -5150)], h=110, state="line")
+go("t1b", "15:00", "15:30", [(2850, -5750)], h=110, state="line"); go("t1b", "15:30", "16:15", [(1500, -5450)], h=270, state="line"); lose("t1b", "13:45", "16:00", 10)
+fire("g1rb", "13:45", "16:30"); lose("g1rb", "13:45", "16:30", 150); fall_back("g1rb", "16:30", "17:15", [(700, -7350)], h=300)
+# The 11th Canadian Brigade stopped before Beaucourt Wood beside the cavalry, two of the 54th's three tanks on fire;
+# the 54th and 102nd with the 75th "rushed the wood about 4.30 p.m." and held its southern edge down to the Roye road.
+# The III Canadian Artillery Brigade shelled Le Quesnel from the White House from about 3.
+advance("c11", "13:30", "15:00", [(-500, -5650)], 100); fire("c11", "15:00", "16:30"); charge("c11", "16:30", "16:45", (-50, -6350), h=120)
+lose("c11", "13:30", "16:45", 450)
+fire("gbell", "15:00", "16:30"); lose("gbell", "11:30", "16:30", 300); fall_back("gbell", "16:30", "17:15", [(1650, -7250)], h=300)
+fall_back("gbtty", "16:30", "17:15", [(1300, -7500)], h=300)
+# The 12th Canadian Brigade left a company against the north of Beaucourt Wood (Tait, V.C., of the 78th); the 78th and
+# 38th reached the 7th Cavalry Brigade's line on the south edge of Cayeux Wood about 4.45; the 72nd went through to the
+# Blue Line and made a flank (6.15 in the Canadian accounts).
+advance("c12", "13:30", "15:00", [(800, -4850)], 105); advance("c12", "15:00", "16:45", [(2300, -4950)], 100)
+advance("c12", "17:30", "18:15", [(2900, -5350)], 150); lose("c12", "13:30", "18:15", 300)
+# The 6th Canadian Brigade on the Green Line east of Marcelcave at 12.30; ordered on at 2.30, it left the Red Line
+# about 4.30 and reached the Blue Line "without incident", to find no Australians on its left.
+go("c6", "06:00", "09:00", [(-4500, 900), (-2600, 600)], h=105); go("c6", "11:30", "12:30", [(-750, 450)], h=105)
+go("c6", "14:30", "16:30", [(2500, -400)], h=110); advance("c6", "16:30", "17:45", [(4450, -2000)], 120); lose("c6", "16:30", "17:45", 100)
+# The 1st Australian Brigade, ordered up from east of Le Hamel at 12.30, to a line behind the 15th Battalion at Cerisy.
+go("a1", "12:30", "14:30", [(500, 5900), (2300, 5950)], h=60, state="line")
+advance("a15b", "14:00", "14:30", [(3250, 6200)], 40)
+# ---- Chipilly ----
+# The III Corps kept reporting its objectives taken, so the Australian guns were forbidden to fire across the river
+# until about 11. About 12.30 the bombardment of Chipilly began; "at intervals until 2.25 p.m. that village was
+# invisible through churning shell-smoke". At 12.45 the German infantry by the batteries were ordered back to the spur.
+smoke("Chipilly under the Australian guns", P['chipilly'], "12:30", "14:25", rate=10, spread=300)
+fall_back("g265", "13:00", "14:00", [(3650, 7950)], h=240)
+# At 3 the 2/2nd London attacked from Malard Wood without a bombardment, met "a storm of bullets" from Chipilly and
+# Gressaire Wood, and fell back to the wood.
+charge("b173", "15:00", "15:20", (3200, 8150), h=110); fall_back("b173", "15:20", "15:50", [(2450, 8600)], h=110); lose("b173", "08:30", "15:50", 450)
+fire("g265", "15:00", "15:30"); fire("gspur", "15:00", "15:30")
+# Hot dinners reached the front posts between 7 and midnight. The 175th Brigade's attack at 7.30: "nothing effected".
+# The 2/10th London went forward from Sailly-Laurette to "the road elbow north-west of the village", held until midnight
+# and withdrew.
+go("b175", "17:30", "19:00", [(400, 8300)], h=95, state="line"); charge("b175", "19:30", "19:50", (1700, 8150), h=100)
+fall_back("b175", "19:50", "20:20", [(900, 8250)], h=280); lose("b175", "19:30", "20:20", 150)
+advance("b2_10", "19:30", "20:30", [(2300, 8100), (3200, 7550)], 120); lose("b174", "13:00", "16:00", 100)
+fire("g265", "19:30", "20:00")
+
+# ---- the German reserves ----
+# The 107th Division from south of Peronne by lorry up the Roman road: from Foucaucourt at 1, stopped on the line
+# Framerville-Proyart about 1,000 yards from the old Amiens line (Bean: R.I.R. 227 and 232 probably between 3 and 4).
+# From Proyart, 400 Germans came out of the dip in mid-afternoon; the R.H.A. opened, 150 ran back and the rest dug in
+# half a mile from the 48th's posts.
+appear("g107a", "13:30", along(ROMAN, (E, 3300), (E, 3300))[0], 260); go("g107a", "13:30", "15:30", along(ROMAN, (E, 3300), (8300, 3150))[1:] + [(7000, 2250)], h=260, state="line")
+appear("g107b", "13:40", along(ROMAN, (E, 3250), (E, 3250))[0], 260); go("g107b", "13:40", "15:00", along(ROMAN, (E, 3250), (8600, 3200))[1:] + [off(P['proyart'], 100, -100)], h=250)
+go("g107b", "15:00", "15:30", [(6700, 4000)], h=250, state="line"); fire("g107b", "15:30", "15:45")
+# The 243rd Division: its head at Proyart at 5.30 p.m.; I.R. 478 and Fus. R. 122 in line by 9 between the 107th and the
+# Somme.
+appear("g243a", "16:50", (E, 5000), 260); go("g243a", "16:50", "17:30", [off(P['proyart'], 100, 100)], h=260)
+go("g243a", "19:30", "21:00", [(6450, 5450)], h=250, state="line")
+appear("g243b", "18:30", (E, 5100), 260); go("g243b", "18:30", "19:30", [off(P['proyart'], 200, 300)], h=260)
+go("g243b", "19:30", "21:00", [(6150, 6150)], h=240, state="line")
+# The 119th Division from near Roye: its first unit at Vrely at 2, its last at Warvillers at 7.30; ordered at 5.15 to
+# attack towards Caix between the Beaufort-Caix valley and the Luce. One regiment advanced about 7.20 ("at sundown"),
+# with little artillery, and was stopped a mile on; the last shots 9 to 10. The British saw the attack gathering at
+# Beaufort about 8.30.
+appear("g119b", "14:00", off(P['vrely'], 0, 0), 290, state="line"); go("g119b", "18:30", "19:30", [off(P['warvillers'], 300, 200)], h=300, state="line")
+appear("g119a", "15:00", off(P['vrely'], -300, -200), 290, state="line")
+go("g119a", "17:15", "18:45", [off(P['beaufort'], 0, 200)], h=310); advance("g119a", "19:20", "19:50", [(4150, -6450)], 315)
+fire("g119a", "19:50", "21:00"); lose("g119a", "19:20", "21:00", 200)
+smoke("the dumps at Rosieres", P['rosieres'], "12:00", "18:00", rate=6, spread=250)
+smoke("the dumps at Marcelcave", off(P['marcelcave'], 200, 0), "06:30", "12:00", rate=6, spread=200)
+
+# ---- evening: the French at Mezieres and Fresnoy ----
+# The French took Mezieres at 3 with the 153rd Division's light tanks (Grasset: found empty soon after noon); at 3.30
+# the 42nd Division was held before Fresnoy; attacks again at 5.30 and 7.30; Fresnoy taken at 9.15 to 9.30 from south,
+# west and east.
+advance("f42a", "13:30", "15:00", [off(P['mezieres'], -150, 0)], 95)
+advance("f42b", "14:00", "15:30", [(-2500, -7950)], 100); fire("f42b", "15:30", "16:00"); fire("f42b", "17:30", "17:45"); fire("f42b", "19:30", "19:45")
+appear("f153", "14:00", (-3800, S), 30); go("f153", "14:00", "15:30", [(-2600, -9100)], h=40, state="line")
+fire("f153", "17:30", "17:45"); fire("f153", "19:30", "19:45")
+charge("f42b", "21:00", "21:20", off(P['fresnoy'], -350, 0), h=90); charge("f153", "21:00", "21:20", off(P['fresnoy'], 0, -380), h=10)
+advance("f42a", "19:30", "21:15", [off(P['fresnoy'], 350, 250)], 220)
+lose("f42b", "15:30", "21:20", 250); lose("f153", "15:30", "21:20", 150); lose("f42a", "13:30", "21:15", 150)
+fire("g1ra", "17:30", "17:45"); fire("g1ra", "19:30", "19:45"); fall_back("g1ra", "21:15", "21:30", [(-200, -8250)], h=285); lose("g1ra", "15:30", "21:15", 100)
+
+# ---- the cars come back; the tanks rally ----
+# Both parties of cars patrolled east of the Blue Line "for some hours"; as late as 4.30 a Fourth Army staff car drove to
+# La Flaque before it was fired on. Nine of the twelve were out of action by night, slightly damaged. When they came in
+# is not recorded [INF].
+for cid, x in (("acn", 5300), ("acs", 5000)): go(cid, "16:30", "17:00", along(ROMAN, last(cid), (x, 3000))[1:], h=265, state="column")
+# The 39 whippets with the Queen's Bays pull back off the open ground [INF]; the 14th Tank Battalion rallied behind
+# Marcelcave. Every other tank unit closes up where its work ended [INF].
+go("w6", "11:00", "11:40", [(3600, 250)], h=270, state="column")
+for id in sorted(HEAVY | {"w3c", "w3s", "w6c"}):
+    t_end = KEYS[id][-1]["t"]
+    if carried(id, "state") not in ("hidden", "column"): at(id, plus(t_end, 15), state="column")
 
 # ---- losses ----
 def curve(pts, base):
@@ -492,6 +960,18 @@ for id, spans in LOSS.items():
 def strength(id, t): return next((k["strength"] for k in reversed(KEYS[id]) if sec(k["t"]) <= sec(t) and "strength" in k), BASE[id][6])
 def lost(id, t=END): return BASE[id][6] - strength(id, t)
 def side_lost(side, kind=None): return sum(lost(id) for id in BASE if BASE[id][1] == side and (kind is None or (BASE[id][5] == "armor") == (kind == "armor")))
+# the figures the note gives (section 4)
+CAV = {"kcdn", "k7", "k6", "k9", "kbays", "k5dg", "k2"}; III = {"b2_10", "b174", "b173", "b175", "b36", "b53"}
+assert 3500 <= side_lost("canadian") <= 3868, side_lost("canadian")  # Edmonds 3,500; Nicholson 3,868
+assert side_lost("australian") <= 3000 and sum(lost(id, "07:15") for id in ("a7", "a5", "a9", "a11")) < 1000, "under a thousand to the Green Line"
+assert sum(lost(id) for id in III) <= 1700 and sum(lost(id) for id in CAV) <= 600, "the III Corps 1,700, the cavalry 600"
+assert lost("k5dg") == 58 and lost("a48") == 60, "the 5th Dragoon Guards 2 officers and 56 men; the 48th about 60"
+assert strength("t5a", "07:45") == 6 and strength("t5c", "07:15") == 8 and strength("t5b", "07:45") == 5, "six, eight and five of the 5th Tank Battalion's"
+assert sum(strength(t, "10:45") for t in ("t5a", "t5b", "t5c")) == 8, "eight of the nineteen reached the Red Line"
+assert strength("t4", "08:15") == 18 and strength("t4", END) == 11 and strength("t14", END) == 10 and strength("tw8", "10:00") == 2, "the 4th Tank Battalion's 18 and 11; the 14th's seven out; 'leaving only two'"
+assert lost("t1a") == 9 and strength("t2", "06:40") == 19 and strength("t13", "07:00") == 18, "nine of A Company's ten; 19 and 18 at the Green Line"
+GONE = sum(strength(id, k["t"]) for id in BASE if BASE[id][1] == "german" for k in KEYS[id] if k.get("state") == "surrender")
+assert side_lost("german") + GONE <= 27700, "the Second Army's 650 to 700 officers and 26,000 to 27,000 men"
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 BUSY = {"skirmish", "firing", "charge", "retreat", "rout"}
 for id in KEYS: assert state_at(id, END) not in BUSY, (id, state_at(id, END), "a last key busy holds time-lapse to the end")
@@ -511,12 +991,13 @@ for id, side, short, name, commander, type, strength0, extra in OOB:
         assert moved or b.get("h", h) == h or "strength" in b or sec(b["t"]) - sec(a["t"]) <= 600, (id, a["t"], b["t"], "a slow turn in place holds the time-lapse")
         assert not (moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
         kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
-        assert kmh <= (8 if id in HEAVY else TOP[type]), (id, a["t"], b["t"], f"{kmh:.1f} km/h")  # a Mark V made under 5 mph
+        assert kmh <= (8 if id in HEAVY else 25 if id in CARS else TOP[type]), (id, a["t"], b["t"], f"{kmh:.1f} km/h")  # a Mark V made under 5 mph
     state, wet = None, []
     for k in ks:
         state = k.get("state", state)
         if not (state == "hidden" or on_land((k["x"], k["y"]))): wet.append((k["t"], k["x"], k["y"]))
     assert not wet, (id, wet, "off the map or in the Somme")
+    assert not [k for k in ks if (k["x"], k["y"]) == (0, 0) and state_at(id, k["t"]) != "hidden"], (id, "seen at the origin: it moved before it was placed")
     for st in {k["state"] for k in ks if "state" in k} - {"hidden", "column", "rout", "surrender"}:  # sim.js footprint's frontages
         F = (strength0 * 2.5 if st == "skirmish" else strength0 * 1.5 if extra.get("loose") else strength0 / extra.get("ranks", 2) * (1.0 if type == "cavalry" else 0.7))
         assert type in ("armor", "artillery") or F <= 2500, (id, st, f"{F:.0f} m wide: wider than a 1918 brigade's front")
