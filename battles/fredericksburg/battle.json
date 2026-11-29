@@ -8315,14 +8315,189 @@
   {
    "t": "08:00",
    "title": "Fog on the Rappahannock",
-   "text": "Burnside's army has crossed the Rappahannock on six pontoon bridges and stands on the plain and in the town. Lee's army holds the heights behind them.",
+   "text": "On the 11th Burnside's engineers spent the day trying to finish a bridge at the town under rifle fire from Barksdale's Mississippians in the houses, until men of the 7th Michigan crossed in pontoon boats about three; the bridge was done at sunset. The 12th went in marching over the bridges. Now six pontoon bridges carry the Army of the Potomac onto the plain and into the town, about 114,000 men engaged. Lee's army, 78,513 present for duty on the 10th, holds the heights behind them for six miles, from Taylor's Hill to Hamilton's Crossing. Burnside's order, written at five to six this morning and in Franklin's hands by a quarter to eight, is to send out at least a division to seize the heights near Captain Hamilton's. A dense fog lies on the river plain.",
    "at": [
     0,
     0
    ],
    "view": 9000,
    "speed": 60
+  },
+  {
+   "t": "08:30",
+   "title": "Meade moves out",
+   "text": "Franklin sends one division, Meade's Pennsylvania Reserves, which Meade put at 4,500 men at the very most. At half past eight it crosses the Smithfield ravine in the fog, goes down the river 700 or 800 yards, turns sharp right and crosses the Bowling Green road, its men pulling down the hedges and bridging the drains. At nine Gibbon's division advances on its right and lies down halfway over the field, Taylor's brigade in front. Between nine and ten Meade forms his column of attack on the rise beyond the road: Sinclair's brigade in line facing the railroad, Magilton's 300 paces behind, Feger Jackson's by the flank on the left, the batteries between the first two lines.",
+   "at": [
+    1500,
+    -1800
+   ],
+   "view": 3500,
+   "speed": 60,
+   "when": "8:30 AM"
+  },
+  {
+   "t": "10:00",
+   "title": "Pelham's gun",
+   "text": "About ten the fog lifts. Pelham, with two guns of the horse artillery at the junction of the Bowling Green road and the road to Hamilton's, opens on Meade's left and rear. His Blakely rifle is soon disabled and he fights on with one Napoleon. Feger Jackson's brigade faces left, two sides of a square with Sinclair's, and Simpson's, Cooper's and Ransom's batteries turn on him. He holds up the division for the better part of an hour, until his ammunition runs low. Doubleday's division deploys on the left, Rogers's brigade on the Bowling Green road and the Iron Brigade between the road and the river, and pushes south about half a mile.",
+   "at": [
+    1650,
+    -2250
+   ],
+   "view": 2600,
+   "speed": 60,
+   "when": "about 10 AM"
+  },
+  {
+   "t": "11:00",
+   "title": "The guns on Prospect Hill",
+   "text": "About eleven Meade's line moves toward the railroad, and Walker's fourteen guns on Prospect Hill open on it at less than 800 yards. It lies down about 600 yards short of its objective, and stays there for almost two hours while the guns fight it out. Cooper's, Amsden's and Ransom's batteries fire on the hill for about half an hour and blow up two limbers or caissons there; by noon the Confederate guns are silent. In front of Bernard's cabins two of the twelve guns beyond the railroad are disabled and the twelve are withdrawn. Between Archer's brigade and Lane's a tongue of boggy wood runs out over the railroad, and A. P. Hill has left about 600 yards of it unheld. Birney's division crosses the lower bridges and forms behind Meade's guns.",
+   "at": [
+    900,
+    -2350
+   ],
+   "view": 3000,
+   "speed": 60,
+   "when": "about 11 AM"
+  },
+  {
+   "t": "12:00",
+   "title": "French leaves the town",
+   "text": "In the town Couch had Sumner's order at a quarter past eight to seize the heights behind it, and the fog lifted there about ten. French's skirmishers went out about half past eleven and lay down under a bank at the swale. A few minutes before twelve Kimball's brigade leaves Princess Anne Street, files over the canal ditch, 15 feet wide, by the bridge near the depot, forms under a low bluff with its right on Hanover Street and its left on the Telegraph road, and goes up over mud and fences without firing. The Washington Artillery opens on it about half past twelve, with Cobb's Georgians in the Sunken Road and Cooke's North Carolinians on the crest. A fourth of the brigade falls and Kimball is hit; it stops at the swale, the wall 150 yards beyond. Andrews's and Palmer's brigades follow and stop on the same line. North of Hanover Street the 24th North Carolina holds a ditch on Cobb's left; here Cobb's line is drawn on over it.",
+   "at": [
+    -1500,
+    2400
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "noon"
+  },
+  {
+   "t": "12:30",
+   "title": "Hancock: Zook, the Irish Brigade, Caldwell",
+   "text": "Hancock's division follows French, its brigades 200 paces apart. Zook's goes first, from Caroline Street past the depot and over the crest nearest the enemy; his dead are later found within 25 paces of the wall, and the 53rd Pennsylvania and 57th New York hold houses within 60 yards of it. The Irish Brigade comes next: its right waits about half an hour under fire while the rest cross a single bridge over the ditch, then the line goes over two fences to the third. Then Caldwell's brigade, whose men get within 40 yards; Caldwell is wounded. At one Couch orders Hancock and French to storm the wall. Hancock took in 5,006 men and lost 2,013, by his own report.",
+   "at": [
+    -1650,
+    2300
+   ],
+   "view": 1600,
+   "speed": 30,
+   "when": "about 12:30 PM"
+  },
+  {
+   "t": "13:00",
+   "title": "Meade goes through",
+   "text": "About one, by most reports, Meade's division goes in. Sinclair's brigade crosses the open ground into the tongue of wood, drives the skirmishers back to the railroad and goes up the slope through the gap, then obliques right onto Lane's flank; his 37th and 28th North Carolina fight at 150 yards until their cartridges are gone, and fall back. Feger Jackson's brigade and part of Magilton's turn left on Archer, whose 19th Georgia and 14th Tennessee give way; the 7th Reserves take the 19th Georgia's flag. Feger Jackson is killed in front of Archer's line. The leading regiments cross the crest and the military road and strike Gregg's brigade; Orr's Rifles break and Gregg is mortally wounded. On Meade's right Gibbon's brigades go forward toward the wood.",
+   "at": [
+    500,
+    -2450
+   ],
+   "view": 2400,
+   "speed": 30,
+   "when": "about 1 PM"
+  },
+  {
+   "t": "13:10",
+   "title": "Howard, and Sturgis by the railroad",
+   "text": "At Marye's Heights Howard's division deploys at ten past one. Owen's brigade goes in left of Hanover Street over a ploughed field, at the double, to within 100 yards of the wall near a small brick house, drawn here as the Stratton house. Hall's brigade, under 800 men after the street fight of the 11th, deploys right of the street, the only Union line north of it, with two of Sully's regiments on its right. On the left, by the railroad, Sturgis's division has gone in between noon and one by its regiments' watches: Ferrero's brigade forms near the brick-kilns and crosses the plain south of the Telegraph road, stopping well short of the wall, where it stays under fire six and a half hours; Nagle's follows. About one Cobb is shot in the Sunken Road. Kershaw brings his South Carolinians into the road and up to Marye's house and takes command there. Cooke is wounded, and Ransom brings his own regiments up to the crest. In the road the men stand four deep.",
+   "at": [
+    -1700,
+    2250
+   ],
+   "view": 2000,
+   "speed": 30,
+   "when": "1:10 PM"
+  },
+  {
+   "t": "13:30",
+   "title": "Root's charge and Early's counter-attack",
+   "text": "Archer's call for help reached Early about noon. About half past one Early's division counter-attacks: Atkinson's Georgians straight at the gap, J. A. Walker's brigade on their left at the double, Hoke's on their right to Archer's relief, Hays's behind, and Brockenbrough's 47th Virginia and 22nd Battalion across from the right. At a quarter to two Root's brigade charges on Gibbon's front, crosses the railroad and enters the wood on Lane's front; Thomas's Georgians come down from the military road and, with Lane's 7th and part of the 18th North Carolina, drive it out. Meade's men, nearly half of them down, go back over the railroad, and the Georgians and Virginians follow them across the open ground to within 30 yards of Birney's guns. J. A. Walker stops on the railroad in the gap; Hoke takes Archer's place when Archer's cartridges run out.",
+   "at": [
+    650,
+    -2400
+   ],
+   "view": 2800,
+   "speed": 30,
+   "when": "about 1:30 PM"
+  },
+  {
+   "t": "14:00",
+   "title": "Birney holds the road",
+   "text": "Ward takes three of his regiments, the 38th and 40th New York and the 4th Maine, 800 men, through Meade's broken regiments to the railroad's ditch, and loses over 300 of them in less than five minutes. Berry's brigade and the canister of the batteries stop the Georgians. Robinson's brigade, over the river about one, comes up at the run; its 114th and 63rd Pennsylvania charge and drive them back to their works, taking a colonel and 60 men. Atkinson is wounded and taken. About half past two Gibbon is wounded and his division goes back to the Bowling Green road; Meade re-forms beyond it and goes back to the Smithfield ravine, and Sickles's division comes up in Gibbon's place. Meade's division has lost 1,770 men, about 40 per cent, by his report, and Gibbon's 1,249. The Sixth Corps, on the plain to the right, has not moved.",
+   "at": [
+    900,
+    -2000
+   ],
+   "view": 2800,
+   "speed": 30
+  },
+  {
+   "t": "15:00",
+   "title": "Deep Run",
+   "text": "About three Brooks sends the 4th New Jersey of Torbert's brigade, about 300 rifles, with the 15th beside it, to take the railroad cut where the line crosses the deep ravine of Deep Run. They take it and about 25 prisoners, of a Georgia and a North Carolina regiment, and six companies of the 23rd follow. Law sends the 57th and 54th North Carolina out of the wood behind Latimer's guns. The 57th drives them off the railroad and goes on to within 300 yards of the Bowling Green road, is taken in flank from the wood along the run, and comes back to the railroad.",
+   "at": [
+    -600,
+    -700
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "about 3 PM"
+  },
+  {
+   "t": "15:30",
+   "title": "Griffin, and Hazard's guns",
+   "text": "McLaws timed one repulse at a quarter to three, and the attacks came, he wrote, no more than fifteen minutes apart. Griffin's division crossed the bridge at the lower town about one. About three it goes in over Sturgis's ground, Barnes's brigade first, then Sweitzer's from the brick-yard, and gains little or nothing. About half past three Hazard's battery, six Napoleons, goes out Hanover Street over the ditch bridge and unlimbers within 150 yards of the wall; it loses 16 men and 15 horses. At twenty to four Alexander is ordered to relieve the Washington Artillery on Marye's Hill, and his nine guns gallop into its pits under heavy fire. The reports put the change anywhere from four o'clock to sunset.",
+   "at": [
+    -1650,
+    2200
+   ],
+   "view": 2000,
+   "speed": 30,
+   "when": "about 3:30 PM"
+  },
+  {
+   "t": "16:30",
+   "title": "Humphreys at sunset",
+   "text": "Humphreys's division, about 4,500 strong, was ordered across from the Phillips house at half past two and forms in a ravine across the Telegraph road. About half past four Allabach's brigade goes some 200 yards to the men lying down, lies down too, and is then got up to charge with the bayonet; it gets within about 50 yards of the wall, and at one point, Allabach said, within 12 paces. The sun sets at twenty to five. In the dusk Tyler's brigade, 2,199 men, charges over the same men in front of the brick house and breaks about 50 yards on; McLaws and Kershaw both saw the strongest column come out of the ravine about five. Just before sundown Stockton's brigade goes forward from the railroad to about 500 yards from the enemy. French's division and Zook's brigade, out of cartridges, went back to the town between four and half past.",
+   "at": [
+    -1650,
+    2250
+   ],
+   "view": 1800,
+   "speed": 30,
+   "when": "4:30 PM"
+  },
+  {
+   "t": "17:00",
+   "title": "Getty in the dark, and the day's end",
+   "text": "About five, in the dark, Getty's division goes in on the left. Hawkins's brigade goes from the river bank below the town over the railroad, halts in the railroad cut, crosses a deep mud slough and the canal cut, and its left gets within a few yards of the south end of the wall before fire from the front and left breaks it in about seven minutes. Harland's brigade follows to the foot of the hill behind the railroad and stops. At the south end, Jackson's cannonade of half past four, more than forty guns with Pelham's fifteen on the plain, was answered and his evening advance given up, and A. P. Hill's order to advance was countermanded at dusk. The firing dies between six and seven. Seven Union divisions made fourteen charges at the wall, and no body of men came nearer than 50 yards. Burnside's army lost 12,653 men from the 11th to the 15th, nearly all of them today; Lee's lost 5,377.",
+   "at": [
+    -1450,
+    1950
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "about 5 PM"
   }
  ],
- "sources": []
+ "outcome": {
+  "result": "Lee held his line from Marye's Heights to Prospect Hill; Burnside's army recrossed the Rappahannock on the night of the 15th",
+  "losses": [
+   [
+    "union",
+    "12,653 from the 11th to the 15th by the Official Records' return: 1,284 killed, 9,600 wounded, 1,769 captured or missing, nearly all on the 13th. In front of Marye's Heights 6,000 to 8,000 fell, and a burial party counted 918 dead there; Franklin lost about 5,000 at the south end. Brig. Gens. C. Feger Jackson and George D. Bayard were killed; Gibbon, Kimball, Caldwell and Vinton were wounded."
+   ],
+   [
+    "confederate",
+    "5,377: 608 killed, 4,116 wounded, 653 missing, by Wikipedia's figures; the medical director's list, which leaves out the missing, gives 4,201. About 1,200 fell at Marye's Heights and about 3,400 under Jackson. Brig. Gens. Thomas R. R. Cobb and Maxcy Gregg were mortally wounded, Cooke and Pender wounded, and Col. Atkinson wounded and taken."
+   ]
+  ],
+  "note": "About 114,000 Union troops were engaged against about 72,500 Confederates. The wounded lay out through a freezing night, and the army recrossed the river in heavy rain on the night of the 15th. Most brigade strengths on the map are a division's total shared out, not a count."
+ },
+ "sources": [
+  "U.S. War Department, <a href='https://archive.org/details/warofrebellionco0021unit' target='_blank'><i>The War of the Rebellion: Official Records</i>, Series I, vol. 21</a> (1888), read in the Internet Archive's text through a summarising tool: the reports of Sumner, Couch, Hancock, French, Howard, Willcox, Sturgis, Getty, Hooker, Stoneman, Birney, Griffin, Humphreys, Sykes, Franklin, Reynolds, Meade, Gibbon, Doubleday, Smith, Brooks and their brigades and batteries; of Lee, Longstreet, McLaws, Ransom, Kershaw, Walton, Alexander, Hood, Law, Jackson, A. P. Hill, Early, Lane, Archer, Pender, Crutchfield and theirs; the Union casualty return and the Confederate return of 10 December. The clock times, the routes and the yardages are theirs. Since the text was read through a summariser, no report is quoted here.",
+  "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Fredericksburg' target='_blank'>Battle of Fredericksburg</a> and the <a href='https://en.wikipedia.org/wiki/Fredericksburg_Union_order_of_battle' target='_blank'>Union</a> and <a href='https://en.wikipedia.org/wiki/Fredericksburg_Confederate_order_of_battle' target='_blank'>Confederate</a> orders of battle (read 29 November 2026), which follow O'Reilly, Rable, Goolrick, Eicher and Welcher: the armies' totals, the Confederate losses, the fog, Pelham's guns, the fourteen charges. Francis A. O'Reilly's <i>The Fredericksburg Campaign</i> (2003) and the park's troop-movement maps were not consulted.",
+  "National Park Service, <a href='https://www.nps.gov/articles/000/assault-on-maryes-heights.htm' target='_blank'>Assault on Marye's Heights</a> and <a href='https://www.nps.gov/places/the-sunken-road.htm' target='_blank'>The Sunken Road</a>: the canal ditch under Kenmore Avenue, the swale by Littlepage Street, the Stratton house, Hazard's battery, the nearest any body of men came to the wall. American Battlefield Trust, <a href='https://www.battlefields.org/learn/civil-war/battles/fredericksburg' target='_blank'>Fredericksburg</a>, and Chris Mackowski and Kristopher D. White, <a href='https://www.battlefields.org/learn/articles/after-crossing-maryes-heights-and-prospect-hill' target='_blank'>After the Crossing</a>.",
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 22.5 m; the town, the national cemetery's terraces, the railroad's later embankment and Blue and Gray Parkway are left as the elevation model shows them. Places, roads, the runs and the railroad from OpenStreetMap contributors (ODbL), on their 1862 lines where the reports allow: Chatham, the depot, Brompton, the Innis house, the Sunken Road, Kenmore Avenue for the canal ditch, Lee Drive for the military road, Tidewater Trail for the Bowling Green road, Benchmark Road for the road to Hamilton's, the Meade Pyramid. Sunrise, sunset and the moon computed for the place and date, local mean time.",
+  "What is reconstructed: most brigade strengths, which are a division's or corps's total shared evenly; only fourteen come from a report. The places of Anderson's, Pickett's and Hood's brigades, spaced evenly along their lines, and of Taliaferro's and D. H. Hill's divisions, Early's road in and the order of his brigades on it, and the Union reserves. Franklin's bridges, the middle bridge, Mannsfield, Smithfield, Bernard's cabins, Taylor's Hill and the brick-kilns are placed from the reports' distances, within 150 to 400 m, and labelled 'about here'. The gap in A. P. Hill's line is drawn from the Meade Pyramid north-west for 550 m, taking the pyramid as its south-east edge. The railroad cut at Deep Run is drawn where the railroad crosses the run on this map, 180 m from the reports' place. The woods are drawn from the reports' words. Cobb's brigade is drawn on over the ditch north of Hanover Street, where the 24th North Carolina lay, and Ransom's brigade whole behind the hill. The 4th and 15th New Jersey, Law's 57th and 54th North Carolina, Ward's three regiments, Brockenbrough's two halves and French's skirmish line are drawn apart from their brigades, their strengths shared by regiments. Where the reports' watches differ this replay takes Meade's assault at one, Ferrero's advance at a quarter to one, Alexander's relief of the Washington Artillery at a quarter past four, Hazard's advance at half past three and Getty's at five. The hours the guns on the heights fired, the crossings of Whipple's and Sykes's divisions, and the moves of Burns's and Newton's are inferred. Each brigade's loss on the map is an estimate except where a report gives it. The fighting of the 11th and 12th is told in the first chapter and not drawn."
+ ]
 }
