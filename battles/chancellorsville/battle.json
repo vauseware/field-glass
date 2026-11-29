@@ -2762,6 +2762,12 @@
      "strength": 60
     },
     {
+     "t": "1863-05-02 20:00",
+     "x": -2050,
+     "y": 2480,
+     "state": "hidden"
+    },
+    {
      "t": "1863-05-03 13:00",
      "x": -2050,
      "y": 2480
@@ -3567,7 +3573,7 @@
      "x": 1150,
      "y": 120,
      "h": 180,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1863-05-02 15:00",
@@ -4871,7 +4877,7 @@
      "x": 950,
      "y": 1000,
      "h": 126,
-     "state": "skirmish"
+     "state": "column"
     },
     {
      "t": "1863-05-02 12:43:53",
@@ -4890,7 +4896,7 @@
      "x": 1140,
      "y": 0,
      "h": 180,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-05-02 14:59",
@@ -4902,14 +4908,14 @@
      "x": 1140,
      "y": 0,
      "h": 182,
-     "state": "skirmish"
+     "state": "column"
     },
     {
      "t": "1863-05-02 15:20",
      "x": 1100,
      "y": -1000,
      "h": 180,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-05-02 17:29",
@@ -4921,7 +4927,7 @@
      "x": 1100,
      "y": -1000,
      "h": 143,
-     "state": "skirmish"
+     "state": "column"
     },
     {
      "t": "1863-05-02 18:05",
@@ -4934,7 +4940,7 @@
      "t": "1863-05-02 18:15",
      "x": 1330,
      "y": -1300,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1863-05-02 18:59",
@@ -5076,8 +5082,7 @@
      "y": 4940
     }
    ],
-   "ranks": 4,
-   "loose": true
+   "ranks": 4
   },
   {
    "id": "birneyguns",
@@ -6206,7 +6211,7 @@
      "x": 2600,
      "y": 700,
      "h": 150,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-05-02 16:29",
@@ -10273,7 +10278,7 @@
      "x": 1250,
      "y": -500,
      "h": 20,
-     "state": "skirmish"
+     "state": "line"
     },
     {
      "t": "1863-05-02 13:59",
@@ -10292,7 +10297,7 @@
      "x": 1330,
      "y": -1390,
      "h": 0,
-     "state": "skirmish",
+     "state": "line",
      "strength": 380
     },
     {
@@ -10307,6 +10312,12 @@
      "y": -1390,
      "state": "surrender",
      "strength": 300
+    },
+    {
+     "t": "1863-05-02 20:00",
+     "x": 1330,
+     "y": -1390,
+     "state": "hidden"
     },
     {
      "t": "1863-05-03 13:00",
@@ -19300,20 +19311,20 @@
      "x": 1900,
      "y": -500,
      "h": 290,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "1863-05-02 15:00",
      "x": 1900,
      "y": -500,
-     "state": "skirmish",
+     "state": "firing",
      "h": 290
     },
     {
      "t": "1863-05-02 17:30",
      "x": 1900,
      "y": -500,
-     "state": "skirmish",
+     "state": "line",
      "strength": 1200
     },
     {
@@ -19646,7 +19657,7 @@
      "x": 4250,
      "y": 950,
      "h": 295,
-     "state": "skirmish"
+     "state": "column"
     },
     {
      "t": "1863-05-02 15:40",
@@ -24574,10 +24585,10 @@
    "title": "Hooker warns Howard",
    "text": "Hooker to Howard: 'We have good reason to suppose that the enemy is moving to our right. Please advance your pickets.' Howard's XI Corps holds the right of the army along the Turnpike, from Dowdall's Tavern to the Talley farm, its pits facing south; at its end only von Gilsa's two regiments and two guns face west. At 10.50 Howard answers that from Devens's headquarters they can see a column of infantry moving westward on a road on a ridge 1\u00bd to 2 miles south, and that he is taking measures to resist an attack from the west.",
    "at": [
-    -700,
-    500
+    -900,
+    600
    ],
-   "view": 6400,
+   "view": 5200,
    "speed": 300,
    "when": "9:30 AM"
   },
@@ -24648,7 +24659,7 @@
     -2300,
     2500
    ],
-   "view": 3400,
+   "view": 2800,
    "speed": 60,
    "when": "5:15 PM"
   },
@@ -24658,9 +24669,9 @@
    "text": "McLean's brigade makes a line at Talley's facing west and is enveloped by three brigades; Devens's four guns are taken without firing. The 75th Ohio changes front alone and holds for ten minutes; its colonel is killed, its adjutant wounded and 150 of its men struck down. In about an hour Jackson wrecks Devens's division and takes the Talley farm and Howard's second line at the Hawkins farm, and Howard, a flag under the stump of his arm, tries to rally them. Schurz's line from the church round Dowdall's and north by Hawkins's stands for about twenty minutes, and about half past six Jackson's men plant their colours on it. Far to the south, at the railroad cut, the 23rd Georgia lays down its arms: 26 officers and 250 men.",
    "at": [
     -1400,
-    2200
+    2150
    ],
-   "view": 3000,
+   "view": 2200,
    "speed": 60,
    "when": "6 PM"
   },
@@ -24672,7 +24683,7 @@
     -450,
     2150
    ],
-   "view": 2800,
+   "view": 2000,
    "speed": 60,
    "when": "6:45 PM"
   },
@@ -24682,9 +24693,9 @@
    "text": "Rodes's right is entangled in an abatis near the Union works east of Dowdall's, and in the confusion and darkness the advance halts about a quarter past seven. Hooker sends Berry: 'throw your men into the breach; receive the enemy on your bayonets'. Birney, Whipple and Williams are called back from the furnace. The 8th Pennsylvania Cavalry meets Confederates on its track, gallops to the Plank Road, turns left into a murderous volley and breaks east through the woods to Fairview. At Hazel Grove a stampede of wagons, cattle and men runs through the guns, and then 22 guns firing canister drive back a regiment that comes out of the woods. Buschbeck reaches Fairview with about 1,000 men; the XI Corps has lost nine of its 36 guns.",
    "at": [
     700,
-    1500
+    1550
    ],
-   "view": 3000,
+   "view": 2400,
    "speed": 60,
    "when": "7:30 PM"
   },
@@ -24708,7 +24719,7 @@
     1000,
     1600
    ],
-   "view": 2400,
+   "view": 1800,
    "speed": 60,
    "when": "midnight"
   },
@@ -24718,9 +24729,9 @@
    "text": "At daylight Hooker rides to Hazel Grove and orders Sickles to give it up and fall back to Fairview: Whipple's division leaves first, then Birney's, with Graham's brigade and Huntington's battery covering. Barlow rejoins the XI Corps, now in the V Corps' old line on the Mineral Spring Road. Stuart has Heth's division in front, Colston's second and Rodes's third, about 1,300 yards deep; Archer has come into line on the right before dawn. Bigelow counts about 21,500 Union infantry at Fairview and Hazel Grove against Stuart's 26,500. A mist lies over the field.",
    "at": [
     1100,
-    1500
+    1450
    ],
-   "view": 2800,
+   "view": 2000,
    "speed": 60,
    "when": "daylight"
   },
@@ -24732,7 +24743,7 @@
     1000,
     1450
    ],
-   "view": 2200,
+   "view": 1600,
    "speed": 60,
    "when": "about 6 AM"
   },
@@ -24744,7 +24755,7 @@
     1400,
     2000
    ],
-   "view": 2600,
+   "view": 1800,
    "speed": 60,
    "when": "7:26 AM"
   },
@@ -24753,10 +24764,10 @@
    "title": "The second and third lines; flags on Fairview",
    "text": "About eight the Stonewall Brigade and Garnett's go over McGowan's and Lane's men lying six and eight deep behind Slocum's log works, get within 70 yards of Ruger's line and break; Paxton and Garnett both fall. Geary, raked from Hazel Grove, is ordered to draw back. Rodes's division, the third line, passes the second, most of which will not go forward, and O'Neal is wounded. Ruger, out of ammunition after three hours and three assaults, is relieved by Graham and marches off. Doles breaks Ross's regiments, which have no ammunition left, and goes past the left of Best's guns toward Chancellorsville. The 5th and 26th Alabama and the 23rd North Carolina plant their flags inside the works at Fairview and are driven out.",
    "at": [
-    1300,
-    1600
+    1250,
+    1550
    ],
-   "view": 2400,
+   "view": 1600,
    "speed": 60,
    "when": "about 8:30 AM"
   },
@@ -24765,10 +24776,10 @@
    "title": "The pillar; Fairview lost",
    "text": "About nine the last of Best's guns, short of ammunition and under fire from the infantry on their right, leave Fairview; requests for ammunition get the impatient reply 'I can't make ammunition.' A solid shot splits the porch pillar of the Chancellor house that Hooker is leaning on; stunned, he rides to Chandler's, and at half past nine hands the army to Couch with orders to withdraw it. Graham's brigade breaks and Hayman's charge covers it. The Stonewall Brigade and the 30th North Carolina take Fairview, the third time, and Franklin's and Sewell's men drive them back. Then Lee sends Archer forward, Anderson's brigades come over Geary's works from the south, and Sickles's line is forced out of Fairview. Lee: 'By 10 a.m. we were in full possession of the field.'",
    "at": [
-    1700,
+    1650,
     1400
    ],
-   "view": 2600,
+   "view": 1800,
    "speed": 60,
    "when": "about 9:15 AM"
   },
@@ -24777,10 +24788,10 @@
    "title": "The crossroads given up; Lee at the burning house",
    "text": "Hancock has held the crossroads alone, his division in two lines back to back, one facing west and one east, with 18 guns under fire from three sides; by eleven his withdrawal is complete. Shells set the Chancellor house on fire: nineteen women and children are brought out of the cellar and run across the field to the Union line, and the woods burn with the wounded in them. Eight companies of the 27th Connecticut march into the enemy's lines by mistake. Lee rides to the burning house among his men to one long, unbroken cheer, and answers a note from Jackson: 'Could I have directed events, I should have chosen, for the good of the country, to be disabled in your stead.' Then word comes that Sedgwick has taken Marye's Heights, and McLaws is sent east. Hooker recrossed the river on the night of 5 May; Jackson died on 10 May.",
    "at": [
-    2400,
-    2100
+    2300,
+    2000
    ],
-   "view": 3400,
+   "view": 2400,
    "speed": 60,
    "when": "11 AM"
   }
