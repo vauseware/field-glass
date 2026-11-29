@@ -23,6 +23,7 @@ it in its `sources`.
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) positions of monuments, roads, churches, bridges and other landmarks | `battle.json` for every battle except bunker-hill, cowpens and trenton-princeton | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | "© OpenStreetMap contributors" |
 | National Library of Scotland, [British First World War Trench Maps](https://maps.nls.uk/ww1/trenches/), sheets 57D.SE and 62D.NE (1916) | front lines in `battles/somme/battle.json` | CC BY, as NLS publishes them | "National Library of Scotland" |
+| Land Information Ontario, [Lot Fabric Improved](https://geohub.lio.gov.on.ca/) | the road of 1813 round the bend of the Thames in `battles/thames/battle.json` | [Open Government Licence - Ontario](https://www.ontario.ca/page/open-government-licence-ontario) | "Contains information licensed under the Open Government Licence - Ontario" |
 | National Park Service maps, markers and tour stops | positions in many US battles | Public domain where the work is by the US government | As each battle's `sources` gives it |
 
 Field Glass takes a few dozen OSM positions per battle and redraws them, which we read as an insubstantial
