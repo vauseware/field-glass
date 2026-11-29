@@ -203,8 +203,8 @@
   {
    "name": "small swamp (about here)",
    "at": [
-    40,
-    -195
+    -60,
+    -232
    ],
    "rot": 13
   },
@@ -248,8 +248,8 @@
   {
    "name": "Tecumseh monument (modern)",
    "at": [
-    691,
-    135
+    511,
+    55
    ]
   }
  ],
@@ -850,14 +850,14 @@
      "x": -184,
      "y": 50,
      "h": 200,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "16:08",
      "x": -194,
      "y": -55,
      "h": 190,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "16:12",
@@ -871,14 +871,14 @@
      "x": -184,
      "y": 50,
      "h": 200,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "16:40",
      "x": -184,
      "y": 50,
      "h": 200,
-     "state": "skirmish",
+     "state": "firing",
      "strength": 285
     },
     {
@@ -1146,7 +1146,7 @@
      "x": 106,
      "y": -77,
      "h": 80,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "16:11",
@@ -1161,35 +1161,36 @@
      "x": 136,
      "y": -70,
      "h": 300,
-     "state": "skirmish"
+     "state": "firing"
     },
     {
      "t": "16:25",
      "x": -54,
-     "y": 15,
-     "h": 300,
-     "state": "skirmish"
+     "y": -15,
+     "h": 330,
+     "state": "firing"
     },
     {
      "t": "16:40",
-     "x": -274,
-     "y": 85,
-     "h": 300,
-     "state": "skirmish"
+     "x": -234,
+     "y": -15,
+     "h": 340,
+     "state": "firing"
     },
     {
      "t": "16:45",
-     "x": -274,
-     "y": 85,
-     "h": 300,
+     "x": -234,
+     "y": -15,
+     "h": 340,
      "state": "line"
     },
     {
      "t": "17:00",
-     "x": -274,
-     "y": 85
+     "x": -234,
+     "y": -15
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "ufh",

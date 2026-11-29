@@ -125,11 +125,11 @@ features = [
     dict(type="road", name="the road to Detroit", pts=ROAD, **label_on(NM(-984, -675), NM(-853, -632), 45)),
     dict(name="Thames River", **label_on(NM(-760, -703), NM(-479, -636))),
     dict(name="Thames River", **label_on(NM(964, 212), NM(1215, 243))),
-    dict(name="small swamp (about here)", at=list(NM(40, -195)), rot=13),
+    dict(name="small swamp (about here)", at=list(NM(-60, -232)), rot=13),
     dict(name="great swamp (about here)", at=list(NM(-250, 380))), dict(name="great swamp", at=list(NM(700, 700))), dict(name="great swamp", at=list(NM(-1000, 750))),
     dict(name="to Moraviantown, 2 miles", **label_on(NM(1159, 348), NM(1289, 401), 50)),
     dict(name="to Sherman's and Detroit", **label_on(NM(-1262, -775), NM(-1100, -720), -45)),
-    dict(name="Tecumseh monument (modern)", at=[P['monument'][0] + 20, P['monument'][1] + 60]),
+    dict(name="Tecumseh monument (modern)", at=[P['monument'][0] - 160, P['monument'][1] - 20]),
 ]
 for f in features:
     if "at" in f and "River" not in f["name"]: assert not wet(f["at"]), (f["name"], "a label in the water")
@@ -149,7 +149,7 @@ OOB = [
     ("iosh", "british", "Oshawahnah", "Oshawahnah's warriors, the right of the First Nations line, along the great swamp", "Oshawahnah (Chippewa)", "riflemen", 300, dict(loose=True)),
     # Harrison's Army of the Northwest: Johnson's mounted regiment, the regulars and Shelby's Kentucky volunteers
     ("umr1", "american", "Johnson's 1st Bn", "Kentucky Mounted Volunteers, 1st Battalion, with Maj. Suggett's spies in front", "Lt. Col. James Johnson; Maj. DeVall Payne", "cavalry", 480, {}),
-    ("umr2", "american", "Johnson's 2nd Bn", "Kentucky Mounted Volunteers, 2nd Battalion", "Col. Richard M. Johnson, then Maj. David Thompson", "cavalry", 450, {}),
+    ("umr2", "american", "Johnson's 2nd Bn", "Kentucky Mounted Volunteers, 2nd Battalion", "Col. Richard M. Johnson, then Maj. David Thompson", "cavalry", 450, dict(ranks=4)),
     ("ufh", "american", "Forlorn Hope", "The Forlorn Hope: twenty riders ahead of the 2nd Battalion", "Col. Richard M. Johnson and William Whitley", "cavalry", 20, {}),
     ("u27", "american", "27th U.S.", "27th U.S. Infantry, detachment, 'about one hundred and twenty', between the road and the river", "Col. George Paul", "infantry", 120, {}),
     ("utr1", "american", "1st Ky (Trotter)", "1st Kentucky volunteers, Trotter's own regiment, right of the front line", "Col. George Trotter, commanding the brigade", "militia", 250, {}),
@@ -243,12 +243,13 @@ note_keys("u27", [("16:00", 136, -450, 70, "column"), ("16:05", 396, -340, 70, "
 note_keys("utr1", [("16:00", -44, -350, 65, "line"), ("16:10", 186, -295, 65, "line"), ("16:20", 366, -255, 65, "line")])
 note_keys("ufh", [("15:57", -24, -100, 80, "hidden"), ("15:58", -24, -100, 80, "column"), ("16:00", -24, -100, 80, "column"), ("16:02", 171, -69, 80, "charge"),
                   ("16:03", 161, -71, 80, "rout", 5), ("16:10", 106, -77, 80, "hidden")])
-note_keys("umr2", [("16:02", 96, -80, 80, "column"), ("16:03", 106, -77, 80, "skirmish"), ("16:11", 136, -70, 80, "firing", 420), ("16:13", 136, -70, 300, "skirmish"),
-                   ("16:25", -54, 15, 300, "skirmish"), ("16:40", -274, 85, 300, "skirmish"), ("16:45", -274, 85, 300, "line")])
+# The 2nd Battalion works west along the swamp edge facing the warriors, 60 m short of them, not through their line.
+note_keys("umr2", [("16:02", 96, -80, 80, "column"), ("16:03", 106, -77, 80, "firing"), ("16:11", 136, -70, 80, "firing", 420), ("16:13", 136, -70, 300, "firing"),
+                   ("16:25", -54, -15, 330, "firing"), ("16:40", -234, -15, 340, "firing"), ("16:45", -234, -15, 340, "line")])
 note_keys("itec", [("16:02", 216, -67, 205, "firing"), ("16:12", 216, -67, 205, "firing", 185), ("16:13", 216, -67, 0, "retreat"), ("16:25", 186, 275, 0, "retreat"), ("16:26", 186, 275, 0, "hidden")])
 note_keys("utr2", [("16:00", -109, -215, 65, "line"), ("16:03", -109, -215, 65, "line"), ("16:07", 76, -105, 70, "firing"), ("16:12", 76, -105, 70, "firing", 245), ("16:13", 76, -105, 70, "line")])
-note_keys("iosh", [("16:05", -184, 50, 200, "skirmish"), ("16:08", -194, -55, 190, "skirmish"), ("16:12", -194, -55, 190, "firing"), ("16:16", -184, 50, 200, "skirmish"),
-                   ("16:40", -184, 50, 200, "skirmish", 285), ("16:41", -184, 50, 0, "retreat"), ("16:55", -234, 415, 0, "retreat"), ("16:56", -234, 415, 0, "hidden")])
+note_keys("iosh", [("16:05", -184, 50, 200, "firing"), ("16:08", -194, -55, 190, "firing"), ("16:12", -194, -55, 190, "firing"), ("16:16", -184, 50, 200, "firing"),
+                   ("16:40", -184, 50, 200, "firing", 285), ("16:41", -184, 50, 0, "retreat"), ("16:55", -234, 415, 0, "retreat"), ("16:56", -234, 415, 0, "hidden")])
 note_keys("uking", [("16:08", -272, -367, 65, "line"), ("16:16", -184, -275, 65, "line")])
 note_keys("usim", [("16:28", -701, 56, 25, "line"), ("16:40", -554, 185, 40, "line")])
 # The light company, cut off on the right: ten fall, fifteen slip away, and about twenty give up on the road.
