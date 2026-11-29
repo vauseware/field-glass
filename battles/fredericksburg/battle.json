@@ -1,0 +1,4127 @@
+{
+ "id": "fredericksburg",
+ "name": "Fredericksburg",
+ "date": "1862-12-13",
+ "dateText": "13 December 1862",
+ "place": "Fredericksburg, Virginia",
+ "origin": {
+  "lat": 38.276,
+  "lon": -77.447
+ },
+ "extent": 9000.0,
+ "start": "08:00",
+ "end": "19:00",
+ "sunrise": "07:08",
+ "sunset": "16:40",
+ "speed": 60,
+ "menPerDot": 20,
+ "water": 1.0,
+ "terrainExaggeration": 3,
+ "contourInterval": 3,
+ "trees": {
+  "density": 0.0004
+ },
+ "fields": [
+  [
+   [
+    -869,
+    2497
+   ],
+   [
+    -1232,
+    1865
+   ],
+   [
+    -1257,
+    1243
+   ],
+   [
+    -1200,
+    600
+   ],
+   [
+    -1097,
+    -74
+   ],
+   [
+    -994,
+    -322
+   ],
+   [
+    -807,
+    -745
+   ],
+   [
+    -525,
+    -1411
+   ],
+   [
+    73,
+    -2049
+   ],
+   [
+    520,
+    -2130
+   ],
+   [
+    930,
+    -2470
+   ],
+   [
+    814,
+    -2697
+   ],
+   [
+    1150,
+    -3345
+   ],
+   [
+    994,
+    -3904
+   ],
+   [
+    963,
+    -3971
+   ],
+   [
+    950,
+    -4500
+   ],
+   [
+    4500,
+    -4500
+   ],
+   [
+    4500,
+    -3050
+   ],
+   [
+    4095,
+    -2850
+   ],
+   [
+    3855,
+    -2550
+   ],
+   [
+    3120,
+    -2250
+   ],
+   [
+    2340,
+    -1950
+   ],
+   [
+    2205,
+    -1650
+   ],
+   [
+    2130,
+    -1350
+   ],
+   [
+    2025,
+    -1050
+   ],
+   [
+    1695,
+    -750
+   ],
+   [
+    1095,
+    -450
+   ],
+   [
+    930,
+    -150
+   ],
+   [
+    870,
+    150
+   ],
+   [
+    825,
+    450
+   ],
+   [
+    435,
+    750
+   ],
+   [
+    -30,
+    1050
+   ],
+   [
+    -180,
+    1350
+   ],
+   [
+    -300,
+    1650
+   ],
+   [
+    -390,
+    1950
+   ],
+   [
+    -495,
+    2250
+   ]
+  ],
+  [
+   [
+    -1300,
+    3500
+   ],
+   [
+    -1650,
+    2950
+   ],
+   [
+    -2000,
+    2650
+   ],
+   [
+    -1880,
+    1900
+   ],
+   [
+    -1500,
+    1780
+   ],
+   [
+    -1232,
+    1865
+   ],
+   [
+    -869,
+    2497
+   ],
+   [
+    -640,
+    2560
+   ],
+   [
+    -740,
+    2850
+   ],
+   [
+    -1040,
+    3450
+   ]
+  ],
+  [
+   [
+    -2150,
+    2700
+   ],
+   [
+    -1990,
+    2650
+   ],
+   [
+    -1950,
+    1880
+   ],
+   [
+    -2150,
+    1850
+   ]
+  ],
+  [
+   [
+    -2750,
+    1250
+   ],
+   [
+    -2350,
+    1200
+   ],
+   [
+    -2150,
+    200
+   ],
+   [
+    -2550,
+    150
+   ]
+  ],
+  [
+   [
+    850,
+    -3020
+   ],
+   [
+    1080,
+    -3060
+   ],
+   [
+    1100,
+    -3260
+   ],
+   [
+    850,
+    -3250
+   ]
+  ],
+  [
+   [
+    -800,
+    2850
+   ],
+   [
+    -100,
+    2850
+   ],
+   [
+    -100,
+    3450
+   ],
+   [
+    -800,
+    3450
+   ]
+  ],
+  [
+   [
+    -100,
+    1300
+   ],
+   [
+    700,
+    1300
+   ],
+   [
+    700,
+    2200
+   ],
+   [
+    -100,
+    2200
+   ]
+  ],
+  [
+   [
+    1250,
+    -400
+   ],
+   [
+    2650,
+    -400
+   ],
+   [
+    2650,
+    300
+   ],
+   [
+    1250,
+    300
+   ]
+  ],
+  [
+   [
+    -650,
+    4100
+   ],
+   [
+    150,
+    4100
+   ],
+   [
+    150,
+    4500
+   ],
+   [
+    -650,
+    4500
+   ]
+  ]
+ ],
+ "wind": {
+  "x": 0.4,
+  "y": 0.2
+ },
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 9000.0
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Burnside)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Lee)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "tints": [
+  {
+   "color": "rgba(222,226,230,0.5)",
+   "from": "08:00",
+   "until": "10:00"
+  },
+  {
+   "color": "rgba(222,226,230,0.3)",
+   "from": "08:00",
+   "until": "10:30"
+  }
+ ],
+ "features": [
+  {
+   "type": "creek",
+   "name": "Hazel Run",
+   "pts": [
+    [
+     -3720,
+     1300
+    ],
+    [
+     -3259,
+     1484
+    ],
+    [
+     -2816,
+     1578
+    ],
+    [
+     -2320,
+     1679
+    ],
+    [
+     -1852,
+     1564
+    ],
+    [
+     -1381,
+     1742
+    ],
+    [
+     -921,
+     1736
+    ],
+    [
+     -444,
+     1611
+    ]
+   ],
+   "at": [
+    -3050,
+    1590
+   ],
+   "rot": -12
+  },
+  {
+   "type": "creek",
+   "name": "Deep Run",
+   "pts": [
+    [
+     -2903,
+     -897
+    ],
+    [
+     -2416,
+     -1163
+    ],
+    [
+     -1952,
+     -1396
+    ],
+    [
+     -1417,
+     -1608
+    ],
+    [
+     -962,
+     -1167
+    ],
+    [
+     -437,
+     -564
+    ],
+    [
+     -396,
+     29
+    ],
+    [
+     48,
+     840
+    ]
+   ],
+   "at": [
+    -1148,
+    -1431
+   ],
+   "rot": -44
+  },
+  {
+   "type": "creek",
+   "name": "canal ditch",
+   "pts": [
+    [
+     -1778,
+     2744
+    ],
+    [
+     -1583,
+     2558
+    ],
+    [
+     -1078,
+     2408
+    ],
+    [
+     -1150,
+     2100
+    ],
+    [
+     -1200,
+     1745
+    ]
+   ],
+   "at": [
+    -1343,
+    2440
+   ],
+   "rot": 17
+  },
+  {
+   "type": "road",
+   "name": "Richmond, Fredericksburg and Potomac Railroad",
+   "pts": [
+    [
+     -734,
+     2536
+    ],
+    [
+     -869,
+     2497
+    ],
+    [
+     -1232,
+     1865
+    ],
+    [
+     -1257,
+     1243
+    ],
+    [
+     -1200,
+     600
+    ],
+    [
+     -1097,
+     -74
+    ],
+    [
+     -994,
+     -322
+    ],
+    [
+     -807,
+     -745
+    ],
+    [
+     -525,
+     -1411
+    ],
+    [
+     73,
+     -2049
+    ],
+    [
+     814,
+     -2697
+    ],
+    [
+     1150,
+     -3345
+    ],
+    [
+     994,
+     -3904
+    ],
+    [
+     963,
+     -3971
+    ],
+    [
+     950,
+     -4500
+    ]
+   ],
+   "at": [
+    -1208,
+    254
+   ],
+   "rot": 81
+  },
+  {
+   "type": "road",
+   "name": "Bowling Green road",
+   "pts": [
+    [
+     -922,
+     2491
+    ],
+    [
+     -675,
+     909
+    ],
+    [
+     -589,
+     644
+    ],
+    [
+     -396,
+     29
+    ],
+    [
+     92,
+     -619
+    ],
+    [
+     610,
+     -1236
+    ],
+    [
+     1272,
+     -1900
+    ],
+    [
+     1815,
+     -2547
+    ],
+    [
+     2143,
+     -3139
+    ],
+    [
+     2548,
+     -3721
+    ],
+    [
+     3090,
+     -4500
+    ]
+   ],
+   "at": [
+    983,
+    -1526
+   ],
+   "rot": 45
+  },
+  {
+   "type": "road",
+   "name": "road to Hamilton's Crossing",
+   "pts": [
+    [
+     1818,
+     -2550
+    ],
+    [
+     995,
+     -3908
+    ]
+   ],
+   "at": [
+    1458,
+    -3260
+   ],
+   "rot": -59
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -396,
+     29
+    ],
+    [
+     -1068,
+     -384
+    ],
+    [
+     -1638,
+     -1407
+    ],
+    [
+     -2004,
+     -2063
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "military road",
+   "pts": [
+    [
+     -2235,
+     1612
+    ],
+    [
+     -2406,
+     865
+    ],
+    [
+     -2257,
+     283
+    ],
+    [
+     -1776,
+     -320
+    ],
+    [
+     -2179,
+     -859
+    ],
+    [
+     -2408,
+     -1489
+    ],
+    [
+     -2004,
+     -2063
+    ],
+    [
+     -640,
+     -1818
+    ],
+    [
+     70,
+     -2636
+    ],
+    [
+     965,
+     -3126
+    ]
+   ],
+   "at": [
+    -2063,
+    -56
+   ],
+   "rot": 51
+  },
+  {
+   "type": "road",
+   "name": "Telegraph road",
+   "pts": [
+    [
+     -922,
+     2491
+    ],
+    [
+     -1078,
+     2408
+    ],
+    [
+     -1450,
+     2150
+    ],
+    [
+     -1800,
+     1900
+    ],
+    [
+     -2235,
+     1612
+    ],
+    [
+     -4500,
+     22
+    ]
+   ],
+   "at": [
+    -3333,
+    768
+   ],
+   "rot": -35
+  },
+  {
+   "type": "road",
+   "name": "Sunken Road",
+   "pts": [
+    [
+     -1800,
+     1900
+    ],
+    [
+     -1833,
+     2000
+    ],
+    [
+     -1846,
+     2100
+    ],
+    [
+     -1875,
+     2219
+    ],
+    [
+     -1929,
+     2361
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Hanover Street",
+   "pts": [
+    [
+     -996,
+     2865
+    ],
+    [
+     -1087,
+     2824
+    ],
+    [
+     -1583,
+     2558
+    ],
+    [
+     -1765,
+     2421
+    ],
+    [
+     -1929,
+     2361
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Plank road",
+   "pts": [
+    [
+     -1015,
+     3128
+    ],
+    [
+     -1778,
+     2744
+    ],
+    [
+     -1990,
+     2580
+    ],
+    [
+     -4500,
+     2300
+    ]
+   ],
+   "at": [
+    -3238,
+    2380
+   ],
+   "rot": -6
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1397,
+     3450
+    ],
+    [
+     -892,
+     2430
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1311,
+     3500
+    ],
+    [
+     -844,
+     2560
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1224,
+     3548
+    ],
+    [
+     -772,
+     2640
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1165,
+     3542
+    ],
+    [
+     -985,
+     3566
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1165,
+     3500
+    ],
+    [
+     -985,
+     3524
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -590,
+     2290
+    ],
+    [
+     -440,
+     2322
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     790,
+     330
+    ],
+    [
+     915,
+     330
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     790,
+     250
+    ],
+    [
+     915,
+     250
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     790,
+     170
+    ],
+    [
+     915,
+     170
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "name": "stone wall",
+   "pts": [
+    [
+     -1929,
+     2361
+    ],
+    [
+     -1875,
+     2219
+    ],
+    [
+     -1846,
+     2100
+    ],
+    [
+     -1833,
+     2000
+    ]
+   ],
+   "at": [
+    -1770,
+    2059
+   ],
+   "rot": 83
+  },
+  {
+   "type": "trench",
+   "pts": [
+    [
+     -2050,
+     2600
+    ],
+    [
+     -1929,
+     2361
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -2007,
+     2293
+    ],
+    [
+     -1983,
+     2293
+    ],
+    [
+     -1983,
+     2307
+    ],
+    [
+     -2007,
+     2307
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -2002,
+     2223
+    ],
+    [
+     -1978,
+     2223
+    ],
+    [
+     -1978,
+     2237
+    ],
+    [
+     -2002,
+     2237
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -1997,
+     2153
+    ],
+    [
+     -1973,
+     2153
+    ],
+    [
+     -1973,
+     2167
+    ],
+    [
+     -1997,
+     2167
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -1992,
+     2083
+    ],
+    [
+     -1968,
+     2083
+    ],
+    [
+     -1968,
+     2097
+    ],
+    [
+     -1992,
+     2097
+    ]
+   ]
+  },
+  {
+   "name": "Rappahannock River",
+   "at": [
+    -105,
+    1200
+   ],
+   "rot": 63
+  },
+  {
+   "name": "Fredericksburg",
+   "at": [
+    -1200,
+    3100
+   ]
+  },
+  {
+   "name": "Stafford Heights",
+   "at": [
+    250,
+    2400
+   ]
+  },
+  {
+   "name": "Chatham (the Lacy house), Sumner's headquarters",
+   "at": [
+    -759,
+    3627
+   ]
+  },
+  {
+   "name": "upper pontoon bridges",
+   "at": [
+    -1080,
+    3640
+   ]
+  },
+  {
+   "name": "middle pontoon bridge (about here)",
+   "at": [
+    -330,
+    2400
+   ]
+  },
+  {
+   "name": "Franklin's bridges (about here)",
+   "at": [
+    1150,
+    330
+   ]
+  },
+  {
+   "name": "railroad depot",
+   "at": [
+    -929,
+    2427
+   ]
+  },
+  {
+   "name": "Stratton house (about here)",
+   "at": [
+    -1774,
+    2249
+   ]
+  },
+  {
+   "name": "Brompton (the Marye house)",
+   "at": [
+    -1986,
+    2242
+   ]
+  },
+  {
+   "name": "Innis house",
+   "at": [
+    -1863,
+    2211
+   ]
+  },
+  {
+   "name": "Marye's Hill",
+   "at": [
+    -2130,
+    2420
+   ]
+  },
+  {
+   "name": "Willis' Hill",
+   "at": [
+    -2004,
+    1920
+   ]
+  },
+  {
+   "name": "Lee's Hill",
+   "at": [
+    -2559,
+    1093
+   ]
+  },
+  {
+   "name": "Howison's Hill",
+   "at": [
+    -2300,
+    177
+   ]
+  },
+  {
+   "name": "Taylor's Hill (about here)",
+   "at": [
+    -3408,
+    4286
+   ]
+  },
+  {
+   "name": "brick-kilns (about here)",
+   "at": [
+    -1300,
+    2150
+   ]
+  },
+  {
+   "name": "Mannsfield, the Bernard house (about here)",
+   "at": [
+    1500,
+    -900
+   ]
+  },
+  {
+   "name": "Smithfield (about here)",
+   "at": [
+    1545,
+    -1475
+   ]
+  },
+  {
+   "name": "Bernard's cabins (about here)",
+   "at": [
+    -510,
+    -1640
+   ]
+  },
+  {
+   "name": "Prospect Hill",
+   "at": [
+    927,
+    -3239
+   ]
+  },
+  {
+   "name": "Hamilton's Crossing",
+   "at": [
+    1135,
+    -3968
+   ]
+  },
+  {
+   "name": "Meade Pyramid (1898)",
+   "at": [
+    918,
+    -2578
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "zook",
+   "side": "union",
+   "name": "Zook's brigade of Hancock's division: 53rd Pennsylvania, 27th Connecticut, 66th and 57th New York, 2nd Delaware, 52nd New York",
+   "short": "Zook",
+   "commander": "Col. Samuel K. Zook",
+   "type": "infantry",
+   "strength": 1532,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -860,
+     "y": 2600,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -860,
+     "y": 2600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "meagher",
+   "side": "union",
+   "name": "Meagher's Irish Brigade of Hancock's division: 69th, 88th and 63rd New York, 28th Massachusetts, 116th Pennsylvania",
+   "short": "Irish Brigade",
+   "commander": "Brig. Gen. Thomas F. Meagher",
+   "type": "infantry",
+   "strength": 1415,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -860,
+     "y": 2780,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -860,
+     "y": 2780
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "caldwell",
+   "side": "union",
+   "name": "Caldwell's brigade of Hancock's division: 5th New Hampshire, 7th, 61st and 64th New York, 81st and 145th Pennsylvania",
+   "short": "Caldwell",
+   "commander": "Brig. Gen. John C. Caldwell (wounded), then Col. George W. von Schack",
+   "type": "infantry",
+   "strength": 1987,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -930,
+     "y": 2920,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -930,
+     "y": 2920
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "sully",
+   "side": "union",
+   "name": "Sully's brigade of Howard's division: 19th Maine, 15th Massachusetts, 1st Minnesota, 34th and 82nd New York, 1st Company Massachusetts Sharpshooters",
+   "short": "Sully",
+   "commander": "Brig. Gen. Alfred Sully",
+   "type": "infantry",
+   "strength": 2211,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1180,
+     "y": 3380,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1180,
+     "y": 3380
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "owen",
+   "side": "union",
+   "name": "Owen's brigade of Howard's division: 69th, 71st, 72nd and 106th Pennsylvania",
+   "short": "Owen",
+   "commander": "Col. Joshua T. Owen",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1130,
+     "y": 3260,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1130,
+     "y": 3260
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "hall",
+   "side": "union",
+   "name": "Hall's brigade of Howard's division: 19th and 20th Massachusetts, 7th Michigan, 42nd and 59th New York, 127th Pennsylvania",
+   "short": "Hall",
+   "commander": "Col. Norman J. Hall",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1230,
+     "y": 3480,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1230,
+     "y": 3480
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "skirm",
+   "side": "union",
+   "name": "French's skirmish line: the 4th and 8th Ohio and the 1st Delaware",
+   "short": "French's skirmishers",
+   "commander": "Col. John S. Mason",
+   "type": "infantry",
+   "strength": 700,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1080,
+     "y": 2800,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1080,
+     "y": 2800
+    }
+   ]
+  },
+  {
+   "id": "kimball",
+   "side": "union",
+   "name": "Kimball's brigade of French's division: 14th Indiana, 24th and 28th New Jersey, 4th and 8th Ohio, 7th West Virginia",
+   "short": "Kimball",
+   "commander": "Brig. Gen. Nathan Kimball (wounded), then Col. John S. Mason",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1050,
+     "y": 2740,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1050,
+     "y": 2740
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "andrews",
+   "side": "union",
+   "name": "Andrews's brigade of French's division: 1st Delaware, 4th and 10th New York, 132nd Pennsylvania",
+   "short": "Andrews",
+   "commander": "Col. John W. Andrews (disabled), then Lt. Col. John W. Marshall",
+   "type": "infantry",
+   "strength": 1100,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1000,
+     "y": 2630,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -1000,
+     "y": 2630
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "palmer",
+   "side": "union",
+   "name": "Palmer's brigade of French's division: 14th Connecticut, 108th New York, 130th Pennsylvania",
+   "short": "Palmer",
+   "commander": "Col. Oliver H. Palmer",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -960,
+     "y": 2540,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -960,
+     "y": 2540
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "poe",
+   "side": "union",
+   "name": "Poe's brigade of Burns's division",
+   "short": "Poe",
+   "commander": "Col. Orlando Poe",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -480,
+     "y": 820,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -480,
+     "y": 820
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "christ",
+   "side": "union",
+   "name": "Christ's brigade of Burns's division",
+   "short": "Christ",
+   "commander": "Col. Benjamin Christ",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -300,
+     "y": 650,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -300,
+     "y": 650
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "leasure",
+   "side": "union",
+   "name": "Leasure's brigade of Burns's division",
+   "short": "Leasure",
+   "commander": "Col. Daniel Leasure",
+   "type": "infantry",
+   "strength": 1650,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -180,
+     "y": 900,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -180,
+     "y": 900
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "nagle",
+   "side": "union",
+   "name": "Nagle's brigade of Sturgis's division: 2nd Maryland, 6th and 9th New Hampshire, 48th Pennsylvania, 7th and 12th Rhode Island",
+   "short": "Nagle",
+   "commander": "Brig. Gen. James Nagle",
+   "type": "infantry",
+   "strength": 2700,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -640,
+     "y": 1960,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -640,
+     "y": 1960
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ferrero",
+   "side": "union",
+   "name": "Ferrero's brigade of Sturgis's division: 21st and 35th Massachusetts, 11th New Hampshire, 51st New York, 51st Pennsylvania",
+   "short": "Ferrero",
+   "commander": "Brig. Gen. Edward Ferrero",
+   "type": "infantry",
+   "strength": 1930,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -760,
+     "y": 2080,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -760,
+     "y": 2080
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "hawkins",
+   "side": "union",
+   "name": "Hawkins's brigade of Getty's division: 10th and 13th New Hampshire, 25th New Jersey, 89th and 103rd New York; the 9th New York stayed on picket",
+   "short": "Hawkins",
+   "commander": "Col. Rush C. Hawkins",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -420,
+     "y": 1400,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -420,
+     "y": 1400
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "harland",
+   "side": "union",
+   "name": "Harland's brigade of Getty's division: 8th, 11th, 15th, 16th and 21st Connecticut, 4th Rhode Island",
+   "short": "Harland",
+   "commander": "Col. Edward Harland",
+   "type": "infantry",
+   "strength": 2800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -450,
+     "y": 1150,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -450,
+     "y": 1150
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "robinson",
+   "side": "union",
+   "name": "Robinson's brigade of Birney's division: 63rd, 68th, 105th, 114th and 141st Pennsylvania, 20th Indiana",
+   "short": "Robinson",
+   "commander": "Brig. Gen. John C. Robinson",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1350,
+     "y": 450,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1350,
+     "y": 450
+    }
+   ]
+  },
+  {
+   "id": "ward",
+   "side": "union",
+   "name": "Ward's brigade of Birney's division, less the three regiments that charged: 57th and 99th Pennsylvania, 55th New York, 3rd Maine",
+   "short": "Ward",
+   "commander": "Brig. Gen. J. H. Hobart Ward",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1450,
+     "y": 650,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1450,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "id": "ward3",
+   "side": "union",
+   "name": "Ward's 38th and 40th New York and 4th Maine, the three regiments that charged",
+   "short": "Ward",
+   "commander": "Brig. Gen. J. H. Hobart Ward",
+   "type": "infantry",
+   "strength": 800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1300,
+     "y": 650,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1300,
+     "y": 650
+    }
+   ]
+  },
+  {
+   "id": "berry",
+   "side": "union",
+   "name": "Berry's brigade of Birney's division: 5th Michigan, 37th and 101st New York, 17th Maine, 1st New York, 3rd Michigan",
+   "short": "Berry",
+   "commander": "Brig. Gen. Hiram G. Berry",
+   "type": "infantry",
+   "strength": 2400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1600,
+     "y": 500,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1600,
+     "y": 500
+    }
+   ]
+  },
+  {
+   "id": "carr",
+   "side": "union",
+   "name": "Carr's brigade of Sickles's division",
+   "short": "Carr",
+   "commander": "Brig. Gen. Joseph B. Carr",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1500,
+     "y": 950,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1500,
+     "y": 950
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ghall",
+   "side": "union",
+   "name": "Hall's brigade of Sickles's division",
+   "short": "G. B. Hall",
+   "commander": "Col. George B. Hall",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1700,
+     "y": 850,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1700,
+     "y": 850
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "revere",
+   "side": "union",
+   "name": "Revere's brigade of Sickles's division",
+   "short": "Revere",
+   "commander": "Brig. Gen. Joseph W. Revere",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1650,
+     "y": 1100,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1650,
+     "y": 1100
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "piatt",
+   "side": "union",
+   "name": "Piatt's brigade of Whipple's division",
+   "short": "Piatt",
+   "commander": "Brig. Gen. A. Sanders Piatt",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "carroll",
+   "side": "union",
+   "name": "Carroll's brigade of Whipple's division",
+   "short": "Carroll",
+   "commander": "Col. Samuel S. Carroll",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "barnes",
+   "side": "union",
+   "name": "Barnes's brigade of Griffin's division: 18th and 22nd Massachusetts, 2nd Maine, 1st Michigan, 13th and 25th New York, 118th Pennsylvania",
+   "short": "Barnes",
+   "commander": "Col. James Barnes",
+   "type": "infantry",
+   "strength": 2373,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "sweitzer",
+   "side": "union",
+   "name": "Sweitzer's brigade of Griffin's division",
+   "short": "Sweitzer",
+   "commander": "Col. Jacob B. Sweitzer",
+   "type": "infantry",
+   "strength": 2200,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "stockton",
+   "side": "union",
+   "name": "Stockton's brigade of Griffin's division: 83rd Pennsylvania, 44th New York, 16th Michigan, 12th and 17th New York, 20th Maine",
+   "short": "Stockton",
+   "commander": "Col. T. B. W. Stockton",
+   "type": "infantry",
+   "strength": 2200,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "buchanan",
+   "side": "union",
+   "name": "Buchanan's brigade of regulars, Sykes's division: 3rd, 4th, 12th and 14th U.S.",
+   "short": "Buchanan",
+   "commander": "Lt. Col. Robert C. Buchanan",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "gandrews",
+   "side": "union",
+   "name": "Andrews's brigade of regulars, Sykes's division: 1st and 2nd, 6th, 7th, 10th, 11th and 17th U.S.",
+   "short": "G. L. Andrews",
+   "commander": "Maj. George L. Andrews",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "warren",
+   "side": "union",
+   "name": "Warren's brigade of Sykes's division: 5th, 140th and 146th New York",
+   "short": "Warren",
+   "commander": "Brig. Gen. Gouverneur K. Warren",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "allabach",
+   "side": "union",
+   "name": "Allabach's brigade of Humphreys's division: 123rd, 131st, 133rd and 155th Pennsylvania",
+   "short": "Allabach",
+   "commander": "Col. Peter H. Allabach",
+   "type": "infantry",
+   "strength": 2300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "tyler",
+   "side": "union",
+   "name": "Tyler's brigade of Humphreys's division: 91st, 126th, 129th and 134th Pennsylvania",
+   "short": "Tyler",
+   "commander": "Brig. Gen. Erastus B. Tyler",
+   "type": "infantry",
+   "strength": 2199,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "rogers",
+   "side": "union",
+   "name": "Rogers's brigade of Doubleday's division",
+   "short": "Rogers",
+   "commander": "Col. William F. Rogers",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1450,
+     "y": -1050,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1450,
+     "y": -1050
+    }
+   ]
+  },
+  {
+   "id": "phelps",
+   "side": "union",
+   "name": "Phelps's brigade of Doubleday's division",
+   "short": "Phelps",
+   "commander": "Col. Walter Phelps",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1560,
+     "y": -1000,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1560,
+     "y": -1000
+    }
+   ]
+  },
+  {
+   "id": "gavin",
+   "side": "union",
+   "name": "Gavin's brigade of Doubleday's division",
+   "short": "Gavin",
+   "commander": "Col. James Gavin",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1670,
+     "y": -1060,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1670,
+     "y": -1060
+    }
+   ]
+  },
+  {
+   "id": "meredith",
+   "side": "union",
+   "name": "The Iron Brigade of Doubleday's division: 2nd, 6th and 7th Wisconsin, 19th Indiana, 24th Michigan",
+   "short": "Iron Brigade",
+   "commander": "Brig. Gen. Solomon Meredith, then Col. Lysander Cutler",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1560,
+     "y": -1150,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1560,
+     "y": -1150
+    }
+   ]
+  },
+  {
+   "id": "taylor",
+   "side": "union",
+   "name": "Taylor's brigade of Gibbon's division: 13th Massachusetts, 83rd New York (9th Militia), 97th New York, 11th and 88th Pennsylvania",
+   "short": "Taylor",
+   "commander": "Brig. Gen. Nelson Taylor, then Col. Samuel H. Leonard",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 480,
+     "y": -1110,
+     "h": 225,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 480,
+     "y": -1110
+    }
+   ]
+  },
+  {
+   "id": "lyle",
+   "side": "union",
+   "name": "Lyle's brigade of Gibbon's division: 12th Massachusetts, 26th New York, 90th and 136th Pennsylvania",
+   "short": "Lyle",
+   "commander": "Col. Peter Lyle",
+   "type": "infantry",
+   "strength": 1300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 690,
+     "y": -1350,
+     "h": 225,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 690,
+     "y": -1350
+    }
+   ]
+  },
+  {
+   "id": "root",
+   "side": "union",
+   "name": "Root's brigade of Gibbon's division: 16th Maine, 94th, 104th and 105th New York, 107th Pennsylvania",
+   "short": "Root",
+   "commander": "Col. Adrian R. Root",
+   "type": "infantry",
+   "strength": 1400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 900,
+     "y": -1590,
+     "h": 225,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 900,
+     "y": -1590
+    }
+   ]
+  },
+  {
+   "id": "sinclair",
+   "side": "union",
+   "name": "Sinclair's brigade of Meade's Pennsylvania Reserves: 1st Rifles (Bucktails), 1st, 2nd and 6th Reserves, 121st Pennsylvania",
+   "short": "Sinclair",
+   "commander": "Col. William Sinclair (wounded), then Col. William McCandless",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1650,
+     "y": -1330,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1650,
+     "y": -1330
+    }
+   ]
+  },
+  {
+   "id": "magilton",
+   "side": "union",
+   "name": "Magilton's brigade of Meade's Pennsylvania Reserves: 3rd, 4th, 7th and 8th Reserves, 142nd Pennsylvania",
+   "short": "Magilton",
+   "commander": "Col. Albert L. Magilton",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1780,
+     "y": -1280,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1780,
+     "y": -1280
+    }
+   ]
+  },
+  {
+   "id": "fjackson",
+   "side": "union",
+   "name": "Jackson's brigade of Meade's Pennsylvania Reserves: 5th, 9th, 10th, 11th and 12th Reserves",
+   "short": "Feger Jackson",
+   "commander": "Brig. Gen. C. Feger Jackson (killed), then Lt. Col. Robert Anderson",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1900,
+     "y": -1330,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1900,
+     "y": -1330
+    }
+   ]
+  },
+  {
+   "id": "torbert",
+   "side": "union",
+   "name": "Torbert's New Jersey brigade of Brooks's division: 1st, 2nd, 3rd and 23rd New Jersey",
+   "short": "Torbert",
+   "commander": "Col. A. T. A. Torbert",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -520,
+     "y": -230,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -520,
+     "y": -230
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "torbert_nj",
+   "side": "union",
+   "name": "Torbert's 4th and 15th New Jersey, sent to the railroad at Deep Run",
+   "short": "Torbert",
+   "commander": "Col. A. T. A. Torbert",
+   "type": "infantry",
+   "strength": 600,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -430,
+     "y": -320,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -430,
+     "y": -320
+    }
+   ]
+  },
+  {
+   "id": "cake",
+   "side": "union",
+   "name": "Cake's brigade of Brooks's division",
+   "short": "Cake",
+   "commander": "Col. Henry L. Cake",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -560,
+     "y": 470,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -560,
+     "y": 470
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "russell",
+   "side": "union",
+   "name": "Russell's brigade of Brooks's division",
+   "short": "Russell",
+   "commander": "Brig. Gen. David A. Russell",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -800,
+     "y": 380,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -800,
+     "y": 380
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "pratt",
+   "side": "union",
+   "name": "Pratt's brigade of Howe's division",
+   "short": "Pratt",
+   "commander": "Brig. Gen. Calvin E. Pratt",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -160,
+     "y": -280,
+     "h": 235,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -160,
+     "y": -280
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "whiting",
+   "side": "union",
+   "name": "The Vermont Brigade of Howe's division",
+   "short": "Vermont Brigade",
+   "commander": "Col. Henry Whiting",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 60,
+     "y": -520,
+     "h": 235,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 60,
+     "y": -520
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "vinton",
+   "side": "union",
+   "name": "Vinton's brigade of Howe's division",
+   "short": "Vinton",
+   "commander": "Brig. Gen. Francis L. Vinton (wounded), then Brig. Gen. Thomas H. Neill",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 280,
+     "y": -780,
+     "h": 235,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 280,
+     "y": -780
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "cochrane",
+   "side": "union",
+   "name": "Cochrane's brigade of Newton's division",
+   "short": "Cochrane",
+   "commander": "Brig. Gen. John Cochrane",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 450,
+     "y": -60,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 450,
+     "y": -60
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "devens",
+   "side": "union",
+   "name": "Devens's brigade of Newton's division",
+   "short": "Devens",
+   "commander": "Brig. Gen. Charles Devens",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 640,
+     "y": -250,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 640,
+     "y": -250
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "rowley",
+   "side": "union",
+   "name": "Rowley's brigade of Newton's division",
+   "short": "Rowley",
+   "commander": "Col. Thomas A. Rowley",
+   "type": "infantry",
+   "strength": 2500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 560,
+     "y": 100,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 560,
+     "y": 100
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "bayard",
+   "side": "union",
+   "name": "Bayard's cavalry brigade, in reserve near Mannsfield",
+   "short": "Bayard",
+   "commander": "Brig. Gen. George D. Bayard (killed), then Col. David McM. Gregg",
+   "type": "cavalry",
+   "strength": 3000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1150,
+     "y": -800,
+     "h": 200,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1150,
+     "y": -800
+    }
+   ],
+   "ranks": 6
+  },
+  {
+   "id": "hays_guns",
+   "side": "union",
+   "name": "Hays's forty rifles on Stafford Heights, from the Falmouth dam down; most stood beyond the map's north edge",
+   "short": "Hays's rifles",
+   "commander": "Lt. Col. William Hays",
+   "type": "artillery",
+   "strength": 1000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -150,
+     "y": 4150,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -150,
+     "y": 4150
+    }
+   ],
+   "guns": 40
+  },
+  {
+   "id": "tompkins",
+   "side": "union",
+   "name": "Tompkins's 38 guns on the bluff at Chatham",
+   "short": "Tompkins",
+   "commander": "Col. Charles H. Tompkins",
+   "type": "artillery",
+   "strength": 950,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -450,
+     "y": 3150,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -450,
+     "y": 3150
+    }
+   ],
+   "guns": 38
+  },
+  {
+   "id": "rtyler",
+   "side": "union",
+   "name": "Tyler's 27 guns on the ridge below the middle bridge, seven of them 4.5-inch siege rifles and eight 20-pounders",
+   "short": "R. O. Tyler",
+   "commander": "Col. Robert O. Tyler",
+   "type": "artillery",
+   "strength": 675,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 300,
+     "y": 1750,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 300,
+     "y": 1750
+    }
+   ],
+   "guns": 27
+  },
+  {
+   "id": "derussy",
+   "side": "union",
+   "name": "De Russy's 42 guns on the ridge down to Pollock's Mill",
+   "short": "De Russy",
+   "commander": "Capt. Gustavus A. De Russy",
+   "type": "artillery",
+   "strength": 1050,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1950,
+     "y": -50,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1950,
+     "y": -50
+    }
+   ],
+   "guns": 42
+  },
+  {
+   "id": "town_guns",
+   "side": "union",
+   "name": "The batteries at the edge of the town: Dickenson's, Battery E, 4th U.S., then Kusserow's, Waterman's, Phillips's and Buckley's",
+   "short": "town batteries",
+   "commander": "II and IX Corps artillery",
+   "type": "artillery",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1150,
+     "y": 2560,
+     "h": 250,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1150,
+     "y": 2560
+    }
+   ],
+   "guns": 20
+  },
+  {
+   "id": "hazard",
+   "side": "union",
+   "name": "Hazard's Battery B, 1st Rhode Island, six Napoleons",
+   "short": "Hazard",
+   "commander": "Hazard",
+   "type": "artillery",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -940,
+     "y": 2860,
+     "h": 153,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": -940,
+     "y": 2860
+    }
+   ],
+   "guns": 6
+  },
+  {
+   "id": "meade_guns",
+   "side": "union",
+   "name": "Meade's batteries: Ransom's C, 5th U.S., Simpson's A, Cooper's B and Amsden's G, 1st Pennsylvania",
+   "short": "Meade's guns",
+   "commander": "Meade's division artillery",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1780,
+     "y": -1180,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1780,
+     "y": -1180
+    }
+   ],
+   "guns": 16
+  },
+  {
+   "id": "gibbon_guns",
+   "side": "union",
+   "name": "Gibbon's batteries: Hall's 2nd Maine, six 3-inch rifles, Thompson's C, Pennsylvania, later Leppien's 5th Maine",
+   "short": "Gibbon's guns",
+   "commander": "Gibbon's division artillery",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 780,
+     "y": -1300,
+     "h": 225,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 780,
+     "y": -1300
+    }
+   ],
+   "guns": 16
+  },
+  {
+   "id": "doubleday_guns",
+   "side": "union",
+   "name": "Doubleday's batteries: Gerrish's, then Edgell's 1st New Hampshire, Reynolds's L, 1st New York, Stewart's B, 4th U.S.",
+   "short": "Doubleday's guns",
+   "commander": "Doubleday's division artillery",
+   "type": "artillery",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1780,
+     "y": -1050,
+     "h": 180,
+     "state": "column"
+    },
+    {
+     "t": "19:00",
+     "x": 1780,
+     "y": -1050
+    }
+   ],
+   "guns": 16
+  },
+  {
+   "id": "birney_guns",
+   "side": "union",
+   "name": "Birney's batteries: Randolph's E, 1st Rhode Island, and Livingston's F and K, 3rd U.S.",
+   "short": "Birney's guns",
+   "commander": "Birney's division artillery",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1500,
+     "y": 300,
+     "h": 220,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1500,
+     "y": 300
+    }
+   ],
+   "guns": 12
+  },
+  {
+   "id": "vi_guns_a",
+   "side": "union",
+   "name": "VI Corps batteries along the Bowling Green road",
+   "short": "VI Corps guns",
+   "commander": "Smith's corps artillery",
+   "type": "artillery",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -800,
+     "y": 780,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -800,
+     "y": 780
+    }
+   ],
+   "guns": 30
+  },
+  {
+   "id": "vi_guns_b",
+   "side": "union",
+   "name": "VI Corps batteries at Deep Run",
+   "short": "VI Corps guns",
+   "commander": "Smith's corps artillery",
+   "type": "artillery",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -120,
+     "y": 150,
+     "h": 240,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -120,
+     "y": 150
+    }
+   ],
+   "guns": 30
+  },
+  {
+   "id": "wilcox",
+   "side": "confederate",
+   "name": "Wilcox's brigade of Anderson's Division",
+   "short": "Wilcox",
+   "commander": "Brig. Gen. Cadmus M. Wilcox",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -3295,
+     "y": 4090,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -3295,
+     "y": 4090
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "mahone",
+   "side": "confederate",
+   "name": "Mahone's brigade of Anderson's Division",
+   "short": "Mahone",
+   "commander": "Brig. Gen. William Mahone",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -3085,
+     "y": 3770,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -3085,
+     "y": 3770
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "featherston",
+   "side": "confederate",
+   "name": "Featherston's brigade of Anderson's Division",
+   "short": "Featherston",
+   "commander": "Brig. Gen. Winfield S. Featherston",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2875,
+     "y": 3450,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2875,
+     "y": 3450
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "wright",
+   "side": "confederate",
+   "name": "Wright's brigade of Anderson's Division",
+   "short": "Wright",
+   "commander": "Brig. Gen. Ambrose R. Wright",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2665,
+     "y": 3130,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2665,
+     "y": 3130
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "perry",
+   "side": "confederate",
+   "name": "Perry's brigade of Anderson's Division",
+   "short": "Perry",
+   "commander": "Brig. Gen. Edward A. Perry",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2455,
+     "y": 2810,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2455,
+     "y": 2810
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "cobb",
+   "side": "confederate",
+   "name": "Cobb's brigade of McLaws's Division in the Sunken Road: 18th and 24th Georgia, Phillips's Legion, then the 16th Georgia and Cobb's Legion; drawn on to cover the ditch where the 24th North Carolina lay",
+   "short": "Cobb",
+   "commander": "Brig. Gen. Thomas R. R. Cobb (mortally wounded), then Col. Robert McMillan",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1922,
+     "y": 2321,
+     "h": 75,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1922,
+     "y": 2321
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "kershaw",
+   "side": "confederate",
+   "name": "Kershaw's brigade of McLaws's Division: 2nd, 3rd, 7th, 8th and 15th South Carolina, 3rd South Carolina Battalion",
+   "short": "Kershaw",
+   "commander": "Brig. Gen. Joseph B. Kershaw",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2300,
+     "y": 1350,
+     "h": 70,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2300,
+     "y": 1350
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "barksdale",
+   "side": "confederate",
+   "name": "Barksdale's Mississippi brigade of McLaws's Division: 13th, 17th, 18th and 21st Mississippi",
+   "short": "Barksdale",
+   "commander": "Brig. Gen. William Barksdale",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2150,
+     "y": 600,
+     "h": 70,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2150,
+     "y": 600
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "semmes",
+   "side": "confederate",
+   "name": "Semmes's brigade of McLaws's Division, in reserve behind Lee's Hill",
+   "short": "Semmes",
+   "commander": "Brig. Gen. Paul J. Semmes",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2800,
+     "y": 900,
+     "h": 70,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2800,
+     "y": 900
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "ransom",
+   "side": "confederate",
+   "name": "Ransom's brigade: 24th, 25th, 35th and 49th North Carolina",
+   "short": "Ransom",
+   "commander": "Brig. Gen. Robert Ransom Jr.",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2560,
+     "y": 2150,
+     "h": 75,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2560,
+     "y": 2150
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "cooke",
+   "side": "confederate",
+   "name": "Cooke's brigade of Ransom's Division: 27th, 48th, 46th and 15th North Carolina",
+   "short": "Cooke",
+   "commander": "Brig. Gen. John R. Cooke (wounded), then Col. Edward D. Hall",
+   "type": "infantry",
+   "strength": 1950,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2180,
+     "y": 2150,
+     "h": 75,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2180,
+     "y": 2150
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "walton",
+   "side": "confederate",
+   "name": "The Washington Artillery, nine guns in pits on Marye's Hill",
+   "short": "Washington Artillery",
+   "commander": "Col. James B. Walton",
+   "type": "artillery",
+   "strength": 225,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1995,
+     "y": 2195,
+     "h": 75,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1995,
+     "y": 2195
+    }
+   ],
+   "guns": 9
+  },
+  {
+   "id": "alexander",
+   "side": "confederate",
+   "name": "Alexander's battalion: the nine guns of Woolfolk, Moody and Jordan that relieved the Washington Artillery",
+   "short": "Alexander",
+   "commander": "Alexander",
+   "type": "artillery",
+   "strength": 225,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2800,
+     "y": 1900,
+     "h": 75,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2800,
+     "y": 1900
+    }
+   ],
+   "guns": 9
+  },
+  {
+   "id": "cabell",
+   "side": "confederate",
+   "name": "The guns under Cabell on Lee's Hill and the ridge to Howison's, with Read's, Manly's and Ells's 30-pounder Parrott",
+   "short": "Cabell",
+   "commander": "Cabell",
+   "type": "artillery",
+   "strength": 1200,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2430,
+     "y": 640,
+     "h": 70,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2430,
+     "y": 640
+    }
+   ],
+   "guns": 48
+  },
+  {
+   "id": "anderson_guns",
+   "side": "confederate",
+   "name": "Anderson's Division's guns on the heights north of the Plank road: Maurin's Donaldsonville Artillery, Lewis's and the reserve",
+   "short": "Anderson's guns",
+   "commander": "Anderson's Division artillery",
+   "type": "artillery",
+   "strength": 500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2250,
+     "y": 2950,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2250,
+     "y": 2950
+    }
+   ],
+   "guns": 20
+  },
+  {
+   "id": "deeprun_guns",
+   "side": "confederate",
+   "name": "Pickett's and Hood's guns on the ridge either side of Deep Run: Dearing's and Henry's, with Reilly, Bachman and Garden",
+   "short": "Deep Run guns",
+   "commander": "Pickett's and Hood's artillery",
+   "type": "artillery",
+   "strength": 750,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1850,
+     "y": -560,
+     "h": 70,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1850,
+     "y": -560
+    }
+   ],
+   "guns": 30
+  },
+  {
+   "id": "garnett",
+   "side": "confederate",
+   "name": "Garnett's brigade of Pickett's Division",
+   "short": "Garnett",
+   "commander": "Brig. Gen. Richard B. Garnett",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2355,
+     "y": 667,
+     "h": 60,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2355,
+     "y": 667
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "armistead",
+   "side": "confederate",
+   "name": "Armistead's brigade of Pickett's Division",
+   "short": "Armistead",
+   "commander": "Brig. Gen. Lewis A. Armistead",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2249,
+     "y": 273,
+     "h": 60,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2249,
+     "y": 273
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "kemper",
+   "side": "confederate",
+   "name": "Kemper's brigade of Pickett's Division",
+   "short": "Kemper",
+   "commander": "Brig. Gen. James L. Kemper",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1994,
+     "y": -47,
+     "h": 60,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1994,
+     "y": -47
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "jenkins",
+   "side": "confederate",
+   "name": "Jenkins's brigade of Pickett's Division",
+   "short": "Jenkins",
+   "commander": "Brig. Gen. Micah Jenkins",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1812,
+     "y": -368,
+     "h": 60,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1812,
+     "y": -368
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "corse",
+   "side": "confederate",
+   "name": "Corse's brigade of Pickett's Division",
+   "short": "Corse",
+   "commander": "Brig. Gen. Montgomery D. Corse",
+   "type": "infantry",
+   "strength": 1500,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2057,
+     "y": -695,
+     "h": 60,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2057,
+     "y": -695
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "robertson",
+   "side": "confederate",
+   "name": "Robertson's Texas brigade of Hood's Division",
+   "short": "Robertson",
+   "commander": "Brig. Gen. Jerome B. Robertson",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -2200,
+     "y": -1542,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -2200,
+     "y": -1542
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "gtanderson",
+   "side": "confederate",
+   "name": "G. T. Anderson's brigade of Hood's Division",
+   "short": "G. T. Anderson",
+   "commander": "Brig. Gen. George T. Anderson",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1800,
+     "y": -1625,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1800,
+     "y": -1625
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "benning",
+   "side": "confederate",
+   "name": "Toombs's brigade of Hood's Division",
+   "short": "Benning",
+   "commander": "Col. Henry L. Benning",
+   "type": "infantry",
+   "strength": 1800,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1400,
+     "y": -1708,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1400,
+     "y": -1708
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "law",
+   "side": "confederate",
+   "name": "Law's brigade of Hood's Division, in the second line: 4th and 44th Alabama, 6th North Carolina",
+   "short": "Law",
+   "commander": "Brig. Gen. Evander M. Law",
+   "type": "infantry",
+   "strength": 1080,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1600,
+     "y": -1950,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1600,
+     "y": -1950
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "law_nc",
+   "side": "confederate",
+   "name": "Law's 57th and 54th North Carolina, sent to the railroad at Deep Run",
+   "short": "Law",
+   "commander": "Brig. Gen. Evander M. Law",
+   "type": "infantry",
+   "strength": 720,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1350,
+     "y": -2000,
+     "h": 30,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1350,
+     "y": -2000
+    }
+   ]
+  },
+  {
+   "id": "brock_a",
+   "side": "confederate",
+   "name": "Brockenbrough's 40th and 55th Virginia, supporting the guns on Prospect Hill",
+   "short": "Brockenbrough",
+   "commander": "Col. John M. Brockenbrough",
+   "type": "infantry",
+   "strength": 950,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 850,
+     "y": -3250,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 850,
+     "y": -3250
+    }
+   ]
+  },
+  {
+   "id": "brock_b",
+   "side": "confederate",
+   "name": "Brockenbrough's 47th Virginia and 22nd Virginia Battalion, behind the guns",
+   "short": "Brockenbrough",
+   "commander": "Col. John M. Brockenbrough",
+   "type": "infantry",
+   "strength": 950,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1080,
+     "y": -3330,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1080,
+     "y": -3330
+    }
+   ]
+  },
+  {
+   "id": "archer",
+   "side": "confederate",
+   "name": "Archer's brigade: 5th Alabama Battalion, 19th Georgia, 1st, 7th and 14th Tennessee",
+   "short": "Archer",
+   "commander": "Brig. Gen. James J. Archer",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 760,
+     "y": -2825,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 760,
+     "y": -2825
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "lane",
+   "side": "confederate",
+   "name": "Lane's brigade: 7th, 18th, 28th, 33rd and 37th North Carolina",
+   "short": "Lane",
+   "commander": "Brig. Gen. James H. Lane",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 15,
+     "y": -1955,
+     "h": 45,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 15,
+     "y": -1955
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "pender",
+   "side": "confederate",
+   "name": "Pender's brigade: 13th, 16th, 22nd, 34th and 38th North Carolina",
+   "short": "Pender",
+   "commander": "Brig. Gen. William D. Pender (wounded), then Col. Alfred M. Scales",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -660,
+     "y": -1375,
+     "h": 65,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -660,
+     "y": -1375
+    }
+   ]
+  },
+  {
+   "id": "gregg",
+   "side": "confederate",
+   "name": "Gregg's South Carolina brigade on the military road: 1st South Carolina, Orr's Rifles, 12th, 13th and 14th South Carolina",
+   "short": "Gregg",
+   "commander": "Brig. Gen. Maxcy Gregg (mortally wounded), then Col. Daniel H. Hamilton",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 200,
+     "y": -2750,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 200,
+     "y": -2750
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "thomas",
+   "side": "confederate",
+   "name": "Thomas's Georgia brigade: 14th, 35th, 45th and 49th Georgia",
+   "short": "Thomas",
+   "commander": "Brig. Gen. Edward L. Thomas",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -640,
+     "y": -1900,
+     "h": 45,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -640,
+     "y": -1900
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "atkinson",
+   "side": "confederate",
+   "name": "Lawton's brigade of Early's Division: 13th, 60th, 61st, 38th, 31st and 26th Georgia",
+   "short": "Atkinson",
+   "commander": "Col. Edmund N. Atkinson (wounded and taken), then Col. Clement A. Evans",
+   "type": "infantry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ]
+  },
+  {
+   "id": "hoke",
+   "side": "confederate",
+   "name": "Trimble's brigade of Early's Division",
+   "short": "Hoke",
+   "commander": "Col. Robert F. Hoke",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "jwalker",
+   "side": "confederate",
+   "name": "Early's brigade of Early's Division",
+   "short": "J. A. Walker",
+   "commander": "Col. James A. Walker",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "hays",
+   "side": "confederate",
+   "name": "Hays's Louisiana brigade of Early's Division",
+   "short": "Hays",
+   "commander": "Brig. Gen. Harry T. Hays",
+   "type": "infantry",
+   "strength": 1900,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "paxton",
+   "side": "confederate",
+   "name": "The Stonewall Brigade of Taliaferro's Division: 2nd, 4th, 5th, 27th and 33rd Virginia",
+   "short": "Paxton",
+   "commander": "Brig. Gen. Elisha F. Paxton",
+   "type": "infantry",
+   "strength": 1223,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1350,
+     "y": -2250,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1350,
+     "y": -2250
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "jrjones",
+   "side": "confederate",
+   "name": "Jones's brigade of Taliaferro's Division",
+   "short": "J. R. Jones",
+   "commander": "Brig. Gen. John R. Jones",
+   "type": "infantry",
+   "strength": 1260,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -1050,
+     "y": -2550,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -1050,
+     "y": -2550
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "ewarren",
+   "side": "confederate",
+   "name": "Taliaferro's brigade of Taliaferro's Division",
+   "short": "E. T. H. Warren",
+   "commander": "Col. Edward T. H. Warren",
+   "type": "infantry",
+   "strength": 1260,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -750,
+     "y": -2490,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -750,
+     "y": -2490
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "pendleton",
+   "side": "confederate",
+   "name": "Starke's brigade of Taliaferro's Division",
+   "short": "Pendleton",
+   "commander": "Col. Edmund Pendleton",
+   "type": "infantry",
+   "strength": 1260,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -450,
+     "y": -2790,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -450,
+     "y": -2790
+    }
+   ],
+   "ranks": 3
+  },
+  {
+   "id": "rodes",
+   "side": "confederate",
+   "name": "Rodes's brigade of D. H. Hill's Division",
+   "short": "Rodes",
+   "commander": "Brig. Gen. Robert E. Rodes",
+   "type": "infantry",
+   "strength": 1790,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -150,
+     "y": -3850,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -150,
+     "y": -3850
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "doles",
+   "side": "confederate",
+   "name": "Doles's brigade of D. H. Hill's Division",
+   "short": "Doles",
+   "commander": "Brig. Gen. George Doles",
+   "type": "infantry",
+   "strength": 1790,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 180,
+     "y": -4110,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 180,
+     "y": -4110
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "colquitt",
+   "side": "confederate",
+   "name": "Colquitt's brigade of D. H. Hill's Division",
+   "short": "Colquitt",
+   "commander": "Brig. Gen. Alfred H. Colquitt",
+   "type": "infantry",
+   "strength": 1790,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 510,
+     "y": -4070,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 510,
+     "y": -4070
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "iverson",
+   "side": "confederate",
+   "name": "Iverson's brigade of D. H. Hill's Division",
+   "short": "Iverson",
+   "commander": "Brig. Gen. Alfred Iverson",
+   "type": "infantry",
+   "strength": 1790,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 840,
+     "y": -4330,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 840,
+     "y": -4330
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "grimes",
+   "side": "confederate",
+   "name": "Ramseur's brigade of D. H. Hill's Division",
+   "short": "Grimes",
+   "commander": "Col. Bryan Grimes",
+   "type": "infantry",
+   "strength": 1790,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1170,
+     "y": -4290,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1170,
+     "y": -4290
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "fitzlee",
+   "side": "confederate",
+   "name": "Fitzhugh Lee's cavalry brigade",
+   "short": "Fitz Lee",
+   "commander": "Brig. Gen. Fitzhugh Lee",
+   "type": "cavalry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1800,
+     "y": -3700,
+     "h": 20,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1800,
+     "y": -3700
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "whflee",
+   "side": "confederate",
+   "name": "W. H. F. Lee's cavalry brigade",
+   "short": "W. H. F. Lee",
+   "commander": "Brig. Gen. W. H. F. Lee",
+   "type": "cavalry",
+   "strength": 2000,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 2400,
+     "y": -4000,
+     "h": 20,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 2400,
+     "y": -4000
+    }
+   ],
+   "ranks": 4
+  },
+  {
+   "id": "walker_guns",
+   "side": "confederate",
+   "name": "Walker's fourteen guns on Prospect Hill: Pegram's, McIntosh's and sections of Latham's, Johnson's and Crenshaw's",
+   "short": "Walker's guns",
+   "commander": "Walker, A. P. Hill's artillery",
+   "type": "artillery",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 967,
+     "y": -3129,
+     "h": 40,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 967,
+     "y": -3129
+    }
+   ],
+   "guns": 14
+  },
+  {
+   "id": "cabins_guns",
+   "side": "confederate",
+   "name": "Nine guns at Bernard's cabins: Davidson's, Raine's, Caskie's and Braxton's",
+   "short": "cabins guns",
+   "commander": "Jackson's artillery",
+   "type": "artillery",
+   "strength": 225,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -420,
+     "y": -1560,
+     "h": 45,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -420,
+     "y": -1560
+    }
+   ],
+   "guns": 9
+  },
+  {
+   "id": "brock_guns",
+   "side": "confederate",
+   "name": "Twelve guns beyond the railroad in front of the cabins: Carpenter's under McKendree, Wooding's and Braxton's",
+   "short": "Brockenbrough's guns",
+   "commander": "Jackson's artillery",
+   "type": "artillery",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": -290,
+     "y": -1430,
+     "h": 45,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": -290,
+     "y": -1430
+    }
+   ],
+   "guns": 12
+  },
+  {
+   "id": "latimer",
+   "side": "confederate",
+   "name": "Latimer's five guns of Early's Division",
+   "short": "Latimer",
+   "commander": "Latimer",
+   "type": "artillery",
+   "strength": 125,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "guns": 5
+  },
+  {
+   "id": "pelham",
+   "side": "confederate",
+   "name": "Pelham's two guns of the horse artillery, a Blakely rifle and a Napoleon",
+   "short": "Pelham",
+   "commander": "Maj. John Pelham",
+   "type": "artillery",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 1950,
+     "y": -3450,
+     "h": 20,
+     "state": "line"
+    },
+    {
+     "t": "19:00",
+     "x": 1950,
+     "y": -3450
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "pelham15",
+   "side": "confederate",
+   "name": "The fifteen guns under Pelham in the afternoon: Poague's, Watson's, Smith's, Garber's, Dance's and the Louisiana Guard",
+   "short": "Pelham",
+   "commander": "Maj. John Pelham",
+   "type": "artillery",
+   "strength": 375,
+   "keys": [
+    {
+     "t": "08:00",
+     "x": 0,
+     "y": 4600,
+     "h": 200,
+     "state": "hidden"
+    },
+    {
+     "t": "19:00",
+     "x": 0,
+     "y": 4600
+    }
+   ],
+   "guns": 15
+  }
+ ],
+ "events": [
+  {
+   "t": "08:00",
+   "title": "Fog on the Rappahannock",
+   "text": "Burnside's army has crossed the Rappahannock on six pontoon bridges and stands on the plain and in the town. Lee's army holds the heights behind them.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 9000,
+   "speed": 60
+  }
+ ],
+ "sources": []
+}

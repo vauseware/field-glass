@@ -1,0 +1,470 @@
+# Builds battles/fredericksburg/battle.json. Run from the repo root: python3 battles/fredericksburg/make.py
+# Local metres from 38.2760N 77.4470W (x east, y north). The 9 km square holds both ends of the field on 13 December 1862:
+# Chatham and the upper pontoon bridges in the north, the town, the canal ditch, the stone wall and Marye's Heights, Lee's
+# Hill, Deep Run and Franklin's bridges, the plain along the Bowling Green road, the gap in A. P. Hill's line by the Meade
+# Pyramid, Prospect Hill and Hamilton's Crossing in the south. The facts are the research note's (issue #206), which read
+# the Official Records, vol. 21, the Park Service and Wikipedia. Anchors the note gives in latitude and longitude are kept
+# so and converted once; lines and placements the note gives only in local metres (its OpenStreetMap samples and its
+# derived places, on a sphere 0.1 per cent larger than the tool's) are used as given, a difference under 5 m on this map.
+# Places the note gives at +-200 m or worse are labelled "about here".
+import json, math, re
+HERE = "battles/fredericksburg/"
+LAT0, LON0 = 38.2760, -77.4470
+KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
+def M(lat, lon): return (round((lon - LON0) * KX), round((lat - LAT0) * KY))
+
+# ---- terrain ----
+# The Rappahannock is tidal here and lies at -0.4 to 1 m in the DEM. A cell of exactly 0 is a gap to the page, so the
+# zeros go to 0.1, still water; the file is rewritten only when it holds a zero.
+T = json.load(open(HERE + "terrain.json"))
+if 0 in T["z"]:
+    T["z"] = [0.1 if v == 0 else v for v in T["z"]]
+    json.dump(T, open(HERE + "terrain.json", "w"), separators=(",", ":"))
+COLS, SP = T["cols"], T["spacing"]; HALF = COLS * SP / 2
+WATER = 1.0
+def z(p):
+    c, r = int((p[0] + HALF) / SP), int((HALF - p[1]) / SP)
+    return T["z"][r * COLS + c] if 0 <= c < COLS and 0 <= r < COLS else 999
+def wet(p): return z(p) <= WATER
+
+# ---- geography: places (the note's table 1.2) ----
+PLACES = {
+    # OpenStreetMap buildings and junctions (15 m and 10 m)
+    'chatham': (38.30858, -77.45569), 'hawke_sophia': (38.30791, -77.46103), 'depot': (38.29843, -77.45694),
+    'hanover_pa': (38.30137, -77.45944), 'telegraph_pa': (38.29838, -77.45755), 'plank_sophia': (38.30410, -77.45862),
+    'ditch_plank': (38.30065, -77.46734), 'ditch_hanover': (38.29898, -77.46511), 'ditch_telegraph': (38.29763, -77.45934),
+    'hanover_littlepage': (38.29775, -77.46720), 'wall_n': (38.29721, -77.46907), 'innis': (38.29586, -77.46832),
+    'wall_s': (38.29397, -77.46797), 'brompton': (38.29614, -77.46972), 'willis': (38.29388, -77.46947),
+    'lees_hill': (38.28501, -77.47628), 'howison': (38.27840, -77.47332), 'hazel_mouth': (38.29049, -77.45209),
+    'deep_mouth': (38.28355, -77.44645), 'bg_lansdowne': (38.27626, -77.45154), 'smithfield': (38.26347, -77.42932),
+    'meade_crossing': (38.25892, -77.43242), 'pelham_junction': (38.25309, -77.42620), 'pyramid': (38.25248, -77.43787),
+    'prospect': (38.24789, -77.43594), 'hamilton': (38.24089, -77.43561), 'lee_drive_gap': (38.25230, -77.44620),
+    # the Stratton house, 110 m east of the Sunken Road on Littlepage Street (+-60 m); Taylor's Hill (+-400 m)
+    'stratton': (38.2962, -77.4673), 'taylors_hill': (38.3145, -77.4860),
+}
+P = {k: M(*v) for k, v in PLACES.items()}
+# placed by the note in local metres
+P.update({
+    'middle_bridge': (-560, 2300),   # 250 m below the railroad bridge, at the town dock (+-150 m)
+    'franklin_bridges': (830, 250),  # below the mouth of Deep Run (+-250 m)
+    'mannsfield': (1500, -900),      # Arthur Bernard's house, Franklin's headquarters (+-400 m)
+    'cabins': (-420, -1560),         # Bernard's cabins (+-250 m)
+    'kilns': (-1300, 2150),          # the brick-kilns (+-250 m)
+})
+
+# ---- geography: lines (the note's 1.3, OpenStreetMap samples in local metres) ----
+HAZEL = [(-3720, 1300), (-3259, 1484), (-2816, 1578), (-2320, 1679), (-1852, 1564), (-1381, 1742), (-921, 1736), (-444, 1611)]
+DEEP = [(-2903, -897), (-2416, -1163), (-1952, -1396), (-1417, -1608), (-962, -1167), (-437, -564), (-396, 29), (48, 840)]
+CANAL = [P['ditch_plank'], P['ditch_hanover'], P['ditch_telegraph'], (-1150, 2100), (-1200, 1745)]  # the last two legs to Hazel Run inferred
+RAILROAD = [(-734, 2536), P['depot'], (-1232, 1865), (-1257, 1243), (-1200, 600), (-1097, -74), (-994, -322), (-807, -745), (-525, -1411),
+            (73, -2049), (814, -2697), (1150, -3345), (994, -3904), (963, -3971), (950, -4500)]
+BG_ROAD = [P['telegraph_pa'], (-675, 909), (-589, 644), (-396, 29), (92, -619), (610, -1236), (1272, -1900), (1815, -2547), (2143, -3139), (2548, -3721),
+           (3090, -4500)]  # straight from the town to (-675, 909), and on to the south edge, inferred
+MINE_RD = [P['pelham_junction'], P['hamilton']]
+LANSDOWNE = [(-396, 29), (-1068, -384), (-1638, -1407), (-2004, -2063)]
+MILITARY = [(-2235, 1612), (-2406, 865), (-2257, 283), (-1776, -320), (-2179, -859), (-2408, -1489), (-2004, -2063), (-640, -1818), (70, -2636), (965, -3126)]
+SUNKEN = [(-1800, 1900), P['wall_s'], (-1846, 2100), (-1875, 2219), P['wall_n']]   # the Telegraph road under the wall, from its turn below Willis' Hill
+TELEGRAPH = [P['telegraph_pa'], P['ditch_telegraph'], (-1450, 2150), (-1800, 1900), (-2235, 1612), (-4500, 22)]  # west of the ditch inferred
+HANOVER = [(-996, 2865), P['hanover_pa'], P['ditch_hanover'], P['hanover_littlepage'], P['wall_n']]
+PLANK = [P['plank_sophia'], P['ditch_plank'], (-1990, 2580), (-4500, 2300)]  # over the heights 340 m north of Brompton, inferred
+def street(a, b, y0, y1):  # the line through a and b between latitudes y0 and y1
+    def x(y): return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])
+    return [(round(x(y0)), y0), (round(x(y1)), y1)]
+PRINCESS_ANNE = street(P['hanover_pa'], P['telegraph_pa'], 3450, 2430)
+SOPHIA = street(P['hawke_sophia'], P['plank_sophia'], 3548, 2640)
+CAROLINE = [((p[0] + q[0]) // 2, p[1]) for p, q in zip(street(P['hanover_pa'], P['telegraph_pa'], 3500, 2560), street(P['hawke_sophia'], P['plank_sophia'], 3500, 2560))]
+# The pontoon bridges, bank to bank over the river as the DEM draws it: two at the upper end of the town, one at the lower
+# end, and below Deep Run the three of the 12th.
+UPPER_BRIDGES = [[(-1165, 3542), (-985, 3566)], [(-1165, 3500), (-985, 3524)]]
+MIDDLE_BRIDGE = [(-590, 2290), (-440, 2322)]
+FRANKLIN_BRIDGES = [[(790, y), (915, y)] for y in (330, 250, 170)]
+BRIDGES = UPPER_BRIDGES + [MIDDLE_BRIDGE] + FRANKLIN_BRIDGES
+# The stone wall on the town side of the Sunken Road, and north of Hanover Street the ditch where the 24th North Carolina lay.
+WALL = [P['wall_n'], (-1875, 2219), (-1846, 2100), P['wall_s']]
+DITCH = [(-2050, 2600), P['wall_n']]
+FRONT = DITCH[:1] + WALL  # the Confederate front at Marye's, north to south
+
+# ---- woods and fields ----
+# The plain was open farmland and the town's edge gardens; Jackson's ridge was wooded, and one tongue of boggy wood ran
+# out over the railroad between Archer and Lane. Woods are the note's words, +-200 m: no map image was read.
+RIVER = [(-1455, 4350), (-1410, 4050), (-1260, 3750), (-1020, 3450), (-825, 3150), (-720, 2850), (-615, 2550), (-495, 2250), (-390, 1950), (-300, 1650),
+         (-180, 1350), (-30, 1050), (435, 750), (825, 450), (870, 150), (930, -150), (1095, -450), (1695, -750), (2025, -1050), (2130, -1350), (2205, -1650),
+         (2340, -1950), (3120, -2250), (3855, -2550), (4095, -2850)]
+TONGUE = [(390, -2280), (520, -2130), (930, -2470), (797, -2615)]
+def quad(cx, cy, w, h): return [(cx - w, cy - h), (cx + w, cy - h), (cx + w, cy + h), (cx - w, cy + h)]
+PLAIN = RAILROAD[1:10] + TONGUE[1:3] + RAILROAD[10:] + [(4500, -4500), (4500, -3050)] + RIVER[::-1][:-7]
+FIELDS = [
+    PLAIN,
+    [(-1300, 3500), (-1650, 2950), (-2000, 2650), (-1880, 1900), (-1500, 1780), (-1232, 1865), P['depot'], (-640, 2560), (-740, 2850), (-1040, 3450)],  # the town and the slope to the wall
+    [(-2150, 2700), (-1990, 2650), (-1950, 1880), (-2150, 1850)],  # the crest of Marye's Heights, cleared for the guns
+    [(-2750, 1250), (-2350, 1200), (-2150, 200), (-2550, 150)],    # Lee's Hill and the ridge to Howison's
+    [(850, -3020), (1080, -3060), (1100, -3260), (850, -3250)],     # Prospect Hill's crest
+    quad(-450, 3150, 350, 300), quad(300, 1750, 400, 450), quad(1950, -50, 700, 350), quad(-250, 4300, 400, 200),  # Stafford Heights where the guns stood
+]
+
+# ---- features ----
+def label_on(a, b, off=0):  # a label at the middle of a-b, along it, `off` metres to its left
+    ux, uy = (b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)
+    rot = math.degrees(math.atan2(-uy, ux)); rot = rot - 180 if rot > 90 else rot + 180 if rot < -90 else rot
+    return dict(at=[round((a[0] + b[0]) / 2 - off * uy), round((a[1] + b[1]) / 2 + off * ux)], rot=round(rot))
+def at(p, dx=0, dy=0): return [p[0] + dx, p[1] + dy]
+PITS = [quad(x, y, 12, 7) for x, y in ((-1995, 2300), (-1990, 2230), (-1985, 2160), (-1980, 2090))]  # the Washington Artillery's pits on the crest
+features = [
+    dict(type="creek", name="Hazel Run", pts=HAZEL, **label_on(HAZEL[1], HAZEL[2], 60)),
+    dict(type="creek", name="Deep Run", pts=DEEP, **label_on(DEEP[3], DEEP[4], -60)),
+    dict(type="creek", name="canal ditch", pts=CANAL, **label_on(CANAL[1], CANAL[2], -45)),
+    dict(type="road", name="Richmond, Fredericksburg and Potomac Railroad", pts=RAILROAD, **label_on(RAILROAD[4], RAILROAD[5], -60)),
+    dict(type="road", name="Bowling Green road", pts=BG_ROAD, **label_on(BG_ROAD[5], BG_ROAD[6], 60)),
+    dict(type="road", name="road to Hamilton's Crossing", pts=MINE_RD, **label_on(*MINE_RD, 60)),
+    dict(type="road", pts=LANSDOWNE),
+    dict(type="road", name="military road", pts=MILITARY, **label_on(MILITARY[2], MILITARY[3], -60)),
+    dict(type="road", name="Telegraph road", pts=TELEGRAPH, **label_on(TELEGRAPH[4], TELEGRAPH[5], 60)),
+    dict(type="road", name="Sunken Road", pts=SUNKEN),
+    dict(type="road", name="Hanover Street", pts=HANOVER),
+    dict(type="road", name="Plank road", pts=PLANK, **label_on(PLANK[2], PLANK[3], 60)),
+    dict(type="road", pts=PRINCESS_ANNE), dict(type="road", pts=CAROLINE), dict(type="road", pts=SOPHIA),
+    *[dict(type="road", pts=b) for b in BRIDGES],
+    dict(type="works", name="stone wall", pts=WALL, **label_on(WALL[2], WALL[3], 70)),
+    dict(type="trench", pts=DITCH),
+    *[dict(type="battery", poly=q) for q in PITS],
+    dict(name="Rappahannock River", **label_on(RIVER[10], RIVER[11], 0)),
+    dict(name="Fredericksburg", at=[-1200, 3100]),
+    dict(name="Stafford Heights", at=[250, 2400]),
+    dict(name="Chatham (the Lacy house), Sumner's headquarters", at=at(P['chatham'])),
+    dict(name="upper pontoon bridges", at=[-1080, 3640]),
+    dict(name="middle pontoon bridge (about here)", at=[-330, 2400]),
+    dict(name="Franklin's bridges (about here)", at=[1150, 330]),
+    dict(name="railroad depot", at=at(P['depot'], -60, -70)),
+    dict(name="Stratton house (about here)", at=at(P['stratton'])),
+    dict(name="Brompton (the Marye house)", at=at(P['brompton'])),
+    dict(name="Innis house", at=at(P['innis'])),
+    dict(name="Marye's Hill", at=[-2130, 2420]), dict(name="Willis' Hill", at=at(P['willis'], -40, -70)),
+    dict(name="Lee's Hill", at=at(P['lees_hill'], 0, 90)), dict(name="Howison's Hill", at=at(P['howison'], 0, -90)),
+    dict(name="Taylor's Hill (about here)", at=at(P['taylors_hill'])),
+    dict(name="brick-kilns (about here)", at=at(P['kilns'])),
+    dict(name="Mannsfield, the Bernard house (about here)", at=at(P['mannsfield'])),
+    dict(name="Smithfield (about here)", at=at(P['smithfield'], 0, -80)),
+    dict(name="Bernard's cabins (about here)", at=at(P['cabins'], -90, -80)),
+    dict(name="Prospect Hill", at=at(P['prospect'], -40, -110)),
+    dict(name="Hamilton's Crossing", at=at(P['hamilton'], 140, -60)),
+    dict(name="Meade Pyramid (1898)", at=at(P['pyramid'], 120, 40)),
+]
+WATER_LABELS = [f for f in features if f.get("name") == "Rappahannock River"]
+for f in features:
+    if f.get("name") and "at" in f and f not in WATER_LABELS: assert not wet(f["at"]), (f["name"], f["at"], "a label in the water")
+    if "at" in f: assert max(map(abs, f["at"])) < HALF, (f["name"], "a label off the map")
+for f in WATER_LABELS: assert wet(f["at"]), (f["name"], f["at"], "a water's name on land")
+
+# ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
+# Brigades. Strengths are the note's: a report's own figure where one exists, else a division's or corps's total shared
+# evenly, which the note marks as an estimate and no caption gives as a count. A battery line counts 25 men to a gun.
+# Brigades that close on the wall at Marye's stand four ranks deep, so that the dozen stopped before it can be told apart.
+DEEP4, R3 = dict(ranks=4), dict(ranks=3)
+def guns(n): return dict(guns=n)
+OOB = [
+    # Right Grand Division, Sumner. II Corps, Couch
+    ("zook", "union", "Zook", "Zook's brigade of Hancock's division: 53rd Pennsylvania, 27th Connecticut, 66th and 57th New York, 2nd Delaware, 52nd New York", "Col. Samuel K. Zook", "infantry", 1532, DEEP4),
+    ("meagher", "union", "Irish Brigade", "Meagher's Irish Brigade of Hancock's division: 69th, 88th and 63rd New York, 28th Massachusetts, 116th Pennsylvania", "Brig. Gen. Thomas F. Meagher", "infantry", 1415, DEEP4),
+    ("caldwell", "union", "Caldwell", "Caldwell's brigade of Hancock's division: 5th New Hampshire, 7th, 61st and 64th New York, 81st and 145th Pennsylvania", "Brig. Gen. John C. Caldwell (wounded), then Col. George W. von Schack", "infantry", 1987, DEEP4),
+    ("sully", "union", "Sully", "Sully's brigade of Howard's division: 19th Maine, 15th Massachusetts, 1st Minnesota, 34th and 82nd New York, 1st Company Massachusetts Sharpshooters", "Brig. Gen. Alfred Sully", "infantry", 2211, DEEP4),
+    ("owen", "union", "Owen", "Owen's brigade of Howard's division: 69th, 71st, 72nd and 106th Pennsylvania", "Col. Joshua T. Owen", "infantry", 1500, DEEP4),
+    ("hall", "union", "Hall", "Hall's brigade of Howard's division: 19th and 20th Massachusetts, 7th Michigan, 42nd and 59th New York, 127th Pennsylvania", "Col. Norman J. Hall", "infantry", 800, DEEP4),
+    ("skirm", "union", "French's skirmishers", "French's skirmish line: the 4th and 8th Ohio and the 1st Delaware", "Col. John S. Mason", "infantry", 700, {}),
+    ("kimball", "union", "Kimball", "Kimball's brigade of French's division: 14th Indiana, 24th and 28th New Jersey, 4th and 8th Ohio, 7th West Virginia", "Brig. Gen. Nathan Kimball (wounded), then Col. John S. Mason", "infantry", 1500, DEEP4),
+    ("andrews", "union", "Andrews", "Andrews's brigade of French's division: 1st Delaware, 4th and 10th New York, 132nd Pennsylvania", "Col. John W. Andrews (disabled), then Lt. Col. John W. Marshall", "infantry", 1100, DEEP4),
+    ("palmer", "union", "Palmer", "Palmer's brigade of French's division: 14th Connecticut, 108th New York, 130th Pennsylvania", "Col. Oliver H. Palmer", "infantry", 1300, DEEP4),
+    # IX Corps, Willcox
+    ("poe", "union", "Poe", "Poe's brigade of Burns's division", "Col. Orlando Poe", "infantry", 1650, {}),
+    ("christ", "union", "Christ", "Christ's brigade of Burns's division", "Col. Benjamin Christ", "infantry", 1650, {}),
+    ("leasure", "union", "Leasure", "Leasure's brigade of Burns's division", "Col. Daniel Leasure", "infantry", 1650, {}),
+    ("nagle", "union", "Nagle", "Nagle's brigade of Sturgis's division: 2nd Maryland, 6th and 9th New Hampshire, 48th Pennsylvania, 7th and 12th Rhode Island", "Brig. Gen. James Nagle", "infantry", 2700, DEEP4),
+    ("ferrero", "union", "Ferrero", "Ferrero's brigade of Sturgis's division: 21st and 35th Massachusetts, 11th New Hampshire, 51st New York, 51st Pennsylvania", "Brig. Gen. Edward Ferrero", "infantry", 1930, DEEP4),
+    ("hawkins", "union", "Hawkins", "Hawkins's brigade of Getty's division: 10th and 13th New Hampshire, 25th New Jersey, 89th and 103rd New York; the 9th New York stayed on picket", "Col. Rush C. Hawkins", "infantry", 2800, DEEP4),
+    ("harland", "union", "Harland", "Harland's brigade of Getty's division: 8th, 11th, 15th, 16th and 21st Connecticut, 4th Rhode Island", "Col. Edward Harland", "infantry", 2800, DEEP4),
+    # Center Grand Division, Hooker. III Corps, Stoneman
+    ("robinson", "union", "Robinson", "Robinson's brigade of Birney's division: 63rd, 68th, 105th, 114th and 141st Pennsylvania, 20th Indiana", "Brig. Gen. John C. Robinson", "infantry", 2300, {}),
+    ("ward", "union", "Ward", "Ward's brigade of Birney's division, less the three regiments that charged: 57th and 99th Pennsylvania, 55th New York, 3rd Maine", "Brig. Gen. J. H. Hobart Ward", "infantry", 1500, {}),
+    ("ward3", "union", "Ward", "Ward's 38th and 40th New York and 4th Maine, the three regiments that charged", "Brig. Gen. J. H. Hobart Ward", "infantry", 800, {}),
+    ("berry", "union", "Berry", "Berry's brigade of Birney's division: 5th Michigan, 37th and 101st New York, 17th Maine, 1st New York, 3rd Michigan", "Brig. Gen. Hiram G. Berry", "infantry", 2400, {}),
+    ("carr", "union", "Carr", "Carr's brigade of Sickles's division", "Brig. Gen. Joseph B. Carr", "infantry", 2300, {}),
+    ("ghall", "union", "G. B. Hall", "Hall's brigade of Sickles's division", "Col. George B. Hall", "infantry", 2300, {}),
+    ("revere", "union", "Revere", "Revere's brigade of Sickles's division", "Brig. Gen. Joseph W. Revere", "infantry", 2300, {}),
+    ("piatt", "union", "Piatt", "Piatt's brigade of Whipple's division", "Brig. Gen. A. Sanders Piatt", "infantry", 1500, {}),
+    ("carroll", "union", "Carroll", "Carroll's brigade of Whipple's division", "Col. Samuel S. Carroll", "infantry", 1500, {}),
+    # V Corps, Butterfield
+    ("barnes", "union", "Barnes", "Barnes's brigade of Griffin's division: 18th and 22nd Massachusetts, 2nd Maine, 1st Michigan, 13th and 25th New York, 118th Pennsylvania", "Col. James Barnes", "infantry", 2373, DEEP4),
+    ("sweitzer", "union", "Sweitzer", "Sweitzer's brigade of Griffin's division", "Col. Jacob B. Sweitzer", "infantry", 2200, DEEP4),
+    ("stockton", "union", "Stockton", "Stockton's brigade of Griffin's division: 83rd Pennsylvania, 44th New York, 16th Michigan, 12th and 17th New York, 20th Maine", "Col. T. B. W. Stockton", "infantry", 2200, DEEP4),
+    ("buchanan", "union", "Buchanan", "Buchanan's brigade of regulars, Sykes's division: 3rd, 4th, 12th and 14th U.S.", "Lt. Col. Robert C. Buchanan", "infantry", 1500, {}),
+    ("gandrews", "union", "G. L. Andrews", "Andrews's brigade of regulars, Sykes's division: 1st and 2nd, 6th, 7th, 10th, 11th and 17th U.S.", "Maj. George L. Andrews", "infantry", 1400, {}),
+    ("warren", "union", "Warren", "Warren's brigade of Sykes's division: 5th, 140th and 146th New York", "Brig. Gen. Gouverneur K. Warren", "infantry", 1400, {}),
+    ("allabach", "union", "Allabach", "Allabach's brigade of Humphreys's division: 123rd, 131st, 133rd and 155th Pennsylvania", "Col. Peter H. Allabach", "infantry", 2300, DEEP4),
+    ("tyler", "union", "Tyler", "Tyler's brigade of Humphreys's division: 91st, 126th, 129th and 134th Pennsylvania", "Brig. Gen. Erastus B. Tyler", "infantry", 2199, DEEP4),
+    # Left Grand Division, Franklin. I Corps, Reynolds
+    ("rogers", "union", "Rogers", "Rogers's brigade of Doubleday's division", "Col. William F. Rogers", "infantry", 1400, {}),
+    ("phelps", "union", "Phelps", "Phelps's brigade of Doubleday's division", "Col. Walter Phelps", "infantry", 1400, {}),
+    ("gavin", "union", "Gavin", "Gavin's brigade of Doubleday's division", "Col. James Gavin", "infantry", 1400, {}),
+    ("meredith", "union", "Iron Brigade", "The Iron Brigade of Doubleday's division: 2nd, 6th and 7th Wisconsin, 19th Indiana, 24th Michigan", "Brig. Gen. Solomon Meredith, then Col. Lysander Cutler", "infantry", 1400, {}),
+    ("taylor", "union", "Taylor", "Taylor's brigade of Gibbon's division: 13th Massachusetts, 83rd New York (9th Militia), 97th New York, 11th and 88th Pennsylvania", "Brig. Gen. Nelson Taylor, then Col. Samuel H. Leonard", "infantry", 1300, {}),
+    ("lyle", "union", "Lyle", "Lyle's brigade of Gibbon's division: 12th Massachusetts, 26th New York, 90th and 136th Pennsylvania", "Col. Peter Lyle", "infantry", 1300, {}),
+    ("root", "union", "Root", "Root's brigade of Gibbon's division: 16th Maine, 94th, 104th and 105th New York, 107th Pennsylvania", "Col. Adrian R. Root", "infantry", 1400, {}),
+    ("sinclair", "union", "Sinclair", "Sinclair's brigade of Meade's Pennsylvania Reserves: 1st Rifles (Bucktails), 1st, 2nd and 6th Reserves, 121st Pennsylvania", "Col. William Sinclair (wounded), then Col. William McCandless", "infantry", 1500, {}),
+    ("magilton", "union", "Magilton", "Magilton's brigade of Meade's Pennsylvania Reserves: 3rd, 4th, 7th and 8th Reserves, 142nd Pennsylvania", "Col. Albert L. Magilton", "infantry", 1500, {}),
+    ("fjackson", "union", "Feger Jackson", "Jackson's brigade of Meade's Pennsylvania Reserves: 5th, 9th, 10th, 11th and 12th Reserves", "Brig. Gen. C. Feger Jackson (killed), then Lt. Col. Robert Anderson", "infantry", 1500, {}),
+    # VI Corps, Smith
+    ("torbert", "union", "Torbert", "Torbert's New Jersey brigade of Brooks's division: 1st, 2nd, 3rd and 23rd New Jersey", "Col. A. T. A. Torbert", "infantry", 1900, {}),
+    ("torbert_nj", "union", "Torbert", "Torbert's 4th and 15th New Jersey, sent to the railroad at Deep Run", "Col. A. T. A. Torbert", "infantry", 600, {}),
+    ("cake", "union", "Cake", "Cake's brigade of Brooks's division", "Col. Henry L. Cake", "infantry", 2500, {}),
+    ("russell", "union", "Russell", "Russell's brigade of Brooks's division", "Brig. Gen. David A. Russell", "infantry", 2500, {}),
+    ("pratt", "union", "Pratt", "Pratt's brigade of Howe's division", "Brig. Gen. Calvin E. Pratt", "infantry", 2500, {}),
+    ("whiting", "union", "Vermont Brigade", "The Vermont Brigade of Howe's division", "Col. Henry Whiting", "infantry", 2500, {}),
+    ("vinton", "union", "Vinton", "Vinton's brigade of Howe's division", "Brig. Gen. Francis L. Vinton (wounded), then Brig. Gen. Thomas H. Neill", "infantry", 2500, {}),
+    ("cochrane", "union", "Cochrane", "Cochrane's brigade of Newton's division", "Brig. Gen. John Cochrane", "infantry", 2500, {}),
+    ("devens", "union", "Devens", "Devens's brigade of Newton's division", "Brig. Gen. Charles Devens", "infantry", 2500, {}),
+    ("rowley", "union", "Rowley", "Rowley's brigade of Newton's division", "Col. Thomas A. Rowley", "infantry", 2500, {}),
+    ("bayard", "union", "Bayard", "Bayard's cavalry brigade, in reserve near Mannsfield", "Brig. Gen. George D. Bayard (killed), then Col. David McM. Gregg", "cavalry", 3000, dict(ranks=6)),
+    # Union artillery
+    ("hays_guns", "union", "Hays's rifles", "Hays's forty rifles on Stafford Heights, from the Falmouth dam down; most stood beyond the map's north edge", "Lt. Col. William Hays", "artillery", 1000, guns(40)),
+    ("tompkins", "union", "Tompkins", "Tompkins's 38 guns on the bluff at Chatham", "Col. Charles H. Tompkins", "artillery", 950, guns(38)),
+    ("rtyler", "union", "R. O. Tyler", "Tyler's 27 guns on the ridge below the middle bridge, seven of them 4.5-inch siege rifles and eight 20-pounders", "Col. Robert O. Tyler", "artillery", 675, guns(27)),
+    ("derussy", "union", "De Russy", "De Russy's 42 guns on the ridge down to Pollock's Mill", "Capt. Gustavus A. De Russy", "artillery", 1050, guns(42)),
+    ("town_guns", "union", "town batteries", "The batteries at the edge of the town: Dickenson's, Battery E, 4th U.S., then Kusserow's, Waterman's, Phillips's and Buckley's", "II and IX Corps artillery", "artillery", 500, guns(20)),
+    ("hazard", "union", "Hazard", "Hazard's Battery B, 1st Rhode Island, six Napoleons", "Hazard", "artillery", 150, guns(6)),
+    ("meade_guns", "union", "Meade's guns", "Meade's batteries: Ransom's C, 5th U.S., Simpson's A, Cooper's B and Amsden's G, 1st Pennsylvania", "Meade's division artillery", "artillery", 400, guns(16)),
+    ("gibbon_guns", "union", "Gibbon's guns", "Gibbon's batteries: Hall's 2nd Maine, six 3-inch rifles, Thompson's C, Pennsylvania, later Leppien's 5th Maine", "Gibbon's division artillery", "artillery", 400, guns(16)),
+    ("doubleday_guns", "union", "Doubleday's guns", "Doubleday's batteries: Gerrish's, then Edgell's 1st New Hampshire, Reynolds's L, 1st New York, Stewart's B, 4th U.S.", "Doubleday's division artillery", "artillery", 400, guns(16)),
+    ("birney_guns", "union", "Birney's guns", "Birney's batteries: Randolph's E, 1st Rhode Island, and Livingston's F and K, 3rd U.S.", "Birney's division artillery", "artillery", 300, guns(12)),
+    ("vi_guns_a", "union", "VI Corps guns", "VI Corps batteries along the Bowling Green road", "Smith's corps artillery", "artillery", 750, guns(30)),
+    ("vi_guns_b", "union", "VI Corps guns", "VI Corps batteries at Deep Run", "Smith's corps artillery", "artillery", 750, guns(30)),
+    # Army of Northern Virginia, Lee. First Corps, Longstreet. Anderson's Division, from Taylor's Hill to the Plank road
+    ("wilcox", "confederate", "Wilcox", "Wilcox's brigade of Anderson's Division", "Brig. Gen. Cadmus M. Wilcox", "infantry", 1500, {}),
+    ("mahone", "confederate", "Mahone", "Mahone's brigade of Anderson's Division", "Brig. Gen. William Mahone", "infantry", 1500, {}),
+    ("featherston", "confederate", "Featherston", "Featherston's brigade of Anderson's Division", "Brig. Gen. Winfield S. Featherston", "infantry", 1500, {}),
+    ("wright", "confederate", "Wright", "Wright's brigade of Anderson's Division", "Brig. Gen. Ambrose R. Wright", "infantry", 1500, {}),
+    ("perry", "confederate", "Perry", "Perry's brigade of Anderson's Division", "Brig. Gen. Edward A. Perry", "infantry", 1500, {}),
+    # McLaws's Division and Ransom's at Marye's Heights and Lee's Hill
+    ("cobb", "confederate", "Cobb", "Cobb's brigade of McLaws's Division in the Sunken Road: 18th and 24th Georgia, Phillips's Legion, then the 16th Georgia and Cobb's Legion; drawn on to cover the ditch where the 24th North Carolina lay", "Brig. Gen. Thomas R. R. Cobb (mortally wounded), then Col. Robert McMillan", "infantry", 2000, R3),
+    ("kershaw", "confederate", "Kershaw", "Kershaw's brigade of McLaws's Division: 2nd, 3rd, 7th, 8th and 15th South Carolina, 3rd South Carolina Battalion", "Brig. Gen. Joseph B. Kershaw", "infantry", 2000, R3),
+    ("barksdale", "confederate", "Barksdale", "Barksdale's Mississippi brigade of McLaws's Division: 13th, 17th, 18th and 21st Mississippi", "Brig. Gen. William Barksdale", "infantry", 1900, {}),
+    ("semmes", "confederate", "Semmes", "Semmes's brigade of McLaws's Division, in reserve behind Lee's Hill", "Brig. Gen. Paul J. Semmes", "infantry", 1900, {}),
+    ("ransom", "confederate", "Ransom", "Ransom's brigade: 24th, 25th, 35th and 49th North Carolina", "Brig. Gen. Robert Ransom Jr.", "infantry", 1900, R3),
+    ("cooke", "confederate", "Cooke", "Cooke's brigade of Ransom's Division: 27th, 48th, 46th and 15th North Carolina", "Brig. Gen. John R. Cooke (wounded), then Col. Edward D. Hall", "infantry", 1950, R3),
+    ("walton", "confederate", "Washington Artillery", "The Washington Artillery, nine guns in pits on Marye's Hill", "Col. James B. Walton", "artillery", 225, guns(9)),
+    ("alexander", "confederate", "Alexander", "Alexander's battalion: the nine guns of Woolfolk, Moody and Jordan that relieved the Washington Artillery", "Alexander", "artillery", 225, guns(9)),
+    ("cabell", "confederate", "Cabell", "The guns under Cabell on Lee's Hill and the ridge to Howison's, with Read's, Manly's and Ells's 30-pounder Parrott", "Cabell", "artillery", 1200, guns(48)),
+    ("anderson_guns", "confederate", "Anderson's guns", "Anderson's Division's guns on the heights north of the Plank road: Maurin's Donaldsonville Artillery, Lewis's and the reserve", "Anderson's Division artillery", "artillery", 500, guns(20)),
+    ("deeprun_guns", "confederate", "Deep Run guns", "Pickett's and Hood's guns on the ridge either side of Deep Run: Dearing's and Henry's, with Reilly, Bachman and Garden", "Pickett's and Hood's artillery", "artillery", 750, guns(30)),
+    # Pickett's Division from Howison's Hill to Deep Run; Hood's from Deep Run to A. P. Hill's left
+    ("garnett", "confederate", "Garnett", "Garnett's brigade of Pickett's Division", "Brig. Gen. Richard B. Garnett", "infantry", 1500, {}),
+    ("armistead", "confederate", "Armistead", "Armistead's brigade of Pickett's Division", "Brig. Gen. Lewis A. Armistead", "infantry", 1500, {}),
+    ("kemper", "confederate", "Kemper", "Kemper's brigade of Pickett's Division", "Brig. Gen. James L. Kemper", "infantry", 1500, {}),
+    ("jenkins", "confederate", "Jenkins", "Jenkins's brigade of Pickett's Division", "Brig. Gen. Micah Jenkins", "infantry", 1500, {}),
+    ("corse", "confederate", "Corse", "Corse's brigade of Pickett's Division", "Brig. Gen. Montgomery D. Corse", "infantry", 1500, {}),
+    ("robertson", "confederate", "Robertson", "Robertson's Texas brigade of Hood's Division", "Brig. Gen. Jerome B. Robertson", "infantry", 1800, {}),
+    ("gtanderson", "confederate", "G. T. Anderson", "G. T. Anderson's brigade of Hood's Division", "Brig. Gen. George T. Anderson", "infantry", 1800, {}),
+    ("benning", "confederate", "Benning", "Toombs's brigade of Hood's Division", "Col. Henry L. Benning", "infantry", 1800, {}),
+    ("law", "confederate", "Law", "Law's brigade of Hood's Division, in the second line: 4th and 44th Alabama, 6th North Carolina", "Brig. Gen. Evander M. Law", "infantry", 1080, {}),
+    ("law_nc", "confederate", "Law", "Law's 57th and 54th North Carolina, sent to the railroad at Deep Run", "Brig. Gen. Evander M. Law", "infantry", 720, {}),
+    # Second Corps, Jackson. A. P. Hill's Light Division, along the wood's edge behind the railroad
+    ("brock_a", "confederate", "Brockenbrough", "Brockenbrough's 40th and 55th Virginia, supporting the guns on Prospect Hill", "Col. John M. Brockenbrough", "infantry", 950, {}),
+    ("brock_b", "confederate", "Brockenbrough", "Brockenbrough's 47th Virginia and 22nd Virginia Battalion, behind the guns", "Col. John M. Brockenbrough", "infantry", 950, {}),
+    ("archer", "confederate", "Archer", "Archer's brigade: 5th Alabama Battalion, 19th Georgia, 1st, 7th and 14th Tennessee", "Brig. Gen. James J. Archer", "infantry", 1900, R3),
+    ("lane", "confederate", "Lane", "Lane's brigade: 7th, 18th, 28th, 33rd and 37th North Carolina", "Brig. Gen. James H. Lane", "infantry", 1900, R3),
+    ("pender", "confederate", "Pender", "Pender's brigade: 13th, 16th, 22nd, 34th and 38th North Carolina", "Brig. Gen. William D. Pender (wounded), then Col. Alfred M. Scales", "infantry", 1900, {}),
+    ("gregg", "confederate", "Gregg", "Gregg's South Carolina brigade on the military road: 1st South Carolina, Orr's Rifles, 12th, 13th and 14th South Carolina", "Brig. Gen. Maxcy Gregg (mortally wounded), then Col. Daniel H. Hamilton", "infantry", 1900, {}),
+    ("thomas", "confederate", "Thomas", "Thomas's Georgia brigade: 14th, 35th, 45th and 49th Georgia", "Brig. Gen. Edward L. Thomas", "infantry", 1900, {}),
+    # Ewell's Division under Early, in from a night march
+    ("atkinson", "confederate", "Atkinson", "Lawton's brigade of Early's Division: 13th, 60th, 61st, 38th, 31st and 26th Georgia", "Col. Edmund N. Atkinson (wounded and taken), then Col. Clement A. Evans", "infantry", 2000, {}),
+    ("hoke", "confederate", "Hoke", "Trimble's brigade of Early's Division", "Col. Robert F. Hoke", "infantry", 1900, {}),
+    ("jwalker", "confederate", "J. A. Walker", "Early's brigade of Early's Division", "Col. James A. Walker", "infantry", 1900, {}),
+    ("hays", "confederate", "Hays", "Hays's Louisiana brigade of Early's Division", "Brig. Gen. Harry T. Hays", "infantry", 1900, {}),
+    # Jackson's Division under Taliaferro, behind Hill's left; D. H. Hill's Division in the third line
+    ("paxton", "confederate", "Paxton", "The Stonewall Brigade of Taliaferro's Division: 2nd, 4th, 5th, 27th and 33rd Virginia", "Brig. Gen. Elisha F. Paxton", "infantry", 1223, {}),
+    ("jrjones", "confederate", "J. R. Jones", "Jones's brigade of Taliaferro's Division", "Brig. Gen. John R. Jones", "infantry", 1260, {}),
+    ("ewarren", "confederate", "E. T. H. Warren", "Taliaferro's brigade of Taliaferro's Division", "Col. Edward T. H. Warren", "infantry", 1260, {}),
+    ("pendleton", "confederate", "Pendleton", "Starke's brigade of Taliaferro's Division", "Col. Edmund Pendleton", "infantry", 1260, {}),
+    ("rodes", "confederate", "Rodes", "Rodes's brigade of D. H. Hill's Division", "Brig. Gen. Robert E. Rodes", "infantry", 1790, {}),
+    ("doles", "confederate", "Doles", "Doles's brigade of D. H. Hill's Division", "Brig. Gen. George Doles", "infantry", 1790, {}),
+    ("colquitt", "confederate", "Colquitt", "Colquitt's brigade of D. H. Hill's Division", "Brig. Gen. Alfred H. Colquitt", "infantry", 1790, {}),
+    ("iverson", "confederate", "Iverson", "Iverson's brigade of D. H. Hill's Division", "Brig. Gen. Alfred Iverson", "infantry", 1790, {}),
+    ("grimes", "confederate", "Grimes", "Ramseur's brigade of D. H. Hill's Division", "Col. Bryan Grimes", "infantry", 1790, {}),
+    # Stuart's cavalry on the plain to Jackson's right
+    ("fitzlee", "confederate", "Fitz Lee", "Fitzhugh Lee's cavalry brigade", "Brig. Gen. Fitzhugh Lee", "cavalry", 2000, dict(ranks=4)),
+    ("whflee", "confederate", "W. H. F. Lee", "W. H. F. Lee's cavalry brigade", "Brig. Gen. W. H. F. Lee", "cavalry", 2000, dict(ranks=4)),
+    # Jackson's guns
+    ("walker_guns", "confederate", "Walker's guns", "Walker's fourteen guns on Prospect Hill: Pegram's, McIntosh's and sections of Latham's, Johnson's and Crenshaw's", "Walker, A. P. Hill's artillery", "artillery", 350, guns(14)),
+    ("cabins_guns", "confederate", "cabins guns", "Nine guns at Bernard's cabins: Davidson's, Raine's, Caskie's and Braxton's", "Jackson's artillery", "artillery", 225, guns(9)),
+    ("brock_guns", "confederate", "Brockenbrough's guns", "Twelve guns beyond the railroad in front of the cabins: Carpenter's under McKendree, Wooding's and Braxton's", "Jackson's artillery", "artillery", 300, guns(12)),
+    ("latimer", "confederate", "Latimer", "Latimer's five guns of Early's Division", "Latimer", "artillery", 125, guns(5)),
+    ("pelham", "confederate", "Pelham", "Pelham's two guns of the horse artillery, a Blakely rifle and a Napoleon", "Maj. John Pelham", "artillery", 50, guns(2)),
+    ("pelham15", "confederate", "Pelham", "The fifteen guns under Pelham in the afternoon: Poague's, Watson's, Smith's, Garber's, Dance's and the Louisiana Guard", "Maj. John Pelham", "artillery", 375, guns(15)),
+]
+# Brigades that stood all day in reserve or in a second line are drawn in depth, so the lines they stood in can be told apart.
+DEPTH = {**{id: 4 for id in ("poe", "christ", "leasure", "carr", "ghall", "revere", "piatt", "carroll", "buchanan", "gandrews", "warren", "cake", "russell", "pratt",
+                             "whiting", "vinton", "cochrane", "devens", "rowley", "torbert", "rodes", "doles", "colquitt", "iverson", "grimes", "semmes")},
+         **{id: 3 for id in ("wilcox", "mahone", "featherston", "wright", "perry", "garnett", "armistead", "kemper", "jenkins", "corse", "robertson", "gtanderson", "benning",
+                             "paxton", "jrjones", "ewarren", "pendleton", "barksdale", "hoke", "hays", "jwalker", "thomas", "gregg", "law")}}
+OOB = [(*row[:7], dict(row[7], ranks=DEPTH[row[0]])) if row[0] in DEPTH else row for row in OOB]
+BASE = {row[0]: row for row in OOB}
+assert len(BASE) == len(OOB)
+
+# ---- the clock: 13 December 1862, local mean time ----
+START, END = "08:00", "19:00"
+def sec(t): h, m, *s = map(int, t.split(':')); return h * 3600 + m * 60 + (s[0] if s else 0)
+def fmt(s): s = int(round(s)); return f"{s // 3600:02d}:{s % 3600 // 60:02d}" + (f":{s % 60:02d}" if s % 60 else "")
+def plus(t, mins): return fmt(sec(t) + mins * 60)
+
+# ---- movement ----
+KEYS = {}
+def K(t, p, **kw): return dict(t=t, x=round(p[0]), y=round(p[1]), **kw)
+def heading(a, b): return round(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360)
+def carried(id, f): return next((k[f] for k in reversed(KEYS.get(id, [])) if f in k), {"state": "line", "strength": BASE[id][6]}.get(f))
+def keys(id, ks):  # every leg starts where the unit stands, unless it is coming out of hiding
+    have = KEYS.setdefault(id, [])
+    if have and ks:
+        a, b = have[-1], ks[0]
+        assert carried(id, "state") == "hidden" or (a["x"], a["y"]) == (b["x"], b["y"]), (id, a["t"], b["t"], "a leg must start where the unit stands")
+        if a["t"] == b["t"]: a.update({k: v for k, v in b.items() if k != "t"}); ks = ks[1:]
+        elif "h" in b and b["h"] != carried(id, "h") and sec(b["t"]) - sec(a["t"]) > 120:  # wheel in the last minute, so a long halt stays quiet
+            have.append(K(fmt(sec(b["t"]) - 60), (a["x"], a["y"])))
+    have += ks
+def last(id): k = KEYS[id][-1]; return (k["x"], k["y"])
+def appear(id, t, p, h, state="line", **kw): keys(id, [K(t, p, h=h, state=state, **kw)])
+
+# Where each unit stands at eight in the morning (the note's 3.1). Those north of the river away from the bridges, and
+# Early's Division, still on its night march, are hidden. Union lines face the heights; Confederate lines face the plain.
+HIDDEN = {"barnes", "sweitzer", "stockton", "buchanan", "gandrews", "warren", "allabach", "tyler", "piatt", "carroll",
+          "atkinson", "hoke", "jwalker", "hays", "latimer", "pelham15"}
+def even(a, b, n, i): return (a[0] + (b[0] - a[0]) * (i + 0.5) / n, a[1] + (b[1] - a[1]) * (i + 0.5) / n)
+def on_line(line, f):  # the point a fraction f of the way along a polyline
+    L = [0]
+    for p, q in zip(line, line[1:]): L.append(L[-1] + math.dist(p, q))
+    d = f * L[-1]
+    for i in range(len(line) - 1):
+        if L[i + 1] >= d:
+            u = (d - L[i]) / (L[i + 1] - L[i] or 1); p, q = line[i], line[i + 1]
+            return (p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1]))
+    return line[-1]
+def ahead(p, h, d): r = math.radians(h); return (p[0] + d * math.sin(r), p[1] + d * math.cos(r))
+FACE = 75  # the wall faces the town
+def before_wall(f, d): return ahead(on_line(FRONT, f), FACE, d)  # d metres in front of the Confederate front at Marye's, f of the way from its north end
+ANDERSON_LINE = ((-3400, 4250), (-2350, 2650))
+PICKETT_LINE = MILITARY[1:5]
+HOOD_LINE = ((-2400, -1500), (-1200, -1750))
+AT_START = {
+    # II Corps in the town's streets: Hancock on Sophia, French on Princess Anne, Howard by the upper bridges
+    "zook": ((-860, 2600), 153), "meagher": ((-860, 2780), 153), "caldwell": ((-930, 2920), 153),
+    "kimball": ((-1050, 2740), 153), "skirm": ((-1080, 2800), 153), "andrews": ((-1000, 2630), 153), "palmer": ((-960, 2540), 153),
+    "sully": ((-1180, 3380), 153), "owen": ((-1130, 3260), 153), "hall": ((-1230, 3480), 153),
+    # IX Corps from the lower town across Hazel Run to Deep Run
+    "ferrero": ((-760, 2080), 240), "nagle": ((-640, 1960), 240), "hawkins": ((-420, 1400), 240), "harland": ((-450, 1150), 240),
+    "poe": ((-480, 820), 240), "christ": ((-300, 650), 240), "leasure": ((-180, 900), 240),
+    # Birney and Sickles at Franklin's bridges, on the Stafford bank
+    "robinson": ((1350, 450), 220), "ward": ((1450, 650), 220), "ward3": ((1300, 650), 220), "berry": ((1600, 500), 220),
+    "carr": ((1500, 950), 220), "ghall": ((1700, 850), 220), "revere": ((1650, 1100), 220),
+    # I Corps on the left: Gibbon along the road, Meade behind the Smithfield ravine, Doubleday on the river bank behind him
+    "taylor": ((480, -1110), 225), "lyle": ((690, -1350), 225), "root": ((900, -1590), 225),
+    "sinclair": ((1650, -1330), 180), "magilton": ((1780, -1280), 180), "fjackson": ((1900, -1330), 180),
+    "rogers": ((1450, -1050), 180), "phelps": ((1560, -1000), 180), "gavin": ((1670, -1060), 180), "meredith": ((1560, -1150), 180),
+    "bayard": ((1150, -800), 200),
+    # VI Corps on the right of the plain: Brooks by Deep Run, Howe along the road, Newton in reserve near the bridges
+    "russell": ((-800, 380), 240), "cake": ((-560, 470), 240), "torbert": ((-520, -230), 240), "torbert_nj": ((-430, -320), 240),
+    "pratt": ((-160, -280), 235), "whiting": ((60, -520), 235), "vinton": ((280, -780), 235),
+    "cochrane": ((450, -60), 240), "devens": ((640, -250), 240), "rowley": ((560, 100), 240),
+    # Union guns
+    "hays_guns": ((-150, 4150), 250), "tompkins": ((-450, 3150), 250), "rtyler": ((300, 1750), 250), "derussy": ((1950, -50), 240),
+    "town_guns": ((-1150, 2560), 250), "hazard": ((-940, 2860), 153), "meade_guns": ((1780, -1180), 180),
+    "gibbon_guns": ((780, -1300), 225), "doubleday_guns": ((1780, -1050), 180), "birney_guns": ((1500, 300), 220),
+    "vi_guns_a": ((-800, 780), 240), "vi_guns_b": ((-120, 150), 240),
+    # Anderson's Division from Taylor's Hill to the Plank road
+    **{id: (even(*ANDERSON_LINE, 5, i), 100) for i, id in enumerate(["wilcox", "mahone", "featherston", "wright", "perry"])},
+    "anderson_guns": ((-2250, 2950), 100),
+    # Cobb in the Sunken Road and drawn on over the ditch; Cooke within 200 yards of the guns; Ransom's three regiments behind the hill
+    "cobb": (ahead(on_line(FRONT, 0.48), FACE + 180, 8), FACE), "cooke": ((-2180, 2150), FACE), "ransom": ((-2560, 2150), FACE),
+    "walton": ((-1995, 2195), FACE), "alexander": ((-2800, 1900), FACE),
+    # Kershaw on the front of Lee's Hill by the Telegraph road, Barksdale on to Howison's, Semmes behind Lee's Hill
+    "kershaw": ((-2300, 1350), 70), "barksdale": ((-2150, 600), 70), "semmes": ((-2800, 900), 70), "cabell": ((-2430, 640), 70),
+    # Pickett along the military road to Deep Run; Hood from Deep Run toward the railroad, Law in his second line
+    **{id: (on_line(PICKETT_LINE, (i + 0.5) / 5), 60) for i, id in enumerate(["garnett", "armistead", "kemper", "jenkins", "corse"])},
+    "deeprun_guns": ((-1850, -560), 70),
+    **{id: (even(*HOOD_LINE, 3, i), 30) for i, id in enumerate(["robertson", "gtanderson", "benning"])},
+    "law": ((-1600, -1950), 30), "law_nc": ((-1350, -2000), 30),
+    # A. P. Hill along the wood's edge behind the railroad, right to left: the guns on Prospect Hill, Archer, the gap, Lane, Pender
+    "walker_guns": (P['prospect'], 40), "brock_a": ((850, -3250), 40), "brock_b": ((1080, -3330), 40),
+    "archer": ((760, -2825), 40), "lane": ((15, -1955), 45), "pender": ((-660, -1375), 65),
+    "gregg": ((200, -2750), 40), "thomas": ((-640, -1900), 45),
+    "cabins_guns": (P['cabins'], 45), "brock_guns": ((-290, -1430), 45),
+    # Taliaferro behind Hill's left, D. H. Hill in the third line behind Early; Stuart on the plain to the right
+    **{id: ((-1350 + 300 * i, -2250 - 120 * i - (180 if i % 2 else 0)), 40) for i, id in enumerate(["paxton", "jrjones", "ewarren", "pendleton"])},
+    **{id: ((-150 + 330 * i, -3850 - 110 * i - (150 if i % 2 else 0)), 40) for i, id in enumerate(["rodes", "doles", "colquitt", "iverson", "grimes"])},
+    "fitzlee": ((1800, -3700), 20), "whflee": ((2400, -4000), 20), "pelham": ((1950, -3450), 20),
+}
+COLUMN = {"zook", "meagher", "caldwell", "kimball", "andrews", "palmer", "skirm", "sully", "owen", "hall", "hazard",
+          "sinclair", "magilton", "fjackson", "meade_guns", "rogers", "phelps", "gavin", "meredith", "doubleday_guns"}  # in the streets, and Meade's and Doubleday's columns
+for id in BASE:
+    if id in HIDDEN: appear(id, START, (0, 4600), 200, state="hidden")
+    else: p, h = AT_START[id]; appear(id, START, p, h, state="column" if id in COLUMN else "line")
+for id in KEYS:
+    if sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
+
+# ---- assemble and check ----
+def on_bridge(q): return any(math.dist(q, (a[0] + f / 20 * (b[0] - a[0]), a[1] + f / 20 * (b[1] - a[1]))) < 40 for a, b in BRIDGES for f in range(21))
+def frontage(type, extra, state, men):  # the width sim.js shape() gives a unit's front, in metres
+    if type == "artillery": return extra.get("guns", 1) * 14
+    if state == "column": return 8
+    if state == "rout": return max(10, men * 0.25)
+    if state == "skirmish": return max(10, men * 2.5)
+    return max(4, men / extra.get("ranks", 2) * (1.0 if type == "cavalry" else 0.7))
+units, BAD = [], []
+TOP = {"infantry": 6, "artillery": 8, "cavalry": 15}  # km/h, the fastest any leg may go; guns at the gallop for a short leg
+for id, side, short, name, commander, type, strength, extra in OOB:
+    ks, state, h = KEYS[id], None, None
+    for a, b in zip(ks, ks[1:]):
+        state = a.get("state", state)
+        assert sec(b["t"]) > sec(a["t"]), (id, a["t"], b["t"])
+        if state == "hidden": continue
+        moved = (a["x"], a["y"]) != (b["x"], b["y"])
+        if moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600: BAD.append((id, a["t"], b["t"], "a march leg over three hours"))
+        kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
+        if kmh > TOP[type]: BAD.append((id, a["t"], b["t"], f"{kmh:.1f} km/h"))
+        wade = [q for f in (i / 20 for i in range(1, 20)) if wet(q := (a["x"] + f * (b["x"] - a["x"]), a["y"] + f * (b["y"] - a["y"]))) and not on_bridge(q)]
+        if wade: BAD.append((id, a["t"], b["t"], wade[0], "a leg through the water"))
+    state, h, men = None, None, strength
+    for k in ks:  # the centre and both ends of the front stay on land at every key
+        state, h, men = k.get("state", state), k.get("h", h), k.get("strength", men)
+        if state == "hidden": continue
+        F = frontage(type, extra, state, men)
+        for off in (0, -F / 2, F / 2):
+            q = ahead((k["x"], k["y"]), (h + 90) % 360, off)
+            if wet(q) and not on_bridge(q): BAD.append((id, k["t"], (k["x"], k["y"]), state, round(off), "afloat"))
+            if max(map(abs, q)) >= HALF: BAD.append((id, k["t"], q, "off the map"))
+    units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
+assert not BAD, "\n".join(map(str, BAD))
+
+# ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
+CHAPTERS = [
+    ("08:00", "Fog on the Rappahannock", "Burnside's army has crossed the Rappahannock on six pontoon bridges and stands on the plain and in the town. Lee's army holds the heights behind them.", (0, 0), 9000, 60, None),
+]
+events = [dict(t=t, title=a, text=b, at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
+    s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
+    assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
+    assert "when" in e or abs(s - math.floor(s / 3600 + 0.5) * 3600) <= 15 * 60, (e["t"], e["title"], "give it a when")
+    assert e["speed"] in (1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 1800, 3600, 7200), (e["title"], e["speed"], "not a speed the menu offers (sim.js SPEEDS)")
+assert [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
+
+battle = dict(
+    id="fredericksburg", name="Fredericksburg", date="1862-12-13", dateText="13 December 1862", place="Fredericksburg, Virginia",
+    origin=dict(lat=LAT0, lon=LON0), extent=2 * HALF, start=START, end=END, sunrise="07:08", sunset="16:40", speed=60, menPerDot=20,
+    water=WATER, terrainExaggeration=3, contourInterval=3, trees=dict(density=0.0004), fields=FIELDS, wind=dict(x=0.4, y=0.2), view=dict(x=0, y=0, width=2 * HALF),
+    # Bachelder's convention, Union blue and Confederate red
+    sides=dict(union=dict(name="Union (Burnside)", color="#2c4f96", light="#6f8fca", dark="#16294f"),
+               confederate=dict(name="Confederate (Lee)", color="#b23a2e", light="#d77a6c", dark="#5c1a14")),
+    tints=[dict(color="rgba(222,226,230,0.5)", **{"from": START, "until": "10:00"}),   # the fog on the river plain, lifting about ten
+           dict(color="rgba(222,226,230,0.3)", **{"from": START, "until": "10:30"})],
+    features=features, units=units, events=events,
+    sources=[],
+)
+json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
+print(len(units), "units,", len(events), "chapters,", len(features), "features,",
+      *(f'{sum(u["strength"] for u in units if u["side"] == s and u["type"] != "artillery")} {s} foot and horse' for s in ("union", "confederate")))
