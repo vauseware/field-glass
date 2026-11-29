@@ -1,0 +1,890 @@
+{
+ "id": "horseshoe-bend",
+ "name": "Battle of Horseshoe Bend",
+ "date": "1814-03-27",
+ "dateText": "27 March 1814",
+ "place": "Tohopeka, in the Horseshoe Bend of the Tallapoosa River, Mississippi Territory (Alabama)",
+ "origin": {
+  "lat": 32.973,
+  "lon": -85.736
+ },
+ "extent": 3000,
+ "start": "09:00",
+ "end": "19:15",
+ "sunrise": "05:55",
+ "sunset": "18:16",
+ "speed": 30,
+ "lapse": 1800,
+ "menPerDot": 5,
+ "water": 162.6,
+ "terrainExaggeration": 2,
+ "contourInterval": 2,
+ "smoke": 1,
+ "trees": {
+  "density": 0.003,
+  "clear": [
+   [
+    [
+     -112,
+     189
+    ],
+    [
+     208,
+     74
+    ],
+    [
+     293,
+     310
+    ],
+    [
+     -27,
+     425
+    ]
+   ],
+   [
+    [
+     -640,
+     -680
+    ],
+    [
+     -300,
+     -680
+    ],
+    [
+     -300,
+     -460
+    ],
+    [
+     -640,
+     -460
+    ]
+   ],
+   [
+    [
+     850,
+     420
+    ],
+    [
+     1450,
+     420
+    ],
+    [
+     1450,
+     820
+    ],
+    [
+     850,
+     820
+    ]
+   ]
+  ]
+ },
+ "wind": {
+  "x": 0.4,
+  "y": 0.3
+ },
+ "view": {
+  "x": 0,
+  "y": -100,
+  "width": 3000
+ },
+ "sides": {
+  "american": {
+   "name": "Jackson's army, with Cherokee and Lower Creek allies",
+   "color": "#27497f",
+   "light": "#6f8fc4",
+   "dark": "#12254a"
+  },
+  "redstick": {
+   "name": "Red Sticks (Upper Creeks), Menawa",
+   "color": "#a2421c",
+   "light": "#d0805c",
+   "dark": "#52200c"
+  }
+ },
+ "features": [
+  {
+   "type": "works",
+   "name": "the log barricade",
+   "pts": [
+    [
+     -115,
+     180
+    ],
+    [
+     -75,
+     165
+    ],
+    [
+     -40,
+     139
+    ],
+    [
+     0,
+     123
+    ],
+    [
+     36,
+     97
+    ],
+    [
+     80,
+     95
+    ],
+    [
+     120,
+     81
+    ],
+    [
+     165,
+     79
+    ],
+    [
+     205,
+     65
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "name": "Jackson's track (about here)",
+   "pts": [
+    [
+     -700,
+     1480
+    ],
+    [
+     -250,
+     1150
+    ],
+    [
+     40,
+     850
+    ],
+    [
+     170,
+     465
+    ]
+   ],
+   "at": [
+    -420,
+    1250
+   ],
+   "rot": -40
+  },
+  {
+   "type": "road",
+   "name": "Coffee's track (about here)",
+   "pts": [
+    [
+     -1480,
+     -700
+    ],
+    [
+     -1000,
+     -1000
+    ],
+    [
+     -700,
+     -1150
+    ],
+    [
+     -400,
+     -1150
+    ]
+   ],
+   "at": [
+    -1150,
+    -980
+   ],
+   "rot": 25
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -580,
+     -534
+    ],
+    [
+     -540,
+     -534
+    ],
+    [
+     -540,
+     -506
+    ],
+    [
+     -580,
+     -506
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -520,
+     -614
+    ],
+    [
+     -480,
+     -614
+    ],
+    [
+     -480,
+     -586
+    ],
+    [
+     -520,
+     -586
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -440,
+     -534
+    ],
+    [
+     -400,
+     -534
+    ],
+    [
+     -400,
+     -506
+    ],
+    [
+     -440,
+     -506
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -400,
+     -624
+    ],
+    [
+     -360,
+     -624
+    ],
+    [
+     -360,
+     -596
+    ],
+    [
+     -400,
+     -596
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     -620,
+     -614
+    ],
+    [
+     -580,
+     -614
+    ],
+    [
+     -580,
+     -586
+    ],
+    [
+     -620,
+     -586
+    ]
+   ]
+  },
+  {
+   "name": "Gun Hill",
+   "at": [
+    150,
+    329
+   ]
+  },
+  {
+   "name": "Bean's Island",
+   "at": [
+    -300,
+    300
+   ]
+  },
+  {
+   "name": "Tohopeka",
+   "at": [
+    -430,
+    -450
+   ]
+  },
+  {
+   "name": "the high ground",
+   "at": [
+    -90,
+    -140
+   ]
+  },
+  {
+   "name": "Tallapoosa River",
+   "at": [
+    -900,
+    450
+   ],
+   "rot": -60
+  },
+  {
+   "name": "Tallapoosa River",
+   "at": [
+    560,
+    -200
+   ],
+   "rot": -70
+  },
+  {
+   "name": "Cotton Patch Hill",
+   "at": [
+    205,
+    760
+   ]
+  },
+  {
+   "name": "Newyaucau (burnt), about here",
+   "at": [
+    1100,
+    520
+   ]
+  },
+  {
+   "name": "where Montgomery fell, about here",
+   "at": [
+    60,
+    60
+   ]
+  },
+  {
+   "name": "to Jackson's camp, 6 miles",
+   "at": [
+    -980,
+    1440
+   ]
+  },
+  {
+   "name": "to the Little Island ford, 3 miles",
+   "at": [
+    -1180,
+    -560
+   ]
+  },
+  {
+   "name": "to Emuckfau",
+   "at": [
+    -1280,
+    1330
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "us39",
+   "side": "american",
+   "name": "39th US Infantry, which led the storm",
+   "short": "39th Infantry",
+   "commander": "Col. John Williams; Maj. Lemuel P. Montgomery (killed)",
+   "type": "infantry",
+   "strength": 430,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "advance",
+   "side": "american",
+   "name": "The advance guard, in front of the regulars",
+   "short": "advance guard",
+   "commander": "Adjutant Sitler",
+   "type": "light_infantry",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "gordon",
+   "side": "american",
+   "name": "Capt. Gordon's company of spies, on the left of the line",
+   "short": "Gordon's spies",
+   "commander": "Capt. Gordon",
+   "type": "riflemen",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "bunch",
+   "side": "american",
+   "name": "A few companies of the 2nd East Tennessee Militia, Doherty's brigade, on the right",
+   "short": "Bunch",
+   "commander": "Col. Samuel Bunch",
+   "type": "militia",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "allison",
+   "side": "american",
+   "name": "1st East Tennessee Militia, Doherty's brigade, on the right",
+   "short": "Allison",
+   "commander": "Col. Ewen Allison",
+   "type": "militia",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "mcmurry",
+   "side": "american",
+   "name": "Part of the 1st West Tennessee Militia, Johnston's brigade, on the left",
+   "short": "McMurry",
+   "commander": "Capt. James McMurry (Col. Richard C. Napier's regiment)",
+   "type": "militia",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "copeland",
+   "side": "american",
+   "name": "3rd Tennessee Militia, Johnston's brigade, in reserve",
+   "short": "Copeland",
+   "commander": "Col. Stephen Copeland",
+   "type": "militia",
+   "strength": 350,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "cheatham",
+   "side": "american",
+   "name": "2nd Tennessee Militia, in reserve",
+   "short": "Cheatham",
+   "commander": "Col. Archer Cheatham",
+   "type": "militia",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "guns",
+   "side": "american",
+   "name": "The artillery company: one 6-pounder and one 3-pounder",
+   "short": "Parrish's guns",
+   "commander": "Capt. Joel Parrish; Capt. Bradford, chief engineer",
+   "type": "artillery",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "rear",
+   "side": "american",
+   "name": "The rear guard, with the wagons, pack horses and wounded",
+   "short": "rear guard",
+   "commander": "",
+   "type": "militia",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -700,
+     "y": 1480,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "dyer",
+   "side": "american",
+   "name": "Tennessee Volunteer Mounted Gunmen, Coffee's brigade, in the line of battle",
+   "short": "Dyer",
+   "commander": "Col. Robert Dyer; Brig. Gen. John Coffee",
+   "type": "cavalry",
+   "strength": 270,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "dyer_bank",
+   "side": "american",
+   "name": "A third of Coffee's mounted gunmen, posted round the bend at noon",
+   "short": "Dyer (the bank)",
+   "commander": "Brig. Gen. John Coffee",
+   "type": "cavalry",
+   "strength": 130,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "brown",
+   "side": "american",
+   "name": "East Tennessee Volunteer Mounted Gunmen, placed under Coffee",
+   "short": "Brown",
+   "commander": "Col. John Brown",
+   "type": "cavalry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "hammond",
+   "side": "american",
+   "name": "Hammond's rangers, on the bank opposite the upper end of the wall",
+   "short": "Hammond",
+   "commander": "Capt. Eli Hammond",
+   "type": "riflemen",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "russell",
+   "side": "american",
+   "name": "Russell's company of spies, part of whom crossed with the Cherokee",
+   "short": "Russell's spies",
+   "commander": "Capt. William Russell",
+   "type": "riflemen",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "bean",
+   "side": "american",
+   "name": "Lt. Bean's forty men, sent to the island",
+   "short": "Bean",
+   "commander": "Lt. Jesse Bean",
+   "type": "riflemen",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "cherokee_x",
+   "side": "american",
+   "name": "The Cherokee who swam for the canoes and crossed into the bend",
+   "short": "Cherokee (crossing)",
+   "commander": "Col. Gideon Morgan; Maj. John Walker",
+   "type": "riflemen",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "cherokee",
+   "side": "american",
+   "name": "The Cherokee regiment on the south bank",
+   "short": "Cherokee",
+   "commander": "Col. Richard Brown",
+   "type": "riflemen",
+   "strength": 300,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "creeks",
+   "side": "american",
+   "name": "The Lower Creek allies",
+   "short": "Lower Creeks",
+   "commander": "Maj. William McIntosh",
+   "type": "riflemen",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -1480,
+     "y": -700,
+     "h": 135,
+     "state": "hidden"
+    }
+   ],
+   "loose": true
+  },
+  {
+   "id": "oakchaya",
+   "side": "redstick",
+   "name": "Red Stick warriors of Oakchaya; their place on the wall is not recorded",
+   "short": "Oakchaya",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -84,
+     "y": 147,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "newyaucau",
+   "side": "redstick",
+   "name": "Red Stick warriors of Newyaucau; their place on the wall is not recorded",
+   "short": "Newyaucau",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -23,
+     "y": 114,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "oakfuskee",
+   "side": "redstick",
+   "name": "Red Stick warriors of Oakfuskee, Menawa's town; their place on the wall is not recorded",
+   "short": "Oakfuskee",
+   "commander": "Menawa",
+   "type": "riflemen",
+   "strength": 170,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": 31,
+     "y": 84,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "eufaula",
+   "side": "redstick",
+   "name": "Red Stick warriors of Eufaula; their place on the wall is not recorded",
+   "short": "Eufaula",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 150,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": 92,
+     "y": 72,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "fishponds",
+   "side": "redstick",
+   "name": "Red Stick warriors of Fish Ponds; their place on the wall is not recorded",
+   "short": "Fish Ponds",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 140,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": 160,
+     "y": 60,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "hillabee",
+   "side": "redstick",
+   "name": "Red Stick warriors of Hillabee; their place is not recorded",
+   "short": "Hillabee",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 140,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -20,
+     "y": -20,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "town",
+   "side": "redstick",
+   "name": "About a hundred warriors among the huts of Tohopeka, with the women and children",
+   "short": "at the town",
+   "commander": "",
+   "type": "riflemen",
+   "strength": 100,
+   "keys": [
+    {
+     "t": "09:00",
+     "x": -470,
+     "y": -560,
+     "h": 20,
+     "state": "line"
+    }
+   ],
+   "loose": true
+  }
+ ],
+ "events": [
+  {
+   "t": "09:00",
+   "title": "The bend of the Tallapoosa",
+   "text": "Tohopeka, in a bend of the Tallapoosa.",
+   "at": [
+    0,
+    -100
+   ],
+   "view": 2600,
+   "speed": 300
+  }
+ ],
+ "sources": [
+  "Terrain: USGS 3DEP via elevation.nationalmap.gov at 10 m."
+ ]
+}
