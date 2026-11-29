@@ -3603,14 +3603,16 @@
    "at": [
     1215,
     -605
-   ]
+   ],
+   "from": "1862-04-06 14:30"
   },
   {
    "name": "W. H. L. Wallace falls",
    "at": [
     458,
     478
-   ]
+   ],
+   "from": "1862-04-06 16:30"
   },
   {
    "name": "Water Oaks Pond",
@@ -4100,7 +4102,7 @@
      "x": 720,
      "y": 1960,
      "h": 196,
-     "state": "column",
+     "state": "line",
      "strength": 1107
     },
     {
@@ -4129,7 +4131,7 @@
      "x": 450,
      "y": 1000,
      "h": 234,
-     "state": "column",
+     "state": "line",
      "strength": 1107
     },
     {
@@ -4188,7 +4190,8 @@
      "y": 1650,
      "strength": 997
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "marsh",
@@ -4446,7 +4449,7 @@
      "x": 660,
      "y": 2060,
      "h": 208,
-     "state": "column",
+     "state": "line",
      "strength": 924
     },
     {
@@ -4475,7 +4478,7 @@
      "x": 170,
      "y": 1120,
      "h": 247,
-     "state": "column",
+     "state": "line",
      "strength": 924
     },
     {
@@ -4527,7 +4530,8 @@
      "y": 557,
      "strength": 809
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "raith",
@@ -4834,7 +4838,7 @@
      "x": 600,
      "y": 2160,
      "h": 197,
-     "state": "column",
+     "state": "line",
      "strength": 1076
     },
     {
@@ -4863,7 +4867,7 @@
      "x": 270,
      "y": 1080,
      "h": 244,
-     "state": "column",
+     "state": "line",
      "strength": 1076
     },
     {
@@ -4922,7 +4926,8 @@
      "y": 150,
      "strength": 971
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_mcc",
@@ -5145,7 +5150,7 @@
      "x": 660,
      "y": 2240,
      "h": 191,
-     "state": "column",
+     "state": "line",
      "strength": 687
     },
     {
@@ -5174,7 +5179,7 @@
      "x": 450,
      "y": 1150,
      "h": 250,
-     "state": "column",
+     "state": "line",
      "strength": 687
     },
     {
@@ -5293,17 +5298,30 @@
      "x": 420,
      "y": 180,
      "h": 225,
-     "state": "firing",
+     "state": "line",
      "strength": 1804
     },
     {
      "t": "1862-04-06 10:29",
      "x": 420,
      "y": 180,
-     "strength": 1785
+     "strength": 1804
     },
     {
      "t": "1862-04-06 10:30",
+     "x": 420,
+     "y": 180,
+     "state": "firing",
+     "strength": 1804
+    },
+    {
+     "t": "1862-04-06 10:59",
+     "x": 420,
+     "y": 180,
+     "strength": 1785
+    },
+    {
+     "t": "1862-04-06 11:00",
      "x": 420,
      "y": 180,
      "state": "line",
@@ -5616,7 +5634,8 @@
      "y": 1875,
      "strength": 902
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "mcarthur",
@@ -5863,7 +5882,8 @@
      "y": 2034,
      "strength": 1274
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "sweeny",
@@ -5933,26 +5953,26 @@
      "strength": 3571
     },
     {
-     "t": "1862-04-06 09:59",
+     "t": "1862-04-06 10:29",
      "x": 250,
      "y": 420,
      "strength": 3571
     },
     {
-     "t": "1862-04-06 10:00",
+     "t": "1862-04-06 10:30",
      "x": 250,
      "y": 420,
      "state": "firing",
      "strength": 3571
     },
     {
-     "t": "1862-04-06 10:29",
+     "t": "1862-04-06 10:59",
      "x": 250,
      "y": 420,
      "strength": 3513
     },
     {
-     "t": "1862-04-06 10:30",
+     "t": "1862-04-06 11:00",
      "x": 250,
      "y": 420,
      "state": "line",
@@ -6168,7 +6188,8 @@
      "y": 1980,
      "strength": 1786
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_whlw",
@@ -6387,7 +6408,7 @@
      "x": 300,
      "y": 2150,
      "h": 217,
-     "state": "column",
+     "state": "line",
      "strength": 1998
     },
     {
@@ -6429,7 +6450,7 @@
      "x": -300,
      "y": 1650,
      "h": 212,
-     "state": "column",
+     "state": "line",
      "strength": 1938
     },
     {
@@ -6523,7 +6544,8 @@
      "y": -500,
      "strength": 1866
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "thayer",
@@ -6597,7 +6619,7 @@
      "x": 330,
      "y": 2420,
      "h": 219,
-     "state": "column",
+     "state": "line",
      "strength": 1786
     },
     {
@@ -6626,7 +6648,7 @@
      "x": -100,
      "y": 1950,
      "h": 223,
-     "state": "column",
+     "state": "line",
      "strength": 1786
     },
     {
@@ -6699,7 +6721,8 @@
      "y": -300,
      "strength": 1664
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "whittlesey",
@@ -6773,7 +6796,7 @@
      "x": 380,
      "y": 2700,
      "h": 234,
-     "state": "column",
+     "state": "line",
      "strength": 2016
     },
     {
@@ -6809,7 +6832,7 @@
      "x": -450,
      "y": 2250,
      "h": 180,
-     "state": "column",
+     "state": "line",
      "strength": 2016
     },
     {
@@ -6910,7 +6933,8 @@
      "y": -700,
      "strength": 1981
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_lw",
@@ -7039,7 +7063,7 @@
      "x": -100,
      "y": 1800,
      "h": 225,
-     "state": "column",
+     "state": "line",
      "strength": 783
     },
     {
@@ -7344,7 +7368,7 @@
      "x": 1180,
      "y": 1790,
      "h": 228,
-     "state": "column",
+     "state": "line",
      "strength": 1204
     },
     {
@@ -7373,7 +7397,7 @@
      "x": 360,
      "y": 1040,
      "h": 240,
-     "state": "column",
+     "state": "line",
      "strength": 1204
     },
     {
@@ -7432,7 +7456,8 @@
      "y": 750,
      "strength": 1077
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "veatch",
@@ -7697,7 +7722,7 @@
      "x": 800,
      "y": 1860,
      "h": 195,
-     "state": "column",
+     "state": "line",
      "strength": 1361
     },
     {
@@ -7726,7 +7751,7 @@
      "x": 560,
      "y": 950,
      "h": 226,
-     "state": "column",
+     "state": "line",
      "strength": 1361
     },
     {
@@ -7785,7 +7810,8 @@
      "y": 1399,
      "strength": 1231
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "lauman",
@@ -7944,7 +7970,7 @@
      "x": 1000,
      "y": 1820,
      "h": 228,
-     "state": "column",
+     "state": "line",
      "strength": 876
     },
     {
@@ -7973,7 +7999,7 @@
      "x": 330,
      "y": 1210,
      "h": 255,
-     "state": "column",
+     "state": "line",
      "strength": 876
     },
     {
@@ -8067,7 +8093,8 @@
      "y": 678,
      "strength": 788
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_hurl",
@@ -8523,7 +8550,7 @@
      "x": 520,
      "y": 2510,
      "h": 206,
-     "state": "column",
+     "state": "line",
      "strength": 952
     },
     {
@@ -8552,7 +8579,7 @@
      "x": 60,
      "y": 1560,
      "h": 245,
-     "state": "column",
+     "state": "line",
      "strength": 952
     },
     {
@@ -8632,7 +8659,8 @@
      "y": 250,
      "strength": 821
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "stuart",
@@ -8694,33 +8722,33 @@
      "strength": 1939
     },
     {
-     "t": "1862-04-06 10:59",
+     "t": "1862-04-06 11:14",
      "x": 1750,
      "y": -1050,
      "strength": 1939
     },
     {
-     "t": "1862-04-06 11:00",
+     "t": "1862-04-06 11:15",
      "x": 1750,
      "y": -1050,
      "state": "firing",
      "strength": 1939
     },
     {
-     "t": "1862-04-06 11:09",
+     "t": "1862-04-06 11:24",
      "x": 1750,
      "y": -1050,
      "strength": 1879
     },
     {
-     "t": "1862-04-06 11:10",
+     "t": "1862-04-06 11:25",
      "x": 1750,
      "y": -1050,
      "state": "line",
      "strength": 1872
     },
     {
-     "t": "1862-04-06 11:11",
+     "t": "1862-04-06 11:26",
      "x": 1750,
      "y": -1050,
      "h": 0,
@@ -8728,7 +8756,7 @@
      "strength": 1866
     },
     {
-     "t": "1862-04-06 11:30",
+     "t": "1862-04-06 11:45",
      "x": 1750,
      "y": -560,
      "h": 190,
@@ -8840,7 +8868,7 @@
      "x": 1880,
      "y": 1730,
      "h": 271,
-     "state": "column",
+     "state": "line",
      "strength": 970
     },
     {
@@ -8883,7 +8911,7 @@
      "x": -120,
      "y": 1770,
      "h": 244,
-     "state": "column",
+     "state": "line",
      "strength": 970
     },
     {
@@ -9005,7 +9033,8 @@
      "y": -758,
      "strength": 900
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "hildebrand",
@@ -9321,7 +9350,7 @@
      "x": 570,
      "y": 2420,
      "h": 218,
-     "state": "column",
+     "state": "line",
      "strength": 942
     },
     {
@@ -9350,7 +9379,7 @@
      "x": -30,
      "y": 1660,
      "h": 245,
-     "state": "column",
+     "state": "line",
      "strength": 942
     },
     {
@@ -9423,7 +9452,8 @@
      "y": -480,
      "strength": 926
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "buckland",
@@ -9724,7 +9754,7 @@
      "x": 620,
      "y": 2330,
      "h": 206,
-     "state": "column",
+     "state": "line",
      "strength": 1054
     },
     {
@@ -9753,7 +9783,7 @@
      "x": 180,
      "y": 1420,
      "h": 246,
-     "state": "column",
+     "state": "line",
      "strength": 1054
     },
     {
@@ -9833,7 +9863,8 @@
      "y": -150,
      "strength": 991
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_sher",
@@ -10074,7 +10105,7 @@
      "x": 600,
      "y": 2280,
      "h": 218,
-     "state": "column",
+     "state": "line",
      "strength": 741
     },
     {
@@ -10103,7 +10134,7 @@
      "x": 100,
      "y": 1650,
      "h": 246,
-     "state": "column",
+     "state": "line",
      "strength": 741
     },
     {
@@ -10443,7 +10474,8 @@
      "y": 1450,
      "strength": 1819
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "miller",
@@ -10552,7 +10584,8 @@
      "y": -400,
      "strength": 2059
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "prentiss",
@@ -10699,7 +10732,8 @@
      "y": 520,
      "strength": 700
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_pren",
@@ -11323,7 +11357,7 @@
      "x": 1540,
      "y": -760,
      "h": 171,
-     "state": "column",
+     "state": "line",
      "strength": 1756
     },
     {
@@ -11340,7 +11374,8 @@
      "y": -1150,
      "strength": 1756
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "hazen",
@@ -11544,7 +11579,7 @@
      "x": 974,
      "y": 60,
      "h": 191,
-     "state": "column",
+     "state": "line",
      "strength": 1461
     },
     {
@@ -11573,7 +11608,7 @@
      "x": 820,
      "y": -700,
      "h": 191,
-     "state": "column",
+     "state": "line",
      "strength": 1355
     },
     {
@@ -11590,7 +11625,8 @@
      "y": -1050,
      "strength": 1355
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "bruce",
@@ -11801,7 +11837,7 @@
      "x": 1150,
      "y": 20,
      "h": 184,
-     "state": "column",
+     "state": "line",
      "strength": 1738
     },
     {
@@ -11830,7 +11866,7 @@
      "x": 1100,
      "y": -720,
      "h": 180,
-     "state": "column",
+     "state": "line",
      "strength": 1720
     },
     {
@@ -11847,7 +11883,8 @@
      "y": -1150,
      "strength": 1720
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "boyle",
@@ -11978,7 +12015,7 @@
      "x": 650,
      "y": 350,
      "h": 209,
-     "state": "column",
+     "state": "line",
      "strength": 2079
     },
     {
@@ -12036,7 +12073,7 @@
      "x": 450,
      "y": 230,
      "h": 180,
-     "state": "column",
+     "state": "line",
      "strength": 1979
     },
     {
@@ -12065,7 +12102,7 @@
      "x": 450,
      "y": -480,
      "h": 180,
-     "state": "column",
+     "state": "line",
      "strength": 1916
     },
     {
@@ -12082,7 +12119,8 @@
      "y": -950,
      "strength": 1916
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "ws_smith",
@@ -12227,7 +12265,7 @@
      "x": 800,
      "y": 290,
      "h": 206,
-     "state": "column",
+     "state": "line",
      "strength": 1900
     },
     {
@@ -12285,7 +12323,7 @@
      "x": 620,
      "y": 180,
      "h": 210,
-     "state": "column",
+     "state": "line",
      "strength": 1708
     },
     {
@@ -12314,7 +12352,7 @@
      "x": 265,
      "y": -429,
      "h": 197,
-     "state": "column",
+     "state": "line",
      "strength": 1708
     },
     {
@@ -12331,7 +12369,8 @@
      "y": -800,
      "strength": 1708
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_mend",
@@ -12491,7 +12530,7 @@
      "x": 950,
      "y": -500,
      "h": 187,
-     "state": "column",
+     "state": "line",
      "strength": 158
     },
     {
@@ -12662,7 +12701,7 @@
      "x": 500,
      "y": -300,
      "h": 207,
-     "state": "column",
+     "state": "line",
      "strength": 80
     },
     {
@@ -12761,7 +12800,7 @@
      "x": 700,
      "y": 700,
      "h": 256,
-     "state": "column",
+     "state": "line",
      "strength": 3207
     },
     {
@@ -12783,7 +12822,7 @@
      "x": 300,
      "y": 600,
      "h": 222,
-     "state": "column",
+     "state": "line",
      "strength": 3047
     },
     {
@@ -12856,7 +12895,7 @@
      "x": -560,
      "y": 470,
      "h": 184,
-     "state": "column",
+     "state": "line",
      "strength": 2896
     },
     {
@@ -12880,7 +12919,8 @@
      "y": -150,
      "strength": 2896
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "kirk",
@@ -13025,7 +13065,7 @@
      "x": -700,
      "y": 330,
      "h": 197,
-     "state": "column",
+     "state": "line",
      "strength": 2375
     },
     {
@@ -13042,7 +13082,8 @@
      "y": 0,
      "strength": 2375
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "gibson_u",
@@ -13166,7 +13207,7 @@
      "x": -500,
      "y": 250,
      "h": 173,
-     "state": "column",
+     "state": "line",
      "strength": 2827
     },
     {
@@ -13183,7 +13224,8 @@
      "y": -150,
      "strength": 2827
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "a_terr",
@@ -13336,7 +13378,7 @@
      "x": 1300,
      "y": -600,
      "h": 180,
-     "state": "column",
+     "state": "line",
      "strength": 102
     },
     {
@@ -13476,7 +13518,8 @@
      "y": 330,
      "strength": 1719
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "tyler",
@@ -14205,7 +14248,7 @@
      "x": -650,
      "y": 300,
      "h": 345,
-     "state": "column",
+     "state": "line",
      "strength": 2020
     },
     {
@@ -14616,7 +14659,8 @@
      "y": -2794,
      "strength": 981
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "stewart",
@@ -14834,7 +14878,7 @@
      "x": -470,
      "y": 330,
      "h": 28,
-     "state": "column",
+     "state": "line",
      "strength": 2063
     },
     {
@@ -15222,7 +15266,8 @@
      "y": -3480,
      "strength": 1030
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "johnson",
@@ -15446,7 +15491,7 @@
      "x": -930,
      "y": 430,
      "h": 26,
-     "state": "column",
+     "state": "line",
      "strength": 1090
     },
     {
@@ -15912,7 +15957,8 @@
      "y": -2794,
      "strength": 562
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "stephens",
@@ -16025,13 +16071,13 @@
      "strength": 1380
     },
     {
-     "t": "1862-04-06 10:14",
+     "t": "1862-04-06 10:29",
      "x": -60,
      "y": 300,
      "strength": 1380
     },
     {
-     "t": "1862-04-06 10:15",
+     "t": "1862-04-06 10:30",
      "x": -60,
      "y": 300,
      "h": 82,
@@ -16039,7 +16085,7 @@
      "strength": 1380
     },
     {
-     "t": "1862-04-06 10:28",
+     "t": "1862-04-06 10:43",
      "x": 150,
      "y": 330,
      "h": 80,
@@ -16047,7 +16093,7 @@
      "strength": 1328
     },
     {
-     "t": "1862-04-06 10:30",
+     "t": "1862-04-06 10:45",
      "x": 150,
      "y": 330,
      "h": 262,
@@ -16055,7 +16101,7 @@
      "strength": 1320
     },
     {
-     "t": "1862-04-06 10:45",
+     "t": "1862-04-06 11:00",
      "x": -60,
      "y": 300,
      "h": 80,
@@ -16626,7 +16672,8 @@
      "y": -3480,
      "strength": 521
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "ca_polk",
@@ -17881,7 +17928,8 @@
      "y": -2794,
      "strength": 980
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "anderson",
@@ -18103,7 +18151,7 @@
      "x": -760,
      "y": 380,
      "h": 29,
-     "state": "column",
+     "state": "line",
      "strength": 2150
     },
     {
@@ -18634,7 +18682,8 @@
      "y": -2794,
      "strength": 1048
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "pond",
@@ -19151,7 +19200,8 @@
      "y": -2794,
      "strength": 1072
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "gladden",
@@ -19584,7 +19634,8 @@
      "y": -3480,
      "strength": 124
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "chalmers",
@@ -19712,13 +19763,13 @@
      "strength": 2700
     },
     {
-     "t": "1862-04-06 10:59",
+     "t": "1862-04-06 11:14",
      "x": 2000,
      "y": -1500,
      "strength": 2700
     },
     {
-     "t": "1862-04-06 11:00",
+     "t": "1862-04-06 11:15",
      "x": 2000,
      "y": -1500,
      "h": 0,
@@ -19726,34 +19777,34 @@
      "strength": 2700
     },
     {
-     "t": "1862-04-06 11:15",
+     "t": "1862-04-06 11:30",
      "x": 2000,
      "y": -1220,
      "h": 0,
      "state": "firing",
-     "strength": 2690
+     "strength": 2689
     },
     {
-     "t": "1862-04-06 11:29",
+     "t": "1862-04-06 11:34",
      "x": 2000,
      "y": -1220,
-     "strength": 2681
+     "strength": 2686
     },
     {
-     "t": "1862-04-06 11:30",
+     "t": "1862-04-06 11:35",
      "x": 2000,
      "y": -1220,
      "h": 351,
      "state": "column",
-     "strength": 2680
+     "strength": 2686
     },
     {
-     "t": "1862-04-06 11:50",
+     "t": "1862-04-06 11:55",
      "x": 1950,
      "y": -900,
      "h": 350,
      "state": "firing",
-     "strength": 2667
+     "strength": 2671
     },
     {
      "t": "1862-04-06 14:14",
@@ -19767,7 +19818,7 @@
      "y": -900,
      "h": 344,
      "state": "charge",
-     "strength": 2570
+     "strength": 2571
     },
     {
      "t": "1862-04-06 14:30",
@@ -20093,7 +20144,8 @@
      "y": -3480,
      "strength": 1146
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "jackson",
@@ -20221,13 +20273,13 @@
      "strength": 2220
     },
     {
-     "t": "1862-04-06 10:59",
+     "t": "1862-04-06 11:14",
      "x": 1450,
      "y": -1420,
      "strength": 2220
     },
     {
-     "t": "1862-04-06 11:00",
+     "t": "1862-04-06 11:15",
      "x": 1450,
      "y": -1420,
      "h": 0,
@@ -20235,21 +20287,21 @@
      "strength": 2220
     },
     {
-     "t": "1862-04-06 11:15",
+     "t": "1862-04-06 11:30",
      "x": 1450,
      "y": -1080,
      "h": 5,
      "state": "firing",
-     "strength": 2180
+     "strength": 2172
     },
     {
-     "t": "1862-04-06 11:29",
+     "t": "1862-04-06 11:39",
      "x": 1450,
      "y": -1080,
      "strength": 2143
     },
     {
-     "t": "1862-04-06 11:30",
+     "t": "1862-04-06 11:40",
      "x": 1450,
      "y": -1080,
      "state": "line",
@@ -20661,7 +20713,8 @@
      "y": -3480,
      "strength": 835
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "ca_gage",
@@ -20767,26 +20820,26 @@
      "strength": 80
     },
     {
-     "t": "1862-04-06 10:59",
+     "t": "1862-04-06 11:14",
      "x": 1900,
      "y": -1600,
      "strength": 80
     },
     {
-     "t": "1862-04-06 11:00",
+     "t": "1862-04-06 11:15",
      "x": 1900,
      "y": -1600,
      "state": "firing",
      "strength": 80
     },
     {
-     "t": "1862-04-06 11:29",
+     "t": "1862-04-06 11:34",
      "x": 1900,
      "y": -1600,
      "strength": 80
     },
     {
-     "t": "1862-04-06 11:30",
+     "t": "1862-04-06 11:35",
      "x": 1900,
      "y": -1600,
      "h": 358,
@@ -20794,14 +20847,14 @@
      "strength": 80
     },
     {
-     "t": "1862-04-06 11:40",
+     "t": "1862-04-06 11:45",
      "x": 1890,
      "y": -1300,
      "h": 358,
      "strength": 80
     },
     {
-     "t": "1862-04-06 11:50",
+     "t": "1862-04-06 11:55",
      "x": 1880,
      "y": -1000,
      "h": 350,
@@ -22111,7 +22164,8 @@
      "y": -2794,
      "strength": 889
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "cleburne",
@@ -22145,158 +22199,165 @@
      "strength": 2789
     },
     {
-     "t": "1862-04-06 06:42:30",
+     "t": "1862-04-06 06:43:03",
      "x": -2035,
      "y": -1495,
      "h": 56,
      "strength": 2789
     },
     {
-     "t": "1862-04-06 06:55",
+     "t": "1862-04-06 06:56:06",
      "x": -1750,
      "y": -1300,
-     "h": 55,
+     "h": 53,
      "strength": 2789
     },
     {
      "t": "1862-04-06 07:15",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "h": 40,
      "state": "firing",
      "strength": 2789
     },
     {
      "t": "1862-04-06 07:29",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "strength": 2747
     },
     {
      "t": "1862-04-06 07:30",
-     "x": -1300,
-     "y": -980,
-     "h": 47,
+     "x": -1350,
+     "y": -1000,
+     "h": 48,
      "state": "charge",
      "strength": 2744
     },
     {
      "t": "1862-04-06 07:40",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "h": 40,
      "state": "firing",
      "strength": 2713
     },
     {
      "t": "1862-04-06 07:44",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "strength": 2701
     },
     {
      "t": "1862-04-06 07:45",
-     "x": -1060,
-     "y": -760,
-     "h": 227,
+     "x": -1150,
+     "y": -820,
+     "h": 228,
      "state": "retreat",
      "strength": 2698
     },
     {
      "t": "1862-04-06 08:00",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "h": 40,
      "state": "firing",
      "strength": 2653
     },
     {
      "t": "1862-04-06 08:14",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "strength": 2610
     },
     {
      "t": "1862-04-06 08:15",
-     "x": -1300,
-     "y": -980,
-     "h": 47,
+     "x": -1350,
+     "y": -1000,
+     "h": 48,
      "state": "charge",
      "strength": 2607
     },
     {
      "t": "1862-04-06 08:25",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "h": 40,
      "state": "firing",
      "strength": 2577
     },
     {
      "t": "1862-04-06 08:29",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "strength": 2565
     },
     {
      "t": "1862-04-06 08:30",
-     "x": -1060,
-     "y": -760,
-     "h": 227,
+     "x": -1150,
+     "y": -820,
+     "h": 228,
      "state": "retreat",
      "strength": 2562
     },
     {
      "t": "1862-04-06 08:45",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "h": 40,
      "state": "firing",
      "strength": 2516
     },
     {
      "t": "1862-04-06 08:59",
-     "x": -1300,
-     "y": -980,
+     "x": -1350,
+     "y": -1000,
      "strength": 2474
     },
     {
      "t": "1862-04-06 09:00",
-     "x": -1300,
-     "y": -980,
-     "h": 47,
+     "x": -1350,
+     "y": -1000,
+     "h": 48,
      "state": "charge",
      "strength": 2471
     },
     {
      "t": "1862-04-06 09:10",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "h": 40,
      "state": "firing",
      "strength": 2441
     },
     {
      "t": "1862-04-06 09:14",
-     "x": -1060,
-     "y": -760,
+     "x": -1150,
+     "y": -820,
      "strength": 2428
     },
     {
      "t": "1862-04-06 09:15",
-     "x": -1060,
-     "y": -760,
-     "h": 227,
+     "x": -1150,
+     "y": -820,
+     "h": 228,
      "state": "retreat",
      "strength": 2425
     },
     {
      "t": "1862-04-06 09:30",
-     "x": -1300,
-     "y": -980,
-     "h": 27,
+     "x": -1350,
+     "y": -1000,
+     "h": 30,
      "state": "charge",
      "strength": 2380
+    },
+    {
+     "t": "1862-04-06 09:42:30",
+     "x": -1200,
+     "y": -740,
+     "h": 30,
+     "strength": 2342
     },
     {
      "t": "1862-04-06 09:55",
@@ -22739,7 +22800,8 @@
      "y": -2794,
      "strength": 457
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "wood",
@@ -23404,7 +23466,8 @@
      "y": -2794,
      "strength": 465
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "hardcastle",
@@ -24082,7 +24145,7 @@
      "x": -1100,
      "y": 520,
      "h": 4,
-     "state": "column",
+     "state": "line",
      "strength": 2431
     },
     {
@@ -24482,7 +24545,8 @@
      "y": -2700,
      "strength": 771
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "bowen",
@@ -25065,7 +25129,8 @@
      "y": -2650,
      "strength": 581
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "statham",
@@ -25655,7 +25720,8 @@
      "y": -2650,
      "strength": 1027
     }
-   ]
+   ],
+   "ranks": 4
   },
   {
    "id": "ca_breck",
@@ -27011,6 +27077,340 @@
    ]
   }
  ],
- "events": [],
- "sources": []
+ "events": [
+  {
+   "t": "1862-04-06 04:30",
+   "title": "Pittsburg Landing",
+   "text": "Sunday 6 April 1862. Five divisions of Grant's Army of the Tennessee, 39,830 men present for duty, lie in their camps on the plateau above Pittsburg Landing, with the Tennessee River behind them and Owl, Snake and Lick creeks round the rest. Nobody has dug a trench. Grant is at Savannah, eight miles down the river, and Lew Wallace's division is at Crump's Landing, off this map. In the woods to the south Albert Sidney Johnston's Army of the Mississippi, 43,968 men, has formed across the Corinth road in four lines: Hardee in front, Bragg 800 yards behind, Polk and Breckinridge in column behind them.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 7000,
+   "speed": 30,
+   "when": "before dawn"
+  },
+  {
+   "t": "1862-04-06 04:55",
+   "title": "First shots in Fraley Field",
+   "text": "Major Powell's patrol, five companies of the 25th Missouri and 12th Michigan, left Peabody's camp at 3. At 4:55 by Reed, a quarter to five by the Staff Ride Handbook, it is fired on part way across Fraley Field by Hardcastle's 3rd Mississippi battalion, the skirmishers in front of Wood's brigade. The two trade fire for an hour from the east side of the field, in the twilight before a 5:40 sunrise. About half past five Johnston orders the general advance: 'Tonight, we will water our horses in the Tennessee River.'",
+   "at": [
+    -1400,
+    -1550
+   ],
+   "view": 1600,
+   "speed": 120,
+   "when": "4:55 AM"
+  },
+  {
+   "t": "1862-04-06 06:30",
+   "title": "The lines step off",
+   "text": "At half past six Powell sees cavalry on his left and pulls back, and the general Confederate advance begins. Hardee's line of four brigades, Cleburne, Wood, Shaver and Gladden, 2.8 km from end to end, comes north through the woods; Bragg's five follow. Colonel Moore takes the 21st Missouri out to meet Powell and crosses Seay Field, where Shaver's brigade fires on him from the west side; Moore is wounded and falls back. At 7:04 the head of Polk's column passes Beauregard's headquarters at the forks of the Bark road.",
+   "at": [
+    -1300,
+    -1900
+   ],
+   "view": 3600,
+   "speed": 60,
+   "when": "6:30 AM"
+  },
+  {
+   "t": "1862-04-06 07:30",
+   "title": "Peabody's ridge",
+   "text": "Peabody forms the 25th Missouri and 12th Michigan on a slight ridge south of his camps, and Shaver and the right of Wood's brigade come at him, Swett's battery up on Shaver's right. Miller has his brigade on the south side of Spain Field. About 8, by Reed, Peabody is back on his camp line.",
+   "at": [
+    -450,
+    -1250
+   ],
+   "view": 2200,
+   "speed": 60,
+   "when": "about 7:30"
+  },
+  {
+   "t": "1862-04-06 08:00",
+   "title": "Rhea Field",
+   "text": "About 7 Sherman rode to the 53rd Ohio's line in Rhea Field as Cleburne's right attacked; his orderly was killed and he was hit in the hand. Cleburne's brigade splits on the stream, and the 6th Mississippi and 23rd Tennessee go into the field three times against the 53rd Ohio and Waterhouse's battery and are thrown back each time; the 6th Mississippi loses 300 of its 425. West of the church Buckland throws back Cleburne's left. Anderson attacks up the Corinth road at half past eight, Russell through Rhea Field at a quarter to nine.",
+   "at": [
+    -1100,
+    -650
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "about 8 AM"
+  },
+  {
+   "t": "1862-04-06 09:00",
+   "title": "Spain Field",
+   "text": "Gladden reached Spain Field at 8 and fell into disorder in the swampy ground under Miller's fire. About half past eight a shell nearly took off Gladden's left arm and Adams took the brigade; Chalmers came up on its right, and on Miller's left the 15th Michigan stood with no cartridges. Hardee ordered a charge on Peabody, who, wounded four times, was shot dead on his horse. At 9 both camps are lost and Prentiss's division is 'shattered and streaming north'; Hickenlooper loses two guns. Johnston rides into Miller's camp and takes a tin cup as his share of the spoils. Grant reaches the landing from Savannah.",
+   "at": [
+    150,
+    -1100
+   ],
+   "view": 2400,
+   "speed": 60,
+   "when": "9 AM"
+  },
+  {
+   "t": "1862-04-06 10:00",
+   "title": "Shiloh Church",
+   "text": "At half past nine Anderson, Russell and Cleburne attacked together. Russell's 12th and 13th Tennessee swing round Hildebrand's left; the 57th Ohio, then the 77th, break, and the 53rd Ohio goes for Lost Field when its colonel calls 'Retreat and save yourselves!' Waterhouse loses three guns by Reed, four by the Staff Ride Handbook. At 10 Sherman orders his division back to the Hamburg and Purdy road, and Raith, posted behind Hildebrand, holds the Confederates for a time.",
+   "at": [
+    -950,
+    -200
+   ],
+   "view": 2200,
+   "speed": 60,
+   "when": "10 AM"
+  },
+  {
+   "t": "1862-04-06 10:30",
+   "title": "The Sunken Road",
+   "text": "W. H. L. Wallace had Tuttle and Sweeny on the road by 9, and at 10 they were in position behind a brush-covered fence: Tuttle's four Iowa regiments along the Sunken Road east of Duncan Field, Sweeny's 58th and 7th Illinois on his right. Prentiss's survivors fill the gap to Hurlbut; the 23rd Missouri joined him about half past nine to make about 1,000 men. At half past ten Cheatham sends Stephens's brigade across Duncan Field at the road. It gets half way and is driven back. On Hurlbut's left McArthur forms east of the Peach Orchard.",
+   "at": [
+    350,
+    100
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "10:30 AM"
+  },
+  {
+   "t": "1862-04-06 11:00",
+   "title": "The crossroads",
+   "text": "Sherman and McClernand have made a second line on the Hamburg and Purdy road while the Confederate attack stalled for about 30 minutes in the plundered camps; Behr's battery galloped through Buckland's men and was lost. At 11 Anderson, Cleburne, Russell and Johnson attack Sherman and McClernand's right, Shaver and Wood McClernand's left. Stewart with the 4th Tennessee takes a gun of McAllister's battery in Review Field. Wood breaks Marsh and takes Burrows's battery, Shaver breaks Hare, and Raith is shot in the leg and left behind. Bushrod Johnson is wounded near the church.",
+   "at": [
+    -650,
+    250
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "11 AM"
+  },
+  {
+   "t": "1862-04-06 11:15",
+   "title": "Stuart on the far left",
+   "text": "At half past nine Bragg's engineer Lockett told Johnston that a Union 'division' stood on the far left, and Johnston sent Jackson and Chalmers round by the right; they have been formed with a battery since 10. About a quarter past eleven they attack Stuart's brigade, camped alone on the line from McCuller's Field to Larkin Bell Field. The 71st Ohio breaks at once. The 55th Illinois and 54th Ohio fall back to a ridge behind their camps and hold it until about 2.",
+   "at": [
+    1700,
+    -1050
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "about 11:15"
+  },
+  {
+   "t": "1862-04-06 12:15",
+   "title": "Grant at the Sunken Road",
+   "text": "By 11:20 the Confederates held the Hamburg and Purdy road, and McDowell, cut off at Ben Howell Field by Pond, had gone back north. At half past eleven about 3,500 men of Shaver's brigade and parts of Cleburne's, Wood's and Stewart's attacked the Sunken Road and stalled at the edge of the field. At noon Bragg sent Gibson's brigade at it through a thicket, and it was blasted at close range. At a quarter past twelve Grant visits Prentiss and tells him to 'maintain that position at all hazards'. Gibson will go in four times; in the second the leaves catch fire and wounded men burn.",
+   "at": [
+    420,
+    50
+   ],
+   "view": 1700,
+   "speed": 30,
+   "when": "12:15 PM"
+  },
+  {
+   "t": "1862-04-06 12:30",
+   "title": "The counter-attack from Jones Field",
+   "text": "McDowell joined McClernand at half past eleven, and the two divisions formed again in Jones Field. At half past twelve, noon by Reed, Sherman and McClernand counter-attack, drive the Confederates out of Marsh's camp and halt at Woolf Field; McClernand retakes his 2nd Brigade's camp and takes Cobb's Kentucky battery. Trabue, who passed the church about half past eleven, Anderson, Johnson and Stewart hold them there. At the Sunken Road Gibson's third attack goes in at 1, and Major Powell of the dawn patrol is mortally wounded. Buell lands about 1, by the Staff Ride Handbook, and meets Grant.",
+   "at": [
+    -650,
+    700
+   ],
+   "view": 2600,
+   "speed": 60,
+   "when": "12:30 PM"
+  },
+  {
+   "t": "1862-04-06 14:00",
+   "title": "The Peach Orchard",
+   "text": "Bowen and Jackson pushed McArthur to the north-east corner of the Peach Orchard at half past twelve. About half past one Breckinridge told Johnston his men would not charge, and Johnston rode along Bowen's line touching the bayonets with his tin cup. At 2 Stephens, Statham, Bowen, Jackson and Chalmers attack together, Johnston, Breckinridge and Governor Harris leading. Stephens is driven back; Statham pushes Hurlbut; Bowen and Jackson break Stuart's men and turn McArthur. Gibson's fourth attack fails. Sherman and McClernand, near breaking, fall back to Jones Field.",
+   "at": [
+    1150,
+    -600
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "2 PM"
+  },
+  {
+   "t": "1862-04-06 14:30",
+   "title": "Johnston dies",
+   "text": "About a quarter past two Harris saw Johnston reel in the saddle. He was hit behind the right knee by a ball of unknown origin; when, no one knows. Carried to the cover of a gully, he dies about half past two. Maney takes the 1st, 9th and 19th Tennessee across the Peach Orchard and breaks the line, and Williams's brigade, under Pugh, goes back. Stuart's brigade, out of ammunition, has been ordered off. Shaver attacks the Sunken Road and is repulsed, and McClernand crosses Tilghman Branch to the Cavalry Field line. At the landing Grant tells Webster to lay out a last line.",
+   "at": [
+    1000,
+    -300
+   ],
+   "view": 2600,
+   "speed": 30,
+   "when": "2:30 PM"
+  },
+  {
+   "t": "1862-04-06 15:30",
+   "title": "The guns gather at Duncan Field",
+   "text": "Hurlbut fell back about 3 to Wicker Field and then to his camps, and Anderson's attack on the Sunken Road, the eighth and last by infantry, failed. At the crossroads Beauregard learns that he commands. Ruggles reached Duncan Field about 3, and from half past three officers mass guns on its west side. With Hurlbut gone, Prentiss's left flank is open. From 2:50 to 3:50 the gunboat Tyler, a mile above the landing, fires on the batteries on the Union left.",
+   "at": [
+    950,
+    250
+   ],
+   "view": 3600,
+   "speed": 60,
+   "when": "3:30 PM"
+  },
+  {
+   "t": "1862-04-06 16:30",
+   "title": "The Hornets' Nest breaks",
+   "text": "At 4 Prentiss swung his line back to face east, Hurlbut reached the siege guns, and Lexington joined Tyler three-quarters of a mile above the landing. By half past four more than fifty guns stand on the west side of Duncan Field, and a general attack strikes the Sunken Road. Sweeny's regiments go first. W. H. L. Wallace orders his division out and is shot through the head; four of his regiments never get the order. On the far left Pond and Wharton charge the line east of Tilghman Branch and are driven off; Pond's Louisianans, in blue, are fired on by their own side.",
+   "at": [
+    700,
+    700
+   ],
+   "view": 4000,
+   "speed": 30,
+   "when": "4:30 PM"
+  },
+  {
+   "t": "1862-04-06 17:30",
+   "title": "Hell's Hollow",
+   "text": "Prentiss ordered a retreat at 5, and Tuttle got the 2nd and 7th Iowa out. At half past five the Confederate wings close behind the line in Hell's Hollow. The 14th Iowa and 18th Missouri give up first, then the 23rd Missouri, the 58th Illinois and the 8th and 12th Iowa, and Prentiss gives his sword to Colonel Rankin of the 9th Mississippi: approximately 2,200 men. The Sunken Road line has bought Grant valuable time.",
+   "at": [
+    700,
+    520
+   ],
+   "view": 1600,
+   "speed": 30,
+   "when": "5:30 PM"
+  },
+  {
+   "t": "1862-04-06 18:00",
+   "title": "The last line and Dill Branch",
+   "text": "Webster has 52 guns in line along the north rim of Dill Branch, the siege guns at its centre, and Sherman and McClernand hold the Hamburg and Savannah road. Ammen's brigade of Nelson's division has begun to cross: about 600 men stand in front of the log house. At 5:35 both gunboats open off the mouth of the ravine. Chalmers and Jackson go down into Dill Branch and up its north side into the guns and the shells, and come back; Jackson's men have no cartridges. Bragg said the shells 'passed over'; Lieutenant Colonel Venable of the 5th Tennessee found them 'unbearable'. Shortly after 6 Beauregard calls off the fighting. Bragg: 'My God, my God, it is too late!'",
+   "at": [
+    1500,
+    1250
+   ],
+   "view": 2400,
+   "speed": 30,
+   "when": "6 PM"
+  },
+  {
+   "t": "1862-04-06 19:15",
+   "title": "Rain, and Buell's boats",
+   "text": "Lew Wallace's division, which marched at noon by the wrong road and was turned round at 2, comes down the River road and bivouacs facing west. By 9 all of Nelson's division is across, Crittenden's by 11, and up to 10,000 Union stragglers crowd under the bluff. Tyler throws a shell every ten minutes toward the Confederate right. At 10 the rain comes down in torrents. Beauregard sleeps in Sherman's tent by the church, and Pond, who did not get the word, stays west of Tilghman Branch. Forrest's scouts, in captured blue overcoats, watch Buell's men land; no general will hear the report. Grant spends the night under a tree by the landing. Sherman remembered saying: 'Well, Grant, we've had the devil's own day, haven't we?' 'Yes ... lick 'em tomorrow though.'",
+   "at": [
+    700,
+    1300
+   ],
+   "view": 4800,
+   "speed": 300,
+   "when": "7:15 PM"
+  },
+  {
+   "t": "1862-04-07 05:00",
+   "title": "Nelson advances",
+   "text": "Monday 7 April. The first of McCook's division landed about 4. At 5 Nelson's three brigades advance south from Dill Branch against pickets, half past five by Reed; at 7 Nelson halts at Cloud Field for Crittenden's two brigades to come up on his right. At daylight Lew Wallace's batteries open on Ketchum's battery across Tilghman Branch, and Grant orders him to attack.",
+   "at": [
+    1100,
+    1200
+   ],
+   "view": 2800,
+   "speed": 60,
+   "when": "5 AM"
+  },
+  {
+   "t": "1862-04-07 06:30",
+   "title": "Lew Wallace crosses Tilghman Branch",
+   "text": "At half past six Wallace crosses Tilghman Branch: Smith from Perry Field, Thayer in echelon behind, Whittlesey on the right toward Owl Creek. Pond gives way and is sent to the rear.",
+   "at": [
+    -50,
+    1950
+   ],
+   "view": 2200,
+   "speed": 60,
+   "when": "6:30 AM"
+  },
+  {
+   "t": "1862-04-07 08:00",
+   "title": "Wicker Field",
+   "text": "Nelson is in Wicker Field under artillery and musketry from Sarah Bell's field, and fights at long range for an hour and a half; Mendenhall's battery is lent to him. Rousseau's brigade of McCook's division forms on Crittenden's right in front of the 3rd Iowa's camp, Kirk behind him. In Jones Field Wood's 650 men and Gibson counter-attack Lew Wallace until Sherman comes up. The Confederate brigades are fragments mixed across the corps, each a few hundred men under whoever is present: Hardee has the right, Breckinridge the centre south of the Corinth road, Polk and Bragg the left. At half past ten Bragg orders Cleburne's 800 to attack; they are routed, and only 58 of the 15th Arkansas rally.",
+   "at": [
+    400,
+    650
+   ],
+   "view": 3600,
+   "speed": 60,
+   "when": "8 AM"
+  },
+  {
+   "t": "1862-04-07 11:00",
+   "title": "Sarah Bell's field",
+   "text": "At 10 Buell's line went forward, Nelson to the north end of Sarah Bell's field and Crittenden to the Sunken Road, and at half past ten Grant's army moved forward en masse. At 11 Bruce and Ammen charge across Sarah Bell's field. Hazen's 41st Ohio takes and spikes a battery, holds it a few minutes and comes back in disorder to Wicker Field. Hardee's counter-attack, a makeshift brigade under Colonel Moore of the 2nd Texas, walks into Ammen's fire without skirmishers, and the 2nd Iowa comes up to Ammen near the river. Trabue, fighting Rousseau since 9, falls back.",
+   "at": [
+    1050,
+    -350
+   ],
+   "view": 2800,
+   "speed": 60,
+   "when": "11 AM"
+  },
+  {
+   "t": "1862-04-07 13:30",
+   "title": "Water Oaks Pond",
+   "text": "At noon the Confederates were out of Sarah Bell's field. Crittenden followed Trabue to the Hamburg and Purdy road and was shelled back to Duncan Field. Cheatham, come up from his bivouac, stopped Sherman and McClernand south of Jones Field with Shaver, and Bragg formed a line at Water Oaks Pond; for two hours Wallace, Sherman and McClernand fight it, Beauregard leading units in himself. At half past one McCook comes west from Duncan Field along the Corinth road into the flank of the line. Wood's brigade charges through the pond and is pushed back across it, and the 34th Illinois goes directly through the pond.",
+   "at": [
+    -600,
+    450
+   ],
+   "view": 2200,
+   "speed": 30,
+   "when": "1:30 PM"
+  },
+  {
+   "t": "1862-04-07 14:30",
+   "title": "The retreat",
+   "text": "About 2 Beauregard ordered the retreat; a staff officer had likened the army to 'a lump of sugar thoroughly soaked with water'. Breckinridge forms the rear guard near the church. At half past two Union troops cross the Hamburg and Purdy road; Beauregard leads Pond's brigade in a last charge, and the 38th Tennessee charges at the church to cover the retreat. The army goes by three roads: the Corinth road past the church, the Eastern Corinth road past Spain Field, and Chalmers by Locust Grove Branch to the Bark road. Wood's Union division has landed, and only Wagner's brigade is engaged, for a few minutes.",
+   "at": [
+    -600,
+    -600
+   ],
+   "view": 4200,
+   "speed": 120,
+   "when": "2:30 PM"
+  },
+  {
+   "t": "1862-04-07 17:00",
+   "title": "The field abandoned",
+   "text": "By 4 Beauregard was across Shiloh Branch, Lew Wallace beyond it, and the Union divisions back in their camps, where they halted. By 5 the Confederates have abandoned the field, and Breckinridge's rear guard is at the forks of the Bark and Corinth roads for the night. The two days cost the Union 13,047 killed, wounded and missing, 10,944 of them in Grant's army, and the Confederates 10,699: 23,746 in all. Fallen Timbers, on the 8th, is off this map.",
+   "at": [
+    0,
+    0
+   ],
+   "view": 7000,
+   "speed": 60,
+   "when": "5 PM"
+  }
+ ],
+ "outcome": {
+  "result": "Union victory: on the second day the Confederates gave up the field and withdrew down the Corinth road",
+  "losses": [
+   [
+    "union",
+    "13,047: 1,754 killed, 8,408 wounded, 2,885 missing. Grant's Army of the Tennessee 10,944 of them, Buell's Army of the Ohio 2,103. W. H. L. Wallace mortally wounded; Prentiss and about 2,200 men taken in Hell's Hollow; Sherman wounded in the hand."
+   ],
+   [
+    "confederate",
+    "10,699: 1,728 killed, 8,012 wounded, 959 missing. Albert Sidney Johnston killed; Gladden mortally wounded; Hardee, Bowen and Bushrod Johnson among the wounded. The return leaves out the cavalry and the 47th Tennessee."
+   ]
+  ],
+  "note": "One modern estimate puts the losses near 14,500 Union and 12,000 Confederate. 23,746 men fell in all. The sources' clocks disagree by up to an hour, and the story says 'about' where they do."
+ },
+ "sources": [
+  "Jeffrey J. Gudmens and the Staff Ride Team, <i>Staff Ride Handbook for the Battle of Shiloh, 6-7 April 1862</i> (Fort Leavenworth: Combat Studies Institute Press, 2005), <a href='https://www.govinfo.gov/content/pkg/GOVPUB-D110-PURL-LPS59543/pdf/GOVPUB-D110-PURL-LPS59543.pdf' target='_blank'>govinfo.gov</a>: the stands and their times, the sketch maps, both orders of battle with strengths and losses, and the quotations.",
+  "D. W. Reed, <i>The Battle of Shiloh and the Organizations Engaged</i> (Shiloh National Military Park Commission, 1902, revised 1909), <a href='https://archive.org/details/battleofshilohor00reed' target='_blank'>archive.org</a>: the position and time of each division and brigade from the park's tablets. Read through a summariser; its times and numbers are as that gave them.",
+  "<i>The War of the Rebellion: Official Records</i>, Series I, Vol. 10, Part 1 (1884), pp. 98 to 135: the Union return of casualties, the field returns and Grant's report. <i>Official Records of the Union and Confederate Navies</i>, Series I, Vol. 22: the reports of Lt. William Gwin of the Tyler and Lt. James W. Shirk of the Lexington, for the gunboats' stations and times.",
+  "American Battlefield Trust, five Shiloh maps by Steven Stanley, used to place lines between the anchors, not reproduced. Wikipedia, 'Battle of Shiloh' and its orders of battle (read 28 November 2026), for times from Larry J. Daniel, <i>Shiloh</i> (1997), and O. Edward Cunningham, <i>Shiloh and the Western Campaign of 1862</i> (2009). National Park Service, Shiloh National Military Park.",
+  "Places and ground: OpenStreetMap contributors (ODbL) for the headquarters monuments, the fields the park keeps open on their 1862 lines, the roads, the creeks and the ponds; Locust Grove Branch is traced from the ground. Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 17.5 m; the Tennessee is at today's regulated level. Sunrise 5:40 and sunset 6:25 from the NOAA formulae, local mean time.",
+  "What is reconstructed: the Union camps and the Confederate lines of 5 April, placed from the headquarters monuments and Reed's words to 200 or 250 m; Polk's and Bragg's brigade strengths, split from their division totals; the moves between recorded times, and Monday's Confederate line, whose brigades were fragments mixed across the corps; Monday's strengths, about 45% of Sunday's for the Confederates (Cleburne's 800, Wood's 650 and Gladden's 224 are recorded) and half for Grant's five divisions; the rallied line Prentiss held from half past nine, drawn as one unit of about 1,000; the 21st Missouri's sortie and the 81st Ohio, not drawn apart; the batteries grouped by division and corps; the gunboats drawn as batteries on the water."
+ ]
 }
