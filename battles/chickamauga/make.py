@@ -46,6 +46,8 @@ P = {k: M(*v) for k, v in PLACES.items()}
 # Ford between it and Alexander's Bridge, Rosecrans's knoll "on the west side of the Dyer Field, just south of the Dyer
 # Road", Bragg's headquarters by Thedford's Ford, and the Poe house beside Poe Road.
 DALTON, THEDFORD, KNOLL, BRAGG_HQ, POE = (0, -2580), (1000, -2950), (-1550, 0), (1000, -2800), (-640, 700)
+# Bragg "in the woods a mile east of the Dyer field by early afternoon" on the 20th: a mile east of the field's middle
+BRAGG_PM = (-1250 + 1609, 0)
 
 # Horseshoe Ridge: the DEM's three crests between x -1350 and -1950, numbered from east to west as the briefing book does.
 def crest(x0, y0, r=60):
@@ -183,6 +185,11 @@ SNODGRASS_WORKS = [(HILL1[0] + 120, HILL1[1] + 40), HILL1, HILL2, HILL3]  # "has
 WILDER_FENCE = [(-1000, -1700), (-1000, -1250)]  # the rail barricade on the west edge of the Viniard field
 DITCH = [(-900, -1250), (-800, -1550)]           # "which curved around in front of Wilder's position", ±150
 def lbl(name, k, dx=0, dy=0): p = P[k] if isinstance(k, str) else k; return dict(name=name, at=[p[0] + dx, p[1] + dy])
+# The skin draws a building's square under the name of every label it takes for a house or mill (themes/civil-war.js):
+# 10 to 13 sheet pixels below the name's centre, at s = 2 on a 3072 px sheet of this 9 km map, so about 71 m south of
+# `at`. A house's name stands that far north of the house, so the square falls on the note's place.
+SHEET_M = 2 * EDGE / 3072; HOUSE_DROP = round((10 * 2 + 3 * math.sqrt(2)) * SHEET_M)
+def house(name, k): p = P[k] if isinstance(k, str) else k; return dict(name=name, at=[p[0], p[1] + HOUSE_DROP], house=list(p))
 features = [
     dict(type="creek", name="West Chickamauga Creek", pts=CREEK, **label_near(CREEK, (3600, 300), 120)),
     dict(type="road", name="LaFayette Road", pts=ROAD['lafayette'], **label_near(ROAD['lafayette'], (-750, -2150), -70)),
@@ -202,27 +209,41 @@ features = [
     dict(type="works", pts=GLENN_WORKS, **{"from": f"{D20} 07:00"}),
     dict(type="works", pts=SNODGRASS_WORKS, **{"from": f"{D20} 13:00"}),
     dict(type="fence", pts=WILDER_FENCE, **{"until": f"{D20} 06:00"}),
-    dict(type="trench", name="the ditch", pts=DITCH, at=[-760, -1450]),
+    dict(type="trench", name="the ditch", pts=DITCH, at=[-900, -1580]),
     dict(type="smoke", at=list(POE), rate=0.8, spread=25, **{"from": f"{D20} 10:00", "until": f"{D20} 15:00"}),
-    lbl("McDonald house", 'mcdonald', -330, 60), lbl("Kelly house", 'kelly', -290, 0), lbl("Kelly field", (-340, 1750), 0, 0),
-    lbl("Poe house (about here)", POE, 560, -60),lbl("Brotherton house", 'brotherton', -380, 80),
-    lbl("Dyer house", 'dyer', 0, -90), lbl("Dyer field", (-1230, 650)), lbl("Snodgrass house", 'snodgrass', 130, 90),
+    house("McDonald house", 'mcdonald'), house("Kelly house", 'kelly'), lbl("Kelly field", (-340, 1750), 0, 0),
+    house("Poe house (about here)", POE), house("Brotherton house", 'brotherton'),
+    house("Dyer house", 'dyer'), lbl("Dyer field", (-1230, 650)), house("Snodgrass house", 'snodgrass'),
     lbl("Horseshoe Ridge", (HILL2[0] - 40, HILL2[1] + 190)), lbl("Hill 1", HILL1, 60, -70), lbl("Hill 2", HILL2, -20, -115), lbl("Hill 3", HILL3, 0, -90),
-    lbl("Vittetoe house", 'vittetoe', -60, -90), lbl("Bloody Pond", 'bloody_pond', -130, -70),
-    lbl("Widow Glenn's", 'widow_glenn', -330, -40), lbl("Viniard house", 'viniard', 500, -40),
-    lbl("Lee and Gordon's Mills", 'mills', 520, -40), lbl("Rosecrans's headquarters (about here)", KNOLL, -350, -100),
-    lbl("Winfrey field", (1000, 870)), lbl("Brock field", (275, -170)), lbl("Jay's Mill", 'jays_mill', 300, -60),
+    house("Vittetoe house", 'vittetoe'), lbl("Bloody Pond", 'bloody_pond', -130, -70),
+    lbl("Widow Glenn's", 'widow_glenn', -330, -40), house("Viniard house", 'viniard'),
+    house("Lee and Gordon's Mills", 'mills'),
+    # The headquarters show only while they stood there (note §1.1, §3.4, §3.5): Rosecrans at Widow Glenn's from 11:30
+    # on the 19th, then on the knoll by the Dyer field on the 20th until he was swept off it about noon. When he moved
+    # in the night is not recorded; the replay takes six on the 20th. Bragg by Thedford's Ford at night, and a mile east
+    # of the Dyer field by early afternoon on the 20th; the replay takes dusk on the 19th, eight on the 20th, when he
+    # reached Hill, and one o'clock.
+    dict(lbl("Rosecrans's headquarters", 'widow_glenn', 0, 150), **{"from": f"{D19} 11:30", "until": f"{D20} 06:00"}),
+    dict(lbl("Rosecrans's headquarters (about here)", KNOLL, -350, -100), **{"from": f"{D20} 06:00", "until": f"{D20} 12:00"}),
+    lbl("Winfrey field", (1000, 870)), lbl("Brock field", (275, -170)), house("Jay's Mill", 'jays_mill'),
     lbl("Reed's Bridge", 'reeds_bridge', 0, -100), lbl("Alexander's Bridge", 'alexanders_bridge', 0, -100),
-    lbl("Alexander house (about here)", 'alexander', 520, 40),
+    house("Alexander house (about here)", 'alexander'),
     lbl("Dalton's Ford (about here)", DALTON, -450, -120), lbl("Thedford's Ford (about here)", THEDFORD, 150, -300),
-    lbl("Bragg's headquarters (about here)", BRAGG_HQ, 380, 130),
+    dict(lbl("Bragg's headquarters (about here)", BRAGG_HQ, 380, 130), **{"from": f"{D19} 18:00", "until": f"{D20} 08:00"}),
+    dict(lbl("Bragg's headquarters (about here)", BRAGG_PM), **{"from": f"{D20} 13:00"}),
     dict(name="to Rossville", at=[N_LFR[0] + 230, N_LFR[1] - 80], rot=-90), dict(name="to McFarland's Gap", at=[W_MCFARLAND[0] + 330, W_MCFARLAND[1] + 50]),
     dict(name="to Crawfish Spring", at=[S_CRAWFISH[0] - 330, S_CRAWFISH[1] + 80]),
     dict(name="Missionary Ridge", at=[-3500, -300], rot=-60),
 ]
+HOUSE_RE = re.compile(r"farm|house|court|church|meeting|mill|tavern|store|hall", re.I)  # the skin's test for a building
+for f in features:
+    if "at" in f and not f.get("type") and HOUSE_RE.search(f.get("name", "")):
+        p = f.pop("house", None)
+        assert p and math.dist((f["at"][0], f["at"][1] - HOUSE_DROP), p) < 1, (f["name"], "a building drawn away from its place")
 for f in features:
     if "at" in f: assert on_map(f["at"], 40), (f.get("name"), "a label off the map")
-    if f.get("name") and "at" in f and f.get("type") not in ("creek",): assert dist_line(f["at"], CREEK) > 40, (f["name"], "a label on the creek")
+    if f.get("name") and "at" in f and f.get("type") not in ("creek",) and f["name"] != "Lee and Gordon's Mills":  # the mills stand on the creek
+        assert dist_line(f["at"], CREEK) > 40, (f["name"], "a label on the creek")
 # The skin bakes labels into the map layer at a size fixed for the whole sheet: about 49 m a letter and 100 m high on
 # this 9 km map, measured on the shots. Level labels must not overlap one another.
 def label_box(f): w = len(f["name"]) * 25; return (f["at"][0] - w, f["at"][1] - 52, f["at"][0] + w, f["at"][1] + 52)
@@ -248,7 +269,7 @@ OOB = [
     # Negley's division
     ("jbeatty", "union", "John Beatty", "John Beatty's brigade of Negley's division: 104th Illinois, 42nd, 88th Indiana, 15th Kentucky", "Brig. Gen. John Beatty", "infantry", 1198, {}),
     ("stanley", "union", "Stanley", "Stanley's brigade of Negley's division: 19th Illinois, 11th Michigan, 18th Ohio", "Col. Timothy R. Stanley (wounded), then Col. William L. Stoughton", "infantry", 1200, {}),
-    ("sirwell", "union", "Sirwell", "Sirwell's brigade of Negley's division: 37th Indiana, 21st, 74th Ohio, 78th Pennsylvania; the 21st Ohio carried Colt revolving rifles", "Col. William Sirwell", "infantry", 1600, {}),
+    ("sirwell", "union", "Sirwell", "Sirwell's brigade of Negley's division: 37th Indiana, 21st, 74th Ohio, 78th Pennsylvania; the 21st Ohio carried Colt revolving rifles, and from 11:20 on the 20th it is the one regiment shown, on Horseshoe Ridge", "Col. William Sirwell", "infantry", 1600, {}),
     ("negley_art", "union", "Negley's guns", "Negley's batteries: Bridges's Illinois, G and M 1st Ohio", "Negley", "artillery", 300, G(3)),
     # Brannan's division
     ("connell", "union", "Connell", "Connell's brigade of Brannan's division: 82nd Indiana, 17th, 31st Ohio", "Col. John M. Connell", "infantry", 1338, {}),
@@ -411,9 +432,12 @@ def charge(id, t0, t1, *pts, h=None, loss=0, state="firing"): mv(id, t0, t1, *pt
 def back(id, t0, t1, *pts, h=None, loss=0, state="line", moving="retreat"): mv(id, t0, t1, *pts, h=h, state=state, moving=moving, loss=loss)
 def rout(id, t0, t1, *pts, h=None, loss=0, state="line"): mv(id, t0, t1, *pts, h=h, state=state, moving="rout", loss=loss)
 def enter(id, t, at, h=0): appear(id, t, at, h, state="column")
+def regroup(id, t, n):  # a change of strength that is not a loss: hidden for a second, so no casualty markers are left
+    s = carried(id, "state"); keys(id, [K(t, last(id), state="hidden"), K(fmt(sec(t) + 1), last(id), state=s, strength=n)])
 def off(id, t0, *pts, kmh=3.5, state="column"):  # marches off the map and goes out of sight at the edge
     t = walk(id, t0, *pts, kmh=kmh, state=state); hide(id, plus(t, 1))
 
+SIRWELL_21OH = 539  # the 21st Ohio's strength, the one regiment of Sirwell's on Horseshoe Ridge [OR1 McMahan p. 388]
 # ======== 19 September: where everyone is at six ========
 AT_START = {
     "scribner": ((-430, 1050), 90), "starkweather": ((-450, 900), 90), "king": ((-400, 1250), 90), "baird_art": ((-520, 1050), 90),
@@ -505,11 +529,14 @@ charge("croxton", A("12:25"), A("12:40"), (980, 900), h=170)
 for id, p, t in (("wright", (650, -1700), "09:00"), ("psmith", (850, -1800), "09:05"), ("jackson", (1050, -1900), "09:10"),
                  ("strahl", (800, -2050), "09:15"), ("maney", (1000, -2150), "09:20"), ("cheatham_art", (700, -1950), "09:25")):
     appear(id, A(t), p, 0)
+# The creek loops west to about x 1140 below Alexander's Bridge, where there is no ford; the brigades that come north
+# on its west bank keep west of the loop, as Cleburne's route does.
+WEST_OF_LOOP = (1000, -1250)
 walk("wright", A("10:45"), (700, -550), h=320)
 walk("psmith", A("10:50"), (1000, -400), h=320)
-walk("jackson", A("10:55"), (1300, -250), h=320)
+walk("jackson", A("10:55"), WEST_OF_LOOP, (1300, -250), h=320)
 walk("strahl", A("11:00"), (950, -750), h=320)
-walk("maney", A("11:05"), (1300, -600), h=320)
+walk("maney", A("11:05"), WEST_OF_LOOP, (1300, -600), h=320)
 walk("cheatham_art", A("11:10"), (950, -300), h=300); fight("cheatham_art", A("12:00"), A("13:15"), 0)
 mv("jackson", A("12:00"), A("12:35"), (1050, 620), h=320, state="firing")
 mv("psmith", A("12:00"), A("12:35"), (550, 330), h=310, state="firing")
@@ -559,7 +586,7 @@ fight("baldwin", A("15:05"), A("16:00"), 60); fight("willich", A("15:05"), A("16
 walk("brown", A("06:00"), (700, -2450), h=0); walk("bate", A("06:05"), (1050, -2450), h=0); walk("stewart_art", A("06:10"), (900, -2700), h=0)
 walk("clayton", A("12:00"), (900, -1500), (950, -300), (960, 60), h=270)
 walk("brown", A("12:10"), (950, -1500), (1050, -300), (1080, 0), h=270)
-walk("bate", A("12:20"), (1150, -1500), (1200, -350), (1100, -250), h=270)
+walk("bate", A("12:20"), (1050, -1500), WEST_OF_LOOP, (1150, -500), (1100, -250), h=270)
 walk("stewart_art", A("12:15"), (950, -1600), (900, -500), (650, -150), h=270)
 charge("clayton", A("14:00"), A("14:25"), (150, 100), h=270); fight("clayton", A("14:25"), A("14:50"), 350)
 back("clayton", A("14:50"), A("15:10"), (600, 150), h=270, loss=40)
@@ -634,8 +661,8 @@ mv("turchin", A("16:00"), A("16:25"), (100, -50), h=200, state="firing"); fight(
 mv("cruft", A("16:00"), A("16:20"), (-100, -40), h=220, state="firing"); fight("cruft", A("16:20"), A("17:00"), 80)
 back("sheffield", A("16:30"), A("17:00"), (400, -450), h=320, loss=100)
 walk("turchin", A("17:00"), (-300, 600), (-430, 1150), h=90); walk("cruft", A("17:05"), (-300, 600), (-300, 1300), h=90)
-# Negley, from Glass's Mill, arrives at 16:25; Brannan, marched south from the left about three, and Reynolds close on
-# Stewart's flanks, and Stewart goes back east of the road
+# Negley, from Glass's Mill, arrives at 16:25 and forms behind the gap; the note gives him no attack. Brannan, marched
+# south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road
 for id, t in (("jbeatty", "15:00"), ("stanley", "14:58"), ("sirwell", "15:10"), ("negley_art", "15:15")): enter(id, A(t), S_CRAWFISH, 30)
 walk("jbeatty", A("15:00"), WG, (-1480, -587), (-1102, -337), (-900, 60), h=60)
 walk("stanley", A("14:58"), WG, (-1480, -587), (-1102, -337), (-1020, -60), h=50)
@@ -649,8 +676,6 @@ walk("king", A("14:30"), (-200, 2000), (-700, 1300), h=90)
 charge("vanderveer", A("16:30"), A("16:45"), (-560, 360), h=200); fight("vanderveer", A("16:45"), A("17:15"), 200)
 charge("connell", A("16:30"), A("16:45"), (-760, 440), h=190); fight("connell", A("16:45"), A("17:15"), 80)
 charge("croxton", A("16:30"), A("16:45"), (-320, 470), h=180); fight("croxton", A("16:45"), A("17:15"), 150)
-charge("jbeatty", A("16:30"), A("16:45"), (-800, 180), h=45); fight("jbeatty", A("16:45"), A("17:15"), 40)
-charge("stanley", A("16:30"), A("16:45"), (-900, 300), h=60); fight("stanley", A("16:45"), A("17:15"), 40)
 charge("eking", A("16:30"), A("16:50"), (-600, -100), h=80); fight("eking", A("16:50"), A("17:15"), 80)
 fight("reynolds_art", A("14:50"), A("17:00"), 20); fight("palmer_art", A("12:40"), A("14:20"), 30); fight("negley_art", A("16:25"), A("17:15"), 0)
 back("clayton", A("16:40"), A("17:50"), (300, 0), h=270, loss=50)
@@ -673,8 +698,8 @@ back("trigg", A("17:30"), A("18:00"), (0, -1700), h=300)
 # Hindman's division, over Hunt's Ford about three, forms on Hood's left
 for id, t, p in (("deas", "14:40", (150, -2850)), ("manigault", "14:45", (250, -2850)), ("anderson", "14:50", (420, -3000)), ("hindman_art", "14:55", (200, -2900))):
     appear(id, A(t), p, 0, state="column")
-walk("deas", A("14:45"), (200, -1750), h=290); walk("manigault", A("14:50"), (350, -2000), h=290)
-walk("anderson", A("14:55"), (500, -1850), h=290); walk("hindman_art", A("15:00"), (450, -1650), h=290)
+walk("deas", A("14:45"), (200, -1750), h=290); walk("manigault", A("14:50"), DALTON, (350, -2000), h=290)
+walk("anderson", A("14:55"), DALTON, (500, -1850), h=290); walk("hindman_art", A("15:00"), (450, -1650), h=290)
 # Johnson re-forms about 600 yards east of the road behind log works
 walk("fulton", A("17:00"), (-50, 150), h=270); walk("gregg", A("16:30"), (-100, -400), (50, 0), h=270)
 walk("mcnair", A("16:30"), (-50, 350), h=270); walk("bj_art", A("17:00"), (200, 250), h=270)
@@ -689,7 +714,9 @@ walk("starkweather", A("15:25"), (300, 1300), (650, 1300), h=100)
 walk("king", A("15:30"), (100, 1450), (450, 1450), h=100)
 walk("baird_art", A("15:35"), (150, 1250), h=100)
 # ---- 18:00 to 21:00: Cleburne's attack at sunset, Jackson and Smith of Cheatham's on his left ----
-charge("lpolk", A("18:00"), A("18:40"), (800, 1350), h=270); fight("lpolk", A("18:40"), A("19:30"), 250)
+# Lucius Polk lost "about 610 (60, 350 and 200 in three fights)": this one, the works on the morning of the 20th and
+# the assault at dusk on the 20th; his falls are those figures, so the scaling below leaves them as they are.
+charge("lpolk", A("18:00"), A("18:40"), (800, 1350), h=270); fight("lpolk", A("18:40"), A("19:30"), 60)
 charge("swood", A("18:00"), A("18:40"), (950, 950), h=270); fight("swood", A("18:40"), A("19:30"), 150)
 charge("deshler", A("18:00"), A("18:40"), (1000, 580), h=280); fight("deshler", A("18:40"), A("19:30"), 60)
 fight("cleburne_art", A("18:00"), A("19:30"), 10)
@@ -807,7 +834,7 @@ back("vanderveer", B("10:50"), B("11:10"), (-450, 1950), h=60, moving="column")
 back("willich", B("10:45"), B("11:00"), (-420, 1650), h=60, moving="column"); back("grose", B("10:45"), B("11:00"), (-500, 1700), h=60, moving="column")
 # ---- 10:00 to 12:00: Cleburne attacks the works. Polk is checked within 175 yards; Wood crosses the open ground near
 # Poe's house and loses five hundred in minutes; Deshler holds a low ridge 200 yards out until half past one. ----
-charge("lpolk", B("10:00"), B("10:15"), (0, 1700), h=270); fight("lpolk", B("10:15"), B("11:00"), 200)
+charge("lpolk", B("10:00"), B("10:15"), (0, 1700), h=270); fight("lpolk", B("10:15"), B("11:00"), 350)
 back("lpolk", B("11:00"), B("11:15"), (300, 1650), h=270)
 charge("swood", B("10:00"), B("10:20"), (-250, 900), h=250); fight("swood", B("10:20"), B("10:35"), 400)
 back("swood", B("10:35"), B("10:50"), (150, 950), h=250, loss=50)
@@ -924,7 +951,10 @@ mv("humphreys", B("12:50"), B("13:05"), (-1050, 1000), h=0); fight("humphreys", 
 # and Sirwell's 21st Ohio extend the line west over the hills. Negley gathers the guns behind the hill and takes them
 # off toward McFarland's Gap about half past one. ----
 walk("stanley", B("11:45"), (-1000, 1700), (HILL1[0] + 20, HILL1[1] + 10), h=180)
-walk("sirwell", B("11:20"), (-1600, 1100), (HILL3[0] + 80, HILL3[1] - 10), h=180)
+# Only the 21st Ohio of Sirwell's brigade, 539 men, went to the ridge (note §3.5); the other three regiments went with
+# Negley. From here the unit is that regiment.
+regroup("sirwell", B("11:20"), SIRWELL_21OH)
+walk("sirwell", fmt(sec(B("11:20")) + 1), (-1600, 1100), (HILL3[0] + 80, HILL3[1] - 10), h=180)
 walk("buell", B("12:00"), (-1340, 1530), h=180)
 walk("wood_art", B("12:05"), (-1380, 1580), h=180); fight("wood_art", B("13:05"), B("13:45"), 10)
 walk("negley_art", B("11:45"), (-1100, 1750), (-1400, 1720), h=180)
@@ -955,7 +985,7 @@ charge("whitaker", B("14:05"), B("14:20"), (HILL3[0] - 20, HILL3[1] + 10), h=180
 fight("fulton", B("14:07"), B("14:20"), 150); back("fulton", B("14:20"), B("14:35"), (-2150, 880), h=20, loss=40)
 fight("gregg", B("14:10"), B("14:30"), 150); back("gregg", B("14:30"), B("14:45"), (-1850, 900), h=10, loss=30)
 fight("whitaker", B("14:20"), B("14:40"), 450); fight("mitchell", B("14:20"), B("14:40"), 150)
-fight("sirwell", B("13:55"), B("14:30"), 60)
+fight("sirwell", B("13:55"), B("14:30"), 30)
 # ---- 14:00 to 15:00: a lull on the left wing. Van Derveer, hearing the firing, leaves the Kelly field and goes in
 # between Brannan and Steedman; Hazen comes over from Palmer about three to Harker's support. ----
 walk("vanderveer", B("14:06"), (-1000, 1700), (-1350, 1650), (-1600, 1500), (-1770, 1260), h=180)
@@ -973,7 +1003,7 @@ for id, p in (("anderson", (-1580, 1170)), ("deas", (-2250, 1100)), ("manigault"
 for id in ("bj_art", "hindman_art"): fight(id, B("13:57"), B("14:40"), 0); fight(id, B("16:05"), B("16:40"), 0)
 fight("kershaw", B("16:05"), B("16:40"), 75)
 for id in ("whitaker", "mitchell", "vanderveer", "sirwell", "stanley", "connell", "croxton", "sbeatty", "harker", "hazen"):
-    fight(id, B("15:00"), B("16:40"), 60 if id in ("whitaker", "vanderveer") else 30)
+    fight(id, B("15:00"), B("16:40"), 60 if id in ("whitaker", "vanderveer") else 15 if id == "sirwell" else 30)
 # ---- 16:30 to 18:00: Preston, ordered forward from near the Brotherton cabin, assaults: Gracie on the right against
 # Hill 1, Harker, Hazen and Stanley; Kelly on the left between Hills 2 and 3. Trigg, held back until half past two,
 # follows. Longstreet came back from Bragg about three and ordered Preston up. ----
@@ -986,7 +1016,7 @@ walk("jkelly", B("16:00"), (-1200, 450), (-1700, 1000), h=0)
 walk("trigg", B("16:10"), (-1300, 500), (-1850, 880), h=10)
 charge("gracie", B("16:30"), B("16:40"), (-1420, 1220), h=330); fight("gracie", B("16:40"), B("18:00"), 725)
 charge("jkelly", B("16:30"), B("16:40"), (-1760, 1160), h=0); fight("jkelly", B("16:40"), B("18:30"), 300)
-for id, loss in (("harker", 100), ("hazen", 120), ("stanley", 60), ("vanderveer", 120), ("whitaker", 150), ("croxton", 60), ("connell", 40), ("sirwell", 40)):
+for id, loss in (("harker", 100), ("hazen", 120), ("stanley", 60), ("vanderveer", 120), ("whitaker", 150), ("croxton", 60), ("connell", 40), ("sirwell", 20)):
     fight(id, B("16:40"), B("18:00"), loss)
 fight("preston_art", B("16:00"), B("18:00"), 10)
 for id in ("brannan_art", "wood_art", "steedman_art"): fight(id, B("16:40"), B("18:00"), 30 if id == "brannan_art" else 10)
@@ -1008,7 +1038,7 @@ for id, t, loss in (("grose", "16:50", 50), ("cruft", "17:12", 50), ("palmer_art
                     ("baldwin", "17:30", 80), ("willich", "17:32", 60), ("johnson_art", "17:35", 20), ("dodge", "17:40", 80),
                     ("jbeatty", "17:40", 60), ("starkweather", "17:45", 150), ("scribner", "17:48", 200), ("king", "17:50", 250), ("baird_art", "17:52", 20)):
     stand(id, B(t), strength=carried(id, "strength") - loss); off(id, plus(B(t), 1), *THRU_WOODS)
-charge("lpolk", B("16:30"), B("16:50"), (-150, 1700), h=270); charge("lpolk", B("17:20"), B("17:50"), (-480, 1750), h=270)
+charge("lpolk", B("16:30"), B("16:50"), (-150, 1700), h=270); charge("lpolk", B("17:20"), B("17:50"), (-480, 1750), h=270, loss=200)
 charge("jackson", B("17:00"), B("17:20"), (-250, 1300), h=270); charge("jackson", B("17:20"), B("17:50"), (-520, 1400), h=270)
 charge("adams", B("17:00"), B("17:30"), (-300, 2350), h=270); charge("adams", B("17:30"), B("17:55"), (-555, 2320), h=270)
 charge("stovall", B("17:00"), B("17:40"), (-400, 2000), h=270); charge("helm", B("17:00"), B("17:40"), (-250, 1880), h=270)
@@ -1025,7 +1055,9 @@ RIDGE_OUT = [(-1500, 2300), (-1700, 2900)] + road('mcfarland', (-1700, 2900), W_
 stand("whitaker", B("18:00"), strength=carried("whitaker", "strength") - 300); off("whitaker", B("18:01"), (-1950, 1700), *RIDGE_OUT)
 off("mitchell", B("18:30"), (-2100, 1700), *RIDGE_OUT); off("steedman_art", B("18:05"), *RIDGE_OUT)
 charge("trigg", B("18:15"), B("18:50"), (-1950, 1150), (HILL3[0] + 20, HILL3[1] - 30), h=0); fight("trigg", B("18:50"), B("19:05"), 60)
-fight("sirwell", B("18:00"), B("19:00"), 120); stand("sirwell", B("19:00"), strength=carried("sirwell", "strength") - 150)
+# The note gives no count for the capture. The replay takes the brigade's 142 missing in the revised return as the
+# regiment's men taken here, and its 124 killed and wounded as lost on the ridge before it.
+fight("sirwell", B("18:00"), B("19:00"), 59); stand("sirwell", B("19:00"), strength=carried("sirwell", "strength") - 142)
 off("sirwell", B("19:01"), (-1800, 1700), *RIDGE_OUT)
 for id, t in (("vanderveer", "19:00"), ("harker", "19:02"), ("hazen", "19:04"), ("buell", "19:06"), ("wood_art", "19:08"), ("stanley", "19:10"),
               ("sbeatty", "19:12"), ("connell", "19:14"), ("croxton", "19:16"), ("brannan_art", "19:20")):
@@ -1042,8 +1074,9 @@ for id in ("fulton", "gregg", "mcnair"): back(id, B("19:45"), B("19:55"), (last(
 # reports. Stovall is Breckinridge's 1,240 less Helm and Adams; Govan and Walthall share Liddell's 1,402; Manigault is
 # Hindman's 1,850 less Anderson and Deas; Trigg is Preston's 1,336 less Gracie and Kelly; Humphreys is McLaws's 640 on
 # the 20th less Kershaw. The rest are the replay's own, spread over the fights the note describes, and stated nowhere.
+# Sirwell's is not scaled: his brigade's 266 (29 killed, 95 wounded, 142 missing) are set above on the 21st Ohio alone.
 LOSS = {
-    "scribner": 732, "starkweather": 606, "king": 839, "jbeatty": 310, "stanley": 215, "sirwell": 266, "connell": 442, "croxton": 938,
+    "scribner": 732, "starkweather": 606, "king": 839, "jbeatty": 310, "stanley": 215, "connell": 442, "croxton": 938,
     "vanderveer": 810, "wilder": 125, "eking": 484, "turchin": 343, "carlin": 651, "heg": 696, "willich": 535, "dodge": 536, "baldwin": 568,
     "lytle": 460, "laiboldt": 389, "bradley": 517, "buell": 651, "harker": 392, "cruft": 290, "hazen": 500, "grose": 517, "sbeatty": 331,
     "dick": 279, "barnes": 299, "whitaker": 1326, "mitchell": 461,
@@ -1051,13 +1084,25 @@ LOSS = {
     "ector": 536, "govan": 701, "walthall": 701, "anderson": 558, "deas": 745, "manigault": 547, "brown": 480, "bate": 593, "clayton": 634,
     "gracie": 725, "jkelly": 323, "trigg": 288, "fulton": 400, "gregg": 611, "kershaw": 504, "humphreys": 136,
 }
+assert SIRWELL_21OH - [k["strength"] for k in KEYS["sirwell"] if "strength" in k][-1] == 29 + 95 + 142
+# Where the note gives a brigade's strength on the morning of the 20th as well, each day's falls are scaled to that day's
+# loss: Fulton 869 "(556 on the 20th)", Gregg 1,352 "(848)", Bate 1,085 "(735 on the 20th)" [note §2.2]. Brown's
+# "1,210 (729 on the 20th)" is not used: it leaves 481 lost on the 19th against his 480 for both days, and Brown attacked
+# twice on the 20th and was wounded, so his split stays the replay's.
+DAY20 = {"fulton": 556, "gregg": 848, "bate": 735}
+def scale(ks, s0, s1, total, t0=None, t1=None):  # scale the falls between t0 and t1, from s0 there, to `total`
+    span = [k for k in ks if "strength" in k and (t0 is None or sec(k["t"]) >= sec(t0)) and (t1 is None or sec(k["t"]) < sec(t1))]
+    have = s0 - span[-1]["strength"] if span else 0
+    assert have > 0, (id, t0, t1, "no loss to scale")
+    for k in span: k["strength"] = s1 - round((s0 - k["strength"]) * total / have)
 for id, total in LOSS.items():
     s0, ks = BASE[id][6], KEYS[id]
-    have = s0 - [k["strength"] for k in ks if "strength" in k][-1]
-    assert have > 0, (id, "no loss to scale")
-    for k in ks:
-        if "strength" in k: k["strength"] = s0 - round((s0 - k["strength"]) * total / have)
-    assert s0 - ks[-1].get("strength", [k["strength"] for k in ks if "strength" in k][-1]) == total, id
+    if id in DAY20:
+        m = DAY20[id]; raw20 = [k["strength"] for k in ks if "strength" in k and sec(k["t"]) < sec(B("06:00"))][-1]
+        scale(ks, raw20, m, total - (s0 - m), t0=B("06:00")); scale(ks, s0, s0, s0 - m, t1=B("06:00"))
+        assert [k["strength"] for k in ks if "strength" in k and sec(k["t"]) < sec(B("06:00"))][-1] == m, id
+    else: scale(ks, s0, s0, total)
+    assert s0 - [k["strength"] for k in ks if "strength" in k][-1] == total, id
 
 # ---- assemble and check ----
 # Deeper formations where the record has a brigade in several lines: Longstreet's column, eight brigades on a
@@ -1069,6 +1114,14 @@ RANKS = {id: 4 for id in ("mcnair", "fulton", "gregg", "sheffield", "robertson",
 # The same on Horseshoe Ridge, where eleven Confederate brigades close on eight Union ones along 800 m of crest
 RANKS.update({id: 4 for id in ("whitaker", "mitchell", "connell", "croxton", "stanley", "sbeatty", "sirwell", "buell",
                                "gracie", "jkelly", "trigg", "anderson", "deas", "manigault")})
+# The creek is "deep, steep-banked", fordable only at the named fords (note §1.3): a leg may cross it only within 300 m of
+# a ford, a bridge or the mills, the note's error on the fords.
+CROSSINGS = [DALTON, THEDFORD, P['alexanders_bridge'], P['reeds_bridge'], P['mills']]
+def cuts(a, b, c, d):  # where segment a-b crosses segment c-d, or None
+    r, q = (b[0] - a[0], b[1] - a[1]), (d[0] - c[0], d[1] - c[1]); den = r[0] * q[1] - r[1] * q[0]
+    if not den: return None
+    t, u = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den, ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den
+    return (a[0] + t * r[0], a[1] + t * r[1]) if 0 <= t <= 1 and 0 <= u <= 1 else None
 units = []
 TOP = {"infantry": 6, "artillery": 6, "cavalry": 15}  # km/h, the fastest any leg may go
 for id, side, short, name, commander, type, strength, extra in OOB:
@@ -1081,6 +1134,9 @@ for id, side, short, name, commander, type, strength, extra in OOB:
         assert not (moved and sec(b["t"]) - sec(a["t"]) > 3 * 3600), (id, a["t"], b["t"], "a march leg over three hours")
         kmh = math.dist((a["x"], a["y"]), (b["x"], b["y"])) / (sec(b["t"]) - sec(a["t"])) * 3.6
         assert kmh <= TOP[type], (id, a["t"], b["t"], f"{kmh:.1f} km/h")
+        for c, d in zip(CREEK, CREEK[1:]):
+            x = moved and cuts((a["x"], a["y"]), (b["x"], b["y"]), c, d)
+            assert not x or min(math.dist(x, f) for f in CROSSINGS) <= 300, (id, a["t"], b["t"], tuple(map(round, x)), "over the creek away from a ford")
     state = None
     for i, k in enumerate(ks):
         state = k.get("state", state)
@@ -1105,7 +1161,7 @@ CHAPTERS = [
     (A("14:00"), "The Brotherton Road and Viniard's", "Maney relieves Jackson about two, Dibrell's troopers on his right, and holds only forty-five minutes before Johnson's division drives him and retakes the Winfrey field. Stewart, sent north from Thedford's Ford near noon, attacks west along the Brotherton Road: Clayton first, near an hour, losing nearly 400 men, then Brown. To the south Davis's division, up from Crawfish Spring by Widow Glenn's, goes east over the LaFayette Road north of Viniard's, Heg on the left and Carlin on the right, and Heg meets Gregg's brigade of Bushrod Johnson's division. Davis put the first contact at half past twelve and Johnson at two.", [-50, -450], 3400, 30, "about 2 PM"),
     (A("15:00"), "Bushrod Johnson crosses the road", "Turchin relieves Hazen about three, and Edward King's brigade goes in on Van Cleve's right; the 75th Indiana stays with Harris's and Swallow's batteries on the ridge over the road in the Brotherton field. Bushrod Johnson's division attacks west. Gregg drives Heg across the LaFayette Road and is badly wounded. The 39th North Carolina and 25th Arkansas of McNair's brigade pass Gregg's left 200 yards into the Glenn field and are thrown back by Wilder's flank fire and Lilly's guns. Wood leaves Lee and Gordon's Mills at three, Buell to form north of the Viniard house and Harker to go on up the road.", [-700, -1500], 4400, 30, "3 PM"),
     (A("15:30"), "Bate breaks Van Cleve", "Bate goes in about half past three and breaks Van Cleve, whose men and Hazen's stand a moment behind Reynolds's guns on the Brotherton ridge before they are driven west. Clayton, rearmed, gets into the Dyer field, and Stewart's men are 200 or 300 yards beyond the road; at 4:25 Garfield writes of a gap in the line. Fulton crosses the road south of Stewart and swings north against Van Cleve's right, until two of Harker's regiments fire into his rear and drive him back over the road. At Viniard's, Robertson's Texans and Benning's Georgians drive Carlin and Buell out of the field to the ditch, where Wilder's Spencers and Lilly's canister, about 200 rounds at 70 to 350 yards, stop them. Trigg goes in on Robertson's left.", [-600, -650], 3400, 30, "about 3:30 PM"),
-    (A("16:30"), "The gap is closed", "Negley arrives from Glass's Mill at 4:25. He, Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.", [-500, -500], 3800, 60, "4:30 PM"),
+    (A("16:30"), "The gap is closed", "Negley arrives from Glass's Mill at 4:25. Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.", [-500, -500], 3800, 60, "4:30 PM"),
     (A("18:00"), "Cleburne at sunset", "Cleburne crossed Thedford's Ford late in the afternoon and formed behind Liddell and Cheatham, his right near Jay's Mill. After sunset he attacks west, Jackson and Preston Smith of Cheatham's on his left, and strikes Johnson and Baird round the Winfrey field under a half moon. Baldwin is killed leading the 6th Indiana; two of Baird's brigades fire into each other; Dodge loses most of the 77th Pennsylvania and half the 79th Illinois; Preston Smith rides into Dodge's line and is shot. Willich has a written order to fall back at half past six. Lucius Polk's brigade halts nearly nine, and the fight closes between nine and ten. Johnson and Baird go back into the Kelly field line, and Cleburne holds the Winfrey field.", [900, 1050], 2800, 120, "6 PM"),
     (A("23:00"), "The night", "Breckinridge, up from Glass's Mill, crossed Alexander's Bridge near sunset and bivouacs a mile and a half beyond it. Longstreet reached Bragg about eleven, and Bragg divides his army into two wings, Polk's on the right and Longstreet's on the left. Polk's order for an attack at daylight, written at half past eleven, never reaches Hill. Rosecrans holds a council at Widow Glenn's, and his orders go out at a quarter to midnight. The night falls into the 30s. From three to daylight Thomas's men build a breastwork of logs and rails round the Kelly field. Kershaw's and Humphreys's brigades come on the field between one and two.", [0, 600], 8000, 600, "11 PM"),
     (B("06:30"), "Fog and frost", "A heavy frost, and a heavy fog over the field, thickest near the creek and thickened by smoke from the burning woods; it is gone by midmorning. Bragg ordered the attack for day dawn. At 6:30 Rosecrans orders Negley to Thomas's left, and at 6:35 McCook to fill Negley's place. Negley cannot leave until he is relieved and sends John Beatty's brigade, which reaches Baird about seven and is pushed out toward the McDonald house. Wood's division comes down to relieve him. Hill reads Polk's order at 7:25 while his men draw rations, and Bragg rides up about eight.", [-500, 1300], 4200, 300, "6:30 AM"),
@@ -1133,7 +1189,7 @@ for e in events:  # without `when` the card speaks the nearest hour (app.js chap
     assert on_map(e["at"]), (e["title"], "a chapter framed off the map")
 
 battle = dict(
-    id="chickamauga", name="Chickamauga", date="1863-09-19", dateText="19 to 20 September 1863", place="Chickamauga Creek, Walker County, Georgia",
+    id="chickamauga", name="Chickamauga", date="1863-09-19", dateText="19 to 20 September 1863", place="West Chickamauga Creek",
     origin=dict(lat=LAT0, lon=LON0), extent=2 * EDGE, start=START, end=END, sunrise="05:45", sunset="18:01", speed=60, lapse=7200, menPerDot=20,
     terrainExaggeration=2, contourInterval=3, smoke=1.2, trees=dict(density=0.0004), fields=FIELDS, wind=dict(x=0.4, y=0.2), view=dict(x=-300, y=300, width=8500),
     # Bachelder's convention, Union blue and Confederate red

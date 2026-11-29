@@ -3,7 +3,7 @@
  "name": "Chickamauga",
  "date": "1863-09-19",
  "dateText": "19 to 20 September 1863",
- "place": "Chickamauga Creek, Walker County, Georgia",
+ "place": "West Chickamauga Creek",
  "origin": {
   "lat": 34.916,
   "lon": -85.254
@@ -1631,8 +1631,8 @@
     ]
    ],
    "at": [
-    -760,
-    -1450
+    -900,
+    -1580
    ]
   },
   {
@@ -1649,15 +1649,15 @@
   {
    "name": "McDonald house",
    "at": [
-    -877,
-    2782
+    -547,
+    2793
    ]
   },
   {
    "name": "Kelly house",
    "at": [
-    -779,
-    1394
+    -489,
+    1465
    ]
   },
   {
@@ -1670,22 +1670,22 @@
   {
    "name": "Poe house (about here)",
    "at": [
-    -80,
-    640
+    -640,
+    771
    ]
   },
   {
    "name": "Brotherton house",
    "at": [
-    -1016,
-    270
+    -636,
+    261
    ]
   },
   {
    "name": "Dyer house",
    "at": [
     -1463,
-    124
+    285
    ]
   },
   {
@@ -1698,8 +1698,8 @@
   {
    "name": "Snodgrass house",
    "at": [
-    -1179,
-    1563
+    -1309,
+    1544
    ]
   },
   {
@@ -1733,8 +1733,8 @@
   {
    "name": "Vittetoe house",
    "at": [
-    -2176,
-    611
+    -2116,
+    772
    ]
   },
   {
@@ -1754,23 +1754,34 @@
   {
    "name": "Viniard house",
    "at": [
-    -196,
-    -1504
+    -696,
+    -1393
    ]
   },
   {
    "name": "Lee and Gordon's Mills",
    "at": [
-    -643,
-    -3656
+    -1163,
+    -3545
    ]
+  },
+  {
+   "name": "Rosecrans's headquarters",
+   "at": [
+    -1683,
+    -803
+   ],
+   "from": "1863-09-19 11:30",
+   "until": "1863-09-20 06:00"
   },
   {
    "name": "Rosecrans's headquarters (about here)",
    "at": [
     -1900,
     -100
-   ]
+   ],
+   "from": "1863-09-20 06:00",
+   "until": "1863-09-20 12:00"
   },
   {
    "name": "Winfrey field",
@@ -1789,8 +1800,8 @@
   {
    "name": "Jay's Mill",
    "at": [
-    2501,
-    1329
+    2201,
+    1460
    ]
   },
   {
@@ -1810,8 +1821,8 @@
   {
    "name": "Alexander house (about here)",
    "at": [
-    2530,
-    -481
+    2010,
+    -450
    ]
   },
   {
@@ -1833,7 +1844,17 @@
    "at": [
     1380,
     -2670
-   ]
+   ],
+   "from": "1863-09-19 18:00",
+   "until": "1863-09-20 08:00"
+  },
+  {
+   "name": "Bragg's headquarters (about here)",
+   "at": [
+    359,
+    0
+   ],
+   "from": "1863-09-20 13:00"
   },
   {
    "name": "to Rossville",
@@ -2814,45 +2835,19 @@
      "state": "line"
     },
     {
-     "t": "1863-09-19 16:29",
+     "t": "1863-09-19 20:03",
      "x": -900,
      "y": 60
     },
     {
-     "t": "1863-09-19 16:30",
+     "t": "1863-09-19 20:04",
      "x": -900,
      "y": 60,
-     "h": 40,
-     "state": "charge"
-    },
-    {
-     "t": "1863-09-19 16:45",
-     "x": -800,
-     "y": 180,
-     "h": 45,
-     "state": "firing"
-    },
-    {
-     "t": "1863-09-19 17:15",
-     "x": -800,
-     "y": 180,
-     "state": "line",
-     "strength": 1150
-    },
-    {
-     "t": "1863-09-19 20:03",
-     "x": -800,
-     "y": 180
-    },
-    {
-     "t": "1863-09-19 20:04",
-     "x": -800,
-     "y": 180,
-     "h": 352,
+     "h": 6,
      "state": "column"
     },
     {
-     "t": "1863-09-19 20:09:53",
+     "t": "1863-09-19 20:11:56",
      "x": -850,
      "y": 520,
      "h": 90,
@@ -2906,7 +2901,7 @@
      "x": -400,
      "y": 2520,
      "state": "rout",
-     "strength": 1055,
+     "strength": 1085,
      "h": 206
     },
     {
@@ -2915,7 +2910,7 @@
      "y": 1900,
      "h": 90,
      "state": "line",
-     "strength": 960
+     "strength": 973
     },
     {
      "t": "1863-09-20 17:40",
@@ -3035,45 +3030,19 @@
      "state": "line"
     },
     {
-     "t": "1863-09-19 16:29",
+     "t": "1863-09-19 19:59",
      "x": -1020,
      "y": -60
     },
     {
-     "t": "1863-09-19 16:30",
+     "t": "1863-09-19 20:00",
      "x": -1020,
      "y": -60,
-     "h": 18,
-     "state": "charge"
-    },
-    {
-     "t": "1863-09-19 16:45",
-     "x": -900,
-     "y": 300,
-     "h": 60,
-     "state": "firing"
-    },
-    {
-     "t": "1863-09-19 17:15",
-     "x": -900,
-     "y": 300,
-     "state": "line",
-     "strength": 1163
-    },
-    {
-     "t": "1863-09-19 19:59",
-     "x": -900,
-     "y": 300
-    },
-    {
-     "t": "1863-09-19 20:00",
-     "x": -900,
-     "y": 300,
-     "h": 34,
+     "h": 20,
      "state": "column"
     },
     {
-     "t": "1863-09-19 20:00:37",
+     "t": "1863-09-19 20:07:06",
      "x": -880,
      "y": 330,
      "h": 90,
@@ -3129,7 +3098,7 @@
      "x": -750,
      "y": 2160,
      "state": "line",
-     "strength": 1107
+     "strength": 1132
     },
     {
      "t": "1863-09-20 11:14",
@@ -3186,7 +3155,7 @@
      "x": -1450,
      "y": 1310,
      "state": "line",
-     "strength": 1069
+     "strength": 1087
     },
     {
      "t": "1863-09-20 15:00",
@@ -3199,7 +3168,7 @@
      "x": -1450,
      "y": 1310,
      "state": "firing",
-     "strength": 1041
+     "strength": 1053
     },
     {
      "t": "1863-09-20 18:00",
@@ -3275,7 +3244,7 @@
   {
    "id": "sirwell",
    "side": "union",
-   "name": "Sirwell's brigade of Negley's division: 37th Indiana, 21st, 74th Ohio, 78th Pennsylvania; the 21st Ohio carried Colt revolving rifles",
+   "name": "Sirwell's brigade of Negley's division: 37th Indiana, 21st, 74th Ohio, 78th Pennsylvania; the 21st Ohio carried Colt revolving rifles, and from 11:20 on the 20th it is the one regiment shown, on Horseshoe Ridge",
    "short": "Sirwell",
    "commander": "Col. William Sirwell",
    "type": "infantry",
@@ -3364,25 +3333,27 @@
      "state": "line"
     },
     {
-     "t": "1863-09-20 11:19",
-     "x": -1300,
-     "y": 850
-    },
-    {
      "t": "1863-09-20 11:20",
      "x": -1300,
      "y": 850,
-     "h": 310,
-     "state": "column"
+     "state": "hidden"
     },
     {
-     "t": "1863-09-20 11:26:42",
+     "t": "1863-09-20 11:20:01",
+     "x": -1300,
+     "y": 850,
+     "state": "column",
+     "strength": 539,
+     "h": 310
+    },
+    {
+     "t": "1863-09-20 11:26:43",
      "x": -1600,
      "y": 1100,
      "h": 306
     },
     {
-     "t": "1863-09-20 11:32:36",
+     "t": "1863-09-20 11:32:37",
      "x": -1880,
      "y": 1300,
      "h": 180,
@@ -3399,7 +3370,7 @@
      "x": -1880,
      "y": 1300,
      "state": "line",
-     "strength": 1560
+     "strength": 509
     },
     {
      "t": "1863-09-20 15:00",
@@ -3412,21 +3383,21 @@
      "x": -1880,
      "y": 1300,
      "state": "firing",
-     "strength": 1540
+     "strength": 494
     },
     {
      "t": "1863-09-20 18:00",
      "x": -1880,
      "y": 1300,
      "state": "firing",
-     "strength": 1514
+     "strength": 474
     },
     {
      "t": "1863-09-20 19:00",
      "x": -1880,
      "y": 1300,
      "state": "line",
-     "strength": 1334
+     "strength": 273
     },
     {
      "t": "1863-09-20 19:01",
@@ -10921,11 +10892,17 @@
      "t": "1863-09-19 10:55",
      "x": 1050,
      "y": -1900,
-     "h": 9,
+     "h": 356,
      "state": "column"
     },
     {
-     "t": "1863-09-19 11:23:37",
+     "t": "1863-09-19 11:06:11",
+     "x": 1000,
+     "y": -1250,
+     "h": 17
+    },
+    {
+     "t": "1863-09-19 11:24:04",
      "x": 1300,
      "y": -250,
      "h": 320,
@@ -11214,19 +11191,20 @@
      "state": "line"
     },
     {
-     "t": "1863-09-19 11:04",
-     "x": 1000,
-     "y": -2150
-    },
-    {
      "t": "1863-09-19 11:05",
      "x": 1000,
      "y": -2150,
-     "h": 11,
+     "h": 0,
      "state": "column"
     },
     {
-     "t": "1863-09-19 11:32:04",
+     "t": "1863-09-19 11:20:26",
+     "x": 1000,
+     "y": -1250,
+     "h": 25
+    },
+    {
+     "t": "1863-09-19 11:32:42",
      "x": 1300,
      "y": -600,
      "h": 320,
@@ -11694,7 +11672,7 @@
      "x": 800,
      "y": 1350,
      "state": "charge",
-     "strength": 1011,
+     "strength": 1290,
      "h": 283
     },
     {
@@ -11747,7 +11725,7 @@
      "x": 0,
      "y": 1700,
      "state": "retreat",
-     "strength": 740,
+     "strength": 940,
      "h": 99
     },
     {
@@ -11793,7 +11771,8 @@
      "x": -480,
      "y": 1750,
      "h": 270,
-     "state": "firing"
+     "state": "firing",
+     "strength": 740
     },
     {
      "t": "1863-09-20 19:40",
@@ -14222,11 +14201,17 @@
      "t": "1863-09-19 14:55",
      "x": 420,
      "y": -3000,
-     "h": 4,
+     "h": 315,
      "state": "column"
     },
     {
-     "t": "1863-09-19 15:14:46",
+     "t": "1863-09-19 15:05:11",
+     "x": 0,
+     "y": -2580,
+     "h": 34
+    },
+    {
+     "t": "1863-09-19 15:20:21",
      "x": 500,
      "y": -1850,
      "h": 290,
@@ -14581,11 +14566,17 @@
      "t": "1863-09-19 14:50",
      "x": 250,
      "y": -2850,
-     "h": 7,
+     "h": 317,
      "state": "column"
     },
     {
-     "t": "1863-09-19 15:04:40",
+     "t": "1863-09-19 14:56:18",
+     "x": 0,
+     "y": -2580,
+     "h": 31
+    },
+    {
+     "t": "1863-09-19 15:07:55",
      "x": 350,
      "y": -2000,
      "h": 290,
@@ -14894,31 +14885,32 @@
      "state": "line"
     },
     {
-     "t": "1863-09-19 12:19",
-     "x": 1050,
-     "y": -2450
-    },
-    {
      "t": "1863-09-19 12:20",
      "x": 1050,
      "y": -2450,
-     "h": 6,
+     "h": 0,
      "state": "column"
     },
     {
-     "t": "1863-09-19 12:36:23",
-     "x": 1150,
+     "t": "1863-09-19 12:36:17",
+     "x": 1050,
      "y": -1500,
-     "h": 2
+     "h": 349
     },
     {
-     "t": "1863-09-19 12:56:07",
-     "x": 1200,
-     "y": -350,
-     "h": 315
+     "t": "1863-09-19 12:40:39",
+     "x": 1000,
+     "y": -1250,
+     "h": 11
     },
     {
-     "t": "1863-09-19 12:58:32",
+     "t": "1863-09-19 12:53:46",
+     "x": 1150,
+     "y": -500,
+     "h": 349
+    },
+    {
+     "t": "1863-09-19 12:58:08",
      "x": 1100,
      "y": -250,
      "h": 270,
@@ -14954,7 +14946,7 @@
      "x": -750,
      "y": -150,
      "state": "retreat",
-     "strength": 766,
+     "strength": 813,
      "h": 93
     },
     {
@@ -14963,7 +14955,7 @@
      "y": -200,
      "h": 270,
      "state": "line",
-     "strength": 674
+     "strength": 735
     },
     {
      "t": "1863-09-19 21:04",
@@ -15008,7 +15000,7 @@
      "x": -350,
      "y": 960,
      "state": "retreat",
-     "strength": 538,
+     "strength": 553,
      "h": 104
     },
     {
@@ -16148,7 +16140,7 @@
      "x": -760,
      "y": -110,
      "state": "rout",
-     "strength": 777,
+     "strength": 660,
      "h": 110
     },
     {
@@ -16157,7 +16149,7 @@
      "y": -350,
      "h": 270,
      "state": "line",
-     "strength": 731
+     "strength": 556
     },
     {
      "t": "1863-09-19 16:59",
@@ -16260,7 +16252,7 @@
      "x": -2080,
      "y": 1180,
      "state": "retreat",
-     "strength": 615,
+     "strength": 518,
      "h": 193
     },
     {
@@ -16269,7 +16261,7 @@
      "y": 880,
      "h": 20,
      "state": "line",
-     "strength": 584
+     "strength": 507
     },
     {
      "t": "1863-09-20 16:04",
@@ -16295,7 +16287,7 @@
      "x": -2100,
      "y": 1130,
      "state": "retreat",
-     "strength": 492,
+     "strength": 477,
      "h": 191
     },
     {
@@ -16368,7 +16360,7 @@
      "x": -150,
      "y": -1150,
      "state": "charge",
-     "strength": 1186,
+     "strength": 1072,
      "h": 282
     },
     {
@@ -16383,7 +16375,7 @@
      "x": -640,
      "y": -1050,
      "state": "line",
-     "strength": 1053
+     "strength": 848
     },
     {
      "t": "1863-09-19 16:29",
@@ -16454,7 +16446,7 @@
      "x": -1450,
      "y": 700,
      "state": "line",
-     "strength": 1000
+     "strength": 830
     },
     {
      "t": "1863-09-20 12:29",
@@ -16474,7 +16466,7 @@
      "y": 400,
      "h": 270,
      "state": "line",
-     "strength": 960
+     "strength": 816
     },
     {
      "t": "1863-09-20 13:04",
@@ -16525,7 +16517,7 @@
      "x": -1850,
      "y": 1150,
      "state": "retreat",
-     "strength": 861,
+     "strength": 782,
      "h": 180
     },
     {
@@ -16534,7 +16526,7 @@
      "y": 900,
      "h": 10,
      "state": "line",
-     "strength": 841
+     "strength": 775
     },
     {
      "t": "1863-09-20 16:04",
@@ -16560,7 +16552,7 @@
      "x": -1850,
      "y": 1130,
      "state": "retreat",
-     "strength": 761,
+     "strength": 748,
      "h": 180
     },
     {
@@ -17679,7 +17671,7 @@
   {
    "t": "1863-09-19 16:30",
    "title": "The gap is closed",
-   "text": "Negley arrives from Glass's Mill at 4:25. He, Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.",
+   "text": "Negley arrives from Glass's Mill at 4:25. Brannan, marched south from the left about three, and Reynolds close on Stewart's flanks, and Stewart goes back east of the road. Sheffield's brigade drives back Grose and Cruft, and Turchin and Cruft strike back into its flank. Sheridan comes up from the mills: Bradley drives the enemy back across the road and retakes the 8th Indiana Battery, and Bradley is wounded twice. Davis and Wood counter-attack at Viniard's several times, and Heg is mortally wounded. Robertson is recalled about sunset. Hindman's division, over Hunt's Ford about three, forms on Hood's left.",
    "at": [
     -500,
     -500
