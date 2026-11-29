@@ -182,6 +182,13 @@
   "runtime": 1978
  },
  {
+  "id": "amiens",
+  "name": "Amiens, 8 Aug 1918",
+  "date": "1918-08-08",
+  "war": "World War I",
+  "runtime": 18
+ },
+ {
   "id": "saint-mihiel",
   "name": "Saint-Mihiel, 12–16 Sep 1918",
   "date": "1918-09-12",
