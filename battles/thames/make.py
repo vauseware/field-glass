@@ -213,6 +213,54 @@ note_keys("bbull", [("13:45", 499, -171, 0, "hidden")])
 for id in ("umr1", "umr2", "ufh", "u27", "utr1", "utr2", "uking", "uchi", "ucal", "uall", "usim", "uwood", "upayne"):
     keys(id, [K(START, NM(*EDGE), h=70, state="hidden")])
 
+# ---- 13:45 to 16:00: the approach and the deployment ----
+def come_on(id, t_in, t_road, at_road, rest):  # in at the west edge, up the road, then the note's keys
+    note_keys(id, [(t_in, *EDGE, 70, "column")]); by_road(id, t_road, at_road); note_keys(id, rest)
+come_on("umr1", "14:20", "14:32", (-234, -481), [("14:36", 106, -310, 65, "line"), ("15:45", 106, -310, 65, "column"), ("15:57", 106, -310, 65, "column")])
+come_on("umr2", "14:22", "14:34", (-234, -481), [("14:38", 16, -345, 65, "line"), ("15:35", 16, -345, 65, "column"), ("15:45", -84, -115, 75, "column"), ("15:58", -84, -115, 75, "column")])
+come_on("u27", "14:40", "15:00", (-234, -481), [("15:08", 136, -450, 70, "column")])
+come_on("utr1", "14:45", "15:05", (-234, -481), [("15:10", -116, -377, 65, "line"), ("15:57", -116, -377, 65, "line")])
+come_on("utr2", "14:50", "15:10", (-234, -481), [("15:17", -179, -241, 65, "line"), ("15:57", -179, -241, 65, "line")])
+come_on("uking", "14:57", "15:17", (-234, -481), [("15:22", -272, -367, 65, "line")])
+come_on("ucal", "15:00", "15:20", (-234, -481), [("15:30", -320, -122, 25, "line")])
+come_on("uall", "15:08", "15:23", (-514, -549), [("15:32", -538, -20, 25, "line")])
+come_on("usim", "15:12", "15:27", (-514, -549), [("15:38", -701, 56, 25, "line")])
+note_keys("uchi", [("15:05", *EDGE, 70, "column")]); by_road("uchi", "15:20", (-514, -549))
+note_keys("uwood", [("15:15", *EDGE, 70, "column")]); by_road("uwood", "15:28", (-654, -585)); note_keys("uwood", [("15:28", -654, -585, 75, "line")])
+
+# ---- 16:00: the charge on the right; the Forlorn Hope on the left ----
+note_keys("umr1", [("16:00", 186, -280, 70, "column"), ("16:01", 186, -280, 70, "column"), ("16:02", 378, -247, 75, "charge"), ("16:03", 530, -211, 75, "charge", 477),
+                   ("16:05", 546, -225, 245, "firing"), ("16:08", 496, -255, 245, "line")])
+note_keys("b41", [("16:00", 378, -247, 245, "firing"), ("16:01", 378, -247, 245, "firing"), ("16:02", 378, -247, 245, "rout", 125), ("16:03", 476, -245, 245, "rout"), ("16:05", 496, -280, 245, "surrender")])
+note_keys("bgun", [("16:01", 413, -318, 245, "line"), ("16:02", 413, -318, 245, "surrender")])
+note_keys("b41res", [("16:02", 530, -211, 240, "firing"), ("16:03", 530, -211, 240, "firing", 125), ("16:04", 530, -211, 240, "rout")])
+regroup("b41res", "16:04", 75)  # Bullock's party slips away through the wood
+note_keys("b41res", [("16:05", 516, -255, 240, "surrender")])
+note_keys("bbull", [("16:04", 499, -171, 0, "retreat"), ("16:14", 446, 355, 10, "retreat"), ("16:32", 746, 955, 30, "retreat"), ("16:33", 746, 955, 30, "hidden")])
+note_keys("bdrag", [("16:01", 436, -303, 60, "retreat")]); by_road("bdrag", "16:03", (655, -11), "retreat"); by_road("bdrag", "16:05", (854, 248), "retreat")
+by_road("bdrag", "16:07", (1159, 348), "retreat"); by_road("bdrag", "16:09", (1400, 464), "retreat"); note_keys("bdrag", [("16:10", 1400, 464, 60, "hidden")])
+note_keys("u27", [("16:00", 136, -450, 70, "column"), ("16:05", 396, -340, 70, "column"), ("16:06", 406, -325, 70, "line")])
+note_keys("utr1", [("16:00", -44, -350, 65, "line"), ("16:10", 186, -295, 65, "line"), ("16:20", 366, -255, 65, "line")])
+note_keys("ufh", [("15:57", -24, -100, 80, "hidden"), ("15:58", -24, -100, 80, "column"), ("16:00", -24, -100, 80, "column"), ("16:02", 171, -69, 80, "charge"),
+                  ("16:03", 161, -71, 80, "rout", 5), ("16:10", 106, -77, 80, "hidden")])
+note_keys("umr2", [("16:02", 96, -80, 80, "column"), ("16:03", 106, -77, 80, "skirmish"), ("16:11", 136, -70, 80, "firing", 420), ("16:13", 136, -70, 300, "skirmish"),
+                   ("16:25", -54, 15, 300, "skirmish"), ("16:40", -274, 85, 300, "skirmish"), ("16:45", -274, 85, 300, "line")])
+note_keys("itec", [("16:02", 216, -67, 205, "firing"), ("16:12", 216, -67, 205, "firing", 185), ("16:13", 216, -67, 0, "retreat"), ("16:25", 186, 275, 0, "retreat"), ("16:26", 186, 275, 0, "hidden")])
+note_keys("utr2", [("16:00", -109, -215, 65, "line"), ("16:03", -109, -215, 65, "line"), ("16:07", 76, -105, 70, "firing"), ("16:12", 76, -105, 70, "firing", 245), ("16:13", 76, -105, 70, "line")])
+note_keys("iosh", [("16:05", -184, 50, 200, "skirmish"), ("16:08", -194, -55, 190, "skirmish"), ("16:12", -194, -55, 190, "firing"), ("16:16", -184, 50, 200, "skirmish"),
+                   ("16:40", -184, 50, 200, "skirmish", 285), ("16:41", -184, 50, 0, "retreat"), ("16:55", -234, 415, 0, "retreat"), ("16:56", -234, 415, 0, "hidden")])
+note_keys("uking", [("16:08", -272, -367, 65, "line"), ("16:16", -184, -275, 65, "line")])
+note_keys("usim", [("16:28", -701, 56, 25, "line"), ("16:40", -554, 185, 40, "line")])
+# The light company, cut off on the right: ten fall, fifteen slip away, and about twenty give up on the road.
+note_keys("b41lt", [("16:01", 334, -167, 250, "skirmish"), ("16:20", 334, -167, 250, "skirmish", 35)])
+regroup("b41lt", "16:20", 20)
+note_keys("b41lt", [("16:21", 334, -167, 60, "retreat"), ("16:27", 716, 140, 60, "retreat"), ("16:28", 716, 140, 60, "surrender")])
+# Half past four: Payne and about sixty men ride off after Procter.
+note_keys("umr1", [("16:30", 496, -255, 245, "line")]); regroup("umr1", "16:30", 417)
+note_keys("upayne", [("16:29", 496, -255, 60, "hidden"), ("16:30", 496, -255, 60, "column")])
+by_road("upayne", "16:32", (655, -11)); by_road("upayne", "16:34", (854, 248)); by_road("upayne", "16:36", (1159, 348)); by_road("upayne", "16:38", (1400, 464))
+note_keys("upayne", [("16:39", 1400, 464, 60, "hidden")])
+
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
     if carried(id, "state") != "hidden" and sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
