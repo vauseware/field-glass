@@ -7,7 +7,7 @@
 # nomination's prose, within 250 to 500 m, and labelled "about here". Wemrock Brook, the Middle Ravine and the reach of
 # Weamaconk Creek east of the bridge are traced from the DEM. Strengths are Lender and Stone's (Fatal Sunday, 2016) as
 # tabulated in Wikipedia's Monmouth order of battle; the British company figures are disputed, so treat them as ±10%.
-import json, math, re
+import heapq, json, math, re
 HERE = "battles/monmouth/"
 LAT0, LON0 = 40.2740, -74.3080
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320  # tools/fetch_terrain.py's metres per degree
@@ -61,8 +61,27 @@ WEAMACONK = [(-4100, 2550), (-3300, 1400)] + [M(*p) for p in WEAMACONK_LL] + wea
 MCGELLAIRDS = [(-4100, 2560), (-2800, 2200)] + [M(*p) for p in MCGELLAIRDS_LL] + [(4500, 1050)]
 WEMROCK = [P['west_ravine'], (-1631, -484), (-1451, -664), (-1181, -862), (-1114, -889), (-934, -902), (-731, -1001), (-659, -1091), (-592, -1271), (-439, -1424), (-259, -1492),
            (34, -1519), (97, -1546), (169, -1766), (124, -1946), (128, -2036), (169, -2126)]
-# The Middle Ravine: from the valley head 620 m south of the Craig house down to Wemrock Brook's bottom
-MIDDLE = thin(valley((850, -550), (0, -25), 30, window=150, stop=lambda zz, p: zz < 33.5), 3)
+# The Middle Ravine: from the valley head 620 m south of the Craig house down to Wemrock Brook's bottom, the way water
+# runs: steepest descent on the grid with its closed hollows filled (priority flood), so a small pit does not stop it.
+def flow(seed, stop):
+    F, seen, pq = list(T["z"]), [False] * (COLS * COLS), []
+    for i in range(COLS * COLS):
+        r, c = divmod(i, COLS)
+        if r in (0, COLS - 1) or c in (0, COLS - 1): heapq.heappush(pq, (F[i], i)); seen[i] = True
+    while pq:
+        h, i = heapq.heappop(pq); r, c = divmod(i, COLS)
+        for j in (i - COLS - 1, i - COLS, i - COLS + 1, i - 1, i + 1, i + COLS - 1, i + COLS, i + COLS + 1):
+            if 0 <= j < COLS * COLS and abs(j % COLS - c) <= 1 and not seen[j]:
+                seen[j] = True; F[j] = max(F[j], h + 0.001); heapq.heappush(pq, (F[j], j))
+    i = int((HALF - seed[1]) / SP) * COLS + int((seed[0] + HALF) / SP); pts = []
+    while True:
+        r, c = divmod(i, COLS); pts.append((round(-HALF + (c + 0.5) * SP), round(HALF - (r + 0.5) * SP)))
+        if stop(T["z"][i]): return pts
+        nxt = min((j for j in (i - COLS - 1, i - COLS, i - COLS + 1, i - 1, i + 1, i + COLS - 1, i + COLS, i + COLS + 1)
+                   if 0 <= j < COLS * COLS and abs(j % COLS - c) <= 1), key=lambda j: F[j])
+        assert F[nxt] < F[i], "the flow path stopped"
+        i = nxt
+MIDDLE = thin(flow((850, -550), lambda zz: zz < 33.5), 4)
 def label_on(pts, off=90):  # a label at a line's middle, along it and `off` metres to its south-east side
     i = len(pts) // 2; a, b = sorted((pts[i - 1], pts[i + 1])); ux, uy = (b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)
     return dict(at=[round(pts[i][0] + off * uy), round(pts[i][1] - off * ux)], rot=round(math.degrees(math.atan2(uy, ux))))
@@ -437,7 +456,7 @@ battle = dict(
         "Garry Wheeler Stone, <a href='https://continentalline.org/CL/?p=1113' target='_blank'>What really happened at the Battle of Monmouth</a> (1995): the Dividing Brook crossed about half past twelve, ten guns a side, Greene on Combs Hill about three, Cilley against the 42nd, the heat 'would reach 96°F', the withdrawal about eleven. Jim Piecuch's review of <i>Fatal Sunday</i>, <i>Michigan War Studies Review</i> (2017): the British company strengths are inaccurate, the Washington-Lee meeting less harsh than tradition.",
         "Michael Adelberg, <a href='https://www.monmouthhistory.org/250' target='_blank'>Dead and wounded after the Battle of Monmouth</a>, Monmouth County Historical Association: the burials, the wounded left at the court house, the heat deaths. <i>Journal of the American Revolution</i>, 'Did Charles Lee disobey Washington's attack order at Monmouth?' (2024): the 27 June and pre-dawn times, Grayson's 1,500 at daylight, the court martial. <i>American Heritage</i>, 'Monmouth' (August 1976): Washington's report.",
         "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m; Freehold borough and the modern roads are left as the DEM shows them. Anchors from OpenStreetMap (ODbL) and GNIS: Englishtown, Tennent church, the Perrine, Sutfin and Craig houses, the hill points, the park's Molly Pitcher well and its Washington-meets-Lee trail, Veterans Park, the Hall of Records. Sunrise and sunset from the NOAA solar formulae for Freehold, local apparent time.",
-        "What is reconstructed: the hedgerow, the Parsonage, the Point of Woods, the 1778 bridge, the Rhea farm and Ker's house are placed from the nomination's prose, within 250 to 500 m, and labelled 'about here'. Wemrock Brook and the Middle Ravine, a branch of it, are traced from the DEM, which puts the ravine on a diagonal from the Craig farm toward the brook rather than north-south; OpenStreetMap's Wemrock Brook points did not match the valley and were not used. Of the two 'east ravines' in the sources, this plan takes the driving tour's East Morass on Weamaconk Creek at Veterans Park, since the vanguard's road and Scott's retreat 'south-west across the Spotswood Middle Brook' both cross it; the nomination's McGellaird's Brook reading would put the retreat north of the road where only Jackson's detachment was. Of the two sites for the meeting with Lee, 700 m apart, this plan takes the park's trail on the Rhea farm over the nomination's plaque at the bridge. Every afternoon clock time is Wikipedia's or inferred; the witnesses gave durations. The two-day prelude, Knyphausen's division, Morgan's riflemen at Richmond Mills and the rejoining on 29 June are off the map. Combs Hill's guns stand on the DEM's summit, 60 m south of the GNIS point. Oswald's twelve guns are drawn as eight with the column and the four that stood with the rearguard. Cilley's battalion is drawn apart from the brigades it was picked from. Scott's detachment is drawn whole in the afternoon's forward screen, where Lender and Stone have about 720 of it.",
+        "What is reconstructed: the hedgerow, the Parsonage, the Point of Woods, the 1778 bridge, the Rhea farm and Ker's house are placed from the nomination's prose, within 250 to 500 m, and labelled 'about here'. Wemrock Brook and the Middle Ravine, a branch of it, are traced from the DEM, which puts the ravine on a diagonal from the Craig farm south-west to the brook rather than north-south; OpenStreetMap's Wemrock Brook points did not match the valley and were not used. Of the two 'east ravines' in the sources, this plan takes the driving tour's East Morass on Weamaconk Creek at Veterans Park, since the vanguard's road and Scott's retreat 'south-west across the Spotswood Middle Brook' both cross it; the nomination's McGellaird's Brook reading would put the retreat north of the road where only Jackson's detachment was. Of the two sites for the meeting with Lee, 700 m apart, this plan takes the park's trail on the Rhea farm over the nomination's plaque at the bridge. Every afternoon clock time is Wikipedia's or inferred; the witnesses gave durations. The two-day prelude, Knyphausen's division, Morgan's riflemen at Richmond Mills and the rejoining on 29 June are off the map. Combs Hill's guns stand on the DEM's summit, 60 m south of the GNIS point. Oswald's twelve guns are drawn as eight with the column and the four that stood with the rearguard. Cilley's battalion is drawn apart from the brigades it was picked from. Scott's detachment is drawn whole in the afternoon's forward screen, where Lender and Stone have about 720 of it.",
     ],
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1)
