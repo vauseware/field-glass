@@ -4,7 +4,7 @@
   "name": "Lexington and Concord, 19 Apr 1775",
   "date": "1775-04-19",
   "war": "American Revolutionary War",
-  "runtime": 1249
+  "runtime": 1276
  },
  {
   "id": "bunker-hill",
@@ -32,7 +32,7 @@
   "name": "Germantown, 4 Oct 1777",
   "date": "1777-10-04",
   "war": "American Revolutionary War",
-  "runtime": 567
+  "runtime": 580
  },
  {
   "id": "monmouth",
