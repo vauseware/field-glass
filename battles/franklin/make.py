@@ -228,7 +228,7 @@ OOB = [
     ("scovill", "union", "Battery A", "Battery A, 1st Ohio Light Artillery", "Lt. Charles W. Scovill (wounded)", "artillery", 100, G(4)),
     ("cockerill", "union", "Battery D", "Battery D, 1st Ohio Light Artillery, 3-inch rifles in Fort Granger", "Capt. Giles J. Cockerill", "artillery", 100, G(4)),
     # Wilson's cavalry: only Croxton's brigade is on the map
-    ("croxton", "union", "Croxton", "Croxton's cavalry brigade: 8th Iowa, 4th Kentucky Mounted Infantry, 2nd Michigan, 1st Tennessee", "Brig. Gen. John T. Croxton", "cavalry", 1000, dict(ranks=4)),
+    ("croxton", "union", "Croxton", "Croxton's cavalry brigade: 8th Iowa, 4th Kentucky Mounted Infantry, 2nd Michigan, 1st Tennessee", "Croxton", "cavalry", 1000, dict(ranks=4)),
 
     # Army of Tennessee, Hood. Stewart's Corps: Loring's division
     ("scott", "confederate", "Scott", "Scott's brigade of Loring's division", "Brig. Gen. Thomas M. Scott (wounded)", "infantry", 880, dict(ranks=4)),
@@ -243,7 +243,7 @@ OOB = [
     ("sears", "confederate", "Sears", "Sears's brigade of French's division", "Brig. Gen. Claudius W. Sears", "infantry", 700, dict(ranks=4)),
     # Cheatham's Corps: Cleburne's division (Smith's brigade was guarding the trains)
     ("govan", "confederate", "Govan", "Govan's brigade of Cleburne's division", "Brig. Gen. Daniel C. Govan", "infantry", 1050, dict(ranks=4)),
-    ("granbury", "confederate", "Granbury", "Granbury's Texas brigade of Cleburne's division", "Brig. Gen. Hiram B. Granbury (killed)", "infantry", 900, dict(ranks=4)),
+    ("granbury", "confederate", "Granbury", "Granbury's brigade of Cleburne's division", "Brig. Gen. Hiram B. Granbury (killed)", "infantry", 900, dict(ranks=4)),
     ("lowrey", "confederate", "Lowrey", "Lowrey's brigade of Cleburne's division", "Brig. Gen. Mark P. Lowrey", "infantry", 1050, dict(ranks=4)),
     # Brown's division
     ("gordon", "confederate", "Gordon", "Gordon's (Vaughan's) brigade of Brown's division", "Brig. Gen. George W. Gordon (captured)", "infantry", 900, dict(ranks=4)),
@@ -261,14 +261,14 @@ OOB = [
     ("brantley", "confederate", "Brantley", "Brantley's brigade of Johnson's division", "Brig. Gen. William F. Brantley", "infantry", 750, dict(ranks=3)),
     ("clayton", "confederate", "Clayton", "Clayton's division: Stovall's, Gibson's and Holtzclaw's brigades, up after 24 miles and not engaged", "Maj. Gen. Henry D. Clayton", "infantry", 2000, dict(ranks=4)),
     # The two batteries that came up with the infantry
-    ("guibor1", "confederate", "Guibor", "A section of Guibor's Missouri battery, between Loring and Walthall", "Capt. Henry Guibor", "artillery", 50, G(2)),
-    ("guibor2", "confederate", "Guibor", "A section of Guibor's Missouri battery, between Walthall and French", "Capt. Henry Guibor", "artillery", 50, G(2)),
-    ("guibor3", "confederate", "Guibor", "A section of Guibor's Missouri battery, between French and Cheatham", "Capt. Henry Guibor", "artillery", 50, G(2)),
+    ("guibor1", "confederate", "Guibor", "A section of Guibor's Missouri battery, between Loring and Walthall", "Guibor", "artillery", 50, G(2)),
+    ("guibor2", "confederate", "Guibor", "A section of Guibor's Missouri battery, between Walthall and French", "Guibor", "artillery", 50, G(2)),
+    ("guibor3", "confederate", "Guibor", "A section of Guibor's Missouri battery, between French and Cheatham", "Guibor", "artillery", 50, G(2)),
     ("presstman", "confederate", "2nd battery", "A second battery of six guns (Presstman's; the name is uncertain), with Cheatham", "", "artillery", 150, G(6)),
     # Forrest's cavalry on the flanks, fighting on foot
-    ("rucker", "confederate", "Rucker", "Rucker's brigade of Chalmers's division", "Col. Edmund W. Rucker", "cavalry", 800, dict(ranks=3)),
-    ("biffle", "confederate", "Biffle", "Biffle's brigade, with part of Dibrell's, of Chalmers's division", "Col. Jacob B. Biffle", "cavalry", 700, dict(ranks=3)),
-    ("buford", "confederate", "Buford", "Buford's division, Bell's and Crossland's brigades, dismounted between Loring's right and the river", "Brig. Gen. Abraham Buford", "cavalry", 1500, dict(ranks=4)),
+    ("rucker", "confederate", "Rucker", "Rucker's brigade of Chalmers's division", "Rucker", "cavalry", 800, dict(ranks=3)),
+    ("biffle", "confederate", "Biffle", "Biffle's brigade, with part of Dibrell's, of Chalmers's division", "Biffle", "cavalry", 700, dict(ranks=3)),
+    ("buford", "confederate", "Buford", "Buford's division, Bell's and Crossland's brigades, dismounted between Loring's right and the river", "Buford", "cavalry", 1500, dict(ranks=4)),
 ]
 BASE = {row[0]: row for row in OOB}
 assert len(BASE) == len(OOB)
@@ -482,7 +482,7 @@ fight("burdick", A("16:40"), A("21:00"))
 fight("mitchell", A("16:30"), A("19:00"))
 # Brown's and Cleburne's brigades stay in the ditch of the main works until nine, the two lines in places a few rods
 # apart; Cleburne's and French's men come at the salient by the gin again and again
-for id, loss in (('granbury', 400), ('govan', 400), ('lowrey', 350), ('gordon', 250), ('gist', 450), ('strahl', 350), ('jcarter', 350)):
+for id, loss in (('granbury', 460), ('govan', 540), ('lowrey', 540), ('gordon', 150), ('gist', 360), ('strahl', 240), ('jcarter', 250)):
     fight(id, A("16:27"), A("21:00"), loss=loss)
 for id, loss in (('reilly', 89), ('reilly2', 114), ('strickland', 138), ('opdycke', 206), ('moore', 122)):
     fight(id, A("16:30"), A("21:00"), loss=loss)
@@ -597,10 +597,10 @@ CHAPTERS = [
     (A("16:30"), "The break at the Carter house", "The fugitives and Cleburne's and Brown's men pour through the gap left for the wagons in the pike and over the works on both sides of it. East of the pike the 1st Kentucky's gunners are driven from their four guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment by the Carter buildings, and the 20th Ohio's guns are overrun for a time. Opdycke's brigade charges from behind the Carter house across the pike, and Reilly's second line, the 12th and 16th Kentucky with the 8th Tennessee and the 175th Ohio, goes into the breach east of it. The fighting is hand to hand. Every Confederate inside the works east of the pike is killed or taken, Gordon among the prisoners, and the Kentucky battery's guns are worked again by volunteers.", [-320, 1060], 900, 10, "about 4.30 PM"),
     (A("16:45"), "The hedge and the railroad cut", "Loring's division comes against Stiles and Casement in three lines. The first is stopped at the Osage orange hedge, and part of the second reaches the 128th Indiana's works and plants a colour there; the bearer is killed. By the railroad cut the 120th Indiana is enfiladed. The guns on the knoll and in Fort Granger cross their fire on Stewart's men, and Scott is disabled by a shell. Walthall's line reaches the abatis just east of the pike, and Quarles is wounded. John Adams rides at Casement's works; his horse falls astride the parapet and he dies there. Casement's brigade loses 19 men. The sun sets at a quarter to five.", [200, 840], 1600, 20, None),
     (A("17:00"), "Bate on the Carter's Creek pike", "Bate's division has marched round the hills by the left, about a mile farther than Brown, and strikes about five, almost dark. His right passes Lane's empty barricade to the works where Gist's and Carter's men already lie, his centre hits Moore's thin line, and his left, beyond the Carter's Creek pike, laps round Kimball's line and stops 150 yards short. Two companies of the 183rd Ohio in Moore's centre give way, and Moore fills the gap. Colours are planted twice on the 23rd Michigan's works. Tod Carter, of T. B. Smith's staff, is shot about 500 feet from his father's house. To the north Chalmers's dismounted cavalry come within sixty yards of Kimball's works and go no farther.", [-950, 1050], 1800, 20, "about 5 PM"),
-    (A("17:15"), "The cotton gin", "At the salient by the Carter cotton gin, Cleburne's division, and French's and Walthall's men on its right, come at the works again and again; the 100th Ohio, 250 men, counts six distinct charges. The 6th Ohio's two guns there fire some 550 rounds, and a gunner kills a man in the embrasure with an axe. Cleburne is killed a few rods from the works, and Granbury with him. Cockrell's Missouri brigade loses 419 of its 696 men. An hour after the fight began, Stiles's front is clear. It is dark.", [-200, 960], 900, 30, None),
+    (A("17:15"), "The cotton gin", "At the salient by the Carter cotton gin, Cleburne's division, and French's and Walthall's men on its right, come at the works again and again; the 100th Ohio, 250 men, counts six distinct charges. The 6th Ohio's two guns there fire some 550 rounds, and a gunner kills a man in the embrasure with an axe. Cleburne is killed a few rods from the works, and Granbury is killed too. Cockrell's Missouri brigade loses 419 of its 696 men. An hour after the fight began, Stiles's front is clear. It is dark.", [-200, 960], 900, 30, None),
     (A("18:45"), "Johnson's Division, in the dark", "S. D. Lee puts it about an hour after dark: Johnson's division comes up behind Cheatham's line and goes in west of the Carter house against Strickland's and Moore's works, Deas's, Manigault's, Sharp's and Brantley's brigades. Sharp's men take three stands of colours; Brantley's, under a severe enfilade, lose most. Deas and Manigault are wounded. It is thrown back after a single assault. In the ditch in front of the works Brown's division has no general officer left, and in places the two lines are three or four rods apart. The men in the ditch load and pass up muskets to those who fire.", [-600, 950], 1500, 30, None),
     (A("21:00"), "Nine o'clock", "About nine the firing dies. The Fourth Corps journal counted four vigorous assaults and six or seven weak attempts by seven; others counted eleven or thirteen. Most of the batteries have gone back over the river since seven. Cleburne, Adams, Gist, Granbury and Strahl are dead and Carter is dying; Brown, Cockrell, Deas, Manigault, Quarles, Scott and Sharp are wounded, and Gordon is a prisoner. Stanley was shot through the neck at the centre. Off the map to the east, Wilson's cavalry has driven Jackson's division back over the Harpeth by seven.", [-320, 1000], 2000, 60, "about 9 PM"),
-    (B("00:00"), "Over the Harpeth", "At twelve the army leaves its works. Cox's division crosses by the railroad bridge and Ruger's by the wagon bridge below it; of the Fourth Corps, Wagner's division goes first and Kimball's after it. Skirmishers stay in the works an hour longer. The picket line is over by half past two and the bridges are fired, and by three every Union soldier is off the south bank. Wood's division waits on the north bank as the rear guard, and Schofield's column is inside the works at Nashville by noon. The Union lost 2,326, nearly half of them missing from the two outpost brigades. Hood put his own loss at 4,500; Schofield, from the burials and the hospitals, at 6,252.", [350, 1900], 3000, 60, "midnight"),
+    (B("00:00"), "Over the Harpeth", "At twelve the army leaves its works. Cox's division crosses by the railroad bridge and Ruger's by the wagon bridge below it; of the Fourth Corps, Wagner's division goes first and Kimball's after it. Skirmishers stay in the works an hour longer. The picket line is over by half past two and the bridges are fired, and by three every Union soldier is off the south bank. Wood's division waits on the north bank as the rear guard, and Schofield's column is inside the works at Nashville by noon. The Union lost 2,326, nearly half of them missing, most from the two outpost brigades. Hood put his own loss at 4,500; Schofield, from the burials and the hospitals, at 6,252.", [350, 1900], 3000, 60, "midnight"),
 ]
 events = [dict(t=t, title=a, text=b, at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
@@ -612,7 +612,7 @@ for e in events:  # without `when` the card speaks the nearest hour (app.js chap
 assert len(events) == 12 and [sec(e["t"]) for e in events] == sorted(sec(e["t"]) for e in events)
 
 OUTCOME = {"result": "Hood's assault failed; Schofield held his works until midnight and withdrew over the Harpeth to Nashville", "losses": [
-    ["union", "2,326 by Schofield's return: 189 killed, 1,033 wounded, 1,104 missing, nearly half of them from Lane's and Conrad's brigades. Modern work suggests the killed were undercounted. Stanley wounded."],
+    ["union", "2,326 by Schofield's return: 189 killed, 1,033 wounded, 1,104 missing, nearly half the loss, most of them from Lane's and Conrad's brigades. Modern work suggests the killed were undercounted. Stanley wounded."],
     ["confederate", "4,500 killed, wounded and prisoners by Hood's report; 6,252 by Schofield's count of 1,750 buried, 3,800 wounded in hospital and 702 prisoners; 4,220 killed and wounded by the army's medical director. Cleburne, Adams, Gist, Granbury and Strahl killed, Carter mortally wounded, Gordon captured; 33 colours taken."]],
     "note": "Most of the battle was fought in dusk and dark: the sun set at 4.46 by local time, with no moon. Hood used two batteries."}
 SOURCES = [
@@ -625,7 +625,7 @@ SOURCES = [
 ]
 
 battle = dict(
-    id="franklin", name="Battle of Franklin", date="1864-11-30", dateText="30 November 1864", place="Franklin, Williamson County, Tennessee",
+    id="franklin", name="Battle of Franklin", date="1864-11-30", dateText="30 November 1864", place="Franklin, Tennessee",
     origin=dict(lat=LAT0, lon=LON0), extent=2 * EDGE, start=START, end=END, sunrise="06:52", sunset="16:46", speed=60, menPerDot=10,
     water=WATER, terrainExaggeration=2, contourInterval=3, smoke=1.1, trees=dict(density=0.0004), fields=FIELDS,
     wind=dict(x=0.5, y=0.3), view=dict(x=0, y=0, width=6000),
