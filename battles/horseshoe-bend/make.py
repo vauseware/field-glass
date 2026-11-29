@@ -126,8 +126,8 @@ OOB = [
     ("hammond", "american", "Hammond", "Hammond's rangers, on the bank opposite the upper end of the wall", "Capt. Eli Hammond", "riflemen", 50, LOOSE),
     ("russell", "american", "Russell's spies", "Russell's company of spies, part of whom crossed with the Cherokee", "Capt. William Russell", "riflemen", 50, LOOSE),
     ("bean", "american", "Bean", "Lt. Bean's forty men, sent to the island", "Lt. Jesse Bean", "riflemen", 40, LOOSE),
-    ("cherokee_x", "american", "Cherokee (crossing)", "The Cherokee who swam for the canoes and crossed into the bend", "Col. Gideon Morgan; Maj. John Walker", "riflemen", 200, LOOSE),
-    ("cherokee", "american", "Cherokee", "The Cherokee regiment on the south bank", "Col. Richard Brown", "riflemen", 300, LOOSE),
+    ("cherokee_x", "american", "Cherokee (crossing)", "The Cherokee who swam for the canoes and crossed into the bend", "Col. Gideon Morgan; Capt. Kerr, among the first over", "riflemen", 200, LOOSE),
+    ("cherokee", "american", "Cherokee", "The Cherokee regiment on the south bank", "Col. Richard Brown; Maj. John Walker (the record does not say which party each was with)", "riflemen", 300, LOOSE),
     ("creeks", "american", "Lower Creeks", "The Lower Creek allies", "Maj. William McIntosh", "riflemen", 100, LOOSE),
     # The Red Sticks, about 1,000 from six towns. The record gives no place or number for any town's warriors: the
     # split and the places are the replay's, so the units carry the town names only as a drawing convenience.
@@ -275,12 +275,15 @@ for id in ("cherokee", "creeks", "bean", "hammond", "brown", "dyer_bank"): fire(
 lose("creeks", "15:30", 16)
 
 # ---- 15:30 to 18:15: the last stand under the bluff. The flag is fired on; a gun is brought up to little effect;
-# torches are thrown down the steeps and the brush burns ----
-fire("newyaucau", "15:32", "16:45")
-mv("allison", "15:30", "15:40", (-360, -70), h=225, state="firing"); at("allison", "16:45", state="line")
-mv("us39", "15:30", "15:45", (-420, -320), h=355, state="firing"); at("us39", "16:45", state="line")
+# torches are thrown down the steeps and the brush burns. The firing goes on until darkness [CLR p.24; J-BLO]: the last
+# party and the two units at the bluff fire until 18:15, and all is quiet by 18:45 ----
+at("newyaucau", "15:32", state="firing")
+mv("allison", "15:30", "15:40", (-360, -70), h=225, state="firing")
+mv("us39", "15:30", "15:45", (-420, -320), h=355, state="firing")
 walk("guns", "15:35", (-120, 120), (-260, -40), kmh=2.5, h=230, state="line"); fire("guns", "16:10", "16:35")
-down_to("newyaucau", "16:45", 0.4); down_to("newyaucau", "18:00", 0.13); down_to("newyaucau", "18:30", 0)
+down_to("newyaucau", "16:45", 0.4); down_to("newyaucau", "18:00", 0.13)
+for id in ("newyaucau", "allison", "us39"): at(id, "18:15", state="line")
+down_to("newyaucau", "18:30", 0)
 for id in RS_BANK:
     if id != "newyaucau": down_to(id, "18:30", 0)
 for id in RS_BANK: at(id, "18:35", state="hidden")
@@ -331,7 +334,7 @@ CHAPTERS = [
     ("12:30", "The storm", "Jackson decides to take the works by storm. His men have waited impatiently for the order and hail it with cheers; a drum roll sends them forward. The 39th, led by Colonel Williams and Major Montgomery, goes at the centre with the advance guard. Bunch's companies are on the right, and Gordon's spies and McMurry's company on the left. For a few minutes they fight muzzle to muzzle through the port-holes, and many of the Red Sticks' balls are welded to the bayonets. Montgomery leaps onto the wall, calls on his men to follow, and falls dead with a bullet in his head. Ensign Sam Houston takes a barbed arrow in the thigh. Then the troops are over. The park gives the time; no report does, and Carroll's map notes would put it about an hour later.", [40, 170], 700, 12, "about 12:30"),
     ("13:00", "Over the wall", "The Red Sticks leave the wall. Some hide in the brush and timber that lie thick over the peninsula; others leap down the banks and hide along the cliffs. The heaviest fighting moves to the high ground in the middle of the peninsula as the Cherokee come up from the burning town. Not one, Lossing writes, asks for quarter. The 39th has lost 17 killed and 55 wounded by Jackson's return, among them Lieutenants Moulton and Somerville killed.", [-150, -150], 1300, 30, None),
     ("14:00", "The river", "The Red Sticks try to cross the river at every point of the bend, and, Coffee writes, not one escapes. Those who swim for the island are sunk by Bean's men before they reach its bank. Hammond's rangers on the far shore kill a large share of those later found dead under the bank; Quartermaster Haskell fires at least fifty rounds with them. Coffee puts the Red Sticks buried under the water at 250 to 300.", [-200, -250], 2000, 60, None),
-    ("15:30", "Under the bluff", "The heaviest fighting ends about half past three, by the park's account, but the firing goes on until dark. A good number have taken refuge under the river bluffs. Jackson sends the interpreter forward with a flag; he is fired on and badly wounded in the breast. A cannon is brought up, to little effect. Jackson calls for volunteers, and Houston is the first to step out; he takes two bullets in the shoulder. The record does not fix the place: this replay puts it under the west bluff, within 300 m.", [-360, -150], 900, 60, "around 3:30"),
+    ("15:30", "Under the bluff", "The heaviest fighting ends about half past three, by the park's account, but the firing goes on until dark. A good number have taken refuge under the river bluffs. Jackson sends the interpreter forward with a flag; he is fired on and badly wounded in the breast. A cannon is brought up, to little effect. Jackson calls for volunteers, and Houston is the first to step out; he takes two bullets in the shoulder. The record does not fix the place: this replay puts it under the west bluff, within 300 m.", [-360, -150], 900, 120, "around 3:30"),
     ("18:15", "Darkness", "Lighted torches are thrown down the steeps and the brush catches. The battle, Jackson writes, went on with severity for about five hours, until the darkness of the night suspended it; 'it was dark before we finished killing them,' he tells his wife. The sun sets at 6:16. Menawa, wounded seven times, lies among the dead and gets away by canoe after dark.", [-330, -150], 1200, 60, "sunset, about 6:15"),
     ("19:00", "The count", "Coffee joins the main army at seven, having marched round by Newyaucau and crossed above the bend. Officers count 557 Red Sticks dead on the peninsula, and Coffee puts 250 to 300 more in the river. Jackson thinks not more than twenty escaped; the park says about 200 of the thousand lived. About 350 women and children are taken. Jackson's loss is 26 white men killed and 107 wounded, 18 Cherokee killed and 36 wounded, and 5 friendly Creeks killed and 11 wounded. 'I lament that two or three women and children were killed by accident,' he writes; later writers say more were. On 9 August the Treaty of Fort Jackson ends the Creek War, and the Creeks cede over 20 million acres.", [150, 250], 2000, 30, "7 PM"),
 ]

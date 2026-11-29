@@ -573,7 +573,7 @@
      "state": "firing"
     },
     {
-     "t": "16:45",
+     "t": "18:15",
      "x": -420,
      "y": -320,
      "state": "line"
@@ -1173,7 +1173,7 @@
      "state": "firing"
     },
     {
-     "t": "16:45",
+     "t": "18:15",
      "x": -360,
      "y": -70,
      "state": "line"
@@ -2669,7 +2669,7 @@
    "side": "american",
    "name": "The Cherokee who swam for the canoes and crossed into the bend",
    "short": "Cherokee (crossing)",
-   "commander": "Col. Gideon Morgan; Maj. John Walker",
+   "commander": "Col. Gideon Morgan; Capt. Kerr, among the first over",
    "type": "riflemen",
    "strength": 200,
    "keys": [
@@ -2841,7 +2841,7 @@
    "side": "american",
    "name": "The Cherokee regiment on the south bank",
    "short": "Cherokee",
-   "commander": "Col. Richard Brown",
+   "commander": "Col. Richard Brown; Maj. John Walker (the record does not say which party each was with)",
    "type": "riflemen",
    "strength": 300,
    "keys": [
@@ -3170,7 +3170,6 @@
      "t": "16:45",
      "x": -470,
      "y": -160,
-     "state": "line",
      "strength": 60
     },
     {
@@ -3178,6 +3177,12 @@
      "x": -470,
      "y": -160,
      "strength": 20
+    },
+    {
+     "t": "18:15",
+     "x": -470,
+     "y": -160,
+     "state": "line"
     },
     {
      "t": "18:30",
@@ -3703,7 +3708,7 @@
     -150
    ],
    "view": 900,
-   "speed": 60,
+   "speed": 120,
    "when": "around 3:30"
   },
   {
