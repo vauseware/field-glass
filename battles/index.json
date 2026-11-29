@@ -140,6 +140,13 @@
   "runtime": 1563
  },
  {
+  "id": "chancellorsville",
+  "name": "Chancellorsville, 2–3 May 1863",
+  "date": "1863-05-02",
+  "war": "Civil War",
+  "runtime": 1416
+ },
+ {
   "id": "gettysburg",
   "name": "Gettysburg, 1–3 Jul 1863",
   "date": "1863-07-01",
