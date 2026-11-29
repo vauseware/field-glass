@@ -158,29 +158,29 @@ for f in WATER_LABELS: assert wet(f["at"]), (f["name"], f["at"], "a water's name
 # ---- order of battle: (id, side, short, name, commander, type, strength, extra) ----
 # Brigades. Strengths are the note's: a report's own figure where one exists, else a division's or corps's total shared
 # evenly, which the note marks as an estimate and no caption gives as a count. A battery line counts 25 men to a gun.
-# Brigades that close on the wall at Marye's stand four ranks deep, so that the dozen stopped before it can be told apart.
-DEEP4, R3 = dict(ranks=4), dict(ranks=3)
+# Brigades that close on the wall at Marye's stand six ranks deep, so that the dozen stopped before it can be told apart.
+DEEP6, R3 = dict(ranks=6), dict(ranks=3)
 def guns(n): return dict(guns=n)
 OOB = [
     # Right Grand Division, Sumner. II Corps, Couch
-    ("zook", "union", "Zook", "Zook's brigade of Hancock's division: 53rd Pennsylvania, 27th Connecticut, 66th and 57th New York, 2nd Delaware, 52nd New York", "Col. Samuel K. Zook", "infantry", 1532, DEEP4),
-    ("meagher", "union", "Irish Brigade", "Meagher's Irish Brigade of Hancock's division: 69th, 88th and 63rd New York, 28th Massachusetts, 116th Pennsylvania", "Brig. Gen. Thomas F. Meagher", "infantry", 1415, DEEP4),
-    ("caldwell", "union", "Caldwell", "Caldwell's brigade of Hancock's division: 5th New Hampshire, 7th, 61st and 64th New York, 81st and 145th Pennsylvania", "Brig. Gen. John C. Caldwell (wounded), then Col. George W. von Schack", "infantry", 1987, DEEP4),
-    ("sully", "union", "Sully", "Sully's brigade of Howard's division: 19th Maine, 15th Massachusetts, 1st Minnesota, 34th and 82nd New York, 1st Company Massachusetts Sharpshooters", "Brig. Gen. Alfred Sully", "infantry", 2211, DEEP4),
-    ("owen", "union", "Owen", "Owen's brigade of Howard's division: 69th, 71st, 72nd and 106th Pennsylvania", "Col. Joshua T. Owen", "infantry", 1500, DEEP4),
-    ("hall", "union", "Hall", "Hall's brigade of Howard's division: 19th and 20th Massachusetts, 7th Michigan, 42nd and 59th New York, 127th Pennsylvania", "Col. Norman J. Hall", "infantry", 800, DEEP4),
+    ("zook", "union", "Zook", "Zook's brigade of Hancock's division: 53rd Pennsylvania, 27th Connecticut, 66th and 57th New York, 2nd Delaware, 52nd New York", "Col. Samuel K. Zook", "infantry", 1532, DEEP6),
+    ("meagher", "union", "Irish Brigade", "Meagher's Irish Brigade of Hancock's division: 69th, 88th and 63rd New York, 28th Massachusetts, 116th Pennsylvania", "Brig. Gen. Thomas F. Meagher", "infantry", 1415, DEEP6),
+    ("caldwell", "union", "Caldwell", "Caldwell's brigade of Hancock's division: 5th New Hampshire, 7th, 61st and 64th New York, 81st and 145th Pennsylvania", "Brig. Gen. John C. Caldwell (wounded), then Col. George W. von Schack", "infantry", 1987, DEEP6),
+    ("sully", "union", "Sully", "Sully's brigade of Howard's division: 19th Maine, 15th Massachusetts, 1st Minnesota, 34th and 82nd New York, 1st Company Massachusetts Sharpshooters", "Brig. Gen. Alfred Sully", "infantry", 2211, DEEP6),
+    ("owen", "union", "Owen", "Owen's brigade of Howard's division: 69th, 71st, 72nd and 106th Pennsylvania", "Col. Joshua T. Owen", "infantry", 1500, DEEP6),
+    ("hall", "union", "Hall", "Hall's brigade of Howard's division: 19th and 20th Massachusetts, 7th Michigan, 42nd and 59th New York, 127th Pennsylvania", "Col. Norman J. Hall", "infantry", 800, DEEP6),
     ("skirm", "union", "French's skirmishers", "French's skirmish line: the 4th and 8th Ohio and the 1st Delaware", "Col. John S. Mason", "infantry", 700, {}),
-    ("kimball", "union", "Kimball", "Kimball's brigade of French's division: 14th Indiana, 24th and 28th New Jersey, 4th and 8th Ohio, 7th West Virginia", "Brig. Gen. Nathan Kimball (wounded), then Col. John S. Mason", "infantry", 1500, DEEP4),
-    ("andrews", "union", "Andrews", "Andrews's brigade of French's division: 1st Delaware, 4th and 10th New York, 132nd Pennsylvania", "Col. John W. Andrews (disabled), then Lt. Col. John W. Marshall", "infantry", 1100, DEEP4),
-    ("palmer", "union", "Palmer", "Palmer's brigade of French's division: 14th Connecticut, 108th New York, 130th Pennsylvania", "Col. Oliver H. Palmer", "infantry", 1300, DEEP4),
+    ("kimball", "union", "Kimball", "Kimball's brigade of French's division: 14th Indiana, 24th and 28th New Jersey, 4th and 8th Ohio, 7th West Virginia", "Brig. Gen. Nathan Kimball (wounded), then Col. John S. Mason", "infantry", 1500, DEEP6),
+    ("andrews", "union", "Andrews", "Andrews's brigade of French's division: 1st Delaware, 4th and 10th New York, 132nd Pennsylvania", "Col. John W. Andrews (disabled), then Lt. Col. John W. Marshall", "infantry", 1100, DEEP6),
+    ("palmer", "union", "Palmer", "Palmer's brigade of French's division: 14th Connecticut, 108th New York, 130th Pennsylvania", "Col. Oliver H. Palmer", "infantry", 1300, DEEP6),
     # IX Corps, Willcox
     ("poe", "union", "Poe", "Poe's brigade of Burns's division", "Col. Orlando Poe", "infantry", 1650, {}),
     ("christ", "union", "Christ", "Christ's brigade of Burns's division", "Col. Benjamin Christ", "infantry", 1650, {}),
     ("leasure", "union", "Leasure", "Leasure's brigade of Burns's division", "Col. Daniel Leasure", "infantry", 1650, {}),
-    ("nagle", "union", "Nagle", "Nagle's brigade of Sturgis's division: 2nd Maryland, 6th and 9th New Hampshire, 48th Pennsylvania, 7th and 12th Rhode Island", "Brig. Gen. James Nagle", "infantry", 2700, DEEP4),
-    ("ferrero", "union", "Ferrero", "Ferrero's brigade of Sturgis's division: 21st and 35th Massachusetts, 11th New Hampshire, 51st New York, 51st Pennsylvania", "Brig. Gen. Edward Ferrero", "infantry", 1930, DEEP4),
-    ("hawkins", "union", "Hawkins", "Hawkins's brigade of Getty's division: 10th and 13th New Hampshire, 25th New Jersey, 89th and 103rd New York; the 9th New York stayed on picket", "Col. Rush C. Hawkins", "infantry", 2800, DEEP4),
-    ("harland", "union", "Harland", "Harland's brigade of Getty's division: 8th, 11th, 15th, 16th and 21st Connecticut, 4th Rhode Island", "Col. Edward Harland", "infantry", 2800, DEEP4),
+    ("nagle", "union", "Nagle", "Nagle's brigade of Sturgis's division: 2nd Maryland, 6th and 9th New Hampshire, 48th Pennsylvania, 7th and 12th Rhode Island", "Brig. Gen. James Nagle", "infantry", 2700, DEEP6),
+    ("ferrero", "union", "Ferrero", "Ferrero's brigade of Sturgis's division: 21st and 35th Massachusetts, 11th New Hampshire, 51st New York, 51st Pennsylvania", "Brig. Gen. Edward Ferrero", "infantry", 1930, DEEP6),
+    ("hawkins", "union", "Hawkins", "Hawkins's brigade of Getty's division: 10th and 13th New Hampshire, 25th New Jersey, 89th and 103rd New York; the 9th New York stayed on picket", "Col. Rush C. Hawkins", "infantry", 2800, DEEP6),
+    ("harland", "union", "Harland", "Harland's brigade of Getty's division: 8th, 11th, 15th, 16th and 21st Connecticut, 4th Rhode Island", "Col. Edward Harland", "infantry", 2800, DEEP6),
     # Center Grand Division, Hooker. III Corps, Stoneman
     ("robinson", "union", "Robinson", "Robinson's brigade of Birney's division: 63rd, 68th, 105th, 114th and 141st Pennsylvania, 20th Indiana", "Brig. Gen. John C. Robinson", "infantry", 2300, {}),
     ("ward", "union", "Ward", "Ward's brigade of Birney's division, less the three regiments that charged: 57th and 99th Pennsylvania, 55th New York, 3rd Maine", "Brig. Gen. J. H. Hobart Ward", "infantry", 1500, {}),
@@ -192,14 +192,14 @@ OOB = [
     ("piatt", "union", "Piatt", "Piatt's brigade of Whipple's division", "Brig. Gen. A. Sanders Piatt", "infantry", 1500, {}),
     ("carroll", "union", "Carroll", "Carroll's brigade of Whipple's division", "Col. Samuel S. Carroll", "infantry", 1500, {}),
     # V Corps, Butterfield
-    ("barnes", "union", "Barnes", "Barnes's brigade of Griffin's division: 18th and 22nd Massachusetts, 2nd Maine, 1st Michigan, 13th and 25th New York, 118th Pennsylvania", "Col. James Barnes", "infantry", 2373, DEEP4),
-    ("sweitzer", "union", "Sweitzer", "Sweitzer's brigade of Griffin's division", "Col. Jacob B. Sweitzer", "infantry", 2200, DEEP4),
-    ("stockton", "union", "Stockton", "Stockton's brigade of Griffin's division: 83rd Pennsylvania, 44th New York, 16th Michigan, 12th and 17th New York, 20th Maine", "Col. T. B. W. Stockton", "infantry", 2200, DEEP4),
+    ("barnes", "union", "Barnes", "Barnes's brigade of Griffin's division: 18th and 22nd Massachusetts, 2nd Maine, 1st Michigan, 13th and 25th New York, 118th Pennsylvania", "Col. James Barnes", "infantry", 2373, DEEP6),
+    ("sweitzer", "union", "Sweitzer", "Sweitzer's brigade of Griffin's division", "Col. Jacob B. Sweitzer", "infantry", 2200, DEEP6),
+    ("stockton", "union", "Stockton", "Stockton's brigade of Griffin's division: 83rd Pennsylvania, 44th New York, 16th Michigan, 12th and 17th New York, 20th Maine", "Col. T. B. W. Stockton", "infantry", 2200, DEEP6),
     ("buchanan", "union", "Buchanan", "Buchanan's brigade of regulars, Sykes's division: 3rd, 4th, 12th and 14th U.S.", "Lt. Col. Robert C. Buchanan", "infantry", 1500, {}),
     ("gandrews", "union", "G. L. Andrews", "Andrews's brigade of regulars, Sykes's division: 1st and 2nd, 6th, 7th, 10th, 11th and 17th U.S.", "Maj. George L. Andrews", "infantry", 1400, {}),
     ("warren", "union", "Warren", "Warren's brigade of Sykes's division: 5th, 140th and 146th New York", "Brig. Gen. Gouverneur K. Warren", "infantry", 1400, {}),
-    ("allabach", "union", "Allabach", "Allabach's brigade of Humphreys's division: 123rd, 131st, 133rd and 155th Pennsylvania", "Col. Peter H. Allabach", "infantry", 2300, DEEP4),
-    ("tyler", "union", "Tyler", "Tyler's brigade of Humphreys's division: 91st, 126th, 129th and 134th Pennsylvania", "Brig. Gen. Erastus B. Tyler", "infantry", 2199, DEEP4),
+    ("allabach", "union", "Allabach", "Allabach's brigade of Humphreys's division: 123rd, 131st, 133rd and 155th Pennsylvania", "Col. Peter H. Allabach", "infantry", 2300, DEEP6),
+    ("tyler", "union", "Tyler", "Tyler's brigade of Humphreys's division: 91st, 126th, 129th and 134th Pennsylvania", "Brig. Gen. Erastus B. Tyler", "infantry", 2199, DEEP6),
     # Left Grand Division, Franklin. I Corps, Reynolds
     ("rogers", "union", "Rogers", "Rogers's brigade of Doubleday's division", "Col. William F. Rogers", "infantry", 1400, {}),
     ("phelps", "union", "Phelps", "Phelps's brigade of Doubleday's division", "Col. Walter Phelps", "infantry", 1400, {}),
@@ -404,6 +404,273 @@ COLUMN = {"zook", "meagher", "caldwell", "kimball", "andrews", "palmer", "skirm"
 for id in BASE:
     if id in HIDDEN: appear(id, START, (0, 4600), 200, state="hidden")
     else: p, h = AT_START[id]; appear(id, START, p, h, state="column" if id in COLUMN else "line")
+
+def path_from(id, pts):
+    out = [last(id)] + [tuple(p) for p in pts]
+    return [p for i, p in enumerate(out) if i == 0 or math.dist(p, out[i - 1]) > 5]
+def mv(id, t0, t1, *pts, h=None, state="line", moving="column", **kw):  # from where it stands at t0 to the last point at t1, times spread by distance
+    pts = path_from(id, pts)
+    if len(pts) < 2: return stand(id, t1, state=state, **({"h": h} if h is not None else {}), **kw)
+    d = [0]
+    for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
+    ks = [K(t0, pts[0], h=heading(pts[0], pts[1]), state=moving)]
+    for i in range(1, len(pts) - 1): ks.append(K(fmt(sec(t0) + (sec(t1) - sec(t0)) * d[i] / d[-1]), pts[i], h=heading(pts[i], pts[i + 1])))
+    ks.append(K(t1, pts[-1], h=heading(pts[-2], pts[-1]) if h is None else h, state=state, **kw))
+    keys(id, ks)
+def stand(id, t, **kw): keys(id, [K(t, last(id), **kw)])
+def fight(id, t0, t1, strength=None, h=None, after="line"):  # firing from t0 to t1 where it stands, down to `strength`
+    stand(id, t0, state="firing", **({"h": h} if h is not None else {})); stand(id, t1, state=after, **({"strength": strength} if strength else {}))
+def show(id, t, p, h, state="column"): keys(id, [K(t, p, h=h, state=state)])
+def hide(id, t): stand(id, t, state="hidden")
+def rail(p, d=0):  # the point on the railroad nearest p, moved d metres off it toward the Union side (negative: into the wood behind)
+    best = None
+    for a, b in zip(RAILROAD, RAILROAD[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]; t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+        q = (a[0] + t * dx, a[1] + t * dy); L = math.hypot(dx, dy); n = (dy / L, -dx / L) if dy / L > 0 or (dy == 0 and -dx > 0) else (-dy / L, dx / L)
+        n = n if n[0] > 0 else (-n[0], -n[1])
+        if best is None or math.dist(p, q) < best[0]: best = (math.dist(p, q), (q[0] + d * n[0], q[1] + d * n[1]))
+    return best[1]
+CUT = (-737, -909)  # where the railroad crosses Deep Run on this map: the note's (-807, -745) is +-100 m, and Deep Run's line runs 180 m from it
+UPPER_E, UPPER_W = UPPER_BRIDGES[0][1], UPPER_BRIDGES[0][0]
+MID_E, MID_W = MIDDLE_BRIDGE[1], MIDDLE_BRIDGE[0]
+FRANKLIN_E, FRANKLIN_W = FRANKLIN_BRIDGES[1][1], FRANKLIN_BRIDGES[1][0]
+OFF_FRANKLIN = (650, -200)  # the plain below the bridgehead, clear of the river's bend
+TO_MIDDLE = [(-200, 3000), (-300, 2400), MID_E, MID_W, (-800, 2350)]  # from the Phillips house down the Stafford bank to the bridge at the lower town
+TO_UPPER = [(-700, 3700), UPPER_E, UPPER_W, (-1250, 3420)]
+
+# ---- the south end: Prospect Hill (the note's 3.2) ----
+# Half past eight: Meade's division goes down the river 700 or 800 yards in the fog, turns sharp right over the Bowling
+# Green road, and between nine and ten forms on the rise beyond it: the First Brigade in line, the Second 300 paces
+# behind, the Third by the flank on the left, the batteries between the first two lines.
+ROUTE = [(1700, -1400), (1750, -2050), P['meade_crossing']]
+mv("sinclair", "08:30", "09:30", *ROUTE, (1150, -2100), h=225)
+mv("magilton", "08:35", "09:40", *ROUTE, (1320, -1880), h=225)
+mv("fjackson", "08:40", "09:50", *ROUTE, (1340, -2260), h=225, state="column")
+mv("meade_guns", "08:45", "09:55", *ROUTE, (1230, -2010), h=225)
+# Nine: Gibbon advances on Meade's right and lies down halfway over the field, Taylor in front, Lyle second, Root third.
+mv("taylor", "09:00", "09:40", (450, -1600), h=225)
+mv("lyle", "09:00", "09:40", (556, -1494), h=225)
+mv("root", "09:00", "09:40", (662, -1388), h=225)
+mv("gibbon_guns", "09:00", "09:30", (700, -1740), h=225)
+# About ten the fog lifts and Pelham opens with two guns from the road junction on Meade's left and rear. The Third
+# Brigade faces left; Meade's guns turn on him. He goes about eleven, his ammunition low.
+mv("pelham", "09:40", "10:00", P['pelham_junction'], h=300, state="firing")
+stand("pelham", "11:00", state="line"); mv("pelham", "11:01", "11:25", (1950, -3400), h=20)
+stand("fjackson", "10:05", state="line", h=120)
+fight("meade_guns", "10:05", "11:00", h=120)
+# Doubleday deploys to the left and pushes south half a mile: Rogers on the road, the Iron Brigade by the river.
+mv("rogers", "10:15", "11:35", (1500, -1700), (1800, -2560), h=180)
+mv("phelps", "10:20", "11:35", (1700, -1700), (2050, -2470), h=180)
+mv("gavin", "10:25", "11:40", (1850, -1700), (2300, -2390), h=180)
+mv("meredith", "10:30", "11:45", (1950, -1650), (2200, -2200), (2650, -2290), h=180)
+mv("doubleday_guns", "10:40", "11:40", (1850, -1750), (1950, -2250), h=180)
+# Bernard's cabins: the Union guns turn on the twelve advanced guns, which go back about eleven.
+fight("brock_guns", "10:30", "11:00", 280)
+mv("brock_guns", "11:01", "11:25", (-500, -1750), (-700, -2050), h=45)
+fight("cabins_guns", "10:30", "12:00", 215)
+# About eleven Walker's fourteen guns open on Prospect Hill; the line lies down 600 yards short of the railroad for two
+# hours, the First and Third Brigades side by side, while the guns fight it out. By noon the enemy's guns are silent.
+fight("walker_guns", "11:00", "12:00", 330, h=40)
+fight("meade_guns", "11:00", "12:30", 385, h=225)
+mv("sinclair", "11:00", "11:20", (1040, -2160), h=225)
+mv("fjackson", "11:05", "11:35", (1380, -2500), h=225)
+# Birney crosses the lower bridges from half past ten; his head reaches the field at half past eleven. Ward forms behind
+# Meade's guns on the right, Berry on the left, and his batteries come up beside Meade's.
+mv("ward", "10:30", "11:45", FRANKLIN_E, FRANKLIN_W, OFF_FRANKLIN, (1150, -1620), h=225)
+mv("ward3", "10:35", "11:50", FRANKLIN_E, FRANKLIN_W, OFF_FRANKLIN, (1250, -1560), h=225)
+mv("birney_guns", "10:40", "12:00", FRANKLIN_E, FRANKLIN_W, OFF_FRANKLIN, (1020, -1800), h=225)
+mv("berry", "10:45", "12:05", FRANKLIN_E, FRANKLIN_W, OFF_FRANKLIN, (1440, -2010), h=225)
+# One o'clock: Meade's assault. The First Brigade crosses the open ground into the tongue of wood, through the gap,
+# obliques right onto Lane's flank, then goes over the crest and the military road into Gregg's brigade. The Third and
+# part of the Second turn left on Archer; Feger Jackson is killed in front of him.
+mv("sinclair", "13:00", "13:12", rail((600, -2440)), h=280, state="charge", moving="charge")
+mv("sinclair", "13:12", "13:20", (250, -2250), h=300, state="firing", moving="charge")
+mv("sinclair", "13:30", "13:38", (170, -2700), h=230, state="firing", moving="charge")
+mv("fjackson", "13:00", "13:15", rail((800, -2650)), h=240, state="charge", moving="charge")
+mv("fjackson", "13:15", "13:22", (650, -2780), h=180, state="firing", moving="charge")
+mv("magilton", "13:05", "13:20", rail((550, -2420)), h=250, state="charge", moving="charge")
+mv("magilton", "13:20", "13:26", (420, -2620), h=220, state="firing", moving="charge")
+fight("lane", "13:05", "13:28", 1450, h=45)
+mv("lane", "13:28", "13:35", rail((15, -1955), -100), h=45, state="line", moving="retreat")
+fight("archer", "13:12", "13:50", 1483)
+fight("gregg", "13:35", "13:52", 1537)
+# Gibbon goes forward on Meade's right at one: Taylor to a short way from the wood, its left in confusion, Lyle within
+# 50 yards of it; at a quarter to two Root charges over the railroad into the wood on Lane's front.
+mv("taylor", "13:00", "13:15", rail((250, -2100), 110), h=225, state="firing")
+mv("lyle", "13:00", "13:15", rail((60, -1900), 50), h=225, state="firing")
+mv("root", "13:45", "13:58", rail((25, -1965), -60), h=225, state="firing", moving="charge")
+# Half past one: Early's counter-attack. Atkinson straight at the gap, J. A. Walker on his left at the double, Hoke on his
+# right to Archer's relief, Hays behind; Brockenbrough's 47th and 22nd come across behind Archer.
+for id, t0, p, h in (("jwalker", "09:20", (250, -3300), 40), ("atkinson", "09:30", (500, -3400), 40), ("hoke", "09:40", (700, -3700), 40), ("hays", "09:50", (850, -3550), 40),
+                     ("latimer", "09:55", (600, -3600), 40)):
+    show(id, t0, (955, -4440), 0); mv(id, plus(t0, 1), plus(t0, 20), P['hamilton'], p, h=h)
+mv("atkinson", "13:30", "13:52", (480, -2800), rail((600, -2450)), h=40, state="charge", moving="charge")
+mv("jwalker", "13:32", "14:00", (200, -2850), rail((420, -2300)), h=40, state="firing", moving="charge")
+mv("hoke", "13:35", "13:58", (760, -2960), h=40)
+mv("hays", "13:40", "14:05", (450, -3000), h=40)
+mv("brock_b", "13:30", "13:45", (720, -2950), rail((650, -2500)), h=40, moving="charge", state="charge")
+# Meade's men, nearly half down, go back over the railroad. Atkinson's Georgians and the two Virginia units follow
+# them across the open ground to within a few yards of Birney's guns.
+for id, mid, back, t0 in (("sinclair", rail((600, -2440), 60), (1050, -1950), "13:45"), ("magilton", rail((520, -2400), 60), (1150, -1850), "13:46"), ("fjackson", rail((800, -2650), 60), (1250, -2150), "13:42")):
+    mv(id, t0, "14:15", mid, back, h=45, state="retreat", moving="retreat")
+stand("sinclair", "14:15", strength=982); stand("magilton", "14:15", strength=760); stand("fjackson", "14:15", strength=988)
+mv("atkinson", "13:53", "14:08", (980, -1860), h=40, state="firing", moving="charge")
+mv("brock_b", "13:56", "14:10", (1140, -2130), h=40, state="firing", moving="charge")
+fight("birney_guns", "13:50", "14:25", 280)
+fight("meade_guns", "13:55", "14:25", 375)
+fight("berry", "14:00", "14:20", 2250, h=270)
+# Ward takes three regiments, 800 men, through Meade's broken ones to the railroad's ditch and loses over 300 of them in
+# five minutes. Robinson's brigade, over the river about one, comes up at the run and drives the Georgians back.
+mv("ward3", "13:50", "14:04", rail((380, -2260), 25), h=225, state="firing", moving="charge")
+stand("ward3", "14:09", strength=490); mv("ward3", "14:10", "14:28", (1250, -1560), h=225, moving="retreat")
+mv("robinson", "12:50", "13:05", FRANKLIN_E, FRANKLIN_W, h=200, state="column")
+mv("robinson", "13:06", "13:58", OFF_FRANKLIN, (1150, -1650), h=225, state="column")
+mv("robinson", "14:00", "14:12", (1120, -1880), h=225, state="charge", moving="charge")
+mv("robinson", "14:12", "14:28", (760, -2260), h=225, state="firing", moving="charge")
+mv("atkinson", "14:12", "14:30", rail((600, -2450)), (350, -2800), h=40, state="line", moving="retreat", strength=1310)
+mv("brock_b", "14:12", "14:40", (900, -2700), (1080, -3330), h=40, moving="retreat")
+mv("robinson", "14:30", "14:55", (1050, -1900), h=225, strength=2200)
+# Hoke takes Archer's place when Archer's cartridges are gone and goes on to the railroad; J. A. Walker stops on the railroad in the gap.
+mv("archer", "13:58", "14:10", (620, -3050), h=40, moving="retreat")
+mv("hoke", "14:00", "14:20", rail((780, -2830), -10), h=40, state="firing", moving="charge")
+stand("hoke", "14:50", state="line", strength=1868)
+fight("jwalker", "14:00", "14:30", 1743)
+# Thomas's Georgians come down from the military road and, with Lane's 7th and part of the 18th, drive Root out.
+mv("thomas", "13:45", "14:00", rail((-60, -1900), -30), h=45, state="firing", moving="charge")
+mv("lane", "13:50", "14:02", rail((15, -1955), -20), h=45, state="firing", moving="charge")
+mv("root", "14:02", "14:20", rail((150, -1950), 300), h=225, state="line", moving="retreat", strength=922)
+stand("thomas", "14:20", state="line"); stand("lane", "14:20", state="line", strength=1365)
+# About half past two Gibbon is wounded and his division goes back to the Bowling Green road. Meade re-forms beyond it
+# and goes back to the Smithfield ravine. Sickles's division comes up in Gibbon's place.
+mv("taylor", "14:30", "14:55", (820, -900), h=225, moving="retreat", strength=915)
+mv("lyle", "14:30", "14:55", (980, -1060), h=225, moving="retreat", strength=915)
+mv("root", "14:30", "14:55", (1120, -1200), h=225)
+mv("gibbon_guns", "14:35", "15:00", (700, -1250), h=225)
+for id, p, t0 in (("sinclair", (1600, -1450), "14:30"), ("magilton", (1750, -1400), "14:32"), ("fjackson", (1900, -1500), "14:34")):
+    mv(id, t0, "15:10", P['meade_crossing'], p, h=200)
+for id, p, t0 in (("carr", (550, -1150), "13:00"), ("ghall", (725, -1350), "13:08"), ("revere", (900, -1550), "13:16")):
+    mv(id, t0, plus(t0, 15), FRANKLIN_E, FRANKLIN_W, h=200, state="column"); mv(id, plus(t0, 16), "14:45", OFF_FRANKLIN, p, h=225)
+# Burns's division guards Franklin's bridges in the afternoon.
+for id, p, t0 in (("poe", (250, 520), "12:30"), ("christ", (430, 330), "12:35"), ("leasure", (120, 700), "12:40")):
+    mv(id, t0, plus(t0, 40), p, h=240)
+# About three, at Deep Run: Brooks sends the 4th New Jersey, with the 15th, to the railroad cut where it crosses the run.
+# Law's 57th and 54th North Carolina come out of the wood behind Latimer's guns, drive them off, go on to within 300
+# yards of the Bowling Green road, are taken in flank from the wood along the run and come back to the railroad.
+mv("cabins_guns", "14:40", "15:00", (-650, -2150), h=45)
+mv("latimer", "14:20", "14:55", P['cabins'], h=45)
+mv("law_nc", "14:20", "14:50", (-650, -1700), h=30)
+mv("torbert_nj", "15:00", "15:12", CUT, h=220, state="firing", moving="charge")
+mv("law_nc", "15:05", "15:20", rail(CUT, -10), h=30, state="charge", moving="charge")
+mv("torbert_nj", "15:20", "15:40", (-450, -330), h=220, moving="retreat", strength=470)
+stand("torbert", "15:40", strength=1870)
+mv("law_nc", "15:21", "15:31", (-289, -572), h=45, state="firing", moving="charge")
+mv("law_nc", "15:35", "15:52", rail(CUT, -20), h=45, state="line", moving="retreat", strength=520)
+# Late in the afternoon Newton's division marches from the bridges to the left, shelled but not engaged.
+for id, p, t0 in (("cochrane", (1250, -1300), "15:30"), ("devens", (1400, -1500), "15:35"), ("rowley", (1100, -1450), "15:40")):
+    mv(id, t0, plus(t0, 45), p, h=225)
+# Half past four: Jackson's cannonade, more than forty pieces with Pelham's fifteen on the plain, and the Union guns'
+# answer. Jackson gives up his evening advance and Hill's order is countermanded at dusk.
+show("pelham15", "15:40", P['hamilton'], 20); mv("pelham15", "15:41", "16:10", (1500, -3450), h=20)
+for id in ("walker_guns", "pelham15", "latimer", "cabins_guns"): fight(id, "16:30", "17:15")
+for id in ("doubleday_guns", "meade_guns", "birney_guns", "gibbon_guns", "derussy"): fight(id, "16:34", "17:15")
+
+# ---- the north end: Marye's Heights (the note's 3.3) ----
+# Brigades stopped before the wall stand at fixed places in two rows: (fraction of the way along the front from the
+# ditch's north end, metres in front of it). The Stratton house is 0.61 along and 110 m out.
+def go_in(id, t0, t1, via, f, d, strength=None, t_fire=None):  # from the town by a ditch bridge to its place before the wall, then firing
+    mv(id, t0, t1, *via, before_wall(f, d), h=FACE + 180, state="firing", moving="column")
+    if strength: stand(id, t_fire or plus(t1, 20), strength=strength)
+BY_TELEGRAPH = [P['telegraph_pa'], P['ditch_telegraph'], (-1250, 2380)]
+BY_HANOVER = [P['hanover_pa'], P['ditch_hanover']]
+# Half past eleven: French's skirmishers go out and lie down under a bank at the swale; Cooke goes up to the crest.
+mv("skirm", "11:30", "11:52", *BY_HANOVER, before_wall(0.50, 210), h=FACE + 180, state="firing")
+mv("cooke", "11:30", "11:45", (-2060, 2140), h=FACE)
+# Noon: French. Kimball leaves Princess Anne Street a few minutes before twelve, crosses the ditch by the bridge near the
+# depot, forms under the bluff beyond and goes up without firing; a fourth of the brigade falls. Andrews follows 150
+# paces behind, Palmer twenty minutes later; both stop on the same line.
+go_in("kimball", "11:55", "12:30", BY_TELEGRAPH, 0.55, 170, 1125, "12:45")
+go_in("andrews", "12:08", "12:42", BY_TELEGRAPH, 0.70, 240, 950)
+go_in("palmer", "12:28", "13:00", BY_HANOVER, 0.36, 250, 1012)
+fight("walton", "12:30", "16:15", 198)
+fight("cobb", "12:30", "18:40", 1750)
+fight("cooke", "12:30", "17:30", 1650)
+# Hancock, 200 paces between brigades: Zook from Caroline Street past the depot to within 60 yards; the Irish Brigade by
+# the single bridge on Hanover Street; Caldwell to within 40 yards.
+go_in("zook", "12:00", "12:45", [P['depot']] + BY_TELEGRAPH[1:], 0.57, 60, 1003, "13:15")
+go_in("meagher", "12:20", "13:00", [(-996, 2865)] + BY_HANOVER, 0.45, 125, 874, "13:30")
+go_in("caldwell", "12:30", "13:10", [P['depot']] + BY_TELEGRAPH[1:], 0.80, 70, 993, "13:40")
+# About one: Cobb is shot. Kershaw brings his regiments into the road and up to Marye's house; Ransom brings his own
+# three regiments to within 100 yards of the crest and one to the crest.
+mv("kershaw", "13:00", "13:38", (-2120, 1780), (-2000, 2080), ahead(on_line(FRONT, 0.80), FACE + 180, 15), h=FACE, state="firing")
+stand("kershaw", "18:40", state="line", strength=1850)
+mv("ransom", "13:00", "13:20", (-2160, 2250), h=FACE)
+# 1.10: Howard. Owen deploys left of Hanover Street and goes to within 100 yards near the brick house; Hall to the right
+# of the street, the only Union line north of it, with two of Sully's regiments on his right.
+go_in("owen", "12:20", "13:20", BY_HANOVER, 0.66, 110, 1235, "13:50")
+go_in("hall", "12:35", "13:25", BY_HANOVER, 0.12, 100, 500, "14:00")
+go_in("sully", "12:45", "13:35", BY_HANOVER, 0.05, 230, 2107, "14:10")
+# Sturgis on the left by the railroad: Ferrero from near the brick-kilns, across the railroad and the plain south of the
+# Telegraph road, stopping well short of the wall; Nagle behind him from half past twelve.
+mv("ferrero", "12:45", "13:05", P['kilns'], h=255)
+go_in("ferrero", "13:06", "13:30", [], 0.98, 200, 1441, "14:30")
+mv("nagle", "12:30", "13:00", (-1150, 2000), h=255)
+go_in("nagle", "13:30", "14:00", [], 0.93, 310, 2178, "15:00")
+fight("town_guns", "13:00", "16:00")
+# Griffin crosses the bridge at the lower town about one; his head is in the city at two. About three Barnes goes in over
+# Sturgis's ground, then Sweitzer from the brick-yard; little or nothing is gained.
+for id, t0 in (("barnes", "12:30"), ("sweitzer", "12:40"), ("stockton", "12:50")):
+    show(id, t0, (300, 4400), 200); mv(id, plus(t0, 1), plus(t0, 90), *TO_MIDDLE, h=240)
+mv("barnes", "15:00", "15:15", P['kilns'], h=255)
+go_in("barnes", "15:16", "15:35", [], 0.88, 150, 1859, "16:30")
+mv("sweitzer", "15:20", "15:40", P['kilns'], h=255)
+go_in("sweitzer", "15:41", "16:00", [], 0.76, 190, 1786, "16:45")
+# Half past three: Hazard's six Napoleons go out Hanover Street over the ditch and unlimber within 150 yards of the wall.
+mv("hazard", "15:20", "15:38", P['hanover_pa'], P['ditch_hanover'], before_wall(0.40, 140), h=FACE + 180, state="firing")
+stand("hazard", "16:30", strength=134); mv("hazard", "16:31", "16:50", P['ditch_hanover'], P['hanover_pa'], h=FACE)
+# Four to half past: French's division and Zook's brigade, out of cartridges, go back to the town; Hancock's others with them.
+for id, t0, p in (("zook", "16:00", (-870, 2560)), ("andrews", "16:05", (-990, 2620)), ("kimball", "16:30", (-1040, 2730)), ("skirm", "16:30", (-1080, 2800)),
+                  ("palmer", "16:15", (-950, 2530)), ("meagher", "16:10", (-880, 2760)), ("caldwell", "16:20", (-930, 2900))):
+    mv(id, t0, plus(t0, 25), *BY_TELEGRAPH[::-1][:2], p, h=153, moving="retreat")
+# The guns on the hill change: the Washington Artillery goes out and Alexander's nine gallop into the pits.
+mv("walton", "16:15", "16:30", (-2450, 2250), h=FACE)
+mv("alexander", "15:50", "16:15", (-1995, 2195), h=FACE, state="firing")
+# Humphreys crosses the middle bridge from half past two and forms in a ravine across the Telegraph road. Half past four:
+# Allabach goes 200 yards to the men lying down, then is got up to charge with the bayonet; at sunset Tyler charges over
+# the same men in front of the brick house and breaks about 50 yards on.
+for id, t0 in (("allabach", "14:30"), ("tyler", "14:40")):
+    show(id, t0, (300, 4400), 200); mv(id, plus(t0, 1), plus(t0, 70), *TO_MIDDLE, h=240)
+mv("allabach", "15:45", "16:05", (-1450, 2200), h=255)
+mv("allabach", "16:10", "16:22", before_wall(0.62, 200), h=FACE + 180)
+mv("allabach", "16:30", "16:38", before_wall(0.62, 50), h=FACE + 180, state="firing", moving="charge")
+mv("allabach", "16:42", "16:55", before_wall(0.62, 190), h=FACE + 180, moving="retreat", strength=1737)
+mv("tyler", "15:55", "16:20", (-1400, 2280), h=255)
+mv("tyler", "16:45", "16:58", before_wall(0.60, 260), h=FACE + 180)
+mv("tyler", "17:00", "17:08", before_wall(0.60, 50), h=FACE + 180, state="firing", moving="charge")
+mv("tyler", "17:12", "17:30", (-1400, 2280), h=FACE + 180, moving="retreat", strength=1743)
+# Just before sundown Stockton goes forward from the railroad, his left on a small white house, to about 500 yards from the enemy.
+mv("stockton", "16:25", "16:50", P['depot'], (-1375, 2050), h=255)
+# About five, in the dark: Hawkins's brigade of Getty's division from the river bank below the town over the railroad
+# cut, the slough and the canal cut, its left to within a few yards of the south end of the wall; it breaks in about
+# seven minutes. Harland follows to the foot of a steep hill behind the railroad and stops.
+mv("hawkins", "16:40", "17:00", (-500, 1800), h=265)
+mv("hawkins", "17:00", "17:25", (-1250, 1880), (-1780, 1935), h=FACE + 180, state="firing", moving="charge")
+mv("hawkins", "17:32", "17:50", (-1250, 1880), h=FACE + 180, moving="retreat", strength=2557)
+mv("harland", "16:45", "17:40", (-500, 1700), (-1180, 1870), h=FACE + 180)
+# About two Pickett sends Kemper and Jenkins towards Marye's Hill; at dusk Nagle goes back; Ferrero after half past six.
+mv("kemper", "14:00", "15:00", (-2350, 1850), h=FACE)
+mv("jenkins", "14:05", "15:05", (-2500, 1650), h=FACE)
+mv("nagle", "17:10", "17:35", (-1150, 2000), (-700, 1950), h=240, moving="retreat")
+mv("ferrero", "18:30", "18:55", (-1150, 2050), (-760, 2080), h=240, moving="retreat")
+for id in ("cabell", "tompkins", "rtyler", "hays_guns"): fight(id, "12:30", "16:40")
+fight("anderson_guns", "12:30", "16:40")
+# Whipple's division and Sykes's regulars come over the upper bridges in the afternoon; the regulars are placed on the
+# south side of the town about a quarter past five.
+for id, t0, p in (("piatt", "14:00", (-1300, 3300)), ("carroll", "14:10", (-1350, 3150))):
+    show(id, t0, (0, 4400), 220); mv(id, plus(t0, 1), plus(t0, 50), *TO_UPPER, p, h=200)
+for id, t0, p in (("buchanan", "14:00", (-900, 2150)), ("gandrews", "14:30", (-780, 2000)), ("warren", "15:00", (-1000, 2250))):
+    show(id, t0, (0, 4400), 220); mv(id, plus(t0, 1), plus(t0, 80), *TO_UPPER, (-1300, 3100), h=153)
+    mv(id, "16:40", "17:15", (-1150, 2700), p, h=255)
+
 for id in KEYS:
     if sec(KEYS[id][-1]["t"]) < sec(END): keys(id, [K(END, last(id))])
 
