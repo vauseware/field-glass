@@ -22,6 +22,9 @@ function sayings(n) {
 const ordinal = s => s.replace(/(\w+)$/, w => ORD[w] ?? (w.endsWith('y') ? w.slice(0, -1) + 'ieth' : w + 'th'));
 const bare = s => s.replace(/^one (hundred|thousand)/, '$1'); // "a hundred and fifty" says it too
 
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const MONTH_AFTER = new RegExp(`^(?:st|nd|rd|th)?(?: of)? (?:${MONTHS})\\b`), MONTH_BEFORE = new RegExp(`\\b(?:${MONTHS}) $`);
+
 // A number in `text` is in `script` in digits or in words. Clock times count by their hour and minutes.
 function numbersMissing(text, script) {
   const said = script.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ');
@@ -36,7 +39,9 @@ function numbersMissing(text, script) {
     }
     const n = +m[3].replace(/,/g, '');
     if (m[3].length === 4 && n > 1700 && n < 2000 && (said.includes(m[3]) || has(`${under100(Math.floor(n / 100))} ${under100(n % 100)}`))) continue; // a year in digits, or said as one is
-    const ok = said.includes(m[3].replace(/,/g, '')) || said.includes(m[3]) || sayings(n).some(w => has(m[4] ? ordinal(w) : w));
+    // A day of the month ("9 August", "December 29") is said as an ordinal: "the ninth of August".
+    const day = n >= 1 && n <= 31 && (MONTH_AFTER.test(text.slice(m.index + m[0].length)) || MONTH_BEFORE.test(text.slice(0, m.index)));
+    const ok = said.includes(m[3].replace(/,/g, '')) || said.includes(m[3]) || sayings(n).some(w => has(m[4] ? ordinal(w) : w) || (day && has(ordinal(w))));
     if (!ok) missing.push(m[0]);
   }
   return missing;
@@ -68,7 +73,8 @@ function numbersAdded(text, script) {
 const SLANG = new Set(['Boche', 'Hun', 'Huns', 'Jerry', 'Jerries', 'Kraut', 'Krauts', 'Yank', 'Yanks', 'Tommy', 'Tommies']); // quoted in a source, never said
 
 const SAID_AS = [[/\bSaint\b/g, 'St'], [/\bLieutenant\b/g, 'Lt'], [/\bSergeant\b/g, 'Sgt'], [/\bCaptain\b/g, 'Capt'], [/\bBrigadier\b/g, 'Brig'],
-  [/\bGeneral\b/g, 'Gen'], [/\bMajor\b/g, 'Maj'], [/\bColonel\b/g, 'Col'], [/\bUnited States\b/g, 'U.S']]; // a title spelt out for the ear
+  [/\bGeneral\b/g, 'Gen'], [/\bMajor\b/g, 'Maj'], [/\bColonel\b/g, 'Col'], [/\bUnited States\b/g, 'U.S'], [/\bPrivate\b/g, 'Pte'], [/\bDoctor\b/g, 'Dr'],
+  [/\bNumber\b/g, 'No']]; // a title spelt out for the ear
 
 // A capitalised name in `text`, not opening a sentence, is in `script`, its titles spelt out or not. Names that run together in `text` ("On Bunker
 // Hill Putnam tries") count as said when each word of them is.
