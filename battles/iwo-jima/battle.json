@@ -1308,7 +1308,8 @@
    "spread": 700,
    "h": 50,
    "from": "1945-02-19 08:05",
-   "until": "1945-02-19 08:25"
+   "until": "1945-02-19 08:25",
+   "aircraft": "F4U Corsair"
   },
   {
    "type": "airstrike",
@@ -5084,5 +5085,11 @@
   "The 28th Marines' D-day and D+3 reports, transcribed in <a href='https://www.recordsofwar.com/iwojimahistory/daily/Dday.htm' target='_blank'>The Iwo Jima Operation's daily summaries</a> (recordsofwar.com), read only through search summaries: the hour of the 28th's attack on 22 February, 08:35, which the books do not give.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m. A surface model of 2010 to 2015. The island has risen since 1945; the coast is drawn where the 1945 map puts it, and the land the sea has given up since is drawn as sea. Heights near the coast are today's.",
   "Placed by inference, not from the sources: every cave mouth (no source read places a single one); the beaches' landing craft counts and forming-up times; the first boats' hours of 1/24, 3/24, 2/26, 3/26 and 2/14; each battalion's place along its regiment's stretch of the day's line, the reserves 200 to 400 m behind, and how each day's advance ran between the recorded hours; 2/24 drawn leading the 23d's attack on 20 February and relieving 1/25 on the 23rd; 1/27 as the 27th's third battalion on line on 21 February; the hour of the night infiltration; the split of the 28th's 170 casualties between 22 and 23 February. 3/27's beach is not recorded; Red 1 behind 2/27 is inferred. Battalion strengths are the table of organization's 918. The northern regiments' lines after D-day are traced from Bartley's map IV, within about 150 m."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "us": "us",
+   "japan": "jp"
+  }
+ }
 }

@@ -341,8 +341,11 @@ ax("rec580", "580th Recon", "580th Reconnaissance Battalion, sent from the 21st 
 
 # Aircraft: cosmetic, never moving a unit. Recorded: Stukas on Combat Command B at 1630 on the 21st; 114 XII Air Support Command
 # sorties over Thala on the morning of the 22nd, in low cloud (the places within the German positions are inferred).
-def strike(name, at, t0, t1, spread=700, h=255): return dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
-air = [strike("Stukas on Combat Command B", HAMRA_E, D(21, "16:30"), D(21, "16:50"), 900, 280),
+def strike(name, at, t0, t1, spread=700, h=255, aircraft=None):
+    f = dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    return f
+air = [strike("Stukas on Combat Command B", HAMRA_E, D(21, "16:30"), D(21, "16:50"), 900, 280, "Ju 87"),
        strike("XII Air Support Command over the 10th Panzer", M(35.50, 8.70), D(22, "09:00"), D(22, "09:30"), 900, 350),
        strike("XII Air Support Command over the 10th Panzer", M(35.47, 8.708), D(22, "11:00"), D(22, "11:30"), 900, 350)]
 
@@ -432,6 +435,7 @@ battle = dict(
         "What is reconstructed: the named hills (1191, 974, 712, 704, Zebbeus, Point 732, the Thala ridges, the Hamra passes, Bou Chebka pass), fitted to Howe's prose on the Copernicus DEM within a kilometre or two; every Axis tank and infantry count below the figures Howe gives (30 tanks, 20 self-propelled guns and 35 half-tracks for the 10th Panzer at Thala; eleven tanks for Gore; eight for Company I, 13th Armored); the 19th Engineers', 805th and 894th Tank Destroyers', Company G, 13th Armored's and the Hill 1191 detachment's strengths; the routes between recorded places; and the hours of the night movements of 19–20 and 20–21 February, which Howe says cannot be clearly reconstructed.",
     ],
 )
+battle["sound"] = {"kit": {"allied": "us", "axis": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "allied" for u in units), "Allied,", sum(u["side"] == "axis" for u in units), "Axis ),", len(events), "events,", len(features), "features")
 print("DEM at the hills:", {k: z(*P[k]) for k in ('narrows', 'zebbeus', 'hill712', 'hill704', 'hill974', 'hill1191', 'semmama', 'chambi', 'point732', 'hamra', 'bou_chebka', 'ridge1', 'ridge_leic')})

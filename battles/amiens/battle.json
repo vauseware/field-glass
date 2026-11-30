@@ -53732,5 +53732,14 @@
   "Places and ground: OpenStreetMap contributors (ODbL), Overpass API, bbox 49.7507,2.4557,49.9393,2.7483, fetched 2026-11-29, for the villages, woods, the Somme and its canal and ponds, the Luce, the roads and the Amiens-Chaulnes railway. The roads are today's: the Roye road is drawn on its modern line, which runs south of Beaucourt and Le Quesnel. The A29 motorway is left out. Sunrise 5.28 and sunset 8.22, British summer time, from the NOAA formulae; the moon a day old. Timeanddate.com for the summer-time changes of 1918.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 28.6 m. A surface model: woods and villages stand a few metres proud.",
   "What is reconstructed. No trench map was read, so the front lines, the inner and outer Amiens lines and the Green and Red Lines are traced from the texts to 400 or 500 m, and Hamon, Rifle, Cayeux, Malard, Celestins, Gressaire, Buchanan and Pieuret Woods, Courcelles, La Flaque, the White House and Card Copse are placed from the texts and labelled 'about here'. A brigade is one block at the middle of what its battalions did, and its strength is the July average on the books; a cavalry brigade is drawn as 1,500 men. The strengths marked in the units' names as not found, German and French, where the 43rd Reserve Division's regiment north of the Somme stood, the Independent Force's 1,000, the billets of the 109th Division's regiments, which 117th and 225th regiment held where, the German batteries' places, the hours of the cavalry's and the reserves' approach marches, the 7th Dragoon Guards' charge at about 11, the battery that burnt the Mark V* at about 2, and where the tanks rallied are inferred. The French are drawn in outline from a two-page note in the British history. The 6th, 10th, 13th and 14th Australian Brigades, the 55th Brigade at the north edge, the 2nd Cavalry Division, the 32nd and 17th Divisions in reserve and the 1st Reserve Division's third regiment, east of Arvillers, are left out. The section of four tanks that went with the French is not drawn. The armoured cars are drawn as tanks, since there is no armoured-car type. The R.A.F. is in the story only."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "canadian": "uk",
+   "australian": "uk",
+   "british": "uk",
+   "french": "fr",
+   "german": "de"
+  }
+ }
 }

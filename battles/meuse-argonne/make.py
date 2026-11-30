@@ -861,6 +861,7 @@ battle = dict(
                german=dict(name="Germans (Fifth Army, Marwitz; Third Army, Einem)", color="#4a4a42", light="#8c8c80", dark="#22221e")),
     features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"american": "us", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "american" for u in units), "American,", sum(u["side"] == "german" for u in units), "German ),",
       len(features), "features,", len(FIELDS), "fields of", sum(len(f) for f in FIELDS), "points")

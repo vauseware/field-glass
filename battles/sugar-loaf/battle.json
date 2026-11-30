@@ -3833,5 +3833,11 @@
   "Places: Sugar Loaf's summit from TracesOfWar and Stars and Stripes Okinawa; Half Moon and the Horseshoe from the 1955 history's maps 24 to 26, to about 75 and 50 m; Sugar Loaf's west hump, Takamotoji, Makabe and the Marine units' places of 13 to 18 May from the same maps. Sunrise 5:45 and sunset 7:07 PM on 12 May from the NOAA formulae; new moon on 12 May.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. A surface model of today's Naha New Town: the buildings are stripped with a 30 m opening filter. Half Moon is now housing and the Horseshoe has been levelled; neither is rebuilt, because the 1945 maps' heights are not tied to the surface model's.",
   "Placed by inference, not from the sources: every route and every place a unit stood between the recorded moments, and the 22nd Marines' start line and 1/22's and 3/22's ground; every cave mouth and the way it fires; which unit made the attack of 15 May (the books do not name it; the Yamaguchi Battalion is drawn); where the picked battalion went; the time of G Company's afternoon attack on 12 May; the Japanese strengths (the 1st Battalion 15th IMR at 600, the Yamaguchi Battalion at 400 from the one 415-man naval battalion the 1955 history describes, the picked battalion at 500, the men who fled Sugar Loaf on 12 May at 40); every company at 200 and battalion at 800 except where the record counts them, and K Company at 50; Courtney's group drawn as forty, without the 26 replacements, with G Company's survivors in it and E and F Companies' drawn strength not reduced for it; K Company's remnant coming down with the platoon at 11:36; the losses drawn on 13 to 17 May beyond the recorded ones; the tanks of 12 May drawn as three knocked out and then two lost to mines, which the books may count as the same tanks; the tanks with F Company on 14 May drawn as the same unit; the medium tank company split into a platoon of seven and one of eight, the 16 May loss on the east flank."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "japanese": "jp"
+  }
+ }
 }

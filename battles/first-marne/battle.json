@@ -39988,5 +39988,12 @@
   "Places and ground: OpenStreetMap contributors (ODbL) for the villages, the Marne, the Ourcq, the Thérouanne, the Gergogne and the woods. Roads are drawn straight between the villages they join. Sunrise 5.13 and sunset 6.19 for the 7th from the NOAA formulae, GMT.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields.",
   "Placed by inference, not from the sources: every unit's strength (a division 11,000 to 13,000, a cavalry division 3,000 to 4,000, a British brigade 3,000, inside the recorded totals); where each division started on the 5th and each corps' road north; the German divisions inside their groups, to about 2 km, IX Corps' roads and hours on the night of the 8th, and its 17th and 18th Divisions in Quast's attack on the 9th; which German unit held La Ferté; the losses between the recorded figures; every move on the 10th. The 45th Division's 2nd Zouaves and the 63rd's 350th are drawn as their own units."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "french": "fr",
+   "british": "uk",
+   "german": "de"
+  }
+ }
 }

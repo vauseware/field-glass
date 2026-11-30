@@ -10794,5 +10794,11 @@
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m. A surface model: hedgerows, woods and buildings stand above the ground. The flood is the model's valley floor at or below 2.5 m joined to the Merderet below La Fière, the level that makes the La Fière causeway the 500 yards the sources give; the causeways and the railway embankment are raised above it.",
   "Placed by inference, not from the sources: where and when each group formed after the drop, and the zone each drop's men came down in; each serial's share of Warren's drop times; the routes between recorded places; the Germans at La Fière manor (30) and at the Chef-du-Pont bridge (40), whose units and strengths are not recorded; the battalions of the 1057th and 1058th, drawn at 700 each; Ost-Bataillon 795 split into the 174 who surrendered at Turqueville and 226 on the Fauville ridge; the 300 Germans lost north of the town on 7 June split between the 1058th and the Sturm-Bataillon; the 185 lost on the causeway drawn as 70 of G Company, 78 of the rest of the 3rd Battalion 325th and Rae's 32; the 'Grey Castle' as the Château d'Amfreville; and Raff's road to the division command post by Chef-du-Pont.",
   "Where this plan departs from the research note: the garrison of Ste-Mère-Église is drawn as the 40 the record counts, not 60; Panzer-Abteilung 100 has eight tanks, not six, so four can lead the attack of 7 June after four were lost on the 6th; the later arrivals at La Fière at 20:00 on 6 June are 84 (UTC's 200 less the 116 who came back from Chef-du-Pont), drawn joining Ostberg's group, which becomes Rae's company; G/507 rises to Marshall's 80 before its crossing; the glider artillery of Elmira's second echelon is drawn formed at 23:45, not at 05:00 on 7 June, so the quiet night passes in time-lapse. The pathfinders, Brannen's party and the 795th's ridge companies are not drawn after their last recorded act."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "german": "de"
+  }
+ }
 }

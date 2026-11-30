@@ -535,8 +535,11 @@ gunfire("Naval gunfire on Suribachi, D-day", towards(SUMMIT, 10, 200), 260, D(19
 gunfire("Naval gunfire on the Quarry", off(P['quarry'], 40, 120), 200, D(19, "11:00"), D(19, "15:00"))
 gunfire("Naval gunfire on Suribachi, D+1", towards(SUMMIT, 0, 260), 220, D(20, "07:30"), D(20, "08:30"))
 gunfire("Naval gunfire for 1/28", towards(SUMMIT, 290, 280), 180, D(21, "08:25"), D(21, "12:00"))
-def airstrike(name, p, spread, h, t0, t1): features.append(dict(type="airstrike", name=name, at=[round(p[0]), round(p[1])], spread=spread, h=h, **{"from": t0, "until": t1}))
-airstrike("Corsairs on the beaches", ashore("RED 2", 0.5, 150), 700, 50, D(19, "08:05"), D(19, "08:25"))  # 08:05 to 08:25 [BAR p. 49]
+def airstrike(name, p, spread, h, t0, t1, aircraft=None):
+    f = dict(type="airstrike", name=name, at=[round(p[0]), round(p[1])], spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    features.append(f)
+airstrike("Corsairs on the beaches", ashore("RED 2", 0.5, 150), 700, 50, D(19, "08:05"), D(19, "08:25"), "F4U Corsair")  # 08:05 to 08:25 [BAR p. 49]
 airstrike("Air strike on Suribachi's foot", towards(SUMMIT, 0, 300), 250, 90, D(21, "07:40"), D(21, "08:20"))
 
 # ---- weather: cold rain on D+1, from noon on D+2, harder on D+3 [CI; GS; INF on the hours] ----
@@ -684,6 +687,7 @@ battle = dict(
                japan=dict(name="Japanese (Lt. Gen. Kuribayashi's garrison; Col. Atsuchi on Suribachi)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"us": "us", "japan": "jp"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(changed), "cells changed to the 1945 coast")
 for e in events:  # which units each chapter's frame holds at its moment
