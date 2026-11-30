@@ -375,6 +375,18 @@ console.log('sound.js: ok');
   assert.deepEqual(said('Dr Bull is found dead.', 'Doctor Bull was found dead.'), [], '"Doctor" says Dr');
   assert.deepEqual(said("Percy sends 'the Grenadiers and Lgt Infy' back.", "Percy sent the Grenadiers and Light Infantry back."), [], '"Light Infantry" says Lgt Infy');
   assert.deepEqual(checkNarration('battles/no-such-battle', { events: [{ title: 'T', text: 'The 39th US Infantry forms.', narration: 'The Thirty-ninth United States Infantry formed.', brief: true }] }, 'War of 1812'), [], 'a brief "United States" says US');
+  assert.deepEqual(said('Sibret was captured about 2000.', 'Sibret was captured about twenty hundred.'), [], 'a 24-hour time may be said in pairs');
+  assert.deepEqual(said('The attack goes in at 1530.', 'The attack goes in at fifteen-thirty.'), [], 'a hyphen or a space between the pairs');
+  assert.deepEqual(said('Relieved at 0930.', 'Relieved at nine-thirty.'), [], 'a leading zero is not said');
+  assert.deepEqual(said('Hill 1191 holds.', 'Hill eleven ninety-one holds.'), [], 'a hill number may be said in pairs');
+  assert.deepEqual(said('The 1057th Grenadiers attack.', 'The Ten Fifty-seventh Grenadiers attack.'), [], 'a four-figure regiment may be said in pairs');
+  assert.equal(said('Hill 1191 holds.', 'Hill eleven ninety-two holds.').length, 1, 'a wrong pair still fails');
+  assert.deepEqual(said('Hill 974 and the 501st.', 'Hill nine seventy-four and the Five-oh-first.'), [], 'three figures may be said in pairs');
+  assert.deepEqual(said('Relieved on 21 and 22 June.', 'Relieved upon the twenty-first and twenty-second of June.'), [], 'two days before one month');
+  assert.deepEqual(said('The attack went in at 5.30.', 'The attack went in at half past five.'), [], 'a time written with a dot is a clock time');
+  assert.equal(said('The attack went in at 5.30.', 'The attack went in at half past seven.').length, 1, 'a wrong dotted time still fails');
+  assert.deepEqual(said('A/505 holds the bridge.', 'A Company of the Five Hundred and Fifth holds the bridge.'), [], 'a number beside a slash may be said as its ordinal');
+  assert.deepEqual(said('Ste-Mère-Église, R Coy and Bn HQ; Flt. Lt. Lord; Cpl. James Day.', 'Sainte-Mère-Église, R Company and Battalion HQ; Flight Lieutenant Lord; Corporal James Day.'), [], 'Sainte, Company, Battalion, Flight and Corporal');
 }
 console.log('narration-check.mjs: ok');
 
