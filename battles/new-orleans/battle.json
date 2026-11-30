@@ -10825,7 +10825,8 @@
    "t": "1814-12-23 21:30",
    "title": "The British fall back",
    "text": "The Carolina stops firing about nine. Latour has the British falling back about half past nine and the fighting over by ten; Keane's despatch says half past twelve, which Latour rejects. The 93rd comes up later in the night. Americans lost 24 killed, 115 wounded and 74 missing; the British 46 killed, 167 wounded and 64 missing, 277 in all. The British report gives 305, and Latour about 400.",
-   "narration": "The Carolina stopped firing about nine. Latour had the British falling back about half past nine and the fighting over by ten; Keane's despatch said half past twelve, which Latour rejected. The Ninety-third came up later in the night. The Americans lost twenty-four killed, a hundred and fifteen wounded and seventy-four missing; the British forty-six killed, a hundred and sixty-seven wounded and sixty-four missing, two hundred and seventy-seven in all. The British report gives three hundred and five, and Latour about four hundred.",
+   "narration": "The Carolina stopped firing about nine. Latour had the British falling back about half past nine and the fighting over by ten; Keane's despatch said half past twelve, which Latour rejected. The Ninety-third came up later in the night. The Americans lost twenty-four killed, a hundred and fifteen wounded and seventy-four missing; the British forty-six killed, a hundred and sixty-seven wounded and sixty-four missing, two hundred and seventy-seven in all.",
+   "brief": true,
    "at": [
     1600,
     -750

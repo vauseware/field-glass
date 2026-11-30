@@ -8178,7 +8178,8 @@
    "t": "1814-09-12 18:15",
    "title": "Night on the field",
    "text": "The sun sets at a quarter past six, and the nights that follow are moonless. Brooke halts for the night 'on the ground of which the enemy had been dispossessed', and the meeting house becomes a hospital. Cochrane sends word that the ships will engage the forts in the morning. Heavy rain comes on about midnight. Debbieg's return gives the army 39 killed, Ross among them, and 251 wounded; the navy's return adds 7 killed and 44 wounded. Frailey's list gives the Americans 213, about 49 of them prisoners.",
-   "narration": "The sun set at a quarter past six, and the nights that followed were moonless. Brooke halted for the night upon the ground of which the Americans had been dispossessed, and the meeting house became a hospital. Cochrane sent word that the ships would engage the forts in the morning. Heavy rain came on about midnight. Debbieg's return gave the army thirty-nine killed, Ross among them, and two hundred and fifty-one wounded; the navy's return added seven killed and forty-four wounded. Frailey's list gave the Americans two hundred and thirteen, about forty-nine of them prisoners.",
+   "narration": "The sun set at a quarter past six. Brooke halted for the night upon the ground from which the Americans had been driven, and the meeting house became a hospital. Debbieg's return gave the army thirty-nine killed, Ross among them, and two hundred and fifty-one wounded; Frailey's list gave the Americans two hundred and thirteen, about forty-nine of them prisoners.",
+   "brief": true,
    "at": [
     -800,
     900
