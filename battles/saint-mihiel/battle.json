@@ -50766,5 +50766,12 @@
   "Places and ground: OpenStreetMap contributors (ODbL) for the villages, the woods, the Meuse, the Moselle, the Rupt de Mad, the Madine and the Trey, and the line of the Grande Tranchée de Calonne; the Quart de Réserve, the Bois de la Sonnard and the Bois Gérard from OpenStreetMap's place names. Roads other than the Calonne are drawn straight between the villages they join. Sunrise 6.08 and sunset 6.56 for the 13th from the NOAA formulae, French time.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields. Lac de Madine, a reservoir of the 1960s, shows as a flat sheet and is not drawn as water.",
   "Placed by inference, not from the sources: the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash; the 82nd's raids, drawn as firing from 5 to 7; the 78th's strength, four regiments of 3,700; the 1st Division artillery's men, drawn as 1,500, about nine to a gun, since the sources give only its guns; how the losses fall among units: the 1st Division's 544 among its regiments, the 168th's more than 200 drawn as 210, the 2nd, 5th and 26th Divisions' regiments, the 77th Reserve's 3,000, the 255th's, the 10th Division's 47th and 398th, the 13th Landwehr's 900 and the Austro-Hungarian 35th's 3,300 between its halves. The tanks are drawn only on the 12th: the sources read do not follow them further. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "french": "fr",
+   "german": "de"
+  }
+ }
 }

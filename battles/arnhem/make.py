@@ -312,7 +312,10 @@ def off(p, dx, dy): return (p[0] + dx, p[1] + dy)
 LOSS = {}  # id: [(t0, t1, men)], losses falling evenly over each span; a negative figure is men joining
 def lose(id, t0, t1, n): LOSS.setdefault(id, []).append((t0, t1, n))
 def smoke(at, t0, t1, rate=10, spread=400): features.append(dict(type="smoke", at=list(at), rate=rate, spread=spread, **{"from": t0, "until": t1}))
-def strike(name, at, t0, t1, spread=500, h=250): features.append(dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1}))
+def strike(name, at, t0, t1, spread=500, h=250, aircraft=None):
+    f = dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    features.append(f)
 def drop(name, kind, zone, t0, t1, units, h, craft):
     assert all(on_land(p) and max(map(abs, p)) < HALF_EXTENT for p in zone), (name, "a drop zone corner in the river or off the map")
     features.append(dict(type="drop", kind=kind, name=name, zone=[list(p) for p in zone], h=h, craft=craft, units=list(units), **{"from": t0, "until": t1}))
@@ -462,7 +465,7 @@ appear("kosb_d", D(18, "08:00"), off(DZY, 900, 200), 60, "column"); lose("kosb",
 go("kosb_d", D(18, "08:01"), D(18, "09:30"), [P['ginkel']], h=180, state="firing")
 go("schiff", D(18, "10:00"), D(18, "12:00"), [off(DZX, -1600, 200)], h=90, state="firing"); at("schiff", D(18, "15:30"), state="line")
 lose("kosb", D(18, "09:00"), D(18, "15:30"), 40); lose("kosb_d", D(18, "09:30"), D(18, "15:30"), 30); lose("helle", D(18, "09:00"), D(18, "16:00"), 100)
-strike("Me 109s over LZ-Z", LZZ, D(18, "11:00"), D(18, "11:20"), 700)
+strike("Me 109s over LZ-Z", LZZ, D(18, "11:00"), D(18, "11:20"), 700, aircraft="Bf 109")
 # Div HQ to 665783 at seven and the Hartenstein at five; the Staffords' first half for Arnhem at 09:45; 3 Bty by the church at ten
 go("divhq", D(18, "06:30"), D(18, "07:00"), [G('665783')], h=90)
 move("divhq", D(18, "16:00"), tiger(G('665783'), HART) + [HART], h=90)
@@ -592,7 +595,7 @@ fire("brinkmann", D(19, "17:30"), D(19, "19:30")); fire("p2", D(19, "17:30"), D(
 for id in ("brinkmann", "knaust", "tigers", "p2"): fire(id, D(20, "13:00"), D(20, "16:00"))
 lose("p2", D(19, "08:00"), D(19, "23:00"), 200)
 smoke(off(RAMP, 50, 150), D(19, "18:00"), D(21, "06:00"), rate=14, spread=300)
-strike("Fw 190s over the gun area", G('663793'), D(19, "07:00"), D(19, "07:15"), 500)
+strike("Fw 190s over the gun area", G('663793'), D(19, "07:00"), D(19, "07:15"), 500, aircraft="Fw 190")
 # The Germans close round from the west: Lippert's school and the Schiffstammabteilung along the Utrechtseweg
 appear("lippert2", D(19, "08:00"), (-7900, -2300), 80, "column"); appear("lippert3", D(19, "08:10"), (-7900, -2000), 80, "column")
 move("lippert1", D(18, "15:00"), tiger(P['renkum'], (-3625, -1567)), h=90)
@@ -723,7 +726,7 @@ move("pol_n", D(24, "02:30"), [off(FLATS, 0, 120)], h=0)
 move("pol_n", D(24, "10:00"), [off(SCHOON, 250, 150)], h=90)
 move("pol3", D(24, "06:00"), [off(P['driel'], 600, -300)], h=0); move("pol_hq", D(24, "06:00"), [off(P['driel'], 0, 50)], h=0)
 move("pf_z", D(24, "11:00"), [off(HART, 150, 150)], h=60)
-strike("Typhoons over the woods west of the perimeter", (-700, -1300), D(24, "14:15"), D(24, "14:35"), 700, 90)
+strike("Typhoons over the woods west of the perimeter", (-700, -1300), D(24, "14:15"), D(24, "14:35"), 700, 90, "Typhoon")
 for id in ("p10", "border_a", "border_c"): fire(id, D(24, "18:00"), D(24, "19:05"))
 lose("border_d", D(24, "08:00"), D(24, "19:00"), 6)
 lose("p10", D(23, "08:00"), D(24, "19:00"), 20)
@@ -736,7 +739,7 @@ appear("dorsets", D(25, "01:30"), LANDING_D, 0, "firing")
 lose("dorsets", D(25, "02:00"), D(25, "08:00"), 240)
 fire("worrowski", D(25, "02:00"), D(25, "08:00"))
 move("dorsets", D(25, "08:00"), [P['hemelsche'], off(G('693774'), -100, 100)], h=270)
-strike("Typhoons", (-900, -900), D(25, "09:45"), D(25, "10:05"), 700, 90)
+strike("Typhoons", (-900, -900), D(25, "09:45"), D(25, "10:05"), 700, 90, "Typhoon")
 appear("tigers", D(25, "09:30"), (2300, -1450), 250, "column")
 go("tigers", D(25, "09:31"), D(25, "10:00"), [off(CHURCH, 450, 100)], h=250, state="charge")
 go("sp_t", D(25, "09:40"), D(25, "10:10"), [off(CHURCH, 600, 250)], h=250, state="charge")
@@ -746,8 +749,8 @@ lose("sp_t", D(25, "10:00"), D(25, "11:00"), 120)
 go("tigers", D(25, "10:30"), D(25, "11:00"), [(2000, -1500)], h=80, state="line", moving="retreat")
 go("sp_t", D(25, "10:40"), D(25, "11:15"), [(2500, -1650)], h=260, state="line", moving="retreat")
 fire("st1", D(25, "12:15"), D(25, "13:00")); fire("st2", D(25, "12:15"), D(25, "13:00"))
-strike("Typhoons", (-600, -1500), D(25, "12:00"), D(25, "12:20"), 700, 90); strike("Typhoons", (2300, -1300), D(25, "14:15"), D(25, "14:35"), 700, 270)
-strike("Typhoons", (1500, 500), D(25, "17:30"), D(25, "17:50"), 700, 180); strike("Typhoons", (-800, -500), D(25, "18:50"), D(25, "19:10"), 700, 90)
+strike("Typhoons", (-600, -1500), D(25, "12:00"), D(25, "12:20"), 700, 90, "Typhoon"); strike("Typhoons", (2300, -1300), D(25, "14:15"), D(25, "14:35"), 700, 270, "Typhoon")
+strike("Typhoons", (1500, 500), D(25, "17:30"), D(25, "17:50"), 700, 180, "Typhoon"); strike("Typhoons", (-800, -500), D(25, "18:50"), D(25, "19:10"), 700, 90, "Typhoon")
 fire("border_d", D(25, "15:30"), D(25, "16:00")); fire("lippert1", D(25, "15:30"), D(25, "16:00"))
 lose("border_d", D(25, "15:30"), D(25, "16:05"), 19); at("border_d", D(25, "16:00"), state="surrender"); hide("border_d", D(25, "16:30"))
 # Operation Berlin: the KOSB leaves first at 21:45; the batteries' fire covers the crossing from 22:00; the boats ply from
@@ -917,6 +920,7 @@ battle = dict(
     features=features, units=units, events=events, tints=TINTS,
     outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"british": "uk", "polish": "uk", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(channel), "river cells, river from", RIVER[0], "to", RIVER[-1])
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

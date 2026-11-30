@@ -589,7 +589,10 @@ for id in ("schroeder", "sigsbee"): fire(id, D(23, "03:00"), D(23, "05:00"))
 
 # ---- naval gunfire, air strikes, smoke and wrecks [ATR; aim points and spreads INF] ----
 def gunfire(name, at_, spread, t0, t1, salvo=4): features.append(dict(type="gunfire", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, salvo=salvo, **{"from": t0, "until": t1}))
-def airstrike(name, at_, spread, h, t0, t1): features.append(dict(type="airstrike", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, h=h, **{"from": t0, "until": t1}))
+def airstrike(name, at_, spread, h, t0, t1, aircraft=None):
+    f = dict(type="airstrike", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    features.append(f)
 def smoke(at_, t0, t1, rate=10, spread=150): features.append(dict(type="smoke", at=[round(at_[0]), round(at_[1])], rate=rate, spread=spread, **{"from": t0, "until": t1}))
 gunfire("Counterbattery on the 8-inch guns", P['sw_guns'], 150, D(20, "05:07"), D(20, "05:42"), 6)
 gunfire("Counterbattery on the 8-inch guns", P['se_guns'], 150, D(20, "05:07"), D(20, "05:42"), 6)
@@ -609,7 +612,7 @@ gunfire("Before 3/6's attack", off(P['se_guns'], -300, 150), 400, D(23, "07:00")
 airstrike("The carrier strike", off(P['rw_loop'], -700, 0), 700, 270, D(20, "06:10"), D(20, "06:20"))
 airstrike("Strafing the beaches", off(P['pier_root'], -200, -40), 500, 90, D(20, "08:55"), D(20, "09:00"))
 NIMINOA = off(P['r1r2'], 60, 470)  # the beached schooner at the reef's edge off Red 2: about here [INF]
-airstrike("Wildcats on the Niminoa", NIMINOA, 150, 270, D(21, "06:30"), D(21, "06:45"))
+airstrike("Wildcats on the Niminoa", NIMINOA, 150, 270, D(21, "06:30"), D(21, "06:45"), "F4F Wildcat")
 airstrike("Before the afternoon attack", off(P['rw_loop'], 250, -150), 300, 90, D(22, "12:30"), D(22, "12:50"))
 smoke(off(P['rw_loop'], -700, 0), D(20, "06:10"), D(20, "12:00"), rate=12, spread=500)
 smoke(off(P['rw_loop'], 300, -200), D(20, "06:10"), D(20, "10:00"), rate=8, spread=300)
@@ -778,6 +781,7 @@ battle = dict(
                japan=dict(name="Japanese (Betio garrison, Shibasaki)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"us": "us", "japan": "jp"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(features), "features,", len(COAST), "coast points,", len(REEF), "reef corners;", US_DDAY, "Americans lost on D-Day")
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

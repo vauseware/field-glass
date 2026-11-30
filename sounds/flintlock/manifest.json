@@ -69,7 +69,8 @@
    3.56
   ],
   "gainDb": 1.4,
-  "battles": null
+  "battles": null,
+  "parked": "one musket, recorded close: not heard from above"
  },
  {
   "file": "scatter-2.m4a",
@@ -84,7 +85,8 @@
    2.04
   ],
   "gainDb": -10.2,
-  "battles": null
+  "battles": null,
+  "parked": "one musket, recorded close: not heard from above"
  },
  {
   "file": "scatter-3.m4a",

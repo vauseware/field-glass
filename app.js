@@ -85,6 +85,7 @@ async function loadBattle(id) {
     }).join('') + (o.note ? `<p class="note">${o.note}</p>` : '');
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
+  snd?.close?.();
   snd = soundFor(b, era, lib); hearPrefs();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b);
@@ -1069,6 +1070,7 @@ function hearPrefs() {
 ui.soundBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('fieldglass.sound', soundOn ? 'on' : 'off'); } catch {} if (soundOn) snd?.start(); hearPrefs(); };
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => snd?.resume(), { capture: true });
+addEventListener('fieldglass:cue', e => { if (!opening && playing && !quiet) snd?.cue(e.detail, { sx: w2sx, sy: w2sy, W, H }); });
 hearPrefs();
 
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read

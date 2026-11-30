@@ -17856,5 +17856,12 @@
   "Places from OpenStreetMap contributors (ODbL), the IGN gazetteer (BD TOPO place names) and the IGN 1:50,000 map of about 1950; the Marne is OpenStreetMap's riverbank, and the woods are OpenStreetMap's on the plateaux and slopes, the valley's post-war plantations and gravel pits left out. OpenStreetMap contributors (ODbL), Overpass API, bbox 49.0119,3.4542,49.0981,3.5858, fetched 2026-11-29. Sunrise and sunset computed for the place and date, Allied summer time.",
   "Placed by inference, not from the sources: every crossing place; the German start positions on the north bank; the French battalions and their line of retreat; the 73rd Division's start line; the Aqueduct Line (\u00b1300 m) and the Woods Line (\u00b1400 m); Le Souvrien farm and Battery B; the 398th going back over the river in the evening; the 175th's battalions on the ridge after ten. The 1st Battalion, 7th Infantry, is drawn whole reaching Fossoy, where two of its companies did.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 22.5 m. A surface model: the woods and villages stand a few metres proud of the ground."
- ]
+ ],
+ "sound": {
+  "kit": {
+   "american": "us",
+   "french": "fr",
+   "german": "de"
+  }
+ }
 }

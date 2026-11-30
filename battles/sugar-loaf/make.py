@@ -523,6 +523,7 @@ battle = dict(
                japanese=dict(name="Japanese (44th Independent Mixed Brigade: Mita's 15th Independent Mixed Regiment, with navy and attached battalions)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"american": "us", "japanese": "jp"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(features), "features")
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

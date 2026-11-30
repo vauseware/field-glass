@@ -1,17 +1,21 @@
 // Battle sound (docs/specs/battle-sound.md, "The overhead mix"): the battle as an observer above the field hears it.
 // The mix is built up a layer at a time, and each layer sounds only while the map shows that action in view. Nothing
-// fills the gaps: a quiet stretch is quiet. Layers so far: aircraft and artillery. Small arms, naval guns and the
-// biggest explosions come next, once these two are set by ear.
+// fills the gaps: a quiet stretch is quiet. Five layers: aircraft, artillery, naval guns, big explosions and small arms.
+
+import { caveAt } from './sim.js';
 
 // The library's era for each war (sounds/<era>/manifest.json).
 export const ERAS = { 'American Revolutionary War': 'flintlock', 'War of 1812': 'flintlock', 'Civil War': 'percussion', 'World War I': 'great-war', 'World War II': 'ww2' };
-// Each layer is a bus with its own fader, in dB. First guesses, to be set by ear (?mixer shows the faders).
-export const LAYERS = { air: 8, guns: 4 };
+// Each layer is a bus with its own fader, in dB. Set by ear and measured on bounces (?mixer shows the faders).
+export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2 };
 const HEIGHT = 0.6; // the listener's height, as a share of the view's width
 const LONG = new Set(['air', 'transport']); // an aircraft take may run to 30 s and 500 KB; every other take 10 s and 200 KB
-// Ships are artillery units in the data. Until the naval layer gives them their own takes, they are not heard as field guns.
+// Older skins still carry ships as artillery units (ADR-0024); match those by name alongside type === 'ship'.
 const NAVAL = /^(USS|HMS)\b|gunboat|schooner|sloop|floating batter|^the louisiana|^the transport/i;
-const GAP = 1.5, MAX_GUNS = 3; // seconds before a pool can fire again; gun voices at once
+const GAP = 1.5, MAX_GUNS = 3; // seconds before a gun pool can fire again; gun voices at once
+const NAVAL_GAP = 1.8, SALVO_GAP = 1.4, MAX_NAVAL = 3; // ship guns and naval shell-burst salvos share the naval cap
+const BOMB_GAP = 3.5, MAX_BOMBS = 2, MAX_MINES = 3; // bombs under air strikes stay sparse; simultaneous mines stagger
+const ARMS_GAP = 2.5, MAX_ARMS = 2; // small arms stay a low distant crackle, never a wall of noise
 const PASS = 7; // real seconds per pass of a drawn air strike: themes/ww2.js air() flies the flight across the target every 7 s
 // The Doppler shift of a drone take: each aircraft of the flight passes at SPEED m/s, CLOSEST m from the listener at
 // the most, so its pitch falls as it goes by. Pass takes were recorded going by and keep their own shift.
@@ -21,7 +25,7 @@ export function doppler(x, closest) { // x: the aircraft's distance along its tr
   return { rate: SOUND / (SOUND + (SPEED * x) / r), near: closest / r };
 }
 
-// ---------- the ear: pure, so tools/check.mjs can test it ----------
+// ---------- the ear and pools: pure, so tools/check.mjs can test them ----------
 
 // How a source is heard from above. The listener hangs over the centre of the view, higher the wider the view, so zoomed
 // out the whole field is far below and zoomed in the near battery is close. `h` is the source's distance across the ground
@@ -39,50 +43,129 @@ export function ear(h, span, air = false, height = 0.6) {
   };
 }
 
-// What the battle sounds like this frame. `units` carry their pose (sim.js unitAt); `view` maps world to screen
-// ({ sx, sy, W, H, height }). Returns the guns firing, one entry per unit, and the air strikes over the field.
-export function listen(b, era, t, units, view) {
-  const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {};
+export const isShip = u => u.type === 'ship' || (u.type === 'artillery' && NAVAL.test(u.name ?? ''));
+export const isMine = f => f.blast === true || (f.type === 'works' && f.from != null && /\bmines?\b/i.test(f.name ?? ''));
+export function mineCenter(f) {
+  if (f.at) return f.at;
+  const pts = f.pts ?? [];
+  const n = pts.length > 1 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1] ? pts.length - 1 : pts.length;
+  if (!n) return [0, 0];
+  let x = 0, y = 0;
+  for (let i = 0; i < n; i++) { x += pts[i][0]; y += pts[i][1]; }
+  return [x / n, y / n];
+}
+function caveCenter(f) {
+  const ms = f.mouths ?? [];
+  if (!ms.length) return [0, 0];
+  let x = 0, y = 0;
+  for (const m of ms) { x += m[0]; y += m[1]; }
+  return [x / ms.length, y / ms.length];
+}
+const placeIn = view => {
   const z = view.sx(1) - view.sx(0), span = view.W / z, cx = view.W / 2, cy = view.H / 2;
-  const place = (wx, wy) => {
-    const sx = view.sx(wx), sy = view.sy(wy), on = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
-    return { pan: Math.max(-1, Math.min(1, (sx - cx) / cx)), h: Math.hypot(sx - cx, sy - cy) / z, on };
+  return {
+    z, span,
+    at(wx, wy) {
+      const sx = view.sx(wx), sy = view.sy(wy), on = sx >= 0 && sx <= view.W && sy >= 0 && sy <= view.H;
+      return { pan: Math.max(-1, Math.min(1, (sx - cx) / cx)), h: Math.hypot(sx - cx, sy - cy) / z, sx, on };
+    },
   };
-  const guns = [], air = [];
+};
+
+// What the battle sounds like this frame. `units` carry their pose (sim.js unitAt); `view` maps world to screen
+// ({ sx, sy, W, H, height, prevT }). Returns each active layer's sources.
+export function listen(b, era, t, units, view) {
+  const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {}, P = placeIn(view);
+  const guns = [], air = [], naval = [], bombs = [], mines = [], arms = [];
   for (const u of units) {
     const p = u.pose;
     if (!p || p.state === 'surrender' || !(p.fire > 0)) continue;
-    if (!(u.type === 'artillery' || (u.type === 'armor' && ww)) || NAVAL.test(u.name ?? '')) continue;
-    const at = place(p.x, p.y);
-    guns.push({ unit: u, kit: kits[u.side] ?? null, w: p.fire * Math.min(1, Math.max(0.3, p.strength / 20)) * (at.on ? 1 : 0.5), pan: at.pan, ...ear(at.h, span, false, view.height) });
+    const at = P.at(p.x, p.y), kit = kits[u.side] ?? null;
+    if (isShip(u)) {
+      const barrels = u.guns ?? (u.type === 'ship' ? p.strength * 4 : p.strength);
+      naval.push({ unit: u, side: u.side, kit, w: p.fire * Math.min(1, Math.max(0.5, barrels / 8)) * (at.on ? 1 : 0.5), pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    } else if (u.type === 'artillery' || (u.type === 'armor' && ww)) {
+      guns.push({ unit: u, side: u.side, kit, w: p.fire * Math.min(1, Math.max(0.3, p.strength / 20)) * (at.on ? 1 : 0.5), pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    } else if (u.type !== 'armor') {
+      arms.push({ unit: u, side: u.side, kit, w: p.fire * Math.min(1, Math.max(0.2, p.strength / 250)) * (at.on ? 1 : 0.25), pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    }
   }
+  const crossed = view.prevT != null && t >= view.prevT && t - view.prevT < 600;
   for (const f of b.features ?? []) {
-    if (f.type !== 'airstrike' || !(t >= f.from && t < f.until)) continue;
-    const at = place(f.at[0], f.at[1]);
-    air.push({ f, aircraft: f.aircraft ?? null, pan: at.pan, sx: view.sx(f.at[0]), z, span, ...ear(at.h, span, true, view.height) });
+    if (f.type === 'airstrike' && t >= f.from && t < f.until) {
+      const at = P.at(f.at[0], f.at[1]);
+      air.push({ f, aircraft: f.aircraft ?? null, pan: at.pan, sx: at.sx, z: P.z, span: P.span, ...ear(at.h, P.span, true, view.height) });
+      bombs.push({ f, pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    } else if (crossed && isMine(f) && view.prevT < f.from && t >= f.from) {
+      const [mx, my] = mineCenter(f), at = P.at(mx, my);
+      mines.push({ f, pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    } else if (f.type === 'cave' && caveAt(f, t) === 'firing') {
+      const [cx, cy] = caveCenter(f), at = P.at(cx, cy);
+      arms.push({ f, side: f.side, kit: kits[f.side] ?? null, w: Math.min(1, 0.35 + 0.15 * (f.mouths?.length ?? 1)) * (at.on ? 1 : 0.25), pan: at.pan, ...ear(at.h, P.span, false, view.height) });
+    }
   }
-  return { guns, air };
+  mines.sort((a, c) => a.r - c.r);
+  return { guns, air, naval, bombs, mines, arms };
 }
 
+const byKit = (all, kit) => (kit && all.filter(m => m.kit === kit).length ? all.filter(m => m.kit === kit) : all.filter(m => !m.kit));
+const matchName = (name, pat) => name.includes(pat) || name.includes(pat.replace(/ /g, '-'));
+
 // The takes a gun plays: its kit's own, else the era's with no kit. A take may name the unit types it suits (`units`)
-// and a pattern the unit's name must hold (`match`, such as "155 mm"); a unit whose name no pattern fits plays any take
-// for its type. A World War gun never falls back to another nation's takes: with none of its own it is silent.
+// and a pattern the unit's name must hold (`match`, such as "155 mm" or "105-mm"); a unit whose name no pattern fits
+// plays any take for its type. A World War gun never falls back to another nation's takes: with none of its own it is silent.
 export function gunPool(lib, era, u, kit) {
   const all = (lib[era] ?? []).filter(m => m.cue === 'gun' && m.file && !m.parked && (!m.units || m.units.includes(u.type)));
-  const mine = (kit && all.filter(m => m.kit === kit).length) ? all.filter(m => m.kit === kit) : all.filter(m => !m.kit);
-  const named = mine.filter(m => m.match && (u.name ?? '').includes(m.match));
+  const mine = byKit(all, kit);
+  const named = mine.filter(m => m.match && matchName(u.name ?? '', m.match));
   return named.length ? named : mine;
 }
 // The takes of one aircraft type. No take of that exact type means silence: an aircraft never plays as another.
 export function airPool(lib, era, aircraft) {
   return aircraft ? (lib[era] ?? []).filter(m => m.cue === 'air' && m.file && !m.parked && m.aircraft === aircraft) : [];
 }
+// Ship guns: heavy takes tagged for ships, matched by kit (else era's kitless). No take means silence, never a field gun.
+export function navalPool(lib, era, kit) {
+  const all = (lib[era] ?? []).filter(m => m.cue === 'heavy' && m.file && !m.parked && m.units?.includes('ship'));
+  return byKit(all, kit);
+}
+// Naval gunfire shell bursts falling on a target (`fieldglass:cue` salvo): the era's kitless heavy shell-burst takes.
+export function salvoPool(lib, era) {
+  return (lib[era] ?? []).filter(m => m.cue === 'heavy' && m.file && !m.parked && !m.kit && !m.units?.includes('ship'));
+}
+// Big explosions (Somme mines, aerial bombs): shared across every war in sounds/common.
+export function blastPool(lib) {
+  return (lib.common ?? []).filter(m => m.cue === 'blast' && m.file && !m.parked);
+}
+// Small arms: massed volleys and machine guns only; single close-mic shots stay parked. Matched by kit, never another nation's.
+export function armsPool(lib, era, kit) {
+  const all = (lib[era] ?? []).filter(m => (m.cue === 'volley' || m.cue === 'mg') && m.file && !m.parked);
+  return byKit(all, kit);
+}
+
+// Every take this battle can actually play, with its sounds/<dir> folder. Shared by the loader and by credits(), so
+// Sources always matches the library takes the battle loads and plays.
+export function playable(lib, era, b) {
+  const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {}, seen = new Set(), out = [];
+  const add = (dir, list) => { for (const m of list) if (!seen.has(m)) { seen.add(m); out.push({ dir, m }); } };
+  for (const u of b.units ?? []) {
+    const kit = kits[u.side] ?? null;
+    if (isShip(u)) add(era, navalPool(lib, era, kit));
+    else if (u.type === 'artillery' || (u.type === 'armor' && ww)) add(era, gunPool(lib, era, u, kit));
+    else if (u.type !== 'armor') add(era, armsPool(lib, era, kit));
+  }
+  for (const f of b.features ?? []) {
+    if (f.type === 'airstrike') { add(era, airPool(lib, era, f.aircraft)); add('common', blastPool(lib)); }
+    else if (f.type === 'gunfire') add(era, salvoPool(lib, era));
+    else if (isMine(f)) add('common', blastPool(lib));
+    else if (f.type === 'cave') add(era, armsPool(lib, era, kits[f.side] ?? null));
+  }
+  return out;
+}
 
 // Every CC BY or CC BY-SA take the battle can play, for the Sources dialog.
 export function credits(lib, era, b) {
-  const kits = new Set(Object.values(b.sound?.kit ?? {})), planes = new Set((b.features ?? []).map(f => f.aircraft).filter(Boolean));
-  const playable = m => m.file && !m.parked && (m.cue === 'air' ? planes.has(m.aircraft) : m.cue === 'gun' && (!m.kit || kits.has(m.kit)));
-  return (lib[era] ?? []).filter(m => playable(m) && /^CC-BY/.test(m.licence));
+  return playable(lib, era, b).map(x => x.m).filter(m => /^CC-BY/.test(m.licence));
 }
 
 // ---------- the engine ----------
@@ -100,24 +183,23 @@ function impulse(c) { // a short, dark tail: open ground heard from high up, abo
 let mixLevels = { ...LAYERS, height: HEIGHT };
 try { Object.assign(mixLevels, JSON.parse(localStorage.getItem('fieldglass.mix') ?? '{}')); } catch {}
 
-// One battle's sound. `lib` is { <era>: manifest }; the takes load on start(), which a Play click calls.
+// One battle's sound. `lib` is { common: [...], <era>: [...] }; the takes load on start(), which a Play click calls.
 export function soundFor(b, era, lib) {
-  let c = null, master, duck, battle, verb, loaded = null, level = { on: true, volume: 0.6 };
+  let c = null, master, duck, battle, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
   const bus = {}, bufs = new Map(), lastTake = new Map(), nextAt = new Map(), pools = new Map(), strikes = new Map(), log = [], gaps = new Set();
-  let guns = 0;
-  const kits = new Set(Object.values(b.sound?.kit ?? {})), planes = new Set((b.features ?? []).map(f => f.aircraft).filter(Boolean));
-  const members = (lib[era] ?? []).filter(m => m.file && !m.parked && (m.cue === 'air' ? planes.has(m.aircraft) : m.cue === 'gun' && (!m.kit || kits.has(m.kit))));
-  const poolOf = (u, kit) => { if (!pools.has(u.id)) pools.set(u.id, gunPool(lib, era, u, kit)); return pools.get(u.id); };
+  const active = { guns: 0, naval: 0, blasts: 0, arms: 0 };
+  const members = playable(lib, era, b);
+  const gunPoolOf = (u, kit) => { if (!pools.has(u.id)) pools.set(u.id, gunPool(lib, era, u, kit)); return pools.get(u.id); };
 
   async function load() {
-    await Promise.all(members.map(async m => {
-      const r = await fetch(`sounds/${era}/${m.file}`).catch(() => null);
+    await Promise.all(members.map(async ({ dir, m }) => {
+      const r = await fetch(`sounds/${dir}/${m.file}`).catch(() => null);
       if (r?.ok) bufs.set(m, await c.decodeAudioData(await r.arrayBuffer()).catch(() => null));
     }));
   }
-  function pick(pool, key) { // a member of the pool, never the one it played last
-    const ready = pool.filter(m => bufs.get(m));
-    if (!ready.length) return null;
+  function pick(pool, key, skip = null) { // a member of the pool, never the one it played last
+    const ready = pool.filter(m => bufs.get(m) && (!skip || !skip.has(m)));
+    if (!ready.length) return skip ? pick(pool, key) : null;
     const prev = lastTake.get(key), choice = ready.length > 1 ? ready.filter(m => m !== prev) : ready, m = choice[Math.floor(Math.random() * choice.length)];
     lastTake.set(key, m);
     return m;
@@ -134,27 +216,53 @@ export function soundFor(b, era, lib) {
     return { src, g, lp, p, w };
   }
 
-  // Artillery: the guns in view, grouped by the takes they play, each group at its own pace.
-  function hearGuns(list, dt) {
+  // Group firing units by side + take pool, so opposing armies keep their stereo places and each group plays at its own pace.
+  function hearGroups(layer, list, dt, { poolFor, gapLabel, gap, cap, rate0, rateW, rateMax, gainFloor, pitch }) {
     const groups = new Map();
     for (const s of list) {
-      const pool = poolOf(s.unit, s.kit);
-      if (!pool.length) { gaps.add(`gun ${s.kit ?? era} ${s.unit.type}`); continue; }
-      const key = pool.map(m => m.file).join('+');
+      const pool = poolFor(s);
+      if (!pool.length) { gaps.add(gapLabel(s)); continue; }
+      const key = `${layer}|${s.side ?? ''}|${pool.map(m => m.file).join('+')}`;
       const g = groups.get(key) ?? { pool, w: 0, pan: 0, gain: 0, cutoff: 0, wet: 0 };
       g.w += s.w; g.pan += s.w * s.pan; g.gain += s.w * s.gain; g.cutoff += s.w * s.cutoff; g.wet += s.w * s.wet;
       groups.set(key, g);
     }
     const now = c.currentTime;
     for (const [key, g] of groups) {
-      if (guns >= MAX_GUNS || now < (nextAt.get(key) ?? 0)) continue;
-      if (Math.random() >= Math.min(0.8, 0.15 + 0.35 * g.w) * dt) continue;
+      if (active[layer] >= cap || now < (nextAt.get(key) ?? 0)) continue;
+      if (Math.random() >= Math.min(rateMax, rate0 + rateW * g.w) * dt) continue;
       const m = pick(g.pool, key);
       if (!m) continue;
       const s = { pan: g.pan / g.w, cutoff: g.cutoff / g.w, wet: g.wet / g.w };
-      const v = voice('guns', m, s, (g.gain / g.w) * dB(rnd(-2, 2)) * (0.6 + 0.4 * Math.min(1, g.w)), now, { rate: 1 + rnd(-0.05, 0.05) });
-      guns++; v.src.onended = () => { guns--; };
-      nextAt.set(key, now + GAP);
+      const v = voice(layer, m, s, (g.gain / g.w) * dB(rnd(-2, 2)) * (gainFloor + (1 - gainFloor) * Math.min(1, g.w)), now, { rate: 1 + rnd(-pitch, pitch) });
+      active[layer]++; v.src.onended = () => { active[layer]--; };
+      nextAt.set(key, now + gap);
+    }
+  }
+
+  // Big explosions: mine detonations as the clock crosses them (staggered if several fire together), and bombs under active strikes.
+  function hearBlasts(bombs, mines, dt) {
+    const pool = blastPool(lib);
+    if (!pool.length) { if (bombs.length || mines.length) gaps.add('blast common'); return; }
+    const now = c.currentTime;
+    if (mines.length) {
+      const used = new Set();
+      for (let i = 0; i < Math.min(MAX_MINES, mines.length); i++) {
+        const m = pick(pool, 'mine', used);
+        if (!m) break;
+        used.add(m);
+        const s = mines[i], v = voice('blasts', m, s, s.gain * dB(rnd(-1, 1)), now + i * 0.15, { rate: 1 + rnd(-0.04, 0.04) });
+        active.blasts++; v.src.onended = () => { active.blasts--; };
+      }
+    }
+    for (const s of bombs) {
+      if (active.blasts >= MAX_BOMBS || now < (nextAt.get(s.f) ?? 0)) continue;
+      if (Math.random() >= 0.35 * dt) continue;
+      const m = pick(pool, 'bomb');
+      if (!m) continue;
+      const v = voice('blasts', m, s, s.gain * 0.72 * dB(rnd(-2, 1)), now, { rate: 1 + rnd(-0.05, 0.05) });
+      active.blasts++; v.src.onended = () => { active.blasts--; };
+      nextAt.set(s.f, now + BOMB_GAP);
     }
   }
 
@@ -252,17 +360,38 @@ export function soundFor(b, era, lib) {
       return loaded;
     },
     resume() { c?.resume?.(); },
+    close() { c?.close?.(); c = null; },
     set(on, volume) { level = { on, volume }; apply(); },
     // While narration speaks, the whole battle drops about 12 dB over 150 ms and comes back over 600 ms.
     duck(on) { if (c) duck.gain.setTargetAtTime(on ? 0.25 : 1, c.currentTime, on ? 0.05 : 0.2); },
+    // One-off events from the map (`fieldglass:cue`, ADR-0025): naval gunfire salvos landing at (x, y).
+    cue(detail, view) {
+      if (!c || c.state !== 'running' || !liveMode || detail?.kind !== 'salvo') return;
+      const pool = salvoPool(lib, era);
+      if (!pool.length) { gaps.add(`salvo ${era}`); return; }
+      const now = c.currentTime;
+      if (active.naval >= MAX_NAVAL || now < (nextAt.get('salvo') ?? 0)) return;
+      const m = pick(pool, 'salvo');
+      if (!m) return;
+      const P = placeIn(view), at = P.at(detail.x, detail.y), e = ear(at.h, P.span, false, mixLevels.height);
+      const shells = Math.min(1, (detail.shells ?? 4) / 6), gain = e.gain * (at.on ? 1 : 0.5) * dB(rnd(-2, 1)) * (0.65 + 0.35 * shells);
+      const v = voice('naval', m, { pan: at.pan, cutoff: e.cutoff, wet: e.wet }, gain, now, { rate: 1 + rnd(-0.06, 0.06) });
+      active.naval++; v.src.onended = () => { active.naval--; };
+      nextAt.set('salvo', now + SALVO_GAP);
+    },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
     // real seconds of play that fly the drawn aircraft (app.js airClock).
     frame(mode, t, units, view, dt) {
       if (!c || c.state !== 'running') return;
-      battle.gain.setTargetAtTime(mode === 'play' ? 1 : 0, c.currentTime, 0.15);
-      if (mode !== 'play') { for (const [f, S] of strikes) endStrike(f, S, true); return; }
-      const heard = listen(b, era, t, units, { ...view, height: mixLevels.height });
-      hearGuns(heard.guns, dt);
+      liveMode = mode === 'play';
+      battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
+      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); return; }
+      const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
+      prevT = t;
+      hearGroups('guns', heard.guns, dt, { poolFor: s => gunPoolOf(s.unit, s.kit), gapLabel: s => `gun ${s.kit ?? era} ${s.unit.type}`, gap: GAP, cap: MAX_GUNS, rate0: 0.15, rateW: 0.35, rateMax: 0.8, gainFloor: 0.6, pitch: 0.05 });
+      hearGroups('naval', heard.naval, dt, { poolFor: s => navalPool(lib, era, s.kit), gapLabel: s => `naval ${s.kit ?? era} ship`, gap: NAVAL_GAP, cap: MAX_NAVAL, rate0: 0.14, rateW: 0.3, rateMax: 0.7, gainFloor: 0.65, pitch: 0.04 });
+      hearGroups('arms', heard.arms, dt, { poolFor: s => armsPool(lib, era, s.kit), gapLabel: s => `arms ${s.kit ?? era} ${s.unit ? s.unit.type : 'cave'}`, gap: ARMS_GAP, cap: MAX_ARMS, rate0: 0.12, rateW: 0.3, rateMax: 0.7, gainFloor: 0.55, pitch: 0.04 });
+      hearBlasts(heard.bombs, heard.mines, dt);
       hearAir(heard.air.map(a => ({ ...a, W2: view.W / 2 })), view.clock ?? 0);
       mixer?.show();
     },
@@ -271,26 +400,28 @@ export function soundFor(b, era, lib) {
       document.getElementById('fg-mixer')?.remove();
       const el = document.createElement('div');
       el.id = 'fg-mixer';
-      el.style.cssText = 'position:fixed;right:12px;top:12px;z-index:99;background:#111d;color:#eee;font:13px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:6px;min-width:240px';
-      const unit = k => (k === 'height' ? '× view' : 'dB'), row = (k, lo, hi, st) => `<label style="display:flex;gap:8px;align-items:center">${k.padEnd(6)}<input type="range" min="${lo}" max="${hi}" step="${st}" value="${mixLevels[k]}" data-k="${k}" style="flex:1"><output>${mixLevels[k]} ${unit(k)}</output></label>`;
+      el.style.cssText = 'position:fixed;right:12px;top:12px;z-index:99;background:#111d;color:#eee;font:13px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:6px;min-width:250px';
+      const unit = k => (k === 'height' ? '× view' : 'dB'), row = (k, lo, hi, st) => `<label style="display:flex;gap:8px;align-items:center">${k.padEnd(7)}<input type="range" min="${lo}" max="${hi}" step="${st}" value="${mixLevels[k]}" data-k="${k}" style="flex:1"><output>${mixLevels[k]} ${unit(k)}</output></label>`;
       el.innerHTML = Object.keys(LAYERS).map(k => row(k, -30, 12, 0.5)).join('') + row('height', 0.1, 1, 0.05) +
-        '<button style="margin-top:6px">Reset</button><pre style="margin:6px 0 0;max-height:180px;overflow:hidden;white-space:pre-wrap"></pre>';
+        '<button style="margin-top:6px">Reset</button><pre style="margin:6px 0 0;max-height:200px;overflow:hidden;white-space:pre-wrap"></pre>';
       el.addEventListener('input', e => { const k = e.target.dataset.k; mixLevels[k] = +e.target.value; e.target.nextElementSibling.value = `${mixLevels[k]} ${unit(k)}`; try { localStorage.setItem('fieldglass.mix', JSON.stringify(mixLevels)); } catch {} fade(); });
       el.querySelector('button').onclick = () => { mixLevels = { ...LAYERS, height: HEIGHT }; try { localStorage.removeItem('fieldglass.mix'); } catch {} el.querySelectorAll('input').forEach(i => { i.value = mixLevels[i.dataset.k]; i.nextElementSibling.value = `${i.value} ${unit(i.dataset.k)}`; }); fade(); };
       const pre = el.querySelector('pre');
       host.append(el);
-      mixer = { show: () => { pre.textContent = log.slice(-6).reverse().map(e => `${e.layer.padEnd(5)}${e.take.padEnd(12)}${String(e.cutoff).padStart(5)} Hz`).join('\n') + (gaps.size ? `\nsilent: ${[...gaps].join(', ')}` : ''); } };
+      mixer = { show: () => { pre.textContent = log.slice(-8).reverse().map(e => `${e.layer.padEnd(7)}${e.take.padEnd(13)}${String(e.cutoff).padStart(5)} Hz`).join('\n') + (gaps.size ? `\nsilent: ${[...gaps].join(', ')}` : ''); } };
     },
     // Journeys only: the master's output as a stream, to record the mix and measure it.
     stream() { const d = c.createMediaStreamDestination(); master.connect(d); return d.stream; },
     // Journeys only (navigator.webdriver): what played, the gains, and what had no take.
-    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, guns, strikes: strikes.size, gaps: [...gaps] }),
+    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, ...active, strikes: strikes.size, gaps: [...gaps] }),
   };
 }
 
-// The battle's era manifest, small enough to fetch with the battle: the Sources dialog lists the credits before any sound plays.
+// The shared and era manifests, small enough to fetch with the battle: Sources lists credits before any sound plays.
 export async function library(era) {
   if (!era) return {};
-  return { [era]: await fetch(`sounds/${era}/manifest.json`).then(r => (r.ok ? r.json() : []), () => []) };
+  const get = d => fetch(`sounds/${d}/manifest.json`).then(r => (r.ok ? r.json() : []), () => []);
+  const [common, own] = await Promise.all([get('common'), get(era)]);
+  return { common, [era]: own };
 }
 export { LONG };

@@ -1081,6 +1081,7 @@ battle = dict(
                german=dict(name="Germans (Second Army, von der Marwitz)", color="#4a4a42", light="#8c8c80", dark="#22221e")),
     features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"canadian": "uk", "australian": "uk", "british": "uk", "french": "fr", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", ", ".join(f"{sum(u['side'] == s for u in units)} {s}" for s in battle["sides"]), "),", len(events), "chapters,", len(features), "features,", len(FIELDS), "fields")
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

@@ -815,6 +815,7 @@ battle = dict(
                german=dict(name="Germans (352nd Infantry Division, Kraiss)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"us": "us", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", len(TIDE_STEPS), "tide steps,", len(OBSTACLES), "obstacle posts,", len(changed), "flat cells")
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.

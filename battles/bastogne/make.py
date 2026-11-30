@@ -334,7 +334,10 @@ def on_road(line, f):  # the point a fraction f of the way along a road
 LOSS = {}  # id: [(t0, t1, men)], losses falling evenly over each span; a negative figure is men joining
 def lose(id, t0, t1, n): LOSS.setdefault(id, []).append((t0, t1, n))
 def smoke(at, t0, t1, rate=8, spread=300): features.append(dict(type="smoke", at=list(at), rate=rate, spread=spread, **{"from": t0, "until": t1}))
-def strike(name, at, t0, t1, spread=500, h=250): features.append(dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1}))
+def strike(name, at, t0, t1, spread=500, h=250, aircraft=None):
+    f = dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    features.append(f)
 def drop(name, kind, zone, t0, t1, units, h, craft):
     features.append(dict(type="drop", kind=kind, name=name, zone=[list(p) for p in zone], h=h, craft=craft, units=list(units), **{"from": t0, "until": t1}))
 for id in BASE: appear(id, START, (0, 0), 0, state="hidden")
@@ -804,8 +807,8 @@ hide("arlon_t", D(23, "21:30"))
 # ---- Sunday 24 December ----
 # 08:30 to 15:30 the second airdrop, about 100 tons from 160 planes [M p138]; 13:40 and 16:45, six P-47s bomb and strafe
 # Marvie in error [M p130-131]; 19:45 Bastogne bombed [M p131]
-strike("P-47s on Marvie, in error", MARVIE, D(24, "13:40"), D(24, "13:50"), 350, h=300)
-strike("P-47s on Marvie again", MARVIE, D(24, "16:45"), D(24, "16:55"), 350, h=120)
+strike("P-47s on Marvie, in error", MARVIE, D(24, "13:40"), D(24, "13:50"), 350, h=300, aircraft="P-47")
+strike("P-47s on Marvie again", MARVIE, D(24, "16:45"), D(24, "16:55"), 350, h=120, aircraft="P-47")
 strike("The Luftwaffe over Bastogne", B, D(24, "19:45"), D(24, "20:00"), 600, h=240)
 smoke(off(B, 150, 100), D(24, "20:00"), D(25, "10:00"), rate=8, spread=350)
 drive("ryerson_t", D(24, "10:00"), along(R_WILTZ, last("ryerson_t"), B) + [off(B, 400, 300)], h=270, kmh=8)
@@ -1032,6 +1035,7 @@ battle = dict(
                german=dict(name="Germans (XLVII Panzer Corps, Lüttwitz)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units, events=events, tints=TINTS, outcome=OUTCOME, sources=SOURCES,
 )
+battle["sound"] = {"kit": {"american": "us", "german": "de"}}
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units (", sum(u["side"] == "american" for u in units), "American,", sum(u["side"] == "german" for u in units), "German ),", len(events), "chapters,", len(features), "features")
 # Which units each chapter's frame holds at its moment, so a caption never names a unit the camera leaves out.
