@@ -63711,6 +63711,7 @@
    "t": "1814-07-25 06:00",
    "title": "The Niagara, July 1814",
    "text": "Brown's army crossed the Niagara on 3 July and took Fort Erie. On the 5th it beat Riall at Chippawa, about 6 km south of here, then moved up to Fort George, and by the 24th it was back in camp on the plain between Street's Creek and the Chippawa. At midnight Pearson got orders to advance with the light brigade. Merritt reached Lundy's Lane with part of his troop at three in the morning and went on as far as Bridgewater; a few dragoons rode on to the Falls to look at the camp at Chippawa.",
+   "narration": "Brown's army crossed the Niagara upon the third of July, and took Fort Erie; upon the fifth it beat Riall at Chippawa, about six kilometres south of this ground, and then moved up to Fort George; and by the twenty-fourth it was back in camp upon the plain between Street's Creek and the Chippawa. At midnight Pearson received orders to advance with the light brigade. Merritt reached Lundy's Lane with part of his troop at three in the morning, and went on as far as Bridgewater; whilst a few dragoons rode on to the Falls, to look upon the camp at Chippawa.",
    "at": [
     -1100,
     1400
@@ -63722,6 +63723,8 @@
    "t": "1814-07-25 07:00",
    "title": "The high ground",
    "text": "By seven Pearson's light brigade, about 800 of all ranks, has taken the high ground at Lundy's Lane. The lane leaves the Queenston road almost at a right angle and runs west past a meeting-house on the highest point of the rise, with the graveyard beside it. A young orchard covers the slope below the graveyard to the Portage road. Two six-pounders stand near the church.",
+   "narration": "By seven o'clock Pearson's light brigade, about eight hundred of all ranks, had taken the high ground at Lundy's Lane. The lane left the Queenston road almost at a right angle, and ran west past a meeting-house upon the highest point of the rise, with the graveyard beside it; a young orchard covered the slope below the graveyard to the Portage road. Two six-pounders stood near the church.",
+   "joined": true,
    "at": [
     -1750,
     1750
@@ -63734,6 +63737,7 @@
    "t": "1814-07-25 08:00",
    "title": "A picket at Mrs. Wilson's",
    "text": "At eight, Merritt writes, they fall back on Lundy's Lane, leaving an advanced picket at Mrs. Wilson's, a small tavern near Table Rock. Drummond, who sailed from York in the schooner Netley on the evening of the 24th, reached the mouth of the river at daybreak and sent Tucker along the other bank toward Lewiston.",
+   "narration": "At eight, as Merritt wrote, they fell back upon Lundy's Lane, leaving an advanced picket at Mrs. Wilson's, a small tavern near Table Rock. Drummond, who had sailed from York in the schooner Netley upon the evening of the twenty-fourth, reached the mouth of the river at daybreak, and sent Tucker along the other bank toward Lewiston.",
    "at": [
     -1150,
     1250
@@ -63746,6 +63750,7 @@
    "t": "1814-07-25 12:00",
    "title": "Lewiston",
    "text": "About noon Tucker's column takes Lewiston, on the American bank, and drives out the garrison. Swift sends Brown an express: the enemy holds Lewiston and is thought to be advancing on Schlosser. In the course of the morning Riall rode forward to join Pearson, and directed the advance of Colonel Hercules Scott's brigade and part of the reserve.",
+   "narration": "About noon Tucker's column took Lewiston, on the American bank, and drove out the garrison. Swift sent Brown an express, that Lewiston was held, and the column thought to be advancing on Schlosser. In the course of the morning Riall rode forward to join Pearson, and directed the advance of Colonel Hercules Scott's brigade and part of the reserve.",
    "at": [
     0,
     0
@@ -63758,6 +63763,8 @@
    "t": "1814-07-25 16:00",
    "title": "For Queenston",
    "text": "At four Brown orders Scott to march on Queenston, and to report at once if he meets the enemy in force. The brigade, about 1,080 men, is on the road over the King's Bridge in less than thirty minutes after dinner, with Towson's guns and Harris's dragoons, meaning to make no halt short of Queenston.",
+   "narration": "At four o'clock Brown ordered Scott to march upon Queenston, and to report at once should he meet the British in force. The brigade, about one thousand and eighty men, was upon the road over the King's Bridge in less than thirty minutes after dinner, with Towson's guns and Harris's dragoons, meaning to make no halt short of Queenston.",
+   "joined": true,
    "at": [
     1900,
     -1000
@@ -63770,6 +63777,7 @@
    "t": "1814-07-25 17:00",
    "title": "Mrs. Wilson's",
    "text": "At five the British see the Americans coming, and the advance picket is driven in. At Mrs. Wilson's the British officers come out, mount their horses and ride off as Scott comes up. Riall orders the militia and the light brigade to retreat; the main army, Merritt writes, is several miles in the rear.",
+   "narration": "At five o'clock the British saw the Americans coming on, and the advance picket was driven in. At Mrs. Wilson's the British officers came out, mounted their horses and rode off as Scott came up. Riall ordered the militia and the light brigade to retreat; the main army, as Merritt wrote, being several miles in the rear.",
    "at": [
     -800,
     900
@@ -63782,6 +63790,7 @@
    "t": "1814-07-25 18:00",
    "title": "Drummond",
    "text": "Towards six a dragoon meets Drummond on the road from Queenston with Riall's message. Drummond turns Morrison's column back from the Beaver Dam road and orders the guns up. He finds the light brigade retiring, countermands it and forms his line: the guns on the summit of the hill, his two brass 24-pounders a little in front of the centre; the 89th, the Royal Scots detachment and the 41st light company in the rear of the hill; the Glengarry on the right; the Incorporated Militia and the King's on the left of the great road, the dragoons in rear of the left.",
+   "narration": "Towards six a dragoon met Drummond upon the road from Queenston with Riall's message. Drummond turned Morrison's column back from the Beaver Dam road, and ordered the guns up. Finding the light brigade retiring, he countermanded it, and formed his line: the guns upon the summit of the hill, his two brass twenty-four-pounders a little in front of the centre; the Eighty-ninth, the Royal Scots detachment and the light company of the Forty-first in the rear of the hill; the Glengarry upon the right; the Incorporated Militia and the King's upon the left of the great road, and the dragoons in rear of the left.",
    "at": [
     -1750,
     1950
@@ -63794,6 +63803,7 @@
    "t": "1814-07-25 18:45",
    "title": "Out of the wood",
    "text": "Scott passes the wood. The 9th, 11th and 22nd deploy in the fields on the left of the road and the 25th on the right, and Towson's guns unlimber on the highway. The sun is about half an hour high, Cruikshank writes, between six and seven, when Scott begins the engagement; the witnesses put the first shots anywhere from six to a quarter past seven.",
+   "narration": "Scott passed the wood. The Ninth, the Eleventh and the Twenty-second deployed in the fields upon the left of the road, and the Twenty-fifth upon the right; whilst Towson's guns unlimbered upon the highway. The sun was about half an hour high, as Cruikshank wrote, between six and seven, when Scott began the engagement; though the witnesses put the first shots anywhere from six to a quarter past seven.",
    "at": [
     -1450,
     1450
@@ -63806,6 +63816,7 @@
    "t": "1814-07-25 19:15",
    "title": "The attack on the hill",
    "text": "Scott sends the 11th and 22nd straight at the hill and the 9th and 25th round its flanks. The Glengarry and the Incorporated Militia, 700 strong by Merritt's count, take the first fire. A shell from the British battery strikes one of Towson's ammunition wagons, which blows up. The sun sets at half past seven.",
+   "narration": "Scott sent the Eleventh and the Twenty-second straight at the hill, and the Ninth and the Twenty-fifth round its flanks. The Glengarry and the Incorporated Militia, seven hundred strong by Merritt's count, took the first fire. A shell from the British battery struck one of Towson's ammunition wagons, which blew up. The sun set at half past seven.",
    "at": [
     -1600,
     1600
@@ -63817,6 +63828,7 @@
    "t": "1814-07-25 20:00",
    "title": "Riall taken",
    "text": "Jesup's 25th makes a wide circuit through the undergrowth, hidden by the thickets, and enters the gap of more than two hundred yards between the British left and the bank. It strikes the Incorporated Militia in the flank and holds the Queenston road behind the British left. Drummond's aide Loring is taken, then Riall, badly wounded in the shoulder, as he comes back along the road. Lisle's dragoons fall back a mile and a half, to Muddy Run. It is getting dark: at twenty yards, Merritt writes, friends cannot be told from enemies.",
+   "narration": "Jesup's Twenty-fifth made a wide circuit through the undergrowth, hidden by the thickets, and entered the gap of more than two hundred yards between the British left and the bank; it struck the Incorporated Militia in the flank, and held the Queenston road behind the British left. Drummond's aide, Loring, was taken; and then Riall, badly wounded in the shoulder, as he came back along the road. Lisle's dragoons fell back a mile and a half, to Muddy Run. It was now growing dark; at twenty yards, as Merritt wrote, friends could not be told from enemies.",
    "at": [
     -1250,
     1900
@@ -63828,6 +63840,7 @@
    "t": "1814-07-25 20:30",
    "title": "To pieces",
    "text": "The musketry goes on until half past eight. The 11th and 22nd go entirely to pieces, and the 9th alone keeps its formation. Scott's brigade has borne the brunt for an hour and a half; by nine it is down from about 1,000 men to 600. The British guns fire on from the summit.",
+   "narration": "The musketry went on until half past eight. The Eleventh and the Twenty-second went entirely to pieces, and the Ninth alone kept its formation. Scott's brigade had borne the brunt for an hour and a half; by nine it was down from about one thousand men to six hundred. The British guns fired on from the summit.",
    "at": [
     -1500,
     1500
@@ -63840,6 +63853,7 @@
    "t": "1814-07-25 21:00",
    "title": "Nine o'clock",
    "text": "About nine there is a lull. Ripley's and Porter's brigades come up the road to reinforce Scott, and Brown comes up last with the reserve. At the same hour the head of Colonel Hercules Scott's column, fourteen miles from Twelve Mile Creek under a burning sun, comes in view on the extreme right along the lane, and forms a second line in rear of Lundy's Lane. Porter put the men he carried into the field at less than 300.",
+   "narration": "About nine o'clock there was a lull; Ripley's and Porter's brigades came up the road to reinforce Scott, and Brown came up last with the reserve. At the same hour the head of Colonel Hercules Scott's column, fourteen miles from Twelve Mile Creek under a burning sun, came in view upon the extreme right along the lane, and formed a second line in rear of Lundy's Lane. Porter put the men he carried into the field at less than three hundred.",
    "at": [
     -1900,
     1700
@@ -63852,6 +63866,7 @@
    "t": "1814-07-25 21:30",
    "title": "I'll try, Sir",
    "text": "Ripley's brigade forms in the hollow, hidden by the dark. 'I'll try, Sir,' says Miller. His 21st, short of three hundred men by his own count, advances silently in line up a ravine screened by the church and thickets to a stout log fence within twenty yards of the guns, fires one volley and rushes the battery. It carries the height and the cannon. The 1st gives way under point-blank fire and retires in disorder, then re-forms; the 23rd advances with admirable firmness and loses heavily, McFarland killed. Porter is on their left, the 25th in the thickets on the right.",
+   "narration": "Ripley's brigade formed in the hollow, hidden by the dark. 'I'll try, Sir,' said Miller; and his Twenty-first, short of three hundred men by his own count, advanced silently in line up a ravine, screened by the church and thickets, to a stout log fence within twenty yards of the guns; fired one volley, and rushed the battery. It carried the height and the cannon. The First gave way under point-blank fire and retired in disorder, then re-formed; the Twenty-third advanced with admirable firmness and lost heavily, McFarland being killed. Porter was upon their left, and the Twenty-fifth in the thickets upon the right.",
    "at": [
     -1700,
     1680
@@ -63864,6 +63879,7 @@
    "t": "1814-07-25 22:00",
    "title": "By moonlight",
    "text": "'It was then evening, but moonlight,' Miller writes; the moon is up, but its light is faint and uncertain through drifting smoke and dust. Drummond's first counterattack is repelled with heavy loss. The 103rd marches in the darkness straight into the centre of the American position, and the lines are scarcely ever more than twenty yards apart.",
+   "narration": "'It was then evening, but moonlight,' Miller wrote; the moon was up, but its light was faint and uncertain through the drifting smoke and dust. Drummond's first counterattack was repelled with heavy loss. The Hundred and Third marched in the darkness straight into the centre of the American position; and the lines were scarcely ever more than twenty yards apart.",
    "at": [
     -1850,
     1880
@@ -63876,6 +63892,7 @@
    "t": "1814-07-25 22:45",
    "title": "Scott's last charge",
    "text": "The artillery goes on until half past ten, Allen writes, and then comes a charge. Scott leads a column of about 250 men past the guns. The 89th is repulsed at about twenty paces; Ripley's men fire into the column's rear, and it breaks. Scott is wounded by a musket ball that fractures his shoulder, and about the same time Brown takes a flesh wound in the thigh.",
+   "narration": "The artillery went on until half past ten, as Allen wrote, and then came a charge. Scott led a column of about two hundred and fifty men past the guns. The Eighty-ninth was repulsed at about twenty paces; Ripley's men fired into the column's rear, and it broke. Scott was wounded by a musket ball that fractured his shoulder; and about the same time Brown received a flesh wound in the thigh.",
    "at": [
     -1650,
     1850
@@ -63888,6 +63905,7 @@
    "t": "1814-07-25 23:45",
    "title": "Almost midnight",
    "text": "When it is almost midnight the last attack, headed by the light company of the 41st under Captain Glew, reaches the summit and recovers the guns. The Americans could not take them off: Dr Bull saw 60 to 70 horses lying near Miller's captured battery.",
+   "narration": "When it was almost midnight the last attack, headed by the light company of the Forty-first under Captain Glew, reached the summit and recovered the guns. The Americans could not take them off; Doctor Bull saw sixty to seventy horses lying near Miller's captured battery.",
    "at": [
     -1750,
     1830
@@ -63900,6 +63918,7 @@
    "t": "1814-07-26 00:15",
    "title": "Back to camp",
    "text": "The Americans hold the ground until twelve, Allen writes, then fall back to their camp, more than two miles. Brown, exhausted by loss of blood, hands over to Ripley, who withdraws under cover of desultory firing. The British take an American field-piece and throw themselves down to rest among the dead and dying. The moon sets soon after midnight.",
+   "narration": "The Americans held the ground until twelve, as Allen wrote, and then fell back to their camp, more than two miles. Brown, exhausted by loss of blood, handed over to Ripley, who withdrew under cover of desultory firing. The British took an American field-piece, and threw themselves down to rest among the dead and dying. The moon set soon after midnight.",
    "at": [
     -1300,
     1300
@@ -63912,6 +63931,7 @@
    "t": "1814-07-26 09:00",
    "title": "Ripley comes back",
    "text": "Brown ordered Ripley to meet and beat the enemy if he appeared at dawn; the order was not executed. In the morning Ripley comes back over the Chippawa with about 1,200 men to bury the dead and recover the wounded, and finds the field occupied in force by his antagonist.",
+   "narration": "Brown had ordered Ripley to meet and beat the British, should they appear at dawn; the order was not executed. In the morning Ripley came back over the Chippawa with about twelve hundred men, to bury the dead and recover the wounded; and found the field occupied in force by his antagonist.",
    "at": [
     -950,
     900
@@ -63924,6 +63944,7 @@
    "t": "1814-07-26 11:00",
    "title": "The bridge and the mills",
    "text": "Ripley retires, destroying the bridge behind him. The Americans set fire to Street's Mills and burn the mills at Bridgewater, and by noon they have left the field; that night the army reaches Fort Erie and entrenches. The British return counts 84 killed, 559 wounded and 193 missing; the American return 171 killed, 572 wounded and 117 missing. It is the bloodiest battle of the war.",
+   "narration": "Ripley retired, destroying the bridge behind him. The Americans set fire to Street's Mills and burned the mills at Bridgewater, and by noon they had left the field; that night the army reached Fort Erie, and entrenched. The British return counted eighty-four killed, five hundred and fifty-nine wounded and a hundred and ninety-three missing; the American return, a hundred and seventy-one killed, five hundred and seventy-two wounded and a hundred and seventeen missing. It was the bloodiest battle of the war.",
    "at": [
     900,
     -700

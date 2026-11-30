@@ -88,7 +88,7 @@
   "name": "The Thames, 5 Oct 1813",
   "date": "1813-10-05",
   "war": "War of 1812",
-  "runtime": 563
+  "runtime": 599
  },
  {
   "id": "horseshoe-bend",
@@ -130,7 +130,7 @@
   "name": "New Orleans, 23 Dec 1814 – 8 Jan 1815",
   "date": "1814-12-23",
   "war": "War of 1812",
-  "runtime": 1410
+  "runtime": 1425
  },
  {
   "id": "first-manassas",
