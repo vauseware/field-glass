@@ -382,6 +382,7 @@ console.log('sound.js: ok');
   assert.deepEqual(said('The 1057th Grenadiers attack.', 'The Ten Fifty-seventh Grenadiers attack.'), [], 'a four-figure regiment may be said in pairs');
   assert.equal(said('Hill 1191 holds.', 'Hill eleven ninety-two holds.').length, 1, 'a wrong pair still fails');
   assert.deepEqual(said('Hill 974 and the 501st.', 'Hill nine seventy-four and the Five-oh-first.'), [], 'three figures may be said in pairs');
+  assert.deepEqual(said('A/505 holds.', 'A Company of the Five-oh-fifth holds.'), [], 'a number beside a slash may be said as an ordinal in pairs');
   assert.deepEqual(said('Relieved on 21 and 22 June.', 'Relieved upon the twenty-first and twenty-second of June.'), [], 'two days before one month');
   assert.deepEqual(said('The attack went in at 5.30.', 'The attack went in at half past five.'), [], 'a time written with a dot is a clock time');
   assert.equal(said('The attack went in at 5.30.', 'The attack went in at half past seven.').length, 1, 'a wrong dotted time still fails');
