@@ -74,14 +74,14 @@ const SLANG = new Set(['Boche', 'Hun', 'Huns', 'Jerry', 'Jerries', 'Kraut', 'Kra
 
 const SAID_AS = [[/\bSaint\b/g, 'St'], [/\bLieutenant\b/g, 'Lt'], [/\bSergeant\b/g, 'Sgt'], [/\bCaptain\b/g, 'Capt'], [/\bBrigadier\b/g, 'Brig'],
   [/\bGeneral\b/g, 'Gen'], [/\bMajor\b/g, 'Maj'], [/\bColonel\b/g, 'Col'], [/\bUnited States\b/g, 'U.S'], [/\bPrivate\b/g, 'Pte'], [/\bDoctor\b/g, 'Dr'],
-  [/\bNumber\b/g, 'No']]; // a title spelt out for the ear
+  [/\bNumber\b/g, 'No'], [/\bLight\b/g, 'Lgt'], [/\bInfantry\b/g, 'Infy']]; // a title or unit spelt out for the ear
 
 // A capitalised name in `text`, not opening a sentence, is in `script`, its titles spelt out or not. Names that run together in `text` ("On Bunker
 // Hill Putnam tries") count as said when each word of them is.
 function namesMissing(text, script, numbers = new Set()) {
   const names = new Set();
   for (const m of text.matchAll(/(?<![.;:!?]\s|^|['‘"“])\b([A-Z][a-z]+(?:['’][a-z]+)*(?:\s[A-Z][a-z]+(?:['’][a-z]+)*)*)/g)) names.add(m[1].replace(/['’]s$/, ''));
-  const short = s => SAID_AS.reduce((x, [word, abbr]) => x.replace(word, abbr), s), said = short(script);
+  const short = s => SAID_AS.reduce((x, [word, abbr]) => x.replace(word, abbr), s).replace(/\.(?=\S)/g, ''), said = short(script); // "U.S" is "US"
   return [...names].map(n => n.split(' ').filter(w => !numbers.has(w.toLowerCase().replace(/['’]s$/, '').replace(/-.*/, ''))).join(' ')).filter(Boolean)
     .filter(n => !SLANG.has(n) && !said.includes(short(n)) && !short(n).split(' ').every(w => said.includes(w)));
 }
@@ -96,7 +96,7 @@ export function checkNarration(dir, raw, war) {
     if (!ev.narration) continue;
     if (ev.brief) {
       for (const n of numbersAdded(ev.text, ev.narration)) problems.push(`"${ev.title}": the brief narration says ${n}, which the text does not`);
-      const titled = ev.text.replace(/\b[A-Z]{2,}\b/g, w => w[0] + w.slice(1).toLowerCase()); // "CANTIGNY" in a quoted journal
+      const titled = ev.text.replace(/\b[A-Z]{3,}\b/g, w => w[0] + w.slice(1).toLowerCase()); // "CANTIGNY" in a quoted journal
       for (const n of namesMissing(ev.narration, titled, SPOKEN_NUMBERS)) problems.push(`"${ev.title}": the brief narration names ${n}, which the text does not`);
       continue;
     }

@@ -331,6 +331,8 @@ console.log('sound.js: ok');
   assert.deepEqual(said('The grenadiers and part of No. 1 company.', 'The grenadiers and part of Number One company.'), [], '"Number" says No.');
   assert.deepEqual(said('Shot, by Pte. David King.', 'Shot, by Private David King.'), [], '"Private" says Pte.');
   assert.deepEqual(said('Dr Bull is found dead.', 'Doctor Bull was found dead.'), [], '"Doctor" says Dr');
+  assert.deepEqual(said("Percy sends 'the Grenadiers and Lgt Infy' back.", "Percy sent the Grenadiers and Light Infantry back."), [], '"Light Infantry" says Lgt Infy');
+  assert.deepEqual(checkNarration('battles/no-such-battle', { events: [{ title: 'T', text: 'The 39th US Infantry forms.', narration: 'The Thirty-ninth United States Infantry formed.', brief: true }] }, 'War of 1812'), [], 'a brief "United States" says US');
 }
 console.log('narration-check.mjs: ok');
 
