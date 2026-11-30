@@ -339,7 +339,10 @@
    6.14
   ],
   "gainDb": 8.2,
-  "battles": null
+  "battles": null,
+  "units": [
+   "ship"
+  ]
  },
  {
   "file": "mg-1.m4a",

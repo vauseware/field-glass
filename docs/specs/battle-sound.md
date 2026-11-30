@@ -27,9 +27,7 @@ section wins.
 - **Parked, not deleted.** A take that does not fit the mix keeps its file and credit, and its manifest
   entry gets `"parked": "<why>"`. No layer plays a parked take.
 
-Built so far: aircraft and artillery, tuned first on Sidi Bou Zid. See `sound.js` for the ear model
-(listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear.
-The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file.
+Built so far: all five layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, and massed small arms), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. Missing takes (German and Japanese guns, black-powder naval guns, unnamed or unrecorded aircraft such as Typhoons, Wildcats and Corsairs) stay silent until recordings pass audition.
 
 
 ## Why

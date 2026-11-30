@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, doppler, LONG } from '../sound.js';
+import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 
@@ -294,29 +294,71 @@ console.log('sim.js: ok');
     { id: 'line', side: 'a', type: 'infantry', strength: 500, keys: [{ t: '07:00', x: -100, y: 0, state: 'firing' }] },
     { id: 'guns', side: 'b', type: 'artillery', strength: 20, keys: [{ t: '07:00', x: 100, y: 0, state: 'firing' }] },
     { id: 'howitzers', side: 'a', type: 'artillery', name: 'A battalion, 155 mm howitzers', strength: 12, keys: [{ t: '07:00', x: -300, y: 0, state: 'firing' }] },
+    { id: 'glider105', side: 'a', type: 'artillery', name: '320th Glider FA: 105-mm howitzers', strength: 12, keys: [{ t: '07:00', x: -200, y: 0, state: 'line' }] },
     { id: 'ship', side: 'a', type: 'artillery', name: 'USS Doyle, destroyer', strength: 4, keys: [{ t: '07:00', x: 0, y: -200, state: 'firing' }] },
+    { id: 'dd', side: 'a', type: 'ship', name: 'USS Ringgold', strength: 1, guns: 5, keys: [{ t: '07:00', x: -200, y: -200, state: 'firing' }] },
     { id: 'tanks', side: 'a', type: 'armor', strength: 15, keys: [{ t: '07:00', x: 0, y: 100, state: 'firing' }] },
-  ], features: [{ type: 'airstrike', name: 'Stukas', aircraft: 'Ju 87', at: [400, 0], spread: 500, h: 90, from: '07:10', until: '07:20' }] });
+  ], features: [
+    { type: 'airstrike', name: 'Stukas', aircraft: 'Ju 87', at: [400, 0], spread: 500, h: 90, from: '07:10', until: '07:20' },
+    { type: 'works', name: 'Lochnagar mine', pts: [[100, 0], [120, 0], [110, 20], [100, 0]], from: '07:28' },
+    { type: 'works', name: 'Far mine', pts: [[900, 0], [920, 0], [910, 20], [900, 0]], from: '07:28' },
+    { type: 'cave', name: 'Ridge cave', side: 'b', mouths: [[200, 0, 180]], fire: [{ from: '07:12', until: '07:18' }] },
+    { type: 'gunfire', name: 'Bombardment', at: [0, 0], spread: 200, from: '07:05', until: '07:09' },
+  ] });
   const view = { sx: x => x * 0.5 + 500, sy: y => 300 - y * 0.5, W: 1000, H: 600 };
-  const hear = (t, era = 'ww2') => { for (const u of sb.units) u.pose = unitAt(u, T(t)); return listen(sb, era, T(t), sb.units, view); };
+  const hear = (t, era = 'ww2', extra = {}) => { for (const u of sb.units) u.pose = unitAt(u, T(t)); return listen(sb, era, T(t), sb.units, { ...view, ...extra }); };
   const a = hear('07:05'), ids = a.guns.map(g => g.unit.id).sort();
-  assert.deepEqual(ids, ['guns', 'howitzers', 'tanks'], `guns and, in the World Wars, tanks are heard; infantry and ships are not yet (${ids})`);
+  assert.deepEqual(ids, ['guns', 'howitzers', 'tanks'], `guns and, in the World Wars, tanks are heard in guns (${ids})`);
+  assert.deepEqual(a.naval.map(n => n.unit.id).sort(), ['dd', 'ship'], 'both ship-typed units and naval-named artillery are heard in naval');
+  assert.deepEqual(a.arms.map(x => x.unit.id), ['line'], 'firing infantry is heard in arms, not guns or naval');
   assert.ok(a.guns.find(g => g.unit.id === 'howitzers').pan < 0 && a.guns.find(g => g.unit.id === 'guns').pan > 0, 'each gun pans to its side of the screen');
   assert.equal(a.air.length, 0, 'no aircraft before the strike');
   assert.deepEqual(hear('07:05', 'percussion').guns.map(g => g.unit.id).sort(), ['guns', 'howitzers'], 'before the World Wars a tank is not heard firing');
   const s = hear('07:15');
   assert.ok(s.air.length === 1 && s.air[0].aircraft === 'Ju 87' && s.air[0].pan > 0, 'the strike is heard as its aircraft, where it is');
-  const lib = { ww2: [
-    { cue: 'gun', kit: 'us', units: ['artillery'], match: '155 mm', file: '155.m4a' }, { cue: 'gun', kit: 'us', units: ['artillery'], match: '105 mm', file: '105.m4a' },
-    { cue: 'gun', kit: 'us', units: ['armor'], file: '75.m4a' }, { cue: 'gun', kit: 'us', file: 'close.m4a', parked: 'recorded close' },
-    { cue: 'air', aircraft: 'Ju 87', kind: 'drone', file: 'ju87.m4a' }, { cue: 'air', aircraft: 'Bf 109', kind: 'pass', file: 'bf109.m4a' } ] };
+  assert.ok(s.bombs.length === 1 && s.bombs[0].r > s.air[0].r, 'bombs under an air strike are heard from the ground, further than the aircraft above');
+  const wide = listen(sb, 'ww2', T('07:15'), sb.units, { sx: x => x * 0.05 + 500, sy: y => 300 - y * 0.05, W: 1000, H: 600 });
+  assert.ok(wide.bombs[0].cutoff < wide.air[0].cutoff, 'zoomed out, the bombs on the ground are darker than the aircraft above');
+  assert.equal(s.arms.length, 2, 'a firing cave joins small arms while its fire span runs');
+  assert.equal(hear('07:28', 'ww2', { prevT: null }).mines.length, 0, 'mines do not fire without a previous frame time');
+  assert.equal(hear('07:28', 'ww2', { prevT: T('07:10') }).mines.length, 0, 'mines do not fire across a seek jump');
+  const m = hear('07:28', 'ww2', { prevT: T('07:27:55') }).mines;
+  assert.deepEqual(m.map(x => x.f.name), ['Lochnagar mine', 'Far mine'], 'mines fire when playback crosses their time, nearest first');
+  assert.equal(hear('07:28:05', 'ww2', { prevT: T('07:28') }).mines.length, 0, 'and not again on the next frame');
+  const lib = {
+    common: [{ cue: 'blast', file: 'blast-1.m4a', licence: 'CC-BY-3.0', source: 'https://x/b', title: 'B', author: 'A' }],
+    ww2: [
+      { cue: 'gun', kit: 'us', units: ['artillery'], match: '155 mm', file: '155.m4a', licence: 'CC-BY-4.0', source: 'https://x/155', title: '155', author: 'A' },
+      { cue: 'gun', kit: 'us', units: ['artillery'], match: '105 mm', file: '105.m4a', licence: 'CC0-1.0' },
+      { cue: 'gun', kit: 'us', units: ['armor'], file: '75.m4a', licence: 'CC0-1.0' },
+      { cue: 'gun', kit: 'us', file: 'close.m4a', parked: 'recorded close', licence: 'CC0-1.0' },
+      { cue: 'heavy', kit: 'us', units: ['ship'], file: 'naval.m4a', licence: 'CC0-1.0' },
+      { cue: 'heavy', file: 'burst.m4a', licence: 'CC-BY-4.0', source: 'https://x/s', title: 'S', author: 'A' },
+      { cue: 'volley', kit: 'us', file: 'v-us.m4a', licence: 'CC0-1.0' },
+      { cue: 'volley', kit: 'us', file: 'v-close.m4a', parked: 'one rifle, recorded close', licence: 'CC0-1.0' },
+      { cue: 'volley', kit: 'de', file: 'v-de.m4a', licence: 'CC-BY-4.0', source: 'https://x/v', title: 'V', author: 'A' },
+      { cue: 'mg', kit: 'us', file: 'mg-us.m4a', licence: 'CC0-1.0' },
+      { cue: 'air', aircraft: 'Ju 87', kind: 'drone', file: 'ju87.m4a', licence: 'CC0-1.0' },
+      { cue: 'air', aircraft: 'Bf 109', kind: 'pass', file: 'bf109.m4a', licence: 'CC-BY-3.0', source: 'https://x/bf', title: 'Bf', author: 'A' },
+    ],
+  };
   const files = (u, kit) => gunPool(lib, 'ww2', sb.units.find(x => x.id === u), kit).map(m => m.file);
   assert.deepEqual(files('howitzers', 'us'), ['155.m4a'], 'a gun whose name gives its calibre plays that calibre');
+  assert.deepEqual(files('glider105', 'us'), ['105.m4a'], 'hyphenated calibres ("105-mm") match space-separated patterns ("105 mm")');
   assert.deepEqual(files('guns', 'us'), ['155.m4a', '105.m4a'], 'a gun with no calibre plays any take for its type, and never a parked one');
   assert.deepEqual(files('tanks', 'us'), ['75.m4a'], 'a tank plays the tank gun');
   assert.deepEqual(files('guns', 'de'), [], "and a German gun never plays an American one");
+  assert.deepEqual(navalPool(lib, 'ww2', 'us').map(m => m.file), ['naval.m4a'], 'a US ship plays the US naval gun');
+  assert.deepEqual(navalPool(lib, 'ww2', 'de'), [], 'a ship with no naval take of its own is silent');
+  assert.deepEqual(salvoPool(lib, 'ww2').map(m => m.file), ['burst.m4a'], 'salvoPool picks kitless shell bursts and leaves ship guns out');
+  assert.deepEqual(blastPool(lib).map(m => m.file), ['blast-1.m4a'], 'blastPool reads common blast takes');
+  assert.deepEqual(armsPool(lib, 'ww2', 'us').map(m => m.file), ['v-us.m4a', 'mg-us.m4a'], 'armsPool combines unparked volley and mg takes for the kit');
+  assert.deepEqual(armsPool(lib, 'ww2', 'jp'), [], 'small arms never fall back to another nation');
   assert.deepEqual(airPool(lib, 'ww2', 'Ju 87').map(m => m.file), ['ju87.m4a'], 'an aircraft plays its own type');
   assert.deepEqual([airPool(lib, 'ww2', 'Typhoon'), airPool(lib, 'ww2', null)], [[], []], 'an aircraft with no recording of its type, or no type, is silent');
+  assert.deepEqual(credits(lib, 'ww2', sb).map(m => m.file).sort(), ['155.m4a', 'blast-1.m4a', 'burst.m4a', 'v-de.m4a'], 'credits lists every playable CC BY take across all layers and leaves unplayed takes (Bf 109) out');
+  const quietB = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [{ id: 't', side: 'a', type: 'armor', strength: 5, keys: [{ t: '07:00', x: 0, y: 0 }] }] });
+  assert.deepEqual(credits(lib, 'ww2', quietB), [], 'a battle with only CC0 playable takes shows no CC BY credits');
 }
 console.log('sound.js: ok');
 
@@ -346,6 +388,15 @@ let bad = 0;
   }
   for (const entry of JSON.parse(readFileSync('battles/index.json', 'utf8'))) {
     const era = ERAS[entry.war], b = JSON.parse(readFileSync(`battles/${entry.id}/battle.json`, 'utf8'));
+    if (era === 'great-war' || era === 'ww2') {
+      const kit = b.sound?.kit ?? {}, missing = Object.keys(b.sides ?? {}).filter(s => !kit[s]);
+      if (missing.length) { console.log(`  ! ${entry.id}: missing sound.kit for side(s): ${missing.join(', ')}`); bad++; }
+    }
+    for (const m of credits(lib, era, b)) {
+      if (!(m.source && m.title && m.author && /^CC-BY/.test(m.licence ?? ''))) {
+        console.log(`  ! ${entry.id}: sound credit ${m.file} missing source, title, author or licence`); bad++;
+      }
+    }
     for (const f of b.features ?? []) if (f.type === 'airstrike' && !airPool(lib, era, f.aircraft).length) gaps.push(`${entry.id} "${f.name}"${f.aircraft ? ` (${f.aircraft})` : ''}`);
   }
   if (gaps.length) console.log(`air strikes with no recording of their aircraft, silent until one is found: ${gaps.join(', ')}`);
