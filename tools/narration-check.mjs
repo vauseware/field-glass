@@ -23,14 +23,14 @@ const ordinal = s => s.replace(/(\w+)$/, w => ORD[w] ?? (w.endsWith('y') ? w.sli
 const bare = s => s.replace(/^one (hundred|thousand)/, '$1'); // "a hundred and fifty" says it too
 
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
-const MONTH_AFTER = new RegExp(`^(?:st|nd|rd|th)?(?: of)? (?:${MONTHS})\\b`), MONTH_BEFORE = new RegExp(`\\b(?:${MONTHS}) $`);
+const MONTH_AFTER = new RegExp(`^(?:st|nd|rd|th)?(?:(?:,| and| to| or|-|–) ?\\d{1,2}(?:st|nd|rd|th)?)*(?: of)? (?:${MONTHS})\\b`), MONTH_BEFORE = new RegExp(`\\b(?:${MONTHS}) $`);
 
 // A number in `text` is in `script` in digits or in words. Clock times count by their hour and minutes.
 function numbersMissing(text, script) {
   const said = script.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' '); // "fifteen-thirty" is "fifteen thirty"
   const has = words => said.includes(words.replace(/-/g, ' ')) || said.includes(bare(words).replace(/-/g, ' '));
   const missing = [];
-  for (const m of text.matchAll(/\b(\d{1,2}):(\d{2})\b|\b(\d[\d,]*)(st|nd|rd|th)?\b/g)) {
+  for (const m of text.matchAll(/\b(\d{1,2})[:.](\d{2})\b|\b(\d[\d,]*)(st|nd|rd|th)?\b/g)) { // "5:30" and "5.30" are clock times
     if (m[1]) {
       const [h, min] = [+m[1] % 12 || 12, +m[2]];
       const minuteSaid = !min || has(under100(min)) || (min === 30 && said.includes('half')) || ([15, 45].includes(min) && said.includes('quarter'));
