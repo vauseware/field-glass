@@ -362,6 +362,20 @@ console.log('sim.js: ok');
 }
 console.log('sound.js: ok');
 
+// narration-check.mjs: a script said for the ear passes, and one that drops a fact fails (docs/specs/narration.md, Period scripts).
+{
+  const said = (text, narration) => checkNarration('battles/no-such-battle', { events: [{ title: 'T', text, narration }] }, 'War of 1812');
+  assert.deepEqual(said('Brock dies on 13 October.', 'Brock died upon the thirteenth of October.'), [], 'a day of the month may be said as an ordinal');
+  assert.deepEqual(said('Shelled since December 29.', 'Shelled since the twenty-ninth of December.'), [], 'a day after its month may be said as an ordinal');
+  assert.deepEqual(said('On 9 August a treaty.', 'Upon the ninth of August a treaty.'), [], '"ninth" says 9');
+  assert.equal(said('Brock dies on 13 October.', 'Brock died upon the twelfth of October.').length, 1, 'a wrong day still fails');
+  assert.equal(said('About 9 men fell.', 'About the ninth man fell.').length, 1, 'a count that is not a date is not said by its ordinal');
+  assert.deepEqual(said('The grenadiers and part of No. 1 company.', 'The grenadiers and part of Number One company.'), [], '"Number" says No.');
+  assert.deepEqual(said('Shot, by Pte. David King.', 'Shot, by Private David King.'), [], '"Private" says Pte.');
+  assert.deepEqual(said('Dr Bull is found dead.', 'Doctor Bull was found dead.'), [], '"Doctor" says Dr');
+}
+console.log('narration-check.mjs: ok');
+
 // The sound library (docs/specs/battle-sound.md): every take is there, allowed, short and small; a parked take says why;
 // an aircraft take names its type and how it plays. Gaps are listed, not failed: the mix is built up as recordings are found.
 let bad = 0;
