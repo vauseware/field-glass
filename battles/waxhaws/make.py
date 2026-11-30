@@ -83,6 +83,26 @@ events = [
     ("15:52", "The field", "113 Virginians dead, 150 too badly hurt to move, 53 prisoners, three colours, both guns and thirty wagons taken. Tarleton loses five killed and twelve wounded. 'Tarleton's quarter' becomes a Patriot war cry, repaid at Kings Mountain and Cowpens.", [60, 50], 800),
     ("16:05", "Afterward", "Neighbours bury 84 men in one pit beside the road that afternoon and 25 more the next day. The wounded go twelve miles west by wagon to the Waxhaw meeting house, where Elizabeth Jackson and her thirteen-year-old son Andrew help nurse them. The obelisk stands over the grave today.", [-5, -36], 1000),
 ]
+# Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
+# officer's letter or dispatch of the 1780s, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter), and chapters whose script is cut to fit their time on screen. None is needed here.
+JOINED = set()
+BRIEF = set()
+
+NARRATION = {
+    "The road to Salisbury": "Buford's three hundred and fifty Virginians, the last Continentals in South Carolina after the fall of Charleston, marched north toward Salisbury with thirty wagons and two six-pounders; Tarleton, to catch them, had ridden a hundred and five miles in fifty-four hours.",
+    "The blood be upon your head": "Kinlock brought Tarleton's summons: that Buford surrender upon the Charleston terms within the hour, or 'the blood be upon your head'. Buford kept the flag waiting whilst his column marched on; and then answered that he would defend himself to the last extremity. At what hour this exchange passed is not recorded.",
+    "The rear guard": "Tarleton's advance guard rode down Lieutenant Pearson's sergeant and four dragoons at the tail of the column; and Pearson was cut across the face as he lay upon his back.",
+    "Buford forms": "Buford halted in open wood east of the road, and formed a single line, his right upon the road, the colours in the centre, and a small reserve fifty yards behind. The guns and wagons he ordered to keep upon the march; and his men were to hold their fire until the cavalry came within ten yards.",
+    "Tarleton forms": "Three hundred yards to the south, upon a low rise east of the road, Tarleton formed in full view, and without a shot fired at him: Cochrane, with sixty dragoons and the dismounted infantry, upon the right; Corbet and Kinlock, with the Seventeenth and the Legion, in the centre; and Tarleton himself, with thirty chosen horse, upon the left, against the road and the wagons.",
+    "The charge": "All three prongs came on together. The Virginians held their fire until the horses were ten yards away, and delivered one volley. Tarleton's horse went down, and pinned him.",
+    "Three minutes": "The line was ridden through before a second round could be loaded. The left gave way first; part of the line rallied fifty yards to the rear, and was overrun. A flag was sent, and cut down; and Buford, with the mounted men, broke away to the north.",
+    "Tarleton's quarter": "Tarleton being pinned, and reported dead, his men went over the field with sabre and bayonet for the space of a quarter of an hour. Captain Stokes received twenty-three wounds, and lived. Whether the killing after the surrender was ordered is argued still; that it happened, the wounds of the survivors prove.",
+    "The field": "A hundred and thirteen Virginians were dead, a hundred and fifty too badly hurt to move, fifty-three prisoners; three colours, both guns and thirty wagons taken. Tarleton lost five killed and twelve wounded. 'Tarleton's quarter' became a Patriot war cry, repaid at Kings Mountain and Cowpens.",
+    "Afterward": "That afternoon the neighbours buried eighty-four men in one pit beside the road, and twenty-five more upon the next day. The wounded were carried twelve miles west by wagon to the Waxhaw meeting house, where Elizabeth Jackson and her son Andrew, then thirteen years of age, helped to nurse them. The obelisk stands over the grave today.",
+}
+assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 battle = dict(
     id="waxhaws", name="Battle of the Waxhaws", date="1780-05-29", dateText="29 May 1780", place="Buford's Battleground, Lancaster County, South Carolina",
     origin=dict(lat=34.7420, lon=-80.6262), extent=2000, start="14:45", end="16:10", speed=5, menPerDot=2,
@@ -95,7 +115,7 @@ battle = dict(
               dict(name="mass grave and 1860 obelisk", at=[-5, -62]), dict(name="Tarleton's rise", at=[160, -340]), dict(name="SC 9 junction", at=[90, 270]),
               dict(name="Waxhaw meeting house, 12 miles west", at=[-760, 60])],
     units=units,
-    events=[dict(t=t, title=a, text=b, at=at, view=v) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v) for t, a, b, at, v in events],
     outcome={"result": "British victory", "losses": [["american", "113 killed, 150 wounded too badly to move, 53 prisoners."], ["british", "5 killed, 12 wounded."]], "note": "Both guns, three colours and thirty wagons taken. Figures are Tarleton's return of 2 June 1780."},
     sources=[
         "Banastre Tarleton, <i>A History of the Campaigns of 1780 and 1781</i> (1787), and his return from Camden of 2 June 1780: 270 men, three o'clock, the three prongs, 113 killed, 150 wounded and 53 prisoners, five British killed and twelve wounded.",

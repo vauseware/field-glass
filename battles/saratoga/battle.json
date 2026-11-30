@@ -8354,6 +8354,7 @@
    "t": "1777-09-19 09:00",
    "title": "Three columns",
    "text": "Burgoyne's army, about 7,000 men, moves south from its camp at Sword's House toward Gates on Bemis Heights, three miles off through thick woods. Fraser takes the right through the forest with the Advanced Corps and Breymann's Germans. Hamilton's brigade, with Burgoyne, takes the centre by a road over the Great Ravine. Riedesel and Phillips keep the left on the river road with the heavy guns and the boats. A morning fog hides both armies.",
+   "narration": "Burgoyne's army, about seven thousand men, marched south from its camp at Sword's House toward Gates upon Bemis Heights, three miles off through thick woods. Fraser took the right through the forest, with the Advanced Corps and Breymann's Germans; Hamilton's brigade, with Burgoyne, took the centre by a road over the Great Ravine; whilst Riedesel and Phillips kept the left upon the river road, with the heavy guns and the boats. A morning fog hid both armies.",
    "at": [
     100,
     2300
@@ -8366,6 +8367,8 @@
    "t": "1777-09-19 11:00",
    "title": "The signal gun",
    "text": "Riedesel records the signal gun at eleven. Hamilton's column crosses the Great Ravine by a small bridge and turns west for Freeman's farm. On the river road Riedesel's column halts beyond the Taylor house to rebuild bridges. Gates keeps most of his army in the works, wary of the column on the river road, and sends Morgan's riflemen and Dearborn's light infantry up the road from the Neilson farm.",
+   "narration": "Riedesel recorded the signal gun at eleven. Hamilton's column crossed the Great Ravine by a small bridge, and turned west for Freeman's farm; whilst upon the river road Riedesel's column halted beyond the Taylor house to rebuild bridges. Gates kept most of his army within the works, being wary of the column upon the river road; and sent Morgan's riflemen and Dearborn's light infantry up the road from the Neilson farm.",
+   "joined": true,
    "at": [
     0,
     1900
@@ -8378,6 +8381,7 @@
    "t": "1777-09-19 12:30",
    "title": "Freeman's farm",
    "text": "The British picquets come out into Freeman's clearing, an old farm of stumps and weeds, and are shot down from the house and the fences by Morgan's riflemen. Almost every picquet officer is hit. The riflemen chase the survivors straight into Hamilton's main body, are fired on and scatter back into the woods.",
+   "narration": "The British pickets came out into Freeman's clearing, an old farm of stumps and weeds, and were shot down from the house and the fences by Morgan's riflemen; almost every officer of the pickets was hit. The riflemen, chasing the survivors, ran straight into Hamilton's main body; and being fired upon, they scattered back into the woods.",
    "at": [
     -1380,
     850
@@ -8390,6 +8394,7 @@
    "t": "1777-09-19 13:00",
    "title": "Poor's regiments",
    "text": "Morgan rallies his men on the south edge of the clearing. Gates sends Cilley's and Scammell's New Hampshire regiments up to Morgan's left. Fraser's light infantry, on the high ground to the west, has its first brush with them. The firing dies down for a while about half past one.",
+   "narration": "Morgan rallied his men upon the south edge of the clearing, and Gates sent Cilley's and Scammell's New Hampshire regiments up to his left. Fraser's light infantry, upon the high ground to the west, had its first brush with them; and about half past one the firing died down for a while.",
    "at": [
     -1450,
     700
@@ -8402,6 +8407,7 @@
    "t": "1777-09-19 14:00",
    "title": "Hamilton's line",
    "text": "About two o'clock the British regiments come out opposite the Freeman house: the 21st on the right, the 62nd in the centre, the 20th on the left, Jones's four guns between them and the 9th in reserve behind a ravine. One gun fires a shot through the empty house. Hale's New Hampshire, Van Cortlandt's and Livingston's New York regiments and the Connecticut militia come up one after another, stretching the American line west toward Fraser.",
+   "narration": "About two o'clock the British regiments came out opposite the Freeman house: the Twenty-first upon the right, the Sixty-second in the centre, and the Twentieth upon the left, with Jones's four guns between them, and the Ninth in reserve behind a ravine. One gun fired a shot through the empty house. Hale's New Hampshire, Van Cortlandt's and Livingston's New York regiments, and the Connecticut militia, came up one after another; and so stretched the American line west toward Fraser.",
    "at": [
     -1550,
     800
@@ -8414,6 +8420,7 @@
    "t": "1777-09-19 15:00",
    "title": "The action becomes general",
    "text": "By three every regiment in the centre is in action across the clearing, at close range, in smoke. The Americans fire from the edge of the woods. Wilkinson says no American general came onto the field until evening; the Park Service has Arnold directing the regiments as they arrived. Fraser holds his height on the right and is only partly engaged.",
+   "narration": "By three o'clock every regiment in the centre was in action across the clearing, at close range and in smoke; the Americans firing from the edge of the woods. Wilkinson says that no American general came onto the field until evening; the Park Service, on the other hand, has Arnold directing the regiments as they arrived. Fraser held his height upon the right, and was only partly engaged.",
    "at": [
     -1500,
     790
@@ -8426,6 +8433,7 @@
    "t": "1777-09-19 16:00",
    "title": "The clearing",
    "text": "For three hours the fight swings back and forth over the field. The 62nd charges into the woods four times and is shot back each time. The guns are taken and retaken; 36 of Jones's 48 gunners are hit and Jones is killed. Phillips brings four more guns across from the river road to steady the line. Breymann's grenadiers turn back an attempt to get round Fraser's right.",
+   "narration": "For the space of three hours the fight swung back and forth over the field. The Sixty-second charged into the woods four times, and was shot back each time. The guns were taken and retaken; thirty-six of Jones's forty-eight gunners were hit, and Jones was killed. Phillips brought four more guns across from the river road to steady the line; and Breymann's grenadiers turned back an attempt to get round Fraser's right.",
    "at": [
     -1400,
     800
@@ -8437,6 +8445,7 @@
    "t": "1777-09-19 17:00",
    "title": "Riedesel marches",
    "text": "Riedesel hears the firing grow and asks Burgoyne for leave to help. He takes his own regiment, two companies of Rhetz and Pausch's two guns back over the ravine and about a mile and a half through the woods toward the sound. Toward evening Learned's brigade comes up on the American left and meets Fraser's light infantry and some Germans.",
+   "narration": "Riedesel, hearing the firing grow, asked Burgoyne for leave to help; and took his own regiment, two companies of Rhetz and Pausch's two guns back over the ravine, and about a mile and a half through the woods toward the sound. Toward evening Learned's brigade came up on the American left, and met Fraser's light infantry and some Germans.",
    "at": [
     -900,
     750
@@ -8448,6 +8457,7 @@
    "t": "1777-09-19 18:00",
    "title": "Riedesel strikes",
    "text": "About six, with the sun going down, the Brunswickers come out on the American right at the double with their drums beating. Pausch's guns fire grape into the woods. The Germans cross a muddy ditch, fire into the American flank and go in with the bayonet. The Americans give way.",
+   "narration": "About six o'clock, the sun going down, the Brunswickers came out upon the American right at the double, their drums beating; whilst Pausch's guns fired grape into the woods. The Germans crossed a muddy ditch, fired into the American flank, and went in with the bayonet; and the Americans gave way.",
    "at": [
     -1200,
     720
@@ -8460,6 +8470,7 @@
    "t": "1777-09-19 19:00",
    "title": "Darkness",
    "text": "Firing ends about seven, when darkness separates the two sides, and the Americans go back to Bemis Heights. The British hold the field and lie on their arms all night in the cold. Burgoyne has lost about 600 men, the 62nd more than half its strength. Gates reports 65 killed, 218 wounded and 38 missing.",
+   "narration": "Firing ended about seven, when darkness parted the two sides; and the Americans went back to Bemis Heights. The British held the field, and lay on their arms all night in the cold. Burgoyne had lost about six hundred men, the Sixty-second above half its strength; Gates reported sixty-five killed, two hundred and eighteen wounded and thirty-eight missing.",
    "at": [
     -1500,
     400
@@ -8472,6 +8483,9 @@
    "t": "1777-09-20 12:00",
    "title": "The fortified camp",
    "text": "Burgoyne forms to attack again in the fog of the 20th, then calls it off at Fraser's advice: the grenadiers are worn out. He entrenches where he stands. Fraser's corps builds a log and earth redoubt round Freeman's farm. The camp stretches east over the plateau to three redoubts on the bluff above the river, the Great Redoubt, guarding the hospital, the stores and the boats on the flats below.",
+   "narration": "Burgoyne formed to attack again upon the twentieth; but at Fraser's advice he called it off, and entrenched where he stood.",
+   "joined": true,
+   "brief": true,
    "at": [
     -300,
     650
@@ -8484,6 +8498,9 @@
    "t": "1777-09-22 12:00",
    "title": "Digging in",
    "text": "A bridge of boats goes across the Hudson below the Great Redoubt. For two weeks more than a thousand men a day cut trees for a field of fire in front of the British lines. The pickets face each other across the Middle Ravine by the Chatfield farm, and there are alarms and sniping every night.",
+   "narration": "A bridge of boats was laid across the Hudson; and across the Middle Ravine the pickets faced each other, with alarms and sniping every night.",
+   "joined": true,
+   "brief": true,
    "at": [
     -500,
     0
@@ -8495,6 +8512,9 @@
    "t": "1777-09-30 12:00",
    "title": "Breymann's post",
    "text": "On a rise north-west of Freeman's farm Breymann's Germans build a wall of logs about 750 feet long, commanding the road into the rear of the British camp. Two stockaded cabins between it and the Balcarres works are given to two companies of Canadians. Militia keep coming in to Gates; Burgoyne's army shrinks.",
+   "narration": "Breymann's Germans built a wall of logs north-west of Freeman's farm; and militia kept coming in to Gates.",
+   "joined": true,
+   "brief": true,
    "at": [
     -1400,
     1100
@@ -8506,6 +8526,9 @@
    "t": "1777-10-04 12:00",
    "title": "Council of war",
    "text": "On 4 October Burgoyne cuts the rations and calls a council of war. No help has come from the south: Clinton takes the Highlands forts on the 6th, but the news never reaches Burgoyne. He decides on a reconnaissance in force against the American left.",
+   "narration": "On the fourth of October Burgoyne cut the rations, and called a council of war.",
+   "joined": true,
+   "brief": true,
    "at": [
     -500,
     0
@@ -8517,6 +8540,8 @@
    "t": "1777-10-07 10:00",
    "title": "The reconnaissance in force",
    "text": "At ten about 1,500 regulars, drawn from every regiment but the 47th, parade on the right of the camp with ten guns. Burgoyne, Phillips, Riedesel and Fraser all go with them. The light infantry and the 24th will take the right, about 300 Germans the centre and the grenadiers with most of the guns the left. The rest of the army stays in the lines.",
+   "narration": "At ten about fifteen hundred regulars, from every regiment but the Forty-seventh, paraded on the right of the camp with ten guns, Burgoyne, Phillips, Riedesel and Fraser going with them. The light infantry and the Twenty-fourth were to take the right, about three hundred Germans the centre, and the grenadiers, with most of the guns, the left.",
+   "brief": true,
    "at": [
     -1450,
     750
@@ -8529,6 +8554,8 @@
    "t": "1777-10-07 13:00",
    "title": "Barber's wheatfield",
    "text": "About one the column moves off south-west and deploys across Barber's wheatfield above the Middle Ravine, a front of more than 1,000 yards with woods on both flanks. Foragers cut the wheat; officers climb onto a cabin roof with telescopes. Wilkinson rides forward to watch them. Gates tells him to order Morgan to begin. Morgan circles west through the woods for the height on the British right; Poor goes for their left.",
+   "narration": "About one o'clock the column moved off south-west, and deployed across Barber's wheatfield above the Middle Ravine, upon a front of more than a thousand yards, with woods upon both flanks. Foragers cut the wheat, whilst officers climbed onto a cabin roof with telescopes. Wilkinson rode forward to watch them; and Gates told him to order Morgan to begin. Morgan circled west through the woods for the height upon the British right; Poor went for their left.",
+   "joined": true,
    "at": [
     -1900,
     200
@@ -8541,6 +8568,7 @@
    "t": "1777-10-07 15:00",
    "title": "Poor and the grenadiers",
    "text": "About three the British guns open. Poor's brigade comes up through the brush against the grenadiers, takes their fire and charges. The grenadiers break, rally and are overrun; every gun horse is killed and Cilley sits astride a captured 12-pounder. Acland and Williams of the artillery are taken. On the right Morgan's riflemen come in on the flank of the light infantry, and Dearborn's men fire, jump the fence and charge.",
+   "narration": "About three o'clock the British guns opened. Poor's brigade came up through the brush against the grenadiers, took their fire, and charged; the grenadiers broke, rallied, and were overrun. Every gun horse was killed, and Cilley sat astride a captured twelve-pounder; Acland, and Williams of the artillery, were taken. Upon the right Morgan's riflemen came in on the flank of the light infantry; and Dearborn's men fired, jumped the fence, and charged.",
    "at": [
     -1900,
     380
@@ -8553,6 +8581,8 @@
    "t": "1777-10-07 15:30",
    "title": "Fraser falls",
    "text": "Learned's brigade is thrown back by the Germans in the centre, then comes on again with Arnold at its head. The light infantry, called back by a misunderstanding, leaves the Germans open on both sides. Fraser rides along the line on a grey horse to rally it and is shot through the body; the shot was later credited to Timothy Murphy, a story Luzader thinks was invented in the nineteenth century. Ten Broeck's Albany militia come up behind Learned.",
+   "narration": "Learned's brigade was thrown back by the Germans in the centre, and then came on again with Arnold at its head. The light infantry, called back by a misunderstanding, left the Germans open upon both sides. Fraser rode along the line upon a grey horse to rally it, and was shot through the body; the shot was later credited to Timothy Murphy, a story Luzader thinks was invented in the nineteenth century. Ten Broeck's Albany militia came up behind Learned.",
+   "joined": true,
    "at": [
     -2000,
     380
@@ -8564,6 +8594,8 @@
    "t": "1777-10-07 16:00",
    "title": "Back to the works",
    "text": "Wilkinson says the British line gave way 52 minutes after the first shot. Within the hour the survivors are back in the Balcarres Redoubt, leaving eight guns and more than 400 killed, wounded and taken. Lincoln brings Paterson's brigade and Putnam's two regiments out of the river works.",
+   "narration": "By Wilkinson's account the British line gave way fifty-two minutes after the first shot; and within the hour the survivors were back in the Balcarres Redoubt, leaving eight guns, and more than four hundred killed, wounded and taken. Lincoln, meanwhile, brought Paterson's brigade and Putnam's two regiments out of the river works.",
+   "joined": true,
    "at": [
     -1650,
     600
@@ -8575,6 +8607,8 @@
    "t": "1777-10-07 17:00",
    "title": "Arnold at the Balcarres Redoubt",
    "text": "Arnold takes Poor's men straight at the log and earth walls round Freeman's farm. The light infantry and the 24th fire over the parapet and Phillips's guns fire grape, and the attack is beaten off. Paterson's brigade comes into line in front of the works.",
+   "narration": "Arnold took Poor's men straight at the log and earth walls round Freeman's farm; but the light infantry and the Twenty-fourth fired over the parapet, and Phillips's guns fired grape, and the attack was beaten off. Paterson's brigade came into line in front of the works.",
+   "joined": true,
    "at": [
     -1500,
     750
@@ -8586,6 +8620,7 @@
    "t": "1777-10-07 17:30",
    "title": "The Canadian cabins",
    "text": "Arnold rides north between the lines, under fire from both, to Learned's men, who drive the Canadians out of the cabins between the two redoubts. That opens the way round the south end and the rear of Breymann's works. Morgan, Dearborn and Putnam are in the woods in front of it, about 120 yards off.",
+   "narration": "Arnold rode north between the lines, under fire from both, to Learned's men; who drove the Canadians out of the cabins between the two redoubts, and so opened the way round the south end and the rear of Breymann's works. Morgan, Dearborn and Putnam were in the woods in front of it, about a hundred and twenty yards off.",
    "at": [
     -1500,
     1150
@@ -8597,6 +8632,8 @@
    "t": "1777-10-07 17:50",
    "title": "Breymann's redoubt",
    "text": "A few minutes after sunset Putnam's Massachusetts men storm across the open field into the front of Breymann's works while Learned's come in at the south end and Arnold rides in at the rear. Within five minutes the Germans are overturned. Breymann is killed. Arnold's horse is killed under him and he is wounded in the leg. The Americans take the tents, the guns and the baggage, and the British right is open.",
+   "narration": "A few minutes after sunset Putnam's Massachusetts men stormed across the open field into the front of Breymann's works, whilst Learned's came in at the south end, and Arnold rode in at the rear. Within five minutes the Germans were overturned, and Breymann was killed. Arnold's horse was killed under him, and he was wounded in the leg. The Americans took the tents, the guns and the baggage; and the British right lay open.",
+   "joined": true,
    "at": [
     -1470,
     1230
@@ -8609,6 +8646,7 @@
    "t": "1777-10-07 18:30",
    "title": "Night",
    "text": "Darkness ends the fighting. A German counter-attack under Lt. Col. von Speth loses its way in the dark and is captured. Burgoyne gives up the camp: the tents are struck, the guns and baggage taken down toward the river and the fires left burning. Before daybreak the army is round the Great Redoubt and the hospital flats.",
+   "narration": "Darkness ended the fighting. A German counter-attack under Lieutenant Colonel von Speth lost its way in the dark and was captured. Burgoyne gave up the camp: the tents were struck, the guns and baggage taken down toward the river, the fires left burning; before daybreak the army was round the Great Redoubt and the hospital flats.",
    "at": [
     -300,
     800
@@ -8620,6 +8658,8 @@
    "t": "1777-10-08 08:00",
    "title": "The abandoned camp",
    "text": "The Americans march into the empty British camp and push riflemen up close to the Great Redoubt; they try to put a battery in and are shelled off. Fraser dies at the Taylor house: about eight by Baroness Riedesel's account, about eleven by Digby's. A sharpshooter's ball breaks General Lincoln's leg. At noon the 9th and the 47th set off north as the vanguard of the retreat.",
+   "narration": "The Americans marched into the empty British camp and pushed riflemen up close to the Great Redoubt; they tried to put in a battery, and were shelled off. Fraser died at the Taylor house: about eight by Baroness Riedesel's account, about eleven by Digby's. A sharpshooter's ball broke General Lincoln's leg. At noon the Ninth and the Forty-seventh set off north, the vanguard of the retreat.",
+   "joined": true,
    "at": [
     300,
     700
@@ -8632,6 +8672,8 @@
    "t": "1777-10-08 17:40",
    "title": "Fraser's burial",
    "text": "As he asked, Fraser is buried in one of the redoubts on the bluff. Digby has it at sunset, Baroness Riedesel at six exactly. The chaplain reads the service under American cannon fire. Gates said later that he would not have fired had he known what it was.",
+   "narration": "As he asked, Fraser was buried in one of the redoubts on the bluff; at sunset by Digby's account, at six exactly by Baroness Riedesel's. The chaplain read the service under American cannon fire; Gates said later that he would not have fired had he known what it was.",
+   "joined": true,
    "at": [
     830,
     760
@@ -8644,6 +8686,8 @@
    "t": "1777-10-08 21:00",
    "title": "The retreat",
    "text": "About nine, Burgoyne says, the army moves off north up the river road in heavy rain, Riedesel in the van and Phillips in the rear. More than 800 sick and wounded stay behind in the hospital with a letter to Gates. The pontoons of the bridge are taken up.",
+   "narration": "About nine, by Burgoyne's account, the army moved off north up the river road in heavy rain, Riedesel in the van and Phillips in the rear. More than eight hundred sick and wounded stayed behind in the hospital, with a letter to Gates; and the pontoons of the bridge were taken up.",
+   "joined": true,
    "at": [
     1300,
     1500
@@ -8656,6 +8700,8 @@
    "t": "1777-10-09 04:00",
    "title": "Saratoga",
    "text": "About four in the morning Digby's grenadiers, the rear guard, follow, breaking the bridges behind them. The army reaches Saratoga, off the map to the north, on the night of the 9th. On 17 October it marches out at ten and grounds its arms; at noon Burgoyne surrenders to Gates.",
+   "narration": "About four in the morning Digby's grenadiers, the rear guard, followed, breaking the bridges behind them. The army reached Saratoga, off the map to the north, upon the night of the ninth; and on the seventeenth of October it marched out at ten, and grounded its arms. At noon Burgoyne surrendered to Gates.",
+   "joined": true,
    "at": [
     1800,
     2500

@@ -134,6 +134,31 @@ events = [
     ("07:58", "Tarleton's last charge", "With fourteen officers and forty dragoons Tarleton rides for the guns, too late. On the road he meets Washington's troopers: Washington's sword breaks at the hilt, Tarleton's pistols wound Washington's horse, and the British ride off south-east.", [200, -80], 600),
     ("08:06", "After the battle", "In about an hour Tarleton has lost 110 killed, 229 wounded and some 600 captured, with both guns and the 7th's colours. Morgan's loss is two dozen killed and about a hundred wounded. Before noon he is marching for the Broad River fords.", [150, -80], 1200),
 ]
+# Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
+# officer's letter or dispatch of the 1780s, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = {"Retreat to Washington's horse"}
+# Chapters whose script is cut to fit its time on screen; it may leave facts out, never add one.
+BRIEF = set()
+
+NARRATION = {
+    "Before dawn": "Morgan's three lines had stood formed since first light upon the slope above the Green River Road, with the Broad River six miles at their backs; whilst Tarleton's column, which had been upon the road since three in the morning, was closing upon them from the south-east.",
+    "First contact": "Tarleton sent Ogilvie's fifty Legion dragoons up the road against the skirmishers; but McDowell's and Cunningham's riflemen emptied saddles, and the horsemen recoiled.",
+    "Tarleton deploys": "The light infantry stood upon the right, the Legion infantry in the centre and the Seventh Foot upon the left, a three-pounder in each gap and fifty dragoons upon either flank; the Seventy-first and two hundred Legion cavalry waited in reserve. The guns opened fire.",
+    "The advance": "The British line came on up the slope at a trot. Pickens' militia had their orders: to fire twice at close range, and then to file off around the left.",
+    "Two volleys": "At fifty yards the militia line fired; and two-thirds of the officers in the leading companies went down. The militia withdrew as they were ordered, the greater part by the left, and some by the right.",
+    "Dragoons on the left": "The Seventeenth Light Dragoons rode round the American left after the militia, and began to cut them down; whereupon Washington's dragoons, with the sabre-armed militia horse, burst out of the trees and drove them off.",
+    "The main line": "Howard's Continentals and the Virginians met the British line upon the forward crest, and there both sides stood and fired; the British balls being afterwards found thirty feet up in the trees.",
+    "The Highlanders": "Tarleton sent the Seventy-first past the marsh to turn the American right. Howard ordered Wallace's company to wheel back and refuse the flank; but the order was taken for a retreat, and within a minute the whole line was marching to the rear.",
+    "Retreat to Washington's horse": "Morgan rode up and named the new ground, a hundred yards back; whilst the British, sure that the day was won, broke their ranks and rushed after them.",
+    "About face": "The Continentals halted, faced about, and fired at thirty yards; and Howard called for the bayonet. The guns were taken, and men surrendered where they stood.",
+    "Double envelopment": "Washington's dragoons swept into the British right and rear. McCall's horse led Pickens' militia, now re-formed, upon the Seventy-first from behind; whilst the Virginians went at it from the front.",
+    "Collapse": "The Seventy-first, cut off upon three sides, laid down its arms; the Seventh was broken, and lost its colours; and the Royal Artillery was lost to a man. Tarleton ordered his two hundred reserve dragoons to charge; but they rode off instead.",
+    "Tarleton's last charge": "With fourteen officers and forty dragoons Tarleton rode for the guns, but too late. Upon the road he met Washington's troopers; Washington's sword broke at the hilt, Tarleton's pistols wounded Washington's horse, and the British rode off to the south-east.",
+    "After the battle": "In about an hour Tarleton had lost one hundred and ten killed, two hundred and twenty-nine wounded and some six hundred captured, with both guns and the colours of the Seventh. Morgan's loss was two dozen killed and about a hundred wounded; and before noon he was marching for the Broad River fords.",
+}
+assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 battle = dict(
     id="cowpens", name="Battle of Cowpens", date="1781-01-17", dateText="17 January 1781", place="Cowpens, South Carolina",
     origin=dict(lat=35.1344, lon=-81.8140), extent=2000, start="06:40", end="08:10", sunrise="07:34", speed=10, menPerDot=5,
@@ -148,7 +173,7 @@ battle = dict(
               dict(name="Hannah's Cowpens: open oak and hickory woods, no undergrowth", at=[0, 600]),
               dict(name="head of Suck Creek (boggy)", at=[280, 470]), dict(name="Maple Swamp", at=[-470, -90])],
     units=units,
-    events=[dict(t=t, title=a, text=b, at=at, view=v) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v) for t, a, b, at, v in events],
     outcome={"result": "American victory", "losses": [["american", "About 25 killed, about 100 wounded."], ["british", "110 killed, 229 wounded, some 600 captured, with both guns and the 7th's colours."]], "note": "Losses follow Babits. Morgan reported 12 killed and 60 wounded."},
     sources=[
         "Lawrence E. Babits, <i>A Devil of a Whipping: The Battle of Cowpens</i> (UNC Press, 1998). Unit strengths and casualties follow Babits.",
