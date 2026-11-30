@@ -37,5 +37,5 @@ then the first line of the brief.
 ## Limits
 
 The fake runtime runs stages in order and has no cache, so it does not prove the Workflow tool accepts the options,
-or that `resumeFromRunId` skips finished agents. The first real loop after a change proves those. Read its
+or that `resumeFromRunId` skips finished agents. Codex found that roles start in a different order on a resume, since cached agents return at once, and that this can break the cached prefix. The first real loop after a change proves those. Read its
 `journal.jsonl` to see each agent's model and return value.
