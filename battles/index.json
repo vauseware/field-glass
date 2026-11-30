@@ -270,7 +270,7 @@
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
   "war": "World War II",
-  "runtime": 1001
+  "runtime": 1073
  },
  {
   "id": "kasserine",
@@ -312,14 +312,14 @@
   "name": "Bastogne, 18–26 Dec 1944",
   "date": "1944-12-18",
   "war": "World War II",
-  "runtime": 2139
+  "runtime": 2214
  },
  {
   "id": "iwo-jima",
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
   "war": "World War II",
-  "runtime": 1724
+  "runtime": 1754
  },
  {
   "id": "sugar-loaf",
