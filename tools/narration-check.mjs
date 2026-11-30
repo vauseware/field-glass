@@ -38,14 +38,14 @@ function numbersMissing(text, script) {
       continue;
     }
     const n = +m[3].replace(/,/g, '');
+    const slash = text[m.index - 1] === '/' || text[m.index + m[0].length] === '/'; // "A/505" is "A Company of the Five Hundred and Fifth"
     if (/^\d{3,4}$/.test(m[3])) { // three or four figures said in pairs: a year ("seventeen seventy-five"), a 24-hour time ("fifteen thirty", "twenty hundred"), a hill or a regiment ("eleven ninety-one", "nine seventy-four", "five oh first")
       const [hi, lo] = [Math.floor(n / 100), n % 100], low = lo ? (lo < 10 ? `oh ${ONES[lo]}` : under100(lo)) : 'hundred', pair = `${hi ? under100(hi) : ''} ${low}`.trim();
-      if (has(m[4] ? ordinal(pair) : pair)) continue;
+      if (has(m[4] ? ordinal(pair) : pair) || (slash && has(ordinal(pair)))) continue;
     }
     if (m[3].length === 4 && n > 1700 && n < 2000 && said.includes(m[3])) continue; // a year in digits
     // A day of the month ("9 August", "December 29") is said as an ordinal: "the ninth of August".
     const day = n >= 1 && n <= 31 && (MONTH_AFTER.test(text.slice(m.index + m[0].length)) || MONTH_BEFORE.test(text.slice(0, m.index)));
-    const slash = text[m.index - 1] === '/' || text[m.index + m[0].length] === '/'; // "A/505" is "A Company of the Five Hundred and Fifth"
     const ok = said.includes(m[3].replace(/,/g, '')) || said.includes(m[3]) || sayings(n).some(w => has(m[4] ? ordinal(w) : w) || ((day || slash) && has(ordinal(w))));
     if (!ok) missing.push(m[0]);
   }
