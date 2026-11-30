@@ -192,7 +192,7 @@ The Great War skin (`ww1`) is a 1:10,000 trench map, as the Ordnance Survey and 
 paper, brown contours with every fourth heavier, woods as ring-on-stalk tree signs, and a squared grid of 1000-yard
 squares numbered 1 to 36 inside lettered 6000-yard squares. Every trench and work is red, stepped into fire bays and
 traverses, with wire as crosses before it. A unit is a tint of ruled lines in its side's colour behind a heavy
-rule, printed solid in a charge, and armor is a tank for each vehicle; a dashed line marks where it has been. A "SCALE 1:10,000" bar in yards sits in a free corner, the clock reads as the war diaries
+rule, printed solid in a charge, and armor is a tank for each vehicle; a dashed line marks where it has been. An air strike is a flight of three biplane bombers crossing the target, their shadows on the map below, and bombs bursting round it. A "SCALE 1:10,000" bar in yards sits in a free corner, the clock reads as the war diaries
 wrote it (2.15 p.m.) beside a trench watch with luminous hands, and at night a star shell drifts over the field. Under a `?theme=` preview the first side is
 blue and the last red. The start screen draws the war's backdrop from the same ground, on Yorktown's siege works. See
 `docs/adr/0008-first-world-war-skin.md`.

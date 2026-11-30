@@ -144,6 +144,49 @@ function unit(ctx, U) {
   if (!armor) P.menDots(ctx, U, solid ? '#f5f2ea' : dark);
 }
 
+// A 1918 day bomber (Breguet 14 / DH-4) seen from above, nose toward -y, `s` px across the upper wing: straight
+// rectangular biplane wings with the narrower lower wing staggered aft, a blunt radiator nose behind its propeller, and
+// a broad swept tailplane. `mode` is 'shadow', 'halo' or 'ink'.
+function bomber(ctx, s, mode) {
+  const k = s / 2;
+  ctx.beginPath();
+  ctx.roundRect(-k, -0.30 * k, 2 * k, 0.30 * k, 0.07 * k); // upper wing
+  ctx.roundRect(-0.84 * k, 0, 1.68 * k, 0.16 * k, 0.05 * k); // staggered lower wing
+  ctx.moveTo(-0.08 * k, -0.62 * k); ctx.lineTo(0.08 * k, -0.62 * k); ctx.lineTo(0.11 * k, -0.28 * k);
+  ctx.lineTo(0.09 * k, 0.16 * k); ctx.lineTo(0.03 * k, 0.76 * k); ctx.lineTo(-0.03 * k, 0.76 * k);
+  ctx.lineTo(-0.09 * k, 0.16 * k); ctx.lineTo(-0.11 * k, -0.28 * k); ctx.closePath(); // fuselage
+  ctx.moveTo(0, 0.44 * k); ctx.lineTo(0.38 * k, 0.62 * k); ctx.lineTo(0.35 * k, 0.74 * k);
+  ctx.lineTo(-0.35 * k, 0.74 * k); ctx.lineTo(-0.38 * k, 0.62 * k); ctx.closePath(); // tailplane
+  if (mode === 'halo') {
+    ctx.lineWidth = 3; ctx.strokeStyle = HALO; ctx.stroke(); ctx.fillStyle = HALO; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-0.22 * k, -0.70 * k); ctx.lineTo(0.22 * k, -0.70 * k); ctx.stroke();
+    return;
+  }
+  ctx.fillStyle = mode === 'shadow' ? 'rgba(31,29,26,0.22)' : INK;
+  ctx.fill();
+  if (mode === 'shadow') return;
+  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(0.9, 0.04 * s);
+  ctx.beginPath(); ctx.moveTo(-0.22 * k, -0.70 * k); ctx.lineTo(0.22 * k, -0.70 * k); ctx.stroke(); // propeller
+  ctx.strokeStyle = PAPER; ctx.lineWidth = Math.max(0.8, 0.035 * s); // upper wing's trailing edge, so the lower wing reads
+  ctx.beginPath(); ctx.moveTo(-0.84 * k, 0.01 * k); ctx.lineTo(-0.12 * k, 0.01 * k); ctx.moveTo(0.12 * k, 0.01 * k); ctx.lineTo(0.84 * k, 0.01 * k); ctx.stroke();
+}
+
+// An air strike: a V of three day bombers crossing the target on the strike's heading, round and round while it lasts,
+// each throwing its shadow down and right on the map. The app drops the bombs. `clock` is real seconds of play.
+function air(ctx, V, f, clock, D) {
+  if (D || !f.at) return;
+  const h = ((f.h ?? 0) * Math.PI) / 180, dx = Math.sin(h), dy = -Math.cos(h), R = Math.max(240, (f.spread ?? 150) * 5 * V.z);
+  const cx = V.sx(f.at[0]), cy = V.sy(f.at[1]), d0 = (((clock / 10) % 1) * 2 - 1) * R;
+  const passes = V.dark < 0.5 ? [[20, 26, 'shadow'], [0, 0, 'halo'], [0, 0, 'ink']] : [[0, 0, 'halo'], [0, 0, 'ink']];
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < 3; i++) {
+    const o = i - 1, back = Math.abs(o) * 28, d = d0 + i * 3; // wingmen echeloned behind the leader
+    const x = cx + dx * (d - back) - dy * o * 36, y = cy + dy * (d - back) + dx * o * 36;
+    for (const [ox, oy, mode] of passes) { ctx.save(); ctx.translate(x + ox, y + oy); ctx.rotate(h); bomber(ctx, 32, mode); ctx.restore(); }
+  }
+  ctx.restore();
+}
+
 const trees = g => { g.strokeStyle = GREEN; g.lineWidth = 0.8; g.beginPath(); for (const [x, y] of [[10, 10], [22, 17], [34, 9], [46, 16], [56, 10]]) { g.moveTo(x + 2.4, y); g.arc(x, y, 2.4, 0, 7); g.moveTo(x, y + 2.4); g.lineTo(x, y + 4.6); } g.stroke(); };
 const ampm = h => (h < 12 ? 'a.m.' : 'p.m.');
 
@@ -176,6 +219,7 @@ export default {
   under: (ctx, V) => V.sheet.tracks(ctx, V), // the map dashes where every unit has been
   fallen: { color: s => s.dark ?? INK, mark(ctx, x, y, d) { const k = d * 0.6; ctx.moveTo(x, y - k); ctx.lineTo(x, y + k); ctx.moveTo(x - k * 0.65, y - k * 0.3); ctx.lineTo(x + k * 0.65, y - k * 0.3); } },
   over,
+  air,
   ambient(el) {
     el.innerHTML = '<div class="paper"></div><div class="flare"></div>';
     el.firstChild.style.backgroundImage = `${P.grainURL(256, 19, [40, 36, 28], r => r * 18)}, var(--vignette)`;
@@ -196,6 +240,7 @@ export default {
       facing: () => 'The heavy rule is the front, the way the unit faces. On the march a point shows the way it goes.',
       cavalry: () => 'Cavalry: taller specks, a mounted man each.',
       armor: () => 'Armor: a tank for each vehicle, behind the rule of its front.',
+      airstrike: () => 'Air attack: biplane bombers over the target, and their bombs bursting.',
       charge: () => 'A charge: the tint prints solid, under a doubled point.',
       rout: () => 'Broken and running: scraps of tint.',
       surrender: () => 'Surrendered: a grey tint.',
@@ -210,6 +255,12 @@ export default {
       contours: g => { [[[0, 22], [20, 17], [44, 19], [64, 11]], [[0, 14], [22, 9], [42, 11], [64, 4]]].forEach((p, i) => P.stroke(g, p, BROWN, i ? 0.6 : 1.1, i ? 0.6 : 0.8)); },
       water: g => { g.fillStyle = WATER; g.fillRect(0, 12, 64, 16); P.stroke(g, [[0, 12], [64, 12]], BLUE, 1.2); },
       field: g => { const p = [[8, 3], [62, 3], [62, 26], [8, 26]]; P.stroke(g, [...p, p[0]], INK, 0.8, 0.6); },
+      airstrike: (g, sheet) => {
+        g.globalAlpha = sheet.smoke.alpha; g.drawImage(sheet.smoke.sprites[0], 35, 3, 21, 21); g.drawImage(sheet.smoke.sprites[1], 42, 7, 17, 17);
+        g.globalAlpha = 1; g.drawImage(sheet.flash, 35, 6, 22, 22);
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        for (const [ox, oy, mode] of [[3, 4, 'shadow'], [0, 0, 'ink']]) { g.save(); g.translate(19 + ox, 14 + oy); g.rotate(1.15); bomber(g, 23, mode); g.restore(); }
+      },
     },
     extra: () => [
       [(g, s) => { g.setLineDash([5, 3]); g.lineWidth = 1.1; g.strokeStyle = s.color; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(4, 22); g.bezierCurveTo(20, 22, 30, 8, 46, 10); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = tintOf(s.color, 0.2); g.fillRect(46, 4, 14, 10); g.fillStyle = screenOf(g, s.color); g.fillRect(46, 4, 14, 10); g.lineWidth = 1.4; g.strokeRect(46, 4, 14, 10); },
