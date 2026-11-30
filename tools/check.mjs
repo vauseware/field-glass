@@ -7,6 +7,7 @@ import { WARS } from '../splash.js';
 import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
+import { checkBattleLoop } from './battle-loop-check.mjs';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
@@ -424,4 +425,5 @@ for (const entry of index) {
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');
 console.log('runtimes (s): ' + index.map(e => `${e.id} ${e.runtime}`).join(', '));
+console.log(`battle-loop dry run: ${await checkBattleLoop()} agent calls, ok`);
 process.exit(bad ? 1 : 0);
