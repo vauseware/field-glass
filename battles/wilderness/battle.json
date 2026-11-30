@@ -19358,6 +19358,7 @@
    "t": "1864-05-05 06:00",
    "title": "Two armies in one wood",
    "text": "Grant's army crossed the Rapidan yesterday, Warren's and Sedgwick's corps at Germanna Ford and Hancock's at Ely's Ford, into the Wilderness: second-growth forest and thickets where a man can scarcely see 100 paces in any direction. Warren's V Corps camped at Wilderness Tavern, Griffin's division across the turnpike, and at six Crawford's division sets out down the road to Parker's Store with Wadsworth's behind it. Lee is coming east on two roads: Ewell's corps on the Orange Turnpike, Hill's on the Orange Plank Road, Longstreet's a long march behind. By six Johnson's division, at the head of Ewell's column, has found the Union pickets.",
+   "narration": "Grant's army had crossed the Rapidan the day before, Warren's and Sedgwick's corps at Germanna Ford and Hancock's at Ely's Ford, into the Wilderness: second-growth forest and thickets where a man could scarcely see a hundred paces in any direction. Warren's Fifth Corps camped at Wilderness Tavern, Griffin's division across the turnpike, and at six o'clock Crawford's division set out down the road to Parker's Store, with Wadsworth's behind it. Lee was coming east on two roads: Ewell's corps upon the Orange Turnpike, Hill's upon the Orange Plank Road, and Longstreet's a long march behind. By six Johnson's division, at the head of Ewell's column, had found the Union pickets.",
    "at": [
     -100,
     0
@@ -19370,6 +19371,7 @@
    "t": "1864-05-05 07:15",
    "title": "Rebel infantry on the turnpike",
    "text": "From Griffin's picket line comes word that rebel infantry are forming a line of battle three-quarters of a mile in front, under a large cloud of dust. Warren halted his corps at 6.20 and told Griffin to push a force out at once. About a quarter past seven Meade reaches Warren's headquarters and orders him to halt his column and attack the enemy with his whole force, and tells Hancock to halt at Todd's Tavern. Griffin's men begin breastworks on the east side of Saunders Field.",
+   "narration": "From Griffin's picket line came word that Confederate infantry were forming a line of battle three-quarters of a mile in front, under a large cloud of dust. Warren had halted his corps at twenty minutes past six, and told Griffin to push a force out at once. About a quarter past seven Meade reached Warren's headquarters and ordered him to halt his column and attack with his whole force; Hancock he told to halt at Todd's Tavern. Griffin's men commenced breastworks on the east side of Saunders Field.",
    "at": [
     -2000,
     1450
@@ -19382,6 +19384,7 @@
    "t": "1864-05-05 09:00",
    "title": "Hill on the Plank Road",
    "text": "Ewell's column comes down the turnpike, Jones's brigade in front, and forms at the west edge of Saunders Field. Lee has told him not to bring on a general engagement before Longstreet comes up. On the Plank Road Hill's corps comes east, Heth's division leading. The 5th New York Cavalry, about 500 men with Spencer carbines, meets it west of Parker's Store and falls back fighting on foot. Crawford's division has halted on the Chewning farm, one of the two knolls on the ridge from which a man could see the Lacy fields. His message that Hill's column is passing reaches Meade about a quarter past ten, and he sends only the 13th Pennsylvania Reserves to help.",
+   "narration": "Ewell's column came down the turnpike, Jones's brigade in front, and formed at the west edge of Saunders Field. Lee had told him not to bring on a general engagement before Longstreet came up. Upon the Plank Road Hill's corps came east, Heth's division leading. The Fifth New York Cavalry, about five hundred men with Spencer carbines, met it west of Parker's Store, and fell back fighting on foot. Crawford's division had halted on the Chewning farm, one of the two knolls on the ridge from which a man could see the Lacy fields. His message that Hill's column was passing reached Meade about a quarter past ten, and he sent only the Thirteenth Pennsylvania Reserves to help.",
    "at": [
     -1300,
     -2200
@@ -19393,6 +19396,7 @@
    "t": "1864-05-05 11:30",
    "title": "Getty and his staff hold the crossroads",
    "text": "The Brock Road crossing joins the two halves of the Union army, and Hill's column is closing on it behind one regiment of cavalry. At half past ten Meade sent Getty's division from Wilderness Tavern; it marched a mile out the Germanna Plank Road and down the Brock Road, 3.4 km in all. Getty reached the crossroads just as the enemy's skirmishers appeared, and he and his staff and orderlies stood on it under fire until Wheaton's brigade came up at the double-quick and fired a volley. The rebel dead and wounded were found within 30 yards of the crossroads. Getty's report puts his orders about noon, an hour later.",
+   "narration": "The Brock Road crossing joined the two halves of the Union army, and Hill's column was closing upon it behind one regiment of cavalry. At half past ten Meade had sent Getty's division from Wilderness Tavern; it marched a mile out the Germanna Plank Road and down the Brock Road, three point four kilometres in all. Getty reached the crossroads just as the Confederate skirmishers appeared, and he and his staff and orderlies stood upon it under fire until Wheaton's brigade came up at the double-quick and fired a volley. The Confederate dead and wounded were found within thirty yards of the crossroads. Getty's report puts his orders about noon, an hour later.",
    "at": [
     1650,
     -150
@@ -19405,6 +19409,7 @@
    "t": "1864-05-05 13:00",
    "title": "Saunders Field",
    "text": "With too little support on its flanks, Griffin's division attacks across Saunders Field: at one by the staff ride handbook, at noon by Ayres's own record. North of the turnpike Ayres goes in with the 140th and 146th New York, the regulars and Winslow's two guns, and drives Steuart; Stafford's counter-attack strikes his right and throws him back, all but the two New York regiments. South of the road Bartlett, with Sweitzer behind him, ruptures the Confederate centre and breaks Jones's brigade. Jones is killed.",
+   "narration": "With too little support upon its flanks, Griffin's division attacked across Saunders Field: at one o'clock by the staff ride handbook, at noon by Ayres's own record. North of the turnpike Ayres went in with the hundred and fortieth and hundred and forty-sixth New York, the regulars and Winslow's two guns, and drove Steuart; Stafford's counter-attack struck his right and threw him back, all but the two New York regiments. South of the road Bartlett, with Sweitzer behind him, ruptured the Confederate centre and broke Jones's brigade. Jones was killed.",
    "at": [
     -2050,
     1500
@@ -19417,6 +19422,8 @@
    "t": "1864-05-05 13:15",
    "title": "Higgerson's field",
    "text": "Wadsworth's division goes forward on Griffin's left. Cutler's Iron Brigade breaks into Jones's and Doles's line south of the field and takes 289 prisoners and three battle flags. Stone's Pennsylvanians stick in the marsh along Mill Branch, and Rice drifts right across Daniel's front. Early sends in Gordon, who forms at right angles to the road, breaks the line in his front, then turns three regiments right and one left upon its flanks. Stone gives way, Cutler has to fight his way back, Daniel turns Rice, and McCandless, cut off near the Jones field, loses the 7th Pennsylvania Reserves to two companies of the 61st Georgia.",
+   "narration": "Wadsworth's division went forward on Griffin's left. Cutler's Iron Brigade broke into Jones's and Doles's line south of the field, and took two hundred and eighty-nine prisoners and three battle flags. Stone's Pennsylvanians stuck in the marsh along Mill Branch, and Rice drifted right across Daniel's front. Early sent in Gordon, who formed at right angles to the road, broke the line in his front, then turned three regiments right and one left upon its flanks. Stone gave way, Cutler had to fight his way back, Daniel turned Rice, and McCandless, cut off near the Jones field, lost the Seventh Pennsylvania Reserves to two companies of the Sixty-first Georgia.",
+   "joined": true,
    "at": [
     -1450,
     900
@@ -19428,6 +19435,7 @@
    "t": "1864-05-05 14:30",
    "title": "Works and fire; Hancock comes up",
    "text": "About two the Union attackers fall back across Saunders Field, and both sides go back to work on their breastworks. Winslow's two guns are left between the lines; Steuart's and Battle's men take them and bring them off after dark. The field burns. On the Plank Road Hancock rode up at a quarter to one, and his divisions are coming up the Brock Road: Birney's, Mott's and Gibbon's form on Getty's left in two lines along the road, Barlow's and the guns on the high ground beyond, and all of them build log works. Dispatches at 2.15 and 2.30 tell Hancock to attack with Getty toward Parker's Store; at 2.40 he answers that he is forming.",
+   "narration": "About two o'clock the Union attackers fell back across Saunders Field, and both sides went back to work upon their breastworks. Winslow's two guns were left between the lines; Steuart's and Battle's men took them, and brought them off after dark. The field burned. On the Plank Road Hancock had ridden up at a quarter to one, and his divisions were coming up the Brock Road: Birney's, Mott's and Gibbon's formed on Getty's left in two lines along the road, Barlow's and the guns on the high ground beyond, and all of them built log works. Dispatches at fifteen minutes past two and at thirty past told Hancock to attack with Getty toward Parker's Store; at forty past he answered that he was forming.",
    "at": [
     2500,
     -900
@@ -19440,6 +19448,7 @@
    "t": "1864-05-05 16:15",
    "title": "Getty attacks Heth",
    "text": "At five past four Hancock receives another order: the attack up the Plank Road must be made at once. At a quarter past four Getty moves forward on both sides of the road, Eustis north of it, Wheaton astride it and the Vermont Brigade south of it, and meets Heth's line about 300 paces in front of the Brock Road: Davis's brigade north of the road, Cooke's astride it, Walker's south of it and Kirkland's behind. His men are at once very hotly engaged. A section of Ricketts's battery goes down the road with the line.",
+   "narration": "At five minutes past four Hancock received another order: the attack up the Plank Road must be made at once. At a quarter past four Getty moved forward on both sides of the road, Eustis north of it, Wheaton astride it and the Vermont Brigade south of it, and met Heth's line about three hundred paces in front of the Brock Road: Davis's brigade north of the road, Cooke's astride it, Walker's south of it and Kirkland's behind. His men were at once very hotly engaged. A section of Ricketts's battery went down the road with the line.",
    "at": [
     1800,
     -400
@@ -19452,6 +19461,7 @@
    "t": "1864-05-05 17:00",
    "title": "Hays falls; Mott's line breaks",
    "text": "At half past four Carroll's brigade went in on Getty's right and a few minutes later Owen's astride the road. Birney sends Hays's brigade to Getty's right and Ward's behind the Vermont Brigade, and Mott's two brigades go in on the left. At five Hays's brigade attacks, and Hays is killed rallying his old regiment, the 63rd Pennsylvania. On the left Walker's brigade breaks Mott: first the Excelsior Brigade, then McAllister's left, fall back 'like a rolling wave' to the breastworks. About half past five the enemy forces the line back 50 yards and plants a colour on one of Ricketts's guns, and it is retaken. Wilcox's division comes back from the Chewning farm, and part of it passes through Heth's.",
+   "narration": "At half past four Carroll's brigade had gone in on Getty's right, and a few minutes later Owen's, astride the road. Birney sent Hays's brigade to Getty's right and Ward's behind the Vermont Brigade, and Mott's two brigades went in on the left. At five o'clock Hays's brigade attacked, and Hays was killed rallying his old regiment, the Sixty-third Pennsylvania. On the left Walker's brigade broke Mott: first the Excelsior Brigade, then McAllister's left, fell back 'like a rolling wave' to the breastworks. About half past five the Confederates forced the line back fifty yards and planted a colour on one of Ricketts's guns, and it was retaken. Wilcox's division came back from the Chewning farm, and part of it passed through Heth's.",
    "at": [
     1900,
     -550
@@ -19464,6 +19474,7 @@
    "t": "1864-05-05 18:00",
    "title": "Sedgwick against Ewell's left",
    "text": "North of the turnpike Wright's brigades came down the Culpeper Mine Road about three: Upton on Griffin's right, on ground strewn with the wounded of both sides, then Russell, Brown, Neill and Seymour. Late in the afternoon Stafford is mortally wounded in a counter-attack. About six Seymour tries to swing round the enemy's flank and finds him behind log breastworks, reaching beyond his own line; the 6th Maryland loses 180 and the 110th Ohio 113. The fighting here ends at dusk with the repulse of an attack on Pegram's brigade, and Pegram is badly wounded. Warren has sent Wadsworth's division and Baxter's brigade south-east through the woods to strike Hill's left. It is late when they go.",
+   "narration": "North of the turnpike Wright's brigades had come down the Culpeper Mine Road about three o'clock: Upton on Griffin's right, on ground strewn with the wounded of both sides, then Russell, Brown, Neill and Seymour. Late in the afternoon Stafford was mortally wounded in a counter-attack. About six Seymour tried to swing round the Confederate flank, and found it behind log breastworks, reaching beyond his own line; the Sixth Maryland lost a hundred and eighty, and the hundred and tenth Ohio a hundred and thirteen. The fighting here ended at dusk with the repulse of an attack on Pegram's brigade, and Pegram was badly wounded. Warren had sent Wadsworth's division and Baxter's brigade south-east through the woods to strike Hill's left. It was late when they went.",
    "at": [
     -2350,
     2250
@@ -19476,6 +19487,8 @@
    "t": "1864-05-05 20:00",
    "title": "Night in the woods",
    "text": "On the Plank Road the battle raged until about eight without decided advantage to either side. Barlow's Irish Brigade and Brooke's drove the enemy's right some distance, and Carroll holds a swamp a quarter of a mile out. Wadsworth pushed Thomas's brigade back and halts in the dark within half a mile of the Plank Road. The sun set at 6.55, and the moon is new. The woods have caught fire, and many of the wounded are burned to death. Hill refuses Heth's request to re-form and entrench: let the men sleep. Ramseur's brigade rejoins Ewell, and Gordon moves to the far left. Grant orders an attack at 4.30; Meade asks for six; they settle on five.",
+   "narration": "On the Plank Road the battle raged until about eight o'clock without decided advantage to either side. Carroll held a swamp a quarter of a mile out, and Wadsworth pushed Thomas's brigade back, and halted in the dark within half a mile of the Plank Road. The moon was new. The woods had caught fire, and many of the wounded were burned to death. Hill refused Heth's request to re-form and entrench: let the men sleep. Ramseur's brigade rejoined Ewell, and Gordon moved to the far left. Grant ordered an attack at half past four; Meade asked for six; they settled on five.",
+   "brief": true,
    "at": [
     -100,
     0
@@ -19488,6 +19501,8 @@
    "t": "1864-05-06 05:00",
    "title": "Hancock's attack",
    "text": "At five, at sunrise, Birney's and Mott's divisions advance along the Plank Road with Getty's, and Carroll's and Owen's brigades in support; Getty's report says six. Ward's brigade hits Scales's and drives it, and McGowan's falls back all the way to the Tapp farm. Wadsworth's men come down from the north into Heth's flank at Kirkland's brigade and run into Birney's right, and the Union lines tangle. 'The enemy's line was broken at all points, and he was driven in confusion through the forest for about 1\u00bc miles,' Hancock wrote. On the turnpike Ewell attacked Sedgwick at a quarter to five, against works, and little impression is made either way. Longstreet's corps marched at half past midnight.",
+   "narration": "At five o'clock, at sunrise, Birney's and Mott's divisions advanced along the Plank Road with Getty's, and Carroll's and Owen's brigades in support; Getty's report says six. Ward's brigade struck Scales's and drove it, and McGowan's fell back all the way to the Tapp farm. Wadsworth's men came down from the north into Heth's flank at Kirkland's brigade, and ran into Birney's right, and the Union lines tangled. 'The enemy's line was broken at all points, and he was driven in confusion through the forest for about one and a quarter miles,' Hancock wrote. On the turnpike Ewell had attacked Sedgwick at a quarter to five, against works, and little impression was made either way. Longstreet's corps had marched at half past midnight.",
+   "joined": true,
    "at": [
     1250,
     -700
@@ -19500,6 +19515,7 @@
    "t": "1864-05-06 06:00",
    "title": "Poague's guns; Longstreet arrives",
    "text": "Just before six Wadsworth's men come out of the trees at the north-east corner of the Tapp farm, and Poague's 12 guns drive them back into the woods. Ward's and Hays's brigades come into the clearing south of the road; Poague turns his guns on them, and Birney's lead line pauses to re-form. Lee sends to Parker's Store to ready the trains. Then Longstreet's corps comes straight up the Plank Road in a column. Kershaw's division files right, Henagan's brigade with its left on the road, and the broken divisions of Heth and Wilcox go back through its ranks; by half past six it is deployed. North of the road Field sends in Gregg's Texas Brigade from the march. Lee rides forward with it until the men turn him back.",
+   "narration": "Just before six Wadsworth's men came out of the trees at the north-east corner of the Tapp farm, and Poague's twelve guns drove them back into the woods. Ward's and Hays's brigades came into the clearing south of the road; Poague turned his guns upon them, and Birney's lead line paused to re-form. Lee sent to Parker's Store to ready the trains. Then Longstreet's corps came straight up the Plank Road in a column. Kershaw's division filed right, Henagan's brigade with its left on the road, and the broken divisions of Heth and Wilcox went back through its ranks; by half past six it was deployed. North of the road Field sent in Gregg's Texas Brigade from the march. Lee rode forward with it until the men turned him back.",
    "at": [
     700,
     -1150
@@ -19512,6 +19528,7 @@
    "t": "1864-05-06 07:00",
    "title": "Kershaw and Field strike back",
    "text": "Of the Texas Brigade's 800 men only 250 come out unscathed. Benning's brigade follows and is cut up, and W. F. Perry's Alabamians form a line at the Tapp clearing. Kershaw leads a charge of his whole command and drives the enemy half a mile or more, to their temporary works. Webb has come up from the left and relieved Getty's men, who go back to the Brock Road; Getty is shot through the shoulder. At seven Hancock orders an attack on the enemy's right with Barlow's division, and only Frank's brigade goes. North of the road the Iron Brigade is stopped at a stream in a ravine. Kitching's heavy artillerymen come down from the north and the 15th Alabama, 450 men, routs them. Perry's whole brigade joins in and routs all four of Wadsworth's brigades.",
+   "narration": "Of the Texas Brigade's eight hundred men only two hundred and fifty came out unscathed. Benning's brigade followed and was cut up, and W. F. Perry's Alabamians formed a line at the Tapp clearing. Kershaw led a charge of his whole command, and drove the Federals half a mile or more, to their temporary works. Webb had come up from the left and relieved Getty's men, who went back to the Brock Road; Getty was shot through the shoulder. At seven o'clock Hancock ordered an attack upon the Confederate right with Barlow's division, and only Frank's brigade went. North of the road the Iron Brigade was stopped at a stream in a ravine. Kitching's heavy artillerymen came down from the north, and the Fifteenth Alabama, four hundred and fifty men, routed them. Perry's whole brigade joined in, and routed all four of Wadsworth's brigades.",
    "at": [
     1250,
     -700
@@ -19524,6 +19541,7 @@
    "t": "1864-05-06 08:50",
    "title": "The second advance",
    "text": "At eight Stevenson's division of Burnside's corps reported at the junction, and Wadsworth, with about 5,000 men, was placed under Hancock. At 8.50 Birney's, Stevenson's, Mott's and Wadsworth's divisions advance again along the Plank Road with Webb's, Carroll's and Owen's brigades and become very furiously engaged. Hancock watches his left: firing toward Todd's Tavern and a report of infantry on the Brock Road, which proves to be several hundred convalescents, keep Barlow's division in place, and Brooke goes out along the road. R. H. Anderson's division comes up the Plank Road behind Longstreet. To the north Burnside's men pushed toward the Chewning farm under the fire of its guns, and an order from Grant turns them left through the woods to attack beside Hancock.",
+   "narration": "At eight o'clock Stevenson's division of Burnside's corps had reported at the junction, and Wadsworth, with about five thousand men, was placed under Hancock. At fifty minutes past eight Birney's, Stevenson's, Mott's and Wadsworth's divisions advanced again along the Plank Road, with Webb's, Carroll's and Owen's brigades, and became very furiously engaged. Hancock watched his left: firing toward Todd's Tavern, and a report of infantry on the Brock Road, which proved to be several hundred convalescents, kept Barlow's division in place, and Brooke went out along the road. R. H. Anderson's division came up the Plank Road behind Longstreet. To the north Burnside's men had pushed toward the Chewning farm under the fire of its guns, and an order from Grant turned them left through the woods to attack beside Hancock.",
    "at": [
     800,
     -500
@@ -19536,6 +19554,7 @@
    "t": "1864-05-06 10:00",
    "title": "The railroad cut",
    "text": "About ten Lee's chief engineer, Maj. Gen. M. L. Smith, comes back to Longstreet: the Union left reaches only a short distance beyond the Plank Road, and the unfinished railroad runs past it, unguarded, a covered route square to the Union flank. Sorrel takes G. T. Anderson's, Mahone's and Wofford's brigades round by it; Longstreet heard later that Davis's brigade went too. They move by the flank to the railroad and form on it facing north, Anderson on the right, Mahone in the centre and Wofford on the left.",
+   "narration": "About ten o'clock Lee's chief engineer, Major General M. L. Smith, came back to Longstreet: the Union left reached only a short distance beyond the Plank Road, and the unfinished railroad ran past it, unguarded, a covered route square to the Union flank. Sorrel took G. T. Anderson's, Mahone's and Wofford's brigades round by it; Longstreet heard later that Davis's brigade went too. They moved by the flank to the railroad, and formed upon it facing north, Anderson on the right, Mahone in the centre and Wofford on the left.",
    "at": [
     1300,
     -1850
@@ -19548,6 +19567,7 @@
    "t": "1864-05-06 11:00",
    "title": "The flank attack",
    "text": "At eleven the three brigades come up through the woods onto the left of Hancock's line, and the Union troops are totally surprised. Frank's brigade, out of ammunition, goes first; McAllister saw Frank face his men to the left, 'and in a few minutes all his troops came running back'. Then McAllister's brigade breaks, then the rest of Mott's division, then the Vermont Brigade. By noon the attack has reached the Plank Road. After the war Hancock told Longstreet, 'You rolled me up like a wet blanket.'",
+   "narration": "At eleven o'clock the three brigades came up through the woods upon the left of Hancock's line, and the Union troops were totally surprised. Frank's brigade, out of ammunition, went first; McAllister saw Frank face his men to the left, 'and in a few minutes all his troops came running back'. Then McAllister's brigade broke, then the rest of Mott's division, then the Vermont Brigade. By noon the attack had reached the Plank Road. After the war Hancock told Longstreet, 'You rolled me up like a wet blanket.'",
    "at": [
     1800,
     -1150
@@ -19560,6 +19580,7 @@
    "t": "1864-05-06 12:15",
    "title": "Wadsworth falls; Longstreet is shot",
    "text": "About noon Wadsworth is shot from his horse leading a counter-attack north of the road; he falls into Mahone's hands and dies two days later. Carroll sees the enemy coming round the left, changes front and fights them for some twenty minutes. Longstreet rides east on the Plank Road with Kershaw and Jenkins at the head of Jenkins's brigade, to attack the Brock Road. Mahone's men, drawn up 60 yards from the road, fire a volley into the column: Jenkins is killed and Longstreet badly wounded, by his own men, about five miles from where Jackson was shot by his own men a year before. The attack stops. No source read gives the minute; this replay puts it at half past twelve.",
+   "narration": "About noon Wadsworth was shot from his horse leading a counter-attack north of the road; he fell into Mahone's hands, and died two days later. Carroll saw the Confederates coming round the left, changed front, and fought them for some twenty minutes. Longstreet rode east on the Plank Road with Kershaw and Jenkins at the head of Jenkins's brigade, to attack the Brock Road. Mahone's men, drawn up sixty yards from the road, fired a volley into the column: Jenkins was killed and Longstreet badly wounded, by his own men, about five miles from where Jackson was shot by his own men a year before. The attack stopped. No source read gives the minute; this replay puts it at half past twelve.",
    "at": [
     1550,
     -650
@@ -19571,6 +19592,7 @@
    "t": "1864-05-06 14:00",
    "title": "Burnside attacks at last",
    "text": "By two every Union brigade is back in the Brock Road works, earth and logs the whole length of the line with a second line behind. Leasure's brigade sweeps the front from left to right, its right 100 paces out from the works, across the Plank Road and back. North of the Tapp farm Burnside's men reached the Confederate flank about half past one, some eight hours late, and attack about two against W. F. Perry's Alabamians, entrenched across a swampy ravine. Part of the line is carried but cannot be held, and two more charges are made. E. A. Perry of the Florida brigade is wounded.",
+   "narration": "By two o'clock every Union brigade was back in the Brock Road works, earth and logs the whole length of the line, with a second line behind. Leasure's brigade swept the front from left to right, its right a hundred paces out from the works, across the Plank Road and back. North of the Tapp farm Burnside's men had reached the Confederate flank about half past one, some eight hours late, and attacked about two against W. F. Perry's Alabamians, entrenched across a swampy ravine. Part of the line was carried but could not be held, and two more charges were made. E. A. Perry of the Florida brigade was wounded.",
    "at": [
     1500,
     -450
@@ -19583,6 +19605,7 @@
    "t": "1864-05-06 16:15",
    "title": "Lee's assault on the burning works",
    "text": "Lee, now directing on the Plank Road himself, has massed his brigades two deep. At a quarter past four they come on to the edge of the abatis, less than 100 paces from Hancock's first line, and halt and fire. The front breastworks, all logs near the junction, have caught fire from the woods, and the wind drives the heat and smoke into the defenders' faces; on parts of the line they cannot fire over the parapet. After half an hour part of Mott's division and Ward's brigade give way toward Chancellorsville, and Davis's, Henagan's and G. T. Anderson's brigades go through the gap and plant their flags on the works. Dow's battery fires from the second line. Carroll moves by the left flank and then forward at the double-quick and retakes the works. By five the line is restored.",
+   "narration": "Lee, now directing upon the Plank Road himself, had massed his brigades two deep. At a quarter past four they came on to the edge of the abatis, less than a hundred paces from Hancock's first line, and halted and fired. The front breastworks, all logs near the junction, had caught fire from the woods, and the wind drove the heat and smoke into the defenders' faces; on parts of the line they could not fire over the parapet. After half an hour part of Mott's division and Ward's brigade gave way toward Chancellorsville, and Davis's, Henagan's and G. T. Anderson's brigades went through the gap and planted their flags upon the works. Dow's battery fired from the second line. Carroll moved by the left flank, and then forward at the double-quick, and retook the works. By five o'clock the line was restored.",
    "at": [
     2050,
     -450
@@ -19595,6 +19618,7 @@
    "t": "1864-05-06 18:30",
    "title": "Gordon's flank attack",
    "text": "In the morning Gordon found that the Union right rested in the woods, unprotected. Early thought the attempt unsafe, and Ewell ordered it only late in the day. Gordon's brigade forms in an open field 400 yards from the flank, Johnston's brigade on its left, and goes in nearly at sunset; the men in front are cooking and working on their entrenchments with their weapons stacked. Shaler's brigade, then Seymour's, are rolled up, and both generals are taken. Neill's brigade turns back its right and holds. In the falling dark Gordon's right regiments are thrown into confusion, and Confederates fire on their own men. Ewell claims a mile of works and 600 prisoners. Gordon wanted one hour more of daylight.",
+   "narration": "In the morning Gordon had found that the Union right rested in the woods, unprotected. Early thought the attempt unsafe, and Ewell ordered it only late in the day. Gordon's brigade formed in an open field four hundred yards from the flank, Johnston's brigade on its left, and went in nearly at sunset; the men in front were cooking, and working on their entrenchments with their weapons stacked. Shaler's brigade, then Seymour's, were rolled up, and both generals were taken. Neill's brigade turned back its right and held. In the falling dark Gordon's right regiments were thrown into confusion, and Confederates fired upon their own men. Ewell claimed a mile of works and six hundred prisoners. Gordon wanted one hour more of daylight.",
    "at": [
     -2350,
     2550
@@ -19607,6 +19631,7 @@
    "t": "1864-05-06 20:00",
    "title": "Darkness and new lines",
    "text": "Warren sends Crawford's division at the double-quick, and Hancock, called on between seven and eight, sends Getty's. The VI Corps falls back about a mile to a new line running north-east from the turnpike, and the Confederates hold its old works. At eight Lee writes to the Secretary of War that the enemy has been forced into his entrenched lines on the Brock Road: 'Every advance on his part, thanks to a merciful God, has been repulsed.'",
+   "narration": "Warren sent Crawford's division at the double-quick, and Hancock, called upon between seven and eight, sent Getty's. The Sixth Corps fell back about a mile to a new line running north-east from the turnpike, and the Confederates held its old works. At eight o'clock Lee wrote to the Secretary of War that the Federal army had been forced into its entrenched lines on the Brock Road: 'Every advance on his part, thanks to a merciful God, has been repulsed.'",
    "at": [
     -900,
     2200
@@ -19619,6 +19644,8 @@
    "t": "1864-05-07 09:00",
    "title": "Burning woods between the armies",
    "text": "Each side is entrenched; the staff ride handbook puts three-quarters of a mile of often burning woods between the armies. A skirmish line of the Vermont Brigade and a reconnaissance by Birney find that the enemy does not hold the Plank Road in force for some distance. Ramseur, extending to join Hill's left, scatters a division of the IX Corps that was entrenching and takes several hundred piled knapsacks. Early in the morning Grant decided to move by the left, to Spotsylvania; the bridges over the Rapidan come up, and the trains start at three.",
+   "narration": "Each side lay entrenched; the staff ride handbook puts three-quarters of a mile of often burning woods between the armies. Birney's reconnaissance found the Plank Road not held in force. Ramseur, extending to join Hill's left, scattered a division of the Ninth Corps that was entrenching, and took several hundred piled knapsacks. Early in the morning Grant had decided to move by the left, to Spotsylvania; the bridges over the Rapidan came up, and the trains started at three o'clock.",
+   "brief": true,
    "at": [
     600,
     -300
@@ -19630,6 +19657,8 @@
    "t": "1864-05-07 20:30",
    "title": "Grant turns south",
    "text": "At half past eight Warren's V Corps leaves its works and marches south down the Brock Road behind Hancock's line; Warren's journal says nine. Grant and Meade ride the same road past the II Corps, whose men cheer when the column turns south. Sedgwick follows at half past nine, east on the turnpike toward Chancellorsville. Hancock holds the works until daylight. At eleven Anderson, now leading Longstreet's corps, marches for Spotsylvania Court House, and Ewell follows at daylight. The Union return gives 17,666 killed, wounded and missing; Young counts 11,033 Confederates.",
+   "narration": "At half past eight Warren's Fifth Corps left its works and marched south down the Brock Road behind Hancock's line; Warren's journal says nine. Grant and Meade rode the same road past the Second Corps, whose men cheered when the column turned south. Sedgwick followed at half past nine, east on the turnpike toward Chancellorsville. Hancock held the works until daylight. At eleven Anderson, now leading Longstreet's corps, marched for Spotsylvania Court House, and Ewell followed at daylight. The Union return gives seventeen thousand six hundred and sixty-six killed, wounded and missing; Young counts eleven thousand and thirty-three Confederates.",
+   "joined": true,
    "at": [
     900,
     900
