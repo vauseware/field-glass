@@ -1,13 +1,23 @@
 ---
 name: battle-pipeline
-description: Research a Field Glass battle into its GitHub issue, build it from that issue into a PR, and review the PR. Prefer /poteto-mode on Cursor (playbook map below). Use when researching, building or reviewing a battle from a queued issue. Claude Code may still run .claude/workflows/battle-loop.js.
+description: Research a Field Glass battle into its GitHub issue, build it from that issue into a PR, and review the PR. Use when researching, building or reviewing a battle from a queued issue. On Claude Code, .claude/workflows/battle-loop.js runs the roles over several issues with plain agents and no pstack; on Cursor, drive one issue at a time with /poteto-mode.
 ---
 
 # Battle pipeline
 
-## Run under poteto (Cursor)
+## How to run it
 
-This file is the **contract** (facts, fences, verify steps). On Cursor, drive it with **`/poteto-mode`**, not Claude agent fleets or `.claude/workflows/battle-loop.js` (that path burns tokens on parallel Fable/Opus swarms). Paste-ready starters live in **battle-start** (`.claude/skills/battle-start/SKILL.md`).
+This file is the contract: the facts, the fences and the verify steps. Each role's section stands on its own.
+
+### Claude Code
+
+`.claude/workflows/battle-loop.js` runs the four roles over several issues at once. It needs no pstack. Each role is a plain `general-purpose` agent that reads only the Contract and its own section, and starts no agents or workflows of its own. Research, Build and Fix run on Opus. Review runs on Fable, so a different model checks each PR from the one that wrote the note. Pass `args: { issues: [<numbers>] }`, one battle per war per loop. Run it only when Dave asks for a battle loop.
+
+If a run stops part way, resume it. Call the Workflow tool again with the same `scriptPath`, the same `args`, and `resumeFromRunId` set to the stopped run's id. Agents that finished return their cached results, and only the unfinished work runs again. Do not edit the script or the args first: a change makes the changed agent and every agent after it run again. Never write a new script, or start a new run over the same issues, to finish a stopped run. That repeats research and reviews already done. `resumeFromRunId` works only in the session that started the run. If that session is gone, check each issue: start a new run only for the issues that have no PR, and run the Review or Fix section in one agent for a PR that still needs it.
+
+### Cursor
+
+Drive one issue at a time with **`/poteto-mode`**, from the paste-ready starters in **battle-start** (`.claude/skills/battle-start/SKILL.md`). Do not run the workflow from Cursor.
 
 | Phase | Poteto playbook | pstack skills poteto would pull |
 | --- | --- | --- |
@@ -16,8 +26,6 @@ This file is the **contract** (facts, fences, verify steps). On Cursor, drive it
 | Review a PR against the note | Investigation (read-only) | judgment model; cite caption vs note; no product edits |
 | Fix review findings | **Bug fix** | reproduce via `fg.sh` / `make.py`; `prove-it-works` on the real shots; push same branch |
 | Whole queue / many issues | **Orchestrate** or **Autopilot-stack** | one coordinator; each issue is a Feature (or Research then Feature); not a nested Claude fleet |
-
-Parent chat runs poteto and may spawn `poteto-agent` per playbook. Role agents must not start their own fleets. Fences below still hold.
 
 ## Contract
 
@@ -34,7 +42,7 @@ The builder's PR says `Closes #<issue>`, so the issue closes when Dave merges. E
 
 `note.py` (beside this file) moves a note between a local file and the issue: `post <issue> <file>` and `pull <issue> <file>`. Always use it. Never paste a note by hand.
 
-Fences for every role: never edit this skill, `.claude/workflows/`, another battle's folder, or the engine (`app.js`, `sim.js`, `splash.js`, `themes.js`, `themes/`, `index.html`, `tools/`). If a battle needs engine work, stop, say what is needed, and set `question`. Never merge, tag or deploy. Do not nest Claude fleets or extra orchestrators inside a role; poteto's parent owns any `poteto-agent` fan-out.
+Fences for every role: never edit this skill, `.claude/workflows/`, another battle's folder, or the engine (`app.js`, `sim.js`, `splash.js`, `themes.js`, `themes/`, `index.html`, `tools/`). If a battle needs engine work, stop, say what is needed, and set `question`. Never merge, tag or deploy. Do not start agents, fleets or workflows inside a role; only the coordinator fans out.
 
 ## Research
 

@@ -7,7 +7,7 @@ description: Start a Field Glass battle loop on Cursor via /poteto-mode and batt
 
 Launcher only. The contract is `.claude/skills/battle-pipeline/SKILL.md`. Verify with `.claude/skills/verify-field-glass/SKILL.md`.
 
-**Never** run `.claude/workflows/battle-loop.js` from Cursor. That is the Claude Code fleet path and burns tokens.
+**Never** run `.claude/workflows/battle-loop.js` from Cursor. That is the Claude Code path, and it runs several issues at once.
 
 ## Pick an issue
 

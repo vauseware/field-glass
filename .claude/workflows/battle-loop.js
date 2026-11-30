@@ -1,11 +1,14 @@
-// Cursor: prefer /poteto-mode with .claude/skills/battle-pipeline/SKILL.md (Orchestrate or Feature per issue).
-// This workflow is the Claude Code fleet path and is expensive; keep it off Cursor.
+// The Claude Code path for battle work. It needs no pstack. Cursor drives battle-pipeline by hand instead.
+// Each role is a plain general-purpose agent that reads only the Contract and its own section of the skill.
+// Research runs on Opus. Review runs on Fable, so a different model checks the PR from the one that wrote the note.
+// If a run stops part way, resume it with the Workflow tool's resumeFromRunId, the same script and the same args.
+// Do not start a new run over the same issues: it would research, build and review them again.
 export const meta = {
   name: 'battle-loop',
-  description: 'Claude Code fleet: research and build Field Glass battles from GitHub issues (Fable research/review, Opus build/fix). Prefer poteto-mode on Cursor.',
-  whenToUse: 'Claude Code only. Run the next loop from the pinned Battle queue issue. args: { issues: [<issue numbers>] }, one battle per war per loop. On Cursor use /poteto-mode + battle-pipeline instead.',
+  description: 'Research and build Field Glass battles from GitHub issues (Opus research, build and fix; Fable review).',
+  whenToUse: 'Claude Code only. Run the next loop from the pinned Battle queue issue. args: { issues: [<issue numbers>] }, one battle per war per loop. Resume a stopped run with resumeFromRunId.',
   phases: [
-    { title: 'Research', detail: 'one Fable agent per issue posts the note and verdict', model: 'fable' },
+    { title: 'Research', detail: 'one Opus agent per issue posts the note and verdict', model: 'opus' },
     { title: 'Build', detail: 'one Opus agent per fitting battle opens a PR', model: 'opus' },
     { title: 'Review', detail: 'a Fable agent checks the PR against the note', model: 'fable' },
     { title: 'Fix', detail: 'an Opus agent fixes wrong and unsupported findings', model: 'opus' },
@@ -13,8 +16,7 @@ export const meta = {
 }
 
 const SKILL = '.claude/skills/battle-pipeline/SKILL.md'
-const POTETO = '~/.claude/plugins/cache/cursor-plugins/pstack/0.15.25/skills/poteto-mode/SKILL.md'
-const AGENT = 'pstack:poteto-agent'
+const AGENT = 'general-purpose'
 const issues = args?.issues ?? []
 if (!issues.length) throw new Error('battle-loop needs args.issues, the issue numbers to run')
 
@@ -52,12 +54,14 @@ const FINDINGS = {
   required: ['findings'],
 }
 
-const brief = role => `Read ${POTETO} and the "${role}" section of ${SKILL} in full, and follow them. Work from the repo root.`
+const brief = role => `Read the "Contract" section and the "${role}" section of ${SKILL}, and follow them. ` +
+  `Do not read the rest of that file or any other skill unless your section names it. ` +
+  `Do not start agents, subagents or workflows of your own: do the work yourself. Work from the repo root.`
 
 const results = await pipeline(
   issues,
   n => agent(`${brief('Research')} Your issue is #${n}. Return the battle id, the verdict you posted, and a two-sentence summary.`,
-    { label: `research #${n}`, phase: 'Research', model: 'fable', agentType: AGENT, schema: VERDICT }),
+    { label: `research #${n}`, phase: 'Research', model: 'opus', agentType: AGENT, schema: VERDICT }),
   (r, n) => {
     if (r.verdict !== 'fits') { log(`#${n} ${r.id}: ${r.verdict}, left for Dave`); return { n, ...r } }
     return agent(`${brief('Build')} Your issue is #${n}, battle id \`${r.id}\`. Return the PR URL, the branch, the absolute paths of the shots to show Dave, and the open gaps.`,

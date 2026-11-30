@@ -61,6 +61,7 @@ the file and follow it. The ones you will need most:
 |---|---|
 | `verify-field-glass` | driving the real page in headless Chrome and capturing proof |
 | `battle-pipeline` | researching, building, reviewing and fixing a battle from its issue |
+| `verify-battle-loop` | dry-running `.claude/workflows/battle-loop.js` with fake agents after a change to it |
 | `battle-start` | picking the next battle from the queue |
 | `narration-audit` | checking narration scripts and audio before and after they are made |
 | `formal-verify-opening-landing` | changes to the opening shot, Follow, time-lapse or chapter times |
