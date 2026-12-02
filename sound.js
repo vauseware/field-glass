@@ -163,6 +163,36 @@ export function playable(lib, era, b) {
   return out;
 }
 
+// What a battle shows that wants a sound, and how many takes each want has (tools/sound-audit.mjs). Each want is
+// { layer, key, takes, live }: `key` names the pool (layer and kit, or the aircraft), `takes` the unparked takes it
+// resolves to now, and `live` false for an action shown on the map that no layer plays yet (drops, cavalry charges).
+export function needs(lib, era, b) {
+  const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {}, out = new Map();
+  const want = (layer, key, takes, live = true) => {
+    const k = `${layer}|${key}`, w = out.get(k);
+    if (!w || takes < w.takes) out.set(k, { layer, key, takes, live });
+  };
+  const own = (cue, kit) => byKit((lib[era] ?? []).filter(m => m.cue === cue && m.file && !m.parked), kit).length;
+  for (const u of b.units ?? []) {
+    const kit = kits[u.side] ?? null, k = kit ?? 'any';
+    if (isShip(u)) want('naval', k, navalPool(lib, era, kit).length);
+    else if (u.type === 'artillery' || (u.type === 'armor' && ww)) want('guns', `${u.type === 'armor' ? 'tank' : 'field'} ${k}`, gunPool(lib, era, u, kit).length);
+    else if (u.type !== 'armor') want('arms', k, armsPool(lib, era, kit).length);
+    if (u.type === 'cavalry' && u.keys?.some(x => x.state === 'charge')) want('hooves', 'charge', (lib.common ?? []).filter(m => m.cue === 'hooves' && m.file && !m.parked).length, false);
+  }
+  for (const f of b.features ?? []) {
+    if (f.type === 'airstrike') { want('air', f.aircraft ?? 'unnamed', airPool(lib, era, f.aircraft).length); want('blasts', 'bombs', blastPool(lib).length); }
+    else if (f.type === 'gunfire') want('naval', 'salvo', salvoPool(lib, era).length);
+    else if (isMine(f)) want('blasts', 'mines', blastPool(lib).length);
+    else if (f.type === 'cave') want('arms', kits[f.side] ?? 'any', armsPool(lib, era, kits[f.side] ?? null).length);
+    else if (f.type === 'drop') {
+      const kit = kits[(b.units ?? []).find(u => f.units?.includes(u.id))?.side] ?? null;
+      want('transport', `${f.kind === 'glider' ? 'tugs' : 'transports'} ${kit ?? 'any'}`, own('transport', kit), false);
+    }
+  }
+  return [...out.values()];
+}
+
 // Every CC BY or CC BY-SA take the battle can play, for the Sources dialog.
 export function credits(lib, era, b) {
   return playable(lib, era, b).map(x => x.m).filter(m => /^CC-BY/.test(m.licence));
