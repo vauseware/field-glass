@@ -39443,6 +39443,7 @@
    "t": "1916-07-01 06:25",
    "title": "The last hour",
    "text": "Seven days of bombardment end in an hour of it. At 6.25 the final barrage begins on the German trenches from Gommecourt to the Somme, 'an incessant roar of gun-fire'. Thirteen British divisions of the Fourth Army and of the Third Army's VII Corps stand in their trenches along 25 km of front, with the French XX Corps on their right. The red lines are the trenches, British and German alike, as the trench maps of the spring drew them.",
+   "narration": "Seven days of bombardment ended in an hour of it. At twenty-five past six the final barrage opened upon the German trenches from Gommecourt to the Somme, 'an incessant roar of gun-fire'. Thirteen British divisions, of the Fourth Army and of the Third Army's Seventh Corps, stood in their trenches along twenty-five kilometres of front, with the French Twentieth Corps upon their right. The red lines are the trenches, British and German alike, as the trench maps of the spring drew them.",
    "at": [
     1500,
     -1500
@@ -39455,6 +39456,8 @@
    "t": "1916-07-01 07:20",
    "title": "Hawthorn Ridge",
    "text": "At 7.20, ten minutes before zero, the 252nd Tunnelling Company fires 40,000 lb of ammonal under the Hawthorn Ridge Redoubt above Beaumont-Hamel. At the same moment the heavy guns lift off the German front line all along VIII Corps. Most of the 292 men Reserve Infantry Regiment 119 lost that day were under the mine.",
+   "narration": "At twenty past seven, ten minutes before zero, the Two Hundred and Fifty-second Tunnelling Company fired forty thousand pounds of ammonal under the Hawthorn Ridge Redoubt above Beaumont-Hamel. At the same moment the heavy guns lifted off the German front line all along the Eighth Corps. Most of the two hundred and ninety-two men Reserve Infantry Regiment One Hundred and Nineteen lost that day were under the mine.",
+   "joined": true,
    "at": [
     -4630,
     3375
@@ -39467,6 +39470,8 @@
    "t": "1916-07-01 07:28",
    "title": "The mines",
    "text": "At 7.28 the mines go up at La Boisselle and Fricourt: Lochnagar, 60,000 lb, under the German line south of the village; Y Sap, 40,600 lb, at its north-west corner; two of 8,000 lb at the Glory Hole, where no man's land is 50 yards wide; two under the Tambour at Fricourt, a third failing; and Bulgar Point before Mametz. Kasino Point at Carnoy went up at 7.27, late, after the 18th Division's first wave had started.",
+   "narration": "At seven twenty-eight the mines went up at La Boisselle and Fricourt: Lochnagar, sixty thousand pounds, under the German line south of the village; Y Sap, forty thousand six hundred pounds, at its north-west corner; two of eight thousand pounds at the Glory Hole, where no man's land was fifty yards wide; two under the Tambour at Fricourt, a third failing; and Bulgar Point before Mametz. Kasino Point at Carnoy went up at seven twenty-seven, late, after the Eighteenth Division's first wave had started.",
+   "joined": true,
    "at": [
     -800,
     -5000
@@ -39479,6 +39484,8 @@
    "t": "1916-07-01 07:30",
    "title": "Zero",
    "text": "'At 7.30 a.m. the crisis came.' The British infantry go over along the whole front, in waves about 100 yards apart, and the French beside them. The barrage lifts off the German front line and moves on, 50 yards a minute on VIII Corps' front. The German garrisons have sat out the bombardment in dugouts 20 to 30 feet deep.",
+   "narration": "'At seven-thirty a.m. the crisis came.' The British infantry went over along the whole front, in waves about a hundred yards apart, and the French beside them. The barrage lifted off the German front line and moved on, fifty yards a minute on the Eighth Corps' front. The German garrisons had sat out the bombardment in dugouts twenty to thirty feet deep.",
+   "joined": true,
    "at": [
     1500,
     -1500
@@ -39491,102 +39498,115 @@
    "t": "1916-07-01 07:33",
    "title": "Gommecourt",
    "text": "The Third Army's VII Corps attacks the Gommecourt salient from both sides. On the south the 56th (London) Division's leading companies went out to tapes in no man's land under smoke at 7.25, across 800 yards; at 7.30 the London Scottish, Rangers, Queen Victoria's Rifles and London Rifle Brigade rise and break through the first two German trenches, and the third after bombing. On the north the 46th's Staffords reach uncut wire and are shot down; three waves of the 1/5th and 1/7th Sherwood Foresters get into the German front trench, some into the second.",
+   "narration": "The Third Army's Seventh Corps attacked the Gommecourt salient from both sides. On the south the leading companies of the Fifty-sixth, the London Division, had gone out under smoke at seven twenty-five to tapes in no man's land, across eight hundred yards; at seven-thirty the London Scottish, the Rangers, Queen Victoria's Rifles and the London Rifle Brigade rose and broke through the first two German trenches, and the third after bombing. On the north the Forty-sixth's Staffords reached uncut wire and were shot down; three waves of the First Fifth and First Seventh Sherwood Foresters got into the German front trench, some into the second.",
    "at": [
     -4900,
     9100
    ],
    "view": 3500,
-   "speed": 10,
+   "speed": 6,
    "when": "7.30 a.m."
   },
   {
    "t": "1916-07-01 07:37",
    "title": "Serre and the copses",
    "text": "The 31st Division's Pals battalions walk towards Serre on its knoll, 1,000 yards off. The 15th West Yorkshire, the Leeds Pals, is wiped out. The 11th East Lancashire's right company, from Accrington, gets into the German line; at 8.30 observers report Accrington men in Serre, and at 9.15 an artillery observer sees 80 to 100 men entering the village. The division loses 3,600.",
+   "narration": "The Thirty-first Division's Pals battalions walked towards Serre on its knoll, a thousand yards off. The Fifteenth West Yorkshire, the Leeds Pals, was wiped out. The right company of the Eleventh East Lancashire, from Accrington, got into the German line; at eight-thirty observers reported Accrington men in Serre, and at nine-fifteen an artillery observer saw eighty to a hundred men entering the village. The division lost three thousand six hundred.",
+   "joined": true,
    "at": [
     -3900,
     5700
    ],
    "view": 3000,
-   "speed": 10,
+   "speed": 6,
    "when": "7.30 a.m."
   },
   {
    "t": "1916-07-01 07:41",
    "title": "Beaumont-Hamel",
    "text": "The 29th Division has 500 yards to cross. Two platoons of the 2nd Royal Fusiliers reach the near lip of the Hawthorn crater; the 1st Lancashire Fusiliers are mown down leaving the Sunken Lane, and 50 men reach the bank beyond; the 2nd South Wales Borderers are destroyed by 7.35 and the 1st Inniskillings killed at the wire of Y Ravine. To the north the 4th Division's 1st Rifle Brigade and 1/8th Warwicks get into the German front trench and the Quadrilateral, while the 1st East Lancashire are stopped by the wire.",
+   "narration": "The Twenty-ninth Division had five hundred yards to cross. Two platoons of the Second Royal Fusiliers reached the near lip of the Hawthorn crater; the First Lancashire Fusiliers were mown down leaving the Sunken Lane, and fifty men reached the bank beyond; the Second South Wales Borderers were destroyed by seven thirty-five, and the First Inniskillings killed at the wire of Y Ravine. To the north the Fourth Division's First Rifle Brigade and the First Eighth Warwicks got into the German front trench and the Quadrilateral, while the First East Lancashire were stopped by the wire.",
    "at": [
     -4500,
     3700
    ],
    "view": 3500,
-   "speed": 10,
+   "speed": 6,
    "when": "7.30 a.m."
   },
   {
    "t": "1916-07-01 07:45",
    "title": "Out of Thiepval Wood",
    "text": "At 7.15 the 36th (Ulster) Division's 108th and 109th Brigades crept out of Thiepval Wood to within 100 yards of the German line. At 7.30 the buglers sound the advance, and by 7.48 they are in the German B Line with many prisoners; by eight they have overrun the Schwaben Redoubt's front face and are in the German reserve trench, 500 yards beyond the first. Reserve Infantry Regiment 99's centre battalion is destroyed; 500 of its men are taken. North of the Ancre the 108th's other two battalions attack toward Beaucourt station.",
+   "narration": "At seven-fifteen the Hundred and Eighth and Hundred and Ninth Brigades of the Thirty-sixth, the Ulster Division, crept out of Thiepval Wood to within a hundred yards of the German line. At seven-thirty the buglers sounded the advance, and by seven forty-eight they were in the German B Line with many prisoners; by eight they had overrun the front face of the Schwaben Redoubt and were in the German reserve trench, five hundred yards beyond the first. The centre battalion of Reserve Infantry Regiment Ninety-nine was destroyed; five hundred of its men were taken. North of the Ancre the Hundred and Eighth's other two battalions attacked toward Beaucourt station.",
    "at": [
     -2300,
     900
    ],
    "view": 3500,
-   "speed": 10,
+   "speed": 6,
    "when": "7.15 a.m."
   },
   {
    "t": "1916-07-01 07:49",
    "title": "The Leipzig Salient",
    "text": "At 7.23 the 17th Highland Light Infantry's leading companies left their trench and lay down 30 to 40 yards from the Leipzig Redoubt. At 7.30 they rushed it and took the quarry's garrison, pushed on to Hindenburg Trench and came back. On their left the 16th HLI and 2nd KOYLI are stopped at the Wonderwork's wire, and before Thiepval the 16th Northumberland Fusiliers and the Salford Pals are cut down; 100 Salfords who get into the village are lost.",
+   "narration": "At seven twenty-three the leading companies of the Seventeenth Highland Light Infantry left their trench and lay down thirty to forty yards from the Leipzig Redoubt. At seven-thirty they rushed it and took the quarry's garrison, pushed on to Hindenburg Trench, and came back. On their left the Sixteenth H.L.I. and the Second K.O.Y.L.I. were stopped at the wire of the Wonderwork, and before Thiepval the Sixteenth Northumberland Fusiliers and the Salford Pals were cut down; a hundred Salfords who got into the village were lost.",
+   "joined": true,
    "at": [
     -2300,
     -600
    ],
    "view": 3000,
-   "speed": 10,
+   "speed": 6,
    "when": "7.23 a.m."
   },
   {
    "t": "1916-07-01 07:53",
    "title": "Mash Valley: Ovillers",
    "text": "The 8th Division attacks Ovillers across Mash Valley, 750 yards of open ground. About 200 men of the 23rd Brigade, the 2nd Middlesex and 2nd Devons, reach the German second trench. At 7.50 parties of the 2nd Lincolns are in the German front trench, and they hold 300 yards of it for two hours. On the left the 70th Brigade's 8th KOYLI and 8th York and Lancaster reach the third trench and are cut off.",
+   "narration": "The Eighth Division attacked Ovillers across Mash Valley, seven hundred and fifty yards of open ground. About two hundred men of the Twenty-third Brigade, the Second Middlesex and Second Devons, reached the German second trench. At seven-fifty parties of the Second Lincolns were in the German front trench, and they held three hundred yards of it for two hours. On the left the Seventieth Brigade's Eighth K.O.Y.L.I. and Eighth York and Lancaster reached the third trench, and were cut off.",
    "at": [
     -1900,
     -2600
    ],
    "view": 3000,
-   "speed": 10,
+   "speed": 6,
    "when": "7.30 a.m."
   },
   {
    "t": "1916-07-01 07:57",
    "title": "Sausage Valley",
    "text": "The 34th Division goes for La Boisselle in four columns, three battalions deep. The Tyneside Scottish's 21st and 22nd Northumberland Fusiliers cross the Schwabenhöhe, where no man's land is 200 yards wide, and go down Sausage Valley; the 20th and 23rd are shot down in Mash Valley. The Royal Scots drift right onto the Fricourt spur by 7.48, leaving Sausage Redoubt behind them. The Grimsby Chums and 11th Suffolks are held in no man's land, and parties get into the Lochnagar crater. The Tyneside Irish, starting from the Tara-Usna line a mile back, lose 70 per cent before they reach the British front line.",
+   "narration": "The Thirty-fourth Division went for La Boisselle in four columns, three battalions deep. The Twenty-first and Twenty-second Northumberland Fusiliers of the Tyneside Scottish crossed the Schwabenhöhe, where no man's land was two hundred yards wide, and went down Sausage Valley; the Twentieth and Twenty-third were shot down in Mash Valley. The Royal Scots drifted right onto the Fricourt spur by seven forty-eight, leaving Sausage Redoubt behind them. The Grimsby Chums and the Eleventh Suffolks were held in no man's land, and parties got into the Lochnagar crater. The Tyneside Irish, starting from the Tara-Usna line a mile back, lost seventy per cent before they reached the British front line.",
    "at": [
     -1300,
     -4300
    ],
    "view": 4000,
-   "speed": 10,
+   "speed": 6,
    "when": "7.30 a.m."
   },
   {
    "t": "1916-07-01 08:01",
    "title": "Fricourt and the Sunken Road",
    "text": "Two companies of the 10th West Yorkshire get through to Red Cottage at Fricourt's north end; the rest of the battalion is annihilated by the Tambour's guns. It loses 710 men, more than any other battalion that day. North of the village the 21st Division's 64th Brigade crept up in the last five minutes, took the German front and support trenches and 200 prisoners in ten, and is on the Sunken Road, a mile on, at eight. At 7.45 a company of the 7th Green Howards attacks the village unordered and is destroyed.",
+   "narration": "Two companies of the Tenth West Yorkshire got through to Red Cottage at the north end of Fricourt; the rest of the battalion was annihilated by the guns of the Tambour. It lost seven hundred and ten men, more than any other battalion that day. North of the village the Sixty-fourth Brigade of the Twenty-first Division had crept up in the last five minutes, and taken the German front and support trenches, with two hundred prisoners, in ten; at eight it was on the Sunken Road, a mile on. At seven forty-five a company of the Seventh Green Howards attacked the village unordered, and was destroyed.",
+   "joined": true,
    "at": [
     -100,
     -5500
    ],
    "view": 3000,
-   "speed": 10,
+   "speed": 6,
    "when": "8 a.m."
   },
   {
    "t": "1916-07-01 08:05",
    "title": "Mametz",
    "text": "The 7th Division attacks Mametz: no man's land is 100 to 200 yards wide, and the village 700 yards uphill. The 9th Devons are stopped at Mansel Copse, and at 7.40 their fourth company is sent in. By 7.45 the 22nd Manchesters and 1st South Staffords are 700 yards on, over Cemetery Trench; at 7.55 the 2nd Gordons are in Shrine Alley, and at eight the Manchesters are in Bucket Trench with parties in Mametz.",
+   "narration": "The Seventh Division attacked Mametz. No man's land was a hundred to two hundred yards wide, and the village lay seven hundred yards uphill. The Ninth Devons were stopped at Mansel Copse, and at seven-forty their fourth company was sent in. By seven forty-five the Twenty-second Manchesters and the First South Staffords were seven hundred yards on, over Cemetery Trench; at seven fifty-five the Second Gordons were in Shrine Alley, and at eight the Manchesters were in Bucket Trench, with parties in Mametz.",
+   "joined": true,
    "at": [
     1400,
     -6500
@@ -39599,6 +39619,7 @@
    "t": "1916-07-01 08:35",
    "title": "Kasino Point and Montauban",
    "text": "Kasino Point's mine went up late, at 7.27, as the 18th Division's first wave started. By 7.50 its 53rd and 54th Brigades are in Pommiers Trench. Beside them the 30th Division has crossed 500 yards: at 7.45 the 21st Brigade takes Alt Trench as the barrage lifts, though the 2nd Green Howards lose 200 men to one machine gun, and by 8.35 it is on Glatz Redoubt and in touch with the 89th.",
+   "narration": "The mine at Kasino Point went up late, at seven twenty-seven, as the Eighteenth Division's first wave started. By seven-fifty its Fifty-third and Fifty-fourth Brigades were in Pommiers Trench. Beside them the Thirtieth Division had crossed five hundred yards: at seven forty-five the Twenty-first Brigade took Alt Trench as the barrage lifted, though the Second Green Howards lost two hundred men to one machine gun, and by eight thirty-five it was on Glatz Redoubt and in touch with the Eighty-ninth.",
    "at": [
     3900,
     -6600
@@ -39611,6 +39632,8 @@
    "t": "1916-07-01 08:40",
    "title": "The French",
    "text": "On the right the French XX Corps takes Bois Y and Bois Favière 'like clockwork'. At 8.30 the 30th Division finds Dublin Trench empty, with the 3rd Battalion of the French 153rd Infantry in Dublin Redoubt beside it. Curlu, under drumfire since six, is assaulted at nine. South of the Somme, off the map, two more French corps attack at 9.30 and make the day's biggest gain.",
+   "narration": "On the right the French Twentieth Corps took Bois Y and Bois Favière 'like clockwork'. At eight-thirty the Thirtieth Division found Dublin Trench empty, with the Third Battalion of the French Hundred and Fifty-third Infantry in Dublin Redoubt beside it. Curlu, under drumfire since six, was assaulted at nine. South of the Somme, off the map, two more French corps attacked at nine-thirty, and made the day's biggest gain.",
+   "joined": true,
    "at": [
     6200,
     -8200
@@ -39623,6 +39646,7 @@
    "t": "1916-07-01 09:08",
    "title": "The Newfoundlanders",
    "text": "At 9.05 the 1st Newfoundland Regiment of the 29th Division's reserve brigade advances alone from St John's Road, 230 metres behind the front line, over the open because the trenches are choked. Most are dead within 15 minutes, around the Danger Tree in no man's land. Of 801 who went forward, 710 are casualties. At 10.05 de Lisle halts the division.",
+   "narration": "At five past nine the First Newfoundland Regiment, of the Twenty-ninth Division's reserve brigade, advanced alone from Saint John's Road, two hundred and thirty metres behind the front line, over the open, because the trenches were choked. Most were dead within fifteen minutes, around the Danger Tree in no man's land. Of eight hundred and one who went forward, seven hundred and ten were casualties. At five past ten de Lisle halted the division.",
    "at": [
     -4600,
     2500
@@ -39635,6 +39659,7 @@
    "t": "1916-07-01 09:45",
    "title": "Munich Trench and Pendant Copse",
    "text": "VIII Corps signalled at 8.35 to hold back the 4th Division's 10th and 12th Brigades; the order reached them about nine, too late. At 9.30 the 2nd Seaforths and half the 2nd Lancashire Fusiliers swing left under Redan Ridge, cross south of the Quadrilateral and reach Munich Trench, 500 yards beyond the German front; parties of the 2nd Essex and 1st King's Own get to Munich Trench and Pendant Copse. By eleven they are out of bombs and bombed back, and at noon the survivors are in the Quadrilateral.",
+   "narration": "At eight thirty-five the Eighth Corps signalled to hold back the Fourth Division's Tenth and Twelfth Brigades; the order reached them about nine, too late. At nine-thirty the Second Seaforths and half the Second Lancashire Fusiliers swung left under Redan Ridge, crossed south of the Quadrilateral and reached Munich Trench, five hundred yards beyond the German front; parties of the Second Essex and the First King's Own got to Munich Trench and Pendant Copse. By eleven they were out of bombs and were bombed back, and at noon the survivors were in the Quadrilateral.",
    "at": [
     -3900,
     4800
@@ -39647,6 +39672,7 @@
    "t": "1916-07-01 10:05",
    "title": "Montauban",
    "text": "At 10.05 the 90th Brigade's 16th and 17th Manchesters and 2nd Royal Scots Fusiliers enter Montauban and find it deserted. At eleven they are in Montauban Alley beyond it with 100 prisoners. Beside them the 18th Division clears Breslau Support and Beetle Alley, and at 10.20 the Loop surrenders to the 8th Norfolks.",
+   "narration": "At five past ten the Sixteenth and Seventeenth Manchesters and the Second Royal Scots Fusiliers, of the Ninetieth Brigade, entered Montauban and found it deserted. At eleven they were in Montauban Alley beyond it, with a hundred prisoners. Beside them the Eighteenth Division cleared Breslau Support and Beetle Alley, and at twenty past ten the Loop surrendered to the Eighth Norfolks.",
    "at": [
     4400,
     -5600
@@ -39659,6 +39685,8 @@
    "t": "1916-07-01 10:12",
    "title": "The second position",
    "text": "The plan gave the 4th Division three and a half hours to reach the German second position; Bapaume, beyond it, is the town in the top right corner. At ten the 36th's 107th Brigade is within 100 yards of the second position at Stuff Redoubt, eight minutes before the barrage lifts, and is repulsed; the corps' order to halt never reaches it. North of the Ancre the attack has failed but for the Quadrilateral; from Thiepval to La Boisselle a few parties hold on; in the south the line is 2 to 3 km forward.",
+   "narration": "The plan had given the Fourth Division three and a half hours to reach the German second position; Bapaume, beyond it, is the town in the top right corner. At ten the Thirty-sixth's Hundred and Seventh Brigade was within a hundred yards of the second position at Stuff Redoubt, eight minutes before the barrage lifted, and was repulsed; the corps' order to halt never reached it. North of the Ancre the attack had failed but for the Quadrilateral; from Thiepval to La Boisselle a few parties held on; in the south the line was two to three kilometres forward.",
+   "joined": true,
    "at": [
     1500,
     -1500
@@ -39671,6 +39699,7 @@
    "t": "1916-07-01 12:34",
    "title": "La Briqueterie",
    "text": "The heavy guns fired on La Briqueterie, the brickworks east of Montauban, from 11.30. At 12.30 No. 4 Company of the 20th King's attacks it and rushes it at 12.34; the commander of Infantry Regiment 62 is taken with three of his staff. From 1.45 the German guns shell Montauban.",
+   "narration": "The heavy guns had fired upon La Briqueterie, the brickworks east of Montauban, from eleven-thirty. At twelve-thirty Number Four Company of the Twentieth King's attacked it, and rushed it at twelve thirty-four; the commander of Infantry Regiment Sixty-two was taken with three of his staff. From one forty-five the German guns shelled Montauban.",
    "at": [
     5400,
     -5600
@@ -39683,6 +39712,7 @@
    "t": "1916-07-01 13:00",
    "title": "The crater and Sausage Redoubt",
    "text": "From one until 3.20 the British guns bombard Sausage Redoubt. The 21st Division's bombers from the north and the 34th's from the Lochnagar crater in the south both fail; the crater party loses 23 of 30. The survivors of the Grimsby Chums and the 11th Suffolks hold the crater, which Reserve Infantry Regiment 110's 4th Company counter-attacked by midday.",
+   "narration": "From one until twenty past three the British guns bombarded Sausage Redoubt. The bombers of the Twenty-first Division from the north, and of the Thirty-fourth from the Lochnagar crater in the south, both failed; the crater party lost twenty-three of thirty. The survivors of the Grimsby Chums and the Eleventh Suffolks held the crater, which the Fourth Company of Reserve Infantry Regiment One Hundred and Ten had counter-attacked by midday.",
    "at": [
     -1000,
     -4400
@@ -39695,6 +39725,7 @@
    "t": "1916-07-01 14:30",
    "title": "Fricourt attacked",
    "text": "At 2.30 the 50th Brigade's 7th Green Howards and 7th East Yorkshire attack Fricourt from Wing Corner to the Tambour: 351 casualties in three minutes, and one party reaches a cellar. At the same hour the 7th Division's 20th Manchesters and 1st Royal Welch Fusiliers take the Rectangle and bomb along to Apple Alley.",
+   "narration": "At two-thirty the Seventh Green Howards and Seventh East Yorkshire, of the Fiftieth Brigade, attacked Fricourt from Wing Corner to the Tambour: three hundred and fifty-one casualties in three minutes, and one party reached a cellar. At the same hour the Seventh Division's Twentieth Manchesters and First Royal Welch Fusiliers took the Rectangle, and bombed along to Apple Alley.",
    "at": [
     -100,
     -6200
@@ -39707,6 +39738,7 @@
    "t": "1916-07-01 16:00",
    "title": "Gommecourt retaken",
    "text": "By four the Germans have retaken the second trench at Gommecourt, and they recover the first by six. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.",
+   "narration": "By four the Germans had retaken the second trench at Gommecourt, and they recovered the first by six. The last to get across to the Fifty-sixth had been the Kensingtons and a London Scottish gun, about nine; at two the First Second London sent two companies over, and they were mown down. On the north side the Forty-sixth's attack, set again for twelve-fifteen, one-fifteen, two forty-five and three-thirty as the smoke bombs failed to arrive, never went in, and at three-thirty it was called off.",
    "at": [
     -4700,
     8700
@@ -39719,6 +39751,8 @@
    "t": "1916-07-01 16:05",
    "title": "Thiepval: the 49th",
    "text": "The 49th Division, the corps reserve, crossed the Ancre to Thiepval Wood from 10.55. At four its 146th Brigade attacks Thiepval and is shot down. At the Schwaben the counter-attacks of Bavarian Reserve Infantry Regiment 8 and Infantry Regiment 180's recruits go in, held up until now by the British guns.",
+   "narration": "The Forty-ninth Division, the corps reserve, had crossed the Ancre to Thiepval Wood from ten fifty-five. At four its Hundred and Forty-sixth Brigade attacked Thiepval, and was shot down. At the Schwaben the counter-attacks of Bavarian Reserve Infantry Regiment Eight and of the recruits of Infantry Regiment One Hundred and Eighty went in, held up until then by the British guns.",
+   "joined": true,
    "at": [
     -2200,
     500
@@ -39731,6 +39765,7 @@
    "t": "1916-07-01 16:10",
    "title": "Mametz falls",
    "text": "At three Reserve Infantry Regiment 109's battalion headquarters in Mametz was taken and its defence collapsed. At 3.30 the 2nd Warwicks and 8th Devons went forward after half an hour's bombardment, and 200 Germans surrendered from the Shrine and the village. At 4.05 'the whole of Mametz village' is in British hands. R.I.R. 109 loses about 2,100 men that day, 1,625 of them taken prisoner.",
+   "narration": "At three the battalion headquarters of Reserve Infantry Regiment One Hundred and Nine, in Mametz, was taken, and its defence collapsed. At three-thirty the Second Warwicks and Eighth Devons went forward after half an hour's bombardment, and two hundred Germans surrendered from the Shrine and the village. At five past four 'the whole of Mametz village' was in British hands. The regiment lost about two thousand one hundred men that day, sixteen hundred and twenty-five of them taken prisoner.",
    "at": [
     1500,
     -6300
@@ -39743,6 +39778,7 @@
    "t": "1916-07-01 17:40",
    "title": "Montauban Alley",
    "text": "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at 6.45 the German 12th Division is ordered from Bapaume to take the ridge back.",
+   "narration": "At five-forty the troops in Loop Trench completed the Eighteenth Division's second objective, and the Royal Berkshires and Norfolks met at White Trench. The Thirtieth Division held Montauban Alley beyond the village. Here and at Mametz the British line had gone forward to stay; at six forty-five the German Twelfth Division was ordered from Bapaume to take the ridge back.",
    "at": [
     4300,
     -5300
@@ -39755,6 +39791,7 @@
    "t": "1916-07-01 22:00",
    "title": "The Schwaben Redoubt lost",
    "text": "The counter-attacks on the Schwaben Redoubt began at two. At 6.30 the first battalion of Infantry Regiment 185 arrived; a rush on the redoubt's south-east corner at seven failed. About ten the second battalion arrives and the Ulstermen's garrison withdraws. By 10.30 the redoubt is abandoned; the Germans find about 700 Irish dead in it. By 11.30 the 36th Division is back in its own trenches. It has lost 5,104 men.",
+   "narration": "The counter-attacks upon the Schwaben Redoubt had begun at two. At six-thirty the first battalion of Infantry Regiment One Hundred and Eighty-five arrived; a rush upon the south-east corner of the redoubt at seven failed. About ten the second battalion arrived, and the Ulstermen's garrison withdrew. By ten-thirty the redoubt was abandoned; the Germans found about seven hundred Irish dead in it. By eleven-thirty the Thirty-sixth Division was back in its own trenches. It had lost five thousand one hundred and four men.",
    "at": [
     -2200,
     1100
@@ -39767,6 +39804,7 @@
    "t": "1916-07-02 03:00",
    "title": "The counter-attack at dawn",
    "text": "In the night von Below ordered Reserve Infantry Regiment 111 out of Fricourt, and a British patrol finds the village empty about midnight. At three in the morning of 2 July, with the first grey of dawn, the German counter-attack on Montauban goes in on a four-mile front with Reserve Infantry Regiments 51, 38 and 23 of the 12th Reserve Division. By four it has failed with heavy loss.",
+   "narration": "In the night von Below ordered Reserve Infantry Regiment One Hundred and Eleven out of Fricourt, and about midnight a British patrol found the village empty. At three in the morning of the second of July, with the first grey of dawn, the German counter-attack upon Montauban went in on a four-mile front, with Reserve Infantry Regiments Fifty-one, Thirty-eight and Twenty-three of the Twelfth Reserve Division. By four it had failed, with heavy loss.",
    "at": [
     4800,
     -4500
@@ -39779,6 +39817,7 @@
    "t": "1916-07-02 05:40",
    "title": "The count",
    "text": "At 5.40 the 8th Division is relieved and withdrawn north-west of Albert. The first day cost the British 57,470 men, 19,240 of them killed or dead of wounds. The French lost 1,590 and took about 4,500 prisoners; the Germans lost perhaps 10,000 to 12,000. The line had gone forward on a front of 3½ miles, to a mile deep. Of the villages that were the day's objectives Mametz and Montauban fell, and Fricourt in the night; Gommecourt, Serre, Beaumont-Hamel, Thiepval, Ovillers and La Boisselle held out. The Thiepval Memorial, built in 1932 near the château's site, bears 72,246 names, nine in ten of them from the Battle of the Somme.",
+   "narration": "At five-forty the Eighth Division was relieved, and withdrawn north-west of Albert. The first day had cost the British fifty-seven thousand four hundred and seventy men, nineteen thousand two hundred and forty of them killed or dead of wounds. The French lost fifteen hundred and ninety, and took about four thousand five hundred prisoners; the Germans lost perhaps ten thousand to twelve thousand. The line had gone forward on a front of three and a half miles, to a mile deep. Of the villages that were the day's objectives, Mametz and Montauban fell, and Fricourt in the night; Gommecourt, Serre, Beaumont-Hamel, Thiepval, Ovillers and La Boisselle held out. The Thiepval Memorial, built in nineteen thirty-two near the site of the château, bears seventy-two thousand two hundred and forty-six names, nine in ten of them from the Battle of the Somme.",
    "at": [
     1500,
     -1500
