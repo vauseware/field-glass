@@ -61,7 +61,7 @@ of a battle.
   share-alike clip stays under its own licence after we trim and level it. Never NC
   (non-commercial), ND (no derivatives: every clip is trimmed and levelled), Sampling+, or "all rights
   reserved". An archive.org item counts only when its page states one of these licences or public
-  domain. An upload with no licence is out. The BBC Sound Effects archive is non-commercial, so it is out.
+  domain. An upload with no licence is out. The BBC Sound Effects archive is non-commercial, so it is out. ElevenLabs sound effects are out on every plan: its terms bar sharing the output as isolated files or in a sound library (Dave, 2026-12-02).
 - **Sources.** Dave's own recordings and Logic Pro sessions first. Then freesound.org through its API,
   which needs an API key kept out of the repo, archive.org through its advanced search API, and National
   Park Service recordings (living-history musket and cannon firings, the nature sound gallery), which are
