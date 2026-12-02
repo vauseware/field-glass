@@ -144,7 +144,7 @@
   "name": "Shiloh, 6–7 Apr 1862",
   "date": "1862-04-06",
   "war": "Civil War",
-  "runtime": 1903
+  "runtime": 1933
  },
  {
   "id": "second-manassas",
@@ -165,14 +165,14 @@
   "name": "Fredericksburg, 13 Dec 1862",
   "date": "1862-12-13",
   "war": "Civil War",
-  "runtime": 1061
+  "runtime": 1121
  },
  {
   "id": "chancellorsville",
   "name": "Chancellorsville, 2–3 May 1863",
   "date": "1863-05-02",
   "war": "Civil War",
-  "runtime": 1179
+  "runtime": 1224
  },
  {
   "id": "gettysburg",
