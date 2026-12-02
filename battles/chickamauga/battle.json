@@ -17904,8 +17904,8 @@
   {
    "t": "1863-09-20 21:00",
    "title": "The field is Bragg's",
-   "text": "The Union army has lost 16,170 men: 1,657 killed, 9,756 wounded and 4,757 missing. The Confederate army has lost 18,454: 2,312 killed, 14,674 wounded and 1,468 missing. Lytle, Heg, Baldwin and Edward King are killed or mortally wounded on the Union side, and Helm, Deshler, Preston Smith and Colquitt on the Confederate; ten Confederate generals are killed or wounded, Hood losing his leg. Bragg claims over 8,000 prisoners and 51 guns; Rosecrans acknowledges 39. The siege of Chattanooga follows.",
-   "narration": "The Union army had lost sixteen thousand one hundred and seventy men: sixteen hundred and fifty-seven killed, nine thousand seven hundred and fifty-six wounded, and four thousand seven hundred and fifty-seven missing. The Confederate army had lost eighteen thousand four hundred and fifty-four: two thousand three hundred and twelve killed, fourteen thousand six hundred and seventy-four wounded, and fourteen hundred and sixty-eight missing. Lytle, Heg, Baldwin and Edward King were killed or mortally wounded on the Union side; Helm, Deshler, Preston Smith and Colquitt on the Confederate; and ten Confederate generals were killed or wounded, Hood losing his leg. Bragg claimed over eight thousand prisoners and fifty-one guns; Rosecrans acknowledged thirty-nine. The siege of Chattanooga followed.",
+   "text": "The Union army has lost 16,170 men: 1,657 killed, 9,756 wounded and 4,757 missing. The Confederate army has lost 18,454: 2,312 killed, 14,674 wounded and 1,468 missing. Lytle, Heg, Baldwin and Edward King are killed or mortally wounded on the Union side, and Helm, Deshler, Preston Smith and Colquitt on the Confederate; ten Confederate generals are killed or wounded, Hood losing his leg. Bragg claims over 8,000 prisoners and 51 guns; Rosecrans reports 36 lost. The siege of Chattanooga follows.",
+   "narration": "The Union army had lost sixteen thousand one hundred and seventy men: sixteen hundred and fifty-seven killed, nine thousand seven hundred and fifty-six wounded, and four thousand seven hundred and fifty-seven missing. The Confederate army had lost eighteen thousand four hundred and fifty-four: two thousand three hundred and twelve killed, fourteen thousand six hundred and seventy-four wounded, and fourteen hundred and sixty-eight missing. Lytle, Heg, Baldwin and Edward King were killed or mortally wounded on the Union side; Helm, Deshler, Preston Smith and Colquitt on the Confederate; and ten Confederate generals were killed or wounded, Hood losing his leg. Bragg claimed over eight thousand prisoners and fifty-one guns; Rosecrans reported thirty-six lost. The siege of Chattanooga followed.",
    "at": [
     -300,
     300
@@ -17920,7 +17920,7 @@
   "losses": [
    [
     "union",
-    "16,170 by the revised return: 1,657 killed, 9,756 wounded, 4,757 missing; 15,851 in Rosecrans's first return. Lytle killed, and Heg, Baldwin and Edward King, colonels commanding brigades; Starkweather, Bradley, Croxton and Stanley wounded. Rosecrans acknowledged 39 guns lost."
+    "16,170 by the revised return: 1,657 killed, 9,756 wounded, 4,757 missing; 15,851 in Rosecrans's first return. Lytle killed, and Heg, Baldwin and Edward King, colonels commanding brigades; Starkweather, Bradley, Croxton and Stanley wounded. Rosecrans reported 36 guns lost."
    ],
    [
     "confederate",

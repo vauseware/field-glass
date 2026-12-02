@@ -20341,7 +20341,7 @@
    "side": "union",
    "name": "5th Maine Battery, five guns",
    "short": "5th Maine Battery",
-   "commander": "Capt. Leppien",
+   "commander": "Lt. William F. Twitchell (killed)",
    "type": "artillery",
    "strength": 100,
    "keys": [
@@ -29697,8 +29697,8 @@
   {
    "t": "1862-08-29 11:00",
    "title": "Longstreet from Gainesville",
-   "text": "Late in the morning Lee arrives with Longstreet's wing, 25,000 men in five divisions, on the march from Thoroughfare Gap since six. Hood's division forms astride the turnpike at the Brawner farm, Kemper's on its right, D. R. Jones's out toward the Manassas Gap Railroad, Wilcox's behind Hood. Lee makes his headquarters on Stuart's Hill.",
-   "narration": "Late in the morning Lee arrived with Longstreet's wing, twenty-five thousand men in five divisions, on the march from Thoroughfare Gap since six o'clock. Hood's division formed astride the turnpike at the Brawner farm, Kemper's upon its right, D. R. Jones's out toward the Manassas Gap Railroad, and Wilcox's behind Hood. Lee made his headquarters on Stuart's Hill.",
+   "text": "Late in the morning Lee arrives with Longstreet's wing, 25,000 men, on the march from Thoroughfare Gap since six. Hood's division forms astride the turnpike at the Brawner farm, Kemper's on its right, D. R. Jones's out toward the Manassas Gap Railroad, Wilcox's behind Hood. Lee makes his headquarters on Stuart's Hill.",
+   "narration": "Late in the morning Lee arrived with Longstreet's wing, twenty-five thousand men, on the march from Thoroughfare Gap since six o'clock. Hood's division formed astride the turnpike at the Brawner farm, Kemper's upon its right, D. R. Jones's out toward the Manassas Gap Railroad, and Wilcox's behind Hood. Lee made his headquarters on Stuart's Hill.",
    "at": [
     -3200,
     -1700
@@ -29962,6 +29962,7 @@
   "T. J. Jackson's report of the operations of 15 August to 5 September 1862, <i>Official Records</i> Series I, vol. 12, part 2, as transcribed by the <a href='https://www.battlefields.org/learn/primary-sources/battle-second-manassas-official-report-lieut-general-thomas-j-jackson' target='_blank'>American Battlefield Trust</a>, with the Trust's maps of the 29th and 30th.",
   "National Park Service, Manassas National Battlefield Park: 'Battle of Second Manassas' and the tour stops and panels at the Brawner farm, the unfinished railroad, Sudley, Chinn Ridge, the 5th Maine's guns and Henry Hill, each dated to the hour.",
   "Wikipedia, 'Second Battle of Bull Run', its Union and Confederate orders of battle, 'Battle of Thoroughfare Gap' and 'Texas Brigade' (read 25 October 2026), for the organisation, the army totals, the losses and the times the Park Service does not give. The 13th Massachusetts' letters and timeline at <a href='https://13thmass.org/1862/second_bull_run.html' target='_blank'>13thmass.org</a>, and Warren's brigade from his report and the regimental returns at ironbrigader.com.",
+  "National Park Service wayside 'Defending the Cannon' and Emerging Civil War, <a href='https://emergingcivilwar.com/2022/08/30/george-leppien/' target='_blank'>'He Freely Gave Himself: George Leppien and His Maine Battery'</a> (2022): Lt. William F. Twitchell in temporary command of the 5th Maine Battery, killed on Chinn Ridge.",
   "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m, with three modern quarries filled. Farms, ruins, monuments, hills, the railroad grade, the roads and the streams from OpenStreetMap (ODbL). Sunrise and sunset from the NOAA solar formulae for Groveton, local mean time.",
   "What is reconstructed: John Hennessy's <i>Return to Bull Run</i> and his troop-movement maps for the Park Service were not consulted, so most brigade strengths are estimates (1,500 to a brigade of the Army of Virginia, 1,800 to one of the Army of the Potomac, 1,400 to one of Jackson's and 1,700 to one of Longstreet's), and the positions between the recorded times are inferred, as are the losses of every brigade the sources do not count. The woods are drawn from the sources' descriptions, not from an 1862 map. Lewis Lane, Lewis Ford and Portici are placed within 200 to 500 m. Reynolds's and King's routes on the 28th and 29th, Ricketts's and Porter's approaches, and the routes of the retreat are inferred from the roads. Greene puts Grover's break-in at the 125-yard gap between Thomas's brigade and Gregg's, and Gregg by Sudley Church, so the attack is set there, about 1.6 km north-east of the Dump. Longstreet's line of the 29th is taken from his order of the 30th, and Hood's twilight clash is set by Groveton, as Greene has it. Bayard's and Beardsley's cavalry brigades and Catharpin Run are left out."
  ]
