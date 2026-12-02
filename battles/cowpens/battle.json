@@ -2034,6 +2034,7 @@
    "t": "06:40",
    "title": "Before dawn",
    "text": "Morgan's three lines have stood formed since first light on the slope above the Green River Road, the Broad River six miles at their backs. Tarleton's column, on the road since three in the morning, is closing from the south-east.",
+   "narration": "Morgan's three lines had stood formed since first light upon the slope above the Green River Road, with the Broad River six miles at their backs; whilst Tarleton's column, which had been upon the road since three in the morning, was closing upon them from the south-east.",
    "at": [
     300,
     -150
@@ -2044,6 +2045,7 @@
    "t": "06:52",
    "title": "First contact",
    "text": "Tarleton sends Ogilvie's fifty Legion dragoons up the road at the skirmishers. McDowell's and Cunningham's riflemen empty saddles and the horsemen recoil.",
+   "narration": "Tarleton sent Ogilvie's fifty Legion dragoons up the road against the skirmishers; but McDowell's and Cunningham's riflemen emptied saddles, and the horsemen recoiled.",
    "at": [
     330,
     -190
@@ -2054,6 +2056,7 @@
    "t": "07:03",
    "title": "Tarleton deploys",
    "text": "Light infantry on the right, Legion infantry in the centre, the 7th Foot on the left, a three-pounder in each gap and fifty dragoons on each flank. The 71st and two hundred Legion cavalry wait in reserve. The guns open fire.",
+   "narration": "The light infantry stood upon the right, the Legion infantry in the centre and the Seventh Foot upon the left, a three-pounder in each gap and fifty dragoons upon either flank; the Seventy-first and two hundred Legion cavalry waited in reserve. The guns opened fire.",
    "at": [
     470,
     -230
@@ -2064,6 +2067,7 @@
    "t": "07:15",
    "title": "The advance",
    "text": "The British line comes up the slope at a trot. Pickens' militia have orders to fire twice at close range and then file off around the left.",
+   "narration": "The British line came on up the slope at a trot. Pickens' militia had their orders: to fire twice at close range, and then to file off around the left.",
    "at": [
     230,
     -120
@@ -2074,6 +2078,7 @@
    "t": "07:21",
    "title": "Two volleys",
    "text": "At fifty yards the militia line fires. Two-thirds of the officers in the leading companies go down. The militia withdraw as ordered, most by the left, some by the right.",
+   "narration": "At fifty yards the militia line fired; and two-thirds of the officers in the leading companies went down. The militia withdrew as they were ordered, the greater part by the left, and some by the right.",
    "at": [
     160,
     -70
@@ -2084,6 +2089,7 @@
    "t": "07:25",
    "title": "Dragoons on the left",
    "text": "The 17th Light Dragoons ride round the American left after the militia and begin cutting them down. Washington's dragoons and the sabre-armed militia horse burst out of the trees and drive them off.",
+   "narration": "The Seventeenth Light Dragoons rode round the American left after the militia, and began to cut them down; whereupon Washington's dragoons, with the sabre-armed militia horse, burst out of the trees and drove them off.",
    "at": [
     200,
     110
@@ -2094,6 +2100,7 @@
    "t": "07:30",
    "title": "The main line",
    "text": "Howard's Continentals and the Virginians meet the British line on the forward crest. Both sides stand and fire; British balls are later found thirty feet up in the trees.",
+   "narration": "Howard's Continentals and the Virginians met the British line upon the forward crest, and there both sides stood and fired; the British balls being afterwards found thirty feet up in the trees.",
    "at": [
     80,
     -20
@@ -2104,6 +2111,7 @@
    "t": "07:40",
    "title": "The Highlanders",
    "text": "Tarleton sends the 71st past the marsh to turn the American right. Howard orders Wallace's company to wheel back and refuse the flank. The order is taken as a retreat, and within a minute the whole line is marching to the rear.",
+   "narration": "Tarleton sent the Seventy-first past the marsh to turn the American right. Howard ordered Wallace's company to wheel back and refuse the flank; but the order was taken for a retreat, and within a minute the whole line was marching to the rear.",
    "at": [
     -20,
     -140
@@ -2114,6 +2122,8 @@
    "t": "07:43",
    "title": "Retreat to Washington's horse",
    "text": "Morgan rides up and names the new ground, a hundred yards back. The British, sure the day is won, break ranks and rush after them.",
+   "narration": "Morgan rode up and named the new ground, a hundred yards back; whilst the British, sure that the day was won, broke their ranks and rushed after them.",
+   "joined": true,
    "at": [
     -20,
     50
@@ -2124,6 +2134,7 @@
    "t": "07:46",
    "title": "About face",
    "text": "The Continentals halt, turn and fire at thirty yards. Howard calls for the bayonet. The guns are taken and men surrender where they stand.",
+   "narration": "The Continentals halted, faced about, and fired at thirty yards; and Howard called for the bayonet. The guns were taken, and men surrendered where they stood.",
    "at": [
     -20,
     50
@@ -2134,6 +2145,7 @@
    "t": "07:50",
    "title": "Double envelopment",
    "text": "Washington's dragoons sweep into the British right and rear. McCall's horse leads Pickens' re-formed militia onto the 71st from behind, while the Virginians go at it from the front.",
+   "narration": "Washington's dragoons swept into the British right and rear. McCall's horse led Pickens' militia, now re-formed, upon the Seventy-first from behind; whilst the Virginians went at it from the front.",
    "at": [
     0,
     -60
@@ -2144,6 +2156,7 @@
    "t": "07:54",
    "title": "Collapse",
    "text": "The 71st, cut off on three sides, lays down its arms. The 7th is broken and loses its colours. The Royal Artillery is lost to a man. Tarleton orders his two hundred reserve dragoons to charge; they ride off instead.",
+   "narration": "The Seventy-first, cut off upon three sides, laid down its arms; the Seventh was broken, and lost its colours; and the Royal Artillery was lost to a man. Tarleton ordered his two hundred reserve dragoons to charge; but they rode off instead.",
    "at": [
     20,
     -100
@@ -2154,6 +2167,7 @@
    "t": "07:58",
    "title": "Tarleton's last charge",
    "text": "With fourteen officers and forty dragoons Tarleton rides for the guns, too late. On the road he meets Washington's troopers: Washington's sword breaks at the hilt, Tarleton's pistols wound Washington's horse, and the British ride off south-east.",
+   "narration": "With fourteen officers and forty dragoons Tarleton rode for the guns, but too late. Upon the road he met Washington's troopers; Washington's sword broke at the hilt, Tarleton's pistols wounded Washington's horse, and the British rode off to the south-east.",
    "at": [
     200,
     -80
@@ -2164,6 +2178,7 @@
    "t": "08:06",
    "title": "After the battle",
    "text": "In about an hour Tarleton has lost 110 killed, 229 wounded and some 600 captured, with both guns and the 7th's colours. Morgan's loss is two dozen killed and about a hundred wounded. Before noon he is marching for the Broad River fords.",
+   "narration": "In about an hour Tarleton had lost one hundred and ten killed, two hundred and twenty-nine wounded and some six hundred captured, with both guns and the colours of the Seventh. Morgan's loss was two dozen killed and about a hundred wounded; and before noon he was marching for the Broad River fords.",
    "at": [
     150,
     -80

@@ -363,6 +363,35 @@ console.log('sim.js: ok');
 }
 console.log('sound.js: ok');
 
+// narration-check.mjs: a script said for the ear passes, and one that drops a fact fails (docs/specs/narration.md, Period scripts).
+{
+  const said = (text, narration) => checkNarration('battles/no-such-battle', { events: [{ title: 'T', text, narration }] }, 'War of 1812');
+  assert.deepEqual(said('Brock dies on 13 October.', 'Brock died upon the thirteenth of October.'), [], 'a day of the month may be said as an ordinal');
+  assert.deepEqual(said('Shelled since December 29.', 'Shelled since the twenty-ninth of December.'), [], 'a day after its month may be said as an ordinal');
+  assert.deepEqual(said('On 9 August a treaty.', 'Upon the ninth of August a treaty.'), [], '"ninth" says 9');
+  assert.equal(said('Brock dies on 13 October.', 'Brock died upon the twelfth of October.').length, 1, 'a wrong day still fails');
+  assert.equal(said('About 9 men fell.', 'About the ninth man fell.').length, 1, 'a count that is not a date is not said by its ordinal');
+  assert.deepEqual(said('The grenadiers and part of No. 1 company.', 'The grenadiers and part of Number One company.'), [], '"Number" says No.');
+  assert.deepEqual(said('Shot, by Pte. David King.', 'Shot, by Private David King.'), [], '"Private" says Pte.');
+  assert.deepEqual(said('Dr Bull is found dead.', 'Doctor Bull was found dead.'), [], '"Doctor" says Dr');
+  assert.deepEqual(said("Percy sends 'the Grenadiers and Lgt Infy' back.", "Percy sent the Grenadiers and Light Infantry back."), [], '"Light Infantry" says Lgt Infy');
+  assert.deepEqual(checkNarration('battles/no-such-battle', { events: [{ title: 'T', text: 'The 39th US Infantry forms.', narration: 'The Thirty-ninth United States Infantry formed.', brief: true }] }, 'War of 1812'), [], 'a brief "United States" says US');
+  assert.deepEqual(said('Sibret was captured about 2000.', 'Sibret was captured about twenty hundred.'), [], 'a 24-hour time may be said in pairs');
+  assert.deepEqual(said('The attack goes in at 1530.', 'The attack goes in at fifteen-thirty.'), [], 'a hyphen or a space between the pairs');
+  assert.deepEqual(said('Relieved at 0930.', 'Relieved at nine-thirty.'), [], 'a leading zero is not said');
+  assert.deepEqual(said('Hill 1191 holds.', 'Hill eleven ninety-one holds.'), [], 'a hill number may be said in pairs');
+  assert.deepEqual(said('The 1057th Grenadiers attack.', 'The Ten Fifty-seventh Grenadiers attack.'), [], 'a four-figure regiment may be said in pairs');
+  assert.equal(said('Hill 1191 holds.', 'Hill eleven ninety-two holds.').length, 1, 'a wrong pair still fails');
+  assert.deepEqual(said('Hill 974 and the 501st.', 'Hill nine seventy-four and the Five-oh-first.'), [], 'three figures may be said in pairs');
+  assert.deepEqual(said('A/505 holds.', 'A Company of the Five-oh-fifth holds.'), [], 'a number beside a slash may be said as an ordinal in pairs');
+  assert.deepEqual(said('Relieved on 21 and 22 June.', 'Relieved upon the twenty-first and twenty-second of June.'), [], 'two days before one month');
+  assert.deepEqual(said('The attack went in at 5.30.', 'The attack went in at half past five.'), [], 'a time written with a dot is a clock time');
+  assert.equal(said('The attack went in at 5.30.', 'The attack went in at half past seven.').length, 1, 'a wrong dotted time still fails');
+  assert.deepEqual(said('A/505 holds the bridge.', 'A Company of the Five Hundred and Fifth holds the bridge.'), [], 'a number beside a slash may be said as its ordinal');
+  assert.deepEqual(said('Ste-Mère-Église, R Coy and Bn HQ; Flt. Lt. Lord; Cpl. James Day.', 'Sainte-Mère-Église, R Company and Battalion HQ; Flight Lieutenant Lord; Corporal James Day.'), [], 'Sainte, Company, Battalion, Flight and Corporal');
+}
+console.log('narration-check.mjs: ok');
+
 // The sound library (docs/specs/battle-sound.md): every take is there, allowed, short and small; a parked take says why;
 // an aircraft take names its type and how it plays. Gaps are listed, not failed: the mix is built up as recordings are found.
 let bad = 0;
