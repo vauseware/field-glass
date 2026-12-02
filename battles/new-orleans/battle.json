@@ -8606,7 +8606,7 @@
      "y": 212,
      "h": 302,
      "state": "firing",
-     "strength": 726
+     "strength": 611
     },
     {
      "t": "1815-01-08 06:36",
@@ -8617,7 +8617,7 @@
      "t": "1815-01-08 06:44",
      "x": -1295,
      "y": 212,
-     "strength": 660
+     "strength": 393
     },
     {
      "t": "1815-01-08 06:45",
@@ -8632,7 +8632,7 @@
      "y": 30,
      "h": 302,
      "state": "line",
-     "strength": 611
+     "strength": 230
     },
     {
      "t": "1815-01-08 17:50",
@@ -9782,7 +9782,7 @@
    "side": "british",
    "name": "Seamen of the fleet, with Thornton",
    "short": "Seamen",
-   "commander": "Capt. Rowland Money RN (killed)",
+   "commander": "Capt. Rowland Money RN (wounded)",
    "type": "infantry",
    "strength": 200,
    "keys": [
@@ -10994,8 +10994,8 @@
   {
    "t": "1815-01-08 06:35",
    "title": "Gibbs's column",
-   "text": "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose 164 men by the returns.",
-   "narration": "Gibbs's column came on toward Battery Seven, about sixty men in front. The fog lifted as it neared the line; Lambert says they could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fired over the mud wall. Keane's Ninety-third Highlanders slanted across the field to join the attack, losing a hundred and sixty-four by the returns.",
+   "text": "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose more than 500 men, by the returns.",
+   "narration": "Gibbs's column came on toward Battery Seven, about sixty men in front. The fog lifted as it neared the line; Lambert says they could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fired over the mud wall. Keane's Ninety-third Highlanders slanted across the field to join the attack, losing more than five hundred men by the returns.",
    "joined": true,
    "at": [
     -1250,
@@ -11128,6 +11128,7 @@
   "J. Fred Roush, <a href='https://npshistory.com/handbooks/historical/29/' target='_blank'><i>Chalmette National Historical Park</i></a>, National Park Service Historical Handbook 29 (1954, revised 1958): the night battle, the mud rampart, 28 December, 1 January, 8 January, the river's loss of the bank and the guide to the nearby sites.",
   "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans' target='_blank'>Battle of New Orleans</a>, <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans_order_of_battle:_American' target='_blank'>order of battle: American</a> and <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans_order_of_battle:_British' target='_blank'>order of battle: British</a> (read 23 October 2026): the British strengths for 8 January from the WO 17 monthly returns and Pringle, the regimental losses, the rocket at 6:20, Remini's totals, and the aggregates for Carroll, Adair, Hinds and Harrison. Remini, Reilly, Owsley and Dickson's journal are quoted only through it.",
   "Places: OpenStreetMap contributors (ODbL) for the Chalmette Monument, the surviving trace of the Rodriguez Canal, the National Cemetery and the Jourdan plantation plaque; the de la Ronde ruins from the Historical Marker Database's position for the Chalmette Plantations marker in the median of St. Bernard Highway, opposite the ruins. The National Register nomination for Chalmette Battlefield (seen only in search excerpts) gives the 200 feet of bank the river has taken.",
+  "<i>The London Gazette</i> return of 8 January 1815: the 93rd's loss of about 545 (63 killed, 377 wounded, 105 missing), read from search text of the scanned page. O'Byrne, <a href='https://en.wikisource.org/wiki/A_Naval_Biographical_Dictionary/Money,_Rowland' target='_blank'><i>A Naval Biographical Dictionary</i>, 'Money, Rowland'</a>: Money wounded on the west bank, and lived.",
   "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m. The river is traced from the survey's flattened water surface, and the bank at the line moved out to 200 feet beyond the park's river edge, over about 1.6 km. The modern levee, the refinery's fill and the canal banks are flattened to the height of the natural bank, the drained suburbs raised to sea level and the swamp held below 1 m, so the ground reads as it did in 1815. Sunrise and sunset for 8 January from the NOAA solar formulae, local mean time; the map uses them for every day, so dusk on 23 December falls eleven minutes late.",
   "What is reconstructed: the 1815 bank, the levee and the river road, which are placed 20 and 50 m inside it; the swamp's edge, from Latour's distances; the cane fields' boundaries; Viller\u00e9's and Macarty's houses, the redoubt, Morgan's line, Patterson's battery, Arnaud's picket and Thornton's landing, labelled 'about here'; the night battle's ground and the camp, from the plantation names; Keane's advance on 23 December, about 1,680, split evenly among the 85th, 95th and 4th, and where it falls back to; the British columns on 28 December, drawn as the brigades of 8 January; Rennie's party, about 150 by guess, taken from the 4th and 21st, and 100 of their 8 January losses given to it, also by guess; when Patterson's last six guns came ashore, drawn from 7 January; the west bank's militia at the brigade's 640 and Davis's 250, more than Latour's 800; the British march back to camp after dark on 8 January, its time inferred from Lambert's 'until night'; Spotts's two guns of 23 December drawn as Battery 7, which he commanded; and every loss within a day, shared among the units engaged in proportion to their strength. The works are drawn whole from 24 December. Carroll's, Lacoste's and Hinds's men stand on the line from 24 December and Morgan's from 1 January, since the sources read do not say when each took post. The Louisiana's station, crew and guns are not in them either. Jones's light companies on the swamp flank, the two companies each of the 95th and the 7th with Keane, and the rocket troop are not drawn; nor is the 95th on 8 January, since the sources read give no strength for its companies there. Hutchinson's detachment on 28 December is in the caption only."
  ]

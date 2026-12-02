@@ -8178,8 +8178,8 @@
   {
    "t": "1814-09-12 18:15",
    "title": "Night on the field",
-   "text": "The sun sets at a quarter past six, and the nights that follow are moonless. Brooke halts for the night 'on the ground of which the enemy had been dispossessed', and the meeting house becomes a hospital. Cochrane sends word that the ships will engage the forts in the morning. Heavy rain comes on about midnight. Debbieg's return gives the army 39 killed, Ross among them, and 251 wounded; the navy's return adds 7 killed and 44 wounded. Frailey's list gives the Americans 213, about 49 of them prisoners.",
-   "narration": "The sun set at a quarter past six. Brooke halted for the night upon the ground from which the Americans had been driven, and the meeting house became a hospital. Debbieg's return gave the army thirty-nine killed, Ross among them, and two hundred and fifty-one wounded; Frailey's list gave the Americans two hundred and thirteen, about forty-nine of them prisoners.",
+   "text": "The sun sets at a quarter past six, and the nights that follow are moonless. Brooke halts for the night 'on the ground of which the enemy had been dispossessed', and the meeting house becomes a hospital. Cochrane sends word that the ships will engage the forts in the morning. Heavy rain comes on about midnight. Debbieg's return gives the army 39 killed, Ross among them, and 251 wounded; the navy's return adds 7 killed and 44 wounded. Frailey's list gives the Americans 213: 24 killed, 139 wounded and 50 taken prisoner.",
+   "narration": "The sun set at a quarter past six. Brooke halted for the night upon the ground from which the Americans had been driven, and the meeting house became a hospital. Debbieg's return gave the army thirty-nine killed, Ross among them, and two hundred and fifty-one wounded; Frailey's list gave the Americans two hundred and thirteen: twenty-four killed, a hundred and thirty-nine wounded, and fifty taken prisoner.",
    "brief": true,
    "at": [
     -800,
@@ -8262,7 +8262,7 @@
   "losses": [
    [
     "american",
-    "213 by Frailey's list, including about 49 prisoners; elsewhere 24 killed, 139 wounded and 50 prisoners. The 27th lost 51 killed and wounded, the 5th 48, the 39th 24 and Montgomery's artillery 12. Brooke claimed five to six hundred killed and wounded. The prisoners are not drawn."
+    "213 by Frailey's list: 24 killed, 139 wounded and 50 prisoners. The 27th lost 55 killed and wounded, the 5th 51, the 39th 26 and Montgomery's artillery 14. Brooke claimed five to six hundred killed and wounded. The prisoners are not drawn."
    ],
    [
     "british",
