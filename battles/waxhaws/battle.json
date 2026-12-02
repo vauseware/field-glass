@@ -1024,7 +1024,7 @@
   {
    "id": "train",
    "side": "american",
-   "name": "Thirty wagons of stores, ammunition and a forge cart",
+   "name": "Twenty-eight wagons of stores and ammunition, and a forge cart",
    "short": "Wagon train",
    "commander": "Obed Britt, wagon master",
    "type": "infantry",
@@ -1607,8 +1607,8 @@
   {
    "t": "14:45",
    "title": "The road to Salisbury",
-   "text": "Buford's 350 Virginians, the last Continentals in South Carolina after the fall of Charleston, march north toward Salisbury with thirty wagons and two six-pounders. Tarleton has ridden 105 miles in 54 hours to catch them.",
-   "narration": "Buford's three hundred and fifty Virginians, the last Continentals in South Carolina after the fall of Charleston, marched north toward Salisbury with thirty wagons and two six-pounders; Tarleton, to catch them, had ridden a hundred and five miles in fifty-four hours.",
+   "text": "Buford's 350 Virginians, the last Continentals in South Carolina after the fall of Charleston, march north toward Salisbury with twenty-eight wagons and two six-pounders. Tarleton has ridden 105 miles in 54 hours to catch them.",
+   "narration": "Buford's three hundred and fifty Virginians, the last Continentals in South Carolina after the fall of Charleston, marched north toward Salisbury with twenty-eight wagons and two six-pounders; Tarleton, to catch them, had ridden a hundred and five miles in fifty-four hours.",
    "at": [
     60,
     -250
@@ -1695,8 +1695,8 @@
   {
    "t": "15:52",
    "title": "The field",
-   "text": "113 Virginians dead, 150 too badly hurt to move, 53 prisoners, three colours, both guns and thirty wagons taken. Tarleton loses five killed and twelve wounded. 'Tarleton's quarter' becomes a Patriot war cry, repaid at Kings Mountain and Cowpens.",
-   "narration": "A hundred and thirteen Virginians were dead, a hundred and fifty too badly hurt to move, fifty-three prisoners; three colours, both guns and thirty wagons taken. Tarleton lost five killed and twelve wounded. 'Tarleton's quarter' became a Patriot war cry, repaid at Kings Mountain and Cowpens.",
+   "text": "113 Virginians dead, 150 too badly hurt to move, 53 prisoners, three colours, both six-pounders, two small mortars and twenty-eight wagons taken. Tarleton loses five killed and twelve wounded. 'Tarleton's quarter' becomes a Patriot war cry, repaid at Kings Mountain and Cowpens.",
+   "narration": "A hundred and thirteen Virginians were dead, a hundred and fifty too badly hurt to move, fifty-three prisoners; three colours, both six-pounders, two small mortars and twenty-eight wagons taken. Tarleton lost five killed and twelve wounded. 'Tarleton's quarter' became a Patriot war cry, repaid at Kings Mountain and Cowpens.",
    "at": [
     60,
     50
@@ -1727,10 +1727,10 @@
     "5 killed, 12 wounded."
    ]
   ],
-  "note": "Both guns, three colours and thirty wagons taken. Figures are Tarleton's return of 2 June 1780."
+  "note": "Both six-pounders, two royals, three colours and twenty-eight wagons taken. Figures are Tarleton's return of 2 June 1780."
  },
  "sources": [
-  "Banastre Tarleton, <i>A History of the Campaigns of 1780 and 1781</i> (1787), and his return from Camden of 2 June 1780: 270 men, three o'clock, the three prongs, 113 killed, 150 wounded and 53 prisoners, five British killed and twelve wounded.",
+  "Banastre Tarleton, <i>A History of the Campaigns of 1780 and 1781</i> (1787), and his return from Camden of 2 June 1780: 270 men, three o'clock, the three prongs, 113 killed, 150 wounded and 53 prisoners, five British killed and twelve wounded; the stores taken, 26 wagons of clothing and arms, 2 of ammunition and a forge cart.",
   "Col. Abraham Buford's report to the Virginia Assembly, 2 June 1780 ('at half past three o'clock we was attacked in rear by the horse'; the rally within fifty yards).",
   "Dr Robert Brownfield's account (c. 1821): Pearson's rear guard, Ensign Cruit's flag, fifteen minutes of bayoneting, Captain Stokes's twenty-three wounds.",
   "SCDOT battlefield survey by Scott Butler and Brockington and Associates (2011): metal-detector evidence placing the line at the mass grave, the rally point and Tarleton's rise.",

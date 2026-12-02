@@ -132,7 +132,7 @@ poor("cilley", "1st NH", "1st New Hampshire, Poor's brigade; on 7 October Cilley
 poor("scammell", "3rd NH", "3rd New Hampshire, Poor's brigade", "Col. Alexander Scammell", 250, "13:05", "13:56", (-1520, 675), 50, (-1520, 300), 14, (-1510, 820))
 poor("hale", "2nd NH", "2nd New Hampshire, Poor's brigade", "Col. Nathan Hale", 250, "13:40", "14:30", (-1720, 690), 40, (-1720, 290), 10, (-1530, 590))
 poor("vanc", "2nd NY", "2nd New York, Poor's brigade", "Col. Philip Van Cortlandt", 250, "13:50", "14:40", (-1820, 695), 25, (-1420, 310), 8, (-1520, 930))
-poor("liv", "4th NY", "4th New York, Poor's brigade", "Lt. Col. Henry B. Livingston", 250, "14:00", "14:50", (-1920, 690), 25, (-1320, 320), 8, (-1600, 500))
+poor("liv", "4th NY", "4th New York, Poor's brigade", "Col. Henry B. Livingston", 250, "14:00", "14:50", (-1920, 690), 25, (-1320, 320), 8, (-1600, 500))
 poor("ct", "Connecticut militia", "Cook's and Latimer's Connecticut militia, extending Poor's left", "Cols. Thaddeus Cook and Jonathan Latimer", 300, "14:10", "15:00", (-2040, 670), 20, (-1560, 190), 6, (-1680, 640), type="militia")
 us("learned", "Learned", "Learned's brigade: the 2nd, 8th and 9th Massachusetts and the 1st Canadian, with Marshall's 10th Massachusetts on 19 September", "Brig. Gen. Ebenezer Learned", "infantry", 700,
    [K(D(19, "09:00"), CAMP["learned"], h=0, state="line")] + out19("learned", "16:30", "17:40", (-2150, 720), 20) +
@@ -437,6 +437,7 @@ battle = dict(
         "Mark Maloy, \"The Battle of Freeman's Farm\" (American Battlefield Trust, 2021), and the Trust's Saratoga battle page.",
         "Places: OpenStreetMap contributors (ODbL), the NPS tour stops and memorials, US 4, Wilbur and Phillips Roads. Terrain: USGS 3DEP elevation at 23 m over a 7 km square, with the Hudson at its canal pool, about 25 m.",
         "What is reconstructed: the line of the reconnaissance on 7 October (placed from the Park Service's descriptions, not the 1780 engraved plans, within about 250 m); the field outlines; Fraser's position and Riedesel's route on 19 September; the hours between recorded moments (the sources disagree by up to two hours on when the reconnaissance set out and when Poor attacked); the strength of every regiment, apportioned from brigade and column totals; the losses by regiment, split from each side's total for the day; the place of the American guns on 8 October; the arrival of Ten Broeck's militia; and the British camp line. The Middle and Great Ravines are taken to be Mill Creek and the Kroma Kill. Sunrise and sunset are set midway between 19 September and 7 October, which differ by about 25 minutes.",
+        "Henry Beekman Livingston to Washington, 15 February 1777, <a href='https://founders.archives.gov/documents/Washington/03-08-02-0368' target='_blank'>Founders Online</a>: colonel of the 4th New York from November 1776.",
     ],
 )
 WHEN = {"Three columns": "9:00 AM", "The signal gun": "11:00 AM", "Freeman's farm": "about 12:30 PM", "Poor's regiments": "1:00 PM", "Hamilton's line": "about 2:00 PM",

@@ -3483,7 +3483,7 @@
    "side": "american",
    "name": "Glover's brigade",
    "short": "Glover",
-   "commander": "Brig. Gen. John Glover",
+   "commander": "",
    "type": "infantry",
    "strength": 636,
    "keys": [
@@ -4071,7 +4071,7 @@
    "side": "american",
    "name": "2nd Pennsylvania Brigade",
    "short": "2nd Pa.",
-   "commander": "Col. Walter Stewart",
+   "commander": "",
    "type": "infantry",
    "strength": 487,
    "keys": [
@@ -4751,7 +4751,7 @@
    "side": "american",
    "name": "2nd Maryland Brigade",
    "short": "2nd Md.",
-   "commander": "Col. Mordecai Gist",
+   "commander": "",
    "type": "infantry",
    "strength": 602,
    "keys": [
@@ -7335,7 +7335,7 @@
    "side": "british",
    "name": "5th Brigade, the 7th, 26th and 63rd Foot, in reserve",
    "short": "5th Brigade",
-   "commander": "Maj. Gen. Alexander Leslie",
+   "commander": "Brig. Gen. Alexander Leslie",
    "type": "infantry",
    "strength": 952,
    "keys": [
@@ -7964,8 +7964,8 @@
   {
    "t": "04:00",
    "title": "Monmouth Court House, before dawn",
-   "text": "Clinton has halted his army at the court house since the 26th, headquarters in the Covenhoven house, and sends Knyphausen's division and the 1,500-wagon train off for Middletown about four. Washington followed him from Valley Forge with about 14,000 men; Lee's vanguard, some 4,700 with twelve guns, lies at Englishtown, Dickinson's militia out in front at the West Ravine. Hamilton brought Lee Washington's orders between one and two. Cornwallis's division, some 9,500 men, will follow the train up the Middletown road from five and not clear the court house until a quarter past nine. The day will be clear and, by Stone's reckoning, about 96 degrees.",
-   "narration": "Clinton had halted his army at the court house since the twenty-sixth, with headquarters in the Covenhoven house; and about four he sent Knyphausen's division, with the train of fifteen hundred wagons, off for Middletown. Washington had followed him from Valley Forge with about fourteen thousand men. Lee's vanguard, some four thousand seven hundred with twelve guns, lay at Englishtown, with Dickinson's militia out in front at the West Ravine; Hamilton had brought Lee the orders of Washington between one and two. Cornwallis's division, some nine thousand five hundred men, was to follow the train up the Middletown road from five, and not clear the court house until a quarter past nine. The day was to be clear, and, by Stone's reckoning, about ninety-six degrees.",
+   "text": "Clinton has halted his army at the court house since the 26th, headquarters in the Covenhoven house, and sends Knyphausen's division and the 1,500-wagon train off for Middletown about four. Washington followed him from Valley Forge with about 14,000 men; Lee's vanguard, some 5,000 with twelve guns, lies at Englishtown, Dickinson's militia out in front at the West Ravine. Hamilton brought Lee Washington's orders between one and two. Cornwallis's division, some 9,500 men, will follow the train up the Middletown road from five and not clear the court house until a quarter past nine. The day will be clear and, by Stone's reckoning, about 96 degrees.",
+   "narration": "Clinton had halted his army at the court house since the twenty-sixth, with headquarters in the Covenhoven house; and about four he sent Knyphausen's division, with the train of fifteen hundred wagons, off for Middletown. Washington had followed him from Valley Forge with about fourteen thousand men. Lee's vanguard, some five thousand with twelve guns, lay at Englishtown, with Dickinson's militia out in front at the West Ravine; Hamilton had brought Lee the orders of Washington between one and two. Cornwallis's division, some nine thousand five hundred men, was to follow the train up the Middletown road from five, and not clear the court house until a quarter past nine. The day was to be clear, and, by Stone's reckoning, about ninety-six degrees.",
    "at": [
     -300,
     300
@@ -8055,8 +8055,8 @@
   {
    "t": "13:05",
    "title": "The hedgerow",
-   "text": "Two battalions and four of Oswald's guns stand on the hill east of the bridge and are pushed back to the hedgerow, a fence, Stewart told the court, 'about fifty yards in front'. Wayne's men fire from the Point of Woods. The grenadiers carry the hedgerow with the bayonet and Monckton, leading the 2nd battalion, is killed; he is the highest-ranking British casualty of the day. The rearguard action lasts about half an hour, and Lee is among the last over the bridge at half past one.",
-   "narration": "Two battalions, with four of Oswald's guns, stood upon the hill east of the bridge, and were pushed back to the hedgerow; a fence which, as Stewart told the court, lay 'about fifty yards in front'. Wayne's men fired from the Point of Woods. The grenadiers carried the hedgerow with the bayonet; and Monckton, leading the second battalion, was killed, the British casualty of the highest rank that day. The rearguard action lasted the space of about half an hour, and Lee was among the last over the bridge, at half past one.",
+   "text": "Two battalions and four of Oswald's guns stand on the hill east of the bridge. The grenadiers push the guns back to the hedgerow, where the two battalions have already gone. Wayne's men fire from the Point of Woods. The grenadiers carry the hedgerow with the bayonet and Monckton, leading the 2nd battalion, is killed; he is the highest-ranking British casualty of the day. The rearguard action lasts about half an hour, and Lee is among the last over the bridge at half past one.",
+   "narration": "Two battalions, with four of Oswald's guns, stood upon the hill east of the bridge; and the grenadiers pushed the guns back to the hedgerow, where the two battalions had already gone. Wayne's men fired from the Point of Woods. The grenadiers carried the hedgerow with the bayonet; and Monckton, leading the second battalion, was killed, the British casualty of the highest rank that day. The rearguard action lasted the space of about half an hour, and Lee was among the last over the bridge, at half past one.",
    "at": [
     -350,
     -480
@@ -8107,8 +8107,8 @@
   {
    "t": "16:45",
    "title": "Wayne at the Parsonage",
-   "text": "At half past four Washington learns the 3rd Brigade is withdrawing and orders an attack. Wayne takes the 3rd Pennsylvania, about 400 men, over the bridge against the grenadiers at the Parsonage and its orchard, is repulsed, and falls back to the Parsonage farm. By five, in Washington's words, the British and Hessians are so spent they can do no more.",
-   "narration": "At half past four Washington learned that the Third Brigade was withdrawing, and ordered an attack. Wayne took the Third Pennsylvania, about four hundred men, over the bridge against the grenadiers at the Parsonage and its orchard; he was repulsed, and fell back to the Parsonage farm. By five o'clock, in Washington's words, the British and Hessians were so spent that they could do no more.",
+   "text": "At half past four Washington learns the 3rd Brigade is withdrawing and orders an attack. Wayne takes the 3rd Pennsylvania, about 400 men, over the bridge against the grenadiers at the Parsonage and its orchard, is repulsed, and falls back to the Parsonage farm. By five the British and Hessians are so spent they can do no more.",
+   "narration": "At half past four Washington learned that the Third Brigade was withdrawing, and ordered an attack. Wayne took the Third Pennsylvania, about four hundred men, over the bridge against the grenadiers at the Parsonage and its orchard; he was repulsed, and fell back to the Parsonage farm. By five o'clock the British and Hessians were so spent that they could do no more.",
    "at": [
     -380,
     -330
@@ -8133,8 +8133,8 @@
   {
    "t": "19:00",
    "title": "Sunset",
-   "text": "Poor's brigade is sent to probe the British right at seven and is halted by sunset, at 7:31, before making contact. Steuben's four brigades, ordered up from Englishtown at six, reach Tennent as the light goes. The armies rest within a mile of each other, the nearest British at Ker's house. Washington's return gives 69 killed, 161 wounded and 140 missing; Clinton's 65 killed, 170 wounded, 64 missing and 59 dead of fatigue. Stone has nearly half the losses on both sides down to the heat, and the Monmouth County historians count 304 dead buried after the battle.",
-   "narration": "Poor's brigade, sent at seven to probe the British right, was halted by sunset; and Steuben's four brigades reached Tennent as the light went. The armies rested within a mile of each other. Washington's return gave sixty-nine killed, a hundred and sixty-one wounded and a hundred and forty missing; Clinton's, sixty-five killed, a hundred and seventy wounded, sixty-four missing, and fifty-nine dead of fatigue.",
+   "text": "Poor's brigade is sent to probe the British right at seven and is halted by sunset, at 7:31, before making contact. Steuben's four brigades, ordered up from Englishtown at six, reach Tennent as the light goes. The armies rest within a mile of each other, the nearest British at Ker's house. Washington's return gives 69 killed, 161 wounded and 132 missing; Clinton's 65 killed, 170 wounded, 64 missing and 59 dead of fatigue. Stone has nearly half the losses on both sides down to the heat, and the Monmouth County historians count 304 dead buried after the battle.",
+   "narration": "Poor's brigade, sent at seven to probe the British right, was halted by sunset; and Steuben's four brigades reached Tennent as the light went. The armies rested within a mile of each other. Washington's return gave sixty-nine killed, a hundred and sixty-one wounded and a hundred and thirty-two missing; Clinton's, sixty-five killed, a hundred and seventy wounded, sixty-four missing, and fifty-nine dead of fatigue.",
    "brief": true,
    "at": [
     -200,
@@ -8164,7 +8164,7 @@
   "losses": [
    [
     "american",
-    "370 by Washington's return: 69 killed, 161 wounded, 140 missing. Lender and Stone think the true figure could have passed 500. The missing are not drawn."
+    "362 by Washington's return: 69 killed, 161 wounded, 132 missing. Lender and Stone think the true figure could have passed 500. The missing are not drawn."
    ],
    [
     "british",
@@ -8175,10 +8175,11 @@
  },
  "sources": [
   "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Monmouth' target='_blank'>Battle of Monmouth</a> and <a href='https://en.wikipedia.org/wiki/Monmouth_order_of_battle' target='_blank'>Monmouth order of battle</a> (read 23 October 2026), which follow Mark Edward Lender and Garry Wheeler Stone, <i>Fatal Sunday: George Washington, the Monmouth Campaign, and the Politics of Battle</i> (Oklahoma, 2016): the clock times, the strengths and the returns. <i>Fatal Sunday</i> itself and its maps were not consulted.",
-  "<i>Proceedings of a General Court-Martial ... for the Trial of Major-General Lee</i> (New York, 1864 reprint of the 1778 record), read in the Internet Archive scan for the testimony of Mercer, Edwards, Lafayette, Wayne, Scott, Grayson, Stewart, Hamilton and the aides: Scott's five o'clock, the halts at the meeting house and the bridge, Wayne's 'five thousand, with twelve pieces of artillery', Stewart's fence 'about fifty yards in front'.",
+  "<i>Proceedings of a General Court-Martial ... for the Trial of Major-General Lee</i> (New York, 1864 reprint of the 1778 record), read in the Internet Archive scan for the testimony of Mercer, Edwards, Lafayette, Wayne, Scott, Grayson, Stewart, Hamilton and the aides: Scott's five o'clock, the halts at the meeting house and the bridge, Wayne's 'five thousand, with twelve pieces of artillery'.",
   "Richard Greenwood, <i>Monmouth Battlefield</i>, National Historic Landmark nomination (National Park Service, 1975): the three ravines, the hedgerow 'from Wemrock Brook almost all the way to Weamaconk Creek' with the parsonage at its north end, the Englishtown road 'slightly to the north of the original', the first clash 'between the east ravine and the road to Middletown', the Craig house '700 yards north of the middle ravine', the battery on Combs Hill.",
   "Garry Wheeler Stone, <a href='https://continentalline.org/CL/?p=1113' target='_blank'>What really happened at the Battle of Monmouth</a> (1995): the Dividing Brook crossed about half past twelve, ten guns a side, Greene on Combs Hill about three, Cilley against the 42nd, the heat 'would reach 96\u00b0F', the withdrawal about eleven. Jim Piecuch's review of <i>Fatal Sunday</i>, <i>Michigan War Studies Review</i> (2017): the British company strengths are inaccurate, the Washington-Lee meeting less harsh than tradition.",
   "Michael Adelberg, <a href='https://www.monmouthhistory.org/250' target='_blank'>Dead and wounded after the Battle of Monmouth</a>, Monmouth County Historical Association: the burials, the wounded left at the court house, the heat deaths. <i>Journal of the American Revolution</i>, 'Did Charles Lee disobey Washington's attack order at Monmouth?' (2024): the 27 June and pre-dawn times, Grayson's 1,500 at daylight, the court martial. <i>American Heritage</i>, 'Monmouth' (August 1976): Washington's report.",
+  "Washington to Henry Laurens, 1 July 1778, and its return of losses, <a href='https://founders.archives.gov/documents/Washington/03-16-02-0003' target='_blank'>Founders Online</a>: Lee's advance corps of 'about five thousand Men', and 5 sergeants and 127 men missing.",
   "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m; Freehold borough and the modern roads are left as the DEM shows them. Anchors from OpenStreetMap (ODbL) and GNIS: Englishtown, Tennent church, the Perrine, Sutfin and Craig houses, the hill points, the park's Molly Pitcher well and its Washington-meets-Lee trail, Veterans Park, the Hall of Records. Sunrise and sunset from the NOAA solar formulae for Freehold, local apparent time.",
   "What is reconstructed: the hedgerow, the Parsonage, the Point of Woods, the 1778 bridge, the Rhea farm and Ker's house are placed from the nomination's prose, within 250 to 500 m, and labelled 'about here'. Wemrock Brook and the Middle Ravine, a branch of it, are traced from the DEM, which puts the ravine on a diagonal from the Craig farm toward the brook rather than north-south; OpenStreetMap's Wemrock Brook points did not match the valley and were not used. Of the two 'east ravines' in the sources, this plan takes the driving tour's East Morass on Weamaconk Creek at Veterans Park, since the vanguard's road and Scott's retreat 'south-west across the Spotswood Middle Brook' both cross it; the nomination's McGellaird's Brook reading would put the retreat north of the road where only Jackson's detachment was. Of the two sites for the meeting with Lee, 700 m apart, this plan takes the park's trail on the Rhea farm over the nomination's plaque at the bridge. Every afternoon clock time is Wikipedia's or inferred; the witnesses gave durations. The two-day prelude, Knyphausen's division, Morgan's riflemen at Richmond Mills and the rejoining on 29 June are off the map. Combs Hill's guns stand on the DEM's summit, 60 m south of the GNIS point. Oswald's twelve guns are drawn as eight with the column and the four that stood with the rearguard. Cilley's battalion is drawn apart from the brigades it was picked from. Scott's detachment is drawn whole in the afternoon's forward screen, where Lender and Stone have about 720 of it."
  ]

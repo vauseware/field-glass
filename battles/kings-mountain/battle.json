@@ -1661,7 +1661,7 @@
   {
    "id": "ferguson",
    "side": "loyalist",
-   "name": "Ferguson with two Loyalist colonels and his mounted men, trying to cut through",
+   "name": "Ferguson with two Loyalist officers and his mounted men, trying to cut through",
    "short": "Ferguson",
    "commander": "Maj. Patrick Ferguson",
    "type": "cavalry",
@@ -1788,8 +1788,8 @@
   {
    "t": "15:51",
    "title": "Ferguson falls",
-   "text": "Ferguson, in a checked hunting shirt on a white horse, tries to cut through with two Loyalist colonels. He is hit by six or more balls and dragged by a stirrup. He dies within minutes.",
-   "narration": "Ferguson, in a checked hunting shirt and upon a white horse, endeavoured to cut his way through with two Loyalist colonels; he was struck by six balls or more, and dragged by a stirrup, and died within minutes.",
+   "text": "Ferguson, in a checked hunting shirt on a white horse, tries to cut through with two Loyalist officers. He is hit by six or more balls and dragged by a stirrup. He dies within minutes.",
+   "narration": "Ferguson, in a checked hunting shirt and upon a white horse, endeavoured to cut his way through with two Loyalist officers; he was struck by six balls or more, and dragged by a stirrup, and died within minutes.",
    "at": [
     157,
     84

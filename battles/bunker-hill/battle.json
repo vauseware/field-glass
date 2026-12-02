@@ -4052,8 +4052,8 @@
   {
    "t": "1775-06-16 21:00",
    "title": "The march from Cambridge",
-   "text": "At nine on the night of 16 June, after a prayer on Cambridge Common, Colonel Prescott marches about a thousand Massachusetts men with entrenching tools and two field pieces over Charlestown Neck. On Bunker Hill the officers argue for an hour over which hill to fortify. They choose Breed's Hill, the lower one, within cannon shot of Boston.",
-   "narration": "At nine o'clock on the night of the sixteenth of June, after a prayer upon Cambridge Common, Colonel Prescott marched about a thousand Massachusetts men, with entrenching tools and two field pieces, over Charlestown Neck. Upon Bunker Hill the officers disputed for the space of an hour which hill to fortify; they chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
+   "text": "At nine on the night of 16 June, after a prayer on Cambridge Common, Colonel Prescott marches about a thousand Massachusetts and Connecticut men with entrenching tools and two field pieces over Charlestown Neck. On Bunker Hill the officers argue for an hour over which hill to fortify. They choose Breed's Hill, the lower one, within cannon shot of Boston.",
+   "narration": "At nine o'clock on the night of the sixteenth of June, after a prayer upon Cambridge Common, Colonel Prescott marched about a thousand Massachusetts and Connecticut men, with entrenching tools and two field pieces, over Charlestown Neck. Upon Bunker Hill the officers disputed for the space of an hour which hill to fortify; they chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
    "at": [
     -700,
     700
@@ -4086,8 +4086,8 @@
   {
    "t": "1775-06-17 09:00",
    "title": "The breastwork",
-   "text": "Prescott sees the redoubt can be turned on its left and runs a breastwork a hundred yards north to a slough. The flood tide brings floating batteries up to rake the Neck. At nine his officers ask to be relieved; he refuses, and sends Major Brooks to Cambridge for reinforcements on foot, since Putnam has taken the horses.",
-   "narration": "Prescott, perceiving that the redoubt might be turned upon its left, ran a breastwork a hundred yards north to a slough. The flood tide, meanwhile, brought floating batteries up to rake the Neck. At nine o'clock his officers desired to be relieved; this he refused, and sent Major Brooks to Cambridge for reinforcements, on foot, since Putnam had taken the horses.",
+   "text": "Prescott sees the redoubt can be turned on its left and runs a breastwork a hundred yards north to a slough. The flood tide brings floating batteries up to rake the Neck. At nine his officers ask to be relieved; he refuses, and sends Major Brooks to Cambridge for reinforcements, on foot, since the artillery will not spare a horse.",
+   "narration": "Prescott, perceiving that the redoubt might be turned upon its left, ran a breastwork a hundred yards north to a slough. The flood tide, meanwhile, brought floating batteries up to rake the Neck. At nine o'clock his officers desired to be relieved; this he refused, and sent Major Brooks to Cambridge for reinforcements, on foot, since the artillery would not spare a horse.",
    "joined": true,
    "at": [
     60,
@@ -4154,8 +4154,8 @@
   {
    "t": "1775-06-17 15:25",
    "title": "Charlestown burns",
-   "text": "Snipers in the houses gall the marines on Pigot's left. Howe asks for the town to be fired: carcasses from Copp's Hill and a landing party from the Somerset set it alight. Four hundred buildings burn; the south-west wind carries the smoke off the field toward Boston.",
-   "narration": "Snipers in the houses galled the marines upon Pigot's left; whereupon Howe desired that the town be fired, and carcasses from Copp's Hill, with a landing party from the Somerset, set it alight. Four hundred buildings burned; and the south-west wind carried the smoke off the field toward Boston.",
+   "text": "Snipers in the houses gall the marines on Pigot's left. Howe asks for the town to be fired: carcasses from Copp's Hill and a landing party from the Somerset set it alight. Four hundred buildings burn; the south-west wind carries the smoke eastward, off the field.",
+   "narration": "Snipers in the houses galled the marines upon Pigot's left; whereupon Howe desired that the town be fired, and carcasses from Copp's Hill, with a landing party from the Somerset, set it alight. Four hundred buildings burned; and the south-west wind carried the smoke eastward, off the field.",
    "at": [
     -100,
     -380
@@ -4279,6 +4279,7 @@
   "Page's <i>Plan of the Action at Bunkers Hill</i> (1775, published 1793) for the shape of the works and the fences.",
   "National Park Service, Boston National Historical Park; the Bunker Hill Monument Association; <a href='https://www.battlefields.org/learn/revolutionary-war/battles/bunker-hill' target='_blank'>American Battlefield Trust</a>; Ketchum, <i>Decisive Day</i> (1974); Philbrick, <i>Bunker Hill</i> (2013).",
   "Weather: David Ludlum's reconstruction from Winthrop's Andover and Holyoke's Salem records (clear, 61 to 80 \u00b0F, wind backing south-west). Sun and moon computed for Charlestown in local apparent time.",
+  "Charles Carleton Coffin, <i>The Boys of '76</i> (1879): the south-west wind 'carried the smoke eastward over the Mystic River'.",
   "Terrain: USGS 3DEP elevation, 10 m, which shows the modern filled shoreline. The 1775 water line is drawn from the record (Main Street along the Mill Pond, the Mystic bank below the fence, the flats under the Navy Yard, Boston's North End and Mill Pond) and is approximate to about a hundred metres.",
   "What is reconstructed: the exact trace of the breastwork, the fl\u00e8ches and the rail fence (from Frothingham's distances, not a survey); the ships' anchorages; British regimental strengths, which Gage's return does not give; how the American reinforcements were shared between the fence, the fl\u00e8ches and the breastwork; and the loss of each unit, scaled from the regimental tables."
  ]

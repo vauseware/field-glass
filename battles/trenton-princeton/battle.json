@@ -5081,7 +5081,7 @@
    "side": "american",
    "name": "Glover's brigade: the Marblehead regiment that rowed the army over, seizing the Assunpink bridge",
    "short": "Glover",
-   "commander": "Brig. Gen. John Glover",
+   "commander": "Col. John Glover",
    "type": "infantry",
    "strength": 250,
    "keys": [
@@ -9413,8 +9413,8 @@
   {
    "t": "1776-12-26 08:30",
    "title": "The orchard at Trenton",
-   "text": "Rall rallies behind St Michael's church and leads his two regiments out of the streets into the orchard east of the town, then back in a counter-attack toward the American guns. Fire from the houses and the batteries breaks it; Rall is hit twice and carried into the church.",
-   "narration": "Rall rallied behind Saint Michael's church, and led his two regiments out of the streets into the orchard east of the town; and thence back again, in a counter-attack toward the American guns. The fire from the houses and the batteries broke it; Rall was struck twice, and carried into the church.",
+   "text": "Rall rallies behind St Michael's church and leads his two regiments out of the streets into the orchard east of the town, then back in a counter-attack toward the American guns. Fire from the houses and the batteries breaks it; Rall is hit twice and helped into the Methodist church on Queen Street.",
+   "narration": "Rall rallied behind Saint Michael's church, and led his two regiments out of the streets into the orchard east of the town; and thence back again, in a counter-attack toward the American guns. The fire from the houses and the batteries broke it; Rall was struck twice, and helped into the Methodist church upon Queen Street.",
    "at": [
     300,
     -6850
@@ -9589,8 +9589,8 @@
   {
    "t": "1777-01-03 11:00",
    "title": "To Kingston",
-   "text": "Washington gives up Brunswick for want of fresh troops and marches north-east as Leslie's advance guard appears at Stony Brook, where Kelly's party is tearing up the bridge. A straggler fires the 32-pounder from the earthwork and holds up Cornwallis for an hour. The British find Princeton empty at one.",
-   "narration": "Wanting fresh troops, Washington gave up Brunswick and marched north-east as Leslie's advance guard came up at Stony Brook, where Kelly's party was tearing up the bridge. A straggler fired the thirty-two-pounder from the earthwork and held Cornwallis an hour. The British found Princeton empty at one.",
+   "text": "Washington gives up Brunswick for want of fresh troops and marches north-east as Leslie's advance guard appears at Stony Brook, where Kelly's party is tearing up the bridge. A straggler fires the 32-pounder from the earthwork and holds up Cornwallis for an hour. The British reach Princeton about noon, as the last Americans leave.",
+   "narration": "Wanting fresh troops, Washington gave up Brunswick and marched north-east as Leslie's advance guard came up at Stony Brook, where Kelly's party was tearing up the bridge. A straggler fired the thirty-two-pounder from the earthwork and held Cornwallis an hour. The British came into Princeton about noon, as the last of the Americans were leaving.",
    "at": [
     8200,
     6500

@@ -82,7 +82,7 @@ militia("spartan", "Spartan Loyalists", "Spartan District Loyalist militia, Sout
 militia("ninetysix", "Ninety Six Loyalists", "Ninety Six District Loyalist militia (Little River, Long Cane, Stevens Creek, Dutch Fork)", "", 100, 480, NE, "15:22", "15:55", ("15:58", (445, 0)), (15, 5, 5))
 loyal("wagons", "Wagons", "Seventeen baggage wagons and their drivers, drawn across the north-east end", "", "infantry", 10, [
     K("14:50", R(500, -25), h=NE, state="column"), K("16:00", R(500, -25), state="surrender"), K("16:15", R(500, -25))])
-loyal("ferguson", "Ferguson", "Ferguson with two Loyalist colonels and his mounted men, trying to cut through", "Maj. Patrick Ferguson", "cavalry", 10, [
+loyal("ferguson", "Ferguson", "Ferguson with two Loyalist officers and his mounted men, trying to cut through", "Maj. Patrick Ferguson", "cavalry", 10, [
     K("15:49", R(380, 0), h=NE, state="hidden"), K("15:50", R(380, 0), state="charge"), K("15:52", (157, 84), state="rout", strength=3), K("15:54", (157, 84), state="hidden")])
 
 ROAD = [(-900, 250), (-650, 180), (-400, 260), (-150, 300), (100, 290), (240, 250), (400, 120), (520, -80), (620, -350), (760, -900)]
@@ -95,7 +95,7 @@ events = [
     ("15:28", "The third charge", "The last charge drives the Virginians down the ridge in something close to a rout. Campbell rallies them. Attacks on the north and east slopes pull the Provincials back to the crest.", [-170, -230], 550),
     ("15:40", "Downhill fire", "From the crest the Loyalists overshoot. Musket balls fly over the heads of men climbing from tree to tree, while on the bare summit the close column of Loyalists is a fair mark for rifles. Mills' North Carolinians, out of ammunition, give way first.", [-60, -70], 600),
     ("15:46", "The summit taken", "Campbell and Shelby gain the south-west summit and hold it. The right wing comes over the crest and forces the Loyalists north-east along the ridge, where Cleveland's men stop them.", [-120, -120], 600),
-    ("15:51", "Ferguson falls", "Ferguson, in a checked hunting shirt on a white horse, tries to cut through with two Loyalist colonels. He is hit by six or more balls and dragged by a stirrup. He dies within minutes.", [157, 84], 450),
+    ("15:51", "Ferguson falls", "Ferguson, in a checked hunting shirt on a white horse, tries to cut through with two Loyalist officers. He is hit by six or more balls and dragged by a stirrup. He dies within minutes.", [157, 84], 450),
     ("15:56", "Sixty yards by forty", "The Loyalists are crowded into a pocket on the north-east end among their wagons. Ferguson's silver whistle is silent. DePeyster raises his white handkerchief.", [110, 80], 450),
     ("16:00", "Buford's play", "The firing does not stop. Some men have not seen the flag; others remember Tarleton at the Waxhaws. Williams falls mortally wounded. Campbell shouts that it is murder to kill them now. A second flag ends it.", [110, 80], 450),
     ("16:08", "An hour and five minutes", "Ferguson's force is destroyed: 157 killed, 163 wounded, nearly 700 prisoners, and no one escaped. The Patriots lose 28 killed and 62 wounded. Cornwallis's march into North Carolina stops here.", [0, 0], 1100),
@@ -117,7 +117,7 @@ NARRATION = {
     "The third charge": "The last charge drove the Virginians down the ridge in something close to a rout; Campbell rallied them, whilst the attacks upon the north and east slopes drew the Provincials back to the crest.",
     "Downhill fire": "From the crest the Loyalists overshot; their musket balls flew above the heads of the men climbing from tree to tree, whilst upon the bare summit the close column of Loyalists stood a fair mark for the rifles. Mills' North Carolinians, being out of ammunition, were the first to give way.",
     "The summit taken": "Campbell and Shelby gained the south-west summit, and held it; the right wing came on over the crest, and forced the Loyalists north-east along the ridge, where Cleveland's men stopped them.",
-    "Ferguson falls": "Ferguson, in a checked hunting shirt and upon a white horse, endeavoured to cut his way through with two Loyalist colonels; he was struck by six balls or more, and dragged by a stirrup, and died within minutes.",
+    "Ferguson falls": "Ferguson, in a checked hunting shirt and upon a white horse, endeavoured to cut his way through with two Loyalist officers; he was struck by six balls or more, and dragged by a stirrup, and died within minutes.",
     "Sixty yards by forty": "The Loyalists were crowded into a pocket upon the north-east end, among their wagons; Ferguson's silver whistle was silent, and DePeyster raised his white handkerchief.",
     "Buford's play": "Yet the firing did not cease; some of the men had not seen the flag, and others remembered Tarleton at the Waxhaws. Williams fell mortally wounded. Campbell cried out that it was murder to kill them now; and a second flag put an end to it.",
     "An hour and five minutes": "Ferguson's force was destroyed: one hundred and fifty-seven killed, one hundred and sixty-three wounded, and nearly seven hundred prisoners; not one man escaped. The Patriots lost twenty-eight killed and sixty-two wounded. Here the march of Cornwallis into North Carolina was stopped.",

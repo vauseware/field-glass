@@ -43,7 +43,7 @@ us("guns", "Buford's guns", "Two brass 6-pounders and two royals, ordered to kee
 us("catlett", "Catlett", "Capt-Lt Catlett's company, guarding the guns; every officer killed", "Capt-Lt Thomas Catlett (killed)", "infantry", 50, [
     K("14:45", (42, -190), h=350, state="column"), K("15:00", (18, 50)), K("15:30", (19, 100)), K("15:33", (40, 100), h=180, state="firing"), K("15:34", (40, 100), state="rout", strength=40),
     K("15:36", (40, 100), state="surrender", strength=30), K("15:45", (40, 100), strength=15), K("15:50", (40, 100), strength=12), K("16:10", (40, 100))])
-us("train", "Wagon train", "Thirty wagons of stores, ammunition and a forge cart", "Obed Britt, wagon master", "infantry", 60, [
+us("train", "Wagon train", "Twenty-eight wagons of stores and ammunition, and a forge cart", "Obed Britt, wagon master", "infantry", 60, [
     K("14:45", (44, -150), h=350, state="column"), K("15:00", (20, 160)), K("15:30", (20, 210)), K("15:38", (20, 210), state="surrender", strength=50), K("16:10", (20, 210))])
 us("bowen", "Advance guard", "Advance guard with two dozen Loyalist prisoners", "Lt. John Bowen", "infantry", 20, [
     K("14:45", (46, -110), h=350, state="column"), K("15:00", (24, 330)), K("15:30", (22, 420)), K("15:33", (40, 420), h=180, state="line"), K("15:36", (40, 420), h=0, state="rout"), K("15:42", (25, 900)), K("15:44", (25, 900), state="hidden")])
@@ -72,7 +72,7 @@ br("flag", "Kinlock's flag", "Capt. Kinlock with the flag of truce and Tarleton'
 
 ROAD = [(306, -1387), (54, -410), (40, -200), (15, -36), (20, 215), (25, 265), (20, 1000)]
 events = [
-    ("14:45", "The road to Salisbury", "Buford's 350 Virginians, the last Continentals in South Carolina after the fall of Charleston, march north toward Salisbury with thirty wagons and two six-pounders. Tarleton has ridden 105 miles in 54 hours to catch them.", [60, -250], 1200),
+    ("14:45", "The road to Salisbury", "Buford's 350 Virginians, the last Continentals in South Carolina after the fall of Charleston, march north toward Salisbury with twenty-eight wagons and two six-pounders. Tarleton has ridden 105 miles in 54 hours to catch them.", [60, -250], 1200),
     ("14:52", "The blood be upon your head", "Kinlock brings Tarleton's summons: surrender on the Charleston terms within the hour, or 'the blood be upon your head'. Buford keeps the flag waiting while his column marches on, then answers that he will defend himself to the last extremity. The hour of this exchange is not recorded.", [50, -450], 900),
     ("15:00", "The rear guard", "Tarleton's advance guard rides down Lieutenant Pearson's sergeant and four dragoons at the tail of the column. Pearson is cut across the face as he lies on his back.", [90, -560], 600),
     ("15:05", "Buford forms", "Buford halts in open wood east of the road and forms a single line, his right on the road, colours in the centre, a small reserve fifty yards behind. He orders the guns and wagons to keep marching. His men are to hold their fire until the cavalry is within ten yards.", [120, -40], 600),
@@ -80,7 +80,7 @@ events = [
     ("15:31", "The charge", "All three prongs go in together. The Virginians hold their fire until the horses are ten yards away and fire one volley. Tarleton's horse goes down and pins him.", [120, -150], 500),
     ("15:33", "Three minutes", "The line is ridden through before a second round can be loaded. The left gives way first; part of the line rallies fifty yards back and is overrun. A flag is sent and cut down. Buford and the mounted men break away north.", [120, -30], 450),
     ("15:37", "Tarleton's quarter", "With Tarleton pinned and reported dead, his men go over the field with sabre and bayonet for a quarter of an hour. Captain Stokes takes twenty-three wounds and lives. Whether the killing after surrender was ordered is still argued; that it happened, the survivors' wounds prove.", [100, 0], 450),
-    ("15:52", "The field", "113 Virginians dead, 150 too badly hurt to move, 53 prisoners, three colours, both guns and thirty wagons taken. Tarleton loses five killed and twelve wounded. 'Tarleton's quarter' becomes a Patriot war cry, repaid at Kings Mountain and Cowpens.", [60, 50], 800),
+    ("15:52", "The field", "113 Virginians dead, 150 too badly hurt to move, 53 prisoners, three colours, both six-pounders, two small mortars and twenty-eight wagons taken. Tarleton loses five killed and twelve wounded. 'Tarleton's quarter' becomes a Patriot war cry, repaid at Kings Mountain and Cowpens.", [60, 50], 800),
     ("16:05", "Afterward", "Neighbours bury 84 men in one pit beside the road that afternoon and 25 more the next day. The wounded go twelve miles west by wagon to the Waxhaw meeting house, where Elizabeth Jackson and her thirteen-year-old son Andrew help nurse them. The obelisk stands over the grave today.", [-5, -36], 1000),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
@@ -91,7 +91,7 @@ JOINED = set()
 BRIEF = set()
 
 NARRATION = {
-    "The road to Salisbury": "Buford's three hundred and fifty Virginians, the last Continentals in South Carolina after the fall of Charleston, marched north toward Salisbury with thirty wagons and two six-pounders; Tarleton, to catch them, had ridden a hundred and five miles in fifty-four hours.",
+    "The road to Salisbury": "Buford's three hundred and fifty Virginians, the last Continentals in South Carolina after the fall of Charleston, marched north toward Salisbury with twenty-eight wagons and two six-pounders; Tarleton, to catch them, had ridden a hundred and five miles in fifty-four hours.",
     "The blood be upon your head": "Kinlock brought Tarleton's summons: that Buford surrender upon the Charleston terms within the hour, or 'the blood be upon your head'. Buford kept the flag waiting whilst his column marched on; and then answered that he would defend himself to the last extremity. At what hour this exchange passed is not recorded.",
     "The rear guard": "Tarleton's advance guard rode down Lieutenant Pearson's sergeant and four dragoons at the tail of the column; and Pearson was cut across the face as he lay upon his back.",
     "Buford forms": "Buford halted in open wood east of the road, and formed a single line, his right upon the road, the colours in the centre, and a small reserve fifty yards behind. The guns and wagons he ordered to keep upon the march; and his men were to hold their fire until the cavalry came within ten yards.",
@@ -99,7 +99,7 @@ NARRATION = {
     "The charge": "All three prongs came on together. The Virginians held their fire until the horses were ten yards away, and delivered one volley. Tarleton's horse went down, and pinned him.",
     "Three minutes": "The line was ridden through before a second round could be loaded. The left gave way first; part of the line rallied fifty yards to the rear, and was overrun. A flag was sent, and cut down; and Buford, with the mounted men, broke away to the north.",
     "Tarleton's quarter": "Tarleton being pinned, and reported dead, his men went over the field with sabre and bayonet for the space of a quarter of an hour. Captain Stokes received twenty-three wounds, and lived. Whether the killing after the surrender was ordered is argued still; that it happened, the wounds of the survivors prove.",
-    "The field": "A hundred and thirteen Virginians were dead, a hundred and fifty too badly hurt to move, fifty-three prisoners; three colours, both guns and thirty wagons taken. Tarleton lost five killed and twelve wounded. 'Tarleton's quarter' became a Patriot war cry, repaid at Kings Mountain and Cowpens.",
+    "The field": "A hundred and thirteen Virginians were dead, a hundred and fifty too badly hurt to move, fifty-three prisoners; three colours, both six-pounders, two small mortars and twenty-eight wagons taken. Tarleton lost five killed and twelve wounded. 'Tarleton's quarter' became a Patriot war cry, repaid at Kings Mountain and Cowpens.",
     "Afterward": "That afternoon the neighbours buried eighty-four men in one pit beside the road, and twenty-five more upon the next day. The wounded were carried twelve miles west by wagon to the Waxhaw meeting house, where Elizabeth Jackson and her son Andrew, then thirteen years of age, helped to nurse them. The obelisk stands over the grave today.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
@@ -116,9 +116,9 @@ battle = dict(
               dict(name="Waxhaw meeting house, 12 miles west", at=[-760, 60])],
     units=units,
     events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v) for t, a, b, at, v in events],
-    outcome={"result": "British victory", "losses": [["american", "113 killed, 150 wounded too badly to move, 53 prisoners."], ["british", "5 killed, 12 wounded."]], "note": "Both guns, three colours and thirty wagons taken. Figures are Tarleton's return of 2 June 1780."},
+    outcome={"result": "British victory", "losses": [["american", "113 killed, 150 wounded too badly to move, 53 prisoners."], ["british", "5 killed, 12 wounded."]], "note": "Both six-pounders, two royals, three colours and twenty-eight wagons taken. Figures are Tarleton's return of 2 June 1780."},
     sources=[
-        "Banastre Tarleton, <i>A History of the Campaigns of 1780 and 1781</i> (1787), and his return from Camden of 2 June 1780: 270 men, three o'clock, the three prongs, 113 killed, 150 wounded and 53 prisoners, five British killed and twelve wounded.",
+        "Banastre Tarleton, <i>A History of the Campaigns of 1780 and 1781</i> (1787), and his return from Camden of 2 June 1780: 270 men, three o'clock, the three prongs, 113 killed, 150 wounded and 53 prisoners, five British killed and twelve wounded; the stores taken, 26 wagons of clothing and arms, 2 of ammunition and a forge cart.",
         "Col. Abraham Buford's report to the Virginia Assembly, 2 June 1780 ('at half past three o'clock we was attacked in rear by the horse'; the rally within fifty yards).",
         "Dr Robert Brownfield's account (c. 1821): Pearson's rear guard, Ensign Cruit's flag, fifteen minutes of bayoneting, Captain Stokes's twenty-three wounds.",
         "SCDOT battlefield survey by Scott Butler and Brockington and Associates (2011): metal-detector evidence placing the line at the mass grave, the rally point and Tarleton's rise.",
