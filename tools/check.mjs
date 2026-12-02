@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, doppler, LONG } from '../sound.js';
+import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, needs, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
@@ -360,6 +360,14 @@ console.log('sim.js: ok');
   assert.deepEqual(credits(lib, 'ww2', sb).map(m => m.file).sort(), ['155.m4a', 'blast-1.m4a', 'burst.m4a', 'v-de.m4a'], 'credits lists every playable CC BY take across all layers and leaves unplayed takes (Bf 109) out');
   const quietB = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [{ id: 't', side: 'a', type: 'armor', strength: 5, keys: [{ t: '07:00', x: 0, y: 0 }] }] });
   assert.deepEqual(credits(lib, 'ww2', quietB), [], 'a battle with only CC0 playable takes shows no CC BY credits');
+  const want = Object.fromEntries(needs(lib, 'ww2', sb).map(w => [`${w.layer} ${w.key}`, [w.takes, w.live]]));
+  assert.deepEqual([want['guns field us'], want['guns field de'], want['guns tank us']], [[1, true], [0, true], [1, true]], 'needs counts the takes each gun resolves to, the fewest for its pool, and a German gun with none is silent');
+  assert.deepEqual([want['naval us'], want['naval salvo'], want['air Ju 87'], want['blasts mines']], [[1, true], [1, true], [1, true], [1, true]], 'needs covers ships, salvos, aircraft and mines');
+  const drop = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [
+    { id: 'para', side: 'a', type: 'infantry', strength: 100, keys: [{ t: '07:00', state: 'hidden' }, { t: '07:30', x: 0, y: 0 }] },
+    { id: 'horse', side: 'a', type: 'cavalry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0, state: 'charge' }] },
+  ], features: [{ type: 'drop', kind: 'para', zone: [[0, 0], [10, 0], [10, 10]], h: 0, craft: 3, units: ['para'], from: '07:10', until: '07:20' }] });
+  assert.deepEqual(needs(lib, 'ww2', drop).filter(w => !w.live).map(w => `${w.layer} ${w.key}`).sort(), ['hooves charge', 'transport transports us'], 'a drop and a cavalry charge are wants no layer plays yet');
 }
 console.log('sound.js: ok');
 
