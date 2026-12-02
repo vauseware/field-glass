@@ -121803,7 +121803,7 @@
   {
    "id": "t741dd",
    "side": "us",
-   "name": "B and C Companies, 741st Tank Battalion: 32 DD tanks launched 6,000 yards out",
+   "name": "B and C Companies, 741st Tank Battalion: 29 of 32 DD tanks launched 6,000 yards out",
    "short": "741st DD",
    "commander": "",
    "type": "armor",
@@ -127409,8 +127409,8 @@
   {
    "t": "05:40",
    "title": "The DD tanks",
-   "text": "At H-50 minutes, 6,000 yards off shore, the 741st Tank Battalion launches the 32 swimming DD tanks of its B and C Companies for Easy Red and Fox Green. A north-west wind of 10 to 18 knots raises waves of 3 to 4 feet, up to 6. 27 founder on the run-in; two swim ashore, and three more are beached from an LCT.",
-   "narration": "H minus fifty minutes, six thousand yards off shore. The Seven Hundred and Forty-first Tank Battalion launches the thirty-two swimming tanks of its B and C Companies, for Easy Red and Fox Green. A north-west wind of ten to eighteen knots raises waves of three to four feet, up to six. Twenty-seven founder on the run-in. Two swim ashore, and three more are beached from a tank landing craft.",
+   "text": "At H-50 minutes, 6,000 yards off shore, the 741st Tank Battalion launches 29 of the 32 swimming DD tanks of its B and C Companies for Easy Red and Fox Green. A north-west wind of 10 to 18 knots raises waves of 3 to 4 feet, up to 6. 27 founder on the run-in and two swim ashore. Three more, on an LCT whose ramp is damaged, are beached by it.",
+   "narration": "H minus fifty, six thousand yards out, the Seven Hundred and Forty-first Tank Battalion launches twenty-nine of the thirty-two swimming tanks of B and C Companies for Easy Red and Fox Green. A north-west wind of ten to eighteen knots raises waves three to four feet, up to six. Twenty-seven founder; two swim in. Three more, their craft's ramp damaged, are beached with it.",
    "at": [
     3800,
     3300
@@ -127553,8 +127553,8 @@
   {
    "t": "10:00",
    "title": "Spalding",
-   "text": "Mid-morning Lt. John Spalding's section of E Company, 16th, comes on WN 64 above E-1 from the rear and takes 21 prisoners without loss. About 10:00 C Company of the 149th Engineers bulldozes the first gap through the dunes just east of E-1, and the 18th's 2nd Battalion begins to land. Most of the 116th's 3rd Battalion is on the high ground. At 09:50 the destroyer McCook destroyed a gun position in WN 74 at Pointe de la Percée.",
-   "narration": "Mid-morning. Lieutenant John Spalding's section of E Company of the Sixteenth comes on strongpoint sixty-four above E-1 from the rear, and takes twenty-one prisoners without loss. About ten o'clock C Company of the Hundred and Forty-ninth Engineers bulldozes the first gap through the dunes, just east of E-1. The Eighteenth's Second Battalion begins to land. Most of the Hundred and Sixteenth's Third Battalion is on the high ground. At nine fifty the destroyer McCook destroyed a gun position in strongpoint seventy-four, at Pointe de la Percée.",
+   "text": "Mid-morning Lt. John Spalding's section of E Company, 16th, comes on WN 64 above E-1 from the rear and takes 21 prisoners without loss. About 10:00 the 37th Engineers bulldoze their first gap through the dunes just east of E-1, and C Company of the 149th makes another to the west; the 18th's 2nd Battalion begins to land. Most of the 116th's 3rd Battalion is on the high ground. At 09:50 the destroyer McCook destroyed a gun position in WN 74 at Pointe de la Percée.",
+   "narration": "Mid-morning. Lieutenant John Spalding's section, E Company of the Sixteenth, takes strongpoint sixty-four above E-1 from the rear: twenty-one prisoners, no loss. About ten o'clock the Thirty-seventh Engineers bulldoze their first gap through the dunes, just east of E-1. C Company of the Hundred and Forty-ninth makes another, to the west. The Eighteenth's Second Battalion begins to land. Most of the Hundred and Sixteenth's Third Battalion holds the high ground. At nine fifty the destroyer McCook destroyed a gun in strongpoint seventy-four, at Pointe de la Percée.",
    "at": [
     1200,
     -500

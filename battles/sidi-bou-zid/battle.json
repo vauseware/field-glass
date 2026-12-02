@@ -573,7 +573,7 @@
    "side": "american",
    "name": "Company H and the headquarters of the 2nd Battalion, 168th Infantry, with Lessouda Force's command post",
    "short": "H/168",
-   "commander": "Lt. Col. John K. Waters (captured 16 Feb)",
+   "commander": "Lt. Col. John K. Waters (captured 14 Feb)",
    "type": "infantry",
    "strength": 200,
    "keys": [
@@ -4370,8 +4370,8 @@
   {
    "t": "1943-02-15 22:30",
    "title": "Out of Lessouda",
-   "text": "About 10:30 the infantry on Lessouda breaks out across the plain. About a third of its 900 men get out: 231 reach Djebel Hamra before dawn and others reach Kern's Crossroads at five. Waters is captured on the 16th.",
-   "narration": "About half past ten that night, the infantry on Lessouda breaks out across the plain. About a third of its nine hundred men get out. Two hundred and thirty-one reach Djebel Hamra before dawn; others reach Kern's Crossroads at five. Waters is captured on the sixteenth.",
+   "text": "About 10:30 the infantry on Lessouda breaks out across the plain. About a third of its 900 men get out: 231 reach Djebel Hamra before dawn and others reach Kern's Crossroads at five. Waters had been captured on the 14th.",
+   "narration": "About half past ten that night, the infantry on Lessouda breaks out across the plain. About a third of its nine hundred men get out. Two hundred and thirty-one reach Djebel Hamra before dawn; others reach Kern's Crossroads at five. Waters had been taken on the fourteenth.",
    "at": [
     -4500,
     8500
