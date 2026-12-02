@@ -31448,7 +31448,7 @@
   {
    "id": "nf20",
    "side": "british",
-   "name": "20th Northumberland Fusiliers (1st Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Tiernan), 34th Division (Ingouville-Williams), III Corps",
+   "name": "20th Northumberland Fusiliers (1st Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Ternan), 34th Division (Ingouville-Williams), III Corps",
    "short": "20th Northumberland Fus.",
    "commander": "",
    "type": "infantry",
@@ -31511,7 +31511,7 @@
   {
    "id": "nf23",
    "side": "british",
-   "name": "23rd Northumberland Fusiliers (4th Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Tiernan), 34th Division (Ingouville-Williams), III Corps",
+   "name": "23rd Northumberland Fusiliers (4th Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Ternan), 34th Division (Ingouville-Williams), III Corps",
    "short": "23rd Northumberland Fus.",
    "commander": "",
    "type": "infantry",
@@ -31574,7 +31574,7 @@
   {
    "id": "nf21",
    "side": "british",
-   "name": "21st Northumberland Fusiliers (2nd Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Tiernan), 34th Division (Ingouville-Williams), III Corps",
+   "name": "21st Northumberland Fusiliers (2nd Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Ternan), 34th Division (Ingouville-Williams), III Corps",
    "short": "21st Northumberland Fus.",
    "commander": "",
    "type": "infantry",
@@ -31641,7 +31641,7 @@
   {
    "id": "nf22",
    "side": "british",
-   "name": "22nd Northumberland Fusiliers (3rd Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Tiernan), 34th Division (Ingouville-Williams), III Corps",
+   "name": "22nd Northumberland Fusiliers (3rd Tyneside Scottish), 102nd Brigade, Tyneside Scottish (Ternan), 34th Division (Ingouville-Williams), III Corps",
    "short": "22nd Northumberland Fus.",
    "commander": "",
    "type": "infantry",
@@ -39737,8 +39737,8 @@
   {
    "t": "1916-07-01 16:00",
    "title": "Gommecourt retaken",
-   "text": "By four the Germans have retaken the second trench at Gommecourt, and they recover the first by six. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.",
-   "narration": "By four the Germans had retaken the second trench at Gommecourt, and they recovered the first by six. The last to get across to the Fifty-sixth had been the Kensingtons and a London Scottish gun, about nine; at two the First Second London sent two companies over, and they were mown down. On the north side the Forty-sixth's attack, set again for twelve-fifteen, one-fifteen, two forty-five and three-thirty as the smoke bombs failed to arrive, never went in, and at three-thirty it was called off.",
+   "text": "By four the Germans have retaken the second trench at Gommecourt and have a foothold or two in the first; they hold it all again by about ten. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.",
+   "narration": "By four the Germans had retaken the second trench at Gommecourt, and had a foothold or two in the first; they held it all again by about ten. The last to get across to the Fifty-sixth had been the Kensingtons and a London Scottish gun, about nine; at two the First Second London sent two companies over, and they were mown down. On the north side the Forty-sixth's attack, set again for twelve-fifteen, one-fifteen, two forty-five and three-thirty as the smoke bombs failed to arrive, never went in, and at three-thirty it was called off.",
    "at": [
     -4700,
     8700
@@ -39777,8 +39777,8 @@
   {
    "t": "1916-07-01 17:40",
    "title": "Montauban Alley",
-   "text": "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at 6.45 the German 12th Division is ordered from Bapaume to take the ridge back.",
-   "narration": "At five-forty the troops in Loop Trench completed the Eighteenth Division's second objective, and the Royal Berkshires and Norfolks met at White Trench. The Thirtieth Division held Montauban Alley beyond the village. Here and at Mametz the British line had gone forward to stay; at six forty-five the German Twelfth Division was ordered from Bapaume to take the ridge back.",
+   "text": "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at about 1.30 the German 12th Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.",
+   "narration": "At five-forty the troops in Loop Trench completed the Eighteenth Division's second objective, and the Royal Berkshires and Norfolks met at White Trench. The Thirtieth Division held Montauban Alley beyond the village. Here and at Mametz the British line had gone forward to stay; at about one-thirty the German Twelfth Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.",
    "at": [
     4300,
     -5300
@@ -39851,6 +39851,7 @@
   "The Long, Long Trail, the orders of battle of the 4th, 7th, 8th, 17th, 18th, 21st, 29th, 30th, 32nd, 34th, 36th, 46th and 56th Divisions, and \"Time on the Western Front\".",
   "War Office (G.S.G.S. 2742), trench maps 57D.NE edition 2B (trenches corrected to 16 May 1916), 57D.SE edition 2B (28 April 1916) and 62D.NE edition 2B (25 April 1916), 1:20,000, National Library of Scotland, <a href='https://maps.nls.uk/ww1/trenches/' target='_blank'>British First World War Trench Maps</a> (CC-BY): the front lines from Gommecourt to Mametz.",
   "Woods, roads, rivers, craters and places from OpenStreetMap (ODbL).",
+  "T. Ternan, <i>The Story of the Tyneside Scottish</i> (1919): Brig.-Gen. Trevor Ternan, commanding the 102nd Brigade.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 31 m."
  ],
  "sound": {

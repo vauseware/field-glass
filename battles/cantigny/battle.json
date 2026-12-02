@@ -7664,7 +7664,7 @@
    "side": "american",
    "name": "2nd Battalion, 28th Infantry, the centre, with the tanks: its right half through the village, its left straight on to the objective",
    "short": "2/28th",
-   "commander": "Lt. Col. Robert J. Maxey (mortally wounded), then Maj. Clarence R. Huebner",
+   "commander": "Lt. Col. Robert J. Maxey (mortally wounded), then Capt. Clarence R. Huebner",
    "type": "infantry",
    "strength": 900,
    "keys": [
@@ -10602,8 +10602,8 @@
   {
    "t": "1918-05-28 06:45",
    "title": "H hour",
-   "text": "The 75s lift into a rolling barrage that moves forward 100 m every two minutes, and the infantry rise and go forward in three lines behind it. The 3rd Battalion on the left makes for the ground toward St Aignan, the 2nd goes for the village with the tanks, the 1st on the right for the ravines south of it. Lieutenant Colonel Maxey, leading the 2nd, is mortally wounded in the first wave and Major Huebner takes over. 'Very little enemy fire.'",
-   "narration": "The seventy-fives lifted into a rolling barrage, advancing a hundred metres every two minutes, and the infantry rose and went forward behind it in three lines. The Third Battalion, on the left, made for the ground toward Saint Aignan; the Second went for the village with the tanks; the First, on the right, for the ravines south of it. Lieutenant Colonel Maxey, leading the Second, was mortally wounded in the first wave, and Major Huebner took over. Very little German fire was met.",
+   "text": "The 75s lift into a rolling barrage that moves forward 100 m every two minutes, and the infantry rise and go forward in three lines behind it. The 3rd Battalion on the left makes for the ground toward St Aignan, the 2nd goes for the village with the tanks, the 1st on the right for the ravines south of it. Lieutenant Colonel Maxey, leading the 2nd, is mortally wounded in the first wave and Captain Huebner takes over. 'Very little enemy fire.'",
+   "narration": "The seventy-fives lifted into a rolling barrage, advancing a hundred metres every two minutes, and the infantry rose and went forward behind it in three lines. The Third Battalion, on the left, made for the ground toward Saint Aignan; the Second went for the village with the tanks; the First, on the right, for the ravines south of it. Lieutenant Colonel Maxey, leading the Second, was mortally wounded in the first wave, and Captain Huebner took over. Very little German fire was met.",
    "at": [
     -850,
     -250
@@ -10654,8 +10654,8 @@
   {
    "t": "1918-05-28 12:00",
    "title": "The German guns",
-   "text": "About noon the French begin to withdraw their counter-battery artillery for the Chemin des Dames. 'By noon, the artillery and machine gun fire upon the salient became intense and continued for forty-eight hours.' At 11.34 a counter-attack forming in the valley between the Framicourt and Lalval woods was fired on. Through the afternoon Germans are seen gathering about Courtemanche, and three companies go into the Bois de Voyeux at 2.57.",
-   "narration": "About noon the French began to withdraw their counter-battery artillery for the Chemin des Dames. 'By noon, the artillery and machine gun fire upon the salient became intense and continued for forty-eight hours.' At eleven thirty-four a counter-attack forming in the valley between the Framicourt and Lalval woods was fired upon. Through the afternoon Germans were seen gathering about Courtemanche, and three companies went into the Bois de Voyeux at two fifty-seven.",
+   "text": "Soon after the infantry reached the objective, the French had begun to withdraw their counter-battery artillery, to meet the German offensive launched the day before from the Chemin des Dames. 'By noon, the artillery and machine gun fire upon the salient became intense and continued for forty-eight hours.' At 11.34 a counter-attack forming in the valley between the Framicourt and Lalval woods was fired on. Through the afternoon Germans are seen gathering about Courtemanche, and three companies go into the Bois de Voyeux at 2.57.",
+   "narration": "Soon after the infantry reached the objective, the French had begun to withdraw their counter-battery artillery, to meet the German offensive launched the day before from the Chemin des Dames. 'By noon, the artillery and machine gun fire upon the salient became intense and continued for forty-eight hours.' At eleven thirty-four a counter-attack forming in the valley between the Framicourt and Lalval woods was fired upon. Through the afternoon Germans were seen gathering about Courtemanche, and three companies went into the Bois de Voyeux at two fifty-seven.",
    "at": [
     600,
     -300
@@ -10778,6 +10778,7 @@
   "U.S. Air Service, A.E.F., <i>Oblique and Vertical Aerial Photographs: The Taking of Cantigny</i> (1919, NARA 36213493), and S.T.C.A. Vandenberg's sketch of the village, 12 May 1918 (NARA 6997160): the objective, the trenches and the village.",
   "War Department, <i>Histories of Two Hundred and Fifty-One Divisions of the German Army</i> (Washington, 1920): the 82nd and 25th Reserve Divisions.",
   "Woods, roads and places from OpenStreetMap (ODbL).",
+  "Clarence R. Huebner's Silver Star citation, 1st Division General Orders 26, 15 June 1918 (<a href='https://valor.militarytimes.com/?p=43240' target='_blank'>Military Times Hall of Valor</a>): 'Captain (Infantry)' at Cantigny, taking command after Maxey fell. <i>History of the First Division</i> (1922), ch. IV: the French counter-battery artillery withdrawn once the infantry was 'on the objective line'.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 15 m."
  ],
  "sound": {

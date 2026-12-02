@@ -27092,7 +27092,7 @@
   {
    "id": "u319",
    "side": "american",
-   "name": "319th Infantry, 159th Brigade, 80th Division (Cronkhite)",
+   "name": "319th Infantry, 160th Brigade, 80th Division (Cronkhite)",
    "short": "319th",
    "commander": "",
    "type": "infantry",
@@ -27275,7 +27275,7 @@
   {
    "id": "u320",
    "side": "american",
-   "name": "320th Infantry, 159th Brigade, 80th Division (Cronkhite)",
+   "name": "320th Infantry, 160th Brigade, 80th Division (Cronkhite)",
    "short": "320th",
    "commander": "",
    "type": "infantry",
@@ -27471,7 +27471,7 @@
   {
    "id": "u317",
    "side": "american",
-   "name": "317th Infantry, 160th Brigade, 80th Division (Cronkhite)",
+   "name": "317th Infantry, 159th Brigade, 80th Division (Cronkhite)",
    "short": "317th",
    "commander": "",
    "type": "infantry",
@@ -27639,7 +27639,7 @@
   {
    "id": "u318",
    "side": "american",
-   "name": "318th Infantry, 160th Brigade, 80th Division (Cronkhite); lent to the 4th Division on 29 September",
+   "name": "318th Infantry, 159th Brigade, 80th Division (Cronkhite); lent to the 4th Division on the evening of 26 September",
    "short": "318th",
    "commander": "",
    "type": "infantry",
@@ -40700,8 +40700,8 @@
   {
    "id": "gd1_f",
    "side": "german",
-   "name": "Guard Fusiliers, 1st Guard Division, Group Argonne",
-   "short": "Gd Fusiliers",
+   "name": "2nd Foot Guards, 1st Guard Division, Group Argonne",
+   "short": "2nd Foot Gds",
    "commander": "",
    "type": "infantry",
    "strength": 1000,
@@ -40871,8 +40871,8 @@
   {
    "id": "gd1_x",
    "side": "german",
-   "name": "A third regiment of the 1st Guard Division, Group Argonne",
-   "short": "1st Gd (3rd regt)",
+   "name": "4th Foot Guards, 1st Guard Division, Group Argonne",
+   "short": "4th Foot Gds",
    "commander": "",
    "type": "infantry",
    "strength": 1000,
@@ -44475,8 +44475,8 @@
   {
    "t": "1918-09-26 05:30",
    "title": "H hour",
-   "text": "H hour all along the front at 5.30, an hour before sunrise, in fog. In front of the 79th the barrage moves north in 100-metre bounds every four minutes; in front of the 91st, 100 yards every five. On the left the 35th's 138th goes round both flanks of the Butte de Vauquois, mine-cratered since 1915, while G Company mops up the hill. On the right the 33d crosses the Forges brook, 'a spongy shell-torn morass', on boards, and the 4th advances by compass. The army has 419 tanks and 840 aircraft.",
-   "narration": "H hour was at five-thirty all along the front, an hour before sunrise, in fog. Before the Seventy-ninth the barrage moved north in bounds of a hundred metres every four minutes; before the Ninety-first, a hundred yards every five. On the left the Hundred and Thirty-eighth, of the Thirty-fifth, went round both flanks of the Butte de Vauquois, mine-cratered since nineteen fifteen, while G Company mopped up the hill. On the right the Thirty-third crossed the Forges brook, 'a spongy shell-torn morass', upon boards, and the Fourth advanced by compass. The army had four hundred and nineteen tanks and eight hundred and forty aircraft.",
+   "text": "H hour all along the front at 5.30, an hour before sunrise, in fog. In front of the 79th the barrage moves north in 100-metre bounds every four minutes; in front of the 91st, 100 yards every five. On the left the 35th's 137th goes round the west of the Butte de Vauquois, mine-cratered since 1915, and the 138th round the east, while G Company of the 139th mops up the hill. On the right the 33d crosses the Forges brook, 'a spongy shell-torn morass', on boards, and the 4th advances by compass. The army has 419 tanks and 840 aircraft.",
+   "narration": "H hour was at five-thirty all along the front, an hour before sunrise, in fog. Before the Seventy-ninth the barrage moved north in bounds of a hundred metres every four minutes; before the Ninety-first, a hundred yards every five. On the left the Hundred and Thirty-seventh, of the Thirty-fifth, went round the west of the Butte de Vauquois, mine-cratered since nineteen fifteen, and the Hundred and Thirty-eighth round the east, while G Company of the Hundred and Thirty-ninth mopped up the hill. On the right the Thirty-third crossed the Forges brook, 'a spongy shell-torn morass', upon boards, and the Fourth advanced by compass. The army had four hundred and nineteen tanks and eight hundred and forty aircraft.",
    "at": [
     0,
     -4000
@@ -44631,8 +44631,8 @@
   {
    "t": "1918-09-27 15:30",
    "title": "The Bois de Beuge",
-   "text": "Word comes at 1.30 and 2.25 of a German counter-attack from Cierges; it never comes. The guns fire on the Bois de Beuge from 2.30 to 3.30, and the 313th's attack at 3.30 is halted in the open fields north of Montfaucon; at dusk it stops a kilometre north of the town. On the right the 4th's 39th broke at about 9.45 under fire from Hill 266 and fell back to the Bois de Septsarges, Lt. Col. William E. Holliday killed. This afternoon the 58th moves from Cuisy to Septsarges to guard the division's left.",
-   "narration": "Word came at one-thirty and at two twenty-five of a German counter-attack from Cierges; it never came. The guns fired upon the Bois de Beuge from two-thirty to three-thirty, and the attack of the Three Hundred and Thirteenth at three-thirty was halted in the open fields north of Montfaucon; at dusk it stopped a kilometre north of the town. On the right the Thirty-ninth, of the Fourth, had broken at about nine forty-five under fire from Hill two hundred and sixty-six, and fallen back to the Bois de Septsarges, Lieutenant Colonel William E. Holliday killed. That afternoon the Fifty-eighth moved from Cuisy to Septsarges to guard the division's left.",
+   "text": "Word comes at 1.30 and 2.25 of a German counter-attack from Cierges; it never comes. The guns fire on the Bois de Beuge from 2.30 to 3, and the 313th's attack at 3.30 is halted in the open fields north of Montfaucon; at dusk it stops a kilometre north of the town. On the right the 4th's 39th, going down the north slope of Hill 266, broke at about 9.45 under fire from the Bois des Ogons, the Bois de Fays and Nantillois, and fell back to the Bois de Septsarges, Lt. Col. William E. Holliday killed. This afternoon the 58th moves from Cuisy to Septsarges to guard the division's left.",
+   "narration": "Word came at one-thirty and at two twenty-five of a German counter-attack from Cierges; it never came. The guns fired upon the Bois de Beuge from two-thirty to three, and the attack of the Three Hundred and Thirteenth at three-thirty was halted in the open fields north of Montfaucon; at dusk it stopped a kilometre north of the town. On the right the Thirty-ninth, of the Fourth, going down the north slope of Hill two hundred and sixty-six, had broken at about nine forty-five under fire from the Bois des Ogons, the Bois de Fays and Nantillois, and fallen back to the Bois de Septsarges, Lieutenant Colonel William E. Holliday killed. That afternoon the Fifty-eighth moved from Cuisy to Septsarges to guard the division's left.",
    "at": [
     -300,
     2200
@@ -44696,8 +44696,8 @@
   {
    "t": "1918-09-28 14:00",
    "title": "The Bois des Ogons",
-   "text": "About two the 39th is stopped at the south edge of the Bois des Ogons, its Col. Bolles wounded; this morning the 47th cleared the Bois de Brieulles. On the left the 91st's 362nd went through Épinonville to Les Épinettes and the Bois de Cierges, and the 182nd Brigade took Sérieux Farm by noon. At six the 315th makes a second assault on the Bois des Ogons and Madeleine Farm, and a cold rain starts; the 79th's line is half a kilometre north of Nantillois. At eleven V Corps orders a seven o'clock advance 'regardless of cost'.",
-   "narration": "About two o'clock the Thirty-ninth was stopped at the south edge of the Bois des Ogons, its Colonel Bolles wounded; that morning the Forty-seventh had cleared the Bois de Brieulles. On the left the Three Hundred and Sixty-second, of the Ninety-first, had gone through Épinonville to Les Épinettes and the Bois de Cierges, and the Hundred and Eighty-second Brigade had taken Sérieux Farm by noon. At six the Three Hundred and Fifteenth made a second assault upon the Bois des Ogons and Madeleine Farm, and a cold rain began; the line of the Seventy-ninth was half a kilometre north of Nantillois. At eleven the Fifth Corps ordered an advance at seven o'clock, 'regardless of cost'.",
+   "text": "About two the 39th is stopped at the south edge of the Bois des Ogons, its Col. Bolles wounded; this morning the 47th fought its way to the north edge of the Bois de Brieulles. On the left the 91st's 361st went through Épinonville to Les Épinettes and the Bois de Cierges, and the 182nd Brigade took Sérieux Farm by noon. At six the 315th makes a second assault on the Bois des Ogons and Madeleine Farm, and a cold rain starts; the 79th's line is half a kilometre north of Nantillois. At eleven V Corps orders a seven o'clock advance 'regardless of cost'.",
+   "narration": "About two o'clock the Thirty-ninth was stopped at the south edge of the Bois des Ogons, its Colonel Bolles wounded; that morning the Forty-seventh had fought its way to the north edge of the Bois de Brieulles. On the left the Three Hundred and Sixty-first, of the Ninety-first, had gone through Épinonville to Les Épinettes and the Bois de Cierges, and the Hundred and Eighty-second Brigade had taken Sérieux Farm by noon. At six the Three Hundred and Fifteenth made a second assault upon the Bois des Ogons and Madeleine Farm, and a cold rain began; the line of the Seventy-ninth was half a kilometre north of Nantillois. At eleven the Fifth Corps ordered an advance at seven o'clock, 'regardless of cost'.",
    "at": [
     900,
     5300
@@ -44709,8 +44709,8 @@
   {
    "t": "1918-09-29 05:30",
    "title": "Exermont",
-   "text": "Sunday. The 35th's attack on Exermont: 'the barrage did not come'. Maj. Kalloch goes at 5.34 with about 125 men to the ravine west of Exermont and is back about eight. At 6.25 the 140th advances, and Lt. Sheahan's men and Capt. Rieger's battalion of the 139th take Exermont and dig in beyond it.",
-   "narration": "Sunday. In the Thirty-fifth's attack on Exermont, 'the barrage did not come'. Major Kalloch went at five thirty-four with about a hundred and twenty-five men to the ravine west of Exermont, and was back about eight. At six twenty-five the Hundred and Fortieth advanced, and Lieutenant Sheahan's men and Captain Rieger's battalion of the Hundred and Thirty-ninth took Exermont and dug in beyond it.",
+   "text": "Sunday. The 35th's attack on Exermont: 'the barrage did not come'. Maj. Kalloch goes at 5.34 with about 125 men to the ravine west of Exermont and is back about eight. At 6.25 the 140th advances, and Lt. Sheahan's 140th scouts and Maj. Rieger's battalion of the 139th take Exermont and dig in beyond it.",
+   "narration": "Sunday. In the Thirty-fifth's attack on Exermont, 'the barrage did not come'. Major Kalloch went at five thirty-four with about a hundred and twenty-five men to the ravine west of Exermont, and was back about eight. At six twenty-five the Hundred and Fortieth advanced, and Lieutenant Sheahan's scouts of the Hundred and Fortieth and Major Rieger's battalion of the Hundred and Thirty-ninth took Exermont and dug in beyond it.",
    "at": [
     -9700,
     2900
@@ -44735,8 +44735,8 @@
   {
    "t": "1918-09-29 11:00",
    "title": "The counter-attack",
-   "text": "About eleven the 5th Guard and 52nd Divisions counter-attack, and Traub orders Exermont given up: the division 'cannot advance beyond crest south of EXERMONT'. At noon the 110th Engineers' line of resistance is ordered and Rieger withdraws past Exermont; at Apremont the 28th beats off two German attacks. At dusk the 35th's infantry falls back to the Baulny ridge behind the engineers, who 'never went back a foot'. In the centre the 313th passes through the 316th at 2.15 and falls back to the Bois de Beuge at four, and by 2.45 some of the 315th's companies are at 50 per cent.",
-   "narration": "About eleven the Fifth Guard and Fifty-second Divisions counter-attacked, and Traub ordered Exermont given up: the division 'cannot advance beyond crest south of Exermont'. At noon the line of resistance of the Hundred and Tenth Engineers was ordered, and Rieger withdrew past Exermont; at Apremont the Twenty-eighth beat off two German attacks. At dusk the infantry of the Thirty-fifth fell back to the Baulny ridge, behind the engineers, who 'never went back a foot'. In the centre the Three Hundred and Thirteenth passed through the Three Hundred and Sixteenth at two-fifteen, and fell back to the Bois de Beuge at four; and by two forty-five some of the companies of the Three Hundred and Fifteenth were at fifty per cent.",
+   "text": "About eleven the 5th Guard and 52nd Divisions counter-attack, and Traub orders Exermont given up: the division 'cannot advance beyond crest south of EXERMONT'. At noon the 110th Engineers' line of resistance is ordered and Rieger withdraws past Exermont; at Apremont the 28th beats off two German attacks. At dusk the 35th's infantry falls back to the Baulny ridge behind the engineers, who 'never went back a foot'. In the centre the 313th has passed through the 316th by 12.30, and falls back to the Bois de Beuge at four, and by 2.45 some of the 315th's companies are at 50 per cent.",
+   "narration": "About eleven the Fifth Guard and Fifty-second Divisions counter-attacked, and Traub ordered Exermont given up: the division 'cannot advance beyond crest south of Exermont'. At noon the line of resistance of the Hundred and Tenth Engineers was ordered, and Rieger withdrew past Exermont; at Apremont the Twenty-eighth beat off two German attacks. At dusk the infantry of the Thirty-fifth fell back to the Baulny ridge, behind the engineers, who 'never went back a foot'. In the centre the Three Hundred and Thirteenth had passed through the Three Hundred and Sixteenth by twelve-thirty, and fell back to the Bois de Beuge at four; and by two forty-five some of the companies of the Three Hundred and Fifteenth were at fifty per cent.",
    "at": [
     -9600,
     2200
@@ -44820,6 +44820,7 @@
   "<a href='https://archive.org/details/historyofseventy0079th' target='_blank'><i>History of the Seventy-ninth Division, A.E.F.</i></a> (1922), chapter III, written from the division's message files: the clock of Montfaucon and Nantillois. Clair Kenamore, <a href='https://archive.org/details/fromvauquoishill00kena' target='_blank'><i>From Vauquois Hill to Exermont</i></a> (1919): the 35th Division's messages and losses.",
   "Christian A. Bach and Henry Noble Hall, <a href='https://archive.org/details/fourthdivisioni00hallgoog' target='_blank'><i>The Fourth Division</i></a> (1920), and <a href='https://archive.org/details/storyof91stdivis0091st' target='_blank'><i>The Story of the 91st Division</i></a> (1919): the 4th from Hill 304 to the Bois des Ogons, the 91st to Gesnes.",
   "War Department, <i>Histories of Two Hundred and Fifty-one Divisions of the German Army</i> (1920), for the 1st Guard, 5th Guard, 2nd Landwehr, 5th Bavarian Reserve and 7th Reserve Divisions; German Wikipedia for the 7th Reserve's regiments; English Wikipedia's 'Meuse-Argonne offensive' for the 117th's strength, the 5th Guard and 52nd at Exermont and the campaign's totals. Daylight-saving dates from timeanddate.com.",
+  "American Battle Monuments Commission, <i>80th Division Summary of Operations</i> (1944), pp. 20-22: the 160th Brigade (319th, 320th) leading, the 159th (317th, 318th), and the 318th ordered to the 4th Division at 5.45 p.m. on 26 September. War Department, <i>Histories of Two Hundred and Fifty-One Divisions of the German Army</i> (1920), p. 18: the 1st Guard Division's 1st, 2nd and 4th Foot Guards.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 32.5 m; a surface model, so woods and the rebuilt villages stand a few metres proud. Roads, the Meuse, the Aire, the Forges brook, the woods and the places: OpenStreetMap contributors (ODbL), Overpass API, bbox 49.1437,4.9542,49.3863,5.3258, fetched 2026-11-27. Sunrise 6.30 and sunset 6.31 on the 26th from the NOAA formulae.",
   "What is reconstructed: each day's front line and the German positions are traced off CMH's sketch maps, good to about 500 m; the woods' names, Hill 274, Madeleine Farm, Éclisfontaine and Le Chêne Tondu are placed from the maps and the histories, 300 to 500 m out, and labelled 'about here'. Sérieux, Tronsol and Grange aux Bois farms, the Bois de Sachet, Hills 266, 280 and 295 and the Moulin de l'Étanche are not placed. Every American regiment is drawn as 3,000 men and every German regiment as 1,000; the losses between the recorded figures, and the 28th's and the 2nd Landwehr's, are inferred. Inferred too: which brigade led in the 33d, 80th, 37th and 28th, every division's frontage, the boundaries between the German divisions, the German units' places after the first position, and the hours and roads of the reliefs on 30 September. The 2nd Landwehr's regiments are not named in the sources read; the regiments of the 117th, 37th and 52nd Divisions and of the 1st Guard are from general knowledge and unverified, and the 1st Guard's third regiment is left unnamed because the 3rd Foot Guards served in the 5th Guard. The tanks are split into units by inference from CMH's totals, the 200 French tanks with V Corps as four groups of 50, one behind each division or brigade. Each group is drawn as companies of 14 to 17 tanks, a tank every 50 m in line; the company sizes are inferred. The 77th Division in the Argonne, the French Fourth Army and the German guns east of the Meuse are off the map or not drawn."
  ],
