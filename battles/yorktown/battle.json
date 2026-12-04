@@ -5270,7 +5270,8 @@
   {
    "t": "1781-09-28 12:30",
    "title": "The march from Williamsburg",
-   "text": "At five in the morning of 28 September the allied army, 8,000 Americans and 7,800 French, leaves Williamsburg. The Continentals take the right fork for the Hampton road, the French the left. About noon the van meets British pickets two miles from the works; Tarleton's cavalry trades a few cannon shots on the Moore House side and pulls back at sunset.",
+   "text": "At five in the morning of 28 September the allied army, 8,000 Americans and 7,800 French, leaves Williamsburg. The Continentals take the right fork for the Hampton road, the French the left. About noon the van meets British pickets two miles from the works; French field guns fire a few shots at Tarleton's cavalry, which pulls back at sunset to the Moore House.",
+   "narration": "At five o'clock in the morning of the twenty-eighth of September the allied army, eight thousand Americans and seven thousand eight hundred French, left Williamsburg. The Continentals took the right fork for the Hampton road, and the French the left. About noon the van came upon the British pickets two miles from the works; whereupon the French field pieces fired a few cannon shot at Tarleton's cavalry, which drew off at sunset to the Moore House.",
    "at": [
     -800,
     -600
@@ -5281,6 +5282,7 @@
    "t": "1781-09-28 15:30",
    "title": "The investment",
    "text": "By nightfall the army lies on its arms in a half-circle from the York above the town to Wormley Creek below it: Americans on the right, French on the left, Beaverdam Creek between them. Cornwallis holds an outer line on the high ground between the creeks and the inner works around the town. He has 8,000 men, 65 guns in the works, and Clinton's promise of a relief fleet.",
+   "narration": "By nightfall the army lay upon its arms in a half-circle, from the York above the town to Wormley Creek below it; the Americans upon the right, the French upon the left, and Beaverdam Creek between them. Cornwallis held an outer line upon the high ground between the creeks, and the inner works about the town. He had eight thousand men, sixty-five guns in the works, and Clinton's promise of a relief fleet.",
    "at": [
     -300,
     -800
@@ -5291,6 +5293,7 @@
    "t": "1781-09-29 10:00",
    "title": "Skirmishing",
    "text": "The American wing shifts right and camps east of Beaverdam Creek within cannon shot; riflemen trade fire with the Ansbach pickets at Pigeon Hill. That night Cornwallis, trusting Clinton's letter that help will sail about 5 October, abandons his outer works and pulls everything inside the town line except the Fusiliers' Redoubt and Redoubts 9 and 10.",
+   "narration": "The American wing shifted to the right, and encamped east of Beaverdam Creek within cannon shot; whilst the riflemen exchanged fire with the Ansbach pickets at Pigeon Hill. That night Cornwallis, trusting to Clinton's letter that help would sail about the fifth of October, abandoned his outer works, and drew everything within the town line, saving only the Fusiliers' Redoubt and Redoubts nine and ten.",
    "at": [
     -500,
     -500
@@ -5301,6 +5304,7 @@
    "t": "1781-09-30 08:30",
    "title": "The outer works taken",
    "text": "At first light the empty redoubts are found. Bourbonnais grenadiers and Deux-Ponts chasseurs occupy the Pigeon Quarter works, Lafayette's light infantry the field work on the Hampton road. Saint-Simon's volunteers drive in the pickets before the Fusiliers' Redoubt and are thrown back. Colonel Scammell, reconnoitring, is shot after surrendering and dies at Williamsburg.",
+   "narration": "At first light the redoubts were found empty. The grenadiers of Bourbonnais and the chasseurs of Deux-Ponts took possession of the Pigeon Quarter works, and Lafayette's light infantry of the field work upon the Hampton road. Saint-Simon's volunteers drove in the pickets before the Fusiliers' Redoubt, and were thrown back. Colonel Scammell, whilst reconnoitring, was shot after he had surrendered, and died at Williamsburg.",
    "at": [
     -900,
     -300
@@ -5311,6 +5315,7 @@
    "t": "1781-10-01 08:00",
    "title": "Gabions and fascines",
    "text": "For six days a third of the army cuts stakes and weaves gabions and fascines, 6,000 stakes, 2,000 fascines and 600 gabions, while the siege train comes up by ox team from Trebell's Landing on the James. The British fire three hundred shot a day and kill a man or two. On 3 October at Gloucester, Lauzun's hussars unhorse Tarleton and shut the garrison inside its lines.",
+   "narration": "For the space of six days a third of the army was employed in cutting stakes and weaving gabions and fascines, six thousand stakes, two thousand fascines and six hundred gabions; whilst the siege train came up by ox team from Trebell's Landing upon the James. The British fired three hundred shot a day, and killed a man or two. Upon the third of October, at Gloucester, Lauzun's hussars unhorsed Tarleton, and shut the garrison within its lines.",
    "at": [
     -400,
     -1200
@@ -5321,6 +5326,7 @@
    "t": "1781-10-06 20:00",
    "title": "The first parallel",
    "text": "On a dark, wet night 1,500 men dig while 2,800 stand to arms. Washington strikes the first pickaxe. The Touraine regiment makes a false attack on the upper river that draws the British fire. By dawn a trench 2,000 yards long, 600 to 800 yards from the works, covers the diggers, and the enemy, Washington writes, were totally ignorant of our labour until daylight.",
+   "narration": "Upon a dark and wet night fifteen hundred men dug, whilst twenty-eight hundred stood to arms; and Washington struck the first pickaxe. The Touraine regiment made a false attack upon the upper river, which drew the British fire. By dawn a trench two thousand yards long, six hundred to eight hundred yards from the works, covered the diggers; and, as Washington wrote, the British were totally ignorant of their labour until daylight.",
    "at": [
     100,
     -650
@@ -5331,6 +5337,7 @@
    "t": "1781-10-07 08:00",
    "title": "Batteries",
    "text": "Two days to finish the parallel, its four redoubts and the batteries, and to drag in the guns. The trenches are relieved every twenty-four hours, the Americans by division, the French by two regiments at a time.",
+   "narration": "Two days were spent in finishing the parallel, its four redoubts and the batteries, and in dragging in the guns. The trenches were relieved every twenty-four hours; the Americans by division, and the French by two regiments at a time.",
    "at": [
     300,
     -600
@@ -5341,6 +5348,7 @@
    "t": "1781-10-09 15:00",
    "title": "The guns open",
    "text": "At three in the afternoon of 9 October the French battery on the far left opens on the Fusiliers' Redoubt and the ships. At five Washington puts the match to the first gun of the Grand American Battery on the right. By morning the British have pulled their pieces back from the embrasures.",
+   "narration": "At three o'clock in the afternoon of the ninth of October the French battery upon the far left opened upon the Fusiliers' Redoubt and the ships. At five Washington put the match to the first gun of the Grand American Battery upon the right; and by morning the British had drawn their pieces back from the embrasures.",
    "at": [
     -600,
     200
@@ -5352,6 +5360,8 @@
    "t": "1781-10-10 06:30",
    "title": "Bombardment",
    "text": "The Grand French Battery and Machin's battery open at daylight: fifty-two allied guns and mortars by the 11th, firing round the clock. The British reply falls to six shots an hour. Cornwallis moves his headquarters from the Nelson house to a cave in the bluff. That night French hot shot sets the 44-gun Charon ablaze with two transports.",
+   "narration": "The Grand French Battery and Machin's battery opened at daylight; fifty-two allied guns and mortars by the eleventh, firing night and day. The British reply fell to six shots an hour. Cornwallis removed his headquarters from the Nelson house to a cave in the bluff; and that night French hot shot set the Charon, of forty-four guns, ablaze, with two transports.",
+   "joined": true,
    "at": [
     0,
     -200
@@ -5362,6 +5372,8 @@
    "t": "1781-10-11 20:00",
    "title": "The second parallel",
    "text": "Steuben's division and the G\u00e2tinais and Deux-Ponts regiments open the second parallel 300 yards from the works, 750 yards long by morning. It cannot reach the river: Redoubts 9 and 10 stand in the way and enfilade its right. For three days the guns batter their abatis.",
+   "narration": "Steuben's division, with the G\u00e2tinais and Deux-Ponts regiments, opened the second parallel three hundred yards from the works, seven hundred and fifty yards long by morning. It could not reach the river, for Redoubts nine and ten stood in the way and enfiladed its right; and for three days the guns battered their abatis.",
+   "joined": true,
    "at": [
     100,
     -350
@@ -5372,6 +5384,7 @@
    "t": "1781-10-14 19:50",
    "title": "The night of 14 October",
    "text": "Moonless. Four hundred French under Deux-Ponts form against Redoubt 9, four hundred Americans under Hamilton against Redoubt 10, muskets unloaded, bayonets fixed. Diversions are fired at the Fusiliers' Redoubt and at Gloucester. At eight o'clock six shells rise from the batteries: the signal.",
+   "narration": "The night was moonless. Four hundred French under Deux-Ponts formed against Redoubt nine, and four hundred Americans under Hamilton against Redoubt ten, their muskets unloaded and bayonets fixed. Diversions were fired at the Fusiliers' Redoubt and at Gloucester; and at eight o'clock six shells rose from the batteries, which was the signal.",
    "at": [
     580,
     -150
@@ -5383,6 +5396,8 @@
    "t": "1781-10-14 20:00",
    "title": "Redoubts 9 and 10",
    "text": "Hamilton's men go through the abatis without waiting for the sappers and are over the parapet in ten minutes; Laurens's party comes round behind and takes Major Campbell. The French halt at the abatis under fire while the carpenters cut, then charge: seven minutes of fighting and the Hessians throw down their arms. Nine Americans and fifteen French are killed; the redoubts cost Cornwallis eighteen dead and seventy-three prisoners.",
+   "narration": "Hamilton's men went through the abatis without waiting for the sappers, and were over the parapet in ten minutes; whilst Laurens's party came round behind, and took Major Campbell. The French halted at the abatis under fire whilst the carpenters cut, and then charged; and after seven minutes of fighting the Hessians threw down their arms. Nine Americans and fifteen French were killed; and the redoubts cost Cornwallis eighteen dead and seventy-three prisoners.",
+   "joined": true,
    "at": [
     590,
     -70
@@ -5394,6 +5409,7 @@
    "t": "1781-10-15 06:00",
    "title": "To the river",
    "text": "Overnight the parallel is dug through both redoubts to the bluff, and by evening howitzers in them fire into the town from 300 yards. Cornwallis writes to Clinton that the safety of the place is so precarious that he cannot recommend the fleet and army should run great risk to save him.",
+   "narration": "In the night the parallel was dug through both redoubts to the bluff; and by evening howitzers within them fired into the town from three hundred yards. Cornwallis wrote to Clinton that the safety of the place was so precarious that he could not recommend that the fleet and army should run great risk to save him.",
    "at": [
     450,
     -200
@@ -5404,6 +5420,7 @@
    "t": "1781-10-16 03:45",
    "title": "The sortie",
    "text": "Before dawn on the 16th Abercrombie leads 350 Guards, grenadiers and light infantry out of the Hornwork against the junction of the parallels. They spike four French guns and two American with bayonet points and are driven out by Noailles's grenadiers crying Vive le Roi. The spikes are drilled out and the guns are firing again by noon.",
+   "narration": "Before dawn upon the sixteenth Abercrombie led three hundred and fifty Guards, grenadiers and light infantry out of the Hornwork against the junction of the parallels. They spiked four French guns and two American with the points of their bayonets, and were driven out by the grenadiers of Noailles, crying 'Vive le Roi'. The spikes were drilled out, and the guns were firing again by noon.",
    "at": [
     0,
     -380
@@ -5415,6 +5432,7 @@
    "t": "1781-10-16 22:00",
    "title": "The boats",
    "text": "Cornwallis's last throw: sixteen boats to carry the fit men over to Gloucester, break through Choisy, and march for New York. The light infantry, most of the Guards and the 23rd cross before midnight. Then the weather changes from moderate and calm to a most violent storm of wind and rain and drives the second trip down the river.",
+   "narration": "Cornwallis now made his last throw; sixteen boats were to carry the fit men over to Gloucester, to break through Choisy, and to march for New York. The light infantry, most of the Guards and the Twenty-third crossed before midnight. Then the weather changed from moderate and calm to a most violent storm of wind and rain, and drove the second trip down the river.",
    "at": [
     50,
     1000
@@ -5425,6 +5443,7 @@
    "t": "1781-10-17 02:00",
    "title": "The storm",
    "text": "At two in the morning the wind moderates. Cornwallis calls the troops back; the boats return after daybreak under fire from the batteries and the detachment is in the lines again by noon. A hundred allied pieces are now in action, the fraises are falling and breaches have begun.",
+   "narration": "At two in the morning the wind moderated. Cornwallis called the troops back; the boats returned after daybreak under fire from the batteries, and the detachment was in the lines again by noon. A hundred allied pieces were now in action; the fraises were falling, and breaches were begun.",
    "at": [
     50,
     800
@@ -5436,6 +5455,8 @@
    "t": "1781-10-17 10:00",
    "title": "The drummer",
    "text": "At ten o'clock on 17 October a drummer in red mounts the Hornwork parapet and beats a parley, and an officer comes out with a flag. Cornwallis asks for twenty-four hours and commissioners to meet at Mr Moore's house. Washington gives him two hours to put his proposals in writing. The guns stop in the afternoon.",
+   "narration": "At ten o'clock on the seventeenth of October a drummer in red mounted the Hornwork parapet and beat a parley, and an officer came out with a flag. Cornwallis asked for twenty-four hours, and for commissioners to meet at Mr Moore's house; Washington allowed him two hours to put his proposals in writing. In the afternoon the guns stopped.",
+   "joined": true,
    "at": [
     -110,
     0
@@ -5447,6 +5468,7 @@
    "t": "1781-10-18 12:00",
    "title": "The Moore House",
    "text": "Dundas and Ross for the British, Noailles and Laurens for the allies, sit all afternoon and into the night at the Moore House. The terms are those Cornwallis's army gave Lincoln at Charleston: the garrison marches out with colours cased and the band may not play an American or French march.",
+   "narration": "Dundas and Ross for the British, and Noailles and Laurens for the allies, sat all the afternoon and into the night at the Moore House. The terms were those that Cornwallis's army had given Lincoln at Charleston; the garrison should march out with colours cased, and the band might not play an American or a French march.",
    "at": [
     1692,
     -806
@@ -5457,6 +5479,8 @@
    "t": "1781-10-19 11:30",
    "title": "19 October 1781",
    "text": "The articles are signed in the trenches at eleven. At noon two redoubts on the British left are handed over, one to Butler's Americans, one to Laval's French. The allied army forms along the Hampton road for over a mile, Americans on the east side, French on the west.",
+   "narration": "The articles were signed in the trenches at eleven o'clock. At noon two redoubts upon the British left were delivered up, the one to Butler's Americans, the other to Laval's French; and the allied army formed along the Hampton road for upwards of a mile, the Americans upon the east side, and the French upon the west.",
+   "joined": true,
    "at": [
     -120,
     -1500
@@ -5467,6 +5491,7 @@
    "t": "1781-10-19 14:00",
    "title": "The world turned upside down",
    "text": "At two o'clock the garrison marches out under O'Hara, Cornwallis pleading illness, drums beating a British march. O'Hara offers his sword to Rochambeau, who points him to Washington, who points him to Lincoln. In the field at the end of the road 7,247 soldiers and 840 seamen ground their arms. At three the Gloucester garrison does the same before Choisy.",
+   "narration": "At two o'clock the garrison marched out under O'Hara, Cornwallis pleading illness, the drums beating a British march. O'Hara offered his sword to Rochambeau, who directed him to Washington, who directed him to Lincoln. In the field at the end of the road seven thousand two hundred and forty-seven soldiers and eight hundred and forty seamen grounded their arms; and at three o'clock the Gloucester garrison did the same before Choisy.",
    "at": [
     -60,
     -1700
@@ -5479,6 +5504,7 @@
    "t": "1781-10-19 16:45",
    "title": "After",
    "text": "The prisoners march back into the town and set off for Winchester and Frederick two days later. The siege cost the British 156 killed and 326 wounded, the allies about 88 killed and 300 wounded. Clinton's fleet with 7,000 men sails from New York the same day and turns back at the Chesapeake. The war in America is, in effect, over.",
+   "narration": "The prisoners marched back into the town, and two days later set off for Winchester and Frederick. The siege cost the British one hundred and fifty-six killed and three hundred and twenty-six wounded, and the allies about eighty-eight killed and three hundred wounded. Clinton's fleet, with seven thousand men, sailed from New York the same day, and turned back at the Chesapeake. The war in America was, in effect, over.",
    "at": [
     -100,
     -400

@@ -134,8 +134,30 @@ events = [
     ("14:55", "The Guards and the 2nd Maryland", "Stuart's 2nd Guards reach the cleared ground by the courthouse and find the 2nd Maryland, raw recruits, trying to wheel to meet them. One volley and a charge break the Marylanders and take Singleton's guns.", [800, 215], 600),
     ("15:04", "Howard wheels the 1st Maryland", "Gunby and Howard swing the 1st Maryland onto the Guards' flank and fire so close that the muzzle flashes meet. Washington's dragoons come in from the rear. Stuart is killed, the guns are retaken, and the Guards are driven back into the field under grape from their own three-pounders.", [810, 250], 500),
     ("15:21", "Greene decides", "The 71st and the 23rd come up into the clearing and Webster drives at Hawes again. With his left broken and the British gaining on his right, Greene orders a retreat. Green's Virginians cover it. The four guns, their horses dead, are left behind.", [820, 320], 900),
-    ("15:40", "Another such victory", "The Americans go north by the Reedy Fork road and are followed only three miles. Cornwallis holds the field with 532 men killed or wounded, a quarter of his army, the Guards above half. It rains all night on the wounded. Greene lost 79 killed and 185 wounded; most of the militia went home.", [850, 600], 1400),
+    ("15:40", "Another such victory", "The Americans go north by the Reedy Fork road and are followed only three miles. Cornwallis holds the field with 532 men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rains all night on the wounded. Greene lost 79 killed and 185 wounded; most of the militia went home.", [850, 600], 1400),
 ]
+# Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
+# officer's letter or dispatch of the 1780s, numbers written as they are said.
+# Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
+# its chapter). Their title and caption wait with it; the map does not.
+JOINED = set()
+# Chapters whose script is cut to fit its time on screen: it may leave a fact out, never add one.
+BRIEF = set()
+
+NARRATION = {
+    "Two armies on the Salisbury road": "At dawn Lee's Legion and Campbell's riflemen had met Tarleton at New Garden Meeting House, four miles to the south-west, and fallen back fighting. Greene's four thousand four hundred men waited in three lines astride the road, whilst Cornwallis's nineteen hundred regulars came on without breakfast.",
+    "The head of the column": "The British came down the hill, across Little Horsepen Creek, and up toward the Hoskins farm; upon which Singleton's two six-pounders opened upon the road. Macleod's guns answered, and for the space of twenty minutes the guns dueled, whilst Cornwallis deployed: Leslie upon the right, Webster upon the left, and the Guards in reserve.",
+    "Across the fields": "The Twenty-third and the Seventy-first climbed the fence into four hundred yards of wet ploughed ground. Behind the far fence the North Carolina militia had been asked for two volleys, and no more.",
+    "The first line": "At forty yards the militia fired; the British returned a volley, and went in with the bayonet. The North Carolinians ran, the most part of them straight through the Virginians toward the courthouse, and so on home. Upon the flanks the riflemen stood their ground; and the British line began to split in three.",
+    "The second line": "Three hundred yards on, in woods thick with underbrush, the Virginia militia fought from tree to tree. The Twenty-third and the Guards grenadiers pressed Lawson, whilst the Seventy-first and the Second Guards pressed Stevens; and Cornwallis had his horse shot under him.",
+    "The separate fight": "Upon the American left, Lee and Campbell drew the First Guards and the Hessians half a mile south into the woods, and away from the main battle; and Stuart's Virginians struck the Guards in the flank, before von Bose came up to save them.",
+    "Webster goes in alone": "The Thirty-third, with the jägers and the light company of the Guards, crossed the vale and climbed against the American right, before the rest of the army was come up. The First Maryland and Hawes's Virginians shattered it with their volleys; and Webster, shot through the knee, drew back across the ravine.",
+    "The Guards and the 2nd Maryland": "Stuart's Second Guards reached the cleared ground by the courthouse, and there found the Second Maryland, raw recruits, attempting to wheel and meet them. One volley and a charge broke the Marylanders, and took Singleton's guns.",
+    "Howard wheels the 1st Maryland": "Gunby and Howard swung the First Maryland upon the flank of the Guards, and fired so close that the flashes of the muzzles met; whilst Washington's dragoons came in from the rear. Stuart was killed; the guns were retaken; and the Guards were driven back into the field under grape from their own three-pounders.",
+    "Greene decides": "The Seventy-first and the Twenty-third came up into the clearing, and Webster drove at Hawes once more. His left being broken, and the British gaining upon his right, Greene ordered a retreat, which Green's Virginians covered; and the four guns, their horses dead, were left behind.",
+    "Another such victory": "The Americans went north by the Reedy Fork road, and were followed only three miles. Cornwallis held the field with five hundred and thirty-two men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rained all night on the wounded. Greene lost seventy-nine killed and a hundred and eighty-five wounded; most of the militia went home.",
+}
+assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 battle = dict(
     id="guilford", name="Battle of Guilford Courthouse", date="1781-03-15", dateText="15 March 1781", place="Guilford Courthouse, North Carolina",
     origin=dict(lat=36.1320, lon=-79.8450), extent=3000, start="12:30", end="16:15", speed=20, menPerDot=10,
@@ -153,7 +175,7 @@ battle = dict(
               dict(name="Hunting Creek", at=[660, 560], rot=45), dict(name="Guilford Courthouse", at=[863, 295]), dict(name="Greene monument (1915)", at=[49, 2]), dict(name="Visitor Center", at=[-116, -120]),
               dict(name="Cavalry monument", at=[492, 160]), dict(name="the knoll in Country Park: the separate fight ends here", at=[450, -1060])],
     units=units,
-    events=[dict(t=t, title=a, text=b, at=at, view=v) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v) for t, a, b, at, v in events],
     outcome={"result": "British victory, at heavy cost", "losses": [["american", "79 killed, 185 wounded; over a thousand militia missing, most of them gone home."], ["british", "93 killed, 413 wounded, 26 missing: a quarter of the army."]], "note": "Cornwallis held the field but could not stay in it. He marched for Wilmington, then Virginia."},
     sources=[
         "Lawrence E. Babits and Joshua B. Howard, <i>Long, Obstinate, and Bloody: The Battle of Guilford Courthouse</i> (UNC Press, 2009), read through the NPS Historic Resource Study (2017), which cites it page by page: the third line on the courthouse rise, the fences and fields, the sequence at the third line.",

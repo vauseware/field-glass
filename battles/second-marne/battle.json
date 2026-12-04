@@ -17559,6 +17559,7 @@
    "t": "00:00",
    "title": "Midnight on the Marne",
    "text": "The US 3rd Division, Major General Joseph T. Dickman, holds the south bank of the Marne east of Ch\u00e2teau-Thierry. Here the 38th Infantry, Colonel Ulysses G. McAlexander, holds from M\u00e9zy station to the river 600 metres west of Varennes and the Surmelin valley behind it; the 30th from M\u00e9zy to Fossoy; the 7th beyond. Each has outposts on the river and the railway, the Aqueduct Line on the slope and the Woods Line on the plateau, in rifle pits and shallow trenches. On the right the French 125th Division holds the Jaulgonne loop, with four companies of the US 28th Division in its railway trenches. The French learned the date on 11 July and the hour from prisoners taken on the evening of the 14th. At 11.45 p.m. the American guns opened a counter-preparation on the river and the roads to it, for half an hour.",
+   "narration": "The American Third Division, Major General Joseph T. Dickman commanding, held the south bank of the Marne east of Ch\u00e2teau-Thierry. Here the Thirty-eighth Infantry, Colonel Ulysses G. McAlexander, held from M\u00e9zy station to the river six hundred metres west of Varennes, and the Surmelin valley behind it; the Thirtieth from M\u00e9zy to Fossoy; the Seventh beyond. Each had its outposts on the river and the railway, the Aqueduct Line on the slope and the Woods Line on the plateau, in rifle pits and shallow trenches. On the right the French One Hundred and Twenty-fifth Division held the Jaulgonne loop, with four companies of the American Twenty-eighth Division in its railway trenches. The French had learned the date on the eleventh of July, and the hour from prisoners taken on the evening of the fourteenth. At eleven forty-five that night the American guns had opened a counter-preparation upon the river and the roads to it, for half an hour.",
    "at": [
     0,
     0
@@ -17571,6 +17572,8 @@
    "t": "00:10",
    "title": "Ten past midnight",
    "text": "At 12.10 the German guns open, as scheduled; prisoners will speak of eighty-four batteries on the Surmelin valley. Rapid fire runs until about 1.55, then a moderately heavy schedule, with tear and sneezing gas on the forward areas and lethal gas on the supports and reserves. The 38th has its masks on by 12.15 and goes to slit trench and splinter-proof; its river platoons, 50 yards from the enemy, are untouched. The 30th's 2nd Battalion is caught at the south edge of the Bois d'Aigremont on its way to relieve the 1st, and the 7th has two battalions in one battalion's shelter. On the north bank the counter-preparation has caught a battalion of the 398th in the open and dispersed over half of it.",
+   "narration": "At twelve ten the German guns opened; prisoners were to speak of eighty-four batteries. Rapid fire ran until about one fifty-five, with gas upon the forward areas and the supports. The Thirty-eighth had its masks on by twelve fifteen. On the north bank the counter-preparation had caught a battalion of the Three Hundred and Ninety-eighth in the open, and dispersed over half of it.",
+   "brief": true,
    "at": [
     0,
     0
@@ -17583,18 +17586,22 @@
    "t": "01:50",
    "title": "Boats and footbridges",
    "text": "At 1.50 the Germans begin building bridges and ferries. About two there is a sudden increase of machine-gun and rifle fire along the river, and at 2.10 the first German infantry set foot on the south bank. They come down to the river in the dark at five places: the 398th opposite Company B, 30th; the 6th Grenadiers both sides of M\u00e9zy; the 5th Grenadiers at the Jaulgonne loop; the 175th over its east side; the 128th against the French. The 5th Grenadiers' I Battalion is caught on the narrow path down to the river and leaves its pontoons 100 metres short of the Marne; Companies E and H beat off and destroy the boats, H more than twenty boat loads. The crossing places are drawn about here.",
+   "narration": "At one fifty the Germans began building bridges and ferries. About two there was a sudden increase of machine-gun and rifle fire along the river, and at two ten the first German infantry set foot on the south bank. They came down to the river in the dark at five places: the Three Hundred and Ninety-eighth opposite Company B of the Thirtieth; the Sixth Grenadiers on both sides of M\u00e9zy; the Fifth Grenadiers at the Jaulgonne loop; the Hundred and Seventy-fifth over its east side; the Hundred and Twenty-eighth against the French. The First Battalion of the Fifth Grenadiers was caught on the narrow path down to the river, and left its pontoons a hundred metres short of the Marne; Companies E and H beat off and destroyed the boats, H more than twenty boat loads. The crossing places are drawn about here.",
+   "joined": true,
    "at": [
     -500,
     2000
    ],
    "view": 6500,
-   "speed": 120,
+   "speed": 60,
    "when": "1.50 a.m."
   },
   {
    "t": "02:40",
    "title": "The grenadiers at M\u00e9zy",
    "text": "Grenadier Regiment 6 crosses on both sides of M\u00e9zy, on the front of Company G, 38th, and Company C, 30th, in boats and on a light floating footbridge before Company G. It is on the south bank by 2.40 and takes most of M\u00e9zy before dawn. Company G has one platoon of its four on the river bank, and Companies H and E two each; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, is killed or put out of action to a man. At three McAlexander tells the brigade: 'No rifle fire thus far. Hvy. shelling from midnight on. All wire communications cut.' By 3.30 the grenadiers lie at the foot of the railway fill east of the station. Company G's second platoon, Lieutenant Mercer M. Phillips, killed, is fought out to a man; its third and fourth hold the forward edge.",
+   "narration": "Grenadier Regiment Six crossed on both sides of M\u00e9zy, upon the front of Company G, Thirty-eighth, and Company C, Thirtieth, in boats and upon a light floating footbridge before Company G. It was on the south bank by two forty, and took most of M\u00e9zy before dawn. Company G had one platoon of its four on the river bank, and Companies H and E two each; the map draws them on the railway. Company G's river platoon, Lieutenant David C. Calkins, was killed or put out of action to a man. At three o'clock McAlexander told the brigade: 'No rifle fire thus far. Heavy shelling from midnight on. All wire communications cut.' By three-thirty the grenadiers lay at the foot of the railway fill east of the station. Company G's second platoon, under Lieutenant Mercer M. Phillips, who was killed, was fought out to a man; its third and fourth held the forward edge.",
+   "joined": true,
    "at": [
     -900,
     1600
@@ -17607,18 +17614,21 @@
    "t": "03:50",
    "title": "The barrage moves",
    "text": "At 3.50 the German rolling barrage starts from the railway, 100 metres in three minutes. Only the 175th is ready to follow it, and the 6th Grenadiers lose it. Company E's flank had touched the French 131st until four; now the French fall back. At four the I Battalion of the 47th crosses on its bridge at the east end of the Mont-Saint-P\u00e8re island. Company C, 30th, stops it 200 metres south of the river, and the survivors go back to the north bank. Its III Battalion, sent to a ferry west of M\u00e9zy, never reaches it: machine guns at M\u00e9zy and the ruined bridge scatter it in the woods north of Chart\u00e8ves.",
+   "narration": "At three fifty the German rolling barrage started from the railway, a hundred metres in three minutes. Only the Hundred and Seventy-fifth was ready to follow it, and the Sixth Grenadiers lost it. Company E's flank had touched the French Hundred and Thirty-first until four; now the French fell back. At four the First Battalion of the Forty-seventh crossed on its bridge at the east end of the Mont-Saint-P\u00e8re island. Company C, Thirtieth, stopped it two hundred metres south of the river, and the survivors went back to the north bank. Its Third Battalion, sent to a ferry west of M\u00e9zy, never reached it: machine guns at M\u00e9zy and the ruined bridge scattered it in the woods north of Chart\u00e8ves.",
+   "joined": true,
    "at": [
     -1600,
     1500
    ],
    "view": 4000,
-   "speed": 60,
+   "speed": 30,
    "when": "3.50 a.m."
   },
   {
    "t": "04:15",
    "title": "Companies G and H",
    "text": "At 4.15 Companies G and H counter-attack the grenadiers and drive them back across the river; the remnants reach the north bank at five. Platoons of H go toward M\u00e9zy and come back with 42 prisoners. Captain Jesse W. Wooldridge's sweep between the railway and the river drives 185 over the line, and Sergeant Nunley's from the right brings in 76. From 4.15 the American guns fire again by quarter-hours until broad daylight. Company G loses half its men this day.",
+   "narration": "At four fifteen Companies G and H counter-attacked the grenadiers and drove them back over the river; the remnants reached the north bank at five. Platoons of H went toward M\u00e9zy and came back with forty-two prisoners. Captain Jesse W. Wooldridge's sweep between the railway and the river drove a hundred and eighty-five over the line; Sergeant Nunley's from the right brought in seventy-six. From four fifteen the American guns fired again by quarter-hours until broad daylight. Company G lost half its men that day.",
    "at": [
     -700,
     1500
@@ -17631,30 +17641,36 @@
    "t": "04:30",
    "title": "Behind Company E",
    "text": "At four the 5th Grenadiers' Fusilier Battalion, over in two pontoons below Jaulgonne and through Varennes station after a short fight, comes along the road round the foot of the hill east of Moulins, behind Company E, with the II Battalion after it. At 4.30 Company F, Captain Thomas C. Reid, goes down the hill to meet them, Lieutenant Ralph Eberlin and then Lieutenant Carl C. Cramer leading the bayonet charges, and after several counter-attacks holds the hillside. Kurt Hesse of the 5th Grenadiers saw them come: 'in the high grain field, one can see storm columns advance, dressed in brown - Americans! ... Our men come running back.'",
+   "narration": "At four the Fusilier Battalion of the Fifth Grenadiers, over in two pontoons below Jaulgonne and through Varennes station after a short fight, came along the road round the foot of the hill east of Moulins, behind Company E, with the Second Battalion after it. At four-thirty Company F, Captain Thomas C. Reid, went down the hill to meet them, Lieutenant Ralph Eberlin and then Lieutenant Carl C. Cramer leading the bayonet charges, and after several counter-attacks held the hillside. Kurt Hesse, of the Fifth Grenadiers, saw them come: 'in the high grain field, one can see storm columns advance, dressed in brown \u2014 Americans! ... Our men come running back.'",
+   "joined": true,
    "at": [
     450,
     1300
    ],
    "view": 3000,
-   "speed": 60,
+   "speed": 30,
    "when": "4.30 a.m."
   },
   {
    "t": "05:00",
    "title": "From the railway",
    "text": "By five the 398th is on the railway with both flanks open; it has overrun the forward platoons of Company B, 30th. The 30th's machine guns still hold by the destroyed bridge below Mont-Saint-P\u00e8re and on the railway west of Le Ru Chailly farm. Shortly after five it attacks from the railway: its 1st Battalion south against the 30th and 7th, its 2nd and 3rd south-east toward the woods. The platoons of Companies I and F, 7th, under Lieutenants E. W. Gray and A. H. Baker, are destroyed where they stand on the railway by Le Ru Chailly. About five an artillery observer reports the enemy crossing at Gland and M\u00e9zy; nothing crossed at Gland.",
+   "narration": "By five the Three Hundred and Ninety-eighth was on the railway with both flanks open; it had overrun the forward platoons of Company B, Thirtieth. The Thirtieth's machine guns still held by the destroyed bridge below Mont-Saint-P\u00e8re, and on the railway west of Le Ru Chailly farm. Shortly after five it attacked from the railway: its First Battalion south against the Thirtieth and Seventh, its Second and Third south-east toward the woods. The platoons of Companies I and F, Seventh, under Lieutenants E. W. Gray and A. H. Baker, were destroyed where they stood on the railway by Le Ru Chailly. About five an artillery observer reported the Germans crossing at Gland and M\u00e9zy; nothing crossed at Gland.",
+   "joined": true,
    "at": [
     -2200,
     300
    ],
    "view": 3500,
-   "speed": 60,
+   "speed": 30,
    "when": "5 a.m."
   },
   {
    "t": "05:15",
    "title": "The ridge",
    "text": "On the crest east of Moulin Ruin\u00e9 the 175th presses south. As soon as it is light Company F can see German boats crossing in front of Marcilly and Barzy. At 5.15 Company B, 38th, calls in its working details round Paroy. The enemy is seen coming out of the wood north-east of Paroy, and Company B, with part of Company D, takes position south of Launay in a fire fight. About 5.45 both captains see French and American machine-gunners falling back along the hill east of the Paroy-Launay road.",
+   "narration": "On the crest east of Moulin Ruin\u00e9 the Hundred and Seventy-fifth pressed south. As soon as it was light Company F could see German boats crossing in front of Marcilly and Barzy. At five fifteen Company B, Thirty-eighth, called in its working details round Paroy. The Germans were seen coming out of the wood north-east of Paroy, and Company B, with part of Company D, took position south of Launay in a fire fight. About five forty-five both captains saw French and American machine-gunners falling back along the hill east of the Paroy-Launay road.",
+   "joined": true,
    "at": [
     900,
     -300
@@ -17667,6 +17683,7 @@
    "t": "07:00",
    "title": "Three fronts",
    "text": "At 5.55 the battalion orders B and D to the Aqueduct Line; the order reaches them about 6.55, and they move out about seven through Paroy. McAlexander has been committing his 3rd Battalion since six. It holds the Woods Line north and north-east of Connigis, and in the forenoon drives off Germans who have got into the ravine east of Launay. At eight he tells the brigade: 'Send reserves soon as possible. My lines have held but those on both flanks are reported to have withdrawn.' At 8.30: 'Captured few hundred Germans. Protect my flanks.' About eight the Pennsylvania companies try to fight their way back to their brigade, 3.5 km south; most are killed or taken.",
+   "narration": "At five fifty-five the battalion ordered B and D to the Aqueduct Line; the order reached them about six fifty-five, and they moved out about seven through Paroy. McAlexander had been committing his Third Battalion since six. It held the Woods Line north and north-east of Connigis, and in the forenoon drove off Germans who had got into the ravine east of Launay. At eight he told the brigade: 'Send reserves soon as possible. My lines have held but those on both flanks are reported to have withdrawn.' At eight-thirty: 'Captured few hundred Germans. Protect my flanks.' About eight the Pennsylvania companies tried to fight their way back to their brigade, three point five kilometres south; most were killed or taken.",
    "at": [
     500,
     -600
@@ -17678,19 +17695,22 @@
   {
    "t": "08:45",
    "title": "The 47th crosses",
-   "text": "At 8.10 the 47th's II and III Battalions are sent over the Mont-Saint-P\u00e8re bridge to enter the line between the 6th Grenadiers and the 398th. The Germans do not yet know that the 6th Grenadiers have been thrown back across the river. About 8.45 the II Battalion crosses and makes for the railway, reaching out east for the 6th Grenadiers and west for the 398th; the III does not cross. About eight the 30th's platoon in M\u00e9zy, its Stokes mortars and machine guns came out of the village to the railway between the station and the road from the south.",
+   "text": "At 8.10 the 47th's II and III Battalions are ordered over the river west of Le Ru Chailly farm; the route is too exposed, so the order is changed and they are sent over the Mont-Saint-P\u00e8re bridge to enter the line between the 6th Grenadiers and the 398th. The Germans do not yet know that the 6th Grenadiers have been thrown back across the river. About 8.45 the II Battalion crosses and makes for the railway, reaching out east for the 6th Grenadiers and west for the 398th; the III does not cross. About eight the 30th's platoon in M\u00e9zy, its Stokes mortars and machine guns came out of the village to the railway between the station and the road from the south.",
+   "narration": "At eight ten the Forty-seventh's Second and Third Battalions were ordered over the river west of Le Ru Chailly farm; the route was too exposed, so the order was changed and they were sent over the Mont-Saint-P\u00e8re bridge, to enter the line between the Sixth Grenadiers and the Three Hundred and Ninety-eighth. The Germans did not yet know that the Sixth Grenadiers had been thrown back over the river. About eight forty-five the Second Battalion crossed and made for the railway, reaching east for the Sixth Grenadiers and west for the Three Hundred and Ninety-eighth; the Third did not cross. About eight the Thirtieth's platoon in M\u00e9zy, its Stokes mortars and machine guns had come out of the village to the railway, between the station and the road from the south.",
    "at": [
     -1700,
     1500
    ],
    "view": 3000,
-   "speed": 60,
+   "speed": 30,
    "when": "about 8.45 a.m."
   },
   {
    "t": "09:00",
    "title": "Stopped at Fossoy",
    "text": "The 398th's 1st Battalion outflanks Le Ru Chailly farm, and by nine it is stopped at the northern edge of Fossoy and the woods to the east by Companies I and F of the 7th. The 7th holds from the highway east of Fossoy round the village to the railway embankment north-west of it. The 2nd and 3rd Battalions stop a short distance in front of Companies D, K and A, 30th. Patrols reach the woods east of Fossoy and south of La Herbennerie, and the woods north of Cr\u00e9zancy, which Company D had left believing itself outflanked; a German company of about forty gets into Cr\u00e9zancy. By nine the 398th's attack is over. The 3rd Battalion, 4th Infantry, less Company I, is put on the march to the Bois d'Aigremont.",
+   "narration": "The Three Hundred and Ninety-eighth's First Battalion outflanked Le Ru Chailly farm, and by nine it was stopped at the northern edge of Fossoy and the woods to the east, by Companies I and F of the Seventh. The Seventh held from the highway east of Fossoy, round the village, to the railway embankment north-west of it. The Second and Third Battalions stopped short of Companies D, K and A, Thirtieth. Patrols reached the woods east of Fossoy and south of La Herbennerie, and the woods north of Cr\u00e9zancy, which Company D had left, believing itself outflanked; a German company of about forty got into Cr\u00e9zancy. By nine the Three Hundred and Ninety-eighth's attack was over. The Third Battalion, Fourth Infantry, less Company I, was put on the march to the Bois d'Aigremont.",
+   "joined": true,
    "at": [
     -2300,
     -200
@@ -17703,42 +17723,51 @@
    "t": "10:30",
    "title": "Behind M\u00e9zy",
    "text": "At 10.30 McAlexander: 'Div. Comdr. orders counter attack by all units. Co. K cover ground between Aqueduct and St. Eugene-Crezancy road. Co. I north thru Surmelin Valley.' About then Wooldridge, with scarcely a score of unwounded men, joins the 30th's detachment by the station: thirty riflemen under Lieutenant Marsh, twelve Stokes mortarmen under Lieutenant Winant, and his own cooks and clerks. Behind rock piles just back of M\u00e9zy they break an attack from the left rear by a body he puts at 300, and are fired on from a wood 800 yards behind them that the Germans had fortified that morning.",
+   "narration": "At ten-thirty McAlexander sent word that the division commander ordered a counter-attack by all units. About then Wooldridge, with scarcely a score of unwounded men, joined the Thirtieth's detachment by the station; behind rock piles just back of M\u00e9zy they broke an attack from the left rear by a body he put at three hundred.",
+   "joined": true,
+   "brief": true,
    "at": [
     -1000,
     1100
    ],
    "view": 2500,
-   "speed": 60,
+   "speed": 20,
    "when": "about 10.30 a.m."
   },
   {
    "t": "10:37",
    "title": "Moulin Ruin\u00e9",
    "text": "In the forenoon Companies B and D counter-attack the 175th near Moulin Ruin\u00e9 and clear that part of the division's sector. Major Harry J. Keeley finds Captain William Freihoff with both about 300 yards east of it, two machine guns taken; one history puts the attack at nine and its prisoners at about 400. By 10.37 the German 36th Division's right has been driven back to a line from Moulin Ruin\u00e9 to the west edge of Varennes and north-west to the river, and its reserves are ordered west from Reuilly and Sauvigny. Keeley calls B and D back to the Aqueduct Line, facing east and south-east, by 12.15. One German company under Lieutenant Oberg goes 4 km up the east slope of the Surmelin valley and holds out until evening.",
+   "narration": "In the forenoon Companies B and D counter-attacked the Hundred and Seventy-fifth near Moulin Ruin\u00e9, and cleared that part of the division's sector. Major Harry J. Keeley found Captain William Freihoff with both, about three hundred yards east of it; one history puts the attack at nine, and its prisoners at about four hundred. By ten thirty-seven the right of the German Thirty-sixth Division had been driven back to a line from Moulin Ruin\u00e9 to the west edge of Varennes, and north-west to the river. Keeley called B and D back to the Aqueduct Line by twelve fifteen. One German company, under Lieutenant Oberg, went four kilometres up the east slope of the Surmelin valley, and held out until evening.",
+   "joined": true,
+   "brief": true,
    "at": [
     1100,
     900
    ],
    "view": 3500,
-   "speed": 60,
+   "speed": 30,
    "when": "10.37 a.m."
   },
   {
    "t": "11:00",
    "title": "Back to the railway",
    "text": "Shortly before eleven Major Fred L. Walker, believing his river platoons destroyed, orders the 1st Battalion, 30th, back to the Bois d'Aigremont, and Company K goes back to the Woods Line. At eleven the 398th is struck on both flanks from M\u00e9zy and Fossoy and goes back to the railway, which it holds by two, leaving machine guns at Le Ru Chailly farm. The 30th's platoons still on the bank, taken in the rear and fired on by their own guns, come away with Lieutenant James H. Gay: they take a large detachment of the 47th on the railway west of M\u00e9zy and another party in the fields south of it, about 150 prisoners with a major among them.",
+   "narration": "Shortly before eleven Major Fred L. Walker, believing his river platoons destroyed, ordered the First Battalion, Thirtieth, back to the Bois d'Aigremont, and Company K went back to the Woods Line. At eleven the Three Hundred and Ninety-eighth was struck on both flanks from M\u00e9zy and Fossoy, and went back to the railway, which it held by two, leaving machine guns at Le Ru Chailly farm. The Thirtieth's platoons still on the bank, taken in the rear and fired on by their own guns, came away with Lieutenant James H. Gay: they took a large detachment of the Forty-seventh on the railway west of M\u00e9zy, and another party in the fields south of it, about a hundred and fifty prisoners, a major among them.",
+   "joined": true,
    "at": [
     -2000,
     800
    ],
    "view": 4000,
-   "speed": 120,
+   "speed": 60,
    "when": "11 a.m."
   },
   {
    "t": "12:15",
    "title": "Noon",
    "text": "About 12.15 the 47th's II Battalion is on the railway west of M\u00e9zy, its left company turned to face the village, in touch with the 398th. B and D are back on the Aqueduct Line facing east. At noon the French 73rd Division is ordered to counter-attack from behind the 3rd Division, north-east across the Surmelin.",
+   "narration": "About twelve fifteen the Forty-seventh's Second Battalion was on the railway west of M\u00e9zy, its left company turned to face the village, in touch with the Three Hundred and Ninety-eighth. B and D were back on the Aqueduct Line facing east. At noon the French Seventy-third Division was ordered to counter-attack from behind the Third Division, north-east across the Surmelin.",
    "at": [
     0,
     0
@@ -17751,6 +17780,9 @@
    "t": "14:20",
    "title": "Hold them to the high ground",
    "text": "At 2.15 the 1st Battalion, 38th, is told to put a company on the west bank of the Surmelin north of Cr\u00e9zancy, facing east; Company D goes, and holds until about eight. Companies I and K turn to face east along the creek. At 2.20 McAlexander to Major Guy I. Rowe: 'Withdraw to Aqueduct line and place two Cos. along Surmelin between Moulin and Paroy in conjunction with K, the other Cos. to face E. and N. to prevent infiltration and hold enemy to high ground till night.' At 2.50 the 36th Division puts all three battalions of the 175th in line and the 10th Landwehr Division's 372nd Infantry is ordered over the river at Passy.",
+   "narration": "At two fifteen the First Battalion, Thirty-eighth, was told to put a company on the west bank of the Surmelin north of Cr\u00e9zancy; Company D went, and held until about eight. Companies I and K turned to face east along the creek. At two twenty McAlexander ordered Major Guy I. Rowe back to the Aqueduct line, 'to prevent infiltration and hold enemy to high ground till night.' At two fifty the Thirty-sixth Division put all three battalions of the Hundred and Seventy-fifth in line, and the Tenth Landwehr Division's Three Hundred and Seventy-second Infantry was ordered over the river at Passy.",
+   "joined": true,
+   "brief": true,
    "at": [
     600,
     300
@@ -17763,6 +17795,8 @@
    "t": "15:00",
    "title": "The Bois d'Aigremont",
    "text": "At three, by the Battle Monuments Commission, or one by the regiment's own history, the 1st Battalion, 7th Infantry, attacks from Gr\u00e8ves farm through the Bois d'Aigremont toward Fossoy and M\u00e9zy. Shellfire breaks it up in the wood; Captain Newell B. Fiske is killed at the head of Company B, and two companies reach Fossoy after dark. All afternoon the 36th Division attacks the 38th's right flank with three regiments in line, and cannot take the west slope of the high ridge south of Varennes. Company M faces east toward Les \u00c9tangs farm and beats off an attack when the French lose the farm; Company L fights in the ravine east of Launay.",
+   "narration": "At three, by the Battle Monuments Commission, or at one by the regiment's own history, the First Battalion, Seventh Infantry, attacked from Gr\u00e8ves farm through the Bois d'Aigremont toward Fossoy and M\u00e9zy. Shellfire broke it up in the wood; Captain Newell B. Fiske was killed at the head of Company B, and two companies reached Fossoy after dark. All afternoon the Thirty-sixth Division attacked the right flank of the Thirty-eighth with three regiments in line, and could not take the west slope of the high ridge south of Varennes. Company M faced east toward Les \u00c9tangs farm, and beat off an attack when the French lost the farm; Company L fought in the ravine east of Launay.",
+   "joined": true,
    "at": [
     -1950,
     -3000
@@ -17775,6 +17809,8 @@
    "t": "16:30",
    "title": "Off the river",
    "text": "About 4.30 the 38th's river companies come away in two groups at once. Company H, then Company G, go south along the Surmelin to the stream near Paroy, with the 30th's detachment and Stokes mortars, which have held the southern outskirts of M\u00e9zy against the 47th until now. Company E goes up the slope east of Moulins to B and F. By now the regiment has fought on its front and both flanks. Late in the afternoon Company A, 30th, leaves its wood for the reserve, and the Aqueduct Line in the 30th's sector is empty.",
+   "narration": "About four-thirty the river companies of the Thirty-eighth came away in two groups at once. Company H, then Company G, went south along the Surmelin to the stream near Paroy, with the Thirtieth's detachment and Stokes mortars, which had held the southern outskirts of M\u00e9zy against the Forty-seventh until then. Company E went up the slope east of Moulins to B and F. By now the regiment had fought on its front and on both flanks. Late in the afternoon Company A, Thirtieth, left its wood for the reserve, and the Aqueduct Line in the Thirtieth's sector was left empty.",
+   "joined": true,
    "at": [
     0,
     500
@@ -17787,6 +17823,8 @@
    "t": "18:30",
    "title": "The order to go back",
    "text": "At 6.30 the German command cancels the attack its two divisions were to make at 9.30 to take the Surmelin valley: the 36th Division is to organize for defence and the 10th to go back over the Marne. The 5th Grenadiers hold the woods at the Surmelin's mouth north-east of Moulins. At seven the 47th's III Battalion crosses and occupies M\u00e9zy, and its II puts an outpost in the woods north of Cr\u00e9zancy. Patrols of Company M, 7th, find La Bretonnerie, Le Ru Chailly and the woods east of Fossoy free of the enemy.",
+   "narration": "At six-thirty the German command cancelled the attack its two divisions were to make at nine-thirty to take the Surmelin valley: the Thirty-sixth Division was to organize for defence, and the Tenth to go back over the Marne. At seven the Third Battalion of the Forty-seventh crossed and occupied M\u00e9zy, and its Second put an outpost in the woods north of Cr\u00e9zancy. Patrols of Company M, Seventh, found La Bretonnerie, Le Ru Chailly and the woods east of Fossoy clear.",
+   "brief": true,
    "at": [
     0,
     0
@@ -17799,6 +17837,8 @@
    "t": "19:30",
    "title": "Les \u00c9tangs",
    "text": "At 7.30 the French 73rd Division's counter-attack meets a German attack and makes very little progress, but French troops retake Les \u00c9tangs farm and join hands with Company M, 38th. Where it started from is not recorded; it is drawn coming up the east side of the valley. About eight the 30th goes forward again: Company A, 38th, to the woods south-west of Cr\u00e9zancy, Company G, 30th, to the woods east of Fossoy, Company I, 30th, into Fossoy. At nine the 1st Battalion, 38th, goes to the Woods Line; Company B stays on the hill west of Moulin Ruin\u00e9. The sun set at 8.46.",
+   "narration": "At seven-thirty the counter-attack of the French Seventy-third Division met a German attack, and made very little progress; but French troops retook Les \u00c9tangs farm, and joined hands with Company M, Thirty-eighth. Where it started from is not recorded; the map draws it coming up the east side of the valley. About eight the Thirtieth went forward again: Company A, Thirty-eighth, to the woods south-west of Cr\u00e9zancy; Company G, Thirtieth, to the woods east of Fossoy; Company I, Thirtieth, into Fossoy. At nine the First Battalion, Thirty-eighth, went to the Woods Line; Company B stayed on the hill west of Moulin Ruin\u00e9. The sun set at eight forty-six.",
+   "joined": true,
    "at": [
     1500,
     -1700
@@ -17811,6 +17851,7 @@
    "t": "23:00",
    "title": "The Rock of the Marne",
    "text": "At eleven the 38th's 2nd Battalion goes into reserve, G and H to the woods south-west of Saint-Eug\u00e8ne. At midnight its front is the 3rd Battalion east of Launay and Companies B, E and F on the hill east of Moulins; to its front and left the Germans are going back over the Marne. West of Reims the Germans gained about 8 km on the 15th, except where the 3rd Division stood. The division lost 3,151 killed and wounded from 15 to 17 July, nearly all on the 15th: the 7th 730, the 30th 659, the 38th 632. On the 17th the 111th Infantry reached the river line again; on the 18th the French Tenth and Sixth Armies attacked between Soissons and Ch\u00e2teau-Thierry, and on the 22nd the 38th crossed the Marne at M\u00e9zy. It was McAlexander's 'Rock of the Marne'. Hesse: 'It was the severest defeat of the war! ... never have I seen so many dead.'",
+   "narration": "At eleven the Second Battalion of the Thirty-eighth went into reserve, G and H to the woods south-west of Saint-Eug\u00e8ne. At midnight its front was the Third Battalion east of Launay, and Companies B, E and F on the hill east of Moulins; to its front and left the Germans were going back over the Marne. West of Reims the Germans had gained about eight kilometres on the fifteenth, except where the Third Division stood. The division lost three thousand one hundred and fifty-one killed and wounded from the fifteenth to the seventeenth of July, nearly all of them on the fifteenth: the Seventh seven hundred and thirty, the Thirtieth six hundred and fifty-nine, the Thirty-eighth six hundred and thirty-two. On the seventeenth the Hundred and Eleventh Infantry reached the river line again; on the eighteenth the French Tenth and Sixth Armies attacked between Soissons and Ch\u00e2teau-Thierry; and on the twenty-second the Thirty-eighth crossed the Marne at M\u00e9zy. It was McAlexander's 'Rock of the Marne'. In Hesse's words: 'It was the severest defeat of the war! ... never have I seen so many dead.'",
    "at": [
     0,
     0

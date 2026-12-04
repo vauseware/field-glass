@@ -8606,7 +8606,7 @@
      "y": 212,
      "h": 302,
      "state": "firing",
-     "strength": 726
+     "strength": 611
     },
     {
      "t": "1815-01-08 06:36",
@@ -8617,7 +8617,7 @@
      "t": "1815-01-08 06:44",
      "x": -1295,
      "y": 212,
-     "strength": 660
+     "strength": 393
     },
     {
      "t": "1815-01-08 06:45",
@@ -8632,7 +8632,7 @@
      "y": 30,
      "h": 302,
      "state": "line",
-     "strength": 611
+     "strength": 230
     },
     {
      "t": "1815-01-08 17:50",
@@ -9782,7 +9782,7 @@
    "side": "british",
    "name": "Seamen of the fleet, with Thornton",
    "short": "Seamen",
-   "commander": "Capt. Rowland Money RN (killed)",
+   "commander": "Capt. Rowland Money RN (wounded)",
    "type": "infantry",
    "strength": 200,
    "keys": [
@@ -10749,6 +10749,7 @@
    "t": "1814-12-23 11:00",
    "title": "New Orleans, December 1814",
    "text": "The first British division reached the far end of Viller\u00e9's canal, in the swamp beyond the north edge of this map, by four this morning. From there the way to the river is about a mile of wood and then nearly two miles of cane fields, by Latour's count. The ground is a strip of sugar plantations between the Mississippi and a cypress swamp. At the Rodriguez Canal it is somewhat more than half a mile deep. New Orleans is six miles upriver, beyond the west edge.",
+   "narration": "By four o'clock that morning the first British division had reached the far end of Viller\u00e9's canal, in the swamp beyond the north edge of the map. From there the way to the river lay through about a mile of wood, and then nearly two miles of cane fields, by Latour's count. The ground was a strip of sugar plantations between the Mississippi and a cypress swamp; at the Rodriguez Canal it was somewhat more than half a mile deep. New Orleans lay six miles upriver, beyond the west edge.",
    "at": [
     0,
     0
@@ -10760,6 +10761,7 @@
    "t": "1814-12-23 11:30",
    "title": "Viller\u00e9's plantation",
    "text": "At about half past eleven the British advance surrounds Viller\u00e9's house, within nine miles of the city. It is about 1,680 men. The house is the British headquarters from now until 19 January. It is gone: an oil refinery covers the site, and this map places it within about 600 m.",
+   "narration": "At about half past eleven the British advance, about sixteen hundred and eighty men, surrounded Viller\u00e9's house, within nine miles of the city. The house was the British headquarters from then until the nineteenth of January. It is gone; an oil refinery covers the site, and the map places it within about six hundred metres.",
    "at": [
     3000,
     -500
@@ -10772,6 +10774,8 @@
    "t": "1814-12-23 16:00",
    "title": "Jackson hears",
    "text": "Latour, Jackson's engineer, saw the British position at half past one, and Jackson had the news within twenty-five minutes; the park handbook says about one o'clock. By half past two his artillery and the 7th Infantry were formed on the river road.",
+   "narration": "Latour, Jackson's engineer, had seen the British position at half past one, and Jackson had the news within twenty-five minutes; the park handbook says about one o'clock. By half past two his artillery and the Seventh Infantry were formed upon the river road.",
+   "joined": true,
    "at": [
     -1200,
     -100
@@ -10783,6 +10787,7 @@
    "t": "1814-12-23 17:00",
    "title": "Jackson marches",
    "text": "Jackson marches at five, by his report of 27 December, and Plauch\u00e9's battalion comes up about then. Coffee's mounted Tennesseans reach de la Ronde's plantation at nightfall. Latour counts about 1,800 effective men once the horse-holders are left behind; Jackson's own figure is about 1,500, and a modern count gives 2,131. The units drawn here add up to about 2,070. The schooner Carolina, with Patterson aboard, is on its way down the river.",
+   "narration": "Jackson marched at five, by his report of the twenty-seventh of December, and Plauch\u00e9's battalion came up about that hour. Coffee's mounted Tennesseans reached de la Ronde's plantation at nightfall. Latour counted about eighteen hundred effective men once the horse-holders were left behind; Jackson's own figure was about fifteen hundred, and a modern count gives twenty-one hundred and thirty-one. The units drawn here add up to about two thousand and seventy. The schooner Carolina, with Patterson aboard, was upon her way down the river.",
    "at": [
     -1200,
     -100
@@ -10795,6 +10800,7 @@
    "t": "1814-12-23 19:30",
    "title": "The Carolina",
    "text": "At about half past seven the Carolina opens on the British camp from the river: three 9-pounders and twelve 12-pounder carronades, with more than 100 men aboard. Patterson wrote of 'about forty minutes of most incessant fire'. Jackson reached the camp about seven.",
+   "narration": "About half past seven the Carolina opened on the British camp from the river: three nine-pounders and twelve twelve-pounder carronades, with more than a hundred men aboard. Patterson wrote of 'about forty minutes of most incessant fire'. Jackson had reached the camp about seven.",
    "at": [
     2000,
     -1150
@@ -10807,6 +10813,7 @@
    "t": "1814-12-23 20:00",
    "title": "The night attack",
    "text": "About half an hour later Jackson attacks by land. The marines go in along the levee with the 7th and 44th behind them, and Plauch\u00e9's and Daquin's battalions come up from the rear. Coffee swings through de la Ronde's against the British right. In the dark, the fog and the smoke, the fighting breaks into confused clashes, and the 21st, newly arrived, drives Coffee's men back.",
+   "narration": "About half an hour later Jackson attacked by land. The marines went in along the levee, with the Seventh and Forty-fourth behind them, whilst Plauch\u00e9's and Daquin's battalions came up from the rear; and Coffee swung through de la Ronde's against the British right. In the dark, the fog and the smoke, the fighting broke into confused clashes; and the Twenty-first, newly arrived, drove Coffee's men back.",
    "at": [
     1800,
     -750
@@ -10818,6 +10825,8 @@
    "t": "1814-12-23 21:30",
    "title": "The British fall back",
    "text": "The Carolina stops firing about nine. Latour has the British falling back about half past nine and the fighting over by ten; Keane's despatch says half past twelve, which Latour rejects. The 93rd comes up later in the night. Americans lost 24 killed, 115 wounded and 74 missing; the British 46 killed, 167 wounded and 64 missing, 277 in all. The British report gives 305, and Latour about 400.",
+   "narration": "The Carolina stopped firing about nine. Latour had the British falling back about half past nine and the fighting over by ten; Keane's despatch said half past twelve, which Latour rejected. The Ninety-third came up later in the night. The Americans lost twenty-four killed, a hundred and fifteen wounded and seventy-four missing; the British forty-six killed, a hundred and sixty-seven wounded and sixty-four missing, two hundred and seventy-seven in all.",
+   "brief": true,
    "at": [
     1600,
     -750
@@ -10830,6 +10839,8 @@
    "t": "1814-12-24 04:00",
    "title": "Back to the Rodriguez Canal",
    "text": "At four in the morning Jackson draws back about two miles to the Rodriguez Canal, a disused millrace on the boundary between the Macarty and Chalmette plantations, 10 to 20 feet wide and 4 to 8 feet deep. It runs from the river back into the swamp. On the 24th his men cut the levee to flood the ground in front; the river falls and the flooding fails.",
+   "narration": "At four in the morning Jackson drew back about two miles to the Rodriguez Canal, a disused millrace upon the boundary between the Macarty and Chalmette plantations, ten to twenty feet wide and four to eight feet deep, which ran from the river back into the swamp. On the twenty-fourth his men cut the levee to flood the ground in front; but the river fell, and the flooding failed.",
+   "joined": true,
    "at": [
     -500,
     -200
@@ -10842,6 +10853,7 @@
    "t": "1814-12-24 09:00",
    "title": "Line Jackson",
    "text": "Behind the canal the men build a wall of mud, driving fence rails into the soil and piling earth against them; the ground is too wet for trenches. Latour gives it as much as twenty feet thick at the top though hardly five feet high, and in the wood a double row of logs with two feet of earth between. He measures 815 toises, about a mile, somewhat more than half of it from the river to the wood. It is drawn here as it stood by 8 January, with its eight batteries; it grew over the fortnight. Jackson's headquarters are in the Macarty house, behind the right.",
+   "narration": "Behind the canal the men raised a wall of mud, driving fence rails into the soil and piling earth against them, for the ground was too wet for trenches. Latour gives it as much as twenty feet thick at the top, though hardly five feet high; and in the wood, a double row of logs with two feet of earth between. He measured eight hundred and fifteen toises, about a mile, somewhat more than half of it from the river to the wood. It is drawn here as it stood by the eighth of January, with its eight batteries; it grew over the fortnight. Jackson's headquarters were in the Macarty house, behind the right.",
    "at": [
     -1350,
     450
@@ -10853,6 +10865,7 @@
    "t": "1814-12-27 07:00",
    "title": "The Carolina burned",
    "text": "At seven on the morning of the 27th a British battery opens on the Carolina with hot shot, and burns her.",
+   "narration": "At seven upon the morning of the twenty-seventh, a British battery opened upon the Carolina with hot shot, and burned her.",
    "at": [
     2100,
     -1500
@@ -10865,6 +10878,7 @@
    "t": "1814-12-28 08:30",
    "title": "The reconnaissance in force",
    "text": "On the 28th, as soon as the mist clears, the British come on in two columns, one by the river and one by the swamp, with skirmishers between. The Louisiana, which fires upwards of eight hundred shot today, and the batteries on the line break the river column. On the swamp flank Hutchinson's Tennessee detachment is driven in. Pakenham calls the attack off. The Americans lose 7 killed and 8 or 10 wounded; the British 16 killed, 38 wounded and 2 missing by one count, 9 killed and 8 wounded by another, and two to three hundred by Latour's guess.",
+   "narration": "On the twenty-eighth, as soon as the mist cleared, the British came on in two columns, the one by the river and the other by the swamp, with skirmishers between. The Louisiana, which fired upwards of eight hundred shot that day, and the batteries upon the line broke the river column; upon the swamp flank Hutchinson's Tennessee detachment was driven in. Pakenham called the attack off. The Americans lost seven killed and eight or ten wounded; the British sixteen killed, thirty-eight wounded and two missing by one count, nine killed and eight wounded by another, and two to three hundred by Latour's guess.",
    "at": [
     -900,
     200
@@ -10877,6 +10891,7 @@
    "t": "1815-01-01 08:00",
    "title": "The artillery duel",
    "text": "Overnight the British have built batteries about 600 yards from the line: two 12-pounders on the left, eight 18-pounders and 24-pounder carronades in the centre, and eight more pieces on the right. They open in fog, during breakfast by one account, and their first target is the Macarty house. Across the river Patterson has had guns ashore behind the levee since 29 December.",
+   "narration": "Overnight the British had built batteries about six hundred yards from the line: two twelve-pounders upon the left, eight eighteen-pounders and twenty-four-pounder carronades in the centre, and eight more pieces upon the right. They opened in fog, during breakfast by one account, and their first target was the Macarty house. Across the river Patterson had had guns ashore behind the levee since the twenty-ninth of December.",
    "at": [
     -1350,
     100
@@ -10889,6 +10904,7 @@
    "t": "1815-01-01 13:00",
    "title": "The duel ends",
    "text": "By noon the British fire has slackened and by one it has stopped, by the park handbook; Latour has it going on until about three. On the line the 32-pounder of Battery 4, a 24-pounder and a 12-pounder are disabled and two caissons blown up; all three guns are firing again by the 8th. Cotton bales tried in the works catch fire. A British probe on the swamp flank is driven off by Coffee. At three Pakenham calls off the assault. The Americans lose 11 killed and 23 wounded, the British 32 killed, 44 wounded and 2 missing. Once Patterson's battery opens across the river, the British camp moves back from the bank.",
+   "narration": "By noon the British fire had slackened, and by one it had stopped, by the park handbook; Latour has it going on until about three. Upon the line the thirty-two-pounder of Battery Four, a twenty-four-pounder and a twelve-pounder were disabled, and two caissons blown up; all three guns were firing again by the eighth. Cotton bales tried in the works caught fire. A British probe upon the swamp flank was driven off by Coffee. At three Pakenham called off the assault. The Americans lost eleven killed and twenty-three wounded; the British thirty-two killed, forty-four wounded and two missing. Once Patterson's battery opened across the river, the British camp moved back from the bank.",
    "at": [
     -900,
     250
@@ -10901,6 +10917,7 @@
    "t": "1815-01-06 12:00",
    "title": "Reinforcements",
    "text": "On 4 January some 2,250 Kentucky militia reach Jackson, only 550 of them armed. The order of battle, which this map draws, gives Adair's two regiments 526, or 462, and Harrison's battalion 305; those counts do not square with the 550. On the 6th the British finish the cut from Viller\u00e9's canal to the river, and Lambert arrives with the 7th and 43rd; about 8,000 British troops have landed. Across the river Morgan's Louisiana militia hold a line on Raguet's old canal, about 200 yards of it dug, with one 12-pounder and two 6-pounders. The canal runs some 2,000 yards back to the wood.",
+   "narration": "On the fourth of January some twenty-two hundred and fifty Kentucky militia reached Jackson, only five hundred and fifty of them armed. The order of battle drawn here gives Adair's two regiments five hundred and twenty-six or four hundred and sixty-two, and Harrison's battalion three hundred and five, at odds with the five hundred and fifty. On the sixth the British finished the cut from Viller\u00e9's canal to the river, and Lambert came with the Seventh and Forty-third; about eight thousand British troops had landed. Across the river Morgan's Louisiana militia held a line on Raguet's old canal, about two hundred yards of it dug, with one twelve-pounder and two six-pounders; the canal ran some two thousand yards back to the wood.",
    "at": [
     0,
     -400
@@ -10912,6 +10929,8 @@
    "t": "1815-01-08 01:00",
    "title": "The night of the 7th",
    "text": "Through the night Thornton's boats are dragged along the canal to the river. A dam fails, and the crossing loses four or five hours by Lambert's account, about eight by Thornton's. At one in the morning Patterson learns that the British have launched barges.",
+   "narration": "Through the night Thornton's boats were dragged along the canal to the river. A dam failed, and the crossing lost four or five hours by Lambert's account, about eight by Thornton's. At one in the morning Patterson learned that the British had launched barges.",
+   "joined": true,
    "at": [
     2800,
     -1731
@@ -10924,6 +10943,8 @@
    "t": "1815-01-08 05:30",
    "title": "Over the river",
    "text": "Only by half past five are Thornton's first 500 men over, landing about a thousand yards below the point intended; in all about a third of the planned force crosses, 298 of the 85th with seamen and marines. Davis's Kentuckians reached Morgan's line at four after a five-mile march: about 500 set out and about 250 armed men arrived. The counts for this bank disagree: the order of battle gives Morgan's brigade 640, the returns 546 on this bank, and Latour no more than 800 effective, against Thornton's claim of 1,500. The map draws the brigade's 640 and Davis's 250.",
+   "narration": "By half past five Thornton's first five hundred men were over the river.",
+   "brief": true,
    "at": [
     1200,
     -2193
@@ -10936,6 +10957,7 @@
    "t": "1815-01-08 06:00",
    "title": "Dawn",
    "text": "Dawn, Latour writes, 'discovered to us the enemy occupying two-thirds of the space between the wood and the Mississippi'. Jackson has about 3,200 men on the parapet out of about 4,000; the returns give 4,698 on this bank and 546 across the river. Gibbs's brigade is to attack toward Battery 7, Keane's by the river, with Lambert's in reserve. The sun will not be up until about seven, and there is fog.",
+   "narration": "Dawn, as Latour wrote, discovered the British occupying two-thirds of the space between the wood and the Mississippi. Jackson had about thirty-two hundred men upon the parapet, out of about four thousand; the returns give forty-six hundred and ninety-eight upon this bank, and five hundred and forty-six across the river. Gibbs's brigade was to attack toward Battery Seven, and Keane's by the river, with Lambert's in reserve. The sun would not be up until about seven, and there was fog.",
    "at": [
     -1150,
     250
@@ -10947,30 +10969,34 @@
    "t": "1815-01-08 06:20",
    "title": "The rocket",
    "text": "At twenty past six a signal rocket goes up; Latour saw 'a Congreve rocket' go off 'from the skirt of the wood, in the direction of the river'. The British guns open on the Macarty house. The 44th, which was to carry the fascines and ladders, has gone to the wrong place, and they are fetched after the column is already moving. The fascines are nine or ten inches thick and four feet long, the ladders ten to twelve feet.",
+   "narration": "At twenty past six a signal rocket went up; Latour saw 'a Congreve rocket' go off 'from the skirt of the wood, in the direction of the river'. The British guns opened upon the Macarty house. The Forty-fourth, which was to carry the fascines and ladders, had gone to the wrong place, and they were fetched after the column was already moving. The fascines were nine or ten inches thick and four feet long, the ladders ten to twelve feet.",
    "at": [
     -1150,
     300
    ],
    "view": 1900,
-   "speed": 20,
+   "speed": 15,
    "when": "6:20 AM"
   },
   {
    "t": "1815-01-08 06:30",
    "title": "The redoubt",
    "text": "By the river Rennie's light companies of the 4th and 21st come along the bank and take the unfinished redoubt in front of the line, held by a company of the 7th under Lieutenant Ross. The line fires into it, and they are shot down there; Rennie is killed.",
+   "narration": "By the river Rennie's light companies of the Fourth and Twenty-first came along the bank and took the unfinished redoubt before the line, held by a company of the Seventh under Lieutenant Ross. The line fired into it and they were shot down there; Rennie was killed.",
    "at": [
     -1620,
     -40
    ],
    "view": 900,
-   "speed": 20,
+   "speed": 15,
    "when": "about half past 6"
   },
   {
    "t": "1815-01-08 06:35",
    "title": "Gibbs's column",
-   "text": "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose 164 men by the returns.",
+   "text": "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose more than 500 men, by the returns.",
+   "narration": "Gibbs's column came on toward Battery Seven, about sixty men in front. The fog lifted as it neared the line; Lambert says they could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fired over the mud wall. Keane's Ninety-third Highlanders slanted across the field to join the attack, losing more than five hundred men by the returns.",
+   "joined": true,
    "at": [
     -1250,
     450
@@ -10983,6 +11009,7 @@
    "t": "1815-01-08 06:45",
    "title": "Pakenham",
    "text": "Pakenham is hit in the knee and then 'fatally in the body', and falls 'in the arms of major M'Dougall'. Gibbs is mortally wounded and Keane carried off wounded soon after. Latour says the grape that killed Pakenham came from Battery 8's twelve-pounder, though his own list gives that battery a small brass carronade; the park handbook calls it 'the Mysterious Gun'. The attack has broken after about twenty-five minutes, and the columns fall back to rally about four hundred yards out.",
+   "narration": "Pakenham was hit in the knee and then 'fatally in the body', and fell 'in the arms of Major McDougall'. Gibbs was mortally wounded, and Keane carried off wounded soon after. Latour says the grape that killed Pakenham came from the twelve-pounder of Battery Eight, though his own list gives that battery a small brass carronade; the park handbook calls it 'the Mysterious Gun'. The attack had broken after about twenty-five minutes, and the columns fell back to rally about four hundred yards out.",
    "at": [
     -1150,
     350
@@ -10995,6 +11022,8 @@
    "t": "1815-01-08 07:00",
    "title": "Lambert",
    "text": "Lambert, now in command, sends part of the reserve forward, then halts it. The 7th and 43rd lie down in the stubble about 650 yards from the line, where the edition of Dickson's journal counts 182 casualties, the loss drawn here. The regimental returns give the 7th 102 and the 43rd 218 for the day, but they also count companies not drawn: two of the 7th with Keane, and light companies of both with Jones on the swamp flank.",
+   "narration": "Lambert, now in command, sent part of the reserve forward, and then halted it. The Seventh and Forty-third lay down in the stubble about six hundred and fifty yards from the line, where the edition of Dickson's journal counts a hundred and eighty-two casualties, the loss drawn here. The regimental returns give the Seventh a hundred and two, and the Forty-third two hundred and eighteen, for the day; but they also count companies not drawn: two of the Seventh with Keane, and light companies of both with Jones upon the swamp flank.",
+   "joined": true,
    "at": [
     -1000,
     150
@@ -11006,6 +11035,7 @@
    "t": "1815-01-08 08:00",
    "title": "The west bank",
    "text": "Across the river Thornton has come up the bank; no clock time for it is recorded. He turns Arnaud's picket of 100, then Davis's Kentuckians, and Morgan's line breaks. Patterson's battery, its fire masked by the militia, spikes its guns and the crews withdraw. Thornton is wounded and Gubbins takes command. Humbert, sent across with 400 reinforcements, is rebuffed by Morgan.",
+   "narration": "Across the river Thornton had come up the bank, at no recorded hour. He turned Arnaud's picket of a hundred, then Davis's Kentuckians, and Morgan's line broke. Patterson's battery, its fire masked by the militia, spiked its guns and the crews withdrew. Thornton was wounded, and Gubbins took command. Humbert, sent across with four hundred reinforcements, was rebuffed by Morgan.",
    "at": [
     -1300,
     -1731
@@ -11017,6 +11047,7 @@
    "t": "1815-01-08 08:30",
    "title": "Half past eight",
    "text": "By half past eight the musketry has stopped, by Latour; the British guns stop at nine. Remini puts the British loss at 2,037: 291 killed, 1,262 wounded and 484 missing. By the regimental returns the 21st lost 461, 236 of them missing, the 4th 351 and the 44th 278. The 4th's and 21st's returns include their light companies with Rennie; how the loss splits between Rennie's party and the regiments is a guess here. On this bank the Americans lost 11 killed and 23 wounded.",
+   "narration": "By half past eight the musketry had stopped, by Latour, and the British guns stopped at nine. Remini puts the British loss at two thousand and thirty-seven: two hundred and ninety-one killed, twelve hundred and sixty-two wounded and four hundred and eighty-four missing. By the regimental returns the Twenty-first lost four hundred and sixty-one, two hundred and thirty-six of them missing, the Fourth three hundred and fifty-one, and the Forty-fourth two hundred and seventy-eight. The returns of the Fourth and Twenty-first include their light companies with Rennie; how the loss splits between Rennie's party and the regiments is a guess here. Upon this bank the Americans lost eleven killed and twenty-three wounded.",
    "at": [
     -1150,
     300
@@ -11029,6 +11060,8 @@
    "t": "1815-01-08 10:00",
    "title": "Gubbins recalled",
    "text": "About ten Lambert learns of the success across the river by a rocket from Gubbins. Dickson advises that about two thousand men would be needed to hold the battery, and Lambert orders Gubbins back.",
+   "narration": "About ten Lambert learned of the success across the river by a rocket from Gubbins. Dickson advised that about two thousand men would be needed to hold the battery, and Lambert ordered Gubbins back.",
+   "joined": true,
    "at": [
     -300,
     -1269
@@ -11041,6 +11074,7 @@
    "t": "1815-01-08 17:45",
    "title": "Back to camp",
    "text": "The American batteries stopped firing at two in the afternoon, and a truce was agreed for burying the dead; Jackson wrote on the 9th that 'upwards of three hundred' had already been handed over for burial. The British army stayed where it was until night. Now it goes back to its camp.",
+   "narration": "The American batteries ceased firing at two in the afternoon, and a truce was agreed for burying the dead; Jackson wrote on the ninth that 'upwards of three hundred' had already been handed over for burial. The British army stayed where it was until night, and then went back to its camp.",
    "at": [
     200,
     100
@@ -11053,6 +11087,8 @@
    "t": "1815-01-08 18:15",
    "title": "Ghent",
    "text": "The British leave Viller\u00e9's by 19 January, leaving behind, by a letter of Lambert's, 80 men wounded too badly to be taken home, and the last are back aboard the fleet on the 27th. Butler's return of 16 January gives the American loss on 8 January as 71: 13 killed, 39 wounded and 19 missing. The treaty that ended the war had been signed at Ghent on 24 December, the day after the night battle. Over the whole campaign Butler counted 333 Americans killed, wounded and missing; the British official returns give 2,459.",
+   "narration": "The British left Viller\u00e9's by the nineteenth of January, leaving behind, by a letter of Lambert's, eighty men wounded too badly to be taken home; and the last were back aboard the fleet upon the twenty-seventh. Butler's return of the sixteenth of January gives the American loss on the eighth of January as seventy-one: thirteen killed, thirty-nine wounded and nineteen missing. The treaty that ended the war had been signed at Ghent on the twenty-fourth of December, the day after the night battle. Over the whole campaign Butler counted three hundred and thirty-three Americans killed, wounded and missing; the British official returns give twenty-four hundred and fifty-nine.",
+   "joined": true,
    "at": [
     0,
     -300
@@ -11092,6 +11128,7 @@
   "J. Fred Roush, <a href='https://npshistory.com/handbooks/historical/29/' target='_blank'><i>Chalmette National Historical Park</i></a>, National Park Service Historical Handbook 29 (1954, revised 1958): the night battle, the mud rampart, 28 December, 1 January, 8 January, the river's loss of the bank and the guide to the nearby sites.",
   "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans' target='_blank'>Battle of New Orleans</a>, <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans_order_of_battle:_American' target='_blank'>order of battle: American</a> and <a href='https://en.wikipedia.org/wiki/Battle_of_New_Orleans_order_of_battle:_British' target='_blank'>order of battle: British</a> (read 23 October 2026): the British strengths for 8 January from the WO 17 monthly returns and Pringle, the regimental losses, the rocket at 6:20, Remini's totals, and the aggregates for Carroll, Adair, Hinds and Harrison. Remini, Reilly, Owsley and Dickson's journal are quoted only through it.",
   "Places: OpenStreetMap contributors (ODbL) for the Chalmette Monument, the surviving trace of the Rodriguez Canal, the National Cemetery and the Jourdan plantation plaque; the de la Ronde ruins from the Historical Marker Database's position for the Chalmette Plantations marker in the median of St. Bernard Highway, opposite the ruins. The National Register nomination for Chalmette Battlefield (seen only in search excerpts) gives the 200 feet of bank the river has taken.",
+  "<i>The London Gazette</i> return of 8 January 1815: the 93rd's loss of about 545 (63 killed, 377 wounded, 105 missing), read from search text of the scanned page. O'Byrne, <a href='https://en.wikisource.org/wiki/A_Naval_Biographical_Dictionary/Money,_Rowland' target='_blank'><i>A Naval Biographical Dictionary</i>, 'Money, Rowland'</a>: Money wounded on the west bank, and lived.",
   "Terrain: USGS 3DEP elevation at 10 m, sampled to 22.5 m. The river is traced from the survey's flattened water surface, and the bank at the line moved out to 200 feet beyond the park's river edge, over about 1.6 km. The modern levee, the refinery's fill and the canal banks are flattened to the height of the natural bank, the drained suburbs raised to sea level and the swamp held below 1 m, so the ground reads as it did in 1815. Sunrise and sunset for 8 January from the NOAA solar formulae, local mean time; the map uses them for every day, so dusk on 23 December falls eleven minutes late.",
   "What is reconstructed: the 1815 bank, the levee and the river road, which are placed 20 and 50 m inside it; the swamp's edge, from Latour's distances; the cane fields' boundaries; Viller\u00e9's and Macarty's houses, the redoubt, Morgan's line, Patterson's battery, Arnaud's picket and Thornton's landing, labelled 'about here'; the night battle's ground and the camp, from the plantation names; Keane's advance on 23 December, about 1,680, split evenly among the 85th, 95th and 4th, and where it falls back to; the British columns on 28 December, drawn as the brigades of 8 January; Rennie's party, about 150 by guess, taken from the 4th and 21st, and 100 of their 8 January losses given to it, also by guess; when Patterson's last six guns came ashore, drawn from 7 January; the west bank's militia at the brigade's 640 and Davis's 250, more than Latour's 800; the British march back to camp after dark on 8 January, its time inferred from Lambert's 'until night'; Spotts's two guns of 23 December drawn as Battery 7, which he commanded; and every loss within a day, shared among the units engaged in proportion to their strength. The works are drawn whole from 24 December. Carroll's, Lacoste's and Hinds's men stand on the line from 24 December and Morgan's from 1 January, since the sources read do not say when each took post. The Louisiana's station, crew and guns are not in them either. Jones's light companies on the swamp flank, the two companies each of the 95th and the 7th with Keane, and the rocket troop are not drawn; nor is the 95th on 8 January, since the sources read give no strength for its companies there. Hutchinson's detachment on 28 December is in the caption only."
  ]

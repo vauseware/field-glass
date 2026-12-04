@@ -6524,14 +6524,14 @@
     },
     {
      "t": "1865-01-15 15:33",
-     "x": 893,
-     "y": 346,
+     "x": 869,
+     "y": 239,
      "state": "firing"
     },
     {
      "t": "1865-01-15 15:40",
-     "x": 893,
-     "y": 346,
+     "x": 869,
+     "y": 239,
      "state": "rout",
      "h": 20,
      "strength": 475
@@ -6606,14 +6606,14 @@
     },
     {
      "t": "1865-01-15 15:34",
-     "x": 917,
-     "y": 452,
+     "x": 884,
+     "y": 307,
      "state": "firing"
     },
     {
      "t": "1865-01-15 15:41",
-     "x": 917,
-     "y": 452,
+     "x": 884,
+     "y": 307,
      "state": "rout",
      "h": 20,
      "strength": 475
@@ -6688,14 +6688,14 @@
     },
     {
      "t": "1865-01-15 15:35",
-     "x": 944,
-     "y": 569,
+     "x": 900,
+     "y": 375,
      "state": "firing"
     },
     {
      "t": "1865-01-15 15:42",
-     "x": 944,
-     "y": 569,
+     "x": 900,
+     "y": 375,
      "state": "rout",
      "h": 20,
      "strength": 475
@@ -6808,8 +6808,8 @@
   {
    "t": "1865-01-13 07:00",
    "title": "Fort Fisher",
-   "text": "An L of sand at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face runs some 1,300 feet from the river to the Northeast Bastion: a parapet 25 feet thick with twenty-odd guns in barbette among fifteen traverses, each a bombproof, a palisade in front and torpedo wires beyond it. The sea face runs two-thirds of a mile down the beach to the Mound Battery; a mile of sand plain separates that from Battery Buchanan at the point. Colonel William Lamb built it and commands it.",
-   "narration": "An L of sand stood at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face ran some thirteen hundred feet from the river to the Northeast Bastion: a parapet twenty-five feet thick, with twenty-odd guns in barbette among fifteen traverses, each one a bombproof, a palisade before it and torpedo wires beyond. The sea face ran two-thirds of a mile down the beach to the Mound Battery, and a mile of sand plain lay between that and Battery Buchanan at the point. Colonel William Lamb had built it, and he commanded it.",
+   "text": "An L of sand at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face runs some 1,300 feet from the river to the Northeast Bastion: a parapet 25 feet thick with twenty-odd guns in barbette among fifteen traverses, each a bombproof, a palisade in front and torpedo wires beyond it. The sea face runs about a mile down the beach to the Mound Battery; a mile of sand plain separates that from Battery Buchanan at the point. Colonel William Lamb built it and commands it.",
+   "narration": "An L of sand stood at the tip of Federal Point, guarding New Inlet and the blockade-runners' road to Wilmington. The land face ran some thirteen hundred feet from the river to the Northeast Bastion: a parapet twenty-five feet thick, with twenty-odd guns in barbette among fifteen traverses, each one a bombproof, a palisade before it and torpedo wires beyond. The sea face ran about a mile down the beach to the Mound Battery, and a mile of sand plain lay between that and Battery Buchanan at the point. Colonel William Lamb had built it, and he commanded it.",
    "at": [
     -300,
     -450
@@ -6937,8 +6937,8 @@
   {
    "t": "1865-01-15 15:25",
    "title": "The naval column",
-   "text": "Two thousand sailors and marines charge the Northeast Bastion up the beach in one mass. The 500 there shoot it to a halt, about 500 yards out by some accounts, and it breaks and runs back along the beach. The Navy loses 393 men here.",
-   "narration": "Two thousand sailors and marines charged the Northeast Bastion up the beach in one mass. The five hundred there shot it to a halt, about five hundred yards out by some accounts, and it broke and ran back along the beach. The Navy lost three hundred and ninety-three men there.",
+   "text": "Two thousand sailors and marines charge the Northeast Bastion up the beach in one mass. The 500 there stop it at the palisade below the bastion, and it breaks and runs back along the beach. The Navy loses 393 men here.",
+   "narration": "Two thousand sailors and marines charged the Northeast Bastion up the beach in one mass. The five hundred there stopped it at the palisade below the bastion, and it broke and ran back along the beach. The Navy lost three hundred and ninety-three men there.",
    "at": [
     800,
     300
@@ -7087,6 +7087,7 @@
   "The orders of battle from OR I/46/1 pp. 403-405 and ORN I/11 (Porter, Breese); William Lamb, \"The Defense of Fort Fisher\", <i>Battles and Leaders</i> vol. IV; Rod Gragg, <i>Confederate Goliath</i> (1991); Chris Fonvielle, <i>The Wilmington Campaign</i> (1997). The last three not consulted directly.",
   "<i>Fort Fisher, captured by the Federals, Jan. 15, 1865</i>, manuscript map from Rear Adm. David D. Porter's papers (LC 99446439): the fleet's lines of battle and the fort's range arcs.",
   "Places: the U.S. Coast and Geodetic Survey's points for Shepherd's Battery, the Northeast Bastion and Battery Buchanan; the headquarters site under the UDC column and the modern shore from OpenStreetMap contributors (ODbL). Terrain: USGS 3DEP elevation at 10 m over a 4 km square, with the strip the sea has taken since 1865 (the bastion, 2,100 ft of the sea face and the beach north of it) raised to beach height, and New Inlet, closed in 1881, drawn as water.",
-  "What is reconstructed: the Mound Battery's place, between Comstock's two sheets; the sea face's line and its batteries; the regimental strengths, split evenly from the brigade and division aggregates; where each regiment stood as the traverses fell; the naval column's landing place and approach; the stations of the ships on the 15th, from Porter's plan of lines rather than the day's positions; and the ships drawn as batteries on the water. Terry's line and the landing beach are beyond the north edge, so the Union columns come on there."
+  "What is reconstructed: the Mound Battery's place, between Comstock's two sheets; the sea face's line and its batteries; the regimental strengths, split evenly from the brigade and division aggregates; where each regiment stood as the traverses fell; the naval column's landing place and approach; the stations of the ships on the 15th, from Porter's plan of lines rather than the day's positions; and the ships drawn as batteries on the water. Terry's line and the landing beach are beyond the north edge, so the Union columns come on there.",
+  "James Sprunt, <i>Chronicles of the Cape Fear River</i> (1914), p. 382: the sea face 1,898 yards long; Lamb: 'over one mile from the mound to the northeast bastion'. Breese's and Porter's reports (ORN I/11) and Lamb put the naval column at the palisade below the bastion, a few men on the parapet."
  ]
 }

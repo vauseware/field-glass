@@ -32,14 +32,14 @@
   "name": "Germantown, 4 Oct 1777",
   "date": "1777-10-04",
   "war": "American Revolutionary War",
-  "runtime": 580
+  "runtime": 600
  },
  {
   "id": "monmouth",
   "name": "Monmouth, 28 Jun 1778",
   "date": "1778-06-28",
   "war": "American Revolutionary War",
-  "runtime": 870
+  "runtime": 881
  },
  {
   "id": "waxhaws",
@@ -88,7 +88,7 @@
   "name": "The Thames, 5 Oct 1813",
   "date": "1813-10-05",
   "war": "War of 1812",
-  "runtime": 563
+  "runtime": 599
  },
  {
   "id": "horseshoe-bend",
@@ -130,7 +130,7 @@
   "name": "New Orleans, 23 Dec 1814 – 8 Jan 1815",
   "date": "1814-12-23",
   "war": "War of 1812",
-  "runtime": 1410
+  "runtime": 1425
  },
  {
   "id": "first-manassas",
@@ -144,7 +144,7 @@
   "name": "Shiloh, 6–7 Apr 1862",
   "date": "1862-04-06",
   "war": "Civil War",
-  "runtime": 1903
+  "runtime": 1933
  },
  {
   "id": "second-manassas",
@@ -165,14 +165,14 @@
   "name": "Fredericksburg, 13 Dec 1862",
   "date": "1862-12-13",
   "war": "Civil War",
-  "runtime": 1061
+  "runtime": 1121
  },
  {
   "id": "chancellorsville",
   "name": "Chancellorsville, 2–3 May 1863",
   "date": "1863-05-02",
   "war": "Civil War",
-  "runtime": 1179
+  "runtime": 1224
  },
  {
   "id": "gettysburg",
@@ -221,7 +221,7 @@
   "name": "The Somme, 1 Jul 1916",
   "date": "1916-07-01",
   "war": "World War I",
-  "runtime": 2910
+  "runtime": 3038
  },
  {
   "id": "cantigny",
@@ -242,14 +242,14 @@
   "name": "The Second Marne, 15 Jul 1918",
   "date": "1918-07-15",
   "war": "World War I",
-  "runtime": 773
+  "runtime": 957
  },
  {
   "id": "amiens",
   "name": "Amiens, 8 Aug 1918",
   "date": "1918-08-08",
   "war": "World War I",
-  "runtime": 837
+  "runtime": 1052
  },
  {
   "id": "saint-mihiel",
@@ -270,7 +270,7 @@
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
   "war": "World War II",
-  "runtime": 1001
+  "runtime": 1073
  },
  {
   "id": "kasserine",
@@ -312,14 +312,14 @@
   "name": "Bastogne, 18–26 Dec 1944",
   "date": "1944-12-18",
   "war": "World War II",
-  "runtime": 2139
+  "runtime": 2214
  },
  {
   "id": "iwo-jima",
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
   "war": "World War II",
-  "runtime": 1724
+  "runtime": 1754
  },
  {
   "id": "sugar-loaf",
