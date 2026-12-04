@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5']
+REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6']
 
 TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
