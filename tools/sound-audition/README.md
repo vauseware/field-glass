@@ -36,7 +36,8 @@ blocks.
 | `refs3/` | Third pass: thin and empty World War rows, distant recordings first. Its README lists every search per row, and the rows that still have nothing. |
 | `refs4/` | Fourth pass: the rows the third pass left empty, searched again with Commons video. Some clips are a film's whole sound track, waiting for a span to cut. |
 | `refs5/` | Fifth pass, for the overhead mix: exact aircraft (Ju 87, Bf 109, Fw 190, P-47), a Lancaster for the Halifax tugs, naval 5-inch guns and the big explosions (row `X1`). Its README lists every search, and what found nothing. Long videos need a span cut once heard. |
-| `fetch_refs.py` to `fetch_refs5.py` | The scripts that searched for and fetched each pass. |
+| `refs6/` | Sixth pass, for the silent German WW2 guns: stand-ins by calibre for the field guns (row `DE4`) and the tank guns (row `DE6`, new). No real German gun was found. Some clips are earlier picks carried over under the German rows. Its README lists every search, and what was left out and why. |
+| `fetch_refs.py` to `fetch_refs6.py` | The scripts that searched for and fetched each pass. |
 | `pools-2026-11-14.txt` | Dave's picks per cue, copied from the page's summary on 2026-11-14. The library in `sounds/` is built from it. `pools-2026-11-13.txt` is the earlier set. |
 | `export_pools.py` | Writes the picks into `sounds/<era>/` with each era's `manifest.json`. See below. |
 | `make_credits.py`, `CREDITS-2026-11-14.md` | Credits for every clip in a pools file, and the file it wrote for the 2026-11-14 picks. |

@@ -518,7 +518,7 @@ const WWROWS = [
   ['UK1', 'volley', 'Lee-Enfield', 'both wars · uk'], ['UK2', 'mg', 'Bren gun', 'ww2 · uk'], ['UK3', 'gun', '25-pounder', 'ww2 · uk'],
   ['DE1', 'volley', 'Mauser 98k and Gewehr 98', 'both wars · de'], ['W5', 'gun', 'French 75 mm', 'great-war · fr'], ['W6', 'volley', 'Springfield M1903', 'great-war · us'],
   ['W9', 'mg', 'Maxim, for the MG 08', 'great-war · de'], ['W10', 'gun', 'WW1 field gun', 'great-war'], ['W12', 'heavy', 'Heavy guns and shell bursts', 'great-war'],
-  ['DE2', 'mg', 'MG 42 and MG 34', 'ww2 · de'], ['DE3', 'engine', 'German tank moving', 'ww2 · de'], ['DE4', 'gun', '8.8 cm and German guns', 'ww2 · de'], ['DE5', 'heavy', 'Nebelwerfer', 'ww2 · de'],
+  ['DE2', 'mg', 'MG 42 and MG 34', 'ww2 · de'], ['DE3', 'engine', 'German tank moving', 'ww2 · de'], ['DE4', 'gun', 'German field guns: leFH 18, sFH 18', 'ww2 · de'], ['DE5', 'heavy', 'Nebelwerfer', 'ww2 · de'], ['DE6', 'gun', 'German tank guns: KwK 40, KwK 36', 'ww2 · de'],
   ['W2', 'mg', 'Vickers', 'great-war · uk'], ['W3', 'mg', 'Lewis gun', 'great-war · uk'], ['W4', 'gun', '18-pounder and 13-pounder', 'great-war · uk'], ['W7', 'mg', 'Chauchat and Hotchkiss', 'great-war · fr, us'], ['W11', 'engine', 'WW1 tank', 'great-war'],
   ['A5', 'air', 'Bf 109 and Fw 190', 'ww2 · de'], ['X1', 'heavy', 'Big explosions: mines, bombs', 'all eras']
 ].map(([id, cue, name, kit]) => ({ id, cue, name, kit, ww: true, loop: false, dur: ['A1', 'A2', 'A3', 'A4', 'A5', 'US3', 'US6', 'X1'].includes(id) ? 30 : 8 }));
@@ -582,7 +582,7 @@ function wwCard(row) {
   return el;
 }
 // The passes, oldest first. The last is the newest: its clips are marked "New." and every list shows newest first.
-const PASSES = ['refs2', 'refs3', 'refs4', 'refs5'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
+const PASSES = ['refs2', 'refs3', 'refs4', 'refs5', 'refs6'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
 const getRows = dir => fetch(dir + '/manifest.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => rows.map(r => Object.assign(r, { dir })));
 Promise.all(PASSES.map(getRows)).then(sets => sets.flat()).then(rows => {
   const host = document.getElementById('wwcards');

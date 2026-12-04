@@ -1,6 +1,6 @@
 // Battle sound, the overhead mix (docs/specs/battle-sound.md): silent until Play, all five layers (aircraft, artillery,
 // naval guns and salvos, big explosions for mines and air-strike bombs, and massed small arms), exact aircraft matching
-// (Ju 87, P-47), American guns by calibre and German guns silent (no recording yet), sources panned and muffled for the
+// (Ju 87, P-47), American guns by calibre and German guns from their own stand-in takes, sources panned and muffled for the
 // observer's height, Sources dialog credits every playable CC BY take, nothing while paused, the speaker and `m`, a mute
 // that survives a reload, and the battle ducking under narration. Reads what played through fg.sound(), webdriver only.
 // Run: bash fg.sh drive <dir> journeys/sound.cjs
@@ -21,7 +21,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   };
   const srcText = () => p.evaluate(() => [...document.querySelectorAll('#src-sound-list li')].map(li => li.textContent));
 
-  // 1. Sidi Bou Zid: aircraft (Ju 87), artillery by calibre (US only, German silent), bombs under strikes, Sources credits, pause & mute
+  // 1. Sidi Bou Zid: aircraft (Ju 87), artillery by calibre (US) and the German field and tank guns, bombs under strikes, Sources credits, pause & mute
   await open('#sidi-bou-zid@1943-02-14T09:50');
   let s = await snd();
   ok(s && s.state === 'none' && !s.log.length, `before Play there is no audio context (${s?.state})`);
@@ -38,9 +38,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const air = s.log.filter(e => e.layer === 'air'), guns = s.log.filter(e => e.layer === 'guns'), blasts = s.log.filter(e => e.layer === 'blasts');
   ok(s.state === 'running' && s.loaded > 0, `Play starts the context and loads the takes (${s.state}, ${s.loaded} takes)`);
   ok(air.length && air.every(e => e.take === 'air-3.m4a'), `the Stukas are heard as the Ju 87 and nothing else (${[...new Set(air.map(e => e.take))].join(', ') || 'none'})`);
-  ok(guns.length && guns.every(e => ['gun-2.m4a', 'gun-4.m4a', 'gun-6.m4a'].includes(e.take)), `the American guns and tanks are heard by calibre (${[...new Set(guns.map(e => e.take))].join(', ') || 'none'})`);
+  const usGuns = ['gun-2.m4a', 'gun-4.m4a', 'gun-6.m4a'], deGuns = Array.from({ length: 13 }, (_, i) => `gun-${i + 7}.m4a`); // DE4 field 7-13, DE6 tank 14-19
+  ok(guns.length && guns.every(e => usGuns.includes(e.take) || deGuns.includes(e.take)), `the guns and tanks are heard from their own kit's takes (${[...new Set(guns.map(e => e.take))].join(', ') || 'none'})`);
+  ok(guns.some(e => usGuns.includes(e.take)), `the American guns are heard by calibre (${[...new Set(guns.filter(e => usGuns.includes(e.take)).map(e => e.take))].join(', ') || 'none'})`);
+  ok(guns.some(e => deGuns.includes(e.take)), `the German guns play their stand-in takes (${[...new Set(guns.filter(e => deGuns.includes(e.take)).map(e => e.take))].join(', ') || 'none'})`);
   ok(blasts.length && blasts.every(e => /^blast-[1-4]\.m4a$/.test(e.take)), `bombs under the Stukas play common blast takes (${[...new Set(blasts.map(e => e.take))].join(', ') || 'none'})`);
-  ok(s.gaps.some(g => /^gun de/.test(g)), `the German guns are silent, with no recording yet (${s.gaps.join('; ')})`);
+  ok(!s.gaps.some(g => /^gun de/.test(g)), `no German gun is left silent (${s.gaps.join('; ') || 'no gaps'})`);
   ok(s.log.every(e => Math.abs(e.pan) <= 0.8 && e.cutoff >= 450 && e.cutoff <= 9000), `every source is panned and muffled for the observer's height (cutoffs ${[...new Set(s.log.map(e => e.cutoff))].join(', ')} Hz)`);
   const g = guns.map(e => e.rate);
   ok(new Set(g).size === g.length, 'no two gun shots share a rate: each is varied');
@@ -65,7 +68,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.waitForFunction(() => { const d = fg.sound(); return d.log.some(e => e.layer === 'naval') && d.log.some(e => e.layer === 'arms'); }, { timeout: 45000 }).catch(() => {});
   s = await snd();
   const omahaNaval = s.log.filter(e => e.layer === 'naval'), omahaArms = s.log.filter(e => e.layer === 'arms');
-  ok(omahaNaval.length && omahaNaval.every(e => e.take === 'heavy-3.m4a'), `Omaha destroyers fire the US naval gun (${[...new Set(omahaNaval.map(e => e.take))].join(', ') || 'none'})`);
+  ok(omahaNaval.length && omahaNaval.every(e => ['heavy-3.m4a', 'heavy-4.m4a'].includes(e.take)), `Omaha destroyers fire the US naval guns (${[...new Set(omahaNaval.map(e => e.take))].join(', ') || 'none'})`);
   ok(omahaArms.length && omahaArms.every(e => ['volley-2.m4a', 'volley-3.m4a', 'volley-7.m4a', 'mg-3.m4a', 'mg-4.m4a', 'mg-5.m4a'].includes(e.take)),
      `Omaha infantry plays massed/MG takes and never parked single rifle shots (${[...new Set(omahaArms.map(e => e.take))].join(', ') || 'none'})`);
 

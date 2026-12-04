@@ -805,5 +805,313 @@
   "peak": 7.4,
   "encoder": "aac_at",
   "note": "Pass 4 of the video, one aircraft alone, labelled by Dave 2026-11-16. Flying Heritage Collection, Paine Field, Aug 2011; the camera gain flattens the swell."
+ },
+ {
+  "file": "gun-7.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm battery barrage, US M777A2 and ROK KH179 howitzers, for the sFH 18",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Artillery_Battery_Barrage_%E2%80%A2_U.S.-ROK_Marines_Live-Fire.webm",
+  "title": "File:Artillery Battery Barrage • U.S.-ROK Marines Live-Fire.webm",
+  "author": "SGT Mark Brejcha",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -8.2,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-8.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm CAESAR howitzers, French battery, for the sFH 18",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:French_soldiers_conduct_a_live_fire_mission_with_CAESAR_howitzers_(2018-03-05).webm",
+  "title": "File:French soldiers conduct a live fire mission with CAESAR howitzers (2018-03-05).webm",
+  "author": "Christoph Koppers",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -5.5,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-9.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm M109A6 Paladin firing, for the sFH 18",
+  "standIn": true,
+  "seconds": 9.5,
+  "source": "https://commons.wikimedia.org/wiki/File:3-29_FAR_live_fire_B-Roll.webm",
+  "title": "File:3-29 FAR live fire B-Roll.webm",
+  "author": "Eliezer Melendez",
+  "licence": "PD",
+  "trim": [
+   20.5,
+   30.0
+  ],
+  "gainDb": -0.5,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-10.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "Howitzer shots, type not named",
+  "standIn": true,
+  "seconds": 4.54,
+  "source": "https://freesound.org/s/67516/",
+  "title": "Howitzer Gun Shots",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.54
+  ],
+  "gainDb": -7.1,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-11.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "US 105 mm howitzer firing twice, for the leFH 18 10.5 cm",
+  "standIn": true,
+  "seconds": 9.38,
+  "source": "https://freesound.org/s/486029/",
+  "title": "R12-35-105mm Howitzer in Battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.38
+  ],
+  "gainDb": 13.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-12.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "US 155 mm howitzer firing several times, for the sFH 18 15 cm",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486030/",
+  "title": "R12-36-155mm Howitzer Fires.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 8.9,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-13.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm field gun, two shots with a long echo, Finland 1957, for the sFH 18 15 cm",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/332934/",
+  "title": "Tykki, laukaus ja kaiku / Big gun, cannon, 155 mm, shot, gunshot 2 x, a long, hefty echo ",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.22,
+   10.22
+  ],
+  "gainDb": -2.9,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-14.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "US 3-inch (76.2 mm) M5 anti-tank gun, one salute shot, for the 7.5 cm KwK 40",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Artillery_Salute_George_HW_Bush.ogv",
+  "title": "File:Artillery Salute George HW Bush.ogv",
+  "author": "Unknown author",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.7,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-15.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "90 mm M41 gun, M48 tank, one shot, 1952 US Army film, for the 8.8 cm KwK 36",
+  "standIn": true,
+  "seconds": 7.5,
+  "source": "https://commons.wikimedia.org/wiki/File:M48_Patton.webm",
+  "title": "File:M48 Patton.webm",
+  "author": "USDoD / US Army",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   7.5
+  ],
+  "gainDb": -2.7,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-16.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "Tank shots on a training range, tank type not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/189344/",
+  "title": "Tanks Shooting.flac",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -8.0,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-17.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "120 mm Merkava III tank, one shot, close, larger than the 8.8 cm KwK 36",
+  "standIn": true,
+  "seconds": 9.5,
+  "source": "https://commons.wikimedia.org/wiki/File:Merkava_III_Showoff.ogv",
+  "title": "File:Merkava III Showoff.ogv",
+  "author": "Matanya",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   9.5
+  ],
+  "gainDb": -5.9,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-18.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "US 75 mm gun firing three times, for the 7.5 cm KwK 40",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486031/",
+  "title": "R12-37-75mm Gun Firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 7.1,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-19.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "76 mm field gun, single shots, Finland 1958, for the 7.5 cm KwK 40",
+  "standIn": true,
+  "seconds": 9.99,
+  "source": "https://freesound.org/s/332935/",
+  "title": "Tykki, laukaus / Big gun, cannon, 76 mm, single shots, gunshots",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.64,
+   10.63
+  ],
+  "gainDb": -3.2,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-4.m4a",
+  "cue": "heavy",
+  "kit": "us",
+  "equipment": "Mark 45 5-inch gun, USS Curtis Wilbur, for the 5-inch/38",
+  "standIn": true,
+  "seconds": 4.68,
+  "source": "https://commons.wikimedia.org/wiki/File:Torpedo_and_5%22_Gun_Exercise_aboard_USS_Curtis_Wilbur_(DDG_54).webm",
+  "title": "File:Torpedo and 5\" Gun Exercise aboard USS Curtis Wilbur (DDG 54).webm",
+  "author": "U.S. Navy",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   25.0,
+   29.68
+  ],
+  "gainDb": -4.7,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
  }
 ]
