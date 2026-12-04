@@ -9,9 +9,15 @@ docs/specs/battle-sound.md, then prints a battle.json "sound.kit" block for each
     python3 -I export_pools.py pools-2026-11-13.txt            # writes ../../sounds
     python3 -I export_pools.py pools-2026-11-13.txt --dry-run  # report only, writes nothing
     python3 -I export_pools.py - < summary.txt                 # the page's summary text
+    python3 -I export_pools.py pools-2026-12-04.txt --merge    # add new picks to the shipped library
+
+--merge keeps every take the library already has, with every field added to it by hand, and only
+adds picks it does not hold yet (same cue, kit and source). New takes are numbered after the
+highest take of their cue. It removes nothing; it lists shipped takes the pools file leaves out.
 
 Each take is prepared as the spec says: silence trimmed off both ends, cut to the length limit,
-mono, levelled to -18 LUFS, 50 ms fades, AAC 96 kbit/s at 48 kHz. Needs ffmpeg and ffprobe.
+mono, levelled to -18 LUFS, 50 ms fades, AAC 96 kbit/s at 48 kHz with macOS's AudioToolbox encoder
+(aac_at), its true peak measured on the encoded file. Needs ffmpeg built with aac_at, and ffprobe.
 """
 import argparse
 import json
@@ -62,6 +68,13 @@ REFS_WW = {
     'stuka-1-143558.mp3': ('Messerschmitt Bf 109E, for the Ju 87', 'de', True),
     'stuka-2-143562.mp3': ('Focke-Wulf Fw 190, for the Ju 87', 'de', True),
     'stuka-3-96210.mp3': ('US aircraft diving, Iwo Jima film', 'us', True),
+}
+# The unit types a WWROWS row's takes suit (sound.js gunPool and the naval pool read `units`).
+ROW_UNITS = {'DE4': ['artillery'], 'DE6': ['armor'], 'US7': ['ship']}
+# Takes whose sound sits past the first 10 s of the clip: (start, end) in the clip, in place of the silence trim.
+SPANS = {
+    'US7-2-commonstorpedo-and-5-gun-exercise-aboard-uss-cu.mp3': (25.0, 29.68),  # the 5-inch shot; no torpedo launch
+    'DE4-5-commons3-29-far-live-fire-b-roll.mp3': (20.5, 30.0),                  # the two near shots, not the faint first
 }
 # Side names in battle.json that map to one kit without a judgment call.
 SIDE_KITS = {'american': 'us', 'us': 'us', 'british': 'uk', 'german': 'de', 'french': 'fr'}
@@ -164,14 +177,19 @@ def find_trim(src, cue):
 
 def measure(src, a, b):
     err = run(['ffmpeg', '-hide_banner', '-nostats', '-ss', str(a), '-to', str(b), '-i', src,
-               '-ac', '1', '-af', 'loudnorm=I=%g:TP=%g:print_format=json' % (TARGET_LUFS, PEAK_CEILING),
+               '-af', 'aformat=channel_layouts=mono,loudnorm=I=%g:TP=%g:print_format=json' % (TARGET_LUFS, PEAK_CEILING),
                '-f', 'null', '-']).stderr
     stats = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
     return float(stats['input_i']), float(stats['input_tp'])
 
 
-def prepare(src, dst, cue):
-    a, b, cut = find_trim(src, cue)
+def encoded_peak(path):
+    err = run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr
+    return float(re.findall(r'Peak:\s+(-?[\d.]+|-inf)', err)[-1])
+
+
+def prepare(src, dst, cue, span=None):
+    a, b, cut = (span[0], span[1], False) if span else find_trim(src, cue)
     lufs, tp = measure(src, a, b)
     gain = TARGET_LUFS - lufs
     capped = tp + gain > PEAK_CEILING
@@ -179,15 +197,30 @@ def prepare(src, dst, cue):
         gain = PEAK_CEILING - tp
     gain = round(gain, 1)
     seconds = round(b - a, 2)
-    af = 'volume=%.1fdB,afade=t=in:d=%g,afade=t=out:st=%g:d=%g' % (gain, FADE, max(0, seconds - FADE), FADE)
-    run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', src,
-         '-ac', '1', '-ar', '48000', '-af', af, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst])
+    wav = dst + '.wav'
+    for _ in range(6):
+        # The downmix is the one measure() used, so the take lands where it was measured. The span goes to WAV
+        # first, and aac_at encodes the WAV; its true peak is measured on the encoded file.
+        af = 'aformat=channel_layouts=mono,volume=%.1fdB,afade=t=in:d=%g,afade=t=out:st=%g:d=%g' % (
+            gain, FADE, max(0, seconds - FADE), FADE)
+        run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', src,
+             '-af', af, '-ar', '48000', '-c:a', 'pcm_s24le', wav])
+        run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', wav,
+             '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', dst])
+        os.remove(wav)
+        over = encoded_peak(dst) - PEAK_CEILING
+        if over <= 0:
+            break
+        gain = round(gain - over - 0.1, 1)
+        capped = True
+    else:
+        die('%s: the encoded true peak stays over %g dBTP' % (dst, PEAK_CEILING))
     notes = []
     if cut:
         notes.append('cut to %g s' % seconds)
     if capped:
         notes.append('peak-capped: %.1f LUFS, not %g' % (lufs + gain, TARGET_LUFS))
-    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain}, notes
+    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': 'aac_at'}, notes
 
 
 def plan(pools, cues, wwrows, dropped, renamed, clips):
@@ -256,6 +289,8 @@ def plan(pools, cues, wwrows, dropped, renamed, clips):
                             t['kit'] = kit
                         if not clip.get('exact'):
                             t['standIn'] = True
+                        if pid in ROW_UNITS:
+                            t['units'] = ROW_UNITS[pid]
                         takes.append(t)
     return takes, synths, skipped
 
@@ -275,11 +310,73 @@ def kit_blocks():
 
 
 ORDER = ['id', 'file', 'cue', 'synth', 'kit', 'equipment', 'standIn', 'seconds', 'source', 'title',
-         'author', 'licence', 'trim', 'gainDb', 'battles']
+         'author', 'licence', 'trim', 'gainDb', 'battles', 'units', 'encoder']
 
 
 def ordered(entry):
     return {k: entry[k] for k in ORDER if k in entry}
+
+
+def take_key(e):
+    """A recording counts as shipped if any era holds its source for the same kit: a cue or era moved by hand
+    (the X1 blasts went to common as `blast`) must not come back. A synth counts per era and cue."""
+    return ('synth', e['cue'], e['synth']) if 'synth' in e else (e.get('kit'), e.get('source'))
+
+
+def merge(args, eras, takes, synths):
+    """Add the picks the library lacks; keep every shipped entry exactly as it is."""
+    library = set()
+    for d in sorted(os.listdir(args.out)):
+        path = os.path.join(args.out, d, 'manifest.json')
+        if os.path.exists(path):
+            library |= {take_key(e) for e in json.load(open(path, encoding='utf-8')) if 'synth' not in e}
+    picked = {take_key(t) for t in takes + synths}
+    for era in eras:
+        path = os.path.join(args.out, era, 'manifest.json')
+        shipped = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else []
+        have = library | {take_key(e) for e in shipped}
+        top = {}
+        for e in shipped:
+            m = re.fullmatch(r'([\w-]+?)-(\d+)\.m4a', e.get('file', ''))
+            if m:
+                top[m.group(1)] = max(top.get(m.group(1), 0), int(m.group(2)))
+        mine = [t for t in takes if t['era'] == era] + [s for s in synths if s['era'] == era]
+        added = []
+        print('\n== %s (merge) ==' % era)
+        for t in sorted(mine, key=lambda t: (t['cue'], t.get('kit') or '')):
+            if take_key(t) in have:
+                continue
+            have.add(take_key(t))
+            if 'synth' in t:
+                added.append({'cue': t['cue'], 'synth': t['synth']})
+                print('  %-14s      synth %s' % (t['cue'], t['synth']))
+                continue
+            top[t['cue']] = top.get(t['cue'], 0) + 1
+            name = '%s-%d.m4a' % (t['cue'], top[t['cue']])
+            entry = {k: v for k, v in t.items() if k not in ('era', 'src', 'pool', 'file0')}
+            entry['file'] = name
+            notes, size = [], ''
+            if not args.dry_run:
+                dst = os.path.join(args.out, era, name)
+                if os.path.exists(dst):
+                    die('%s exists but its manifest does not list it' % dst)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                prep, notes = prepare(t['src'], dst, t['cue'], SPANS.get(t['file0']))
+                entry.update(prep)
+                size = '%5.2f s %+5.1f dB %3d KB' % (prep['seconds'], prep['gainDb'], os.path.getsize(dst) // 1024)
+            added.append(ordered(entry))
+            print('  %-14s %-4s %-50s %s%s' % (name, entry.get('kit', ''), t['file0'][:50], size,
+                                                ('  [' + '; '.join(notes) + ']') if notes else ''))
+        if not added:
+            print('  nothing new')
+        for e in shipped:
+            if take_key(e) not in picked:
+                print('  kept, not in the picks: %s (%s)' % (e.get('file') or e['cue'] + ' synth ' + e['synth'],
+                                                          e.get('equipment') or e.get('source')))
+        if added and not args.dry_run:
+            with open(path, 'w', encoding='utf-8') as fh:
+                json.dump(shipped + added, fh, indent=1, ensure_ascii=False)
+                fh.write('\n')
 
 
 def main():
@@ -287,17 +384,22 @@ def main():
     ap.add_argument('pools', help="a pools-*.txt file, or - to read the page's summary on stdin")
     ap.add_argument('--out', default=os.path.join(REPO, 'sounds'), help='library root (default: <repo>/sounds)')
     ap.add_argument('--dry-run', action='store_true', help='report the plan, write nothing')
+    ap.add_argument('--merge', action='store_true', help='add new picks to the existing library; keep every shipped take')
     args = ap.parse_args()
 
     cues, wwrows, dropped, renamed = read_page()
     takes, synths, skipped = plan(read_pools(args.pools), cues, wwrows, dropped, renamed, read_refs())
 
     eras = sorted({t['era'] for t in takes} | {s['era'] for s in synths})
-    if not args.dry_run:
+    if not args.dry_run and not args.merge:
         for era in eras:
             if os.path.exists(os.path.join(args.out, era, 'manifest.json')):
                 die('%s/%s/manifest.json exists. This script builds a library from scratch; move the '
                     'old folder aside first.' % (args.out, era))
+
+    if args.merge:
+        merge(args, eras, takes, synths)
+        eras = []
 
     for era in eras:
         mine = sorted((t for t in takes if t['era'] == era), key=lambda t: (t['cue'], t.get('kit') or ''))
