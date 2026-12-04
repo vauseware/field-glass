@@ -464,6 +464,19 @@ Dave said on 2026-11-16:
     Revolution voice, and 0.6 to 1.4 dB off other consonants from 3 to 7 kHz. Below 3 kHz nothing
     changes.
 
+Dave said on 2026-12-04:
+
+12. The de-esser in item 11 did not fix the "s". The old voice's "s" whistles in a narrow band at
+    about 3.35 kHz (3.08 to 3.64 kHz at -3 dB), about 33 dB above its vowels there, and the 6 kHz
+    stage took only 0.6 dB off it. The Civil War voice is now Voice Design round 2, take 3
+    (voice id `uMlz4guteyEGHqo7WDtD`, same prompt). Its whistle peaks at 3.4 kHz. Its `filter`
+    adds a narrow dynamic cut before the 6 kHz stage: a band-pass at 3.4 kHz, Q 4, compressed on
+    its own RMS level (threshold -29 dBFS, ratio 20, attack 1 ms, release 50 ms) and mixed back
+    against an inverted copy of itself. With the compressor at rest the sum is the input exactly.
+    Over Fort Fisher's 20 lines in the new voice it takes 8.0 dB off 3.1 to 3.6 kHz on the "s"
+    and 1.9 dB on vowels. The 6 kHz stage stays as item 11 set it. Fort Fisher is re-recorded in
+    the new voice.
+
 ## On ship
 
 An ADR records the service, the voices, the fit rule, the two paces and the control. The file layout and the
