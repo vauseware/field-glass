@@ -6,32 +6,34 @@
  {
   "file": "gun-1.m4a",
   "cue": "gun",
-  "seconds": 6.13,
+  "seconds": 2.25,
   "source": "https://freesound.org/s/162626/",
   "title": "CW_Cannon_Single1.wav",
   "author": "richardemoore",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   6.13
+   2.253
   ],
-  "gainDb": 4.5,
-  "battles": null
+  "gainDb": 2.0,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-2.m4a",
   "cue": "gun",
-  "seconds": 10.0,
+  "seconds": 8.29,
   "source": "https://freesound.org/s/351963/",
   "title": "CannonFireFromAlamance.wav",
   "author": "CLaforet",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.2,
+   1.908,
    10.2
   ],
-  "gainDb": -2.2,
-  "battles": null
+  "gainDb": -6.9,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-3.m4a",
@@ -59,18 +61,18 @@
  {
   "file": "scatter-1.m4a",
   "cue": "scatter",
-  "seconds": 3.56,
+  "seconds": 1.46,
   "source": "https://freesound.org/s/538795/",
   "title": "old musket bang.wav",
   "author": "bruno.auzet",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   3.56
+   1.461
   ],
-  "gainDb": 1.4,
+  "gainDb": 1.2,
   "battles": null,
-  "parked": "one musket, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "scatter-2.m4a",
@@ -85,8 +87,7 @@
    2.04
   ],
   "gainDb": -10.2,
-  "battles": null,
-  "parked": "one musket, recorded close: not heard from above"
+  "battles": null
  },
  {
   "file": "scatter-3.m4a",
@@ -110,17 +111,18 @@
  {
   "file": "volley-1.m4a",
   "cue": "volley",
-  "seconds": 10.0,
+  "seconds": 8.57,
   "source": "https://freesound.org/s/162625/",
   "title": "Rifles and Cannons, Farther Off",
   "author": "richardemoore",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   1.434,
    10.0
   ],
-  "gainDb": 17.6,
-  "battles": null
+  "gainDb": 15.8,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "volley-2.m4a",
@@ -135,7 +137,8 @@
    10.0
   ],
   "gainDb": -0.4,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "volley-3.m4a",
@@ -150,7 +153,6 @@
    10.0
   ],
   "gainDb": -1.5,
-  "battles": null,
-  "parked": "Civil War rebel yell and voices in the take"
+  "battles": null
  }
 ]

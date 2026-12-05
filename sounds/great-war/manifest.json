@@ -3,17 +3,18 @@
   "file": "bugle-1.m4a",
   "cue": "bugle",
   "equipment": "Army whistle, old",
-  "seconds": 2.0,
+  "seconds": 1.66,
   "source": "https://freesound.org/s/324539/",
   "title": "Whistle army old, one blast",
   "author": "deleted_user_2104797",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.0
+   1.66
   ],
-  "gainDb": -5.4,
-  "battles": null
+  "gainDb": -5.8,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "bugle-2.m4a",
@@ -46,7 +47,8 @@
    2.54
   ],
   "gainDb": -5.7,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "field-1.m4a",
@@ -104,34 +106,36 @@
   "cue": "gun",
   "equipment": "ZiS-3 76 mm divisional guns firing a salute, 1.2 km away",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 8.02,
   "source": "https://freesound.org/s/634629/",
   "title": "Gun salute (ZiS-3, distance - 1.2 km)",
   "author": "Walking.With.Microphones",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   1.977,
    10.0
   ],
-  "gainDb": -0.6,
-  "battles": null
+  "gainDb": -2.8,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-3.m4a",
   "cue": "gun",
   "equipment": "Artillery firing at the front, continuous gunfire with echo",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 7.99,
   "source": "https://freesound.org/s/258205/",
   "title": "Tykit, tykistö ampuu, tykistöammunta / Artillery firing, cannons shooting at the front, echoing gunshots, mix",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.31,
-   10.31
+   8.296
   ],
-  "gainDb": 0.7,
-  "battles": null
+  "gainDb": 11.0,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-4.m4a",
@@ -139,17 +143,18 @@
   "kit": "fr",
   "equipment": "75 mm gun: fires, shell in flight, burst",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.68,
   "source": "https://freesound.org/s/486023/",
   "title": "R12-15-75mm Gun Sequence.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   9.678
   ],
-  "gainDb": 9.1,
-  "battles": null
+  "gainDb": 8.9,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-5.m4a",
@@ -157,17 +162,18 @@
   "kit": "fr",
   "equipment": "Single artillery shots, gun not named",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.53,
   "source": "https://archive.org/details/Red_Library_Guns_Artillery",
   "title": "Red Library: Guns Artillery / R12-07-Artillery Single Shots.wav",
   "author": "USC sound library (archive.org)",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0.473,
    10.0
   ],
   "gainDb": 9.3,
-  "battles": null
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "heavy-1.m4a",
@@ -217,56 +223,60 @@
    10.0
   ],
   "gainDb": -3.8,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "heavy-4.m4a",
   "cue": "heavy",
   "equipment": "155 mm howitzer firing several times, shells bursting in the background",
-  "seconds": 10.0,
+  "seconds": 5.18,
   "source": "https://freesound.org/s/486030/",
   "title": "R12-36-155mm Howitzer Fires.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   4.559,
+   9.74
   ],
   "gainDb": 8.9,
-  "battles": null
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "heavy-5.m4a",
   "cue": "heavy",
   "equipment": "Two shell bursts; the incoming whistle trimmed off",
-  "seconds": 10.0,
+  "seconds": 4.56,
   "source": "https://freesound.org/s/674897/",
   "title": "S18-01 Incoming shells; explosions.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.3,
-   10.3
+   4.129,
+   8.687
   ],
-  "gainDb": 4.6,
-  "battles": null
+  "gainDb": 4.5,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-1.m4a",
   "cue": "mg",
   "equipment": "Russian Maxim M1910, for the Vickers and MG 08 family",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 6.86,
   "source": "https://freesound.org/s/160773/",
   "title": "Maxim Russian machinegun",
   "author": "poissonmort",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   10.0
+   6.856
   ],
-  "gainDb": -0.7,
-  "battles": null
+  "gainDb": -3.4,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-2.m4a",
@@ -274,17 +284,18 @@
   "kit": "de",
   "equipment": "Russian Maxim machine gun at about 200 m",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 8.0,
   "source": "https://freesound.org/s/160771/",
   "title": "Maxim Russian machinegun distant",
   "author": "poissonmort",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   10.0
+   7.995
   ],
-  "gainDb": 2.0,
-  "battles": null
+  "gainDb": -1.0,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-3.m4a",
@@ -292,17 +303,18 @@
   "kit": "de",
   "equipment": "Russian Maxim, sustained fire with echo; last bursts further away",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 4.0,
   "source": "https://freesound.org/s/255269/",
   "title": "Konekivääri, sarjatuli, ampuminen / A machine gun with an accelerator, Russian Maxim, shooting, sustained fire, variable distances",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.49,
-   10.49
+   4.488
   ],
-  "gainDb": -4.5,
-  "battles": null
+  "gainDb": -3.2,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-4.m4a",
@@ -320,7 +332,8 @@
    6.2
   ],
   "gainDb": 5.2,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "mg-5.m4a",
@@ -338,7 +351,8 @@
    6.2
   ],
   "gainDb": 5.2,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "volley-1.m4a",
@@ -374,7 +388,8 @@
    10.24
   ],
   "gainDb": -9.3,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "volley-3.m4a",
@@ -382,71 +397,72 @@
   "kit": "de",
   "equipment": "Rifle, sometimes two, firing further away with echo (Mosin-Nagant)",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 4.24,
   "source": "https://freesound.org/s/255264/",
   "title": "Kivääri, kaikuvia laukauksia ulkona, kooste / A rifle or two, echoing, solid shots, exterior, mix",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.38,
-   10.38
+   4.618
   ],
-  "gainDb": 0.3,
-  "battles": null
+  "gainDb": -1.3,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "volley-4.m4a",
   "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 single clean shot",
-  "seconds": 2.67,
+  "seconds": 0.77,
   "source": "https://freesound.org/s/450853/",
   "title": "gun lee enfield 303 rifle clean shot.wav",
   "author": "kyles",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.67
+   0.768
   ],
   "gainDb": -0.5,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "volley-5.m4a",
   "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 shot",
-  "seconds": 2.43,
+  "seconds": 0.81,
   "source": "https://freesound.org/s/450854/",
   "title": "gun lee enfield 303 rifle fire shot.wav",
   "author": "kyles",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.43
+   0.812
   ],
-  "gainDb": -0.9,
+  "gainDb": -1.3,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "volley-6.m4a",
   "cue": "volley",
   "kit": "us",
   "equipment": "Springfield M1903 .30-06 single shot",
-  "seconds": 3.7,
+  "seconds": 0.78,
   "source": "https://freesound.org/s/169261/",
   "title": "1903 Springfield .30-06 Gun Shot Blast",
   "author": "tm1000",
   "licence": "CC0-1.0",
   "trim": [
    0.55,
-   4.25
+   1.333
   ],
   "gainDb": 5.7,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "volley-7.m4a",
@@ -454,17 +470,17 @@
   "kit": "us",
   "equipment": "Sako .30-06 bolt-action rifle shot, outdoors",
   "standIn": true,
-  "seconds": 2.71,
+  "seconds": 1.43,
   "source": "https://freesound.org/s/399067/",
   "title": "Sako30-06_1.wav",
   "author": "fastson",
   "licence": "CC-BY-3.0",
   "trim": [
    0.0,
-   2.71
+   1.432
   ],
-  "gainDb": -3.4,
+  "gainDb": -6.4,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  }
 ]

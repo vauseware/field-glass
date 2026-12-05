@@ -101,39 +101,41 @@
   "cue": "air",
   "kit": "us",
   "equipment": "Republic P-47D Thunderbolt low pass overhead",
-  "seconds": 11.38,
+  "seconds": 8.08,
   "source": "https://freesound.org/s/143560/",
   "title": "P-47 Flyby",
   "author": "Fight2FlyPhoto",
   "licence": "CC-BY-3.0",
   "trim": [
-   0.2,
-   11.58
+   3.496,
+   11.578
   ],
-  "gainDb": 0.1,
+  "gainDb": -0.6,
   "battles": null,
   "aircraft": "P-47",
   "kind": "pass",
-  "peak": 7.15
+  "peak": 3.85,
+  "encoder": "aac_at"
  },
  {
   "file": "air-7.m4a",
   "cue": "air",
   "kit": "us",
   "equipment": "Republic P-47 fighters, several varied passes overhead",
-  "seconds": 30.0,
+  "seconds": 20.33,
   "source": "https://freesound.org/s/437795/",
   "title": "G04-28_P-47 Fighters Pass Overhead.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   30.0
+   0.283,
+   20.613
   ],
-  "gainDb": 5.9,
+  "gainDb": 4.8,
   "battles": null,
   "aircraft": "P-47",
-  "kind": "drone"
+  "kind": "drone",
+  "encoder": "aac_at"
  },
  {
   "file": "field-1.m4a",
@@ -157,17 +159,18 @@
   "cue": "field",
   "equipment": "Distant thunder, for far guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.48,
   "source": "https://freesound.org/s/581123/",
   "title": "Distant Thunder 2",
   "author": "Fission9",
   "licence": "CC0-1.0",
   "trim": [
-   0.58,
+   1.097,
    10.58
   ],
-  "gainDb": 8.6,
-  "battles": null
+  "gainDb": 7.6,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "gun-1.m4a",
@@ -193,20 +196,21 @@
   "kit": "us",
   "equipment": "75 mm gun firing three times",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 7.46,
   "source": "https://freesound.org/s/486031/",
   "title": "R12-37-75mm Gun Firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   7.461
   ],
-  "gainDb": 7.1,
+  "gainDb": 8.1,
   "battles": null,
   "units": [
    "armor"
-  ]
+  ],
+  "encoder": "aac_at"
  },
  {
   "file": "gun-3.m4a",
@@ -214,18 +218,18 @@
   "kit": "us",
   "equipment": "Squad firing 37 mm anti-tank guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 8.21,
   "source": "https://freesound.org/s/675587/",
   "title": "S20-48 A squad firing 37mm anti tank guns.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0.33,
+   8.538
   ],
-  "gainDb": 7.0,
+  "gainDb": 6.8,
   "battles": null,
-  "parked": "37 mm anti-tank guns recorded close: a crack, not a far boom"
+  "encoder": "aac_at"
  },
  {
   "file": "gun-4.m4a",
@@ -254,18 +258,18 @@
   "kit": "us",
   "equipment": "Distant cannon fire, gun not named",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 6.98,
   "source": "https://archive.org/details/SSE_Library_GUNS",
   "title": "SSE Library: GUNS / CANNON/GUNCano_Distant cannon fire_CS_USC.wav",
   "author": "USC sound library (archive.org)",
   "licence": "CC0-1.0",
   "trim": [
-   0.31,
+   3.329,
    10.31
   ],
-  "gainDb": 7.2,
+  "gainDb": 7.0,
   "battles": null,
-  "parked": "gun not named"
+  "encoder": "aac_at"
  },
  {
   "file": "gun-6.m4a",
@@ -273,55 +277,58 @@
   "kit": "us",
   "equipment": "155 mm field gun, two shots with a long heavy echo",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 5.89,
   "source": "https://freesound.org/s/332934/",
   "title": "Tykki, laukaus ja kaiku / Big gun, cannon, 155 mm, shot, gunshot 2 x, a long, hefty echo ",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.22,
-   10.22
+   6.114
   ],
-  "gainDb": -1.2,
+  "gainDb": -2.9,
   "battles": null,
   "units": [
    "artillery"
   ],
-  "match": "155 mm"
+  "match": "155 mm",
+  "encoder": "aac_at"
  },
  {
   "file": "heavy-1.m4a",
   "cue": "heavy",
   "equipment": "Quarry blast at 800 m, for a shell burst",
   "standIn": true,
-  "seconds": 8.4,
+  "seconds": 6.27,
   "source": "https://freesound.org/s/82682/",
   "title": "Quarry blasting.wav",
   "author": "juskiddink",
   "licence": "CC-BY-4.0",
   "trim": [
    3.84,
-   12.24
+   10.114
   ],
-  "gainDb": -0.5,
-  "battles": null
+  "gainDb": -3.4,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "heavy-2.m4a",
   "cue": "heavy",
   "equipment": "Distant explosion, source not named",
   "standIn": true,
-  "seconds": 4.01,
+  "seconds": 2.7,
   "source": "https://freesound.org/s/108640/",
   "title": "Distant explosion.wav",
   "author": "juskiddink",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   4.01
+   2.696
   ],
-  "gainDb": -0.6,
-  "battles": null
+  "gainDb": -2.9,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "heavy-3.m4a",
@@ -349,17 +356,18 @@
   "cue": "mg",
   "kit": "uk",
   "equipment": "Bren gun firing, canyon echo",
-  "seconds": 6.4,
+  "seconds": 5.92,
   "source": "https://freesound.org/s/675590/",
   "title": "S20-24 Bren machine gun with canyon echo.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   6.4
+   5.917
   ],
-  "gainDb": 7.1,
-  "battles": null
+  "gainDb": 7.6,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-2.m4a",
@@ -383,17 +391,18 @@
   "cue": "mg",
   "kit": "us",
   "equipment": "Browning .50 calibre machine gun firing",
-  "seconds": 10.0,
+  "seconds": 6.95,
   "source": "https://freesound.org/s/675588/",
   "title": "S20-45 50 cal Browning machine gun.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   3.054,
    10.0
   ],
-  "gainDb": 5.2,
-  "battles": null
+  "gainDb": 4.6,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "mg-4.m4a",
@@ -411,7 +420,8 @@
    10.0
   ],
   "gainDb": 2.3,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "mg-5.m4a",
@@ -481,7 +491,8 @@
    30.0
   ],
   "gainDb": 5.7,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "transport-4.m4a",
@@ -489,17 +500,18 @@
   "kit": "uk",
   "equipment": "Avro Lancaster with Hurricane and Spitfire, low fly-past",
   "standIn": true,
-  "seconds": 26.88,
+  "seconds": 20.73,
   "source": "https://freesound.org/s/195412/",
   "title": "LancSPtHur_flypast_mono.wav",
   "author": "beerbelly38",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   26.88
+   20.725
   ],
-  "gainDb": 2.4,
-  "battles": null
+  "gainDb": 2.1,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "transport-5.m4a",
@@ -533,24 +545,26 @@
    30.0
   ],
   "gainDb": 9.0,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "transport-7.m4a",
   "cue": "transport",
   "kit": "us",
   "equipment": "Douglas DC-3 (Dakota) taxi to runway end, take-off, climb away",
-  "seconds": 26.11,
+  "seconds": 16.27,
   "source": "https://freesound.org/s/256049/",
   "title": "Lentokone, potkurikone, rullaus, nousu, lähtö / An aeroplane, passenger plane, propeller aircfaft, DC-3, Dakota, taxing, taking off",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   26.11
+   16.271
   ],
-  "gainDb": -3.4,
-  "battles": null
+  "gainDb": -2.3,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "volley-1.m4a",
@@ -586,7 +600,8 @@
    10.24
   ],
   "gainDb": -9.3,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "volley-3.m4a",
@@ -594,53 +609,54 @@
   "kit": "de",
   "equipment": "Rifle, sometimes two, firing further away with echo (Mosin-Nagant)",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 3.85,
   "source": "https://freesound.org/s/255264/",
   "title": "Kivääri, kaikuvia laukauksia ulkona, kooste / A rifle or two, echoing, solid shots, exterior, mix",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.38,
-   10.38
+   4.227
   ],
-  "gainDb": 0.3,
-  "battles": null
+  "gainDb": -1.3,
+  "battles": null,
+  "encoder": "aac_at"
  },
  {
   "file": "volley-4.m4a",
   "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 single clean shot",
-  "seconds": 2.67,
+  "seconds": 1.0,
   "source": "https://freesound.org/s/450853/",
   "title": "gun lee enfield 303 rifle clean shot.wav",
   "author": "kyles",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.67
+   1.005
   ],
   "gainDb": -0.5,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "volley-5.m4a",
   "cue": "volley",
   "kit": "uk",
   "equipment": "Lee-Enfield .303 shot",
-  "seconds": 2.43,
+  "seconds": 0.91,
   "source": "https://freesound.org/s/450854/",
   "title": "gun lee enfield 303 rifle fire shot.wav",
   "author": "kyles",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.43
+   0.914
   ],
-  "gainDb": -0.9,
+  "gainDb": -1.3,
   "battles": null,
-  "parked": "one rifle, recorded close: not heard from above"
+  "encoder": "aac_at"
  },
  {
   "file": "volley-6.m4a",
@@ -676,7 +692,8 @@
    4.55
   ],
   "gainDb": -6.1,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "volley-8.m4a",
@@ -812,16 +829,16 @@
   "kit": "de",
   "equipment": "155 mm battery barrage, US M777A2 and ROK KH179 howitzers, for the sFH 18",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 3.06,
   "source": "https://commons.wikimedia.org/wiki/File:Artillery_Battery_Barrage_%E2%80%A2_U.S.-ROK_Marines_Live-Fire.webm",
   "title": "File:Artillery Battery Barrage • U.S.-ROK Marines Live-Fire.webm",
   "author": "SGT Mark Brejcha",
   "licence": "PD",
   "trim": [
-   0.0,
-   10.0
+   2.727,
+   5.782
   ],
-  "gainDb": -8.2,
+  "gainDb": -10.1,
   "battles": null,
   "units": [
    "artillery"
@@ -834,16 +851,16 @@
   "kit": "de",
   "equipment": "155 mm CAESAR howitzers, French battery, for the sFH 18",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 7.69,
   "source": "https://commons.wikimedia.org/wiki/File:French_soldiers_conduct_a_live_fire_mission_with_CAESAR_howitzers_(2018-03-05).webm",
   "title": "File:French soldiers conduct a live fire mission with CAESAR howitzers (2018-03-05).webm",
   "author": "Christoph Koppers",
   "licence": "PD",
   "trim": [
-   0.0,
+   2.308,
    10.0
   ],
-  "gainDb": -5.5,
+  "gainDb": -5.6,
   "battles": null,
   "units": [
    "artillery"
@@ -870,7 +887,8 @@
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "gun-10.m4a",
@@ -892,7 +910,8 @@
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "gun-11.m4a",
@@ -936,7 +955,8 @@
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "gun-13.m4a",
@@ -944,14 +964,14 @@
   "kit": "de",
   "equipment": "155 mm field gun, two shots with a long echo, Finland 1957, for the sFH 18 15 cm",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 5.43,
   "source": "https://freesound.org/s/332934/",
   "title": "Tykki, laukaus ja kaiku / Big gun, cannon, 155 mm, shot, gunshot 2 x, a long, hefty echo ",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.22,
-   10.22
+   5.654
   ],
   "gainDb": -2.9,
   "battles": null,
@@ -966,16 +986,16 @@
   "kit": "de",
   "equipment": "US 3-inch (76.2 mm) M5 anti-tank gun, one salute shot, for the 7.5 cm KwK 40",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 3.9,
   "source": "https://commons.wikimedia.org/wiki/File:Artillery_Salute_George_HW_Bush.ogv",
   "title": "File:Artillery Salute George HW Bush.ogv",
   "author": "Unknown author",
   "licence": "PD",
   "trim": [
-   0.0,
-   10.0
+   0.847,
+   4.748
   ],
-  "gainDb": -0.7,
+  "gainDb": -0.4,
   "battles": null,
   "units": [
    "armor"
@@ -988,16 +1008,16 @@
   "kit": "de",
   "equipment": "90 mm M41 gun, M48 tank, one shot, 1952 US Army film, for the 8.8 cm KwK 36",
   "standIn": true,
-  "seconds": 7.5,
+  "seconds": 5.62,
   "source": "https://commons.wikimedia.org/wiki/File:M48_Patton.webm",
   "title": "File:M48 Patton.webm",
   "author": "USDoD / US Army",
   "licence": "PD",
   "trim": [
-   0.0,
-   7.5
+   0.923,
+   6.545
   ],
-  "gainDb": -2.7,
+  "gainDb": -3.4,
   "battles": null,
   "units": [
    "armor"
@@ -1024,7 +1044,8 @@
   "units": [
    "armor"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "gun-17.m4a",
@@ -1046,7 +1067,8 @@
   "units": [
    "armor"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "gun-18.m4a",
@@ -1054,16 +1076,16 @@
   "kit": "de",
   "equipment": "US 75 mm gun firing three times, for the 7.5 cm KwK 40",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 6.4,
   "source": "https://freesound.org/s/486031/",
   "title": "R12-37-75mm Gun Firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   1.159,
+   7.554
   ],
-  "gainDb": 7.1,
+  "gainDb": 7.9,
   "battles": null,
   "units": [
    "armor"
@@ -1076,14 +1098,14 @@
   "kit": "de",
   "equipment": "76 mm field gun, single shots, Finland 1958, for the 7.5 cm KwK 40",
   "standIn": true,
-  "seconds": 9.99,
+  "seconds": 9.25,
   "source": "https://freesound.org/s/332935/",
   "title": "Tykki, laukaus / Big gun, cannon, 76 mm, single shots, gunshots",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.64,
-   10.63
+   9.895
   ],
   "gainDb": -3.2,
   "battles": null,
@@ -1112,6 +1134,7 @@
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  }
 ]
