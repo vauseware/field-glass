@@ -109,7 +109,8 @@ Rules for every script:
 - **Same facts.** Every name, number, time, place and unit in `text` is in `narration`, and nothing
   is added: no rank, adjective of praise, quotation or detail the research note lacks.
 - **A brief chapter says less.** A chapter whose script is cut to fit its time on screen (see The
-  line and its chapter) carries `"brief": true`. Its script may leave facts out, because the panel
+  line and its chapter), or cut so its story ends on more than figures (below), carries
+  `"brief": true`. Its script may leave facts out, because the panel
   still shows them. It may not add one.
 - **Third person.** The narrator was not there. No "I" or "we", in any war.
 - **No side taken in words.** "The British", "the Germans", as `text` has them. No "the enemy", no
@@ -117,6 +118,19 @@ Rules for every script:
 - **Modern spelling, period grammar.** A listener today follows it on one hearing.
 - **Written for the ear.** Numbers, times and units are spelled as spoken: "half past three",
   "the Sixteenth", "the eighty-eight". This also fixes most of what a speech model misreads.
+- **A story heard once.** Read the scripts in order, as a listener who cannot see the panel and
+  hears them once. They pass three checks:
+  1. **Someone to follow.** One person or unit is named early, comes back in the middle, and is
+     there at or near the end.
+  2. **Clear stakes.** The first two or three lines say what is at risk, as a question the battle
+     answers, and later lines come back to it.
+  3. **An ending that lands.** The last line answers that question, returns to the person or unit
+     followed, or closes on an image or a consequence. It does not end on casualty figures, which
+     the outcome card shows.
+
+  A script may not add a fact, so a check that needs one is fixed in `text` first, from the
+  research note's Story section and with its source. Cutting the closing figures from a last line
+  leaves facts out and adds none, so it is done as a brief chapter is.
 - **No longer than its chapter.** `npm run audit:narration -- --budget <id>` gives each chapter's
   time on screen and the characters that fit it. The script stays inside the `fits` column. Where
   the chapter has room, the script is about the length of `text`, within a fifth.
@@ -185,7 +199,8 @@ one battle at a time, in this order, so no character is spent on a line that wil
 1. Write the scripts to the battle's `--budget` table.
 2. `npm run check`, then `npm run audit:narration -- --fit <id>`, until both pass. Fix a line that
    does not fit as The line and its chapter says.
-3. Dave reads the scripts. A change here costs nothing.
+3. Dave reads the scripts, and judges them against the three story checks (Period scripts). A
+   change here costs nothing.
 4. `tools/narrate.py <id>`. It runs the fit check first and sends nothing while a line fails it.
 5. `npm run audit:narration -- <id>`. Regenerate only a take the audit or Dave's ear rejects.
 
