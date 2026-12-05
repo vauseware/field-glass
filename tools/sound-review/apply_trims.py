@@ -8,9 +8,10 @@
 The page saves its marks in source seconds: a take's new span in the clip it was cut from. This script cuts each
 marked take again from that clip with export_pools.prepare(), so it gets the same treatment as a new take: mono,
 levelled to -18 LUFS, 50 ms fades, AAC with aac_at. It never re-encodes the shipped AAC. It rewrites the take's
-`seconds`, `trim` and `gainDb`, and moves an aircraft pass take's `peak` with its start. Narration marks, and the
-Edit, Replace and Park verdicts and notes, are listed for a person to act on, not applied: narration is made by
-tools/narrate.py, and parking a take needs its reason written in the manifest. Needs ffmpeg built with aac_at (macOS), and ffprobe.
+`seconds`, `trim` and `gainDb`, and moves an aircraft pass take's `peak` with its start. A Park verdict parks the
+take, with its note as the reason, and its marks are not cut. With --unpark, an OK or Trim verdict on a parked take
+unparks it. Narration marks, and Edit and Replace verdicts and notes, are listed for a person to act on: narration
+is made by tools/narrate.py. Needs ffmpeg built with aac_at (macOS), and ffprobe.
 
 sources.json maps each take to the clip in tools/sound-audition/refs*/ it was cut from. Several clips can share a
 source URL (a recording cut into a few clips), so --map picks the clip whose span sounds like the take: it compares
@@ -31,6 +32,7 @@ SOUNDS = os.path.join(REPO, 'sounds')
 SOURCES = os.path.join(HERE, 'sources.json')
 ERAS = ['common', 'flintlock', 'percussion', 'great-war', 'ww2']
 RATE, FRAME = 2000, 40  # the envelope: 2 kHz mono, 20 ms frames
+PARK_REASON = 'parked on review'  # when the Park verdict has no note
 
 
 def die(msg):
@@ -123,7 +125,19 @@ def apply(args):
         for t in manifest:
             key = '%s/%s' % (era, t.get('file'))
             m = takes.get(key)
-            if not m or m.get('in') is None or m.get('out') is None:
+            if not m:
+                continue
+            if m.get('verdict') == 'park':  # a parked take plays nowhere, so its marks are not cut
+                if not t.get('parked'):
+                    t['parked'] = m.get('note') or PARK_REASON
+                    print('  %-22s parked' % key)
+                    changed = True
+                continue
+            if t.get('parked') and m.get('verdict') in ('ok', 'trim') and args.unpark:
+                print('  %-22s unparked (was: %s)' % (key, t['parked']))
+                del t['parked']
+                changed = True
+            if m.get('in') is None or m.get('out') is None:
                 continue
             a, b = round(float(m['in']), 3), round(float(m['out']), 3)
             if [a, b] == [round(x, 3) for x in t['trim']]:
@@ -145,14 +159,14 @@ def apply(args):
             for n in notes:
                 print('      ' + n)
             changed = True
-        if changed:
+        if changed and not args.dry_run:
             with open(path, 'w', encoding='utf-8') as fh:
                 json.dump(manifest, fh, indent=1, ensure_ascii=False)
                 fh.write('\n')
     for key, m in sorted(takes.items()):
         if key.startswith('narration/') and m.get('in') is not None:
             print('  narration, not cut: %s %.3f..%.3f' % (key, m['in'], m['out']))
-    todo = [(k, m) for k, m in sorted(takes.items()) if m.get('verdict') in ('edit', 'replace', 'park') or (m.get('note') and m.get('verdict') != 'ok')]
+    todo = [(k, m) for k, m in sorted(takes.items()) if m.get('verdict') in ('edit', 'replace') or (m.get('note') and m.get('verdict') != 'ok')]
     if todo:
         print('\nverdicts and notes, for you to act on:')
         for k, m in todo:
@@ -165,6 +179,7 @@ def main():
     ap.add_argument('trims', nargs='?', help="the page's saved marks (trims-*.json)")
     ap.add_argument('--map', action='store_true', help='rewrite sources.json')
     ap.add_argument('--dry-run', action='store_true', help='list the recuts, write nothing')
+    ap.add_argument('--unpark', action='store_true', help='unpark a parked take given an OK or Trim verdict')
     args = ap.parse_args()
     if args.map:
         make_map()

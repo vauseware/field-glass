@@ -45,8 +45,11 @@ python3 -I tools/sound-review/apply_trims.py ~/Downloads/sound-marks-<date>.json
 
 The script cuts each marked take again from its source clip with `export_pools.prepare()`: mono, -18 LUFS, 50 ms
 fades, AAC with `aac_at`, so it needs macOS's ffmpeg. It rewrites the take's `seconds`, `trim` and `gainDb` in its
-manifest, and moves an aircraft pass take's `peak` with the new start. It lists narration marks, and the Edit, Replace
-and Park verdicts with their notes, for a person to act on. Run `npm run check` after it.
+manifest, and moves an aircraft pass take's `peak` with the new start. A Park verdict parks the take, with its note
+as the reason. `--unpark` brings back a parked take given OK or Trim. It lists narration marks, and the Edit and
+Replace verdicts with their notes, for a person to act on. Run `npm run check` after it.
+
+Each applied review's marks file is kept in `marks/`, as the record of what was heard and decided.
 
 `sources.json` maps each take to the clip it was cut from. Several clips can share one source URL, so
 `apply_trims.py --map` picks the clip whose span has the same loudness envelope as the take. Rerun it after
