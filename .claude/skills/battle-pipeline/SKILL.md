@@ -56,10 +56,16 @@ You get one issue. Read it, then README "Add a battle" and the battle.json field
    4. **Casualties.** Per side and per unit where known, with variant figures.
    5. **Sun and weather.** Sunrise and sunset computed for the place and date, moon if a night action matters, fog, rain, snow.
    6. **Fit for Field Glass.** Whether it is worth watching: what moves on the map, how often and how far, and where formations meet. A battle that is mostly bombardment, siege digging or ships at sea is dull to watch; propose a narrower frame or days where the armies manoeuvre, or give the verdict **does not fit**. Then what the DEM will show and what `make.py` must draw; proposed chapters with times; `menPerDot`; the skin (by date: 1812 to 1815 War of 1812, 1861 to 1865 Civil War, 1914 to 1918 First World War, 1939 to 1945 Second World War, else Revolution); any engine gap.
-   7. **Gaps and uncertainties.** What you could not settle, and which source would settle it.
-   8. **Sources.** Each with its tag, full citation and URL, and how you read it.
+   7. **Story.** A narrator reads the captions aloud, and a listener hears them once. Gather what the three story checks need, each with its source tag. Look for it while you read the sources, not after.
+      - **Someone to follow.** One person or unit the listener can follow from the first chapter to the last. Give where they are at each proposed chapter's time, what they do, and their recorded words. If they fall or leave part way, name who carries the thread after them.
+      - **Clear stakes.** What each side wants and what losing costs it, put as one question the battle answers ("Can Jackson hold the railroad cut until Longstreet comes up?"). The first chapter states it.
+      - **An ending that lands.** What answers that question: a consequence, an image or a recorded line, with its time. Casualty figures belong in Casualties and the outcome card. They are not the ending.
+
+      If the sources give no clear figure or question, say so. That is a gap. Do not invent one.
+   8. **Gaps and uncertainties.** What you could not settle, and which source would settle it.
+   9. **Sources.** Each with its tag, full citation and URL, and how you read it.
 3. `python3 .claude/skills/battle-pipeline/note.py post <issue> docs/plans/research/<id>-research.md`.
-4. Comment the verdict, headed `<!-- verdict -->`: **fits**, **fits with engine work**, or **does not fit**; why it is worth watching; origin and extent; time span; unit count; `menPerDot`; chapters; engine gaps; the five best sources.
+4. Comment the verdict, headed `<!-- verdict -->`: **fits**, **fits with engine work**, or **does not fit**; why it is worth watching; the story in three lines (who to follow, the question, the ending); origin and extent; time span; unit count; `menPerDot`; chapters; engine gaps; the five best sources.
 5. Swap `research` for `researched` if it fits, else for `question`.
 
 ## Build
@@ -75,6 +81,8 @@ You get one researched issue and a git worktree. Read README in full, `docs/adr/
    - every key and every label is on land, unless it is a ship;
    - each caption's `when` hour matches its frame's time, and an untimed chapter sits within 15 minutes of the hour.
    The page draws elevation exactly 0 as missing data, so floor dry ground at 0.1 m. Commit ground and order of battle, then movements, then chapters, each a commit whose `make.py` runs on its own.
+
+   Write the captions from the note's Story section. A narration script carries only the facts in its caption (docs/specs/narration.md, Period scripts), so a story the captions lack cannot be spoken later. The first caption states the stakes. The person or unit to follow is named in the first chapter, again in the middle, and in the last one or two. The last caption closes on the note's ending. It may give losses, but it does not end on them: the outcome card shows them. Then write each chapter's `narration` as Period scripts says, and read the scripts in order, once, as a listener would.
 5. Add the battle to `battles/index.json` (`id`, `name`, `date`, `war`) and run `npm run check`; it sorts the list by date and writes the running time. Do not touch the README.
 6. Verify with `bash .claude/skills/verify-field-glass/fg.sh` only (never interactive browser tools) in a new folder under your scratchpad: shoot every chapter at 1536x830 (`#<id>@<time>,play,warp`; shoot a quiet chapter paused, since time-lapse runs past it), and the start screen on the battle's war. Run `journeys/playback.cjs <id>` and `journeys/laptop.cjs <id>`. Look at every PNG. Fix units in water, labels on labels, a chapter framed on nothing, formations wider than their men, night that does not darken the ground.
 7. Push. Open the PR with `gh pr create`, ready, titled "<Name>: <what the replay covers>", body: Why, What changed, Scope, Verification, then where you departed from the note and why, and open gaps. It says `Closes #<issue>`. Add desktop shots (no phone, ADR-0012) with `bash ~/bin/pr-shot.sh <pr> <png>...`. Stop the `fg.sh` server.
@@ -83,7 +91,11 @@ You get one researched issue and a git worktree. Read README in full, `docs/adr/
 
 You get one PR and its issue. Read only; change nothing. Pull the note to your scratchpad with `note.py pull`.
 
-Check, each against the note: every number and name in every caption; each unit's strength and side; each anchor's position against the note's table; chapter times against recorded times; that `make.py`'s asserts are present and pass (`python3 battles/<id>/make.py` in a scratch checkout of the PR); that the PR's screenshots show what the captions say. Report each finding with the caption or line, what the note says, and severity: **wrong** (contradicts the note), **unsupported** (not in the note), **nit**. Post the findings as one PR comment headed `<!-- review -->`.
+Check, each against the note: every number and name in every caption; each unit's strength and side; each anchor's position against the note's table; chapter times against recorded times; that `make.py`'s asserts are present and pass (`python3 battles/<id>/make.py` in a scratch checkout of the PR); that the PR's screenshots show what the captions say. Report each finding with the caption or line, what the note says, and severity: **wrong** (contradicts the note), **unsupported** (not in the note), **nit**.
+
+Then read the narration scripts in order, once, as a listener would, and judge the three story checks against the note's Story section: someone to follow, clear stakes, and an ending that lands (docs/specs/narration.md, Period scripts). Give each a pass or fail, and a one-line fix for a fail. These are not findings, and the Fix role does not act on them: Dave decides.
+
+Post the findings and the story checks as one PR comment headed `<!-- review -->`.
 
 ## Fix
 

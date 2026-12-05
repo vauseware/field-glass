@@ -57,6 +57,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 
 ## Not covered
 
+- Whether a script works as a story. The three story checks in docs/specs/narration.md (Period scripts) are judged by reading the scripts in order, before `tools/narrate.py`.
 - Tone or timbre drift between generations of the same voice.
 - Stale context: `narrate.py` sends the neighbouring scripts as `previous_text`/`next_text`, but the file hash leaves them out. A rewritten chapter leaves its neighbours' takes current.
 - A cut that lands in a pause. Trimming the same line at 0.6 s instead of 0.35 s starts it quiet, and nothing flags.
