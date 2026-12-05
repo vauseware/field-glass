@@ -12,7 +12,8 @@
    10.0
   ],
   "gainDb": 18.1,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "field-2.m4a",
@@ -27,7 +28,8 @@
    10.0
   ],
   "gainDb": 8.4,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "cue": "field",
@@ -46,7 +48,8 @@
    9.4
   ],
   "gainDb": 10.6,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "hooves-2.m4a",
@@ -61,7 +64,8 @@
    9.28
   ],
   "gainDb": 9.6,
-  "battles": null
+  "battles": null,
+  "parked": "parked on review"
  },
  {
   "file": "blast-1.m4a",
@@ -79,7 +83,8 @@
   "gainDb": -5.4,
   "battles": null,
   "note": "Cut to the blast and its decay, without the onlookers before it. The camera clipped at the onset.",
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "blast-2.m4a",
@@ -96,22 +101,23 @@
   ],
   "gainDb": -5.4,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  },
  {
   "file": "blast-3.m4a",
   "cue": "blast",
   "equipment": "Power-plant chimney demolition, charges then collapse, heard across a town",
-  "seconds": 10.0,
+  "seconds": 3.26,
   "source": "https://freesound.org/s/768370/",
   "title": "2024-11-16 0750 field recording czestochowa zawodzie power plant chimney detonation explosion zoom h4npro",
   "author": "julujanus",
   "licence": "CC0-1.0",
   "trim": [
    4.8,
-   14.8
+   8.061
   ],
-  "gainDb": -3.2,
+  "gainDb": -3.0,
   "battles": null,
   "note": "Cut before a metallic ding at 16.6 s. Peak-capped: -27.8 LUFS, not -18.",
   "encoder": "aac_at"
@@ -131,6 +137,7 @@
   ],
   "gainDb": 9.3,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "parked on review"
  }
 ]

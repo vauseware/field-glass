@@ -193,6 +193,20 @@ export function needs(lib, era, b) {
   return [...out.values()];
 }
 
+// needs() over many battles, per war: one row per pool with the fewest takes any battle gets and the battles that want
+// it. `battles` is [{ id, war, b }] in index order. Shared by tools/sound-audit.mjs and the sound review page.
+export function audit(lib, battles) {
+  const wars = new Map();
+  for (const { id, war, b } of battles) {
+    const rows = wars.get(war) ?? wars.set(war, new Map()).get(war);
+    for (const w of needs(lib, ERAS[war], b)) {
+      const k = `${w.layer} ${w.key}`, r = rows.get(k) ?? rows.set(k, { ...w, battles: [] }).get(k);
+      r.takes = Math.min(r.takes, w.takes); r.battles.push(id);
+    }
+  }
+  return new Map([...wars].map(([war, rows]) => [war, [...rows.values()].sort((a, c) => (a.live === c.live ? a.takes - c.takes : a.live ? -1 : 1))]));
+}
+
 // Every CC BY or CC BY-SA take the battle can play, for the Sources dialog.
 export function credits(lib, era, b) {
   return playable(lib, era, b).map(x => x.m).filter(m => /^CC-BY/.test(m.licence));

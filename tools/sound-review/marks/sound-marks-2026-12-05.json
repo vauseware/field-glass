@@ -1,0 +1,997 @@
+{
+ "saved": "2026-12-05T21:54:26.246Z",
+ "takes": {
+  "common/field-1.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/wind-1-593817.mp3"
+  },
+  "common/field-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/wind-2-482254.mp3"
+  },
+  "common/hooves-1.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    9.4
+   ],
+   "source": "refs/hooves-1b-479738.mp3"
+  },
+  "common/hooves-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    9.28
+   ],
+   "source": "refs/hooves-2a-479736.mp3"
+  },
+  "common/blast-1.m4a": {
+   "verdict": "park",
+   "shipped": [
+    29.25,
+    37.6
+   ],
+   "source": "refs5/X1-1-commonsfliegerbombensprengungmuenchen2012.mp3"
+  },
+  "common/blast-2.m4a": {
+   "in": 2.09419,
+   "out": 10,
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs5/X1-2-freesound165808.mp3"
+  },
+  "common/blast-3.m4a": {
+   "in": 4.8,
+   "out": 8.06099,
+   "verdict": "trim",
+   "shipped": [
+    4.8,
+    14.8
+   ],
+   "source": "refs5/X1-4-freesound768370.mp3"
+  },
+  "common/blast-4.m4a": {
+   "in": 1.37236,
+   "out": 5.09934,
+   "verdict": "park",
+   "shipped": [
+    0,
+    9.43
+   ],
+   "source": "refs5/X1-6-freesound483278.mp3"
+  },
+  "flintlock/gun-1.m4a": {
+   "in": 0,
+   "out": 2.25275,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    6.13
+   ],
+   "source": "refs/cannon-1-162626.mp3"
+  },
+  "flintlock/gun-2.m4a": {
+   "in": 1.9076,
+   "out": 10.2,
+   "verdict": "trim",
+   "shipped": [
+    0.2,
+    10.2
+   ],
+   "source": "refs/cannon-2-351963.mp3"
+  },
+  "flintlock/gun-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    2.5
+   ],
+   "source": "refs/cannon-3-125348.mp3"
+  },
+  "flintlock/scatter-1.m4a": {
+   "in": 0,
+   "out": 1.46136,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    3.56
+   ],
+   "source": "refs/scatter-1-538795.mp3"
+  },
+  "flintlock/scatter-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    2.04
+   ],
+   "source": "refs/scatter-2-347647.mp3"
+  },
+  "flintlock/scatter-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    3.41
+   ],
+   "source": "refs/scatter-3-675622.mp3"
+  },
+  "flintlock/volley-1.m4a": {
+   "in": 1.43432,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-3-162625.mp3"
+  },
+  "flintlock/volley-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-1-675623.mp3"
+  },
+  "flintlock/volley-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-2-125346.mp3"
+  },
+  "percussion/gun-1.m4a": {
+   "in": 0,
+   "out": 2.82192,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    6.13
+   ],
+   "source": "refs/cannon-1-162626.mp3"
+  },
+  "percussion/gun-2.m4a": {
+   "in": 1.92809,
+   "out": 6.07646,
+   "verdict": "trim",
+   "shipped": [
+    0.2,
+    10.2
+   ],
+   "source": "refs/cannon-2-351963.mp3"
+  },
+  "percussion/gun-3.m4a": {
+   "in": 0,
+   "out": 1.50695,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.5
+   ],
+   "source": "refs/cannon-3-125348.mp3"
+  },
+  "percussion/scatter-1.m4a": {
+   "in": 0,
+   "out": 1.48671,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    3.56
+   ],
+   "source": "refs/scatter-1-538795.mp3"
+  },
+  "percussion/scatter-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    2.04
+   ],
+   "source": "refs/scatter-2-347647.mp3"
+  },
+  "percussion/scatter-3.m4a": {
+   "in": 0,
+   "out": 2.90445,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    3.41
+   ],
+   "source": "refs/scatter-3-675622.mp3"
+  },
+  "percussion/volley-1.m4a": {
+   "in": 1.41652,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-3-162625.mp3"
+  },
+  "percussion/volley-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-1-675623.mp3"
+  },
+  "percussion/volley-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/volley-2-125346.mp3"
+  },
+  "great-war/bugle-1.m4a": {
+   "in": 0,
+   "out": 1.65957,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2
+   ],
+   "source": "refs/whistle-2a-324539.mp3"
+  },
+  "great-war/bugle-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    3.14
+   ],
+   "source": "refs/whistle-2b-324539.mp3"
+  },
+  "great-war/bugle-3.m4a": {
+   "in": 0.77358,
+   "out": 2.54,
+   "verdict": "park",
+   "shipped": [
+    0,
+    2.54
+   ],
+   "source": "refs/whistle-3-451464.mp3"
+  },
+  "great-war/field-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/rumble-1-184275.mp3"
+  },
+  "great-war/field-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0.58,
+    10.58
+   ],
+   "source": "refs/rumble-2-581123.mp3"
+  },
+  "great-war/gun-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0.64,
+    10.63
+   ],
+   "source": "refs2/W10-1-freesound332935.mp3"
+  },
+  "great-war/gun-2.m4a": {
+   "in": 1.97735,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs3/W10-1-freesound634629.mp3"
+  },
+  "great-war/gun-3.m4a": {
+   "in": 0.31,
+   "out": 8.29625,
+   "verdict": "trim",
+   "shipped": [
+    0.31,
+    10.31
+   ],
+   "source": "refs3/W10-2-freesound258205.mp3"
+  },
+  "great-war/gun-4.m4a": {
+   "in": 0,
+   "out": 9.67765,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/W5-1-freesound486023-t.mp3"
+  },
+  "great-war/gun-5.m4a": {
+   "in": 0.4729,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs3/W5-1-archiver12-07-artillery-single-shots.mp3"
+  },
+  "great-war/heavy-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    3.84,
+    12.24
+   ],
+   "source": "refs/shell-1-82682.mp3"
+  },
+  "great-war/heavy-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    4.01
+   ],
+   "source": "refs/shell-3-108640.mp3"
+  },
+  "great-war/heavy-3.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/W12-1-freesound258203.mp3"
+  },
+  "great-war/heavy-4.m4a": {
+   "in": 4.55895,
+   "out": 9.73996,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/W12-2-freesound486030-t.mp3"
+  },
+  "great-war/heavy-5.m4a": {
+   "in": 4.12898,
+   "out": 8.68685,
+   "verdict": "trim",
+   "shipped": [
+    0.3,
+    10.3
+   ],
+   "source": "refs2/W12-3-freesound674897-t.mp3"
+  },
+  "great-war/mg-1.m4a": {
+   "in": 0,
+   "out": 6.85569,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/mg-1-160773.mp3"
+  },
+  "great-war/mg-2.m4a": {
+   "in": 0,
+   "out": 7.99515,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/W9-3-freesound160771-t.mp3"
+  },
+  "great-war/mg-3.m4a": {
+   "in": 0.49,
+   "out": 4.48812,
+   "verdict": "trim",
+   "shipped": [
+    0.49,
+    10.49
+   ],
+   "source": "refs3/W9-1-freesound255269.mp3"
+  },
+  "great-war/mg-4.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    6.2
+   ],
+   "source": "refs4/W7-1-freesound675657.mp3"
+  },
+  "great-war/mg-5.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    6.2
+   ],
+   "source": "refs4/W7-1-freesound675657.mp3"
+  },
+  "great-war/volley-1.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    2.09
+   ],
+   "source": "refs2/DE1-1-freesound802675.mp3"
+  },
+  "great-war/volley-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0.24,
+    10.24
+   ],
+   "source": "refs3/DE1-1-freesound338240.mp3"
+  },
+  "great-war/volley-3.m4a": {
+   "in": 0.38,
+   "out": 4.61848,
+   "verdict": "trim",
+   "shipped": [
+    0.38,
+    10.38
+   ],
+   "source": "refs3/DE1-3-freesound255264.mp3"
+  },
+  "great-war/volley-4.m4a": {
+   "in": 0,
+   "out": 0.76782,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.67
+   ],
+   "source": "refs2/UK1-2-freesound450853.mp3"
+  },
+  "great-war/volley-5.m4a": {
+   "in": 0,
+   "out": 0.81227,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.43
+   ],
+   "source": "refs3/UK1-2-freesound450854.mp3"
+  },
+  "great-war/volley-6.m4a": {
+   "in": 0.55,
+   "out": 1.33338,
+   "verdict": "trim",
+   "shipped": [
+    0.55,
+    4.25
+   ],
+   "source": "refs2/W6-1-freesound169261.mp3"
+  },
+  "great-war/volley-7.m4a": {
+   "in": 0,
+   "out": 1.43221,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.71
+   ],
+   "source": "refs3/W6-1-freesound399067.mp3"
+  },
+  "ww2/air-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    11.64
+   ],
+   "source": "refs/stuka-1-143558.mp3"
+  },
+  "ww2/air-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    8.34
+   ],
+   "source": "refs/stuka-2-143562.mp3"
+  },
+  "ww2/air-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    30
+   ],
+   "source": "refs2/A2-1-freesound437771-t.mp3"
+  },
+  "ww2/air-4.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    26.78
+   ],
+   "source": "refs2/A2-2-freesound437780-t.mp3"
+  },
+  "ww2/air-5.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    7.07
+   ],
+   "source": "refs/stuka-3-96210.mp3"
+  },
+  "ww2/air-6.m4a": {
+   "in": 3.49603,
+   "out": 11.57825,
+   "verdict": "trim",
+   "shipped": [
+    0.2,
+    11.58
+   ],
+   "source": "refs2/A3-1-freesound143560.mp3"
+  },
+  "ww2/air-7.m4a": {
+   "in": 0.28285,
+   "out": 20.61315,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    30
+   ],
+   "source": "refs2/A3-2-freesound437795-t.mp3"
+  },
+  "ww2/field-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs/rumble-1-184275.mp3"
+  },
+  "ww2/field-2.m4a": {
+   "in": 1.09741,
+   "out": 10.58,
+   "verdict": "ok",
+   "shipped": [
+    0.58,
+    10.58
+   ],
+   "source": "refs/rumble-2-581123.mp3"
+  },
+  "ww2/gun-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    2.58
+   ],
+   "source": "refs2/UK3-2-freesound702455-t.mp3"
+  },
+  "ww2/gun-2.m4a": {
+   "in": 0,
+   "out": 7.46103,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/US4-1-freesound486031-t.mp3"
+  },
+  "ww2/gun-3.m4a": {
+   "in": 0.33047,
+   "out": 8.53818,
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/US4-2-freesound675587-t.mp3"
+  },
+  "ww2/gun-4.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    9.38
+   ],
+   "source": "refs2/US5-1-freesound486029-t.mp3"
+  },
+  "ww2/gun-5.m4a": {
+   "in": 3.32889,
+   "out": 10.31,
+   "verdict": "trim",
+   "shipped": [
+    0.31,
+    10.31
+   ],
+   "source": "refs3/US5-2-archiveguncano-distant-cannon-fire-cs-usc.mp3"
+  },
+  "ww2/gun-6.m4a": {
+   "in": 0.22,
+   "out": 6.11426,
+   "verdict": "trim",
+   "shipped": [
+    0.22,
+    10.22
+   ],
+   "source": "refs3/US5-3-freesound332934.mp3"
+  },
+  "ww2/heavy-1.m4a": {
+   "in": 3.84,
+   "out": 10.11404,
+   "verdict": "trim",
+   "shipped": [
+    3.84,
+    12.24
+   ],
+   "source": "refs/shell-1-82682.mp3"
+  },
+  "ww2/heavy-2.m4a": {
+   "in": 0,
+   "out": 2.69559,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    4.01
+   ],
+   "source": "refs/shell-3-108640.mp3"
+  },
+  "ww2/heavy-3.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    6.14
+   ],
+   "source": "refs2/US7-2-freesound675605.mp3"
+  },
+  "ww2/mg-1.m4a": {
+   "in": 0,
+   "out": 5.91662,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    6.4
+   ],
+   "source": "refs2/UK2-1-freesound675590.mp3"
+  },
+  "ww2/mg-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/UK2-2-freesound675591.mp3"
+  },
+  "ww2/mg-3.m4a": {
+   "in": 3.0545,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/US2-1-freesound675588.mp3"
+  },
+  "ww2/mg-4.m4a": {
+   "in": 0,
+   "out": 8.79634,
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs3/US2-2-archivegunauto-machine-gun-fire-not-close-dull-.mp3"
+  },
+  "ww2/mg-5.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs3/US2-3-archivegunauto-various-groups-of-machine-guns-m.mp3"
+  },
+  "ww2/transport-1.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    23.82
+   ],
+   "source": "refs/transport-1-143557.mp3"
+  },
+  "ww2/transport-2.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    12.21
+   ],
+   "source": "refs/transport-3-110737.mp3"
+  },
+  "ww2/transport-3.m4a": {
+   "in": 10.17834,
+   "out": 10.17834,
+   "verdict": "park",
+   "shipped": [
+    0,
+    30
+   ],
+   "source": "refs2/A4-1-freesound325563.mp3"
+  },
+  "ww2/transport-4.m4a": {
+   "in": 0,
+   "out": 20.72526,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    26.88
+   ],
+   "source": "refs2/A4-3-freesound195412.mp3"
+  },
+  "ww2/transport-5.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    30
+   ],
+   "source": "refs2/A1-1-freesound437839-t.mp3"
+  },
+  "ww2/transport-6.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    30
+   ],
+   "source": "refs2/A1-2-freesound437841-t.mp3"
+  },
+  "ww2/transport-7.m4a": {
+   "in": 0,
+   "out": 16.27103,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    26.11
+   ],
+   "source": "refs2/A1-4-freesound256049-t.mp3"
+  },
+  "ww2/volley-1.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    2.09
+   ],
+   "source": "refs2/DE1-1-freesound802675.mp3"
+  },
+  "ww2/volley-2.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0.24,
+    10.24
+   ],
+   "source": "refs3/DE1-1-freesound338240.mp3"
+  },
+  "ww2/volley-3.m4a": {
+   "in": 0.38,
+   "out": 4.22679,
+   "verdict": "trim",
+   "shipped": [
+    0.38,
+    10.38
+   ],
+   "source": "refs3/DE1-3-freesound255264.mp3"
+  },
+  "ww2/volley-4.m4a": {
+   "in": 0,
+   "out": 1.00545,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.67
+   ],
+   "source": "refs2/UK1-2-freesound450853.mp3"
+  },
+  "ww2/volley-5.m4a": {
+   "in": 0,
+   "out": 0.91377,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    2.43
+   ],
+   "source": "refs3/UK1-2-freesound450854.mp3"
+  },
+  "ww2/volley-6.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    5.05
+   ],
+   "source": "refs2/US1-1-freesound460851.mp3"
+  },
+  "ww2/volley-7.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    4.55
+   ],
+   "source": "refs3/US1-3-freesound854204.mp3"
+  },
+  "ww2/volley-8.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    2.76
+   ],
+   "source": "refs3/US1-4-freesound385785.mp3"
+  },
+  "ww2/air-8.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    13.12
+   ],
+   "source": "refs5/A5-2-freesound145365.mp3"
+  },
+  "ww2/air-9.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    88.5,
+    95
+   ],
+   "source": "refs5/A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke-.mp3"
+  },
+  "ww2/air-10.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    95.6,
+    102.4
+   ],
+   "source": "refs5/A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke-.mp3"
+  },
+  "ww2/air-11.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    118.4,
+    124.6
+   ],
+   "source": "refs5/A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke-.mp3"
+  },
+  "ww2/air-12.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    104.6,
+    116.2
+   ],
+   "source": "refs5/A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke-.mp3"
+  },
+  "ww2/gun-7.m4a": {
+   "in": 2.72658,
+   "out": 5.78162,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs6/DE4-3-commonsartillery-battery-barrage-u-s-rok-marine.mp3"
+  },
+  "ww2/gun-8.m4a": {
+   "in": 2.30796,
+   "out": 10,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs6/DE4-4-commonsfrench-soldiers-conduct-a-live-fire-miss.mp3"
+  },
+  "ww2/gun-9.m4a": {
+   "verdict": "park",
+   "shipped": [
+    20.5,
+    30
+   ],
+   "source": "refs6/DE4-5-commons3-29-far-live-fire-b-roll.mp3"
+  },
+  "ww2/gun-10.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    4.54
+   ],
+   "source": "refs6/DE4-8-freesound67516.mp3"
+  },
+  "ww2/gun-11.m4a": {
+   "verdict": "ok",
+   "shipped": [
+    0,
+    9.38
+   ],
+   "source": "refs2/US5-1-freesound486029-t.mp3"
+  },
+  "ww2/gun-12.m4a": {
+   "in": 4.50794,
+   "out": 9.8075,
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/W12-2-freesound486030-t.mp3"
+  },
+  "ww2/gun-13.m4a": {
+   "in": 0.22,
+   "out": 5.65425,
+   "verdict": "trim",
+   "shipped": [
+    0.22,
+    10.22
+   ],
+   "source": "refs3/US5-3-freesound332934.mp3"
+  },
+  "ww2/gun-14.m4a": {
+   "in": 0.84724,
+   "out": 4.74843,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs6/DE6-1-commonsartillery-salute-george-hw-bush.mp3"
+  },
+  "ww2/gun-15.m4a": {
+   "in": 0.92333,
+   "out": 6.5453,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    7.5
+   ],
+   "source": "refs6/DE6-2-commonsm48-patton.mp3"
+  },
+  "ww2/gun-16.m4a": {
+   "verdict": "park",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs6/DE6-4-freesound189344.mp3"
+  },
+  "ww2/gun-17.m4a": {
+   "in": 1.57646,
+   "out": 9.5,
+   "verdict": "park",
+   "shipped": [
+    0,
+    9.5
+   ],
+   "source": "refs6/DE6-5-commonsmerkava-iii-showoff.mp3"
+  },
+  "ww2/gun-18.m4a": {
+   "in": 1.15898,
+   "out": 7.55408,
+   "verdict": "trim",
+   "shipped": [
+    0,
+    10
+   ],
+   "source": "refs2/US4-1-freesound486031-t.mp3"
+  },
+  "ww2/gun-19.m4a": {
+   "in": 0.64,
+   "out": 9.89528,
+   "verdict": "trim",
+   "shipped": [
+    0.64,
+    10.63
+   ],
+   "source": "refs2/W10-1-freesound332935.mp3"
+  },
+  "ww2/heavy-4.m4a": {
+   "verdict": "park",
+   "shipped": [
+    25,
+    29.68
+   ],
+   "source": "refs5/US7-2-commonstorpedo-and-5-gun-exercise-aboard-uss-cu.mp3"
+  }
+ }
+}

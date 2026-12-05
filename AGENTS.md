@@ -21,6 +21,7 @@ node tools/motion-audit.mjs [ids] [--worst n]  # camera jolts, zoom pumps, dot h
 node tools/formal/opening-landing.mjs          # ADR-0009: the opening shot lands on the first Follow frame
 npm run audit:narration -- [--fit|--budget|--join] [ids]
 npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per war, and actions no layer plays yet
+python3 -m http.server 8000                    # then /tools/sound-review/: hear, scan and trim every sound (its README)
 bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
 ```
 
