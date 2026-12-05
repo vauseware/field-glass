@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Glass · sound review</title>
+<style>
+/* Sound review: every take the game can play and every narration line, by category, with a zoomable waveform and
+   trim marks. See README.md beside this file. */
+:root {
+  --bg: #eceee7; --panel: #f8f9f4; --ink: #1c221b; --muted: #5a6456; --line: #cdd3c5; --wave: #3f4a3c; --dim: #a9b1a2;
+  --brass: #86661a; --brass-ink: #fff; --good: #2c6a38; --warn: #8a5a12; --bad: #9a3a2a; --in: #2c6a38; --out: #9a3a2a;
+  --shade: rgba(30, 34, 28, .10); --sel: rgba(134, 102, 26, .10);
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #131712; --panel: #1b211a; --ink: #e5e9de; --muted: #98a291; --line: #303a2e; --wave: #c9d1bf; --dim: #566052;
+  --brass: #d2aa4c; --brass-ink: #17130a; --good: #80c28b; --warn: #dcb060; --bad: #e38c7a; --in: #80c28b; --out: #e38c7a;
+  --shade: rgba(0, 0, 0, .35); --sel: rgba(210, 170, 76, .08); color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 20px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { font: 600 26px/1 var(--display); margin: 0; white-space: nowrap; }
+h2 { font: 600 22px/1.1 var(--display); margin: 0; }
+h3 { font: 600 17px/1.2 var(--display); margin: 18px 0 6px; }
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+#summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+#marked { font-size: 13px; white-space: nowrap; }
+button, .btn { font: 500 13px var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled), .btn:hover { border-color: var(--brass); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+button:disabled { opacity: .45; cursor: default; }
+button.on { background: var(--brass); border-color: var(--brass); color: var(--brass-ink); }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 4px 4px 0; }
+input, select, textarea { font: 13px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 5px 7px; }
+label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+input[type=checkbox] { accent-color: var(--brass); }
+main { flex: 1; min-height: 0; display: flex; }
+#browse { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 30%) 1fr; }
+#side { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
+.filters input { grid-column: 1 / -1; }
+.filters select { min-width: 0; }
+#list { overflow-y: auto; flex: 1; }
+.group { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 12px 4px; font: 600 16px/1.2 var(--display); border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: baseline; }
+.group small { font: 400 12px var(--body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.group > span { white-space: nowrap; }
+.sub { padding: 6px 12px 2px; font: 500 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.item { display: grid; grid-template-columns: 96px 1fr auto; gap: 2px 10px; align-items: center; padding: 6px 12px; cursor: pointer; border-left: 3px solid transparent; }
+.item:hover { background: var(--panel); }
+.item.cur { background: var(--panel); border-left-color: var(--brass); }
+.item canvas { width: 96px; height: 26px; grid-row: span 2; }
+.item .name { font: 500 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .what { grid-column: 2 / 4; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .secs { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.item.parked .name, .item.parked canvas { opacity: .5; }
+.chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.chip { font: 600 10px var(--body); letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; line-height: 15px; }
+.chip.good { color: var(--good); } .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); } .chip.info { color: var(--brass); } .chip.dim { color: var(--muted); }
+#editor { min-width: 0; min-height: 0; overflow-y: auto; padding: 14px 18px 40px; display: flex; flex-direction: column; gap: 10px; }
+#empty { margin: auto; color: var(--muted); }
+.ed-head { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.ed-head > div:first-child { flex: 1; min-width: 260px; }
+.path { font: 500 12px var(--mono); color: var(--brass); }
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; }
+.meta a { color: var(--brass); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.toolbar .sep { width: 1px; align-self: stretch; background: var(--line); }
+#over { width: 100%; height: 44px; display: block; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; background: var(--panel); }
+#wave { width: 100%; height: 300px; display: block; border: 1px solid var(--line); border-radius: 4px; cursor: crosshair; background: var(--panel); touch-action: none; }
+.readouts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.readouts input { width: 92px; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+.readouts .val { font: 13px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.stats { font: 12px/1.6 var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 18px; }
+.stats b { color: var(--ink); font-weight: 500; }
+.warnline { color: var(--bad); font-size: 13px; }
+textarea { width: 100%; min-height: 54px; resize: vertical; }
+details.keys { font-size: 12px; color: var(--muted); }
+details.keys table { border-collapse: collapse; margin-top: 6px; }
+details.keys td { padding: 1px 12px 1px 0; }
+kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--panel); color: var(--ink); }
+#gaps { flex: 1; overflow-y: auto; padding: 8px 22px 40px; }
+#gaps p { max-width: 80ch; }
+table.gaps { border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 13px; }
+table.gaps th { text-align: left; font: 500 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); }
+table.gaps td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.gaps td.n { font: 12px var(--mono); white-space: nowrap; }
+table.gaps td.b { color: var(--muted); }
+pre.cmd { font: 12px var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; overflow-x: auto; margin: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sound review</h1>
+  <div class="seg" id="tabs">
+    <button data-tab="library" class="on">Library</button><button data-tab="narration">Narration</button><button data-tab="gaps">Silent and thin</button>
+  </div>
+  <span id="summary" class="muted">Loading…</span>
+  <span class="spacer"></span>
+  <span id="marked" class="muted"></span>
+  <button id="save" title="Download every mark and verdict as a JSON file for apply_trims.py">Save marks</button>
+  <label class="btn">Load marks<input id="load" type="file" accept=".json,application/json" hidden></label>
+</header>
+<main>
+  <section id="browse">
+    <aside id="side">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Filter by file, gun, aircraft, battle" aria-label="Filter">
+        <select id="f-era" aria-label="Era"><option value="">Every era</option></select>
+        <select id="f-status" aria-label="Status">
+          <option value="">Any status</option><option value="playing">Plays in a battle</option><option value="parked">Parked</option>
+          <option value="idle">No layer or no battle plays it</option><option value="flagged">Flagged by the scan</option>
+          <option value="marked">Marked for a trim</option><option value="unreviewed">No verdict yet</option><option value="reviewed">Has a verdict</option>
+        </select>
+      </div>
+      <div id="list" role="listbox" aria-label="Sounds"></div>
+    </aside>
+    <section id="editor">
+      <div id="empty">Pick a sound from the list. <kbd>↑</kbd> <kbd>↓</kbd> move through it.</div>
+      <div id="ed" hidden>
+        <div class="ed-head">
+          <div>
+            <div class="path" id="e-path"></div>
+            <h2 id="e-title"></h2>
+            <div class="meta" id="e-meta"></div>
+          </div>
+          <div class="seg" id="verdict" aria-label="Verdict">
+            <button data-v="ok" title="Sounds right as it is">OK</button><button data-v="trim" title="Needs the trim marked here">Trim</button><button data-v="edit" title="Needs work in Logic: noise, EQ, a click">Edit</button><button data-v="replace" title="Find a better take">Replace</button><button data-v="park" title="Take it out of the pool">Park</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="seg" id="view"><button data-view="take" class="on" title="The shipped file, as the game plays it">Take</button><button data-view="source" title="The whole clip the take was cut from, before levelling">Source</button></div>
+          <button id="play" title="Space">▶ Play</button>
+          <button id="play-sel" title="P">Play selection</button>
+          <label title="L"><input type="checkbox" id="loop"> Loop</label>
+          <label title="Preview the 50 ms fades apply_trims.py adds"><input type="checkbox" id="fades" checked> Fades</label>
+          <label title="F: a 1.4 kHz low-pass, roughly the far observer"><input type="checkbox" id="far"> Far</label>
+          <span class="sep"></span>
+          <div class="seg" id="scale"><button data-scale="lin" class="on">Linear</button><button data-scale="db" title="Log amplitude, -60 to 0 dBFS">dB</button></div>
+          <label title="Dropped marks move to the nearest zero crossing within 5 ms"><input type="checkbox" id="snap"> Snap to zero</label>
+          <span class="sep"></span>
+          <div class="seg"><button id="zout" title="-">−</button><button id="zin" title="=">+</button><button id="zsel" title="S">Selection</button><button id="zfit" title="0">Fit</button></div>
+          <span id="zoom-read" class="muted"></span>
+        </div>
+        <canvas id="over" aria-label="Overview: click or drag to move the view"></canvas>
+        <canvas id="wave" aria-label="Waveform"></canvas>
+        <div class="readouts">
+          <label>In <input id="in" inputmode="decimal"></label>
+          <label>Out <input id="out" inputmode="decimal"></label>
+          <label>Length <span class="val" id="len"></span></label>
+          <label>Playhead <span class="val" id="ph"></span></label>
+          <button id="set-in" title="I">In at playhead</button>
+          <button id="set-out" title="O">Out at playhead</button>
+          <button id="reset" title="Back to the shipped span">Reset marks</button>
+        </div>
+        <div class="warnline" id="warn" hidden></div>
+        <div class="stats" id="e-stats"></div>
+        <textarea id="note" placeholder="Notes for this take: what to fix, what you hear"></textarea>
+        <details class="keys"><summary>Keys and mouse</summary>
+          <table>
+            <tr><td><kbd>Space</kbd></td><td>play or stop from the playhead</td><td><kbd>P</kbd></td><td>play the selection</td></tr>
+            <tr><td><kbd>I</kbd> <kbd>O</kbd></td><td>in or out at the playhead</td><td><kbd>L</kbd> <kbd>F</kbd></td><td>loop, far filter</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>nudge the last mark 1 ms (<kbd>Shift</kbd> 10 ms, <kbd>Alt</kbd> one sample)</td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>previous or next sound</td></tr>
+            <tr><td><kbd>=</kbd> <kbd>-</kbd> <kbd>0</kbd> <kbd>S</kbd></td><td>zoom in, out, fit, to the selection</td><td><kbd>T</kbd></td><td>Take or Source</td></tr>
+            <tr><td>Pinch, or <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + wheel</td><td>zoom at the pointer</td><td>Wheel or swipe</td><td>scroll in time</td></tr>
+            <tr><td>Drag a flag</td><td>move the in or out mark</td><td>Drag the wave</td><td>select a new span; a click moves the playhead</td></tr>
+          </table>
+        </details>
+      </div>
+    </section>
+  </section>
+  <section id="gaps" hidden></section>
+</main>
+
+<script type="module">
+import { ERAS, playable, audit } from '../../sound.js';
+
+const ROOT = '../../', STORE = 'fieldglass.sound-review', TARGET = 6, FADE = 0.05;
+const $ = s => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k === 'class' ? (e.className = v) : k === 'text' ? (e.textContent = v) : e.setAttribute(k, v);
+  for (const k of kids.flat()) if (k != null) e.append(k);
+  return e;
+};
+const fmt = (s, d = 3) => (s < 0 ? '-' : '') + Math.abs(s).toFixed(d);
+const dbfs = a => (a > 0 ? 20 * Math.log10(a) : -Infinity);
+const dbtxt = a => (a > 0 ? `${dbfs(a).toFixed(1)} dBFS` : '-inf');
+
+// ---------- what the game plays: categories ----------
+
+// One category per way the game plays a take. The last five are cues the library holds that no layer of the mix plays.
+const CATS = [
+  ['air', 'Aircraft', 'air strikes, matched to the aircraft the strike names'],
+  ['guns', 'Artillery and tank guns', 'field guns and, in the World Wars, tanks'],
+  ['naval', 'Naval guns', 'ships firing'],
+  ['salvo', 'Shell bursts and naval salvos', 'naval gunfire landing on a target'],
+  ['blasts', 'Big explosions', 'mines and bombs under air strikes'],
+  ['arms', 'Small arms', 'massed volleys and machine guns'],
+  ['transport', 'Transport aircraft', 'no layer yet: airborne drops'],
+  ['hooves', 'Cavalry', 'no layer yet: cavalry charges'],
+  ['bed', 'Field beds', 'no layer yet: the far rumble'],
+  ['bugle', 'Whistles and bugles', 'no layer yet'],
+  ['scatter', 'Scattered shots', 'no layer yet'],
+];
+const PLAYED = new Set(['air', 'guns', 'naval', 'salvo', 'blasts', 'arms']);
+const catOf = m => ({ air: 'air', gun: 'guns', blast: 'blasts', volley: 'arms', mg: 'arms', transport: 'transport', hooves: 'hooves', field: 'bed', bugle: 'bugle', scatter: 'scatter' })[m.cue]
+  ?? (m.cue === 'heavy' ? (m.units?.includes('ship') ? 'naval' : 'salvo') : m.cue);
+const ERA_NAMES = { common: 'Every war', flintlock: 'Flintlock: Revolution and 1812', percussion: 'Percussion: Civil War', 'great-war': 'World War I', ww2: 'World War II' };
+
+// ---------- marks ----------
+
+// marks[key] = { in, out, verdict, note }. A library take's in and out are seconds in its source clip, the clip
+// apply_trims.py cuts it from again; a narration line's are seconds in its own file.
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE) ?? '{}').takes ?? {}; } catch {}
+const store = () => { localStorage.setItem(STORE, JSON.stringify({ takes: marks })); countMarks(); };
+const trimmed = it => { const m = marks[it.key]; return !!m && m.in != null && (Math.abs(m.in - it.lo) > 5e-4 || Math.abs(m.out - it.hi) > 5e-4); };
+
+// ---------- load ----------
+
+const status = t => { $('#summary').textContent = t; };
+const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
+const index = await getJSON(`${ROOT}battles/index.json`);
+const eras = ['common', ...new Set(Object.values(ERAS))];
+const lib = Object.fromEntries(await Promise.all(eras.map(async e => [e, await getJSON(`${ROOT}sounds/${e}/manifest.json`).catch(() => [])])));
+const sources = await getJSON('sources.json').catch(() => ({}));
+status(`Reading ${index.length} battles…`);
+const battles = await Promise.all(index.map(async e => ({ id: e.id, war: e.war, name: e.name, b: await getJSON(`${ROOT}battles/${e.id}/battle.json`) })));
+const spoken = await Promise.all(index.map(e => fetch(`${ROOT}battles/${e.id}/audio/manifest.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)));
+
+// Which battles play each take: the same playable() the game loads its takes with.
+const playsIn = new Map();
+for (const { id, war, b } of battles) for (const { m } of playable(lib, ERAS[war], b)) (playsIn.get(m) ?? playsIn.set(m, []).get(m)).push(id);
+
+const items = [];
+for (const era of eras) for (const m of lib[era]) {
+  if (!m.file) continue;
+  const key = `${era}/${m.file}`, cat = catOf(m), on = playsIn.get(m) ?? [];
+  items.push({
+    key, kind: 'take', era, m, cat, url: `${ROOT}sounds/${era}/${m.file}`,
+    src: sources[key] ? `../sound-audition/${sources[key]}` : null, srcName: sources[key] ?? null,
+    lo: m.trim?.[0] ?? 0, hi: m.trim?.[1] ?? m.seconds, limit: m.cue === 'air' || m.cue === 'transport' ? 30 : 10,
+    battles: on, state: m.parked ? 'parked' : !PLAYED.has(cat) ? 'no layer' : on.length ? 'playing' : 'no battle',
+    name: m.file, what: [m.kit?.toUpperCase(), m.aircraft ?? m.equipment ?? m.title].filter(Boolean).join(' · '),
+    text: [key, m.equipment, m.title, m.author, m.aircraft, m.kit, m.cue, m.match, ...on].join(' ').toLowerCase(),
+  });
+}
+index.forEach((e, i) => {
+  const man = spoken[i];
+  if (!man) return;
+  man.chapters.forEach((c, j) => {
+    const ev = battles[i].b.events?.[j], key = `narration/${e.id}/${c.file}`;
+    items.push({
+      key, kind: 'narration', era: e.id, battle: e, m: c, ev, cat: 'narration', url: `${ROOT}battles/${e.id}/audio/${c.file}`, src: null,
+      lo: 0, hi: c.seconds, limit: Infinity, battles: [e.id], state: 'playing',
+      name: `${String(j + 1).padStart(2, '0')} ${ev?.t ?? ''}`, what: ev?.title ?? c.file,
+      text: [key, ev?.title, ev?.narration ?? ev?.text, e.name].join(' ').toLowerCase(),
+    });
+  });
+});
+
+// ---------- audio ----------
+
+const ac = new AudioContext();
+const decoded = new Map();
+const decode = url => {
+  if (!decoded.has(url)) decoded.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.arrayBuffer(); }).then(a => ac.decodeAudioData(a)).then(prep));
+  return decoded.get(url);
+};
+// A decoded buffer with its mono peak pyramid: the largest sample of any channel, per block of 16, 256 and 4096.
+function prep(buf) {
+  const n = buf.length, chans = [...Array(buf.numberOfChannels)].map((_, c) => buf.getChannelData(c));
+  const lv = [16, 256, 4096].map(B => ({ B, mn: new Float32Array(Math.ceil(n / B)), mx: new Float32Array(Math.ceil(n / B)) }));
+  const l0 = lv[0];
+  for (let k = 0; k < l0.mn.length; k++) {
+    let a = 1, b = -1;
+    for (const d of chans) for (let i = k * 16, e = Math.min(n, i + 16); i < e; i++) { const v = d[i]; if (v < a) a = v; if (v > b) b = v; }
+    l0.mn[k] = a; l0.mx[k] = b;
+  }
+  for (let j = 1; j < lv.length; j++) {
+    const lo = lv[j - 1], L = lv[j], r = L.B / lo.B;
+    for (let k = 0; k < L.mn.length; k++) {
+      let a = 1, b = -1;
+      for (let i = k * r, e = Math.min(lo.mn.length, i + r); i < e; i++) { if (lo.mn[i] < a) a = lo.mn[i]; if (lo.mx[i] > b) b = lo.mx[i]; }
+      L.mn[k] = a; L.mx[k] = b;
+    }
+  }
+  return { buf, chans, lv, sr: buf.sampleRate, n, dur: buf.duration };
+}
+// Min and max of samples [s0, s1), from the pyramid where a block fits.
+function range(W, s0, s1) {
+  s0 = Math.max(0, Math.floor(s0)); s1 = Math.min(W.n, Math.ceil(s1));
+  if (s1 <= s0) return null;
+  let a = 1, b = -1;
+  const L = [...W.lv].reverse().find(L => L.B * 2 <= s1 - s0);
+  if (!L) { for (const d of W.chans) for (let i = s0; i < s1; i++) { if (d[i] < a) a = d[i]; if (d[i] > b) b = d[i]; } return [a, b]; }
+  const k0 = Math.ceil(s0 / L.B), k1 = Math.floor(s1 / L.B);
+  for (let k = k0; k < k1; k++) { if (L.mn[k] < a) a = L.mn[k]; if (L.mx[k] > b) b = L.mx[k]; }
+  const ends = [[s0, Math.min(s1, k0 * L.B)], [Math.max(s0, k1 * L.B), s1]];
+  for (const [x, y] of ends) for (const d of W.chans) for (let i = x; i < y; i++) { if (d[i] < a) a = d[i]; if (d[i] > b) b = d[i]; }
+  return [a, b];
+}
+// Level and edges of a span [t0, t1) in seconds: peak, RMS, clipped samples, and how long it sits under -40 dBFS at each end.
+function scan(W, t0 = 0, t1 = W.dur) {
+  const s0 = Math.max(0, Math.round(t0 * W.sr)), s1 = Math.min(W.n, Math.round(t1 * W.sr));
+  let peak = 0, sum = 0, clip = 0;
+  for (const d of W.chans) for (let i = s0; i < s1; i++) { const v = Math.abs(d[i]); if (v > peak) peak = v; sum += v * v; if (v >= 0.999) clip++; }
+  const rms = Math.sqrt(sum / Math.max(1, (s1 - s0) * W.chans.length)), q = 10 ** (-40 / 20), win = Math.round(W.sr * 0.01);
+  const loud = i => { const r = range(W, i, i + win); return r && Math.max(-r[0], r[1]) > q; };
+  let a = s0; while (a < s1 && !loud(a)) a += win;
+  let b = s1; while (b > a && !loud(b - win)) b -= win;
+  return { peak, rms, clip, lead: (a - s0) / W.sr, tail: (s1 - b) / W.sr };
+}
+
+// ---------- the list ----------
+
+const listEl = $('#list');
+let shown = [], cur = null;
+const eraSel = $('#f-era');
+for (const e of eras) eraSel.append(h('option', { value: e, text: ERA_NAMES[e] }));
+const flags = new Map(); // key -> scan of the whole file, once its thumbnail decodes
+// How much quiet at each end earns a flag. Narration keeps a breath at each end on purpose.
+const edge = it => (it.kind === 'narration' ? { lead: 0.6, tail: 1.2 } : { lead: 0.25, tail: 0.5 });
+const flagged = it => { const s = flags.get(it.key), e = edge(it); return !!s && (s.lead > e.lead || s.tail > e.tail || s.clip > 0); };
+
+function chipsFor(it) {
+  const out = [], v = marks[it.key]?.verdict;
+  if (it.state === 'parked') out.push(h('span', { class: 'chip dim', text: 'parked', title: it.m.parked }));
+  else if (it.state === 'no layer') out.push(h('span', { class: 'chip warn', text: 'no layer' }));
+  else if (it.state === 'no battle') out.push(h('span', { class: 'chip warn', text: 'no battle' }));
+  if (it.m.standIn) out.push(h('span', { class: 'chip dim', text: 'stand-in', title: 'not a recording of the exact equipment' }));
+  const s = flags.get(it.key);
+  if (s?.clip) out.push(h('span', { class: 'chip bad', text: 'clips', title: `${s.clip} samples at full scale` }));
+  if (s?.lead > edge(it).lead) out.push(h('span', { class: 'chip warn', text: `lead ${s.lead.toFixed(1)} s`, title: 'quiet under -40 dBFS at the start' }));
+  if (s?.tail > edge(it).tail) out.push(h('span', { class: 'chip warn', text: `tail ${s.tail.toFixed(1)} s`, title: 'quiet under -40 dBFS at the end' }));
+  if (trimmed(it)) out.push(h('span', { class: 'chip info', text: 'marked' }));
+  if (v) out.push(h('span', { class: `chip ${v === 'ok' ? 'good' : v === 'trim' ? 'info' : 'bad'}`, text: v }));
+  return h('span', { class: 'chips' }, out);
+}
+
+const thumbs = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { thumbs.unobserve(e.target); drawThumb(e.target); }
+}, { root: listEl, rootMargin: '300px' });
+async function drawThumb(row) {
+  const it = row._it, cv = row.querySelector('canvas');
+  const W = await decode(it.url).catch(() => null);
+  if (!W) return;
+  if (!flags.has(it.key)) { flags.set(it.key, scan(W)); refreshRow(it); }
+  const dpr = devicePixelRatio, w = cv.clientWidth * dpr, ht = cv.clientHeight * dpr, g = cv.getContext('2d');
+  cv.width = w; cv.height = ht;
+  g.fillStyle = css('--wave');
+  for (let x = 0; x < w; x++) {
+    const r = range(W, (x / w) * W.n, ((x + 1) / w) * W.n);
+    if (!r) continue;
+    const y0 = ht / 2 - r[1] * ht / 2, y1 = ht / 2 - r[0] * ht / 2;
+    g.fillRect(x, y0, 1, Math.max(1, y1 - y0));
+  }
+}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let tab = 'library';
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase(), era = eraSel.value, st = $('#f-status').value;
+  const ok = it => (tab === 'narration' ? it.kind === 'narration' : it.kind === 'take')
+    && (!q || q.split(/\s+/).every(w => it.text.includes(w)))
+    && (!era || it.era === era || tab === 'narration')
+    && (!st || (st === 'playing' ? it.state === 'playing' : st === 'parked' ? it.state === 'parked' : st === 'idle' ? it.state === 'no layer' || it.state === 'no battle'
+      : st === 'flagged' ? flagged(it) : st === 'marked' ? trimmed(it) : st === 'unreviewed' ? !marks[it.key]?.verdict : !!marks[it.key]?.verdict));
+  shown = items.filter(ok);
+  listEl.replaceChildren();
+  const groups = tab === 'narration'
+    ? index.filter(e => shown.some(it => it.era === e.id)).map(e => [e.id, e.name, '', shown.filter(it => it.era === e.id)])
+    : CATS.map(([c, name, sub]) => [c, name, sub, shown.filter(it => it.cat === c)]).filter(g => g[3].length);
+  shown = groups.flatMap(g => g[3]);
+  for (const [, name, sub, list] of groups) {
+    listEl.append(h('div', { class: 'group' }, h('span', { text: name }), h('small', { text: sub ? `${list.length} · ${sub}` : `${list.length} lines` })));
+    let lastEra = null;
+    for (const it of list) {
+      if (tab === 'library' && it.era !== lastEra) { lastEra = it.era; listEl.append(h('div', { class: 'sub', text: ERA_NAMES[it.era] })); }
+      const row = h('div', { class: `item${it.state === 'parked' ? ' parked' : ''}${cur === it ? ' cur' : ''}`, role: 'option', title: it.key },
+        h('canvas'), h('span', { class: 'name', text: it.name }), h('span', { class: 'secs', text: `${(it.m.seconds ?? 0).toFixed(2)} s` }),
+        h('span', { class: 'what' }, chipsFor(it), ' ', it.what));
+      row._it = it; it.row = row;
+      row.addEventListener('click', () => open(it));
+      listEl.append(row);
+      thumbs.observe(row);
+    }
+  }
+  if (!shown.length) listEl.append(h('p', { class: 'muted', style: 'padding: 12px', text: 'Nothing matches.' }));
+}
+const refreshRow = it => { const c = it.row?.querySelector('.chips'); if (c?.isConnected) c.replaceWith(chipsFor(it)); };
+for (const el of ['#q', '#f-era', '#f-status']) $(el).addEventListener('input', renderList);
+
+function countMarks() {
+  const n = Object.values(marks).filter(m => m.verdict || m.note).length, t = items.filter(trimmed).length;
+  $('#marked').textContent = `${t} marked for a trim · ${n} with a verdict or note`;
+}
+
+// ---------- the editor ----------
+
+const E = { it: null, view: 'take', W: null, off: 0, t0: 0, t1: 1, ph: 0, last: 'in', scale: 'lin', play: null };
+const wave = $('#wave'), over = $('#over');
+// The marks in the clip on screen: the take's own time is the source's less the shipped start.
+const mk = () => { const m = marks[E.it.key]; return { in: (m?.in ?? E.it.lo) - E.off, out: (m?.out ?? E.it.hi) - E.off }; };
+function setMk(which, t) {
+  const m = marks[E.it.key] ?? (marks[E.it.key] = {}), k = mk();
+  k[which] = Math.max(0, Math.min(E.W.dur, t));
+  if (k.in > k.out) [k.in, k.out] = which === 'in' ? [k.out, k.out] : [k.in, k.in];
+  m.in = +(k.in + E.off).toFixed(5); m.out = +(k.out + E.off).toFixed(5);
+  E.last = which;
+  store(); readouts(); draw(); refreshRow(E.it);
+}
+function snap(t) {
+  if (!$('#snap').checked) return t;
+  const d = E.W.chans[0], s = Math.round(t * E.W.sr), R = Math.round(E.W.sr * 0.005);
+  for (let k = 0; k <= R; k++) for (const i of [s - k, s + k]) if (i > 0 && i < E.W.n && (d[i - 1] <= 0) !== (d[i] <= 0)) return i / E.W.sr;
+  return t;
+}
+
+async function open(it) {
+  stop();
+  if (cur?.row) cur.row.classList.remove('cur');
+  cur = it; it.row?.classList.add('cur'); it.row?.scrollIntoView({ block: 'nearest' });
+  E.it = it; E.view = 'take';
+  $('#empty').hidden = true; $('#ed').hidden = false;
+  $('#e-path').textContent = it.kind === 'take' ? `sounds/${it.key}${it.srcName ? `  ←  tools/sound-audition/${it.srcName}` : ''}` : `battles/${it.era}/audio/${it.m.file}`;
+  const m = it.m, meta = [];
+  if (it.kind === 'take') {
+    $('#e-title').textContent = m.aircraft ? `${m.aircraft} (${m.equipment ?? m.title})` : m.equipment ?? m.title;
+    meta.push(`${CATS.find(c => c[0] === it.cat)[1]} · cue ${m.cue}${m.kind ? ` (${m.kind})` : ''}`);
+    if (m.kit) meta.push(`kit ${m.kit}`);
+    if (m.units) meta.push(`units ${m.units.join(', ')}`);
+    if (m.match) meta.push(`matches “${m.match}”`);
+    meta.push(`${m.seconds} s, shipped span ${fmt(it.lo, 2)}–${fmt(it.hi, 2)} s of the source, gain ${m.gainDb > 0 ? '+' : ''}${m.gainDb} dB`);
+    meta.push(h('span', {}, h('a', { href: m.source, target: '_blank', rel: 'noopener', text: m.title ?? 'source' }), ` by ${m.author}, ${m.licence}`));
+    meta.push(it.state === 'parked' ? `Parked: ${m.parked}` : it.state === 'no layer' ? 'No layer of the mix plays this cue yet'
+      : it.state === 'no battle' ? 'No battle plays it (its kit or type is not on any map)' : `Plays in ${it.battles.length} battle${it.battles.length > 1 ? 's' : ''}: ${it.battles.join(', ')}`);
+    if (m.standIn) meta.push('Stand-in: not a recording of the exact equipment');
+    if (m.note) meta.push(`Note: ${m.note}`);
+  } else {
+    $('#e-title').textContent = `${it.battle.name}: ${it.ev?.title ?? ''}`;
+    meta.push(`Chapter ${it.name}, ${m.seconds} s`, h('span', { text: it.ev?.narration ?? it.ev?.text ?? '' }));
+  }
+  $('#e-meta').replaceChildren(...meta.map(x => h('span', {}, x)));
+  $('#view').hidden = it.kind !== 'take';
+  $('#view [data-view=source]').disabled = !it.src;
+  $('#note').value = marks[it.key]?.note ?? '';
+  verdictButtons();
+  await show('take');
+}
+async function show(view) {
+  stop();
+  const it = E.it, url = view === 'source' && it.src ? it.src : it.url;
+  E.view = url === it.url ? 'take' : 'source';
+  E.off = E.view === 'take' && it.kind === 'take' ? it.lo : 0;
+  for (const b of document.querySelectorAll('#view button')) b.classList.toggle('on', b.dataset.view === E.view);
+  E.W = null; draw();
+  const W = await decode(url).catch(e => { $('#warn').hidden = false; $('#warn').textContent = String(e); return null; });
+  if (E.it !== it || !W) return;
+  E.W = W; E.ph = 0;
+  const k = mk();
+  if (E.view === 'source') { const pad = Math.max(0.5, (k.out - k.in) * 0.15); zoomTo(k.in - pad, k.out + pad); } else zoomTo(0, W.dur);
+  readouts();
+}
+
+function zoomTo(t0, t1) {
+  const W = E.W; if (!W) return;
+  const minSpan = Math.max(64 / W.sr, wave.clientWidth / W.sr / 40), span = Math.min(W.dur, Math.max(minSpan, t1 - t0));
+  t0 = Math.max(0, Math.min(W.dur - span, t0));
+  E.t0 = t0; E.t1 = t0 + span;
+  const spp = ((E.t1 - E.t0) * W.sr) / wave.clientWidth;
+  $('#zoom-read').textContent = `${fmt(E.t1 - E.t0, E.t1 - E.t0 < 1 ? 4 : 2)} s on screen · ${spp >= 1 ? `${spp.toFixed(1)} samples per pixel` : `${(1 / spp).toFixed(1)} pixels per sample`}`;
+  draw();
+}
+const zoomBy = (f, at = (E.t0 + E.t1) / 2) => zoomTo(at - (at - E.t0) * f, at + (E.t1 - at) * f);
+const tx = t => ((t - E.t0) / (E.t1 - E.t0)) * wave.clientWidth;
+const xt = x => E.t0 + (x / wave.clientWidth) * (E.t1 - E.t0);
+
+const RULER = 20;
+function draw() {
+  const dpr = devicePixelRatio, Wd = wave.clientWidth, Ht = wave.clientHeight;
+  wave.width = Wd * dpr; wave.height = Ht * dpr;
+  const g = wave.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
+  const W = E.W;
+  if (!W) { g.fillStyle = css('--muted'); g.font = '13px system-ui'; g.fillText('Decoding…', 12, 40); drawOver(); return; }
+  const top = RULER, H = Ht - top, mid = top + H / 2, k = mk();
+  const y = v => { // amplitude to y, linear or log (-60 dBFS at the centre line)
+    if (E.scale === 'db') { const a = Math.abs(v), d = a > 0 ? Math.max(0, (dbfs(a) + 60) / 60) : 0; return mid - Math.sign(v) * d * (H / 2 - 2); }
+    return mid - v * (H / 2 - 2);
+  };
+  // selection and the shading outside it
+  const xi = tx(k.in), xo = tx(k.out);
+  g.fillStyle = css('--sel'); g.fillRect(xi, top, xo - xi, H);
+  g.fillStyle = css('--shade'); g.fillRect(0, top, Math.max(0, xi), H); g.fillRect(xo, top, Math.max(0, Wd - xo), H);
+  // level guides
+  g.strokeStyle = css('--line'); g.lineWidth = 1; g.setLineDash([2, 3]);
+  for (const d of [-6, -12, -24]) for (const s of [1, -1]) { const yy = Math.round(y(s * 10 ** (d / 20))) + 0.5; g.beginPath(); g.moveTo(0, yy); g.lineTo(Wd, yy); g.stroke(); }
+  g.setLineDash([]); g.beginPath(); g.moveTo(0, Math.round(mid) + 0.5); g.lineTo(Wd, Math.round(mid) + 0.5); g.stroke();
+  g.fillStyle = css('--muted'); g.font = '10px ui-monospace, Menlo, monospace';
+  for (const d of [-6, -12, -24]) g.fillText(`${d}`, 3, y(10 ** (d / 20)) - 2);
+  // the wave
+  const spp = ((E.t1 - E.t0) * W.sr) / Wd, wc = css('--wave'), dc = css('--dim');
+  if (spp > 1) {
+    for (let x = 0; x < Wd; x++) {
+      const t = xt(x), r = range(W, t * W.sr, (t * W.sr) + spp);
+      if (!r) continue;
+      g.fillStyle = t >= k.in && t <= k.out ? wc : dc;
+      const ya = E.scale === 'db' ? y(Math.max(r[1], -r[0])) : y(r[1]), yb = E.scale === 'db' ? y(-Math.max(r[1], -r[0])) : y(r[0]);
+      g.fillRect(x, ya, 1, Math.max(1, yb - ya));
+    }
+  } else { // single samples: a line through them, and dots once they spread out
+    const s0 = Math.max(0, Math.floor(E.t0 * W.sr) - 1), s1 = Math.min(W.n, Math.ceil(E.t1 * W.sr) + 2);
+    for (const [ci, d] of W.chans.entries()) {
+      g.strokeStyle = wc; g.globalAlpha = ci ? 0.45 : 1; g.lineWidth = 1.2; g.beginPath();
+      for (let i = s0; i < s1; i++) { const X = tx(i / W.sr), Y = y(d[i]); i === s0 ? g.moveTo(X, Y) : g.lineTo(X, Y); }
+      g.stroke();
+      if (spp < 0.25) { g.fillStyle = wc; for (let i = s0; i < s1; i++) { g.beginPath(); g.arc(tx(i / W.sr), y(d[i]), 2, 0, 7); g.fill(); } }
+    }
+    g.globalAlpha = 1;
+  }
+  // ruler
+  g.fillStyle = css('--panel'); g.fillRect(0, 0, Wd, top);
+  g.strokeStyle = css('--line'); g.beginPath(); g.moveTo(0, top - 0.5); g.lineTo(Wd, top - 0.5); g.stroke();
+  const steps = [1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60];
+  const step = steps.find(s => (s / (E.t1 - E.t0)) * Wd >= 80) ?? 60, dig = Math.max(0, Math.ceil(-Math.log10(step) - 1e-9));
+  g.fillStyle = css('--muted'); g.strokeStyle = css('--muted');
+  for (let t = Math.ceil(E.t0 / step) * step; t <= E.t1; t += step) {
+    const X = Math.round(tx(t)) + 0.5; g.beginPath(); g.moveTo(X, top - 6); g.lineTo(X, top); g.stroke();
+    g.fillText(`${t.toFixed(dig)} s`, X + 3, 12);
+  }
+  // the shipped span, seen from the source
+  if (E.view === 'source') {
+    g.strokeStyle = css('--brass'); g.setLineDash([4, 4]);
+    for (const t of [E.it.lo, E.it.hi]) { const X = Math.round(tx(t)) + 0.5; g.beginPath(); g.moveTo(X, top); g.lineTo(X, Ht); g.stroke(); }
+    g.setLineDash([]); g.fillStyle = css('--brass'); g.fillText('shipped', tx(E.it.lo) + 4, Ht - 6);
+  }
+  // an aircraft pass take's loudest moment, which the game times to the crossing
+  if (E.it.m.peak != null) {
+    const X = Math.round(tx(E.it.m.peak + E.it.lo - E.off)) + 0.5;
+    g.strokeStyle = css('--warn'); g.setLineDash([1, 3]); g.beginPath(); g.moveTo(X, top); g.lineTo(X, Ht); g.stroke(); g.setLineDash([]);
+    g.fillStyle = css('--warn'); g.fillText('peak', X + 3, top + 12);
+  }
+  // in and out, each with a flag to drag
+  for (const [which, X, col] of [['in', xi, css('--in')], ['out', xo, css('--out')]]) {
+    g.strokeStyle = col; g.lineWidth = E.last === which ? 2 : 1.5; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, Ht); g.stroke();
+    g.fillStyle = col; const fw = 30;
+    g.fillRect(which === 'in' ? X : X - fw, 0, fw, 15);
+    g.fillStyle = css('--panel'); g.font = '600 10px system-ui'; g.fillText(which.toUpperCase(), (which === 'in' ? X : X - fw) + 6, 11);
+  }
+  g.font = '10px ui-monospace, Menlo, monospace'; g.lineWidth = 1;
+  // playhead
+  const P = Math.round(tx(E.ph)) + 0.5;
+  g.strokeStyle = css('--ink'); g.beginPath(); g.moveTo(P, 0); g.lineTo(P, Ht); g.stroke();
+  drawOver();
+}
+function drawOver() {
+  const dpr = devicePixelRatio, Wd = over.clientWidth, Ht = over.clientHeight, W = E.W;
+  over.width = Wd * dpr; over.height = Ht * dpr;
+  const g = over.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
+  if (!W) return;
+  const k = mk(), X = t => (t / W.dur) * Wd;
+  g.fillStyle = css('--wave');
+  for (let x = 0; x < Wd; x++) {
+    const r = range(W, (x / Wd) * W.n, ((x + 1) / Wd) * W.n);
+    if (r) { const a = Ht / 2 - r[1] * (Ht / 2 - 1), b = Ht / 2 - r[0] * (Ht / 2 - 1); g.fillRect(x, a, 1, Math.max(1, b - a)); }
+  }
+  g.fillStyle = css('--shade'); g.fillRect(0, 0, X(k.in), Ht); g.fillRect(X(k.out), 0, Wd - X(k.out), Ht);
+  g.strokeStyle = css('--brass'); g.lineWidth = 2; g.strokeRect(X(E.t0) + 1, 1, Math.max(3, X(E.t1) - X(E.t0) - 2), Ht - 2);
+  g.lineWidth = 1;
+  for (const [t, c] of [[k.in, '--in'], [k.out, '--out'], [E.ph, '--ink']]) { g.strokeStyle = css(c); g.beginPath(); g.moveTo(Math.round(X(t)) + 0.5, 0); g.lineTo(Math.round(X(t)) + 0.5, Ht); g.stroke(); }
+}
+
+function readouts() {
+  if (!E.W) return;
+  const k = mk(), it = E.it;
+  if (document.activeElement !== $('#in')) $('#in').value = fmt(k.in, 4);
+  if (document.activeElement !== $('#out')) $('#out').value = fmt(k.out, 4);
+  $('#len').textContent = `${fmt(k.out - k.in)} s`;
+  $('#ph').textContent = `${fmt(E.ph)} s`;
+  const s = scan(E.W, k.in, k.out), all = flags.get(it.key);
+  const stat = (l, v) => h('span', {}, `${l} `, h('b', { text: v }));
+  $('#e-stats').replaceChildren(
+    stat('Selection peak', dbtxt(s.peak)), stat('RMS', dbtxt(s.rms)), stat('clipped', String(s.clip)),
+    stat('quiet at start', `${s.lead.toFixed(2)} s`), stat('at end', `${s.tail.toFixed(2)} s`),
+    stat('file', `${E.W.sr} Hz, ${E.W.chans.length === 1 ? 'mono' : `${E.W.chans.length} ch`}, ${E.W.dur.toFixed(3)} s`),
+    ...(E.view === 'source' ? [stat('source', 'not levelled: the take is set to -18 LUFS after the cut')] : []));
+  const warn = [];
+  if (k.out - k.in > it.limit + 0.005) warn.push(`Longer than the ${it.limit} s a ${it.m.cue} take may run: apply_trims.py will refuse it.`);
+  if (trimmed(it) && it.kind === 'take') warn.push(`Marked: apply_trims.py recuts it from ${fmt(marks[it.key].in)} to ${fmt(marks[it.key].out)} s of the source.`);
+  if (trimmed(it) && it.kind === 'narration') warn.push('Narration marks are notes: apply_trims.py lists them and does not cut the file.');
+  $('#warn').hidden = !warn.length; $('#warn').textContent = warn.join(' ');
+  $('#warn').style.color = warn.length && k.out - k.in > it.limit + 0.005 ? '' : 'var(--muted)';
+}
+const parseT = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+for (const which of ['in', 'out']) $(`#${which}`).addEventListener('change', e => { const t = parseT(e.target.value); if (t != null) setMk(which, t); e.target.blur(); });
+$('#set-in').onclick = () => setMk('in', snap(E.ph));
+$('#set-out').onclick = () => setMk('out', snap(E.ph));
+$('#reset').onclick = () => { const m = marks[E.it.key]; if (m) { delete m.in; delete m.out; if (!m.verdict && !m.note) delete marks[E.it.key]; store(); readouts(); draw(); refreshRow(E.it); } };
+$('#note').addEventListener('input', e => { (marks[E.it.key] ??= {}).note = e.target.value; if (!e.target.value) delete marks[E.it.key].note; store(); });
+function verdictButtons() { for (const b of document.querySelectorAll('#verdict button')) b.classList.toggle('on', marks[E.it?.key]?.verdict === b.dataset.v); }
+$('#verdict').addEventListener('click', e => {
+  const v = e.target.dataset?.v; if (!v || !E.it) return;
+  const m = marks[E.it.key] ?? (marks[E.it.key] = {});
+  m.verdict = m.verdict === v ? undefined : v; if (!m.verdict) delete m.verdict;
+  store(); verdictButtons(); refreshRow(E.it);
+});
+$('#view').addEventListener('click', e => { if (e.target.dataset?.view && !e.target.disabled) show(e.target.dataset.view); });
+$('#scale').addEventListener('click', e => {
+  if (!e.target.dataset?.scale) return; E.scale = e.target.dataset.scale;
+  for (const b of document.querySelectorAll('#scale button')) b.classList.toggle('on', b.dataset.scale === E.scale); draw();
+});
+$('#zin').onclick = () => zoomBy(0.5); $('#zout').onclick = () => zoomBy(2); $('#zfit').onclick = () => zoomTo(0, E.W?.dur ?? 1);
+$('#zsel').onclick = () => { const k = mk(), p = (k.out - k.in) * 0.05; zoomTo(k.in - p, k.out + p); };
+
+// ---------- mouse ----------
+
+let drag = null;
+wave.addEventListener('pointerdown', e => {
+  if (!E.W) return;
+  const x = e.offsetX, k = mk(), near = w => Math.abs(tx(k[w]) - x) <= 7 || (e.offsetY < 16 && (w === 'in' ? x >= tx(k.in) && x <= tx(k.in) + 30 : x <= tx(k.out) && x >= tx(k.out) - 30));
+  const which = near('in') && near('out') ? (x < tx(k.in) ? 'in' : 'out') : near('in') ? 'in' : near('out') ? 'out' : null;
+  drag = which ? { mark: which } : { x0: x, t0: xt(x), sel: false };
+  wave.setPointerCapture(e.pointerId);
+});
+wave.addEventListener('pointermove', e => {
+  if (!E.W) return;
+  const x = e.offsetX, k = mk();
+  wave.style.cursor = drag?.mark || [k.in, k.out].some(t => Math.abs(tx(t) - x) <= 7) ? 'ew-resize' : 'crosshair';
+  if (!drag) return;
+  if (drag.mark) { setMk(drag.mark, xt(x)); return; }
+  if (Math.abs(x - drag.x0) > 3) drag.sel = true;
+  if (drag.sel) {
+    const a = Math.min(drag.t0, xt(x)), b = Math.max(drag.t0, xt(x)), m = marks[E.it.key] ?? (marks[E.it.key] = {});
+    m.in = +(Math.max(0, a) + E.off).toFixed(5); m.out = +(Math.min(E.W.dur, b) + E.off).toFixed(5); E.last = x < drag.x0 ? 'in' : 'out';
+    readouts(); draw();
+  }
+});
+wave.addEventListener('pointerup', e => {
+  if (!drag) return;
+  if (drag.mark) setMk(drag.mark, snap(xt(e.offsetX)));
+  else if (drag.sel) { const k = mk(); setMk('in', snap(k.in)); setMk('out', snap(k.out)); }
+  else { seek(xt(e.offsetX)); }
+  drag = null;
+});
+wave.addEventListener('wheel', e => {
+  if (!E.W) return;
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) zoomBy(Math.exp(e.deltaY * 0.005), xt(e.offsetX));
+  else { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, span = E.t1 - E.t0; zoomTo(E.t0 + (d / wave.clientWidth) * span, E.t1 + (d / wave.clientWidth) * span); }
+}, { passive: false });
+let overDrag = false;
+const overMove = e => { if (!E.W) return; const t = (e.offsetX / over.clientWidth) * E.W.dur, half = (E.t1 - E.t0) / 2; zoomTo(t - half, t + half); };
+over.addEventListener('pointerdown', e => { overDrag = true; over.setPointerCapture(e.pointerId); overMove(e); });
+over.addEventListener('pointermove', e => { if (overDrag) overMove(e); });
+over.addEventListener('pointerup', () => { overDrag = false; });
+new ResizeObserver(() => { if (E.W) zoomTo(E.t0, E.t1); }).observe(wave);
+
+// ---------- playback ----------
+
+function seek(t) {
+  const was = E.play && !E.play.sel;
+  stop(); E.ph = Math.max(0, Math.min(E.W.dur, t)); readouts(); draw();
+  if (was) play();
+}
+function play(sel = false) {
+  if (!E.W) return;
+  stop(); ac.resume();
+  const k = mk(), loop = sel && $('#loop').checked;
+  let a = sel ? k.in : E.ph, b = sel ? k.out : E.W.dur;
+  if (!sel && a >= b - 0.01) a = E.ph = 0;
+  const src = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(), now = ac.currentTime + 0.02;
+  src.buffer = E.W.buf; lp.type = 'lowpass'; lp.frequency.value = $('#far').checked ? 1400 : 22000; lp.Q.value = 0.5;
+  src.connect(g); g.connect(lp); lp.connect(ac.destination);
+  if (sel && $('#fades').checked && b - a > 2 * FADE) { // the fades apply_trims.py will add, so the cut sounds as it will
+    if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
+    const len = b - a, reps = loop ? 200 : 1;
+    g.gain.setValueAtTime(0, now);
+    for (let r = 0; r < reps; r++) { const s = now + r * len; g.gain.linearRampToValueAtTime(1, s + FADE); g.gain.setValueAtTime(1, s + len - FADE); g.gain.linearRampToValueAtTime(0, s + len); }
+  } else if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
+  src.start(now, a, loop ? undefined : b - a);
+  E.play = { src, at: now, a, b, sel, loop };
+  src.onended = () => { if (E.play?.src === src) { E.play = null; $('#play').textContent = '▶ Play'; draw(); } };
+  $('#play').textContent = '■ Stop';
+  requestAnimationFrame(tick);
+}
+function stop() {
+  if (!E.play) return;
+  const p = E.play; E.play = null;
+  try { p.src.stop(); } catch {}
+  $('#play').textContent = '▶ Play';
+}
+function tick() {
+  const p = E.play; if (!p) return;
+  let t = ac.currentTime - p.at; if (t < 0) t = 0;
+  const len = p.b - p.a;
+  E.ph = p.loop ? p.a + (t % len) : Math.min(p.b, p.a + t);
+  if (E.ph > E.t1 || E.ph < E.t0) { const span = E.t1 - E.t0; zoomTo(E.ph - span * 0.1, E.ph + span * 0.9); } else draw();
+  $('#ph').textContent = `${fmt(E.ph)} s`;
+  requestAnimationFrame(tick);
+}
+$('#play').onclick = () => (E.play ? stop() : play());
+$('#play-sel').onclick = () => play(true);
+$('#far').addEventListener('change', () => { if (E.play) play(E.play.sel); });
+
+// ---------- keys ----------
+
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey) return;
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'ArrowUp') {
+    e.preventDefault();
+    const i = shown.indexOf(cur), n = shown[Math.max(0, Math.min(shown.length - 1, i + (k === 'ArrowDown' ? 1 : -1)))];
+    if (n && n !== cur) open(n);
+    return;
+  }
+  if (!E.W) return;
+  if (k === ' ') { e.preventDefault(); E.play ? stop() : play(); }
+  else if (k === 'p' || k === 'P') play(true);
+  else if (k === 'i' || k === 'I') setMk('in', snap(E.ph));
+  else if (k === 'o' || k === 'O') setMk('out', snap(E.ph));
+  else if (k === 'l' || k === 'L') $('#loop').checked = !$('#loop').checked;
+  else if (k === 'f' || k === 'F') { $('#far').checked = !$('#far').checked; $('#far').dispatchEvent(new Event('change')); }
+  else if (k === 't' || k === 'T') { if (E.it.src) show(E.view === 'take' ? 'source' : 'take'); }
+  else if (k === '=' || k === '+') zoomBy(0.5);
+  else if (k === '-' || k === '_') zoomBy(2);
+  else if (k === '0') zoomTo(0, E.W.dur);
+  else if (k === 's' || k === 'S') $('#zsel').click();
+  else if (k === 'ArrowLeft' || k === 'ArrowRight') {
+    e.preventDefault();
+    const d = (k === 'ArrowLeft' ? -1 : 1) * (e.altKey ? 1 / E.W.sr : e.shiftKey ? 0.01 : 0.001);
+    setMk(E.last, mk()[E.last] + d);
+  } else return;
+});
+
+// ---------- save and load ----------
+
+$('#save').onclick = () => {
+  const takes = {};
+  for (const it of items) {
+    const m = marks[it.key];
+    if (!m || (!trimmed(it) && !m.verdict && !m.note)) continue;
+    takes[it.key] = { ...(trimmed(it) ? { in: m.in, out: m.out } : {}), ...(m.verdict ? { verdict: m.verdict } : {}), ...(m.note ? { note: m.note } : {}),
+      shipped: [it.lo, it.hi], ...(it.srcName ? { source: it.srcName } : {}) };
+  }
+  const blob = new Blob([JSON.stringify({ saved: new Date().toISOString(), takes }, null, 1) + '\n'], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `sound-marks-${new Date().toISOString().slice(0, 10)}.json` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#load').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const got = JSON.parse(await f.text()).takes ?? {};
+    for (const [k, v] of Object.entries(got)) { const { shipped, source, ...m } = v; marks[k] = { ...marks[k], ...m }; }
+    store(); renderList(); if (E.it) { $('#note').value = marks[E.it.key]?.note ?? ''; verdictButtons(); readouts(); draw(); }
+  } catch (err) { alert(`Could not read ${f.name}: ${err.message}`); }
+  e.target.value = '';
+});
+
+// ---------- silent and thin ----------
+
+function renderGaps() {
+  const sec = $('#gaps'); sec.replaceChildren();
+  sec.append(h('h2', { text: 'What the battles show that has no sound, or too few takes', style: 'margin-top: 14px' }),
+    h('p', { class: 'muted', text: `The same rows as npm run audit:sound. Silent: the map shows the action and no take plays it. Thin: under ${TARGET} takes, so it repeats. No layer: the map shows it and the mix has no layer for it yet, whatever the library holds.` }));
+  let counts = { SILENT: 0, thin: 0, 'no layer': 0 };
+  for (const [war, rows] of audit(lib, battles)) {
+    const tb = h('tbody');
+    for (const r of rows) {
+      const tag = !r.live ? 'no layer' : r.takes === 0 ? 'SILENT' : r.takes < TARGET ? 'thin' : 'ok';
+      if (tag in counts) counts[tag]++;
+      tb.append(h('tr', {}, h('td', {}, h('span', { class: `chip ${tag === 'SILENT' ? 'bad' : tag === 'ok' ? 'good' : tag === 'thin' ? 'warn' : 'dim'}`, text: tag })),
+        h('td', { text: `${r.layer} ${r.key}` }), h('td', { class: 'n', text: `${r.takes}/${TARGET}` }), h('td', { class: 'b', text: r.battles.join(', ') })));
+    }
+    sec.append(h('h3', { text: `${war} (${ERAS[war]})` }), h('table', { class: 'gaps' }, h('thead', {}, h('tr', {}, ['Status', 'Pool', 'Takes', 'Battles'].map(t => h('th', { text: t })))), tb));
+  }
+  sec.firstChild.after(h('p', { text: `${counts.SILENT} silent, ${counts.thin} thin, ${counts['no layer']} shown with no layer yet.` }));
+  const idle = items.filter(it => it.kind === 'take' && (it.state === 'no layer' || it.state === 'no battle'));
+  const synth = eras.flatMap(e => lib[e].filter(m => m.synth).map(m => `${e}: ${m.cue} (${m.synth})`));
+  sec.append(h('h3', { text: 'In the library, never heard' }),
+    h('p', { class: 'muted', text: 'Takes with no layer to play them, or that no battle on the map calls for, and synth recipes the manifests list but nothing plays.' }),
+    h('table', { class: 'gaps' }, h('tbody', {}, idle.map(it => h('tr', {}, h('td', {}, h('span', { class: 'chip warn', text: it.state })), h('td', { class: 'n', text: it.key }), h('td', { text: it.what }))),
+      synth.map(s => h('tr', {}, h('td', {}, h('span', { class: 'chip dim', text: 'synth' })), h('td', { class: 'n', text: s }), h('td', { text: 'recipe only, no file' }))))));
+  sec.append(h('h3', { text: 'Applying the marks' }),
+    h('p', { text: 'Save marks downloads a JSON file. On the Mac, from the repo root (needs ffmpeg with aac_at):' }),
+    h('pre', { class: 'cmd', text: 'python3 -I tools/sound-review/apply_trims.py ~/Downloads/sound-marks-<date>.json --dry-run\npython3 -I tools/sound-review/apply_trims.py ~/Downloads/sound-marks-<date>.json' }));
+}
+
+// ---------- tabs ----------
+
+$('#tabs').addEventListener('click', e => {
+  const t = e.target.dataset?.tab; if (!t) return;
+  tab = t; for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === t);
+  $('#browse').hidden = t === 'gaps'; $('#gaps').hidden = t !== 'gaps';
+  eraSel.hidden = t !== 'library';
+  $('#q').value = ''; $('#f-status').value = '';
+  if (t === 'gaps') renderGaps(); else renderList();
+  history.replaceState(null, '', `#${t}`);
+});
+
+const takes = items.filter(i => i.kind === 'take'), lines = items.filter(i => i.kind === 'narration');
+status(`${takes.length} takes (${takes.filter(i => i.state === 'playing').length} play in battles, ${takes.filter(i => i.state === 'parked').length} parked, ${takes.filter(i => i.state === 'no layer' || i.state === 'no battle').length} never heard) · ${lines.length} narration lines in ${spoken.filter(Boolean).length} battles`);
+countMarks();
+(async () => { // scan every take once, so "Flagged by the scan" sees the whole library
+  for (const it of takes) {
+    if (flags.has(it.key)) continue;
+    const W = await decode(it.url).catch(() => null);
+    if (W && !flags.has(it.key)) { flags.set(it.key, scan(W)); refreshRow(it); }
+  }
+})();
+const start = location.hash.slice(1);
+if (['narration', 'gaps'].includes(start)) $(`#tabs [data-tab=${start}]`).click(); else renderList();
+window.review = { items, marks, E, open, show, zoomTo, setMk }; // for the verification journey
+</script>
+</body>
+</html>

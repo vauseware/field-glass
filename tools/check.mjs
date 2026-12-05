@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, needs, doppler, LONG } from '../sound.js';
+import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
@@ -368,6 +368,10 @@ console.log('sim.js: ok');
     { id: 'horse', side: 'a', type: 'cavalry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0, state: 'charge' }] },
   ], features: [{ type: 'drop', kind: 'para', zone: [[0, 0], [10, 0], [10, 10]], h: 0, craft: 3, units: ['para'], from: '07:10', until: '07:20' }] });
   assert.deepEqual(needs(lib, 'ww2', drop).filter(w => !w.live).map(w => `${w.layer} ${w.key}`).sort(), ['hooves charge', 'transport transports us'], 'a drop and a cavalry charge are wants no layer plays yet');
+  const rows = audit(lib, [{ id: 'sb', war: 'World War II', b: sb }, { id: 'drop', war: 'World War II', b: drop }]).get('World War II');
+  const row = k => rows.find(r => `${r.layer} ${r.key}` === k);
+  assert.deepEqual([row('arms us').battles, row('guns field de').battles], [['sb', 'drop'], ['sb']], 'audit lists every battle that wants a pool');
+  assert.deepEqual([rows[0].takes, rows.at(-1).live], [0, false], 'audit puts silent pools first and wants with no layer last');
 }
 console.log('sound.js: ok');
 
