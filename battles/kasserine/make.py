@@ -341,13 +341,15 @@ ax("rec580", "580th Recon", "580th Reconnaissance Battalion, sent from the 21st 
 
 # Aircraft: cosmetic, never moving a unit. Recorded: Stukas on Combat Command B at 1630 on the 21st; 114 XII Air Support Command
 # sorties over Thala on the morning of the 22nd, in low cloud (the places within the German positions are inferred).
+# Howe does not name XII Air Support Command's types; the P-40, its commonest fighter-bomber in Tunisia in February 1943,
+# is inferred for the sound only.
 def strike(name, at, t0, t1, spread=700, h=255, aircraft=None):
     f = dict(type="airstrike", name=name, at=list(at), spread=spread, h=h, **{"from": t0, "until": t1})
     if aircraft: f["aircraft"] = aircraft
     return f
 air = [strike("Stukas on Combat Command B", HAMRA_E, D(21, "16:30"), D(21, "16:50"), 900, 280, "Ju 87"),
-       strike("XII Air Support Command over the 10th Panzer", M(35.50, 8.70), D(22, "09:00"), D(22, "09:30"), 900, 350),
-       strike("XII Air Support Command over the 10th Panzer", M(35.47, 8.708), D(22, "11:00"), D(22, "11:30"), 900, 350)]
+       strike("XII Air Support Command over the 10th Panzer", M(35.50, 8.70), D(22, "09:00"), D(22, "09:30"), 900, 350, "P-40"),
+       strike("XII Air Support Command over the 10th Panzer", M(35.47, 8.708), D(22, "11:00"), D(22, "11:30"), 900, 350, "P-40")]
 
 features = air + [
     dict(type="road", name="Thala road", pts=L(THALA_RD), at=list(off(P['ridge1'], 1800, 2000)), rot=-78),

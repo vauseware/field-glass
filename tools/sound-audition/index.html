@@ -520,8 +520,15 @@ const WWROWS = [
   ['W9', 'mg', 'Maxim, for the MG 08', 'great-war · de'], ['W10', 'gun', 'WW1 field gun', 'great-war'], ['W12', 'heavy', 'Heavy guns and shell bursts', 'great-war'],
   ['DE2', 'mg', 'MG 42 and MG 34', 'ww2 · de'], ['DE3', 'engine', 'German tank moving', 'ww2 · de'], ['DE4', 'gun', 'German field guns: leFH 18, sFH 18', 'ww2 · de'], ['DE5', 'heavy', 'Nebelwerfer', 'ww2 · de'], ['DE6', 'gun', 'German tank guns: KwK 40, KwK 36', 'ww2 · de'],
   ['W2', 'mg', 'Vickers', 'great-war · uk'], ['W3', 'mg', 'Lewis gun', 'great-war · uk'], ['W4', 'gun', '18-pounder and 13-pounder', 'great-war · uk'], ['W7', 'mg', 'Chauchat and Hotchkiss', 'great-war · fr, us'], ['W11', 'engine', 'WW1 tank', 'great-war'],
-  ['A5', 'air', 'Bf 109 and Fw 190', 'ww2 · de'], ['X1', 'heavy', 'Big explosions: mines, bombs', 'all eras']
-].map(([id, cue, name, kit]) => ({ id, cue, name, kit, ww: true, loop: false, dur: ['A1', 'A2', 'A3', 'A4', 'A5', 'US3', 'US6', 'X1'].includes(id) ? 30 : 8 }));
+  ['A5', 'air', 'Bf 109 and Fw 190', 'ww2 · de'], ['X1', 'heavy', 'Big explosions: mines, bombs', 'all eras'],
+  ['JP1', 'volley', 'Arisaka rifles', 'ww2 · jp'], ['JP2', 'mg', 'Japanese machine guns: Type 96, 99, 92', 'ww2 · jp'],
+  ['X2', 'heavy', 'Big explosions: bombs, mines, demolition stand-ins', 'all eras'],
+  ['A6', 'air', 'F4F Wildcat and F6F Hellcat', 'ww2 · us'], ['A7', 'air', 'F4U Corsair', 'ww2 · us'], ['A8', 'air', 'Hawker Typhoon', 'ww2 · uk'],
+  ['A9', 'air', 'WW1 bombers: Breguet 14, DH-9', 'great-war'], ['A10', 'air', 'Ju 88', 'ww2 · de'], ['A11', 'air', 'P-40 Warhawk', 'ww2 · us'],
+  ['UK4', 'gun', 'British tank guns', 'ww2 · uk'], ['W13', 'volley', 'Lebel rifle', 'great-war · fr'], ['W14', 'gun', 'WW1 tank guns', 'great-war'],
+  ['BP1', 'heavy', 'Black-powder ship and fort guns', 'black powder'], ['BP2', 'volley', 'Musket and rifle-musket volleys', 'black powder'],
+  ['BP3', 'gun', 'Black-powder field guns', 'black powder'], ['HV', 'hooves', 'Horses at the gallop', 'common']
+].map(([id, cue, name, kit]) => ({ id, cue, name, kit, ww: true, loop: false, dur: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'US3', 'US6', 'X1', 'X2', 'HV'].includes(id) ? 30 : 8 }));
 for (const r of WWROWS) WW.add(r.id);
 
 function wwCard(row) {
@@ -582,7 +589,7 @@ function wwCard(row) {
   return el;
 }
 // The passes, oldest first. The last is the newest: its clips are marked "New." and every list shows newest first.
-const PASSES = ['refs2', 'refs3', 'refs4', 'refs5', 'refs6'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
+const PASSES = ['refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
 const getRows = dir => fetch(dir + '/manifest.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => rows.map(r => Object.assign(r, { dir })));
 Promise.all(PASSES.map(getRows)).then(sets => sets.flat()).then(rows => {
   const host = document.getElementById('wwcards');

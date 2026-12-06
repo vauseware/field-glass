@@ -28,7 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6']
+REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7']
 
 TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
@@ -70,7 +70,29 @@ REFS_WW = {
     'stuka-3-96210.mp3': ('US aircraft diving, Iwo Jima film', 'us', True),
 }
 # The unit types a WWROWS row's takes suit (sound.js gunPool and the naval pool read `units`).
-ROW_UNITS = {'DE4': ['artillery'], 'DE6': ['armor'], 'US7': ['ship']}
+ROW_UNITS = {'DE4': ['artillery'], 'DE6': ['armor'], 'US7': ['ship'],
+             'US4': ['armor'], 'US5': ['artillery'], 'UK3': ['artillery'], 'UK4': ['armor'],
+             'W4': ['artillery'], 'W5': ['artillery'], 'W10': ['artillery'], 'W14': ['armor'],
+             'BP1': ['ship'], 'BP3': ['artillery']}
+# Rows whose takes go to another cue and era than the page's row says: big explosions are one shared pool,
+# sounds/common `blast` (sound.js blastPool), as the X1 takes were moved by hand.
+ROW_TARGET = {'X1': ('blast', ['common']), 'X2': ('blast', ['common'])}
+# The aircraft type an air row's takes play for. It must be the exact name the battles' air strikes use
+# (sound.js airPool). A row that covers two types gives each take its own type in TAKE_AIRCRAFT.
+ROW_AIRCRAFT = {'A2': 'Ju 87', 'A3': 'P-47', 'A5': 'Bf 109', 'A7': 'F4U Corsair', 'A8': 'Typhoon',
+                'A10': 'Ju 88', 'A11': 'P-40'}
+TAKE_AIRCRAFT = {
+    'A6-1-freesound437778.mp3': 'F4F Wildcat', 'A6-2-freesound803093.mp3': 'F4F Wildcat',
+    'A6-3-commonsgrumman-tbf-avenger-at-hahnweide-air-sho.mp3': 'F4F Wildcat',
+    'A6-4-commonshahnweide-vintage-air-show-2011-grumman-.mp3': 'F6F Hellcat',
+    'A6-5-freesound437777.mp3': 'F6F Hellcat', 'A6-6-freesound437788.mp3': 'F6F Hellcat',
+    'A9-1-freesound437723.mp3': 'Breguet 14', 'A9-3-freesound437718.mp3': 'Breguet 14',
+    'A9-5-freesound437720.mp3': 'Breguet 14', 'A9-2-freesound437717.mp3': 'DH-9',
+    'A9-4-freesound437719.mp3': 'DH-9', 'A9-6-commonscurtiss-p-40c-tomahawk-and-curtiss-jn-4d.mp3': 'DH-9',
+}
+# Air takes that hold a steady drone rather than one aircraft going by (sound.js plays a pass at its peak).
+DRONES = {'A5-5-freesound142898.mp3', 'A6-5-freesound437777.mp3', 'A6-6-freesound437788.mp3',
+          'A9-1-freesound437723.mp3', 'A9-2-freesound437717.mp3'}
 # Takes whose sound sits past the first 10 s of the clip: (start, end) in the clip, in place of the silence trim.
 SPANS = {
     'US7-2-commonstorpedo-and-5-gun-exercise-aboard-uss-cu.mp3': (25.0, 29.68),  # the 5-inch shot; no torpedo launch
@@ -94,7 +116,8 @@ def read_page():
     wwrows = {}
     for rid, cue, where in rows:
         eras_part, _, kits_part = where.partition(' · ')
-        eras = WW if eras_part == 'both wars' else ['flintlock', 'percussion', *WW] if eras_part == 'all eras' else [eras_part]
+        eras = (WW if eras_part == 'both wars' else ['flintlock', 'percussion', *WW] if eras_part == 'all eras'
+                else ['flintlock', 'percussion'] if eras_part == 'black powder' else [eras_part])
         kits = [k.strip() for k in kits_part.split(',')] if kits_part else [None]
         wwrows[rid] = (cue, eras, kits)
     m = re.search(r'const DROPPED = new Set\((\[.*?\])\)', html)
@@ -186,6 +209,22 @@ def measure(src, a, b):
 def encoded_peak(path):
     err = run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr
     return float(re.findall(r'Peak:\s+(-?[\d.]+|-inf)', err)[-1])
+
+
+def loudest_at(path, window=0.4, step=0.1):
+    """The second of a take where its loudest 0.4 s is centred: where a pass goes overhead."""
+    import array
+    rate = 8000
+    raw = subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(rate),
+                          '-f', 's16le', '-'], capture_output=True).stdout
+    x = array.array('h', raw)
+    n, hop = int(window * rate), int(step * rate)
+    best, at = -1.0, 0.0
+    for i in range(0, max(1, len(x) - n), hop):
+        e = sum(v * v for v in x[i:i + n:4])
+        if e > best:
+            best, at = e, (i + n / 2) / rate
+    return round(at, 2)
 
 
 def prepare(src, dst, cue, span=None):
@@ -282,6 +321,10 @@ def plan(pools, cues, wwrows, dropped, renamed, clips):
                     takes.append(t)
             else:
                 _, eras, kits = wwrows[pid]
+                cue_to, eras = ROW_TARGET.get(pid, (cue, eras))
+                if cue_to != cue:
+                    base = dict(base, cue=cue_to)
+                    kits = [None]
                 for era in eras:
                     for kit in kits:
                         t = dict(base, era=era, src=src, pool=pid, file0=f, equipment=clip['equipment'])
@@ -291,6 +334,10 @@ def plan(pools, cues, wwrows, dropped, renamed, clips):
                             t['standIn'] = True
                         if pid in ROW_UNITS:
                             t['units'] = ROW_UNITS[pid]
+                        if t['cue'] == 'air':
+                            t['aircraft'] = TAKE_AIRCRAFT.get(f) or ROW_AIRCRAFT.get(pid) or die(
+                                '%s: name its aircraft in ROW_AIRCRAFT or TAKE_AIRCRAFT' % f)
+                            t['kind'] = 'drone' if f in DRONES else 'pass'
                         takes.append(t)
     return takes, synths, skipped
 
@@ -310,7 +357,7 @@ def kit_blocks():
 
 
 ORDER = ['id', 'file', 'cue', 'synth', 'kit', 'equipment', 'standIn', 'seconds', 'source', 'title',
-         'author', 'licence', 'trim', 'gainDb', 'battles', 'units', 'encoder']
+         'author', 'licence', 'trim', 'gainDb', 'battles', 'units', 'aircraft', 'kind', 'peak', 'encoder']
 
 
 def ordered(entry):
@@ -363,6 +410,8 @@ def merge(args, eras, takes, synths):
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 prep, notes = prepare(t['src'], dst, t['cue'], SPANS.get(t['file0']))
                 entry.update(prep)
+                if entry.get('kind') == 'pass':
+                    entry['peak'] = loudest_at(dst)
                 size = '%5.2f s %+5.1f dB %3d KB' % (prep['seconds'], prep['gainDb'], os.path.getsize(dst) // 1024)
             added.append(ordered(entry))
             print('  %-14s %-4s %-50s %s%s' % (name, entry.get('kit', ''), t['file0'][:50], size,

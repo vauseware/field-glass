@@ -763,7 +763,7 @@ go("kunkel", D(23, "18:30"), D(23, "20:00"), [off(P['flamizoulle'], 200, 0)], h=
 go("flam_t", D(23, "18:30"), D(23, "19:30"), [off(MANDE, -300, 400)], h=60, state="line")
 # 13:30 to dusk: CCB 4th Armored assaults Chaumont after fighter-bomber strikes; ten to fifteen assault guns of the 11th
 # Brigade counterattack; it is repulsed at dusk with eleven Shermans lost and about 65 men of A Company 10th AIB [C21]
-strike("Fighter-bombers on Chaumont", P['chaumont'], D(23, "13:00"), D(23, "13:15"), 400, h=20)
+strike("Fighter-bombers on Chaumont", P['chaumont'], D(23, "13:00"), D(23, "13:15"), 400, h=20, aircraft="P-47")  # type inferred: XIX TAC's P-47s
 go("b8tk", D(23, "12:00"), D(23, "13:30"), along(R_CHAUMONT, last("b8tk"), off(P['chaumont'], -100, -700)), h=10, state="firing")
 go("b10aib", D(23, "12:10"), D(23, "13:30"), along(R_CHAUMONT, last("b10aib"), off(P['chaumont'], 150, -650)), h=10, state="firing")
 fire("fj14", D(23, "13:30"), D(23, "14:30"), state="retreat"); go("fj14", D(23, "14:31"), D(23, "15:00"), [off(P['chaumont'], 300, 500)], h=200, state="line", moving="retreat")
@@ -809,7 +809,7 @@ hide("arlon_t", D(23, "21:30"))
 # Marvie in error [M p130-131]; 19:45 Bastogne bombed [M p131]
 strike("P-47s on Marvie, in error", MARVIE, D(24, "13:40"), D(24, "13:50"), 350, h=300, aircraft="P-47")
 strike("P-47s on Marvie again", MARVIE, D(24, "16:45"), D(24, "16:55"), 350, h=120, aircraft="P-47")
-strike("The Luftwaffe over Bastogne", B, D(24, "19:45"), D(24, "20:00"), 600, h=240)
+strike("The Luftwaffe over Bastogne", B, D(24, "19:45"), D(24, "20:00"), 600, h=240, aircraft="Ju 88")  # type inferred: the Luftwaffe's commonest night bomber
 smoke(off(B, 150, 100), D(24, "20:00"), D(25, "10:00"), rate=8, spread=350)
 drive("ryerson_t", D(24, "10:00"), along(R_WILTZ, last("ryerson_t"), B) + [off(B, 400, 300)], h=270, kmh=8)
 drive("ryerson_i", D(24, "10:05"), along(R_WILTZ, last("ryerson_i"), B) + [off(B, 300, 400)], h=270, kmh=8)
@@ -824,7 +824,7 @@ for i, id in enumerate(("m115_t", "m115_t7", "m115_1", "m115_2")):
 # ---- Monday 25 December, Christmas ----
 # 02:45 shelling; bombs round Rolley about 03:00 [M p157; C19]; 03:30 to 05:45 Company A 502d in Champs, house to house;
 # two battalions of the 77th make the attack [M p157-159, p169]
-strike("Bombs round Rolley", ROLLEY, D(25, "02:55"), D(25, "03:10"), 500, h=120)
+strike("Bombs round Rolley", ROLLEY, D(25, "02:55"), D(25, "03:10"), 500, h=120, aircraft="Ju 88")  # type inferred, as above
 go("gr77_1", D(25, "03:00"), D(25, "03:30"), [off(CHAMPS, -150, 250)], h=130, state="firing")
 go("gr77_2", D(25, "03:05"), D(25, "03:35"), [off(CHAMPS, -400, -50)], h=110, state="firing")
 fire("p502_1", D(25, "03:30"), D(25, "09:00"))
@@ -1060,7 +1060,7 @@ SOURCES = [
     "Wikipedia, 'Siege of Bastogne' (read 7 November 2026), for its infobox figures; 'Panzer Lehr Division', '2nd Panzer Division' and historyofwar.org's Panzer Lehr page, as search summaries, for the German divisions; the 10th Armored Division Veterans' Bastogne plaque release for CCB's strength.",
     "Places: OpenStreetMap contributors (ODbL) for the villages, the seminary, the Heintz Barracks, the Château de Rolley and the old railways. Neffe château, Hill 510, Hill 500, the Halt station, Flamizoulle and O'Hara's roadblock are placed from Marshall's text, 150 to 300 m out, and labelled 'about here'. Each road is drawn straight between the places it joins. Sunrise 8:33 and sunset 4:37 for 19 December from the NOAA formulae, GMT+1.",
     "Terrain: " + T["source"] + ", 30 m, sampled to 32 m. A surface model: woods stand 15 to 25 m above the ground, and the modern town and the A26 motorway show. The brook from Mont past Neffe toward Wardin is traced from its valley floor.",
-    "Placed by inference, not from the sources: every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption.",
+    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption.",
 ]
 
 battle = dict(
