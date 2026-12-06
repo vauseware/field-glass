@@ -79,6 +79,12 @@ A new clip needs a manifest entry with the same fields before it merges. A clip 
 editing, and so does any mix built from it. Keep such mixes in their own files, not inside MIT code. Sound that
 ships in the app gets the same credit in the app.
 
+## Code
+
+| Library | Used in | Licence | Credit |
+| --- | --- | --- | --- |
+| [three.js](https://threejs.org/) r171 | `vendor/three/`, loaded only by immersive mode's 3D view (`view3d.js`) | MIT (`vendor/three/LICENSE`) | "Copyright © 2010-2024 three.js authors" |
+
 ## Trademarks
 
 These are not licensed under MIT or any other licence in this repo. You may use the names to say truthfully what a

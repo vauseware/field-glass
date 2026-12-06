@@ -15,7 +15,7 @@ const SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas': [250, 150], somme: [240, 90] };
 
 (async () => {
-  const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
+  const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }); // the GPU: immersive mode is 3D (ADR-0028), and software WebGL is too slow to time a fade against
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));

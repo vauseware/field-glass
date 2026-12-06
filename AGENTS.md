@@ -40,6 +40,9 @@ Deploy only when Dave asks. `tools/narrate.py` spends ElevenLabs credits, so run
   `validate`. `app.js` and every tool in `tools/` import it. Put testable logic here, not in `app.js`.
 - `app.js` runs the render loop, the camera, the clock, the opening shot, narration playback, the panels and the
   keyboard shortcuts (`SHORTCUTS`). It calls skin hooks and never asks which skin it has.
+- `view3d.js` is immersive mode's tilted view (ADR-0028). It drapes the frame `app.js` draws over the terrain with
+  three.js, vendored in `vendor/three/` and loaded only when immersive mode first needs it. It is the page's one library.
+  Skins never know which view shows them.
 - `themes.js` maps a battle to its skin, and its header comment is the skin hook contract (`build`, `unit`, `ship?`,
   `feature`, `air?`, `clock`, `legend` and the rest). `themes/<war>.js` draws each war. `themes/marks.js` holds the
   unit-state marks every skin shares (ADR-0017), and `themes/paint.js` holds the canvas helpers.

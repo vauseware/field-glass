@@ -6,7 +6,8 @@ import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
 
 const $ = s => document.querySelector(s);
-const canvas = $('#map'), ctx = canvas.getContext('2d');
+const canvas = $('#map');
+let ctx = canvas.getContext('2d'); // the 3D spike (view3d.js) points it at its own canvases for a frame
 const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $('#clock'), follow: $('#follow'), bar: $('#bar'),
   top: $('#top'), title: $('#title'), sub: $('#sub'), legend: $('#legend'), caption: $('#caption'), capTitle: $('#cap-title'), capText: $('#cap-text'), capWhen: $('#cap-when'),
   hover: $('#hover'), sources: $('#sources'), srcBtn: $('#src-btn'), srcList: $('#src-list'), lapse: $('#lapse'),
@@ -17,7 +18,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'),
   soundBtn: $('#sound-btn'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
@@ -51,6 +52,7 @@ async function loadBattle(id) {
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;
+  v3?.dispose?.(); v3 = null; ground = terrain; // the 3D view is built when immersive mode first wants it
   buildMs = performance.now() - t0;
   theme.ambient(ui.fx, sheet); ui.fx.style.setProperty('--dark', 0); fxDark = 0;
   ui.loading.hidden = true;
@@ -235,7 +237,9 @@ function updateCamera(dt) {
 }
 
 // The unit whose drawn body is under a screen point, within a few pixels; the smallest wins where bodies overlap.
-function pick(mx, my) {
+// In the tilted view the bodies are tried at the ground under the pointer, the names where they stand on the screen.
+function pick(px, py) {
+  const [mx, my] = flat(px, py);
   let best = null, bd = 8, ba = Infinity;
   for (const u of B.units) {
     const s = u.screen;
@@ -245,7 +249,7 @@ function pick(mx, my) {
     const d = Math.hypot(Math.max(0, Math.abs(lx) - s.w / 2), Math.max(0, -2 - ly, ly - s.h - 1)), area = s.w * s.h;
     if (d < bd || (d === bd && area < ba)) { best = u; bd = d; ba = area; }
   }
-  return best ?? B.units.find(u => u.pose && u.tag && mx >= u.tag[0] && mx <= u.tag[2] && my >= u.tag[1] && my <= u.tag[3]) ?? null; // or its name
+  return best ?? B.units.find(u => u.pose && u.tag && px >= u.tag[0] && px <= u.tag[2] && py >= u.tag[1] && py <= u.tag[3]) ?? null; // or its name
 }
 
 // A press that moves less than 6 px is a click on a unit, not a drag, so it neither pans nor turns Follow off.
@@ -279,7 +283,7 @@ const up = e => {
 canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('pointerleave', () => { mouse = null; });
-canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0012)); userMoved(); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(...flat(e.clientX, e.clientY), Math.exp(-e.deltaY * 0.0012)); userMoved(); }, { passive: false });
 
 // ---------- drawing ----------
 
@@ -420,10 +424,22 @@ for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, (
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
 // fallen, the units, smoke, names, the skin's furniture, night and weather, then muzzle flashes, which glow through it all.
 const V = { B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [], dark: 0 };
-function draw() {
+// `part` is for the 3D spike, which wants the frame on three canvases: 1 the ground, 2 the units, 3 what floats over them.
+let unitLabels = [];
+function draw(part = 0) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (part) ctx.clearRect(0, 0, W, H);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
   Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect() });
+  if (part < 2) drawGround(r);
+  if (part === 0 || part === 2) unitLabels = drawUnits();
+  if (part === 1 || part === 2) return;
+  drawSmoke(); if (!part) drawLabels(unitLabels); // the 3D view stands the names up itself
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) skin.air(ctx, V, f, airClock, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
+  if (!part) skin.over?.(ctx, V); // the skin's furniture belongs to the screen, not the ground
+  drawPops();
+}
+function drawGround(r) {
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(sheet.layer, r.l, r.t, r.r - r.l, r.b - r.t);
   skin.surround(ctx, r, V);
@@ -432,12 +448,47 @@ function draw() {
   drawNight(); // the ground darkens; the regiments stay readable above it
   for (const f of B.features ?? []) if (skin.cave && f.type === 'cave') { const s = caveAt(f, t); if (s) skin.cave(ctx, V, f, s); } // under a garrison coming out
   for (const f of B.features ?? []) if (skin.landing && f.sea && t >= f.sea[0] && t < f.sea[1]) skin.landing(ctx, V, f, landingAt(f, t)); // under the units and their labels
-  const labels = drawUnits();
-  drawSmoke(); drawLabels(labels);
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) skin.air(ctx, V, f, airClock, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
-  skin.over?.(ctx, V);
-  drawPops();
 }
+
+// Immersive mode in 3D (docs/adr/0028-immersive-mode-in-3d.md, view3d.js): the frame goes onto the view's three canvases,
+// drawn with the camera it hands back, and the view drapes them over the ground and stands the units up. The names are
+// then drawn upright on the map's own canvas, which lies over the view and is otherwise clear. Returns false while the
+// view is overhead and off, and the frame is drawn flat as ever.
+const TALL = 3, TILT = 50; // how many times the heights are exaggerated; degrees off overhead
+let v3 = null, ground = null, tilt3 = 0; // the view (false: no WebGL, or it is still loading), the battle's terrain.json, and 0 overhead to 1 fully tilted
+async function build3d() {
+  v3 = false;
+  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT }); }
+  catch { ui.threeD.checked = false; ui.threeD.disabled = true; } // no WebGL here: immersive mode stays overhead
+}
+function draw3d(dt) {
+  const want = immersive() && ui.threeD.checked ? 1 : 0;
+  if (want && v3 === null) build3d();
+  if (!v3) return false;
+  tilt3 = matchMedia('(prefers-reduced-motion: reduce)').matches ? want : Math.max(0, Math.min(1, tilt3 + (want ? dt : -dt) / 1.6));
+  ui.map3d.classList.toggle('on', tilt3 > 0);
+  if (!tilt3) return false;
+  safeRect(); // measured against the real window, before the sizes below stand in for it
+  const keep = [ctx, W, H, DPR, cam], tc = v3.aim(cam, W, H, smooth(tilt3), dt), size = v3.size;
+  cam = tc; W = H = size; DPR = 1;
+  for (const part of [1, 2, 3]) { ctx = v3.ctx[part - 1]; draw(part); }
+  [ctx, W, H, DPR, cam] = keep;
+  v3.render();
+  // Back in the window's own terms: each body where the flat map has it, for the card and for pointing (see `flat`),
+  // and each name at the spot above its unit as the tilted view shows it.
+  const k = cam.zoom / tc.zoom;
+  for (const u of B.units) if (u.pose && u.screen) Object.assign(u.screen, { x: w2sx(u.pose.x), y: w2sy(u.pose.y), w: u.screen.w * k, h: u.screen.h * k });
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  placed.length = 0;
+  drawLabels(unitLabels.filter(l => {
+    const at = v3.project(tc.x + (l.x - size / 2) / tc.zoom, tc.y - (l.y - size / 2) / tc.zoom);
+    if (at) { l.x = at[0]; l.y = at[1] - 6; l.size = Math.min(17, 12 + cam.zoom * 3); }
+    return at;
+  }));
+  return true;
+}
+// A point of the window as the flat map would have it: in the tilted view, the ground under the pointer.
+const flat = (mx, my) => { if (!v3 || !tilt3) return [mx, my]; const [x, y] = v3.ground(mx, my); return [w2sx(x), w2sy(y)]; };
 
 // Features that come and go (siegeworks dug, ships burnt) and every place name; the rest are baked into the layer.
 function drawFeatures() {
@@ -859,7 +910,7 @@ function buildLegend(b) {
     }), say('gunfire')],
     b.fields?.length && [swatch(g => L.swatch.field(g, sheet)), say('field')],
     b.trees?.density && [swatch(g => L.swatch.woods(g, sheet)), say('woods')],
-    [swatch(g => L.swatch.contours(g, sheet)), say('contours')],
+    [swatch(g => L.swatch.contours(g, sheet)), `${say('contours')} In immersive mode the heights are drawn ${TALL} times too tall.`], // ADR-0028
   ];
   ui.legendList.replaceChildren(...rows.filter(Boolean).flatMap(([sw, text]) => {
     const a = document.createElement('div'), t = document.createElement('div');
@@ -1163,7 +1214,8 @@ function frame(now) {
   last = now;
   if (B) {
     const scrubbed = quiet; // read before updateHud clears it: a jump of the clock is silent until play goes on
-    step(dt); draw(); updateHud(dt);
+    step(dt); if (!draw3d(dt)) draw();
+    updateHud(dt);
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: airClock }, dt);
   }
   requestAnimationFrame(frame);
@@ -1184,6 +1236,8 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
+  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on') }), // immersive mode in 3D (ADR-0028)
+  at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
   record: secs => new Promise(done => { // the mix for `secs` seconds, as base64 webm
     const rec = new MediaRecorder(snd.stream(), { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 }), parts = [];

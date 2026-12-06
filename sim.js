@@ -519,7 +519,7 @@ const MAN = Object.freeze({ landX: 0, landY: 1, releaseX: 2, releaseY: 3, placeX
 const GLIDER = Object.freeze({ approachX: 0, approachY: 1, touchX: 2, touchY: 3, stopX: 4, stopY: 5, touchAt: 6, heading: 7, stride: 8 });
 const PLANS = new WeakMap();
 
-const inZone = (z, x, y) => {
+export const inZone = (z, x, y) => { // is the point inside the polygon `z`
   let c = false;
   for (let i = 0, j = z.length - 1; i < z.length; j = i++) { const [xi, yi] = z[i], [xj, yj] = z[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; }
   return c;

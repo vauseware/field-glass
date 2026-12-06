@@ -1,0 +1,195 @@
+// Immersive mode in 3D (docs/adr/0028-immersive-mode-in-3d.md). app.js imports this, and three.js with it, only when
+// immersive mode first wants it.
+//
+// The skins stay as they are. app.js draws the same frame it always draws, in three parts, onto three square canvases
+// that look straight down at the ground the 3D camera can see: the ground, the units, and what floats over them (smoke,
+// aircraft, muzzle flashes). This file drapes the ground over a mesh of the battle's elevation, stands the units up
+// from it as solid blocks (the unit drawing repeated at rising heights, the lower copies darkened as the blocks'
+// sides), lets them cast a shadow, and floats the third canvas above them. Outside the square the skin's baked layer
+// shows, without units. app.js draws the names itself, upright, at the points `project` gives it.
+//
+// The 2D camera still decides everything: Follow, the opening shot and a drag move `cam`, and the 3D camera looks at the
+// same point from the same distance, tilted south of overhead by `amount` (0 overhead, 1 the full tilt).
+//
+// Quality steps down, never up, when frames run slower than 30 a second for a while: first fewer block sides and a
+// plainer pixel ratio, then canvases of half the side.
+import * as THREE from './vendor/three/three.module.min.js';
+import { terrainGrid, inZone } from './sim.js';
+
+THREE.ColorManagement.enabled = false; // the canvases hold display colours; pass them through untouched
+
+const FOV = 30; // degrees
+const LEVELS = [{ size: 2048, sides: 6, ratio: 1.5 }, { size: 2048, sides: 3, ratio: 1 }, { size: 1024, sides: 3, ratio: 1 }]; // quality: the canvases' side in px, the copies that make a block's sides, the most device pixels a CSS px
+const BLOCK = 9, FLOAT = 1.7; // a unit's height in screen px at the middle of the view; how high the third canvas floats, in unit heights
+
+const VERT = `
+uniform float lift;
+varying vec2 vW; varying float vDist; varying float vLit;
+void main() {
+  vW = vec2(position.x, -position.z);
+  vec4 mv = modelViewMatrix * vec4(position.x, position.y + lift, position.z, 1.0);
+  vDist = -mv.z;
+  vLit = 1.0 + 0.6 * (dot(normalize(normal), normalize(vec3(-1.0, 1.2, -1.0))) - 0.64); // lit from the north-west, as the skins' hillshade is
+  gl_Position = projectionMatrix * mv;
+}`;
+const FRAG = `
+uniform sampler2D base, live, units;
+uniform vec3 tc; // the canvases' camera: world x, y of the middle, px per metre
+uniform float size, extent, fogA, fogB;
+uniform vec3 paper;
+uniform vec2 sun; // the shadow's offset in canvas uv
+uniform int mode; // 0 the ground, 1 a block's side, 2 a block's top or the floating canvas
+varying vec2 vW; varying float vDist; varying float vLit;
+void main() {
+  vec2 uv = (vW - tc.xy) * tc.z / size + 0.5;
+  vec2 e = min(uv, 1.0 - uv);
+  float inside = smoothstep(0.0, 0.02, min(e.x, e.y));
+  vec4 c;
+  if (mode == 0) {
+    c = vec4(mix(texture2D(base, vW / extent + 0.5).rgb, texture2D(live, uv).rgb, inside) * vLit, 1.0);
+    c.rgb *= 1.0 - 0.38 * inside * texture2D(units, uv + sun).a;
+  } else {
+    c = texture2D(live, uv);
+    c.a *= inside;
+    if (mode == 1) { if (c.a < 0.5) discard; c = vec4(c.rgb * 0.5, 1.0); }
+    else if (c.a < 0.01) discard;
+  }
+  c.rgb = mix(c.rgb, paper, smoothstep(fogA, fogB, vDist));
+  gl_FragColor = c;
+}`;
+
+export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
+  const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E);
+  const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true });
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const paper = new THREE.Color(skin.paper);
+  renderer.setClearColor(paper);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10);
+  camera.up.set(0, 0, -1); // north is up the screen, overhead and tilted alike
+
+  // The ground: a grid of at most 256 cells a side over the whole extent. x east, y up, z south. Water lies flat at the
+  // battle's water level, as the skins paint it: the elevation is today's, and a harbour filled since the battle would
+  // otherwise stand up out of the sea.
+  const nx = Math.min(256, terrain.cols), ny = Math.min(256, terrain.rows), G = new Float32Array((nx + 1) * (ny + 1)), pos = new Float32Array(G.length * 3), idx = [];
+  const pools = b.water == null ? [] : (b.features ?? []).filter(f => f.type === 'water' && f.poly && f.from == null && f.until == null).map(f => {
+    const xs = f.poly.map(q => q[0]), ys = f.poly.map(q => q[1]);
+    return { poly: f.poly, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  for (let i = 0, p = 0; i <= ny; i++) for (let j = 0; j <= nx; j++) {
+    const x = -E / 2 + (E * j) / nx, y = E / 2 - (E * i) / ny;
+    let z = sample(Z, x, y);
+    if (b.water != null && (z <= b.water || pools.some(q => x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1 && inZone(q.poly, x, y)))) z = b.water;
+    G[i * (nx + 1) + j] = (z - zmin) * ex;
+    pos[p++] = x; pos[p++] = G[i * (nx + 1) + j]; pos[p++] = -y;
+  }
+  const height = (x, y) => { // the ground's height as the mesh has it, at world metres
+    const fj = Math.max(0, Math.min(nx - 1e-3, ((x + E / 2) / E) * nx)), fi = Math.max(0, Math.min(ny - 1e-3, ((E / 2 - y) / E) * ny));
+    const j = Math.floor(fj), i = Math.floor(fi), u = fj - j, v = fi - i, k = i * (nx + 1) + j;
+    return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + nx + 1] * (1 - u) + G[k + nx + 2] * u) * v;
+  };
+  for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) {
+    const a = i * (nx + 1) + j, c = a + nx + 1;
+    idx.push(a, c, a + 1, a + 1, c, c + 1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx); geo.computeVertexNormals();
+
+  // The table's edge: a wall from the ground's rim down, so the field reads as a slab and not a floating sheet.
+  {
+    const rim = [], v = [], ix = [], deep = -0.03 * E;
+    for (let j = 0; j <= nx; j++) rim.push(j);
+    for (let i = 1; i <= ny; i++) rim.push(i * (nx + 1) + nx);
+    for (let j = nx - 1; j >= 0; j--) rim.push(ny * (nx + 1) + j);
+    for (let i = ny - 1; i >= 0; i--) rim.push(i * (nx + 1));
+    rim.forEach((r, k) => {
+      v.push(pos[r * 3], pos[r * 3 + 1], pos[r * 3 + 2], pos[r * 3], deep, pos[r * 3 + 2]);
+      if (k) ix.push(2 * k - 2, 2 * k - 1, 2 * k, 2 * k, 2 * k - 1, 2 * k + 1);
+    });
+    const wall = new THREE.BufferGeometry();
+    wall.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); wall.setIndex(ix);
+    scene.add(new THREE.Mesh(wall, new THREE.MeshBasicMaterial({ color: paper.clone().multiplyScalar(0.55), side: THREE.DoubleSide })));
+  }
+
+  const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; };
+  const canvases = [0, 1, 2].map(() => document.createElement('canvas'));
+  const ctx = canvases.map(c => c.getContext('2d')), [ground, units, floats] = canvases.map(tex);
+  const shared = { base: { value: tex(sheet.layer) }, units: { value: units }, tc: { value: new THREE.Vector3() }, size: { value: 0 }, extent: { value: E },
+    fogA: { value: 1 }, fogB: { value: 2 }, paper: { value: paper }, sun: { value: new THREE.Vector2() } };
+  const sheetOf = (live, mode, order) => {
+    const lift = { value: 0 };
+    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...shared, live: { value: live }, mode: { value: mode }, lift },
+      transparent: mode === 2, depthWrite: mode !== 2 }));
+    m.renderOrder = order; m.frustumCulled = false; scene.add(m);
+    return { m, lift };
+  };
+  sheetOf(ground, 0, 0);
+  const sides = LEVELS[0].sides, walls = Array.from({ length: sides }, (_, i) => sheetOf(units, 1, i + 1)), top = sheetOf(units, 2, sides + 1), over = sheetOf(floats, 2, sides + 2);
+
+  let level = -1, size = 0, slow = 0, block = 0;
+  function setLevel(n) {
+    level = n; slow = 0; size = LEVELS[n].size;
+    for (const c of canvases) c.width = c.height = size;
+    for (const t of [ground, units, floats]) t.dispose(); // a canvas of a new size needs a new texture on the card
+    shared.size.value = size;
+    walls.forEach((w, i) => { w.m.visible = i < LEVELS[n].sides; });
+    renderer.setPixelRatio(Math.min(LEVELS[n].ratio, devicePixelRatio || 1));
+  }
+  setLevel(0);
+
+  let ty = null; // the height the camera looks at, eased so a pan over a ridge does not bob the view
+  const corner = new THREE.Vector3(), W2 = new THREE.Vector2();
+  return {
+    get size() { return size; }, get level() { return level; }, ctx,
+    // Point the 3D camera where the 2D camera `cam` looks, and return the camera the three canvases are drawn with.
+    aim(cam, W, H, amount, dt) {
+      slow = dt > 1 / 30 ? slow + 1 : Math.max(0, slow - 2); // two seconds' worth of slow frames, not one hitch
+      if (slow > 60 && level < LEVELS.length - 1) setLevel(level + 1);
+      renderer.getSize(W2);
+      if (W2.x !== W || W2.y !== H) renderer.setSize(W, H, false);
+      W2.set(W, H);
+      const d = H / cam.zoom / (2 * Math.tan((FOV * Math.PI) / 360)), a = (amount * tilt * Math.PI) / 180, h = height(cam.x, cam.y);
+      ty = ty == null ? h : ty + (h - ty) * Math.min(1, dt * 2);
+      camera.aspect = W / H; camera.near = d / 40; camera.far = d * 12; camera.updateProjectionMatrix();
+      camera.position.set(cam.x, ty + d * Math.cos(a), -cam.y + d * Math.sin(a));
+      camera.lookAt(cam.x, ty, -cam.y); camera.updateMatrixWorld();
+      // The ground the camera sees: its four corner rays cut the plane at the height it looks at. The canvases cover a square round that.
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        corner.set(u, v, 0.5).unproject(camera).sub(camera.position);
+        const k = (ty - camera.position.y) / Math.min(-1e-6, corner.y);
+        const x = camera.position.x + corner.x * k, z = camera.position.z + corner.z * k;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+      }
+      const span = Math.min(2 * E, 1.08 * Math.max(x1 - x0, z1 - z0)), tc = { x: (x0 + x1) / 2, y: -(z0 + z1) / 2, zoom: size / span };
+      shared.tc.value.set(tc.x, tc.y, tc.zoom);
+      block = (BLOCK / cam.zoom) * amount; // the blocks rise as the view tilts, so the change from the flat map is smooth
+      const n = LEVELS[level].sides;
+      walls.forEach((w, i) => { w.lift.value = (block * (i + 1)) / (n + 1); });
+      top.lift.value = block; over.lift.value = block * FLOAT;
+      shared.sun.value.set(-0.9 * block / span, 0.9 * block / span); // the sun in the north-west throws the shadow south-east
+      shared.fogA.value = d * 2.2; shared.fogB.value = d * 6;
+      return tc;
+    },
+    render() {
+      ground.needsUpdate = units.needsUpdate = floats.needsUpdate = true;
+      renderer.render(scene, camera);
+    },
+    // Where a point of the map stands in the window, at the height of a block's top: [x, y] in CSS px, or null when it is out of sight.
+    project(x, y) {
+      corner.set(x, height(x, y) + block, -y).project(camera);
+      return Math.abs(corner.x) > 1.1 || Math.abs(corner.y) > 1.1 || corner.z > 1 ? null : [((corner.x + 1) / 2) * W2.x, ((1 - corner.y) / 2) * W2.y];
+    },
+    // The ground under a point of the window, in world metres: the ray is cut at a height, the ground is read there, and again.
+    ground(mx, my) {
+      corner.set((mx / W2.x) * 2 - 1, 1 - (my / W2.y) * 2, 0.5).unproject(camera).sub(camera.position);
+      let x = 0, z = 0, h = ty ?? 0;
+      for (let i = 0; i < 4; i++) {
+        const k = (h - camera.position.y) / Math.min(-1e-6, corner.y);
+        x = camera.position.x + corner.x * k; z = camera.position.z + corner.z * k; h = height(x, -z);
+      }
+      return [x, -z];
+    },
+    dispose() { renderer.dispose(); geo.dispose(); },
+  };
+}
