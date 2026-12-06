@@ -28,7 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6']
+REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7']
 
 TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
@@ -94,7 +94,8 @@ def read_page():
     wwrows = {}
     for rid, cue, where in rows:
         eras_part, _, kits_part = where.partition(' · ')
-        eras = WW if eras_part == 'both wars' else ['flintlock', 'percussion', *WW] if eras_part == 'all eras' else [eras_part]
+        eras = (WW if eras_part == 'both wars' else ['flintlock', 'percussion', *WW] if eras_part == 'all eras'
+                else ['flintlock', 'percussion'] if eras_part == 'black powder' else [eras_part])
         kits = [k.strip() for k in kits_part.split(',')] if kits_part else [None]
         wwrows[rid] = (cue, eras, kits)
     m = re.search(r'const DROPPED = new Set\((\[.*?\])\)', html)
