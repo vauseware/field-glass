@@ -7799,7 +7799,8 @@
    "spread": 700,
    "h": 270,
    "from": "1943-11-20 06:10",
-   "until": "1943-11-20 06:20"
+   "until": "1943-11-20 06:20",
+   "aircraft": "F6F Hellcat"
   },
   {
    "type": "airstrike",
@@ -7811,7 +7812,8 @@
    "spread": 500,
    "h": 90,
    "from": "1943-11-20 08:55",
-   "until": "1943-11-20 09:00"
+   "until": "1943-11-20 09:00",
+   "aircraft": "F6F Hellcat"
   },
   {
    "type": "airstrike",
@@ -7836,7 +7838,8 @@
    "spread": 300,
    "h": 90,
    "from": "1943-11-22 12:30",
-   "until": "1943-11-22 12:50"
+   "until": "1943-11-22 12:50",
+   "aircraft": "F6F Hellcat"
   },
   {
    "type": "smoke",
@@ -13190,7 +13193,7 @@
   "Two coordinates seen only as search summaries, which no history confirms: Shibasaki's blockhouse, Plizio Visual Lab (1.35700, 172.93200), drawn about here; Crowl and Love's map puts the Japanese command post about 180 m east, behind the Burns-Philp wharf. The south-east 8-inch battery, TracesOfWar (1.349238, 172.946374); the maps put two 8-inch guns on the tail's south shore.",
   "The reef, the tide and the moon: no boat crossed the reef on any of the four days (Alexander). The Moon was at last quarter and near apogee, by the low-precision Meeus formulae; sunrise 6:12 and sunset 6:15 PM on UTC+12 from the NOAA formulae.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m. A surface model of today's Betio: the port and the Nippon Causeway (1985) are cut away and the island is flattened to 1 to 3 m, rising from the shore. The tail is cut where the 1943 maps end it, about 500 m short of where today's palms end; that tip is good to about 250 m.",
-  "Placed by inference, not from the sources: the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore."
+  "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore."
  ],
  "sound": {
   "kit": {

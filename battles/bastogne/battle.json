@@ -2409,7 +2409,8 @@
    "spread": 400,
    "h": 20,
    "from": "1944-12-23 13:00",
-   "until": "1944-12-23 13:15"
+   "until": "1944-12-23 13:15",
+   "aircraft": "P-47"
   },
   {
    "type": "smoke",
@@ -2458,7 +2459,8 @@
    "spread": 600,
    "h": 240,
    "from": "1944-12-24 19:45",
-   "until": "1944-12-24 20:00"
+   "until": "1944-12-24 20:00",
+   "aircraft": "Ju 88"
   },
   {
    "type": "smoke",
@@ -2481,7 +2483,8 @@
    "spread": 500,
    "h": 120,
    "from": "1944-12-25 02:55",
-   "until": "1944-12-25 03:10"
+   "until": "1944-12-25 03:10",
+   "aircraft": "Ju 88"
   }
  ],
  "units": [
@@ -21100,7 +21103,7 @@
   "Wikipedia, 'Siege of Bastogne' (read 7 November 2026), for its infobox figures; 'Panzer Lehr Division', '2nd Panzer Division' and historyofwar.org's Panzer Lehr page, as search summaries, for the German divisions; the 10th Armored Division Veterans' Bastogne plaque release for CCB's strength.",
   "Places: OpenStreetMap contributors (ODbL) for the villages, the seminary, the Heintz Barracks, the Château de Rolley and the old railways. Neffe château, Hill 510, Hill 500, the Halt station, Flamizoulle and O'Hara's roadblock are placed from Marshall's text, 150 to 300 m out, and labelled 'about here'. Each road is drawn straight between the places it joins. Sunrise 8:33 and sunset 4:37 for 19 December from the NOAA formulae, GMT+1.",
   "Terrain: Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved, 30 m, sampled to 32 m. A surface model: woods stand 15 to 25 m above the ground, and the modern town and the A26 motorway show. The brook from Mont past Neffe toward Wardin is traced from its valley floor.",
-  "Placed by inference, not from the sources: every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption."
+  "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption."
  ],
  "sound": {
   "kit": {

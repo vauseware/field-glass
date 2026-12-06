@@ -366,7 +366,10 @@ def fire(id, t0, t1, state="line"): at(id, t0, state="firing"); at(id, t1, state
 LOSS = {}  # id: [(t0, t1, men)], losses falling evenly over each span
 def lose(id, t0, t1, n): LOSS.setdefault(id, []).append((t0, t1, n))
 def smoke(at_, t0, t1, rate=8, spread=300): features.append(dict(type="smoke", at=list(map(round, at_)), rate=rate, spread=spread, **{"from": t0, "until": t1}))
-def strike(name, at_, t0, t1, spread=700, h=60): features.append(dict(type="airstrike", name=name, at=list(map(round, at_)), spread=spread, h=h, **{"from": t0, "until": t1}))
+def strike(name, at_, t0, t1, spread=700, h=60, aircraft=None):
+    f = dict(type="airstrike", name=name, at=list(map(round, at_)), spread=spread, h=h, **{"from": t0, "until": t1})
+    if aircraft: f["aircraft"] = aircraft
+    features.append(f)
 for id in BASE: appear(id, START, (0, 0), 0, state="hidden")
 
 # ---- where each unit stands at midnight on the 11th: just behind its side's front line ----
@@ -636,9 +639,11 @@ fire("fr26", A("06:00"), A("09:00"))
 legs("fr26", (B("07:00"), B("08:30"), off(P['saint_mihiel'], 300, 200), 70, "line"), moving="column")
 
 # ---- the Allied bombers on the roads and the rail yards behind the salient [times inferred, kept short] ----
-strike("Allied bombers on the Vigneulles roads", (-4500, 900), A("15:00"), A("15:15"), spread=1200, h=60)
-strike("Bombers at Chambley's rail yards", P['chambley'], A("11:30"), A("11:45"), spread=700, h=60)
-strike("British bombers at Mars-la-Tour", P['mars_la_tour'], B("10:00"), B("10:15"), spread=700, h=80)
+# The sources read do not name the aircraft types. Each type is inferred for the sound only, as the commonest day bomber of
+# that side in September 1918: the Breguet 14 for the American and French day bombing, the DH-9 for the British.
+strike("Allied bombers on the Vigneulles roads", (-4500, 900), A("15:00"), A("15:15"), spread=1200, h=60, aircraft="Breguet 14")
+strike("Bombers at Chambley's rail yards", P['chambley'], A("11:30"), A("11:45"), spread=700, h=60, aircraft="Breguet 14")
+strike("British bombers at Mars-la-Tour", P['mars_la_tour'], B("10:00"), B("10:15"), spread=700, h=80, aircraft="DH-9")
 
 # ---- strengths: each unit's losses fall evenly over their span ----
 def pose(id, t):  # where a unit is at time t between its keys
@@ -794,7 +799,7 @@ SOURCES = [
     "Places and ground: OpenStreetMap contributors (ODbL) for the villages, the woods, the Meuse, the Moselle, the Rupt de Mad, the Madine and the Trey, and the line of the Grande Tranchée de Calonne; the Quart de Réserve, the Bois de la Sonnard and the Bois Gérard from OpenStreetMap's place names. Roads other than the Calonne are drawn straight between the villages they join. Sunrise 6.08 and sunset 6.56 for the 13th from the NOAA formulae, French time.",
     "Wikipedia, <a href='https://en.wikipedia.org/wiki/Ranulf_Compton' target='_blank'>Ranulf Compton</a>: commander of the 327th Tank Battalion (Carter prints 'Ronulf').",
     "Terrain: " + T["source"] + ", 30 m, sampled to 50 m. A surface model: woods stand 20 to 30 m above the fields. Lac de Madine, a reservoir of the 1960s, shows as a flat sheet and is not drawn as water.",
-    "Placed by inference, not from the sources: the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash; the 82nd's raids, drawn as firing from 5 to 7; the 78th's strength, four regiments of 3,700; the 1st Division artillery's men, drawn as 1,500, about nine to a gun, since the sources give only its guns; how the losses fall among units: the 1st Division's 544 among its regiments, the 168th's more than 200 drawn as 210, the 2nd, 5th and 26th Divisions' regiments, the 77th Reserve's 3,000, the 255th's, the 10th Division's 47th and 398th, the 13th Landwehr's 900 and the Austro-Hungarian 35th's 3,300 between its halves. The tanks are drawn only on the 12th: the sources read do not follow them further. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out.",
+    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; the front lines of the 12th (to about 500 m), the Michel position and the line of the 16th (to about 1 km); every regiment's strength (about 3,700, from a 28,000-man division) and the German divisions' (4,000 to 5,000 infantry, Landwehr 3,500), the German units placed only by the order of their groups (to about 3 km); the order of regiments within the 2nd, 5th, 89th and 90th Divisions, and their numbers, which are standard organisation; every route between recorded places; where the 326th's other tanks stopped; the German withdrawal from the tip, which units escaped and which were caught; the counter-attacks' German units; the times of the air strikes and the rain wash; the 82nd's raids, drawn as firing from 5 to 7; the 78th's strength, four regiments of 3,700; the 1st Division artillery's men, drawn as 1,500, about nine to a gun, since the sources give only its guns; how the losses fall among units: the 1st Division's 544 among its regiments, the 168th's more than 200 drawn as 210, the 2nd, 5th and 26th Divisions' regiments, the 77th Reserve's 3,000, the 255th's, the 10th Division's 47th and 398th, the 13th Landwehr's 900 and the Austro-Hungarian 35th's 3,300 between its halves. The tanks are drawn only on the 12th: the sources read do not follow them further. Only the 1st Division's guns are drawn; the other artilleries and the German guns are left out, since no source read gives their numbers. The French 1st Assault Artillery Brigade's other tanks, never placed in the sources, are left out.",
 ]
 # rain all night on the 11th and drizzle and mist at H-hour; low cloud, rain and wind on the 12th and 13th; clearing on
 # the 14th [the wash itself inferred]

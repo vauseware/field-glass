@@ -609,11 +609,13 @@ gunfire("Before the afternoon attack", off(P['rw_loop'], 150, -100), 300, D(22, 
 gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, 150), 150, D(23, "04:00"), D(23, "05:00"), 3)
 gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, -120), 150, D(23, "04:00"), D(23, "05:00"), 3)
 gunfire("Before 3/6's attack", off(P['se_guns'], -300, 150), 400, D(23, "07:00"), D(23, "08:00"))
-airstrike("The carrier strike", off(P['rw_loop'], -700, 0), 700, 270, D(20, "06:10"), D(20, "06:20"))
-airstrike("Strafing the beaches", off(P['pier_root'], -200, -40), 500, 90, D(20, "08:55"), D(20, "09:00"))
+# The carrier strikes' types are not named in the sources read; the F6F Hellcat, the carriers' fighter that strafed, is
+# inferred for the sound only.
+airstrike("The carrier strike", off(P['rw_loop'], -700, 0), 700, 270, D(20, "06:10"), D(20, "06:20"), "F6F Hellcat")
+airstrike("Strafing the beaches", off(P['pier_root'], -200, -40), 500, 90, D(20, "08:55"), D(20, "09:00"), "F6F Hellcat")
 NIMINOA = off(P['r1r2'], 60, 470)  # the beached schooner at the reef's edge off Red 2: about here [INF]
 airstrike("Wildcats on the Niminoa", NIMINOA, 150, 270, D(21, "06:30"), D(21, "06:45"), "F4F Wildcat")
-airstrike("Before the afternoon attack", off(P['rw_loop'], 250, -150), 300, 90, D(22, "12:30"), D(22, "12:50"))
+airstrike("Before the afternoon attack", off(P['rw_loop'], 250, -150), 300, 90, D(22, "12:30"), D(22, "12:50"), "F6F Hellcat")
 smoke(off(P['rw_loop'], -700, 0), D(20, "06:10"), D(20, "12:00"), rate=12, spread=500)
 smoke(off(P['rw_loop'], 300, -200), D(20, "06:10"), D(20, "10:00"), rate=8, spread=300)
 smoke(P['sw_guns'], D(20, "05:15"), D(20, "08:00"), rate=8, spread=120)
@@ -807,7 +809,7 @@ SOURCES = [
     "Two coordinates seen only as search summaries, which no history confirms: Shibasaki's blockhouse, Plizio Visual Lab (1.35700, 172.93200), drawn about here; Crowl and Love's map puts the Japanese command post about 180 m east, behind the Burns-Philp wharf. The south-east 8-inch battery, TracesOfWar (1.349238, 172.946374); the maps put two 8-inch guns on the tail's south shore.",
     "The reef, the tide and the moon: no boat crossed the reef on any of the four days (Alexander). The Moon was at last quarter and near apogee, by the low-precision Meeus formulae; sunrise 6:12 and sunset 6:15 PM on UTC+12 from the NOAA formulae.",
     "Terrain: " + T["source"] + ", 30 m. A surface model of today's Betio: the port and the Nippon Causeway (1985) are cut away and the island is flattened to 1 to 3 m, rising from the shore. The tail is cut where the 1943 maps end it, about 500 m short of where today's palms end; that tip is good to about 250 m.",
-    "Placed by inference, not from the sources: the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore.",
+    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore.",
 ]
 
 battle = dict(
