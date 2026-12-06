@@ -50,6 +50,7 @@ the earlier entry's.
 | X2-9-freesound162261.mp3 | X2 | unknown | Mine-clearing line charge (MCLC) detonation, Helmand, Afghanistan | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 2.3 | qubodup | https://freesound.org/s/162261/ | qubodup, from US government B-roll (public domain), Operation Black Sand. A long line of explosive going off at once. |
 | A2-1-freesound128542.mp3 | A2 | unknown | Junkers Ju 52 overhead in rain: stand-in for the Ju 87 (no recording of one exists) | yes | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 30.0 | reinsamba | https://freesound.org/s/128542/ | reinsamba. A three-engine Junkers, not a Stuka: the nearest German wartime type found. Span chosen by level (the loudest 30 s), not by ear. Cut here: 17.65 to 47.65 s of the original. |
 | A2-2-freesound256042.mp3 | A2 | unknown | Junkers Ju 52 taking off and climbing away: stand-in for the Ju 87 | yes | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 30.0 | YleArkisto | https://freesound.org/s/256042/ | Yle Archive (Finnish broadcaster's sound archive), CC BY 4.0. A 1936 Ju 52. Span chosen by level (the loudest 30 s), not by ear. Cut here: 2.25 to 32.25 s of the original. |
+| A2-3-freesound254511.mp3 | A2 | unknown | Old aeroplane dives and passes low (a 1939 VL Viima biplane trainer): stand-in for the Ju 87 dive | yes | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 30.0 | YleArkisto | https://freesound.org/s/254511/ | Yle Archive (Finnish broadcaster's sound archive), analogue tape, CC BY 4.0. Span chosen by level (the loudest 30 s), not by ear. Cut here: 2.80 to 32.80 s of the original. |
 | A3-3-commonsrepublic-aviation-p-47d-thunderbolt-and-.mp3 | A3 | unknown | P-47D Thunderbolt and Hurricane fly-by, Paine Field, May 2012 | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 30.0 | John Veit | https://commons.wikimedia.org/wiki/File:Republic_Aviation_-_P-47D_Thunderbolt_and_Hawker_Hurricane_Mk.XIIA_make_a_fly-by_at_Paine_Field_USA_May_2012.ogv | John Veit, CC0. Paine Field, Everett WA (Flying Heritage Collection days). Camera sound, not heard here: an air-show announcer or crowd may be in it; Dave to judge. Span chosen by level (the loudest 30 s), not by ear. Cut here: 31.20 to 61.20 s of the original. |
 | A3-4-commonsp-51d-mustang-and-p-47d-thunderbolt-fly-.mp3 | A3 | unknown | P-51D and P-47D fly-by, Paine Field, Aug 2009 | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 30.0 | John Veit | https://commons.wikimedia.org/wiki/File:P-51D_Mustang_and_P-47D_Thunderbolt_fly-by_Aug_2009_at_Paine_Field_USA.ogv | John Veit, CC0. Paine Field, Everett WA (Flying Heritage Collection days). Camera sound, not heard here: an air-show announcer or crowd may be in it; Dave to judge. Span chosen by level (the loudest 30 s), not by ear. Cut here: 42.40 to 72.40 s of the original. |
 | A3-5-freesound143564.mp3 | A3 | unknown | A-1H Skyraider and P-47D Thunderbolt fly-by in formation | no | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) | 15.8 | Fight2FlyPhoto | https://freesound.org/s/143564/ | Fight2FlyPhoto, air show, CC BY 3.0. |
@@ -119,10 +120,12 @@ the earlier entry's.
 | US5-2-freesound161341.mp3 | US5 | unknown | US Army howitzer firing, calibre not named | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.5 | qubodup | https://freesound.org/s/161341/ | qubodup, from a US Army video (public domain). Modern gun. |
 | US5-3-freesound161342.mp3 | US5 | unknown | US Army howitzer firing, calibre not named, second shot | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.0 | qubodup | https://freesound.org/s/161342/ | qubodup, from a US Army video (public domain). Modern gun. |
 | UK3-1-commons25-pounder-firing-a-blank.mp3 | UK3 | unknown | Ordnance QF 25-pounder firing a blank, Royal Armouries, Fort Nelson | no | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 10.5 | user:geni | https://commons.wikimedia.org/wiki/File:25_pounder_firing_a_blank.ogv | Geni, CC BY-SA 4.0 (share-alike). A museum demonstration; visitors may be heard. |
+| UK3-2-freesound486024.mp3 | UK3 | unknown | Intense artillery fire, many guns: stand-in for a 25-pounder barrage | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 30.0 | craigsmith | https://freesound.org/s/486024/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Library card: 'battle scene'; listen for shells landing near. Span chosen by level (the loudest 30 s), not by ear. Cut here: 0.75 to 30.75 s of the original. |
 | UK4-1-freesound168707.mp3 | UK4 | unknown | Tank gun firing, modern, from a US government video: stand-in for British WW2 tank guns | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.0 | qubodup | https://freesound.org/s/168707/ | qubodup, public domain source. Gun not named. |
 | UK4-2-freesound67526.mp3 | UK4 | unknown | XM360 120 mm tank gun shot with echo: stand-in for British WW2 tank guns | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 15.3 | qubodup | https://freesound.org/s/67526/ | qubodup, from US Army test video (public domain). Much heavier than a WW2 gun. |
 | UK4-3-freesound67519.mp3 | UK4 | unknown | M1A1 Abrams 120 mm gun shot: stand-in for British WW2 tank guns | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.1 | qubodup | https://freesound.org/s/67519/ | qubodup, from US military video (public domain). Much heavier than a WW2 gun. |
 | US7-1-freesound675788.mp3 | US7 | unknown | Destroyer's horn blasts warning that the 5-inch guns will fire | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 24.1 | craigsmith | https://freesound.org/s/675788/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. The title names the 5-inch guns; whether the shots follow the horn in this clip is not known. Dave to judge. |
+| US7-2-freesound486025.mp3 | US7 | unknown | Large gun in rapid, rhythmic fire: stand-in for a naval 5-inch mount | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 30.0 | craigsmith | https://freesound.org/s/486025/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Span chosen by level (the loudest 30 s), not by ear. Cut here: 36.30 to 66.30 s of the original. |
 | DE1-2-freesound854202.mp3 | DE1 | medium | Volley of rifles on a range: stand-in for the 98k | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 4.0 | qubodup | https://freesound.org/s/854202/ | qubodup, from a US Army video (Airmen and Sailors Train the Army Way, 2013; public domain). Modern rifles. |
 | DE1-3-freesound854203.mp3 | DE1 | medium | Volley of rifles on a range, second: stand-in for the 98k | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 2.6 | qubodup | https://freesound.org/s/854203/ | qubodup, from a US Army video (Airmen and Sailors Train the Army Way, 2013; public domain). Modern rifles. |
 | DE1-4-freesound854205.mp3 | DE1 | medium | Volley of rifles on a range, fourth: stand-in for the 98k | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 4.3 | qubodup | https://freesound.org/s/854205/ | qubodup, from a US Army video (Airmen and Sailors Train the Army Way, 2013; public domain). Modern rifles. |
@@ -135,7 +138,19 @@ the earlier entry's.
 | W13-1-freesound399066.mp3 | W13 | distant | Tikka M65 bolt-action rifle shot at 100 m: stand-in for the Lebel | yes | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) | 7.7 | fastson | https://freesound.org/s/399066/ | fastson, PCM-M10 and AT822, CC BY 3.0. A modern hunting rifle. |
 | W13-2-freesound399065.mp3 | W13 | distant | Tikka M65 bolt-action rifle shot, second: stand-in for the Lebel | yes | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) | 4.2 | fastson | https://freesound.org/s/399065/ | fastson, CC BY 3.0. |
 | W13-3-freesound133797.mp3 | W13 | unknown | Rifle shot and reload ('fusil'), rifle not named: stand-in for the Lebel | yes | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 16.6 | Julien Nicolas | https://freesound.org/s/133797/ | Julien Nicolas, CC BY 4.0. |
+| W7-4-freesound161969.mp3 | W7 | medium | Single shots and bursts on a range: stand-in for the Chauchat | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.9 | qubodup | https://freesound.org/s/161969/ | qubodup, from a US government video (public domain). |
+| W7-5-freesound161968.mp3 | W7 | medium | Single shots and bursts on a range, second: stand-in for the Chauchat | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.9 | qubodup | https://freesound.org/s/161968/ | qubodup, from a US government video (public domain). |
+| W7-1-freesound834244.mp3 | W7 | unknown | Machine gun firing: stand-in for the Hotchkiss and Chauchat | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 17.2 | barryshamir | https://freesound.org/s/834244/ | barryshamir, Zoom H5, CC0. Modern gun, not named. |
+| W7-2-freesound834242.mp3 | W7 | unknown | Machine gun firing, second take: stand-in for the Hotchkiss and Chauchat | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 16.6 | barryshamir | https://freesound.org/s/834242/ | barryshamir, Zoom H5, CC0. Modern gun, not named. |
+| W7-3-freesound834245.mp3 | W7 | unknown | Short machine-gun burst: stand-in for the Chauchat | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.4 | barryshamir | https://freesound.org/s/834245/ | barryshamir, Zoom H5, CC0. Modern gun, not named. |
+| UK1-1-freesound431835.mp3 | UK1 | distant | Ruger rifle fired at a target 200 yards off, windy: stand-in for the Lee-Enfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 7.5 | moosegravy | https://freesound.org/s/431835/ | moosegravy, RODE NTG-1, CC0. A modern rifle. |
+| UK1-2-freesound431824.mp3 | UK1 | distant | Distant rifle shot with reverb: stand-in for the Lee-Enfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.2 | moosegravy | https://freesound.org/s/431824/ | moosegravy, RODE NTG-1, CC0. |
+| UK1-3-freesound52284.mp3 | UK1 | distant | High-powered rifle shot in the woods from long range: stand-in for the Lee-Enfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 2.8 | trip2000 | https://freesound.org/s/52284/ | trip2000, CC0. |
+| UK1-6-freesound486079.mp3 | UK1 | distant | Large rifle, single shots, for a distant perspective: stand-in for the Lee-Enfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 16.0 | craigsmith | https://freesound.org/s/486079/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. |
+| UK1-4-freesound43756.mp3 | UK1 | medium | Remington 700 .308 rifle at an outdoor range: stand-in for the Lee-Enfield | yes | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) | 9.5 | gezortenplotz | https://freesound.org/s/43756/ | gezortenplot, Zoom H4, CC BY 3.0. |
+| UK1-5-freesound452154.mp3 | UK1 | unknown | Sako 85 hunting rifle shots: stand-in for the Lee-Enfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 10.0 | bananplyte | https://freesound.org/s/452154/ | bananplyte, CC0. Noise-reduced by the recordist, so a little metallic. |
 | W2-1-freesound255268.mp3 | W2 | unknown | Russian Maxim machine gun firing bursts, with echo: stand-in for the Vickers (a Maxim derivative) | yes | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 30.0 | YleArkisto | https://freesound.org/s/255268/ | Yle Archive (Finnish broadcaster's sound archive), analogue Nagra tape, CC BY 4.0. Fired with a booster. Span chosen by level (the loudest 30 s), not by ear. Cut here: 21.15 to 51.15 s of the original. |
+| W2-2-freesound486047.mp3 | W2 | unknown | Military heavy machine gun, rapid fire: stand-in for the Vickers | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 17.9 | craigsmith | https://freesound.org/s/486047/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. |
 | W3-1-freesound675593.mp3 | W3 | unknown | Light machine gun from an optical film track: stand-in for the Lewis gun | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 30.0 | craigsmith | https://freesound.org/s/675593/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Span chosen by level (the loudest 30 s), not by ear. Cut here: 2.15 to 32.15 s of the original. |
 | W3-2-freesound834247.mp3 | W3 | unknown | Short burst from a light machine gun: stand-in for the Lewis gun | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 3.4 | barryshamir | https://freesound.org/s/834247/ | barryshamir, Zoom H5, CC0. Modern gun, not named. |
 | W3-3-freesound834233.mp3 | W3 | unknown | Two short bursts from a light machine gun: stand-in for the Lewis gun | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 4.9 | barryshamir | https://freesound.org/s/834233/ | barryshamir, Zoom H5, CC0. Modern gun, not named. |
@@ -143,6 +158,11 @@ the earlier entry's.
 | W6-2-commonsspringfield-m1903-long-range-shooting.mp3 | W6 | distant | Springfield M1903, long-range shooting | no | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | 30.0 | Manobras de Diversão | https://commons.wikimedia.org/wiki/File:Springfield_M1903_-_Long_range_shooting.ogv | Manobras de Dissuasão on YouTube, CC BY 3.0, via Commons. Talk is likely; the span is the loudest 30 s, chosen by level. Span chosen by level (the loudest 30 s), not by ear. Cut here: 79.85 to 109.85 s of the original. |
 | W6-3-freesound675668.mp3 | W6 | medium | Rifle shots with reverb and noise, rifle not named: stand-in for the Springfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 30.0 | craigsmith | https://freesound.org/s/675668/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Span chosen by level (the loudest 30 s), not by ear. Cut here: 28.35 to 58.35 s of the original. |
 | W6-4-freesound675653.mp3 | W6 | unknown | .30-30 rifle shots: stand-in for the Springfield | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 9.1 | craigsmith | https://freesound.org/s/675653/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. |
+| W5-2-freesound486033.mp3 | W5 | medium | Large gun fires, with reverb: stand-in for the French 75 | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 13.5 | craigsmith | https://freesound.org/s/486033/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. |
+| W5-1-freesound486032.mp3 | W5 | unknown | Very large gun fires twice: stand-in for the French 75 | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 9.6 | craigsmith | https://freesound.org/s/486032/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Heavier than a 75. |
+| W14-1-freesound162258.mp3 | W14 | unknown | Mk 46 30 mm gun, single shot: stand-in for the Renault's 37 mm | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.2 | qubodup | https://freesound.org/s/162258/ | qubodup, from a US government video (public domain). |
+| W14-2-freesound854184.mp3 | W14 | unknown | 25 mm autocannon shot: stand-in for the Renault's 37 mm | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.2 | qubodup | https://freesound.org/s/854184/ | qubodup, from US Marine Corps B-roll (public domain). |
+| W14-3-freesound854185.mp3 | W14 | unknown | 25 mm autocannon shot, second: stand-in for the Renault's 37 mm | yes | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 1.1 | qubodup | https://freesound.org/s/854185/ | qubodup, from US Marine Corps B-roll (public domain). |
 | HV-1-freesound437104.mp3 | HV | distant | Several horses galloping at a distance | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 30.0 | craigsmith | https://freesound.org/s/437104/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Looped by the library. Span chosen by level (the loudest 30 s), not by ear. Cut here: 0.25 to 30.25 s of the original. |
 | HV-2-freesound479753.mp3 | HV | distant | Several horses gallop by and into the distance, hard ground | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 14.8 | craigsmith | https://freesound.org/s/479753/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. |
 | HV-6-freesound479755.mp3 | HV | distant | Horse gallops in from a distance and passes | no | [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0/) | 23.0 | craigsmith | https://freesound.org/s/479755/ | USC Cinema / Sunset Editorial film sound-effects library via craigsmith (likely 1940s-60s optical track); date and place unknown. Some grunting and creaking. |
@@ -186,7 +206,7 @@ Looked at and left out:
 - commons `File:Boeing B-52.ogv`: the video has no sound track.
 - commons `File:What a sea mine explosion looks like.webm`: narrated all through (voice band busy 93 %).
 
-### A2 (ww2 DE air: Junkers Ju 87 Stuka): 2 new, 0 carried over
+### A2 (ww2 DE air: Junkers Ju 87 Stuka): 3 new, 0 carried over
 
 No Ju 87 flies today, and no recording of one was found. Two Junkers Ju 52 clips stand in.
 
@@ -307,7 +327,7 @@ Little new: the earlier passes hold the best 105 mm takes (refs2 to refs4).
 - freesound: 105mm howitzer; m101 howitzer; m2a1 howitzer; howitzer salute; salute battery; 75mm pack howitzer; pack howitzer; 155mm long tom; field artillery salute; howitzer firing
 - Commons: M101 howitzer firing; 75mm pack howitzer salute; salute battery howitzer
 
-### UK3 (ww2 UK gun: Ordnance QF 25-pounder): 1 new, 0 carried over
+### UK3 (ww2 UK gun: Ordnance QF 25-pounder): 2 new, 0 carried over
 
 - freesound: 25 pounder; 25-pounder; 25 pdr; qf 25; royal artillery; gun salute london; royal salute; kings troop; 13 pounder; field gun salute
 - Commons: 25-pounder firing; Royal Gun Salute; King's Troop Royal Horse Artillery
@@ -319,9 +339,9 @@ No recording of a British WW2 tank gun was found. The Tankfest videos on Commons
 - freesound: sherman firefly; churchill tank; cromwell tank; comet tank; 6 pounder; 17 pounder; tank gun firing; tank firing; centurion tank; tank shot
 - Commons: Sherman Firefly firing; Centurion tank firing; Tankfest
 
-### US7 (ww2 US heavy: US naval 5-inch guns and salvos): 1 new, 0 carried over
+### US7 (ww2 US heavy: US naval 5-inch guns and salvos): 2 new, 0 carried over
 
-Only one new clip: the freesound and Commons hits for naval guns were mostly modern (Phalanx) or not guns.
+Few new clips: the hits for naval guns were mostly modern (Phalanx) or not guns, in a second freesound round too ('naval gun', 'ship cannon', 'warship gun salute', 'battleship guns', 'navy gun firing', 'salute ship').
 
 - freesound: naval gun; 5 inch gun; 5-inch gun; battleship guns; destroyer gun; naval gunfire; ship gun firing; navy gun; deck gun; 16 inch guns; naval artillery
 - Commons: 5-inch gun firing; USS Iowa firing; naval gunfire support; Mark 45 5-inch gun live fire
@@ -351,21 +371,21 @@ No recording of a Lebel or Berthier firing was found; the hits are bolt-cycling 
 - freesound: lebel; lebel rifle; berthier; french rifle; fusil; fusil lebel; 8mm lebel; bolt action rifle
 - Commons: Lebel rifle firing
 
-### W7 (great-war FR,US mg: Chauchat and Hotchkiss): 0 new, 0 carried over
+### W7 (great-war FR,US mg: Chauchat and Hotchkiss): 5 new, 0 carried over
 
-Nothing found: five freesound hits, none a machine gun of any kind. No stand-in is staged here; refs2 to refs4 hold the earlier Hotchkiss and Chauchat stand-ins.
+The first search found nothing: five freesound hits, none a machine gun. A second freesound round ('machine gun distant', 'light machine gun burst', 'machine gun bursts range', 'machine gun firing field recording', 'full auto rifle distant', 'machine gun echo') gave the modern stand-ins here.
 
 - freesound: chauchat; hotchkiss; hotchkiss machine gun; m1914 hotchkiss; french machine gun; air cooled machine gun; machine gun slow
 - Commons: Hotchkiss M1914 firing; Chauchat firing
 
-### UK1 (both wars UK volley: Lee-Enfield): 0 new, 0 carried over
+### UK1 (both wars UK volley: Lee-Enfield): 6 new, 0 carried over
 
-No Lee-Enfield firing was found: the hits are loading and case-ejection sounds, and Royal Enfield motorcycles.
+No Lee-Enfield firing was found: the hits are loading and case-ejection sounds, and Royal Enfield motorcycles. A second freesound round ('rifle shot distant', 'rifle shots range', 'rifle volley', 'rifle salute', 'gunshot rifle field recording', 'hunting rifle shot') gave the modern bolt-action stand-ins here.
 
 - freesound: lee enfield; lee-enfield; smle; enfield no4; no 4 rifle; 303 rifle; .303; enfield rifle; mad minute
 - Commons: Lee-Enfield firing; Lee-Enfield volley
 
-### W2 (great-war UK mg: Vickers): 1 new, 0 carried over
+### W2 (great-war UK mg: Vickers): 2 new, 0 carried over
 
 No Vickers recording was found. One real Maxim, its parent design, from the Yle archive.
 
@@ -388,9 +408,9 @@ No Lewis gun recording was found (the hits are people named Lewis). Light machin
 - freesound: springfield 1903; m1903; springfield rifle; 1903 springfield; 30-06 rifle; rifle salute; three volley; 21 gun salute rifles; volley salute
 - Commons: M1903 Springfield; three-volley salute
 
-### W5 (great-war FR gun: French 75 mm Mle 1897): 0 new, 0 carried over
+### W5 (great-war FR gun: French 75 mm Mle 1897): 2 new, 0 carried over
 
-Nothing new: no recording of a French 75 was found. The Commons hits for 'soixante-quinze' and 'Notre Dame' queries were bells and fires.
+No recording of a French 75 was found. A second freesound round ('artillery firing', 'field gun salute', 'howitzer firing', 'cannon salute', 'gun salute cannon', 'artillery distant') gave two heavier USC guns as stand-ins.
 
 - freesound: french 75; canon de 75; 75mm field gun; 75 mm; 1897 field gun; soixante-quinze; canon 75; field gun
 - Commons: Canon de 75 modèle 1897; French 75 firing
@@ -400,9 +420,9 @@ Looked at and left out:
 - commons `File:US75FiringWWI.ogv`: 1918 film, so any sound track was added later: a film dub, not allowed.
 - freesound `702245`: from a commercial sample pack; the gun and the recording are not described.
 
-### W14 (great-war  gun: WW1 tank guns (6-pounder, Renault 37 mm), stand-ins): 0 new, 0 carried over
+### W14 (great-war  gun: WW1 tank guns (6-pounder, Renault 37 mm), stand-ins): 3 new, 0 carried over
 
-Nothing usable: the one 37 mm gun recording (USC 438508) has a man speaking over it all through.
+The one 37 mm gun recording (USC 438508) has a man speaking over it all through. A second freesound round ('cannon shot', 'anti tank gun', 'small cannon firing', 'tank gun', 'gun shot heavy', 'cannon fire field') gave 25 mm and 30 mm cannon stand-ins, the nearest calibre to the Renault's 37 mm.
 
 - freesound: 6 pounder; 37mm; 37 mm gun; small cannon; tank gun; light tank gun; salute cannon small; signal cannon; renault ft
 - Commons: 37mm gun firing; 6-pounder gun; Renault FT
