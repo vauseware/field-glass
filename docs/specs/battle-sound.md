@@ -22,12 +22,15 @@ section wins.
   the gaps between: a quiet stretch is quiet.
 - **Aircraft are exact.** An air strike names its aircraft (`"aircraft": "Ju 87"` on the feature), and only
   takes of that type play. With no recording of the type, the strike is silent and the type goes on the
-  search list. This replaces decision 9's labelled stand-in for aircraft, with one exception: a Lancaster
-  may stand in for the Halifax glider tugs, labelled.
+  search list. A take may be a labelled stand-in for its type (a Hurricane or Spitfire for the Typhoon, an
+  Avenger for the Wildcat and Hellcat, a B-25 for the Ju 88, a Fokker biplane for the WW1 bombers): it names
+  the type it plays for in `aircraft`, sets `standIn`, and says what it really is in `equipment`. Dave allowed
+  labelled stand-ins everywhere on 2026-12-05. Where the record names no aircraft, the battle's `make.py`
+  names the most likely type.
 - **Parked, not deleted.** A take that does not fit the mix keeps its file and credit, and its manifest
   entry gets `"parked": "<why>"`. No layer plays a parked take.
 
-Built so far: all five layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, and massed small arms), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. `npm run audit:sound` lists, per war, every pool a battle needs, how many takes it has against a target (6 by default), which are silent, and which actions the map shows that no layer plays yet. `tools/sound-review/` is a page to hear every take and narration line, zoom into its waveform, and mark new trims; `apply_trims.py` there cuts the marked takes again from their source clips. German field and tank guns play stand-ins by calibre from the sixth audition pass (no recording of a German gun was found). Missing takes (Japanese guns, black-powder naval guns, unnamed or unrecorded aircraft such as Typhoons, Wildcats and Corsairs) stay silent until recordings pass audition.
+Built so far: all five layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, and massed small arms), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. `npm run audit:sound` lists, per war, every pool a battle needs, how many takes it has against a target (6 by default), which are silent, and which actions the map shows that no layer plays yet. `tools/sound-review/` is a page to hear every take and narration line, zoom into its waveform, and mark new trims; `apply_trims.py` there cuts the marked takes again from their source clips. German field and tank guns play stand-ins by calibre from the sixth audition pass (no recording of a German gun was found). The seventh pass (Dave's picks of 2026-12-06) added every named aircraft type, many as labelled stand-ins, black-powder field and ship guns, Japanese rifles and machine guns, more big explosions in `sounds/common/blast`, and galloping horses. No Japanese gun has a take yet; no battle draws a Japanese gun today. `npm run audit:sound` lists the pools still under six takes.
 
 
 ## Why

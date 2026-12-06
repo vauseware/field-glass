@@ -1136,5 +1136,922 @@
   ],
   "encoder": "aac_at",
   "parked": "parked on review"
+ },
+ {
+  "file": "air-13.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Bf 109 display, Hahnweide air show, 2011",
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Hahnweide_Vintage_Air_Show_2011_-_Messerschmitt_Bf-109.ogv",
+  "title": "File:Hahnweide Vintage Air Show 2011 - Messerschmitt Bf-109.ogv",
+  "author": "LEJ.approach/dvldi",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 14.8,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-14.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Bf 109 Daimler-Benz engine run-up",
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/142898/",
+  "title": "Bf-109 - Daimler-Benz Run-Up",
+  "author": "Fight2FlyPhoto",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "drone",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-15.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "B-25 Mitchell fly-by overhead: stand-in for the Ju 88",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/142887/",
+  "title": "B-25 Mitchell Flyby",
+  "author": "Fight2FlyPhoto",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "aircraft": "Ju 88",
+  "kind": "pass",
+  "peak": 16.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-16.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "B-25 passing: stand-in for the Ju 88",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/27155/",
+  "title": "B-25_passing.mp3",
+  "author": "Pooleside",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "aircraft": "Ju 88",
+  "kind": "pass",
+  "peak": 21.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-17.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "B-25 Mitchell start-up and fly-by, Paine Field 2011: stand-in for the Ju 88",
+  "standIn": true,
+  "seconds": 29.99,
+  "source": "https://commons.wikimedia.org/wiki/File:B-25_Mitchell_Bomber_start-up_and_fly-by_at_Paine_Field_USA_Sept_2011_with_sound.ogv",
+  "title": "File:B-25 Mitchell Bomber start-up and fly-by at Paine Field USA Sept 2011 with sound.ogv",
+  "author": "author",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   29.99
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "aircraft": "Ju 88",
+  "kind": "pass",
+  "peak": 22.2,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-18.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "B-25 taking off: stand-in for the Ju 88",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437798/",
+  "title": "G05-02_B-25 2 Engine Prop Takes off..wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "Ju 88",
+  "kind": "pass",
+  "peak": 9.4,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-19.m4a",
+  "cue": "air",
+  "kit": "uk",
+  "equipment": "Hurricane and Spitfire start-up and fly-by, Paine Field 2010: stand-in for the Typhoon",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_and_Supermarine_Spitfire_start-up_and_fly-by_at_Paine_Field_USA_Aug_2010_with_sound.ogv",
+  "title": "File:Hawker Hurricane and Supermarine Spitfire start-up and fly-by at Paine Field USA Aug 2010 with sound.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "aircraft": "Typhoon",
+  "kind": "pass",
+  "peak": 2.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-20.m4a",
+  "cue": "air",
+  "kit": "uk",
+  "equipment": "Hurricane and two Spitfires fly-by, Paine Field 2012: stand-in for the Typhoon",
+  "standIn": true,
+  "seconds": 29.99,
+  "source": "https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_and_2_Supermarine_Spitfires_make_a_fly-by_at_Paine_Field,_WA_-_Aug_25,_2012.ogv",
+  "title": "File:Hawker Hurricane and 2 Supermarine Spitfires make a fly-by at Paine Field, WA - Aug 25, 2012.ogv",
+  "author": "5shot",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   29.99
+  ],
+  "gainDb": -0.3,
+  "battles": null,
+  "aircraft": "Typhoon",
+  "kind": "pass",
+  "peak": 29.7,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-21.m4a",
+  "cue": "air",
+  "kit": "uk",
+  "equipment": "Spitfire flying slowly overhead: stand-in for the Typhoon",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/276550/",
+  "title": "Spitfire_slow_OH.wav",
+  "author": "beerbelly38",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "aircraft": "Typhoon",
+  "kind": "pass",
+  "peak": 14.7,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-22.m4a",
+  "cue": "air",
+  "kit": "uk",
+  "equipment": "Spitfire flying by, close: stand-in for the Typhoon",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/160242/",
+  "title": "spitfire close 1.wav",
+  "author": "beerbelly38",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "Typhoon",
+  "kind": "pass",
+  "peak": 8.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-23.m4a",
+  "cue": "air",
+  "kit": "uk",
+  "equipment": "Two Spitfires (Mk Vc and Mk IXe) fly-by: stand-in for the Typhoon",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/142901/",
+  "title": "Two Spitfires Flyby",
+  "author": "Fight2FlyPhoto",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -2.2,
+  "battles": null,
+  "aircraft": "Typhoon",
+  "kind": "pass",
+  "peak": 18.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-24.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-47D Thunderbolt and Il-2 fly-by, Paine Field, 29 Sep 2012",
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Republic_P-47D_Thunderbolt_-_and_-_Ilyusin_Il-2M3_Shturmovik_fly-by_@_Paine_Field_USA_09-29-2012.ogv",
+  "title": "File:Republic P-47D Thunderbolt - and - Ilyusin Il-2M3 Shturmovik fly-by @ Paine Field USA 09-29-2012.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "pass",
+  "peak": 6.4,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-25.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "A-1H Skyraider and P-47D Thunderbolt fly-by in formation",
+  "seconds": 15.54,
+  "source": "https://freesound.org/s/143564/",
+  "title": "A-1H Skyraider and P-47D Thunderbolt Flyby",
+  "author": "Fight2FlyPhoto",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.21,
+   15.75
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "pass",
+  "peak": 7.9,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-26.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Grumman Avenger passing by: stand-in for the Wildcat and Hellcat",
+  "standIn": true,
+  "seconds": 18.43,
+  "source": "https://freesound.org/s/803093/",
+  "title": "AEROMil-CU_Avenger Plane, Pass By_Nicholas Judy_TDC",
+  "author": "designerschoice",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   18.43
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "aircraft": "F4F Wildcat",
+  "kind": "pass",
+  "peak": 7.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-27.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Grumman TBF Avenger display, Hahnweide 2013: stand-in for the Wildcat and Hellcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Grumman_TBF_Avenger_at_Hahnweide_Air_Show_2013.ogv",
+  "title": "File:Grumman TBF Avenger at Hahnweide Air Show 2013.ogv",
+  "author": "LEJ.approach/dvldi",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "aircraft": "F4F Wildcat",
+  "kind": "pass",
+  "peak": 16.2,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-28.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Grumman TBM-3 Avenger display, Hahnweide 2011: stand-in for the Wildcat and Hellcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Hahnweide_Vintage_Air_Show_2011_-_Grumman_TBM-3_Avenger_(Sorry_For_The_Static_Prop_;)).ogv",
+  "title": "File:Hahnweide Vintage Air Show 2011 - Grumman TBM-3 Avenger (Sorry For The Static Prop ;)).ogv",
+  "author": "LEJ.approach/dvldi",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "aircraft": "F6F Hellcat",
+  "kind": "pass",
+  "peak": 13.7,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-29.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Many WWII fighters overhead in formation, types not named: stand-in for the Wildcat and Hellcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437788/",
+  "title": "G04-22-WWII Fighters-Many Overhead.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "F6F Hellcat",
+  "kind": "drone",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-30.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "F4U Corsair passing by",
+  "seconds": 14.13,
+  "source": "https://freesound.org/s/803094/",
+  "title": "AEROMil-CU_Corsair By_Nicholas Judy_TDC",
+  "author": "designerschoice",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   14.13
+  ],
+  "gainDb": 0.9,
+  "battles": null,
+  "aircraft": "F4U Corsair",
+  "kind": "pass",
+  "peak": 9.4,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-31.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "F4U Corsair and A-1 Skyraider passing by",
+  "seconds": 12.26,
+  "source": "https://freesound.org/s/803095/",
+  "title": "AEROMil-CU_Corsair, Skyraider, Two Planes Pass By_Nicholas Judy_TDC",
+  "author": "designerschoice",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   12.26
+  ],
+  "gainDb": 1.8,
+  "battles": null,
+  "aircraft": "F4U Corsair",
+  "kind": "pass",
+  "peak": 5.9,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-32.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "VF-17 fighter squadron passing by (VF-17 flew Corsairs)",
+  "seconds": 7.99,
+  "source": "https://freesound.org/s/803096/",
+  "title": "AEROMil-CU_VF17 Fighter Squadron Pass By_Nicholas Judy_TDC",
+  "author": "designerschoice",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   7.99
+  ],
+  "gainDb": 1.5,
+  "battles": null,
+  "aircraft": "F4U Corsair",
+  "kind": "pass",
+  "peak": 1.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-33.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Douglas A-1 Skyraider display, Hahnweide 2013: big-radial stand-in for the Corsair",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Douglas_A-1_Skyraider_(F-AZHK)_at_Hahnweide_Air_Show_2013.ogv",
+  "title": "File:Douglas A-1 Skyraider (F-AZHK) at Hahnweide Air Show 2013.ogv",
+  "author": "LEJ.approach/dvldi",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "aircraft": "F4U Corsair",
+  "kind": "pass",
+  "peak": 8.4,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-34.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-40C Tomahawk and Spitfire start-up and fly-by, Paine Field 2010",
+  "seconds": 29.98,
+  "source": "https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_and_Curtiss_P-40C_Tomahawk_start-up_and_fly-by_at_Paine_Field_USA_May_2010_with_sound.ogv",
+  "title": "File:Supermarine Spitfire and Curtiss P-40C Tomahawk start-up and fly-by at Paine Field USA May 2010 with sound.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   29.98
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "aircraft": "P-40",
+  "kind": "pass",
+  "peak": 28.7,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-35.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-51 Mustang flies by fast: stand-in for the P-40",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437787/",
+  "title": "G04-21_P-51 Mustang Past Fast.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.4,
+  "battles": null,
+  "aircraft": "P-40",
+  "kind": "pass",
+  "peak": 0.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-36.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-51 Mustang zooms by, heavy motor: stand-in for the P-40",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437765/",
+  "title": "G04-01_P-51 Fighter By.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.2,
+  "battles": null,
+  "aircraft": "P-40",
+  "kind": "pass",
+  "peak": 29.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-20.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "Tank gun firing, modern, from a US government video: stand-in for British WW2 tank guns",
+  "standIn": true,
+  "seconds": 1.0,
+  "source": "https://freesound.org/s/168707/",
+  "title": "Tank Firing",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-21.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "M1A1 Abrams 120 mm gun shot: stand-in for British WW2 tank guns",
+  "standIn": true,
+  "seconds": 1.07,
+  "source": "https://freesound.org/s/67519/",
+  "title": "m1a1_abrams_canon_shot_1.flac",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.07
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-22.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "21-gun salute at a Veterans Day parade (US saluting guns, likely 105 mm or 75 mm)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/43783/",
+  "title": "21GunSalute.wav",
+  "author": "daveincamas",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -2.7,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "105 mm",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-23.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "US Army howitzer firing, calibre not named",
+  "standIn": true,
+  "seconds": 1.5,
+  "source": "https://freesound.org/s/161341/",
+  "title": "Howitzer Artillery Gun Shot Sound Effect 03",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.5
+  ],
+  "gainDb": -0.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "105 mm",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-24.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "US Army howitzer firing, calibre not named, second shot",
+  "standIn": true,
+  "seconds": 1.0,
+  "source": "https://freesound.org/s/161342/",
+  "title": "Howitzer Artillery Gun Shot Sound Effect 02",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "105 mm",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-25.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "Salute battery, '70mm' salute cannons, about half a mile away in a river valley",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/95129/",
+  "title": "Salute_Cannons.MP3",
+  "author": "nofeedbak",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 10.5,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-6.m4a",
+  "cue": "mg",
+  "kit": "de",
+  "equipment": "M60 machine gun firing: stand-in for the MG 42 (the M60's feed was copied from it)",
+  "standIn": true,
+  "seconds": 9.64,
+  "source": "https://freesound.org/s/538302/",
+  "title": "Authentic M60 Firing.mp3",
+  "author": "FranklinRook1984",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.64
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-7.m4a",
+  "cue": "mg",
+  "kit": "de",
+  "equipment": "M249 bursts on a range, about 2009: stand-in for the MG 42 and MG 34",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/568010/",
+  "title": "249 bursts.wav",
+  "author": "Baelphazoar",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-8.m4a",
+  "cue": "mg",
+  "kit": "de",
+  "equipment": "M249 short bursts on a range: stand-in for the MG 42 and MG 34",
+  "standIn": true,
+  "seconds": 9.64,
+  "source": "https://freesound.org/s/568008/",
+  "title": "249 short burst.wav",
+  "author": "Baelphazoar",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   9.64
+  ],
+  "gainDb": -2.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-9.m4a",
+  "cue": "mg",
+  "kit": "jp",
+  "equipment": "Japanese newsreel, 1942, with Type 99 light and Type 92 heavy machine guns in shot",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Nampo_hodo_(7).webm",
+  "title": "File:Nampo hodo (7).webm",
+  "author": "Nippon Eigasha Djawa (producer)",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-10.m4a",
+  "cue": "mg",
+  "kit": "jp",
+  "equipment": "Machine gun fire, not close, dull; gun not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675598/",
+  "title": "S05-20 Machine gun fire; not close; dull.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-11.m4a",
+  "cue": "mg",
+  "kit": "jp",
+  "equipment": "Distant machine gun firing, probably M240",
+  "standIn": true,
+  "seconds": 1.21,
+  "source": "https://freesound.org/s/854635/",
+  "title": "Distant Machine Gun Firing",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.21
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-12.m4a",
+  "cue": "mg",
+  "kit": "jp",
+  "equipment": "Bren gun with canyon echo, for the Type 96 and Type 99 light machine guns",
+  "standIn": true,
+  "seconds": 6.4,
+  "source": "https://freesound.org/s/675590/",
+  "title": "S20-24 Bren machine gun with canyon echo.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   6.4
+  ],
+  "gainDb": 1.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-13.m4a",
+  "cue": "mg",
+  "kit": "jp",
+  "equipment": "Distant Bren gun, for the Type 96 and Type 99 light machine guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675591/",
+  "title": "S20-23 distant sound of a Bren machine gun.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 1.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-9.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Re-enactors' gun salute with blanks from early-20th-century rifles, revolvers and machine guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/802672/",
+  "title": "A gun salute with blank cartridges from rifles, revolvers and machine guns from the early 20th century during a historical reenactment.",
+  "author": "Walking.With.Microphones",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-10.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, second: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 2.57,
+  "source": "https://freesound.org/s/854203/",
+  "title": "Volley Rifle Fire 2",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.57
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-11.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, fifth: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 3.31,
+  "source": "https://freesound.org/s/854206/",
+  "title": "Volley Rifle Fire 5",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.31
+  ],
+  "gainDb": 0.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-12.m4a",
+  "cue": "volley",
+  "kit": "jp",
+  "equipment": "Japanese rifle shot (type not named, likely Arisaka), with birds",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675660/",
+  "title": "S20-01 Japanese rifle shot; birds.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-13.m4a",
+  "cue": "volley",
+  "kit": "jp",
+  "equipment": "Distant rifle shot with long reverb, rifle not named",
+  "standIn": true,
+  "seconds": 4.9,
+  "source": "https://freesound.org/s/675658/",
+  "title": "S05-19 Distant rifle shot with long reverb.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.9
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-14.m4a",
+  "cue": "volley",
+  "kit": "jp",
+  "equipment": "Rifle shot in the mountains with reverb, rifle not named",
+  "standIn": true,
+  "seconds": 3.22,
+  "source": "https://freesound.org/s/675661/",
+  "title": "S20-03 Mountain rifle with reverb.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.22
+  ],
+  "gainDb": 0.9,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

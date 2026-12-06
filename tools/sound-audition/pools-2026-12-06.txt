@@ -1,0 +1,59 @@
+wind       synth + wind-1-593817 + wind-2-482254
+rumble     synth + rumble-1-184275 + rumble-2-581123
+whistle    whistle-2a-324539 + whistle-2b-324539 + whistle-3-451464
+cannon     synth + cannon-1-162626 + cannon-2-351963 + cannon-3-125348
+shell      synth + shell-1-82682 + shell-3-108640
+volley     volley-3-162625 + volley-1-675623 + volley-2-125346
+scatter    synth + scatter-1-538795 + scatter-2-347647 + scatter-3-675622
+mg         mg-1-160773
+transport  transport-1-143557 + transport-3-110737
+stuka      stuka-1-143558 + stuka-2-143562 + stuka-3-96210
+hooves     hooves-1b-479738 + hooves-2a-479736
+A1         A1-1-freesound437839-t + A1-2-freesound437841-t + A1-4-freesound256049-t
+A2         A2-1-freesound437771-t + A2-2-freesound437780-t
+A3         A3-2-commonsrepublic-p-47d-thunderbolt-and-ilyusin-i + A3-5-freesound143564 + A3-1-freesound143560 + A3-2-freesound437795-t
+A4         A4-1-freesound325563 + A4-3-freesound195412
+US1        US1-1-freesound460851 + US1-3-freesound854204 + US1-4-freesound385785
+US2        US2-1-freesound675588 + US2-2-archivegunauto-machine-gun-fire-not-close-dull- + US2-3-archivegunauto-various-groups-of-machine-guns-m
+US3        undecided
+US4        US4-1-freesound486031-t + US4-2-freesound675587-t
+US5        US5-1-freesound43783 + US5-2-freesound161341 + US5-3-freesound161342 + US5-1-freesound95129 + US5-2-archiveguncano-distant-cannon-fire-cs-usc + US5-3-freesound332934 + US5-1-freesound486029-t
+US6        undecided
+US7        US7-2-commonstorpedo-and-5-gun-exercise-aboard-uss-cu + US7-2-freesound675605
+UK1        UK1-2-freesound450853 + UK1-2-freesound450854
+UK2        UK2-1-freesound675590 + UK2-2-freesound675591
+UK3        UK3-2-freesound702455-t
+DE1        DE1-1-freesound802672 + DE1-3-freesound854203 + DE1-5-freesound854206 + DE1-1-freesound338240 + DE1-3-freesound255264 + DE1-1-freesound802675
+W5         W5-1-freesound486023-t + W5-1-archiver12-07-artillery-single-shots
+W6         W6-4-freesound675653 + W6-1-freesound399067 + W6-1-freesound169261
+W9         W9-3-freesound160771-t + W9-1-freesound255269
+W10        W10-1-freesound332935 + W10-1-freesound634629 + W10-2-freesound258205
+W12        W12-1-freesound258203 + W12-2-freesound486030-t + W12-3-freesound674897-t
+DE2        DE2-1-freesound538302 + DE2-2-freesound568010 + DE2-3-freesound568008
+DE3        undecided
+DE4        DE4-3-commonsartillery-battery-barrage-u-s-rok-marine + DE4-4-commonsfrench-soldiers-conduct-a-live-fire-miss + DE4-5-commons3-29-far-live-fire-b-roll + DE4-8-freesound67516 + DE4-9-from-refs2-US5-1-freesound486029-t + DE4-10-from-refs2-W12-2-freesound486030-t + DE4-11-from-refs3-US5-3-freesound332934
+DE5        undecided
+DE6        DE6-1-commonsartillery-salute-george-hw-bush + DE6-2-commonsm48-patton + DE6-4-freesound189344 + DE6-5-commonsmerkava-iii-showoff + DE6-6-from-refs2-US4-1-freesound486031-t + DE6-7-from-refs2-W10-1-freesound332935
+W2         W2-1-freesound255268
+W3         W3-2-freesound834247 + W3-3-freesound834233
+W4         undecided
+W7         W7-1-freesound675657
+W11        undecided
+A5         A5-3-commonshahnweide-vintage-air-show-2011-messersc + A5-5-freesound142898 + A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke- + A5-2-freesound145365
+X1         X1-1-commonsfliegerbombensprengungmuenchen2012 + X1-2-freesound165808 + X1-4-freesound768370 + X1-6-freesound483278
+JP1        JP1-1-freesound675660 + JP1-6-freesound675658 + JP1-7-freesound675661
+JP2        JP2-3-commonsnampo-hodo-7 + JP2-4-freesound675598 + JP2-5-freesound854635 + JP2-6-from-refs2-UK2-1-freesound675590 + JP2-7-from-refs2-UK2-2-freesound675591
+X2         X2-1-commonsuxo-detonation-video-10-23-2020 + X2-2-freesound35643 + X2-4-freesound675609 + X2-6-freesound584594 + X2-9-freesound162261 + X2-10-freesound73005
+A6         A6-2-freesound803093 + A6-3-commonsgrumman-tbf-avenger-at-hahnweide-air-sho + A6-4-commonshahnweide-vintage-air-show-2011-grumman- + A6-6-freesound437788
+A7         A7-2-freesound803094 + A7-3-freesound803095 + A7-4-freesound803096 + A7-5-commonsdouglas-a-1-skyraider-f-azhk-at-hahnweid
+A8         A8-3-commonshawker-hurricane-and-supermarine-spitfir + A8-4-commonshawker-hurricane-and-2-supermarine-spitf + A8-5-freesound276550 + A8-6-freesound160242 + A8-7-freesound142901
+A9         A9-1-freesound437723 + A9-2-freesound437717 + A9-3-freesound437718 + A9-4-freesound437719 + A9-5-freesound437720 + A9-6-commonscurtiss-p-40c-tomahawk-and-curtiss-jn-4d
+A10        A10-1-freesound142887 + A10-3-freesound27155 + A10-4-commonsb-25-mitchell-bomber-start-up-and-fly-by + A10-5-freesound437798
+A11        A11-2-commonssupermarine-spitfire-and-curtiss-p-40c-t + A11-4-freesound437787 + A11-5-freesound437765
+UK4        UK4-1-freesound168707 + UK4-3-freesound67519
+W13        W13-1-freesound399066 + W13-2-freesound399065
+W14        undecided
+BP1        BP1-1-freesound28645 + BP1-6-freesound675608 + BP1-7-freesound675613
+BP2        BP2-1-freesound675621 + BP2-2-freesound675624
+BP3        BP3-1-freesound368270 + BP3-2-freesound368269 + BP3-3-freesound675612 + BP3-6-freesound187767
+HV         HV-1-freesound437104 + HV-3-commonssix-horses-galloping-by

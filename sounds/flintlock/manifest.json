@@ -154,5 +154,186 @@
   ],
   "gainDb": -1.5,
   "battles": null
+ },
+ {
+  "file": "gun-4.m4a",
+  "cue": "gun",
+  "equipment": "1860s cannon fired at a parade",
+  "seconds": 2.58,
+  "source": "https://freesound.org/s/368270/",
+  "title": "CivilWarCannonFire_01.WAV",
+  "author": "daveincamas",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   2.58
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-5.m4a",
+  "cue": "gun",
+  "equipment": "1860s cannon fired at a parade, short",
+  "seconds": 1.07,
+  "source": "https://freesound.org/s/368269/",
+  "title": "CivilWarCannonFire_02.WAV",
+  "author": "daveincamas",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   1.07
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-6.m4a",
+  "cue": "gun",
+  "equipment": "Cannon shot",
+  "standIn": true,
+  "seconds": 4.82,
+  "source": "https://freesound.org/s/675612/",
+  "title": "S21-02 Cannon shot.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.82
+  ],
+  "gainDb": 1.2,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-7.m4a",
+  "cue": "gun",
+  "equipment": "Cannon shot from a US government video",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/187767/",
+  "title": "Cannon Shot",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.5,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-1.m4a",
+  "cue": "heavy",
+  "equipment": "Saluting cannon fired from Kronborg Castle, Helsingør",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/28645/",
+  "title": "cannons from Kronborg castle.wav",
+  "author": "gim-audio",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 5.5,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-2.m4a",
+  "cue": "heavy",
+  "equipment": "Big cannon with reverb",
+  "standIn": true,
+  "seconds": 4.76,
+  "source": "https://freesound.org/s/675608/",
+  "title": "S20-06 Big cannon with reverb.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.76
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-3.m4a",
+  "cue": "heavy",
+  "equipment": "Distant cannon fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675613/",
+  "title": "S20-12 Distant cannon fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-4.m4a",
+  "cue": "volley",
+  "equipment": "Many muskets firing",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675621/",
+  "title": "S21-04 Many muskets firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-5.m4a",
+  "cue": "volley",
+  "equipment": "Muskets firing in battle",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675624/",
+  "title": "S21-05 Muskets firing in battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

@@ -482,5 +482,300 @@
   "gainDb": -6.4,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "air-1.m4a",
+  "cue": "air",
+  "equipment": "Squadron of Fokker biplanes in steady level flight: stand-in for Breguet 14 and DH-9 bombers",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437723/",
+  "title": "G01-16-Fokker Biplane Squadron Steady.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "aircraft": "Breguet 14",
+  "kind": "drone",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-2.m4a",
+  "cue": "air",
+  "equipment": "Fokker biplane in steady flight: stand-in for the WW1 day bombers",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437717/",
+  "title": "G01-10-Fokker Biplane Steady.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "DH-9",
+  "kind": "drone",
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-3.m4a",
+  "cue": "air",
+  "equipment": "Fokker biplane zooms by: stand-in for the WW1 day bombers",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437718/",
+  "title": "G01-11-Fokker Biplane Zooms By.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "aircraft": "Breguet 14",
+  "kind": "pass",
+  "peak": 6.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-4.m4a",
+  "cue": "air",
+  "equipment": "Fokker biplane zooms by, circles, dives: stand-in for the WW1 day bombers",
+  "standIn": true,
+  "seconds": 23.15,
+  "source": "https://freesound.org/s/437719/",
+  "title": "G01-12-Fokker Biplane Zooms and Dives.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   23.15
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "aircraft": "DH-9",
+  "kind": "pass",
+  "peak": 0.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-5.m4a",
+  "cue": "air",
+  "equipment": "Fokker biplane zooms by, circles and dives: stand-in for the WW1 day bombers",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437720/",
+  "title": "G01-13-Fokker Biplane Zooms and Dives.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "aircraft": "Breguet 14",
+  "kind": "pass",
+  "peak": 25.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-6.m4a",
+  "cue": "air",
+  "equipment": "Curtiss JN-4D Jenny (a real WW1 trainer, OX-5 engine) with a P-40C: stand-in for the WW1 day bombers",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Curtiss_P-40C_Tomahawk_and_Curtiss_JN-4d_Jenny_make_a_fly-by_at_Paine_Field_USA_Aug_2009.ogv",
+  "title": "File:Curtiss P-40C Tomahawk and Curtiss JN-4d Jenny make a fly-by at Paine Field USA Aug 2009.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "aircraft": "DH-9",
+  "kind": "pass",
+  "peak": 13.8,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-6.m4a",
+  "cue": "mg",
+  "kit": "uk",
+  "equipment": "Russian Maxim machine gun firing bursts, with echo: stand-in for the Vickers (a Maxim derivative)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/255268/",
+  "title": "Konekivääri, sarjatuli, ampuminen / A machine gun with an accelerator, Russian Maxim, shooting, sustained fire",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 2.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-7.m4a",
+  "cue": "mg",
+  "kit": "uk",
+  "equipment": "Short burst from a light machine gun: stand-in for the Lewis gun",
+  "standIn": true,
+  "seconds": 3.42,
+  "source": "https://freesound.org/s/834247/",
+  "title": "short burst from a light machine gun",
+  "author": "barryshamir",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.42
+  ],
+  "gainDb": 1.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-8.m4a",
+  "cue": "mg",
+  "kit": "uk",
+  "equipment": "Two short bursts from a light machine gun: stand-in for the Lewis gun",
+  "standIn": true,
+  "seconds": 4.88,
+  "source": "https://freesound.org/s/834233/",
+  "title": "two short bursts from an LMG",
+  "author": "barryshamir",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.88
+  ],
+  "gainDb": 1.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-8.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Re-enactors' gun salute with blanks from early-20th-century rifles, revolvers and machine guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/802672/",
+  "title": "A gun salute with blank cartridges from rifles, revolvers and machine guns from the early 20th century during a historical reenactment.",
+  "author": "Walking.With.Microphones",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-9.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, second: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 2.57,
+  "source": "https://freesound.org/s/854203/",
+  "title": "Volley Rifle Fire 2",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.57
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-10.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, fifth: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 3.31,
+  "source": "https://freesound.org/s/854206/",
+  "title": "Volley Rifle Fire 5",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.31
+  ],
+  "gainDb": 0.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-11.m4a",
+  "cue": "volley",
+  "kit": "fr",
+  "equipment": "Tikka M65 bolt-action rifle shot at 100 m: stand-in for the Lebel",
+  "standIn": true,
+  "seconds": 7.71,
+  "source": "https://freesound.org/s/399066/",
+  "title": "Tikka M65_1.wav",
+  "author": "fastson",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   7.71
+  ],
+  "gainDb": -1.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-12.m4a",
+  "cue": "volley",
+  "kit": "fr",
+  "equipment": "Tikka M65 bolt-action rifle shot, second: stand-in for the Lebel",
+  "standIn": true,
+  "seconds": 4.04,
+  "source": "https://freesound.org/s/399065/",
+  "title": "Tikka M65_2.wav",
+  "author": "fastson",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.2,
+   4.24
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-13.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": ".30-30 rifle shots: stand-in for the Springfield",
+  "standIn": true,
+  "seconds": 9.11,
+  "source": "https://freesound.org/s/675653/",
+  "title": "S19-12 30-30 rifle shots.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.11
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

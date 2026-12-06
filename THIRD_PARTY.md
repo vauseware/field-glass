@@ -49,7 +49,7 @@ Old Standard TT, Oswald, Playfair Display SC, Stardos Stencil.
 [docs/specs/battle-sound.md](docs/specs/battle-sound.md) allows only CC0, public domain, CC BY and CC BY-SA clips,
 from freesound, Wikimedia Commons and the USC collection on archive.org.
 
-The audition tool in `tools/sound-audition/` holds 150 third-party recordings, as MP3 previews or trims. It is a
+The audition tool in `tools/sound-audition/` holds 297 third-party recordings, as MP3 previews or trims. It is a
 research tool and does not deploy with the app. Each folder's `manifest.json` is the credit for each clip: file,
 title, author, source page, licence, and any trim or cut in its `note`. Keep the manifest with the clips when you
 copy them.
@@ -61,10 +61,16 @@ copy them.
 | `tools/sound-audition/refs4/` | 9 | CC0 1.0 (5), public domain (2), CC BY 4.0 (1), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) (1) |
 | `tools/sound-audition/refs5/` | 14 | CC0 1.0 (12), CC BY 3.0 (2) |
 | `tools/sound-audition/refs6/` | 18 | public domain (7), CC0 1.0 (6), CC BY 4.0 (2), CC BY 3.0 (2), CC BY 2.0 (1) |
+| `tools/sound-audition/refs7/` | 147 | CC0 1.0 (86), CC BY 4.0 (22), CC BY 3.0 (21), public domain (8), CC BY-SA 3.0 (7), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (3) |
 
 The CC BY-SA 3.0 clips are by Beeld en Geluid and LouiseBrown1981. The public-domain clips are a United States Army recording and, in `refs4/`, two
 salutes their Commons uploaders released to the public domain. In `refs6/` they are United States military videos
 and a 1952 US Army film. Seven `refs6/` clips are copies of earlier clips, filed under the German gun rows.
+In `refs7/` the CC BY-SA clips are by Discott, Graham Richter, Holger Weinandt, Helge Klaus Rieder, Ixfd64, Leismann O,
+MKFI and geni, all from Wikimedia Commons. The public-domain clips are a US Army Signal Corps film, a 1940s Japanese
+newsreel (Nampo hodo), and recordings by the US National Park Service, Cape Hatteras National Seashore and Andrew
+Krizhanovsky. Some `refs7/` clips are labelled stand-ins: their `equipment` field names the recording and the sound it
+stands in for.
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
 author, licence), and the app's Sources dialog lists the CC BY takes a battle can play.

@@ -139,5 +139,147 @@
   "battles": null,
   "encoder": "aac_at",
   "parked": "parked on review"
+ },
+ {
+  "file": "blast-5.m4a",
+  "cue": "blast",
+  "equipment": "Unexploded ordnance destroyed on the beach, Cape Hatteras, 2020",
+  "standIn": true,
+  "seconds": 7.43,
+  "source": "https://commons.wikimedia.org/wiki/File:UXO_Detonation_Video_10-23-2020.webm",
+  "title": "File:UXO Detonation Video 10-23-2020.webm",
+  "author": "Cape Hatteras National Seashore",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   7.43
+  ],
+  "gainDb": -2.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "blast-6.m4a",
+  "cue": "blast",
+  "equipment": "Explosion heard through thick fog, Vale of Belvoir, about 1988",
+  "standIn": true,
+  "seconds": 5.64,
+  "source": "https://freesound.org/s/35643/",
+  "title": "USAT BOMB.wav",
+  "author": "sandyrb",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   5.64
+  ],
+  "gainDb": -1.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "blast-7.m4a",
+  "cue": "blast",
+  "equipment": "Bombardment with distant explosions",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675609/",
+  "title": "S16-31 Bombardment with distant explosions; Good.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "blast-8.m4a",
+  "cue": "blast",
+  "equipment": "Quarry blast",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/584594/",
+  "title": "Explosive works.wav",
+  "author": "tosha73",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "blast-9.m4a",
+  "cue": "blast",
+  "equipment": "Mine-clearing line charge (MCLC) detonation, Helmand, Afghanistan",
+  "standIn": true,
+  "seconds": 2.33,
+  "source": "https://freesound.org/s/162261/",
+  "title": "Explosion of mine-clearing line charge (MCLC)",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.33
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "blast-10.m4a",
+  "cue": "blast",
+  "equipment": "Controlled explosion in a railway cutting",
+  "standIn": true,
+  "seconds": 3.8,
+  "source": "https://freesound.org/s/73005/",
+  "title": "Blast.wav",
+  "author": "Benboncan",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   3.8
+  ],
+  "gainDb": -1.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-3.m4a",
+  "cue": "hooves",
+  "equipment": "Several horses galloping at a distance",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/437104/",
+  "title": "G38-09-Several Horses Galloping.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-4.m4a",
+  "cue": "hooves",
+  "equipment": "Six horses galloping by",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg",
+  "title": "File:Six Horses Galloping By.ogg",
+  "author": "Freesound Community https://pixabay.com/users/freesound_community-46691455/ Bruno Auzet https://pixabay.com/sound-effects/nature-6-horses-gallopwav-14467/",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.4,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]
