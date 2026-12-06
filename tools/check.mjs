@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
+import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
@@ -327,7 +327,8 @@ console.log('sim.js: ok');
   assert.deepEqual(m.map(x => x.f.name), ['Lochnagar mine', 'Far mine'], 'mines fire when playback crosses their time, nearest first');
   assert.equal(hear('07:28:05', 'ww2', { prevT: T('07:28') }).mines.length, 0, 'and not again on the next frame');
   const lib = {
-    common: [{ cue: 'blast', file: 'blast-1.m4a', licence: 'CC-BY-3.0', source: 'https://x/b', title: 'B', author: 'A' }],
+    common: [{ cue: 'blast', file: 'blast-1.m4a', licence: 'CC-BY-3.0', source: 'https://x/b', title: 'B', author: 'A' },
+      { cue: 'hooves', file: 'gallop.m4a', licence: 'CC0-1.0' }, { cue: 'hooves', file: 'walk.m4a', parked: 'at the walk', licence: 'CC0-1.0' }],
     ww2: [
       { cue: 'gun', kit: 'us', units: ['artillery'], match: '155 mm', file: '155.m4a', licence: 'CC-BY-4.0', source: 'https://x/155', title: '155', author: 'A' },
       { cue: 'gun', kit: 'us', units: ['artillery'], match: '105 mm', file: '105.m4a', licence: 'CC0-1.0' },
@@ -341,6 +342,9 @@ console.log('sim.js: ok');
       { cue: 'mg', kit: 'us', file: 'mg-us.m4a', licence: 'CC0-1.0' },
       { cue: 'air', aircraft: 'Ju 87', kind: 'drone', file: 'ju87.m4a', licence: 'CC0-1.0' },
       { cue: 'air', aircraft: 'Bf 109', kind: 'pass', file: 'bf109.m4a', licence: 'CC-BY-3.0', source: 'https://x/bf', title: 'Bf', author: 'A' },
+      { cue: 'transport', kit: 'us', file: 'c47.m4a', licence: 'CC0-1.0' },
+      { cue: 'transport', file: 'tug.m4a', licence: 'CC0-1.0' },
+      { cue: 'field', file: 'far-guns.m4a', licence: 'CC0-1.0' },
     ],
   };
   const files = (u, kit) => gunPool(lib, 'ww2', sb.units.find(x => x.id === u), kit).map(m => m.file);
@@ -363,15 +367,33 @@ console.log('sim.js: ok');
   const want = Object.fromEntries(needs(lib, 'ww2', sb).map(w => [`${w.layer} ${w.key}`, [w.takes, w.live]]));
   assert.deepEqual([want['guns field us'], want['guns field de'], want['guns tank us']], [[1, true], [0, true], [1, true]], 'needs counts the takes each gun resolves to, the fewest for its pool, and a German gun with none is silent');
   assert.deepEqual([want['naval us'], want['naval salvo'], want['air Ju 87'], want['blasts mines']], [[1, true], [1, true], [1, true], [1, true]], 'needs covers ships, salvos, aircraft and mines');
-  const drop = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [
+  const drop = normalizeBattle({ start: '07:00', end: '08:00', extent: 4000, sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [
     { id: 'para', side: 'a', type: 'infantry', strength: 100, keys: [{ t: '07:00', state: 'hidden' }, { t: '07:30', x: 0, y: 0 }] },
     { id: 'horse', side: 'a', type: 'cavalry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0, state: 'charge' }] },
   ], features: [{ type: 'drop', kind: 'para', zone: [[0, 0], [10, 0], [10, 10]], h: 0, craft: 3, units: ['para'], from: '07:10', until: '07:20' }] });
-  assert.deepEqual(needs(lib, 'ww2', drop).filter(w => !w.live).map(w => `${w.layer} ${w.key}`).sort(), ['hooves charge', 'transport transports us'], 'a drop and a cavalry charge are wants no layer plays yet');
+  const dw = Object.fromEntries(needs(lib, 'ww2', drop).map(w => [`${w.layer} ${w.key}`, [w.takes, w.live]]));
+  assert.deepEqual([dw['hooves charge'], dw['transport transports us'], dw['rumble far guns']], [[1, true], [1, true], [1, true]], 'a cavalry charge, a drop and the far rumble are wants a layer plays (ADR-0027)');
+  assert.deepEqual(needs(lib, 'ww2', drop).filter(w => !w.live), [], 'no want is left without a layer');
+  assert.deepEqual(hoovesPool(lib).map(m => m.file), ['gallop.m4a'], 'a charge plays the unparked gallops');
+  assert.deepEqual([transportPool(lib, 'ww2', 'us').map(m => m.file), transportPool(lib, 'ww2', 'uk').map(m => m.file)], [['c47.m4a'], ['tug.m4a']], 'a drop plays its kit\'s transports, else the era\'s kitless ones');
+  assert.deepEqual([rumblePool(lib, 'ww2').map(m => m.file), rumblePool({ percussion: [{ cue: 'field', file: 'x.m4a' }] }, 'percussion')], [['far-guns.m4a'], []], 'the far rumble plays recorded distant guns, and only in the World Wars');
+  assert.ok(playable(lib, 'ww2', drop).some(x => x.m.file === 'c47.m4a') && playable(lib, 'ww2', drop).some(x => x.m.file === 'gallop.m4a'), 'the transports and gallops a battle can play are loaded with it');
+  const hearD = t => { for (const u of drop.units) u.pose = unitAt(u, t); return listen(drop, 'ww2', t, drop.units, view); };
+  const df = drop.features[0], inAir = hearD(T('07:15')), after = hearD(df.air[1] + 1);
+  assert.ok(inAir.transports.length === 1 && inAir.transports[0].kit === 'us' && inAir.transports[0].kind === 'para', 'the transports are heard while the drop is in the air, as their side\'s kit');
+  assert.ok(df.air[0] < T('07:10') && df.air[1] > T('07:20') && after.transports.length === 0 && hearD(df.air[1] - 1).transports.length === 1, 'from the run-in, before the first man is down, until the last transport has flown out');
+  assert.ok(inAir.hooves.length === 1 && inAir.hooves[0].side === 'a', 'a charging cavalry unit is heard at the gallop');
+  const still = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, units: [{ id: 'horse', side: 'a', type: 'cavalry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0, state: 'line' }] }] });
+  for (const u of still.units) u.pose = unitAt(u, T('07:10'));
+  assert.equal(listen(still, 'ww2', T('07:10'), still.units, view).hooves.length, 0, 'cavalry standing in line is not heard');
+  assert.ok(a.fight > 0 && inAir.fight === 0, `the far rumble follows the fighting on screen (${a.fight.toFixed(2)}), and nothing firing is no rumble`);
+  for (const u of sb.units) u.pose = unitAt(u, T('07:05'));
+  const away = listen(sb, 'ww2', T('07:05'), sb.units, { ...view, sx: x => x * 0.5 + 5000 });
+  assert.equal(away.fight, 0, 'fighting off screen is no rumble: a quiet stretch in view is quiet');
   const rows = audit(lib, [{ id: 'sb', war: 'World War II', b: sb }, { id: 'drop', war: 'World War II', b: drop }]).get('World War II');
   const row = k => rows.find(r => `${r.layer} ${r.key}` === k);
   assert.deepEqual([row('arms us').battles, row('guns field de').battles], [['sb', 'drop'], ['sb']], 'audit lists every battle that wants a pool');
-  assert.deepEqual([rows[0].takes, rows.at(-1).live], [0, false], 'audit puts silent pools first and wants with no layer last');
+  assert.ok(rows[0].takes === 0 && rows.every((r, i) => !i || r.takes >= rows[i - 1].takes), 'audit puts silent pools first, then the thinnest');
 }
 console.log('sound.js: ok');
 
