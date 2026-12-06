@@ -76,6 +76,18 @@ open, `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel 
 **Leave immersive** at the top right, `i` or Esc brings the panels back exactly as they were. The button fades
 after 3 s without a pointer or key and returns on either.
 
+In immersive mode the view tilts from overhead to 50° over 1.6 s, as seen from the south with north still up, and
+tilts back on leaving ([ADR-0028](docs/adr/0028-immersive-mode-in-3d.md)). The skin's map lies over the real ground,
+with heights drawn 3 times too tall, and each unit stands up from it as a solid block with the skin's own drawing on
+top. Unit names stand upright. Follow, a drag, the wheel and a click on a unit work as on the flat map. The skin's scale
+and sheet furniture are not shown, because a scale is true only on a flat map. **3D in immersive mode** in Settings
+turns this off (`fieldglass.3d`), and immersive mode then stays overhead. So does it in a browser without WebGL, and
+under reduced motion the view changes at once. `view3d.js` draws it with [three.js](https://threejs.org/), which the
+page loads from `vendor/three/` only when immersive mode first needs it. The view draws fewer block sides, then
+smaller canvases, if frames run slower than 30 a second.
+
+![Kings Mountain in immersive mode](docs/screenshots/kings-mountain-immersive-3d.jpg)
+
 On the bar, a K key cap over "keys" and an L key cap over "legend" name the two keys that open the dialogs; a click on
 either does the same. **Legend** lists only the symbols the battle uses. The keys, as the shortcuts panel
 lists them from `SHORTCUTS` in `app.js`:
@@ -107,7 +119,7 @@ The clock sits in the top right corner with the skin's dial, the time over its d
 the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
 and [ADR-0020](docs/adr/0020-speed-under-the-clock.md)); while
 time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
-(key `c`) and **Captions**, and three volume sliders, Sound, Music and Narration (`localStorage` key
+(key `c`), **Captions** and **3D in immersive mode**, and three volume sliders, Sound, Music and Narration (`localStorage` key
 `fieldglass.volume`). Narration sets the level of the voice that reads a narrated battle; at zero nothing is read.
 Sound sets the level of the battle sound, and the speaker on the bar or `m` mutes it (`fieldglass.sound`); Music only stores its value. Battle sound is heard as from above the field, in eight layers: aircraft (matched to the type each air strike names), artillery, naval guns (ship fire and naval gunfire salvos), big explosions (mines and bombs under air strikes), massed small arms, cavalry charging at the gallop, airborne transports and glider tugs while they fly, and, in the World Wars, a far rumble of guns while fighting is on screen (`sound.js`, `docs/specs/battle-sound.md`, [ADR-0027](docs/adr/0027-held-sound-layers.md)). Add `?mixer` to the address for a fader per layer. The browser keeps
 Chapter titles and Captions for every battle (`fieldglass.titles`, `fieldglass.captions`). When play runs into a

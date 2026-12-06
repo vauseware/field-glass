@@ -24,6 +24,9 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2116; color: var(--ink); font: 18px/1.4 var(--text); }
   #map { position: fixed; inset: 0; touch-action: none; cursor: grab; }
   #map:active { cursor: grabbing; }
+  /* Immersive mode in 3D (ADR-0028): the view lies under the map's canvas, which then holds only the names and still takes every pointer. */
+  #map3d { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #map3d:not(.on) { visibility: hidden; }
   .panel { position: fixed; background: var(--panel-bg, var(--paper)); border: 1px solid var(--rule); box-shadow: var(--frame); transition: filter 1.2s; }
   /* The opening shot (app.js): the panels stand aside at once, and fade back over the camera's last 1.2 s. app.js sets the
      title's opacity and scale each frame. Its band is the skin's paper, clear at the edges; each skin dresses the letters. */
@@ -585,6 +588,7 @@
 </style>
 </head>
 <body>
+<canvas id="map3d" aria-hidden="true"></canvas>
 <canvas id="map"></canvas>
 <div id="fx" aria-hidden="true"></div>
 
@@ -632,6 +636,7 @@
   <h2>Settings</h2>
   <label class="switch"><span>Chapter titles</span><input id="titles" type="checkbox" checked data-pref="fieldglass.titles"><i></i></label>
   <label class="switch"><span>Captions</span><input id="captions" type="checkbox" checked data-pref="fieldglass.captions"><i></i></label>
+  <label class="switch" title="Immersive mode tilts the view and stands the units up"><span>3D in immersive mode</span><input id="three-d" type="checkbox" checked data-pref="fieldglass.3d"><i></i></label>
   <div class="vols">
     <label class="vol"><span>Sound</span><input id="vol-sound" type="range" min="0" max="100" value="60" data-pref="fieldglass.volume" data-field="sound"></label>
     <label class="vol"><span>Music</span><input id="vol-music" type="range" min="0" max="100" value="40" data-pref="fieldglass.volume" data-field="music"></label>
