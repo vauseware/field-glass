@@ -13,11 +13,13 @@ section wins.
   from a mile up is out.
 - **In, in this order:** aircraft, artillery, naval guns, the biggest explosions (the Somme mines, bombs),
   and small arms. Small arms are massed or distant fire only. Single rifle shots recorded close are out.
-- **Out:** horses, feet, marching, vehicles and their engines, voices of any kind (cheers, shouts, the
-  rebel yell), drums, fifes, bugles and whistles. That removes the `hooves`, `engine`, `wheels`, `march`,
+  Then, from 2026-12-06 (ADR-0027), three held layers: cavalry charging at the gallop, airborne transports and
+  glider tugs while they fly, and a far rumble of guns under fighting on screen (World Wars only).
+- **Out:** horses (except a charge at the gallop), feet, marching, vehicles and their engines, voices of any kind (cheers, shouts, the
+  rebel yell), drums, fifes, bugles and whistles. That removes the `engine`, `wheels`, `march`,
   `drum`, `advance`, `fallback`, `cheer` and `bugle` cues for now.
-- **No bed yet.** There is no `field` wind, birds or rumble, and no synth plays in any era. Background
-  sound comes later.
+- **One bed only.** The far rumble of recorded distant guns (`field`) plays under fighting on screen in the
+  World Wars. There is no wind or birds, and no synth plays in any era.
 - **Only when the action matches.** A layer sounds only while the map shows that action. Nothing fills
   the gaps between: a quiet stretch is quiet.
 - **Aircraft are exact.** An air strike names its aircraft (`"aircraft": "Ju 87"` on the feature), and only
@@ -30,7 +32,7 @@ section wins.
 - **Parked, not deleted.** A take that does not fit the mix keeps its file and credit, and its manifest
   entry gets `"parked": "<why>"`. No layer plays a parked take.
 
-Built so far: all five layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, and massed small arms), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. `npm run audit:sound` lists, per war, every pool a battle needs, how many takes it has against a target (6 by default), which are silent, and which actions the map shows that no layer plays yet. `tools/sound-review/` is a page to hear every take and narration line, zoom into its waveform, and mark new trims; `apply_trims.py` there cuts the marked takes again from their source clips. German field and tank guns play stand-ins by calibre from the sixth audition pass (no recording of a German gun was found). The seventh pass (Dave's picks of 2026-12-06) added every named aircraft type, many as labelled stand-ins, black-powder field and ship guns, Japanese rifles and machine guns, more big explosions in `sounds/common/blast`, and galloping horses. No Japanese gun has a take yet; no battle draws a Japanese gun today. `npm run audit:sound` lists the pools still under six takes.
+Built so far: all eight layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, massed small arms, and the held layers of ADR-0027: cavalry charges, airborne transports and the far rumble), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. `npm run audit:sound` lists, per war, every pool a battle needs, how many takes it has against a target (6 by default), which are silent, and which actions the map shows that no layer plays yet. `tools/sound-review/` is a page to hear every take and narration line, zoom into its waveform, and mark new trims; `apply_trims.py` there cuts the marked takes again from their source clips. German field and tank guns play stand-ins by calibre from the sixth audition pass (no recording of a German gun was found). The seventh pass (Dave's picks of 2026-12-06) added every named aircraft type, many as labelled stand-ins, black-powder field and ship guns, Japanese rifles and machine guns, more big explosions in `sounds/common/blast`, and galloping horses. No Japanese gun has a take yet; no battle draws a Japanese gun today. `npm run audit:sound` lists the pools still under six takes.
 
 
 ## Why

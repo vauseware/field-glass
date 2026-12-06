@@ -204,13 +204,13 @@ const CATS = [
   ['salvo', 'Shell bursts and naval salvos', 'naval gunfire landing on a target'],
   ['blasts', 'Big explosions', 'mines and bombs under air strikes'],
   ['arms', 'Small arms', 'massed volleys and machine guns'],
-  ['transport', 'Transport aircraft', 'no layer yet: airborne drops'],
-  ['hooves', 'Cavalry', 'no layer yet: cavalry charges'],
-  ['bed', 'Field beds', 'no layer yet: the far rumble'],
+  ['transport', 'Transport aircraft', 'airborne drops and glider tugs, while they fly'],
+  ['hooves', 'Cavalry', 'cavalry charging, at the gallop'],
+  ['bed', 'Far rumble', 'distant guns under fighting on screen, World Wars'],
   ['bugle', 'Whistles and bugles', 'no layer yet'],
   ['scatter', 'Scattered shots', 'no layer yet'],
 ];
-const PLAYED = new Set(['air', 'guns', 'naval', 'salvo', 'blasts', 'arms']);
+const PLAYED = new Set(['air', 'guns', 'naval', 'salvo', 'blasts', 'arms', 'transport', 'hooves', 'bed']);
 const catOf = m => ({ air: 'air', gun: 'guns', blast: 'blasts', volley: 'arms', mg: 'arms', transport: 'transport', hooves: 'hooves', field: 'bed', bugle: 'bugle', scatter: 'scatter' })[m.cue]
   ?? (m.cue === 'heavy' ? (m.units?.includes('ship') ? 'naval' : 'salvo') : m.cue);
 const ERA_NAMES = { common: 'Every war', flintlock: 'Flintlock: Revolution and 1812', percussion: 'Percussion: Civil War', 'great-war': 'World War I', ww2: 'World War II' };
