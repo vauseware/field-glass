@@ -1,0 +1,13 @@
+{
+ "saved": "2026-12-06T03:40:00.000Z",
+ "takes": {
+  "common/hooves-3.m4a": {
+   "in": 1.0,
+   "out": 11.0,
+   "verdict": "trim",
+   "note": "A man says \"nine\" at 0.3 to 0.45 s of the source. Start after it.",
+   "shipped": [0, 10],
+   "source": "refs7/HV-1-freesound437104.mp3"
+  }
+ }
+}
