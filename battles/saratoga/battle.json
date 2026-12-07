@@ -8367,7 +8367,7 @@
    "t": "1777-09-19 11:00",
    "title": "The signal gun",
    "text": "Riedesel records the signal gun at eleven. Hamilton's column crosses the Great Ravine by a small bridge and turns west for Freeman's farm. On the river road Riedesel's column halts beyond the Taylor house to rebuild bridges. Gates keeps most of his army in the works, wary of the column on the river road, and sends Morgan's riflemen and Dearborn's light infantry up the road from the Neilson farm.",
-   "narration": "At eleven the signal gun fired. Gates kept most of his army within the works, and sent Morgan's riflemen up the road to meet them.",
+   "narration": "At eleven the signal gun fired. Gates kept most of his army within the works, and sent Morgan's riflemen up the road to meet the British.",
    "at": [
     0,
     1900
@@ -8535,7 +8535,7 @@
    "t": "1777-10-07 10:00",
    "title": "The reconnaissance in force",
    "text": "At ten about 1,500 regulars, drawn from every regiment but the 47th, parade on the right of the camp with ten guns. Burgoyne, Phillips, Riedesel and Fraser all go with them. The light infantry and the 24th will take the right, about 300 Germans the centre and the grenadiers with most of the guns the left. The rest of the army stays in the lines.",
-   "narration": "At ten, fifteen hundred regulars paraded with ten guns, to try the American left.",
+   "narration": "Three days later, at ten, fifteen hundred regulars paraded with ten guns, to try the American left.",
    "brief": true,
    "at": [
     -1450,
@@ -8599,7 +8599,7 @@
    "t": "1777-10-07 17:00",
    "title": "Arnold at the Balcarres Redoubt",
    "text": "Arnold takes Poor's men straight at the log and earth walls round Freeman's farm. The light infantry and the 24th fire over the parapet and Phillips's guns fire grape, and the attack is beaten off. Paterson's brigade comes into line in front of the works.",
-   "narration": "Arnold took Poor's men straight at its walls of log and earth; and grape and musketry beat them off.",
+   "narration": "Arnold took Poor's men straight at the redoubt's walls of log and earth; and grape and musketry beat them off.",
    "at": [
     -1500,
     750
@@ -8611,7 +8611,7 @@
    "t": "1777-10-07 17:30",
    "title": "The Canadian cabins",
    "text": "Arnold rides north between the lines, under fire from both, to Learned's men, who drive the Canadians out of the cabins between the two redoubts. That opens the way round the south end and the rear of Breymann's works. Morgan, Dearborn and Putnam are in the woods in front of it, about 120 yards off.",
-   "narration": "Then Arnold rode north between the lines, under fire from both, to Learned's men. They drove the Canadians out of the cabins beside Breymann's works, and opened the way round to its rear.",
+   "narration": "Then Arnold rode north between the lines, under fire from both, to Learned's men. They drove the Canadians out of the cabins beside Breymann's works, and opened the way round to the rear.",
    "at": [
     -1500,
     1150
@@ -8687,7 +8687,7 @@
    "t": "1777-10-09 04:00",
    "title": "Saratoga",
    "text": "About four in the morning Digby's grenadiers, the rear guard, follow, breaking the bridges behind them. The army reaches Saratoga, off the map to the north, on the night of the 9th. On 17 October it marches out at ten and grounds its arms; at noon Burgoyne surrenders to Gates.",
-   "narration": "It reached Saratoga upon the night of the ninth. On the seventeenth of October it marched out, and grounded its arms; and Burgoyne surrendered to Gates.",
+   "narration": "The army reached Saratoga upon the night of the ninth. On the seventeenth of October it marched out, and grounded its arms; and Burgoyne surrendered to Gates.",
    "at": [
     1800,
     2500

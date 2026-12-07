@@ -360,7 +360,7 @@ BRIEF = {"The fortified camp", "Digging in", "Breymann's post", "Council of war"
 
 NARRATION = {
     "Three columns": "Burgoyne's army, about seven thousand men, marched south through thick woods toward Gates upon Bemis Heights, in three columns: Fraser upon the right, Burgoyne with the centre, and Riedesel upon the river road. A morning fog hid both armies. Burgoyne must drive Gates from those heights, or go no further.",
-    "The signal gun": "At eleven the signal gun fired. Gates kept most of his army within the works, and sent Morgan's riflemen up the road to meet them.",
+    "The signal gun": "At eleven the signal gun fired. Gates kept most of his army within the works, and sent Morgan's riflemen up the road to meet the British.",
     "Freeman's farm": "The British pickets came out into Freeman's clearing, an old farm of stumps and weeds, and Morgan's riflemen shot them down from the house and the fences; almost every officer of the pickets was hit. Chasing the survivors, the riflemen ran straight into Hamilton's main body, and scattered back into the woods.",
     "Poor's regiments": "Morgan rallied his men upon the edge of the clearing, and Gates sent two New Hampshire regiments up beside him. About half past one the firing died down for a while.",
     "Hamilton's line": "About two o'clock the British regiments came out opposite the Freeman house, with Jones's four guns between them. The American regiments came up one after another, and stretched their line west toward Fraser.",
@@ -373,19 +373,19 @@ NARRATION = {
     "Digging in": "For two weeks the pickets faced each other across the Middle Ravine, with alarms and sniping every night.",
     "Breymann's post": "Militia kept coming in to Gates; Burgoyne's army shrank.",
     "Council of war": "No help came from the south. Burgoyne cut the rations.",
-    "The reconnaissance in force": "At ten, fifteen hundred regulars paraded with ten guns, to try the American left.",
+    "The reconnaissance in force": "Three days later, at ten, fifteen hundred regulars paraded with ten guns, to try the American left.",
     "Barber's wheatfield": "They deployed across Barber's wheatfield, upon a front of more than a thousand yards, with woods upon both flanks; and there they stood, whilst foragers cut the wheat. Gates told Wilkinson to order Morgan to begin. Morgan circled west through the woods for the British right; Poor went for their left.",
     "Poor and the grenadiers": "About three Poor's brigade came up through the brush against the grenadiers, took their fire, and charged; the grenadiers broke, rallied, and were overrun. Upon the right, Morgan's riflemen came in upon the flank of the light infantry.",
     "Fraser falls": "In the centre the Germans threw Learned back; then he came on again, with Arnold at his head. The light infantry, called back by a misunderstanding, had left the Germans open upon both sides. Fraser rode along the line upon a grey horse to rally it, and was shot through the body.",
     "Back to the works": "Fifty-two minutes after the first shot, the British line gave way. Within the hour the survivors were back in the Balcarres Redoubt, leaving eight guns and more than four hundred men behind.",
-    "Arnold at the Balcarres Redoubt": "Arnold took Poor's men straight at its walls of log and earth; and grape and musketry beat them off.",
-    "The Canadian cabins": "Then Arnold rode north between the lines, under fire from both, to Learned's men. They drove the Canadians out of the cabins beside Breymann's works, and opened the way round to its rear.",
+    "Arnold at the Balcarres Redoubt": "Arnold took Poor's men straight at the redoubt's walls of log and earth; and grape and musketry beat them off.",
+    "The Canadian cabins": "Then Arnold rode north between the lines, under fire from both, to Learned's men. They drove the Canadians out of the cabins beside Breymann's works, and opened the way round to the rear.",
     "Breymann's redoubt": "A few minutes after sunset, Putnam's Massachusetts men stormed into the front of Breymann's works, whilst Learned's came in at the south end and Arnold rode in at the rear. Within five minutes the Germans were overturned, and Breymann was killed. Arnold's horse was killed under him, and he was wounded in the leg. The British right lay open.",
     "Night": "Darkness ended the fighting. Burgoyne gave up the camp in the night, and left the fires burning; before daybreak his army was round the Great Redoubt, above the river.",
     "The abandoned camp": "Fraser died at the Taylor house the next morning. At noon the vanguard of the retreat set off north.",
     "Fraser's burial": "As he had asked, Fraser was buried in one of the redoubts upon the bluff, at sunset, under American cannon fire.",
     "The retreat": "About nine, in heavy rain, the army moved off north up the river road. More than eight hundred sick and wounded were left behind in the hospital, with a letter to Gates.",
-    "Saratoga": "It reached Saratoga upon the night of the ninth. On the seventeenth of October it marched out, and grounded its arms; and Burgoyne surrendered to Gates.",
+    "Saratoga": "The army reached Saratoga upon the night of the ninth. On the seventeenth of October it marched out, and grounded its arms; and Burgoyne surrendered to Gates.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 # Hold in place through long gaps: without this a unit creeps toward a key hours away and the time-lapse never engages.
