@@ -145,8 +145,8 @@
    "source": "refs2/US6-3-freesound438098.mp3"
   },
   "ww2/transport-12.m4a": {
-   "verdict": "edit",
-   "note": "Dave: suppress the nervous crowd laughter heard just as the aircraft passes. Not a trim: the laughter is under the pass.",
+   "verdict": "park",
+   "note": "Dave: suppress the nervous crowd laughter heard just as the aircraft passes. The laughter is under the pass, so a trim cannot remove it; Dave dropped the take.",
    "source": "refs2/A4-2-freesound103439.mp3"
   }
  }
