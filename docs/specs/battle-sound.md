@@ -22,6 +22,12 @@ section wins.
   World Wars. There is no wind or birds, and no synth plays in any era.
 - **Only when the action matches.** A layer sounds only while the map shows that action. Nothing fills
   the gaps between: a quiet stretch is quiet.
+- **Sparse and representative (Dave, 2026-12-07; ADR-0029).** A few telling sounds set the scene. The mix
+  never plays one sound per shot. At most 3 sounds play at once, the held layers and aircraft included.
+  Each one-shot layer makes one event at a time, from one of the loudest units firing, after a gap of
+  4 s to 7 s, at a rate that does not grow with the number of units. Each pool deals its takes from a
+  shuffle-bag, so no take comes back before the rest of its pool has played. The held beds sit low.
+  Small arms can be switched off (`smallArms`) while Dave decides on them.
 - **Aircraft are exact.** An air strike names its aircraft (`"aircraft": "Ju 87"` on the feature), and only
   takes of that type play. With no recording of the type, the strike is silent and the type goes on the
   search list. A take may be a labelled stand-in for its type (a Hurricane or Spitfire for the Typhoon, an
@@ -249,7 +255,7 @@ builds that era's library. Later battles add only the cues and extras they lack.
 - **Variation and distance.** Each one-shot plays at a random rate within 5% of natural and a random
   gain within 2 dB, and never the same take twice running. A far source passes through a lowpass
   filter that closes with distance and sends more to one shared `ConvolverNode` reverb.
-- **Pools.** A one-shot cue picks a member of its pool at random, never the same one twice running. A
+- **Pools.** A one-shot cue deals the next member of its pool from a shuffle-bag (ADR-0029). A
   synth member is built from Web Audio nodes and rendered ahead of need with `OfflineAudioContext`, a
   few takes at a time, so each play of it is a new take. A bed (`field`) layers its members instead of
   picking one: synthesized wind and rumble under the recorded birds. In the World Wars the rumble is a
@@ -258,10 +264,9 @@ builds that era's library. Later battles add only the cues and extras they lack.
   overlapping sources that crossfade, not with `loop = true`.
 - **Real time, not battle time.** At 10× to 300× a unit fires many times a second of replay, so each
   sound plays at its natural pace and only the density follows the fighting.
-- **Sparse by design.** Variety comes from the pools, not from more sound. At most 4 one-shots sound at
-  once, and at most 3 movement loops plus the `field` bed. Each cue waits at least 1.5 s after it
-  plays before it can play again, so a heavy fight reads as a steady rumble with distinct shots, not a
-  wall of noise. These numbers are a first guess, to be set by ear in the build.
+- **Sparse by design.** Variety comes from the pools, not from more sound. `SPARSE` in `sound.js` holds
+  the budget of sounds at once (3), each layer's gap and rate, and the small-arms switch; `?mixer` sets
+  each by ear (ADR-0029).
 - **Vehicles are din.** In the World Wars, jeeps, trucks and half-tracks have no cue of their own. At
   the observer's distance they blur, so they are a low layer in the `field` bed while WW2 vehicles move
   in view, set well under the guns. Tanks keep their `engine` cue.

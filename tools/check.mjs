@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
-import { ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
+import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
@@ -394,6 +394,45 @@ console.log('sim.js: ok');
   const row = k => rows.find(r => `${r.layer} ${r.key}` === k);
   assert.deepEqual([row('arms us').battles, row('guns field de').battles], [['sb', 'drop'], ['sb']], 'audit lists every battle that wants a pool');
   assert.ok(rows[0].takes === 0 && rows.every((r, i) => !i || r.takes >= rows[i - 1].takes), 'audit puts silent pools first, then the thinnest');
+}
+// The sparse mix (ADR-0029): a budget of sounds at once, a gap between a layer's events, a rate that does not grow
+// with the units firing, and a shuffle-bag so no take comes round again before most of its pool has played.
+{
+  let seed = 7;
+  const rng = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const pool = ['a', 'b', 'c', 'd', 'e'], bag = shuffleBag(rng), drawn = Array.from({ length: 50 }, () => bag(pool));
+  for (let r = 0; r < 10; r++) assert.equal(new Set(drawn.slice(r * 5, r * 5 + 5)).size, 5, 'every take of a pool plays once before any plays again');
+  assert.ok(drawn.every((m, i) => !i || m !== drawn[i - 1]), 'and never twice running, not even across a new round');
+  const busy = shuffleBag(rng), first = busy(pool, m => m !== 'c');
+  assert.equal(first, 'c', 'a take sounding on another stream is passed over');
+  assert.equal(busy(['x'], () => true), null, 'and with every take busy there is no event');
+  const units = n => Array.from({ length: n }, (_, i) => ({ id: i, w: 0.8, gain: 0.5 + i / (2 * n) }));
+  assert.equal(eventRate(0.3, units(1)), eventRate(0.3, units(50)), 'fifty units firing are no more often heard than one');
+  assert.equal(eventRate(0.3, []), 0, 'and nothing firing is no event');
+  const crowd = units(50), top = new Set(crowd.slice().sort((a, b) => b.gain - a.gain).slice(0, 3));
+  assert.ok(Array.from({ length: 200 }, () => representative(crowd, rng)).every(s => top.has(s)), 'an event is heard from one of the three loudest units');
+  assert.equal(representative([], rng), null, 'with no source there is no event');
+  const tune = { ...SPARSE }, d = director(() => tune);
+  assert.ok(d.may('guns', 0, 0) && !d.may('guns', 0, SPARSE.budget), `no event starts while ${SPARSE.budget} sounds play, held layers included`);
+  d.fired('guns', 10);
+  assert.ok(!d.may('guns', 10 + SPARSE.gapGuns - 0.1, 0) && d.may('guns', 10 + SPARSE.gapGuns, 0) && d.may('arms', 10, 0), 'a layer waits its own gap; other layers do not wait on it');
+  // A busy hour of guns: events only through the director, each 3 s long, under a held bed. The budget is never broken,
+  // the gap always kept, and fifty batteries make no more events than one.
+  const run = n => {
+    const dd = director(() => tune), list = units(n), starts = [];
+    let playing = [];
+    for (let t = 0; t < 600; t += 1 / 30) {
+      playing = playing.filter(e => e > t);
+      const sounding = playing.length + 1; // the held bed
+      assert.ok(sounding <= SPARSE.budget, `at most ${SPARSE.budget} sounds at once`);
+      if (dd.may('guns', t, sounding) && rng() < eventRate(tune.rateGuns, list) / 30) { starts.push(t); playing.push(t + 3); dd.fired('guns', t); }
+    }
+    return starts;
+  };
+  const one = run(1), fifty = run(50);
+  assert.ok(fifty.every((t, i) => !i || t - fifty[i - 1] >= SPARSE.gapGuns - 1e-9), 'events of a layer keep their gap');
+  assert.ok(fifty.length <= 600 / SPARSE.gapGuns && fifty.length < one.length * 1.3 + 5, `fifty batteries make about as many events as one (${fifty.length} against ${one.length} in ten minutes)`);
+  assert.ok(Object.keys(SPARSE).every(k => Number.isFinite(SPARSE[k])), 'every tunable is a number the mixer can set');
 }
 console.log('sound.js: ok');
 
