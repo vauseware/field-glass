@@ -49,4 +49,8 @@ at random and avoided only the take it played last, so a pool of four takes ofte
 - Opposing sides no longer each keep a stream. One event comes from the loudest place, so the stereo picture moves
   with the fighting.
 - The 2026-12-07 bounces (main, sparse, and sparse with no small arms) are the measurements these defaults were set
-  against.
+  against. Each is 60 s from a busy moment. At Omaha Beach (07:40) the sounds played fell from 50 to 17, and the share
+  of the minute that is quiet (more than 8 LU under the bounce's own loudness) rose from 30% to 63%. At the Somme
+  (1 July, 07:27) the sounds fell from 25 to 13, and the quiet share rose from 37% to 67%. At Cowpens (07:22) the
+  sounds fell from 18 to 12. The gallop is held through the whole minute there, so the quiet share rose only from 5% to
+  14%.
