@@ -1701,7 +1701,7 @@
    "t": "14:50",
    "title": "The Overmountain men arrive",
    "text": "Nine hundred picked horsemen, in the saddle since eight the night before through steady rain, halt a quarter mile from the ridge. Ferguson's camp on the summit is in full view. They tie their horses and form two lines of two columns each. Ferguson has the height and the bayonet. The question is whether riflemen on foot can take the ridge from him.",
-   "narration": "Nine hundred picked horsemen, who had been in the saddle since eight o'clock the night before through a steady rain, halted a quarter of a mile from the ridge, with Ferguson's camp upon the summit in full view. There they tied their horses, and formed in two lines of two columns each. Ferguson had the height and the bayonet; and it was yet to be proved whether riflemen on foot could take the ridge from him.",
+   "narration": "Ferguson's camp stood upon a long ridge, wooded upon its slopes and bare along its crest. Nine hundred picked horsemen had been in the saddle since eight o'clock the night before, through a steady rain; they halted a quarter of a mile off, with the camp in full view, tied their horses, and formed in two lines of two columns each. Ferguson had the height and the bayonet. The riflemen had neither; and they meant to surround the mountain, and climb it.",
    "at": [
     -450,
     60
@@ -1712,7 +1712,7 @@
    "t": "15:00",
    "title": "Here they are, my brave boys",
    "text": "Loyalist pickets fire on Shelby's column before it is in place. Campbell's Virginians and Shelby's Sullivan men open the attack on the narrow south-west end while the two wings run to circle the mountain.",
-   "narration": "The Loyalist pickets fired upon Shelby's column before it was in its place; whereupon Campbell's Virginians and Shelby's Sullivan men opened the attack upon the narrow south-west end, whilst the two wings ran to circle the mountain.",
+   "narration": "The Loyalist pickets fired upon Shelby's column before it was in its place. Campbell's Virginians and Shelby's men opened upon the narrow south-west end, whilst the two wings ran to circle the mountain.",
    "at": [
     -230,
     -180
@@ -1723,7 +1723,7 @@
    "t": "15:06",
    "title": "The bayonet",
    "text": "DePeyster's Provincials charge down the south-east slope with fixed bayonets. The riflemen have none. They give way to the foot of the hill, re-form among the trees, and climb again.",
-   "narration": "DePeyster's Provincials came on down the south-east slope with fixed bayonets; and the riflemen, who had none, gave way to the foot of the hill, where they re-formed among the trees, and climbed again.",
+   "narration": "Then DePeyster's Provincials came down the south-east slope with fixed bayonets. The riflemen had none, and could not stand against them; they gave way to the foot of the hill, re-formed among the trees, and climbed again.",
    "at": [
     -170,
     -230
@@ -1734,7 +1734,7 @@
    "t": "15:16",
    "title": "Shelby's turn",
    "text": "A second charge comes down the north-west face at Shelby's men. They fall back and climb again as soon as the bayonets turn around.",
-   "narration": "A second charge came down the north-west face upon Shelby's men; they fell back, and climbed again as soon as the bayonets turned about.",
+   "narration": "A second charge came down the north-west face upon Shelby's men. They fell back before it, and climbed again as soon as the bayonets turned about; for a charge that went down the hill had to come back up it.",
    "at": [
     -240,
     -100
@@ -1745,7 +1745,7 @@
    "t": "15:22",
    "title": "The noose closes",
    "text": "Cleveland's men, delayed by a swamp, and Winston's, who lost the columns and rode hard to catch up, reach the north-east end. Chronicle falls at the head of the South Fork men. Fire is general all round the mountain.",
-   "narration": "Cleveland's men, who had been delayed by a swamp, and Winston's, who had lost the columns and rode hard to come up, reached the north-east end. Chronicle fell at the head of the South Fork men; and the fire was now general all round the mountain.",
+   "narration": "Cleveland's men, delayed by a swamp, and Winston's, who had lost the columns, came up at the north-east end. Chronicle fell at the head of the South Fork men. The fire was now general all round the mountain; and the bayonet could not clear every side at once.",
    "at": [
     80,
     70
@@ -1756,7 +1756,7 @@
    "t": "15:28",
    "title": "The third charge",
    "text": "The last charge drives the Virginians down the ridge in something close to a rout. Campbell rallies them. Attacks on the north and east slopes pull the Provincials back to the crest. Three times the bayonet has cleared the slope, and three times the riflemen have come back up it.",
-   "narration": "The last charge drove the Virginians down the ridge in something close to a rout; Campbell rallied them, whilst the attacks upon the north and east slopes drew the Provincials back to the crest. Thrice the bayonet had cleared the slope; and thrice the riflemen had come back up it.",
+   "narration": "The last charge drove the Virginians down the ridge in something close to a rout. Campbell rallied them; and the attacks upon the north and east slopes drew the Provincials back to the crest. Thrice the bayonet had cleared the slope, and thrice the riflemen had come back up it.",
    "at": [
     -170,
     -230
@@ -1767,7 +1767,7 @@
    "t": "15:40",
    "title": "Downhill fire",
    "text": "From the crest the Loyalists overshoot. Musket balls fly over the heads of men climbing from tree to tree, while on the bare summit the close column of Loyalists is a fair mark for rifles. Mills' North Carolinians, out of ammunition, give way first.",
-   "narration": "From the crest the Loyalists overshot; their musket balls flew above the heads of the men climbing from tree to tree, whilst upon the bare summit the close column of Loyalists stood a fair mark for the rifles. Mills' North Carolinians, being out of ammunition, were the first to give way.",
+   "narration": "From the crest the Loyalists overshot. Their balls flew above the heads of men climbing from tree to tree; whilst upon the bare summit the close column stood a fair mark for the rifles. Mills' North Carolinians, out of ammunition, were the first to give way.",
    "at": [
     -60,
     -70
@@ -1778,7 +1778,7 @@
    "t": "15:46",
    "title": "The summit taken",
    "text": "Campbell and Shelby gain the south-west summit and hold it. The right wing comes over the crest and forces the Loyalists north-east along the ridge, where Cleveland's men stop them.",
-   "narration": "Campbell and Shelby gained the south-west summit, and held it; the right wing came on over the crest, and forced the Loyalists north-east along the ridge, where Cleveland's men stopped them.",
+   "narration": "Campbell and Shelby gained the south-west summit, and held it. The right wing came over the crest, and drove the Loyalists north-east along the ridge, into Cleveland's men.",
    "at": [
     -120,
     -120
@@ -1789,7 +1789,7 @@
    "t": "15:51",
    "title": "Ferguson falls",
    "text": "Ferguson, in a checked hunting shirt on a white horse, tries to cut through with two Loyalist officers. He is hit by six or more balls and dragged by a stirrup. He dies within minutes.",
-   "narration": "Ferguson, in a checked hunting shirt and upon a white horse, endeavoured to cut his way through with two Loyalist officers; he was struck by six balls or more, and dragged by a stirrup, and died within minutes.",
+   "narration": "Ferguson, in a checked hunting shirt upon a white horse, tried to cut his way out with two Loyalist officers. He was struck by six balls or more, and dragged by a stirrup; and he died within minutes.",
    "at": [
     157,
     84
@@ -1800,7 +1800,7 @@
    "t": "15:56",
    "title": "Sixty yards by forty",
    "text": "The Loyalists are crowded into a pocket on the north-east end among their wagons. Ferguson's silver whistle is silent. DePeyster raises his white handkerchief.",
-   "narration": "The Loyalists were crowded into a pocket upon the north-east end, among their wagons; Ferguson's silver whistle was silent, and DePeyster raised his white handkerchief.",
+   "narration": "The Loyalists were crowded among their wagons at the north-east end. Ferguson's silver whistle was silent; and DePeyster raised a white handkerchief.",
    "at": [
     110,
     80
@@ -1811,7 +1811,7 @@
    "t": "16:00",
    "title": "Buford's play",
    "text": "The firing does not stop. Some men have not seen the flag; others remember Tarleton at the Waxhaws. Williams falls mortally wounded. Campbell shouts that it is murder to kill them now. A second flag ends it.",
-   "narration": "Yet the firing did not cease; some of the men had not seen the flag, and others remembered Tarleton at the Waxhaws. Williams fell mortally wounded. Campbell cried out that it was murder to kill them now; and a second flag put an end to it.",
+   "narration": "Yet the firing did not cease. Some men had not seen the flag; others remembered Tarleton at the Waxhaws. Williams fell mortally wounded. Campbell cried out that it was murder to kill them now; and a second flag put an end to it.",
    "at": [
     110,
     80
@@ -1822,7 +1822,7 @@
    "t": "16:08",
    "title": "An hour and five minutes",
    "text": "Ferguson's force is destroyed: 157 killed, 163 wounded, nearly 700 prisoners, and no one escaped. The Patriots lose 28 killed and 62 wounded. Cornwallis's march into North Carolina stops here.",
-   "narration": "Ferguson's force was destroyed: one hundred and fifty-seven killed, one hundred and sixty-three wounded, and nearly seven hundred prisoners; not one man escaped. The Patriots lost twenty-eight killed and sixty-two wounded. Here the march of Cornwallis into North Carolina was stopped.",
+   "narration": "In an hour and five minutes, Ferguson's force was killed, wounded or taken, and not one man escaped. Here the march of Cornwallis into North Carolina was stopped.",
    "at": [
     0,
     0
