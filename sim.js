@@ -412,6 +412,33 @@ export function easeCam(state, cam, aim, dt, stiff = SPRING) {
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
 }
 
+// Immersive mode's tilted view never looks past the map's edge (docs/adr/0030-tilted-view-keeps-to-the-map.md). This is
+// the camera nearest to `cam` whose whole view lands on the map: closer in when the view is wider or deeper than the
+// map, then slid until its four corners are over it. The view looks at (x, y) from the south, `a` radians off overhead
+// (less than a right angle by half of `fov`), with `fov` radians from its top edge to its bottom edge. Heights are in
+// metres as the view draws them: `look` is the height the camera looks at, `lo` and `hi` the lowest and the highest
+// ground on the map's rim. A ray that is over the map at both of those heights meets the ground before it leaves the
+// map, whatever the ground does between. `inset` keeps the view that many metres inside the edge. A camera as close
+// as the app allows (12 px a metre) is never moved closer.
+export function tiltFit(cam, W, H, E, { a, fov, look = 0, lo = 0, hi = 0, inset = 0 }) {
+  const T = Math.tan(fov / 2), ca = Math.cos(a), sa = Math.sin(a), half = E / 2 - inset;
+  // For each metre the camera stands over a level: half the width of the view's far edge there, and how far north of
+  // the camera the far and the near edge land.
+  const wide = ((W / H) * T) / (ca - T * sa), far = (sa + T * ca) / (ca - T * sa), near = (sa - T * ca) / (ca + T * sa);
+  const view = d => { // from `d` metres away: half the widest reach east and west, and the reach north and south of (x, y)
+    const up = [d * ca + look - lo, Math.max(0, d * ca + look - hi)], ns = up.flatMap(h => [far * h, near * h]);
+    return { w: wide * up[0], n: Math.max(...ns) - d * sa, s: Math.min(...ns) - d * sa };
+  };
+  const fits = d => { const v = view(d); return v.w <= half && v.n - v.s <= 2 * half; };
+  let d = H / cam.zoom / (2 * T), zoom = cam.zoom, ok = Math.min(d, H / 12 / (2 * T));
+  if (ok < d && !fits(d)) { // both grow with the distance, so halve the gap down to the furthest distance that fits
+    for (let i = 0; i < 40; i++) { const m = (ok + d) / 2; if (fits(m)) ok = m; else d = m; }
+    d = ok; zoom = H / d / (2 * T);
+  }
+  const v = view(d), mid = (c, min, max) => (min > max ? (min + max) / 2 : Math.max(min, Math.min(max, c)));
+  return { x: mid(cam.x, v.w - half, half - v.w), y: mid(cam.y, -half - v.s, half - v.n), zoom };
+}
+
 // An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
 // each one lost.
 export const perDot = (u, mpd) => (u.type === 'armor' || u.type === 'ship' ? 1 : mpd);

@@ -36,8 +36,9 @@ Deploy only when Dave asks. `tools/narrate.py` spends ElevenLabs credits, so run
 
 - `index.html` is the shell: every panel's markup, and all CSS, including each skin's chrome under `body.theme-<id>`.
 - `sim.js` holds the timeline logic with no DOM: time parsing, unit interpolation, formations (`shape`, `dots`),
-  Follow framing (`actionBox`, `followBox`), time-lapse (`activity`, `advance`), caption paging, airborne drops and
-  `validate`. `app.js` and every tool in `tools/` import it. Put testable logic here, not in `app.js`.
+  Follow framing (`actionBox`, `followBox`), the tilted view's camera (`tiltFit`), time-lapse (`activity`, `advance`),
+  caption paging, airborne drops and `validate`. `app.js` and every tool in `tools/` import it. Put testable logic
+  here, not in `app.js`.
 - `app.js` runs the render loop, the camera, the clock, the opening shot, narration playback, the panels and the
   keyboard shortcuts (`SHORTCUTS`). It calls skin hooks and never asks which skin it has.
 - `view3d.js` is immersive mode's tilted view (ADR-0028). It drapes the frame `app.js` draws over the terrain with

@@ -81,7 +81,10 @@ tilts back on leaving ([ADR-0028](docs/adr/0028-immersive-mode-in-3d.md)). The s
 with heights drawn 3 times too tall, and each unit stands up from it as a solid block with the skin's own drawing on
 top. Unit names stand upright. An aircraft, a glider in the air or an open canopy flies level above the highest ground
 it crosses and keeps its shape, while its shadow lies on the ground and follows the relief
-([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map. The skin's scale
+([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map. The tilted view
+never looks past the map's edge: where it would, it comes closer or slides until the map fills the window to every
+edge ([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
+wheel zooms out no further, and a Follow frame wider than that is cropped. The skin's scale
 and sheet furniture are not shown, because a scale is true only on a flat map. **3D in immersive mode** in Settings
 turns this off (`fieldglass.3d`), and immersive mode then stays overhead. So does it in a browser without WebGL, and
 under reduced motion the view changes at once. `view3d.js` draws it with [three.js](https://threejs.org/), which the

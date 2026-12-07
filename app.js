@@ -267,11 +267,12 @@ canvas.addEventListener('pointermove', e => {
   const px = q.x, py = q.y;
   Object.assign(q, { x: e.clientX, y: e.clientY, drag: true });
   if (ptrs.size === 1) {
+    asSeen();
     cam.x -= (e.clientX - px) / cam.zoom; cam.y += (e.clientY - py) / cam.zoom;
     clampCam(); userMoved();
   } else if (ptrs.size === 2) {
     const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-    if (pinch) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch);
+    if (pinch) { asSeen(); zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / pinch); }
     pinch = d; userMoved();
   }
 });
@@ -283,7 +284,7 @@ const up = e => {
 canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('pointerleave', () => { mouse = null; });
-canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(...flat(e.clientX, e.clientY), Math.exp(-e.deltaY * 0.0012)); userMoved(); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); asSeen(); zoomAt(...flat(e.clientX, e.clientY), Math.exp(-e.deltaY * 0.0012)); userMoved(); }, { passive: false });
 
 // ---------- drawing ----------
 
@@ -504,13 +505,16 @@ function draw3d(dt) {
   placed.length = 0;
   drawLabels(unitLabels.filter(l => {
     const at = v3.project(tc.x + (l.x - size / 2) / tc.zoom, tc.y - (l.y - size / 2) / tc.zoom);
-    if (at) { l.x = at[0]; l.y = at[1] - 6; l.size = Math.min(17, 12 + cam.zoom * 3); }
+    if (at) { l.x = at[0]; l.y = at[1] - 6; l.size = Math.min(17, 12 + v3.cam.zoom * 3); }
     return at;
   }));
   return true;
 }
 // A point of the window as the flat map would have it: in the tilted view, the ground under the pointer.
 const flat = (mx, my) => { if (!v3 || !tilt3) return [mx, my]; const [x, y] = v3.ground(mx, my); return [w2sx(x), w2sy(y)]; };
+// The tilted view keeps to the map (ADR-0030), so it may show a closer camera than `cam`. A drag or a zoom starts from
+// the camera the viewer sees, or the first of it would be lost between the two.
+function asSeen() { if (v3 && tilt3) cam = v3.fit(cam); }
 
 // Features that come and go (siegeworks dug, ships burnt) and every place name; the rest are baked into the layer.
 function drawFeatures() {
@@ -1258,7 +1262,8 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
-  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on') }), // immersive mode in 3D (ADR-0028)
+  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
+  ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
   air: s => { airClock = s; }, // put the aircraft of an air strike or a drop at a moment of their pass, for a still

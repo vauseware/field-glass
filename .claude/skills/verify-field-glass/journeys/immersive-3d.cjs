@@ -1,6 +1,8 @@
 // Immersive mode in 3D (ADR-0028): entering tilts the view and leaving tilts it back, with play and the clock running
 // on; a click on a unit in the tilted view picks it; under reduced motion the change is at once; with the Settings
 // switch off immersive mode stays overhead, and the switch is remembered. Then a still of each skin, and one by night.
+// The tilted view keeps to the map (ADR-0030): in every still, at the opening shot's wide frame, zoomed right out and
+// dragged to a corner, the window's border lands on the map, and a drag back moves the view at once.
 // Headless Chrome draws WebGL on the Mac mini's GPU only when asked (--use-angle=metal); look at the stills.
 // Run: bash fg.sh drive <dir> journeys/immersive-3d.cjs
 const puppeteer = require('puppeteer-core');
@@ -23,6 +25,17 @@ const STILLS = ['cowpens@07:30', 'kings-mountain@15:20', 'new-orleans@1815-01-08
   };
   const three = () => p.evaluate(() => fg.three()), clock = () => p.evaluate(() => fg.state().t);
   const tilted = v => p.waitForFunction(v => fg.three().tilt === v, { timeout: 15000 }, v).then(() => true, () => false);
+  // How far inside the map's edge the window's border lands, in metres. Below zero the view looks past the map.
+  const inside = async id => {
+    const E = (await (await fetch(`${base}battles/${id}/battle.json`)).json()).extent;
+    return p.evaluate(E => {
+      let m = Infinity;
+      for (let i = 0; i <= 40; i++) for (const [x, y] of [[innerWidth * i / 40, 0], [innerWidth * i / 40, innerHeight], [0, innerHeight * i / 40], [innerWidth, innerHeight * i / 40]]) {
+        const g = fg.ground(x, y); m = Math.min(m, E / 2 - Math.max(Math.abs(g[0]), Math.abs(g[1])));
+      }
+      return m;
+    }, E);
+  };
 
   // 1: in by i, the view tilts; play runs on; out by i, it tilts back
   await open('cowpens@07:30,play');
@@ -81,7 +94,38 @@ const STILLS = ['cowpens@07:30', 'kings-mountain@15:20', 'new-orleans@1815-01-08
     const name = at.split('@')[0];
     await p.screenshot({ path: `${dir}/immersive-3d-${name}.png` });
     ok(done, `${name} tilts (look at immersive-3d-${name}.png)`);
+    const m = await inside(name);
+    ok(m >= 0, `${name}: the map reaches every edge of the window (the border lands ${m.toFixed(0)} m inside the map)`);
   }
+
+  // 6: the tilted view keeps to the map at the opening shot's wide frame, zoomed right out and dragged to a corner
+  await open('cowpens,opening');
+  await p.evaluate(() => document.querySelector('#immersive-btn').click());
+  await tilted(1); await wait(300);
+  let m = await inside('cowpens'), v = await p.evaluate(() => ({ cam: fg.state().cam, seen: fg.three().cam, opening: !!fg.state().opening }));
+  ok(v.opening && m >= 0 && v.seen.zoom > v.cam.zoom, `held on the opening shot's whole field (zoom ${v.cam.zoom.toFixed(3)}), the tilted view comes closer (${v.seen.zoom.toFixed(3)}) and the map reaches every edge (${m.toFixed(0)} m inside)`);
+  await p.screenshot({ path: `${dir}/immersive-3d-opening.png` });
+  await open('cowpens@07:30,play,warp');
+  await p.evaluate(() => document.querySelector('#play').click()); await p.keyboard.press('i');
+  await tilted(1); await wait(300);
+  await p.mouse.move(768, 415);
+  for (let i = 0; i < 30; i++) { await p.mouse.wheel({ deltaY: 200 }); await wait(15); }
+  await wait(300);
+  m = await inside('cowpens'); const out = (await three()).cam;
+  ok(m >= 0, `zoomed right out, the map still reaches every edge (zoom ${out.zoom.toFixed(3)}, ${m.toFixed(0)} m inside)`);
+  await p.screenshot({ path: `${dir}/immersive-3d-out.png` });
+  await p.mouse.wheel({ deltaY: -200 }); await wait(300);
+  const closer = (await three()).cam;
+  ok(closer.zoom > out.zoom * 1.1, `and one notch in zooms the view at once (${out.zoom.toFixed(3)} to ${closer.zoom.toFixed(3)})`);
+  for (let i = 0; i < 4; i++) { await p.mouse.wheel({ deltaY: -200 }); await wait(15); }
+  const drag = async (dx, dy) => { await p.mouse.move(768, 415); await p.mouse.down(); await p.mouse.move(768 + dx, 415 + dy, { steps: 8 }); await p.mouse.up(); await wait(300); };
+  for (let i = 0; i < 4; i++) await drag(-700, -380); // towards the south-east corner
+  m = await inside('cowpens'); const cornered = (await three()).cam;
+  ok(m >= 0 && cornered.x > 100 && cornered.y < -100, `dragged to the south-east corner, the map still reaches every edge (camera ${cornered.x.toFixed(0)}, ${cornered.y.toFixed(0)}; ${m.toFixed(0)} m inside)`);
+  await p.screenshot({ path: `${dir}/immersive-3d-corner.png` });
+  await drag(60, 0);
+  const back = (await three()).cam;
+  ok(cornered.x - back.x > 5, `and a short drag back moves the view at once (${(cornered.x - back.x).toFixed(0)} m west)`);
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
   await br.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
