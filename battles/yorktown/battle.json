@@ -5429,7 +5429,7 @@
    "t": "1781-10-16 22:00",
    "title": "The boats",
    "text": "Cornwallis's last throw: sixteen boats to carry the fit men over to Gloucester, break through Choisy, and march for New York. The light infantry, most of the Guards and the 23rd cross before midnight. Then the weather changes from moderate and calm to a most violent storm of wind and rain and drives the second trip down the river.",
-   "narration": "Then Cornwallis made his last throw: to carry the fit men over to Gloucester by boat, and march for New York. The first trip crossed before midnight; then a violent storm of wind and rain drove the second down the river.",
+   "narration": "Then Cornwallis made his last throw: to carry the fit men over to Gloucester by boat, and march for New York. The first trip crossed before midnight; then a violent storm of wind and rain drove the second down the river. At two the wind moderated, and Cornwallis called his troops back.",
    "at": [
     50,
     1000
@@ -5440,7 +5440,7 @@
    "t": "1781-10-17 02:00",
    "title": "The storm",
    "text": "At two in the morning the wind moderates. Cornwallis calls the troops back; the boats return after daybreak under fire from the batteries and the detachment is in the lines again by noon. A hundred allied pieces are now in action, the fraises are falling and breaches have begun.",
-   "narration": "At two, the wind moderated.",
+   "narration": "The boats came back by day.",
    "at": [
     50,
     800
@@ -5452,7 +5452,7 @@
    "t": "1781-10-17 10:00",
    "title": "The drummer",
    "text": "At ten o'clock on 17 October a drummer in red mounts the Hornwork parapet and beats a parley, and an officer comes out with a flag. Cornwallis asks for twenty-four hours and commissioners to meet at Mr Moore's house. Washington gives him two hours to put his proposals in writing. The guns stop in the afternoon.",
-   "narration": "Cornwallis called his troops back. A hundred allied pieces were now in action, and breaches were begun. At ten o'clock on the seventeenth of October, a drummer in red mounted the parapet, and beat a parley.",
+   "narration": "A hundred allied pieces were now in action, and breaches were begun. At ten o'clock on the seventeenth of October, a drummer in red mounted the parapet, and beat a parley.",
    "at": [
     -110,
     0
@@ -5464,7 +5464,7 @@
    "t": "1781-10-18 12:00",
    "title": "The Moore House",
    "text": "Dundas and Ross for the British, Noailles and Laurens for the allies, sit all afternoon and into the night at the Moore House. The terms are those Cornwallis's army gave Lincoln at Charleston: the garrison marches out with colours cased and the band may not play an American or French march.",
-   "narration": "The terms were those that Cornwallis's army had given Lincoln at Charleston: colours cased.",
+   "narration": "The terms were those that Cornwallis's army had given Lincoln at Charleston: colours cased, and no American or French march to be played.",
    "at": [
     1692,
     -806

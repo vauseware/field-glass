@@ -187,7 +187,7 @@ events = [
 JOINED = {"The breastwork"}
 
 NARRATION = {
-    "The march from Cambridge": "At nine o'clock on the night of the sixteenth of June, Colonel Prescott marched about a thousand Massachusetts and Connecticut men, with entrenching tools, over Charlestown Neck. Upon Bunker Hill the officers disputed for an hour which hill to fortify. They chose Breed's Hill, the lower of the two, and within cannon shot of Boston: so near that Gage must either drive them off it, or let them stay.",
+    "The march from Cambridge": "At nine o'clock on the night of the sixteenth of June, Colonel Prescott marched about a thousand Massachusetts and Connecticut men, with entrenching tools, over Charlestown Neck. Upon Bunker Hill the officers disputed for an hour which hill to fortify. They chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
     "Digging on Breed's Hill": "The work was begun at midnight: a redoubt eight rods square, its walls six feet high. Prescott twice walked down to the shore, to listen to the watch of the Somerset calling \"All's well.\"",
     "The Lively opens fire": "At first light the Lively saw the new works, and opened fire without waiting for orders. One man, Asa Pollard, was killed; and Prescott walked the parapet to steady the rest.",
     "The breastwork": "Prescott saw that the redoubt might be turned upon its left, and ran a breastwork a hundred yards north to a slough. At nine his officers desired to be relieved. He refused, and sent to Cambridge for reinforcements.",

@@ -149,13 +149,13 @@ NARRATION = {
     "The advance": "The British line came up the slope at a trot. Pickens' militia had their orders: to fire twice at close range, and then to file off around the left. Morgan asked no more of them than that.",
     "Two volleys": "At fifty yards the militia fired; and two-thirds of the officers in the leading companies went down. Then the militia withdrew, as they had been ordered.",
     "Dragoons on the left": "The Seventeenth Light Dragoons rode round the American left after them, and began to cut them down; until Washington's dragoons burst out of the trees and drove them off.",
-    "The main line": "Upon the forward crest, Howard's Continentals and the Virginians met a British line already stripped of its officers. Both sides stood and fired. The British fired high; their balls were afterwards found thirty feet up in the trees.",
+    "The main line": "Upon the forward crest, Howard's Continentals and the Virginians met a British line whose leading companies had lost two-thirds of their officers. Both sides stood and fired. The British fired high; their balls were afterwards found thirty feet up in the trees.",
     "The Highlanders": "Tarleton sent the Seventy-first to turn the American right. Howard ordered one company to wheel back; but the order was taken for a retreat, and the whole line marched to the rear.",
     "Retreat to Washington's horse": "Morgan rode up and named new ground, a hundred yards back. The British, sure that the day was won, broke their ranks and rushed after them.",
     "About face": "The Continentals halted, faced about, and fired at thirty yards into men who had lost their order. Howard called for the bayonet. The guns were taken, and men surrendered where they stood.",
     "Double envelopment": "Washington's dragoons swept into the British right and rear; and Pickens' militia, re-formed, came back upon the Seventy-first from behind, whilst the Virginians went at it from the front.",
     "Collapse": "The Seventy-first, cut off upon three sides, laid down its arms; the Seventh lost its colours. Tarleton ordered his two hundred reserve dragoons to charge; and they rode off instead.",
-    "Tarleton's last charge": "With fourteen officers and forty dragoons, Tarleton rode for the guns, too late. Upon the road he met Washington's troopers. Washington's sword broke at the hilt, and Tarleton's pistols wounded his horse; and the British rode off to the south-east.",
+    "Tarleton's last charge": "With fourteen officers and forty dragoons, Tarleton rode for the guns, too late. Upon the road he met Washington's troopers. Washington's sword broke at the hilt, and Tarleton's pistols wounded Washington's horse; and the British rode off to the south-east.",
     "After the battle": "In about an hour, some six hundred of Tarleton's men were made prisoners, with both his guns and the colours of the Seventh. Before noon Morgan was marching for the Broad River fords; and the river that had stood at his back now lay across his road.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
