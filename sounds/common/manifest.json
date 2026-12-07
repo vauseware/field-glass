@@ -199,14 +199,14 @@
   "cue": "blast",
   "equipment": "Quarry blast",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.52,
   "source": "https://freesound.org/s/584594/",
   "title": "Explosive works.wav",
   "author": "tosha73",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
-   10.0
+   2.6,
+   12.12
   ],
   "gainDb": 0.1,
   "battles": null,
@@ -258,8 +258,8 @@
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   1.0,
-   11.0
+   1.5,
+   11.5
   ],
   "gainDb": 11.3,
   "battles": null,
@@ -279,6 +279,40 @@
    10.0
   ],
   "gainDb": -1.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-5.m4a",
+  "cue": "hooves",
+  "equipment": "Team of horses running in the distance, on hard ground",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/479791/",
+  "title": "R23-48-Team of Horses.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-6.m4a",
+  "cue": "hooves",
+  "equipment": "Group of horses running by at a fast, steady pace",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/479746/",
+  "title": "R14-11-Horses Running By Steady.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.8,
   "battles": null,
   "encoder": "aac_at"
  }

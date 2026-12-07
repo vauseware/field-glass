@@ -1424,20 +1424,20 @@
   "kit": "us",
   "equipment": "Grumman Avenger passing by: stand-in for the Wildcat and Hellcat",
   "standIn": true,
-  "seconds": 18.43,
+  "seconds": 16.93,
   "source": "https://freesound.org/s/803093/",
   "title": "AEROMil-CU_Avenger Plane, Pass By_Nicholas Judy_TDC",
   "author": "designerschoice",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   1.5,
    18.43
   ],
-  "gainDb": 0.6,
+  "gainDb": 0.4,
   "battles": null,
   "aircraft": "F4F Wildcat",
   "kind": "pass",
-  "peak": 7.6,
+  "peak": 6.1,
   "encoder": "aac_at"
  },
  {
@@ -1490,16 +1490,16 @@
   "kit": "us",
   "equipment": "Many WWII fighters overhead in formation, types not named: stand-in for the Wildcat and Hellcat",
   "standIn": true,
-  "seconds": 30.0,
+  "seconds": 28.5,
   "source": "https://freesound.org/s/437788/",
   "title": "G04-22-WWII Fighters-Many Overhead.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   1.5,
    30.0
   ],
-  "gainDb": 0.3,
+  "gainDb": 10.1,
   "battles": null,
   "aircraft": "F6F Hellcat",
   "kind": "drone",
@@ -1510,20 +1510,20 @@
   "cue": "air",
   "kit": "us",
   "equipment": "F4U Corsair passing by",
-  "seconds": 14.13,
+  "seconds": 10.13,
   "source": "https://freesound.org/s/803094/",
   "title": "AEROMil-CU_Corsair By_Nicholas Judy_TDC",
   "author": "designerschoice",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   4.0,
    14.13
   ],
-  "gainDb": 0.9,
+  "gainDb": 0.1,
   "battles": null,
   "aircraft": "F4U Corsair",
   "kind": "pass",
-  "peak": 9.4,
+  "peak": 5.4,
   "encoder": "aac_at"
  },
  {
@@ -2052,6 +2052,1288 @@
   ],
   "gainDb": 0.9,
   "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-37.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "WWII fighters peeling off from formation, for Ju 87s rolling into their dive",
+  "standIn": true,
+  "seconds": 20.58,
+  "source": "https://freesound.org/s/437773/",
+  "title": "G04-09-WWII Fighters Peel from Formation.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.0,
+   22.58
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 0.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-38.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "WWII fighters peeling off from formation, longer take, for Ju 87s rolling into their dive",
+  "standIn": true,
+  "seconds": 28.0,
+  "source": "https://freesound.org/s/437774/",
+  "title": "G04-10-WWII Fighters Peel from Formation.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.0,
+   30.0
+  ],
+  "gainDb": 6.5,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 0.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-39.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "WWII fighter engine pop and dive, for a Ju 87 dive",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437776/",
+  "title": "G04-12-Fighter Engine Pop and Dive.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 11.4,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-40.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Junkers Ju 52 overhead in rain: stand-in for the Ju 87 (no recording of one exists)",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/128542/",
+  "title": "110911_german_Junkers_52_motorplane_in_rain_.wav",
+  "author": "reinsamba",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 19.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-41.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Junkers Ju 52 taking off and climbing away: stand-in for the Ju 87",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/256042/",
+  "title": "Lentokone, potkurikone, nousu, lähtö / An aeroplane, old propeller aircfaft, Junkers, a 1936 model, taking off",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -1.3,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 14.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-42.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Old aeroplane dives and passes low (a 1939 VL Viima biplane trainer): stand-in for the Ju 87 dive",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/254511/",
+  "title": "Lentokone, potkurikone, syöksy, ylilento / An old aeroplane, old propeller aircfaft, Viima, a 1939 model training plane, approaching, diving over low",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.8,
+  "battles": null,
+  "aircraft": "Ju 87",
+  "kind": "pass",
+  "peak": 9.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-43.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Two B-25 Mitchells taking off: stand-in for the Ju 88",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/143559/",
+  "title": "B-25s Taking Off",
+  "author": "Fight2FlyPhoto",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 2.0,
+  "battles": null,
+  "aircraft": "Ju 88",
+  "kind": "pass",
+  "peak": 5.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-44.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-51D and P-47D fly-by, Paine Field, Aug 2009",
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:P-51D_Mustang_and_P-47D_Thunderbolt_fly-by_Aug_2009_at_Paine_Field_USA.ogv",
+  "title": "File:P-51D Mustang and P-47D Thunderbolt fly-by Aug 2009 at Paine Field USA.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "pass",
+  "peak": 7.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-45.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Grumman F8F Bearcat 'Rare Bear' racing at Reno 2014, for a Hellcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Grumman_F8F_Bearcat_Rare_Bear_at_the_2014_Reno_Air_Races_video_Don_Ramey_Logan.ogv",
+  "title": "File:Grumman F8F Bearcat Rare Bear at the 2014 Reno Air Races video Don Ramey Logan.ogv",
+  "author": "Don Ramey Logan",
+  "licence": "CC-BY-SA-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "aircraft": "F6F Hellcat",
+  "kind": "pass",
+  "peak": 24.3,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-46.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Douglas AD-4 Skyraider passing by, for a Hellcat",
+  "standIn": true,
+  "seconds": 19.21,
+  "source": "https://freesound.org/s/803092/",
+  "title": "AEROMil-CU_AD4 Skyraider By_Nicholas Judy_TDC",
+  "author": "designerschoice",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   19.21
+  ],
+  "gainDb": 0.9,
+  "battles": null,
+  "aircraft": "F6F Hellcat",
+  "kind": "pass",
+  "peak": 9.5,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-47.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Grumman F7F Tigercat and P-51 Mustang flying by, Paine Field 2012, for a Hellcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://commons.wikimedia.org/wiki/File:P-51_Mustang_-_and_-_Grumman_F%26F-3_Tigercat_fly-by_@_Paine_Field_USA_09-29-2012.ogv",
+  "title": "File:P-51 Mustang - and - Grumman F&F-3 Tigercat fly-by @ Paine Field USA 09-29-2012.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "aircraft": "F6F Hellcat",
+  "kind": "pass",
+  "peak": 2.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-48.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "North American Texan, engine and flight, for a Wildcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/191009/",
+  "title": "fnk_airplane_texan.wav",
+  "author": "f.ink",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -3.3,
+  "battles": null,
+  "aircraft": "F4F Wildcat",
+  "kind": "pass",
+  "peak": 12.8,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-49.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "Radial-engine biplane zooming by fast, for a Wildcat",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437726/",
+  "title": "G02-03-Radial Engine Biplane Zooms By.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.2,
+  "battles": null,
+  "aircraft": "F4F Wildcat",
+  "kind": "pass",
+  "peak": 8.0,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-1.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "M4 Sherman approaching at speed from a great distance and passing, concrete road",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Sherman_tank,_met_grote_snelheid_rijden_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+  "title": "File:Sherman tank, met grote snelheid rijden - SoundCloud - Beeld en Geluid.ogg",
+  "author": "Beeld en Geluid",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0.76,
+   10.76
+  ],
+  "gainDb": 25.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-2.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "Column of M4 Shermans driving past on a concrete road",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Het_rijden_van_een_colonne_Sherman_tanks_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+  "title": "File:Het rijden van een colonne Sherman tanks - SoundCloud - Beeld en Geluid.ogg",
+  "author": "Beeld en Geluid",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0.32,
+   10.32
+  ],
+  "gainDb": 19.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-3.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "M4 Sherman approaching from far off and driving past on a concrete road",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Sherman_tank,_rijden_-_SoundCloud_-_Beeld_en_Geluid.ogg",
+  "title": "File:Sherman tank, rijden - SoundCloud - Beeld en Geluid.ogg",
+  "author": "Beeld en Geluid",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 19.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "field-3.m4a",
+  "cue": "field",
+  "equipment": "Twenty-six distant explosions, muffled booms and rumbles with echo, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438693/",
+  "title": "G43-14-25 Distant Explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "field-4.m4a",
+  "cue": "field",
+  "equipment": "Distant rolling thunder, a few rain drips, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/572443/",
+  "title": "180806 Thunder, distant rolling boomy, rain drops TORONTO.flac",
+  "author": "TRP",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 8.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-26.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "Royal Thai Army 1st Artillery Battalion firing a 21-gun salute, Bangkok, for a field gun",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:The_1st_Artillery_Battalion_fired_a_21-gun_salute_for_Princess_Bejaratana_Rajasuda%27s_royal_cremation_ceremony.webm",
+  "title": "File:The 1st Artillery Battalion fired a 21-gun salute for Princess Bejaratana Rajasuda's royal cremation ceremony.webm",
+  "author": "Xiengyod~commonswiki",
+  "licence": "CC-BY-SA-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-27.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "Intense artillery fire, many guns: stand-in for a 25-pounder barrage",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486024/",
+  "title": "R12-19-Intense Artillery Fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.9,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-5.m4a",
+  "cue": "heavy",
+  "equipment": "M224 mortar bomb bursting about 900 m away, for a naval shell burst",
+  "standIn": true,
+  "seconds": 1.05,
+  "source": "https://freesound.org/s/426165/",
+  "title": "M224 Mortar Impact  Distant 02",
+  "author": "Nanashi",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   1.05
+  ],
+  "gainDb": -2.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-6.m4a",
+  "cue": "heavy",
+  "equipment": "M224 mortar bomb bursting about 900 m away, second, for a naval shell burst",
+  "standIn": true,
+  "seconds": 2.0,
+  "source": "https://freesound.org/s/426167/",
+  "title": "M224 Mortar Impact  Distant 03",
+  "author": "Nanashi",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   2.0
+  ],
+  "gainDb": -2.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-7.m4a",
+  "cue": "heavy",
+  "equipment": "Eleven large explosions, bombs, dynamite or shells, for a naval salvo landing",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/483286/",
+  "title": "R28-38-Eleven Large Explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-8.m4a",
+  "cue": "heavy",
+  "equipment": "Cluster of explosions at medium distance, for a salvo landing",
+  "standIn": true,
+  "seconds": 6.38,
+  "source": "https://freesound.org/s/674900/",
+  "title": "S18-07 Medium distant explosions; cluster.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   6.38
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-9.m4a",
+  "cue": "heavy",
+  "equipment": "Bombardment, explosions only, for a naval bombardment ashore",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675134/",
+  "title": "S16-29 Bombardment; bombs only.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 1.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-10.m4a",
+  "cue": "heavy",
+  "kit": "de",
+  "equipment": "BM-21 Grad salvo, for the Nebelwerfer",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Ukr_bm-21_hrad_firing.webm",
+  "title": "File:Ukr bm-21 hrad firing.webm",
+  "author": "Operational Command West",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-11.m4a",
+  "cue": "heavy",
+  "kit": "us",
+  "equipment": "Large artillery gun firing, four takes, for a ship's 5-inch gun",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486037/",
+  "title": "R30-04-Large Guns Fire Shells Explode.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.1,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-12.m4a",
+  "cue": "heavy",
+  "kit": "us",
+  "equipment": "8-inch naval gun firing, with shell whines",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675606/",
+  "title": "S20-17 8 inch navel cannon fired with shell whines.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 10.0,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-14.m4a",
+  "cue": "mg",
+  "kit": "de",
+  "equipment": "M249 short bursts on a range, second: stand-in for the MG 42 and MG 34",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/568009/",
+  "title": "249 short burst 2.wav",
+  "author": "Baelphazoar",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-15.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Peshmerga Browning M2 .50-calibre firing in combat at Telskuf, Iraq",
+  "seconds": 4.56,
+  "source": "https://freesound.org/s/339976/",
+  "title": "Telskuf_IRAQ_Gun.aif",
+  "author": "ikbenraar",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.56
+  ],
+  "gainDb": 0.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-16.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Large machine gun firing long bursts, for a Browning M2",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/Red_Library_Guns_Machine",
+  "title": "Red Library: Guns Machine / R12-01-Large Machine Gun.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-17.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Large machine gun firing, for a Browning M2",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/Red_Library_Guns_Machine",
+  "title": "Red Library: Guns Machine / R12-10-Large Machine Gun.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-18.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Several machine guns in a battle, for Brownings in a firefight",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/Red_Library_Guns_Machine",
+  "title": "Red Library: Guns Machine / R12-17-Machine Gun Battle.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-19.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": ".50 calibre Browning, Avenger air-defence system, bursts with echo",
+  "seconds": 6.28,
+  "source": "https://freesound.org/s/160355/",
+  "title": "Air Defense Artillery Avenger Training .50cal (tH4YBTw8vk8).flac",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   6.28
+  ],
+  "gainDb": -1.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-8.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "Avro Lancaster of the BBMF taking off overhead, for a Halifax or Stirling tug",
+  "standIn": true,
+  "seconds": 16.59,
+  "source": "https://freesound.org/s/162239/",
+  "title": "Lancaster takes off overhead",
+  "author": "surrey_film",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.0,
+   19.59
+  ],
+  "gainDb": -0.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-9.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "B-24 Liberator 'Witchcraft' flying overhead, for a Halifax or Stirling tug",
+  "standIn": true,
+  "seconds": 22.84,
+  "source": "https://freesound.org/s/391516/",
+  "title": "b24.wav",
+  "author": "relwin",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   22.84
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-10.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "B-17 Flying Fortress 'Nine O Nine' flying by at a distance, for a Halifax or Stirling tug",
+  "standIn": true,
+  "seconds": 23.16,
+  "source": "https://freesound.org/s/391515/",
+  "title": "b17.wav",
+  "author": "relwin",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   23.16
+  ],
+  "gainDb": 0.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-11.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "Avro Lancaster (BBMF) flypast, for the Halifax glider tugs",
+  "standIn": true,
+  "seconds": 22.71,
+  "source": "https://freesound.org/s/162240/",
+  "title": "Lancaster flyover",
+  "author": "surrey_film",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   22.71
+  ],
+  "gainDb": -1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-12.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "Avro Lancaster fly-past",
+  "standIn": true,
+  "seconds": 11.13,
+  "source": "https://freesound.org/s/103439/",
+  "title": "lancaster bomber.wav",
+  "author": "confusion_music",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   11.13
+  ],
+  "gainDb": -3.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-13.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "B-25 Mitchell passing low overhead, for a Dakota",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/22348/",
+  "title": "B-25_passing.flac",
+  "author": "Pooleside",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-14.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "Prop plane with big engines passing directly overhead, for a Dakota",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/535873/",
+  "title": "Prop plane passes overhead",
+  "author": "PostProdDog",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 1.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-15.m4a",
+  "cue": "transport",
+  "kit": "uk",
+  "equipment": "Propeller aircraft, maybe a Hercules, over a Scottish glen at night, for a distant Dakota",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/132277/",
+  "title": "plane at night.wav",
+  "author": "inchadney",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 1.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-16.m4a",
+  "cue": "transport",
+  "kit": "us",
+  "equipment": "Twin-engine propeller plane overhead, for a C-47",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+  "title": "GOLD TAPE: 05 06 Aircraft 2 Engine Props / G06-02_2 Engine Prop Overhead.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-17.m4a",
+  "cue": "transport",
+  "kit": "us",
+  "equipment": "Twin-engine propeller plane overhead at medium height, for a C-47",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+  "title": "GOLD TAPE: 05 06 Aircraft 2 Engine Props / G06-09_2 Engine Prop Overhead Medium.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-18.m4a",
+  "cue": "transport",
+  "kit": "us",
+  "equipment": "Twin-engine propeller plane flying by, for a C-47",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+  "title": "GOLD TAPE: 05 06 Aircraft 2 Engine Props / G05-12_2 Engine Prop Flies By.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-19.m4a",
+  "cue": "transport",
+  "kit": "us",
+  "equipment": "Twin-engine propeller plane flying by, for a C-47",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+  "title": "GOLD TAPE: 05 06 Aircraft 2 Engine Props / G05-16_2 Engine Prop Flies By.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "transport-20.m4a",
+  "cue": "transport",
+  "kit": "us",
+  "equipment": "Twin-engine propeller plane flying away, for a C-47 leaving the drop zone",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://archive.org/details/GOLD_TAPE_05_06_Aircraft-2_Engine_Props",
+  "title": "GOLD TAPE: 05 06 Aircraft 2 Engine Props / G06-10_2 Engine Prop Fly Away.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   30.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-15.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 4.0,
+  "source": "https://freesound.org/s/854202/",
+  "title": "Volley Rifle Fire 1",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-16.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, fourth: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 4.27,
+  "source": "https://freesound.org/s/854205/",
+  "title": "Volley Rifle Fire 4",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.27
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-17.m4a",
+  "cue": "volley",
+  "kit": "jp",
+  "equipment": "Low, muffled rifle shots in the distance, rifle not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438570/",
+  "title": "G35-06-Low Rifle Shots.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.5,
+   11.5
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-18.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Distant rifle shot with reverb: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 1.16,
+  "source": "https://freesound.org/s/431824/",
+  "title": "Distant rifle shot with reverb.wav",
+  "author": "moosegravy",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.16
+  ],
+  "gainDb": -2.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-19.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "High-powered rifle shot in the woods from long range: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 2.84,
+  "source": "https://freesound.org/s/52284/",
+  "title": "gun shot.aif",
+  "author": "trip2000",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.84
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-20.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Sako 85 hunting rifle shots: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/452154/",
+  "title": "Rifle Shots",
+  "author": "bananplyte",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-21.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Large rifle, single shots, for a distant perspective: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486079/",
+  "title": "R30-21-Pistol or Rifle Single Shots.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-22.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "US Marines and Singapore soldiers firing rifles and machine guns on a range, for massed US rifle fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Marines_and_Singapore_Armed_Forces_Rifle_and_Machine_Gun_Range_(B-Roll).ogv",
+  "title": "File:U.S. Marines and Singapore Armed Forces Rifle and Machine Gun Range (B-Roll).ogv",
+  "author": "1st Marine Division - Combat Camera",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-23.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "Six soldiers firing HK416 rifles on a mountain range, heard from 40 m, for massed M1 Garand fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/863729/",
+  "title": "Shooting range",
+  "author": "AugustSandberg",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 4.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-24.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "WW2 re-enactment battle heard from inside a wood, rifles and machine guns, for a US firefight far off",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/170478/",
+  "title": "Distant WW2 Gunfire Kent.wav",
+  "author": "Cheeseheadburger",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "wheels-1.m4a",
+  "cue": "wheels",
+  "kit": "us",
+  "equipment": "Army jeep approaching from a distance, idling, stopping",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438109/",
+  "title": "G15-14-Army Jeep Long In.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.0,
+   12.0
+  ],
+  "gainDb": 20.9,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-50.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-47D Thunderbolt and Il-2 fly-by, Paine Field, 2012",
+  "seconds": 18.5,
+  "source": "https://commons.wikimedia.org/wiki/File:Republic_P-47D_Thunderbolt_%26_Ilyushin_IL-2M3_Shturmovik_fly-by_-_Paine_Field_USA_-_Sept_15,_2012.ogv",
+  "title": "File:Republic P-47D Thunderbolt & Ilyushin IL-2M3 Shturmovik fly-by - Paine Field USA - Sept 15, 2012.ogv",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   11.5,
+   30.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "aircraft": "P-47",
+  "kind": "pass",
+  "peak": 14.9,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-25.m4a",
+  "cue": "volley",
+  "kit": "jp",
+  "equipment": "Heavy rifle cracks, steady rhythm, rifle not named",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438582/",
+  "title": "G35-17-Rifle Cracks.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.5,
+   11.5
+  ],
+  "gainDb": -0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "wheels-2.m4a",
+  "cue": "wheels",
+  "kit": "us",
+  "equipment": "Army truck driving on a rough road",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438098/",
+  "title": "G15-03-Army Truck on Rough Road.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.0,
+   12.0
+  ],
+  "gainDb": 9.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-51.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 (W.Nr. 1342), engine start and taxi",
+  "seconds": 25,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   15,
+   40
+  ],
+  "gainDb": -13.2,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "drone",
+  "encoder": "aac_at",
+  "parked": "Engine on the ground: the overhead mix plays aircraft in the air. Dave to decide."
+ },
+ {
+  "file": "air-52.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 and Focke-Wulf Fw 190 A-5, take-off roll, far",
+  "seconds": 15,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   63,
+   78
+  ],
+  "gainDb": -14.5,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "drone",
+  "encoder": "aac_at",
+  "parked": "Engine on the ground: the overhead mix plays aircraft in the air. Dave to decide."
+ },
+ {
+  "file": "air-53.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 and Focke-Wulf Fw 190 A-5 in formation, fly-by",
+  "seconds": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   79,
+   86
+  ],
+  "gainDb": -14.1,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 6.6,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "air-54.m4a",
+  "cue": "air",
+  "kit": "de",
+  "equipment": "Messerschmitt Bf 109 E-3 (W.Nr. 1342), fly-by",
+  "seconds": 6,
+  "source": "https://commons.wikimedia.org/wiki/File:Messerschmitt_BF_109_E-3_(Emil)_and_Focke_Wulf_190_A-5_make_a_fly-by_at_Paine_Field_USA_Aug_2011_with_sound.ogv",
+  "title": "Messerschmitt BF 109 E-3 (Emil) and Focke Wulf 190 A-5 make a fly-by at Paine Field USA Aug 2011 with sound",
+  "author": "John Veit",
+  "licence": "CC0-1.0",
+  "trim": [
+   87,
+   93
+  ],
+  "gainDb": -13.2,
+  "battles": null,
+  "aircraft": "Bf 109",
+  "kind": "pass",
+  "peak": 4.4,
   "encoder": "aac_at"
  }
 ]

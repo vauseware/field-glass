@@ -1,0 +1,153 @@
+{
+ "saved": "2026-12-06T23:00:00.000Z",
+ "takes": {
+  "common/blast-8.m4a": {
+   "in": 2.6,
+   "out": 12.12,
+   "verdict": "trim",
+   "note": "Dave: trim the first 2.6 s.",
+   "shipped": [
+    0.0,
+    10.0
+   ],
+   "source": "refs7/X2-6-freesound584594.mp3"
+  },
+  "common/hooves-3.m4a": {
+   "in": 1.5,
+   "out": 11.5,
+   "verdict": "trim",
+   "note": "Dave: trim 1.5 s (voice). Replaces the 1.0 s start of 2026-12-06.",
+   "shipped": [
+    1.0,
+    11.0
+   ],
+   "source": "refs7/HV-1-freesound437104.mp3"
+  },
+  "ww2/air-26.m4a": {
+   "in": 1.5,
+   "out": 18.43,
+   "verdict": "trim",
+   "note": "Dave: trim 1.5 s (voice).",
+   "shipped": [
+    0.0,
+    18.43
+   ],
+   "source": "refs7/A6-2-freesound803093.mp3"
+  },
+  "ww2/air-29.m4a": {
+   "in": 1.5,
+   "out": 30.0,
+   "verdict": "trim",
+   "note": "Dave: trim 1.5 s (voice).",
+   "shipped": [
+    0.0,
+    30.0
+   ],
+   "source": "refs7/A6-6-freesound437788.mp3"
+  },
+  "ww2/air-30.m4a": {
+   "in": 4.0,
+   "out": 14.13,
+   "verdict": "trim",
+   "note": "Dave: trim the first 4 s.",
+   "shipped": [
+    0.0,
+    14.13
+   ],
+   "source": "refs7/A7-2-freesound803094.mp3"
+  },
+  "ww2/air-37.m4a": {
+   "in": 2.0,
+   "out": 22.58,
+   "verdict": "trim",
+   "note": "Dave: trim the first couple of seconds to delete a voice.",
+   "shipped": [
+    0.0,
+    22.58
+   ],
+   "source": "refs8/A2-2-freesound437773.mp3"
+  },
+  "ww2/air-38.m4a": {
+   "in": 2.0,
+   "out": 30.0,
+   "verdict": "trim",
+   "note": "Dave: trim the first couple of seconds to delete a voice.",
+   "shipped": [
+    0.0,
+    30.0
+   ],
+   "source": "refs8/A2-3-freesound437774.mp3"
+  },
+  "ww2/transport-8.m4a": {
+   "in": 3.0,
+   "out": 19.59,
+   "verdict": "trim",
+   "note": "Dave: trim the first 3 s and the last 4 s for crowd noise.",
+   "shipped": [
+    0.0,
+    23.59
+   ],
+   "source": "refs8/A4-1-freesound162239.mp3"
+  },
+  "ww2/volley-17.m4a": {
+   "in": 1.5,
+   "out": 11.5,
+   "verdict": "trim",
+   "note": "Dave: trim 1.5 s.",
+   "shipped": [
+    0.0,
+    10.0
+   ],
+   "source": "refs7/JP1-4-freesound438570.mp3"
+  },
+  "ww2/wheels-1.m4a": {
+   "in": 2.0,
+   "out": 12.0,
+   "verdict": "trim",
+   "note": "Dave: trim the first 2 s.",
+   "shipped": [
+    0.0,
+    10.0
+   ],
+   "source": "refs2/US6-1-freesound438109.mp3"
+  },
+  "ww2/air-50.m4a": {
+   "in": 11.5,
+   "out": 30.0,
+   "verdict": "trim",
+   "note": "Dave: needs a significant trim off the beginning. Start set where the level rises, at 11.5 s.",
+   "shipped": [
+    0.0,
+    30.0
+   ],
+   "source": "refs7/A3-1-commonsrepublic-p-47d-thunderbolt-ilyushin-il-2.mp3"
+  },
+  "ww2/volley-25.m4a": {
+   "in": 1.5,
+   "out": 11.5,
+   "verdict": "trim",
+   "note": "Dave: trim 1.5 s.",
+   "shipped": [
+    0.0,
+    10.0
+   ],
+   "source": "refs7/JP1-8-freesound438582.mp3"
+  },
+  "ww2/wheels-2.m4a": {
+   "in": 2.0,
+   "out": 12.0,
+   "verdict": "trim",
+   "note": "Dave: trim the first 2 s.",
+   "shipped": [
+    0.0,
+    10.0
+   ],
+   "source": "refs2/US6-3-freesound438098.mp3"
+  },
+  "ww2/transport-12.m4a": {
+   "verdict": "edit",
+   "note": "Dave: suppress the nervous crowd laughter heard just as the aircraft passes. Not a trim: the laughter is under the pass.",
+   "source": "refs2/A4-2-freesound103439.mp3"
+  }
+ }
+}

@@ -336,5 +336,39 @@
   "gainDb": 0.1,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "volley-6.m4a",
+  "cue": "volley",
+  "equipment": "Civil War re-enactment battle, rifle-musket fire",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_battle_-_clip_3.ogv",
+  "title": "File:Civil War reenactment battle - clip 3.ogv",
+  "author": "Ixfd64",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-7.m4a",
+  "cue": "volley",
+  "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
+  "title": "File:Civil War reenactment - battle 4.ogv",
+  "author": "Ixfd64",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]
