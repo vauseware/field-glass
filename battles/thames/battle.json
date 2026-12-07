@@ -2186,7 +2186,7 @@
    "t": "13:45",
    "title": "The Thames, 5 October 1813",
    "text": "Perry beat the British squadron on Lake Erie on 10 September, and Procter left Sandwich on the 27th to fall back up the Thames. Harrison followed from Sandwich on 2 October with about 3,500 men. This morning the Americans took the boats that carried the 41st's spare ammunition, so the men have only what is in their pouches, and by noon the whole army was over the river at Arnold's Mill. At one o'clock the 41st, marching for Moraviantown, was within two miles of the village. It has halted on the road in a beech wood, the men sitting on logs. Harrison has caught Procter. The question is whether the 41st and Tecumseh's warriors can stop him here.",
-   "narration": "Perry having beaten the British squadron upon Lake Erie on the tenth of September, Procter left Sandwich on the twenty-seventh to fall back up the Thames; and Harrison followed from Sandwich on the second of October with about three thousand five hundred men. That morning the Americans took the boats that carried the spare ammunition of the Forty-first, so that the men had only what was in their pouches; and by noon the whole army was over the river at Arnold's Mill. At one o'clock the Forty-first, marching for Moraviantown, was within two miles of the village. It halted upon the road in a beech wood, the men sitting upon logs. Harrison had come up with Procter; and it was now to be tried whether the Forty-first, and the warriors of Tecumseh, could stop him there.",
+   "narration": "Perry had beaten the British squadron upon Lake Erie; and Procter, falling back up the Thames, had Harrison behind him with about three thousand five hundred men. That morning the Americans took the boats that carried the spare ammunition of the Forty-first, so that the men had only what was in their pouches. At one o'clock the Forty-first halted upon the road in a beech wood, within two miles of Moraviantown, the men sitting upon logs. Harrison had caught them.",
    "at": [
     0,
     0
@@ -2198,7 +2198,7 @@
    "t": "14:00",
    "title": "Across the road",
    "text": "Stragglers from the boats say the enemy is within a mile with many horse. The 41st is ordered to form across the road and does so in confusion: a front line of something under 200 men in open order, from the river to the small swamp, the light company on its right; and the grenadiers and part of No. 1 company 200 yards back, the men behind trees, under Warburton. One 6-pounder stands on the road. The adjutant's state gives the 41st 367 of all ranks. Tecumseh's warriors hold the neck between the small swamp and the great one, about 500 by the modern count and over a thousand by Harrison's. They will wait two hours.",
-   "narration": "Stragglers from the boats reported the Americans within a mile, with many horse. The Forty-first was ordered to form across the road, and did so in confusion: a front line of something under two hundred men in open order, from the river to the small swamp, with the light company upon its right; and, two hundred yards back, the grenadiers and part of Number One company, the men behind trees, under Warburton. One six-pounder stood upon the road. The adjutant's state gave the Forty-first three hundred and sixty-seven of all ranks. Tecumseh's warriors held the neck between the small swamp and the great one; about five hundred by the modern count, and over a thousand by Harrison's. They waited there two hours.",
+   "narration": "Stragglers from the boats brought word that the Americans were within a mile, with many horse. The Forty-first was ordered to form across the road, and did so in confusion: a front line of something under two hundred men in open order, from the river to the small swamp; and a second line two hundred yards back, under Warburton, the men behind trees. One six-pounder stood upon the road. Upon their right, Tecumseh's warriors held the neck between the small swamp and the great one; and there they waited two hours.",
    "at": [
     300,
     -150
@@ -2210,7 +2210,7 @@
    "t": "14:50",
    "title": "The Kentuckians come up",
    "text": "Johnson's advance takes a British waggoner, who says the enemy is formed about 300 yards ahead. Johnson and Maj. Suggett's spies go forward to look, and the mounted regiment halts and forms in order of battle between the river and the first swamp. Harrison comes up. Behind on the road comes the rest of his army: Governor Isaac Shelby's Kentucky volunteers and a detachment of the 27th U.S. Infantry. The whole army, the mounted regiment with it, was by his letter an aggregate something above three thousand; McAfee, who was there, put it at less than 2,500.",
-   "narration": "Johnson's advance took a British waggoner, who said that the British were formed about three hundred yards ahead. Johnson and Major Suggett's spies went forward to look, and the mounted regiment halted and formed in order of battle between the river and the first swamp. Harrison came up; and behind, upon the road, came the rest of his army, Governor Isaac Shelby's Kentucky volunteers and a detachment of the Twenty-seventh United States Infantry. The whole army, the mounted regiment with it, was by his letter an aggregate something above three thousand; McAfee, who was there, put it at less than two thousand five hundred.",
+   "narration": "Johnson's mounted Kentucky volunteers came up first, and took a British waggoner, who said the British were formed about three hundred yards ahead. Johnson went forward to look, and his regiment formed between the river and the first swamp. Behind it, upon the road, came Harrison, with Governor Isaac Shelby's Kentucky volunteers and a detachment of the Twenty-seventh.",
    "at": [
     -350,
     -400
@@ -2222,8 +2222,7 @@
    "t": "15:10",
    "title": "Harrison's order of battle",
    "text": "Trotter's brigade of five hundred forms the front line, its right on the road and its left over the small swamp; King's brigade stands 150 yards behind it, and Chiles's waits in the road as the reserve. Desha's division, Caldwell's and Allen's brigades and Simrall's regiment, is bent back on the left to face the great swamp, and Shelby takes post at the angle. Col. Paul's 27th, about 120 regulars, takes the narrow strip between the road and the river. Maj. Wood's two 6-pounders come up the road; Harrison has no use for them.",
-   "narration": "Trotter's brigade of five hundred formed the front line, its right upon the road and its left over the small swamp; King's brigade stood a hundred and fifty yards behind it, whilst Chiles's waited in the road as the reserve. Desha's division, being Caldwell's and Allen's brigades and Simrall's regiment, was bent back upon the left to face the great swamp, and Shelby took post at the angle. Colonel Paul's Twenty-seventh, about a hundred and twenty regulars, took the narrow strip between the road and the river. Major Wood's two six-pounders came up the road; but Harrison had no use for them.",
-   "joined": true,
+   "narration": "Harrison drew up his infantry in lines: Trotter's brigade in front, King's a hundred and fifty yards behind it, and Chiles's in reserve upon the road; with Desha's division bent back upon the left to face the great swamp, and Shelby at the angle. Colonel Paul's regulars took the narrow strip by the river. Major Wood's two six-pounders came up the road; but Harrison had no use for them.",
    "at": [
     -300,
     -250
@@ -2235,7 +2234,7 @@
    "t": "15:45",
    "title": "A change of plan",
    "text": "Maj. Wood reports the British drawn up in open order. Harrison gives up turning the warriors' right and orders the mounted regiment to charge the British line: 'The American backwoodsmen ride better in the woods than any other people.' Johnson said in 1834 that the charge was his own request. He finds room between the river and the swamp for one battalion only. His brother James takes the 1st Battalion at the British in four columns, and Johnson takes the 2nd through the small swamp against the warriors.",
-   "narration": "Major Wood reported the British drawn up in open order; whereupon Harrison gave up turning the warriors' right, and ordered the mounted regiment to charge the British line, for 'the American backwoodsmen ride better in the woods than any other people.' Johnson said in eighteen thirty-four that the charge was his own request. He found room between the river and the swamp for one battalion only. His brother James took the First Battalion at the British in four columns; and Johnson the Second, through the small swamp, against the warriors.",
+   "narration": "Then Major Wood reported the British drawn up in open order; and upon that report Harrison gave up his plan, and ordered the mounted regiment to charge the British line. \"The American backwoodsmen,\" he wrote, \"ride better in the woods than any other people.\"",
    "at": [
     50,
     -230
@@ -2247,8 +2246,7 @@
    "t": "16:00",
    "title": "The charge",
    "text": "A few minutes before four Tecumseh passes along the British line and presses each officer's hand. About four o'clock the bugles sound. The 1st Battalion takes a distant volley and the horses at the heads of the columns recoil; a second volley; then the columns get moving and go through the front line. It falls back on the second line, which fires an irregular volley, and before a third round can be fired the horsemen break through its left. 'In one minute the contest in front was over,' Harrison wrote.",
-   "narration": "A few minutes before four, Tecumseh passed along the British line, and pressed the hand of each officer. About four o'clock the bugles sounded. The First Battalion received a distant volley, and the horses at the heads of the columns recoiled; then a second volley; then the columns got in motion, and went through the front line. It fell back upon the second line, which fired an irregular volley; and before a third round could be fired, the horsemen broke through its left. 'In one minute,' Harrison wrote, 'the contest in front was over.'",
-   "joined": true,
+   "narration": "A few minutes before four, Tecumseh passed along the British line, and pressed the hand of each officer. Between the river and the swamp there was room for one battalion only: Johnson's brother James took the First at the British in four columns, whilst Johnson led the Second against the warriors. About four o'clock the bugles sounded. The First Battalion took a volley, and a second; then the columns got in motion, and went through the front line, and through the second before it could fire a third round. \"In one minute,\" Harrison wrote, \"the contest in front was over.\"",
    "at": [
     330,
     -260
@@ -2261,7 +2259,7 @@
    "t": "16:02",
    "title": "The Forlorn Hope",
    "text": "On the left Johnson rides ahead of the 2nd Battalion along the neck between the swamps with twenty men, William Whitley among them. The warriors hold their fire till the heads of the columns are within a few paces. The advance is nearly all cut down, fifteen of the twenty by the park's count, and Johnson is hit in the hip and thigh. He orders his men to dismount and fight on foot.",
-   "narration": "Upon the left, Johnson rode ahead of the Second Battalion along the neck between the swamps with twenty men, William Whitley among them. The warriors held their fire till the heads of the columns were within a few paces. The advance was nearly all cut down, fifteen of the twenty by the park's count, and Johnson was hit in the hip and thigh; whereupon he ordered his men to dismount and fight on foot.",
+   "narration": "Upon the left, Johnson rode ahead along the neck with twenty men. The warriors held their fire till the riders were within a few paces; then the advance was nearly all cut down, and Johnson was hit. He ordered his men to dismount, and fight on foot.",
    "at": [
     120,
     -110
@@ -2273,8 +2271,7 @@
    "t": "16:04",
    "title": "The 41st lays down its arms",
    "text": "The horsemen wheel and fire into the rear of the British lines, and the 41st lays down its arms. The gun is taken without firing: loaded and laid, Procter wrote, without a single round of ammunition, by Richardson. Three Americans are wounded here. Procter, behind the second line, rode off with his staff and the dragoons at the very start of the action; he wrote that he tried to rally the men first. About fifty get away through the wood, with Lt. Bullock the only officer among them. The 41st has not stopped Harrison. Tecumseh's warriors fight on without it.",
-   "narration": "The horsemen wheeled, and fired into the rear of the British lines; and the Forty-first laid down its arms. The gun was taken without firing; loaded and laid, as Procter wrote, but by Richardson's account without a single round of ammunition. Three Americans were wounded here. Procter, who stood behind the second line, rode off with his staff and the dragoons at the very start of the action; though he wrote that he first tried to rally the men. About fifty got away through the wood, with Lieutenant Bullock the only officer among them. The Forty-first had not stopped Harrison; the warriors of Tecumseh fought on without it.",
-   "joined": true,
+   "narration": "The horsemen wheeled, and fired into the rear of the British lines; and the Forty-first laid down its arms. The gun upon the road was taken without firing. Procter, behind the second line, had ridden off with his staff and the dragoons at the very start of the action. About fifty men got away through the wood, with Lieutenant Bullock the only officer among them. Tecumseh's warriors fought on alone.",
    "at": [
     491,
     -230
@@ -2286,7 +2283,7 @@
    "t": "16:12",
    "title": "Tecumseh falls",
    "text": "On the neck a fierce fight goes on for seven or eight minutes. Shelby sends up part of Donaldson's regiment, and the warriors further right come forward against the angle and for a moment make an impression on it. Then Tecumseh is killed, at the point Johnson charged, and the left of the warriors' line gives way into the great swamp. Who killed him is not known: Johnson, Whitley and Pte. David King each have a claim. Nor is the place he fell; Lossing's guide in 1860 refused to show him the spot.",
-   "narration": "Upon the neck a fierce fight went on for the space of seven or eight minutes. Shelby sent up part of Donaldson's regiment; and the warriors further right came forward against the angle, and for a moment made an impression upon it. Then Tecumseh was killed, at the point Johnson had charged, and the left of the warriors' line gave way into the great swamp. Who killed him is not known; Johnson, Whitley and Private David King each have a claim. Nor is the place he fell; Lossing's guide in eighteen sixty refused to show him the spot.",
+   "narration": "Upon the neck a fierce fight went on for seven or eight minutes; and the warriors further right came forward against the angle of Shelby's line, and for a moment made an impression upon it. Then Tecumseh was killed, at the point Johnson had charged; and the left of the warriors' line gave way into the great swamp. Who killed him is not known.",
    "at": [
     60,
     -90
@@ -2298,8 +2295,7 @@
    "t": "16:15",
    "title": "The fight along the swamp",
    "text": "Maj. Thompson takes command of the 2nd Battalion; Johnson has been carried off. A scattering, running fire goes on along the swamp in front of Desha's division, with occasional remissions, for nearly half an hour, as Oshawahnah's warriors hold its edge. Shelby orders Simrall's regiment up on their right and King's brigade up to the front line; neither arrives before the warriors go. On the British right the light company, cut off, tries to get away through the wood, comes out on the road, sees the prisoners and the horsemen coming back, and about twenty of them give up to Shelby.",
-   "narration": "Johnson having been carried off, Major Thompson took command of the Second Battalion. A scattering, running fire went on along the swamp in front of Desha's division, with occasional remissions, for nearly half an hour, whilst Oshawahnah's warriors held its edge. Shelby ordered Simrall's regiment up upon their right, and King's brigade up to the front line; but neither arrived before the warriors went. Upon the British right the light company, being cut off, tried to get away through the wood; it came out upon the road, saw the prisoners and the horsemen coming back, and about twenty of them gave themselves up to Shelby.",
-   "joined": true,
+   "narration": "Along the great swamp Oshawahnah's warriors held the edge for nearly half an hour, with a scattering, running fire upon Desha's division. Shelby ordered Simrall's regiment and King's brigade up; but neither arrived before the warriors went. The British light company, cut off in the wood, came out upon the road, saw the prisoners, and gave itself up.",
    "at": [
     -150,
     -20
@@ -2311,8 +2307,7 @@
    "t": "16:30",
    "title": "After Procter",
    "text": "At fully half past four, by Young, Maj. Payne and about sixty men ride after Procter. They go six miles past Moraviantown, and a few go on till dark and take Procter's carriage and his papers. Procter himself escapes, in Harrison's words by the fleetness of his horse. Six brass guns are taken at the head of the town, three of them trophies of Saratoga and Yorktown that Hull had given up at Detroit.",
-   "narration": "At fully half past four, by Young's account, Major Payne and about sixty men rode after Procter. They went six miles past Moraviantown, and a few went on till dark, and took Procter's carriage and his papers; but Procter himself escaped, in Harrison's words, by the fleetness of his horse. Six brass guns were taken at the head of the town; three of them trophies of Saratoga and Yorktown, which Hull had given up at Detroit.",
-   "joined": true,
+   "narration": "Major Payne and about sixty men rode after Procter, six miles past Moraviantown; and a few went on till dark, and took his carriage and his papers. But Procter himself escaped, in Harrison's words, by the fleetness of his horse. At the head of the town lay six brass guns; three of them trophies of Saratoga and Yorktown, which Hull had given up at Detroit.",
    "at": [
     851,
     150
@@ -2325,7 +2320,7 @@
    "t": "16:50",
    "title": "The field at dusk",
    "text": "Harrison counts 12 British killed and 22 wounded, 601 regulars taken with those caught in the boats and the pursuit, and 33 warriors found upon the ground; his own loss 7 killed and 22 wounded, five of whom have since died. McAfee gives the mounted regiment alone 17 killed and 30 wounded. Moraviantown is burnt on the 7th, and Procter is court-martialled. Tecumseh's confederacy ends with him.",
-   "narration": "Harrison counted twelve British killed and twenty-two wounded; six hundred and one regulars taken, with those caught in the boats and in the pursuit; and thirty-three warriors found upon the ground. His own loss was seven killed and twenty-two wounded, five of whom had since died. McAfee gave the mounted regiment alone seventeen killed and thirty wounded. Moraviantown was burnt on the seventh, and Procter was court-martialled. Tecumseh's confederacy ended with him.",
+   "narration": "Six hundred and one regulars were taken, by Harrison's count. Procter was court-martialled, and Moraviantown was burnt two days after the battle. Tecumseh's confederacy, which had fought on when the Forty-first laid down its arms, ended with him.",
    "at": [
     0,
     -100
