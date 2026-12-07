@@ -54,7 +54,7 @@
       },
       "voiceId": "uMlz4guteyEGHqo7WDtD",
       "filter": "asplit[x][s];[s]bandpass=f=3400:width_type=q:w=4,asplit[b1][b2];[b1]aeval=-val(0):c=same[n1];[b2]acompressor=threshold=0.0355:ratio=20:attack=1:release=50:knee=2:detection=rms[bc];[x][n1][bc]amix=inputs=3:normalize=0,acrossover=split=6000:order=4th[lo][hi];[hi]acompressor=threshold=0.00794:ratio=6:attack=1:release=50:knee=2:detection=rms[hc];[lo][hc]amix=inputs=2:normalize=0",
-      "pace": { "perChar": 0.06535, "edges": 0.47 }
+      "pace": { "perChar": 0.06698, "edges": 0.44 }
     },
     "ww1": {
       "wars": [
