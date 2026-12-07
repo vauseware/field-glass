@@ -2684,8 +2684,8 @@
   {
    "t": "12:30",
    "title": "Two armies on the Salisbury road",
-   "text": "At dawn Lee's Legion and Campbell's riflemen met Tarleton at New Garden Meeting House, four miles to the south-west, and fell back fighting. Greene's 4,400 men wait in three lines astride the road. Cornwallis's 1,900 regulars come on without breakfast.",
-   "narration": "At dawn Lee's Legion and Campbell's riflemen had met Tarleton at New Garden Meeting House, four miles to the south-west, and fallen back fighting. Greene's four thousand four hundred men waited in three lines astride the road, whilst Cornwallis's nineteen hundred regulars came on without breakfast.",
+   "text": "At dawn Lee's Legion and Campbell's riflemen met Tarleton at New Garden Meeting House, four miles to the south-west, and fell back fighting. Greene's 4,400 men wait in three lines astride the road. Cornwallis's 1,900 regulars come on without breakfast. He has fewer than half Greene's numbers and means to attack all the same. The question is whether so small an army can win the field, and what will be left of it if it does.",
+   "narration": "At dawn Lee's Legion and Campbell's riflemen had met Tarleton at New Garden Meeting House, four miles to the south-west, and fallen back fighting. Greene's four thousand four hundred men waited in three lines astride the road, whilst Cornwallis's nineteen hundred regulars came on without breakfast; fewer than half Greene's numbers, and resolved to attack him notwithstanding. It remained to be seen whether so small an army could carry the field, and what would be left of it when it had.",
    "at": [
     -500,
     -150
@@ -2783,8 +2783,8 @@
   {
    "t": "15:21",
    "title": "Greene decides",
-   "text": "The 71st and the 23rd come up into the clearing and Webster drives at Hawes again. With his left broken and the British gaining on his right, Greene orders a retreat. Green's Virginians cover it. The four guns, their horses dead, are left behind.",
-   "narration": "The Seventy-first and the Twenty-third came up into the clearing, and Webster drove at Hawes once more. His left being broken, and the British gaining upon his right, Greene ordered a retreat, which Green's Virginians covered; and the four guns, their horses dead, were left behind.",
+   "text": "The 71st and the 23rd come up into the clearing and Webster drives at Hawes again. With his left broken and the British gaining on his right, Greene orders a retreat. Green's Virginians cover it. The four guns, their horses dead, are left behind. The field is Cornwallis's; what it has cost him is still to count.",
+   "narration": "The Seventy-first and the Twenty-third came up into the clearing, and Webster drove at Hawes once more. His left being broken, and the British gaining upon his right, Greene ordered a retreat, which Green's Virginians covered; and the four guns, their horses dead, were left behind. The field was Cornwallis's; what it had cost him was yet to be counted.",
    "at": [
     820,
     320
@@ -2794,8 +2794,8 @@
   {
    "t": "15:40",
    "title": "Another such victory",
-   "text": "The Americans go north by the Reedy Fork road and are followed only three miles. Cornwallis holds the field with 532 men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rains all night on the wounded. Greene lost 79 killed and 185 wounded; most of the militia went home.",
-   "narration": "The Americans went north by the Reedy Fork road, and were followed only three miles. Cornwallis held the field with five hundred and thirty-two men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rained all night on the wounded. Greene lost seventy-nine killed and a hundred and eighty-five wounded; most of the militia went home.",
+   "text": "The Americans go north by the Reedy Fork road and are followed only three miles. Greene lost 79 killed and 185 wounded; most of the militia went home. Cornwallis holds the field with 532 men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rains all night on the wounded. He has won the field and cannot stay in it: he marches for Wilmington, then Virginia.",
+   "narration": "The Americans went north by the Reedy Fork road, and were followed only three miles. Greene lost seventy-nine killed and a hundred and eighty-five wounded; most of the militia went home. Cornwallis held the field with five hundred and thirty-two men killed, wounded or missing, a quarter of his army, the Guards nearly half. It rained all night on the wounded. He had won the field, and could not stay in it; he marched for Wilmington, and thence for Virginia.",
    "at": [
     850,
     600
