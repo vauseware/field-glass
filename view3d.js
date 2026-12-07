@@ -9,12 +9,14 @@
 // shows, without units. app.js draws the names itself, upright, at the points `project` gives it.
 //
 // The 2D camera still decides everything: Follow, the opening shot and a drag move `cam`, and the 3D camera looks at the
-// same point from the same distance, tilted south of overhead by `amount` (0 overhead, 1 the full tilt).
+// same point from the same distance, tilted south of overhead by `amount` (0 overhead, 1 the full tilt). Where that
+// view would look past the map's edge, the 3D camera stands at the nearest place that keeps the map over the whole
+// window (sim.js tiltFit, docs/adr/0030-tilted-view-keeps-to-the-map.md).
 //
 // Quality steps down, never up, when frames run slower than 30 a second for a while: first fewer block sides and a
 // plainer pixel ratio, then canvases of half the side.
 import * as THREE from './vendor/three/three.module.min.js';
-import { terrainGrid, inZone } from './sim.js';
+import { terrainGrid, inZone, tiltFit } from './sim.js';
 
 THREE.ColorManagement.enabled = false; // the canvases hold display colours; pass them through untouched
 
@@ -95,7 +97,9 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setIndex(idx); geo.computeVertexNormals();
 
-  // The table's edge: a wall from the ground's rim down, so the field reads as a slab and not a floating sheet.
+  // The table's edge: a wall from the ground's rim down, so the field reads as a slab and not a floating sheet. It shows
+  // only while the view tilts: at the full tilt the camera keeps to the map. `low` and `high` are the rim's heights.
+  let low = Infinity, high = -Infinity;
   {
     const rim = [], v = [], ix = [], deep = -0.03 * E;
     for (let j = 0; j <= nx; j++) rim.push(j);
@@ -103,6 +107,7 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
     for (let j = nx - 1; j >= 0; j--) rim.push(ny * (nx + 1) + j);
     for (let i = ny - 1; i >= 0; i--) rim.push(i * (nx + 1));
     rim.forEach((r, k) => {
+      low = Math.min(low, G[r]); high = Math.max(high, G[r]);
       v.push(pos[r * 3], pos[r * 3 + 1], pos[r * 3 + 2], pos[r * 3], deep, pos[r * 3 + 2]);
       if (k) ix.push(2 * k - 2, 2 * k - 1, 2 * k, 2 * k, 2 * k - 1, 2 * k + 1);
     });
@@ -138,9 +143,18 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
   setLevel(0);
 
   let ty = null; // the height the camera looks at, eased so a pan over a ridge does not bob the view
+  let seen = null, tilted = 0, angle = 0; // the camera the view last showed, how far it had tilted (0 to 1) and by what angle
   const corner = new THREE.Vector3(), W2 = new THREE.Vector2();
+  // The camera the view shows for the 2D camera `c`: as the view tilts it gives way to the nearest one that keeps to the
+  // map, half a ground cell inside the edge, and at the full tilt it is that one.
+  const fit = c => {
+    const f = tiltFit(c, W2.x, W2.y, E, { a: angle, fov: (FOV * Math.PI) / 180, look: ty, lo: low, hi: high, inset: E / 512 }), mix = (p, q) => p + (q - p) * tilted;
+    return { x: mix(c.x, f.x), y: mix(c.y, f.y), zoom: Math.exp(mix(Math.log(c.zoom), Math.log(f.zoom))) };
+  };
   return {
-    get size() { return size; }, get level() { return level; }, ctx,
+    get size() { return size; }, get level() { return level; }, get cam() { return seen; }, ctx,
+    // What `fit` gives as the view now stands, for a drag or a zoom to start from what the viewer sees.
+    fit: c => (seen ? fit(c) : c),
     // Point the 3D camera where the 2D camera `cam` looks, and return the camera the three canvases are drawn with.
     aim(cam, W, H, amount, dt) {
       slow = dt > 1 / 30 ? slow + 1 : Math.max(0, slow - 2); // two seconds' worth of slow frames, not one hitch
@@ -148,8 +162,11 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
       renderer.getSize(W2);
       if (W2.x !== W || W2.y !== H) renderer.setSize(W, H, false);
       W2.set(W, H);
-      const d = H / cam.zoom / (2 * Math.tan((FOV * Math.PI) / 360)), a = (amount * tilt * Math.PI) / 180, h = height(cam.x, cam.y);
+      const a = (amount * tilt * Math.PI) / 180, h = seen ? height(seen.x, seen.y) : height(cam.x, cam.y);
       ty = ty == null ? h : ty + (h - ty) * Math.min(1, dt * 2);
+      tilted = amount; angle = a;
+      cam = seen = fit(cam);
+      const d = H / cam.zoom / (2 * Math.tan((FOV * Math.PI) / 360));
       camera.aspect = W / H; camera.near = d / 40; camera.far = d * 12; camera.updateProjectionMatrix();
       camera.position.set(cam.x, ty + d * Math.cos(a), -cam.y + d * Math.sin(a));
       camera.lookAt(cam.x, ty, -cam.y); camera.updateMatrixWorld();

@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
   captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
@@ -204,6 +204,38 @@ assert.ok(Math.abs(camA.x - 100) < 0.01 && Math.abs(camA.zoom - 2) < 0.001, 'and
 const camB = { x: 0, y: 0, zoom: 1 }, camC = { x: 0, y: 0, zoom: 1 }, stiff = {}, soft = {};
 for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1 / 60, 6); easeCam(soft, camC, { x: 100, y: 0, zoom: 1 }, 1 / 60); }
 assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
+
+// Immersive mode's tilted view keeps to the map (ADR-0030). `seen` casts the view's four corner rays, as the 3D camera
+// does, and gives where each lands on a level: [east, north] in metres.
+const DEG = Math.PI / 180, LAP = [1536, 830], TILT = { a: 50 * DEG, fov: 30 * DEG };
+const seen = (c, [W, H], { a, fov, look = 0 }, level) => {
+  const T = Math.tan(fov / 2), d = H / c.zoom / (2 * T), eye = [c.x, c.y - d * Math.sin(a), look + d * Math.cos(a)];
+  const fwd = [0, Math.sin(a), -Math.cos(a)], right = [1, 0, 0], up = [0, Math.cos(a), Math.sin(a)];
+  return [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
+    const ray = fwd.map((f, i) => f + sx * (W / H) * T * right[i] + sy * T * up[i]), k = (eye[2] - level) / -ray[2];
+    return [eye[0] + ray[0] * k, eye[1] + ray[1] * k];
+  });
+};
+const onMap = (c, win, o, E, levels = [0]) => levels.every(l => seen(c, win, o, l).every(([x, y]) => Math.abs(x) <= E / 2 + 1e-6 && Math.abs(y) <= E / 2 + 1e-6));
+const whole = { x: 0, y: 0, zoom: 830 / 2000 }, close = { x: 120, y: -80, zoom: 5 };
+assert.ok(!onMap(whole, LAP, TILT, 2000), 'tilted, a camera that shows the whole map looks past its edge');
+const fitted = tiltFit(whole, ...LAP, 2000, TILT), reach = Math.max(...seen(fitted, LAP, TILT, 0).map(([x]) => x));
+assert.ok(onMap(fitted, LAP, TILT, 2000) && fitted.zoom > whole.zoom, `tiltFit moves it closer until the view keeps to the map (zoom ${whole.zoom.toFixed(3)} to ${fitted.zoom.toFixed(3)})`);
+assert.ok(Math.abs(reach - 1000) < 0.01, `and no closer than that: the far edge spans the map (${reach.toFixed(2)} m of 1000)`);
+assert.deepEqual(tiltFit(close, ...LAP, 2000, TILT), close, 'a camera whose view is on the map stays as it is');
+assert.deepEqual(tiltFit(fitted, ...LAP, 2000, TILT), fitted, 'and so does one already fitted');
+for (const [x, y] of [[990, 990], [-990, -990], [990, -990], [-990, 990], [0, 990], [-990, 0]]) {
+  const c = tiltFit({ x, y, zoom: 5 }, ...LAP, 2000, TILT);
+  assert.ok(c.zoom === 5 && onMap(c, LAP, TILT, 2000), `a close camera at the map's edge (${x}, ${y}) is slid onto the map and comes no closer`);
+}
+const tall = tiltFit(whole, 600, 900, 2000, TILT);
+assert.ok(onMap(tall, [600, 900], TILT, 2000) && Math.max(...seen(tall, [600, 900], TILT, 0).map(([, y]) => y)) - Math.min(...seen(tall, [600, 900], TILT, 0).map(([, y]) => y)) > 1999.9, 'in a tall window the depth of the view sets the distance');
+const flatFit = tiltFit(whole, ...LAP, 2000, { a: 0, fov: 30 * DEG });
+assert.ok(Math.abs(flatFit.zoom - 1536 / 2000) < 1e-6, 'overhead it is the map filling the window');
+const hilly = { ...TILT, look: 150, lo: 0, hi: 240 }, onHill = tiltFit(whole, ...LAP, 2000, hilly);
+assert.ok(onMap(onHill, LAP, hilly, 2000, [0, 240]) && onHill.zoom > fitted.zoom, 'over a rim that rises and falls the view is over the map at the lowest and at the highest rim, so it comes closer still');
+assert.ok(onMap(tiltFit(whole, ...LAP, 2000, { ...TILT, inset: 10 }), LAP, TILT, 1980), 'an inset keeps the view that far inside the edge');
+assert.equal(tiltFit({ x: 0, y: 0, zoom: 12 }, ...LAP, 40, TILT).zoom, 12, 'a camera as close as the app allows is never moved closer');
 
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
 const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
