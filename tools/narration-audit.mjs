@@ -6,6 +6,7 @@
 //   npm run audit:narration -- --fit [ids]       only whether each line fits its chapter; tools/narrate.py runs this before it spends
 //   npm run audit:narration -- --budget [ids]    each chapter's time on screen and the characters a script may run to
 //   npm run audit:narration -- --join [ids]      each line that does not fit, joined with the chapter before or after it
+//   npm run audit:narration -- --lint [ids]      spoken-script hygiene: map/source leaks, formula tags, pre-metric units, voice rules
 //
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
@@ -21,7 +22,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { normalizeBattle, defaultSpeed, chapterSeconds } from '../sim.js';
-import { spokenHash } from './narration-check.mjs';
+import { spokenHash, lintNarration } from './narration-check.mjs';
 
 const config = JSON.parse(readFileSync('narration.json', 'utf8'));
 const A = config.audit, enc = config.encoding;
@@ -31,10 +32,24 @@ const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 const RATE = 44100, db = x => 20 * Math.log10(Math.max(x, 1e-12));
 
 const args = process.argv.slice(2), fitOnly = args.includes('--fit'), budget = args.includes('--budget') || args.includes('--join');
-const join = args.includes('--join');
+const join = args.includes('--join'), lintOnly = args.includes('--lint');
 const named = args.filter(a => !a.startsWith('--'));
 const unknown = named.filter(id => !index.some(e => e.id === id));
 if (unknown.length) { console.error(`Not in battles/index.json: ${unknown.join(', ')}`); process.exit(2); }
+
+if (lintOnly) {
+  const targets = named.length ? index.filter(e => named.includes(e.id)) : index;
+  let bad = 0;
+  for (const e of targets) {
+    const raw = JSON.parse(readFileSync(`battles/${e.id}/battle.json`, 'utf8'));
+    const probs = lintNarration(raw, e.war);
+    for (const p of probs) console.log(`  ! ${e.id}: ${p}`);
+    bad += probs.length;
+  }
+  if (bad) { console.log(`\nnarration lint: ${bad} finding(s) in ${targets.length} battle(s)`); process.exit(1); }
+  console.log(`narration lint: ok (${targets.length} battle(s))`);
+  process.exit(0);
+}
 
 // ---------- one file ----------
 

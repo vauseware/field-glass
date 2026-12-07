@@ -94,86 +94,98 @@ Wars, real recordings only, covers battlefield sound and is not changed by this.
 
 ## Period scripts
 
-The panel keeps `text` as it is: modern, plain, exact. Each event gains a `narration` field, the
-same chapter rewritten to be spoken in the prose of its war. The narrator reads `narration`.
+The panel keeps `text` as the reference record: modern, plain, exact, with full orders of battle,
+yardages, casualty returns and source or map caveats for readers who pause to study the field. Each
+event's `narration` field is the spoken documentary script the narrator reads aloud while the viewer
+watches the map.
 
 | Era | Written like | Marks of the style |
 |---|---|---|
-| Revolution and 1812 | An officer's letter or dispatch of the time. | Past tense. Long balanced sentences joined by semicolons. "Upon", "whilst", "the space of half an hour", "came on". Formal and courteous. |
-| Civil War | An official report, or a veteran's memoir. | Past tense. "The command moved forward at daylight." "Posted", "commenced", "the fire lifted". Grave and plain. |
-| World War I | A staff communiqué or a 1918 correspondent's dispatch. | Past tense. Restrained and exact. "The infantry had exhausted its rockets." |
+| Revolution and 1812 | An officer's letter or dispatch of the time. | Past tense. Balanced sentences with semicolons, "upon", "whilst", "came on". Formal and courteous, never arch or museum-stiff. |
+| Civil War | A weathered veteran remembering the fight years later. | Past tense, unhurried, grave and plain. Understated short sentences after measured setups; lived-in period diction ("posted", "carried", "struck down", "fell out by the way", "lay upon their arms"). |
+| World War I | A staff communiqué or a 1918 correspondent's dispatch. | Past tense. Restrained, exact and spare. "The infantry had exhausted its rockets." |
 | World War II | Newsreel and radio copy. | Present tense. Short clipped sentences, the place or hour first. "Nine o'clock on Omaha." |
 
 Rules for every script:
 
-- **Same facts.** Every name, number, time, place and unit in `text` is in `narration`, and nothing
-  is added: no rank, adjective of praise, quotation or detail the research note lacks.
-- **A brief chapter says less.** A chapter whose script is cut to fit its time on screen (see The
-  line and its chapter), or cut so its story ends on more than figures (below), carries
-  `"brief": true`. Its script may leave facts out, because the panel
-  still shows them. It may not add one.
-- **Third person.** The narrator was not there. No "I" or "we", in any war.
-- **No side taken in words.** "The British", "the Germans", as `text` has them. No "the enemy", no
-  period slang or slurs for either side, no cheering.
+- **Grounded in the battle's record.** Every name, number, time and place in `narration` must come
+  from the battle's own data (`text`, `units`, `sides`, `outcome` or the battle's research note and
+  sources). Nothing is invented: no new rank, quotation, motive or detail the record lacks. Unlike
+  `text`, `narration` does **not** need to recite every brigade, yardage, casualty table or source
+  caveat. It selects what the listener needs while watching the map move. (`brief: true` is kept
+  for backward compatibility; every chapter is now checked one-way.)
+- **Third person.** The narrator was not there. No "I", "we", "our" or "us" outside quoted speech,
+  in any war.
+- **No side taken in words.** "The British", "the Germans", as `text` has them. No "the enemy"
+  outside quoted speech, no period slang or slurs, no cheering.
 - **Modern spelling, period grammar.** A listener today follows it on one hearing.
-- **Written for the ear.** Numbers, times and units are spelled as spoken: "half past three",
-  "the Sixteenth", "the eighty-eight". This also fixes most of what a speech model misreads.
-- **A story heard once.** Read the scripts in order, as a listener who cannot see the panel and
-  hears them once. They pass three checks:
-  1. **Someone to follow.** One person or unit is named early, comes back in the middle, and is
-     there at or near the end.
-  2. **Clear stakes.** The first two or three lines say what is at risk, as a question the battle
-     answers, and later lines come back to it.
-  3. **An ending that lands.** The last line answers that question, returns to the person or unit
-     followed, or closes on an image or a consequence. It does not end on casualty figures, which
-     the outcome card shows.
-
-  A script may not add a fact, so a check that needs one is fixed in `text` first, from the
-  research note's Story section and with its source. Cutting the closing figures from a last line
-  leaves facts out and adds none, so it is done as a brief chapter is.
+- **Written for the ear.** Numbers, times, units and abbreviations are spelled as spoken: "half past
+  three", "the Sixteenth", "the eighty-eight", never raw codes like `D-1`, `DAK`, `H.L.I.` or
+  `CCR`. Never use metric units (`metres`, `kilometres`) in the Revolution, War of 1812 or Civil
+  War.
+- **No footnotes read aloud.** Never speak map, replay, park, tablet, handbook or Wikipedia caveats
+  in `narration` ("off this map", "the replay draws", "by guesswork", "the park says", "every
+  tablet"). Those belong in `text` or `sources`, never in the narrator's mouth.
+- **Tell a story heard once—and teach why it happened.** The viewer already sees dots moving on the
+  map; `narration` supplies what the map alone cannot show: terrain, dilemma, mistake, surprise,
+  exhaustion and consequence.
+  1. **Open on a dilemma or gamble, not a roster.** Put what is at risk inside the situation itself.
+     Never announce the stakes with bolted-on meta-phrases ("The question was whether...", "The
+     question: can...", "It remained to be seen whether...").
+  2. **Follow one or two real anchors.** Track the commander or unit whose decisions actually drive
+     the scenes—not a name dropped once in chapter 1, once in the middle and once at the end. Keep
+     spoken names to two or three key actors per chapter; `text` and the map hold the full roster.
+  3. **Explain the turns.** One sentence on *why* a line held or broke (a sunken lane worn into a
+     trench, three lines packed too tight to wheel, a twelve-foot bridge under an eighty-foot bluff,
+     a mistaken order) teaches more than six brigade names.
+  4. **Leave casualty tables to the outcome card.** Speak a loss figure only when it *is* the beat
+     of the scene ("more than half were down", "sixty percent of their men").
+  5. **End on an answer, image or consequence.** Close cleanly on what the battle settled or left
+     behind, never on a casualty table or a map-inference caveat.
 - **No longer than its chapter.** `npm run audit:narration -- --budget <id>` gives each chapter's
-  time on screen and the characters that fit it. The script stays inside the `fits` column. Where
-  the chapter has room, the script is about the length of `text`, within a fifth.
+  time on screen and the characters that fit it. Stay inside the `fits` column. Leaner spoken
+  scripts fit without slowing the clock or chaining `joined` chapters.
 
-One chapter in each style, from the current text:
+One chapter in each style:
 
-> **Bunker Hill, the second assault.** General Howe formed his line anew and came on a second
-> time; not now by the beach, but against Knowlton's fence, whilst Pigot marched directly upon the
-> redoubt. For the space of half an hour the lines delivered their volleys against the works, and
-> lost men by it; the Americans returning their fire from behind rails and earth. The gentlemen of
-> Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured to bring
-> down the regiments that had halted there.
+> **Bunker Hill, the second assault (Revolution / 1812).** General Howe formed his line anew and
+> came on a second time; not now by the beach, but against Knowlton's fence, whilst Pigot marched
+> directly upon the redoubt. For the space of half an hour the lines delivered their volleys against
+> the works, and lost men by it; the Americans returning their fire from behind rails and earth. The
+> gentlemen of Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured
+> to bring down the regiments that had halted there.
 
-> **Fort Fisher, the signal.** At three o'clock precisely, by Towle's account, Terry signaled the
-> Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five
-> minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus
-> give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted,
-> Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast
-> Bastion, and Hagood's three hundred and fifty in a commissary bombproof.
+> **Antietam, A. P. Hill comes up (Civil War — weathered veteran).** Having carried the bridge,
+> Burnside's corps took nearly two hours to cross, re-form, and draw fresh ammunition. Those two
+> hours saved Lee's army. Since half past seven that morning, A. P. Hill's division had been on the
+> road from Harpers Ferry—seventeen miles in seven hours, with hundreds falling out by the way. At
+> half past two, his leading brigades came up the Harpers Ferry Road.
 
-> **Cantigny, the morning attacks.** The infantry had exhausted its rockets before dawn, and an
-> attack was expected. Two small counter-attacks, the first at six o'clock and the second at
-> seven, were broken up by artillery and rifle fire. The hospitals report six hundred men wounded
-> in the whole division up to six o'clock. The German guns maintained their fire throughout the
-> day.
+> **Cantigny, the morning attacks (World War I).** The infantry had exhausted its rockets before
+> dawn, and an attack was expected. Two small counter-attacks, the first at six o'clock and the
+> second at seven, were broken up by artillery and rifle fire. The hospitals report six hundred men
+> wounded in the whole division up to six o'clock. The German guns maintained their fire throughout
+> the day.
 
-> **Omaha Beach, F-1 falls.** Nine o'clock on Omaha. L Company of the Sixteenth, down to a hundred
-> and twenty-five men, subdues strongpoint sixty at F-1 and takes thirty-one prisoners. The Third
-> Battalion subdues the draw north-east of Colleville. Strongpoint sixty-one on Fox Green, its
-> eighty-eight knocked out by a swimming tank about ten past seven, is reported lost at five past
-> nine. By half past nine the Sixteenth's First Battalion is at the crest.
+> **Omaha Beach, F-1 falls (World War II).** Nine o'clock on Omaha. L Company of the Sixteenth, down
+> to a hundred and twenty-five men, takes strongpoint sixty at the Fox One draw and thirty-one
+> prisoners. The Third Battalion clears the draw north-east of Colleville. Strongpoint sixty-one on
+> Fox Green, its eighty-eight knocked out by a swimming tank about ten past seven, is reported lost
+> at five past nine. By half past nine the Sixteenth's First Battalion is at the crest.
 
-How the 527 scripts get written:
+How scripts are checked before any audio is generated:
 
-1. Dave edits the four samples above until each sounds right. They become the style guide, kept in
-   `narration.json` beside the voice prompts.
-2. An agent writes `narration` for one battle per era in its `make.py`, from `text`, the style
-   guide and the battle's research note. Dave reads those four battles.
-3. The agent writes the rest, one battle per PR.
-4. `npm run check` compares each `narration` to its `text`: every number, clock time and
-   capitalised name in one must appear in the other, in digits or in words. It lists every
-   mismatch. This catches a dropped or invented fact. It cannot judge style. For a `brief` chapter
-   it checks one way only: every number and name in `narration` is in `text`.
+1. `npm run check` runs `tools/narration-check.mjs` one-way against each battle's record (`text`,
+   `units`, `sides`, `outcome`, `title`, `name`, `place`): every number and capitalised name in
+   `narration` must be grounded there. Omitting rosters, yardages and footnotes from `narration` is
+   allowed; inventing a name or number fails.
+2. `npm run audit:narration -- --lint <id>` checks spoken-script hygiene: map/replay/source leaks,
+   formulaic `"question"` / `"remained to be seen"` tags, metric units in pre-metric wars, raw TTS
+   abbreviations, and first-person or side-taking outside quotes. Every new or rewritten battle must
+   pass `--lint` with zero findings.
+3. `npm run audit:narration -- --fit <id>` checks that every line fits its chapter's time on screen.
+4. Read the battle's `narration` straight through, aloud, without looking at `text`: does it teach
+   why the battle turned, sound natural in its voice, and make you want the next battle?
 
 New battles get `narration` in the Build step of the battle pipeline.
 
@@ -491,6 +503,17 @@ Dave said on 2026-12-04:
     Over Fort Fisher's 20 lines in the new voice it takes 8.0 dB off 3.1 to 3.6 kHz on the "s"
     and 1.9 dB on vowels. The 6 kHz stage stays as item 11 set it. Fort Fisher is re-recorded in
     the new voice.
+
+Dave said on 2026-12-06:
+
+13. Decouple `narration` from reciting `text` one-for-one. `text` keeps the full reference record,
+    rosters, casualty returns and source or map caveats; `narration` tells the battle as a spoken
+    documentary story that teaches why each turn happened, without reading footnotes aloud or
+    bolting on formulaic `"The question was whether..."` tags. The Civil War voice leans further
+    into the weathered Piedmont veteran speaking from memory. `tools/narration-check.mjs` checks
+    one-way grounding against the battle's record, `npm run audit:narration -- --lint <id>` catches
+    ear leaks and formula tags, and Antietam is the first exemplar before rewriting the remaining
+    scripts and generating audio.
 
 ## On ship
 

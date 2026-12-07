@@ -6,7 +6,7 @@ import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime,
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
-import { checkNarration } from './narration-check.mjs';
+import { checkNarration, lintNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -436,25 +436,31 @@ console.log('sim.js: ok');
 }
 console.log('sound.js: ok');
 
-// narration-check.mjs: a script said for the ear passes, and one that drops a fact fails (docs/specs/narration.md, Period scripts).
+// narration-check.mjs: one-way grounding against the battle's record, plus ear-leak lint (docs/specs/narration.md, Period scripts).
 {
-  const said = (text, narration) => checkNarration('battles/no-such-battle', { events: [{ title: 'T', text, narration }] }, 'War of 1812');
+  const said = (text, narration, extra = {}) => checkNarration('battles/no-such-battle', { events: [{ title: 'T', text, narration }], ...extra }, 'War of 1812');
   assert.deepEqual(said('Brock dies on 13 October.', 'Brock died upon the thirteenth of October.'), [], 'a day of the month may be said as an ordinal');
   assert.deepEqual(said('Shelled since December 29.', 'Shelled since the twenty-ninth of December.'), [], 'a day after its month may be said as an ordinal');
   assert.deepEqual(said('On 9 August a treaty.', 'Upon the ninth of August a treaty.'), [], '"ninth" says 9');
   assert.equal(said('Brock dies on 13 October.', 'Brock died upon the twelfth of October.').length, 1, 'a wrong day still fails');
-  assert.equal(said('About 9 men fell.', 'About the ninth man fell.').length, 1, 'a count that is not a date is not said by its ordinal');
+  assert.equal(said('About 9 men fell.', 'About forty men fell.').length, 1, 'an invented number still fails');
+  assert.equal(said('Hooker crossed the creek.', 'Hooker met Napoleon at the creek.').length, 1, 'an invented name still fails');
+  assert.deepEqual(said('Phelps, Patrick, Hofmann and Gibbon advanced with 8,600 men.', 'Gibbon led the advance.'), [], 'narration may omit rosters and figures that text keeps');
+  assert.deepEqual(said('Hooker crossed the creek.', 'McClellan sent Hooker across the creek; twelve thousand men fell.', {
+    sides: { union: { name: 'Union (McClellan)' } }, outcome: { losses: [['union', '12,410 killed and wounded']] },
+  }), [], 'narration may draw names and rounded thousands from the battle\'s sides and outcome card');
   assert.deepEqual(said('The grenadiers and part of No. 1 company.', 'The grenadiers and part of Number One company.'), [], '"Number" says No.');
   assert.deepEqual(said('Shot, by Pte. David King.', 'Shot, by Private David King.'), [], '"Private" says Pte.');
   assert.deepEqual(said('Dr Bull is found dead.', 'Doctor Bull was found dead.'), [], '"Doctor" says Dr');
   assert.deepEqual(said("Percy sends 'the Grenadiers and Lgt Infy' back.", "Percy sent the Grenadiers and Light Infantry back."), [], '"Light Infantry" says Lgt Infy');
-  assert.deepEqual(checkNarration('battles/no-such-battle', { events: [{ title: 'T', text: 'The 39th US Infantry forms.', narration: 'The Thirty-ninth United States Infantry formed.', brief: true }] }, 'War of 1812'), [], 'a brief "United States" says US');
+  assert.deepEqual(said('The 39th US Infantry forms.', 'The Thirty-ninth United States Infantry formed.'), [], '"United States" says US');
+  assert.deepEqual(said('The 23d Marines land.', 'The Twenty-third Marines land.'), [], 'American military ordinals like 23d match twenty-third');
   assert.deepEqual(said('Sibret was captured about 2000.', 'Sibret was captured about twenty hundred.'), [], 'a 24-hour time may be said in pairs');
   assert.deepEqual(said('The attack goes in at 1530.', 'The attack goes in at fifteen-thirty.'), [], 'a hyphen or a space between the pairs');
   assert.deepEqual(said('Relieved at 0930.', 'Relieved at nine-thirty.'), [], 'a leading zero is not said');
   assert.deepEqual(said('Hill 1191 holds.', 'Hill eleven ninety-one holds.'), [], 'a hill number may be said in pairs');
   assert.deepEqual(said('The 1057th Grenadiers attack.', 'The Ten Fifty-seventh Grenadiers attack.'), [], 'a four-figure regiment may be said in pairs');
-  assert.equal(said('Hill 1191 holds.', 'Hill eleven ninety-two holds.').length, 1, 'a wrong pair still fails');
+  assert.ok(said('Hill 1191 holds.', 'Hill eleven ninety-two holds.').length > 0, 'a wrong pair still fails');
   assert.deepEqual(said('Hill 974 and the 501st.', 'Hill nine seventy-four and the Five-oh-first.'), [], 'three figures may be said in pairs');
   assert.deepEqual(said('A/505 holds.', 'A Company of the Five-oh-fifth holds.'), [], 'a number beside a slash may be said as an ordinal in pairs');
   assert.deepEqual(said('Relieved on 21 and 22 June.', 'Relieved upon the twenty-first and twenty-second of June.'), [], 'two days before one month');
@@ -462,6 +468,16 @@ console.log('sound.js: ok');
   assert.equal(said('The attack went in at 5.30.', 'The attack went in at half past seven.').length, 1, 'a wrong dotted time still fails');
   assert.deepEqual(said('A/505 holds the bridge.', 'A Company of the Five Hundred and Fifth holds the bridge.'), [], 'a number beside a slash may be said as its ordinal');
   assert.deepEqual(said('Ste-Mère-Église, R Coy and Bn HQ; Flt. Lt. Lord; Cpl. James Day.', 'Sainte-Mère-Église, R Company and Battalion HQ; Flight Lieutenant Lord; Corporal James Day.'), [], 'Sainte, Company, Battalion, Flight and Corporal');
+
+  const lint = (narration, war = 'Civil War') => lintNarration({ events: [{ title: 'T', text: '', narration }] }, war);
+  assert.deepEqual(lint("Lee held the ridge until dark. A courier cried, 'We are holding on; no enemy is past the bridge.'"), [], 'clean narration and quoted speech pass lint');
+  assert.ok(lint('Wikipedia puts them off this map, as the replay draws it.').length >= 1, 'map and source leaks fail lint');
+  assert.ok(lint('The question was whether Lee could hold the line.').length === 1, 'formulaic stakes fail lint');
+  assert.ok(lint('It remained to be seen whether the militia would stand.', 'War of 1812').length === 1, '"it remained to be seen" fails lint');
+  assert.ok(lint('They marched seven kilometres.', 'War of 1812').length === 1, 'metric units fail lint in pre-metric wars');
+  assert.deepEqual(lint('They marched seven kilometres.', 'World War I'), [], 'metric units are allowed in the World Wars');
+  assert.ok(lint('We watched the enemy fall back.').length === 2, 'first-person pronouns and "the enemy" outside quotes fail lint');
+  assert.ok(lint('The DAK attacks between E-1 and E-3.', 'World War II').length === 1, 'raw TTS abbreviations fail lint');
 }
 console.log('narration-check.mjs: ok');
 

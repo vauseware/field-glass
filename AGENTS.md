@@ -19,7 +19,7 @@ python3 battles/<id>/make.py                   # regenerates battles/<id>/battle
 python3 tools/fetch_terrain.py LAT LON HALF_METRES COLS battles/<id>/terrain.json [--copernicus]
 node tools/motion-audit.mjs [ids] [--worst n]  # camera jolts, zoom pumps, dot hops and formation snaps per battle
 node tools/formal/opening-landing.mjs          # ADR-0009: the opening shot lands on the first Follow frame
-npm run audit:narration -- [--fit|--budget|--join] [ids]
+npm run audit:narration -- [--fit|--budget|--join|--lint] [ids]
 npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per war, and actions no layer plays yet
 python3 -m http.server 8000                    # then /tools/sound-review/: hear, scan and trim every sound (its README)
 bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
