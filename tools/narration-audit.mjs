@@ -121,10 +121,14 @@ const pace = {}, measured = {};
 for (const voice of Object.keys(config.voices)) {
   const own = battles.filter(bt => bt.voice === voice).flatMap(bt => bt.lines).filter(l => l.current);
   if (own.length >= 5) measured[voice] = { perChar: median(own.map(l => (l.m.seconds - l.m.lead - l.m.tail) / l.script.length)), edges: median(own.map(l => l.m.lead + l.m.tail)), lines: own.length };
-  pace[voice] = measured[voice] ?? config.voices[voice].pace;
+  pace[voice] = measured[voice] ?? (config.voices[voice].pace && { ...config.voices[voice].pace, pinned: true });
 }
 if (args.includes('--pace')) {
-  for (const [voice, p] of Object.entries(measured)) console.log(`${voice}: "pace": { "perChar": ${p.perChar.toFixed(5)}, "edges": ${p.edges.toFixed(2)} }  (${p.lines} lines)`);
+  for (const voice of Object.keys(config.voices)) {
+    const p = measured[voice];
+    console.log(p ? `${voice}: "pace": { "perChar": ${p.perChar.toFixed(5)}, "edges": ${p.edges.toFixed(2)} }  (${p.lines} lines)`
+      : `${voice}: fewer than 5 current lines, ${pace[voice] ? 'using the pinned pace' : 'and no pinned pace'}`);
+  }
   process.exit(0);
 }
 
@@ -198,7 +202,7 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   }
   const misfit = new Set(runs(joined).filter(r => !ends(r) && shareOf(r) < A.minPace).map(r => r[0]));
   if (budget) {
-    console.log(`\n${id}: the ${voice} voice, ${(1 / p.perChar).toFixed(1)} characters a second\n   #  on screen  fits  at ${A.minPace * 100}%  script  title`);
+    console.log(`\n${id}: the ${voice} voice, ${(1 / p.perChar).toFixed(1)} characters a second${p.pinned ? ' (pinned in narration.json)' : ''}\n   #  on screen  fits  at ${A.minPace * 100}%  script  title`);
     bt.lines.forEach(({ script }, i) => console.log(`  ${String(i + 1).padStart(2)}  ${secs[i].toFixed(1).padStart(7)} s  ${String(room(secs[i], 1)).padStart(4)}  ${String(room(secs[i], A.minPace)).padStart(7)}  ${String(script.length).padStart(6)}  ${raw.events[i].title}`
       + `${joined[i] ? ' (joined)' : ''}${i === last ? ' (closing)' : i === 0 ? ' (opening)' : misfit.has(i) ? `  <- does not fit${joined[i + 1] ? ' with the chapters joined to it' : ''}` : ''}${raw.events[i].narration ? '' : ' (text, no script yet)'}`));
     continue;
