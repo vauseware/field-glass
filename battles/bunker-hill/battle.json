@@ -4053,7 +4053,7 @@
    "t": "1775-06-16 21:00",
    "title": "The march from Cambridge",
    "text": "At nine on the night of 16 June, after a prayer on Cambridge Common, Colonel Prescott marches about a thousand Massachusetts and Connecticut men with entrenching tools and two field pieces over Charlestown Neck. On Bunker Hill the officers argue for an hour over which hill to fortify. They choose Breed's Hill, the lower one, within cannon shot of Boston.",
-   "narration": "At nine o'clock on the night of the sixteenth of June, after a prayer upon Cambridge Common, Colonel Prescott marched about a thousand Massachusetts and Connecticut men, with entrenching tools and two field pieces, over Charlestown Neck. Upon Bunker Hill the officers disputed for the space of an hour which hill to fortify; they chose Breed's Hill, the lower of the two, and within cannon shot of Boston.",
+   "narration": "At nine o'clock on the night of the sixteenth of June, Colonel Prescott marched about a thousand Massachusetts and Connecticut men, with entrenching tools, over Charlestown Neck. Upon Bunker Hill the officers disputed for an hour which hill to fortify. They chose Breed's Hill, the lower of the two, and within cannon shot of Boston: so near that Gage must either drive them off it, or let them stay.",
    "at": [
     -700,
     700
@@ -4065,7 +4065,7 @@
    "t": "1775-06-17 00:00",
    "title": "Digging on Breed's Hill",
    "text": "Work begins at midnight: a redoubt eight rods square with walls six feet high, laid out by Colonel Gridley. Prescott twice walks down to the shore to listen to the Somerset's watch calling 'All's well'. The moon is four days past full.",
-   "narration": "The work was begun at midnight upon a redoubt eight rods square, its walls six feet high, as Colonel Gridley had laid it out. Prescott twice walked down to the shore, to listen to the watch of the Somerset calling 'All's well'; the moon was four days past the full.",
+   "narration": "The work was begun at midnight: a redoubt eight rods square, its walls six feet high. Prescott twice walked down to the shore, to listen to the watch of the Somerset calling \"All's well.\"",
    "at": [
     19,
     -17
@@ -4076,7 +4076,7 @@
    "t": "1775-06-17 04:00",
    "title": "The Lively opens fire",
    "text": "At first light a sentry on the Lively sees the new works. Without orders she springs her cable and opens fire. Copp's Hill and the other ships join in. One man, Asa Pollard, is killed; Prescott walks the parapet to steady the rest.",
-   "narration": "At first light a sentry aboard the Lively discovered the new works; and without waiting for orders the ship sprang her cable and opened fire, in which Copp's Hill and the other ships joined. One man, Asa Pollard, was killed; whereupon Prescott walked the parapet to steady the rest.",
+   "narration": "At first light the Lively saw the new works, and opened fire without waiting for orders. One man, Asa Pollard, was killed; and Prescott walked the parapet to steady the rest.",
    "at": [
     200,
     -250
@@ -4087,7 +4087,7 @@
    "t": "1775-06-17 09:00",
    "title": "The breastwork",
    "text": "Prescott sees the redoubt can be turned on its left and runs a breastwork a hundred yards north to a slough. The flood tide brings floating batteries up to rake the Neck. At nine his officers ask to be relieved; he refuses, and sends Major Brooks to Cambridge for reinforcements, on foot, since the artillery will not spare a horse.",
-   "narration": "Prescott, perceiving that the redoubt might be turned upon its left, ran a breastwork a hundred yards north to a slough. The flood tide, meanwhile, brought floating batteries up to rake the Neck. At nine o'clock his officers desired to be relieved; this he refused, and sent Major Brooks to Cambridge for reinforcements, on foot, since the artillery would not spare a horse.",
+   "narration": "Prescott saw that the redoubt might be turned upon its left, and ran a breastwork a hundred yards north to a slough. At nine his officers desired to be relieved. He refused, and sent to Cambridge for reinforcements.",
    "joined": true,
    "at": [
     60,
@@ -4099,7 +4099,7 @@
    "t": "1775-06-17 11:30",
    "title": "Boston parades",
    "text": "Gage, Howe, Clinton and Burgoyne decide to land at Moulton's Point and attack the works in front. The light infantry, grenadiers and four regiments parade at half past eleven and embark at Long Wharf and the North Battery in twenty-eight barges.",
-   "narration": "Gage, Howe, Clinton and Burgoyne resolved to land at Moulton's Point, and to attack the works in front. The light infantry, the grenadiers and four regiments paraded at half past eleven; and they embarked at Long Wharf and the North Battery in twenty-eight barges.",
+   "narration": "In Boston, Gage, Howe, Clinton and Burgoyne resolved to land at Moulton's Point, and attack the works in front. The troops embarked in twenty-eight barges.",
    "at": [
     420,
     -500
@@ -4111,7 +4111,7 @@
    "t": "1775-06-17 12:50",
    "title": "The landing",
    "text": "About one o'clock the first wave, fifteen hundred men, lands unopposed at Moulton's Point and forms three lines on Morton's Hill. Howe looks at the works, sends back for more troops, and lets the men eat their dinner.",
-   "narration": "About one o'clock the first wave, fifteen hundred men, landed without opposition at Moulton's Point, and formed in three lines upon Morton's Hill. Howe viewed the works, sent back for more troops, and in the meantime suffered the men to eat their dinner.",
+   "narration": "About one o'clock fifteen hundred men landed unopposed at Moulton's Point. Howe viewed the works, sent back for more troops, and let the men eat their dinner.",
    "at": [
     420,
     0
@@ -4122,7 +4122,7 @@
    "t": "1775-06-17 13:00",
    "title": "The rail fence",
    "text": "Knowlton's two hundred Connecticut men take post six hundred feet behind the redoubt at a rail fence running to the Mystic. They build a second fence beside it and stuff the gap with new-mown hay. Three small fl\u00e8ches are dug across the open ground between the fence and the breastwork.",
-   "narration": "Knowlton's two hundred Connecticut men took post six hundred feet behind the redoubt, at a rail fence that ran to the Mystic. They built a second fence beside it, and stuffed the space between with new-mown hay; whilst three small fl\u00e8ches were dug across the open ground between the fence and the breastwork.",
+   "narration": "Whilst Howe waited, the works grew. Knowlton's two hundred Connecticut men took post at a rail fence six hundred feet behind the redoubt, running down to the Mystic. They built a second fence beside it, and stuffed the space between with new-mown hay; and three small fl\u00e8ches were dug across the open ground between the fence and the breastwork. The gap upon Prescott's left was closing.",
    "at": [
     100,
     250
@@ -4133,7 +4133,7 @@
    "t": "1775-06-17 14:20",
    "title": "The Neck under fire",
    "text": "Ward has sent Stark's and Reed's New Hampshire regiments. They cross the Neck under the fire of the Glasgow, the Symmetry and the floating batteries, Stark at a walk: 'one fresh man in action is worth ten fatigued ones'. He puts his left on the Mystic beach behind a stone wall thrown up at low water, and plants a stake a hundred feet in front of the fence.",
-   "narration": "Ward had sent Stark's and Reed's New Hampshire regiments. They crossed the Neck under the fire of the Glasgow, the Symmetry and the floating batteries, Stark keeping to a walk; for, as he held, 'one fresh man in action is worth ten fatigued ones'. He placed his left upon the Mystic beach, behind a stone wall thrown up at low water, and planted a stake a hundred feet in front of the fence.",
+   "narration": "Stark's and Reed's New Hampshire regiments crossed the Neck under the fire of the ships and the floating batteries, Stark keeping to a walk; for \"one fresh man in action is worth ten fatigued ones.\" He placed his left upon the Mystic beach, behind a stone wall thrown up at low water, and planted a stake a hundred feet in front of the fence. No man was to fire until the regulars reached it.",
    "at": [
     -800,
     750
@@ -4144,7 +4144,7 @@
    "t": "1775-06-17 15:00",
    "title": "The second wave",
    "text": "It is nearly three when the barges return with the 47th, the 1st Marines and the rest of the flank companies. They land nearer the town. Warren and Pomeroy arrive as volunteers, Warren to the redoubt, Pomeroy to the fence.",
-   "narration": "It was nearly three o'clock when the barges returned with the Forty-seventh, the First Marines and the rest of the flank companies, and these landed nearer the town. Warren and Pomeroy came up as volunteers; Warren went to the redoubt, and Pomeroy to the fence.",
+   "narration": "At nearly three o'clock the barges returned with the Forty-seventh, the First Marines and the rest of the flank companies. Warren came up as a volunteer, and went to the redoubt.",
    "at": [
     300,
     -250
@@ -4155,7 +4155,7 @@
    "t": "1775-06-17 15:25",
    "title": "Charlestown burns",
    "text": "Snipers in the houses gall the marines on Pigot's left. Howe asks for the town to be fired: carcasses from Copp's Hill and a landing party from the Somerset set it alight. Four hundred buildings burn; the south-west wind carries the smoke eastward, off the field.",
-   "narration": "Snipers in the houses galled the marines upon Pigot's left; whereupon Howe desired that the town be fired, and carcasses from Copp's Hill, with a landing party from the Somerset, set it alight. Four hundred buildings burned; and the south-west wind carried the smoke eastward, off the field.",
+   "narration": "Snipers in Charlestown galled the marines; and Howe had the town fired. Four hundred buildings burned.",
    "at": [
     -100,
     -380
@@ -4166,8 +4166,7 @@
    "t": "1775-06-17 15:30",
    "title": "The first assault",
    "text": "About half past three the general battle begins. The light infantry go in column along the beach against the stone wall; the grenadiers, four deep, cross the fences in waist-high grass toward the rail fence; Pigot's regiments advance on the redoubt. The Americans hold their fire until the regulars reach Stark's stake and Prescott's twenty yards, then shatter the lines. The light companies melt away.",
-   "narration": "About half past three the general battle began. The light infantry went in column along the beach against the stone wall; the grenadiers, four deep, crossed the fences in the waist-high grass toward the rail fence; and Pigot's regiments advanced upon the redoubt. The Americans held their fire until the regulars had reached Stark's stake, and Prescott's twenty yards; then they shattered the lines, and the light companies melted away.",
-   "joined": true,
+   "narration": "About half past three the general battle began. The light infantry went in column along the beach against the stone wall; the grenadiers, four deep, crossed the fences in waist-high grass toward the rail fence; and Pigot's regiments advanced upon the redoubt. The Americans held their fire until the regulars reached Stark's stake, and Prescott's twenty yards. Then they shattered the lines; and the light companies upon the beach melted away.",
    "at": [
     220,
     180
@@ -4180,7 +4179,7 @@
    "t": "1775-06-17 16:00",
    "title": "The second assault",
    "text": "Howe forms again and comes on against Knowlton's fence instead of the beach, Pigot straight at the redoubt. For half an hour the lines fire volleys at the works and lose men; the Americans fire from behind rails and earth. Howe's staff are shot down round him. On Bunker Hill Putnam tries to bring down the regiments that have stopped there.",
-   "narration": "General Howe formed his line anew and came on a second time; not now by the beach, but against Knowlton's fence, whilst Pigot marched directly upon the redoubt. For the space of half an hour the lines delivered their volleys against the works, and lost men by it; the Americans returning their fire from behind rails and earth. The gentlemen of Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured to bring down the regiments that had halted there.",
+   "narration": "Howe formed anew and came on a second time; not now by the beach, but against Knowlton's fence, whilst Pigot marched upon the redoubt. For half an hour the lines delivered their volleys against the works, and lost men by it. The gentlemen of Howe's staff were shot down about him.",
    "at": [
     150,
     120
@@ -4192,7 +4191,7 @@
    "t": "1775-06-17 16:12",
    "title": "Clinton crosses",
    "text": "Clinton, watching from Copp's Hill, crosses on his own authority with the 2nd Marines and the 63rd and rallies about two hundred walking wounded on the shore below the burning town. He takes them in on Pigot's left.",
-   "narration": "Clinton, who had watched from Copp's Hill, crossed upon his own authority with the Second Marines and the Sixty-third, and rallied about two hundred walking wounded upon the shore below the burning town; these he took in upon Pigot's left.",
+   "narration": "Clinton, watching from Copp's Hill, crossed upon his own authority with the Second Marines and the Sixty-third, and rallied about two hundred walking wounded upon the shore below the burning town.",
    "at": [
     50,
     -400
@@ -4204,7 +4203,7 @@
    "t": "1775-06-17 16:30",
    "title": "Bayonets",
    "text": "The men drop their knapsacks. Howe's artillery, freed of its wrong-calibre shot, is dragged to the gap and enfilades the breastwork. The light infantry hold the fence under fire while the 52nd, the 47th, the marines and Clinton's men come at the redoubt in column from three sides. Inside, the powder is nearly gone.",
-   "narration": "The men laid down their knapsacks. Howe's artillery, freed of its shot of the wrong calibre, was dragged to the gap, and enfiladed the breastwork. The light infantry held the fence under fire, whilst the Fifty-second, the Forty-seventh, the marines and Clinton's men came on against the redoubt in column, from three sides. Within, the powder was nearly spent.",
+   "narration": "For the third assault the men laid down their knapsacks. Howe's guns, freed of their shot of the wrong calibre, were dragged up to enfilade the breastwork; and the columns came at the redoubt from three sides. Within, the powder was nearly spent.",
    "at": [
     100,
     0
@@ -4216,7 +4215,7 @@
    "t": "1775-06-17 16:40",
    "title": "The redoubt stormed",
    "text": "The last cartridges are fired and stones thrown. Pigot climbs a corner by one of the trees; Pitcairn is shot at the parapet. With the regulars inside and the dust so thick the sally port can scarcely be seen, Prescott orders the retreat and goes out last, parrying bayonets with his sword. Warren, leaving among the last, is shot in the head.",
-   "narration": "The last cartridges were fired, and stones were thrown. Pigot climbed a corner by one of the trees; Pitcairn was shot at the parapet. The regulars being now within, and the dust so thick that the sally port could scarcely be seen, Prescott ordered the retreat, and went out the last, parrying bayonets with his sword. Warren, who left among the last, was shot in the head.",
+   "narration": "The last cartridges were fired, and then stones. Pigot climbed in at a corner; Pitcairn was shot at the parapet. In dust so thick that the sally port could scarcely be seen, Prescott ordered the retreat, and went out the last, parrying bayonets with his sword. Warren, among the last to leave, was shot in the head.",
    "at": [
     19,
     -17
@@ -4228,7 +4227,7 @@
    "t": "1775-06-17 16:50",
    "title": "The fence holds",
    "text": "Stark, Reed, Knowlton and the Connecticut companies keep the rail fence until the men from the redoubt are past, then withdraw in order over Bunker Hill. Burgoyne, watching from Boston: 'no flight; it was even covered with bravery and military skill.' Gardner is mortally wounded on the slope.",
-   "narration": "Stark, Reed, Knowlton and the Connecticut companies kept the rail fence until the men from the redoubt were past, and then withdrew in order over Bunker Hill. In the words of Burgoyne, who watched from Boston, there was 'no flight; it was even covered with bravery and military skill.' Gardner was mortally wounded upon the slope.",
+   "narration": "Stark, Reed and Knowlton kept the rail fence until the men from the redoubt were past, and then withdrew in order over Bunker Hill. Burgoyne, watching from Boston, saw \"no flight; it was even covered with bravery and military skill.\"",
    "at": [
     -100,
     300
@@ -4240,7 +4239,7 @@
    "t": "1775-06-17 17:00",
    "title": "Over the Neck",
    "text": "The retreat crosses the Neck under the fire of the ships; Major McClary is cut in two by a cannon ball. About five the British take Bunker Hill and halt. Clinton urges a march on Cambridge; Howe, with a third of his force down, declines.",
-   "narration": "The retreat crossed the Neck under the fire of the ships; and there Major McClary was cut in two by a cannon ball. About five o'clock the British took Bunker Hill, and halted. Clinton urged a march upon Cambridge; but Howe, with a third of his force down, declined it.",
+   "narration": "The retreat crossed the Neck under the fire of the ships, and Major McClary was cut in two by a cannon ball. About five the British took Bunker Hill, and halted. Clinton urged a march upon Cambridge. Howe, with a third of his force down, declined it.",
    "at": [
     -800,
     700
@@ -4251,7 +4250,7 @@
    "t": "1775-06-17 17:30",
    "title": "The cost",
    "text": "The British lose 226 killed and 828 wounded of some three thousand engaged, a hundred of them officers, the heaviest loss of the war. The Americans lose about 450, with Warren, five of six guns and the tools. Gage: 'the rebels are not the despicable rabble too many have supposed'.",
-   "narration": "The British lost two hundred and twenty-six killed and eight hundred and twenty-eight wounded of some three thousand engaged, a hundred of them officers, the heaviest loss of the war; the Americans, about four hundred and fifty, with Warren, five of six guns and the tools. In Gage's words, 'the rebels are not the despicable rabble too many have supposed'.",
+   "narration": "The British had the hill. It had cost them more than a thousand killed and wounded, a hundred of them officers. In Gage's words, \"the rebels are not the despicable rabble too many have supposed.\"",
    "at": [
     -100,
     150
