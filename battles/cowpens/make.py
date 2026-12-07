@@ -119,7 +119,7 @@ unit("baggage", "Baggage guard", "british", "Baggage guard: 100 men, 35 wagons, 
     K("07:05", (980, -268), h=BH, state="hidden"), K("07:06", (980, -268), state="column"), K("08:10", (980, -268))])
 
 events = [
-    ("06:40", "Before dawn", "Morgan's three lines have stood formed since first light on the slope above the Green River Road, the Broad River six miles at their backs. Tarleton's column, on the road since three in the morning, is closing from the south-east.", [300, -150], 1300),
+    ("06:40", "Before dawn", "Morgan's three lines have stood formed since first light on the slope above the Green River Road, the Broad River six miles at their backs. Tarleton's column, on the road since three in the morning, is closing from the south-east. With a river behind him Morgan has chosen to stand. The question is whether his militia and his Continentals can hold against Tarleton.", [300, -150], 1300),
     ("06:52", "First contact", "Tarleton sends Ogilvie's fifty Legion dragoons up the road at the skirmishers. McDowell's and Cunningham's riflemen empty saddles and the horsemen recoil.", [330, -190], 650),
     ("07:03", "Tarleton deploys", "Light infantry on the right, Legion infantry in the centre, the 7th Foot on the left, a three-pounder in each gap and fifty dragoons on each flank. The 71st and two hundred Legion cavalry wait in reserve. The guns open fire.", [470, -230], 800),
     ("07:15", "The advance", "The British line comes up the slope at a trot. Pickens' militia have orders to fire twice at close range and then file off around the left.", [230, -120], 650),
@@ -143,7 +143,7 @@ JOINED = {"Retreat to Washington's horse"}
 BRIEF = set()
 
 NARRATION = {
-    "Before dawn": "Morgan's three lines had stood formed since first light upon the slope above the Green River Road, with the Broad River six miles at their backs; whilst Tarleton's column, which had been upon the road since three in the morning, was closing upon them from the south-east.",
+    "Before dawn": "Morgan's three lines had stood formed since first light upon the slope above the Green River Road, with the Broad River six miles at their backs; whilst Tarleton's column, which had been upon the road since three in the morning, was closing upon them from the south-east. With a river behind him, Morgan had chosen to stand; and it remained to be seen whether his militia and his Continentals could hold against Tarleton.",
     "First contact": "Tarleton sent Ogilvie's fifty Legion dragoons up the road against the skirmishers; but McDowell's and Cunningham's riflemen emptied saddles, and the horsemen recoiled.",
     "Tarleton deploys": "The light infantry stood upon the right, the Legion infantry in the centre and the Seventh Foot upon the left, a three-pounder in each gap and fifty dragoons upon either flank; the Seventy-first and two hundred Legion cavalry waited in reserve. The guns opened fire.",
     "The advance": "The British line came on up the slope at a trot. Pickens' militia had their orders: to fire twice at close range, and then to file off around the left.",
