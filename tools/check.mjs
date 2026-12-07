@@ -8,6 +8,7 @@ import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, lis
 import { themeFor } from '../themes.js';
 import { checkNarration } from './narration-check.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
+import { airGround, inZone } from '../sim.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
@@ -120,6 +121,56 @@ for (const rate of [10, 60]) {
   while (t < T('13:40') && !flying(dropAt(gf, t, 0, rate))[1].length) t += 5;
   const dt = 0.05, [ca, ga] = flying(dropAt(gf, t, 0, rate)), [cb, gb] = flying(dropAt(gf, t + rate * dt, dt, rate)), pace = drift(ga, gb) / drift(ca, cb);
   assert.ok(ga.length && pace > 0.75 && pace < 1.25, `a landing glider crosses the map at the transports' pace at ${rate}x, not ${pace.toFixed(2)} times it`);
+}
+
+// What flies keeps its shape (ADR-0031). Immersive mode holds the aircraft level, clear of the highest ground they fly
+// over: an air strike's run through its target on its heading, and a drop's zone.
+{
+  const run = airGround({ type: 'airstrike', at: [100, -50], spread: 100, h: 90 }), xs = run.filter((_, i) => i % 2 === 0), ys = run.filter((_, i) => i % 2);
+  assert.ok(ys.every(y => Math.abs(y + 50) < 1e-9) && Math.abs(xs[0] + 700) < 1e-9 && Math.abs(xs.at(-1) - 900) < 1e-9, 'a strike heading east is read along its run, 8 spreads each side of the target');
+  assert.ok(xs.every((x, i) => !i || (x - xs[i - 1] > 0 && x - xs[i - 1] <= 50 + 1e-9)), 'at points no more than a step apart');
+  const north = airGround({ type: 'airstrike', at: [0, 0], spread: 100, h: 0 });
+  assert.ok(north.every((v, i) => i % 2 || Math.abs(v) < 1e-9) && Math.abs(north[1] + 800) < 1e-9 && Math.abs(north.at(-1) - 800) < 1e-9, 'a heading of 0 runs north');
+  const zone = airGround(df), corners = df.zone.length * 2;
+  assert.deepEqual(zone.slice(0, corners), df.zone.flat(), "a drop's zone is read at its corners");
+  assert.ok(zone.length > corners + 100 && zone.slice(corners).every((v, i, a) => i % 2 || inZone(df.zone, v, a[i + 1])), 'and at points all over it, none outside');
+  assert.deepEqual(airGround({ type: 'smoke' }), [], 'what is neither flies over nothing');
+}
+// A skin's air hook draws in layers, so the 3D view can lay the shadows, the spent chutes, the landed gliders and the men
+// on the ground and hold the aircraft above it: layer 1 then layer 2 must draw what layer 0 draws, no more and no less.
+{
+  const inked = (skin, f, D, layer, dark = 0) => { // every stroke and fill the hook makes: its style, its transform and its path
+    const out = [], st = {}, stack = [];
+    let path = [], tf = [];
+    const mark = kind => out.push(JSON.stringify([kind, kind === 'stroke' ? [st.strokeStyle, st.lineWidth] : st.fillStyle, tf, path]));
+    const ctx = new Proxy({}, {
+      set: (_, k, v) => { st[k] = v; return true; },
+      get: (_, k) => (...a) => {
+        if (k === 'beginPath') path = [];
+        else if (k === 'save') stack.push(tf);
+        else if (k === 'restore') tf = stack.pop();
+        else if (k === 'translate' || k === 'rotate') tf = [...tf, k, ...a];
+        else if (k === 'stroke' || k === 'fill') mark(k);
+        else if (k === 'fillRect') { path = a; mark('fillRect'); path = []; }
+        else path = [...path, k, ...a];
+      },
+    });
+    skin.air(ctx, { sx: x => x * 0.4 + 700, sy: y => 400 - y * 0.4, z: 0.4, dark, W: 1400, H: 800, B: db }, f, 3, D, layer);
+    return out;
+  };
+  const strike = { type: 'airstrike', at: [0, 0], spread: 150, h: 60 }, cases = [['an air strike', strike, null, 0]];
+  for (const [name, f, at] of [['a parachute drop', df, '13:35'], ['a parachute drop on the ground', df, '13:50'], ['a glider landing', gf, '13:35'], ['gliders on the ground', gf, '13:50']])
+    for (const dark of [0, 1]) cases.push([`${name}${dark ? ' by night' : ''}`, f, T(at), dark]);
+  for (const skin of [themeFor({ date: '1944-09-17' }), themeFor({ date: '1918-09-12' })]) for (const [name, f, at, dark] of cases) {
+    const layer = n => inked(skin, f, at == null ? null : dropAt(f, at, 3, 60), n, dark), [all, down, up] = [0, 1, 2].map(layer);
+    assert.deepEqual([...down, ...up].sort(), [...all].sort(), `${skin.id}: ${name} in two layers is what it is in one`);
+    if (!all.length) continue; // this skin does not draw it
+    const styles = a => new Set(a.map(s => [JSON.parse(s)[1]].flat()[0])); // the colours
+    if (f === strike) assert.ok(styles(down).size === 1 && up.length > down.length && !styles(up).has([...styles(down)][0]), `${skin.id}: an air strike's shadows lie on the ground in their one shade, and nothing that flies wears it`);
+    else if (at === T('13:50')) assert.ok(down.filter(s => s.startsWith('["fillRect"')).length === 8 && !up.some(s => s.startsWith('["fillRect"')), `${skin.id}: the men of ${name} walk on the ground`);
+  }
+  const ww2 = themeFor({ date: '1944-09-17' }), parts = n => inked(ww2, gf, dropAt(gf, T('13:59'), 3, 60), n).length;
+  assert.ok(dropAt(gf, T('13:59'), 3, 60).nCraft === 0 && parts(1) > 0 && parts(1) === parts(0) && parts(2) === 0, 'ww2: gliders that have landed, and their shadows, lie on the ground once the tugs have gone');
 }
 const problems = (drop, units, more) => validate(dropBattle(drop, units, more));
 assert.deepEqual(problems({ units: ['para', 'nobody'] }), ['drop test: no unit nobody'], 'a drop names units that exist');

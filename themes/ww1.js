@@ -172,12 +172,13 @@ function bomber(ctx, s, mode) {
 }
 
 // An air strike: a V of three day bombers crossing the target on the strike's heading, round and round while it lasts,
-// each throwing its shadow down and right on the map. The app drops the bombs. `clock` is real seconds of play.
-function air(ctx, V, f, clock, D) {
+// each throwing its shadow down and right on the map. The app drops the bombs. `clock` is real seconds of play. `layer` 1
+// draws only the shadows, which lie on the ground, and 2 only the bombers (themes.js).
+function air(ctx, V, f, clock, D, layer = 0) {
   if (D || !f.at) return;
   const h = ((f.h ?? 0) * Math.PI) / 180, dx = Math.sin(h), dy = -Math.cos(h), R = Math.max(240, (f.spread ?? 150) * 5 * V.z);
   const cx = V.sx(f.at[0]), cy = V.sy(f.at[1]), d0 = (((clock / 10) % 1) * 2 - 1) * R;
-  const passes = V.dark < 0.5 ? [[20, 26, 'shadow'], [0, 0, 'halo'], [0, 0, 'ink']] : [[0, 0, 'halo'], [0, 0, 'ink']];
+  const passes = (V.dark < 0.5 ? [[20, 26, 'shadow'], [0, 0, 'halo'], [0, 0, 'ink']] : [[0, 0, 'halo'], [0, 0, 'ink']]).filter(p => !layer || (layer === 1) === (p[2] === 'shadow'));
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (let i = 0; i < 3; i++) {
     const o = i - 1, back = Math.abs(o) * 28, d = d0 + i * 3; // wingmen echeloned behind the leader

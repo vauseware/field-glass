@@ -10,8 +10,10 @@
 // unit(ctx, U), ship?(ctx, U) (a ship unit's hulls in line ahead; tools/check.mjs wants it for a battle with ships, and unit
 // stands in for it only in a ?theme= preview), label: { place?(l), measure(ctx, l), draw(ctx, l) }, under?(ctx, V),
 // over?(ctx, V), fire?(ctx, V, pops, n),
-// air?(ctx, V, f, clock, D) (the aircraft of an air strike `f`, D null; or an airborne drop, D its sim.dropAt frame in world
-// metres: transports, canopies, gliders and the men walking in; clock is real seconds of play),
+// air?(ctx, V, f, clock, D, layer) (the aircraft of an air strike `f`, D null; or an airborne drop, D its sim.dropAt frame in
+// world metres: transports, canopies, gliders and the men walking in; clock is real seconds of play; layer 0 draws all of
+// it, 1 only what lies on the ground (shadows, spent chutes, landed gliders, men) and 2 only what flies, and 1 then 2 must
+// draw what 0 draws: docs/adr/0031-what-flies-keeps-its-shape.md),
 // landing?(ctx, V, f, D) (an amphibious landing `f`, D its sim.landingAt frame in world metres: craft running in, stopped
 // and running out, and the men wading and walking in; tools/check.mjs wants it for a battle with a landing),
 // cave?(ctx, V, f, s) (a cave or tunnel feature `f`'s mouths, s its sim.caveAt state: 'quiet', 'firing' or 'sealed'; the

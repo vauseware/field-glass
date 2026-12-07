@@ -397,6 +397,9 @@ const DAKOTA = [[0.12, -1, 0.04, -0.3, -0.1, 0.3, -0.1, 1, 0.04], [0.12, 0, -0.6
 const HORSA = [[0.15, -1, -0.12, 1, -0.12], [0.13, 0, -0.62, 0, 0.74], [0.09, -0.3, 0.66, 0.3, 0.66]];
 const PASS = [{ stroke: 'rgba(0,0,0,0.28)', grow: 0, throwX: 22, throwY: 30 }, { stroke: 'rgba(236,235,226,0.55)', grow: 2.5, throwX: 0, throwY: 0 }, { stroke: '#262925', grow: 0, throwX: 0, throwY: 0 }];
 const XYH = 3, XYH_ALT = 4, HORSA_PX = 31;
+// Whether the hook's `layer` (themes.js) takes pass `p` of an aircraft: its shadow, pass 0, lies on the ground, layer 1;
+// its outline and its ink fly, layer 2. Layer 0 takes every pass.
+const takes = (layer, p) => !layer || (layer === 1) === !p;
 function fleet(ctx, V, sh, buf, n, st, s, pass, i0 = 0) {
   const k = s / 2;
   ctx.strokeStyle = pass.stroke;
@@ -413,10 +416,10 @@ function fleet(ctx, V, sh, buf, n, st, s, pass, i0 = 0) {
 }
 let WING = new Float32Array(0), TOW = new Float32Array(0);
 let LANDED = new Float32Array(0);
-function drop(ctx, V, D) {
-  const night = V.dark > 0.5, sx = V.sx, sy = V.sy, rc = Math.max(3, 5 * V.z), first = night ? 1 : 0;
+function drop(ctx, V, D, layer) {
+  const night = V.dark > 0.5, sx = V.sx, sy = V.sy, rc = Math.max(3, 5 * V.z), first = night ? 1 : 0, down = layer !== 2, up = layer !== 1; // what lies on the ground, what flies
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (D.nChute) {
+  if (D.nChute && down) {
     const w = V.B.wind, wl = Math.hypot(w?.x ?? 0, w?.y ?? 0), l = Math.max(4, 7 * V.z), dx = wl ? (w.x / wl) * l : l, dy = wl ? (-w.y / wl) * l : 0;
     ctx.beginPath();
     for (let i = 0; i < D.nChute; i++) { const x = sx(D.chutes[2 * i]), y = sy(D.chutes[2 * i + 1]); ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy); }
@@ -428,16 +431,17 @@ function drop(ctx, V, D) {
     let nl = 0;
     for (let i = 0; i < D.nGlider; i++) if (!g[4 * i + 3]) { for (let q = 0; q < 4; q++) LANDED[4 * nl + q] = g[4 * i + q]; nl++; }
     for (let p = first; p < 3; p++) {
-      fleet(ctx, V, HORSA, LANDED, nl, XYH_ALT, sg, PASS[p]);
-      for (let i = 0; i < D.nGlider; i++) if (g[4 * i + 3]) fleet(ctx, V, HORSA, g, 1, XYH_ALT, sg + (HORSA_PX - sg) * g[4 * i + 3], PASS[p], i);
+      if (down) fleet(ctx, V, HORSA, LANDED, nl, XYH_ALT, sg, PASS[p]);
+      if (takes(layer, p)) for (let i = 0; i < D.nGlider; i++) if (g[4 * i + 3]) fleet(ctx, V, HORSA, g, 1, XYH_ALT, sg + (HORSA_PX - sg) * g[4 * i + 3], PASS[p], i);
     }
   }
-  if (D.nMen) {
+  if (D.nMen && down) {
     const d = Math.max(2.2, 1.8 * V.z); ctx.fillStyle = night ? 'rgba(214,218,200,0.75)' : 'rgba(18,20,14,0.85)';
     for (let i = 0; i < D.nMen; i++) ctx.fillRect(sx(D.men[2 * i]) - d / 2, sy(D.men[2 * i + 1]) - d / 2, d, d);
   }
   for (let p = first; p < 2 && D.nCanopy; p++) {
     const ox = p ? 0 : 14, oy = p ? 0 : 18;
+    if (!takes(layer, p)) continue;
     ctx.beginPath();
     for (let i = 0; i < D.nCanopy; i++) { const o = 3 * i, a = D.canopies[o + 2], r = rc * (1 + 0.6 * a), x = sx(D.canopies[o]) + ox * a, y = sy(D.canopies[o + 1]) + oy * a; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
     if (!p) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill(); continue; }
@@ -456,28 +460,33 @@ function drop(ctx, V, D) {
       }
     }
     if (glider) {
-      ctx.beginPath();
-      for (let q = 0; q < 3 * n; q += 3) { ctx.moveTo(sx(WING[q]), sy(WING[q + 1])); ctx.lineTo(sx(TOW[q]), sy(TOW[q + 1])); }
-      ctx.lineWidth = 0.8; ctx.strokeStyle = '#262925'; ctx.stroke();
-      for (let p = first; p < 3; p++) fleet(ctx, V, HORSA, TOW, n, XYH, HORSA_PX, PASS[p]);
+      if (up) {
+        ctx.beginPath();
+        for (let q = 0; q < 3 * n; q += 3) { ctx.moveTo(sx(WING[q]), sy(WING[q + 1])); ctx.lineTo(sx(TOW[q]), sy(TOW[q + 1])); }
+        ctx.lineWidth = 0.8; ctx.strokeStyle = '#262925'; ctx.stroke();
+      }
+      for (let p = first; p < 3; p++) if (takes(layer, p)) fleet(ctx, V, HORSA, TOW, n, XYH, HORSA_PX, PASS[p]);
     }
-    for (let p = first; p < 3; p++) fleet(ctx, V, DAKOTA, WING, n, XYH, 34, PASS[p]);
+    for (let p = first; p < 3; p++) if (takes(layer, p)) fleet(ctx, V, DAKOTA, WING, n, XYH, 34, PASS[p]);
   }
   ctx.restore();
 }
 
 // An air strike: a flight of three diving across the target on the strike's heading, round and round while it lasts, each
 // with its shadow thrown down and right on the ground below. The app drops the bombs. `clock` is real seconds of play.
-function air(ctx, V, f, clock, D) {
-  if (D) return drop(ctx, V, D);
+// `layer` 1 draws only what lies on the ground, and 2 only what flies (themes.js).
+function air(ctx, V, f, clock, D, layer = 0) {
+  if (D) return drop(ctx, V, D, layer);
   const h = ((f.h ?? 0) * Math.PI) / 180, dx = Math.sin(h), dy = -Math.cos(h), R = Math.max(280, (f.spread ?? 150) * 8 * V.z);
   const cx = V.sx(f.at[0]), cy = V.sy(f.at[1]);
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (let i = 0; i < 3; i++) {
     const d = (((clock / 7 + i * 0.03) % 1) * 2 - 1) * R, o = i - 1, back = Math.abs(o) * 30; // the wingmen echeloned behind the leader
     const x = cx + dx * (d - back) - dy * o * 38, y = cy + dy * (d - back) + dx * o * 38;
-    for (const [ox, oy, col, grow] of [[22, 30, 'rgba(0,0,0,0.28)', 0], [0, 0, 'rgba(236,235,226,0.55)', 2.5], [0, 0, '#262925', 0]]) {
-      ctx.save(); ctx.translate(x + ox, y + oy); ctx.rotate(h); ctx.strokeStyle = col; plane(ctx, 30, grow); ctx.restore();
+    for (let p = 0; p < 3; p++) {
+      const { throwX, throwY, stroke, grow } = PASS[p];
+      if (!takes(layer, p)) continue;
+      ctx.save(); ctx.translate(x + throwX, y + throwY); ctx.rotate(h); ctx.strokeStyle = stroke; plane(ctx, 30, grow); ctx.restore();
     }
   }
   ctx.restore();

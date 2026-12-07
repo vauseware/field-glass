@@ -1,11 +1,14 @@
 // Immersive mode in 3D (docs/adr/0028-immersive-mode-in-3d.md). app.js imports this, and three.js with it, only when
 // immersive mode first wants it.
 //
-// The skins stay as they are. app.js draws the same frame it always draws, in three parts, onto three square canvases
-// that look straight down at the ground the 3D camera can see: the ground, the units, and what floats over them (smoke,
-// aircraft, muzzle flashes). This file drapes the ground over a mesh of the battle's elevation, stands the units up
-// from it as solid blocks (the unit drawing repeated at rising heights, the lower copies darkened as the blocks'
-// sides), lets them cast a shadow, and floats the third canvas above them. Outside the square the skin's baked layer
+// The skins stay as they are. app.js draws the same frame it always draws, in four parts, onto four square canvases
+// that look straight down at the ground the 3D camera can see: the ground, the units, what floats over them (smoke,
+// muzzle flashes), and what flies (aircraft, canopies). This file drapes the ground over a mesh of the battle's
+// elevation, stands the units up from it as solid blocks (the unit drawing repeated at rising heights, the lower copies
+// darkened as the blocks' sides), lets them cast a shadow, and floats the third canvas above them. The fourth lies on a
+// level sheet, clear of the highest ground the aircraft cross: an aircraft keeps its shape, and its shadow, drawn on
+// the ground canvas, follows the relief (docs/adr/0031-what-flies-keeps-its-shape.md).
+// Outside the square the skin's baked layer
 // shows, without units. app.js draws the names itself, upright, at the points `project` gives it.
 //
 // The 2D camera still decides everything: Follow, the opening shot and a drag move `cam`, and the 3D camera looks at the
@@ -22,7 +25,7 @@ THREE.ColorManagement.enabled = false; // the canvases hold display colours; pas
 
 const FOV = 30; // degrees
 const LEVELS = [{ size: 2048, sides: 6, ratio: 1.5 }, { size: 2048, sides: 3, ratio: 1 }, { size: 1024, sides: 3, ratio: 1 }]; // quality: the canvases' side in px, the copies that make a block's sides, the most device pixels a CSS px
-const BLOCK = 9, FLOAT = 1.7; // a unit's height in screen px at the middle of the view; how high the third canvas floats, in unit heights
+const BLOCK = 9, FLOAT = 1.7, AIR = 4; // a unit's height in screen px at the middle of the view; how high the third canvas floats, and how far the fourth clears the ground, in unit heights
 
 const VERT = `
 uniform float lift;
@@ -117,25 +120,30 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
   }
 
   const tex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; };
-  const canvases = [0, 1, 2].map(() => document.createElement('canvas'));
-  const ctx = canvases.map(c => c.getContext('2d')), [ground, units, floats] = canvases.map(tex);
+  const canvases = [0, 1, 2, 3].map(() => document.createElement('canvas'));
+  const ctx = canvases.map(c => c.getContext('2d')), [ground, units, floats, aloft] = canvases.map(tex);
   const shared = { base: { value: tex(sheet.layer) }, units: { value: units }, tc: { value: new THREE.Vector3() }, size: { value: 0 }, extent: { value: E },
     fogA: { value: 1 }, fogB: { value: 2 }, paper: { value: paper }, sun: { value: new THREE.Vector2() } };
-  const sheetOf = (live, mode, order) => {
+  const sheetOf = (live, mode, order, shape = geo) => {
     const lift = { value: 0 };
-    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...shared, live: { value: live }, mode: { value: mode }, lift },
+    const m = new THREE.Mesh(shape, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...shared, live: { value: live }, mode: { value: mode }, lift },
       transparent: mode === 2, depthWrite: mode !== 2 }));
     m.renderOrder = order; m.frustumCulled = false; scene.add(m);
     return { m, lift };
   };
   sheetOf(ground, 0, 0);
   const sides = LEVELS[0].sides, walls = Array.from({ length: sides }, (_, i) => sheetOf(units, 1, i + 1)), top = sheetOf(units, 2, sides + 1), over = sheetOf(floats, 2, sides + 2);
+  // What flies: a level sheet, wide enough for the canvases wherever they lie. `lift` is its height. It is drawn over
+  // everything, so a hill nearer the camera never cuts an aircraft in two.
+  const flat = new THREE.PlaneGeometry(4 * E, 4 * E).rotateX(-Math.PI / 2), air = sheetOf(aloft, 2, sides + 3, flat);
+  air.m.material.depthTest = false; air.m.visible = false;
 
   let level = -1, size = 0, slow = 0, block = 0;
+  let sky = null, flown = null; // the highest ground under what flies now (null: nothing flies), and that height eased
   function setLevel(n) {
     level = n; slow = 0; size = LEVELS[n].size;
     for (const c of canvases) c.width = c.height = size;
-    for (const t of [ground, units, floats]) t.dispose(); // a canvas of a new size needs a new texture on the card
+    for (const t of [ground, units, floats, aloft]) t.dispose(); // a canvas of a new size needs a new texture on the card
     shared.size.value = size;
     walls.forEach((w, i) => { w.m.visible = i < LEVELS[n].sides; });
     renderer.setPixelRatio(Math.min(LEVELS[n].ratio, devicePixelRatio || 1));
@@ -184,12 +192,21 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
       const n = LEVELS[level].sides;
       walls.forEach((w, i) => { w.lift.value = (block * (i + 1)) / (n + 1); });
       top.lift.value = block; over.lift.value = block * FLOAT;
+      // The sheet of what flies rises with the tilt from the height the camera looks at, where the flat map has it.
+      flown = sky == null ? null : flown == null ? sky : flown + (sky - flown) * Math.min(1, dt * 2);
+      if (flown != null) air.lift.value = ty + (flown - ty) * amount + block * AIR;
       shared.sun.value.set(-0.9 * block / span, 0.9 * block / span); // the sun in the north-west throws the shadow south-east
       shared.fogA.value = d * 2.2; shared.fogB.value = d * 6;
       return tc;
     },
+    // The highest of the ground at the points [x, y, x, y, ...] in world metres, as the mesh has it.
+    peak(pts) { let h = pts.length ? -Infinity : 0; for (let i = 0; i < pts.length; i += 2) h = Math.max(h, height(pts[i], pts[i + 1])); return h; },
+    // Before `aim`: the highest ground under what flies this frame (see `peak`), or null when nothing flies. The fourth
+    // canvas is drawn and shown only then.
+    fly(h) { sky = h; },
     render() {
       ground.needsUpdate = units.needsUpdate = floats.needsUpdate = true;
+      air.m.visible = aloft.needsUpdate = sky != null;
       renderer.render(scene, camera);
     },
     // Where a point of the map stands in the window, at the height of a block's top: [x, y] in CSS px, or null when it is out of sight.
@@ -207,6 +224,6 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
       }
       return [x, -z];
     },
-    dispose() { renderer.dispose(); geo.dispose(); },
+    dispose() { renderer.dispose(); geo.dispose(); flat.dispose(); },
   };
 }

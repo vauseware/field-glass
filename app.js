@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -425,19 +425,31 @@ for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, (
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
 // fallen, the units, smoke, names, the skin's furniture, night and weather, then muzzle flashes, which glow through it all.
 const V = { B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [], dark: 0 };
-// `part` is for the 3D spike, which wants the frame on three canvases: 1 the ground, 2 the units, 3 what floats over them.
+// `part` is for the 3D view, which wants the frame on four canvases: 1 the ground, with the shadows of what flies and
+// what has come down from it, 2 the units, 3 what floats over them, 4 what flies (ADR-0031).
 let unitLabels = [];
+const flying = []; // the air strikes and drops under way this frame, each followed by its drop's frame (null for a strike)
+function flights() {
+  flying.length = 0;
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
+}
+function drawAir(layer = 0) { for (let i = 0; i < flying.length; i += 2) skin.air(ctx, V, flying[i], airClock, flying[i + 1], layer); } // the skin's layers: themes.js
 function draw(part = 0) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (part) ctx.clearRect(0, 0, W, H);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
   Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect() });
   if (part < 2) drawGround(r);
+  if (part === 1) drawAir(1);
   if (part === 0 || part === 2) unitLabels = drawUnits();
   if (part === 1 || part === 2) return;
-  drawSmoke(); if (!part) drawLabels(unitLabels); // the 3D view stands the names up itself
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) skin.air(ctx, V, f, airClock, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
-  if (!part) skin.over?.(ctx, V); // the skin's furniture belongs to the screen, not the ground
+  if (part === 4) return drawAir(2);
+  drawSmoke();
+  if (!part) { // the 3D view stands the names up itself, and the skin's furniture belongs to the screen, not the ground
+    drawLabels(unitLabels);
+    flights(); drawAir();
+    skin.over?.(ctx, V);
+  }
   drawPops();
 }
 function drawGround(r) {
@@ -451,12 +463,14 @@ function drawGround(r) {
   for (const f of B.features ?? []) if (skin.landing && f.sea && t >= f.sea[0] && t < f.sea[1]) skin.landing(ctx, V, f, landingAt(f, t)); // under the units and their labels
 }
 
-// Immersive mode in 3D (docs/adr/0028-immersive-mode-in-3d.md, view3d.js): the frame goes onto the view's three canvases,
-// drawn with the camera it hands back, and the view drapes them over the ground and stands the units up. The names are
+// Immersive mode in 3D (docs/adr/0028-immersive-mode-in-3d.md, view3d.js): the frame goes onto the view's canvases,
+// drawn with the camera it hands back, and the view drapes them over the ground and stands the units up. What flies
+// goes onto a canvas of its own, which the view holds level above the highest ground it crosses. The names are
 // then drawn upright on the map's own canvas, which lies over the view and is otherwise clear. Returns false while the
 // view is overhead and off, and the frame is drawn flat as ever.
 const TALL = 3, TILT = 50; // how many times the heights are exaggerated; degrees off overhead
 let v3 = null, ground = null, tilt3 = 0; // the view (false: no WebGL, or it is still loading), the battle's terrain.json, and 0 overhead to 1 fully tilted
+const peaks = new WeakMap(); // an air feature => the highest ground it flies over, as the view's mesh has it
 async function build3d() {
   v3 = false;
   try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT }); }
@@ -470,9 +484,17 @@ function draw3d(dt) {
   ui.map3d.classList.toggle('on', tilt3 > 0);
   if (!tilt3) return false;
   safeRect(); // measured against the real window, before the sizes below stand in for it
+  flights();
+  let sky = null;
+  for (let i = 0; i < flying.length; i += 2) {
+    const f = flying[i];
+    if (!peaks.has(f)) peaks.set(f, v3.peak(airGround(f)));
+    sky = Math.max(sky ?? -Infinity, peaks.get(f));
+  }
+  v3.fly(sky);
   const keep = [ctx, W, H, DPR, cam], tc = v3.aim(cam, W, H, smooth(tilt3), dt), size = v3.size;
   cam = tc; W = H = size; DPR = 1;
-  for (const part of [1, 2, 3]) { ctx = v3.ctx[part - 1]; draw(part); }
+  for (const part of sky == null ? [1, 2, 3] : [1, 2, 3, 4]) { ctx = v3.ctx[part - 1]; draw(part); }
   [ctx, W, H, DPR, cam] = keep;
   v3.render();
   // Back in the window's own terms: each body where the flat map has it, for the card and for pointing (see `flat`),
@@ -1244,6 +1266,7 @@ if (navigator.webdriver) window.fg = { // journeys only: read the camera, the cl
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
+  air: s => { airClock = s; }, // put the aircraft of an air strike or a drop at a moment of their pass, for a still
   record: secs => new Promise(done => { // the mix for `secs` seconds, as base64 webm
     const rec = new MediaRecorder(snd.stream(), { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 }), parts = [];
     rec.ondataavailable = e => parts.push(e.data);
