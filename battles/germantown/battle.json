@@ -4224,7 +4224,7 @@
    "t": "04:00",
    "title": "Four columns in the dark",
    "text": "Howe's army, about 9,000 men, lies across Germantown along School House Lane and Church Lane, a line that crosses the village street at right angles and faces north-west. The 2nd Light Infantry and the 40th Foot are out at the head of the village, the 1st Light Infantry and the Queen's Rangers in front of the right, and the j\u00e4gers hold the Wissahickon bridge. Washington has marched all night with about 11,000 men, 3,000 of them militia, to strike from four roads: Sullivan over Chestnut Hill, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road, and Smallwood and Forman by the Old York road. His orders were to halt two miles from the pickets by two and to attack them precisely at five, with charged bayonets and without firing. Howe wrote that his patrols found the columns at three and the army was ordered under arms. The columns are late. The plan asks four columns to strike together in the dark. The question is whether they can, and whether Howe can be driven from Germantown.",
-   "narration": "Howe's army, about nine thousand men, lay across Germantown along School House Lane and Church Lane; a line that crossed the village street at right angles, and faced north-west. The Second Light Infantry and the Fortieth Foot were out at the head of the village, the First Light Infantry and the Queen's Rangers in front of the right; and the j\u00e4gers held the Wissahickon bridge. Washington had marched all night with about eleven thousand men, three thousand of them militia, to strike upon four roads: Sullivan over Chestnut Hill; Greene by the Limekiln road against Luken's Mill; Armstrong's Pennsylvania militia down the Ridge road; and Smallwood and Forman by the Old York road. His orders were to halt two miles from the pickets by two o'clock, and to attack them precisely at five, with charged bayonets and without firing. Howe wrote that his patrols found the columns at three, and that the army was ordered under arms. The columns were late. The design required four columns to strike together in the dark; it was now to be tried whether they could, and whether Howe might be driven from Germantown.",
+   "narration": "Washington had marched all night with about eleven thousand men, to fall upon Howe's army at Germantown by four roads at once. His orders were to attack the pickets precisely at five, with charged bayonets and without firing. It asked four columns, in the dark and upon four roads, to strike together. Howe's patrols found them at three; and the columns were late.",
    "at": [
     0,
     300
@@ -4237,7 +4237,7 @@
    "t": "05:30",
    "title": "Chestnut Hill",
    "text": "The right wing reaches Chestnut Hill at daybreak, Sullivan wrote. Conway's brigade leads, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's North Carolinians and Maxwell's New Jersey brigade, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on toward the picket at Allen's house on Mount Airy, and Captain Allen McLane's party goes ahead to take its sentries.",
-   "narration": "The right wing reached Chestnut Hill at daybreak, as Sullivan wrote. Conway's brigade led; then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's North Carolinians and Maxwell's New Jersey brigade, behind. Washington rode with it. A regiment of Conway's, and one of the Second Maryland Brigade, went on toward the picket at Allen's house upon Mount Airy; whilst Captain Allen McLane's party went ahead to take its sentries.",
+   "narration": "Sullivan's column, the right wing, reached Chestnut Hill at daybreak, with Washington riding in it. Captain McLane's party went ahead to take the sentries of the picket at Allen's house, upon Mount Airy.",
    "at": [
     -2300,
     2500
@@ -4250,8 +4250,7 @@
    "t": "06:00",
    "title": "Mount Airy",
    "text": "About sunrise McLane's men fall on the picket at Allen's house. Its two six-pounders fire on the advance, and it falls back on the 2nd Light Infantry, forming east of the road. Sullivan's division forms west of the road along Allen's Lane, Wayne's east of it, and Conway's brigade files off to the right. The light infantry stands for fifteen or twenty minutes, a Maryland officer recalled, then breaks and leaves its tents. The 40th Foot comes up from the Chew house and forms beside the road to cover it. The sun is soon lost in fog, and the smoke thickens it.",
-   "narration": "About sunrise McLane's men fell upon the picket at Allen's house. Its two six-pounders fired upon the advance, and it fell back upon the Second Light Infantry, forming east of the road. Sullivan's division formed west of the road along Allen's Lane, Wayne's east of it; and Conway's brigade filed off to the right. The light infantry stood for fifteen or twenty minutes, as a Maryland officer recalled, then broke, and left its tents. The Fortieth Foot came up from the Chew house, and formed beside the road to cover it. The sun was soon lost in fog; and the smoke thickened it.",
-   "joined": true,
+   "narration": "About sunrise McLane's men fell upon the picket. It fell back upon the Second Light Infantry, which stood for fifteen or twenty minutes; then broke, and left its tents. Sullivan's division went forward west of the road, and Wayne's east of it. The Fortieth Foot came up from the Chew house to cover the road. The sun was soon lost in fog; and the smoke thickened it.",
    "at": [
     -1500,
     1100
@@ -4264,7 +4263,7 @@
    "t": "06:45",
    "title": "Luken's Mill",
    "text": "Greene's column had four miles further to go and had to countermarch a division, and it strikes about three quarters of an hour after Sullivan, by Washington's account. It meets the 1st Light Infantry on the Limekiln road above Luken's Mill. Greene forms Stephen's division west of the road, his own division under Muhlenberg east of it, and McDougall's brigade on the far left. Sullivan wrote that regiments were stopped by a breastwork near the mill. Howe wrote that the light infantry, with the 4th Foot behind it, could not be moved.",
-   "narration": "Greene's column had four miles further to go, and had to countermarch a division; and it struck, by Washington's account, about three quarters of an hour after Sullivan. It met the First Light Infantry upon the Limekiln road above Luken's Mill. Greene formed Stephen's division west of the road, his own division under Muhlenberg east of it, and McDougall's brigade upon the far left. Sullivan wrote that regiments were stopped by a breastwork near the mill; Howe, that the light infantry, with the Fourth Foot behind it, could not be moved.",
+   "narration": "Greene's column had four miles further to go. It struck about three quarters of an hour after Sullivan, against the First Light Infantry above Luken's Mill; and there the light infantry, with the Fourth Foot behind it, could not be moved.",
    "at": [
     1600,
     -500
@@ -4277,8 +4276,7 @@
    "t": "07:00",
    "title": "The Chew house",
    "text": "Musgrave has put six companies of the 40th, about 120 men, into Benjamin Chew's stone house and barred it. Sullivan's and Wayne's divisions are going on past it. Washington comes up with the reserve, and his officers talk it over in front of the Billmeyer house; Knox holds that a castle must not be left in the rear. Lieutenant Colonel Smith carries a flag to the house and is shot. Then Maxwell's brigade attacks it with four guns, six-pounders brought within musket shot. The shot does not break the walls, and attempts to set the house on fire fail. Nash, riding down the street at the head of his North Carolinians, is struck by a shot from the British guns above the house.",
-   "narration": "Musgrave had put six companies of the Fortieth, about a hundred and twenty men, into Benjamin Chew's stone house, and barred it. Sullivan's and Wayne's divisions were going on past it. Washington came up with the reserve, and his officers debated the matter before the Billmeyer house; Knox holding that a castle must not be left in the rear. Lieutenant Colonel Smith carried a flag to the house, and was shot. Then Maxwell's brigade attacked it, with four guns, six-pounders brought within musket shot; but the shot did not break the walls, and the attempts to set the house on fire failed. Nash, riding down the street at the head of his North Carolinians, was struck by a shot from the British guns above the house.",
-   "joined": true,
+   "narration": "Behind Sullivan's advance, six companies of the Fortieth, about a hundred and twenty men, had barred themselves into Benjamin Chew's stone house. Washington came up with the reserve; and Knox held that a castle must not be left in the rear. So the reserve stayed to take it. A flag was carried to the house, and its bearer shot. Maxwell's brigade brought four six-pounders within musket shot; but the shot would not break the walls, and the attempts to fire the house failed. Nash, at the head of his North Carolinians, was struck down by a shot from the British guns above it.",
    "at": [
     -500,
     -350
@@ -4290,7 +4288,7 @@
    "t": "07:45",
    "title": "In the fog",
    "text": "The fog is so thick at times, Washington wrote, that friend cannot be told from foe at thirty yards. Wayne's division, east of the street, hears the guns at the Chew house behind it and turns back. Woodford's brigade of Stephen's division has turned toward the same firing, and its guns fire on the house from the east. More of Stephen's men come on Wayne's flank; Wayne's men take them for the enemy and fall back. West of the street Sullivan's men are using up their cartridges. The columns that were to strike together can no longer tell one another from the British.",
-   "narration": "The fog was at times so thick, Washington wrote, that friend could not be told from foe at thirty yards. Wayne's division, east of the street, heard the guns at the Chew house behind it, and turned back. Woodford's brigade of Stephen's division had turned toward the same firing, and its guns fired upon the house from the east. More of Stephen's men came on upon Wayne's flank; and Wayne's men, mistaking friend for foe, fell back. West of the street, Sullivan's men were using up their cartridges. The columns that were to strike together could no longer tell one another from the British.",
+   "narration": "The fog was at times so thick, Washington wrote, that friend could not be told from foe at thirty yards. Wayne's division, east of the street, heard the guns at the Chew house behind it, and turned back toward them. Stephen's men, drawn to the same firing, came upon Wayne's flank; and Wayne's men took them for the British, and fell back. West of the street, Sullivan's men were using up their cartridges. The columns that were to strike together could no longer tell one another from the British.",
    "at": [
     0,
     -500
@@ -4302,7 +4300,7 @@
    "t": "08:15",
    "title": "Market Square",
    "text": "In Greene's attack the 9th Virginia, under Colonel Mathews, gets as far as the market house in the middle of the town and takes prisoners there. McDougall's brigade, on the far left, is carried east by rough ground and out of the action. On the British left Grey brings three battalions of the 3rd Brigade, and Agnew the 4th, up from School House Lane against Sullivan, and the 5th and 55th Foot come in from the right on the other side of the street. Smallwood's and Forman's militia, on the longest road, are only now coming up.",
-   "narration": "In Greene's attack the Ninth Virginia, under Colonel Mathews, got as far as the market house in the middle of the town, and took prisoners there. McDougall's brigade, upon the far left, was carried east by rough ground, and out of the action. Upon the British left, Grey brought three battalions of the Third Brigade, and Agnew the Fourth, up from School House Lane against Sullivan; whilst the Fifth and Fifty-fifth Foot came in from the right, upon the other side of the street. Smallwood's and Forman's militia, upon the longest road, were only then coming up.",
+   "narration": "In Greene's attack, the Ninth Virginia got as far as the market house in the middle of the town. But Grey and Agnew were bringing the Third and Fourth Brigades up from School House Lane against Sullivan; and the Fifth and Fifty-fifth Foot came in upon the other side of the street.",
    "at": [
     900,
     -1000
@@ -4314,7 +4312,7 @@
    "t": "08:40",
    "title": "The retreat",
    "text": "The fighting has lasted two hours and forty minutes, Washington wrote, and many in the right wing have fired all forty rounds. Sullivan's men, out of cartridges and alarmed by the firing at the Chew house behind them and a horseman's cry that they are surrounded, fall back, and no officer can rally them. The right wing goes back up the street the way it came, Greene's wing up the Limekiln road; the guns are already away. Grey turns his front to the village and drives into it. The 9th Virginia is cut off by the market house, and Mathews, wounded, surrenders with about a hundred men.",
-   "narration": "The fight had lasted two hours and forty minutes, Washington wrote, and many in the right wing had fired all forty rounds. Sullivan's men, out of cartridges and alarmed by the firing at the Chew house behind them and a horseman's cry that they were surrounded, fell back; and no officer could rally them. The right wing went back up the street the way it came, Greene's wing up the Limekiln road; the guns were already away. Grey turned his front to the village and drove into it. The Ninth Virginia was cut off by the market house; and Mathews, wounded, surrendered with about a hundred men.",
+   "narration": "After two hours and forty minutes, many in the right wing had fired all forty rounds. Out of cartridges, alarmed by the firing at the Chew house behind them and by a horseman's cry that they were surrounded, Sullivan's men fell back; and no officer could rally them. The Ninth Virginia, cut off at the market house, surrendered.",
    "at": [
     0,
     -400
@@ -4327,8 +4325,7 @@
    "t": "09:00",
    "title": "Cornwallis comes up",
    "text": "Grey reaches the Chew house and relieves Musgrave. Agnew, following him up the street at the head of the 4th Brigade, is shot and dies. Grant brings the 49th and four guns up beside the 4th Foot, and the British right goes forward after Greene. Cornwallis, warned early in Philadelphia, sent two British battalions and one Hessian battalion of grenadiers with a squadron of dragoons; he reaches Germantown as the Americans are forced out and takes the head of the pursuit. The grenadiers ran most of the way but are too late. At the Wissahickon the j\u00e4gers and Armstrong's militia have cannonaded each other across the gorge since daybreak; about nine the j\u00e4gers retake the bridge, and Armstrong marches up the creek.",
-   "narration": "Grey reached the Chew house and relieved Musgrave. Agnew, following him up the street at the head of the Fourth Brigade, was shot and died. Grant brought the Forty-ninth and four guns up beside the Fourth Foot, and the British right went forward after Greene. Cornwallis, warned early in Philadelphia, sent two British and one Hessian battalion of grenadiers, with a squadron of dragoons; he reached Germantown as the Americans were forced out, and took the head of the pursuit. The grenadiers ran most of the way, but came too late. At the Wissahickon the j\u00e4gers and Armstrong's militia had cannonaded each other across the gorge since daybreak; about nine the j\u00e4gers retook the bridge, and Armstrong marched up the creek.",
-   "joined": true,
+   "narration": "Grey reached the Chew house, and relieved the Fortieth; Agnew, following him up the street, was shot and died. Cornwallis, warned early in Philadelphia, had sent his grenadiers running; they came too late, but he reached Germantown as the Americans were forced out, and took the head of the pursuit. About nine, at the Wissahickon, the j\u00e4gers retook the bridge from Armstrong's militia.",
    "at": [
     -400,
     -1800
@@ -4340,7 +4337,7 @@
    "t": "10:00",
    "title": "The pursuit",
    "text": "Cornwallis follows eight miles up the Skippack road, Howe wrote, but cannot catch them. Beyond this map, at White Marsh Church, Wayne turns on the pursuers with Colonel Bland's dragoons and guns from Stephen, and they give it up. Armstrong crosses above Germantown, runs into the enemy, and finds the army gone an hour or two before. The army goes back more than twenty miles to the Perkiomen, after a night without sleep. The returns give 152 Americans killed, 521 wounded and about 400 taken, and 71 British and Hessians killed, 450 wounded and 14 missing. Washington put the loss down to the fog.",
-   "narration": "Cornwallis followed eight miles up the Skippack road, as Howe wrote, but could not catch them. Beyond this map, at White Marsh Church, Wayne turned upon the pursuers with Colonel Bland's dragoons and guns from Stephen; and they gave it up. Armstrong crossed above Germantown, fell in with Howe's troops, and found the army gone an hour or two before. The army went back more than twenty miles to the Perkiomen, after a night without sleep. The returns gave a hundred and fifty-two Americans killed, five hundred and twenty-one wounded and about four hundred taken; and seventy-one British and Hessians killed, four hundred and fifty wounded and fourteen missing. Washington put the loss down to the fog.",
+   "narration": "Cornwallis followed eight miles up the Skippack road, and could not catch them; at White Marsh Church, Wayne turned upon the pursuers, and they gave it up. The army went back more than twenty miles to the Perkiomen, after a night without sleep. Washington put the loss down to the fog.",
    "at": [
     -2000,
     1200
