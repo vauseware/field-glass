@@ -8353,8 +8353,8 @@
   {
    "t": "1777-09-19 09:00",
    "title": "Three columns",
-   "text": "Burgoyne's army, about 7,000 men, moves south from its camp at Sword's House toward Gates on Bemis Heights, three miles off through thick woods. Fraser takes the right through the forest with the Advanced Corps and Breymann's Germans. Hamilton's brigade, with Burgoyne, takes the centre by a road over the Great Ravine. Riedesel and Phillips keep the left on the river road with the heavy guns and the boats. A morning fog hides both armies.",
-   "narration": "Burgoyne's army, about seven thousand men, marched south from its camp at Sword's House toward Gates upon Bemis Heights, three miles off through thick woods. Fraser took the right through the forest, with the Advanced Corps and Breymann's Germans; Hamilton's brigade, with Burgoyne, took the centre by a road over the Great Ravine; whilst Riedesel and Phillips kept the left upon the river road, with the heavy guns and the boats. A morning fog hid both armies.",
+   "text": "Burgoyne's army, about 7,000 men, moves south from its camp at Sword's House toward Gates on Bemis Heights, three miles off through thick woods. Fraser takes the right through the forest with the Advanced Corps and Breymann's Germans. Hamilton's brigade, with Burgoyne, takes the centre by a road over the Great Ravine. Riedesel and Phillips keep the left on the river road with the heavy guns and the boats. A morning fog hides both armies. The question is whether Burgoyne can drive Gates from the heights, and what becomes of his army if he cannot.",
+   "narration": "Burgoyne's army, about seven thousand men, marched south from its camp at Sword's House toward Gates upon Bemis Heights, three miles off through thick woods. Fraser took the right through the forest, with the Advanced Corps and Breymann's Germans; Hamilton's brigade, with Burgoyne, took the centre by a road over the Great Ravine; whilst Riedesel and Phillips kept the left upon the river road, with the heavy guns and the boats. A morning fog hid both armies. It remained to be seen whether Burgoyne could drive Gates from those heights; and what should become of his army if he could not.",
    "at": [
     100,
     2300
@@ -8469,8 +8469,8 @@
   {
    "t": "1777-09-19 19:00",
    "title": "Darkness",
-   "text": "Firing ends about seven, when darkness separates the two sides, and the Americans go back to Bemis Heights. The British hold the field and lie on their arms all night in the cold. Burgoyne has lost about 600 men, the 62nd more than half its strength. Gates reports 65 killed, 218 wounded and 38 missing.",
-   "narration": "Firing ended about seven, when darkness parted the two sides; and the Americans went back to Bemis Heights. The British held the field, and lay on their arms all night in the cold. Burgoyne had lost about six hundred men, the Sixty-second above half its strength; Gates reported sixty-five killed, two hundred and eighteen wounded and thirty-eight missing.",
+   "text": "Firing ends about seven, when darkness separates the two sides, and the Americans go back to Bemis Heights. The British hold the field and lie on their arms all night in the cold. Burgoyne has lost about 600 men, the 62nd more than half its strength. Gates reports 65 killed, 218 wounded and 38 missing. Burgoyne has the field; Gates still has the heights.",
+   "narration": "Firing ended about seven, when darkness parted the two sides; and the Americans went back to Bemis Heights. The British held the field, and lay on their arms all night in the cold. Burgoyne had lost about six hundred men, the Sixty-second above half its strength; Gates reported sixty-five killed, two hundred and eighteen wounded and thirty-eight missing. Burgoyne had the field; Gates had the heights still.",
    "at": [
     -1500,
     400
