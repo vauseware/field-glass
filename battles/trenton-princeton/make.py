@@ -288,7 +288,7 @@ events = [
 # officer's letter or dispatch of the 1770s, numbers written as they are said.
 # Chapters whose line waits for the line before to end, so it is not cut off (docs/specs/narration.md, The line and
 # its chapter). Their title and caption wait with it; the map does not.
-JOINED = {"Mawhood turns back"}
+JOINED = set()
 
 NARRATION = {
     "Christmas Day": "Upon Christmas Day Washington marched two thousand four hundred men and eighteen guns to McConkey's Ferry. Nine miles downstream, Rall's three Hessian regiments held Trenton without works of any kind; for Rall had refused to dig. Two other columns were to cross below; the ice would stop them both. All rested upon Washington's one column.",
