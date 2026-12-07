@@ -678,6 +678,23 @@ export function dropAt(f, t, clock, rate) {
   return D;
 }
 
+// The ground an air feature flies over, as points [x, y, x, y, ...] in world metres, about `step` apart: an air strike's
+// run through its target on its heading, as far each way as the skins fly it, and the zone of a drop. Immersive mode
+// flies the aircraft level, clear of the highest of it (docs/adr/0031-what-flies-keeps-its-shape.md).
+const AIR_RUN = 8; // a strike's run each side of its target, in spreads
+export function airGround(f, step = 50) {
+  const pts = [];
+  if (f.zone) {
+    const xs = f.zone.map(p => p[0]), ys = f.zone.map(p => p[1]), x1 = Math.max(...xs), y1 = Math.max(...ys);
+    for (const [x, y] of f.zone) pts.push(x, y);
+    for (let x = Math.min(...xs); x <= x1; x += step) for (let y = Math.min(...ys); y <= y1; y += step) if (inZone(f.zone, x, y)) pts.push(x, y);
+  } else if (f.at) {
+    const h = ((f.h ?? 0) * Math.PI) / 180, r = (f.spread ?? 150) * AIR_RUN, n = Math.ceil(r / step);
+    for (let i = -n; i <= n; i++) pts.push(f.at[0] + (Math.sin(h) * r * i) / n, f.at[1] + (Math.cos(h) * r * i) / n);
+  }
+  return pts;
+}
+
 // An amphibious landing is cosmetic as a drop is: its units' keys alone say where and when each one has formed
 // (docs/adr/0025-amphibious-landings.md). Each craft runs in on the landing's heading `h` and stops at the beach, or, for
 // a boat, at the seaward edge of a reef standing at that time. Its men get out, wade to the beach if the craft stopped
