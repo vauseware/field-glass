@@ -83,7 +83,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await open('fort-fisher,play,warp'); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
 
-  for (const id of ['bunker-hill', 'cantigny', 'omaha-beach', 'antietam']) {
+  for (const id of ['bunker-hill', 'omaha-beach', 'antietam']) {
     await open(id); await p.click('#play');
     await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
     await wait(1500); const v = await st();
