@@ -20,7 +20,7 @@ npm run audit:narration -- --join saratoga     # each line that does not fit, jo
 npm run audit:narration -- --lint saratoga     # spoken-script hygiene: map/source leaks, formula tags, pre-metric units, voice rules
 ```
 
-`--budget`, `--fit`, `--join` and `--lint` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column, and pass `--lint` with zero findings on every new or rewritten battle. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
+`--budget`, `--fit`, `--join` and `--lint` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. A voice with fewer than 5 current lines, as when every narrated battle of its war has a new script, uses the pace pinned in `narration.json` (`voices.<id>.pace`). After a batch of audio, `--pace` prints each voice's measured pace; pin it if it moved. Write each script inside the `fits` column, and pass `--lint` with zero findings on every new or rewritten battle. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
 
 Exit `0` when nothing passes a limit. Exit `1` prints each check's count with its five worst findings, and writes every finding to `.cache/narration-audit-findings.txt`. A first run measures each file (about 9 s for the first 34 minutes of narration, so about a minute for four hours). Later runs reuse `.cache/narration-audit.json` and measure only files that are new or changed.
 

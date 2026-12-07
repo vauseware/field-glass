@@ -7,6 +7,7 @@
 //   npm run audit:narration -- --budget [ids]    each chapter's time on screen and the characters a script may run to
 //   npm run audit:narration -- --join [ids]      each line that does not fit, joined with the chapter before or after it
 //   npm run audit:narration -- --lint [ids]      spoken-script hygiene: map/source leaks, formula tags, pre-metric units, voice rules
+//   npm run audit:narration -- --pace            each voice's pace measured from its current files, to pin in narration.json
 //
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
@@ -114,10 +115,17 @@ const battles = index.map(e => {
 });
 
 // Each voice's pace, from its current lines: seconds of speech for a character of script, and the silence at a file's ends.
-const pace = {};
+// A voice with fewer than 5 current lines, as when every narrated battle of its war has a new script, uses the pace
+// last measured for it, pinned in narration.json (`pace`). `--pace` prints the measured paces to pin.
+const pace = {}, measured = {};
 for (const voice of Object.keys(config.voices)) {
   const own = battles.filter(bt => bt.voice === voice).flatMap(bt => bt.lines).filter(l => l.current);
-  if (own.length >= 5) pace[voice] = { perChar: median(own.map(l => (l.m.seconds - l.m.lead - l.m.tail) / l.script.length)), edges: median(own.map(l => l.m.lead + l.m.tail)) };
+  if (own.length >= 5) measured[voice] = { perChar: median(own.map(l => (l.m.seconds - l.m.lead - l.m.tail) / l.script.length)), edges: median(own.map(l => l.m.lead + l.m.tail)), lines: own.length };
+  pace[voice] = measured[voice] ?? config.voices[voice].pace;
+}
+if (args.includes('--pace')) {
+  for (const [voice, p] of Object.entries(measured)) console.log(`${voice}: "pace": { "perChar": ${p.perChar.toFixed(5)}, "edges": ${p.edges.toFixed(2)} }  (${p.lines} lines)`);
+  process.exit(0);
 }
 
 const ids = named.length ? named : battles.filter(bt => bt.manifest || bt.raw.events.some(ev => ev.narration)).map(bt => bt.id);
@@ -156,7 +164,7 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
 
   // Fit: the line and the beat after it against the chapter's time on screen. A line with no current file is predicted.
   const secs = chapterSeconds(b), p = pace[voice];
-  if (!p) { flag(null, `the ${voice} voice has fewer than 5 measured lines, so no line can be predicted`, 'fit'); continue; }
+  if (!p) { flag(null, `the ${voice} voice has fewer than 5 measured lines and no pace in narration.json, so no line can be predicted`, 'fit'); continue; }
   const say = chars => chars * p.perChar * (1 + A.predictMargin) + p.edges; // predicted, on the long side
   const room = (s, share) => Math.max(0, Math.floor((s / share - A.beat - p.edges) / p.perChar / (1 + A.predictMargin))); // characters that fit s seconds
   const have = i => bt.lines[i].current ? bt.lines[i].m.seconds : say(bt.lines[i].script.length);
