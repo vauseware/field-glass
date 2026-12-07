@@ -53,4 +53,5 @@ at random and avoided only the take it played last, so a pool of four takes ofte
   of the minute that is quiet (more than 8 LU under the bounce's own loudness) rose from 30% to 63%. At the Somme
   (1 July, 07:27) the sounds fell from 25 to 13, and the quiet share rose from 37% to 67%. At Cowpens (07:22) the
   sounds fell from 18 to 12. The gallop is held through the whole minute there, so the quiet share rose only from 5% to
-  14%.
+  14%. The events are random, so one minute differs from the next: a second sparse bounce of the Somme, after the
+  voice hunt, played 14 sounds and was quiet for 42% of the minute.
