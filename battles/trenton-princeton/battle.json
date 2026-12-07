@@ -9333,7 +9333,7 @@
    "t": "1776-12-25 14:30",
    "title": "Christmas Day",
    "text": "Washington's army, 2,400 men and eighteen guns, marches from its camps around Newtown to McConkey's Ferry. Rall's brigade of three Hessian regiments holds Trenton nine miles downstream, with no works: Rall has refused to dig. Ewing is to cross below the town and Cadwalader at Bristol; the ice will stop them both. So it all rests on Washington's one column: can 2,400 men cross a river full of ice in a night, march nine miles and take the town?",
-   "narration": "Upon Christmas Day Washington's army, two thousand four hundred men and eighteen guns, marched from its camps about Newtown to McConkey's Ferry. Rall's brigade of three Hessian regiments held Trenton, nine miles downstream, without works of any kind; for Rall had refused to dig. Ewing was to cross below the town, and Cadwalader at Bristol; but the ice was to stop them both. All therefore rested upon Washington's single column; and the question was whether two thousand four hundred men could pass a river full of ice in one night, march nine miles, and carry the town.",
+   "narration": "Upon Christmas Day Washington marched two thousand four hundred men and eighteen guns to McConkey's Ferry. Nine miles downstream, Rall's three Hessian regiments held Trenton without works of any kind; for Rall had refused to dig. Two other columns were to cross below; the ice would stop them both. All rested upon Washington's one column.",
    "at": [
     -8000,
     400
@@ -9344,7 +9344,7 @@
    "t": "1776-12-25 18:00",
    "title": "The crossing",
    "text": "Glover's Marblehead fishermen begin ferrying the army in Durham boats and flat ferries at about six, ninety minutes after sunset, the river full of floating ice. The plan is to be over by midnight.",
-   "narration": "At about six o'clock, ninety minutes after sunset, Glover's Marblehead fishermen began to ferry the army over in Durham boats and flat ferries, the river full of floating ice. The plan was to be over by midnight.",
+   "narration": "About six, ninety minutes after sunset, Glover's Marblehead fishermen began to ferry the army over in Durham boats and flat ferries, through floating ice. The plan was to be over by midnight.",
    "at": [
     -9000,
     1350
@@ -9355,7 +9355,7 @@
    "t": "1776-12-25 23:00",
    "title": "The storm",
    "text": "About eleven a nor'easter comes on: rain, then sleet and snow on a hard north-east wind. The last guns and horses are not over until three, three hours late. Washington gives up a dawn attack and goes on anyway.",
-   "narration": "About eleven o'clock a nor'easter came on; rain, then sleet and snow upon a hard north-east wind. The last guns and horses were not over until three, three hours behind time. Washington gave up an attack at dawn, and went on notwithstanding.",
+   "narration": "About eleven a nor'easter came on: rain, then sleet and snow, upon a hard wind. The last guns were not over until three, three hours behind time. Washington gave up an attack at dawn, and went on notwithstanding.",
    "at": [
     -9000,
     1350
@@ -9366,7 +9366,7 @@
    "t": "1776-12-26 04:00",
    "title": "The march on Trenton",
    "text": "At four the column moves off through the storm, up the bluff to the Bear Tavern and down through the ravine of Jacob's Creek, where the guns are lowered on ropes. Two men freeze to death on the road.",
-   "narration": "At four o'clock the column moved off through the storm; up the bluff to the Bear Tavern, and down through the ravine of Jacob's Creek, where the guns were let down upon ropes. Two men froze to death upon the road.",
+   "narration": "At four the column moved off through the storm; and at the ravine of Jacob's Creek the guns were let down upon ropes. Two men froze to death upon the road.",
    "at": [
     -6500,
     1200
@@ -9377,7 +9377,7 @@
    "t": "1776-12-26 06:45",
    "title": "Birmingham",
    "text": "At the fork the army divides: Greene's division with Washington by the Pennington Road, Sullivan's by the River Road, each four and a half miles from the town. Sullivan reports his powder wet and is told to use the bayonet.",
-   "narration": "At the fork the army divided; Greene's division, with Washington, by the Pennington Road, and Sullivan's by the River Road, each four miles and a half from the town. Sullivan sent word that his powder was wet, and was told to use the bayonet.",
+   "narration": "At the fork the army divided, to fall upon the town by two roads. Sullivan's powder was wet; he was told to use the bayonet.",
    "at": [
     -4000,
     -2800
@@ -9388,8 +9388,7 @@
    "t": "1776-12-26 08:00",
    "title": "Eight o'clock",
    "text": "'Exactly at eight' Greene's van drives in the Pennington Road picket; three minutes later Sullivan strikes the River Road. The j\u00e4gers and the dragoons bolt over the Assunpink bridge. Forrest's and Hamilton's guns go into battery at the head of King and Queen Streets, firing down both into the storm.",
-   "narration": "It was 'exactly at eight' when Greene's van drove in the Pennington Road picket; and three minutes after, Sullivan struck upon the River Road. The j\u00e4gers and the dragoons made off over the Assunpink bridge. Forrest's and Hamilton's guns went into battery at the head of King and Queen Streets, and fired down both into the storm.",
-   "joined": true,
+   "narration": "At exactly eight Greene's van drove in the picket upon the Pennington Road; three minutes after, Sullivan struck upon the River Road. Forrest's and Hamilton's guns went into battery at the head of King and Queen Streets, and fired down both into the storm.",
    "at": [
     -200,
     -6600
@@ -9402,7 +9401,7 @@
    "t": "1776-12-26 08:15",
    "title": "Rall forms",
    "text": "The Rall regiment forms in King Street and marches up it toward the American guns; two Hessian 3-pounders get off six rounds each before half their crews are down and Weedon's Virginians charge and take them. The Lossberg regiment comes up Queen Street and is stopped by Forrest.",
-   "narration": "The Rall regiment formed in King Street, and marched up it toward the American guns; two Hessian three-pounders got off six rounds apiece before half their crews were down, and Weedon's Virginians charged and took them. The Lossberg regiment came on up Queen Street, and was stopped there by Forrest.",
+   "narration": "The Rall regiment formed in King Street, and marched up it, straight into the guns. Two Hessian three-pounders got off six rounds apiece before half their crews were down, and Weedon's Virginians took them. The Lossberg regiment was stopped in Queen Street.",
    "at": [
     -100,
     -6900
@@ -9414,7 +9413,7 @@
    "t": "1776-12-26 08:30",
    "title": "The orchard at Trenton",
    "text": "Rall rallies behind St Michael's church and leads his two regiments out of the streets into the orchard east of the town, then back in a counter-attack toward the American guns. Fire from the houses and the batteries breaks it; Rall is hit twice and helped into the Methodist church on Queen Street.",
-   "narration": "Rall rallied behind Saint Michael's church, and led his two regiments out of the streets into the orchard east of the town; and thence back again, in a counter-attack toward the American guns. The fire from the houses and the batteries broke it; Rall was struck twice, and helped into the Methodist church upon Queen Street.",
+   "narration": "Rall rallied behind Saint Michael's church, and led his two regiments out into the orchard east of the town; and then back again, in a counter-attack toward the guns. But the fire from the houses and the batteries broke it. Rall was struck twice, and helped into the Methodist church.",
    "at": [
     300,
     -6850
@@ -9426,7 +9425,7 @@
    "t": "1776-12-26 09:25",
    "title": "The Knyphausen regiment",
    "text": "Surrounded in the orchard, the Rall and Lossberg regiments ground their arms. The Knyphausen regiment tries to reach the creek above the bridge, bogs its guns in the mill-pond marsh, and is cut off by St Clair and Stark; it surrenders minutes after the rest. By ten it is over: 22 Hessians dead, about 900 prisoners, six guns, four Americans wounded.",
-   "narration": "Surrounded in the orchard, the Rall and Lossberg regiments grounded their arms. The Knyphausen regiment endeavoured to reach the creek above the bridge, but bogged its guns in the mill-pond marsh, and was cut off by Saint Clair and Stark; it surrendered some minutes after the rest. By ten o'clock it was over: twenty-two Hessians dead, about nine hundred prisoners, six guns, and four Americans wounded.",
+   "narration": "Surrounded in the orchard, the Rall and Lossberg regiments grounded their arms. The Knyphausen regiment bogged its guns in the marsh by the mill-pond, was cut off, and surrendered minutes after. By ten it was over: about nine hundred prisoners taken, and four Americans wounded.",
    "at": [
     300,
     -7200
@@ -9438,7 +9437,7 @@
    "t": "1776-12-26 12:00",
    "title": "Back to the river",
    "text": "Washington's council votes against pushing on. The army marches back nine miles through the storm with its prisoners and recrosses the Delaware that night. The one column has done alone what three were meant to do.",
-   "narration": "Washington's council voted against pushing on. The army marched back the nine miles through the storm with its prisoners, and that night recrossed the Delaware. The single column had done alone what three were designed to do.",
+   "narration": "Washington's council voted against pushing on. The army marched the nine miles back through the storm with its prisoners, and that night recrossed the Delaware. The one column had done alone what three were meant to do.",
    "at": [
     -3000,
     -4000
@@ -9449,7 +9448,7 @@
    "t": "1776-12-29 10:00",
    "title": "The second crossing",
    "text": "On the 29th and 30th the army crosses again through heavy ice, two days' work, and camps south of the Assunpink at Trenton. On the last day of the year Washington offers ten dollars to any man who will stay six weeks past his enlistment; most of the Continentals step forward. Mifflin's and Cadwalader's militia march up from Bordentown and Crosswicks.",
-   "narration": "Upon the twenty-ninth and thirtieth the army crossed again through heavy ice, which was two days' work, and encamped south of the Assunpink at Trenton. On the last day of the year Washington offered ten dollars to any man who would stay six weeks past his enlistment; and most of the Continentals stepped forward. Mifflin's and Cadwalader's militia, meanwhile, marched up from Bordentown and Crosswicks.",
+   "narration": "Upon the twenty-ninth and thirtieth the army crossed again through heavy ice, and encamped south of the Assunpink at Trenton. On the last day of the year, Washington offered ten dollars to any man who would stay six weeks past his enlistment; and most of the Continentals stepped forward.",
    "at": [
     -4000,
     -2500
@@ -9460,7 +9459,7 @@
    "t": "1777-01-02 07:30",
    "title": "Cornwallis marches",
    "text": "Cornwallis leaves Princeton at dawn on 2 January with 5,500 men and 28 guns, Leslie's brigade dropped at Maidenhead. The roads are thawed to mud. Hand's riflemen, a thousand men with two guns, wait at Five Mile Run to slow him.",
-   "narration": "At dawn upon the second of January Cornwallis left Princeton with fifty-five hundred men and twenty-eight guns, leaving Leslie's brigade at Maidenhead. The roads were thawed to mud. Hand's riflemen, a thousand men with two guns, waited at Five Mile Run to slow him.",
+   "narration": "At dawn upon the second of January, Cornwallis left Princeton with fifty-five hundred men and twenty-eight guns, by roads thawed to mud. Hand's riflemen, a thousand men with two guns, waited at Five Mile Run to slow him.",
    "at": [
     5000,
     3500
@@ -9471,7 +9470,7 @@
    "t": "1777-01-02 10:30",
    "title": "Hand's delaying action",
    "text": "Hand skirmishes at Five Mile Run, ambushes the van from the wooded bank of Shabakunk Creek and holds the British there searching the woods for half an hour, then stands again at Stockton Hollow. It costs Cornwallis the whole day.",
-   "narration": "Hand skirmished at Five Mile Run; he then ambushed the van from the wooded bank of Shabakunk Creek, and held the British there the space of half an hour, searching the woods; and afterwards stood again at Stockton Hollow. It cost Cornwallis the whole day.",
+   "narration": "Hand skirmished at Five Mile Run; he ambushed the van from the wooded bank of Shabakunk Creek, and held it there half an hour, searching the woods; and he stood again at Stockton Hollow. It cost Cornwallis the whole day.",
    "at": [
     1500,
     -2500
@@ -9482,7 +9481,7 @@
    "t": "1777-01-02 16:00",
    "title": "Into Trenton",
    "text": "Hand's men fall back through the town firing from the houses; Hessian grenadiers come in with the bayonet. Washington sits his horse on the bridge while the rear guard files through under the guns on Mill Hill. The British reach the creek just before sunset.",
-   "narration": "Hand's men fell back through the town, firing from the houses; and the Hessian grenadiers came in with the bayonet. Washington sat his horse upon the bridge, whilst the rear guard filed through under the guns on Mill Hill. The British reached the creek a little before sunset.",
+   "narration": "Hand's men fell back through the town, firing from the houses. Washington sat his horse upon the bridge whilst the rear guard filed through under the guns on Mill Hill; and the British reached the creek a little before sunset.",
    "at": [
     100,
     -7200
@@ -9494,7 +9493,7 @@
    "t": "1777-01-02 17:00",
    "title": "The bridge",
    "text": "Three times the British come at the Assunpink: at the lower fords, then the Hessian grenadiers in column on the bridge, then the British in a solid column met with canister and a volley. 'The bridge looked red as blood.' Cornwallis calls it off at dark: 'we'll bag the fox in the morning'.",
-   "narration": "Three times the British came on against the Assunpink; first at the lower fords, then the Hessian grenadiers in column upon the bridge, and then the British in a solid column, which was met with canister and a volley. 'The bridge looked red as blood.' At dark Cornwallis called it off: 'we'll bag the fox in the morning'.",
+   "narration": "Three times the British came on against the Assunpink: at the lower fords, then the Hessian grenadiers in column upon the bridge, and then a solid British column, met with canister and a volley. \"The bridge looked red as blood.\" At dark Cornwallis called it off: \"We'll bag the fox in the morning.\"",
    "at": [
     85,
     -7500
@@ -9506,7 +9505,7 @@
    "t": "1777-01-02 20:00",
    "title": "The council at the Douglass house",
    "text": "With the river at his back full of ice, Washington takes his officers' advice to slip away by the Quaker Bridge road and strike Princeton. The gun wheels are wrapped in rags; five hundred men stay to feed the fires and dig within the enemy's hearing.",
-   "narration": "With the river at his back full of ice, Washington took the advice of his officers, to slip away by the Quaker Bridge road and strike at Princeton. The wheels of the guns were wrapped in rags; and five hundred men stayed behind to feed the fires and dig within hearing of the British.",
+   "narration": "With an icy river at his back, Washington took his officers' advice: to slip away in the night, and strike at Princeton. The gun wheels were wrapped in rags, and the fires kept burning.",
    "at": [
     200,
     -7700
@@ -9517,8 +9516,7 @@
    "t": "1777-01-03 01:00",
    "title": "The night march",
    "text": "The wind has gone north-west and the mud is frozen hard enough for the guns. From about one the army files east by Sandtown, through the scrub of the Barrens, over the Quaker Bridge and up the new-cut Sawmill road, twelve miles in the dark on ice.",
-   "narration": "The wind had gone round to the north-west, and the mud was frozen hard enough to bear the guns. From about one o'clock the army filed off eastward by Sandtown, through the scrub of the Barrens, over the Quaker Bridge and up the new-cut Sawmill road; twelve miles in the dark, upon ice.",
-   "joined": true,
+   "narration": "The wind had gone round to the north-west, and the mud froze hard enough to bear the guns. From about one o'clock the army filed off eastward, through the scrub of the Barrens and over the Quaker Bridge; twelve miles in the dark, upon ice.",
    "at": [
     4000,
     -4000
@@ -9529,7 +9527,7 @@
    "t": "1777-01-03 07:20",
    "title": "Daylight at Stony Brook",
    "text": "At first light the column halts by the Quaker meeting house, two miles from Princeton and behind time. Mercer's brigade turns off along the brook to secure the Post Road bridge at Worth's Mill; Sullivan's division wheels right up the Sawmill road toward the town.",
-   "narration": "At first light the column halted by the Quaker meeting house, two miles from Princeton, and behind its time. Mercer's brigade turned off along the brook to secure the bridge upon the Post Road at Worth's Mill; whilst Sullivan's division wheeled to the right, up the Sawmill road toward the town.",
+   "narration": "At first light, behind time, Mercer's brigade turned off along the brook to seize the bridge at Worth's Mill.",
    "at": [
     6800,
     5100
@@ -9540,7 +9538,7 @@
    "t": "1777-01-03 08:00",
    "title": "Mawhood turns back",
    "text": "Mawhood has marched the 17th and 55th for Maidenhead before dawn. From the hill beyond the bridge he sees Mercer's column in the sun and turns back over Stony Brook; both race for the orchard on William Clarke's rising ground.",
-   "narration": "Mawhood had marched the Seventeenth and the Fifty-fifth for Maidenhead before dawn. From the hill beyond the bridge he saw Mercer's column in the sun, and turned back over Stony Brook; and both made a race for the orchard upon William Clarke's rising ground.",
+   "narration": "Mawhood, marching for Maidenhead with the Seventeenth and the Fifty-fifth, saw Mercer's column in the sun, and turned back. Both made a race for the orchard upon the rising ground.",
    "joined": true,
    "at": [
     6600,
@@ -9553,8 +9551,7 @@
    "t": "1777-01-03 08:10",
    "title": "The orchard",
    "text": "Mercer's men win the orchard and fire from its upper fence; the British volley goes high. Mawhood orders the bayonet. The line is overrun, both guns lost, Mercer's horse shot and Mercer clubbed and bayoneted by Joseph Clark's barn, Haslet shot through the head, Neil killed at his guns. Cadwalader's militia come up and break after a volley; Moulder's two 4-pounders hold on alone.",
-   "narration": "Mercer's men won the orchard, and fired from its upper fence; the British volley went high. Mawhood then ordered the bayonet. The line was overrun and both guns lost; Mercer's horse was shot, and Mercer himself clubbed and bayoneted by Joseph Clark's barn; Haslet was shot through the head, and Neil killed at his guns. Cadwalader's militia came up, and broke after a volley; Moulder's two four-pounders alone held on.",
-   "joined": true,
+   "narration": "Mercer's men won the orchard, and fired from its upper fence; the British volley went high. Then Mawhood ordered the bayonet. The line was overrun and both guns lost; Mercer was clubbed and bayoneted by Joseph Clark's barn, and Haslet shot through the head. Cadwalader's militia came up, and broke after a volley; Moulder's two four-pounders alone held on.",
    "at": [
     7250,
     5300
@@ -9566,7 +9563,7 @@
    "t": "1777-01-03 08:30",
    "title": "Washington's rally",
    "text": "Washington rides between the lines with Hitchcock's New Englanders, Hand's riflemen and the Virginians, halts them thirty yards from the British and gives the word. Hitchcock's volley and charge break Mawhood's line; the 17th cut their way out with the bayonet down the Post Road and over the bridge, chased by the Philadelphia Light Horse. 'It is a fine fox chase, my boys.'",
-   "narration": "Washington rode out between the lines with Hitchcock's New Englanders, Hand's riflemen and the Virginians; he halted them thirty yards from the British, and gave the word. Hitchcock's volley and charge broke Mawhood's line; and the Seventeenth cut their way out with the bayonet, down the Post Road and over the bridge, chased by the Philadelphia Light Horse. 'It is a fine fox chase, my boys.'",
+   "narration": "Then Washington rode out between the lines with Hitchcock's New Englanders, Hand's riflemen and the Virginians. He halted them thirty yards from the British, and gave the word. Their volley and charge broke Mawhood's line; and the Seventeenth cut their way out with the bayonet, down the Post Road and over the bridge, with the Philadelphia Light Horse behind them. \"It is a fine fox chase, my boys.\"",
    "at": [
     7400,
     5300
@@ -9578,7 +9575,7 @@
    "t": "1777-01-03 09:00",
    "title": "Frog Hollow and Nassau Hall",
    "text": "Sullivan's division drives the 55th and the 40th from the ravine on Stockton's farm through Donop's earthwork and into the town. Two hundred flee north leaving two guns; Hamilton's battery puts a shot into Nassau Hall and 194 men inside surrender.",
-   "narration": "Sullivan's division drove the Fifty-fifth and the Fortieth from the ravine upon Stockton's farm, through Donop's earthwork and into the town. Two hundred fled north, leaving two guns; Hamilton's battery put a shot into Nassau Hall, and the hundred and ninety-four men within surrendered.",
+   "narration": "Sullivan's division drove the Fifty-fifth and the Fortieth back through Donop's earthwork into the town. Hamilton's battery put a shot into Nassau Hall; and the hundred and ninety-four men within surrendered.",
    "at": [
     8400,
     6700
@@ -9590,7 +9587,7 @@
    "t": "1777-01-03 11:00",
    "title": "To Kingston",
    "text": "Washington gives up Brunswick for want of fresh troops and marches north-east as Leslie's advance guard appears at Stony Brook, where Kelly's party is tearing up the bridge. A straggler fires the 32-pounder from the earthwork and holds up Cornwallis for an hour. The British reach Princeton about noon, as the last Americans leave.",
-   "narration": "Wanting fresh troops, Washington gave up Brunswick and marched north-east as Leslie's advance guard came up at Stony Brook, where Kelly's party was tearing up the bridge. A straggler fired the thirty-two-pounder from the earthwork and held Cornwallis an hour. The British came into Princeton about noon, as the last of the Americans were leaving.",
+   "narration": "Washington had no fresh troops to go on to Brunswick. As Leslie's advance guard came up at Stony Brook, the army marched off north-east; and the British entered Princeton about noon, as the last Americans were leaving.",
    "at": [
     8200,
     6500
@@ -9601,7 +9598,7 @@
    "t": "1777-01-03 13:00",
    "title": "After",
    "text": "Ten days: two posts taken, some 1,200 prisoners, Cornwallis's army drawn into the hills. The British give up all New Jersey but Brunswick and Amboy. Mercer dies at the Clarke house on 12 January. Washington goes into winter quarters at Morristown.",
-   "narration": "In ten days two posts had been taken, some twelve hundred prisoners made, and Cornwallis's army drawn into the hills. The British gave up all New Jersey but Brunswick and Amboy. Mercer died at the Clarke house upon the twelfth of January; and Washington went into winter quarters at Morristown.",
+   "narration": "In ten days, two posts had been taken and some twelve hundred prisoners made; and the British gave up all New Jersey but Brunswick and Amboy. Washington went into winter quarters at Morristown.",
    "at": [
     3000,
     -1000
