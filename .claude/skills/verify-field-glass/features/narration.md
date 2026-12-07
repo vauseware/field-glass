@@ -1,6 +1,6 @@
 # Narration
 
-A narrated battle reads each chapter's story aloud, in one period voice per war. The line starts as play enters the chapter; after the opening shot, the first chapter's line starts as the shot lands. The chapter title is not spoken. While a line plays with Follow action on, the clock holds at the chapter's end until the line ends, and the caption strip turns its pages with the voice. Pause stops the voice where it is and Play resumes it. Narrated today: `fort-fisher`, `bunker-hill`, `cantigny` and `omaha-beach` (each has `battles/<id>/audio/manifest.json`). Every other battle plays silent. The spec is `docs/specs/narration.md`.
+A narrated battle reads each chapter's story aloud, in one period voice per war. The line starts as play enters the chapter; after the opening shot, the first chapter's line starts as the shot lands. The chapter title is not spoken. While a line plays with Follow action on, the clock holds at the chapter's end until the line ends, and the caption strip turns its pages with the voice. Pause stops the voice where it is and Play resumes it. A battle is narrated when it has `battles/<id>/audio/manifest.json` (`ls battles/*/audio/manifest.json` lists them). Every other battle plays silent. The spec is `docs/specs/narration.md`.
 
 ## Sub-features
 
