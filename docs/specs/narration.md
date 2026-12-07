@@ -94,10 +94,10 @@ Wars, real recordings only, covers battlefield sound and is not changed by this.
 
 ## Period scripts
 
-The panel keeps `text` as the reference record: modern, plain, exact, with full orders of battle,
-yardages, casualty returns and source or map caveats for readers who pause to study the field. Each
-event's `narration` field is the spoken documentary script the narrator reads aloud while the viewer
-watches the map.
+The info drawer's chapter list keeps `text` as the reference record: modern, plain, exact, with
+full orders of battle, yardages, casualty returns and source or map caveats for readers who pause
+to study the field. Each event's `narration` field is the spoken documentary script the narrator
+reads aloud—and what the live caption strip displays as subtitles while the viewer watches the map.
 
 | Era | Written like | Marks of the style |
 |---|---|---|
@@ -514,6 +514,12 @@ Dave said on 2026-12-06:
     one-way grounding against the battle's record, `npm run audit:narration -- --lint <id>` catches
     ear leaks and formula tags, and Antietam is the first exemplar before rewriting the remaining
     scripts and generating audio.
+
+Dave said on 2026-12-07:
+
+14. The live caption strip (`#caption`) displays `ev.narration || ev.text` so captions match what
+    the narrator speaks word for word and page turns stay in sync with the voice. The info drawer's
+    chapter list (`#chapter-list`) keeps `ev.text` as the full reference record.
 
 ## On ship
 

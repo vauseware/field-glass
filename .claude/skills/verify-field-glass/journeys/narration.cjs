@@ -83,11 +83,22 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await open('fort-fisher,play,warp'); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
 
-  for (const id of ['bunker-hill', 'cantigny', 'omaha-beach']) {
+  for (const id of ['bunker-hill', 'cantigny', 'omaha-beach', 'antietam']) {
     await open(id); await p.click('#play');
     await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
     await wait(1500); const v = await st();
     ok(v.voice === 0 && v.speaking, `${id}: the first chapter is read as the opening ends ("${v.cap}")`);
+    if (id === 'antietam') {
+      const capAndDrawer = await p.evaluate(() => ({
+        cap: [...document.querySelectorAll('#cap-text p')].map(n => n.textContent).join(' '),
+        drawer: document.querySelector('#chapter-list .ch p')?.textContent ?? '',
+      }));
+      ok(capAndDrawer.cap.includes('thirty-seven thousand six hundred') && !capAndDrawer.cap.includes('Longstreet\'s command crossed'),
+        'antietam: the live caption strip displays the spoken narration, not the reference text');
+      ok(capAndDrawer.drawer.includes('Longstreet\'s command crossed'),
+        'antietam: the info drawer keeps the full reference text');
+      await p.screenshot({ path: `${dir}/narration-3-antietam-caption.png` });
+    }
     if (id !== 'omaha-beach') continue;
     // "Low water" runs 53 s in a 7 s chapter: the clock waits first, then runs into "The DD tanks" without stopping.
     await p.waitForFunction(() => fg.state().preroll <= 0, { timeout: 70000, polling: 200 });
