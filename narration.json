@@ -39,7 +39,8 @@
         "title": "The second assault",
         "script": "General Howe formed his line anew and came on a second time; not now by the beach, but against Knowlton's fence, whilst Pigot marched directly upon the redoubt. For the space of half an hour the lines delivered their volleys against the works, and lost men by it; the Americans returning their fire from behind rails and earth. The gentlemen of Howe's staff were shot down about him. Upon Bunker Hill, meanwhile, Putnam laboured to bring down the regiments that had halted there."
       },
-      "voiceId": "iIGbFy69XFFWexmR7vTf"
+      "voiceId": "iIGbFy69XFFWexmR7vTf",
+      "pace": { "perChar": 0.06746, "edges": 0.68 }
     },
     "civil-war": {
       "wars": [
@@ -52,7 +53,8 @@
         "script": "At three o'clock precisely, by Towle's account, Terry signaled the Navy to shift its fire from the land face. The whistle of the Malvern sounded at twenty-five minutes past three, and Terry's own dispatch fixes the lodgment at half past. The accounts thus give three o'clock, twenty-five past, and half past for the commencement. As the fire lifted, Lamb posted two hundred and fifty men at the western salient, five hundred along the Northeast Bastion, and Hagood's three hundred and fifty in a commissary bombproof."
       },
       "voiceId": "uMlz4guteyEGHqo7WDtD",
-      "filter": "asplit[x][s];[s]bandpass=f=3400:width_type=q:w=4,asplit[b1][b2];[b1]aeval=-val(0):c=same[n1];[b2]acompressor=threshold=0.0355:ratio=20:attack=1:release=50:knee=2:detection=rms[bc];[x][n1][bc]amix=inputs=3:normalize=0,acrossover=split=6000:order=4th[lo][hi];[hi]acompressor=threshold=0.00794:ratio=6:attack=1:release=50:knee=2:detection=rms[hc];[lo][hc]amix=inputs=2:normalize=0"
+      "filter": "asplit[x][s];[s]bandpass=f=3400:width_type=q:w=4,asplit[b1][b2];[b1]aeval=-val(0):c=same[n1];[b2]acompressor=threshold=0.0355:ratio=20:attack=1:release=50:knee=2:detection=rms[bc];[x][n1][bc]amix=inputs=3:normalize=0,acrossover=split=6000:order=4th[lo][hi];[hi]acompressor=threshold=0.00794:ratio=6:attack=1:release=50:knee=2:detection=rms[hc];[lo][hc]amix=inputs=2:normalize=0",
+      "pace": { "perChar": 0.06535, "edges": 0.47 }
     },
     "ww1": {
       "wars": [
@@ -64,7 +66,8 @@
         "title": "The morning attacks",
         "script": "The infantry had exhausted its rockets before dawn, and an attack was expected. Two small counter-attacks, the first at six o'clock and the second at seven, were broken up by artillery and rifle fire. The hospitals report six hundred men wounded in the whole division up to six o'clock. The German guns maintained their fire throughout the day."
       },
-      "voiceId": "Wxst8YhOfFZgUmdDemJC"
+      "voiceId": "Wxst8YhOfFZgUmdDemJC",
+      "pace": { "perChar": 0.05839, "edges": 0.57 }
     },
     "ww2": {
       "wars": [
@@ -76,7 +79,8 @@
         "title": "F-1 falls",
         "script": "Nine o'clock on Omaha. L Company of the Sixteenth, down to a hundred and twenty-five men, subdues strongpoint sixty at F-1 and takes thirty-one prisoners. The Third Battalion subdues the draw north-east of Colleville. Strongpoint sixty-one on Fox Green, its eighty-eight knocked out by a swimming tank about ten past seven, is reported lost at five past nine. By half past nine the Sixteenth's First Battalion is at the crest."
       },
-      "voiceId": "7JYigTenniWl69Ew1FZi"
+      "voiceId": "7JYigTenniWl69Ew1FZi",
+      "pace": { "perChar": 0.06272, "edges": 0.18 }
     }
   }
 }
