@@ -518,9 +518,9 @@ NARRATION = {
     "Cook's Tavern": "The brigade fell back about a mile through the Sixth to Cook's Tavern, for the most part in good order. The British followed to about the meeting house, and stopped: no effectual pursuit could be attempted, Gleig wrote, the horses being with the guns. Stricker went on toward the city. The British held the field; but Baltimore was seven miles off still.",
     "Night on the field": "The sun set at a quarter past six. Brooke halted upon the field, and the meeting house became a hospital.",
     "Toward Baltimore": "At day-break the army advanced again, leaving a small guard at the meeting house with the wounded; and felled trees slowed it upon the road. About sunrise five bomb vessels opened upon Fort McHenry.",
-    "Before Hampstead Hill": "By ten o'clock Brooke stood a mile and a half east of Baltimore, facing works upon Hampstead Hill held, he wrote, by \"about fifteen thousand men, with a large train of artillery\".",
+    "Before Hampstead Hill": "By ten o'clock Brooke stood a mile and a half east of Baltimore, facing works upon Hampstead Hill held, he wrote, by \"about fifteen thousand men\". Sunken vessels blocked the harbour, and the fleet could not help.",
     "The attack called off": "Brooke and Cochrane agreed to withdraw.",
-    "Back past the meeting house": "Cochrane had written that sunken vessels blocked the harbour, and the fleet could not help. The troops fell back in the night; and at seven in the morning the shelling of Fort McHenry stopped, after fifteen to eighteen hundred shells. The army retired leisurely to the meeting house.",
+    "Back past the meeting house": "The troops fell back in the night; and at seven in the morning the shelling of Fort McHenry stopped, after fifteen to eighteen hundred shells. The army retired leisurely to the meeting house.",
     "Away to North Point": "Upon the fifteenth it re-embarked at North Point, \"not leaving a man behind\". It had driven Stricker's brigade from the field, and lost its general in doing so; and it never entered Baltimore.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
