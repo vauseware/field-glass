@@ -1,0 +1,63 @@
+wind       wind-2-482254
+rumble     synth + rumble-1-184275 + rumble-2-581123
+whistle    whistle-2a-324539 + whistle-2b-324539
+cannon     synth + cannon-1-162626 + cannon-2-351963 + cannon-3-125348
+shell      synth + shell-1-82682 + shell-3-108640
+volley     volley-3-162625 + volley-1-675623 + volley-2-125346
+scatter    synth + scatter-1-538795 + scatter-2-347647 + scatter-3-675622
+mg         undecided
+transport  transport-1-143557 + transport-3-110737
+stuka      stuka-1-143558 + stuka-2-143562 + stuka-3-96210
+hooves     hooves-1b-479738 + hooves-2a-479736
+A1         A1-1-archiveg06-02-2-engine-prop-overhead + A1-2-archiveg06-09-2-engine-prop-overhead-medium + A1-3-archiveg05-12-2-engine-prop-flies-by + A1-4-archiveg05-16-2-engine-prop-flies-by + A1-5-archiveg06-10-2-engine-prop-fly-away + A1-1-freesound437839-t + A1-2-freesound437841-t + A1-4-freesound256049-t
+A2         A2-2-freesound437773 + A2-3-freesound437774 + A2-4-freesound437776 + A2-1-freesound128542 + A2-2-freesound256042 + A2-3-freesound254511 + A2-1-freesound437771-t + A2-2-freesound437780-t
+A3         A3-4-commonsp-51d-mustang-and-p-47d-thunderbolt-fly- + A3-5-freesound143564 + A3-1-freesound143560 + A3-2-freesound437795-t + A3-1-commonsrepublic-p-47d-thunderbolt-ilyushin-il-2
+A4         A4-1-freesound162239 + A4-2-freesound391516 + A4-3-freesound391515 + A4-1-freesound162240 + A4-1-freesound325563 + A4-2-freesound103439 + A4-3-freesound195412
+US1        US1-1-commonsu-s-marines-and-singapore-armed-forces-r + US1-2-freesound863729 + US1-4-freesound170478 + US1-3-freesound854204 + US1-1-freesound460851
+US2        US2-2-freesound339976 + US2-3-archiver12-01-large-machine-gun + US2-4-archiver12-10-large-machine-gun + US2-5-archiver12-17-machine-gun-battle + US2-1-freesound160355 + US2-2-archivegunauto-machine-gun-fire-not-close-dull- + US2-3-archivegunauto-various-groups-of-machine-guns-m + US2-1-freesound675588
+US3        US3-1-commonssherman-tank-met-grote-snelheid-rijden-s + US3-3-commonshet-rijden-van-een-colonne-sherman-tanks + US3-1-commonssherman-tank-rijden-soundcloud-beeld-en--t
+US4        US4-1-freesound486031-t + US4-2-freesound675587-t
+US5        US5-1-freesound43783 + US5-2-freesound161341 + US5-3-freesound161342 + US5-1-freesound95129 + US5-3-freesound332934 + US5-1-freesound486029-t
+US6        US6-1-freesound438109 + US6-3-freesound438098
+US7        US7-2-freesound486037 + US7-2-commonstorpedo-and-5-gun-exercise-aboard-uss-cu + US7-1-freesound675606 + US7-2-freesound675605
+UK1        UK1-2-freesound431824 + UK1-3-freesound52284 + UK1-5-freesound452154 + UK1-6-freesound486079 + UK1-2-freesound450854 + UK1-2-freesound450853
+UK2        UK2-1-freesound675590 + UK2-2-freesound675591
+UK3        UK3-2-commonsthe-1st-artillery-battalion-fired-a-21-g + UK3-2-freesound486024 + UK3-2-freesound702455-t
+DE1        DE1-2-freesound854202 + DE1-3-freesound854203 + DE1-4-freesound854205 + DE1-5-freesound854206 + DE1-3-freesound255264 + DE1-1-freesound802675
+W5         W5-1-freesound486032 + W5-1-freesound486023-t
+W6         W6-4-freesound675653 + W6-1-freesound169261
+W9         W9-1-freesound255269 + W9-3-freesound160771-t
+W10        W10-1-freesound332935
+W12        W12-1-freesound258203 + W12-2-freesound486030-t + W12-3-freesound674897-t
+DE2        DE2-2-freesound568010 + DE2-3-freesound568008 + DE2-4-freesound568009
+DE3        undecided
+DE4        DE4-8-freesound67516 + DE4-9-from-refs2-US5-1-freesound486029-t + DE4-10-from-refs2-W12-2-freesound486030-t + DE4-11-from-refs3-US5-3-freesound332934
+DE5        DE5-1-commonsukr-bm-21-hrad-firing
+DE6        DE6-6-from-refs2-US4-1-freesound486031-t + DE6-7-from-refs2-W10-1-freesound332935
+W2         W2-1-freesound255268 + W2-2-freesound486047
+W3         W3-2-freesound834247 + W3-3-freesound834233
+W4         undecided
+W7         W7-1-freesound345169 + W7-2-freesound855243 + W7-3-freesound855244 + W7-5-freesound482122 + W7-2-freesound834242 + W7-5-freesound161968 + W7-1-freesound675657
+W11        undecided
+A5         A5-5-freesound142898 + A5-1-commonsmesserschmitt-bf-109-e-3-emil-and-focke- + A5-2-freesound145365
+X1         undecided
+JP1        JP1-4-freesound438570 + JP1-6-freesound675658 + JP1-7-freesound675661 + JP1-8-freesound438582
+JP2        JP2-3-commonsnampo-hodo-7 + JP2-4-freesound675598 + JP2-5-freesound854635
+X2         X2-2-freesound35643 + X2-4-freesound675609 + X2-6-freesound584594 + X2-9-freesound162261 + X2-10-freesound73005
+A6         A6-2-commonsgrumman-f8f-bearcat-rare-bear-at-the-201 + A6-3-freesound803092 + A6-4-commonsp-51-mustang-and-grumman-f-f-3-tigercat- + A6-7-freesound191009 + A6-8-freesound437726 + A6-2-freesound803093 + A6-3-commonsgrumman-tbf-avenger-at-hahnweide-air-sho + A6-6-freesound437788
+A7         A7-2-freesound803094 + A7-3-freesound803095 + A7-4-freesound803096
+A8         A8-5-freesound276550 + A8-6-freesound160242 + A8-7-freesound142901
+A9         A9-1-freesound437723 + A9-3-freesound437718 + A9-5-freesound437720
+A10        A10-1-freesound142887 + A10-2-freesound143559 + A10-3-freesound27155
+A11        A11-5-freesound437765
+UK4        UK4-1-freesound168707 + UK4-3-freesound67519
+W13        W13-1-freesound170478 + W13-2-freesound701540 + W13-6-freesound855242
+W14        W14-1-freesound162258 + W14-2-freesound854184 + W14-3-freesound854185
+BP1        BP1-6-freesound675608 + BP1-7-freesound675613
+BP2        BP2-1-freesound675621 + BP2-2-freesound675624 + BP2-3-commonscivil-war-reenactment-battle-clip-3 + BP2-4-commonscivil-war-reenactment-battle-4
+BP3        BP3-1-freesound368270 + BP3-2-freesound368269 + BP3-6-freesound187767
+HV         HV-2-freesound479791 + HV-4-freesound479746 + HV-1-freesound437104 + HV-3-commonssix-horses-galloping-by
+W15        W15-3-freesound171475 + W15-5-freesound67524
+RU         RU-2-freesound438693 + RU-4-freesound572443
+NS         NS-1-freesound426165 + NS-2-freesound426167 + NS-3-freesound483286 + NS-4-freesound674900 + NS-6-freesound675134
+A12        A12-2-freesound22348 + A12-4-freesound535873 + A12-5-freesound132277

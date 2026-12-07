@@ -12,7 +12,7 @@ docs/specs/battle-sound.md, then prints a battle.json "sound.kit" block for each
     python3 -I export_pools.py pools-2026-12-04.txt --merge    # add new picks to the shipped library
 
 --merge keeps every take the library already has, with every field added to it by hand, and only
-adds picks it does not hold yet (same cue, kit and source). New takes are numbered after the
+adds picks it does not hold yet (same kit and clip). New takes are numbered after the
 highest take of their cue. It removes nothing; it lists shipped takes the pools file leaves out.
 
 Each take is prepared as the spec says: silence trimmed off both ends, cut to the length limit,
@@ -20,6 +20,7 @@ mono, levelled to -18 LUFS, 50 ms fades, AAC 96 kbit/s at 48 kHz with macOS's Au
 (aac_at), its true peak measured on the encoded file. Needs ffmpeg built with aac_at, and ffprobe.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -28,7 +29,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7']
+REF_DIRS = ['refs', 'refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7', 'refs8']
 
 TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
@@ -72,13 +73,14 @@ REFS_WW = {
 # The unit types a WWROWS row's takes suit (sound.js gunPool and the naval pool read `units`).
 ROW_UNITS = {'DE4': ['artillery'], 'DE6': ['armor'], 'US7': ['ship'],
              'US4': ['armor'], 'US5': ['artillery'], 'UK3': ['artillery'], 'UK4': ['armor'],
-             'W4': ['artillery'], 'W5': ['artillery'], 'W10': ['artillery'], 'W14': ['armor'],
+             'W4': ['artillery'], 'W5': ['artillery'], 'W10': ['artillery'], 'W14': ['armor'], 'W15': ['armor'],
              'BP1': ['ship'], 'BP3': ['artillery']}
 # Rows whose takes go to another cue and era than the page's row says: big explosions are one shared pool,
 # sounds/common `blast` (sound.js blastPool), as the X1 takes were moved by hand.
 ROW_TARGET = {'X1': ('blast', ['common']), 'X2': ('blast', ['common'])}
 # The aircraft type an air row's takes play for. It must be the exact name the battles' air strikes use
-# (sound.js airPool). A row that covers two types gives each take its own type in TAKE_AIRCRAFT.
+# (sound.js airPool). A row that covers two types gives each take its own type in TAKE_AIRCRAFT, or, from refs8 on, in
+# the clip's own manifest entry (`aircraft`).
 ROW_AIRCRAFT = {'A2': 'Ju 87', 'A3': 'P-47', 'A5': 'Bf 109', 'A7': 'F4U Corsair', 'A8': 'Typhoon',
                 'A10': 'Ju 88', 'A11': 'P-40'}
 TAKE_AIRCRAFT = {
@@ -334,10 +336,12 @@ def plan(pools, cues, wwrows, dropped, renamed, clips):
                             t['standIn'] = True
                         if pid in ROW_UNITS:
                             t['units'] = ROW_UNITS[pid]
+                        if clip.get('match'):
+                            t['match'] = clip['match']
                         if t['cue'] == 'air':
-                            t['aircraft'] = TAKE_AIRCRAFT.get(f) or ROW_AIRCRAFT.get(pid) or die(
+                            t['aircraft'] = clip.get('aircraft') or TAKE_AIRCRAFT.get(f) or ROW_AIRCRAFT.get(pid) or die(
                                 '%s: name its aircraft in ROW_AIRCRAFT or TAKE_AIRCRAFT' % f)
-                            t['kind'] = 'drone' if f in DRONES else 'pass'
+                            t['kind'] = clip.get('kind') or ('drone' if f in DRONES else 'pass')
                         takes.append(t)
     return takes, synths, skipped
 
@@ -357,31 +361,60 @@ def kit_blocks():
 
 
 ORDER = ['id', 'file', 'cue', 'synth', 'kit', 'equipment', 'standIn', 'seconds', 'source', 'title',
-         'author', 'licence', 'trim', 'gainDb', 'battles', 'units', 'aircraft', 'kind', 'peak', 'encoder']
+         'author', 'licence', 'trim', 'gainDb', 'battles', 'units', 'match', 'aircraft', 'kind', 'peak', 'encoder']
 
 
 def ordered(entry):
     return {k: entry[k] for k in ORDER if k in entry}
 
 
-def take_key(e):
-    """A recording counts as shipped if any era holds its source for the same kit: a cue or era moved by hand
-    (the X1 blasts went to common as `blast`) must not come back. A synth counts per era and cue."""
-    return ('synth', e['cue'], e['synth']) if 'synth' in e else (e.get('kit'), e.get('source'))
+CLIP_OF = os.path.join(REPO, 'tools', 'sound-review', 'sources.json')  # shipped take -> the refs clip it was cut from
+
+
+def take_key(e, clip=None):
+    """A recording counts as shipped if any era holds the same clip for the same kit: a cue or era moved by hand
+    (the X1 blasts went to common as `blast`) must not come back. A clip is known by its bytes, so the files of one
+    archive.org item (one source page) stay apart, and a clip copied into a second row is the clip it copies.
+    A synth counts per era and cue."""
+    if 'synth' in e:
+        return ('synth', e['cue'], e['synth'])
+    return (e.get('kit'), clip_id(clip or e['src']))
+
+
+_CLIP_IDS = {}
+
+
+def clip_id(path):
+    # A copy named for its origin (refs7/JP2-6-from-refs2-UK2-1-...) may be levelled again: follow the name.
+    m = re.match(r'.*?-from-(refs\d*)-(.+)$', os.path.basename(path))
+    if m and os.path.exists(os.path.join(HERE, *m.groups())):
+        path = os.path.join(HERE, *m.groups())
+    if path not in _CLIP_IDS:
+        with open(path, 'rb') as fh:
+            _CLIP_IDS[path] = hashlib.sha1(fh.read()).hexdigest()
+    return _CLIP_IDS[path]
 
 
 def merge(args, eras, takes, synths):
     """Add the picks the library lacks; keep every shipped entry exactly as it is."""
+    clip_of = json.load(open(CLIP_OF, encoding='utf-8')) if os.path.exists(CLIP_OF) else {}
+
+    def shipped_key(era, e):
+        clip = clip_of.get('%s/%s' % (era, e.get('file')))
+        if not clip:
+            die('%s/%s has no clip in %s: run tools/sound-review/apply_trims.py --map' % (era, e.get('file'), CLIP_OF))
+        return take_key(e, os.path.join(HERE, clip))
+
     library = set()
     for d in sorted(os.listdir(args.out)):
         path = os.path.join(args.out, d, 'manifest.json')
         if os.path.exists(path):
-            library |= {take_key(e) for e in json.load(open(path, encoding='utf-8')) if 'synth' not in e}
+            library |= {shipped_key(d, e) for e in json.load(open(path, encoding='utf-8')) if 'synth' not in e}
     picked = {take_key(t) for t in takes + synths}
     for era in eras:
         path = os.path.join(args.out, era, 'manifest.json')
         shipped = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else []
-        have = library | {take_key(e) for e in shipped}
+        have = library | {take_key(e) for e in shipped if 'synth' in e}
         top = {}
         for e in shipped:
             m = re.fullmatch(r'([\w-]+?)-(\d+)\.m4a', e.get('file', ''))
@@ -419,7 +452,7 @@ def merge(args, eras, takes, synths):
         if not added:
             print('  nothing new')
         for e in shipped:
-            if take_key(e) not in picked:
+            if (take_key(e) if 'synth' in e else shipped_key(era, e)) not in picked:
                 print('  kept, not in the picks: %s (%s)' % (e.get('file') or e['cue'] + ' synth ' + e['synth'],
                                                           e.get('equipment') or e.get('source')))
         if added and not args.dry_run:

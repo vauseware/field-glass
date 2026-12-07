@@ -38,7 +38,8 @@ blocks.
 | `refs5/` | Fifth pass, for the overhead mix: exact aircraft (Ju 87, Bf 109, Fw 190, P-47), a Lancaster for the Halifax tugs, naval 5-inch guns and the big explosions (row `X1`). Its README lists every search, and what found nothing. Long videos need a span cut once heard. |
 | `refs6/` | Sixth pass, for the silent German WW2 guns: stand-ins by calibre for the field guns (row `DE4`) and the tank guns (row `DE6`, new). No real German gun was found. Some clips are earlier picks carried over under the German rows. Its README lists every search, and what was left out and why. |
 | `refs7/` | Seventh pass, for the silent and thin pools in every war: Japanese small arms, big explosions, the aircraft the battles name, black-powder guns and volleys, the thin WW2 and WW1 rows, and galloping horses. Labelled stand-ins where nothing real was found. Each clip is levelled with one gain toward -18 LUFS, with its true peak at or below -1 dBTP. Its README lists every search, and what was left out and why. |
-| `fetch_refs.py` to `fetch_refs7.py` | The scripts that searched for and fetched each pass. |
+| `refs8/` | Eighth pass, for the 17 pools with only one or two takes (issue #249): the gallop, French small arms and tank guns, the far rumble (row `RU`, new), US and British field guns, the Ju 87, US naval guns and the shell bursts of a naval salvo (row `NS`, new), US small arms, the Wildcat and Hellcat, and the US and British transports and tugs (row `A12`, new, for the RAF Dakotas). Its README has a table of the pools and how many candidates each got. Each clip's manifest entry names its `aircraft` and marks a stand-in with `standIn`; `sources.json` gives each clip's source URL, author and licence. |
+| `fetch_refs.py` to `fetch_refs8.py` | The scripts that searched for and fetched each pass. |
 | `pools-2026-11-14.txt` | Dave's picks per cue, copied from the page's summary on 2026-11-14. The library in `sounds/` is built from it. `pools-2026-11-13.txt` is the earlier set. |
 | `export_pools.py` | Writes the picks into `sounds/<era>/` with each era's `manifest.json`. See below. |
 | `make_credits.py`, `CREDITS-2026-11-14.md` | Credits for every clip in a pools file, and the file it wrote for the 2026-11-14 picks. |
@@ -92,6 +93,8 @@ What it does:
 - Levels with a plain gain, measured by `loudnorm`, never a limiter. When -18 LUFS would push the
   true peak over -1 dBTP, the gain stops there and the run prints `peak-capped` with the loudness
   reached. Those takes need a hand trim or Dave's ear.
+- Copies a clip's own `aircraft`, `match` and `kind` into its take when its manifest entry has them (from `refs8/` on).
+  Earlier passes name the aircraft in `ROW_AIRCRAFT` and `TAKE_AIRCRAFT`, and drones in `DRONES`.
 - Writes a synth member as `{ "cue": "gun", "synth": "cannon" }`, named by its recipe id on the
   page. It refuses a synth in `great-war` or `ww2`, except the `wind`, which lands in `common`.
 - Skips undecided pools and lists them.
@@ -156,7 +159,7 @@ and cuts (`1b`, `2a` files) made since.
    candidates. Reject anything that describes incoming fire.
 4. Add the chosen clips to `PICKS` and run `python3 -I fetch_refs5.py fetch`, then `verify`. Fetch
    needs `ffmpeg` to convert originals to MP3.
-5. In `index.html`, add the folder to the end of `PASSES`, and add it to `REF_DIRS` in `export_pools.py`. The last folder in `PASSES` is the newest: its clips are marked "New.", and the page lists the cards with the newest clips first, and within each card the newest clips first. A new row also needs a `WWROWS`
+5. In `index.html`, add the folder to the end of `PASSES`, and add it to `REF_DIRS` in `export_pools.py`. The last folder in `PASSES` is the newest: its clips are marked "New, pass <n>.", and the page lists the cards with the newest clips first, and within each card the newest clips first. A new row also needs a `WWROWS`
    entry.
 6. Commit the MP3s, `manifest.json` and `README.md`. `orig/` and `candidates*.json` are gitignored;
    the scripts can download them again.

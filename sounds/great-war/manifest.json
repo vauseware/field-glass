@@ -777,5 +777,588 @@
   "gainDb": -0.1,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "field-3.m4a",
+  "cue": "field",
+  "equipment": "Twenty-six distant explosions, muffled booms and rumbles with echo, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438693/",
+  "title": "G43-14-25 Distant Explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "field-4.m4a",
+  "cue": "field",
+  "equipment": "Distant rolling thunder, a few rain drips, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/572443/",
+  "title": "180806 Thunder, distant rolling boomy, rain drops TORONTO.flac",
+  "author": "TRP",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 8.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-6.m4a",
+  "cue": "gun",
+  "equipment": "Mk 46 30 mm gun, single shot: stand-in for the Renault's 37 mm",
+  "standIn": true,
+  "seconds": 1.23,
+  "source": "https://freesound.org/s/162258/",
+  "title": "Mk 46 30mm gun - single shot",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.23
+  ],
+  "gainDb": -2.3,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-7.m4a",
+  "cue": "gun",
+  "equipment": "25 mm autocannon shot: stand-in for the Renault's 37 mm",
+  "standIn": true,
+  "seconds": 1.19,
+  "source": "https://freesound.org/s/854184/",
+  "title": "Autocannon Shot 2",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.19
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-8.m4a",
+  "cue": "gun",
+  "equipment": "25 mm autocannon shot, second: stand-in for the Renault's 37 mm",
+  "standIn": true,
+  "seconds": 1.1,
+  "source": "https://freesound.org/s/854185/",
+  "title": "Autocannon Shot 3",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.1
+  ],
+  "gainDb": 1.1,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-9.m4a",
+  "cue": "gun",
+  "kit": "fr",
+  "equipment": "Very large gun fires twice: stand-in for the French 75",
+  "standIn": true,
+  "seconds": 9.64,
+  "source": "https://freesound.org/s/486032/",
+  "title": "R12-38-Large Artillery Gun.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.64
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-10.m4a",
+  "cue": "gun",
+  "kit": "fr",
+  "equipment": "Distant artillery and M40 recoilless rifle (Ontos), mixed, for a WW1 tank gun far off",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/171475/",
+  "title": "Artillery (distance)",
+  "author": "2887679652",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -2.2,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-11.m4a",
+  "cue": "gun",
+  "kit": "fr",
+  "equipment": "XM360 tank cannon shot with its echo, for a WW1 tank gun",
+  "standIn": true,
+  "seconds": 3.48,
+  "source": "https://freesound.org/s/67524/",
+  "title": "xm360_canon_shot_1.flac",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.48
+  ],
+  "gainDb": 1.6,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-9.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Thai army exercise on a range: machine guns and rifles at a distance, for WW1 machine-gun fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/345169/",
+  "title": "20140130 - Thai military excercise.wav",
+  "author": "LG",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-10.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Machine guns at a training camp, heard from a distance, for the Hotchkiss",
+  "standIn": true,
+  "seconds": 2.22,
+  "source": "https://freesound.org/s/855243/",
+  "title": "Distant Gunfire 2",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.22
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-11.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Machine guns at a training camp, heard from a distance, second clip, for the Hotchkiss",
+  "standIn": true,
+  "seconds": 2.3,
+  "source": "https://freesound.org/s/855244/",
+  "title": "Distant Gunfire 3",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.3
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-12.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Machine-gun burst from a US military video, gun not named, for the Chauchat",
+  "standIn": true,
+  "seconds": 1.6,
+  "source": "https://freesound.org/s/482122/",
+  "title": "Clean Machine Gun Burst",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.6
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-13.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Machine gun firing, second take: stand-in for the Hotchkiss and Chauchat",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/834242/",
+  "title": "Machine gun firing",
+  "author": "barryshamir",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-14.m4a",
+  "cue": "mg",
+  "kit": "fr",
+  "equipment": "Single shots and bursts on a range, second: stand-in for the Chauchat",
+  "standIn": true,
+  "seconds": 1.89,
+  "source": "https://freesound.org/s/161968/",
+  "title": "Single Shots, Bursts at Shooting Range 02",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.89
+  ],
+  "gainDb": -0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-15.m4a",
+  "cue": "mg",
+  "kit": "uk",
+  "equipment": "Military heavy machine gun, rapid fire: stand-in for the Vickers",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486047/",
+  "title": "R12-16-Military Machine Gun.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-16.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Thai army exercise on a range: machine guns and rifles at a distance, for WW1 machine-gun fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/345169/",
+  "title": "20140130 - Thai military excercise.wav",
+  "author": "LG",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-17.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Machine guns at a training camp, heard from a distance, for the Hotchkiss",
+  "standIn": true,
+  "seconds": 2.22,
+  "source": "https://freesound.org/s/855243/",
+  "title": "Distant Gunfire 2",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.22
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-18.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Machine guns at a training camp, heard from a distance, second clip, for the Hotchkiss",
+  "standIn": true,
+  "seconds": 2.3,
+  "source": "https://freesound.org/s/855244/",
+  "title": "Distant Gunfire 3",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.3
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-19.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Machine-gun burst from a US military video, gun not named, for the Chauchat",
+  "standIn": true,
+  "seconds": 1.6,
+  "source": "https://freesound.org/s/482122/",
+  "title": "Clean Machine Gun Burst",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.6
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-20.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Machine gun firing, second take: stand-in for the Hotchkiss and Chauchat",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/834242/",
+  "title": "Machine gun firing",
+  "author": "barryshamir",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "mg-21.m4a",
+  "cue": "mg",
+  "kit": "us",
+  "equipment": "Single shots and bursts on a range, second: stand-in for the Chauchat",
+  "standIn": true,
+  "seconds": 1.89,
+  "source": "https://freesound.org/s/161968/",
+  "title": "Single Shots, Bursts at Shooting Range 02",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.89
+  ],
+  "gainDb": -0.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-14.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 4.0,
+  "source": "https://freesound.org/s/854202/",
+  "title": "Volley Rifle Fire 1",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.0
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-15.m4a",
+  "cue": "volley",
+  "kit": "de",
+  "equipment": "Volley of rifles on a range, fourth: stand-in for the 98k",
+  "standIn": true,
+  "seconds": 4.27,
+  "source": "https://freesound.org/s/854205/",
+  "title": "Volley Rifle Fire 4",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.27
+  ],
+  "gainDb": 0.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-16.m4a",
+  "cue": "volley",
+  "kit": "fr",
+  "equipment": "WW2 re-enactment battle heard from inside a wood, rifles and machine guns, for massed WW1 rifle fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/170478/",
+  "title": "Distant WW2 Gunfire Kent.wav",
+  "author": "Cheeseheadburger",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-17.m4a",
+  "cue": "volley",
+  "kit": "fr",
+  "equipment": "Group of riflemen firing rapidly at a range, for a Lebel volley",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/701540/",
+  "title": "shootingRange_GoingAbsolutelyHam.wav",
+  "author": "MiriNewmanAudio",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": -3.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-18.m4a",
+  "cue": "volley",
+  "kit": "fr",
+  "equipment": "Rifles and machine guns at a training camp, heard from a distance, for distant WW1 fire",
+  "standIn": true,
+  "seconds": 2.95,
+  "source": "https://freesound.org/s/855242/",
+  "title": "Distant Gunfire 1",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.95
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-19.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Distant rifle shot with reverb: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 1.16,
+  "source": "https://freesound.org/s/431824/",
+  "title": "Distant rifle shot with reverb.wav",
+  "author": "moosegravy",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.16
+  ],
+  "gainDb": -2.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-20.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "High-powered rifle shot in the woods from long range: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 2.84,
+  "source": "https://freesound.org/s/52284/",
+  "title": "gun shot.aif",
+  "author": "trip2000",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.84
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-21.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Sako 85 hunting rifle shots: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/452154/",
+  "title": "Rifle Shots",
+  "author": "bananplyte",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-22.m4a",
+  "cue": "volley",
+  "kit": "uk",
+  "equipment": "Large rifle, single shots, for a distant perspective: stand-in for the Lee-Enfield",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486079/",
+  "title": "R30-21-Pistol or Rifle Single Shots.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 0.0,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

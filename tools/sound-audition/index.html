@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Synth Audition</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -527,8 +528,10 @@ const WWROWS = [
   ['A9', 'air', 'WW1 bombers: Breguet 14, DH-9', 'great-war'], ['A10', 'air', 'Ju 88', 'ww2 · de'], ['A11', 'air', 'P-40 Warhawk', 'ww2 · us'],
   ['UK4', 'gun', 'British tank guns', 'ww2 · uk'], ['W13', 'volley', 'Lebel rifle', 'great-war · fr'], ['W14', 'gun', 'WW1 tank guns', 'great-war'],
   ['BP1', 'heavy', 'Black-powder ship and fort guns', 'black powder'], ['BP2', 'volley', 'Musket and rifle-musket volleys', 'black powder'],
-  ['BP3', 'gun', 'Black-powder field guns', 'black powder'], ['HV', 'hooves', 'Horses at the gallop', 'common']
-].map(([id, cue, name, kit]) => ({ id, cue, name, kit, ww: true, loop: false, dur: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'US3', 'US6', 'X1', 'X2', 'HV'].includes(id) ? 30 : 8 }));
+  ['BP3', 'gun', 'Black-powder field guns', 'black powder'], ['HV', 'hooves', 'Horses at the gallop', 'common'],
+  ['W15', 'gun', 'French tank guns: Schneider and Saint-Chamond 75 mm', 'great-war · fr'], ['RU', 'field', 'Far rumble of guns', 'both wars'],
+  ['NS', 'heavy', 'Naval shell bursts ashore', 'ww2'], ['A12', 'transport', 'RAF Dakota transports', 'ww2 · uk']
+].map(([id, cue, name, kit]) => ({ id, cue, name, kit, ww: true, loop: false, dur: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'US3', 'US6', 'X1', 'X2', 'HV', 'RU'].includes(id) ? 30 : 8 }));
 for (const r of WWROWS) WW.add(r.id);
 
 function wwCard(row) {
@@ -552,7 +555,7 @@ function wwCard(row) {
     }
     return row.refBufs[r.file];
   };
-  row.rows.forEach((r, i) => sel.append(new Option(`${r.dir === NEWEST ? 'New. ' : ''}${r.exact ? '' : 'Stand-in: '}${r.equipment} (${Math.round(r.duration_s)} s)`, i)));
+  row.rows.forEach((r, i) => sel.append(new Option(`${fresh(r)}${r.exact ? '' : 'Stand-in: '}${r.equipment} (${Math.round(r.duration_s)} s)`, i)));
   const credit = () => {
     const r = row.rows[sel.value], c = $('.credit'); c.textContent = '';
     const a = document.createElement('a'); a.href = r.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title;
@@ -568,7 +571,7 @@ function wwCard(row) {
       saved.pool[row.id] = row.rows.map(x => x.file).filter(x => p.has(x)); persist(); summary(); mixBtn.disabled = !saved.pool[row.id].length;
     });
     boxes.push([cb, r.file]);
-    l.append(cb, ' ' + (r.dir === NEWEST ? 'New. ' : '') + (r.exact ? '' : 'Stand-in: ') + r.equipment + (r.distance && r.distance !== 'unknown' ? ` (${r.distance})` : '')); box.append(l);
+    l.append(cb, ' ' + fresh(r) + (r.exact ? '' : 'Stand-in: ') + r.equipment + (r.distance && r.distance !== 'unknown' ? ` (${r.distance})` : '')); box.append(l);
   }
   mixBtn.disabled = !(saved.pool[row.id] || []).length;
   row.repaint = () => {
@@ -588,8 +591,9 @@ function wwCard(row) {
   });
   return el;
 }
-// The passes, oldest first. The last is the newest: its clips are marked "New." and every list shows newest first.
-const PASSES = ['refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
+// The passes, oldest first. The last is the newest: its clips are marked "New, pass <n>." and every list shows newest first.
+const PASSES = ['refs2', 'refs3', 'refs4', 'refs5', 'refs6', 'refs7', 'refs8'], NEWEST = PASSES.at(-1), age = r => PASSES.indexOf(r.dir);
+const fresh = r => r.dir === NEWEST ? `New, pass ${r.dir.slice(4)}. ` : '';
 const getRows = dir => fetch(dir + '/manifest.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => rows.map(r => Object.assign(r, { dir })));
 Promise.all(PASSES.map(getRows)).then(sets => sets.flat()).then(rows => {
   const host = document.getElementById('wwcards');
