@@ -4828,7 +4828,7 @@
    "t": "1945-02-19 06:40",
    "title": "The bombardment",
    "text": "19 February 1945. V Amphibious Corps is to land the 4th and 5th Marine Divisions abreast on the 3,000 yards of black sand under Mount Suribachi. At 06:40 the battleships, cruisers and destroyers open the heaviest bombardment before an H-hour of the war. Atsuchi's 2,000 soldiers and sailors on Suribachi, and the rest of Kuribayashi's garrison, are underground and not on the map. The beaches lie under the mountain. The question is whether the 28th Marines can cut Suribachi off and take it, and at what cost.",
-   "narration": "Iwo Jima, the nineteenth of February, nineteen forty-five. Fifth Amphibious Corps is to land the Fourth and Fifth Marine Divisions abreast, on the three thousand yards of black sand under Mount Suribachi. Six forty. The battleships, cruisers and destroyers open the heaviest bombardment before an H-hour of the war. Atsuchi's two thousand soldiers and sailors on Suribachi, and the rest of Kuribayashi's garrison, are underground. They are not on the map. The beaches lie under the mountain. The question: can the Twenty-eighth Marines cut Suribachi off, and take it? And at what cost?",
+   "narration": "The nineteenth of February. Twenty minutes to seven. Off Iwo Jima the ships open the heaviest bombardment before an H-hour of the war. Two Marine divisions are to land abreast on three thousand yards of black sand, under Mount Suribachi. On the mountain are two thousand of Atsuchi's soldiers and sailors, and underground, the rest of Kuribayashi's garrison. The Twenty-eighth Marines must cut Suribachi off, and take it.",
    "at": [
     -300,
     -700
@@ -4841,7 +4841,7 @@
    "t": "1945-02-19 08:30",
    "title": "The run-in",
    "text": "Bombers, rocket ships and carrier planes, then Marine Corsairs strafing low along the beaches. The tractors cross the line of departure 4,000 yards out on time: 68 armored amtracs lead 380 troop-carrying LVTs on an easy 30-minute run, under a rolling barrage. There is no reef.",
-   "narration": "Bombers, rocket ships and carrier planes. Then Marine Corsairs, strafing low along the beaches. The tractors cross the line of departure four thousand yards out, on time. Sixty-eight armored amtracs lead three hundred and eighty troop-carrying LVTs. An easy thirty-minute run, under a rolling barrage. There is no reef.",
+   "narration": "Half past eight. Bombers, rocket ships and carrier planes, then Marine Corsairs strafing low along the beaches. The tractors cross the line of departure on time, under a rolling barrage. An easy thirty-minute run. There is no reef.",
    "at": [
     -200,
     -700
@@ -4854,7 +4854,7 @@
    "t": "1945-02-19 09:02",
    "title": "H-hour",
    "text": "The waves hit the beach within two minutes of H-hour. 1/28 lands on Green, with 2/28 behind it from 09:35, 2/27 and 1/27 on Red, 1/23 and 2/23 on Yellow, 1/25 on Blue 1, and 3/25 fifteen minutes later beside it. The soft black sand and the terraces stop the wheels; within minutes 6,000 Marines are ashore.",
-   "narration": "The waves hit the beach within two minutes of H-hour. On Green, One Twenty-eight, with Two Twenty-eight behind it from nine thirty-five. On Red, Two Twenty-seven and One Twenty-seven. On Yellow, One Twenty-three and Two Twenty-three. On Blue One, One Twenty-five, and fifteen minutes later Three Twenty-five beside it. The soft black sand and the terraces stop the wheels. Within minutes, six thousand Marines are ashore.",
+   "narration": "Two minutes past nine. The waves hit the beach within two minutes of H-hour. On the left, on Green Beach under the mountain, the Twenty-eighth Marines. The soft black sand and the terraces stop the wheels. Still, within minutes six thousand Marines are ashore.",
    "at": [
     -200,
     -650
@@ -4867,7 +4867,7 @@
    "t": "1945-02-19 10:00",
    "title": "Kuribayashi's guns",
    "text": "Shortly after 10:00, with the beaches crowded, the guns on the heights open together: artillery, mortars and rockets registered on every beach, and fire from Suribachi on the left and the Quarry on the right. The garrisons fire from their caves and do not come out.",
-   "narration": "Shortly after ten, with the beaches crowded, the guns on the heights open together. Artillery, mortars and rockets, registered on every beach. Fire from Suribachi on the left, and from the Quarry on the right. The garrisons fire from their caves. They do not come out.",
+   "narration": "Shortly after ten, with the beaches crowded, the guns on the heights open together. Artillery, mortars and rockets are registered on every beach. Fire comes from Suribachi on the left, and from the Quarry on the right. The garrisons fire from their caves, and do not come out.",
    "at": [
     -300,
     -600
@@ -4880,7 +4880,7 @@
    "t": "1945-02-19 10:35",
    "title": "Across the neck",
    "text": "At 10:35 men of B Company, 1/28, reach the western shore, 700 yards across from Green Beach, as the strongpoints along the base of Suribachi spring to life. The island is cut in two.",
-   "narration": "Ten thirty-five. Men of B Company, One Twenty-eight, reach the western shore, seven hundred yards across from Green Beach, as the strongpoints along the base of Suribachi spring to life. The island is cut in two.",
+   "narration": "Twenty-five to eleven. Men of B Company, First Battalion, Twenty-eighth Marines, reach the western shore, seven hundred yards across from Green Beach. Behind them the strongpoints along the base of Suribachi spring to life. The island is cut in two, and the mountain stands alone.",
    "at": [
     -1300,
     -650
@@ -4893,7 +4893,7 @@
    "t": "1945-02-19 11:50",
    "title": "The airfield's edge",
    "text": "Before noon the 27th Marines reach the southern and western edges of the first airfield. The 23d meets two huge concrete pillboxes past the second terrace and claws several hundred yards toward the airstrip. On the right, 1/25 has gained 300 yards and 3/25 is fighting up the cliffs of the Rock Quarry. At 11:30 3/27 lands and follows 2/27, and Company C's tanks come ashore on Red 1.",
-   "narration": "Before noon, the Twenty-seventh Marines reach the southern and western edges of the first airfield. The Twenty-third meets two huge concrete pillboxes past the second terrace, and claws several hundred yards toward the airstrip. On the right, One Twenty-five has gained three hundred yards. Three Twenty-five is fighting up the cliffs of the Rock Quarry. At half past eleven Three Twenty-seven lands and follows Two Twenty-seven, and Company C's tanks come ashore on Red One.",
+   "narration": "Before noon. North of the neck, the Twenty-seventh Marines reach the edges of the first airfield. The Twenty-third claws several hundred yards toward the airstrip, past two huge concrete pillboxes. On the right, a battalion of the Twenty-fifth is fighting up the cliffs of the Rock Quarry.",
    "at": [
     150,
     -250
@@ -4905,7 +4905,7 @@
    "t": "1945-02-19 12:10",
    "title": "3/28 lands",
    "text": "At 12:10 3/28 is ordered ashore on Green. Its boats leave ten minutes later, and all of it is ashore by 13:06. It goes into the line beside 2/28, facing Suribachi.",
-   "narration": "Twelve ten. Three Twenty-eight is ordered ashore on Green. Its boats leave ten minutes later. By six minutes past one, all of it is ashore. It goes into the line beside Two Twenty-eight, facing Suribachi.",
+   "narration": "Ten past twelve. The Twenty-eighth's Third Battalion is ordered ashore on Green. By six minutes past one it is all ashore, and it goes into the line facing Suribachi.",
    "at": [
     -1150,
     -950
@@ -4918,7 +4918,7 @@
    "t": "1945-02-19 14:00",
    "title": "The reserves",
    "text": "The 26th Marines, released to the 5th Division at 09:55, land over Red 1 a battalion at a time: 1/26 is ashore by 15:00 and the regiment by 17:32. Cates orders two battalions of the 24th Marines ashore at 14:00; 2/24 is ashore by 16:50 and 1/24 by 17:00. The artillery follows: the 13th and 14th Marines get batteries in place before dark, though DUKWs swamp with their howitzers.",
-   "narration": "The Twenty-sixth Marines, released to the Fifth Division at nine fifty-five, land over Red One a battalion at a time. One Twenty-six is ashore by three o'clock, the regiment by five thirty-two. At two o'clock Cates orders two battalions of the Twenty-fourth Marines ashore. Two Twenty-four is ashore by four fifty, One Twenty-four by five. The artillery follows. The Thirteenth and Fourteenth Marines get batteries in place before dark, though DUKWs swamp with their howitzers.",
+   "narration": "Two o'clock. The reserves come in over the crowded beaches: the Twenty-sixth Marines a battalion at a time, then two battalions of the Twenty-fourth. The artillery follows. Batteries are in place before dark, though some amphibian trucks swamp with their howitzers.",
    "at": [
     -100,
     -500
@@ -4931,7 +4931,7 @@
    "t": "1945-02-19 15:45",
    "title": "Toward Suribachi",
    "text": "2/28 and 3/28 are to attack south toward Suribachi at 15:45, but it is too late in the day. 2/28 goes forward about 17:00, gains about 150 yards and pulls back to tie in with 3/28. On the right, 3/25's L Company reaches the top of the Quarry at about 18:30; the battalion has lost 22 officers and 500 men.",
-   "narration": "A quarter to four. Two Twenty-eight and Three Twenty-eight are to attack south toward Suribachi, but it is too late in the day. About five o'clock Two Twenty-eight goes forward. It gains about a hundred and fifty yards, and pulls back to tie in with Three Twenty-eight. On the right, Three Twenty-five's L Company reaches the top of the Quarry at about half past six. The battalion has lost twenty-two officers and five hundred men.",
+   "narration": "A quarter to four. The Twenty-eighth is to attack south toward Suribachi, but it is too late in the day. About five, one battalion gains about a hundred and fifty yards, and pulls back to tie in for the night. On the far right, a company reaches the top of the Quarry at about half past six. Its battalion has lost twenty-two officers and five hundred men.",
    "at": [
     -1350,
     -1000
@@ -4944,7 +4944,7 @@
    "t": "1945-02-19 17:45",
    "title": "The first night",
    "text": "Sunset. The day has cost 2,420 men; 30,000 Marines are ashore, and the 28th alone lost 385 cutting the neck. All night the shells and mortars fall on the beaches. Lt. Col. Ralph Haas of 1/23 is killed in his hole. Shortly after 23:00 a barge with 39 Japanese tries to land on the west coast; 1/28's riflemen kill them all. There is no counterattack.",
-   "narration": "Sunset. The day has cost two thousand four hundred and twenty men. Thirty thousand Marines are ashore, and the Twenty-eighth alone lost three hundred and eighty-five cutting the neck. All night the shells and mortars fall on the beaches. Lieutenant Colonel Ralph Haas of One Twenty-three is killed in his hole. Shortly after eleven, a barge with thirty-nine Japanese tries to land on the west coast. One Twenty-eight's riflemen kill them all. There is no counterattack.",
+   "narration": "Sunset. The day has cost two thousand four hundred and twenty men. Thirty thousand Marines are ashore. All night the shells and mortars fall on the beaches. Shortly after eleven a barge with thirty-nine Japanese tries to land on the west coast, and riflemen of the Twenty-eighth kill them all. There is no counterattack.",
    "at": [
     -300,
     -500
@@ -4956,7 +4956,7 @@
    "t": "1945-02-20 08:30",
    "title": "The foot of the mountain",
    "text": "20 February, D+1, in a cold rain. At 08:30 the 28th attacks Suribachi, 2/28 on the left and 3/28 on the right, 1/28 in reserve. The tanks take most of the morning to service and come forward at 11:00. The regiment closes nearly 40 caves and gains about 200 yards for 162 casualties. Colonel Atsuchi is killed this day or the next; his garrison stays underground.",
-   "narration": "The twentieth of February, D plus one, in a cold rain. Half past eight. The Twenty-eighth attacks Suribachi, Two Twenty-eight on the left and Three Twenty-eight on the right, One Twenty-eight in reserve. The tanks take most of the morning to service. They come forward at eleven. The regiment closes nearly forty caves and gains about two hundred yards, for a hundred and sixty-two casualties. Colonel Atsuchi is killed this day or the next. His garrison stays underground.",
+   "narration": "The twentieth, in a cold rain. Half past eight. The Twenty-eighth attacks Suribachi, two battalions abreast. The tanks take most of the morning to service, and come forward at eleven. By night the regiment has closed nearly forty caves and gained about two hundred yards, for a hundred and sixty-two casualties. Colonel Atsuchi is killed this day or the next. His garrison stays underground. The mountain is taken a cave at a time.",
    "at": [
     -1550,
     -1150
@@ -4969,7 +4969,7 @@
    "t": "1945-02-20 13:00",
    "title": "Across the airfield",
    "text": "North of the neck, 1/26 and 3/27 advance 800 yards over the open ground west of the airfield and dig in from its north-west edge to the coast. The 23d crosses the airfield, about 500 yards. On the right the 25th and 1/24 fight above the Quarry; late in the day 1/24 breaks through along the cliffs, then loses 11 men to a US air strike and 90 to an unidentified ship's salvos.",
-   "narration": "North of the neck, One Twenty-six and Three Twenty-seven advance eight hundred yards over the open ground west of the airfield. They dig in from its north-west edge to the coast. The Twenty-third crosses the airfield, about five hundred yards. On the right, the Twenty-fifth and One Twenty-four fight above the Quarry. Late in the day One Twenty-four breaks through along the cliffs. Then it loses eleven men to a US air strike, and ninety to an unidentified ship's salvos.",
+   "narration": "North of the neck, the Fifth Division advances eight hundred yards over the open ground west of the airfield, to the coast. The Twenty-third crosses the airfield. On the right, above the Quarry, a battalion breaks through along the cliffs late in the day. Then it loses eleven men to an American air strike, and ninety to an unidentified ship's salvos.",
    "at": [
     -50,
     450
@@ -4981,7 +4981,7 @@
    "t": "1945-02-21 08:25",
    "title": "Three battalions abreast",
    "text": "21 February, D+2. After air strikes and artillery, the 28th attacks at 08:25: 1/28 on the west coast, 3/28 in the centre, 2/28 on the east, with seven tanks of C Company. By evening 1/28 is halfway round the mountain on the western shore, 2/28 down its eastern base and 3/28 facing the volcano: 1,000, 650 and 500 yards, for 34 killed and 153 wounded.",
-   "narration": "Twenty-first of February, D plus two. After air strikes and artillery, the Twenty-eighth attacks at eight twenty-five. One Twenty-eight on the west coast, Three Twenty-eight in the centre, Two Twenty-eight on the east, with seven tanks of C Company. By evening One Twenty-eight is halfway round the mountain on the western shore, Two Twenty-eight down its eastern base, Three Twenty-eight facing the volcano. A thousand, six hundred and fifty, and five hundred yards. Thirty-four killed, a hundred and fifty-three wounded.",
+   "narration": "The twenty-first. Twenty-five past eight. After air strikes and artillery, the Twenty-eighth attacks three battalions abreast, with seven tanks. By evening one battalion is halfway round the mountain on the western shore, another down its eastern base, and the third faces the volcano. It costs thirty-four killed and a hundred and fifty-three wounded.",
    "at": [
     -1650,
     -1350
@@ -4994,7 +4994,7 @@
    "t": "1945-02-21 11:30",
    "title": "The 21st Marines land",
    "text": "At 11:30 the 3d Division's 21st Marines are ordered ashore over the Yellow beaches, attached to the 4th Division. They land through the afternoon, all ashore by 18:00, in a 19-knot wind and six-foot surf.",
-   "narration": "Half past eleven. The Third Division's Twenty-first Marines are ordered ashore over the Yellow beaches, attached to the Fourth Division. They land through the afternoon, all ashore by six o'clock, in a nineteen-knot wind and six-foot surf.",
+   "narration": "Half past eleven. A regiment of the Third Division, the Twenty-first Marines, is ordered ashore over the Yellow beaches. It lands through the afternoon, in a nineteen-knot wind and six-foot surf.",
    "at": [
     200,
     -200
@@ -5007,7 +5007,7 @@
    "t": "1945-02-21 21:00",
    "title": "The night infiltrations",
    "text": "After dark Japanese twice try to infiltrate the 28th's lines. The mortar men kill some 60 in front of 2/28, and C Company kills 28 moving north along the western beach. The Suribachi garrison stays underground.",
-   "narration": "After dark, Japanese twice try to infiltrate the Twenty-eighth's lines. The mortar men kill some sixty in front of Two Twenty-eight. C Company kills twenty-eight moving north along the western beach. The Suribachi garrison stays underground.",
+   "narration": "After dark, Japanese twice try to slip through the Twenty-eighth's lines. Mortar men kill some sixty in front of one battalion. A rifle company kills twenty-eight more moving north along the western beach. The Suribachi garrison stays underground.",
    "at": [
     -1500,
     -1620
@@ -5019,7 +5019,7 @@
    "t": "1945-02-22 08:45",
    "title": "The shoulder of the mountain",
    "text": "22 February, D+3. The 28th resumes the attack, three battalions abreast, in a cold, driving rain. It reaches the shoulder of Suribachi at all points, and patrols from the east and west coasts meet at Tobiishi Point, the island's southern tip. By 16:30 the mountain is surrounded but for 400 yards of the west coast. North, the 21st Marines relieve the 23d and gain 200 yards.",
-   "narration": "The twenty-second of February, D plus three. The Twenty-eighth resumes the attack, three battalions abreast, in a cold, driving rain. It reaches the shoulder of Suribachi at all points. Patrols from the east and west coasts meet at Tobiishi Point, the island's southern tip. By half past four the mountain is surrounded, but for four hundred yards of the west coast. To the north, the Twenty-first Marines relieve the Twenty-third and gain two hundred yards.",
+   "narration": "The twenty-second, in a cold, driving rain. The Twenty-eighth reaches the shoulder of Suribachi at all points. Patrols from the east and west coasts meet at Tobiishi Point, the island's southern tip. By half past four the mountain is surrounded, but for four hundred yards of the west coast.",
    "at": [
     -1700,
     -1650
@@ -5031,7 +5031,7 @@
    "t": "1945-02-23 08:00",
    "title": "Schrier's patrol",
    "text": "23 February, D+4. At 08:00 Lt. Harold Schrier assembles 40 men of 2/28's E Company to climb the steep north face, ordered to secure the crater and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island and from the ships.",
-   "narration": "The twenty-third of February, D plus four. Eight o'clock. Lieutenant Harold Schrier assembles forty men of Two Twenty-eight's E Company to climb the steep north face. His orders: secure the crater and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island, and from the ships.",
+   "narration": "The twenty-third. Eight o'clock. Lieutenant Harold Schrier assembles forty men to climb the steep north face. His orders: secure the crater, and raise a small flag. They climb warily, sometimes on hands and knees, watched from all over the south of the island, and from the ships.",
    "at": [
     -1600,
     -1450
@@ -5044,7 +5044,7 @@
    "t": "1945-02-23 10:20",
    "title": "The flag",
    "text": "At 10:20 the Stars and Stripes go up on the summit. Cheers carry across the island and the ships sound their whistles. Lowery, who photographed it, is at once in a firefight with a couple of Japanese.",
-   "narration": "Ten twenty. The Stars and Stripes go up on the summit. Cheers carry across the island, and the ships sound their whistles. Lowery, who photographed it, is at once in a firefight with a couple of Japanese.",
+   "narration": "Twenty past ten. The Stars and Stripes go up on the summit. Cheers carry across the island, and the ships sound their whistles. Lowery, who photographed it, is at once in a firefight with a couple of Japanese.",
    "at": [
     -1620,
     -1520
@@ -5057,7 +5057,7 @@
    "t": "1945-02-23 13:15",
    "title": "The second flag",
    "text": "About three hours later a larger flag from LST 779, beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The 28th has taken Suribachi in three days, for more than 500 men on top of 385 on D-day; the battle has another month to run.",
-   "narration": "About three hours later, a larger flag from LST seven hundred and seventy-nine, beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The Twenty-eighth has taken Suribachi in three days, for more than five hundred men, on top of three hundred and eighty-five on D-day. The battle has another month to run.",
+   "narration": "About three hours later a larger flag, from a landing ship beached near the base of the volcano, goes up on the summit. Joe Rosenthal photographs it. The Twenty-eighth has taken Suribachi in three days, for more than five hundred men on top of three hundred and eighty-five on D-day. The battle for Iwo Jima has another month to run.",
    "at": [
     -1450,
     -1400
