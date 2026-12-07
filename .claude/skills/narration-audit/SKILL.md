@@ -17,9 +17,10 @@ npm run audit:narration -- fort-fisher         # named battles
 npm run audit:narration -- --budget saratoga   # before writing scripts: each chapter's time on screen and the characters that fit
 npm run audit:narration -- --fit saratoga      # before paying: only whether each line fits its chapter
 npm run audit:narration -- --join saratoga     # each line that does not fit, joined with the chapter before or after
+npm run audit:narration -- --lint saratoga     # spoken-script hygiene: map/source leaks, formula tags, pre-metric units, voice rules
 ```
 
-`--budget`, `--fit` and `--join` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
+`--budget`, `--fit`, `--join` and `--lint` need no audio for the battle. They predict a line from its script and the pace of the voice's measured lines, taken `predictMargin` long. Write each script inside the `fits` column, and pass `--lint` with zero findings on every new or rewritten battle. `tools/narrate.py` runs `--fit` itself and sends nothing while a line fails, unless `--force`.
 
 Exit `0` when nothing passes a limit. Exit `1` prints each check's count with its five worst findings, and writes every finding to `.cache/narration-audit-findings.txt`. A first run measures each file (about 9 s for the first 34 minutes of narration, so about a minute for four hours). Later runs reuse `.cache/narration-audit.json` and measure only files that are new or changed.
 
