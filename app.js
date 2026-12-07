@@ -1047,16 +1047,17 @@ function chapterWhen(ev) {
   const when = ev.when ?? `about ${hh === 0 ? 'midnight' : hh === 12 ? 'noon' : `${hh % 12} ${hh < 12 ? 'AM' : 'PM'}`}`;
   return d.includes(', ') ? `${d.split(', ')[0]}, ${when}` : when[0].toUpperCase() + when.slice(1);
 }
-// The story cut into pages of whole sentences, as many as fit three lines of the strip, measured on the real element so
-// the skin's face, case and suffix count. Run when the chapter or the strip's width changes, never per frame. The strip
-// is held at its tallest page, so a page turn never moves the clear rect.
+// The caption strip shows what the narrator speaks (`narration`, or `text` when there is none), cut into pages of whole
+// sentences that fit three lines, measured on the real element so the skin's face, case and suffix count. The drawer's
+// chapter list keeps the full reference `text`. Run when the chapter or the strip's width changes, never per frame. The
+// strip is held at its tallest page, so a page turn never moves the clear rect.
 let capWeights = null; // the pages' character counts; null re-pages on the next frame
 const captionShows = () => ui.caption.classList.contains('show') && ui.captions.checked;
 function pageCaption(ev) {
   const probe = document.createElement('p'), was = [...ui.capText.children];
   ui.capText.style.minHeight = ''; ui.capText.append(probe); // the probe is the last child, as the last page is
   const max = 3 * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
-  const pages = ev ? paginate(ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
+  const pages = ev ? paginate(ev.narration || ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
   probe.remove();
   if (pages.length !== was.length || pages.some((s, i) => s !== was[i].textContent)) { // the same pages keep their nodes, so a focused name keeps the focus
     capLinks.length = 0;
