@@ -6113,7 +6113,7 @@
    "t": "1864-11-30 15:00",
    "title": "Franklin, 3 PM",
    "text": "Last night Schofield's army marched past Hood's at Spring Hill, and Cox's division reached Franklin an hour before dawn. The Harpeth is at its back with no wagon bridge: the railroad bridge has been planked, and a second bridge laid on the posts of the old county bridge. Schofield has ordered the army over the river at six if it is not attacked. Cox's men hold a line of works from the river round to the river below the town, and Wagner has left two brigades, Lane's and Conrad's, about a third of a mile in front of it. Two miles south, Hood's army is forming at the foot of Winstead Hill, and about three Cheatham sends Bate's division round by the left to the Carter's Creek pike. Whether Schofield can hold these works until his army is over the river is the question of the afternoon.",
-   "narration": "The night before, Schofield's army had marched past Hood's at Spring Hill, and Cox's division reached Franklin an hour before dawn. The Harpeth lay at its back with no wagon bridge; the railroad bridge was planked, and a second bridge laid upon the posts of the old county bridge. Schofield had ordered the army over the river at six, if it was not attacked. Cox's men held a line of works from the river round to the river below the town, and Wagner had left two brigades, Lane's and Conrad's, about a third of a mile in front of it. Two miles south, Hood's army was forming at the foot of Winstead Hill, and about three o'clock Cheatham sent Bate's division round by the left to the Carter's Creek pike. Whether Schofield could hold these works until his army was over the river was the question of the afternoon.",
+   "narration": "The night before, Schofield's army had marched past Hood's at Spring Hill, and reached Franklin before dawn. Now the Harpeth lay at its back, with no wagon bridge, and Schofield ordered the army over the river at six if it was not attacked. His men held a line of works from the river round to the river, and two of Wagner's brigades stood a third of a mile out in front of it. Two miles south, Hood's army was forming.",
    "at": [
     0,
     0
@@ -6126,7 +6126,7 @@
    "t": "1864-11-30 15:30",
    "title": "Hold as long as possible",
    "text": "About half past three the enemy comes on in three lines and drives in the pickets. Conrad asks whether he is to hold the outpost line. Wagner tells him to hold it as long as possible, and the sergeants are put behind the line with bayonets fixed to keep the men in place; about half of Conrad's brigade are recruits and drafted men. Opdycke would not stay out there: since about half past two his brigade has been massed 200 yards behind the Carter house.",
-   "narration": "About half past three the Confederates came on in three lines and drove in the pickets. Conrad asked whether he was to hold the outpost line. Wagner told him to hold it as long as possible, and the sergeants were posted behind the line with bayonets fixed, to keep the men in place; about half of Conrad's brigade were recruits and drafted men. Opdycke would not stay out there. Since about half past two his brigade had been massed two hundred yards behind the Carter house.",
+   "narration": "About half past three, Hood's lines came on and drove in the pickets. Conrad asked whether he was to hold the outpost line. Wagner told him to hold it as long as possible. Half of Conrad's brigade were recruits and drafted men, and sergeants stood behind the line with bayonets fixed to keep them in place.",
    "at": [
     -400,
     650
@@ -6139,8 +6139,7 @@
    "t": "1864-11-30 15:45",
    "title": "The line steps off",
    "text": "Hood's line advances, eighteen brigades on a front that runs from the Harpeth to near Privet Knob, nearly 20,000 men by one count. They have two miles of open ground to cross, and the defenders can see the whole of it. Bands are playing. It is a bright, warm afternoon with an hour of sun left. Cheatham's corps comes straight up both sides of the Columbia pike; Stewart's comes down between the pike and the river at a quick step.",
-   "narration": "Hood's line advanced, eighteen brigades on a front that ran from the Harpeth to near Privet Knob; nearly twenty thousand men, by one count. They had two miles of open ground to cross, and the defenders could see the whole of it. The bands were playing. It was a bright, warm afternoon, with an hour of sun left. Cheatham's corps came straight up both sides of the Columbia pike, and Stewart's came down between the pike and the river at a quick step.",
-   "joined": true,
+   "narration": "Hood's line advanced: eighteen brigades, nearly twenty thousand men by one count, with two miles of open ground to cross, and the defenders could see the whole of it. Bands were playing. It was a bright, warm afternoon, with an hour of sun left.",
    "at": [
     0,
     -400
@@ -6152,8 +6151,7 @@
    "t": "1864-11-30 16:00",
    "title": "The guns open",
    "text": "At four the 1st Kentucky battery, beside the pike, opens with percussion shell on a column 1,700 yards out. The 6th Ohio and 20th Ohio open with it. Across the river, Battery D's rifles in Fort Granger take Stewart's lines in the flank, and Battery M on the knoll by the Lewisburg pike opens at shell range. Squeezed between the river and the pike, Stewart's front closes from more than a mile to under half a mile, and his divisions fall into a column of brigades.",
-   "narration": "At four o'clock the First Kentucky battery, beside the pike, opened with percussion shell upon a column seventeen hundred yards out, and the Sixth Ohio and the Twentieth Ohio opened with it. Across the river, Battery D's rifles in Fort Granger took Stewart's lines in the flank, and Battery M, on the knoll by the Lewisburg pike, opened at shell range. Squeezed between the river and the pike, Stewart's front closed from more than a mile to under half a mile, and his divisions fell into a column of brigades.",
-   "joined": true,
+   "narration": "At four, the Union guns opened. From across the river, the rifles in Fort Granger took Stewart's lines in the flank. Squeezed between the river and the pike, his front closed from more than a mile to under half a mile.",
    "at": [
     300,
     0
@@ -6166,8 +6164,7 @@
    "t": "1864-11-30 16:15",
    "title": "The outpost",
    "text": "Cleburne's division strikes Conrad east of the pike and Brown's strikes Lane west of it, and Stewart's left overlaps Conrad's left. Conrad's men fire, and after the second volley the enemy falls back under a small hill, re-forms and comes on again; the 79th Illinois, 212 men, holds its fire to 150 yards. After about a quarter of an hour of firing both brigades break for the works, a third of a mile back, with the enemy among them, and each later says the other broke first. The men in the works cannot fire without hitting their own. Mitchell's section of Battery G comes in firing canister.",
-   "narration": "Cleburne's division struck Conrad east of the pike, Brown's struck Lane west of it, and Stewart's left overlapped Conrad's left. Conrad's men fired, and after the second volley the Confederates fell back under a small hill, re-formed, and came on again; the Seventy-ninth Illinois, two hundred and twelve men, held its fire to a hundred and fifty yards. After about a quarter of an hour of firing both brigades broke for the works, a third of a mile back, with the Confederates among them, and each said afterward that the other broke first. The men in the works could not fire without hitting their own. Mitchell's section of Battery G came in firing canister.",
-   "joined": true,
+   "narration": "Cleburne's and Brown's divisions struck the two outpost brigades. After about a quarter of an hour of firing, both broke for the works a third of a mile back, with the Confederates among them. The men in the works could not fire without hitting their own.",
    "at": [
     -400,
     650
@@ -6179,8 +6176,7 @@
    "t": "1864-11-30 16:30",
    "title": "The break at the Carter house",
    "text": "The fugitives and Cleburne's and Brown's men pour through the gap left for the wagons in the pike and over the works on both sides of it. East of the pike the 1st Kentucky's gunners are driven from their four guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment by the Carter buildings, and the 20th Ohio's guns are overrun for a time. Opdycke's brigade charges from behind the Carter house across the pike, and Reilly's second line, the 12th and 16th Kentucky with the 8th Tennessee and the 175th Ohio, goes into the breach east of it. The fighting is hand to hand. Every Confederate inside the works east of the pike is killed or taken, Gordon among the prisoners, and the Kentucky battery's guns are worked again by volunteers.",
-   "narration": "The fugitives, and Cleburne's and Brown's men with them, poured through the gap left for the wagons in the pike, and over the works on both sides of it. East of the pike the First Kentucky's gunners were driven from their four guns; west of it the Fiftieth Ohio and the Seventy-second Illinois fell back some fifty yards to the retrenchment by the Carter buildings, and the Twentieth Ohio's guns were overrun for a time. Opdycke's brigade charged from behind the Carter house across the pike, and Reilly's second line, the Twelfth and Sixteenth Kentucky with the Eighth Tennessee and the hundred and seventy-fifth Ohio, went into the breach east of it. The fighting was hand to hand. Every Confederate inside the works east of the pike was killed or taken, Gordon among the prisoners, and the guns of the Kentucky battery were worked again by volunteers.",
-   "joined": true,
+   "narration": "Fugitives and attackers poured together through the gap left in the works for the wagons on the pike, and over the works on both sides of it, and Union guns were overrun. Then Opdycke's brigade, massed behind the Carter house, charged across the pike, and Reilly's second line went into the breach east of it. The fighting was hand to hand. Every Confederate inside the works east of the pike was killed or taken.",
    "at": [
     -320,
     1060
@@ -6193,7 +6189,7 @@
    "t": "1864-11-30 16:45",
    "title": "The hedge and the railroad cut",
    "text": "Loring's division comes against Stiles and Casement in three lines. The first is stopped at the Osage orange hedge, and part of the second reaches the 128th Indiana's works and plants a colour there; the bearer is killed. By the railroad cut the 120th Indiana is enfiladed. The guns on the knoll and in Fort Granger cross their fire on Stewart's men, and Scott is disabled by a shell. Walthall's line reaches the abatis just east of the pike, and Quarles is wounded. John Adams rides at Casement's works; his horse falls astride the parapet and he dies there. Casement's brigade loses 19 men. The sun sets at a quarter to five.",
-   "narration": "Loring's division came against Stiles and Casement in three lines. The first was stopped at the Osage orange hedge, and part of the second reached the works of the hundred and twenty-eighth Indiana and planted a color there; the bearer was killed. By the railroad cut the hundred and twentieth Indiana was enfiladed. The guns on the knoll and in Fort Granger crossed their fire upon Stewart's men, and Scott was disabled by a shell. Walthall's line reached the abatis just east of the pike, and Quarles was wounded. John Adams rode at Casement's works; his horse fell astride the parapet, and he died there. Casement's brigade lost nineteen men. The sun set at a quarter to five.",
+   "narration": "Toward the river, Loring's division came on in three lines, and was stopped at an Osage orange hedge while the guns on the knoll and in Fort Granger crossed their fire on it. John Adams rode at the works; his horse fell astride the parapet, and he died there. The sun set at a quarter to five.",
    "at": [
     200,
     840
@@ -6205,8 +6201,7 @@
    "t": "1864-11-30 17:00",
    "title": "Bate on the Carter's Creek pike",
    "text": "Bate's division has marched round the hills by the left, about a mile farther than Brown, and strikes about five, almost dark. His right passes Lane's empty barricade to the works where Gist's and Carter's men already lie, his centre hits Moore's thin line, and his left, beyond the Carter's Creek pike, laps round Kimball's line and stops 150 yards short. Two companies of the 183rd Ohio in Moore's centre give way, and Moore fills the gap. Colours are planted twice on the 23rd Michigan's works. Tod Carter, of T. B. Smith's staff, is shot about 500 feet from his father's house. To the north Chalmers's dismounted cavalry come within sixty yards of Kimball's works and go no farther.",
-   "narration": "Bate's division had marched round the hills by the left, about a mile farther than Brown, and struck about five o'clock, when it was almost dark. His right passed Lane's empty barricade to the works where Gist's and Carter's men already lay; his centre hit Moore's thin line; and his left, beyond the Carter's Creek pike, lapped round Kimball's line and stopped a hundred and fifty yards short. Two companies of the hundred and eighty-third Ohio in Moore's centre gave way, and Moore filled the gap. Colors were planted twice upon the works of the Twenty-third Michigan. Tod Carter, of T. B. Smith's staff, was shot about five hundred feet from his father's house. To the north, Chalmers's dismounted cavalry came within sixty yards of Kimball's works, and went no farther.",
-   "joined": true,
+   "narration": "West of the pike, Bate's division had marched round by the left, about a mile farther than Brown, and struck about five, almost dark. His left stopped a hundred and fifty yards short of the works. Tod Carter, a Confederate staff officer, was shot about five hundred feet from his father's house.",
    "at": [
     -950,
     1050
@@ -6219,8 +6214,7 @@
    "t": "1864-11-30 17:15",
    "title": "The cotton gin",
    "text": "At the salient by the Carter cotton gin, Cleburne's division, and French's and Walthall's men on its right, come at the works again and again; the 100th Ohio, 250 men, counts six distinct charges. The 6th Ohio's two guns there fire some 550 rounds, and a gunner kills a man in the embrasure with an axe. Cleburne is killed a few rods from the works, and Granbury is killed too. Cockrell's Missouri brigade loses 419 of its 696 men. An hour after the fight began, Stiles's front is clear. It is dark. Six o'clock, the hour Schofield set for crossing the river, finds his army still fighting for its works.",
-   "narration": "At the salient by the Carter cotton gin, Cleburne's division, with French's and Walthall's men upon its right, came at the works again and again; the hundredth Ohio, two hundred and fifty men, counted six distinct charges. The Sixth Ohio's two guns there fired some five hundred and fifty rounds, and a gunner killed a man in the embrasure with an axe. Cleburne was killed a few rods from the works, and Granbury was killed too. Cockrell's Missouri brigade lost four hundred and nineteen of its six hundred and ninety-six men. An hour after the fight began, Stiles's front was clear. It was dark. Six o'clock, the hour Schofield had set for crossing the river, found his army still fighting for its works.",
-   "joined": true,
+   "narration": "At the salient by the Carter cotton gin, Cleburne's division and the brigades on its right came at the works again and again; one Ohio regiment counted six distinct charges. The Sixth Ohio battery's two guns there fired some five hundred and fifty rounds, and a gunner killed a man in the embrasure with an axe. Cleburne was killed a few rods from the works. Cockrell's Missouri brigade lost four hundred and nineteen of its six hundred and ninety-six men. Six o'clock, the hour Schofield had set for crossing the river, found his army still fighting for its works.",
    "at": [
     -200,
     960
@@ -6232,7 +6226,7 @@
    "t": "1864-11-30 18:45",
    "title": "Johnson's Division, in the dark",
    "text": "S. D. Lee puts it about an hour after dark: Johnson's division comes up behind Cheatham's line and goes in west of the Carter house against Strickland's and Moore's works, Deas's, Manigault's, Sharp's and Brantley's brigades. Sharp's men take three stands of colours; Brantley's, under a severe enfilade, lose most. Deas and Manigault are wounded. It is thrown back after a single assault. In the ditch in front of the works Brown's division has no general officer left, and in places the two lines are three or four rods apart. The men in the ditch load and pass up muskets to those who fire.",
-   "narration": "S. D. Lee put it about an hour after dark. Johnson's division came up behind Cheatham's line and went in west of the Carter house, against Strickland's and Moore's works: Deas's, Manigault's, Sharp's and Brantley's brigades. Sharp's men took three stands of colors; Brantley's, under a severe enfilade, lost the most. Deas and Manigault were wounded. The division was thrown back after a single assault. In the ditch before the works Brown's division had no general officer left, and in places the two lines were three or four rods apart. The men in the ditch loaded and passed up muskets to those who fired.",
+   "narration": "About an hour after dark, Johnson's division came up and went in west of the Carter house. It was thrown back after a single assault. In the ditch in front of the works, the two lines lay in places three or four rods apart, and the men in the ditch loaded and passed up muskets to those who fired.",
    "at": [
     -600,
     950
@@ -6244,7 +6238,7 @@
    "t": "1864-11-30 21:00",
    "title": "Nine o'clock",
    "text": "About nine the firing dies. The Fourth Corps journal counted four vigorous assaults and six or seven weak attempts by seven; others counted eleven or thirteen. Most of the batteries have gone back over the river since seven. Cleburne, Adams, Gist, Granbury and Strahl are dead and Carter is dying; Brown, Cockrell, Deas, Manigault, Quarles, Scott and Sharp are wounded, and Gordon is a prisoner. Stanley was shot through the neck at the centre. Off the map to the east, Wilson's cavalry has driven Jackson's division back over the Harpeth by seven.",
-   "narration": "About nine o'clock the firing died away. The Fourth Corps journal counted four vigorous assaults, and six or seven weak attempts, by seven o'clock; others counted eleven, or thirteen. Most of the batteries had gone back over the river since seven. Cleburne, Adams, Gist, Granbury and Strahl were dead, and Carter was dying; Brown, Cockrell, Deas, Manigault, Quarles, Scott and Sharp were wounded, and Gordon was a prisoner. Stanley was shot through the neck at the centre. Off the map to the east, Wilson's cavalry had driven Jackson's division back over the Harpeth by seven.",
+   "narration": "About nine, the firing died. Five Confederate generals lay dead, Cleburne among them, and a sixth was dying.",
    "at": [
     -320,
     1000
@@ -6257,7 +6251,7 @@
    "t": "1864-12-01 00:00",
    "title": "Over the Harpeth",
    "text": "At twelve the army leaves its works. Cox's division crosses by the railroad bridge and Ruger's by the wagon bridge below it; of the Fourth Corps, Wagner's division goes first and Kimball's after it. Skirmishers stay in the works an hour longer. The Union lost 2,326, nearly half of them missing, most from the two outpost brigades. Hood put his own loss at 4,500; Schofield, from the burials and the hospitals, at 6,252. The picket line is over by half past two and the bridges are fired, and by three every Union soldier is off the south bank. Wood's division waits on the north bank as the rear guard, and Schofield's column is inside the works at Nashville by noon. Schofield held his works until his army could cross.",
-   "narration": "At twelve the army left its works. Cox's division crossed by the railroad bridge, and Ruger's by the wagon bridge below it; of the Fourth Corps, Wagner's division went first, and Kimball's after it. Skirmishers stayed in the works an hour longer. The Union lost two thousand three hundred and twenty-six, nearly half of them missing, most from the two outpost brigades. Hood put his own loss at four thousand five hundred; Schofield, from the burials and the hospitals, at six thousand two hundred and fifty-two. The picket line was over by half past two and the bridges were fired, and by three o'clock every Union soldier was off the south bank. Wood's division waited on the north bank as the rear guard, and Schofield's column was inside the works at Nashville by noon. Schofield had held his works until his army could cross the river.",
+   "narration": "At midnight, Schofield's army left its works and crossed the Harpeth. Nearly half its loss was missing, most of them from the two brigades left out in front. By three, every Union soldier was off the south bank, and the bridges were burning. By noon, the column was inside the works at Nashville. Schofield had held his works until his army could cross.",
    "at": [
     350,
     1900
