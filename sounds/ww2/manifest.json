@@ -1156,7 +1156,8 @@
   "aircraft": "Bf 109",
   "kind": "pass",
   "peak": 14.8,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "voice audible: people talk and laugh at 9 to 20 s, over the pass (peak 14.8 s)."
  },
  {
   "file": "air-14.m4a",
@@ -1482,7 +1483,8 @@
   "aircraft": "F6F Hellcat",
   "kind": "pass",
   "peak": 13.7,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "voice audible: the air show announcer at 0 to 4 s and 9.5 to 17 s, over the pass (peak 13.7 s)."
  },
  {
   "file": "air-29.m4a",
@@ -1631,7 +1633,8 @@
   "aircraft": "P-40",
   "kind": "pass",
   "peak": 0.6,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "voice audible: a man says \"Twenty-one\" over the pass, at 0 to 2.5 s, where its peak is."
  },
  {
   "file": "air-36.m4a",
@@ -1815,14 +1818,14 @@
   "kit": "de",
   "equipment": "M249 bursts on a range, about 2009: stand-in for the MG 42 and MG 34",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 4.8,
   "source": "https://freesound.org/s/568010/",
   "title": "249 bursts.wav",
   "author": "Baelphazoar",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   10.0
+   4.8
   ],
   "gainDb": -1.6,
   "battles": null,
@@ -1947,16 +1950,16 @@
   "kit": "de",
   "equipment": "Re-enactors' gun salute with blanks from early-20th-century rifles, revolvers and machine guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 6.5,
   "source": "https://freesound.org/s/802672/",
   "title": "A gun salute with blank cartridges from rifles, revolvers and machine guns from the early 20th century during a historical reenactment.",
   "author": "Walking.With.Microphones",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   6.5
   ],
-  "gainDb": 0.6,
+  "gainDb": 0.8,
   "battles": null,
   "encoder": "aac_at"
  },
@@ -2213,16 +2216,16 @@
   "cue": "air",
   "kit": "us",
   "equipment": "P-51D and P-47D fly-by, Paine Field, Aug 2009",
-  "seconds": 30.0,
+  "seconds": 16.5,
   "source": "https://commons.wikimedia.org/wiki/File:P-51D_Mustang_and_P-47D_Thunderbolt_fly-by_Aug_2009_at_Paine_Field_USA.ogv",
   "title": "File:P-51D Mustang and P-47D Thunderbolt fly-by Aug 2009 at Paine Field USA.ogv",
   "author": "John Veit",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   30.0
+   16.5
   ],
-  "gainDb": 0.1,
+  "gainDb": -0.4,
   "battles": null,
   "aircraft": "P-47",
   "kind": "pass",
@@ -2514,16 +2517,16 @@
   "cue": "heavy",
   "equipment": "Eleven large explosions, bombs, dynamite or shells, for a naval salvo landing",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 5.3,
   "source": "https://freesound.org/s/483286/",
   "title": "R28-38-Eleven Large Explosions.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   5.3
   ],
-  "gainDb": -0.2,
+  "gainDb": -0.1,
   "battles": null,
   "encoder": "aac_at"
  },
@@ -2801,14 +2804,14 @@
   "kit": "uk",
   "equipment": "Avro Lancaster (BBMF) flypast, for the Halifax glider tugs",
   "standIn": true,
-  "seconds": 22.71,
+  "seconds": 19.5,
   "source": "https://freesound.org/s/162240/",
   "title": "Lancaster flyover",
   "author": "surrey_film",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   22.71
+   19.5
   ],
   "gainDb": -1.0,
   "battles": null,
@@ -3125,16 +3128,16 @@
   "kit": "us",
   "equipment": "US Marines and Singapore soldiers firing rifles and machine guns on a range, for massed US rifle fire",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 7.5,
   "source": "https://commons.wikimedia.org/wiki/File:U.S._Marines_and_Singapore_Armed_Forces_Rifle_and_Machine_Gun_Range_(B-Roll).ogv",
   "title": "File:U.S. Marines and Singapore Armed Forces Rifle and Machine Gun Range (B-Roll).ogv",
   "author": "1st Marine Division - Combat Camera",
   "licence": "PD",
   "trim": [
-   0.0,
+   2.5,
    10.0
   ],
-  "gainDb": -1.7,
+  "gainDb": -2.5,
   "battles": null,
   "encoder": "aac_at"
  },

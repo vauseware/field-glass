@@ -508,16 +508,16 @@
   "cue": "air",
   "equipment": "Fokker biplane in steady flight: stand-in for the WW1 day bombers",
   "standIn": true,
-  "seconds": 30.0,
+  "seconds": 27.5,
   "source": "https://freesound.org/s/437717/",
   "title": "G01-10-Fokker Biplane Steady.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   2.5,
    30.0
   ],
-  "gainDb": 0.3,
+  "gainDb": 9.1,
   "battles": null,
   "aircraft": "DH-9",
   "kind": "drone",
@@ -563,7 +563,8 @@
   "aircraft": "DH-9",
   "kind": "pass",
   "peak": 0.6,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "voice audible: a man says \"Number 12\" over the pass, at 0 to 2 s, where its peak is."
  },
  {
   "file": "air-5.m4a",
@@ -670,16 +671,16 @@
   "kit": "de",
   "equipment": "Re-enactors' gun salute with blanks from early-20th-century rifles, revolvers and machine guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 6.5,
   "source": "https://freesound.org/s/802672/",
   "title": "A gun salute with blank cartridges from rifles, revolvers and machine guns from the early 20th century during a historical reenactment.",
   "author": "Walking.With.Microphones",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   6.5
   ],
-  "gainDb": 0.6,
+  "gainDb": 0.8,
   "battles": null,
   "encoder": "aac_at"
  },

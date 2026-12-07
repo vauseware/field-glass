@@ -2,21 +2,25 @@
 // The mix is built up a layer at a time, and each layer sounds only while the map shows that action in view. Nothing
 // fills the gaps: a quiet stretch is quiet. Eight layers: aircraft, artillery, naval guns, big explosions, small arms,
 // cavalry at the gallop, airborne transports and glider tugs, and the far rumble of guns under fighting (ADR-0027).
+// The mix is sparse (ADR-0029): a few telling sounds at a time stand for the fighting, never one sound per shot.
 
 import { caveAt } from './sim.js';
 
 // The library's era for each war (sounds/<era>/manifest.json).
 export const ERAS = { 'American Revolutionary War': 'flintlock', 'War of 1812': 'flintlock', 'Civil War': 'percussion', 'World War I': 'great-war', 'World War II': 'ww2' };
 // Each layer is a bus with its own fader, in dB. Set by ear and measured on bounces (?mixer shows the faders).
-export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: 2, transport: 4, rumble: -3 };
+// The held beds (hooves, transport, rumble) sit low, so the events stand out from them.
+export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: -2, transport: 0, rumble: -9 };
+// The sparse mix's tunables (ADR-0029), all in one place; ?mixer shows each one and keeps changes in this browser.
+// budget: the most sounds at once, held layers and aircraft included. gap<Layer>: the fewest seconds from one event of
+// a layer to its next. rate<Layer>: once the gap is up, the chance per second of the next event, which does not grow
+// with the number of units firing. smallArms: 1 plays small arms, 0 leaves them out.
+export const SPARSE = { budget: 3, gapGuns: 4, gapNaval: 5, gapArms: 7, gapBlasts: 5, rateGuns: 0.3, rateNaval: 0.25, rateArms: 0.15, rateBlasts: 0.25, smallArms: 1 };
 const HEIGHT = 0.6; // the listener's height, as a share of the view's width
 const LONG = new Set(['air', 'transport']); // an aircraft take may run to 30 s and 500 KB; every other take 10 s and 200 KB
 // Older skins still carry ships as artillery units (ADR-0024); match those by name alongside type === 'ship'.
 const NAVAL = /^(USS|HMS)\b|gunboat|schooner|sloop|floating batter|^the louisiana|^the transport/i;
-const GAP = 1.5, MAX_GUNS = 3; // seconds before a gun pool can fire again; gun voices at once
-const NAVAL_GAP = 1.8, SALVO_GAP = 1.4, MAX_NAVAL = 3; // ship guns and naval shell-burst salvos share the naval cap
-const BOMB_GAP = 3.5, MAX_BOMBS = 2, MAX_MINES = 3; // bombs under air strikes stay sparse; simultaneous mines stagger
-const ARMS_GAP = 2.5, MAX_ARMS = 2; // small arms stay a low distant crackle, never a wall of noise
+const MAX_MINES = 2; // mines that fire together stagger; they are scripted moments, so they skip the gap and budget
 const XF = 2; // seconds of crossfade from one take to the next in a held layer (hooves, transports, rumble)
 const RUMBLE_FIGHT = 1.5; // the weight of fighting on screen at which the far rumble is at its full level
 const PASS = 7; // real seconds per pass of a drawn air strike: themes/ww2.js air() flies the flight across the target every 7 s
@@ -249,6 +253,48 @@ export function credits(lib, era, b) {
   return playable(lib, era, b).map(x => x.m).filter(m => /^CC-BY/.test(m.licence));
 }
 
+// ---------- the sparse mix (ADR-0029): pure, so tools/check.mjs can test it ----------
+
+// A shuffle-bag: every take of a pool plays once, in a shuffled order, before any take plays again, and a new round
+// never starts with the take that ended the last one. `busy(m)` says a take is sounding on another stream: it is
+// passed over for now. Returns a function (pool, busy) => take, or null when every take left is busy.
+export function shuffleBag(rng = Math.random) {
+  let left = [], last = null;
+  return (pool, busy = () => false) => {
+    left = left.filter(m => pool.includes(m));
+    if (!left.length) {
+      left = pool.slice();
+      for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
+      if (left.length > 1 && left[0] === last) left.push(left.shift());
+    }
+    const i = left.findIndex(m => !busy(m));
+    if (i < 0) return null;
+    last = left.splice(i, 1)[0];
+    return last;
+  };
+}
+// The one source a layer's next event is heard from: one of the three loudest firing units, picked by loudness. Many
+// units firing make one occasional sound, placed where the fighting is loudest, never a sound for each of them.
+export function representative(list, rng = Math.random) {
+  const loud = s => s.w * s.gain, top = list.filter(s => loud(s) > 0).sort((a, b) => loud(b) - loud(a)).slice(0, 3);
+  if (!top.length) return null;
+  let x = rng() * top.reduce((n, s) => n + loud(s), 0);
+  for (const s of top) if ((x -= loud(s)) <= 0) return s;
+  return top.at(-1);
+}
+// The chance per second of a layer's next event once its gap is up: the layer's rate times the strongest source's
+// weight (at most 1). Fifty units firing are no more often heard than one.
+export const eventRate = (rate, list) => rate * Math.min(1, Math.max(0, ...list.map(s => s.w)));
+// The gate on every one-shot event: fewer than `budget` sounds are playing, held layers and aircraft included, and
+// the layer's gap since its last event is up. `tune()` gives the live tunables (SPARSE, as ?mixer has set them).
+export function director(tune = () => SPARSE) {
+  const next = new Map(), gapOf = layer => tune()[`gap${layer[0].toUpperCase()}${layer.slice(1)}`] ?? 0;
+  return {
+    may: (layer, now, sounding) => sounding < tune().budget && now >= (next.get(layer) ?? -Infinity),
+    fired(layer, now) { next.set(layer, now + gapOf(layer)); },
+  };
+}
+
 // ---------- the engine ----------
 
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -261,29 +307,33 @@ function impulse(c) { // a short, dark tail: open ground heard from high up, abo
   }
   return buf;
 }
-let mixLevels = { ...LAYERS, height: HEIGHT };
+let mixLevels = { ...LAYERS, height: HEIGHT, ...SPARSE };
 try { Object.assign(mixLevels, JSON.parse(localStorage.getItem('fieldglass.mix') ?? '{}')); } catch {}
 
 // One battle's sound. `lib` is { common: [...], <era>: [...] }; the takes load on start(), which a Play click calls.
 export function soundFor(b, era, lib) {
   let c = null, master, duck, battle, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
-  const bus = {}, bufs = new Map(), lastTake = new Map(), nextAt = new Map(), pools = new Map(), strikes = new Map(), held = new Map(), log = [], gaps = new Set();
-  const active = { guns: 0, naval: 0, blasts: 0, arms: 0 };
+  const bus = {}, bufs = new Map(), bags = new Map(), sounding = new Map(), pools = new Map(), strikes = new Map(), held = new Map(), log = [], gaps = new Set();
+  const active = { guns: 0, naval: 0, blasts: 0, arms: 0 }; // one-shot events sounding, per layer
+  const dir = director(() => mixLevels);
   const members = playable(lib, era, b);
   const gunPoolOf = (u, kit) => { if (!pools.has(u.id)) pools.set(u.id, gunPool(lib, era, u, kit)); return pools.get(u.id); };
+  // Every sound playing counts against the budget: each one-shot event, each held layer while it sounds, each air strike.
+  const streams = () => active.guns + active.naval + active.blasts + active.arms + strikes.size + [...held.values()].filter(H => H.v && H.quiet == null).length;
 
   async function load() {
-    await Promise.all(members.map(async ({ dir, m }) => {
-      const r = await fetch(`sounds/${dir}/${m.file}`).catch(() => null);
+    await Promise.all(members.map(async ({ dir: d, m }) => {
+      const r = await fetch(`sounds/${d}/${m.file}`).catch(() => null);
       if (r?.ok) bufs.set(m, await c.decodeAudioData(await r.arrayBuffer()).catch(() => null));
     }));
   }
-  function pick(pool, key, skip = null) { // a member of the pool, never the one it played last
-    const ready = pool.filter(m => bufs.get(m) && (!skip || !skip.has(m)));
-    if (!ready.length) return skip ? pick(pool, key) : null;
-    const prev = lastTake.get(key), choice = ready.length > 1 ? ready.filter(m => m !== prev) : ready, m = choice[Math.floor(Math.random() * choice.length)];
-    lastTake.set(key, m);
-    return m;
+  // The next take of a pool from its shuffle-bag. A take already sounding is passed over, unless `own` holds it: a
+  // stream may follow itself (a held layer or an aircraft with one take), but two streams never play one take at once.
+  function pick(pool, key, own = null) {
+    const ready = pool.filter(m => bufs.get(m));
+    if (!ready.length) return null;
+    const bag = bags.get(key) ?? bags.set(key, shuffleBag()).get(key);
+    return bag(ready, m => (sounding.get(m) ?? 0) > 0 && !own?.has(m));
   }
   // A voice: source, gain, the distance filter and the pan, into its layer's bus, with a send to the reverb.
   function voice(layer, m, s, gain, at = c.currentTime, { rate = 1, offset = 0 } = {}) {
@@ -292,59 +342,46 @@ export function soundFor(b, era, lib) {
     lp.type = 'lowpass'; lp.frequency.value = s.cutoff; lp.Q.value = 0.5; p.pan.value = s.pan * 0.8; w.gain.value = s.wet;
     src.connect(g); g.connect(lp); lp.connect(p); p.connect(bus[layer].dry); p.connect(w); w.connect(bus[layer].wet);
     src.start(at, offset);
-    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), at: c.currentTime });
+    sounding.set(m, (sounding.get(m) ?? 0) + 1);
+    src.addEventListener('ended', () => sounding.set(m, sounding.get(m) - 1));
+    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), at: c.currentTime, streams: streams() });
     if (log.length > 400) log.splice(0, 200);
-    return { src, g, lp, p, w };
+    return { m, src, g, lp, p, w };
   }
+  function oneShot(layer, v) { active[layer]++; v.src.addEventListener('ended', () => { active[layer]--; }); }
 
-  // Group firing units by side + take pool, so opposing armies keep their stereo places and each group plays at its own pace.
-  function hearGroups(layer, list, dt, { poolFor, gapLabel, gap, cap, rate0, rateW, rateMax, gainFloor, pitch }) {
-    const groups = new Map();
-    for (const s of list) {
-      const pool = poolFor(s);
-      if (!pool.length) { gaps.add(gapLabel(s)); continue; }
-      const key = `${layer}|${s.side ?? ''}|${pool.map(m => m.file).join('+')}`;
-      const g = groups.get(key) ?? { pool, w: 0, pan: 0, gain: 0, cutoff: 0, wet: 0 };
-      g.w += s.w; g.pan += s.w * s.pan; g.gain += s.w * s.gain; g.cutoff += s.w * s.cutoff; g.wet += s.w * s.wet;
-      groups.set(key, g);
-    }
+  // A layer of one-shot events (guns, ships, small arms). However many units fire, the layer makes one event at a time
+  // when the director allows it, heard from one of the loudest of them (representative), at a rate that does not grow
+  // with their number (eventRate).
+  function hearLayer(layer, list, dt, { poolFor, gapLabel, rate, gainFloor, pitch }) {
+    const heard = list.filter(s => (poolFor(s).length ? true : (gaps.add(gapLabel(s)), false)));
+    if (!heard.length) return;
     const now = c.currentTime;
-    for (const [key, g] of groups) {
-      if (active[layer] >= cap || now < (nextAt.get(key) ?? 0)) continue;
-      if (Math.random() >= Math.min(rateMax, rate0 + rateW * g.w) * dt) continue;
-      const m = pick(g.pool, key);
-      if (!m) continue;
-      const s = { pan: g.pan / g.w, cutoff: g.cutoff / g.w, wet: g.wet / g.w };
-      const v = voice(layer, m, s, (g.gain / g.w) * dB(rnd(-2, 2)) * (gainFloor + (1 - gainFloor) * Math.min(1, g.w)), now, { rate: 1 + rnd(-pitch, pitch) });
-      active[layer]++; v.src.onended = () => { active[layer]--; };
-      nextAt.set(key, now + gap);
-    }
+    if (!dir.may(layer, now, streams()) || Math.random() >= eventRate(rate, heard) * dt) return;
+    const s = representative(heard), pool = poolFor(s), m = pick(pool, `${layer}|${pool.map(x => x.file).join('+')}`);
+    if (!m) return;
+    const v = voice(layer, m, s, s.gain * dB(rnd(-2, 2)) * (gainFloor + (1 - gainFloor) * Math.min(1, s.w)), now, { rate: 1 + rnd(-pitch, pitch) });
+    oneShot(layer, v);
+    dir.fired(layer, now);
   }
 
-  // Big explosions: mine detonations as the clock crosses them (staggered if several fire together), and bombs under active strikes.
+  // Big explosions: mine detonations as the clock crosses them (staggered if several fire together), and bombs under
+  // active strikes, one at a time through the director.
   function hearBlasts(bombs, mines, dt) {
     const pool = blastPool(lib);
     if (!pool.length) { if (bombs.length || mines.length) gaps.add('blast common'); return; }
     const now = c.currentTime;
-    if (mines.length) {
-      const used = new Set();
-      for (let i = 0; i < Math.min(MAX_MINES, mines.length); i++) {
-        const m = pick(pool, 'mine', used);
-        if (!m) break;
-        used.add(m);
-        const s = mines[i], v = voice('blasts', m, s, s.gain * dB(rnd(-1, 1)), now + i * 0.15, { rate: 1 + rnd(-0.04, 0.04) });
-        active.blasts++; v.src.onended = () => { active.blasts--; };
-      }
+    for (let i = 0; i < Math.min(MAX_MINES, mines.length); i++) {
+      const m = pick(pool, 'blast');
+      if (!m) break;
+      const s = mines[i];
+      oneShot('blasts', voice('blasts', m, s, s.gain * dB(rnd(-1, 1)), now + i * 0.15, { rate: 1 + rnd(-0.04, 0.04) }));
     }
-    for (const s of bombs) {
-      if (active.blasts >= MAX_BOMBS || now < (nextAt.get(s.f) ?? 0)) continue;
-      if (Math.random() >= 0.35 * dt) continue;
-      const m = pick(pool, 'bomb');
-      if (!m) continue;
-      const v = voice('blasts', m, s, s.gain * 0.72 * dB(rnd(-2, 1)), now, { rate: 1 + rnd(-0.05, 0.05) });
-      active.blasts++; v.src.onended = () => { active.blasts--; };
-      nextAt.set(s.f, now + BOMB_GAP);
-    }
+    if (!bombs.length || !dir.may('blasts', now, streams()) || Math.random() >= mixLevels.rateBlasts * dt) return;
+    const s = representative(bombs.map(x => ({ ...x, w: 1 }))), m = pick(pool, 'blast');
+    if (!m) return;
+    oneShot('blasts', voice('blasts', m, s, s.gain * 0.72 * dB(rnd(-2, 1)), now, { rate: 1 + rnd(-0.05, 0.05) }));
+    dir.fired('blasts', now);
   }
 
   // A drone take is the flight going by in turn: one sweep per crossing of the drawn flight, from one pass before it to
@@ -382,7 +419,7 @@ export function soundFor(b, era, lib) {
       const phase = clock / PASS + 0.03, n = Math.floor(phase - 0.5) + 1, tc = now + (n + 0.5 - phase) * PASS;
       if (S.passes.length) {
         if (n !== S.crossing) {
-          const m = pick(S.passes, `air|${a.aircraft}`);
+          const m = pick(S.passes, `air|${a.aircraft}`, new Set(S.scheduled.map(x => x.v.m)));
           if (m) {
             S.crossing = n;
             const peak = m.peak ?? bufs.get(m).duration / 2, at = Math.max(now, tc - peak), offset = Math.max(0, peak - (tc - now));
@@ -398,7 +435,7 @@ export function soundFor(b, era, lib) {
       if (S.drones.length) {
         // The sweep for this crossing, and the next one ahead, so the overlap is in place before it is needed.
         for (let k = S.swept === null ? n : S.swept + 1; k <= n + 1; k++) {
-          const m = pick(S.drones, `drone|${a.aircraft}`);
+          const m = pick(S.drones, `drone|${a.aircraft}`, new Set(S.sweeps.map(x => x.v.m)));
           if (!m) break;
           sweep(S, a, m, tc + (k - n) * PASS, a.gain * (S.passes.length ? dB(-6) : 1));
           S.swept = k;
@@ -436,7 +473,7 @@ export function soundFor(b, era, lib) {
     if (!H) held.set(key, (H = { v: null, end: 0, quiet: null }));
     H.quiet = null;
     if (!H.v || now > H.end - XF) {
-      const m = pick(pool, key);
+      const m = pick(pool, key, new Set(H.v ? [H.v.m] : []));
       if (!m) return;
       const dur = bufs.get(m).duration, offset = H.v ? 0 : Math.random() * Math.max(0, dur - 5 * XF);
       if (H.v) { H.v.g.gain.setTargetAtTime(0, now, XF / 4); H.v.src.stop(now + XF + 0.2); }
@@ -513,14 +550,14 @@ export function soundFor(b, era, lib) {
       const pool = salvoPool(lib, era);
       if (!pool.length) { gaps.add(`salvo ${era}`); return; }
       const now = c.currentTime;
-      if (active.naval >= MAX_NAVAL || now < (nextAt.get('salvo') ?? 0)) return;
+      if (!dir.may('naval', now, streams())) return;
       const m = pick(pool, 'salvo');
       if (!m) return;
       const P = placeIn(view), at = P.at(detail.x, detail.y), e = ear(at.h, P.span, false, mixLevels.height);
       const shells = Math.min(1, (detail.shells ?? 4) / 6), gain = e.gain * (at.on ? 1 : 0.5) * dB(rnd(-2, 1)) * (0.65 + 0.35 * shells);
       const v = voice('naval', m, { pan: at.pan, cutoff: e.cutoff, wet: e.wet }, gain, now, { rate: 1 + rnd(-0.06, 0.06) });
-      active.naval++; v.src.onended = () => { active.naval--; };
-      nextAt.set('salvo', now + SALVO_GAP);
+      oneShot('naval', v);
+      dir.fired('naval', now);
     },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
     // real seconds of play that fly the drawn aircraft (app.js airClock).
@@ -531,12 +568,14 @@ export function soundFor(b, era, lib) {
       if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); return; }
       const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
       prevT = t;
-      hearGroups('guns', heard.guns, dt, { poolFor: s => gunPoolOf(s.unit, s.kit), gapLabel: s => `gun ${s.kit ?? era} ${s.unit.type}`, gap: GAP, cap: MAX_GUNS, rate0: 0.15, rateW: 0.35, rateMax: 0.8, gainFloor: 0.6, pitch: 0.05 });
-      hearGroups('naval', heard.naval, dt, { poolFor: s => navalPool(lib, era, s.kit), gapLabel: s => `naval ${s.kit ?? era} ship`, gap: NAVAL_GAP, cap: MAX_NAVAL, rate0: 0.14, rateW: 0.3, rateMax: 0.7, gainFloor: 0.65, pitch: 0.04 });
-      hearGroups('arms', heard.arms, dt, { poolFor: s => armsPool(lib, era, s.kit), gapLabel: s => `arms ${s.kit ?? era} ${s.unit ? s.unit.type : 'cave'}`, gap: ARMS_GAP, cap: MAX_ARMS, rate0: 0.12, rateW: 0.3, rateMax: 0.7, gainFloor: 0.55, pitch: 0.04 });
-      hearBlasts(heard.bombs, heard.mines, dt);
-      hearAir(heard.air.map(a => ({ ...a, W2: view.W / 2 })), view.clock ?? 0);
+      // The held layers and aircraft claim their place in the budget first; the events fill what is left.
       hearHeld(heard);
+      hearAir(heard.air.map(a => ({ ...a, W2: view.W / 2 })), view.clock ?? 0);
+      hearBlasts(heard.bombs, heard.mines, dt);
+      const L = mixLevels;
+      hearLayer('guns', heard.guns, dt, { poolFor: s => gunPoolOf(s.unit, s.kit), gapLabel: s => `gun ${s.kit ?? era} ${s.unit.type}`, rate: L.rateGuns, gainFloor: 0.6, pitch: 0.05 });
+      hearLayer('naval', heard.naval, dt, { poolFor: s => navalPool(lib, era, s.kit), gapLabel: s => `naval ${s.kit ?? era} ship`, rate: L.rateNaval, gainFloor: 0.65, pitch: 0.04 });
+      if (L.smallArms) hearLayer('arms', heard.arms, dt, { poolFor: s => armsPool(lib, era, s.kit), gapLabel: s => `arms ${s.kit ?? era} ${s.unit ? s.unit.type : 'cave'}`, rate: L.rateArms, gainFloor: 0.55, pitch: 0.04 });
       mixer?.show();
     },
     // ?mixer: a fader per layer, in dB, kept in this browser, and the last takes played, so the mix can be set by ear.
@@ -545,11 +584,12 @@ export function soundFor(b, era, lib) {
       const el = document.createElement('div');
       el.id = 'fg-mixer';
       el.style.cssText = 'position:fixed;right:12px;top:12px;z-index:99;background:#111d;color:#eee;font:13px/1.4 ui-monospace,monospace;padding:10px 12px;border-radius:6px;min-width:250px';
-      const unit = k => (k === 'height' ? '× view' : 'dB'), row = (k, lo, hi, st) => `<label style="display:flex;gap:8px;align-items:center">${k.padEnd(7)}<input type="range" min="${lo}" max="${hi}" step="${st}" value="${mixLevels[k]}" data-k="${k}" style="flex:1"><output>${mixLevels[k]} ${unit(k)}</output></label>`;
-      el.innerHTML = Object.keys(LAYERS).map(k => row(k, -30, 12, 0.5)).join('') + row('height', 0.1, 1, 0.05) +
+      const unit = k => (k === 'height' ? '× view' : k.startsWith('gap') ? 's' : k.startsWith('rate') ? '/ s' : k in LAYERS ? 'dB' : ''), row = (k, lo, hi, st) => `<label style="display:flex;gap:8px;align-items:center">${k.padEnd(10)}<input type="range" min="${lo}" max="${hi}" step="${st}" value="${mixLevels[k]}" data-k="${k}" style="flex:1"><output>${mixLevels[k]} ${unit(k)}</output></label>`;
+      const tune = k => (k === 'budget' ? row(k, 1, 8, 1) : k === 'smallArms' ? row(k, 0, 1, 1) : k.startsWith('gap') ? row(k, 0, 20, 0.5) : row(k, 0, 1, 0.05));
+      el.innerHTML = Object.keys(LAYERS).map(k => row(k, -30, 12, 0.5)).join('') + row('height', 0.1, 1, 0.05) + Object.keys(SPARSE).map(tune).join('') +
         '<button style="margin-top:6px">Reset</button><pre style="margin:6px 0 0;max-height:200px;overflow:hidden;white-space:pre-wrap"></pre>';
       el.addEventListener('input', e => { const k = e.target.dataset.k; mixLevels[k] = +e.target.value; e.target.nextElementSibling.value = `${mixLevels[k]} ${unit(k)}`; try { localStorage.setItem('fieldglass.mix', JSON.stringify(mixLevels)); } catch {} fade(); });
-      el.querySelector('button').onclick = () => { mixLevels = { ...LAYERS, height: HEIGHT }; try { localStorage.removeItem('fieldglass.mix'); } catch {} el.querySelectorAll('input').forEach(i => { i.value = mixLevels[i.dataset.k]; i.nextElementSibling.value = `${i.value} ${unit(i.dataset.k)}`; }); fade(); };
+      el.querySelector('button').onclick = () => { mixLevels = { ...LAYERS, height: HEIGHT, ...SPARSE }; try { localStorage.removeItem('fieldglass.mix'); } catch {} el.querySelectorAll('input').forEach(i => { i.value = mixLevels[i.dataset.k]; i.nextElementSibling.value = `${i.value} ${unit(i.dataset.k)}`; }); fade(); };
       const pre = el.querySelector('pre');
       host.append(el);
       mixer = { show: () => { pre.textContent = log.slice(-8).reverse().map(e => `${e.layer.padEnd(7)}${e.take.padEnd(13)}${String(e.cutoff).padStart(5)} Hz`).join('\n') + (gaps.size ? `\nsilent: ${[...gaps].join(', ')}` : ''); } };
@@ -557,7 +597,7 @@ export function soundFor(b, era, lib) {
     // Journeys only: the master's output as a stream, to record the mix and measure it.
     stream() { const d = c.createMediaStreamDestination(); master.connect(d); return d.stream; },
     // Journeys only (navigator.webdriver): what played, the gains, and what had no take.
-    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, ...active, strikes: strikes.size, held: [...held.keys()], gaps: [...gaps] }),
+    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, ...active, streams: c ? streams() : 0, budget: mixLevels.budget, strikes: strikes.size, held: [...held.keys()], gaps: [...gaps] }),
   };
 }
 
