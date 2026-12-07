@@ -32902,7 +32902,7 @@
    "t": "02:30",
    "title": "The march from Centreville",
    "text": "Under a moon a day short of full, McDowell's army leaves its camps round Centreville at half past two. Tyler's division takes the Warrenton Turnpike to make a show at the Stone Bridge; Hunter's and Heintzelman's follow it, to turn off past Cub Run and go round by Sudley Springs onto the Confederate left. About 18,000 men will cross Bull Run. The road is choked and the column crawls. The whole plan turns on the flank march. The question is whether it can get round the Confederate left before Beauregard knows of it, and break him.",
-   "narration": "Under a moon a day short of the full, McDowell's army left its camps about Centreville at half past two. Tyler's division took the Warrenton Turnpike, to make a show at the Stone Bridge; Hunter's and Heintzelman's followed it, to turn off past Cub Run and go round by Sudley Springs upon the Confederate left. About eighteen thousand men would cross Bull Run. The road was choked, and the column crawled. The whole plan turned upon the flank march; and the question was whether it could pass round the Confederate left before Beauregard knew of it, and break him.",
+   "narration": "McDowell's plan was a long walk in the dark. At half past two, under a moon a day short of full, his army left its camps round Centreville. Tyler's division would make a show at the Stone Bridge, while Hunter's and Heintzelman's went the long way round, by Sudley Springs, onto the Confederate left. All of it hung on that flank march getting round before Beauregard knew of it. The road was choked, and the column crawled.",
    "at": [
     3500,
     2500
@@ -32915,8 +32915,7 @@
    "t": "05:15",
    "title": "The first gun",
    "text": "Tyler's head halts before the Stone Bridge. Lieutenant Hains's 30-pounder Parrott fires down the turnpike, the first shot of the day: a quarter past five by Wilshin, half past by the Park Service. Evans, holding the bridge with about 1,100 men and two guns, does not answer. Across the valley the Union guns at Blackburn's Ford open too.",
-   "narration": "Tyler's head halted before the Stone Bridge. Lieutenant Hains's thirty-pounder Parrott fired down the turnpike, the first shot of the day: at a quarter past five by Wilshin, at half past by the Park Service. Evans, holding the bridge with about eleven hundred men and two guns, made no answer. Across the valley the Union guns at Blackburn's Ford opened as well.",
-   "joined": true,
+   "narration": "At a quarter past five, a Union gun fired down the turnpike. Evans made no answer.",
    "at": [
     -800,
     1150
@@ -32929,8 +32928,7 @@
    "t": "05:30",
    "title": "The road through the woods",
    "text": "At the blacksmith's shop half a mile past Cub Run, Hunter's division turns right onto a narrow track through the woods, Heintzelman's behind it. It was to reach Sudley Springs by seven; the road is twice as long as anyone thought, and the head will not get there until half past nine. Howard's brigade halts at the turn as a reserve.",
-   "narration": "At the blacksmith's shop half a mile past Cub Run, Hunter's division turned right upon a narrow track through the woods, with Heintzelman's behind it. It was to reach Sudley Springs by seven; the road proved twice as long as anyone had thought, and the head would not get there until half past nine. Howard's brigade halted at the turn as a reserve.",
-   "joined": true,
+   "narration": "Past Cub Run, Hunter's division turned onto a narrow track through the woods. It was to reach Sudley Springs by seven. The road was twice as long as anyone had thought.",
    "at": [
     -500,
     3300
@@ -32942,7 +32940,7 @@
    "t": "07:00",
    "title": "The Confederate right",
    "text": "Beauregard means to attack Centreville with his right. D. R. Jones has crossed McLean's Ford to wait for Ewell, who never gets the order; Longstreet lies under the Union guns across Blackburn's Ford. Seeing columns moving to the north, Beauregard sends Jackson's brigade about seven to the gap between Bonham and Cocke, and Bee and Bartow toward the Stone Bridge.",
-   "narration": "Beauregard meant to attack Centreville with his right. D. R. Jones had crossed McLean's Ford to wait for Ewell, who never received the order; Longstreet lay under the Union guns across Blackburn's Ford. Seeing columns moving to the north, Beauregard sent Jackson's brigade, about seven o'clock, to the gap between Bonham and Cocke, and Bee and Bartow toward the Stone Bridge.",
+   "narration": "Beauregard had meant to strike first, at Centreville, with his own right; but Ewell never got the order. Seeing columns moving to the north, Beauregard sent Jackson's brigade toward his centre, and Bee and Bartow toward the Stone Bridge.",
    "at": [
     2400,
     -2000
@@ -32955,8 +32953,7 @@
    "t": "08:45",
    "title": "You are turned",
    "text": "From the signal station on Wilcoxen's farm Captain Alexander sees the glint of guns and bayonets near Sudley and flags Evans: 'Look out for your left; you are turned.' Evans leaves four companies at the bridge and takes the rest by the Carter farm to Matthews Hill. Wilshin has it at a quarter to nine, the Park Service at nine.",
-   "narration": "From the signal station on Wilcoxen's farm, Captain Alexander saw the glint of guns and bayonets near Sudley, and flagged Evans: 'Look out for your left; you are turned.' Evans left four companies at the bridge and took the rest by the Carter farm to Matthews Hill. Wilshin has it at a quarter to nine, the Park Service at nine.",
-   "joined": true,
+   "narration": "From a signal station on Wilcoxen's farm, Captain Alexander caught the glint of guns and bayonets near Sudley. He flagged a warning to Evans: 'Look out for your left; you are turned.' Evans left four companies at the bridge and took the rest to Matthews Hill.",
    "at": [
     -2500,
     1250
@@ -32969,7 +32966,7 @@
    "t": "09:30",
    "title": "Sudley Springs",
    "text": "Hunter's head fords Bull Run at Sudley Springs at half past nine and halts so the men can drink. Then it comes on down the Manassas-Sudley road toward Evans's skirmishers.",
-   "narration": "The head of Hunter's column forded Bull Run at Sudley Springs at half past nine, and halted so the men could drink. Then it came on down the Manassas-Sudley road toward Evans's skirmishers.",
+   "narration": "Hunter's column forded Bull Run at Sudley Springs at half past nine, two and a half hours behind its time, and halted so the men could drink. Then it came on down the road toward Evans.",
    "at": [
     -3900,
     2300
@@ -32982,7 +32979,7 @@
    "t": "10:15",
    "title": "Matthews Hill",
    "text": "Burnside's 2nd Rhode Island walks into Evans's line on Matthews Hill; its battery and the rest of the brigade come into line beside it. Wheat's Louisianans charge and are shot back, Wheat badly wounded. Evans's 900 hold the head of Hunter's column for an hour. Wilshin puts the attack at a quarter past ten, Fry at a quarter to.",
-   "narration": "Burnside's Second Rhode Island walked into Evans's line on Matthews Hill; its battery and the rest of the brigade came into line beside it. Wheat's Louisianans charged and were shot back, Wheat badly wounded. Evans's nine hundred held the head of Hunter's column for an hour. Wilshin puts the attack at a quarter past ten, Fry at a quarter to.",
+   "narration": "On Matthews Hill, Burnside's Second Rhode Island walked straight into Evans's line. Wheat's Tigers charged and were shot back, Wheat badly wounded. With nine hundred men, Evans held the head of Hunter's column for an hour\u2014time enough for help to come up behind him.",
    "at": [
     -3550,
     1300
@@ -32995,7 +32992,7 @@
    "t": "11:00",
    "title": "Bee and Bartow",
    "text": "Bee and Bartow bring five regiments up on Evans's right, with Imboden's guns firing from Henry Hill behind them; the 8th Georgia goes into a thicket ahead of the line and is cut to pieces. Porter's brigade comes in on Burnside's right, Sykes's regulars on his left.",
-   "narration": "Bee and Bartow brought five regiments up on Evans's right, with Imboden's guns firing from Henry Hill behind them; the Eighth Georgia went into a thicket ahead of the line, and was cut to pieces. Porter's brigade came in on Burnside's right, and Sykes's regulars on his left.",
+   "narration": "Bee and Bartow brought five regiments up on Evans's right, with Imboden's guns firing over them from Henry Hill. The Eighth Georgia went into a thicket ahead of the line and was cut to pieces. Then Porter's brigade came in on Burnside's right, and Sykes's regulars on his left.",
    "at": [
     -3450,
     1250
@@ -33008,7 +33005,7 @@
    "t": "11:30",
    "title": "The line breaks",
    "text": "Outflanked by Porter, with Heintzelman's division coming down the road behind him, the Confederate line breaks about half past eleven and runs back over Young's Branch and the turnpike. Hampton's Legion, off the train that morning, stands by the Robinson house to cover it and loses heavily.",
-   "narration": "Outflanked by Porter, with Heintzelman's division coming down the road behind him, the Confederate line broke about half past eleven, and ran back over Young's Branch and the turnpike. Hampton's Legion, off the train that morning, stood by the Robinson house to cover it, and lost heavily.",
+   "narration": "Outflanked by Porter, with Heintzelman's division coming down the road behind him, the Confederate line broke about half past eleven and ran back over Young's Branch. Hampton's Legion, off the train only that morning, stood by the Robinson house to cover it, and lost heavily.",
    "at": [
     -3000,
     650
@@ -33021,7 +33018,7 @@
    "t": "11:50",
    "title": "A stone wall",
    "text": "Jackson has formed his five Virginia regiments behind the crest of Henry Hill with thirteen guns in front of them. Bee, trying to rally his brigade, points to them: 'There is Jackson standing like a stone wall.' Johnston and Beauregard come up; Johnston goes back to Portici to send on the reinforcements.",
-   "narration": "Jackson had formed his five Virginia regiments behind the crest of Henry Hill, with thirteen guns in front of them. Bee, trying to rally his brigade, pointed to them: 'There is Jackson standing like a stone wall.' Johnston and Beauregard came up; Johnston went back to Portici to send on the reinforcements.",
+   "narration": "Behind the crest of Henry Hill, Jackson had formed five Virginia regiments, with thirteen guns in front of them. Bee, trying to rally his men, pointed to them: 'There is Jackson standing like a stone wall.'",
    "at": [
     -2550,
     -80
@@ -33034,8 +33031,7 @@
    "t": "12:10",
    "title": "The Farm Ford",
    "text": "Ordered over about noon, Sherman takes his brigade across Bull Run at a ford 800 yards above the Stone Bridge, where he had seen a horseman cross; Keyes follows. Their guns cannot climb the far bluff. Sherman forms behind Porter's brigade on Matthews Hill.",
-   "narration": "Ordered over about noon, Sherman took his brigade across Bull Run at a ford eight hundred yards above the Stone Bridge, where he had seen a horseman cross; Keyes followed. Their guns could not climb the far bluff. Sherman formed behind Porter's brigade on Matthews Hill.",
-   "joined": true,
+   "narration": "About noon, Sherman found a ford above the Stone Bridge, where he had seen a horseman cross, and took his brigade over. Keyes followed. Their guns could not climb the far bluff.",
    "at": [
     -2300,
     1350
@@ -33047,7 +33043,7 @@
    "t": "12:45",
    "title": "The lull",
    "text": "For two hours the Union regiments re-form north of Young's Branch while McDowell readies an attack on Henry Hill; Ricketts's and Griffin's batteries shell it from Dogan Ridge. About two Keyes sends the 2nd Maine and 3rd Connecticut up the bare slope to the Robinson house. They reach the top, are driven off, and file away down Young's Branch out of the fight. The flank march has done its work on the Confederate left. Henry Hill is still to take.",
-   "narration": "For two hours the Union regiments re-formed north of Young's Branch, while McDowell made ready an attack upon Henry Hill; Ricketts's and Griffin's batteries shelled it from Dogan Ridge. About two o'clock Keyes sent the Second Maine and the Third Connecticut up the bare slope to the Robinson house. They reached the top, were driven off, and filed away down Young's Branch, out of the fight. The flank march had done its work upon the Confederate left; Henry Hill was yet to be taken.",
+   "narration": "For two hours the Union regiments re-formed north of Young's Branch, while McDowell made ready to attack Henry Hill. About two, Keyes sent two regiments up the bare slope to the Robinson house; they reached the top, were driven off, and went out of the fight. The flank march had turned the Confederate left. Henry Hill was yet to be taken.",
    "at": [
     -3000,
     600
@@ -33059,7 +33055,7 @@
    "t": "14:00",
    "title": "Ricketts and Griffin",
    "text": "McDowell sends the two regular batteries onto Henry Hill south of the house, eleven guns 300 yards from Jackson's line, the Fire Zouaves and the Marines behind them. For a quarter of an hour the guns duel. Mrs. Judith Henry, bedridden, is mortally wounded in her house.",
-   "narration": "McDowell sent the two regular batteries onto Henry Hill, south of the house: eleven guns, three hundred yards from Jackson's line, with the Fire Zouaves and the Marines behind them. For a quarter of an hour the guns dueled. Mrs. Judith Henry, bedridden, was mortally wounded in her house.",
+   "narration": "McDowell sent his two regular batteries, Ricketts's and Griffin's, up onto Henry Hill itself\u2014eleven guns, three hundred yards from Jackson's line, with the Fire Zouaves and the Marines behind them. For a quarter of an hour the guns dueled. In her house on the hill, Mrs. Judith Henry, bedridden, was mortally wounded.",
    "at": [
     -2700,
     -200
@@ -33072,7 +33068,7 @@
    "t": "14:28",
    "title": "Stuart's charge",
    "text": "On the right of the guns the Fire Zouaves face the woods along the Sudley road. Stuart's 1st Virginia Cavalry rides out of them into the regiment's flank and scatters it.",
-   "narration": "On the right of the guns the Fire Zouaves faced the woods along the Sudley road. Stuart's First Virginia Cavalry rode out of them into the regiment's flank, and scattered it.",
+   "narration": "On the right of the guns, the Fire Zouaves faced the woods along the Sudley road. Out of those woods rode Stuart's First Virginia Cavalry, into the regiment's flank, and scattered it.",
    "at": [
     -2950,
     -450
@@ -33084,7 +33080,7 @@
    "t": "14:50",
    "title": "The 33rd Virginia",
    "text": "A regiment comes out of the brush toward Griffin's guns. Griffin takes it for the enemy; Major Barry, chief of artillery, tells him it is his support, and he holds his fire. At seventy yards the 33rd Virginia fires a volley that kills most of the gunners and horses. In 1861 both armies have men in blue and in grey.",
-   "narration": "A regiment came out of the brush toward Griffin's guns. Griffin believed it to be Confederate; Major Barry, chief of artillery, told him it was his support, and he held his fire. At seventy yards the Thirty-third Virginia fired a volley that killed most of the gunners and horses. In eighteen sixty-one both armies had men in blue and in grey.",
+   "narration": "Then a regiment came out of the brush toward Griffin's guns. In eighteen sixty-one, both armies still had men in blue and in grey. Griffin took it for Confederates; Major Barry, his chief of artillery, told him it was his support, and he held his fire. At seventy yards, the Thirty-third Virginia fired a volley that killed most of the gunners and horses.",
    "at": [
     -2620,
     -330
@@ -33097,7 +33093,7 @@
    "t": "15:05",
    "title": "Up the hill one at a time",
    "text": "The Union regiments go up from the Sudley road one at a time: the 14th Brooklyn, the 38th New York, the Massachusetts regiments, then Sherman's 2nd Wisconsin twice, the 79th and the 69th New York. The guns change hands three times and are never fired again. Bee and Bartow fall leading what is left of their brigades; Fisher of the 6th North Carolina is killed by the guns.",
-   "narration": "The Union regiments went up from the Sudley road one at a time: the Fourteenth Brooklyn, the Thirty-eighth New York, the Massachusetts regiments, then Sherman's Second Wisconsin twice, the Seventy-ninth and the Sixty-ninth New York. The guns changed hands three times, and were never fired again. Bee and Bartow fell leading what was left of their brigades; Fisher of the Sixth North Carolina was killed by the guns.",
+   "narration": "From the Sudley road, the Union regiments went up after the guns\u2014but they went one at a time, and one at a time they came back. The guns changed hands three times and were never fired again. On the other side, Bee and Bartow fell leading what was left of their brigades.",
    "at": [
     -2800,
     -80
@@ -33109,7 +33105,7 @@
    "t": "15:30",
    "title": "Kirby Smith",
    "text": "Kirby Smith's brigade, off the cars near Manassas Junction, comes up from the south about half past three. Smith falls as it arrives and Elzey leads it on to the left. Sherman: 'Here, about 3.30 p.m., began the scene of confusion and disorder that characterized the remainder of the day.'",
-   "narration": "Kirby Smith's brigade, off the cars near Manassas Junction, came up from the south about half past three. Smith fell as it arrived, and Elzey led it on to the left. In Sherman's words: 'Here, about three-thirty p.m., began the scene of confusion and disorder that characterized the remainder of the day.'",
+   "narration": "About half past three, Kirby Smith's brigade came up from the south, straight off the cars at Manassas Junction. Smith fell as it arrived, and Elzey led it on. Sherman wrote: 'Here, about three-thirty p.m., began the scene of confusion and disorder that characterized the remainder of the day.'",
    "at": [
     -2900,
     -900
@@ -33122,7 +33118,7 @@
    "t": "15:45",
    "title": "The general advance",
    "text": "Beauregard orders his whole line forward. Jackson's regiments, the 18th Virginia and the men on the left sweep the plateau to the Sudley road and take the guns for good.",
-   "narration": "Beauregard ordered his whole line forward. Jackson's regiments, the Eighteenth Virginia and the men on the left swept the plateau to the Sudley road, and took the guns for good.",
+   "narration": "Beauregard ordered his whole line forward. Jackson's regiments and the men on the left swept the plateau to the Sudley road, and took the guns for good.",
    "at": [
     -2850,
     -150
@@ -33135,7 +33131,7 @@
    "t": "16:00",
    "title": "Blackburn's Ford",
    "text": "On the Union left D. R. Jones's brigade comes down a ravine onto Davies's flank. Davies has his men lie down and six guns fire grape and canister into the column for half an hour; the 5th South Carolina holds the far slope three-quarters of an hour, alone, and goes back.",
-   "narration": "On the Union left, D. R. Jones's brigade came down a ravine onto Davies's flank. Davies had his men lie down, and six guns fired grape and canister into the column for half an hour; the Fifth South Carolina held the far slope three-quarters of an hour, alone, and went back.",
+   "narration": "Down on the Union left, D. R. Jones's brigade came down a ravine onto Davies's flank. Davies had his men lie down, and six guns fired grape and canister into the column for half an hour. Jones's men went back.",
    "at": [
     4300,
     -150
@@ -33148,7 +33144,7 @@
    "t": "16:12",
    "title": "Chinn Ridge",
    "text": "Howard's brigade, the last Union reserve, comes onto Chinn Ridge after the whole flank march. Elzey strikes it from the south-east, and Early, who has marched round the field, from the west; Kershaw's South Carolinians and Kemper's guns join in.",
-   "narration": "Howard's brigade, the last Union reserve, came onto Chinn Ridge after the whole of the flank march. Elzey struck it from the south-east, and Early, who had marched round the field, from the west; Kershaw's South Carolinians and Kemper's guns joined in.",
+   "narration": "Howard's brigade, McDowell's last reserve, came onto Chinn Ridge at the end of the whole flank march. Elzey struck it from the south-east, and Early, who had marched clear round the field, from the west.",
    "at": [
     -3600,
     -650
@@ -33160,7 +33156,7 @@
    "t": "16:30",
    "title": "The retreat",
    "text": "There is no order to retreat; the men go back of their own accord, most up the Sudley road and the woods road they came by, Sherman's and Keyes's over the Farm Ford. Sykes's regulars, Palmer's cavalry and Arnold's guns hold Buck Hill as the rear guard.",
-   "narration": "There was no order to retreat; the men went back of their own accord, most of them up the Sudley road and the woods road they had come by, Sherman's and Keyes's over the Farm Ford. Sykes's regulars, Palmer's cavalry and Arnold's guns held Buck Hill as the rear guard.",
+   "narration": "No one ordered a retreat. The men went back of their own accord, by the roads they had come\u2014up the Sudley road and the woods road, and over the Farm Ford. Sykes's regulars, Palmer's cavalry and Arnold's guns held Buck Hill behind them as a rear guard.",
    "at": [
     -3200,
     1500
@@ -33173,7 +33169,7 @@
    "t": "18:12",
    "title": "Cub Run",
    "text": "Kemper's guns, pushed down the turnpike behind Kershaw, shell the Cub Run bridge; Edmund Ruffin is given the first shot. A wagon upsets on the bridge and the retreat becomes a panic. Guns, wagons and the carriages of the sightseers out from Washington are left behind, and Radford's troopers ride into the column.",
-   "narration": "Kemper's guns, pushed down the turnpike behind Kershaw, shelled the Cub Run bridge; Edmund Ruffin was given the first shot. A wagon upset on the bridge, and the retreat became a panic. Guns, wagons and the carriages of the sightseers out from Washington were left behind, and Radford's troopers rode into the column.",
+   "narration": "Kemper's guns came down the turnpike and shelled the bridge over Cub Run. A wagon upset on the bridge, and the retreat became a panic. Guns, wagons and the carriages of sightseers out from Washington were left in the road, and Radford's troopers rode into the column.",
    "at": [
     1500,
     1800
@@ -33185,7 +33181,7 @@
    "t": "19:14",
    "title": "Sunset",
    "text": "McDowell reaches Centreville about sunset and tries to make a stand behind Miles's division. The Confederates are nearly as disordered by victory as the Union army by defeat, and there is no pursuit past Cub Run. Longstreet and Bonham, pushing up the roads from the fords, halt at dark and go back to Bull Run for water.",
-   "narration": "McDowell reached Centreville about sunset, and tried to make a stand behind Miles's division. The Confederates were nearly as disordered by victory as the Union army by defeat, and there was no pursuit past Cub Run. Longstreet and Bonham, pushing up the roads from the fords, halted at dark and went back to Bull Run for water.",
+   "narration": "McDowell reached Centreville about sunset and tried to make a stand. There was no pursuit past Cub Run. The Confederates were nearly as disordered by victory as the Union army was by defeat.",
    "at": [
     3600,
     1500
@@ -33198,7 +33194,7 @@
    "t": "20:15",
    "title": "Blenker's line",
    "text": "Until about nine the stragglers stream through Blenker's regiments across the turnpike, the 8th New York a mile and a half out and the 29th half a mile behind. At midnight McDowell orders the army back to Washington. It rains on the 22nd.",
-   "narration": "Until about nine the stragglers streamed through Blenker's regiments across the turnpike, the Eighth New York a mile and a half out, and the Twenty-ninth half a mile behind. At midnight McDowell ordered the army back to Washington. On the twenty-second it rained.",
+   "narration": "Until about nine, the stragglers streamed back through Blenker's regiments on the turnpike. At midnight, McDowell ordered the army back to Washington. On the twenty-second, it rained.",
    "at": [
     3300,
     2250
