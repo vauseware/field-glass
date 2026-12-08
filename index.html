@@ -66,6 +66,7 @@
   #fullscreen-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 3v6H3M15 3v6h6M21 15h-6v6M3 15h6v6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
   #fullscreen-btn[hidden] { display: none; }
   #sound-btn { flex: none; --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 9h4l5-4v14l-5-4H4z' fill='%23000'/><path d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>"); }
+  #sound-btn:disabled, .switch:has(input:disabled), .vol:has(input:disabled) { opacity: 0.45; cursor: not-allowed; } :is(.switch, .vol) input:disabled { cursor: not-allowed; }
   #sound-btn[aria-pressed="true"] { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 9h4l5-4v14l-5-4H4z' fill='%23000'/><path d='M16 9l6 6M22 9l-6 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>"); }
   #immersive-btn { --glyph: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2.5' y='4.5' width='19' height='15' rx='1.5' fill='none' stroke='%23000' stroke-width='2'/><path d='M5 17l5-6 3.5 4 2-2.2L19 17' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/><circle cx='16' cy='8.5' r='1.6'/></svg>"); flex: none; position: relative; min-height: 44px; padding: 6px 14px 6px 44px; font-size: 18px; }
   #immersive-btn::before { position: absolute; left: 12px; top: 50%; margin-top: -12px; }
@@ -637,6 +638,7 @@
   <label class="switch"><span>Chapter titles</span><input id="titles" type="checkbox" checked data-pref="fieldglass.titles"><i></i></label>
   <label class="switch"><span>Captions</span><input id="captions" type="checkbox" checked data-pref="fieldglass.captions"><i></i></label>
   <label class="switch" title="Immersive mode tilts the view and stands the units up"><span>3D in immersive mode</span><input id="three-d" type="checkbox" checked data-pref="fieldglass.3d"><i></i></label>
+  <label class="switch" title="Battle sound in every battle (m)"><span>Battle sound</span><input id="sound-on" type="checkbox" checked><i></i></label>
   <div class="vols">
     <label class="vol"><span>Sound</span><input id="vol-sound" type="range" min="0" max="100" value="60" data-pref="fieldglass.volume" data-field="sound"></label>
     <label class="vol"><span>Music</span><input id="vol-music" type="range" min="0" max="100" value="40" data-pref="fieldglass.volume" data-field="music"></label>
