@@ -140,8 +140,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#play'); await wait(800);
   ok((await snd()).held.length === 0, 'paused, the held layers stop');
 
-  // 7. Fort Fisher: narration ducking
-  await open('#fort-fisher');
+  // 7. Narration ducking, on Antietam: the narrated battle every war's rewrite keeps
+  await open('#antietam');
   await p.click('#play');
   await p.waitForFunction(() => fg.sound().duck !== null && fg.sound().duck < 0.3, { timeout: 90000 }).catch(() => {});
   const d = await snd();

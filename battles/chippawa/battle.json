@@ -8762,7 +8762,7 @@
    "t": "05:00",
    "title": "Chippawa, July 1814",
    "text": "Brown's division crossed the Niagara on 3 July and took Fort Erie at five that afternoon, with 137 prisoners. On the 4th Scott's brigade marched north in a running fight of some sixteen miles, found the bridge over the Chippawa taken up and Riall behind a strong t\u00eate-de-pont, and fell back a little more than a mile to camp behind Street's Creek. Brown came up at eleven that night with the reserve. At dawn on the 5th Canadian militia and warriors are sniping at the pickets from the bushes north of the creek. Riall has regulars behind the Chippawa. The question is whether Brown's division can meet them in the open field and beat them.",
-   "narration": "Brown's division crossed the Niagara upon the third of July, and took Fort Erie at five that afternoon, with a hundred and thirty-seven prisoners. Upon the fourth Scott's brigade marched north in a running fight of some sixteen miles; it found the bridge over the Chippawa taken up, and Riall behind a strong t\u00eate-de-pont, and fell back a little more than a mile, to camp behind Street's Creek. Brown came up at eleven that night with the reserve. At dawn upon the fifth, Canadian militia and warriors were sniping at the pickets from the bushes north of the creek. Riall had regulars behind the Chippawa; and the question was whether Brown's division could meet them in the open field, and beat them.",
+   "narration": "Brown's division had crossed the Niagara and taken Fort Erie. Upon the fourth of July Scott's brigade, pushing north, found the bridge over the Chippawa taken up and Riall behind strong works, and fell back to camp behind Street's Creek. Riall had regulars behind the river; and if they came out, Brown's division must meet them upon open ground.",
    "at": [
     500,
     -1250
@@ -8775,7 +8775,7 @@
    "t": "12:00",
    "title": "Noon",
    "text": "By noon the British attack one of the pickets, forty men under Treat, as it returns to camp on the American left. About noon Porter arrives from Buffalo with three hundred Pennsylvania volunteers and about four hundred Indians. Scott's brigade eats its late Fourth of July dinner.",
-   "narration": "By noon the British fell upon one of the pickets, forty men under Treat, as it returned to camp upon the American left. About noon Porter arrived from Buffalo with three hundred Pennsylvania volunteers and about four hundred Indians; and Scott's brigade ate its late Fourth of July dinner.",
+   "narration": "About noon Porter came up from Buffalo with three hundred Pennsylvania volunteers and about four hundred Indians; and Scott's brigade ate its late Fourth of July dinner.",
    "at": [
     700,
     -1400
@@ -8788,8 +8788,7 @@
    "t": "15:30",
    "title": "Riall marches",
    "text": "Riall marches out to give battle, at three by Merritt's journal and four by his own report, over the King's Bridge in three columns with the King's Regiment in advance; it reached him only this morning, about 400 strong by Drummond. Brown sees a cloud of dust rise toward Chippawa. Riall puts his regulars at about fifteen hundred, and the militia and Indians at not above three hundred.",
-   "narration": "Riall marched out to give battle, at three o'clock by Merritt's journal and at four by his own report; he crossed the King's Bridge in three columns, with the King's Regiment in advance, which had reached him only that morning, about four hundred strong by Drummond's account. Brown saw a cloud of dust rise toward Chippawa. Riall put his regulars at about fifteen hundred, and the militia and Indians at not above three hundred.",
-   "joined": true,
+   "narration": "In the afternoon Riall marched out to give battle. He crossed the King's Bridge in three columns, with the King's Regiment in advance, which had reached him only that morning. Brown saw a cloud of dust rise toward Chippawa. Riall put his regulars at about fifteen hundred, and the militia and Indians at not above three hundred.",
    "at": [
     -350,
     750
@@ -8802,7 +8801,7 @@
    "t": "16:15",
    "title": "Into the woods",
    "text": "At four, by Brown's plan, Porter leads the Pennsylvania volunteers and the Indians from the rear of the camp into the woods on the left. The British light companies and the 2nd Lincoln go into the same woods from the north, with Norton's Grand River warriors thrown out far on their right.",
-   "narration": "At four o'clock, by Brown's plan, Porter led the Pennsylvania volunteers and the Indians from the rear of the camp into the woods upon the left. The British light companies and the Second Lincoln entered the same woods from the north, with Norton's Grand River warriors thrown out far upon their right.",
+   "narration": "At four o'clock, by Brown's plan, Porter led his volunteers and the Indians into the woods upon the left.",
    "at": [
     -450,
     -950
@@ -8815,8 +8814,7 @@
    "t": "16:30",
    "title": "The woods fight",
    "text": "About half past four Porter's advance meets the British light parties in the woods and drives them. The Western Indians break at the first volleys. The 2nd Lincoln stands for fifteen minutes, against at least 800 men by Merritt's count; it loses 43 men today, the heaviest loss of any Canadian militia unit in one action of the war. The Pennsylvanians drive them three-quarters of a mile.",
-   "narration": "About half past four Porter's advance met the British light parties in the woods, and drove them. The Western Indians broke at the first volleys. The Second Lincoln stood for fifteen minutes, against at least eight hundred men by Merritt's count; it lost forty-three men that day, the heaviest loss of any Canadian militia unit in one action of the war. The Pennsylvanians drove them three-quarters of a mile.",
-   "joined": true,
+   "narration": "In the woods Porter's men met the British light companies, the Second Lincoln and the warriors, and drove them. The Second Lincoln stood for fifteen minutes, against at least eight hundred men by Merritt's count, and lost forty-three men that day. The Pennsylvanians drove them three-quarters of a mile.",
    "at": [
     -400,
     -50
@@ -8829,7 +8827,7 @@
    "t": "16:45",
    "title": "Porter routed",
    "text": "Near Chippawa Porter's men come within a few yards of the whole British line drawn up in order of battle, and they flee in every direction. From the cloud of dust and the heavy firing, Brown orders Scott forward and sends Gardner to bring up Ripley. Harris's dragoons stop the fugitives behind the creek.",
-   "narration": "Near Chippawa Porter's men came within a few yards of the whole British line, drawn up in order of battle; and they fled in every direction. From the cloud of dust and the heavy firing, Brown ordered Scott forward, and sent Gardner to bring up Ripley; whilst Harris's dragoons stopped the fugitives behind the creek.",
+   "narration": "Near Chippawa the Pennsylvanians came within a few yards of the whole British line, drawn up in order of battle; and they fled in every direction. From the cloud of dust and the heavy firing, Brown ordered Scott forward, and sent Gardner to bring up Ripley.",
    "at": [
     -250,
     200
@@ -8841,7 +8839,7 @@
    "t": "17:00",
    "title": "Over the bridge",
    "text": "Riall comes out in order of battle about five, by Brown's report. Scott's brigade reaches the bridge over Street's Creek and is met by fire from nine field guns, by Scott's count. Towson's three guns open before the infantry is formed and take post by the river on the right. The battalions cross and form line to the left and front along Ussher's farm lane, while the 25th goes into the woods on the left. Seeing grey jackets, Riall takes them for 'a body of Buffalo militia'.",
-   "narration": "Riall came out in order of battle about five o'clock, by Brown's report. Scott's brigade reached the bridge over Street's Creek, and was met by the fire of nine field guns, by Scott's count. Towson's three guns opened before the infantry was formed, and took post by the river upon the right. The battalions crossed, and formed line to the left and front along Ussher's farm lane, whilst the Twenty-fifth went into the woods upon the left. Seeing grey jackets, Riall took them for 'a body of Buffalo militia'.",
+   "narration": "Scott's brigade reached the bridge over Street's Creek, and was met by the fire of nine field guns. Towson's three guns opened before the infantry was formed; the battalions crossed under fire, and formed line along Ussher's farm lane. Seeing their grey jackets, Riall took them for \"a body of Buffalo militia\".",
    "at": [
     900,
     -550
@@ -8854,7 +8852,7 @@
    "t": "17:15",
    "title": "Why, these are regulars!",
    "text": "The Americans advance about 50 metres from the lane. Both lines halt to fire more than once, and close to within sixty or seventy paces by Scott's memoir, 75 metres by the park's panels. Scott throws the 11th's left wing and the 9th's right forward into an obtuse angle, with Towson on the extreme right, while the 25th in the woods checks the British right. The musketry lasts about 25 minutes. Scott's brigade is meeting Riall's regulars in the open field, and holding.",
-   "narration": "The Americans advanced about fifty metres from the lane. Both lines halted to fire more than once, and closed to within sixty or seventy paces by Scott's memoir, or seventy-five metres by the park's panels. Scott threw the Eleventh's left wing and the Ninth's right forward into an obtuse angle, with Towson upon the extreme right; whilst the Twenty-fifth, in the woods, checked the British right. The musketry lasted for the space of about twenty-five minutes. Scott's brigade was meeting Riall's regulars in the open field, and holding its ground.",
+   "narration": "They were regulars. The two lines halted to fire more than once, and closed to within sixty or seventy paces. Scott threw part of his line forward into an obtuse angle, with Towson's guns upon the extreme right; whilst the Twenty-fifth, in the woods, checked the British right. For about twenty-five minutes Scott's brigade met Riall's regulars in the open field, and held.",
    "at": [
     450,
     -100
@@ -8866,7 +8864,7 @@
    "t": "17:30",
    "title": "The charge",
    "text": "Towson silences the most effective British battery by blowing up an ammunition wagon, then turns canister on the infantry, now nearly in contact. Riall orders the Royal Scots and the 100th to charge, under a most destructive fire, and withdraws them; the King's moves up on the right.",
-   "narration": "Towson silenced the most effective British battery by blowing up an ammunition wagon, and then turned canister upon the infantry, now nearly in contact. Riall ordered the Royal Scots and the Hundredth to charge, under a most destructive fire, and withdrew them; whilst the King's moved up upon the right.",
+   "narration": "Towson silenced the most effective British battery by blowing up an ammunition wagon, and then turned canister upon the infantry, now nearly in contact. Riall ordered the Royal Scots and the Hundredth to charge; they went forward under a most destructive fire, and he withdrew them.",
    "at": [
     450,
     -30
@@ -8879,7 +8877,7 @@
    "t": "17:45",
    "title": "The break",
    "text": "The whole British line falls back. Where the ground slopes down toward the Chippawa, a quarter of a mile on, it breaks and runs for its works. The 8th and the 6-pounders cover the retreat, and the 19th Light Dragoons save a 24-pounder whose limber was blown up. The Americans pursue to within half gunshot of the batteries, and Hall's 12-pounder is dismounted in sight of the Chippawa.",
-   "narration": "The whole British line fell back; and where the ground sloped down toward the Chippawa, a quarter of a mile on, it broke and ran for its works. The Eighth and the six-pounders covered the retreat, and the Nineteenth Light Dragoons saved a twenty-four-pounder whose limber had been blown up. The Americans pursued to within half gunshot of the batteries; and Hall's twelve-pounder was dismounted in sight of the Chippawa.",
+   "narration": "Then the whole British line fell back; and where the ground sloped down toward the Chippawa, it broke and ran for its works. The Eighth and the six-pounders covered the retreat, and the Nineteenth Light Dragoons saved a twenty-four-pounder. The Americans pursued to within half gunshot of the batteries.",
    "at": [
     -150,
     550
@@ -8892,7 +8890,7 @@
    "t": "18:00",
    "title": "The thunder-gust",
    "text": "Over the river the British take up the planks of the bridge, and a building near it is set alight. A thunder-gust and then gentle rain sweep up the river, filling the air with blinding dust. Ripley's 21st comes out of the woods too late. Brown considers forcing the works; the lateness of the hour decides him against it.",
-   "narration": "Over the river the British took up the planks of the bridge, and a building near it was set alight. A thunder-gust, and then a gentle rain, swept up the river, filling the air with blinding dust. Ripley's Twenty-first came out of the woods too late. Brown considered forcing the works; but the lateness of the hour decided him against it.",
+   "narration": "Over the river the British took up the planks of the bridge. A thunder-gust swept up the river, filling the air with blinding dust. Ripley's Twenty-first came out of the woods too late; and Brown, considering the lateness of the hour, did not force the works.",
    "at": [
     -450,
     650
@@ -8904,7 +8902,7 @@
    "t": "18:30",
    "title": "Ordered back",
    "text": "Around half past six the troops are ordered back to camp. Merritt writes that the men had to lie out all night, every house being filled with the wounded; out of fourteen officers the 100th has only three unhurt.",
-   "narration": "Around half past six the troops were ordered back to camp. Merritt wrote that the men had to lie out all night, every house being filled with the wounded. Out of fourteen officers, the Hundredth had only three unhurt.",
+   "narration": "Around half past six the troops were ordered back to camp. Every house was filled with the wounded; and out of fourteen officers, the Hundredth had only three unhurt.",
    "at": [
     100,
     250
@@ -8917,7 +8915,7 @@
    "t": "19:00",
    "title": "Back behind the creek",
    "text": "The army marches back over the creek bridge and reaches its camp at sunset. Gardner's return gives the American loss as 328: 60 killed, 249 wounded and 19 missing. The Montreal return gives the British 515: 148 killed, 321 wounded and 46 missing, of whom the Royal Scots lost 213 and the 100th 204. On the 8th Riall withdraws to Fort George. On 25 July the armies meet again at Lundy's Lane, about 7 km to the north-west.",
-   "narration": "The army marched back over the creek bridge, and reached its camp at sunset. Gardner's return gave the American loss as three hundred and twenty-eight: sixty killed, two hundred and forty-nine wounded and nineteen missing. The Montreal return gave the British five hundred and fifteen: a hundred and forty-eight killed, three hundred and twenty-one wounded and forty-six missing, of whom the Royal Scots lost two hundred and thirteen, and the Hundredth two hundred and four. Upon the eighth Riall withdrew to Fort George; and upon the twenty-fifth of July the armies met again at Lundy's Lane, some seven kilometres to the north-west.",
+   "narration": "The army marched back over the creek bridge, and reached its camp at sunset. The British had lost five hundred and fifteen men by their own return; the Americans three hundred and twenty-eight. Upon the eighth Riall withdrew to Fort George; and upon the twenty-fifth of July the two armies met again, at Lundy's Lane.",
    "at": [
     900,
     -1100
