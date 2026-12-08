@@ -311,7 +311,10 @@ and on the current text of the other 21:
 
 A line and its beat fit the chapter's time on screen. `npm run audit:narration -- --fit` checks
 it, from the file when the line has one and from the script when it does not. A predicted line is
-taken 10% long (`audit.predictMargin`), the widest error measured.
+taken 10% long (`audit.predictMargin`), the widest error measured. The pace comes from the voice's
+current files. A voice with fewer than five, as when every narrated battle of its war has a new
+script, uses the pace last measured for it, pinned in `narration.json` (`voices.<id>.pace`, printed
+by `--pace`).
 
 - **Write to `fits`.** The `--budget` table gives two columns. `fits` is the script that ends
   inside the chapter. `at 75%` is the limit: the clock would run at three quarters of the
