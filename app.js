@@ -20,7 +20,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'),
-  soundBtn: $('#sound-btn'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
+  soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -33,6 +33,9 @@ let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are 
 let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
 let opening = null, openingDue = false; // the opening shot while it runs, { e, wide, target, beats, hold }; due: the next Play runs it
 let snd = null; // the battle's sound (sound.js), silent until the first Play
+// Battle sound is held off for every visitor until the soundscape is settled: no sound is built, and its controls are
+// greyed out. Add ?sound (or ?mixer) to the address to hear it while working on the mix.
+const soundReady = /[?&](sound|mixer)\b/.test(location.search);
 
 // ---------- loading ----------
 
@@ -88,7 +91,7 @@ async function loadBattle(id) {
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
-  snd = soundFor(b, era, lib); hearPrefs();
+  snd = soundReady ? soundFor(b, era, lib) : null; hearPrefs();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b);
   ui.srcSounds.hidden = !credit.length;
@@ -1137,18 +1140,23 @@ function bindPrefs() {
 }
 bindPrefs();
 
-// Sound: the speaker on the bar and `m` mute and unmute; the Sound slider in Settings sets the level. On is stored as
-// fieldglass.sound, the level with the other volumes in fieldglass.volume.
-let soundOn = true;
-try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
+// Sound: the speaker on the bar, `m` and the Battle sound switch in Settings turn battle sound off and on for every
+// battle; the Sound slider in Settings sets the level. On is stored as fieldglass.sound, the level with the other
+// volumes in fieldglass.volume.
+let soundOn = soundReady;
+try { soundOn &&= localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
 function hearPrefs() {
-  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', soundOn ? 'Mute' : 'Unmute');
+  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', !soundReady ? 'Battle sound is off for now' : soundOn ? 'Mute' : 'Unmute');
+  ui.soundOn.checked = soundOn;
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
-ui.soundBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem('fieldglass.sound', soundOn ? 'on' : 'off'); } catch {} if (soundOn) snd?.start(); hearPrefs(); };
+function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sound', on ? 'on' : 'off'); } catch {} if (on) snd?.start(); hearPrefs(); }
+ui.soundBtn.onclick = () => setSound(!soundOn);
+ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => snd?.resume(), { capture: true });
 addEventListener('fieldglass:cue', e => { if (!opening && playing && !quiet) snd?.cue(e.detail, { sx: w2sx, sy: w2sy, W, H }); });
+if (!soundReady) for (const el of [ui.soundBtn, ui.soundOn, ui.volSound]) { el.disabled = true; el.title = 'Battle sound is off for now'; }
 hearPrefs();
 
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read

@@ -9,7 +9,7 @@ const [exe, base, dir, at = 'sidi-bou-zid@1943-02-14T09:55', secs = '45', name =
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const p = await br.newPage(); await p.setViewport({ width: 1536, height: 830 });
   if (process.env.MIX) await p.evaluateOnNewDocument(m => localStorage.setItem('fieldglass.mix', m), process.env.MIX); // fader levels, as ?mixer keeps them
-  await p.goto(`${base}#${at}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await p.goto(`${base}?sound#${at}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…' && window.fg, { timeout: 90000 });
   await p.click('#play');
   await p.waitForFunction(() => fg.sound().loaded > 0, { timeout: 30000 });

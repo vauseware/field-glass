@@ -200,6 +200,12 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   // 6: the volume sliders, by pointer, by keys, and kept on reload
   await p.goto(base, { waitUntil: 'networkidle0' }); await p.evaluate(() => localStorage.clear());
   await open('cowpens@07:45'); await p.click('#settings-btn'); await frames(2);
+  const held = await p.evaluate(() => ['#vol-sound', '#sound-on', '#sound-btn'].map(s => document.querySelector(s).disabled));
+  ok(held.every(Boolean), `battle sound is held off: the Sound slider, the Battle sound switch and the speaker are disabled (${held.join(', ')})`);
+  // The sliders themselves are checked with ?sound, which lets the Sound slider move.
+  await p.goto('about:blank'); await p.goto(`${base}?sound#cowpens@07:45`, { waitUntil: 'networkidle0' });
+  await p.waitForFunction(() => document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
+  await p.click('#settings-btn'); await frames(2);
   const ids = ['#vol-sound', '#vol-music', '#vol-narration'], got = {};
   const start = await p.evaluate(ids => ids.map(s => +document.querySelector(s).value), ids);
   for (const s of ids) {
