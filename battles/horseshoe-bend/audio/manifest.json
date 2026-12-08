@@ -1,0 +1,50 @@
+{
+ "model": "eleven_v4",
+ "voice": "iIGbFy69XFFWexmR7vTf",
+ "chapters": [
+  {
+   "file": "89ca355764494f62.m4a",
+   "seconds": 28.82
+  },
+  {
+   "file": "efb083562d372809.m4a",
+   "seconds": 18.32
+  },
+  {
+   "file": "6574799e706ae340.m4a",
+   "seconds": 18.25
+  },
+  {
+   "file": "0959a7bf32b56def.m4a",
+   "seconds": 29.54
+  },
+  {
+   "file": "8b2e3b57bee9e58d.m4a",
+   "seconds": 32.81
+  },
+  {
+   "file": "9e204dd929d4084f.m4a",
+   "seconds": 32.97
+  },
+  {
+   "file": "b0b323567cebbf32.m4a",
+   "seconds": 21.06
+  },
+  {
+   "file": "16bef11abd8cc139.m4a",
+   "seconds": 24.17
+  },
+  {
+   "file": "309c1ad17016a447.m4a",
+   "seconds": 25.38
+  },
+  {
+   "file": "f0f393e3da68e861.m4a",
+   "seconds": 23.52
+  },
+  {
+   "file": "9763fc66589b5700.m4a",
+   "seconds": 22.89
+  }
+ ]
+}
