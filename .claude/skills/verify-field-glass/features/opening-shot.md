@@ -26,7 +26,7 @@ Preconditions:
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/opening.cjs [ids] [clip]`. Every line is `PASS`. `<dir>/opening-<id>-field.png`, `-title.png` and `-landing.png` show the three beats at 1536x830. With `clip`, `<dir>/clip/f000.jpg` to `f150.jpg` are 15 fps frames of the first battle's opening; `ffmpeg -framerate 15 -i <dir>/clip/f%03d.jpg -pix_fmt yuv420p out.mp4` makes the clip.
 - **Title still.** Run `fg.sh shot <dir> '#sidi-bou-zid,opening' sbz-title 1536 830`. The map fills the window's height with no panels, and "SIDI BOU ZID" sits over "14 TO 17 FEBRUARY 1943" on a dark band.
-- **State.** Under puppeteer, `navigator.webdriver` is true and the page exposes `window.fg`: `fg.state()` returns `{ cam, t, playing, voice, speaking, follow, flying, clear, selected, opening }`, where `opening` is `{ e, wide, target }` or `null`, and `fg.hold(e)` holds a running opening at `e` seconds.
+- **State.** Under puppeteer, `navigator.webdriver` is true and the page exposes `window.fg`: `fg.state()` returns `{ cam, t, playing, voice, speaking, follow, clear, selected, linked, arrow, opening }`, where `opening` is `{ e, wide, target }` or `null`, and `fg.hold(e)` holds a running opening at `e` seconds.
 
 ## Gotchas
 

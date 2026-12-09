@@ -141,7 +141,7 @@ export default {
   kicker: 'A Chart of the',
   paper: PAPER,
   night: [86, 104, 122],
-  ring: ['rgba(238,233,216,0.95)', '#b3331f'],
+  ring: ['rgba(238,233,216,0.95)', '#b3331f', 12],
   build,
   feature,
   preview(b) { const ids = Object.keys(b.sides); ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1 ? { color: '#b3331f', light: '#d87a68', dark: '#5a150c' } : { color: '#27497f', light: '#6f8fc4', dark: '#12254a' })); },

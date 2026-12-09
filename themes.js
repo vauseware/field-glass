@@ -4,7 +4,8 @@
 // never asks which skin it has. See docs/adr/0002-per-war-skins.md.
 //
 // A skin: { id, fonts (stylesheet URL), faces (canvas fonts to load first), kicker, paper (legend ground), night ([r, g, b]
-// multiplied over the map at full dark), ring ([halo, line] round the selected unit),
+// multiplied over the map at full dark), ring ([halo, line, glow] round the unit on the card and in its off-screen arrow: two
+// colours, and the blur in px of the line colour's glow at the top of its slow pulse; docs/adr/0032-story-links-ring-the-unit.md),
 // build(b, terrain, dpr) => sheet { layer, iv, smoke: { sprites, alpha, grow, life, rate? (share of firing smoke drawn) }, flash, ... },
 // surround(ctx, mapRect, V), feature(g, type, pts, k, closed), placeName(ctx, f, x, y), fallen: { color(side), mark(ctx, x, y, d) },
 // unit(ctx, U), ship?(ctx, U) (a ship unit's hulls in line ahead; tools/check.mjs wants it for a battle with ships, and unit
