@@ -18,7 +18,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveGear: $('#immersive-gear'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'),
   soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
@@ -149,7 +149,7 @@ const w2sy = y => (cam.y - y) * cam.zoom + H / 2;
 // Screen rects {l,t,r,b} the panels leave clear: each panel is cut away by trimming one side, every combination of trims
 // giving one candidate. Measured only when a panel or the window changes. `clear` is the candidate in use; the camera moves it to whichever shows the action
 // biggest, and a re-measure keeps the nearest new one, so a panel growing a few pixels never swings the view across.
-let rects = null, clear = null;
+let rects = null, clear = null, cardClear = null; // cardClear: in immersive mode, the card's room clear of the overlays
 const area = r => (r.r - r.l) * (r.b - r.t), gap = (r, c) => Math.abs(r.l - c.l) + Math.abs(r.t - c.t) + Math.abs(r.r - c.r) + Math.abs(r.b - c.b);
 function safeRect() {
   if (!rects) {
@@ -159,7 +159,7 @@ function safeRect() {
   return clear;
 }
 function measureSafe() {
-  const shows = el => el.checkVisibility({ visibilityProperty: true }); // immersive mode hides them all, and the map takes the window
+  const shows = el => el.checkVisibility({ visibilityProperty: true });
   const m = 10, panels = [...document.querySelectorAll('[data-clear]')].filter(el => shows(el) && (el !== ui.caption || captionShows())).map(el => el.getBoundingClientRect());
   V.avoid = panels.map(p => ({ l: p.left, t: p.top, r: p.right, b: p.bottom })); // for the skin's map furniture
   const out = [], bar = shows(ui.bar) ? ui.bar.getBoundingClientRect().top : H;
@@ -171,8 +171,12 @@ function measureSafe() {
     trim(i + 1, { ...s, t: p.bottom + m }); trim(i + 1, { ...s, b: p.top - m });
     trim(i + 1, { ...s, l: p.right + m }); trim(i + 1, { ...s, r: p.left - m });
   };
-  trim(0, { l: 0, t: 0, r: W, b: H, bar });
-  return out.length ? out : [{ l: 0, t: 0, r: W, b: H, bar }];
+  const whole = { l: 0, t: 0, r: W, b: H, bar };
+  trim(0, whole);
+  if (!out.length) out.push(whole);
+  if (!immersive()) return out;
+  cardClear = out.reduce((a, r) => (area(r) > area(a) ? r : a)); // the card keeps off the clock, the caption and the way out,
+  return [whole]; // which float over the map: Follow frames the whole window under them (ADR-0032)
 }
 // A panel that changes size moves the clear rect and the chapter title; a caption strip that changes width re-pages.
 let capWidth = 0;
@@ -802,8 +806,8 @@ function placeTitle() {
   const el = ui.chTitle, box = e => e.getBoundingClientRect();
   const bottom = box(captionShows() ? ui.caption : ui.bar).top - 14, top = bottom - el.offsetHeight;
   let l = 48, r = W - 48;
-  for (const p of [ui.top, ui.clockBox, ui.settings].map(box)) {
-    if (!p.width || p.bottom <= top || p.top >= bottom) continue;
+  for (const p of [ui.top, ui.clockBox, ui.settings].filter(e => e.checkVisibility({ visibilityProperty: true })).map(box)) {
+    if (p.bottom <= top || p.top >= bottom) continue;
     if (p.left + p.right < W) l = Math.max(l, p.right + 24); else r = Math.min(r, p.left - 24);
   }
   Object.assign(el.style, { bottom: `${H - bottom}px`, left: `${(l + r) / 2}px`, maxWidth: `${Math.max(0, r - l)}px` });
@@ -1015,14 +1019,17 @@ function select(u) {
 }
 ui.cardClose.onclick = () => select(null);
 
-// The card rides beside its unit on whichever side covers the unit least, inside the clear rect, easing after it.
+// The card rides beside its unit on whichever side covers the unit least, inside the clear rect, easing after it. In the
+// tilted view it rides beside the unit where the view shows it.
 function placeCard(dt) {
-  const u = selected, s = u?.screen;
+  const u = selected;
   if (!u) return;
   if (!u.pose) return select(null); // gone from the field
+  let s = u.screen;
+  if (s && v3 && tilt3) { const at = v3.project(u.pose.x, u.pose.y), k = (v3.cam?.zoom ?? cam.zoom) / cam.zoom; s = at && { ...s, x: at[0], y: at[1], w: s.w * k, h: s.h * k }; }
   if (!s) return;
   if (!ui.card.classList.contains('swap')) { const live = liveText(u); if (live !== cardLive) ui.cardLive.textContent = cardLive = live; }
-  const [cw, ch] = cardSize, S = safeRect(), g = 14, c = Math.cos(s.a), n = Math.sin(s.a), mid = s.h / 2;
+  const [cw, ch] = cardSize, S = immersive() ? (safeRect(), cardClear) : safeRect(), g = 14, c = Math.cos(s.a), n = Math.sin(s.a), mid = s.h / 2;
   let target;
   const cx = s.x - n * mid, cy = s.y + c * mid; // centre of the body, whose ranks run back from the front edge
   const ex = Math.abs((s.w / 2) * c) + Math.abs(mid * n) + 10, ey = Math.abs((s.w / 2) * n) + Math.abs(mid * c) + 10;
@@ -1040,7 +1047,7 @@ function placeCard(dt) {
   cardSide = side;
   const k = cardAt && dt ? 1 - Math.exp(-dt * 8) : 1;
   cardAt = cardAt ? [cardAt[0] + (target[0] - cardAt[0]) * k, cardAt[1] + (target[1] - cardAt[1]) * k] : target;
-  ui.card.style.transform = `translate(${cardAt[0].toFixed(1)}px, ${cardAt[1].toFixed(1)}px)`;
+  ui.card.style.translate = `${cardAt[0].toFixed(1)}px ${cardAt[1].toFixed(1)}px`; // immersive mode adds its tilt as a transform (index.html)
 }
 
 // "About 3 PM", or "26 Dec, about noon": times between recorded moments are estimates, so the story gives the nearest hour.
@@ -1088,20 +1095,22 @@ function setDrawer(v) {
 }
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
-function setSettings(v) { ui.settings.hidden = !v; ui.settingsBtn.setAttribute('aria-expanded', v); placeTitle(); }
-ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
+function setSettings(v) { ui.settings.hidden = !v; for (const b of [ui.settingsBtn, ui.immersiveGear]) b.setAttribute('aria-expanded', v); placeTitle(); }
+ui.settingsBtn.onclick = ui.immersiveGear.onclick = () => setSettings(ui.settings.hidden);
 addEventListener('pointerdown', e => { // a click elsewhere closes Settings, but not one that enters or leaves immersive mode, which keeps them open
-  if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveBtn].some(el => el.contains(e.target))) setSettings(false);
+  if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveGear, ui.immersiveBtn, ui.immersiveExit].some(el => el.contains(e.target))) setSettings(false);
 }, { capture: true });
 ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
-// Immersive mode (#124): body.immersive hides the panels in CSS and nothing else changes, so leaving restores the layout
-// exactly and play runs on. The camera frames the action over the whole window while it lasts.
+// Immersive mode (#124, ADR-0032): body.immersive hides the drawer and the bar in CSS and nothing else changes, so leaving
+// restores the layout exactly and play runs on. The camera frames the action over the whole window while it lasts, under
+// the clock, the card, Settings and the caption, which float over the map. The way out and its gear fade when idle.
 const immersive = () => document.body.classList.contains('immersive');
 let idleTimer = 0;
-function wake() { ui.immersiveExit.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => ui.immersiveExit.classList.add('idle'), 3000); }
+const idle = v => { for (const b of [ui.immersiveExit, ui.immersiveGear]) b.classList.toggle('idle', v); };
+function wake() { idle(false); clearTimeout(idleTimer); idleTimer = setTimeout(() => idle(true), 3000); }
 function setImmersive(v) {
   document.body.classList.toggle('immersive', v);
-  rects = null; placeTitle();
+  rects = null; capWeights = null; placeTitle(); // the caption's type changes size, so it re-pages
   ui.immersiveSay.textContent = v ? 'Immersive mode. Press I or Esc to leave.' : 'Immersive mode off.';
   if (v) { wake(); ui.immersiveExit.focus(); } else { clearTimeout(idleTimer); ui.immersiveBtn.focus(); }
 }
@@ -1211,7 +1220,8 @@ const SHORTCUTS = [
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Battle sound on or off', run: () => ui.soundBtn.click() },
-  { key: 'i', label: 'I', does: 'Immersive mode: only the map, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
+  { key: 'i', label: 'I', does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
   { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
