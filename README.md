@@ -60,7 +60,7 @@ reload its bare link, so they show the cover too. A link with a time or a flag g
 there never runs the opening. During the opening any click, key, scroll or drag cuts to the landing. A battle that
 opens before sunrise keeps its night wash at dawn under the title. Under reduced motion the title holds still and the
 camera cuts. Each skin dresses the title. `,opening` on a link holds the opening at its title, for screenshots. See
-[ADR-0009](docs/adr/0009-opening-shot.md) and [ADR-0032](docs/adr/0032-click-to-start-cover.md).
+[ADR-0009](docs/adr/0009-opening-shot.md) and [ADR-0034](docs/adr/0034-click-to-start-cover.md).
 
 ![Cowpens, the opening shot's title](docs/screenshots/cowpens-opening.jpg)
 

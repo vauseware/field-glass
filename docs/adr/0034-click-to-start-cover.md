@@ -1,4 +1,4 @@
-# ADR-0032: A bare battle link opens on a click-to-start cover
+# ADR-0034: A bare battle link opens on a click-to-start cover
 
 **Status:** accepted, 2026-12-09
 
