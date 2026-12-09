@@ -588,7 +588,7 @@ export default {
   kicker: 'Operations Room',
   paper: '#85867a',
   night: [61, 66, 86],
-  ring: ['rgba(255,214,110,0.45)', '#ffd257'],
+  ring: ['rgba(255,214,110,0.45)', '#ffd257', 16],
   build,
   feature,
   preview(b) { // a battle of another war on this table: olive drab against field grey, the last side listed the enemy

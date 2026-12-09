@@ -179,7 +179,7 @@ export default {
   kicker: 'Map of the',
   paper: SHEET,
   night: [92, 100, 130],
-  ring: ['rgba(241,236,224,0.95)', '#b07d1a'],
+  ring: ['rgba(241,236,224,0.95)', '#b07d1a', 12],
   build,
   feature,
   preview(b) { // a battle of another war on this sheet: Union blue, the last side listed Confederate red, any between a lighter blue

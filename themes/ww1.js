@@ -198,7 +198,7 @@ export default {
   kicker: 'Trench Map',
   paper: PAPER,
   night: [80, 84, 96],
-  ring: ['rgba(242,238,226,0.95)', RED],
+  ring: ['rgba(242,238,226,0.95)', RED, 12],
   build,
   feature,
   preview(b) { const ids = Object.keys(b.sides); ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1 ? { color: '#c3162b', light: '#e0707c', dark: '#5e0a14' } : { color: '#2a55a0', light: '#7090c8', dark: '#132a52' })); },
