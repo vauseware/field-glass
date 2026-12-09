@@ -1,4 +1,4 @@
-# ADR-0032: Immersive mode keeps the card, the clock, Settings, chapter titles and captions
+# ADR-0033: Immersive mode keeps the card, the clock, Settings, chapter titles and captions
 
 **Status:** accepted, 2026-12-09
 

@@ -222,7 +222,7 @@
   #tick-tip { bottom: 64px; z-index: 1; padding: 4px 14px 5px; white-space: nowrap; transform: translateX(calc(var(--f, 0.5) * -100%)); pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,0.4); font: 19px/1.2 var(--fell); }
   #tick-tip small { margin-left: 12px; font: 16px/1.2 var(--read, var(--text)); color: var(--muted); }
   #tick-tip::after { content: ""; position: absolute; top: 100%; left: calc(var(--f, 0.5) * 100%); width: 1.5px; height: 12px; margin-left: -0.75px; background: var(--muted); }
-  /* Immersive mode (#124, ADR-0032): the drawer, the bar and the hover tip hide, and the clock, the unit card, Settings, the
+  /* Immersive mode (#124, ADR-0033): the drawer, the bar and the hover tip hide, and the clock, the unit card, Settings, the
      caption strip and the chapter title stay. visibility, not display, so the drawer's list keeps its scroll; leaving
      shows each panel exactly as it was. What stays floats over the map: Follow still frames the whole window (app.js).
      The way out and a gear for Settings sit top left, where the chip was, clear of the clock and of the scales the

@@ -1,6 +1,6 @@
 // Immersive mode (#124): in by the button or i, out by Leave immersive, i or Esc; the drawer, its list's scroll, Settings
 // and the unit card exactly as they were after; i ignored in the speed menu; play and the clock untouched; focus and the
-// live region; the drawer and the bar hide while the clock, the card, Settings and the caption stay (ADR-0032); the way
+// live region; the drawer and the bar hide while the clock, the card, Settings and the caption stay (ADR-0033); the way
 // out fades after 3 s idle and returns on a move, at once under reduced motion.
 // Then, per skin at 1536x830: the closed chip with the bar, the open drawer, and immersive mode; and per skin at both laptop
 // sizes, the way out clear of the scale in the bottom corner, awake and idle.

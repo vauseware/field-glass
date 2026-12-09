@@ -176,7 +176,7 @@ function measureSafe() {
   if (!out.length) out.push(whole);
   if (!immersive()) return out;
   cardClear = out.reduce((a, r) => (area(r) > area(a) ? r : a)); // the card keeps off the clock, the caption and the way out,
-  return [whole]; // which float over the map: Follow frames the whole window under them (ADR-0032)
+  return [whole]; // which float over the map: Follow frames the whole window under them (ADR-0033)
 }
 // A panel that changes size moves the clear rect and the chapter title; a caption strip that changes width re-pages.
 let capWidth = 0;
@@ -1101,7 +1101,7 @@ addEventListener('pointerdown', e => { // a click elsewhere closes Settings, but
   if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveGear, ui.immersiveBtn, ui.immersiveExit].some(el => el.contains(e.target))) setSettings(false);
 }, { capture: true });
 ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
-// Immersive mode (#124, ADR-0032): body.immersive hides the drawer and the bar in CSS and nothing else changes, so leaving
+// Immersive mode (#124, ADR-0033): body.immersive hides the drawer and the bar in CSS and nothing else changes, so leaving
 // restores the layout exactly and play runs on. The camera frames the action over the whole window while it lasts, under
 // the clock, the card, Settings and the caption, which float over the map. The way out and its gear fade when idle.
 const immersive = () => document.body.classList.contains('immersive');

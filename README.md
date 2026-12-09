@@ -80,7 +80,7 @@ a narrower strip at the foot of the window, on the skin's paper made solid, and 
 chapter title shows on its paper band just above it. **Leave immersive** at the top left, `i` or Esc brings the panels
 back exactly as they were. The gear beside it, or `s`, opens Settings under them. The two buttons fade after 3 s
 without a pointer or key and return on either; the rest stays. See
-[ADR-0032](docs/adr/0032-immersive-mode-keeps-its-overlays.md).
+[ADR-0033](docs/adr/0033-immersive-mode-keeps-its-overlays.md).
 
 In immersive mode the view tilts from overhead to 50° over 1.6 s, as seen from the south with north still up, and
 tilts back on leaving ([ADR-0028](docs/adr/0028-immersive-mode-in-3d.md)). The skin's map lies over the real ground,

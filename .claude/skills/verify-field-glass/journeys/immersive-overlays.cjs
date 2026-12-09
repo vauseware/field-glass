@@ -1,4 +1,4 @@
-// Immersive mode keeps its overlays (#299, ADR-0032): the unit card with depth, the clock, Settings from a gear beside
+// Immersive mode keeps its overlays (#299, ADR-0033): the unit card with depth, the clock, Settings from a gear beside
 // Leave immersive and from s, the chapter title on its paper band above the caption, and a quieter caption strip on solid
 // paper that follows the Captions switch. Follow still frames the whole window: fg.state().clear is the window in every
 // case. Per skin at 1536x830 a still with the card, clock, caption and chapter title, then on Cowpens: Settings open,
