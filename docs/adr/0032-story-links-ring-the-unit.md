@@ -34,9 +34,11 @@ Dave chose these on 2026-12-09 (issue #298, "Decisions" comment).
   or when its unit leaves the field.
 - **The flat map draws the ring over the units,** after them and before the smoke and names. In a crowd, such as the
   Cornfield at Antietam, a ring drawn before the units was mostly hidden under its neighbours.
-- **An arrow points to a unit off screen.** While the ringed unit stands outside the clear rect, a small arrow, in
-  the ring's colours and glow, sits 26 px inside the clear rect's edge, on the line from the rect's centre to the
-  unit. It goes when the unit comes into view.
+- **An arrow points to a unit out of sight.** While the ringed unit stands off the window or under a panel (the
+  chip, the clock, the caption strip or the bar), a small arrow, in the ring's colours and glow, points to it. It sits
+  26 px inside the window's edge, on the line from the clear rect's centre to the unit, or at the clear rect's edge
+  when a panel covers that spot. It goes when the unit comes into sight. A unit
+  that is in sight but outside the clear rect, such as one beside the clock, gets no arrow: its ring shows it.
 - **The tilted view** (ADR-0028) draws the ring on its ground canvas, so it lies on the ground under the unit's block.
   The arrow is a mark on the window, so it is drawn on the map's own canvas, from where the unit stands in the tilted
   view (`v3.project`). When the tilted view cannot place the unit, because it is out of sight, the flat map's

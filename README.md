@@ -121,7 +121,7 @@ A unit's name in the story, in the caption or in the drawer's open chapter, is a
 or Tab and Enter, opens the unit's card and rings the unit where it stands. The camera does not move, and Follow action
 stays on or off as it was. The ring glows and pulses slowly in the skin's colours, and holds steady under reduced
 motion. It holds until the chapter changes, another name is clicked or the map is clicked; a chapter change also
-closes the card. While the unit is outside the clear map, a small arrow at that edge points to it. A name whose unit
+closes the card. While the unit is off the window or under a panel, a small arrow at the window's edge points to it. A name whose unit
 is not on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md) and
 [ADR-0032](docs/adr/0032-story-links-ring-the-unit.md).
 

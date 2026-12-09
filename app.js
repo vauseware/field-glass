@@ -582,21 +582,28 @@ function drawRing() {
   ctx.lineWidth = 2.5; ctx.strokeStyle = line; box();
   ctx.restore();
 }
-// While the unit on the card stands outside the clear rect, a small arrow at that edge points to it, in the ring's
-// colours. `at` is where the unit stands in the window, or null when the tilted view cannot place it; `from` is then
-// where the flat map would have it, which gives the way to point. The card waits at the same edge, so an arrow that
-// would fall under it slides along the edge to just past it. Returns where the arrow is, or null for none.
+// While the unit on the card is off the window or under a panel, a small arrow points to it, in the ring's colours. It
+// sits M px inside the window's edge, on the line from the clear rect's centre to the unit, or at the clear rect's edge
+// when that spot is under a panel. `at` is where the unit stands in the window, or null when the tilted view cannot
+// place it; `from` is then where the flat map would have it, which gives the way to point. The card waits at the clear
+// rect's edge, so an arrow that would fall under it slides along its edge to just past it. Returns where the arrow is,
+// or null for none.
 function drawArrow(at, from) {
-  const S = safeRect(), [x, y] = at ?? from;
-  if (at && x >= S.l && x <= S.r && y >= S.t && y <= S.b) return null;
-  const cx = (S.l + S.r) / 2, cy = (S.t + S.b) / 2, dx = x - cx, dy = y - cy, M = 26, [halo, line, glow] = skin.ring;
-  const kx = Math.max(0, (S.r - S.l) / 2 - M) / Math.abs(dx || 1e-9), ky = Math.max(0, (S.b - S.t) / 2 - M) / Math.abs(dy || 1e-9), k = Math.min(kx, ky);
-  let ax = cx + dx * k, ay = cy + dy * k; // where the line from the clear rect's centre to the unit meets the edge, M px in
+  const S = safeRect(), [x, y] = at ?? from, M = 26, [halo, line, glow] = skin.ring; // safeRect first: it measures V.avoid, the panels that show
+  const under = (px, py, m = 0) => V.avoid.some(r => px >= r.l - m && px <= r.r + m && py >= r.t - m && py <= r.b + m);
+  if (at && x >= 0 && x <= W && y >= 0 && y <= H && !under(x, y)) return null; // in sight
+  const cx = (S.l + S.r) / 2, cy = (S.t + S.b) / 2, dx = x - cx, dy = y - cy;
+  const meet = E => { // where the line meets E's edge, M px in, and whether that edge is a side
+    const kx = Math.max(0, dx > 0 ? E.r - M - cx : cx - E.l - M) / Math.abs(dx || 1e-9), ky = Math.max(0, dy > 0 ? E.b - M - cy : cy - E.t - M) / Math.abs(dy || 1e-9), k = Math.min(kx, ky);
+    return [cx + dx * k, cy + dy * k, kx < ky];
+  };
+  let E = { l: 0, t: 0, r: W, b: H }, [ax, ay, side] = meet(E);
+  if (under(ax, ay, M)) [ax, ay, side] = meet(E = S);
   const c = ui.card.classList.contains('show') && ui.card.checkVisibility({ visibilityProperty: true }) && ui.card.getBoundingClientRect();
   if (c && ax > c.left - M && ax < c.right + M && ay > c.top - M && ay < c.bottom + M) {
-    const [v, lo, hi, a, b] = kx < ky ? [ay, S.t, S.b, c.top - M, c.bottom + M] : [ax, S.l, S.r, c.left - M, c.right + M]; // along a side edge, or the top or bottom
+    const [v, lo, hi, a, b] = side ? [ay, E.t, E.b, c.top - M, c.bottom + M] : [ax, E.l, E.r, c.left - M, c.right + M]; // along a side edge, or the top or bottom
     const to = [a, b].filter(w => w >= lo + M && w <= hi - M).sort((p, q) => Math.abs(p - v) - Math.abs(q - v))[0];
-    if (to != null) { if (kx < ky) ay = to; else ax = to; }
+    if (to != null) { if (side) ay = to; else ax = to; }
   }
   ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(y - ay, x - ax));
   ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -10); ctx.lineTo(-3, 0); ctx.lineTo(-8, 10); ctx.closePath();

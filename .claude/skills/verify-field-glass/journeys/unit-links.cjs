@@ -53,6 +53,9 @@ const PAGED = ['antietam', 'bastogne'];
     return { id: s.selected, name: u?.name, short: u?.short, card: document.querySelector('#card').classList.contains('show') ? document.querySelector('#card-name').textContent : null,
       follow: s.follow, linked: s.linked, playing: s.playing, t: s.t, cam: s.cam, at: q && [Math.round(x), Math.round(y)], clear: c,
       inView: !!q && x >= c.l && x <= c.r && y >= c.t && y <= c.b, arrow: s.arrow && s.arrow.map(Math.round),
+      seen: !!q && x >= 0 && x <= innerWidth && y >= 0 && y <= innerHeight && ![...document.querySelectorAll('[data-clear]')] // in the window and under no panel that shows
+        .filter(el => el.checkVisibility({ visibilityProperty: true }) && (el.id !== 'caption' || (el.classList.contains('show') && document.querySelector('#captions').checked)))
+        .some(el => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }),
       box: (r => [r.left, r.top, r.right, r.bottom].map(Math.round))(document.querySelector('#card').getBoundingClientRect()),
       chapter: document.querySelector('#cap-title').textContent, drawer: document.querySelector('#top').classList.contains('open') };
   });
@@ -62,13 +65,15 @@ const PAGED = ['antietam', 'bastogne'];
   // A name's click points the unit out: its card, a ring from the story, Follow as it was, and the camera where it was.
   const pointed = (a, name, was) => a.short === name && a.card === a.name && a.linked && a.follow === was.follow && still(was, a);
   const says = (a, was) => { const m = moved(was, a); return `the card reads "${a.card}" (was ${was.card}), ringed from the story (${a.linked}), Follow ${was.follow} > ${a.follow}, the camera moved ${m.px} px and zoomed x${m.zoom}, the unit at ${a.at} ${a.inView ? 'inside' : 'outside'} the clear rect, arrow ${a.arrow ?? 'none'}`; };
-  // A spot inside the clear rect at least 70 px from every unit on the field, for a click on the bare map.
-  const bare = () => p.evaluate(async () => {
+  // A spot inside the clear rect at least 70 px from every unit on the field, for a click on the bare map: the leftmost
+  // such spot, or with `right` the rightmost, so a drag from it has room to run the other way.
+  const bare = (right = false) => p.evaluate(async right => {
     const sim = await import('./sim.js'), s = fg.state(), id = location.hash.slice(1).split(/[@,]/)[0], b = window.jb[id], c = s.clear;
     const pts = b.units.map(u => sim.unitAt(u, s.t)).filter(q => q && q.state !== 'hidden').map(q => [(q.x - s.cam.x) * s.cam.zoom + innerWidth / 2, (s.cam.y - q.y) * s.cam.zoom + innerHeight / 2]);
-    for (let y = c.t + 40; y < c.b - 40; y += 20) for (let x = c.l + 40; x < c.r - 40; x += 20) if (pts.every(([u, v]) => Math.hypot(u - x, v - y) > 70)) return [x, y];
+    const xs = []; for (let x = c.l + 40; x < c.r - 40; x += 20) xs.push(x);
+    for (const x of right ? xs.reverse() : xs) for (let y = c.t + 40; y < c.b - 40; y += 20) if (pts.every(([u, v]) => Math.hypot(u - x, v - y) > 70)) return [x, y];
     return null;
-  });
+  }, right);
   const drag = async (x, y, dx, dy) => { await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 8; i++) await p.mouse.move(x + (dx * i) / 8, y + (dy * i) / 8); await p.mouse.up(); await frames(3); };
   await p.goto(base, { waitUntil: 'networkidle0' }); await p.evaluate(() => localStorage.clear());
 
@@ -166,21 +171,34 @@ const PAGED = ['antietam', 'bastogne'];
   const k2 = await where(); await shot('7-next-chapter');
   ok(k1.linked && k2.chapter !== k1.chapter && k2.card === null && !k2.linked && k2.id === null, `the next chapter's row ("${k1.chapter}" > "${k2.chapter}") closes the card the link opened (${k2.card}) and its ring (selected ${k2.id})`);
 
-  // 8: an arrow at the clear rect's edge points to the ringed unit when it is off screen, and goes when it is back
+  // 8: an arrow at the window's edge points to the ringed unit when it is off the window, and goes when it is back;
+  // a unit in sight but outside the clear rect, beside a panel, gets none
   await open(COWPENS, false);
   await (await link('caption', 'Howard')).click(); await wait(300);
   const z0 = await where();
   await p.mouse.move(...z0.at); for (let i = 0; i < 4; i++) { await p.mouse.wheel({ deltaY: -400 }); await frames(2); } // in close, so the map has room to pan
-  const n0 = await where(), cx = (n0.clear.l + n0.clear.r) / 2, [gx, gy] = await bare(); // the drag starts on bare map, clear of the card
+  const n0 = await where(), cx = (n0.clear.l + n0.clear.r) / 2; // each drag starts on bare map, clear of the card
   const dx = n0.at[0] < cx ? -1 : 1; // drag the unit out past the nearer side edge
-  const far = dx > 0 ? n0.clear.r - n0.at[0] + 120 : n0.at[0] - n0.clear.l + 120;
-  await drag(gx, gy, dx * far, 0); await wait(300);
+  const side = dx > 0 ? LAPTOP.width - n0.clear.r : n0.clear.l; // the strip between the clear rect and the window's edge
+  if (side > 60) { // drag the unit into that strip, in sight beside a panel
+    const by = dx > 0 ? n0.clear.r + side / 2 - n0.at[0] : n0.at[0] - side / 2, [sx, sy] = await bare(dx < 0);
+    await drag(sx, sy, dx * by, 0); await wait(300);
+    const m1 = await where();
+    if (!m1.inView && m1.seen) ok(!m1.arrow, `"${n0.short}" dragged to ${m1.at}, outside the clear rect (x ${Math.round(m1.clear.l)} to ${Math.round(m1.clear.r)}) but in sight, has no arrow (${m1.arrow})`);
+    else console.log(`note: the strip beside the clear rect put "${n0.short}" at ${m1.at} (in the clear rect ${m1.inView}, in sight ${m1.seen}); the in-sight check did not run`);
+    await drag(sx + dx * by, sy, -dx * by, 0); await wait(300);
+  } else console.log(`note: the clear rect reaches within ${Math.round(side)} px of the window's edge; the in-sight check did not run`);
+  let far = 0; // past the window's edge, in drags that each start on bare map and keep the pointer in the window
+  for (let i = 0, m = await where(); i < 4 && m.seen; i++, m = await where()) {
+    const [bx, by] = await bare(dx < 0), by2 = Math.min(dx > 0 ? LAPTOP.width - 20 - bx : bx - 20, dx > 0 ? LAPTOP.width - m.at[0] + 120 : m.at[0] + 120);
+    await drag(bx, by, dx * by2, 0); await wait(300); far += by2;
+  }
   const n1 = await where(); await shot('8-arrow');
-  const edge = n1.arrow && (dx > 0 ? n1.clear.r - n1.arrow[0] : n1.arrow[0] - n1.clear.l), [bl, bt, br2, bb] = n1.box;
+  const edge = n1.arrow && (dx > 0 ? LAPTOP.width - n1.arrow[0] : n1.arrow[0]), [bl, bt, br2, bb] = n1.box; // the window's edge, as no panel stands there
   const clearOfCard = n1.arrow && !(n1.arrow[0] > bl - 12 && n1.arrow[0] < br2 + 12 && n1.arrow[1] > bt - 12 && n1.arrow[1] < bb + 12);
-  ok(!n0.arrow && n1.card === n0.card && !n1.inView && n1.arrow && edge >= 0 && edge <= 40 && Math.sign(n1.at[0] - n1.arrow[0]) === dx && clearOfCard,
-    `a ${Math.round(far)} px drag takes "${n0.short}" from ${n0.at} to ${n1.at}, outside the clear rect (x ${Math.round(n1.clear.l)} to ${Math.round(n1.clear.r)}); the card stays ("${n1.card}", at ${n1.box}), and an arrow at ${n1.arrow} sits ${edge?.toFixed(0)} px in from the ${dx > 0 ? 'right' : 'left'} edge, pointing to the unit, clear of the card (${clearOfCard})`);
-  await drag(gx + dx * far, gy, -dx * far, 0); await wait(300);
+  ok(!n0.arrow && n1.card === n0.card && !n1.seen && n1.arrow && edge >= 0 && edge <= 40 && Math.sign(n1.at[0] - n1.arrow[0]) === dx && clearOfCard,
+    `a ${Math.round(far)} px drag takes "${n0.short}" from ${n0.at} to ${n1.at}, off the window; the card stays ("${n1.card}", at ${n1.box}), and an arrow at ${n1.arrow} sits ${edge?.toFixed(0)} px in from the window's ${dx > 0 ? 'right' : 'left'} edge, pointing to the unit, clear of the card (${clearOfCard})`);
+  for (let left = far; left > 0;) { const [bx, by] = await bare(dx > 0), d = Math.min(left, dx > 0 ? bx - 20 : LAPTOP.width - 20 - bx); await drag(bx, by, -dx * d, 0); await wait(300); left -= d; }
   const n2 = await where(); await shot('8-back');
   ok(n2.inView && !n2.arrow && n2.card === n0.card, `dragged back, the unit at ${n2.at} is in view and the arrow is gone (${n2.arrow})`);
 
@@ -259,7 +277,7 @@ const PAGED = ['antietam', 'bastogne'];
     if (first) await (await link('caption', first.text)).click();
     await wait(600);
     const rg = await where(); await shot(`11-${skin}-ring`);
-    ok(first && rg.short === first.text && rg.linked && (rg.inView ? !rg.arrow : !!rg.arrow), `${skin}: a click on "${first?.text}" rings ${rg.name} at ${rg.at} (${rg.inView ? 'in view, no arrow' : `off screen, the arrow at ${rg.arrow}`}); see unit-links-11-${skin}-ring.png`);
+    ok(first && rg.short === first.text && rg.linked && (rg.seen ? !rg.arrow : !!rg.arrow), `${skin}: a click on "${first?.text}" rings ${rg.name} at ${rg.at} (${rg.seen ? 'in sight, no arrow' : `out of sight, the arrow at ${rg.arrow}`}); see unit-links-11-${skin}-ring.png`);
   }
   // 12: immersive mode's tilted view lays the ring on the ground under the unit, and points the arrow from where the unit
   // stands in that view
