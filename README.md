@@ -122,8 +122,12 @@ or chapter. It keeps its place while it is out, so the chapter title and Follow'
 no audio, and every chapter with Narration at zero, keeps its strip until the next chapter.
 
 A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
-or Tab and Enter, turns Follow action off, moves the camera to the unit and opens its card. A name whose unit is not
-on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md).
+or Tab and Enter, opens the unit's card and rings the unit where it stands. The camera does not move, and Follow action
+stays on or off as it was. The ring glows and pulses slowly in the skin's colours, and holds steady under reduced
+motion. It holds until the chapter changes, another name is clicked or the map is clicked; a chapter change also
+closes the card. While the unit is off the window or under a panel, a small arrow at the window's edge points to it. A name whose unit
+is not on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md) and
+[ADR-0032](docs/adr/0032-story-links-ring-the-unit.md).
 
 The clock sits in the top right corner with the skin's dial, the time over its date, the speed under the time, and to
 the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
