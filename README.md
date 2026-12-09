@@ -114,8 +114,12 @@ The caption strip centred above the bar shows the chapter's approximate hour and
 (`narration`, or `text` when a chapter has none) a page at a time—three lines of whole sentences with a dot for each
 page—while the drawer's chapter list keeps the full reference `text`. The pages turn on the battle clock, each
 getting its share of the chapter's playing time by its length (`captionPage` in `sim.js`), so scrubbing back shows the
-earlier page. While a narrated chapter is read aloud, the pages turn with the voice instead. A sentence too long for
-three lines breaks at a semicolon, or else the strip grows.
+earlier page. While a narrated chapter is read aloud, the pages turn with the voice instead: a page turns as the narrator
+starts its first sentence, at that sentence's mark in the line's `audio/manifest.json` (`pageTimes` in `sim.js`). A
+sentence too long for three lines breaks at a semicolon, or else the strip grows. When a chapter's line ends and no
+joined line waits for it, the strip fades out over 1 s (at once with reduced motion) and comes back with the next line
+or chapter. It keeps its place while it is out, so the chapter title and Follow's framing do not move. A chapter with
+no audio, and every chapter with Narration at zero, keeps its strip until the next chapter.
 
 A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
 or Tab and Enter, turns Follow action off, moves the camera to the unit and opens its card. A name whose unit is not

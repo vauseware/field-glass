@@ -1,6 +1,7 @@
 // Checks for a battle's narration (docs/specs/narration.md), run by tools/check.mjs and tools/narration-audit.mjs.
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { sentences } from '../sim.js';
 
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -167,6 +168,15 @@ export function checkNarration(dir, raw, war) {
     if (!line) return;
     if (line.file !== want) problems.push(`"${ev.title}": its audio is for an older script, voice or encoding (run tools/narrate.py)`);
     else if (!existsSync(`${dir}/audio/${line.file}`)) problems.push(`"${ev.title}": audio/${line.file} is missing`);
+    else problems.push(...marksProblems(ev, line));
   });
   return problems;
+}
+
+// A line's `marks` start its sentences, so the caption strip turns with the voice (tools/narration-marks.mjs).
+export function marksProblems(ev, line) {
+  const n = sentences(ev.narration || ev.text).length, m = line.marks, fix = '(run npm run marks:narration)';
+  if (!Array.isArray(m) || m.length !== n) return [`"${ev.title}": its line has ${Array.isArray(m) ? m.length : 'no'} marks for ${n} sentences ${fix}`];
+  if (m.some((x, k) => !(x >= (k ? m[k - 1] + 0.01 : 0) && x < line.seconds))) return [`"${ev.title}": its marks do not rise from 0 to inside the line's ${line.seconds} s ${fix}`];
+  return [];
 }

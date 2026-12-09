@@ -4,63 +4,137 @@
  "chapters": [
   {
    "file": "41b4cc5b686d2e89.m4a",
-   "seconds": 26.66
+   "seconds": 26.66,
+   "marks": [
+    0,
+    10.39,
+    17.87,
+    23.3
+   ]
   },
   {
    "file": "d88f2966aa5e6152.m4a",
-   "seconds": 12.33
+   "seconds": 12.33,
+   "marks": [
+    0,
+    10.08
+   ]
   },
   {
    "file": "87f67f7dce1b916e.m4a",
-   "seconds": 18.97
+   "seconds": 18.97,
+   "marks": [
+    0,
+    7.23,
+    15.67
+   ]
   },
   {
    "file": "fc69aed861b72a00.m4a",
-   "seconds": 13.93
+   "seconds": 13.93,
+   "marks": [
+    0,
+    8.7
+   ]
   },
   {
    "file": "37c542e5a0170899.m4a",
-   "seconds": 32.09
+   "seconds": 32.09,
+   "marks": [
+    0,
+    14.74,
+    18.23,
+    22.39
+   ]
   },
   {
    "file": "f41eb816172c6e39.m4a",
-   "seconds": 28.0
+   "seconds": 28,
+   "marks": [
+    0,
+    9.14,
+    19.93,
+    25.09
+   ]
   },
   {
    "file": "3b686b7ff099b4b5.m4a",
-   "seconds": 21.29
+   "seconds": 21.29,
+   "marks": [
+    0,
+    7.14,
+    12.13,
+    16.68
+   ]
   },
   {
    "file": "d80b6b0832299dbf.m4a",
-   "seconds": 36.73
+   "seconds": 36.73,
+   "marks": [
+    0,
+    3.96,
+    14.63,
+    25.15,
+    32.31
+   ]
   },
   {
    "file": "8f0278c184be8eb4.m4a",
-   "seconds": 19.13
+   "seconds": 19.13,
+   "marks": [
+    0,
+    11.08,
+    15.26
+   ]
   },
   {
    "file": "99f9ee63b372108c.m4a",
-   "seconds": 11.94
+   "seconds": 11.94,
+   "marks": [
+    0,
+    8.65
+   ]
   },
   {
    "file": "57e198a38ff6f2d5.m4a",
-   "seconds": 13.05
+   "seconds": 13.05,
+   "marks": [
+    0,
+    6.87
+   ]
   },
   {
    "file": "fae6f00219fe7185.m4a",
-   "seconds": 21.36
+   "seconds": 21.36,
+   "marks": [
+    0,
+    6.38,
+    16.1
+   ]
   },
   {
    "file": "eebeda1af68e7d16.m4a",
-   "seconds": 18.09
+   "seconds": 18.09,
+   "marks": [
+    0,
+    10.82,
+    14
+   ]
   },
   {
    "file": "a4b7d7d921025427.m4a",
-   "seconds": 8.41
+   "seconds": 8.41,
+   "marks": [
+    0
+   ]
   },
   {
    "file": "138a06e801167e0a.m4a",
-   "seconds": 16.16
+   "seconds": 16.16,
+   "marks": [
+    0,
+    9.34
+   ]
   }
  ]
 }

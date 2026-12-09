@@ -4,119 +4,265 @@
  "chapters": [
   {
    "file": "4a70eca69c7f2e50.m4a",
-   "seconds": 25.38
+   "seconds": 25.38,
+   "marks": [
+    0,
+    3.96,
+    14.67,
+    20.99
+   ]
   },
   {
    "file": "6b7422bffb257d29.m4a",
-   "seconds": 14.88
+   "seconds": 14.88,
+   "marks": [
+    0,
+    9.26
+   ]
   },
   {
    "file": "458e012eb325ba9c.m4a",
-   "seconds": 11.38
+   "seconds": 11.38,
+   "marks": [
+    0,
+    4.91
+   ]
   },
   {
    "file": "936963f26ef003b4.m4a",
-   "seconds": 11.38
+   "seconds": 11.38,
+   "marks": [
+    0,
+    6.39
+   ]
   },
   {
    "file": "1f8c2c4b29b04d19.m4a",
-   "seconds": 17.04
+   "seconds": 17.04,
+   "marks": [
+    0,
+    4.3,
+    12.77
+   ]
   },
   {
    "file": "6cb89803c61b8051.m4a",
-   "seconds": 14.65
+   "seconds": 14.65,
+   "marks": [
+    0,
+    7.26,
+    9.58
+   ]
   },
   {
    "file": "1ea61b784e0665a5.m4a",
-   "seconds": 16.02
+   "seconds": 16.02,
+   "marks": [
+    0,
+    8,
+    11.96
+   ]
   },
   {
    "file": "1882a8779a7ba713.m4a",
-   "seconds": 19.53
+   "seconds": 19.53,
+   "marks": [
+    0,
+    3.64,
+    10.22,
+    13.43
+   ]
   },
   {
    "file": "652c845ffb52a43c.m4a",
-   "seconds": 16.49
+   "seconds": 16.49,
+   "marks": [
+    0,
+    3.26,
+    9.35
+   ]
   },
   {
    "file": "235c13bd5bc92e7a.m4a",
-   "seconds": 13.37
+   "seconds": 13.37,
+   "marks": [
+    0,
+    6.78,
+    10.02
+   ]
   },
   {
    "file": "2fd10540fcebb0e1.m4a",
-   "seconds": 12.72
+   "seconds": 12.72,
+   "marks": [
+    0,
+    5.67,
+    9.84
+   ]
   },
   {
    "file": "e3349d5fe5a018d6.m4a",
-   "seconds": 19.37
+   "seconds": 19.37,
+   "marks": [
+    0,
+    9.71,
+    14.2
+   ]
   },
   {
    "file": "a71f8fa210fc50c9.m4a",
-   "seconds": 8.5
+   "seconds": 8.5,
+   "marks": [
+    0,
+    4.4
+   ]
   },
   {
    "file": "b63e0e981f6803f7.m4a",
-   "seconds": 8.96
+   "seconds": 8.96,
+   "marks": [
+    0,
+    5.17
+   ]
   },
   {
    "file": "88c261eef42cb592.m4a",
-   "seconds": 18.65
+   "seconds": 18.65,
+   "marks": [
+    0,
+    5.33,
+    12.56
+   ]
   },
   {
    "file": "b93c3c040c3e4d97.m4a",
-   "seconds": 24.1
+   "seconds": 24.1,
+   "marks": [
+    0,
+    10.94,
+    16.03,
+    20.87
+   ]
   },
   {
    "file": "7fadf5f67794d145.m4a",
-   "seconds": 18.58
+   "seconds": 18.58,
+   "marks": [
+    0,
+    4.79,
+    6.93,
+    15.11
+   ]
   },
   {
    "file": "21054a6fa6e96c16.m4a",
-   "seconds": 6.97
+   "seconds": 6.97,
+   "marks": [
+    0,
+    4.88
+   ]
   },
   {
    "file": "44b5e3dbc91431e0.m4a",
-   "seconds": 26.17
+   "seconds": 26.17,
+   "marks": [
+    0,
+    5.41,
+    14.34,
+    18.38,
+    22.07
+   ]
   },
   {
    "file": "78c619ecd2875ff7.m4a",
-   "seconds": 10.82
+   "seconds": 10.82,
+   "marks": [
+    0,
+    6.27
+   ]
   },
   {
    "file": "7f341188d1e218cd.m4a",
-   "seconds": 16.25
+   "seconds": 16.25,
+   "marks": [
+    0,
+    7.82,
+    12.12
+   ]
   },
   {
    "file": "7150c20697c3cde9.m4a",
-   "seconds": 12.33
+   "seconds": 12.33,
+   "marks": [
+    0,
+    9.29
+   ]
   },
   {
    "file": "d82707fab83a8a1a.m4a",
-   "seconds": 14.0
+   "seconds": 14,
+   "marks": [
+    0,
+    7.07,
+    12.51
+   ]
   },
   {
    "file": "0855394c80dab8e0.m4a",
-   "seconds": 10.4
+   "seconds": 10.4,
+   "marks": [
+    0,
+    6.61
+   ]
   },
   {
    "file": "4e3c54eac1979d7a.m4a",
-   "seconds": 17.46
+   "seconds": 17.46,
+   "marks": [
+    0,
+    5.73,
+    10.14
+   ]
   },
   {
    "file": "9625cb0fd340edd4.m4a",
-   "seconds": 16.25
+   "seconds": 16.25,
+   "marks": [
+    0,
+    4.53,
+    8.95
+   ]
   },
   {
    "file": "fefc5efd41b439d7.m4a",
-   "seconds": 25.61
+   "seconds": 25.61,
+   "marks": [
+    0,
+    4.21,
+    7.66,
+    14.4,
+    18.11,
+    22.21
+   ]
   },
   {
    "file": "e4988f09848a1427.m4a",
-   "seconds": 20.41
+   "seconds": 20.41,
+   "marks": [
+    0,
+    7.33,
+    15.44
+   ]
   },
   {
    "file": "f940751df659fce8.m4a",
-   "seconds": 26.73
+   "seconds": 26.73,
+   "marks": [
+    0,
+    9.59,
+    13.65,
+    19.9
+   ]
   }
  ]
 }

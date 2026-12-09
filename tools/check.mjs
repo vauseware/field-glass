@@ -2,11 +2,12 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
-  captionPage, sentences, paginate, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
-import { checkNarration, lintNarration } from './narration-check.mjs';
+import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
+import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
 import { airGround, inZone } from '../sim.js';
 
@@ -208,6 +209,12 @@ assert.deepEqual(paginate('The first line holds here. The second line follows it
 const long = 'The brigade crossed the creek under fire and went on up the slope; the guns on the ridge tore it apart. They fell back.';
 assert.deepEqual(paginate(long, fit60), ['The brigade crossed the creek under fire and went on up the slope;', 'the guns on the ridge tore it apart. They fell back.'], 'a sentence too long breaks after its semicolon');
 assert.ok(paginate('A sentence that runs well past sixty characters with no semicolon at all in it. Short.', fit60).length === 2, 'a clause too long keeps a page to itself');
+{ // the strip turns with the voice (#293): a page starts at its first sentence's mark
+  const script = 'One two three. Four five six; seven eight nine. Ten.', pages = ['One two three.', 'Four five six;', 'seven eight nine. Ten.'];
+  assert.deepEqual(pageTimes(script, pages, [0.1, 2, 6], 8), [0.1, 2, 2 + (15 / 33) * 4], 'a page that opens a sentence starts at its mark; one after a semicolon at its share of the sentence');
+  assert.deepEqual(pageTimes(script, pages, undefined, 8), [0, (15 / 53) * 8, (30 / 53) * 8], 'with no marks a page starts at its share of the line');
+  assert.deepEqual(pageTimes(script, pages, [0, 1], 8), pageTimes(script, pages, undefined, 8), 'marks that do not match the sentences are not used');
+}
 for (const pages of [paginate('First sentence is long enough to stand alone here. Tiny. Then a long one that fills the rest of a page well.', fit60),
   paginate('A fairly long opening sentence of some length. It ends. Final short bit.', fit60)])
   assert.ok(pages.every(p => p.length >= 25 && fit60(p)), `no page under 25 characters when a neighbour has room (${JSON.stringify(pages)})`);
@@ -561,6 +568,19 @@ console.log('sound.js: ok');
   assert.deepEqual(lint('They marched seven kilometres.', 'World War I'), [], 'metric units are allowed in the World Wars');
   assert.ok(lint('We watched the enemy fall back.').length === 2, 'first-person pronouns and "the enemy" outside quotes fail lint');
   assert.ok(lint('The DAK attacks between E-1 and E-3.', 'World War II').length === 1, 'raw TTS abbreviations fail lint');
+  const ev = { title: 'T', text: 'Hooker came on. The line broke.' };
+  assert.deepEqual(marksProblems(ev, { seconds: 5, marks: [0, 2.4] }), [], 'a mark for each sentence, rising inside the line');
+  assert.equal(marksProblems(ev, { seconds: 5 }).length, 1, 'a line with no marks fails');
+  assert.equal(marksProblems(ev, { seconds: 5, marks: [0] }).length, 1, 'too few marks fail');
+  assert.equal(marksProblems(ev, { seconds: 5, marks: [2, 1] }).length, 1, 'marks that fall fail');
+  assert.equal(marksProblems(ev, { seconds: 5, marks: [0, 5.2] }).length, 1, 'a mark past the line\'s end fails');
+  // narration-marks.mjs pairs the sentence breaks with the pauses, in order, with the clause marks taking their own pauses.
+  const script = 'About eight, the brigade went in and broke; Paxton fell. Rodes passed the second line. Ruger was relieved.';
+  const gap = (from, to) => ({ from, to });
+  assert.deepEqual(pair(script, 10, [gap(0, 0.1), gap(1.0, 1.3), gap(3.3, 3.8), gap(4.6, 5.2), gap(7.0, 7.6), gap(9.7, 10)]),
+    { marks: [0.1, 5.2, 7.6], fallbacks: 0 }, 'a sentence starts after the pause at its full stop, not the one at a semicolon before it');
+  const none = pair(script, 10, []);
+  assert.ok(none.fallbacks === 2 && none.marks[0] === 0 && none.marks[1] < none.marks[2] && none.marks[2] < 10, 'with no pauses the breaks fall back to the characters');
 }
 console.log('narration-check.mjs: ok');
 
