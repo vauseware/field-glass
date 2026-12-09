@@ -29,7 +29,7 @@ A Node property check over every battle in `battles/index.json`, DOM-free. Both 
 | The framed box and its look-ahead | `sim.js` `followBox`, `lookAhead`, `actionBox` |
 | Promise | `docs/adr/0009-opening-shot.md` ("lands on the frame play uses") |
 
-**Out of scope:** panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way, story-link flights (`flyTo`, `stepFlight`: they turn Follow off), and when audio starts or ends.
+**Out of scope:** panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way, and when audio starts or ends.
 
 **Sync commit:** `ebaa31e` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm `startOpening` and `step` still make the calls the check makes.
 

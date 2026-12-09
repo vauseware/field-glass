@@ -136,7 +136,7 @@ export default {
   kicker: 'A Plan of the',
   paper: '#ece0c0',
   night: [125, 104, 84],
-  ring: ['rgba(255,248,225,0.95)', '#8a2617'],
+  ring: ['rgba(255,248,225,0.95)', '#8a2617', 12],
   build,
   feature,
   surround(ctx, r, V) { // the sheet's margin, and a double neatline ruled round the plate

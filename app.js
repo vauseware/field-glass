@@ -202,33 +202,11 @@ function zoomAt(sx, sy, f) {
   cam.zoom = nz; cam.x = wx - (sx - W / 2) / nz; cam.y = wy + (sy - H / 2) / nz;
   clampCam();
 }
-function userMoved() { ui.follow.checked = false; flight = null; }
-
-// A story link's flight (docs/adr/0019-story-unit-links.md): Follow goes off, the card opens, and the camera eases to
-// where the unit stands now, in the middle of the clear rect, close enough to read: its body about 120 px long, never
-// further out than the view is. It holds there and does not track the unit. `flight` is the aim and the spring's speed,
-// or null; the viewer moving the camera or Follow coming back on ends it. Under reduced motion the camera cuts.
-let flight = null; // { aim: { x, y, zoom }, v }
-const FLY = 6; // the spring's stiffness (sim.js easeCam): there in about a second
-function flyTo(u) {
-  if (!u) return;
-  userMoved(); select(u);
-  const { F, ranks, rankD } = shape(u, u.pose, B.menPerDot), s = safeRect(), zoom = Math.min(12, Math.max(cam.zoom, 120 / Math.max(F, ranks * rankD)));
-  const aim = clampCam({ x: u.pose.x - ((s.l + s.r) / 2 - W / 2) / zoom, y: u.pose.y + ((s.t + s.b) / 2 - H / 2) / zoom, zoom });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) cam = aim; else flight = { aim };
-}
-function stepFlight(dt) {
-  if (!flight) return;
-  const a = clampCam(flight.aim); // again each frame: a panel that opens or shuts may put the aim out of reach
-  easeCam(flight, cam, a, dt, FLY);
-  clampCam();
-  if (Math.hypot(cam.x - a.x, cam.y - a.y) * cam.zoom < 0.5 && Math.abs(Math.log(cam.zoom / a.zoom)) < 0.001) flight = null;
-}
+function userMoved() { ui.follow.checked = false; }
 
 // Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
 function updateCamera(dt) {
-  if (!ui.follow.checked) { framing = {}; return stepFlight(dt); } // Follow frames afresh when it comes back on
-  flight = null;
+  if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
   const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
@@ -282,7 +260,7 @@ canvas.addEventListener('pointermove', e => {
 const up = e => {
   const q = ptrs.get(e.pointerId);
   ptrs.delete(e.pointerId); pinch = 0;
-  if (e.type === 'pointerup' && q && !q.drag) { const u = pick(e.clientX, e.clientY); if (u) select(u); }
+  if (e.type === 'pointerup' && q && !q.drag) { const u = pick(e.clientX, e.clientY); if (u) select(u); else if (linked) select(null); }
 };
 canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
@@ -308,6 +286,7 @@ function step(dt) {
   const ev = eventAt(B, t);
   if (ev !== curEvent) { // a chapter may set its own pace while the story is being followed
     curEvent = ev;
+    if (linked) select(null);
     if (ui.follow.checked) { speed = ev?.speed ?? defaultSpeed(B); ui.speed.value = speed; }
     if (playing && !quiet && voice.ev !== ev) speak(ev); // a drag or an arrow key reads nothing, as it shows no title
   }
@@ -433,7 +412,8 @@ for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e
 }, { capture: true });
 
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
-// fallen, the units, smoke, names, the skin's furniture, night and weather, then muzzle flashes, which glow through it all.
+// fallen, the units and the ring round the one on the card, smoke, names, the skin's furniture, night and weather, then
+// muzzle flashes, which glow through it all.
 const V = { B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [], dark: 0 };
 // `part` is for the 3D view, which wants the frame on four canvases: 1 the ground, with the shadows of what flies and
 // what has come down from it, 2 the units, 3 what floats over them, 4 what flies (ADR-0031).
@@ -450,8 +430,9 @@ function draw(part = 0) {
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
   Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect() });
   if (part < 2) drawGround(r);
-  if (part === 1) drawAir(1);
+  if (part === 1) { drawRing(); drawAir(1); }
   if (part === 0 || part === 2) unitLabels = drawUnits();
+  if (!part) drawRing();
   if (part === 1 || part === 2) return;
   if (part === 4) return drawAir(2);
   drawSmoke();
@@ -566,12 +547,9 @@ function drawUnits() {
     const p = u.pose;
     u.tag = null;
     if (!p) continue;
-    const sx = w2sx(p.x), sy = w2sy(p.y);
-    const { ranks, F, rankD } = shape(u, p, mpd), D = ranks * rankD, ext = Math.max(F, D) * z + 40;
-    const wPx = Math.max(16, F * z), hPx = Math.max(7, D * z); // never shrinks below a few pixels
-    u.screen = { x: sx, y: sy, w: wPx, h: hPx, a: (p.h * Math.PI) / 180 }; // the body as drawn, for pointing and the card
+    const sh = shape(u, p, mpd), { ranks, F, rankD } = sh, ext = Math.max(F, ranks * rankD) * z + 40;
+    const { x: sx, y: sy, w: wPx, h: hPx } = (u.screen = body(p, sh)); // the body as drawn, for pointing and the card
     if (sx < -ext || sy < -ext || sx > W + ext || sy > H + ext) continue;
-    if (u === selected) ring(u.screen);
     dotBuf.length = 0;
     if (F * z >= 24) { const pts = dots(u, p, mpd, dotBuf); for (let i = 0; i < pts.length; i += 2) { pts[i] = w2sx(pts[i]); pts[i + 1] = w2sy(pts[i + 1]); } }
     const U = { u, p, side: B.sides[u.side], x: sx, y: sy, a: u.screen.a, w: wPx, h: hPx, z, dots: dotBuf.length ? dotBuf : null,
@@ -590,13 +568,62 @@ function drawUnits() {
 // The skin's hook for a unit of this type: its ship hook for ships, where it has one (a ?theme= preview may not).
 const drawer = type => (type === 'ship' ? skin.ship ?? skin.unit : skin.unit);
 
-// A pulsing ring so the unit on the card is easy to find.
-function ring(s) {
+// A unit's body on screen: the middle of its front edge, its width and depth, never below a few pixels, and its heading.
+const body = (p, { F, ranks, rankD }) => ({ x: w2sx(p.x), y: w2sy(p.y), w: Math.max(16, F * cam.zoom), h: Math.max(7, ranks * rankD * cam.zoom), a: (p.h * Math.PI) / 180 });
+
+// The ring round the unit on the card, so it is easy to find: the skin's halo and line, glowing and slowly pulsing, once
+// in 3 s, or steady under reduced motion (ADR-0032). The flat map draws it over the units, so a crowd does not hide it;
+// the tilted view draws it on the ground, under the unit.
+const PULSE = 3000; // ms
+const ringPulse = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.5 + 0.5 * Math.cos((2 * Math.PI * performance.now()) / PULSE));
+function drawRing() {
+  const u = selected, p = u?.pose;
+  if (!p) return;
+  const s = body(p, shape(u, p, B.menPerDot)), [halo, line, glow] = skin.ring, k = ringPulse();
   ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a);
-  ctx.globalAlpha = 0.75 + 0.25 * Math.sin(performance.now() / 300);
-  ctx.lineWidth = 6; ctx.strokeStyle = skin.ring[0]; ctx.strokeRect(-s.w / 2 - 7, -9, s.w + 14, s.h + 17);
-  ctx.lineWidth = 2.5; ctx.strokeStyle = skin.ring[1]; ctx.strokeRect(-s.w / 2 - 7, -9, s.w + 14, s.h + 17);
+  const box = () => ctx.strokeRect(-s.w / 2 - 7, -9, s.w + 14, s.h + 17);
+  ctx.shadowColor = line; ctx.shadowBlur = glow; ctx.globalAlpha = 0.2 + 0.6 * k; // the glow, breathing
+  ctx.lineWidth = 10; ctx.strokeStyle = line; box();
+  ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  ctx.lineWidth = 6; ctx.strokeStyle = halo; box();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = line; box();
   ctx.restore();
+}
+// While the unit on the card is off the window or under a panel, a small arrow points to it, in the ring's colours. It
+// sits M px inside the window's edge, on the line from the clear rect's centre to the unit, or at the clear rect's edge
+// when that spot is under a panel. `at` is where the unit stands in the window, or null when the tilted view cannot
+// place it; `from` is then where the flat map would have it, which gives the way to point. The card waits at the clear
+// rect's edge, so an arrow that would fall under it slides along its edge to just past it. Returns where the arrow is,
+// or null for none.
+function drawArrow(at, from) {
+  const S = safeRect(), [x, y] = at ?? from, M = 26, [halo, line, glow] = skin.ring; // safeRect first: it measures V.avoid, the panels that show
+  const under = (px, py, m = 0) => V.avoid.some(r => px >= r.l - m && px <= r.r + m && py >= r.t - m && py <= r.b + m);
+  if (at && x >= 0 && x <= W && y >= 0 && y <= H && !under(x, y)) return null; // in sight
+  const cx = (S.l + S.r) / 2, cy = (S.t + S.b) / 2, dx = x - cx, dy = y - cy;
+  const meet = E => { // where the line meets E's edge, M px in, and whether that edge is a side
+    const kx = Math.max(0, dx > 0 ? E.r - M - cx : cx - E.l - M) / Math.abs(dx || 1e-9), ky = Math.max(0, dy > 0 ? E.b - M - cy : cy - E.t - M) / Math.abs(dy || 1e-9), k = Math.min(kx, ky);
+    return [cx + dx * k, cy + dy * k, kx < ky];
+  };
+  let E = { l: 0, t: 0, r: W, b: H }, [ax, ay, side] = meet(E);
+  if (under(ax, ay, M)) [ax, ay, side] = meet(E = S);
+  const c = ui.card.classList.contains('show') && ui.card.checkVisibility({ visibilityProperty: true }) && ui.card.getBoundingClientRect();
+  if (c && ax > c.left - M && ax < c.right + M && ay > c.top - M && ay < c.bottom + M) {
+    const [v, lo, hi, a, b] = side ? [ay, E.t, E.b, c.top - M, c.bottom + M] : [ax, E.l, E.r, c.left - M, c.right + M]; // along a side edge, or the top or bottom
+    const to = [a, b].filter(w => w >= lo + M && w <= hi - M).sort((p, q) => Math.abs(p - v) - Math.abs(q - v))[0];
+    if (to != null) { if (side) ay = to; else ax = to; }
+  }
+  ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(y - ay, x - ax));
+  ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -10); ctx.lineTo(-3, 0); ctx.lineTo(-8, 10); ctx.closePath();
+  ctx.shadowColor = line; ctx.shadowBlur = glow * (0.4 + 0.6 * ringPulse()); ctx.lineJoin = 'round';
+  ctx.lineWidth = 5; ctx.strokeStyle = halo; ctx.stroke();
+  ctx.fillStyle = line; ctx.fill();
+  ctx.restore();
+  return [ax, ay];
+}
+let arrowAt = null; // where the arrow is, for journeys
+function pointOut() {
+  const p = selected?.pose, flatAt = p && [w2sx(p.x), w2sy(p.y)];
+  arrowAt = p ? drawArrow(v3 && tilt3 ? v3.project(p.x, p.y) : flatAt, flatAt) : null;
 }
 
 // Bigger units get their label first; a label that would overlap one already placed is dropped this frame.
@@ -753,15 +780,16 @@ function buildChapters(b) {
   ui.marks.replaceChildren(...b.events.map(ev => { const i = document.createElement('i'); i.style.setProperty('--f', frac(ev.t).toFixed(5)); return i; }));
   markOn();
 }
-// A story as nodes: its text, with a button for each unit's name in it (docs/adr/0019-story-unit-links.md). A click flies
-// to the unit the name stands for now (flyTo). `into` collects the buttons with their units, for linkStates.
+// A story as nodes: its text, with a button for each unit's name in it (docs/adr/0019-story-unit-links.md). A click opens
+// the card on the unit the name stands for now, and its ring points it out where it stands (ADR-0032). `into` collects
+// the buttons with their units, for linkStates.
 let storyCut = null; // the battle's stories cut into text and names (sim.js storyLinks)
 const rowLinks = [], capLinks = []; // the name buttons in the chapter list and in the caption strip
 function storyNodes(text, into) {
   return storyCut(text).map(s => {
     if (typeof s === 'string') return s;
     const el = Object.assign(document.createElement('button'), { className: 'unit-link', textContent: s.text });
-    el.onclick = () => flyTo(linkTarget(s.units, curEvent?.at));
+    el.onclick = () => { const u = linkTarget(s.units, curEvent?.at); if (u) select(u, true); };
     into?.push({ el, units: s.units });
     return el;
   });
@@ -1009,8 +1037,11 @@ function fillCard(u) {
   cardSize = [ui.card.offsetWidth, ui.card.offsetHeight];
 }
 // Click a unit to open its card, or hand the card on to another unit: the old details fade and slide out, the new ones in,
-// while the card glides across to its new unit.
-function select(u) {
+// while the card glides across to its new unit. A card a name in the story opened (`linked`) closes when the chapter
+// changes or the map is clicked (ADR-0032).
+let linked = false;
+function select(u, link = false) {
+  linked = !!u && link;
   if (u === selected) return;
   const was = selected;
   selected = u; clearTimeout(cardSwap);
@@ -1256,6 +1287,7 @@ function frame(now) {
   if (B) {
     const scrubbed = quiet; // read before updateHud clears it: a jump of the clock is silent until play goes on
     step(dt); if (!draw3d(dt)) draw();
+    pointOut();
     updateHud(dt);
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: airClock }, dt);
   }
@@ -1275,7 +1307,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
