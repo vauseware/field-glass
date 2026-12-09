@@ -1,10 +1,11 @@
 // The target laptop: no page scroll, every control on screen, text 16 px or more (the bar's K and L key caps 12 px or more,
 // ADR-0023), hit targets 44 px or more, and a canvas
 // backed at the full device pixel ratio. Runs the start screen and one battle per skin at each viewport, each with the
-// drawer open (a bare link), closed, and with Settings open; the title chip and the clock never meet.
+// drawer open (its start time), closed, and with Settings open; the title chip and the clock never meet.
 // Run: bash fg.sh drive <dir> journeys/laptop.cjs [battle ids, comma separated]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, ids = 'cowpens,new-orleans,first-manassas,somme,sidi-bou-zid'] = process.argv.slice(2);
+const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const VIEWS = [{ width: 1536, height: 830, deviceScaleFactor: 1.25 }, { width: 1280, height: 700, deviceScaleFactor: 1.5 }];
 const MIN_TEXT = 16, MIN_HIT = 44;
@@ -90,7 +91,7 @@ const audit = (MIN_TEXT, MIN_HIT, MIN_KEYS) => {
       report(`${vt} start screen ${war}`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
     }
     for (const id of ids.split(',')) {
-      await p.goto(`${base}#${id}`, { waitUntil: 'networkidle0' });
+      await p.goto(`${base}#${await atStart(base, id)}`, { waitUntil: 'networkidle0' });
       const t0 = Date.now();
       await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
       await new Promise(r => setTimeout(r, 1500));

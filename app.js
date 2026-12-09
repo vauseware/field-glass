@@ -31,7 +31,7 @@ let airClock = 0; // real seconds of play, which fly the aircraft of an air stri
 const smoke = [], pops = [], placed = []; // placed: label boxes drawn this frame, so labels avoid each other
 let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are kept for reuse
 let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
-let opening = null, openingDue = false; // the opening shot while it runs, { e, wide, target, beats, hold }; due: the next Play runs it
+let opening = null; // the opening shot while it runs, { e, wide, target, beats, hold, cover }
 let snd = null; // the battle's sound (sound.js), silent until the first Play
 // Battle sound is held off for every visitor until the soundscape is settled: no sound is built, and its controls are
 // greyed out. Add ?sound (or ?mixer) to the address to hear it while working on the mix.
@@ -107,8 +107,8 @@ async function loadBattle(id) {
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,bench)?$/) ?? [];
   seek(at ? parseTime(at) : b.startT);
-  openingDue = link === `#${id}`; // a bare link opens on the first Play; any time or flag goes straight to the battle
   setPlaying(!!play); setDrawer(!play || !!outcome);
+  if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
@@ -351,16 +351,19 @@ const ramp = x => Math.min(1, Math.max(0, x)), smooth = x => { const u = ramp(x)
 const easeAt = ({ e, beats: b }) => (b.easeFor ? smooth((e - b.ease) / b.easeFor) : +(e >= b.ease));
 
 // The target is where Follow settles for the first chapter, worked out now against the panels play will show.
-function startOpening() {
+// A bare link opens on the cover: the opening held at its title over the whole field, still and silent, with "Click to
+// begin", since browsers allow sound only after a click or a key. That input runs the opening on from its title.
+function startOpening(cover = false) {
+  const from = opening?.e ?? 0; opening = null; // from the cover, on from where it holds
   setDrawer(false); // first, so the landing is worked out against the closed drawer and the strip as play shows it
-  openingDue = false;
   step(0); updateHud(0);
   for (let i = 0; i < 400; i++) updateCamera(0.1);
-  opening = { e: 0, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats: BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'] };
+  const beats = BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'];
+  opening = { e: from, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
-  snd?.start();
-  ui.opening.hidden = false; document.body.classList.add('opening'); showTitle(null);
-  setPlaying(true);
+  ui.opening.hidden = false; document.body.classList.add('opening'); document.body.classList.toggle('cover', cover); showTitle(null);
+  if (cover) opening.e = opening.hold = beats.titleIn + beats.titleInFor;
+  else { snd?.start(); setPlaying(true); }
   stepOpening(0);
 }
 function stepOpening(dt) {
@@ -423,7 +426,11 @@ function voicePage(weights) {
   while (i < weights.length - 1 && before / total <= done) before += weights[++i];
   return i;
 }
-for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { if (opening) endOpening(); }, { capture: true });
+for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
+  if (!opening?.cover) { if (opening) endOpening(); return; }
+  e.stopPropagation(); // the cover takes the input whole, so it opens nothing and pauses nothing
+  if (type !== 'wheel' && e.key !== 'Escape') startOpening(); // a scroll or Esc does not let a page start sound
+}, { capture: true });
 
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
 // fallen, the units, smoke, names, the skin's furniture, night and weather, then muzzle flashes, which glow through it all.
@@ -1176,12 +1183,11 @@ function setPlaying(v) {
   else if (voice.ev && !voice.audio.ended) voice.audio.play().catch(() => {}); // a seek stops the voice, so a line left is this chapter's, or one a joined chapter waits for
   else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
 }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; stopVoice(); }
+function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); }
 
 ui.play.onclick = () => {
   snd?.start(); // browsers allow sound only after a gesture
   if (!playing) setDrawer(false);
-  if (!playing && openingDue) return startOpening();
   if (!playing && t >= B.endT) seek(B.startT);
   setPlaying(!playing);
 };
@@ -1240,7 +1246,7 @@ function sizeClock() {
   }
   ui.clock.style.width = `${w + 4}px`;
 }
-addEventListener('resize', () => { resize(); if (opening) endOpening(); if (B) { clampCam(); sizeClock(); } if (selected) fillCard(selected); });
+addEventListener('resize', () => { resize(); if (opening?.cover) startOpening(true); else if (opening) endOpening(); if (B) { clampCam(); sizeClock(); } if (selected) fillCard(selected); });
 new ResizeObserver(() => B && layoutTrack()).observe(ui.track);
 resize();
 
@@ -1269,7 +1275,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, flying: !!flight, clear: { ...safeRect() }, selected: selected?.id ?? null, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres

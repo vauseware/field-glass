@@ -164,7 +164,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // 7. Narration ducking, on Antietam: the narrated battle every war's rewrite keeps
   await open('#antietam');
-  await p.click('#play');
+  await p.mouse.click(768, 600); // the cover: a click runs the opening, and the narrator reads as it ends
   await p.waitForFunction(() => fg.sound().duck !== null && fg.sound().duck < 0.3, { timeout: 90000 }).catch(() => {});
   const d = await snd();
   ok(d.duck !== null && d.duck < 0.3, `the battle ducks while the narrator reads (duck gain ${d.duck?.toFixed(3)})`);

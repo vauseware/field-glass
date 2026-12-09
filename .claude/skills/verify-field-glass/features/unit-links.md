@@ -34,7 +34,7 @@ Preconditions:
 
 ## Gotchas
 
-- A bare or `@time` link opens with the drawer open and Follow on. Wait about 1.5 s for Follow to settle before reading the camera, or the move you measure is Follow's.
+- An `@time` link opens with the drawer open and Follow on. Wait about 1.5 s for Follow to settle before reading the camera, or the move you measure is Follow's.
 - Wait for `fg.state().flying` to be false before reading where the unit landed. A flight takes a second or two.
 - After a click the pointer rests on the name, so it shows its hover dress in the screenshot.
 - A name is a button and never wraps. To compare its width with plain text, give the plain text `white-space: nowrap`.

@@ -6,6 +6,7 @@
 // Run: bash fg.sh drive <dir> journeys/unit-links.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
+const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
@@ -149,7 +150,7 @@ const PAGED = ['antietam', 'bastogne'];
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v);
     for (const id of PAGED) {
-      await open(id);
+      await open(await atStart(base, id));
       const n = (await p.$$('#chapter-list .ch > button')).length, bad = [], counts = { open: [], closed: [] };
       let withLinks = 0;
       for (let i = 0; i < n; i++) for (const drawer of ['open', 'closed']) {
