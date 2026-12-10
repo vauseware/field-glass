@@ -141,12 +141,19 @@ function mesh(b, terrain) { // the view's ground: its height at a point, and the
   };
   return { lo, hi, height, inset: E / 512 };
 }
+// app.js clampCam in immersive mode, whose clear rect is the whole window: zoom between the whole map and 12 px a metre,
+// and the map's edge no further in than the window's.
+function clamp(c, E) {
+  c.zoom = Math.min(12, Math.max(Math.min(TW, TH) / E, c.zoom));
+  const h = E / 2, fit = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
+  c.x = fit(c.x, -h + TW / 2 / c.zoom, h - TW / 2 / c.zoom); c.y = fit(c.y, -h + TH / 2 / c.zoom, h - TH / 2 / c.zoom);
+}
 function tiltPass(id) {
   const b = normalizeBattle(JSON.parse(readFileSync(`battles/${id}/battle.json`, 'utf8'))), E = b.extent;
   const m = mesh(b, JSON.parse(readFileSync(`battles/${id}/terrain.json`, 'utf8'))), win = [TW, TH, TCLEAR];
   let t = b.startT, cur, speed = defaultSpeed(b);
   const cam = { x: 0, y: 0, zoom: Math.min(TW, TH) / E }, state = {}, ease = {};
-  for (let i = 0; i < 400; i++) follow(state, cam, b, t, lookAhead(b, t, speed, true), 0.1, win);
+  for (let i = 0; i < 400; i++) { follow(state, cam, b, t, lookAhead(b, t, speed, true), 0.1, win); clamp(cam, E); }
   let frames = 0, edge = 0, fits = 0, off0 = 0, off = 0, offMax = 0, worseBig = 0, before = 0, now = 0, worse = 0, low = TILT, lowered = 0, jolts = 0, fastest = 0, v = 0, a = null, look = null, shown = cam, look0 = null, shown0 = cam;
   const worst = [], offs = [];
   while (t < b.endT) {
@@ -154,6 +161,7 @@ function tiltPass(id) {
     if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
     [t] = advance(b, t, DT, speed, true);
     if (!follow(state, cam, b, t, lookAhead(b, t, speed, true), DT, win)) continue;
+    clamp(cam, E);
     // The view eases the height it looks at toward the ground under the camera it showed. Before this change it showed
     // another camera, so that height is eased on its own.
     const h = m.height(shown.x, shown.y), h0 = m.height(shown0.x, shown0.y);

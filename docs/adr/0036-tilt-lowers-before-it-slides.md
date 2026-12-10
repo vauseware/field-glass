@@ -53,11 +53,11 @@ ADR-0030 stands.
 
 - `node tools/motion-audit.mjs --tilted` measures this over every battle at 1536 × 830. On 2026-12-10, over 47
   battles and 2,011,621 Follow frames:
-  - 484,128 frames keep to the map at the floor. Before this change 182,504 of them showed a camera more than 1 m from
-    Follow's. Now 8,900 do (1.8%), all while the tilt shown is still easing toward its aim: at its aim, the camera
-    shown is Follow's. A tilt that eases and never jumps cannot avoid these. The largest is 4.3 km, at Bastogne.
-  - The largest slide falls from 15,904 m to 15,716 m (Kasserine). 258 frames slide more than 1 m further than
-    before, by 50 m at most, all at 50° with a view too big for the map. The tilt does not cause them. The view eases
+  - 484,168 frames keep to the map at the floor. Before this change 182,543 of them showed a camera more than 1 m from
+    Follow's. Now 8,921 do (1.8%), all while the tilt shown is still easing toward its aim: at its aim, the camera
+    shown is Follow's. A tilt that eases and never jumps cannot avoid these. The largest is 4.3 km, at Kasserine and at Bastogne.
+  - The largest slide stays 14,077 m (Kasserine, a view too big for the map). 261 frames slide more than 1 m further
+    than before, by 49 m at most, all at 50° with a view too big for the map. The tilt does not cause them. The view eases
     the height it looks at toward the ground under the camera it shows, and that camera's path now differs from
     before, so the two heights differ a little.
   - No tilt jolts. The tilt is below 50° on 23% of frames, never below 30°, and never faster than 12° a second.
