@@ -168,11 +168,12 @@ export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
 // chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or a
 // joined one as the line before it ends.
 function walk(b, visit, dt, until = b.endT, lines = null) {
-  let t = b.startT, cur, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // end: when this chapter's line ends
+  let t = b.startT, cur, read, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // read: the chapter being told; end: when its line ends
   while (t < Math.min(until, b.endT)) {
-    const ev = eventAt(b, t), i = ev ? b.events.indexOf(ev) : -1;
-    if (ev !== cur) {
-      cur = ev; speed = ev?.speed ?? defaultSpeed(b); rate = 0;
+    const at = eventAt(b, t), ev = at ?? b.events[0], i = ev ? b.events.indexOf(ev) : -1; // before the first chapter, the first
+    if (at !== cur) { cur = at; speed = at?.speed ?? defaultSpeed(b); }
+    if (ev !== read) {
+      read = ev; rate = 0;
       end = lines?.[i] ? (ev.joined ? Math.max(now, end ?? now) : now) + lines[i] : null;
     }
     const quiet = end == null ? -1 : now - end;
@@ -188,7 +189,8 @@ export function playTime(b, lines = null, dt = 1 / 30) {
   walk(b, () => { secs += dt; }, dt, b.endT, lines);
   return Math.round(secs);
 }
-// Real seconds each chapter lasts on screen, played the same way, up to battle time `until`.
+// Real seconds each chapter lasts on screen, played the same way, up to battle time `until`. The time before the first
+// chapter counts as the first chapter's: its line is read from the end of the opening shot.
 export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
   const out = b.events.map(() => 0);
   walk(b, i => { if (i >= 0) out[i] += dt; }, dt, until, lines);

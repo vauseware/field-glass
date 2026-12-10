@@ -236,6 +236,12 @@ assert.deepEqual(paginate('The first line holds here. The second line follows it
 const long = 'The brigade crossed the creek under fire and went on up the slope; the guns on the ridge tore it apart. They fell back.';
 assert.deepEqual(paginate(long, fit60), ['The brigade crossed the creek under fire and went on up the slope;', 'the guns on the ridge tore it apart. They fell back.'], 'a sentence too long breaks after its semicolon');
 assert.ok(paginate('A sentence that runs well past sixty characters with no semicolon at all in it. Short.', fit60).length === 2, 'a clause too long keeps a page to itself');
+{ // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
+  const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });
+  assert.deepEqual(chapterSeconds(lb).map(Math.round), [40, 20], 'the ten minutes before the first chapter are counted in its time on screen');
+  const early = chapterSeconds(lb, 1 / 30, lb.endT, [10, null])[0] - 10; // and the hurry after its line runs there too (ADR-0035)
+  assert.ok(early <= HURRY.within + 0.5 && early > HURRY.within - 1, `the first chapter's line, read before its time, still brings the next within ${HURRY.within} s (${early.toFixed(1)} s)`);
+}
 { // the strip turns with the voice (#293): a page starts at its first sentence's mark
   const script = 'One two three. Four five six; seven eight nine. Ten.', pages = ['One two three.', 'Four five six;', 'seven eight nine. Ten.'];
   assert.deepEqual(pageTimes(script, pages, [0.1, 2, 6], 8), [0.1, 2, 2 + (15 / 33) * 4], 'a page that opens a sentence starts at its mark; one after a semicolon at its share of the sentence');

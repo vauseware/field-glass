@@ -333,6 +333,10 @@ by `--pace`).
   frame; then the clock starts and the run ends as its last line does. So the map never stops once
   it moves. An opening cannot get time from the clock: a battle starts quiet, and Time-lapse races
   through quiet stretches whatever the chapter's `speed`. The audit prints the wait as a note.
+  A battle may start before its first chapter. That chapter's line is still read as the opening
+  shot ends, and the time before the chapter counts as its time on screen (`chapterSeconds`). The
+  caption and title show the first chapter from the start too, so the opening shot lands on the
+  frame Follow keeps once the strip is up.
 - **The closing chapter may run over.** The battle is over and the clock stands at its end. The
   audit prints it as a note.
 

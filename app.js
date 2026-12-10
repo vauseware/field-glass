@@ -24,6 +24,9 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
+// The chapter the story is on. The time before the first chapter is that chapter's (sim.js chapterSeconds): its line is
+// read and its caption shown from the end of the opening shot, so the shot lands on the frame Follow keeps.
+const story = () => curEvent ?? B?.events[0] ?? null;
 let cam = { x: 0, y: 0, zoom: 0.5 }, framing = {}, lapsing = false; // framing: what Follow remembers between frames (sim.js followBox)
 let hurry = { ev: null, quiet: 0, rate: 0 }, pace = 10; // the hurry after a line (ADR-0035): its chapter, real seconds since the line ended, its rate; pace: the clock's speed this frame
 let quiet = false; // the scrubber or an arrow key moved the clock since the last frame: a chapter it lands in gets no title
@@ -281,15 +284,15 @@ function step(dt) {
   if (playing) {
     // After the chapter's line, at story pace, the clock hurries so the next line starts soon (sim.js HURRY).
     // The line read last is this chapter's, or one joined to it that the opening read ahead.
-    const ci = B.events.indexOf(curEvent), vi = B.events.indexOf(voice.ev), ours = vi >= ci && B.events.slice(ci + 1, vi + 1).every(e => e.joined);
-    const done = ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && !!curEvent?.line && ours && voice.audio.ended && !voice.queue.length && level() > 0;
-    if (!done || hurry.ev !== curEvent) hurry = { ev: done ? curEvent : null, quiet: 0, rate: 0 };
-    if (done && (hurry.quiet += dt) >= HURRY.beat && !hurry.rate) hurry.rate = hurryRate(...secondsTo(B, t, B.events[B.events.indexOf(curEvent) + 1]?.t ?? B.endT, speed, ui.lapse.checked));
+    const told = story(), ci = B.events.indexOf(told), vi = B.events.indexOf(voice.ev), ours = vi >= ci && B.events.slice(ci + 1, vi + 1).every(e => e.joined);
+    const done = ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && !!told?.line && ours && voice.audio.ended && !voice.queue.length && level() > 0;
+    if (!done || hurry.ev !== told) hurry = { ev: done ? told : null, quiet: 0, rate: 0 };
+    if (done && (hurry.quiet += dt) >= HURRY.beat && !hurry.rate) hurry.rate = hurryRate(...secondsTo(B, t, B.events[ci + 1]?.t ?? B.endT, speed, ui.lapse.checked));
     pace = hurry.rate ? speed * hurryAt(hurry.quiet, hurry.rate) : speed;
     const [next, lapse] = advance(B, t, dt, pace, ui.lapse.checked);
     const into = next < B.endT && eventAt(B, next), waiting = preroll > 0 && ui.follow.checked && reading();
     if (waiting) preroll -= dt; // the opening lines are read over the still first frame, so the map never stops once it moves
-    const hold = waiting || (ui.follow.checked && reading() && (!into || (into !== curEvent && !into.joined))); // the lines finish first
+    const hold = waiting || (ui.follow.checked && reading() && (next >= B.endT || (into && into !== curEvent && into !== voice.ev && !into.joined))); // the lines finish first
     if (!hold) [t, lapsing] = [next, lapse];
     if (t >= B.endT) setPlaying(false);
     let w = 0; // flashes age in real time; spent ones swap to the back of the pool
@@ -373,8 +376,8 @@ function stepOpening(dt) {
 function endOpening() {
   cam = { ...opening.target }; framing.v = null; opening = null;
   ui.opening.hidden = true; document.body.classList.remove('opening');
-  showTitle(curEvent);
-  if (playing) speak(curEvent);
+  showTitle(story());
+  if (playing) speak(story());
 }
 
 // ---------- narration ----------
@@ -1010,7 +1013,7 @@ function updateHud(dt) {
   showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
   // The caption and title follow the voice: a joined chapter is announced when its line starts. The map does not wait.
-  const ev = voice.ev && !voice.audio.ended ? voice.ev : curEvent, turned = ev !== shownEvent;
+  const ev = voice.ev && !voice.audio.ended ? voice.ev : story(), turned = ev !== shownEvent;
   if (turned) {
     shownEvent = ev;
     ui.capTitle.textContent = ev?.title ?? '';
