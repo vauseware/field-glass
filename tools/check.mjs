@@ -382,9 +382,16 @@ for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40
   const g = bandGround(b, terrain, band, 3, (x, y) => x / 100), out = BAND_BLEND * band.spacing;
   assert.ok(g.height(500, 200) === 5 && g.height(1000, 0) === 10, 'on the map the height is the map mesh\'s');
   assert.ok(Math.abs(g.height(1000.01, 300) - 10) < 0.01, 'just past the edge the band meets the map without a step');
-  assert.ok(g.height(1000 + out, 300) === 150 && g.height(-1000 - out - 1, 0) === 150, `and ${out} m out it is the band's own, 50 m over the map's lowest ground, 3 times`);
+  assert.ok(g.height(1000 + 2 * out, 300) === 150 && g.height(-1000 - 2 * out, 0) === 150, `and well past ${out} m out it is the band's own, 50 m over the map's lowest ground, 3 times`);
+  for (const x of [1000.5, 1010, 1050, 1100, 1300]) { // the height is the mesh's: on every grid line through x it lies on the straight line between vertices
+    const j = g.xs.findIndex(v => v > x) - 1, i = g.ys.indexOf(g.ys.find(v => v < 300)) - 1, u = (x - g.xs[j]) / (g.xs[j + 1] - g.xs[j]), a = i * g.xs.length + j;
+    assert.ok(Math.abs(g.height(x, g.ys[i]) - (g.H[a] + u * (g.H[a + 1] - g.H[a]))) < 1e-9, `the band's height at ${x} m is the mesh's own`);
+  }
   assert.ok(g.lo === 150 && g.hi === 150 && g.keep === K, "the rim tiltFit keeps to is the band's");
-  assert.equal(bandGround({ extent: E, water: 120 }, terrain, band, 3, () => 0).height(2000, 0), 210, 'water in the band lies flat at the battle\'s water level');
+  {
+    const wet = bandGround({ extent: E, water: 120 }, terrain, band, 3, () => 0);
+    assert.ok([2000, 1500, 1050, -1050].every(x => wet.height(x, 0) === 210), 'water in the band lies flat at the battle\'s water level, within the blend of the seam too');
+  }
   // validate: a band must share the map's origin, which centres it on the map, and be wider than the map.
   const raw = JSON.parse(readFileSync('battles/gettysburg/battle.json', 'utf8')), gb = normalizeBattle(structuredClone(raw)), gt = JSON.parse(readFileSync('battles/gettysburg/terrain.json', 'utf8'));
   const gband = JSON.parse(readFileSync('battles/gettysburg/band.json', 'utf8')), bandProblems = x => validate(gb, gt, x).filter(p => p.startsWith('band:'));
@@ -392,6 +399,9 @@ for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40
   assert.equal(bandProblems({ ...gband, origin: { ...gband.origin, lat: gband.origin.lat + 0.01 } }).length, 1, 'a band with another origin is not');
   assert.equal(bandProblems({ ...gband, spacing: gb.extent / gband.cols }).length, 1, 'nor is one no wider than the map');
   assert.equal(bandProblems({ ...gband, rows: gband.rows - 1 }).length, 2, 'nor one whose grid is not square');
+  assert.equal(bandProblems({ ...gband, origin: {} }).length, 1, 'nor one with no origin');
+  assert.ok(bandProblems({ origin: gband.origin, cols: 0, rows: 0, spacing: -10000, z: [] }).length >= 1, 'nor one with no cells');
+  assert.equal(bandProblems({ ...gband, z: [null, ...gband.z.slice(1)] }).length, 1, 'nor one with a gap in its heights');
 }
 
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)

@@ -22,9 +22,9 @@
 // ambient(el, sheet), clock(t) => [main html (its dial, then the time), small], hours?(t), when?(event, b) => caption time,
 // time?(t) => the time of day for the chapter list and the tick tip (else "6:30 AM"),
 // preview?(b) (recolours another war's battle shown in this skin), legend: { text, swatch, extra(b, sheet) },
-// band?: { relief(f, shade, fw) => [r, g, b], water } (immersive mode's band of real ground round the map, drawn by
+// band?: { relief(f, shade, fw) => [r, g, b], water, scale?(b) } (immersive mode's band of real ground round the map, drawn by
 // paint.js bandLayer: a cell's colour from its height as a share of the map's range, its hillshade and the water level as
-// the same share, and the water's colour; docs/adr/0037-a-band-of-real-ground-round-the-map.md) }.
+// the same share, the water's colour, and the scale the skin bakes its features at, if not 1; docs/adr/0037-a-band-of-real-ground-round-the-map.md) }.
 import revolution from './themes/revolution.js';
 import civilWar from './themes/civil-war.js';
 import ww2 from './themes/ww2.js';

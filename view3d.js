@@ -110,7 +110,7 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setIndex(idx); geo.computeVertexNormals();
-  const round = band && bandGround(b, terrain, band, ex, onMap), height = round ? round.height : onMap; // the ground's height at world metres, on the band too
+  const round = band && bandGround(b, terrain, band, ex, onMap, nx, ny), height = round ? round.height : onMap; // the ground's height at world metres, on the band too
 
   // The table's edge: a wall from the ground's rim down, so the field reads as a slab and not a floating sheet. It shows
   // only while the view tilts: at the full tilt the camera keeps to the map. `low` and `high` are the rim's heights. A
@@ -148,16 +148,14 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
   sheetOf(ground, 0, 0);
   const ring = round && { value: new THREE.Vector3(round.S, ((round.S - E) / 2) * BAND_FADE, 0) }, rings = [];
   if (round) {
-    // The band: one grid whose lines are the map mesh's own across the map and k even steps across the band on each
-    // side, less the cells over the map. So its inner edge is the map's rim, vertex for vertex: no crack and no step.
+    // The band: sim.js bandGround's grid, whose lines are the map mesh's own across the map and k even steps across the
+    // band on each side, less the cells over the map. So its inner edge is the map's rim, vertex for vertex: no crack and no step.
     // Where the two meshes share a rim vertex, they share its normal too, so the light does not change at the seam.
-    const w = (round.S - E) / 2, k = Math.max(2, Math.min(64, Math.round(w / band.spacing)));
-    const steps = (n, s) => [...Array.from({ length: k }, (_, i) => -round.S / 2 + (w * i) / k), ...Array.from({ length: n + 1 }, (_, j) => -E / 2 + (E * j) / n), ...Array.from({ length: k }, (_, i) => E / 2 + (w * (i + 1)) / k)].map(v => v * s);
-    const xs = steps(nx, 1), ys = steps(ny, -1), NX = xs.length, ring3 = new Float32Array(NX * ys.length * 3), ix = [], seam = [];
+    const { xs, ys, H, k } = round, NX = xs.length, ring3 = new Float32Array(NX * ys.length * 3), ix = [], seam = [];
     for (let i = 0, p = 0; i < ys.length; i++) for (let j = 0; j < NX; j++) {
       const mi = i - k, mj = j - k, on = mi >= 0 && mi <= ny && mj >= 0 && mj <= nx;
       if (on && (!mi || !mj || mi === ny || mj === nx)) seam.push([i * NX + j, mi * (nx + 1) + mj]);
-      ring3[p++] = xs[j]; ring3[p++] = on ? G[mi * (nx + 1) + mj] : round.height(xs[j], ys[i]); ring3[p++] = -ys[i];
+      ring3[p++] = xs[j]; ring3[p++] = on ? G[mi * (nx + 1) + mj] : H[i * NX + j]; ring3[p++] = -ys[i];
     }
     for (let i = 0; i < ys.length - 1; i++) for (let j = 0; j < NX - 1; j++) {
       if (i >= k && i < k + ny && j >= k && j < k + nx) continue; // over the map

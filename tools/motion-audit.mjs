@@ -142,7 +142,7 @@ function mesh(b, terrain, band) { // the view's ground: its height at a point, t
     return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + nx + 1] * (1 - u) + G[k + nx + 2] * u) * v;
   };
   if (!band) return { lo, hi, height, keep: E, inset: E / 512 };
-  const g = bandGround(b, terrain, band, EX, height);
+  const g = bandGround(b, terrain, band, EX, height, nx, ny);
   return { lo: g.lo, hi: g.hi, height: g.height, keep: g.keep, inset: E / 512 };
 }
 // app.js clampCam in immersive mode, whose clear rect is the whole window: zoom between the whole map and 12 px a metre,

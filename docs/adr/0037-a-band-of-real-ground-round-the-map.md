@@ -20,22 +20,26 @@ each skin bakes its map onto one image of that square. In 19 battles the `featur
   format, fetched by `tools/fetch_terrain.py` from the same source, on the battle's `origin`, 256 cells a side. It is
   wider than the map and centred on it. `terrain.json`, the baked map, every `make.py` and the flat map do not change.
   A battle without the file looks and behaves exactly as before.
-- **`validate` checks it.** It fails a band whose `origin` is not the map's (the origin is what centres it), whose grid
-  is not square, or which is not wider than the map by two of its cells a side. `npm run check` also fails one of 1 MB
+- **`validate` checks it.** It fails a band whose `origin` is missing or not the map's (the origin is what centres it),
+  whose grid is not square, has fewer than 2 cells a side, a spacing of 0 or less, or a height that is not a number, or
+  which is not wider than the map by two of its cells a side. `npm run check` also fails one of 1 MB
   or more, and sets `band: true` on the battle's entry in `battles/index.json`. The page fetches the file only for a
   battle with that flag, and only when it first builds the tilted view.
-- **The band is a ring of mesh that meets the map's rim vertex for vertex.** Its grid lines are the map mesh's own
-  across the map and up to 64 even steps across the band on each side, less the cells over the map. So the two meshes
+- **The band is a ring of mesh that meets the map's rim vertex for vertex.** `bandGround` in `sim.js` builds its grid,
+  and `view3d.js` and the motion audit both use it. Its lines are the map mesh's own across the map and up to 64 even
+  steps across the band on each side, less the cells over the map. So the two meshes
   share every vertex on the rim: no crack and no step. Within three band cells of the edge the band's height is eased
   onto the map's height at the nearest point of the edge, so a small difference between the two grids never shows as a
-  cliff. Water at or below the battle's `water` lies flat, as on the map. The shared rim vertices share one normal, so
-  the light does not change at the seam. The height of the ground everywhere the view looks, for picking a point and
-  for the height the camera looks at, is the band's outside the map.
+  cliff. Water at or below the battle's `water` lies flat, as on the map, and is not eased. The shared rim vertices share
+  one normal, so the light does not change at the seam. Off the map, the height of the ground for picking a point, for
+  the height the camera looks at and for the rim heights `tiltFit` allows for is the mesh's own triangles, so what the
+  view draws and what it measures are one surface.
 - **The band is plain relief in the skin's colours, and the lines the data already has.** `bandLayer` in
   `themes/paint.js` draws one canvas over the band: each cell coloured by the skin's new `band` hook from its height (as
   a share of the map's own range, so the colours match at the edge), its hillshade and the water level, and the water
   in the skin's water colour. Over that, the skin's own `feature` draws the static lines of the battle's features that
-  run past the map's edge, at the width they have on the map. No woods, fields, towns or contours: the data has none
+  run past the map's edge, at the width they have on the map (the hook's `scale`, where a skin bakes its features at
+  another scale, as the Civil War survey does). No woods, fields, towns or contours: the data has none
   out there (ADR-0001). Each skin chooses its colours (ADR-0002). Four reuse their map's relief recipe; the Civil War
   survey tones its sheet a third of the way to its fields' wash, because its maps are mostly fields and plain relief
   beside them read as a hard white edge.
@@ -84,7 +88,7 @@ What this changes in earlier ADRs:
   the build before this change the same frames showed a camera 1.1 km (Saratoga) to 5.0 km (the Somme) from Follow's,
   and Bastogne's tilt was at the floor.
 - `bash tools/bench.sh 'gettysburg@1863-07-03T15:20,warp,immersive'` measures the tilted view's frame. On the Mac mini's
-  GPU it went from 5.66 to 5.88 ms (4% more), and at 1 July 10:30 from 5.00 to 4.65 ms, where the band lets the view
+  GPU it went from 5.66 to 5.86 ms (4% more), and at 1 July 10:30 from 5.00 to 4.66 ms, where the band lets the view
   stand further back over less detailed ground. The ring adds about 82,000 cells to Gettysburg's 65,536, and one
   2048-px canvas drawn once.
 - Each band file is 355 to 394 kB.
@@ -94,5 +98,6 @@ What this changes in earlier ADRs:
   the skin's ramp.
 - Water in the band is all ground at or below the battle's `water` level. Where a battle sets that level to flatten a
   river in a gorge, lower ground beyond the map would be drawn as water too. None of the pilots has such ground, but a
-  rollout must look at each battle's band.
+  rollout must look at each battle's band. Where water in the band meets dry ground on the map's rim, the triangle
+  between them slopes: the water is not eased up to the map.
 - A new skin needs a `band` hook only if a battle in its war gets a band.

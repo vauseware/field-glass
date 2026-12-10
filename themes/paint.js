@@ -278,7 +278,7 @@ export function bakeFeatures(g, b, L, feature, types, k = 1) {
 // hook gives a cell's colour from its height as a share of the map's own range, its hillshade and the water level as the
 // same share, as the skin's layer colours the map, and the colour of the water at or below the battle's water level. Over that, the skin's own `feature`
 // draws the static lines of the battle's features that already run past the map's edge, at the width they have on the
-// map. Nothing else: the data has no woods, fields or towns out there (ADR-0001). The map's own square is drawn too, but
+// map: the hook's `scale(b)`, where the skin bakes its features at a scale other than 1. Nothing else: the data has no woods, fields or towns out there (ADR-0001). The map's own square is drawn too, but
 // the view never shows it. view3d.js fades the band to the skin's paper at its outer edge.
 export function bandLayer(b, terrain, band, skin, size = 2048) {
   const E = b.extent, S = band.cols * band.spacing, map = terrainGrid(terrain, E), dem = makeDem({ ...b, extent: S }, band), look = skin.band;
@@ -290,7 +290,7 @@ export function bandLayer(b, terrain, band, skin, size = 2048) {
     img.data[i * 4 + 3] = 255;
   }
   cg.putImageData(img, 0, 0);
-  const c = canvas(size, size), g = c.getContext('2d'), pxm = size / S, k = pxm / layerSpace(b, { spacing: 1 }).pxm, half = E / 2;
+  const c = canvas(size, size), g = c.getContext('2d'), pxm = size / S, k = (pxm / layerSpace(b, { spacing: 1 }).pxm) * (look.scale?.(b) ?? 1), half = E / 2;
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.drawImage(cells, 0, 0, size, size);
   for (const f of b.features ?? []) {

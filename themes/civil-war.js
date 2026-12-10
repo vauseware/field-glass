@@ -184,7 +184,8 @@ export default {
   feature,
   // Immersive mode's band round the map (ADR-0037): the survey's relief and water. The sheet is toned a third of the way
   // to its fields' wash, so the band sits beside a map that is mostly fields without a hard change of tone at the edge.
-  band: { relief: (f, sh) => { const v = 0.78 + 0.3 * sh + 0.06 * f; return [239, 231, 209].map(c => Math.min(255, c * v)); }, water: '#c9d6e0' },
+  band: { relief: (f, sh) => { const v = 0.78 + 0.3 * sh + 0.06 * f; return [239, 231, 209].map(c => Math.min(255, c * v)); }, water: '#c9d6e0',
+    scale: b => Math.sqrt(P.clamp(P.layerSpace(b, { spacing: 1 }).size / 1440, 1, 2)) }, // the roads as wide as ground() bakes them
   preview(b) { // a battle of another war on this sheet: Union blue, the last side listed Confederate red, any between a lighter blue
     const ids = Object.keys(b.sides);
     ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1 ? { color: '#b23a2e', light: '#d77a6c', dark: '#5c1a14' }
