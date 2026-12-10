@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
+import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
@@ -632,6 +632,51 @@ console.log('sim.js: ok');
   assert.ok(fifty.every((t, i) => !i || t - fifty[i - 1] >= SPARSE.gapGuns - 1e-9), 'events of a layer keep their gap');
   assert.ok(fifty.length <= 600 / SPARSE.gapGuns && fifty.length < one.length * 1.3 + 5, `fifty batteries make about as many events as one (${fifty.length} against ${one.length} in ten minutes)`);
   assert.ok(Object.keys(SPARSE).every(k => Number.isFinite(SPARSE[k])), 'every tunable is a number the mixer can set');
+}
+// The engine under a fake Web Audio whose AudioParam throws as Chrome's does: an automation that starts inside a
+// setValueCurveAtTime throws, and cancelAndHoldAtTime(t) leaves a curve that starts at exactly t in place. The audio
+// clock can stand still for a frame or two under load. A strike that ends then, on the tick its drone sweep starts,
+// once threw out of frame() and stopped the page's render loop (2026-12-10, sound.cjs).
+{
+  const param = () => {
+    let curves = [];
+    const inside = (t, call) => { const c = curves.find(c => t >= c.t && t < c.t + c.d); if (c) throw new Error(`${call}(${t}) overlaps setValueCurveAtTime(${c.t}, ${c.d})`); };
+    return {
+      value: 0,
+      setTargetAtTime(v, t) { inside(t, 'setTargetAtTime'); },
+      setValueAtTime(v, t) { inside(t, 'setValueAtTime'); },
+      setValueCurveAtTime(v, t, d) { curves.push({ t, d }); },
+      cancelAndHoldAtTime(t) { curves = curves.filter(c => c.t <= t).map(c => (c.t < t ? { t: c.t, d: Math.min(c.d, t - c.t) } : c)); },
+    };
+  };
+  const node = extra => ({ connect() {}, addEventListener() {}, start() {}, stop() {}, ...extra });
+  class FakeContext {
+    constructor() { this.currentTime = 30; this.sampleRate = 8000; this.state = 'running'; this.destination = node(); }
+    resume() {} close() {}
+    createGain() { return node({ gain: param() }); }
+    createConvolver() { return node(); }
+    createBiquadFilter() { return node({ frequency: param(), Q: param() }); }
+    createStereoPanner() { return node({ pan: param() }); }
+    createBufferSource() { return node({ playbackRate: param() }); }
+    createBuffer(ch, n) { return { getChannelData: () => new Float32Array(n) }; }
+    async decodeAudioData() { return { duration: 20 }; }
+  }
+  const was = { AudioContext: globalThis.AudioContext, fetch: globalThis.fetch };
+  globalThis.AudioContext = FakeContext;
+  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
+  try {
+    const lib = { common: [], ww2: [{ cue: 'air', file: 'stuka.m4a', aircraft: 'Ju 87', kind: 'drone' }] };
+    const b = { units: [], features: [{ type: 'airstrike', name: 'Stukas', aircraft: 'Ju 87', at: [0, 0], from: 100, until: 200 }] };
+    const view = { sx: x => x, sy: y => y, W: 1000, H: 800, clock: 0 };
+    for (const [mode, t] of [['play', 250], ['still', 150]]) { // the strike runs out, or Pause
+      const s = soundFor(b, 'ww2', lib);
+      await s.start();
+      s.frame('play', 150, [], view, 1 / 60); // the first sweep starts on this tick
+      assert.equal(s.debug().strikes, 1, 'the strike is heard');
+      assert.doesNotThrow(() => s.frame(mode, t, [], view, 1 / 60), `${mode === 'play' ? 'a strike that ends' : 'a pause'} on the tick its sweep starts does not throw`);
+      assert.equal(s.debug().strikes, 0, 'and the strike is over');
+    }
+  } finally { Object.assign(globalThis, was); }
 }
 console.log('sound.js: ok');
 
