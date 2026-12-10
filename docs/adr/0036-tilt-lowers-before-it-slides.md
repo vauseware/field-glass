@@ -25,7 +25,7 @@ names and symbols upside down and lights the hills from below. Ground beyond the
   are used, on about a fifth of Follow's frames.
 - **A view too big for the map is handled as before.** Where `tiltFit` must bring the camera closer at 50°, the aim is
   50°, so the opening shot's widest view does not flatten. While the tilt shown is still on its way back up to 50°,
-  `tiltShow` brings such a camera as close as 50° would, so it never slides further than it did before.
+  `tiltShow` brings such a camera as close as 50° would, so a lower tilt never makes it slide further.
 - **The tilt follows the 2D camera, eased.** The aim is worked out from the 2D camera, which Follow already eases and
   holds (ADR-0016, ADR-0018). So a unit on the edge does not pump the tilt: it pumps the tilt no more than it pumps
   Follow's frame. `easeTilt` moves the tilt shown as the aim moves, and closes any gap to it at 4 times the gap a
@@ -53,11 +53,14 @@ ADR-0030 stands.
 
 - `node tools/motion-audit.mjs --tilted` measures this over every battle at 1536 × 830. On 2026-12-10, over 47
   battles and 2,011,621 Follow frames:
-  - 462,047 frames keep to the map at the floor. Before this change 184,638 of them showed a camera more than 1 m from
-    Follow's. Now 6,896 do (1.5%), all while the tilt shown is still easing toward its aim: at its aim, the camera
-    shown is Follow's. A tilt that eases and never jumps cannot avoid these. The largest is 3.6 km, at Saint-Mihiel.
-  - No frame slides further than before. The largest slide falls from 16,981 m to 15,718 m (Kasserine).
-  - No tilt jolts. The tilt is below 50° on 22% of frames, never below 30°, and never faster than 12° a second.
+  - 484,128 frames keep to the map at the floor. Before this change 182,504 of them showed a camera more than 1 m from
+    Follow's. Now 8,900 do (1.8%), all while the tilt shown is still easing toward its aim: at its aim, the camera
+    shown is Follow's. A tilt that eases and never jumps cannot avoid these. The largest is 4.3 km, at Bastogne.
+  - The largest slide falls from 15,904 m to 15,716 m (Kasserine). 258 frames slide more than 1 m further than
+    before, by 50 m at most, all at 50° with a view too big for the map. The tilt does not cause them. The view eases
+    the height it looks at toward the ground under the camera it shows, and that camera's path now differs from
+    before, so the two heights differ a little.
+  - No tilt jolts. The tilt is below 50° on 23% of frames, never below 30°, and never faster than 12° a second.
 - Near the north edge the action sits near the middle of the window. In the PR's stills, Saratoga's slide falls
   from 521 m to 11 m, and the Somme's from 1,583 m to none at 41°. Bastogne's falls from 3,516 m to 1,362 m: there
   the floor still does not fit.

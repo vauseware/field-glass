@@ -22,8 +22,10 @@
 //   floor fits  frames whose camera keeps to the map at the floor tilt; `off` of those show a camera over 1 m from the
 //               2D one, before this change and now, with the middle and the largest distance now
 //   slide       the largest distance in metres from the 2D camera to the camera shown: at the full tilt (before) and now
-//   worse       frames whose slide now is larger than at the full tilt; `big` of them where the 2D camera is too big for
-//               the map at the full tilt, so tiltFit brings it closer, and the tilt shown is still rising to the full tilt
+//   worse       frames whose slide now is over 1 m larger than before; `big` of them where the 2D camera is too big for the
+//               map at the full tilt. Before and now each ease the height they look at toward the ground under the camera
+//               they show, so even at the same tilt their slides can differ a little; `worse` under the table names the
+//               frame where now slides furthest past before
 //   tilt        the lowest tilt shown, in degrees, and the share of frames below the full tilt
 //   low         under the table, the frame with the lowest tilt that shows Follow's own camera where the full tilt slid it
 //               over 50 m: where the change shows most
@@ -118,9 +120,10 @@ function audit(id) {
     worst: { jumps: top(jumps, 'px'), pumps: top(pumps, 'swing'), hops: top([...reflows.values()], 'dots'), snaps: top(snaps.map(s => ({ ...s, ratio: +(Math.max(s.from, s.to) / Math.max(1, Math.min(s.from, s.to))).toFixed(1) })), 'ratio') } };
 }
 
-// The tilted pass. The view's numbers are view3d.js's and app.js's: a 30° field of view, 50° off overhead, the floor,
+// The tilted pass. Follow frames the whole window, as measureSafe gives it in immersive mode (ADR-0033). The view's
+// numbers are view3d.js's and app.js's: a 30° field of view, 50° off overhead, the floor,
 // heights 3 times, and the view half a mesh cell inside the edge.
-const DEG = Math.PI / 180, TW = 1536, TH = 830, TCLEAR = { l: 10, t: 10, r: TW - 10, b: TH - 10 }, TILT = 50 * DEG, FLOOR = 30 * DEG, FOV = 30 * DEG, EX = 3, TILT_JOLT = 2;
+const DEG = Math.PI / 180, TW = 1536, TH = 830, TCLEAR = { l: 0, t: 0, r: TW, b: TH }, TILT = 50 * DEG, FLOOR = 30 * DEG, FOV = 30 * DEG, EX = 3, TILT_JOLT = 2;
 function mesh(b, terrain) { // the view's ground: its height at a point, and the lowest and highest on its rim
   const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E), nx = Math.min(256, terrain.cols), ny = Math.min(256, terrain.rows);
   const G = new Float32Array((nx + 1) * (ny + 1));
@@ -144,20 +147,23 @@ function tiltPass(id) {
   let t = b.startT, cur, speed = defaultSpeed(b);
   const cam = { x: 0, y: 0, zoom: Math.min(TW, TH) / E }, state = {}, ease = {};
   for (let i = 0; i < 400; i++) follow(state, cam, b, t, lookAhead(b, t, speed, true), 0.1, win);
-  let frames = 0, edge = 0, fits = 0, off0 = 0, off = 0, offMax = 0, worseBig = 0, before = 0, now = 0, worse = 0, low = TILT, lowered = 0, jolts = 0, fastest = 0, v = 0, a = null, look = null, shown = cam;
+  let frames = 0, edge = 0, fits = 0, off0 = 0, off = 0, offMax = 0, worseBig = 0, before = 0, now = 0, worse = 0, low = TILT, lowered = 0, jolts = 0, fastest = 0, v = 0, a = null, look = null, shown = cam, look0 = null, shown0 = cam;
   const worst = [], offs = [];
   while (t < b.endT) {
     const ev = eventAt(b, t);
     if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
     [t] = advance(b, t, DT, speed, true);
     if (!follow(state, cam, b, t, lookAhead(b, t, speed, true), DT, win)) continue;
-    const h = m.height(shown.x, shown.y);
+    // The view eases the height it looks at toward the ground under the camera it showed. Before this change it showed
+    // another camera, so that height is eased on its own.
+    const h = m.height(shown.x, shown.y), h0 = m.height(shown0.x, shown0.y);
     look = look == null ? h : look + (h - look) * Math.min(1, DT * 2);
+    look0 = look0 == null ? h0 : look0 + (h0 - look0) * Math.min(1, DT * 2);
     const o = { a: TILT, floor: FLOOR, fov: FOV, look, lo: m.lo, hi: m.hi, inset: m.inset };
-    const was = a, full = tiltFit(cam, TW, TH, E, o);
+    const was = a, full = tiltFit(cam, TW, TH, E, o), full0 = (shown0 = tiltFit(cam, TW, TH, E, { ...o, look: look0 }));
     a = easeTilt(ease, tiltAim(cam, TW, TH, E, o), DT, FLOOR, TILT);
     shown = tiltShow(cam, TW, TH, E, o, a);
-    const slid = Math.hypot(shown.x - cam.x, shown.y - cam.y), slide0 = Math.hypot(full.x - cam.x, full.y - cam.y);
+    const slid = Math.hypot(shown.x - cam.x, shown.y - cam.y), slide0 = Math.hypot(full0.x - cam.x, full0.y - cam.y);
     frames++;
     if (slide0 > 0) edge++;
     if (full.zoom === cam.zoom) {
@@ -169,7 +175,7 @@ function tiltPass(id) {
       }
     }
     before = Math.max(before, slide0); now = Math.max(now, slid);
-    if (slid > slide0 + 1e-6) { worse++; if (full.zoom !== cam.zoom) worseBig++; }
+    if (slid > slide0 + 1) { worse++; if (!worst[2] || slid - slide0 > worst[2].more) worst[2] = { kind: 'worse', t, more: +(slid - slide0).toFixed(1), tilt: +(a / DEG).toFixed(1), before: Math.round(slide0) }; if (full0.zoom !== cam.zoom) worseBig++; }
     low = Math.min(low, a); if (a < TILT - 1e-9) lowered++;
     if (slid < 1 && slide0 > 50 && (!worst[1] || a < worst[1].tilt * DEG)) worst[1] = { kind: 'low', t, tilt: +(a / DEG).toFixed(1), before: Math.round(slide0) }; // where the change shows most
     if (was != null) { const u = (a - was) / DT / DEG; if (Math.abs(u - v) > TILT_JOLT) jolts++; v = u; fastest = Math.max(fastest, Math.abs(u)); }

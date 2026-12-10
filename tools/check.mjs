@@ -355,6 +355,8 @@ for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40
   let worst = 0;
   for (let i = 0; i < 300; i++) { const aim = EDGE.floor + 8 * (1 - Math.cos(i / 60)) * DEG; worst = Math.max(worst, Math.abs(easeTilt(st, aim, dt, EDGE.floor, EDGE.a) - aim)); }
   assert.ok(worst < 0.2 * DEG, `it follows an aim that moves smoothly closely (${(worst / DEG).toFixed(3)}° behind at most)`);
+  const moving = { ...st }, held = easeTilt(st, EDGE.floor + 10 * DEG, 0, EDGE.floor, EDGE.a);
+  assert.ok(held === moving.a && st.v === moving.v, 'a frame with no time passed leaves the tilt and its speed as they were');
 }
 
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)

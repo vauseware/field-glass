@@ -513,7 +513,8 @@ export function tiltShow(cam, W, H, E, o, a) {
 // always slow down as fast as the chase asks.
 export const TILT_RATE = (12 * Math.PI) / 180, TILT_ACC = (48 * Math.PI) / 180, TILT_CHASE = 4;
 export function easeTilt(state, aim, dt, lo = -Infinity, hi = Infinity) {
-  if (state.a == null || !(dt > 0)) return Object.assign(state, { a: state.a ?? aim, v: 0, aim }).a;
+  if (state.a == null) return Object.assign(state, { a: aim, v: 0, aim }).a;
+  if (!(dt > 0)) return state.a; // no time has passed: the aim's move is judged against the next frame's time
   const clamp = (v, m) => Math.max(-m, Math.min(m, v)), room = gap => TILT_CHASE * Math.max(0, gap);
   const chase = clamp((aim - state.aim) / dt + TILT_CHASE * (aim - state.a), TILT_RATE), want = Math.max(-room(state.a - lo), Math.min(room(hi - state.a), chase));
   state.v += clamp(want - state.v, TILT_ACC * dt);
