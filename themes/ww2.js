@@ -591,6 +591,7 @@ export default {
   ring: ['rgba(255,214,110,0.45)', '#ffd257', 16],
   build,
   feature,
+  band: { relief: (f, sh) => { const v = 70 + 120 * sh + 25 * f; return [v * 0.97, v, v * 0.9]; }, water: '#2a2f29' }, // immersive mode's band round the map: the print's monochrome relief and dark water (ADR-0037)
   preview(b) { // a battle of another war on this table: olive drab against field grey, the last side listed the enemy
     const ids = Object.keys(b.sides), drab = [['#5f6538', '#7c834c'], ['#7a6f48', '#968a60'], ['#4d5a3c', '#6a7752']];
     ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1

@@ -486,6 +486,57 @@ export function tiltFit(cam, W, H, E, { a, fov, look = 0, lo = 0, hi = 0, inset 
   return { x: mid(cam.x, v.w - half, half - v.w), y: mid(cam.y, -half - v.s, half - v.n), zoom };
 }
 
+// A battle may have a band of real ground round its map, for the tilted view only (docs/adr/0037-a-band-of-real-ground-
+// round-the-map.md). `band` is its band.json: a terrain.json grid centred on the map and wider than it. The outer
+// BAND_FADE of the band's width on each side fades to the skin's paper, and the tilted view keeps to the square inside
+// that fade. tiltKeep is that square's side in metres, to pass to tiltFit, tiltAim and tiltShow as their `E`. Without a
+// band it is the map's.
+export const BAND_FADE = 0.25;
+export const bandSide = band => band.cols * band.spacing;
+export const tiltKeep = (E, band) => (band ? bandSide(band) - (bandSide(band) - E) * BAND_FADE : E);
+// The band's ground as the tilted view draws it, in the units of the view's mesh: metres above the map's lowest ground,
+// times `ex`. It is a grid whose lines are the map mesh's own across the map (`nx` by `ny` cells) and k even steps across
+// the band on each side, so its inner edge is the map's rim, vertex for vertex. `xs` run west to east and `ys` north to
+// south; `H` holds each vertex's height. A vertex on the map takes `onMap`, the map mesh's height. One off it reads
+// band.json bilinearly; within BAND_BLEND band cells of the map's edge it is eased onto `onMap` at the nearest point of
+// the edge, so the two meet without a step. Water, ground at or below the battle's water level, lies flat at that level,
+// as on the map, and is not eased. `height` is the ground at any point as the view's triangles have it: `onMap` on the
+// map, and on the band the triangle of the grid's cell, split from its north-east corner to its south-west as the mesh
+// is. `lo` and `hi` are the lowest and the highest corner of any cell the rim of the square the view keeps to crosses,
+// for tiltFit: the triangles there lie between them.
+export const BAND_BLEND = 3, BAND_STEPS = 64;
+export function bandGround(b, terrain, band, ex, onMap, nx = 256, ny = 256) {
+  const E = b.extent, S = bandSide(band), half = E / 2, w = (S - E) / 2, { zmin } = terrainGrid(terrain, E), g = terrainGrid(band, S), blend = BAND_BLEND * band.spacing;
+  const k = Math.max(2, Math.min(BAND_STEPS, Math.round(w / band.spacing))), step = w / k;
+  const lines = (n, s) => [...Array.from({ length: k }, (_, i) => -S / 2 + step * i), ...Array.from({ length: n + 1 }, (_, j) => -half + (E * j) / n), ...Array.from({ length: k + 1 }, (_, i) => half + step * i).slice(1)].map(v => v * s);
+  const xs = lines(nx, 1), ys = lines(ny, -1), NX = xs.length, NY = ys.length, H = new Float64Array(NX * NY);
+  const raw = (x, y) => { const z = g.sample(g.Z, x, y); return b.water != null && z <= b.water ? null : (z - zmin) * ex; };
+  const wet = b.water == null ? 0 : (b.water - zmin) * ex;
+  const at = (x, y) => {
+    const cx = Math.max(-half, Math.min(half, x)), cy = Math.max(-half, Math.min(half, y));
+    if (cx === x && cy === y) return onMap(x, y);
+    const z = raw(x, y);
+    if (z == null) return wet;
+    const f = Math.min(1, Math.hypot(x - cx, y - cy) / blend), u = 1 - f * f * (3 - 2 * f), z0 = u ? raw(cx, cy) : 0;
+    return z + (u ? (onMap(cx, cy) - (z0 ?? wet)) * u : 0);
+  };
+  for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) H[i * NX + j] = at(xs[j], ys[i]);
+  const find = (a, v, up) => { let l = 0, r = a.length - 2; while (l < r) { const m = (l + r + 1) >> 1; if (up ? a[m] <= v : a[m] >= v) l = m; else r = m - 1; } return l; };
+  const height = (x, y) => {
+    if (Math.abs(x) <= half && Math.abs(y) <= half) return onMap(x, y);
+    const X = Math.max(xs[0], Math.min(xs[NX - 1], x)), Y = Math.min(ys[0], Math.max(ys[NY - 1], y)), j = find(xs, X, true), i = find(ys, Y, false);
+    const u = (X - xs[j]) / (xs[j + 1] - xs[j]), v = (ys[i] - Y) / (ys[i] - ys[i + 1]), a = i * NX + j, c = a + NX; // u east, v south of the cell's north-west corner
+    return u + v <= 1 ? H[a] + u * (H[a + 1] - H[a]) + v * (H[c] - H[a]) : H[c + 1] + (1 - u) * (H[c] - H[c + 1]) + (1 - v) * (H[a + 1] - H[c + 1]);
+  };
+  const K = tiltKeep(E, band) / 2;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) {
+    if (Math.abs(Math.max(Math.abs(xs[j]), Math.abs(ys[i])) - K) > step) continue;
+    lo = Math.min(lo, H[i * NX + j]); hi = Math.max(hi, H[i * NX + j]);
+  }
+  return { S, keep: 2 * K, k, xs, ys, H, height, lo, hi };
+}
+
 // Near the map's edge the tilted view lowers its tilt before it slides (docs/adr/0036-tilt-lowers-before-it-slides.md).
 // This is the tilt, in radians, at which `cam` keeps to the map without moving: `o.a` where it already does, else the
 // highest tilt down to `o.floor` that does, else the floor, where tiltFit then slides it less than at `o.a`. A view too
@@ -1037,8 +1088,9 @@ export function terrainGrid(T, E) {
   return { Z: Float32Array.from(T.z, v => v || zmin), zmin, zmax, sample };
 }
 
-// Data problems as strings; empty means valid. Call after normalizeBattle.
-export function validate(b, terrain) {
+// Data problems as strings; empty means valid. Call after normalizeBattle. `band` is the battle's band.json, if it has
+// one: it must share the map's origin, which centres it on the map, and be wider than the map by two of its cells a side.
+export function validate(b, terrain, band = null) {
   const p = [];
   for (const k of ['id', 'name', 'date', 'place', 'origin', 'extent', 'start', 'end', 'sides', 'units']) if (b[k] == null) p.push(`missing ${k}`);
   if (p.length) return p;
@@ -1088,6 +1140,15 @@ export function validate(b, terrain) {
   if (terrain) {
     if (terrain.z.length !== terrain.cols * terrain.rows) p.push('terrain: z length does not match cols*rows');
     if (Math.abs(terrain.cols * terrain.spacing - b.extent) > 1) p.push(`terrain: covers ${terrain.cols * terrain.spacing} m but battle extent is ${b.extent} m`);
+  }
+  if (band) {
+    const o = band.origin, at = terrain?.origin ?? b.origin, S = bandSide(band);
+    if (![band.cols, band.rows].every(n => Number.isInteger(n) && n >= 2) || !(band.spacing > 0 && Number.isFinite(band.spacing))) p.push(`band: needs whole cols and rows of 2 or more and a spacing over 0 (${band.cols} by ${band.rows} at ${band.spacing} m)`);
+    else if (band.z?.length !== band.cols * band.rows) p.push('band: z length does not match cols*rows');
+    else if (!band.z.every(Number.isFinite)) p.push('band: z holds a value that is not a number');
+    if (band.cols !== band.rows) p.push(`band: ${band.cols} by ${band.rows} cells, not square`);
+    if (!o || !at || ![o.lat, o.lon, at.lat, at.lon].every(Number.isFinite) || Math.abs(o.lat - at.lat) > 1e-6 || Math.abs(o.lon - at.lon) > 1e-6) p.push(`band: origin ${o?.lat}, ${o?.lon} is not the map's ${at?.lat}, ${at?.lon}, so it is not centred on the map`);
+    if (!(S >= b.extent + 4 * band.spacing)) p.push(`band: covers ${S} m, not wider than the map's ${b.extent} m by two of its cells a side`);
   }
   return p;
 }

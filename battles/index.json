@@ -25,7 +25,8 @@
   "name": "Saratoga, 19 Sep – 8 Oct 1777",
   "date": "1777-09-19",
   "war": "American Revolutionary War",
-  "runtime": 682
+  "runtime": 682,
+  "band": true
  },
  {
   "id": "germantown",
@@ -109,7 +110,8 @@
   "name": "Lundy's Lane, 25 Jul 1814",
   "date": "1814-07-25",
   "war": "War of 1812",
-  "runtime": 747
+  "runtime": 747,
+  "band": true
  },
  {
   "id": "bladensburg",
@@ -179,7 +181,8 @@
   "name": "Gettysburg, 1–3 Jul 1863",
   "date": "1863-07-01",
   "war": "Civil War",
-  "runtime": 1368
+  "runtime": 1368,
+  "band": true
  },
  {
   "id": "chickamauga",
@@ -221,7 +224,8 @@
   "name": "The Somme, 1 Jul 1916",
   "date": "1916-07-01",
   "war": "World War I",
-  "runtime": 1341
+  "runtime": 1341,
+  "band": true
  },
  {
   "id": "cantigny",
@@ -312,7 +316,8 @@
   "name": "Bastogne, 18–26 Dec 1944",
   "date": "1944-12-18",
   "war": "World War II",
-  "runtime": 1161
+  "runtime": 1161,
+  "band": true
  },
  {
   "id": "iwo-jima",

@@ -201,6 +201,7 @@ export default {
   ring: ['rgba(242,238,226,0.95)', RED, 12],
   build,
   feature,
+  band: { relief: (f, sh) => P.hex(PAPER).map((v, i) => v * (0.65 + (0.35 * [255, 250, 238][i] * (0.82 + 0.2 * sh)) / 255)), water: WATER }, // immersive mode's band round the map: the paper under its faint relief, and water (ADR-0037)
   preview(b) { const ids = Object.keys(b.sides); ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1 ? { color: '#c3162b', light: '#e0707c', dark: '#5e0a14' } : { color: '#2a55a0', light: '#7090c8', dark: '#132a52' })); },
   surround(ctx, r, V) { // the sheet's margin and its neatline
     if (r.l <= 0 && r.t <= 0 && r.r >= V.W && r.b >= V.H) return;

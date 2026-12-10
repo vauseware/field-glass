@@ -6,4 +6,4 @@ cp index.html app.js sim.js splash.js themes.js sound.js favicon.svg apple-touch
 cp -R themes sounds dist/
 cp view3d.js dist/; cp -R vendor dist/ # immersive mode in 3D and three.js
 cp battles/index.json dist/battles/
-for d in battles/*/; do id=$(basename "$d"); mkdir dist/battles/$id; cp $d/battle.json $d/terrain.json dist/battles/$id/; if [ -d $d/audio ]; then cp -R $d/audio dist/battles/$id/; fi; done
+for d in battles/*/; do id=$(basename "$d"); mkdir dist/battles/$id; cp $d/battle.json $d/terrain.json dist/battles/$id/; if [ -f $d/band.json ]; then cp $d/band.json dist/battles/$id/; fi; if [ -d $d/audio ]; then cp -R $d/audio dist/battles/$id/; fi; done

@@ -8,6 +8,7 @@ import * as P from './paint.js';
 import * as M from './marks.js';
 
 export const INK = '#1e2a38', PAPER = '#eee9d8', BACK = '#9fb3bd';
+const LAND = [236, 230, 212]; // #ece6d4
 const COAST = '#e6c86a', SEA = '#f6f3ea';
 const CASLON = '"Cardo", Georgia, serif';
 
@@ -35,7 +36,7 @@ export function ground(b, T) {
   const dem = P.makeDem(b, T), L = P.layerSpace(b, dem), cv = P.canvas(L.size, L.size), g = cv.getContext('2d'), size = L.size;
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   // The land: near white, and washed yellow for a band above the water's level, as the chart tints its coast.
-  const fw = dem.water == null ? -1 : (dem.water - dem.zmin) / (dem.zmax - dem.zmin || 1), coast = P.hex(COAST), land = P.hex('#ece6d4');
+  const fw = dem.water == null ? -1 : (dem.water - dem.zmin) / (dem.zmax - dem.zmin || 1), coast = P.hex(COAST), land = LAND;
   g.drawImage(P.reliefCanvas(dem, f => (f < fw + 0.06 ? P.mix(coast, land, P.clamp((f - fw) / 0.06, 0, 1)) : land), { k0: 0.88, k1: 0.14 }), 0, 0, size, size);
   for (const poly of b.fields ?? []) { const p = L.pts(poly); g.fillStyle = 'rgba(236,222,180,0.35)'; P.polyPath(g, p); g.fill(); P.stroke(g, [...p, p[0]], INK, 0.7, 0.7, [5, 3]); }
   const iv = P.interval(dem, b.contourInterval ?? 3), hiv = Math.max(0.6, (dem.zmax - dem.zmin) / 30);
@@ -144,6 +145,7 @@ export default {
   ring: ['rgba(238,233,216,0.95)', '#b3331f', 12],
   build,
   feature,
+  band: { relief: (f, sh, fw) => (f < fw + 0.06 ? P.mix(P.hex(COAST), LAND, P.clamp((f - fw) / 0.06, 0, 1)) : LAND).map(v => v * (0.88 + 0.14 * sh)), water: SEA }, // immersive mode's band round the map: the chart's land, its coast wash and the sea (ADR-0037)
   preview(b) { const ids = Object.keys(b.sides); ids.forEach((id, i) => Object.assign(b.sides[id], i === ids.length - 1 ? { color: '#b3331f', light: '#d87a68', dark: '#5a150c' } : { color: '#27497f', light: '#6f8fc4', dark: '#12254a' })); },
   surround(ctx, r, V) { // the sheet, its graduated border, and the blue back beyond
     if (r.l <= 0 && r.t <= 0 && r.r >= V.W && r.b >= V.H) return;

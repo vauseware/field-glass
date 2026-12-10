@@ -109,7 +109,7 @@ async function loadBattle(id) {
   cam = { x: v.x, y: v.y, zoom: Math.min(W, H) / v.width }; framing = {};
   ui.follow.checked = ui.lapse.checked = true;
   clampCam();
-  const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,bench)?$/) ?? [];
+  const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, immersed, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,immersive)?(,bench)?$/) ?? [];
   seek(at ? parseTime(at) : b.startT);
   setPlaying(!!play); setDrawer(!play || !!outcome);
   if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
@@ -118,6 +118,10 @@ async function loadBattle(id) {
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
   voice.off = !!warp; // and never speak
+  if (immersed) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
+    setImmersive(true);
+    if (ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
+  }
   if (warp) { // five seconds of frames for screenshots, framed around the caption, with the card beside its unit
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
     step(0); updateHud();
@@ -129,7 +133,10 @@ async function loadBattle(id) {
     await document.fonts.ready; rects = null; capWeights = null;
     startOpening(); opening.e = opening.hold = 3.2; step(0); draw();
   }
-  if (bench) (await import('./tools/bench.js')).bench(skin.id, ctx, draw, buildMs); // per-frame draw cost; tools/bench.sh
+  if (bench) { // per-frame draw cost; tools/bench.sh. In the tilted view a frame is draw3d's, and it waits on WebGL too
+    const gl = v3 && tilt3 ? ui.map3d.getContext('webgl2') ?? ui.map3d.getContext('webgl') : null;
+    (await import('./tools/bench.js')).bench(gl ? `${skin.id} 3d` : skin.id, ctx, gl ? () => draw3d(1 / 60) : draw, buildMs, gl);
+  }
   location.hash = id;
 }
 
@@ -481,7 +488,10 @@ let v3 = null, ground = null, tilt3 = 0; // the view (false: no WebGL, or it is 
 const peaks = new WeakMap(); // an air feature => the highest ground it flies over, as the view's mesh has it
 async function build3d() {
   v3 = false;
-  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT, floor: FLOOR }); }
+  // A battle with a band of real ground round its map (index.json `band`, ADR-0037) loads it now: only the tilted view
+  // shows it. One that fails to load leaves the view as it is without one.
+  const band = list.find(e => e.id === B.id)?.band ? fetch(`battles/${B.id}/band.json`).then(r => r.json()).catch(() => null) : null;
+  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT, floor: FLOOR, band: await band }); }
   catch { ui.threeD.checked = false; ui.threeD.disabled = true; } // no WebGL here: immersive mode stays overhead
 }
 function draw3d(dt) {
@@ -1339,7 +1349,7 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
-  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030) and its tilt in degrees (ADR-0036)
+  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null, keep: v3 ? v3.keep : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030), its tilt in degrees (ADR-0036) and the side of the square it keeps to, the map or its band (ADR-0037)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,

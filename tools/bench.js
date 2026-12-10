@@ -3,14 +3,20 @@
 // 30- and 90-frame batches, which cancels the readback. Chrome drops recorded canvas work that a later opaque
 // full-canvas fill covers, so full-canvas fills are made a hair translucent here, or a batch would raster only its
 // last frame. lin = t90 / t30: 3.0 means every frame ran. The result is logged and sent to the server as GET /bench?r=.
-export async function bench(name, ctx, draw, buildMs) {
+// In immersive mode's tilted view (`,immersive`) `gl` is the view's WebGL context, and each batch reads a pixel of it too.
+export async function bench(name, ctx, draw, buildMs, gl = null) {
   const fill = ctx.fillRect.bind(ctx), cw = ctx.canvas.width, ch = ctx.canvas.height;
   ctx.fillRect = (x, y, w, h) => {
     const m = ctx.getTransform(), full = x * m.a + m.e <= 0 && y * m.d + m.f <= 0 && (x + w) * m.a + m.e >= cw && (y + h) * m.d + m.f >= ch;
     if (!full) return fill(x, y, w, h);
     const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.996; fill(x, y, w, h); ctx.globalAlpha = a;
   };
-  const batch = n => { const t0 = performance.now(); for (let i = 0; i < n; i++) draw(); ctx.getImageData(0, 0, 1, 1); return performance.now() - t0; };
+  const px = new Uint8Array(4), batch = n => {
+    const t0 = performance.now();
+    for (let i = 0; i < n; i++) draw();
+    ctx.getImageData(0, 0, 1, 1); gl?.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return performance.now() - t0;
+  };
   const slope = [], lin = [];
   batch(10);
   for (let k = 0; k < 7; k++) { const t30 = batch(30), t90 = batch(90); slope.push((t90 - t30) / 60); lin.push(t90 / t30); }

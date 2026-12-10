@@ -48,7 +48,7 @@ const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, FLOOR = 30
     if (tag !== 'before' && last.angle < FULL - 0.1 && last.angle > FLOOR + 0.1) ok(last.off < 5, `${id}: tilted ${last.angle.toFixed(1)}°, the camera shown is ${last.off.toFixed(1)} m from Follow's`);
     else console.log(`INFO ${id}: tilted ${last.angle.toFixed(1)}°, the camera shown is ${last.off.toFixed(1)} m from Follow's, ${last.zoom.toFixed(2)} times as close`);
     await p.evaluate(() => document.querySelector('#play').click()); await wait(400);
-    const E = (await (await fetch(`${base}battles/${id}/battle.json`)).json()).extent;
+    const E = (await p.evaluate(() => fg.three().keep)) ?? (await (await fetch(`${base}battles/${id}/battle.json`)).json()).extent; // the band's, with one (ADR-0037)
     const inside = await p.evaluate(E => {
       let m = Infinity;
       for (let i = 0; i <= 40; i++) for (const [x, y] of [[innerWidth * i / 40, 0], [innerWidth * i / 40, innerHeight], [0, innerHeight * i / 40], [innerWidth, innerHeight * i / 40]]) {
@@ -56,7 +56,7 @@ const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, FLOOR = 30
       }
       return m;
     }, E);
-    ok(inside > -1, `${id}: the map reaches every edge of the window (its border ${inside.toFixed(0)} m inside the map's edge)`);
+    ok(inside > -1, `${id}: the map, or its band, reaches every edge of the window (its border ${inside.toFixed(0)} m inside the edge)`);
     await p.screenshot({ path: `${dir}/immersive-edge-${id}-${tag}.png` });
   }
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);

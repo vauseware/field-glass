@@ -41,10 +41,11 @@ const treeStamps = () => [4.2, 4.9, 5.6, 6.3].map((r, i) => P.sprite(Math.ceil(r
   path(); s.strokeStyle = 'rgba(45,32,14,0.75)'; s.lineWidth = 0.6; s.stroke();
 }));
 
+const RELIEF = P.rampOf([[0, '#b0aa7e'], [0.45, '#cfc499'], [1, '#ebdfb6']]);
 function build(b, T, dpr) {
   const dem = P.makeDem(b, T), L = P.layerSpace(b, dem), cv = P.canvas(L.size, L.size), g = cv.getContext('2d'), size = L.size;
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  g.drawImage(P.reliefCanvas(dem, P.rampOf([[0, '#b0aa7e'], [0.45, '#cfc499'], [1, '#ebdfb6']]), { k0: 0.66, k1: 0.46 }), 0, 0, size, size);
+  g.drawImage(P.reliefCanvas(dem, RELIEF, { k0: 0.66, k1: 0.46 }), 0, 0, size, size);
   g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.32; // watercolour mottling, mean-neutral
   g.drawImage(P.noiseCanvas(750, 750, { cell: 48, seed: 11, octaves: 5, persist: 0.55 }), 0, 0, size, size);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
@@ -139,6 +140,7 @@ export default {
   ring: ['rgba(255,248,225,0.95)', '#8a2617', 12],
   build,
   feature,
+  band: { relief: (f, sh) => RELIEF(f).map(v => v * (0.66 + 0.46 * sh)), water: '#9fb4bd' }, // immersive mode's band round the map: the layer's relief and water (ADR-0037)
   surround(ctx, r, V) { // the sheet's margin, and a double neatline ruled round the plate
     if (r.l <= 0 && r.t <= 0 && r.r >= V.W && r.b >= V.H) return;
     ctx.fillStyle = '#ebdfc0';

@@ -273,6 +273,33 @@ export function bakeFeatures(g, b, L, feature, types, k = 1) {
   }
 }
 
+// Immersive mode's band of real ground round the map (docs/adr/0037-a-band-of-real-ground-round-the-map.md), one canvas
+// over the whole of band.json's square, north up, `size` px a side. It is plain relief in the skin's colours: its `band`
+// hook gives a cell's colour from its height as a share of the map's own range, its hillshade and the water level as the
+// same share, as the skin's layer colours the map, and the colour of the water at or below the battle's water level. Over that, the skin's own `feature`
+// draws the static lines of the battle's features that already run past the map's edge, at the width they have on the
+// map: the hook's `scale(b)`, where the skin bakes its features at a scale other than 1. Nothing else: the data has no woods, fields or towns out there (ADR-0001). The map's own square is drawn too, but
+// the view never shows it. view3d.js fades the band to the skin's paper at its outer edge.
+export function bandLayer(b, terrain, band, skin, size = 2048) {
+  const E = b.extent, S = band.cols * band.spacing, map = terrainGrid(terrain, E), dem = makeDem({ ...b, extent: S }, band), look = skin.band;
+  const range = map.zmax - map.zmin || 1, fw = b.water == null ? -1 : (b.water - map.zmin) / range;
+  const { cols, rows, Z, shade } = dem, cells = canvas(cols, rows), cg = cells.getContext('2d'), img = cg.createImageData(cols, rows), wet = hex(look.water);
+  for (let i = 0; i < cols * rows; i++) {
+    const col = b.water != null && Z[i] <= b.water ? wet : look.relief(clamp((Z[i] - map.zmin) / range, 0, 1), shade[i], fw);
+    for (let ch = 0; ch < 3; ch++) img.data[i * 4 + ch] = col[ch];
+    img.data[i * 4 + 3] = 255;
+  }
+  cg.putImageData(img, 0, 0);
+  const c = canvas(size, size), g = c.getContext('2d'), pxm = size / S, k = (pxm / layerSpace(b, { spacing: 1 }).pxm) * (look.scale?.(b) ?? 1), half = E / 2;
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(cells, 0, 0, size, size);
+  for (const f of b.features ?? []) {
+    if (!isStatic(f) || !f.pts?.some(([x, y]) => Math.abs(x) > half || Math.abs(y) > half)) continue;
+    skin.feature(g, f.type, densify(f.pts.map(([x, y]) => [(x + S / 2) * pxm, (S / 2 - y) * pxm]), 2 * k), k, false);
+  }
+  return c;
+}
+
 // ---------- sprites and sheets ----------
 
 // Seeded value noise rendered by upscaling small random canvases: smooth fBm for paper, mottling, photo grain.
