@@ -100,7 +100,7 @@ export function markBattle(id) {
     if (!line) return line;
     const { marks, fallbacks } = pair(events[i].narration || events[i].text, line.seconds, pauses(`${dir}/audio/${line.file}`));
     if (fallbacks) fell.push(`${id} ${i + 1}. ${events[i].title}: ${fallbacks} of ${marks.length - 1} breaks by characters`);
-    return { file: line.file, seconds: line.seconds, marks };
+    return { file: line.file, seconds: line.seconds, marks, ...(line.cues ? { cues: line.cues } : {}) }; // the cue moments are tools/narration-cues.mjs's
   });
   writeFileSync(`${dir}/audio/manifest.json`, JSON.stringify(manifest, null, 1) + '\n');
   return { lines: manifest.chapters.filter(Boolean).length, fell };

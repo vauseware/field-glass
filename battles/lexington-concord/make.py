@@ -397,7 +397,7 @@ for i, id in enumerate(("acton", "concord", "bridge_cos")):
 at("laurie", "09:29", state="firing"); at("laurie", "09:33", state="retreat")
 for id in ("acton", "concord", "bridge_cos"): at(id, "09:30", state="firing"); at(id, "09:34", state="line")
 LOSSES += [("laurie", "09:31", 12), ("acton", "09:31", 4), ("concord", "09:31", 1), ("bridge_cos", "09:32", 1)]
-go("laurie", "09:34", "09:48", road('bridge', BR, WR)[:-1] + [off(WR, 80, 260)], 0, "line", "retreat")
+go("laurie", "09:34", "09:48", road('bridge', last("laurie"), WR)[1:-1] + [off(WR, 80, 260)], 0, "line", "retreat")  # from where they stand, east of the bridge: never back toward it
 for i, id in enumerate(("acton", "concord", "bridge_cos")):
     go(id, plus("09:36", i), plus("09:44", i), [BR, off(BR, 180 + 70 * i, 120 + 60 * i)], 200, "line", "column")
 # Parsons comes back from the Barrett farm over the bridge, unmolested, and into the centre.
@@ -421,7 +421,7 @@ for id, lag, side, state in (("grenadiers", 0, 0, "column"), ("pole", 1, -110, "
     approach(id, mitred([p for p, _ in dense(CONCORD_RD, RET)], side)[0] if side else RET[0][0], plus("12:03", lag), state)
     timed(id, CONCORD_RD, RET, lag, side, state, face="out")
     go(id, plus("14:29", lag + 1), plus("14:46", lag), road('menotomy', GR, PERCY_LINE)[1:] + [REST[id]], 270, "line", "column")
-MARKS += [("grenadiers", "12:29", "firing"), ("grenadiers", "12:34", "column"), ("grenadiers", "13:25", "firing"), ("grenadiers", "13:32", "column"),
+MARKS += [("grenadiers", "12:28", "firing"), ("grenadiers", "12:34", "column"), ("grenadiers", "13:25", "firing"), ("grenadiers", "13:32", "column"),
           ("grenadiers", "14:03", "firing"), ("grenadiers", "14:11", "column")]
 LOSSES += [("parsons", "12:33", 10), ("grenadiers", "12:32", 10), ("pole", "13:00", 6), ("laurie", "13:28", 6), ("pole", "13:30", 8), ("grenadiers", "13:29", 25),
            ("parsons", "13:31", 8), ("grenadiers", "13:53", 10), ("parsons", "13:56", 7), ("pole", "14:01", 6), ("grenadiers", "14:08", 18), ("laurie", "14:12", 9)]
@@ -436,7 +436,7 @@ for i, id in enumerate(("acton", "concord", "bridge_cos")):
 appear("reading", "11:30", (-7900, 8200), "column", h=190); move("reading", "11:31", [(-8000, 7000), off(ME, 160, 260)], 190)
 appear("sudbury", "11:45", (-7600, 2700), "column", h=0); move("sudbury", "11:46", [(-7200, 3900), off(P['brooks'], -120, -260)], 10)
 appear("woburn", "11:50", (-5600, 7900), "column", h=190); move("woburn", "11:51", [(-5900, 6400), off(P['grave_angle'], 60, 230)], 190)
-for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:28", state="firing"); at(id, "12:34", state="skirmish")
+for id in ("acton", "concord", "bridge_cos", "reading"): at(id, "12:29", state="firing"); at(id, "12:34", state="skirmish")  # the regulars' volley is first (12:28), then the answer
 at("sudbury", "12:56", state="firing"); at("sudbury", "13:02", state="skirmish"); at("woburn", "13:23", state="firing"); at("woburn", "13:31", state="skirmish")
 # Lexington's company: from where it gathered after the morning back up the road to the slope above it.
 move("lexington", "12:35", [off(GR, -1300, 300), off(P["revenge"], 30, 120)], 190)
@@ -481,7 +481,7 @@ for id, lag in (("grenadiers", 0), ("laurie", 3), ("pole", 5), ("parsons", 7), (
     approach(id, HOME[0][0], plus("15:15", lag))
     timed(id, EAST, HOME, lag)
     go(id, plus("19:07", lag), plus("19:14", lag), [dry(off(P['bunker'], *BUNKER_SPOT[id]))], 300, "line", "column")
-MARKS += [("guns", "16:50", "firing"), ("guns", "16:59", "column"), ("r23", "16:40", "firing"), ("r23", "17:10", "column"), ("marines", "17:55", "firing"), ("marines", "18:15", "column")]
+MARKS += [("guns", "16:50", "firing"), ("guns", "16:59", "column"), ("guns", "18:47", "firing"), ("guns", "18:53", "column"), ("r23", "16:40", "firing"), ("r23", "17:10", "column"), ("marines", "17:55", "firing"), ("marines", "18:15", "column")]
 LOSSES += [("r4", "16:45", 10), ("r47", "16:49", 20), ("marines", "16:57", 25), ("guns", "17:01", 3), ("r23", "17:13", 20), ("r47", "17:40", 15),
            ("r4", "17:55", 10), ("marines", "18:05", 20), ("r23", "18:12", 15)]
 
@@ -588,9 +588,77 @@ NARRATION = {
     "The turn for Charlestown": "Between five and six the column crossed into Cambridge. Percy would not risk the Great Bridge, which might be broken down, or have to be forced; and where the roads parted, he took the left, by Beech Street. The planks of the bridge were up, and its far end held.",
     "Charlestown Neck": "The sun set at a quarter to seven; and along the foot of Prospect Hill, Percy turned his guns upon the pursuers once more. About seven the column crossed Charlestown Neck, and drew up upon the heights above it. Smith's companies had done their work at Concord, and were come back. But they had fought for the road the whole way from Meriam's Corner; and they came in behind Percy's guns.",
 }
+# Cues (ADR-0038): words of a chapter's line tied to a moment of the battle, a sound, or both, in the order they are
+# spoken. `at` is the words; the cue's moment is the first of them. `t` is the time of the action they name, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard and `take` is the
+# library take that stands in for it until Dave auditions it; a sound with no take is on the search list. The volleys
+# are the library's black-powder musketry; volley-6 and volley-7 are Civil War rifle-muskets standing in for flintlocks.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The bottom of the Common": [cue("crossed the Back Bay", "18 22:05", "laurie")],
+    "The march from Lechmere Point": [cue("began their march", "02:00", "laurie")],
+    "Pitcairn goes ahead": [cue("sent Major Pitcairn ahead", "03:12:39", "laurie", "column")],
+    "Lexington Green": [
+        cue("and came on", "04:58", "laurie", "column"),
+        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-1"),
+        cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="volley-4"),
+        cue("eight Lexington men", "05:01", "lexington", "rout")],
+    "On to Concord": [
+        cue("fired a volley", unit="grenadiers", sound="a victory volley by the whole column", take="volley-5"),
+        cue("gave a huzza", unit="grenadiers", sound="three cheers from several hundred men, far off"),
+        cue("marched on toward Concord", "05:20", "laurie", "column")],
+    "Concord": [
+        cue("the fifes and drums", sound="fifes and drums on the march, two bands some way apart"),
+        cue("over the North Bridge", "07:24:30", "concord")],
+    "The bridges and the Barrett farm": [
+        cue("where they burned", "08:08:58", "parsons", "line"),
+        cue("came down from Punkatasset", "08:48", "bridge_cos", "column"),
+        cue("came in", "09:05:25", "acton", "line")],
+    "The North Bridge": [
+        cue("formed a column", "09:21", "acton", "column"),
+        cue("fired", "09:29", "laurie", "firing", sound="the regulars' volley at the bridge", take="volley-4"),
+        cue("Fire, for God's sake", "09:30", "acton", "firing"),
+        cue("Three regulars were killed", unit="acton", sound="the militia's volley from the causeway", take="volley-5"),
+        cue("broke back toward the town", "09:33", "laurie", "retreat", sound="about a hundred men running back along a road, on foot")],
+    "Parsons comes back": [
+        cue("took post behind a wall", "09:44", "acton", "line"),
+        cue("came back from the Barrett farm", "10:05", "parsons", "column"),
+        cue("unmolested", "10:37:02", "parsons")],
+    "Meriam's Corner": [
+        cue("fired a volley that went high", "12:28", "grenadiers", "firing", sound="a volley from the regulars' flank guard", take="volley-6"),
+        cue("the militia's answer", "12:29", "reading", "firing", sound="the militia's volley from behind walls and houses", take="volley-7"),
+        cue("a running fight", unit="reading", sound="scattered musket shots along a road", take="scatter-3")],
+    "Brooks Hill": [cue("met the column", "12:56", "sudbury", "firing", sound="militia musketry from a hillside", take="volley-5")],
+    "Elm Brook Hill": [
+        cue("caught", "13:23", "woburn", "firing", sound="a volley out of the woods", take="volley-7"),
+        cue("between two fires", "13:25", "grenadiers", "firing", sound="the column firing back from the road", take="volley-4"),
+        cue("killed upon the spot", "13:29", "grenadiers")],
+    "Parker's Revenge": [
+        cue("fired a heavy volley", "13:49", "lexington", "firing", sound="a heavy volley from one company", take="volley-6"),
+        cue("to a wooded rise", "13:55", "lexington", "retreat")],
+    "The Bluff and Fiske Hill": [
+        cue("the fire grew furious", "14:03", "grenadiers", "firing", sound="heavy, ragged musketry on both sides of a road", take="volley-5"),
+        cue("shot through the leg", unit="grenadiers", sound="a single musket shot", take="scatter-2")],
+    "Percy at Lexington": [
+        cue("opened his guns", "14:22", "guns", "firing", sound="a six-pounder field gun firing", take="gun-6"),
+        cue("came in behind the line", "14:30", "grenadiers", "column")],
+    "The road to Menotomy": [
+        cue("sent the grenadiers", "15:15", "grenadiers", "column"),
+        cue("followed them out of Lexington", "15:20:52", "woburn", "firing", sound="scattered musket shots behind a column", take="scatter-3")],
+    "Menotomy": [
+        cue("caught men of Danvers", "16:40", "essex", "firing", sound="close musketry round a house", take="volley-7"),
+        cue("died within", "16:52", "essex", "rout")],
+    "Charlestown Neck": [
+        cue("turned his guns", "18:47", "guns", "firing", sound="a six-pounder field gun firing", take="gun-4"),
+        cue("crossed Charlestown Neck", "18:57", "grenadiers"),
+        cue("drew up upon the heights", "19:07", "grenadiers")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 events = [dict(t=fmt(sec(t)), title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=sp, **({"when": w} if w else {})) for t, a, b, at_, v, sp, w in CHAPTERS]
+               at=list(at_), view=v, speed=sp, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, sp, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s_ = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s_ // 3600), int(s_ // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

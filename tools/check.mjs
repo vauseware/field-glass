@@ -2,13 +2,14 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
+import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { airGround, inZone } from '../sim.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
@@ -236,6 +237,44 @@ assert.deepEqual(paginate('The first line holds here. The second line follows it
 const long = 'The brigade crossed the creek under fire and went on up the slope; the guns on the ridge tore it apart. They fell back.';
 assert.deepEqual(paginate(long, fit60), ['The brigade crossed the creek under fire and went on up the slope;', 'the guns on the ridge tore it apart. They fell back.'], 'a sentence too long breaks after its semicolon');
 assert.ok(paginate('A sentence that runs well past sixty characters with no semicolon at all in it. Short.', fit60).length === 2, 'a clause too long keeps a page to itself');
+{ // the clock follows the voice (ADR-0038): a cue ties words of a line to a moment of the battle
+  const said = 'They came on. The regulars fired. "Fire, for God\'s sake, fire!"';
+  assert.equal(cuePlace(said, 'fired'), said.indexOf('fired'), 'a cue stands where its words do');
+  assert.equal(cuePlace(said, 'fire'), said.lastIndexOf('fire'), 'whole words only: "fire" is not the start of "fired", and case counts');
+  assert.equal(cuePlace(said, 'Fire, for God'), said.indexOf('Fire,'), 'a cue may open inside a quotation');
+  assert.equal(cuePlace('A shot, then a shot.', 'shot'), -1, 'words that come twice name no one moment');
+  assert.equal(cuePlace(said, 'retired'), -1, 'words the line does not have');
+  const cued = { cues: [{ at: 'a', t: 5 }, { at: 'b', sound: 'x' }, { at: 'c', t: 9 }] };
+  assert.deepEqual(anchors(cued, { cues: [{ at: 'a', s: 1 }, { at: 'b', s: 2 }, { at: 'c', s: 3 }] }), [{ s: 1, t: 5 }, { s: 3, t: 9 }], 'the anchors are the cues with a time and a moment');
+  assert.deepEqual(anchors(cued, { cues: [{ at: 'a', s: 1 }, { at: 'b', s: 2 }, { at: 'other', s: 3 }] }), [{ s: 1, t: 5 }], 'a moment for other words is not used');
+  assert.deepEqual(anchors(cued, { seconds: 9 }), [], 'no moments, no anchors');
+  const as = [{ s: 10, t: 600 }, { s: 20, t: 600 }, { s: 30, t: 900 }];
+  assert.deepEqual(followRate(as, 0, 0), [60, 600], 'the clock runs to reach the anchor as its words are spoken');
+  assert.deepEqual(followRate(as, 10, 600), [0, 600], 'there already: it waits for the words');
+  assert.deepEqual(followRate(as, 20, 600), [30, 900], 'then on to the next anchor');
+  assert.equal(followRate(as, 30, 900), null, 'no anchor ahead: the chapter keeps its own pace');
+  const fb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
+    events: [{ t: '07:00', at: [0, 0], view: 400, narration: 'One. Two fired. Three ran.', cues: [{ at: 'fired', t: '07:10' }, { at: 'ran', t: '07:12' }] }, { t: '08:00', at: [0, 0], view: 400 }] });
+  const fl = [{ seconds: 30, cues: [{ at: 'fired', s: 10 }, { at: 'ran', s: 25 }] }, null], [f1, f2] = cueSheet(fb, fl), [w1] = cueSheet(fb, fl, false);
+  assert.ok(Math.abs(f1.late) < 0.1 && Math.abs(f2.late) < 0.1, `each action starts as its words are spoken (${f1.late.toFixed(2)} s, ${f2.late.toFixed(2)} s)`);
+  assert.ok(Math.abs(f1.pace - 6) < 0.1 && Math.abs(f2.pace - 0.8) < 0.1, `the clock runs at 6 times the chapter's speed to the first, then at 0.8 (${f1.pace.toFixed(2)}, ${f2.pace.toFixed(2)})`);
+  assert.ok(w1.late > 20, `at the chapter's own pace the action comes long after the words (${w1.late.toFixed(1)} s)`);
+  assert.ok(chapterSeconds(fb, 1 / 30, fb.endT, fl)[0] < chapterSeconds(fb, 1 / 30, fb.endT, [30, null])[0], 'the chapter is shorter on screen when the clock has run ahead to keep up');
+  const cueErr = (cues, ...want) => assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '09:00', sides: { a: {} },
+    units: [{ id: 'm', side: 'a', name: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:05', x: 0, y: 0, state: 'line' }, { t: '07:10', x: 0, y: 0, state: 'firing' }, { t: '09:00', x: 0, y: 0, state: 'line' }] }],
+    events: [{ t: '07:00', title: 'One', text: 't', narration: 'They came on. The regulars fired. Then they ran.', at: [0, 0], view: 400, cues }, { t: '08:00', title: 'Two', text: 't', at: [0, 0], view: 400 }] })), want, want.join('; ') || 'well-formed cues');
+  cueErr([{ at: 'came on', t: '07:06', unit: 'm', state: 'line' }, { at: 'fired', t: '07:10', unit: 'm', state: 'firing', sound: 'a volley', take: 'flintlock/volley-4.m4a' }, { at: 'ran', sound: 'men running' }]);
+  cueErr([{ at: 'charged', t: '07:10' }], 'event "One" cue "charged": its words must stand once in the chapter\'s line, as whole words');
+  cueErr([{ at: 'fired', t: '07:10' }, { at: 'came on', t: '07:12' }], 'event "One" cue "came on": cues go in the order their words are spoken');
+  cueErr([{ at: 'came on', t: '07:12' }, { at: 'fired', t: '07:10' }], 'event "One" cue "fired": its time is before the cue ahead of it, so the clock cannot follow the voice');
+  cueErr([{ at: 'fired', t: '08:10' }], 'event "One" cue "fired": its time is outside the chapter');
+  cueErr([{ at: 'fired' }], 'event "One" cue "fired": needs a time (t), a sound, or both');
+  cueErr([{ at: 'fired', take: 'flintlock/volley-4.m4a' }], 'event "One" cue "fired": needs a time (t), a sound, or both', 'event "One" cue "fired": a take needs the sound it stands for');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'volley-4' }], 'event "One" cue "fired": take must be "<era or common>/<file>.m4a"');
+  cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
+  cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
+  cueErr([{ at: 'fired', t: '07:10', unit: 'x' }], 'event "One" cue "fired": unknown unit x');
+}
 { // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
   const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });
   assert.deepEqual(chapterSeconds(lb).map(Math.round), [40, 20], 'the ten minutes before the first chapter are counted in its time on screen');
@@ -790,6 +829,7 @@ for (const entry of index) {
   if (band && statSync(`${dir}/band.json`).size >= 1e6) problems.push('band.json is 1 MB or more: fetch it with fewer cells');
   if (band) entry.band = true; else delete entry.band; // the page loads band.json only for a battle that has one
   problems.push(...checkNarration(dir, raw, entry.war));
+  if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)
   const skin = themeFor(raw);
   if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
   if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
@@ -799,7 +839,7 @@ for (const entry of index) {
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
   const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;
-  entry.runtime = playTime(battle, manifest?.chapters.map(c => c.seconds)); // shown on the start screen, with the hurry after each line; kept here so the page need not load every battle
+  entry.runtime = playTime(battle, manifest?.chapters); // shown on the start screen, with the hurry after each line and the clock following the voice; kept here so the page need not load every battle
 }
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');

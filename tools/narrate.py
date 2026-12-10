@@ -112,6 +112,9 @@ def narrate(config, war, battle_id, dry_run, force, over):
                 "chapters": [{"file": f, "seconds": seconds(audio / f)} for f in files]}
     (audio / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     subprocess.run(["npm", "run", "--silent", "marks:narration", "--", battle_id], cwd=ROOT, check=True)  # the caption strip's page turns
+    if any(e.get("cues") for e in battle["events"]):  # the second each cue is spoken at (ADR-0038); it needs whisper-cli, so a failure is reported, not fatal
+        if subprocess.run(["npm", "run", "--silent", "cues:narration", "--", battle_id], cwd=ROOT).returncode:
+            print(f"  ! {battle_id}: the cue moments were not written; run npm run cues:narration -- {battle_id}")
     for stale in set(p.name for p in audio.glob("*.m4a")) - set(files):
         (audio / stale).unlink()
         print(f"  removed {stale}")

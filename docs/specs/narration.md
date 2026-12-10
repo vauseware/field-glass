@@ -381,6 +381,19 @@ three quarters is a guess: Dave judges it on the four narrated battles, and the 
 At a chapter's end the clock still holds for whatever is left of the line. After the fit check
 that is the closing chapter only.
 
+### While the line is read, at story pace: the clock follows the voice
+
+A line tells its chapter at its own pace, not the map's. Measured on Lexington and Concord on 2026-12-10, the action
+of a phrase came up to 22.5 seconds after the words and up to 20.5 seconds before them. So a chapter may carry `cues`
+(ADR-0038). Each cue ties words of the line to the battle time of the action they name. While the line is read, the
+clock runs so that it reaches each such time as the words are spoken, and waits for the words when it is there first.
+`npm run cues:narration` finds the second each cue is spoken at and writes it into the audio manifest, and
+`npm run audit:sync` prints the cue sheet. `npm run check` fails a cue whose action is more than `audit.maxSync`
+seconds from its words, or that needs the clock at more than `audit.maxFollow` times the chapter's speed. A cue may
+also name a sound and the library take that plays for it (docs/specs/battle-sound.md).
+
+Only Lexington and Concord has cues so far. It is the pilot: Dave reviews it before the other battles get theirs.
+
 ### After the line, at story pace: the clock hurries
 
 Most chapters last much longer than their lines. Measured on 2026-12-09 over the 955 lines of 47

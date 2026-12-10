@@ -10,6 +10,12 @@
     10.99,
     13.18,
     19.23
+   ],
+   "cues": [
+    {
+     "at": "crossed the Back Bay",
+     "s": 21.81
+    }
    ]
   },
   {
@@ -18,6 +24,12 @@
    "marks": [
     0,
     10.28
+   ],
+   "cues": [
+    {
+     "at": "began their march",
+     "s": 11.01
+    }
    ]
   },
   {
@@ -26,6 +38,12 @@
    "marks": [
     0,
     3.96
+   ],
+   "cues": [
+    {
+     "at": "sent Major Pitcairn ahead",
+     "s": 4.38
+    }
    ]
   },
   {
@@ -36,6 +54,24 @@
     11.77,
     16.34,
     20.64
+   ],
+   "cues": [
+    {
+     "at": "and came on",
+     "s": 14.76
+    },
+    {
+     "at": "shot went off",
+     "s": 17.75
+    },
+    {
+     "at": "In less than three minutes",
+     "s": 20.66
+    },
+    {
+     "at": "eight Lexington men",
+     "s": 22.24
+    }
    ]
   },
   {
@@ -44,6 +80,20 @@
    "marks": [
     0,
     2.55
+   ],
+   "cues": [
+    {
+     "at": "fired a volley",
+     "s": 3.36
+    },
+    {
+     "at": "gave a huzza",
+     "s": 4.96
+    },
+    {
+     "at": "marched on toward Concord",
+     "s": 7.06
+    }
    ]
   },
   {
@@ -52,6 +102,16 @@
    "marks": [
     0,
     6.97
+   ],
+   "cues": [
+    {
+     "at": "the fifes and drums",
+     "s": 3.7
+    },
+    {
+     "at": "over the North Bridge",
+     "s": 10.53
+    }
    ]
   },
   {
@@ -63,6 +123,20 @@
     16.6,
     23.58,
     26.25
+   ],
+   "cues": [
+    {
+     "at": "where they burned",
+     "s": 11.4
+    },
+    {
+     "at": "came down from Punkatasset",
+     "s": 27.25
+    },
+    {
+     "at": "came in",
+     "s": 31.66
+    }
    ]
   },
   {
@@ -75,6 +149,28 @@
     20.11,
     22.09,
     30.15
+   ],
+   "cues": [
+    {
+     "at": "formed a column",
+     "s": 7.32
+    },
+    {
+     "at": "fired",
+     "s": 21.48
+    },
+    {
+     "at": "Fire, for God's sake",
+     "s": 26.84
+    },
+    {
+     "at": "Three regulars were killed",
+     "s": 30.32
+    },
+    {
+     "at": "broke back toward the town",
+     "s": 36.87
+    }
    ]
   },
   {
@@ -84,6 +180,20 @@
     0,
     5.92,
     11.79
+   ],
+   "cues": [
+    {
+     "at": "took post behind a wall",
+     "s": 2.74
+    },
+    {
+     "at": "came back from the Barrett farm",
+     "s": 7.39
+    },
+    {
+     "at": "unmolested",
+     "s": 10.24
+    }
    ]
   },
   {
@@ -94,6 +204,20 @@
     9.32,
     18.37,
     28.47
+   ],
+   "cues": [
+    {
+     "at": "fired a volley that went high",
+     "s": 23.07
+    },
+    {
+     "at": "the militia's answer",
+     "s": 25.24
+    },
+    {
+     "at": "a running fight",
+     "s": 34.12
+    }
    ]
   },
   {
@@ -102,6 +226,12 @@
    "marks": [
     0,
     9.81
+   ],
+   "cues": [
+    {
+     "at": "met the column",
+     "s": 4.28
+    }
    ]
   },
   {
@@ -112,6 +242,20 @@
     7.12,
     15.4,
     18.87
+   ],
+   "cues": [
+    {
+     "at": "caught",
+     "s": 10.75
+    },
+    {
+     "at": "between two fires",
+     "s": 13.28
+    },
+    {
+     "at": "killed upon the spot",
+     "s": 17.34
+    }
    ]
   },
   {
@@ -120,6 +264,16 @@
    "marks": [
     0,
     4.63
+   ],
+   "cues": [
+    {
+     "at": "fired a heavy volley",
+     "s": 6.78
+    },
+    {
+     "at": "to a wooded rise",
+     "s": 10.11
+    }
    ]
   },
   {
@@ -130,6 +284,16 @@
     5.98,
     8.37,
     12.95
+   ],
+   "cues": [
+    {
+     "at": "the fire grew furious",
+     "s": 3.74
+    },
+    {
+     "at": "shot through the leg",
+     "s": 6.81
+    }
    ]
   },
   {
@@ -140,6 +304,16 @@
     3.98,
     15.11,
     17.88
+   ],
+   "cues": [
+    {
+     "at": "opened his guns",
+     "s": 12.31
+    },
+    {
+     "at": "came in behind the line",
+     "s": 18.54
+    }
    ]
   },
   {
@@ -149,6 +323,16 @@
     0,
     4.62,
     12.83
+   ],
+   "cues": [
+    {
+     "at": "sent the grenadiers",
+     "s": 4.8
+    },
+    {
+     "at": "followed them out of Lexington",
+     "s": 17.26
+    }
    ]
   },
   {
@@ -159,6 +343,16 @@
     10.45,
     14.38,
     20.06
+   ],
+   "cues": [
+    {
+     "at": "caught men of Danvers",
+     "s": 13.04
+    },
+    {
+     "at": "died within",
+     "s": 18.73
+    }
    ]
   },
   {
@@ -178,6 +372,20 @@
     9.19,
     15.17,
     19.59
+   ],
+   "cues": [
+    {
+     "at": "turned his guns",
+     "s": 5.43
+    },
+    {
+     "at": "crossed Charlestown Neck",
+     "s": 10.97
+    },
+    {
+     "at": "drew up upon the heights",
+     "s": 12.95
+    }
    ]
   }
  ]

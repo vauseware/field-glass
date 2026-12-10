@@ -1548,17 +1548,11 @@
      "t": "1775-04-19 09:34",
      "x": -10345,
      "y": 6916,
-     "h": 285,
+     "h": 183,
      "state": "retreat"
     },
     {
-     "t": "1775-04-19 09:35:45",
-     "x": -10455,
-     "y": 6946,
-     "h": 172
-    },
-    {
-     "t": "1775-04-19 09:44:21",
+     "t": "1775-04-19 09:43:39",
      "x": -10373,
      "y": 6390,
      "h": 141
@@ -3633,9 +3627,9 @@
      "h": 92
     },
     {
-     "t": "1775-04-19 12:29",
-     "x": -8328,
-     "y": 5890,
+     "t": "1775-04-19 12:28",
+     "x": -8404,
+     "y": 5894,
      "state": "firing"
     },
     {
@@ -5875,10 +5869,22 @@
      "state": "column"
     },
     {
+     "t": "1775-04-19 18:47",
+     "x": 10859,
+     "y": -2952,
+     "state": "firing"
+    },
+    {
      "t": "1775-04-19 18:51:27",
      "x": 11162,
      "y": -2905,
      "h": 66
+    },
+    {
+     "t": "1775-04-19 18:53",
+     "x": 11260,
+     "y": -2862,
+     "state": "column"
     },
     {
      "t": "1775-04-19 19:00:36",
@@ -6181,7 +6187,7 @@
      "state": "line"
     },
     {
-     "t": "1775-04-19 12:28",
+     "t": "1775-04-19 12:29",
      "x": -8512,
      "y": 6117,
      "state": "firing"
@@ -6428,7 +6434,7 @@
      "state": "line"
     },
     {
-     "t": "1775-04-19 12:28",
+     "t": "1775-04-19 12:29",
      "x": -8402,
      "y": 6147,
      "state": "firing"
@@ -6705,7 +6711,7 @@
      "state": "line"
     },
     {
-     "t": "1775-04-19 12:28",
+     "t": "1775-04-19 12:29",
      "x": -8292,
      "y": 6177,
      "state": "firing"
@@ -6841,7 +6847,7 @@
      "state": "line"
     },
     {
-     "t": "1775-04-19 12:28",
+     "t": "1775-04-19 12:29",
      "x": -8092,
      "y": 6147,
      "state": "firing"
@@ -7894,7 +7900,14 @@
    ],
    "view": 4000,
    "speed": 120,
-   "when": "between 10 and 11 PM"
+   "when": "between 10 and 11 PM",
+   "cues": [
+    {
+     "at": "crossed the Back Bay",
+     "t": "1775-04-18 22:05",
+     "unit": "laurie"
+    }
+   ]
   },
   {
    "t": "1775-04-19 02:00",
@@ -7907,7 +7920,14 @@
    ],
    "view": 6000,
    "speed": 120,
-   "when": "2 o'clock"
+   "when": "2 o'clock",
+   "cues": [
+    {
+     "at": "began their march",
+     "t": "1775-04-19 02:00",
+     "unit": "laurie"
+    }
+   ]
   },
   {
    "t": "1775-04-19 03:10",
@@ -7920,7 +7940,15 @@
    ],
    "view": 5000,
    "speed": 120,
-   "when": "about 3 AM"
+   "when": "about 3 AM",
+   "cues": [
+    {
+     "at": "sent Major Pitcairn ahead",
+     "t": "1775-04-19 03:12:39",
+     "unit": "laurie",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1775-04-19 04:56",
@@ -7933,7 +7961,33 @@
    ],
    "view": 1200,
    "speed": 10,
-   "when": "about 5 AM"
+   "when": "about 5 AM",
+   "cues": [
+    {
+     "at": "and came on",
+     "t": "1775-04-19 04:58",
+     "unit": "laurie",
+     "state": "column"
+    },
+    {
+     "at": "shot went off",
+     "t": "1775-04-19 05:00",
+     "sound": "a single musket shot, from no one knows where",
+     "take": "flintlock/scatter-1.m4a"
+    },
+    {
+     "at": "In less than three minutes",
+     "unit": "laurie",
+     "sound": "the light infantry's volleys on the Green",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "eight Lexington men",
+     "t": "1775-04-19 05:01",
+     "unit": "lexington",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "1775-04-19 05:10",
@@ -7945,7 +7999,26 @@
     4919
    ],
    "view": 5000,
-   "speed": 120
+   "speed": 120,
+   "cues": [
+    {
+     "at": "fired a volley",
+     "unit": "grenadiers",
+     "sound": "a victory volley by the whole column",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "gave a huzza",
+     "unit": "grenadiers",
+     "sound": "three cheers from several hundred men, far off"
+    },
+    {
+     "at": "marched on toward Concord",
+     "t": "1775-04-19 05:20",
+     "unit": "laurie",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1775-04-19 07:15",
@@ -7958,7 +8031,18 @@
    ],
    "view": 3200,
    "speed": 60,
-   "when": "between 7 and 8"
+   "when": "between 7 and 8",
+   "cues": [
+    {
+     "at": "the fifes and drums",
+     "sound": "fifes and drums on the march, two bands some way apart"
+    },
+    {
+     "at": "over the North Bridge",
+     "t": "1775-04-19 07:24:30",
+     "unit": "concord"
+    }
+   ]
   },
   {
    "t": "1775-04-19 07:45",
@@ -7971,7 +8055,27 @@
    ],
    "view": 4600,
    "speed": 60,
-   "when": "half past 7"
+   "when": "half past 7",
+   "cues": [
+    {
+     "at": "where they burned",
+     "t": "1775-04-19 08:08:58",
+     "unit": "parsons",
+     "state": "line"
+    },
+    {
+     "at": "came down from Punkatasset",
+     "t": "1775-04-19 08:48",
+     "unit": "bridge_cos",
+     "state": "column"
+    },
+    {
+     "at": "came in",
+     "t": "1775-04-19 09:05:25",
+     "unit": "acton",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1775-04-19 09:20",
@@ -7984,7 +8088,42 @@
    ],
    "view": 1100,
    "speed": 10,
-   "when": "half past 9"
+   "when": "half past 9",
+   "cues": [
+    {
+     "at": "formed a column",
+     "t": "1775-04-19 09:21",
+     "unit": "acton",
+     "state": "column"
+    },
+    {
+     "at": "fired",
+     "t": "1775-04-19 09:29",
+     "unit": "laurie",
+     "state": "firing",
+     "sound": "the regulars' volley at the bridge",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "Fire, for God's sake",
+     "t": "1775-04-19 09:30",
+     "unit": "acton",
+     "state": "firing"
+    },
+    {
+     "at": "Three regulars were killed",
+     "unit": "acton",
+     "sound": "the militia's volley from the causeway",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "broke back toward the town",
+     "t": "1775-04-19 09:33",
+     "unit": "laurie",
+     "state": "retreat",
+     "sound": "about a hundred men running back along a road, on foot"
+    }
+   ]
   },
   {
    "t": "1775-04-19 09:40",
@@ -7997,7 +8136,26 @@
    ],
    "view": 4200,
    "speed": 120,
-   "when": "after the fight"
+   "when": "after the fight",
+   "cues": [
+    {
+     "at": "took post behind a wall",
+     "t": "1775-04-19 09:44",
+     "unit": "acton",
+     "state": "line"
+    },
+    {
+     "at": "came back from the Barrett farm",
+     "t": "1775-04-19 10:05",
+     "unit": "parsons",
+     "state": "column"
+    },
+    {
+     "at": "unmolested",
+     "t": "1775-04-19 10:37:02",
+     "unit": "parsons"
+    }
+   ]
   },
   {
    "t": "1775-04-19 12:10",
@@ -8010,7 +8168,31 @@
    ],
    "view": 3000,
    "speed": 30,
-   "when": "about noon"
+   "when": "about noon",
+   "cues": [
+    {
+     "at": "fired a volley that went high",
+     "t": "1775-04-19 12:28",
+     "unit": "grenadiers",
+     "state": "firing",
+     "sound": "a volley from the regulars' flank guard",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "the militia's answer",
+     "t": "1775-04-19 12:29",
+     "unit": "reading",
+     "state": "firing",
+     "sound": "the militia's volley from behind walls and houses",
+     "take": "flintlock/volley-7.m4a"
+    },
+    {
+     "at": "a running fight",
+     "unit": "reading",
+     "sound": "scattered musket shots along a road",
+     "take": "flintlock/scatter-3.m4a"
+    }
+   ]
   },
   {
    "t": "1775-04-19 12:55",
@@ -8023,7 +8205,17 @@
    ],
    "view": 2200,
    "speed": 30,
-   "when": "about 1 PM"
+   "when": "about 1 PM",
+   "cues": [
+    {
+     "at": "met the column",
+     "t": "1775-04-19 12:56",
+     "unit": "sudbury",
+     "state": "firing",
+     "sound": "militia musketry from a hillside",
+     "take": "flintlock/volley-5.m4a"
+    }
+   ]
   },
   {
    "t": "1775-04-19 13:20",
@@ -8036,7 +8228,30 @@
    ],
    "view": 1900,
    "speed": 20,
-   "when": "about half past 1"
+   "when": "about half past 1",
+   "cues": [
+    {
+     "at": "caught",
+     "t": "1775-04-19 13:23",
+     "unit": "woburn",
+     "state": "firing",
+     "sound": "a volley out of the woods",
+     "take": "flintlock/volley-7.m4a"
+    },
+    {
+     "at": "between two fires",
+     "t": "1775-04-19 13:25",
+     "unit": "grenadiers",
+     "state": "firing",
+     "sound": "the column firing back from the road",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "killed upon the spot",
+     "t": "1775-04-19 13:29",
+     "unit": "grenadiers"
+    }
+   ]
   },
   {
    "t": "1775-04-19 13:45",
@@ -8049,7 +8264,23 @@
    ],
    "view": 1800,
    "speed": 30,
-   "when": "early afternoon"
+   "when": "early afternoon",
+   "cues": [
+    {
+     "at": "fired a heavy volley",
+     "t": "1775-04-19 13:49",
+     "unit": "lexington",
+     "state": "firing",
+     "sound": "a heavy volley from one company",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "to a wooded rise",
+     "t": "1775-04-19 13:55",
+     "unit": "lexington",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1775-04-19 13:57",
@@ -8062,7 +8293,23 @@
    ],
    "view": 2000,
    "speed": 30,
-   "when": "early afternoon"
+   "when": "early afternoon",
+   "cues": [
+    {
+     "at": "the fire grew furious",
+     "t": "1775-04-19 14:03",
+     "unit": "grenadiers",
+     "state": "firing",
+     "sound": "heavy, ragged musketry on both sides of a road",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "shot through the leg",
+     "unit": "grenadiers",
+     "sound": "a single musket shot",
+     "take": "flintlock/scatter-2.m4a"
+    }
+   ]
   },
   {
    "t": "1775-04-19 14:20",
@@ -8075,7 +8322,23 @@
    ],
    "view": 3000,
    "speed": 60,
-   "when": "half past 2"
+   "when": "half past 2",
+   "cues": [
+    {
+     "at": "opened his guns",
+     "t": "1775-04-19 14:22",
+     "unit": "guns",
+     "state": "firing",
+     "sound": "a six-pounder field gun firing",
+     "take": "flintlock/gun-6.m4a"
+    },
+    {
+     "at": "came in behind the line",
+     "t": "1775-04-19 14:30",
+     "unit": "grenadiers",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1775-04-19 15:15",
@@ -8088,7 +8351,23 @@
    ],
    "view": 5000,
    "speed": 60,
-   "when": "a quarter past 3"
+   "when": "a quarter past 3",
+   "cues": [
+    {
+     "at": "sent the grenadiers",
+     "t": "1775-04-19 15:15",
+     "unit": "grenadiers",
+     "state": "column"
+    },
+    {
+     "at": "followed them out of Lexington",
+     "t": "1775-04-19 15:20:52",
+     "unit": "woburn",
+     "state": "firing",
+     "sound": "scattered musket shots behind a column",
+     "take": "flintlock/scatter-3.m4a"
+    }
+   ]
   },
   {
    "t": "1775-04-19 16:25",
@@ -8101,7 +8380,23 @@
    ],
    "view": 2600,
    "speed": 30,
-   "when": "about half past 4"
+   "when": "about half past 4",
+   "cues": [
+    {
+     "at": "caught men of Danvers",
+     "t": "1775-04-19 16:40",
+     "unit": "essex",
+     "state": "firing",
+     "sound": "close musketry round a house",
+     "take": "flintlock/volley-7.m4a"
+    },
+    {
+     "at": "died within",
+     "t": "1775-04-19 16:52",
+     "unit": "essex",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "1775-04-19 17:45",
@@ -8127,7 +8422,27 @@
    ],
    "view": 3200,
    "speed": 60,
-   "when": "between 7 and 8"
+   "when": "between 7 and 8",
+   "cues": [
+    {
+     "at": "turned his guns",
+     "t": "1775-04-19 18:47",
+     "unit": "guns",
+     "state": "firing",
+     "sound": "a six-pounder field gun firing",
+     "take": "flintlock/gun-4.m4a"
+    },
+    {
+     "at": "crossed Charlestown Neck",
+     "t": "1775-04-19 18:57",
+     "unit": "grenadiers"
+    },
+    {
+     "at": "drew up upon the heights",
+     "t": "1775-04-19 19:07",
+     "unit": "grenadiers"
+    }
+   ]
   }
  ],
  "outcome": {

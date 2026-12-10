@@ -10,7 +10,8 @@ import { caveAt } from './sim.js';
 export const ERAS = { 'American Revolutionary War': 'flintlock', 'War of 1812': 'flintlock', 'Civil War': 'percussion', 'World War I': 'great-war', 'World War II': 'ww2' };
 // Each layer is a bus with its own fader, in dB. Set by ear and measured on bounces (?mixer shows the faders).
 // The held beds (hooves, transport, rumble) sit low, so the events stand out from them.
-export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: -2, transport: 0, rumble: -9 };
+// `script` is the scripted sounds of ADR-0038: it does not duck under the narrator, so it sits lower than the events.
+export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: -2, transport: 0, rumble: -9, script: -6 };
 // The sparse mix's tunables (ADR-0029), all in one place; ?mixer shows each one and keeps changes in this browser.
 // budget: the most sounds at once, held layers and aircraft included. gap<Layer>: the fewest seconds from one event of
 // a layer to its next. rate<Layer>: once the gap is up, the chance per second of the next event, which does not grow
@@ -181,6 +182,19 @@ export function rumblePool(lib, era) {
   return (lib[era] ?? []).filter(m => m.cue === 'field' && m.file && !m.parked);
 }
 
+// The take a scripted cue names (ADR-0038): "<dir>/<file>", where dir is the battle's era or common. null unless the
+// library has it with a file and it is not parked.
+export function takeOf(lib, era, take) {
+  const [dir, file] = String(take ?? '').split('/');
+  return (dir === era || dir === 'common') ? (lib[dir] ?? []).find(m => m.file === file && !m.parked) ?? null : null;
+}
+// The scripted takes of a battle: [{ dir, m }] for each cue that names one the library has.
+export function scripted(lib, era, b) {
+  const out = [];
+  for (const e of b.events ?? []) for (const c of e.cues ?? []) { const m = takeOf(lib, era, c.take); if (m && !out.some(x => x.m === m)) out.push({ dir: c.take.split('/')[0], m }); }
+  return out;
+}
+
 // Every take this battle can actually play, with its sounds/<dir> folder. Shared by the loader and by credits(), so
 // Sources always matches the library takes the battle loads and plays.
 export function playable(lib, era, b) {
@@ -201,6 +215,7 @@ export function playable(lib, era, b) {
     else if (f.type === 'drop') add(era, transportPool(lib, era, kits[dropSide(b, f)] ?? null));
   }
   if ((b.units ?? []).length) add(era, rumblePool(lib, era));
+  for (const { dir, m } of scripted(lib, era, b)) add(dir, [m]);
   return out;
 }
 
@@ -312,11 +327,14 @@ try { Object.assign(mixLevels, JSON.parse(localStorage.getItem('fieldglass.mix')
 
 // One battle's sound. `lib` is { common: [...], <era>: [...] }; the takes load on start(), which a Play click calls.
 export function soundFor(b, era, lib) {
-  let c = null, master, duck, battle, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
+  let c = null, master, duck, battle, told, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
   const bus = {}, bufs = new Map(), bags = new Map(), sounding = new Map(), pools = new Map(), strikes = new Map(), held = new Map(), log = [], gaps = new Set();
   const active = { guns: 0, naval: 0, blasts: 0, arms: 0 }; // one-shot events sounding, per layer
   const dir = director(() => mixLevels);
   const members = playable(lib, era, b);
+  // A battle with scripted sounds (ADR-0038) takes them as its base layer: the chance events of guns, ships and small
+  // arms stay silent in it. The held layers, aircraft and mines still follow the map.
+  const byScript = scripted(lib, era, b).length > 0;
   const gunPoolOf = (u, kit) => { if (!pools.has(u.id)) pools.set(u.id, gunPool(lib, era, u, kit)); return pools.get(u.id); };
   // Every sound playing counts against the budget: each one-shot event, each held layer while it sounds, each air strike.
   const streams = () => active.guns + active.naval + active.blasts + active.arms + strikes.size + [...held.values()].filter(H => H.v && H.quiet == null).length;
@@ -533,8 +551,10 @@ export function soundFor(b, era, lib) {
         c = new AudioContext();
         master = c.createGain(); duck = c.createGain(); battle = c.createGain(); verb = c.createConvolver();
         verb.buffer = impulse(c); master.gain.value = 0; battle.gain.value = 0;
-        for (const k in LAYERS) { bus[k] = { dry: c.createGain(), wet: c.createGain() }; bus[k].dry.connect(battle); bus[k].wet.connect(verb); }
-        verb.connect(battle); battle.connect(duck); duck.connect(master); master.connect(c.destination);
+        // The scripted sounds are cued by the narrator's own words, so they go round the duck: `told` joins the master direct.
+        told = c.createGain(); told.gain.value = 0;
+        for (const k in LAYERS) { bus[k] = { dry: c.createGain(), wet: c.createGain() }; bus[k].dry.connect(k === 'script' ? told : battle); bus[k].wet.connect(verb); }
+        verb.connect(battle); battle.connect(duck); duck.connect(master); told.connect(master); master.connect(c.destination);
         apply(); fade();
         loaded = load();
       }
@@ -561,12 +581,21 @@ export function soundFor(b, era, lib) {
       oneShot('naval', v);
       dir.fired('naval', now);
     },
+    // A scripted sound (ADR-0038): the take the cue names, once, heard from `at` ({ x, y } on the map) or from the middle
+    // of the view. It is a moment of the story, so it skips the director's gap and budget, as a mine does.
+    script(cue, at, view) {
+      if (!c || c.state !== 'running' || !liveMode) return;
+      const m = takeOf(lib, era, cue.take);
+      if (!m || !bufs.get(m)) { gaps.add(`script ${cue.take}`); return; }
+      const P = placeIn(view), p = at ? P.at(at.x, at.y) : { pan: 0, h: 0, on: true }, e = ear(p.h, P.span, false, mixLevels.height);
+      voice('script', m, { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, e.gain * (p.on ? 1 : 0.5), c.currentTime);
+    },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
     // real seconds of play that fly the drawn aircraft (app.js airClock).
     frame(mode, t, units, view, dt) {
       if (!c || c.state !== 'running') return;
       liveMode = mode === 'play';
-      battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
+      battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15); told.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
       if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); return; }
       const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
       prevT = t;
@@ -575,6 +604,7 @@ export function soundFor(b, era, lib) {
       hearAir(heard.air.map(a => ({ ...a, W2: view.W / 2 })), view.clock ?? 0);
       hearBlasts(heard.bombs, heard.mines, dt);
       const L = mixLevels;
+      if (byScript) return void mixer?.show();
       hearLayer('guns', heard.guns, dt, { poolFor: s => gunPoolOf(s.unit, s.kit), gapLabel: s => `gun ${s.kit ?? era} ${s.unit.type}`, rate: L.rateGuns, gainFloor: 0.6, pitch: 0.05 });
       hearLayer('naval', heard.naval, dt, { poolFor: s => navalPool(lib, era, s.kit), gapLabel: s => `naval ${s.kit ?? era} ship`, rate: L.rateNaval, gainFloor: 0.65, pitch: 0.04 });
       if (L.smallArms) hearLayer('arms', heard.arms, dt, { poolFor: s => armsPool(lib, era, s.kit), gapLabel: s => `arms ${s.kit ?? era} ${s.unit ? s.unit.type : 'cave'}`, rate: L.rateArms, gainFloor: 0.55, pitch: 0.04 });

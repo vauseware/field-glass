@@ -22,6 +22,8 @@ node tools/motion-audit.mjs --tilted [ids]     # immersive mode's tilt near the 
 node tools/formal/opening-landing.mjs          # ADR-0009: the opening shot lands on the first Follow frame
 npm run audit:narration -- [--fit|--budget|--join|--lint] [ids]
 npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per war, and actions no layer plays yet
+npm run cues:narration -- [ids]                # the second each cue is spoken at, into the audio manifest (needs whisper-cli)
+npm run audit:sync -- [--free] [ids]           # the cue sheet: each cue's words against its action, and its scripted sound
 python3 -m http.server 8000                    # then /tools/sound-review/: hear, scan and trim every sound (its README)
 bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
 ```
