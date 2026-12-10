@@ -12,7 +12,8 @@
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
 // Per seam, as the page plays it (default and chapter speeds, Follow and Time-lapse on, sim.js advance): whether the
-// line fits its chapter, the dead air between one line and the next, and the jump in level across the seam.
+// line fits its chapter, the dead air between one line and the next with the clock's hurry after each line (ADR-0035),
+// and the jump in level across the seam.
 // A line with no current file is predicted from its script and the voice's measured pace, so a script is fitted before
 // it is paid for.
 // Limits are narration.json `audit`. Measurements are cached by file in .cache/narration-audit.json; a file's name is
@@ -224,10 +225,11 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   }
   if (fitOnly || budget) continue;
 
+  const hurried = chapterSeconds(b, 1 / 30, b.endT, ms.map(m => m?.seconds ?? null)); // with the hurry after each line (ADR-0035)
   ms.forEach((m, i) => {
     const next = ms[i + 1];
     if (!m || !next) return;
-    const air = Math.max(0, secs[i] - m.seconds) + m.tail + next.lead;
+    const air = Math.max(0, hurried[i] - m.seconds) + m.tail + next.lead;
     if (air > A.maxAir) flag(i, `${air.toFixed(1)} s of dead air before the next line`, 'dead air', air);
     const jump = Math.abs(m.endS - next.startS);
     if (Number.isFinite(jump) && jump > A.seamJumpLu) flag(i, `level jumps ${jump.toFixed(1)} LU into the next line (${m.endS.toFixed(1)} to ${next.startS.toFixed(1)} LUFS short-term)`, 'seam level jump', jump);

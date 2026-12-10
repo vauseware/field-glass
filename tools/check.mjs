@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
@@ -200,6 +200,33 @@ for (const [ev, end] of [[e0, e1.t], [e1, e2.t]]) {
   const n = per.reduce((a, c) => a + c);
   assert.ok(per.every((c, i) => Math.abs(c - (n * w[i]) / 240) <= 1), `each page's share of the chapter's playing time is its share of the characters (${per} of ${n} steps)`);
 }
+// The hurry after a line (ADR-0035): the next line starts within HURRY.within s of the line before, at no more than HURRY.most.
+assert.equal(hurryRate(10), 1, 'no hurry when the next line is already near');
+assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat)), 2, 'just fast enough to bring the next line within reach');
+assert.equal(hurryRate(1e4), HURRY.most, 'never faster than the cap');
+assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat) - 20, 10), 2, 'Time-lapse is not shortened, so the busy part hurries more');
+assert.equal(hurryRate(10, HURRY.within), HURRY.most, 'all the room lapsing: the cap');
+assert.equal(HURRY.beat, JSON.parse(readFileSync('narration.json', 'utf8')).audit.beat, 'the hurry waits the beat the audit counts');
+assert.equal(hurryAt(HURRY.beat / 2, 3), 1, 'no hurry during the beat');
+assert.equal(hurryAt(HURRY.beat + HURRY.ramp, 3), 3, 'the whole hurry once it has eased in');
+const hb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400, speed: 60 }, { t: '08:40', at: [0, 0], view: 400, speed: 60 }] });
+const hLines = [20, 10, 25], paced = chapterSeconds(hb), hurried = chapterSeconds(hb, 1 / 30, hb.endT, hLines);
+assert.deepEqual(paced.map(Math.round), [360, 40, 20], 'no lines, no hurry: each chapter at its own pace');
+assert.ok(Math.abs(hurried[0] - (hLines[0] + HURRY.beat + (360 - hLines[0] - HURRY.beat) / HURRY.most)) < 1, `a long quiet stretch runs at the cap (${hurried[0].toFixed(1)} s)`);
+assert.ok(hurried[1] - hLines[1] <= HURRY.within + 0.5 && hurried[1] - hLines[1] > HURRY.within - 1, `the next line starts within ${HURRY.within} s of the line before (${(hurried[1] - hLines[1]).toFixed(1)} s)`);
+assert.equal(Math.round(hurried[2]), 20, 'a line longer than its chapter: no hurry');
+assert.ok(playTime(hb, hLines) < playTime(hb), 'the battle plays shorter with its lines');
+// A quiet stretch at the chapter's end: 10 s under Time-lapse, which the hurry leaves alone, after 60 s of movement.
+const qb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 300, units: [{ id: 'q', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '07:10', x: 500, y: 0 }, { t: '08:40', x: 500, y: 0 }, { t: '09:00', x: 900, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400 }] });
+const qGap = chapterSeconds(qb, 1 / 30, qb.endT, [30, null])[0] - 30;
+assert.ok(qGap <= HURRY.within + 0.5 && qGap > HURRY.within - 1, `with Time-lapse in the rest, the next line still starts within ${HURRY.within} s (${qGap.toFixed(1)} s)`);
+// A joined chapter's line starts as the line before it ends, and its hurry counts from its own end.
+const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
+const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
+assert.ok(Math.abs(jSecs[0] + jSecs[1] - (5 + 10 + HURRY.within)) < 1, `a joined line is heard after the line before, then the hurry (${(jSecs[0] + jSecs[1]).toFixed(1)} s)`);
 assert.deepEqual(sentences('Maj. Gen. S. D. Lee opened fire. Brig. Gen. Hood advanced; he was stopped. The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'),
   ['Maj. Gen. S. D. Lee opened fire.', 'Brig. Gen. Hood advanced; he was stopped.', 'The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'], 'sentences keep names, ranks, initialisms and ellipses whole');
 assert.deepEqual(sentences('“Hold!” he cried. ‘Fire,’ said Col. Smith. 3,000 men fell.'), ['“Hold!” he cried.', '‘Fire,’ said Col. Smith.', '3,000 men fell.'], 'a sentence may end in a quote or open with one or a figure');
@@ -641,7 +668,8 @@ for (const entry of index) {
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
-  entry.runtime = playTime(battle); // shown on the start screen; kept here so the page need not load every battle
+  const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;
+  entry.runtime = playTime(battle, manifest?.chapters.map(c => c.seconds)); // shown on the start screen, with the hurry after each line; kept here so the page need not load every battle
 }
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');

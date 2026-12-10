@@ -48,6 +48,22 @@ const MAIN = 'antietam';
   }, base);
   ok(found.narrated.some(n => n.id === MAIN), `${MAIN} has an audio manifest (narrated: ${found.narrated.map(n => n.id).join(', ')})`);
 
+  // The hurry after a line (ADR-0035): Antietam's first line is 29 s in a chapter about 107 s on screen, so once the line
+  // and its beat are over the clock runs at up to 4× the chapter's speed, and the next line starts about 20 s after it.
+  await open(MAIN); await play();
+  await wait(5000); const r0 = await st();
+  ok(r0.voice === 0 && r0.speaking && r0.pace === r0.speed, `no hurry while the line is read (pace ${r0.pace}×, speed ${r0.speed}×)`);
+  await p.waitForFunction(() => !fg.state().speaking, { timeout: 60000, polling: 100 }); const ended = Date.now();
+  await wait(3000); const r1 = await st();
+  const cue = await p.evaluate(() => ({ on: document.querySelector('#clock-box').classList.contains('lapsing'), text: document.querySelector('#clock-box .speed').dataset.lapse }));
+  ok(r1.voice === 0 && r1.pace > r1.speed * 1.5 && r1.pace <= r1.speed * 4.01, `after the line the clock hurries (pace ${Math.round(r1.pace)}× on a ${r1.speed}× chapter)`);
+  ok(cue.on && cue.text.startsWith('»'), `the speed under the clock reads the hurry ("${cue.text}")`);
+  await p.screenshot({ path: `${dir}/narration-0-hurry.png` });
+  await p.waitForFunction(() => fg.state().voice === 1 && fg.state().speaking, { timeout: 60000, polling: 100 }); const gap = (Date.now() - ended) / 1000;
+  ok(gap <= 22, `the next line starts ${gap.toFixed(1)} s after the line before (within 20 s and the beat's slack)`);
+  const r2 = await st();
+  ok(r2.pace === r2.speed, `the next chapter is read at its own pace (pace ${r2.pace}×, speed ${r2.speed}×)`);
+
   // Antietam's first line is 29 s and its first chapter about 107 s on screen.
   await open(MAIN); await play();
   await wait(300); const a = await st();

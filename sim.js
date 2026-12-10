@@ -145,27 +145,53 @@ export function lookAhead(b, t, speed, lapse, secs = 4) {
 }
 export const defaultSpeed = b => (SPEEDS.includes(b.speed) ? b.speed : 10);
 
-// Real seconds to play the whole battle as it opens: default speed, chapter speeds, Follow and Time-lapse on.
-export function playTime(b, dt = 1 / 30) {
-  let t = b.startT, cur, speed = defaultSpeed(b), secs = 0;
-  while (t < b.endT) {
-    const ev = eventAt(b, t);
-    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
-    [t] = advance(b, t, dt, speed, true);
-    secs += dt;
+// The hurry after a line (ADR-0035). Once a chapter's line and a beat are over, at story pace, the clock runs fast
+// enough that the next chapter, and its line, starts `within` real seconds after the line ended, and never faster than
+// `most` times the chapter's pace. It eases in over `ramp` seconds. The beat is narration.json audit.beat (tools/check.mjs).
+export const HURRY = { within: 20, most: 4, beat: 1, ramp: 1 };
+// The hurry for a chapter whose rest, when the beat ends, is `busy` real seconds at its own pace and `lapsing` seconds
+// under Time-lapse. Time-lapse runs at the battle's own rate, so the hurry shortens only the busy part.
+export const hurryRate = (busy, lapsing = 0) => {
+  const room = HURRY.within - HURRY.beat - lapsing;
+  return room > 0 ? Math.min(HURRY.most, Math.max(1, busy / room)) : HURRY.most;
+};
+// The clock's share of that hurry `quiet` real seconds after the line ended: none during the beat, then easing up.
+export const hurryAt = (quiet, rate) => 1 + (rate - 1) * smooth01(Math.min(1, Math.max(0, (quiet - HURRY.beat) / HURRY.ramp)));
+// Real seconds from battle time t to `until` at this speed, as advance() plays them: [busy, lapsing].
+export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
+  const s = [0, 0];
+  for (let lapsing; t < Math.min(until, b.endT); s[+lapsing] += dt) [t, lapsing] = advance(b, t, dt, speed, lapse);
+  return s;
+}
+// Plays the battle as it opens (default speed, chapter speeds, Follow and Time-lapse on, no hold for a line) in steps of
+// dt real seconds up to battle time `until`, and calls visit(chapter index or -1, dt) for each step. With `lines`, each
+// chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or a
+// joined one as the line before it ends.
+function walk(b, visit, dt, until = b.endT, lines = null) {
+  let t = b.startT, cur, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // end: when this chapter's line ends
+  while (t < Math.min(until, b.endT)) {
+    const ev = eventAt(b, t), i = ev ? b.events.indexOf(ev) : -1;
+    if (ev !== cur) {
+      cur = ev; speed = ev?.speed ?? defaultSpeed(b); rate = 0;
+      end = lines?.[i] ? (ev.joined ? Math.max(now, end ?? now) : now) + lines[i] : null;
+    }
+    const quiet = end == null ? -1 : now - end;
+    if (!rate && quiet >= HURRY.beat) rate = hurryRate(...secondsTo(b, t, b.events[i + 1]?.t ?? b.endT, speed, true, dt));
+    [t] = advance(b, t, dt, rate ? speed * hurryAt(quiet, rate) : speed, true);
+    now += dt;
+    visit(i, dt);
   }
+}
+// Real seconds to play the whole battle as it opens, with the hurry after each line when `lines` are given.
+export function playTime(b, lines = null, dt = 1 / 30) {
+  let secs = 0;
+  walk(b, () => { secs += dt; }, dt, b.endT, lines);
   return Math.round(secs);
 }
-// Real seconds each chapter lasts on screen, played the same way with no hold for a line, up to battle time `until`.
-export function chapterSeconds(b, dt = 1 / 30, until = b.endT) {
+// Real seconds each chapter lasts on screen, played the same way, up to battle time `until`.
+export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
   const out = b.events.map(() => 0);
-  let t = b.startT, cur, speed = defaultSpeed(b);
-  while (t < Math.min(until, b.endT)) {
-    const ev = eventAt(b, t);
-    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
-    [t] = advance(b, t, dt, speed, true);
-    if (ev) out[b.events.indexOf(ev)] += dt;
-  }
+  walk(b, i => { if (i >= 0) out[i] += dt; }, dt, until, lines);
   return out;
 }
 
