@@ -17,6 +17,20 @@
    "marks": [
     0,
     2.9
+   ],
+   "cues": [
+    {
+     "at": "sent Ogilvie's",
+     "s": 3.07
+    },
+    {
+     "at": "emptied saddles",
+     "s": 10.42
+    },
+    {
+     "at": "horsemen recoiled",
+     "s": 11.82
+    }
    ]
   },
   {
@@ -26,6 +40,32 @@
     0,
     13.95,
     18.82
+   ],
+   "cues": [
+    {
+     "at": "light infantry upon the right",
+     "s": 2.24
+    },
+    {
+     "at": "Legion infantry",
+     "s": 4.37
+    },
+    {
+     "at": "Seventh Foot",
+     "s": 6.63
+    },
+    {
+     "at": "fifty dragoons upon either flank",
+     "s": 10.79
+    },
+    {
+     "at": "Seventy-first",
+     "s": 14.19
+    },
+    {
+     "at": "guns opened fire",
+     "s": 19.12
+    }
    ]
   },
   {
@@ -35,6 +75,12 @@
     0,
     3.59,
     11.12
+   ],
+   "cues": [
+    {
+     "at": "came up the slope",
+     "s": 1.4
+    }
    ]
   },
   {
@@ -43,6 +89,16 @@
    "marks": [
     0,
     6.82
+   ],
+   "cues": [
+    {
+     "at": "militia fired",
+     "s": 1.35
+    },
+    {
+     "at": "militia withdrew",
+     "s": 7.42
+    }
    ]
   },
   {
@@ -50,6 +106,24 @@
    "seconds": 10.73,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "rode round the American left",
+     "s": 1.7
+    },
+    {
+     "at": "began to cut them down",
+     "s": 4.44
+    },
+    {
+     "at": "Washington's dragoons burst",
+     "s": 6.6
+    },
+    {
+     "at": "drove them off",
+     "s": 9.19
+    }
    ]
   },
   {
@@ -59,6 +133,20 @@
     0,
     9.84,
     12.57
+   ],
+   "cues": [
+    {
+     "at": "met a British line",
+     "s": 4.14
+    },
+    {
+     "at": "Both sides stood and fired",
+     "s": 9.76
+    },
+    {
+     "at": "The British fired high",
+     "s": 12.56
+    }
    ]
   },
   {
@@ -67,6 +155,16 @@
    "marks": [
     0,
     3.99
+   ],
+   "cues": [
+    {
+     "at": "sent the Seventy-first",
+     "s": 0.66
+    },
+    {
+     "at": "whole line marched",
+     "s": 9.55
+    }
    ]
   },
   {
@@ -75,6 +173,12 @@
    "marks": [
     0,
     4.66
+   ],
+   "cues": [
+    {
+     "at": "broke their ranks",
+     "s": 6.98
+    }
    ]
   },
   {
@@ -84,6 +188,24 @@
     0,
     6.87,
     9.07
+   ],
+   "cues": [
+    {
+     "at": "fired at thirty yards",
+     "s": 2.94
+    },
+    {
+     "at": "Howard called for the bayonet",
+     "s": 7
+    },
+    {
+     "at": "guns were taken",
+     "s": 9.29
+    },
+    {
+     "at": "men surrendered",
+     "s": 10.32
+    }
    ]
   },
   {
@@ -91,6 +213,24 @@
    "seconds": 12.17,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "swept into the British right",
+     "s": 1.27
+    },
+    {
+     "at": "Pickens' militia",
+     "s": 4.26
+    },
+    {
+     "at": "came back upon the Seventy-first",
+     "s": 6.36
+    },
+    {
+     "at": "Virginians went at it",
+     "s": 9.8
+    }
    ]
   },
   {
@@ -99,6 +239,20 @@
    "marks": [
     0,
     7.74
+   ],
+   "cues": [
+    {
+     "at": "laid down its arms",
+     "s": 3.36
+    },
+    {
+     "at": "Seventh lost its colours",
+     "s": 5.18
+    },
+    {
+     "at": "rode off instead",
+     "s": 11.74
+    }
    ]
   },
   {
@@ -108,6 +262,24 @@
     0,
     6.49,
     9.83
+   ],
+   "cues": [
+    {
+     "at": "rode for the guns",
+     "s": 3.76
+    },
+    {
+     "at": "met Washington's troopers",
+     "s": 7.79
+    },
+    {
+     "at": "pistols wounded",
+     "s": 13.42
+    },
+    {
+     "at": "British rode off",
+     "s": 16.14
+    }
    ]
   },
   {

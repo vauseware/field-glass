@@ -11,21 +11,21 @@
   "name": "Bunker Hill, 17 Jun 1775",
   "date": "1775-06-17",
   "war": "American Revolutionary War",
-  "runtime": 612
+  "runtime": 601
  },
  {
   "id": "trenton-princeton",
   "name": "Trenton and Princeton, 25 Dec 1776 – 3 Jan 1777",
   "date": "1776-12-25",
   "war": "American Revolutionary War",
-  "runtime": 832
+  "runtime": 735
  },
  {
   "id": "saratoga",
   "name": "Saratoga, 19 Sep – 8 Oct 1777",
   "date": "1777-09-19",
   "war": "American Revolutionary War",
-  "runtime": 682,
+  "runtime": 652,
   "band": true
  },
  {
@@ -33,49 +33,49 @@
   "name": "Germantown, 4 Oct 1777",
   "date": "1777-10-04",
   "war": "American Revolutionary War",
-  "runtime": 425
+  "runtime": 429
  },
  {
   "id": "monmouth",
   "name": "Monmouth, 28 Jun 1778",
   "date": "1778-06-28",
   "war": "American Revolutionary War",
-  "runtime": 512
+  "runtime": 514
  },
  {
   "id": "waxhaws",
   "name": "The Waxhaws, 29 May 1780",
   "date": "1780-05-29",
   "war": "American Revolutionary War",
-  "runtime": 405
+  "runtime": 368
  },
  {
   "id": "kings-mountain",
   "name": "Kings Mountain, 7 Oct 1780",
   "date": "1780-10-07",
   "war": "American Revolutionary War",
-  "runtime": 391
+  "runtime": 270
  },
  {
   "id": "cowpens",
   "name": "Cowpens, 17 Jan 1781",
   "date": "1781-01-17",
   "war": "American Revolutionary War",
-  "runtime": 417
+  "runtime": 394
  },
  {
   "id": "guilford",
   "name": "Guilford Courthouse, 15 Mar 1781",
   "date": "1781-03-15",
   "war": "American Revolutionary War",
-  "runtime": 435
+  "runtime": 405
  },
  {
   "id": "yorktown",
   "name": "Yorktown, 28 Sep – 19 Oct 1781",
   "date": "1781-09-28",
   "war": "American Revolutionary War",
-  "runtime": 728
+  "runtime": 657
  },
  {
   "id": "queenston-heights",

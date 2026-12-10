@@ -211,57 +211,58 @@ DOWN_BETH = along(BETHLEHEM, BETH_N, CH)[1:]
 for i, id in enumerate(("conway", "md1", "md2", "pa1", "pa2", "nash", "maxwell", "knox", "horse")):  # six minutes apart, an hour from the edge to Chestnut Hill
     t = plus("04:30", 6 * i); appear(id, t); go(id, plus(t, 1), plus(t, 60), DOWN_BETH, 150, state="column")
 # Conway's brigade goes ahead to Mount Airy and falls on the picket, then files off right to take the British left
-go("conway", "05:31", "05:55", [ABOVE_ALLEN], 140, state="line")
-fight("conway", "05:55", (5, dict(state="charge")), (10, dict(state="firing")), (25, dict(strength=600)))
+go("conway", "05:33", "05:55", [ABOVE_ALLEN], 140, state="line")
+fight("conway", "05:55", (7, dict(state="charge")), (10, dict(state="firing")), (25, dict(strength=600)))
 go("conway", "06:30", "07:10", [(-1900, 600), (-1900, -300)], 150, moving="line")
 go("conway", "07:15", "07:45", [(-1600, -1000)], 140, state="firing", moving="line")
 fight("conway", "07:45", (15, dict(strength=585)), (40, dict(strength=570, state="line")))
 # Sullivan's division forms west of the road in Allen's Lane, its left 200 yards from the house (Howard), and presses
 # down past the Chew house to within 600 or 700 yards of School House Lane, where it halts with its cartridges spent
 ALLENS_LANE = lambda m: (round(ALLEN[0] - 0.766 * m), round(ALLEN[1] - 0.643 * m))  # the lane runs south-west from the house
-for id, t0, spot, adv, fire, front in (("md1", "05:37", ALLENS_LANE(650), (-1500, 250), (-1250, -450), (-700, -1250)),
-                                       ("md2", "05:43", ALLENS_LANE(330), (-1250, 350), (-1000, -350), (-350, -1150))):
+for id, t0, spot, t_fire, adv, fire, front in (("md1", "05:37", ALLENS_LANE(650), "06:13", (-1500, 250), (-1250, -450), (-700, -1250)),
+                                               ("md2", "05:43", ALLENS_LANE(330), "06:18", (-1250, 350), (-1000, -350), (-350, -1150))):
     walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 140)
-    fight(id, "06:20", (0, dict(state="firing")), (8, dict(state="line")))
-    go(id, "06:30", "06:50", [adv], 150, moving="line"); go(id, "06:51", "07:10", [fire], 150, moving="line"); go(id, "07:11", "07:35", [front], 140, state="firing", moving="line")
+    at(id, t_fire, state="firing")
+    go(id, "06:20", "06:50", [adv], 150, moving="line"); go(id, "06:51", "07:10", [fire], 150, moving="line"); go(id, "07:11", "07:35", [front], 140, state="firing", moving="line")
     fight(id, "07:35", (25, dict(strength=470)), (50, dict(state="line", strength=440)))
 # Wayne's division forms east of the road, passes the Chew house abreast of Sullivan and gets as far as the Green Tree
 # tavern, then hears the guns at the house behind it and turns back, and Stephen's men fire into it in the fog
-for id, t0, spot, adv, push, back, kmh in (("pa1", "05:49", (-1150, 1250), (-350, -250), (-150, -850), (-250, -450), 4.8), ("pa2", "05:55", (-950, 1350), (-100, -150), (100, -700), (0, -350), 4.6)):
+for id, t0, spot, t_adv, adv, push, back, kmh in (("pa1", "05:49", (-1150, 1250), "06:22", (-350, -250), (-150, -850), (-250, -450), 4.8),
+                                                  ("pa2", "05:55", (-950, 1350), "06:30", (-100, -150), (100, -700), (0, -350), 4.6)):
     walk(id, plus(t0, 1), along(GERMANTOWN, CH, ALLEN)[1:-1] + [spot], 150, kmh=kmh)
-    go(id, "06:35", "07:05", [adv], 150, moving="line"); go(id, "07:06", "07:30", [push], 150, state="firing", moving="line")
+    go(id, t_adv, "07:05", [adv], 150, moving="line"); go(id, "07:06", "07:30", [push], 150, state="firing", moving="line")
     at(id, "07:38", strength=BASE[id][6] - 20)
-    go(id, "07:40", "07:50", [back], 0, state="firing")
-    fight(id, "07:50", (10, dict(state="rout", strength=BASE[id][6] - 50)))
+    go(id, "07:47", "07:52", [back], 0, state="firing")
+    fight(id, "07:52", (1, dict(state="rout", strength=BASE[id][6] - 50)))
 # Stirling's reserve and Knox's guns come up behind; Washington with them to the Chew house. Nash is struck on the
 # street above the house leading his brigade in, and the brigade forms west of the road
-walk("nash", "06:01", along(GERMANTOWN, CH, CLIV)[1:-1] + [BRETHREN], 150, state="column", kmh=4.6)
-go("nash", "06:55", "07:10", [(-1050, -150)], 150)
-walk("maxwell", "06:07", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-760, 0)], 161, kmh=4.6)
-walk("knox", "06:13", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-790, -300)], 117, kmh=5.0)
+go("nash", "06:21", "07:11", along(GERMANTOWN, CH, CLIV)[1:-1] + [BRETHREN], 150, state="column")
+go("nash", "07:12", "07:20", [(-1050, -150)], 150)
+go("maxwell", "06:14", "07:03", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-760, 0)], 161)
+go("knox", "06:20", "07:06", along(GERMANTOWN, CH, CLIV)[1:-1] + [(-790, -300)], 117)
 walk("horse", "06:19", along(GERMANTOWN, CH, ALLEN)[1:-1] + [(-1700, 1650)], 150, kmh=5.0)  # Moylan's regiment watches the right
 # Maxwell's brigade attacks the house again and again under the fire of four six-pounders within musket shot
-assert sec(KEYS["maxwell"][-1]["t"]) < sec("07:00") and sec(KEYS["knox"][-1]["t"]) < sec("07:05")
+assert sec(KEYS["maxwell"][-1]["t"]) < sec("07:10") and sec(KEYS["knox"][-1]["t"]) < sec("07:08")
 n = BASE["maxwell"][6]
-for i, t in enumerate(("07:00", "07:20", "07:40", "08:00")):
+for i, t in enumerate(("07:10", "07:26", "07:42", "08:00")):
     n -= 12 if i < 2 else 11  # its two regiments there lost 46 (Dayton)
     go("maxwell", t, plus(t, 5), [(-680, -290)], 161, state="charge", moving="charge"); at("maxwell", plus(t, 8), state="firing", strength=n)
     go("maxwell", plus(t, 10), plus(t, 15), [(-760, 0)], 161, state="line", moving="retreat")
-fight("knox", "07:05", (0, dict(state="firing")), (75, dict(strength=55)), (80, dict(state="line")))
+fight("knox", "07:08", (0, dict(state="firing")), (72, dict(strength=55)), (77, dict(state="line")))
 
 # ---- the left column: the Limekiln road to Luken's Mill, three quarters of an hour after the right ----
 # Stephen's division forms west of the road, Greene's own under Muhlenberg east of it, McDougall's brigade on the far left
 LIME_AT = lambda y: (round(1250 + (1500 - y) / 2164 * 494), y)  # the Limekiln road where it crosses a given y
-for id, t0, t1, top in (("mcdougall", "05:00", "06:40", (2350, -50)), ("greene", "05:06", "06:50", (2000, -250)), ("va9", "05:10", "06:55", (1780, -280)),
+for id, t0, t1, top in (("mcdougall", "05:00", "06:40", (2350, -50)), ("greene", "05:06", "06:44", (2000, -250)), ("va9", "05:10", "06:55", (1780, -280)),
                         ("woodford", "05:16", "07:00", (1150, -150)), ("scott", "05:22", "07:06", (1420, -230))):
     appear(id, t0); go(id, plus(t0, 1), t1, along(LIMEKILN, LIME_N, LIME_AT(0))[1:] + [top], 180, state="column")
 fight("mcdougall", "06:40", (5, dict(state="line")))
 go("mcdougall", "06:50", "07:50", [(2600, -350)], 200, moving="line")  # rough ground carries it east and south, out of the action
-fight("greene", "06:50", (5, dict(state="firing")))
+fight("greene", "06:44", (3, dict(state="firing")))
 go("greene", "06:56", "07:25", [(2000, -500)], 240, state="firing", moving="line")  # against the light infantry by the mill
 fight("greene", "07:25", (35, dict(strength=1300)), (65, dict(strength=1270)))
-go("va9", "07:00", "07:30", [(1300, -450)], 230, state="firing", moving="line"); go("va9", "07:50", "08:10", [(700, -600), (330, -1550)], 225, state="firing", moving="charge")
-fight("va9", "08:10", (10, dict(strength=160)), (40, dict(state="surrender", strength=100)))  # cut off at the market house; Mathews surrenders with about a hundred
+go("va9", "07:00", "07:30", [(1300, -450)], 230, state="firing", moving="line"); go("va9", "07:57", "08:17", [(700, -600), (330, -1550)], 225, state="firing", moving="charge")
+fight("va9", "08:17", (10, dict(strength=160)), (33, dict(state="surrender", strength=100)))  # cut off at the market house; Mathews surrenders with about a hundred
 keys("va9", [K("09:30", last("va9"), state="hidden")])
 go("woodford", "07:05", "07:40", [(-250, -200)], 250, state="firing", moving="column")  # Stephen's right brigade bears right to the Chew house
 fight("woodford", "07:40", (40, dict(strength=830)))
@@ -277,19 +278,19 @@ for id, t0, t1, spot, h in (("smallwood", "06:45", "08:30", (3100, -150), 240), 
 # ---- Howe's army ----
 # The light infantry at Mount Airy fights, runs short of ammunition and falls back down the street; the 40th comes up
 # and forms beside the road to cover it, then Musgrave puts six companies into the Chew house as the rest go by
-fight("li2", "06:00", (0, dict(state="firing")), (25, dict(strength=470)))
-go("li2", "06:30", "07:00", [(-300, -800)], 150, moving="retreat"); go("li2", "07:01", "07:15", [(100, -1450)], 330, strength=427)
-for id in ("r40", "chew"): go(id, "06:08", "06:22", [(-1230 + 60 * (id == "chew"), 620 - 40 * (id == "chew"))], 330); at(id, "06:25", state="firing")
-go("r40", "06:35", "06:52", [(-500, -450)], 150, moving="retreat"); go("r40", "06:53", "07:12", [(150, -1450)], 330, strength=168)
-go("chew", "06:35", "06:48", [CLIV], 0, state="firing", moving="retreat")
-fight("chew", "06:48", (90, dict(strength=108)), (132, dict(strength=96, state="line")))  # relieved by Grey at nine
+fight("li2", "06:00", (0, dict(state="firing")), (16, dict(strength=470)))
+go("li2", "06:17", "06:47", [(-300, -800)], 150, moving="retreat"); go("li2", "06:48", "07:02", [(100, -1450)], 330, strength=427)
+for id in ("r40", "chew"): go(id, "06:25", "06:38", [(-1230 + 60 * (id == "chew"), 620 - 40 * (id == "chew"))], 330); at(id, "06:40", state="firing")
+go("r40", "06:45", "07:00", [(-500, -450)], 150, moving="retreat"); go("r40", "07:01", "07:20", [(150, -1450)], 330, strength=168)
+go("chew", "06:45", "06:58", [CLIV], 0, state="firing", moving="retreat")
+fight("chew", "06:58", (90, dict(strength=108)), (124, dict(strength=96, state="line")))  # relieved by Grey just after nine
 # the right wing: the 1st Light Infantry, with the 4th Foot behind it, holds Greene at the mill; the Guards, 27th and
 # 28th, the right of the line, face two columns; the 5th and 55th go across to fight east of the street
 fight("li1", "06:45", (0, dict(state="firing", h=60)), (8, dict(strength=492)), (45, dict(strength=475)), (95, dict(strength=453)))
 go("bde1", "07:00", "07:20", [(1150, -780)], 20, state="firing"); fight("bde1", "07:20", (30, dict(strength=960)), (70, dict(strength=920)))
 go("guards", "07:10", "07:30", [(1500, -1080)], 60); at("guards", "08:00", strength=936)
 at("rangers", "08:00", strength=399)
-go("bde2", "07:25", "07:50", [(100, -950)], 320, state="firing"); fight("bde2", "07:50", (30, dict(strength=860)), (50, dict(strength=826)))
+go("bde2", "08:12", "08:22", [(100, -950)], 320, state="firing"); fight("bde2", "08:22", (8, dict(strength=860)), (16, dict(strength=826)))
 # Grey and Agnew come up from School House Lane against Sullivan; the Hessians form on the 4th Brigade's left
 go("bde3", "07:50", "08:20", [(-150, -1380)], 20, state="firing"); fight("bde3", "08:20", (10, dict(strength=940)), (20, dict(strength=900)))
 go("bde4", "08:05", "08:25", [(-650, -1450)], 330, state="firing"); fight("bde4", "08:25", (5, dict(strength=1080)))
@@ -298,7 +299,7 @@ fight("jagers", "06:15", (0, dict(state="firing")))
 go("jagers", "06:40", "06:50", [(-2100, -3850)], 300, moving="retreat"); fight("jagers", "07:00", (0, dict(state="firing")), (60, dict(strength=290)))
 
 # ---- after two hours and forty minutes: the retreat, the right up Germantown Road, the left up the Limekiln road ----
-for id, t0, via in (("conway", "08:40", [(-1900, 0)]), ("md1", "08:40", [(-1100, -300)]), ("md2", "08:42", [(-800, -100)]), ("pa1", "08:05", [(-450, 0)]), ("pa2", "08:05", [(-350, -50)]),
+for id, t0, via in (("conway", "08:45", [(-1900, 0)]), ("md1", "08:45", [(-1100, -300)]), ("md2", "08:46", [(-800, -100)]), ("pa1", "08:05", [(-450, 0)]), ("pa2", "08:05", [(-350, -50)]),
                     ("maxwell", "08:45", []), ("knox", "08:30", []), ("nash", "08:45", []), ("woodford", "08:35", [(-350, 100)]), ("scott", "08:40", [(-200, 250)])):
     leave(id, t0, via + UP_GT(via[-1] if via else last(id)), BETH_N, kmh=4.6)
 for id, t0, via in (("greene", "08:40", [(1900, -300)]), ("mcdougall", "08:45", [(1900, -100)])):
@@ -307,7 +308,7 @@ leave("horse", "09:00", along(GERMANTOWN, (-1700, 1650), CH)[1:] + along(BETHLEH
 for id, t0 in (("smallwood", "08:50"), ("forman", "08:52")): leave(id, t0, along(YORK, last(id), YORK_N)[1:-1], YORK_N, kmh=4.6)
 # Grey turns into the village and goes up the street to the Chew house; Agnew follows and is shot on the way up
 go("bde3", "08:40", "09:00", [(-80, -1200), (-470, -560)], 340, moving="column"); go("bde3", "09:01", "09:05", [(-560, -470)], 0)
-go("bde4", "08:42", "09:00", [(-120, -1230), (-395, -764)], 330, moving="column"); at("bde4", "09:01", strength=1044)
+go("bde4", "08:46", "09:05", [(-120, -1230), (-395, -764)], 330, moving="column"); at("bde4", "09:05", strength=1044)
 go("bde2", "08:40", "09:00", [(-100, -300)], 330); go("bde2", "09:10", "09:50", [(-900, 500)], 330)
 go("r40", "08:45", "09:05", [(-560, -330)], 330)
 go("li2", "08:40", "09:15", [(-500, -200)], 330); go("li2", "09:16", "09:55", [(-1350, 1200)], 330); go("li2", "09:56", "10:15", [(-2300, 2400)], 320)
@@ -363,7 +364,7 @@ for id, side, short, name, commander, type, strength, extra in OOB:
 # the marching distances.
 CHAPTERS = [
     ("04:00", "Four columns in the dark", "Howe's army, about 9,000 men, lies across Germantown along School House Lane and Church Lane, a line that crosses the village street at right angles and faces north-west. The 2nd Light Infantry and the 40th Foot are out at the head of the village, the 1st Light Infantry and the Queen's Rangers in front of the right, and the jägers hold the Wissahickon bridge. Washington has marched all night with about 11,000 men, 3,000 of them militia, to strike from four roads: Sullivan over Chestnut Hill, Greene by the Limekiln road against Luken's Mill, Armstrong's Pennsylvania militia down the Ridge road, and Smallwood and Forman by the Old York road. His orders were to halt two miles from the pickets by two and to attack them precisely at five, with charged bayonets and without firing. Howe wrote that his patrols found the columns at three and the army was ordered under arms. The columns are late. The plan asks four columns to strike together in the dark. The question is whether they can, and whether Howe can be driven from Germantown.", (0, 300), 9000, 120, "before dawn"),
-    ("05:30", "Chestnut Hill", "The right wing reaches Chestnut Hill at daybreak, Sullivan wrote. Conway's brigade leads, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's North Carolinians and Maxwell's New Jersey brigade, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on toward the picket at Allen's house on Mount Airy, and Captain Allen McLane's party goes ahead to take its sentries.", (-2300, 2500), 3200, 60, "at daybreak"),
+    ("05:27", "Chestnut Hill", "The right wing reaches Chestnut Hill at daybreak, Sullivan wrote. Conway's brigade leads, then Sullivan's two Maryland brigades and Wayne's division, with Stirling's reserve, Nash's North Carolinians and Maxwell's New Jersey brigade, behind. Washington rides with it. A regiment of Conway's and one of the 2nd Maryland Brigade go on toward the picket at Allen's house on Mount Airy, and Captain Allen McLane's party goes ahead to take its sentries.", (-2300, 2500), 3200, 60, "at daybreak"),
     ("06:00", "Mount Airy", "About sunrise McLane's men fall on the picket at Allen's house. Its two six-pounders fire on the advance, and it falls back on the 2nd Light Infantry, forming east of the road. Sullivan's division forms west of the road along Allen's Lane, Wayne's east of it, and Conway's brigade files off to the right. The light infantry stands for fifteen or twenty minutes, a Maryland officer recalled, then breaks and leaves its tents. The 40th Foot comes up from the Chew house and forms beside the road to cover it. The sun is soon lost in fog, and the smoke thickens it.", (-1500, 1100), 3000, 30, "about sunrise"),
     ("06:45", "Luken's Mill", "Greene's column had four miles further to go and had to countermarch a division, and it strikes about three quarters of an hour after Sullivan, by Washington's account. It meets the 1st Light Infantry on the Limekiln road above Luken's Mill. Greene forms Stephen's division west of the road, his own division under Muhlenberg east of it, and McDougall's brigade on the far left. Sullivan wrote that regiments were stopped by a breastwork near the mill. Howe wrote that the light infantry, with the 4th Foot behind it, could not be moved.", (1600, -500), 2800, 30, "three quarters of an hour later"),
     ("07:00", "The Chew house", "Musgrave has put six companies of the 40th, about 120 men, into Benjamin Chew's stone house and barred it. Sullivan's and Wayne's divisions are going on past it. Washington comes up with the reserve, and his officers talk it over in front of the Billmeyer house; Knox holds that a castle must not be left in the rear. Lieutenant Colonel Smith carries a flag to the house and is shot. Then Maxwell's brigade attacks it with four guns, six-pounders brought within musket shot. The shot does not break the walls, and attempts to set the house on fire fail. Nash, riding down the street at the head of his North Carolinians, is struck by a shot from the British guns above the house.", (-500, -350), 2200, 20, None),
@@ -394,8 +395,42 @@ NARRATION = {
     "The pursuit": "Cornwallis followed eight miles up the Skippack road, and could not catch them; at White Marsh Church, Wayne turned upon the pursuers, and they gave it up. The army went back more than twenty miles to the Perkiomen, after a night without sleep. Washington put the loss down to the fog.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+# Moved to the narrator's order, all reconstructed (see sources): Chestnut Hill's chapter 05:30 to 05:27; Conway off at
+# 05:33; the picket attacked 06:02 and the light infantry's break 06:17; the 40th up at 06:25; Greene in at 06:44;
+# Maxwell, Knox and Nash up at 07:03, 07:06 and 07:11; Wayne's turn 07:47; the 9th Virginia at 08:17; the 5th and 55th
+# at 08:12; the right wing back at 08:45; Agnew at 09:05; the Chew house relieved at 09:02.
+CUES = {
+    "Chestnut Hill": [cue("reached Chestnut Hill", "05:30", "conway", "column"), cue("went ahead", "05:33", "conway", "column")],
+    "Mount Airy": [cue("fell upon the picket", "06:02", "conway", "charge", sound="scattered musketry as the picket is rushed", take="flintlock/scatter-3.m4a"),
+                   cue("then broke", "06:17", "li2", "retreat"), cue("Sullivan's division went forward", "06:20", "md1", "line"),
+                   cue("came up from the Chew house", "06:25", "r40", "column")],
+    "Luken's Mill": [cue("struck about three quarters", "06:47", "greene", "firing", sound="Greene's column opening fire", take="flintlock/volley-5.m4a")],
+    "The Chew house": [cue("came up with the reserve", "07:03", "maxwell", "line"),
+                       cue("its bearer shot", "07:05", "chew", "firing", sound="a musket shot from the house", take="flintlock/scatter-2.m4a"),
+                       cue("within musket shot", "07:08", "knox", "firing", sound="four six-pounders firing on the house", take="flintlock/gun-4.m4a"),
+                       cue("the attempts to fire the house", "07:10", "maxwell", "charge"),
+                       cue("struck down", "07:11", "nash", "column", sound="a shot from the British guns", take="flintlock/gun-5.m4a")],
+    "In the fog": [cue("heard the guns", "07:46", "knox", "firing", sound="the guns at the Chew house, behind", take="flintlock/gun-6.m4a"),
+                   cue("turned back toward them", "07:47", "pa1", "column"),
+                   cue("came upon Wayne's flank", "07:50", "scott", "firing", sound="muskets firing into friends in the fog", take="flintlock/volley-7.m4a"),
+                   cue("fell back", "07:53", "pa1", "rout")],
+    "Market Square": [cue("got as far as", "08:17", "va9", "firing"), cue("Grey and Agnew", "08:18", "bde3", "column"), cue("came in upon", "08:22", "bde2", "firing")],
+    "The retreat": [cue("firing at the Chew house", "08:41", "chew", "firing", sound="musketry at the Chew house, behind them", take="flintlock/volley-6.m4a"),
+                    cue("Sullivan's men fell back", "08:45", "md1", "retreat"), cue("surrendered", "08:50", "va9", "surrender")],
+    "Cornwallis comes up": [cue("relieved the Fortieth", "09:02", "chew", "line"), cue("following him up the street", "09:04", "bde4", "column"),
+                            cue("was shot", "09:05", "bde4", sound="a single musket shot", take="flintlock/scatter-1.m4a"),
+                            cue("sent his grenadiers running", "09:08", "grenadiers", "column"), cue("retook the bridge", "09:15", "jagers", "firing")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+               at=list(at), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.findall(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

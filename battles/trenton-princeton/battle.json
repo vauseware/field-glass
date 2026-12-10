@@ -2603,7 +2603,7 @@
      "y": 1147
     },
     {
-     "t": "1776-12-25 18:00",
+     "t": "1776-12-25 18:15",
      "x": -9273,
      "y": 1147
     },
@@ -2750,7 +2750,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -3155,7 +3155,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -3299,19 +3299,14 @@
      "h": 1
     },
     {
-     "t": "1777-01-03 07:43",
-     "x": 6556,
-     "y": 4865
-    },
-    {
-     "t": "1777-01-03 07:45",
+     "t": "1777-01-03 07:30",
      "x": 6556,
      "y": 4865,
      "h": 351,
      "state": "column"
     },
     {
-     "t": "1777-01-03 07:53",
+     "t": "1777-01-03 07:45",
      "x": 6500,
      "y": 5200,
      "h": 69
@@ -3323,20 +3318,20 @@
      "h": 69
     },
     {
-     "t": "1777-01-03 08:10",
+     "t": "1777-01-03 08:10:20",
      "x": 7218,
      "y": 5343,
      "h": 250,
      "state": "line"
     },
     {
-     "t": "1777-01-03 08:12",
+     "t": "1777-01-03 08:11",
      "x": 7218,
      "y": 5343,
      "state": "firing"
     },
     {
-     "t": "1777-01-03 08:17",
+     "t": "1777-01-03 08:15:30",
      "x": 7218,
      "y": 5343,
      "state": "rout",
@@ -3356,13 +3351,13 @@
      "state": "line"
     },
     {
-     "t": "1777-01-03 08:46",
+     "t": "1777-01-03 08:41",
      "x": 7650,
      "y": 5000,
      "state": "charge"
     },
     {
-     "t": "1777-01-03 08:52",
+     "t": "1777-01-03 08:47",
      "x": 7300,
      "y": 5300,
      "state": "line",
@@ -3510,7 +3505,7 @@
      "state": "line"
     },
     {
-     "t": "1776-12-26 08:20",
+     "t": "1776-12-26 08:22",
      "x": -130,
      "y": -6500,
      "state": "charge"
@@ -3599,7 +3594,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -3992,7 +3987,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -4064,37 +4059,38 @@
      "state": "line"
     },
     {
-     "t": "1777-01-02 10:30",
+     "t": "1777-01-02 11:02",
      "x": 2400,
      "y": -300,
      "state": "skirmish"
     },
     {
-     "t": "1777-01-02 10:58",
-     "x": 2400,
-     "y": -300
-    },
-    {
-     "t": "1777-01-02 11:00",
+     "t": "1777-01-02 11:10",
      "x": 2400,
      "y": -300,
      "state": "retreat",
      "h": 200
     },
     {
-     "t": "1777-01-02 12:00",
+     "t": "1777-01-02 11:45",
      "x": 900,
      "y": -3450,
-     "state": "skirmish",
+     "state": "line",
      "h": 10
     },
     {
-     "t": "1777-01-02 13:58",
+     "t": "1777-01-02 11:50",
+     "x": 900,
+     "y": -3450,
+     "state": "skirmish"
+    },
+    {
+     "t": "1777-01-02 13:28",
      "x": 900,
      "y": -3450
     },
     {
-     "t": "1777-01-02 14:00",
+     "t": "1777-01-02 13:30",
      "x": 900,
      "y": -3450,
      "state": "retreat",
@@ -4102,7 +4098,7 @@
      "strength": 340
     },
     {
-     "t": "1777-01-02 15:00",
+     "t": "1777-01-02 14:30",
      "x": 700,
      "y": -5900,
      "state": "skirmish",
@@ -4441,7 +4437,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -4600,25 +4596,25 @@
      "state": "column"
     },
     {
-     "t": "1777-01-03 08:46",
+     "t": "1777-01-03 08:42",
      "x": 7200,
      "y": 5100,
      "h": 38
     },
     {
-     "t": "1777-01-03 09:13",
+     "t": "1777-01-03 09:04",
      "x": 7900,
      "y": 6000,
      "h": 45
     },
     {
-     "t": "1777-01-03 09:40",
+     "t": "1777-01-03 09:26",
      "x": 8700,
      "y": 6800,
      "h": 45
     },
     {
-     "t": "1777-01-03 09:40",
+     "t": "1777-01-03 09:26",
      "x": 8700,
      "y": 6800,
      "h": 60,
@@ -4626,7 +4622,7 @@
      "fire": 0.5
     },
     {
-     "t": "1777-01-03 09:50",
+     "t": "1777-01-03 09:36",
      "x": 8700,
      "y": 6800,
      "state": "line"
@@ -4768,13 +4764,13 @@
      "state": "firing"
     },
     {
-     "t": "1776-12-26 09:35",
+     "t": "1776-12-26 09:32",
      "x": 450,
      "y": -7400,
      "state": "firing"
     },
     {
-     "t": "1776-12-26 09:45",
+     "t": "1776-12-26 09:36",
      "x": 450,
      "y": -7400,
      "state": "line"
@@ -4838,7 +4834,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -5013,13 +5009,13 @@
      "state": "firing"
     },
     {
-     "t": "1777-01-03 09:00",
+     "t": "1777-01-03 09:02",
      "x": 7800,
      "y": 5900,
      "state": "charge"
     },
     {
-     "t": "1777-01-03 09:12",
+     "t": "1777-01-03 09:10",
      "x": 8067,
      "y": 6568,
      "state": "firing",
@@ -5240,7 +5236,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -5640,7 +5636,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -6029,7 +6025,7 @@
      "state": "hidden"
     },
     {
-     "t": "1776-12-29 10:00",
+     "t": "1776-12-29 10:10",
      "x": -9273,
      "y": 1147,
      "h": 90,
@@ -6174,31 +6170,31 @@
      "h": 1
     },
     {
-     "t": "1777-01-03 08:13",
+     "t": "1777-01-03 08:08",
      "x": 6556,
      "y": 4865
     },
     {
-     "t": "1777-01-03 08:15",
+     "t": "1777-01-03 08:10",
      "x": 6556,
      "y": 4865,
      "h": 73,
      "state": "column"
     },
     {
-     "t": "1777-01-03 08:21",
+     "t": "1777-01-03 08:16",
      "x": 7000,
      "y": 5000,
      "h": 67
     },
     {
-     "t": "1777-01-03 08:28",
+     "t": "1777-01-03 08:23",
      "x": 7420,
      "y": 5180,
      "h": 67
     },
     {
-     "t": "1777-01-03 08:28",
+     "t": "1777-01-03 08:23:15",
      "x": 7420,
      "y": 5180,
      "h": 300,
@@ -6370,69 +6366,69 @@
      "h": 1
     },
     {
-     "t": "1777-01-03 08:13",
+     "t": "1777-01-03 08:06",
      "x": 6556,
      "y": 4865
     },
     {
-     "t": "1777-01-03 08:15",
+     "t": "1777-01-03 08:08",
      "x": 6556,
      "y": 4865,
      "h": 85,
      "state": "column"
     },
     {
-     "t": "1777-01-03 08:21",
+     "t": "1777-01-03 08:14",
      "x": 7000,
      "y": 4900,
      "h": 54
     },
     {
-     "t": "1777-01-03 08:28",
+     "t": "1777-01-03 08:21",
      "x": 7350,
      "y": 5150,
      "h": 54
     },
     {
-     "t": "1777-01-03 08:28",
+     "t": "1777-01-03 08:21",
      "x": 7350,
      "y": 5150,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "1777-01-03 08:31",
+     "t": "1777-01-03 08:21:45",
      "x": 7350,
      "y": 5150,
      "state": "firing"
     },
     {
-     "t": "1777-01-03 08:34",
+     "t": "1777-01-03 08:22:30",
      "x": 7350,
      "y": 5150,
      "state": "rout",
      "strength": 1080
     },
     {
-     "t": "1777-01-03 08:40",
+     "t": "1777-01-03 08:28",
      "x": 7550,
      "y": 4950
     },
     {
-     "t": "1777-01-03 08:44",
+     "t": "1777-01-03 08:38",
      "x": 7550,
      "y": 4950,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "1777-01-03 08:50",
+     "t": "1777-01-03 08:41",
      "x": 7550,
      "y": 4950,
      "state": "charge"
     },
     {
-     "t": "1777-01-03 08:56",
+     "t": "1777-01-03 08:47",
      "x": 7300,
      "y": 5250,
      "state": "line"
@@ -6788,19 +6784,19 @@
      "state": "column"
     },
     {
-     "t": "1777-01-03 08:29",
+     "t": "1777-01-03 08:28",
      "x": 7100,
      "y": 4950,
      "h": 68
     },
     {
-     "t": "1777-01-03 08:38",
+     "t": "1777-01-03 08:37",
      "x": 7600,
      "y": 5150,
      "h": 68
     },
     {
-     "t": "1777-01-03 08:38",
+     "t": "1777-01-03 08:37",
      "x": 7600,
      "y": 5150,
      "h": 300,
@@ -6813,13 +6809,13 @@
      "state": "firing"
     },
     {
-     "t": "1777-01-03 08:44",
+     "t": "1777-01-03 08:41",
      "x": 7600,
      "y": 5150,
      "state": "charge"
     },
     {
-     "t": "1777-01-03 08:50",
+     "t": "1777-01-03 08:47",
      "x": 7250,
      "y": 5350,
      "state": "line",
@@ -6988,7 +6984,7 @@
      "state": "line"
     },
     {
-     "t": "1776-12-26 08:12",
+     "t": "1776-12-26 08:16",
      "x": -140,
      "y": -7200,
      "state": "column"
@@ -7000,12 +6996,12 @@
      "state": "firing"
     },
     {
-     "t": "1776-12-26 08:30",
+     "t": "1776-12-26 08:29",
      "x": -120,
      "y": -6900
     },
     {
-     "t": "1776-12-26 08:32",
+     "t": "1776-12-26 08:31",
      "x": -120,
      "y": -6900,
      "state": "retreat",
@@ -7013,34 +7009,34 @@
      "strength": 415
     },
     {
-     "t": "1776-12-26 08:42",
+     "t": "1776-12-26 08:37",
      "x": 552,
      "y": -6924,
      "state": "line",
      "h": 270
     },
     {
-     "t": "1776-12-26 08:48",
+     "t": "1776-12-26 08:41",
      "x": 552,
      "y": -6924,
      "state": "charge"
     },
     {
-     "t": "1776-12-26 08:56",
+     "t": "1776-12-26 08:46",
      "x": 250,
      "y": -6900,
      "state": "firing",
      "strength": 405
     },
     {
-     "t": "1776-12-26 09:06",
+     "t": "1776-12-26 08:50",
      "x": 250,
      "y": -6900,
      "state": "retreat",
      "h": 90
     },
     {
-     "t": "1776-12-26 09:15",
+     "t": "1776-12-26 09:00",
      "x": 552,
      "y": -6924,
      "state": "line",
@@ -7048,7 +7044,7 @@
      "strength": 400
     },
     {
-     "t": "1776-12-26 09:25",
+     "t": "1776-12-26 09:26:30",
      "x": 552,
      "y": -6924,
      "state": "surrender"
@@ -7138,19 +7134,14 @@
      "h": 90
     },
     {
-     "t": "1776-12-26 08:22",
+     "t": "1776-12-26 08:25",
      "x": 120,
      "y": -6800,
      "state": "firing",
      "h": 0
     },
     {
-     "t": "1776-12-26 08:32",
-     "x": 120,
-     "y": -6800
-    },
-    {
-     "t": "1776-12-26 08:34",
+     "t": "1776-12-26 08:31",
      "x": 120,
      "y": -6800,
      "state": "retreat",
@@ -7158,34 +7149,34 @@
      "strength": 350
     },
     {
-     "t": "1776-12-26 08:42",
+     "t": "1776-12-26 08:37",
      "x": 600,
      "y": -6800,
      "state": "line",
      "h": 270
     },
     {
-     "t": "1776-12-26 08:48",
+     "t": "1776-12-26 08:41",
      "x": 600,
      "y": -6800,
      "state": "charge"
     },
     {
-     "t": "1776-12-26 08:56",
+     "t": "1776-12-26 08:46",
      "x": 300,
      "y": -6780,
      "state": "firing",
      "strength": 330
     },
     {
-     "t": "1776-12-26 09:06",
+     "t": "1776-12-26 08:50",
      "x": 300,
      "y": -6780,
      "state": "retreat",
      "h": 90
     },
     {
-     "t": "1776-12-26 09:15",
+     "t": "1776-12-26 09:00",
      "x": 600,
      "y": -6800,
      "state": "line",
@@ -7193,7 +7184,7 @@
      "strength": 320
     },
     {
-     "t": "1776-12-26 09:25",
+     "t": "1776-12-26 09:26:30",
      "x": 600,
      "y": -6800,
      "state": "surrender"
@@ -7337,19 +7328,19 @@
      "strength": 375
     },
     {
-     "t": "1776-12-26 09:23",
+     "t": "1776-12-26 09:18",
      "x": 150,
      "y": -7330
     },
     {
-     "t": "1776-12-26 09:25",
+     "t": "1776-12-26 09:20",
      "x": 150,
      "y": -7330,
      "state": "column",
      "h": 100
     },
     {
-     "t": "1776-12-26 09:38",
+     "t": "1776-12-26 09:30",
      "x": 594,
      "y": -7425,
      "state": "line",
@@ -7357,7 +7348,7 @@
      "strength": 370
     },
     {
-     "t": "1776-12-26 09:45",
+     "t": "1776-12-26 09:34",
      "x": 594,
      "y": -7425,
      "state": "surrender"
@@ -7435,12 +7426,12 @@
      "state": "line"
     },
     {
-     "t": "1776-12-26 07:59",
+     "t": "1776-12-26 08:05",
      "x": -110,
      "y": -7000
     },
     {
-     "t": "1776-12-26 08:14",
+     "t": "1776-12-26 08:20:30",
      "x": -110,
      "y": -6850,
      "state": "firing",
@@ -7592,7 +7583,7 @@
      "state": "firing"
     },
     {
-     "t": "1776-12-26 08:03",
+     "t": "1776-12-26 08:01",
      "x": -1189,
      "y": -5455,
      "state": "retreat",
@@ -7674,64 +7665,100 @@
      "state": "column"
     },
     {
-     "t": "1777-01-02 07:42",
+     "t": "1777-01-02 07:39",
      "x": 8577,
      "y": 6902,
      "h": 231
     },
     {
-     "t": "1777-01-02 08:20",
+     "t": "1777-01-02 08:06",
      "x": 7600,
      "y": 6100,
      "h": 241
     },
     {
-     "t": "1777-01-02 09:04",
+     "t": "1777-01-02 08:37",
      "x": 6326,
      "y": 5399,
      "h": 230
     },
     {
-     "t": "1777-01-02 09:22",
+     "t": "1777-01-02 08:50",
      "x": 5859,
      "y": 5009,
      "h": 212
     },
     {
-     "t": "1777-01-02 10:33",
+     "t": "1777-01-02 09:40",
      "x": 4600,
      "y": 3000,
      "h": 224
     },
     {
-     "t": "1777-01-02 11:41",
+     "t": "1777-01-02 10:29",
      "x": 3015,
      "y": 1369,
      "h": 199
     },
     {
-     "t": "1777-01-02 12:24",
+     "t": "1777-01-02 11:00",
      "x": 2548,
      "y": 0,
-     "h": 204
+     "h": 199
     },
     {
-     "t": "1777-01-02 13:19",
+     "t": "1777-01-02 11:02",
+     "x": 2548,
+     "y": 0,
+     "state": "skirmish"
+    },
+    {
+     "t": "1777-01-02 11:10",
+     "x": 2548,
+     "y": 0,
+     "state": "column"
+    },
+    {
+     "t": "1777-01-02 11:29",
      "x": 1800,
      "y": -1700,
      "h": 206
     },
     {
-     "t": "1777-01-02 14:10",
+     "t": "1777-01-02 11:48",
      "x": 1061,
      "y": -3228,
+     "h": 206
+    },
+    {
+     "t": "1777-01-02 11:50",
+     "x": 1061,
+     "y": -3228,
+     "state": "skirmish"
+    },
+    {
+     "t": "1777-01-02 12:20",
+     "x": 1061,
+     "y": -3228,
+     "state": "column"
+    },
+    {
+     "t": "1777-01-02 14:28",
+     "x": 764,
+     "y": -5789,
      "h": 187
     },
     {
-     "t": "1777-01-02 15:27",
+     "t": "1777-01-02 14:30",
      "x": 764,
      "y": -5789,
-     "h": 223
+     "state": "skirmish"
+    },
+    {
+     "t": "1777-01-02 15:40",
+     "x": 764,
+     "y": -5789,
+     "state": "column"
     },
     {
      "t": "1777-01-02 16:00",
@@ -7941,48 +7968,48 @@
      "state": "charge"
     },
     {
-     "t": "1777-01-02 17:20",
+     "t": "1777-01-02 17:15",
      "x": 85,
      "y": -7440,
      "state": "firing",
      "strength": 1150
     },
     {
-     "t": "1777-01-02 17:28",
+     "t": "1777-01-02 17:18",
      "x": 85,
      "y": -7440,
      "state": "retreat",
      "h": 0
     },
     {
-     "t": "1777-01-02 17:40",
+     "t": "1777-01-02 17:22",
      "x": 100,
      "y": -7150,
      "state": "line",
      "h": 180
     },
     {
-     "t": "1777-01-02 17:45",
+     "t": "1777-01-02 17:24",
      "x": 100,
      "y": -7150,
      "state": "charge"
     },
     {
-     "t": "1777-01-02 17:55",
+     "t": "1777-01-02 17:30",
      "x": 85,
      "y": -7450,
      "state": "firing",
      "strength": 1080
     },
     {
-     "t": "1777-01-02 18:05",
+     "t": "1777-01-02 17:34",
      "x": 85,
      "y": -7450,
      "state": "retreat",
      "h": 0
     },
     {
-     "t": "1777-01-02 18:20",
+     "t": "1777-01-02 17:44",
      "x": 100,
      "y": -7100,
      "state": "line",
@@ -8159,34 +8186,34 @@
      "h": 180
     },
     {
-     "t": "1777-01-02 17:30",
+     "t": "1777-01-02 17:15",
      "x": -300,
      "y": -7300,
      "state": "line",
      "h": 160
     },
     {
-     "t": "1777-01-02 17:50",
-     "x": -200,
-     "y": -7600,
+     "t": "1777-01-02 17:24",
+     "x": -300,
+     "y": -7300,
      "state": "charge"
     },
     {
-     "t": "1777-01-02 18:00",
+     "t": "1777-01-02 17:30",
      "x": -200,
      "y": -7600,
      "state": "firing",
      "strength": 1460
     },
     {
-     "t": "1777-01-02 18:10",
+     "t": "1777-01-02 17:34",
      "x": -200,
      "y": -7600,
      "state": "retreat",
      "h": 0
     },
     {
-     "t": "1777-01-02 18:25",
+     "t": "1777-01-02 17:42",
      "x": -300,
      "y": -7250,
      "state": "line",
@@ -8784,32 +8811,32 @@
      "state": "column"
     },
     {
-     "t": "1777-01-03 07:06",
+     "t": "1777-01-03 07:04",
      "x": 7600,
      "y": 6100,
      "h": 241
     },
     {
-     "t": "1777-01-03 07:44",
+     "t": "1777-01-03 07:39",
      "x": 6326,
      "y": 5399,
      "h": 230
     },
     {
-     "t": "1777-01-03 08:00",
+     "t": "1777-01-03 07:54",
      "x": 5859,
      "y": 5009,
      "h": 230
     },
     {
-     "t": "1777-01-03 08:00",
+     "t": "1777-01-03 07:56",
      "x": 5859,
      "y": 5009,
      "state": "column",
      "h": 60
     },
     {
-     "t": "1777-01-03 08:06",
+     "t": "1777-01-03 08:02",
      "x": 6326,
      "y": 5399
     },
@@ -8827,13 +8854,13 @@
      "state": "firing"
     },
     {
-     "t": "1777-01-03 08:16",
+     "t": "1777-01-03 08:14",
      "x": 7050,
      "y": 5400,
      "state": "charge"
     },
     {
-     "t": "1777-01-03 08:20",
+     "t": "1777-01-03 08:18",
      "x": 7300,
      "y": 5300,
      "state": "line",
@@ -8841,33 +8868,33 @@
      "strength": 335
     },
     {
-     "t": "1777-01-03 08:28",
+     "t": "1777-01-03 08:21:30",
      "x": 7300,
      "y": 5300,
      "state": "firing"
     },
     {
-     "t": "1777-01-03 08:46",
+     "t": "1777-01-03 08:40",
      "x": 7300,
      "y": 5300,
      "state": "line",
      "strength": 300
     },
     {
-     "t": "1777-01-03 08:48",
+     "t": "1777-01-03 08:41:30",
      "x": 7300,
      "y": 5300,
      "state": "rout",
      "h": 250
     },
     {
-     "t": "1777-01-03 08:58",
+     "t": "1777-01-03 08:47",
      "x": 6326,
      "y": 5399,
      "strength": 260
     },
     {
-     "t": "1777-01-03 09:05",
+     "t": "1777-01-03 08:54",
      "x": 5859,
      "y": 5009,
      "state": "column",
@@ -8955,12 +8982,7 @@
      "h": 220
     },
     {
-     "t": "1777-01-03 09:13",
-     "x": 8067,
-     "y": 6568
-    },
-    {
-     "t": "1777-01-03 09:15",
+     "t": "1777-01-03 09:10",
      "x": 8067,
      "y": 6568,
      "state": "retreat",
@@ -9027,12 +9049,7 @@
      "state": "firing"
     },
     {
-     "t": "1777-01-03 09:16",
-     "x": 8150,
-     "y": 6650
-    },
-    {
-     "t": "1777-01-03 09:18",
+     "t": "1777-01-03 09:12",
      "x": 8150,
      "y": 6650,
      "state": "retreat",
@@ -9040,14 +9057,14 @@
      "strength": 285
     },
     {
-     "t": "1777-01-03 09:30",
+     "t": "1777-01-03 09:18",
      "x": 8577,
      "y": 6902,
      "state": "line",
      "h": 220
     },
     {
-     "t": "1777-01-03 09:40",
+     "t": "1777-01-03 09:24",
      "x": 8968,
      "y": 7090,
      "state": "line",
@@ -9055,7 +9072,7 @@
      "strength": 194
     },
     {
-     "t": "1777-01-03 09:55",
+     "t": "1777-01-03 09:36",
      "x": 8968,
      "y": 7090,
      "state": "surrender"
@@ -9083,25 +9100,25 @@
    "strength": 100,
    "keys": [
     {
-     "t": "1777-01-03 09:40",
+     "t": "1777-01-03 09:20",
      "x": 8577,
      "y": 6902,
      "h": 60,
      "state": "rout"
     },
     {
-     "t": "1777-01-03 10:00",
+     "t": "1777-01-03 09:40",
      "x": 10000,
      "y": 8200,
      "strength": 80
     },
     {
-     "t": "1777-01-03 10:15",
+     "t": "1777-01-03 09:55",
      "x": 10900,
      "y": 8900
     },
     {
-     "t": "1777-01-03 10:16",
+     "t": "1777-01-03 09:56",
      "x": 10900,
      "y": 8900,
      "state": "hidden"
@@ -9163,7 +9180,7 @@
      "h": 70
     },
     {
-     "t": "1777-01-03 08:16",
+     "t": "1777-01-03 08:14",
      "x": 6900,
      "y": 5500,
      "state": "charge"
@@ -9176,25 +9193,25 @@
      "h": 120
     },
     {
-     "t": "1777-01-03 08:44",
+     "t": "1777-01-03 08:40",
      "x": 7450,
      "y": 5100
     },
     {
-     "t": "1777-01-03 08:46",
+     "t": "1777-01-03 08:42",
      "x": 7450,
      "y": 5100,
      "state": "rout",
      "h": 250
     },
     {
-     "t": "1777-01-03 08:55",
+     "t": "1777-01-03 08:49",
      "x": 6326,
      "y": 5399,
      "strength": 46
     },
     {
-     "t": "1777-01-03 09:02",
+     "t": "1777-01-03 08:56",
      "x": 5859,
      "y": 5009,
      "state": "column",
@@ -9269,7 +9286,7 @@
      "state": "line"
     },
     {
-     "t": "1777-01-03 08:48",
+     "t": "1777-01-03 08:42",
      "x": 7000,
      "y": 5450,
      "state": "surrender"
@@ -9349,7 +9366,15 @@
     -9000,
     1350
    ],
-   "view": 2500
+   "view": 2500,
+   "cues": [
+    {
+     "at": "began to ferry",
+     "t": "1776-12-25 18:15",
+     "unit": "stephen",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1776-12-25 23:00",
@@ -9360,7 +9385,14 @@
     -9000,
     1350
    ],
-   "view": 2500
+   "view": 2500,
+   "cues": [
+    {
+     "at": "until three",
+     "t": "1776-12-26 03:00",
+     "unit": "greeneguns"
+    }
+   ]
   },
   {
    "t": "1776-12-26 04:00",
@@ -9371,10 +9403,17 @@
     -6500,
     1200
    ],
-   "view": 5500
+   "view": 5500,
+   "cues": [
+    {
+     "at": "guns were let down",
+     "t": "1776-12-26 05:47",
+     "unit": "greeneguns"
+    }
+   ]
   },
   {
-   "t": "1776-12-26 06:45",
+   "t": "1776-12-26 06:40",
    "title": "Birmingham",
    "text": "At the fork the army divides: Greene's division with Washington by the Pennington Road, Sullivan's by the River Road, each four and a half miles from the town. Sullivan reports his powder wet and is told to use the bayonet.",
    "narration": "At the fork the army divided, to fall upon the town by two roads. Sullivan's powder was wet; he was told to use the bayonet.",
@@ -9382,7 +9421,14 @@
     -4000,
     -2800
    ],
-   "view": 5000
+   "view": 5000,
+   "cues": [
+    {
+     "at": "army divided",
+     "t": "1776-12-26 06:45",
+     "unit": "stephen"
+    }
+   ]
   },
   {
    "t": "1776-12-26 08:00",
@@ -9395,6 +9441,35 @@
    ],
    "view": 1800,
    "speed": 30,
+   "cues": [
+    {
+     "at": "drove in the picket",
+     "t": "1776-12-26 08:01",
+     "unit": "picket",
+     "state": "retreat",
+     "sound": "scattered musket shots at the picket",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "Sullivan struck",
+     "t": "1776-12-26 08:03",
+     "unit": "jagers",
+     "state": "skirmish"
+    },
+    {
+     "at": "guns went into battery",
+     "t": "1776-12-26 08:08",
+     "unit": "greeneguns"
+    },
+    {
+     "at": "fired down both",
+     "t": "1776-12-26 08:10",
+     "unit": "greeneguns",
+     "state": "firing",
+     "sound": "Forrest's and Hamilton's field guns firing down the streets",
+     "take": "flintlock/gun-4.m4a"
+    }
+   ],
    "when": "8:00 AM"
   },
   {
@@ -9407,7 +9482,47 @@
     -6900
    ],
    "view": 1300,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "formed in King Street",
+     "t": "1776-12-26 08:16",
+     "unit": "rall",
+     "state": "column"
+    },
+    {
+     "at": "straight into the guns",
+     "t": "1776-12-26 08:20",
+     "unit": "rall",
+     "state": "firing"
+    },
+    {
+     "at": "got off six rounds",
+     "t": "1776-12-26 08:20:30",
+     "unit": "hessguns",
+     "state": "firing",
+     "sound": "two Hessian three-pounders firing",
+     "take": "flintlock/gun-5.m4a"
+    },
+    {
+     "at": "Weedon's Virginians",
+     "t": "1776-12-26 08:22",
+     "unit": "stirling",
+     "state": "charge"
+    },
+    {
+     "at": "took them",
+     "t": "1776-12-26 08:24",
+     "unit": "hessguns",
+     "state": "surrender"
+    },
+    {
+     "at": "was stopped",
+     "t": "1776-12-26 08:25",
+     "unit": "lossberg",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1776-12-26 08:30",
@@ -9419,7 +9534,33 @@
     -6850
    ],
    "view": 1300,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "led his two regiments",
+     "t": "1776-12-26 08:31",
+     "unit": "rall",
+     "state": "retreat"
+    },
+    {
+     "at": "in a counter-attack",
+     "t": "1776-12-26 08:41",
+     "unit": "rall",
+     "state": "charge"
+    },
+    {
+     "at": "fire from the houses",
+     "unit": "stirling",
+     "sound": "musketry from the houses",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "broke it",
+     "t": "1776-12-26 08:50",
+     "unit": "rall",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1776-12-26 09:25",
@@ -9431,10 +9572,36 @@
     -7200
    ],
    "view": 1500,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "grounded their arms",
+     "t": "1776-12-26 09:26:30",
+     "unit": "rall",
+     "state": "surrender"
+    },
+    {
+     "at": "bogged its guns",
+     "t": "1776-12-26 09:30",
+     "unit": "knyphausen",
+     "state": "line"
+    },
+    {
+     "at": "was cut off",
+     "t": "1776-12-26 09:32",
+     "unit": "stclair",
+     "state": "firing"
+    },
+    {
+     "at": "surrendered minutes after",
+     "t": "1776-12-26 09:34",
+     "unit": "knyphausen",
+     "state": "surrender"
+    }
+   ]
   },
   {
-   "t": "1776-12-26 12:00",
+   "t": "1776-12-26 11:50",
    "title": "Back to the river",
    "text": "Washington's council votes against pushing on. The army marches back nine miles through the storm with its prisoners and recrosses the Delaware that night. The one column has done alone what three were meant to do.",
    "narration": "Washington's council voted against pushing on. The army marched the nine miles back through the storm with its prisoners, and that night recrossed the Delaware. The one column had done alone what three were meant to do.",
@@ -9442,7 +9609,14 @@
     -3000,
     -4000
    ],
-   "view": 8000
+   "view": 8000,
+   "cues": [
+    {
+     "at": "army marched",
+     "t": "1776-12-26 12:00",
+     "unit": "stephen"
+    }
+   ]
   },
   {
    "t": "1776-12-29 10:00",
@@ -9453,10 +9627,18 @@
     -4000,
     -2500
    ],
-   "view": 9000
+   "view": 9000,
+   "cues": [
+    {
+     "at": "crossed again",
+     "t": "1776-12-29 10:10",
+     "unit": "stephen",
+     "state": "column"
+    }
+   ]
   },
   {
-   "t": "1777-01-02 07:30",
+   "t": "1777-01-02 07:20",
    "title": "Cornwallis marches",
    "text": "Cornwallis leaves Princeton at dawn on 2 January with 5,500 men and 28 guns, Leslie's brigade dropped at Maidenhead. The roads are thawed to mud. Hand's riflemen, a thousand men with two guns, wait at Five Mile Run to slow him.",
    "narration": "At dawn upon the second of January, Cornwallis left Princeton with fifty-five hundred men and twenty-eight guns, by roads thawed to mud. Hand's riflemen, a thousand men with two guns, waited at Five Mile Run to slow him.",
@@ -9464,10 +9646,18 @@
     5000,
     3500
    ],
-   "view": 9000
+   "view": 9000,
+   "cues": [
+    {
+     "at": "Cornwallis left Princeton",
+     "t": "1777-01-02 07:30",
+     "unit": "van",
+     "state": "column"
+    }
+   ]
   },
   {
-   "t": "1777-01-02 10:30",
+   "t": "1777-01-02 11:00",
    "title": "Hand's delaying action",
    "text": "Hand skirmishes at Five Mile Run, ambushes the van from the wooded bank of Shabakunk Creek and holds the British there searching the woods for half an hour, then stands again at Stockton Hollow. It costs Cornwallis the whole day.",
    "narration": "Hand skirmished at Five Mile Run; he ambushed the van from the wooded bank of Shabakunk Creek, and held it there half an hour, searching the woods; and he stood again at Stockton Hollow. It cost Cornwallis the whole day.",
@@ -9475,7 +9665,31 @@
     1500,
     -2500
    ],
-   "view": 6000
+   "view": 6000,
+   "cues": [
+    {
+     "at": "skirmished",
+     "t": "1777-01-02 11:02",
+     "unit": "hand",
+     "state": "skirmish",
+     "sound": "scattered rifle shots at Five Mile Run",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "ambushed the van",
+     "t": "1777-01-02 11:50",
+     "unit": "hand",
+     "state": "skirmish",
+     "sound": "rifle fire from the wooded bank at close range",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "Stockton Hollow",
+     "t": "1777-01-02 14:30",
+     "unit": "hand",
+     "state": "skirmish"
+    }
+   ]
   },
   {
    "t": "1777-01-02 16:00",
@@ -9487,7 +9701,29 @@
     -7200
    ],
    "view": 2000,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "firing from the houses",
+     "t": "1777-01-02 16:05",
+     "unit": "hand",
+     "state": "skirmish",
+     "sound": "musket shots from the houses",
+     "take": "flintlock/scatter-2.m4a"
+    },
+    {
+     "at": "rear guard filed",
+     "t": "1777-01-02 16:20",
+     "unit": "hand",
+     "state": "retreat"
+    },
+    {
+     "at": "British reached",
+     "t": "1777-01-02 16:30",
+     "unit": "van",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1777-01-02 17:00",
@@ -9499,7 +9735,41 @@
     -7500
    ],
    "view": 1400,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "Hessian grenadiers in column",
+     "t": "1777-01-02 17:10",
+     "unit": "hessgren",
+     "state": "charge"
+    },
+    {
+     "at": "solid British column",
+     "t": "1777-01-02 17:24",
+     "unit": "britgren",
+     "state": "charge"
+    },
+    {
+     "at": "met with canister",
+     "t": "1777-01-02 17:28",
+     "unit": "greeneguns",
+     "state": "firing",
+     "sound": "canister from the guns on Mill Hill",
+     "take": "flintlock/gun-6.m4a"
+    },
+    {
+     "at": "a volley",
+     "unit": "stclair",
+     "sound": "a volley from the line behind the creek",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "Cornwallis called it off",
+     "t": "1777-01-02 17:42",
+     "unit": "britgren",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1777-01-02 20:00",
@@ -9513,7 +9783,7 @@
    "view": 2500
   },
   {
-   "t": "1777-01-03 01:00",
+   "t": "1777-01-03 00:40",
    "title": "The night march",
    "text": "The wind has gone north-west and the mud is frozen hard enough for the guns. From about one the army files east by Sandtown, through the scrub of the Barrens, over the Quaker Bridge and up the new-cut Sawmill road, twelve miles in the dark on ice.",
    "narration": "The wind had gone round to the north-west, and the mud froze hard enough to bear the guns. From about one o'clock the army filed off eastward, through the scrub of the Barrens and over the Quaker Bridge; twelve miles in the dark, upon ice.",
@@ -9521,7 +9791,15 @@
     4000,
     -4000
    ],
-   "view": 11000
+   "view": 11000,
+   "cues": [
+    {
+     "at": "army filed off",
+     "t": "1777-01-03 01:00",
+     "unit": "stclair",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1777-01-03 07:20",
@@ -9532,10 +9810,18 @@
     6800,
     5100
    ],
-   "view": 3200
+   "view": 3200,
+   "cues": [
+    {
+     "at": "turned off",
+     "t": "1777-01-03 07:30",
+     "unit": "mercer",
+     "state": "column"
+    }
+   ]
   },
   {
-   "t": "1777-01-03 08:00",
+   "t": "1777-01-03 07:52",
    "title": "Mawhood turns back",
    "text": "Mawhood has marched the 17th and 55th for Maidenhead before dawn. From the hill beyond the bridge he sees Mercer's column in the sun and turns back over Stony Brook; both race for the orchard on William Clarke's rising ground.",
    "narration": "Mawhood, marching for Maidenhead with the Seventeenth and the Fifty-fifth, saw Mercer's column in the sun, and turned back. Both made a race for the orchard upon the rising ground.",
@@ -9544,7 +9830,15 @@
     5300
    ],
    "view": 2600,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "turned back",
+     "t": "1777-01-03 07:56",
+     "unit": "r17",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1777-01-03 08:10",
@@ -9556,7 +9850,65 @@
     5300
    ],
    "view": 1100,
-   "speed": 10
+   "speed": 10,
+   "cues": [
+    {
+     "at": "won the orchard",
+     "t": "1777-01-03 08:10:20",
+     "unit": "mercer",
+     "state": "line"
+    },
+    {
+     "at": "fired from its upper fence",
+     "t": "1777-01-03 08:11",
+     "unit": "mercer",
+     "state": "firing",
+     "sound": "Mercer's volley from the orchard fence",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "British volley went high",
+     "t": "1777-01-03 08:12",
+     "unit": "r17",
+     "state": "firing",
+     "sound": "the British volley, fired high",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "ordered the bayonet",
+     "t": "1777-01-03 08:14",
+     "unit": "r17",
+     "state": "charge"
+    },
+    {
+     "at": "overrun",
+     "t": "1777-01-03 08:15:30",
+     "unit": "mercer",
+     "state": "rout"
+    },
+    {
+     "at": "Cadwalader's militia came up",
+     "t": "1777-01-03 08:21",
+     "unit": "cadwalader",
+     "state": "line"
+    },
+    {
+     "at": "broke after a volley",
+     "t": "1777-01-03 08:22:30",
+     "unit": "cadwalader",
+     "state": "rout",
+     "sound": "a British volley into the militia",
+     "take": "flintlock/volley-7.m4a"
+    },
+    {
+     "at": "Moulder's two four-pounders",
+     "t": "1777-01-03 08:23:15",
+     "unit": "sullivanguns",
+     "state": "firing",
+     "sound": "two four-pounders firing canister",
+     "take": "flintlock/gun-7.m4a"
+    }
+   ]
   },
   {
    "t": "1777-01-03 08:30",
@@ -9568,7 +9920,46 @@
     5300
    ],
    "view": 1300,
-   "speed": 15
+   "speed": 15,
+   "cues": [
+    {
+     "at": "halted them thirty yards",
+     "t": "1777-01-03 08:37",
+     "unit": "hitchcock",
+     "state": "line"
+    },
+    {
+     "at": "Their volley",
+     "t": "1777-01-03 08:40",
+     "unit": "hitchcock",
+     "state": "firing",
+     "sound": "Hitchcock's volley at thirty yards",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "charge",
+     "t": "1777-01-03 08:41",
+     "unit": "hitchcock",
+     "state": "charge"
+    },
+    {
+     "at": "broke Mawhood's line",
+     "t": "1777-01-03 08:41:30",
+     "unit": "r17",
+     "state": "rout"
+    },
+    {
+     "at": "over the bridge",
+     "t": "1777-01-03 08:47",
+     "unit": "r17",
+     "state": "rout"
+    },
+    {
+     "at": "Philadelphia Light Horse",
+     "sound": "the Philadelphia Light Horse riding after them",
+     "take": "common/hooves-4.m4a"
+    }
+   ]
   },
   {
    "t": "1777-01-03 09:00",
@@ -9580,10 +9971,38 @@
     6700
    ],
    "view": 2200,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "drove the Fifty-fifth",
+     "t": "1777-01-03 09:02",
+     "unit": "stclair",
+     "state": "charge"
+    },
+    {
+     "at": "back through Donop's",
+     "t": "1777-01-03 09:10",
+     "unit": "r55",
+     "state": "retreat"
+    },
+    {
+     "at": "put a shot into",
+     "t": "1777-01-03 09:26",
+     "unit": "greeneguns",
+     "state": "firing",
+     "sound": "one gunshot into Nassau Hall",
+     "take": "flintlock/gun-4.m4a"
+    },
+    {
+     "at": "surrendered",
+     "t": "1777-01-03 09:36",
+     "unit": "r40",
+     "state": "surrender"
+    }
+   ]
   },
   {
-   "t": "1777-01-03 11:00",
+   "t": "1777-01-03 10:30",
    "title": "To Kingston",
    "text": "Washington gives up Brunswick for want of fresh troops and marches north-east as Leslie's advance guard appears at Stony Brook, where Kelly's party is tearing up the bridge. A straggler fires the 32-pounder from the earthwork and holds up Cornwallis for an hour. The British reach Princeton about noon, as the last Americans leave.",
    "narration": "Washington had no fresh troops to go on to Brunswick. As Leslie's advance guard came up at Stony Brook, the army marched off north-east; and the British entered Princeton about noon, as the last Americans were leaving.",
@@ -9591,7 +10010,25 @@
     8200,
     6500
    ],
-   "view": 5000
+   "view": 5000,
+   "cues": [
+    {
+     "at": "Leslie's advance guard",
+     "t": "1777-01-03 10:45",
+     "unit": "leslie"
+    },
+    {
+     "at": "army marched off",
+     "t": "1777-01-03 11:00",
+     "unit": "stephen",
+     "state": "column"
+    },
+    {
+     "at": "British entered Princeton",
+     "t": "1777-01-03 11:40",
+     "unit": "leslie"
+    }
+   ]
   },
   {
    "t": "1777-01-03 13:00",

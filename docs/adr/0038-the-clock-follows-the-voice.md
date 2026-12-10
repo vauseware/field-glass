@@ -1,6 +1,6 @@
 # ADR-0038: The clock follows the voice, and sounds are scripted with it
 
-**Status:** proposed, 2026-12-10. A pilot on Lexington and Concord, for Dave's review before any other battle.
+**Status:** accepted, 2026-12-10. Dave reviewed the pilot on Lexington and Concord and accepted it; the other battles follow it one war at a time.
 
 ## Context
 

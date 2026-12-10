@@ -3167,7 +3167,7 @@
      "state": "firing"
     },
     {
-     "t": "1781-10-14 20:22",
+     "t": "1781-10-14 20:21",
      "x": 513,
      "y": -158,
      "state": "surrender",
@@ -3330,13 +3330,13 @@
      "state": "hidden"
     },
     {
-     "t": "1781-10-03 14:30",
+     "t": "1781-10-03 10:40",
      "x": 420,
      "y": 2900,
      "state": "column"
     },
     {
-     "t": "1781-10-03 14:45",
+     "t": "1781-10-03 10:55",
      "x": 420,
      "y": 2420,
      "h": 0,
@@ -3368,30 +3368,30 @@
      "state": "line"
     },
     {
-     "t": "1781-10-03 06:00",
+     "t": "1781-10-03 08:00",
      "x": 700,
      "y": 2400,
      "state": "column"
     },
     {
-     "t": "1781-10-03 06:15",
+     "t": "1781-10-03 08:15",
      "x": 700,
      "y": 2900
     },
     {
-     "t": "1781-10-03 06:16",
+     "t": "1781-10-03 08:16",
      "x": 700,
      "y": 2900,
      "state": "hidden"
     },
     {
-     "t": "1781-10-03 13:30",
+     "t": "1781-10-03 10:40",
      "x": 700,
      "y": 2900,
      "state": "column"
     },
     {
-     "t": "1781-10-03 13:45",
+     "t": "1781-10-03 10:50",
      "x": 700,
      "y": 2400,
      "h": 0,
@@ -3463,7 +3463,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1000,
      "h": 270,
@@ -3515,7 +3515,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1180,
      "h": 270,
@@ -3580,7 +3580,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1360,
      "h": 270,
@@ -3645,7 +3645,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1540,
      "h": 270,
@@ -3697,7 +3697,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1720,
      "h": 270,
@@ -3749,7 +3749,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -1900,
      "h": 270,
@@ -3801,7 +3801,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-19 12:15",
+     "t": "1781-10-19 12:10",
      "x": -55,
      "y": -2080,
      "h": 270,
@@ -3866,7 +3866,7 @@
      "state": "column"
     },
     {
-     "t": "1781-09-28 13:15",
+     "t": "1781-09-28 13:00",
      "x": -600,
      "y": -900,
      "h": 20,
@@ -4016,7 +4016,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-11 20:40",
+     "t": "1781-10-11 20:20",
      "x": 240,
      "y": -405,
      "h": 0,
@@ -4060,14 +4060,20 @@
    "strength": 24,
    "keys": [
     {
-     "t": "1781-10-15 16:00",
-     "x": 690,
-     "y": 40,
+     "t": "1781-10-15 16:30",
+     "x": 600,
+     "y": -80,
      "h": 220,
      "state": "hidden"
     },
     {
-     "t": "1781-10-15 16:01",
+     "t": "1781-10-15 16:31",
+     "x": 600,
+     "y": -80,
+     "state": "column"
+    },
+    {
+     "t": "1781-10-15 16:55",
      "x": 690,
      "y": 40,
      "state": "line"
@@ -4208,7 +4214,7 @@
    "strength": 320,
    "keys": [
     {
-     "t": "1781-10-14 19:50",
+     "t": "1781-10-14 19:53",
      "x": 560,
      "y": -250,
      "h": 30,
@@ -4221,7 +4227,7 @@
      "state": "charge"
     },
     {
-     "t": "1781-10-14 20:08",
+     "t": "1781-10-14 20:06",
      "x": 660,
      "y": 5
     },
@@ -4250,7 +4256,7 @@
    "strength": 80,
    "keys": [
     {
-     "t": "1781-10-14 19:50",
+     "t": "1781-10-14 19:53",
      "x": 520,
      "y": -230,
      "h": 30,
@@ -4635,20 +4641,20 @@
      "state": "column"
     },
     {
-     "t": "1781-09-28 14:20",
+     "t": "1781-09-28 14:40",
      "x": -1900,
      "y": 850,
      "h": 60,
      "state": "line"
     },
     {
-     "t": "1781-10-06 19:30",
+     "t": "1781-10-06 20:20",
      "x": -1900,
      "y": 850,
      "state": "column"
     },
     {
-     "t": "1781-10-06 20:10",
+     "t": "1781-10-06 21:00",
      "x": -1500,
      "y": 830,
      "h": 60,
@@ -4779,7 +4785,7 @@
      "state": "column"
     },
     {
-     "t": "1781-10-11 20:40",
+     "t": "1781-10-11 20:20",
      "x": -130,
      "y": -330,
      "h": 5,
@@ -4787,7 +4793,7 @@
      "strength": 1470
     },
     {
-     "t": "1781-10-16 04:08",
+     "t": "1781-10-16 04:10",
      "x": -130,
      "y": -330,
      "state": "charge"
@@ -5047,7 +5053,7 @@
    "strength": 400,
    "keys": [
     {
-     "t": "1781-10-14 19:50",
+     "t": "1781-10-14 19:51:30",
      "x": 400,
      "y": -360,
      "h": 30,
@@ -5060,32 +5066,32 @@
      "state": "charge"
     },
     {
-     "t": "1781-10-14 20:05",
+     "t": "1781-10-14 20:11",
      "x": 495,
      "y": -188,
      "state": "line"
     },
     {
-     "t": "1781-10-14 20:05:30",
+     "t": "1781-10-14 20:11:30",
      "x": 495,
      "y": -188,
      "state": "firing",
      "fire": 0.2
     },
     {
-     "t": "1781-10-14 20:12",
+     "t": "1781-10-14 20:14",
      "x": 495,
      "y": -188,
      "state": "charge",
      "strength": 360
     },
     {
-     "t": "1781-10-14 20:16",
+     "t": "1781-10-14 20:17",
      "x": 513,
      "y": -160
     },
     {
-     "t": "1781-10-14 20:22",
+     "t": "1781-10-14 20:21",
      "x": 513,
      "y": -160,
      "h": 200,
@@ -5109,14 +5115,20 @@
    "strength": 24,
    "keys": [
     {
-     "t": "1781-10-15 16:00",
-     "x": 535,
-     "y": -140,
+     "t": "1781-10-15 16:30",
+     "x": 482,
+     "y": -236,
      "h": 220,
      "state": "hidden"
     },
     {
-     "t": "1781-10-15 16:01",
+     "t": "1781-10-15 16:31",
+     "x": 482,
+     "y": -236,
+     "state": "column"
+    },
+    {
+     "t": "1781-10-15 16:55",
      "x": 535,
      "y": -140,
      "state": "line"
@@ -5159,42 +5171,42 @@
      "state": "column"
     },
     {
-     "t": "1781-10-16 22:40",
+     "t": "1781-10-16 22:35",
      "x": -60,
      "y": 650
     },
     {
-     "t": "1781-10-16 23:00",
+     "t": "1781-10-16 22:36",
      "x": -60,
      "y": 650,
      "state": "hidden"
     },
     {
-     "t": "1781-10-16 23:50",
+     "t": "1781-10-16 22:55",
      "x": 250,
      "y": 1600,
      "h": 0,
      "state": "line"
     },
     {
-     "t": "1781-10-17 09:30",
+     "t": "1781-10-17 07:00",
      "x": 250,
      "y": 1600,
      "state": "hidden"
     },
     {
-     "t": "1781-10-17 11:00",
+     "t": "1781-10-17 08:00",
      "x": -60,
      "y": 650,
      "state": "column"
     },
     {
-     "t": "1781-10-17 11:40",
+     "t": "1781-10-17 08:40",
      "x": -100,
      "y": 140
     },
     {
-     "t": "1781-10-17 11:41",
+     "t": "1781-10-17 08:41",
      "x": -100,
      "y": 140,
      "state": "hidden"
@@ -5241,7 +5253,7 @@
      "state": "firing"
     },
     {
-     "t": "1781-10-16 04:15",
+     "t": "1781-10-16 04:12",
      "x": 20,
      "y": -470,
      "state": "retreat",
@@ -5276,10 +5288,26 @@
     -800,
     -600
    ],
-   "view": 4500
+   "view": 4500,
+   "cues": [
+    {
+     "at": "the van came upon",
+     "t": "1781-09-28 13:00",
+     "unit": "riflemen",
+     "state": "skirmish"
+    },
+    {
+     "at": "fired a few shot",
+     "t": "1781-09-28 13:15",
+     "unit": "tarleton",
+     "state": "skirmish",
+     "sound": "a few shots from French field pieces",
+     "take": "flintlock/gun-4.m4a"
+    }
+   ]
   },
   {
-   "t": "1781-09-28 15:30",
+   "t": "1781-09-28 13:30",
    "title": "The investment",
    "text": "By nightfall the army lies on its arms in a half-circle from the York above the town to Wormley Creek below it: Americans on the right, French on the left, Beaverdam Creek between them. Cornwallis holds an outer line on the high ground between the creeks and the inner works around the town. He has 8,000 men, 65 guns in the works, and Clinton's promise of a relief fleet.",
    "narration": "By nightfall the army lay upon its arms in a half-circle, from the York above the town to Wormley Creek below it: the Americans upon the right, the French upon the left. Within, Cornwallis had eight thousand men and sixty-five guns.",
@@ -5287,10 +5315,24 @@
     -300,
     -800
    ],
-   "view": 4500
+   "view": 4500,
+   "cues": [
+    {
+     "at": "the Americans upon the right",
+     "t": "1781-09-28 14:30",
+     "unit": "gist",
+     "state": "line"
+    },
+    {
+     "at": "the French upon the left",
+     "t": "1781-09-28 14:40",
+     "unit": "touraine",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "1781-09-29 10:00",
+   "t": "1781-09-29 22:20",
    "title": "Skirmishing",
    "text": "The American wing shifts right and camps east of Beaverdam Creek within cannon shot; riflemen trade fire with the Ansbach pickets at Pigeon Hill. That night Cornwallis, trusting Clinton's letter that help will sail about 5 October, abandons his outer works and pulls everything inside the town line except the Fusiliers' Redoubt and Redoubts 9 and 10.",
    "narration": "That night Cornwallis, trusting to Clinton's letter that help would sail about the fifth of October, gave up his outer works, and drew everything within the town line; saving only the Fusiliers' Redoubt, and Redoubts nine and ten.",
@@ -5298,7 +5340,15 @@
     -500,
     -500
    ],
-   "view": 2500
+   "view": 2500,
+   "cues": [
+    {
+     "at": "gave up his outer works",
+     "t": "1781-09-29 23:00",
+     "unit": "pickets",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1781-09-30 08:30",
@@ -5309,10 +5359,23 @@
     -900,
     -300
    ],
-   "view": 3000
+   "view": 3000,
+   "cues": [
+    {
+     "at": "took possession of them",
+     "t": "1781-09-30 09:00",
+     "unit": "bourbonnais",
+     "state": "line"
+    },
+    {
+     "at": "was shot",
+     "sound": "a single musket shot",
+     "take": "flintlock/scatter-2.m4a"
+    }
+   ]
   },
   {
-   "t": "1781-10-01 08:00",
+   "t": "1781-10-03 08:00",
    "title": "Gabions and fascines",
    "text": "For six days a third of the army cuts stakes and weaves gabions and fascines, 6,000 stakes, 2,000 fascines and 600 gabions, while the siege train comes up by ox team from Trebell's Landing on the James. The British fire three hundred shot a day and kill a man or two. On 3 October at Gloucester, Lauzun's hussars unhorse Tarleton and shut the garrison inside its lines.",
    "narration": "Then the siege went forward by method. For six days a third of the army cut stakes and wove gabions and fascines, whilst the siege train came up by ox team from the James. The British fired three hundred shot a day, and killed a man or two. Across the river at Gloucester, Lauzun's hussars unhorsed Tarleton, and shut that garrison within its lines.",
@@ -5320,7 +5383,27 @@
     -400,
     -1200
    ],
-   "view": 4500
+   "view": 4500,
+   "cues": [
+    {
+     "at": "The British fired",
+     "unit": "bat4",
+     "sound": "British guns firing from the works, far off",
+     "take": "flintlock/heavy-1.m4a"
+    },
+    {
+     "at": "unhorsed Tarleton",
+     "t": "1781-10-03 10:40",
+     "unit": "tarleton",
+     "state": "column"
+    },
+    {
+     "at": "shut that garrison",
+     "t": "1781-10-03 10:50",
+     "unit": "gloucester",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1781-10-06 20:00",
@@ -5331,10 +5414,32 @@
     100,
     -650
    ],
-   "view": 2600
+   "view": 2600,
+   "cues": [
+    {
+     "at": "Washington struck",
+     "t": "1781-10-06 20:40",
+     "unit": "amtrench",
+     "state": "line"
+    },
+    {
+     "at": "A false attack",
+     "t": "1781-10-06 21:00",
+     "unit": "touraine",
+     "state": "firing",
+     "sound": "scattered musketry of a false attack, far off",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "drew the British fire",
+     "unit": "fusiliers",
+     "sound": "British guns answering, far off",
+     "take": "flintlock/heavy-2.m4a"
+    }
+   ]
   },
   {
-   "t": "1781-10-07 08:00",
+   "t": "1781-10-08 05:40",
    "title": "Batteries",
    "text": "Two days to finish the parallel, its four redoubts and the batteries, and to drag in the guns. The trenches are relieved every twenty-four hours, the Americans by division, the French by two regiments at a time.",
    "narration": "Two days more went to finishing the parallel and its batteries, and dragging in the guns.",
@@ -5342,7 +5447,15 @@
     300,
     -600
    ],
-   "view": 2600
+   "view": 2600,
+   "cues": [
+    {
+     "at": "dragging in the guns",
+     "t": "1781-10-08 06:01",
+     "unit": "amgrand",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1781-10-09 15:00",
@@ -5365,7 +5478,21 @@
     0,
     -200
    ],
-   "view": 2800
+   "view": 2800,
+   "cues": [
+    {
+     "at": "were firing night and day",
+     "unit": "gfb",
+     "sound": "siege guns and mortars firing together",
+     "take": "flintlock/heavy-3.m4a"
+    },
+    {
+     "at": "six shots an hour",
+     "unit": "bat8",
+     "sound": "a single British gun",
+     "take": "flintlock/gun-6.m4a"
+    }
+   ]
   },
   {
    "t": "1781-10-11 20:00",
@@ -5376,7 +5503,15 @@
     100,
     -350
    ],
-   "view": 1800
+   "view": 1800,
+   "cues": [
+    {
+     "at": "opened a second parallel",
+     "t": "1781-10-11 20:20",
+     "unit": "amtrench",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1781-10-14 19:50",
@@ -5388,7 +5523,21 @@
     -150
    ],
    "view": 900,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "French formed",
+     "t": "1781-10-14 19:51:30",
+     "unit": "dpcolumn",
+     "state": "column"
+    },
+    {
+     "at": "Americans under Hamilton",
+     "t": "1781-10-14 19:53",
+     "unit": "hamilton",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1781-10-14 20:00",
@@ -5400,10 +5549,53 @@
     -70
    ],
    "view": 700,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "six shells rose",
+     "sound": "six shells fired together from the batteries: the signal",
+     "take": "flintlock/heavy-1.m4a"
+    },
+    {
+     "at": "Hamilton's men went through",
+     "t": "1781-10-14 20:06",
+     "unit": "hamilton",
+     "state": "charge"
+    },
+    {
+     "at": "over the parapet",
+     "t": "1781-10-14 20:10",
+     "unit": "hamilton",
+     "state": "line"
+    },
+    {
+     "at": "The French halted",
+     "t": "1781-10-14 20:11",
+     "unit": "dpcolumn",
+     "state": "line"
+    },
+    {
+     "at": "under fire",
+     "unit": "r9",
+     "sound": "musketry from the redoubt at close range",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "then charged",
+     "t": "1781-10-14 20:14",
+     "unit": "dpcolumn",
+     "state": "charge"
+    },
+    {
+     "at": "threw down their arms",
+     "t": "1781-10-14 20:21",
+     "unit": "r9",
+     "state": "surrender"
+    }
+   ]
   },
   {
-   "t": "1781-10-15 06:00",
+   "t": "1781-10-15 16:30",
    "title": "To the river",
    "text": "Overnight the parallel is dug through both redoubts to the bluff, and by evening howitzers in them fire into the town from 300 yards. Cornwallis writes to Clinton that the safety of the place is so precarious that he cannot recommend the fleet and army should run great risk to save him.",
    "narration": "In the night the parallel was dug through both redoubts to the bluff, and howitzers fired into the town from three hundred yards. Cornwallis wrote to Clinton that he could not recommend that the fleet and army should run great risk to save him.",
@@ -5411,7 +5603,17 @@
     450,
     -200
    ],
-   "view": 1400
+   "view": 1400,
+   "cues": [
+    {
+     "at": "howitzers fired",
+     "t": "1781-10-15 17:00",
+     "unit": "how10",
+     "state": "firing",
+     "sound": "howitzers firing into the town",
+     "take": "flintlock/gun-5.m4a"
+    }
+   ]
   },
   {
    "t": "1781-10-16 03:45",
@@ -5423,7 +5625,35 @@
     -380
    ],
    "view": 1200,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "men out against",
+     "t": "1781-10-16 03:55",
+     "unit": "sortie",
+     "state": "charge"
+    },
+    {
+     "at": "spiked six guns",
+     "t": "1781-10-16 04:04",
+     "unit": "sortie",
+     "state": "firing"
+    },
+    {
+     "at": "French grenadiers",
+     "t": "1781-10-16 04:10",
+     "unit": "frtrench",
+     "state": "charge",
+     "sound": "a volley from French grenadiers at close quarters",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "drove them out",
+     "t": "1781-10-16 04:12",
+     "unit": "sortie",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1781-10-16 22:00",
@@ -5434,7 +5664,19 @@
     50,
     1000
    ],
-   "view": 2200
+   "view": 2200,
+   "cues": [
+    {
+     "at": "crossed before midnight",
+     "t": "1781-10-16 22:55",
+     "unit": "crossing",
+     "state": "line"
+    },
+    {
+     "at": "a violent storm",
+     "sound": "a violent storm of wind and rain"
+    }
+   ]
   },
   {
    "t": "1781-10-17 02:00",
@@ -5458,6 +5700,19 @@
     0
    ],
    "view": 1000,
+   "cues": [
+    {
+     "at": "A hundred allied pieces",
+     "unit": "gfb",
+     "sound": "a heavy cannonade, a hundred guns",
+     "take": "flintlock/heavy-2.m4a"
+    },
+    {
+     "at": "beat a parley",
+     "unit": "horn",
+     "sound": "a single drum beating a parley"
+    }
+   ],
    "when": "10:00 AM"
   },
   {
@@ -5480,7 +5735,21 @@
     -120,
     -1500
    ],
-   "view": 2600
+   "view": 2600,
+   "cues": [
+    {
+     "at": "the Americans upon one side",
+     "t": "1781-10-19 12:10",
+     "unit": "wayne",
+     "state": "line"
+    },
+    {
+     "at": "the French upon the other",
+     "t": "1781-10-19 12:15",
+     "unit": "saintonge",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1781-10-19 14:00",
@@ -5493,6 +5762,31 @@
    ],
    "view": 2400,
    "speed": 60,
+   "cues": [
+    {
+     "at": "the garrison marched out",
+     "t": "1781-10-19 14:02",
+     "unit": "lightinf",
+     "state": "column"
+    },
+    {
+     "at": "the drums beating",
+     "unit": "guards",
+     "sound": "drums beating a British march"
+    },
+    {
+     "at": "his sword",
+     "t": "1781-10-19 14:30",
+     "unit": "guards",
+     "state": "line"
+    },
+    {
+     "at": "grounded their arms",
+     "t": "1781-10-19 15:00",
+     "unit": "guards",
+     "state": "surrender"
+    }
+   ],
    "when": "2:00 PM"
   },
   {

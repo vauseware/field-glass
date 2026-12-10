@@ -442,7 +442,7 @@
      "state": "line"
     },
     {
-     "t": "14:00",
+     "t": "14:02:30",
      "x": -206,
      "y": 64,
      "state": "firing"
@@ -496,7 +496,7 @@
      "state": "line"
     },
     {
-     "t": "14:00",
+     "t": "14:02:30",
      "x": -174,
      "y": -164,
      "state": "firing"
@@ -568,7 +568,7 @@
      "state": "firing"
     },
     {
-     "t": "15:04",
+     "t": "15:02:30",
      "x": 840,
      "y": 258,
      "h": 70,
@@ -641,14 +641,14 @@
      "state": "firing"
     },
     {
-     "t": "15:05",
+     "t": "15:02:30",
      "x": 850,
      "y": 258,
      "state": "surrender",
      "strength": 22
     },
     {
-     "t": "15:10",
+     "t": "15:09:30",
      "x": 850,
      "y": 258,
      "state": "line"
@@ -845,14 +845,14 @@
      "state": "line"
     },
     {
-     "t": "15:05",
+     "t": "15:07",
      "x": 950,
      "y": 100,
      "h": 250,
      "state": "charge"
     },
     {
-     "t": "15:08",
+     "t": "15:09",
      "x": 830,
      "y": 170
     },
@@ -1200,7 +1200,7 @@
      "state": "line"
     },
     {
-     "t": "14:10",
+     "t": "14:13",
      "x": 121,
      "y": 199,
      "state": "firing"
@@ -1263,7 +1263,7 @@
      "state": "line"
     },
     {
-     "t": "14:10",
+     "t": "14:13",
      "x": 153,
      "y": -29,
      "state": "firing"
@@ -1326,13 +1326,13 @@
      "state": "line"
     },
     {
-     "t": "14:12",
+     "t": "14:13:15",
      "x": 175,
      "y": -187,
      "state": "firing"
     },
     {
-     "t": "14:22",
+     "t": "14:29",
      "x": 175,
      "y": -187,
      "h": 170,
@@ -1340,7 +1340,7 @@
      "strength": 240
     },
     {
-     "t": "14:30",
+     "t": "14:33",
      "x": 260,
      "y": -560,
      "h": 160,
@@ -1398,7 +1398,7 @@
      "state": "line"
     },
     {
-     "t": "14:42",
+     "t": "14:44:30",
      "x": 787,
      "y": 353,
      "state": "firing"
@@ -1422,7 +1422,7 @@
      "state": "line"
     },
     {
-     "t": "15:03",
+     "t": "15:04:30",
      "x": 787,
      "y": 353,
      "h": 180,
@@ -1504,7 +1504,7 @@
      "state": "firing"
     },
     {
-     "t": "15:03",
+     "t": "15:01:30",
      "x": 868,
      "y": 196,
      "h": 70,
@@ -1561,7 +1561,7 @@
      "state": "line"
     },
     {
-     "t": "14:42",
+     "t": "14:44:30",
      "x": 880,
      "y": 470,
      "state": "firing"
@@ -1574,13 +1574,13 @@
      "strength": 375
     },
     {
-     "t": "15:20",
+     "t": "15:24",
      "x": 880,
      "y": 470,
      "state": "firing"
     },
     {
-     "t": "15:28",
+     "t": "15:29",
      "x": 880,
      "y": 470,
      "strength": 362
@@ -1622,7 +1622,7 @@
      "state": "line"
     },
     {
-     "t": "15:26",
+     "t": "15:31",
      "x": 1000,
      "y": 720,
      "state": "firing"
@@ -1634,7 +1634,7 @@
      "strength": 378
     },
     {
-     "t": "15:38",
+     "t": "15:40:30",
      "x": 1000,
      "y": 720,
      "h": 10,
@@ -1670,7 +1670,7 @@
      "state": "line"
     },
     {
-     "t": "14:42",
+     "t": "14:44:30",
      "x": 960,
      "y": 600,
      "state": "firing"
@@ -1766,13 +1766,13 @@
      "y": -255
     },
     {
-     "t": "13:35",
+     "t": "13:31",
      "x": -728,
      "y": -195,
      "state": "line"
     },
     {
-     "t": "13:36",
+     "t": "13:32:30",
      "x": -728,
      "y": -195,
      "state": "firing"
@@ -1800,6 +1800,11 @@
     },
     {
      "t": "15:00",
+     "x": 770,
+     "y": 265
+    },
+    {
+     "t": "15:12",
      "x": 770,
      "y": 265,
      "state": "firing"
@@ -1840,7 +1845,7 @@
      "y": -255
     },
     {
-     "t": "13:35",
+     "t": "13:37",
      "x": -777,
      "y": -149,
      "state": "line"
@@ -1851,13 +1856,18 @@
      "y": -149
     },
     {
-     "t": "14:00",
+     "t": "14:01",
+     "x": -380,
+     "y": -20
+    },
+    {
+     "t": "14:03",
      "x": -380,
      "y": -20,
      "state": "firing"
     },
     {
-     "t": "14:03",
+     "t": "14:04",
      "x": -380,
      "y": -20,
      "state": "charge",
@@ -1870,7 +1880,7 @@
      "strength": 222
     },
     {
-     "t": "14:12",
+     "t": "14:14",
      "x": 65,
      "y": 178,
      "state": "firing",
@@ -1889,7 +1899,7 @@
      "y": 260
     },
     {
-     "t": "15:15",
+     "t": "15:22",
      "x": 780,
      "y": 300,
      "state": "firing",
@@ -1942,13 +1952,18 @@
      "y": -261
     },
     {
-     "t": "14:00",
+     "t": "14:01",
+     "x": -370,
+     "y": -110
+    },
+    {
+     "t": "14:03",
      "x": -370,
      "y": -110,
      "state": "firing"
     },
     {
-     "t": "14:03",
+     "t": "14:04",
      "x": -370,
      "y": -110,
      "state": "charge",
@@ -1960,7 +1975,7 @@
      "y": -120
     },
     {
-     "t": "14:12",
+     "t": "14:15",
      "x": 97,
      "y": -50,
      "state": "firing",
@@ -1979,7 +1994,7 @@
      "y": 50
     },
     {
-     "t": "15:15",
+     "t": "15:22",
      "x": 760,
      "y": 130,
      "state": "firing",
@@ -2021,7 +2036,7 @@
      "y": -258
     },
     {
-     "t": "13:35",
+     "t": "13:37",
      "x": -814,
      "y": -45,
      "state": "line"
@@ -2060,14 +2075,14 @@
      "y": 450
     },
     {
-     "t": "14:42",
+     "t": "14:43",
      "x": 720,
      "y": 480,
      "state": "firing",
      "strength": 205
     },
     {
-     "t": "14:48",
+     "t": "14:46",
      "x": 720,
      "y": 480,
      "h": 250,
@@ -2075,9 +2090,9 @@
      "strength": 185
     },
     {
-     "t": "14:55",
-     "x": 560,
-     "y": 440,
+     "t": "14:50",
+     "x": 640,
+     "y": 460,
      "state": "retreat"
     },
     {
@@ -2089,19 +2104,19 @@
      "strength": 180
     },
     {
-     "t": "15:15",
+     "t": "15:23",
      "x": 560,
      "y": 440,
      "state": "charge"
     },
     {
-     "t": "15:25",
+     "t": "15:27",
      "x": 760,
      "y": 520,
      "state": "firing"
     },
     {
-     "t": "15:30",
+     "t": "15:31",
      "x": 760,
      "y": 520,
      "state": "line",
@@ -2136,7 +2151,7 @@
      "y": -255
     },
     {
-     "t": "13:35",
+     "t": "13:37",
      "x": -835,
      "y": -106,
      "state": "line"
@@ -2158,14 +2173,14 @@
      "y": 430
     },
     {
-     "t": "14:42",
+     "t": "14:43",
      "x": 700,
      "y": 540,
      "state": "firing",
      "strength": 80
     },
     {
-     "t": "14:48",
+     "t": "14:46",
      "x": 700,
      "y": 540,
      "h": 250,
@@ -2186,19 +2201,19 @@
      "state": "line"
     },
     {
-     "t": "15:15",
+     "t": "15:23",
      "x": 540,
      "y": 480,
      "state": "charge"
     },
     {
-     "t": "15:25",
+     "t": "15:27",
      "x": 740,
      "y": 580,
      "state": "firing"
     },
     {
-     "t": "15:30",
+     "t": "15:31",
      "x": 740,
      "y": 580,
      "state": "line",
@@ -2234,7 +2249,7 @@
      "y": -255
     },
     {
-     "t": "13:35",
+     "t": "13:37",
      "x": -828,
      "y": -125,
      "state": "line"
@@ -2256,14 +2271,14 @@
      "y": 400
     },
     {
-     "t": "14:42",
+     "t": "14:43",
      "x": 690,
      "y": 430,
      "state": "firing",
      "strength": 56
     },
     {
-     "t": "14:48",
+     "t": "14:46",
      "x": 690,
      "y": 430,
      "h": 250,
@@ -2284,19 +2299,19 @@
      "state": "line"
     },
     {
-     "t": "15:15",
+     "t": "15:23",
      "x": 530,
      "y": 420,
      "state": "charge"
     },
     {
-     "t": "15:25",
+     "t": "15:27",
      "x": 730,
      "y": 470,
      "state": "firing"
     },
     {
-     "t": "15:30",
+     "t": "15:31",
      "x": 730,
      "y": 470,
      "state": "line",
@@ -2332,7 +2347,7 @@
      "y": -255
     },
     {
-     "t": "13:35",
+     "t": "13:38",
      "x": -869,
      "y": -246,
      "state": "line"
@@ -2374,7 +2389,7 @@
      "strength": 225
     },
     {
-     "t": "14:55",
+     "t": "14:55:30",
      "x": 650,
      "y": 230,
      "state": "charge"
@@ -2387,7 +2402,7 @@
      "strength": 215
     },
     {
-     "t": "15:03",
+     "t": "15:01:15",
      "x": 815,
      "y": 210,
      "state": "charge"
@@ -2407,10 +2422,15 @@
      "strength": 150
     },
     {
+     "t": "15:11",
+     "x": 785,
+     "y": 222,
+     "state": "retreat"
+    },
+    {
      "t": "15:15",
      "x": 700,
-     "y": 230,
-     "state": "retreat"
+     "y": 230
     },
     {
      "t": "15:25",
@@ -2455,7 +2475,7 @@
      "y": -299
     },
     {
-     "t": "13:35",
+     "t": "13:38",
      "x": -812,
      "y": -343,
      "state": "line"
@@ -2569,9 +2589,16 @@
      "state": "firing"
     },
     {
+     "t": "14:30",
+     "x": 52,
+     "y": -552,
+     "state": "charge"
+    },
+    {
      "t": "14:35",
      "x": 150,
      "y": -640,
+     "state": "firing",
      "strength": 275
     },
     {
@@ -2701,10 +2728,51 @@
     -760,
     -210
    ],
-   "view": 1000
+   "view": 1000,
+   "cues": [
+    {
+     "at": "opened upon the road",
+     "t": "13:30",
+     "unit": "singleton",
+     "state": "firing",
+     "sound": "two six-pounders opening",
+     "take": "flintlock/gun-4.m4a"
+    },
+    {
+     "at": "answered",
+     "t": "13:32:30",
+     "unit": "ra",
+     "state": "firing",
+     "sound": "three light guns answering",
+     "take": "flintlock/gun-5.m4a"
+    },
+    {
+     "at": "guns dueled",
+     "sound": "the guns dueling, far off",
+     "take": "flintlock/heavy-1.m4a"
+    },
+    {
+     "at": "Leslie upon the right",
+     "t": "13:35",
+     "unit": "r71",
+     "state": "line"
+    },
+    {
+     "at": "Webster upon the left",
+     "t": "13:37",
+     "unit": "r33",
+     "state": "line"
+    },
+    {
+     "at": "the Guards in reserve",
+     "t": "13:38",
+     "unit": "guards2",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "13:52",
+   "t": "13:51:30",
    "title": "Across the fields",
    "text": "The 23rd and the 71st climb the fence into four hundred yards of wet ploughed ground. Behind the far fence the North Carolina militia have been asked for two volleys and no more.",
    "narration": "The Twenty-third and the Seventy-first climbed the fence into four hundred yards of wet ploughed ground. Behind the far fence, the North Carolina militia had been asked for two volleys, and no more.",
@@ -2712,7 +2780,15 @@
     -430,
     -120
    ],
-   "view": 900
+   "view": 900,
+   "cues": [
+    {
+     "at": "climbed the fence",
+     "t": "13:52",
+     "unit": "r23",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "14:02",
@@ -2723,10 +2799,46 @@
     -230,
     -80
    ],
-   "view": 800
+   "view": 800,
+   "cues": [
+    {
+     "at": "militia fired",
+     "t": "14:02:30",
+     "unit": "eaton",
+     "state": "firing",
+     "sound": "a militia volley at forty yards",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "returned a volley",
+     "t": "14:03",
+     "unit": "r23",
+     "state": "firing",
+     "sound": "a British volley",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "went in with the bayonet",
+     "t": "14:04",
+     "unit": "r23",
+     "state": "charge"
+    },
+    {
+     "at": "The North Carolinians ran",
+     "t": "14:05",
+     "unit": "eaton",
+     "state": "rout"
+    },
+    {
+     "at": "began to split in three",
+     "t": "14:08",
+     "unit": "r33",
+     "state": "firing"
+    }
+   ]
   },
   {
-   "t": "14:13",
+   "t": "14:12",
    "title": "The second line",
    "text": "Three hundred yards on, in woods thick with underbrush, the Virginia militia fight from tree to tree. The 23rd and the Guards grenadiers press Lawson; the 71st and the 2nd Guards press Stevens. Cornwallis's horse is shot under him.",
    "narration": "Three hundred yards on, in woods thick with underbrush, the Virginia militia fought from tree to tree, against the Twenty-third and the Guards upon one side and the Seventy-first upon the other. Cornwallis had his horse shot under him.",
@@ -2734,7 +2846,34 @@
     120,
     60
    ],
-   "view": 800
+   "view": 800,
+   "cues": [
+    {
+     "at": "Virginia militia fought",
+     "t": "14:13",
+     "unit": "lawson",
+     "state": "firing",
+     "sound": "scattered musket shots in the woods",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "the Twenty-third",
+     "t": "14:14",
+     "unit": "r23",
+     "state": "firing"
+    },
+    {
+     "at": "Seventy-first",
+     "t": "14:15",
+     "unit": "r71",
+     "state": "firing"
+    },
+    {
+     "at": "horse shot under him",
+     "sound": "a musket shot",
+     "take": "flintlock/scatter-2.m4a"
+    }
+   ]
   },
   {
    "t": "14:27",
@@ -2745,7 +2884,23 @@
     250,
     -650
    ],
-   "view": 1200
+   "view": 1200,
+   "cues": [
+    {
+     "at": "struck in the flank",
+     "t": "14:29",
+     "unit": "stevenss",
+     "state": "charge",
+     "sound": "a volley into the Guards' flank",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "von Bose came up",
+     "t": "14:30",
+     "unit": "bose",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "14:41",
@@ -2756,7 +2911,35 @@
     720,
     460
    ],
-   "view": 700
+   "view": 700,
+   "cues": [
+    {
+     "at": "climbed against the American right",
+     "t": "14:43",
+     "unit": "r33",
+     "state": "firing"
+    },
+    {
+     "at": "First Maryland and Hawes's",
+     "t": "14:44:30",
+     "unit": "md1",
+     "state": "firing",
+     "sound": "Continental volleys",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "shattered it",
+     "t": "14:46",
+     "unit": "r33",
+     "state": "rout"
+    },
+    {
+     "at": "drew back across the ravine",
+     "t": "14:50",
+     "unit": "r33",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "14:55",
@@ -2767,7 +2950,35 @@
     800,
     215
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "reached the cleared ground",
+     "t": "14:55:30",
+     "unit": "guards2",
+     "state": "charge"
+    },
+    {
+     "at": "One volley",
+     "t": "15:00",
+     "unit": "guards2",
+     "state": "firing",
+     "sound": "one volley from the Guards",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "broke the Marylanders",
+     "t": "15:01:30",
+     "unit": "md2",
+     "state": "rout"
+    },
+    {
+     "at": "took Singleton's guns",
+     "t": "15:02:30",
+     "unit": "singleton",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "15:04",
@@ -2778,7 +2989,55 @@
     810,
     250
    ],
-   "view": 500
+   "view": 500,
+   "cues": [
+    {
+     "at": "swung the First Maryland",
+     "t": "15:04:30",
+     "unit": "md1",
+     "state": "charge"
+    },
+    {
+     "at": "fired so close",
+     "t": "15:06",
+     "unit": "md1",
+     "state": "firing",
+     "sound": "a volley at point-blank range",
+     "take": "flintlock/volley-7.m4a"
+    },
+    {
+     "at": "Washington's dragoons came in",
+     "t": "15:07",
+     "unit": "washington",
+     "state": "charge"
+    },
+    {
+     "at": "Stuart was killed",
+     "t": "15:08",
+     "unit": "guards2",
+     "state": "rout"
+    },
+    {
+     "at": "guns were retaken",
+     "t": "15:09:30",
+     "unit": "singleton",
+     "state": "line"
+    },
+    {
+     "at": "driven back into the field",
+     "t": "15:11",
+     "unit": "guards2",
+     "state": "retreat"
+    },
+    {
+     "at": "grape from their own three-pounders",
+     "t": "15:12",
+     "unit": "ra",
+     "state": "firing",
+     "sound": "grapeshot from three light guns",
+     "take": "flintlock/gun-6.m4a"
+    }
+   ]
   },
   {
    "t": "15:21",
@@ -2789,7 +3048,49 @@
     820,
     320
    ],
-   "view": 900
+   "view": 900,
+   "cues": [
+    {
+     "at": "came up into the clearing",
+     "t": "15:22",
+     "unit": "r23",
+     "state": "firing",
+     "sound": "muskets in the clearing",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "Webster drove at Hawes",
+     "t": "15:23",
+     "unit": "r33",
+     "state": "charge"
+    },
+    {
+     "at": "ordered a retreat",
+     "t": "15:30",
+     "unit": "md2",
+     "state": "column"
+    },
+    {
+     "at": "Virginia regiment covered",
+     "t": "15:31",
+     "unit": "green",
+     "state": "firing",
+     "sound": "a covering volley",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "the four guns",
+     "t": "15:32",
+     "unit": "singleton",
+     "state": "surrender"
+    },
+    {
+     "at": "were left behind",
+     "t": "15:34",
+     "unit": "finley",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "15:40",
@@ -2800,7 +3101,15 @@
     850,
     600
    ],
-   "view": 1400
+   "view": 1400,
+   "cues": [
+    {
+     "at": "went north",
+     "t": "15:40:30",
+     "unit": "green",
+     "state": "column"
+    }
+   ]
   }
  ],
  "outcome": {

@@ -18,6 +18,32 @@
    "marks": [
     0,
     6.69
+   ],
+   "cues": [
+    {
+     "at": "opened upon the road",
+     "s": 8.71
+    },
+    {
+     "at": "answered",
+     "s": 11.46
+    },
+    {
+     "at": "guns dueled",
+     "s": 13.93
+    },
+    {
+     "at": "Leslie upon the right",
+     "s": 16.98
+    },
+    {
+     "at": "Webster upon the left",
+     "s": 19.24
+    },
+    {
+     "at": "the Guards in reserve",
+     "s": 20.44
+    }
    ]
   },
   {
@@ -26,6 +52,12 @@
    "marks": [
     0,
     6.81
+   ],
+   "cues": [
+    {
+     "at": "climbed the fence",
+     "s": 1.91
+    }
    ]
   },
   {
@@ -35,6 +67,28 @@
     0,
     6.58,
     10.67
+   ],
+   "cues": [
+    {
+     "at": "militia fired",
+     "s": 1.37
+    },
+    {
+     "at": "returned a volley",
+     "s": 3.37
+    },
+    {
+     "at": "went in with the bayonet",
+     "s": 4.56
+    },
+    {
+     "at": "The North Carolinians ran",
+     "s": 6.64
+    },
+    {
+     "at": "began to split in three",
+     "s": 14.24
+    }
    ]
   },
   {
@@ -43,6 +97,24 @@
    "marks": [
     0,
     13.12
+   ],
+   "cues": [
+    {
+     "at": "Virginia militia fought",
+     "s": 4.17
+    },
+    {
+     "at": "the Twenty-third",
+     "s": 7.29
+    },
+    {
+     "at": "Seventy-first",
+     "s": 10.42
+    },
+    {
+     "at": "horse shot under him",
+     "s": 14.25
+    }
    ]
   },
   {
@@ -51,6 +123,16 @@
    "marks": [
     0,
     12.47
+   ],
+   "cues": [
+    {
+     "at": "struck in the flank",
+     "s": 8.38
+    },
+    {
+     "at": "von Bose came up",
+     "s": 9.9
+    }
    ]
   },
   {
@@ -60,6 +142,24 @@
     0,
     2.18,
     11.71
+   ],
+   "cues": [
+    {
+     "at": "climbed against the American right",
+     "s": 7.12
+    },
+    {
+     "at": "First Maryland and Hawes's",
+     "s": 11.95
+    },
+    {
+     "at": "shattered it",
+     "s": 14.19
+    },
+    {
+     "at": "drew back across the ravine",
+     "s": 18.3
+    }
    ]
   },
   {
@@ -68,6 +168,24 @@
    "marks": [
     0,
     9.16
+   ],
+   "cues": [
+    {
+     "at": "reached the cleared ground",
+     "s": 1.14
+    },
+    {
+     "at": "One volley",
+     "s": 9.32
+    },
+    {
+     "at": "broke the Marylanders",
+     "s": 10.65
+    },
+    {
+     "at": "took Singleton's guns",
+     "s": 12.2
+    }
    ]
   },
   {
@@ -76,6 +194,36 @@
    "marks": [
     0,
     11.98
+   ],
+   "cues": [
+    {
+     "at": "swung the First Maryland",
+     "s": 0.98
+    },
+    {
+     "at": "fired so close",
+     "s": 4.66
+    },
+    {
+     "at": "Washington's dragoons came in",
+     "s": 8.82
+    },
+    {
+     "at": "Stuart was killed",
+     "s": 12.08
+    },
+    {
+     "at": "guns were retaken",
+     "s": 13.78
+    },
+    {
+     "at": "driven back into the field",
+     "s": 15.85
+    },
+    {
+     "at": "grape from their own three-pounders",
+     "s": 17.71
+    }
    ]
   },
   {
@@ -85,6 +233,32 @@
     0,
     7.09,
     18.96
+   ],
+   "cues": [
+    {
+     "at": "came up into the clearing",
+     "s": 2.25
+    },
+    {
+     "at": "Webster drove at Hawes",
+     "s": 4.04
+    },
+    {
+     "at": "ordered a retreat",
+     "s": 11.08
+    },
+    {
+     "at": "Virginia regiment covered",
+     "s": 12.53
+    },
+    {
+     "at": "the four guns",
+     "s": 14.91
+    },
+    {
+     "at": "were left behind",
+     "s": 17.28
+    }
    ]
   },
   {
@@ -95,6 +269,12 @@
     5.84,
     13.18,
     16.07
+   ],
+   "cues": [
+    {
+     "at": "went north",
+     "s": 0.95
+    }
    ]
   }
  ]

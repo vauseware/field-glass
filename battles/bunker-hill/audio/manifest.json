@@ -9,6 +9,16 @@
     0,
     11.37,
     16.75
+   ],
+   "cues": [
+    {
+     "at": "over Charlestown Neck",
+     "s": 9.56
+    },
+    {
+     "at": "disputed for an hour",
+     "s": 13.57
+    }
    ]
   },
   {
@@ -25,6 +35,12 @@
    "marks": [
     0,
     6.07
+   ],
+   "cues": [
+    {
+     "at": "opened fire",
+     "s": 3.16
+    }
    ]
   },
   {
@@ -34,6 +50,12 @@
     0,
     7.95,
     11.54
+   ],
+   "cues": [
+    {
+     "at": "ran a breastwork",
+     "s": 3.94
+    }
    ]
   },
   {
@@ -50,6 +72,12 @@
    "marks": [
     0,
     5.76
+   ],
+   "cues": [
+    {
+     "at": "landed unopposed",
+     "s": 2.64
+    }
    ]
   },
   {
@@ -60,6 +88,12 @@
     3.52,
     11.87,
     23.71
+   ],
+   "cues": [
+    {
+     "at": "took post",
+     "s": 5.54
+    }
    ]
   },
   {
@@ -69,6 +103,20 @@
     0,
     14.21,
     23.59
+   ],
+   "cues": [
+    {
+     "at": "crossed the Neck",
+     "s": 2.54
+    },
+    {
+     "at": "under the fire of the ships",
+     "s": 3.52
+    },
+    {
+     "at": "placed his left",
+     "s": 14.4
+    }
    ]
   },
   {
@@ -77,6 +125,16 @@
    "marks": [
     0,
     7.58
+   ],
+   "cues": [
+    {
+     "at": "returned with the Forty-seventh",
+     "s": 2.1
+    },
+    {
+     "at": "the First Marines",
+     "s": 4.21
+    }
    ]
   },
   {
@@ -85,6 +143,12 @@
    "marks": [
     0,
     5.84
+   ],
+   "cues": [
+    {
+     "at": "had the town fired",
+     "s": 4.2
+    }
    ]
   },
   {
@@ -95,6 +159,36 @@
     4.09,
     18.67,
     25.46
+   ],
+   "cues": [
+    {
+     "at": "The light infantry went",
+     "s": 4.12
+    },
+    {
+     "at": "the grenadiers",
+     "s": 8.92
+    },
+    {
+     "at": "Pigot's regiments advanced",
+     "s": 15.39
+    },
+    {
+     "at": "reached Stark's stake",
+     "s": 21.61
+    },
+    {
+     "at": "Prescott's twenty yards",
+     "s": 23.16
+    },
+    {
+     "at": "shattered the lines",
+     "s": 26.03
+    },
+    {
+     "at": "melted away",
+     "s": 29.47
+    }
    ]
   },
   {
@@ -104,6 +198,20 @@
     0,
     9.83,
     15.71
+   ],
+   "cues": [
+    {
+     "at": "came on a second time",
+     "s": 1.58
+    },
+    {
+     "at": "Pigot marched upon the redoubt",
+     "s": 7.12
+    },
+    {
+     "at": "delivered their volleys",
+     "s": 11.33
+    }
    ]
   },
   {
@@ -111,6 +219,16 @@
    "seconds": 12.49,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "crossed upon his own authority",
+     "s": 2.56
+    },
+    {
+     "at": "rallied about two hundred",
+     "s": 6.8
+    }
    ]
   },
   {
@@ -120,6 +238,16 @@
     0,
     3.88,
     13.98
+   ],
+   "cues": [
+    {
+     "at": "dragged up to enfilade",
+     "s": 8
+    },
+    {
+     "at": "came at the redoubt",
+     "s": 11.4
+    }
    ]
   },
   {
@@ -130,6 +258,24 @@
     4.15,
     9.32,
     19.45
+   ],
+   "cues": [
+    {
+     "at": "last cartridges were fired",
+     "s": 0.28
+    },
+    {
+     "at": "Pigot climbed in",
+     "s": 4.2
+    },
+    {
+     "at": "Pitcairn was shot",
+     "s": 6.64
+    },
+    {
+     "at": "Prescott ordered the retreat",
+     "s": 13.56
+    }
    ]
   },
   {
@@ -138,6 +284,12 @@
    "marks": [
     0,
     9.63
+   ],
+   "cues": [
+    {
+     "at": "withdrew in order",
+     "s": 6.65
+    }
    ]
   },
   {
@@ -148,6 +300,20 @@
     7.2,
     11.29,
     14.14
+   ],
+   "cues": [
+    {
+     "at": "crossed the Neck",
+     "s": 0.7
+    },
+    {
+     "at": "under the fire of the ships",
+     "s": 1.66
+    },
+    {
+     "at": "took Bunker Hill",
+     "s": 9.24
+    }
    ]
   },
   {

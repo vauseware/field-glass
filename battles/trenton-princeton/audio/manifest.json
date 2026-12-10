@@ -18,6 +18,12 @@
    "marks": [
     0,
     10.99
+   ],
+   "cues": [
+    {
+     "at": "began to ferry",
+     "s": 4.96
+    }
    ]
   },
   {
@@ -27,6 +33,12 @@
     0,
     7.7,
     13.33
+   ],
+   "cues": [
+    {
+     "at": "until three",
+     "s": 9.61
+    }
    ]
   },
   {
@@ -35,6 +47,12 @@
    "marks": [
     0,
     8.54
+   ],
+   "cues": [
+    {
+     "at": "guns were let down",
+     "s": 5.88
+    }
    ]
   },
   {
@@ -43,6 +61,12 @@
    "marks": [
     0,
     5.15
+   ],
+   "cues": [
+    {
+     "at": "army divided",
+     "s": 1.24
+    }
    ]
   },
   {
@@ -51,6 +75,24 @@
    "marks": [
     0,
     9.03
+   ],
+   "cues": [
+    {
+     "at": "drove in the picket",
+     "s": 2.05
+    },
+    {
+     "at": "Sullivan struck",
+     "s": 6.25
+    },
+    {
+     "at": "guns went into battery",
+     "s": 10.31
+    },
+    {
+     "at": "fired down both",
+     "s": 14.06
+    }
    ]
   },
   {
@@ -60,6 +102,32 @@
     0,
     5.48,
     13.31
+   ],
+   "cues": [
+    {
+     "at": "formed in King Street",
+     "s": 1.07
+    },
+    {
+     "at": "straight into the guns",
+     "s": 3.47
+    },
+    {
+     "at": "got off six rounds",
+     "s": 7.08
+    },
+    {
+     "at": "Weedon's Virginians",
+     "s": 11.12
+    },
+    {
+     "at": "took them",
+     "s": 12.48
+    },
+    {
+     "at": "was stopped",
+     "s": 14.38
+    }
    ]
   },
   {
@@ -69,6 +137,24 @@
     0,
     10.63,
     14.1
+   ],
+   "cues": [
+    {
+     "at": "led his two regiments",
+     "s": 2.92
+    },
+    {
+     "at": "in a counter-attack",
+     "s": 8.07
+    },
+    {
+     "at": "fire from the houses",
+     "s": 11.11
+    },
+    {
+     "at": "broke it",
+     "s": 13.46
+    }
    ]
   },
   {
@@ -78,6 +164,24 @@
     0,
     5.56,
     13.31
+   ],
+   "cues": [
+    {
+     "at": "grounded their arms",
+     "s": 3.61
+    },
+    {
+     "at": "bogged its guns",
+     "s": 7.3
+    },
+    {
+     "at": "was cut off",
+     "s": 9.76
+    },
+    {
+     "at": "surrendered minutes after",
+     "s": 11.02
+    }
    ]
   },
   {
@@ -87,6 +191,12 @@
     0,
     3.69,
     11.18
+   ],
+   "cues": [
+    {
+     "at": "army marched",
+     "s": 3.88
+    }
    ]
   },
   {
@@ -95,6 +205,12 @@
    "marks": [
     0,
     8.85
+   ],
+   "cues": [
+    {
+     "at": "crossed again",
+     "s": 2.69
+    }
    ]
   },
   {
@@ -103,6 +219,12 @@
    "marks": [
     0,
     10.23
+   ],
+   "cues": [
+    {
+     "at": "Cornwallis left Princeton",
+     "s": 2.54
+    }
    ]
   },
   {
@@ -111,6 +233,20 @@
    "marks": [
     0,
     12.57
+   ],
+   "cues": [
+    {
+     "at": "skirmished",
+     "s": 0.38
+    },
+    {
+     "at": "ambushed the van",
+     "s": 3.02
+    },
+    {
+     "at": "Stockton Hollow",
+     "s": 11.24
+    }
    ]
   },
   {
@@ -119,6 +255,20 @@
    "marks": [
     0,
     4.78
+   ],
+   "cues": [
+    {
+     "at": "firing from the houses",
+     "s": 2.54
+    },
+    {
+     "at": "rear guard filed",
+     "s": 7.83
+    },
+    {
+     "at": "British reached",
+     "s": 11.47
+    }
    ]
   },
   {
@@ -128,6 +278,28 @@
     0,
     13.31,
     16.05
+   ],
+   "cues": [
+    {
+     "at": "Hessian grenadiers in column",
+     "s": 5.35
+    },
+    {
+     "at": "solid British column",
+     "s": 9.2
+    },
+    {
+     "at": "met with canister",
+     "s": 10.68
+    },
+    {
+     "at": "a volley",
+     "s": 12.26
+    },
+    {
+     "at": "Cornwallis called it off",
+     "s": 16.62
+    }
    ]
   },
   {
@@ -144,6 +316,12 @@
    "marks": [
     0,
     6.39
+   ],
+   "cues": [
+    {
+     "at": "army filed off",
+     "s": 8.09
+    }
    ]
   },
   {
@@ -151,6 +329,12 @@
    "seconds": 5.29,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "turned off",
+     "s": 2.1
+    }
    ]
   },
   {
@@ -159,6 +343,12 @@
    "marks": [
     0,
     8.69
+   ],
+   "cues": [
+    {
+     "at": "turned back",
+     "s": 7.35
+    }
    ]
   },
   {
@@ -169,6 +359,40 @@
     6.69,
     9.47,
     19.1
+   ],
+   "cues": [
+    {
+     "at": "won the orchard",
+     "s": 0.91
+    },
+    {
+     "at": "fired from its upper fence",
+     "s": 2.28
+    },
+    {
+     "at": "British volley went high",
+     "s": 4.46
+    },
+    {
+     "at": "ordered the bayonet",
+     "s": 7.75
+    },
+    {
+     "at": "overrun",
+     "s": 10.37
+    },
+    {
+     "at": "Cadwalader's militia came up",
+     "s": 19.12
+    },
+    {
+     "at": "broke after a volley",
+     "s": 21.43
+    },
+    {
+     "at": "Moulder's two four-pounders",
+     "s": 22.9
+    }
    ]
   },
   {
@@ -179,6 +403,32 @@
     7.1,
     11.38,
     22.86
+   ],
+   "cues": [
+    {
+     "at": "halted them thirty yards",
+     "s": 7.21
+    },
+    {
+     "at": "Their volley",
+     "s": 11.36
+    },
+    {
+     "at": "charge",
+     "s": 12.55
+    },
+    {
+     "at": "broke Mawhood's line",
+     "s": 13.06
+    },
+    {
+     "at": "over the bridge",
+     "s": 18.97
+    },
+    {
+     "at": "Philadelphia Light Horse",
+     "s": 20.47
+    }
    ]
   },
   {
@@ -187,6 +437,24 @@
    "marks": [
     0,
     6.71
+   ],
+   "cues": [
+    {
+     "at": "drove the Fifty-fifth",
+     "s": 1.28
+    },
+    {
+     "at": "back through Donop's",
+     "s": 3.4
+    },
+    {
+     "at": "put a shot into",
+     "s": 7.85
+    },
+    {
+     "at": "surrendered",
+     "s": 11.9
+    }
    ]
   },
   {
@@ -195,6 +463,20 @@
    "marks": [
     0,
     3.95
+   ],
+   "cues": [
+    {
+     "at": "Leslie's advance guard",
+     "s": 4.18
+    },
+    {
+     "at": "army marched off",
+     "s": 7.14
+    },
+    {
+     "at": "British entered Princeton",
+     "s": 9.79
+    }
    ]
   },
   {

@@ -62,7 +62,8 @@ const hhmmss = t => { const d = ((Math.round(t) % 86400) + 86400) % 86400, z = n
       }
     }
     if (!before) {
-      const extra = rec.at(-1).script.length - played.length, any = await p.evaluate(() => (fg.sound()?.log ?? []).filter(e => ['guns', 'naval', 'arms'].includes(e.layer)).length);
+      // Only up to the next line: in the watch after this line ends, the next chapter's line may start and sound its own first cue.
+      const extra = rec.findLast(r => r.voice === i || r.voice == null).script.length - played.length, any = await p.evaluate(() => (fg.sound()?.log ?? []).filter(e => ['guns', 'naval', 'arms'].includes(e.layer)).length);
       ok(extra === 0 && any === 0, `${i + 1}. no other sound: ${extra} scripted takes beyond the cues, ${any} chance events of guns, ships or small arms`);
     }
     await p.screenshot({ path: `${dir}/sync-${ID}-${i + 1}${before ? '-before' : ''}.png` });
@@ -73,6 +74,8 @@ const hhmmss = t => { const d = ((Math.round(t) % 86400) + 86400) % 86400, z = n
     const ev = sheet[quietAt], c = ev.cues.find(c => c.t && c.take), file = c.take.split('/')[1], T = await p.evaluate(v => SIM.parseTime(v), c.t);
     await p.evaluate(() => { const v = document.querySelector('#vol-narration'); v.value = 0; v.dispatchEvent(new Event('input', { bubbles: true })); });
     await label(quietAt);
+    // A battle whose closing chapter has cues has played to its end and stopped; a chapter click does not start it again.
+    if (await p.$eval('#play', b => b.getAttribute('aria-label') === 'Play')) await p.click('#play');
     await p.evaluate(() => { const told = () => (fg.sound()?.log ?? []).filter(e => e.layer === 'script').map(e => e.take), base = told().length;
       window.rec = []; window.recOn = true; const tick = () => { if (!recOn) return; const s = fg.state(); rec.push({ t: s.t, voice: s.voice, script: told().slice(base) }); requestAnimationFrame(tick); }; tick(); });
     await p.waitForFunction(T => fg.state().t > T + 30, { timeout: 180000, polling: 100 }, T);
