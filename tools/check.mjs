@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
@@ -321,6 +321,41 @@ const hilly = { ...TILT, look: 150, lo: 0, hi: 240 }, onHill = tiltFit(whole, ..
 assert.ok(onMap(onHill, LAP, hilly, 2000, [0, 240]) && onHill.zoom > fitted.zoom, 'over a rim that rises and falls the view is over the map at the lowest and at the highest rim, so it comes closer still');
 assert.ok(onMap(tiltFit(whole, ...LAP, 2000, { ...TILT, inset: 10 }), LAP, TILT, 1980), 'an inset keeps the view that far inside the edge');
 assert.equal(tiltFit({ x: 0, y: 0, zoom: 12 }, ...LAP, 40, TILT).zoom, 12, 'a camera as close as the app allows is never moved closer');
+
+// Near the map's edge the tilted view lowers its tilt before it slides (ADR-0036). tiltAim gives the tilt; easeTilt
+// eases the tilt shown toward it.
+const EDGE = { ...TILT, floor: 30 * DEG }, still = (c, a) => { const f = tiltFit(c, ...LAP, 2000, { ...EDGE, a }); return f.x === c.x && f.y === c.y && f.zoom === c.zoom; };
+assert.equal(tiltAim(close, ...LAP, 2000, EDGE), EDGE.a, 'a camera that keeps to the map at the full tilt keeps the full tilt');
+assert.ok(still(close, EDGE.a), 'and does not move');
+const north = { x: 0, y: 700, zoom: 2 }, northA = tiltAim(north, ...LAP, 2000, EDGE);
+assert.ok(!still(north, EDGE.a), 'the full tilt would slide a camera near the north edge');
+assert.ok(northA < EDGE.a - DEG && northA >= EDGE.floor, `so it gets a lower tilt, no lower than the floor (${(northA / DEG).toFixed(1)}°)`);
+assert.ok(still(north, northA) && onMap(north, LAP, { ...TILT, a: northA }, 2000), 'at which it does not move, and its whole view is over the map');
+assert.ok(!still(north, northA + 0.5 * DEG), 'and it is the highest such tilt');
+for (const [x, y] of [[0, 990], [990, 990], [-990, 0], [0, -990]]) {
+  const c = { x, y, zoom: 5 }, a = tiltAim(c, ...LAP, 2000, EDGE), now = tiltFit(c, ...LAP, 2000, { ...EDGE, a }), then = tiltFit(c, ...LAP, 2000, EDGE);
+  assert.ok(a === EDGE.floor && !still(c, a), `a camera at the edge (${x}, ${y}) that does not fit at the floor gets the floor`);
+  assert.ok(now.zoom === 5 && Math.hypot(now.x - x, now.y - y) <= Math.hypot(then.x - x, then.y - y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000), 'and slides no further than at the full tilt, onto the map');
+}
+assert.equal(tiltAim(whole, ...LAP, 2000, EDGE), EDGE.a, 'a camera too big for the map keeps the full tilt');
+assert.deepEqual(tiltShow(whole, ...LAP, 2000, EDGE, tiltAim(whole, ...LAP, 2000, EDGE)), fitted, 'and gets the camera tiltFit gave it before');
+for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40, 45].map(d => d * DEG)) {
+  const now = tiltShow(c, ...LAP, 2000, EDGE, a), then = tiltFit(c, ...LAP, 2000, EDGE);
+  assert.ok(now.zoom === then.zoom && Math.hypot(now.x - c.x, now.y - c.y) <= Math.hypot(then.x - c.x, then.y - c.y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000),
+    `while the tilt shown is below the full tilt (${a / DEG}°), a camera too big for the map comes as close as at the full tilt and slides no further`);
+}
+{
+  const st = {}, dt = 1 / 60, trail = [];
+  easeTilt(st, EDGE.a, dt, EDGE.floor, EDGE.a);
+  for (let i = 0; i < 240; i++) trail.push(easeTilt(st, EDGE.floor, dt, EDGE.floor, EDGE.a)); // the aim jumps 20° down
+  const speeds = trail.map((a, i) => (a - (i ? trail[i - 1] : EDGE.a)) / dt);
+  assert.ok(Math.abs(trail[0] - EDGE.a) <= TILT_ACC * dt * dt + 1e-12, `when the aim jumps, the tilt shown does not (${((EDGE.a - trail[0]) / DEG).toFixed(4)}° in the first frame)`);
+  assert.ok(speeds.every(v => Math.abs(v) <= TILT_RATE + 1e-9) && speeds.every((v, i) => !i || Math.abs(v - speeds[i - 1]) <= TILT_ACC * dt + 1e-9), 'it moves no faster than TILT_RATE and gathers its speed no faster than TILT_ACC');
+  assert.ok(trail.every(a => a >= EDGE.floor) && Math.abs(trail.at(-1) - EDGE.floor) < 0.01 * DEG, `and comes to rest on the floor without passing it, in ${(trail.findIndex(a => a - EDGE.floor < 0.1 * DEG) * dt).toFixed(1)} s`);
+  let worst = 0;
+  for (let i = 0; i < 300; i++) { const aim = EDGE.floor + 8 * (1 - Math.cos(i / 60)) * DEG; worst = Math.max(worst, Math.abs(easeTilt(st, aim, dt, EDGE.floor, EDGE.a) - aim)); }
+  assert.ok(worst < 0.2 * DEG, `it follows an aim that moves smoothly closely (${(worst / DEG).toFixed(3)}° behind at most)`);
+}
 
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
 const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));

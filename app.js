@@ -473,12 +473,12 @@ function drawGround(r) {
 // goes onto a canvas of its own, which the view holds level above the highest ground it crosses. The names are
 // then drawn upright on the map's own canvas, which lies over the view and is otherwise clear. Returns false while the
 // view is overhead and off, and the frame is drawn flat as ever.
-const TALL = 3, TILT = 50; // how many times the heights are exaggerated; degrees off overhead
+const TALL = 3, TILT = 50, FLOOR = 30; // how many times the heights are exaggerated; degrees off overhead, and the least near the map's edge (ADR-0036)
 let v3 = null, ground = null, tilt3 = 0; // the view (false: no WebGL, or it is still loading), the battle's terrain.json, and 0 overhead to 1 fully tilted
 const peaks = new WeakMap(); // an air feature => the highest ground it flies over, as the view's mesh has it
 async function build3d() {
   v3 = false;
-  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT }); }
+  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT, floor: FLOOR }); }
   catch { ui.threeD.checked = false; ui.threeD.disabled = true; } // no WebGL here: immersive mode stays overhead
 }
 function draw3d(dt) {
@@ -487,7 +487,7 @@ function draw3d(dt) {
   if (!v3) return false;
   tilt3 = matchMedia('(prefers-reduced-motion: reduce)').matches ? want : Math.max(0, Math.min(1, tilt3 + (want ? dt : -dt) / 1.6));
   ui.map3d.classList.toggle('on', tilt3 > 0);
-  if (!tilt3) return false;
+  if (!tilt3) { v3.rest(); return false; }
   safeRect(); // measured against the real window, before the sizes below stand in for it
   flights();
   let sky = null;
@@ -1336,7 +1336,7 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
-  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
+  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030) and its tilt in degrees (ADR-0036)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,

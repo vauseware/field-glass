@@ -12,18 +12,35 @@
 //               while it keeps its formation, at the playing speed
 //   snaps       tenths of a second in which a unit's frontage jumps by more than 15 m and a quarter of the widest it
 //               ever is, at the playing speed; `lapsed` counts the same while the time-lapse hurries the clock
+//
+// With --tilted it runs the tilted pass instead (docs/adr/0036-tilt-lowers-before-it-slides.md): immersive mode's view
+// at the full tilt in a 1536 x 830 window, with Follow framing the whole window, as view3d.js shows it. For each Follow
+// frame it finds the tilt shown and how far the shown camera is from the 2D camera, and, as it was before that ADR, the
+// slide at the full tilt. The ground is the view's mesh, without its flat ponds.
+//
+//   frames      Follow frames; `edge` of them the full tilt would slide
+//   floor fits  frames whose camera keeps to the map at the floor tilt; `off` of those show a camera over 1 m from the
+//               2D one, before this change and now, with the middle and the largest distance now
+//   slide       the largest distance in metres from the 2D camera to the camera shown: at the full tilt (before) and now
+//   worse       frames whose slide now is larger than at the full tilt; `big` of them where the 2D camera is too big for
+//               the map at the full tilt, so tiltFit brings it closer, and the tilt shown is still rising to the full tilt
+//   tilt        the lowest tilt shown, in degrees, and the share of frames below the full tilt
+//   low         under the table, the frame with the lowest tilt that shows Follow's own camera where the full tilt slid it
+//               over 50 m: where the change shows most
+//   tilt jolts  frames where the tilt's speed changes by more than TILT_JOLT degrees a second at once; `fastest` its top speed
 import { readFileSync, writeFileSync } from 'node:fs';
-import { normalizeBattle, unitAt, shape, dots, eventAt, advance, defaultSpeed, lookAhead, actionBox, followBox, followAim, easeCam } from '../sim.js';
+import { normalizeBattle, unitAt, shape, dots, eventAt, advance, defaultSpeed, lookAhead, actionBox, followBox, followAim, easeCam, terrainGrid, tiltFit, tiltAim, tiltShow, easeTilt } from '../sim.js';
 
 const W = 1440, H = 900, CLEAR = { l: 10, t: 10, r: 1430, b: 770 }, DT = 1 / 30;
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? null : args.splice(i, 2)[1]; };
+const tilted = args.includes('--tilted') && !!args.splice(args.indexOf('--tilted'), 1);
 const jsonOut = opt('--json'), worstN = +(opt('--worst') ?? 3);
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8')).filter(e => !args.length || args.includes(e.id));
 
-function follow(state, cam, b, t, ahead, dt) {
+function follow(state, cam, b, t, ahead, dt, [w, h, clear] = [W, H, CLEAR]) {
   const bx = followBox(state, b, t, ahead, dt);
   if (!bx) return null;
-  const aim = followAim(b, bx, CLEAR, W, H, state.core);
+  const aim = followAim(b, bx, clear, w, h, state.core);
   easeCam(state, cam, aim, dt);
   return aim;
 }
@@ -99,6 +116,78 @@ function audit(id) {
   const top = (list, key) => [...list].sort((p, q) => q[key] - p[key]).slice(0, worstN).map(x => ({ ...x, link: link(id, x.t), t: undefined }));
   return { id, secs: Math.round(secs), jolts, loose: +Math.exp(loose / Math.max(1, framed)).toFixed(2), cut: +((100 * cut) / Math.max(1, framed)).toFixed(1), jumps: jumps.length, pumps: pumps.length, travel: +(travel / Math.LN2).toFixed(2), reflow: +((60 * reflow) / secs).toFixed(1), snaps: snaps.length, lapsed, kinds,
     worst: { jumps: top(jumps, 'px'), pumps: top(pumps, 'swing'), hops: top([...reflows.values()], 'dots'), snaps: top(snaps.map(s => ({ ...s, ratio: +(Math.max(s.from, s.to) / Math.max(1, Math.min(s.from, s.to))).toFixed(1) })), 'ratio') } };
+}
+
+// The tilted pass. The view's numbers are view3d.js's and app.js's: a 30° field of view, 50° off overhead, the floor,
+// heights 3 times, and the view half a mesh cell inside the edge.
+const DEG = Math.PI / 180, TW = 1536, TH = 830, TCLEAR = { l: 10, t: 10, r: TW - 10, b: TH - 10 }, TILT = 50 * DEG, FLOOR = 30 * DEG, FOV = 30 * DEG, EX = 3, TILT_JOLT = 2;
+function mesh(b, terrain) { // the view's ground: its height at a point, and the lowest and highest on its rim
+  const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E), nx = Math.min(256, terrain.cols), ny = Math.min(256, terrain.rows);
+  const G = new Float32Array((nx + 1) * (ny + 1));
+  for (let i = 0; i <= ny; i++) for (let j = 0; j <= nx; j++) {
+    let z = sample(Z, -E / 2 + (E * j) / nx, E / 2 - (E * i) / ny);
+    if (b.water != null && z <= b.water) z = b.water;
+    G[i * (nx + 1) + j] = (z - zmin) * EX;
+  }
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i <= ny; i++) for (let j = 0; j <= nx; j++) if (!i || !j || i === ny || j === nx) { lo = Math.min(lo, G[i * (nx + 1) + j]); hi = Math.max(hi, G[i * (nx + 1) + j]); }
+  const height = (x, y) => {
+    const fj = Math.max(0, Math.min(nx - 1e-3, ((x + E / 2) / E) * nx)), fi = Math.max(0, Math.min(ny - 1e-3, ((E / 2 - y) / E) * ny));
+    const j = Math.floor(fj), i = Math.floor(fi), u = fj - j, v = fi - i, k = i * (nx + 1) + j;
+    return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + nx + 1] * (1 - u) + G[k + nx + 2] * u) * v;
+  };
+  return { lo, hi, height, inset: E / 512 };
+}
+function tiltPass(id) {
+  const b = normalizeBattle(JSON.parse(readFileSync(`battles/${id}/battle.json`, 'utf8'))), E = b.extent;
+  const m = mesh(b, JSON.parse(readFileSync(`battles/${id}/terrain.json`, 'utf8'))), win = [TW, TH, TCLEAR];
+  let t = b.startT, cur, speed = defaultSpeed(b);
+  const cam = { x: 0, y: 0, zoom: Math.min(TW, TH) / E }, state = {}, ease = {};
+  for (let i = 0; i < 400; i++) follow(state, cam, b, t, lookAhead(b, t, speed, true), 0.1, win);
+  let frames = 0, edge = 0, fits = 0, off0 = 0, off = 0, offMax = 0, worseBig = 0, before = 0, now = 0, worse = 0, low = TILT, lowered = 0, jolts = 0, fastest = 0, v = 0, a = null, look = null, shown = cam;
+  const worst = [], offs = [];
+  while (t < b.endT) {
+    const ev = eventAt(b, t);
+    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
+    [t] = advance(b, t, DT, speed, true);
+    if (!follow(state, cam, b, t, lookAhead(b, t, speed, true), DT, win)) continue;
+    const h = m.height(shown.x, shown.y);
+    look = look == null ? h : look + (h - look) * Math.min(1, DT * 2);
+    const o = { a: TILT, floor: FLOOR, fov: FOV, look, lo: m.lo, hi: m.hi, inset: m.inset };
+    const was = a, full = tiltFit(cam, TW, TH, E, o);
+    a = easeTilt(ease, tiltAim(cam, TW, TH, E, o), DT, FLOOR, TILT);
+    shown = tiltShow(cam, TW, TH, E, o, a);
+    const slid = Math.hypot(shown.x - cam.x, shown.y - cam.y), slide0 = Math.hypot(full.x - cam.x, full.y - cam.y);
+    frames++;
+    if (slide0 > 0) edge++;
+    if (full.zoom === cam.zoom) {
+      const f = tiltFit(cam, TW, TH, E, { ...o, a: FLOOR });
+      if (f.x === cam.x && f.y === cam.y) {
+        fits++;
+        if (slide0 > 1) off0++;
+        if (slid > 1) { off++; offs.push(slid); if (slid > offMax) { offMax = slid; worst[0] = { kind: 'off', t, m: +slid.toFixed(1), tilt: +(a / DEG).toFixed(1) }; } }
+      }
+    }
+    before = Math.max(before, slide0); now = Math.max(now, slid);
+    if (slid > slide0 + 1e-6) { worse++; if (full.zoom !== cam.zoom) worseBig++; }
+    low = Math.min(low, a); if (a < TILT - 1e-9) lowered++;
+    if (slid < 1 && slide0 > 50 && (!worst[1] || a < worst[1].tilt * DEG)) worst[1] = { kind: 'low', t, tilt: +(a / DEG).toFixed(1), before: Math.round(slide0) }; // where the change shows most
+    if (was != null) { const u = (a - was) / DT / DEG; if (Math.abs(u - v) > TILT_JOLT) jolts++; v = u; fastest = Math.max(fastest, Math.abs(u)); }
+  }
+  offs.sort((p, q) => p - q);
+  return { id, frames, edge, fits, off0, off, offMid: +(offs[offs.length >> 1] ?? 0).toFixed(1), offMax: +offMax.toFixed(1), worseBig, before: Math.round(before), now: Math.round(now), worse, low: +(low / DEG).toFixed(1), lowered: +((100 * lowered) / Math.max(1, frames)).toFixed(1), jolts, fastest: +fastest.toFixed(1),
+    worst: worst.map(x => x && { ...x, link: link(id, x.t), t: undefined }) };
+}
+if (tilted) {
+  const rows = index.map(e => tiltPass(e.id)), sum = k => rows.reduce((s, r) => s + r[k], 0);
+  console.log('battle             frames    edge  floor fits  off before  off now  off mid m  off max m  slide before  slide now  worse  of them big  low tilt  lowered %  tilt jolts  fastest °/s');
+  const line = r => `${r.id.padEnd(18)} ${String(r.frames).padStart(6)} ${String(r.edge).padStart(7)} ${String(r.fits).padStart(11)} ${String(r.off0).padStart(11)} ${String(r.off).padStart(8)} ${String(r.offMid).padStart(10)} ${String(r.offMax).padStart(10)} ${String(r.before).padStart(13)} ${String(r.now).padStart(10)} ${String(r.worse).padStart(6)} ${String(r.worseBig).padStart(12)} ${String(r.low).padStart(9)} ${String(r.lowered).padStart(10)} ${String(r.jolts).padStart(11)} ${String(r.fastest).padStart(12)}`;
+  for (const r of rows) console.log(line(r));
+  console.log(line({ id: 'all', frames: sum('frames'), edge: sum('edge'), fits: sum('fits'), off0: sum('off0'), off: sum('off'), offMid: '', worseBig: sum('worseBig'), offMax: Math.max(...rows.map(r => r.offMax)), before: Math.max(...rows.map(r => r.before)), now: Math.max(...rows.map(r => r.now)), worse: sum('worse'),
+    low: Math.min(...rows.map(r => r.low)), lowered: +((100 * rows.reduce((s, r) => s + (r.lowered * r.frames) / 100, 0)) / sum('frames')).toFixed(1), jolts: sum('jolts'), fastest: Math.max(...rows.map(r => r.fastest)) }));
+  if (worstN) for (const r of rows) for (const x of r.worst) if (x) console.log(`  ${x.kind.padEnd(7)} ${x.link}  ${JSON.stringify({ ...x, kind: undefined, link: undefined })}`);
+  if (jsonOut) writeFileSync(jsonOut, JSON.stringify(rows, null, 1));
+  process.exit(0);
 }
 
 const rows = index.map(e => audit(e.id)), sum = k => rows.reduce((s, r) => s + r[k], 0);
