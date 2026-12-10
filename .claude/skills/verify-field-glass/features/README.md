@@ -15,7 +15,7 @@ This folder is the maintained source for verifying what a Field Glass viewer can
 - Use the handles named in each feature file: element ids, `data-war`, `data-id` and `aria-label`, not coordinates.
 - Wait for a state (`waitForFunction` on the hash, `#splash` hidden, `#title` loaded), not a fixed sleep. Use fixed sleeps only to let the clock run.
 - Before Space, blur the focused element. After a click, focus stays on that control: Space then triggers a button's own click, and the app ignores every key aimed at an input or select.
-- A bare or `@time` link opens with the drawer open over the left of the map; `,play` opens with it shut. Sources lives in the drawer; All battles and the K and L line sit on the bar for the whole battle.
+- An `@time` link opens paused with the drawer open over the left of the map; `,play` opens with it shut. A bare link opens on the cover (`opening-shot.md`) with every panel hidden, so a check that needs the paused open uses the battle's start time. Sources lives in the drawer; All battles and the K and L line sit on the bar for the whole battle.
 
 ## Proof and skip reporting
 

@@ -23,6 +23,6 @@ Preconditions:
 ## Gotchas
 
 - The width and the hash are read once at load. Resizing a desktop window does not show or hide it, and a banner showing on the start screen stays up into a battle opened from the list.
-- `#phone` is a `.panel`, so immersive mode hides it; unlike the other panels it stays visible during the opening shot.
+- `#phone` is a `.panel` that immersive mode does not keep, so it hides there; unlike the other panels it stays visible during the opening shot.
 - A first visit's dedication covers it. The journey stores `fieldglass.dedication` = `seen` first.
 - This is the only phone check ADR-0012 allows. Do not add other phone viewports.

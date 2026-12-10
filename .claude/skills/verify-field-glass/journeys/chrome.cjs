@@ -5,6 +5,7 @@
 // Run: bash fg.sh drive <dir> journeys/chrome.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
+const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 const vt = v => `${v.width}x${v.height}`;
@@ -108,7 +109,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'M', 'I', 'L', 'K', 'Esc'];
+  const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'M', 'S', 'I', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
     `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
@@ -138,7 +139,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
 
   // 4: a tick a chapter, no labels over the map, and the tip on a tick names it
   for (const id of TICKS) {
-    await open(id); const names = await titles(), n = names.length;
+    await open(await atStart(base, id)); const names = await titles(), n = names.length;
     await p.click('#top-close'); await frames(2);
     const st = await p.evaluate(() => {
       const bar = document.querySelector('#bar').getBoundingClientRect(), m = document.querySelector('#marks').getBoundingClientRect();
@@ -171,7 +172,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v);
     for (const id of TICKS) {
-      await open(id);
+      await open(await atStart(base, id));
       const n = (await titles()).length, bad = [];
       let pages = 0, chapters = 0, grown = 0;
       for (const drawer of [true, false]) {

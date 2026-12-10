@@ -1,11 +1,13 @@
 // Immersive mode (#124): in by the button or i, out by Leave immersive, i or Esc; the drawer, its list's scroll, Settings
 // and the unit card exactly as they were after; i ignored in the speed menu; play and the clock untouched; focus and the
-// live region; only the map shows; the way out fades after 3 s idle and returns on a move, at once under reduced motion.
+// live region; the drawer and the bar hide while the clock, the card, Settings and the caption stay (ADR-0033); the way
+// out fades after 3 s idle and returns on a move, at once under reduced motion.
 // Then, per skin at 1536x830: the closed chip with the bar, the open drawer, and immersive mode; and per skin at both laptop
 // sizes, the way out clear of the scale in the bottom corner, awake and idle.
 // Run: bash fg.sh drive <dir> journeys/immersive.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
+const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
@@ -45,15 +47,16 @@ const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas'
   const before = await layout(); await shot('1-before');
   await p.click('#immersive-btn'); await frames(2);
   const in1 = await mode(), mid1 = await layout();
-  const map = await p.evaluate(() => { // what a click lands on across the window: only the map, and the way out in its corner
+  const map = await p.evaluate(() => { // what a click lands on across the window: never the hidden drawer or bar
     const hits = new Set();
-    for (let y = 5; y < innerHeight; y += 40) for (let x = 5; x < innerWidth; x += 40) { const el = document.elementFromPoint(x, y); hits.add(el?.id || el?.tagName); }
+    for (let y = 5; y < innerHeight; y += 40) for (let x = 5; x < innerWidth; x += 40) { const el = document.elementFromPoint(x, y); hits.add(el?.closest('#top, #bar, #hover, #tick-tip')?.id ?? 'map or overlay'); }
     return [...hits];
   });
+  const FLOAT = ['clock-box', 'card', 'settings', 'caption', 'chapter-title'], hidden = ['top', 'bar', 'hover', 'tick-tip'];
   await shot('1-in');
   ok(before.drawer && before.scroll > 0 && before.settings && before.card, `before: ${fmt(before)}`);
-  ok(in1.on && !in1.panels.length && in1.exit && map.every(h => h === 'map' || h === 'immersive-exit'),
-    `the Immersive button hides every panel and the chapter title (${in1.panels.length} still visible${in1.panels.length ? ': ' + in1.panels.join(', ') : ''}); a click anywhere lands on ${map.join(' or ')}`);
+  ok(in1.on && !in1.panels.some(id => hidden.includes(id)) && ['clock-box', 'card', 'settings', 'caption'].every(id => in1.panels.includes(id)) && in1.exit && map.every(h => h === 'map or overlay'),
+    `the Immersive button hides the drawer and the bar, and keeps ${in1.panels.join(', ')}; a click anywhere lands on ${map.join(' or ')}`);
   ok(in1.focus === 'immersive-exit' && in1.say === 'Immersive mode. Press I or Esc to leave.', `focus moves to #${in1.focus}; the live region says "${in1.say}"`);
   ok(same(mid1, before), `in immersion the hidden layout is untouched: ${fmt(mid1)}`);
   await p.keyboard.press('Escape'); await frames(2);
@@ -116,12 +119,12 @@ const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas'
 
   // 7: per skin, the closed chip with the bar, the open drawer, and immersive mode
   for (const id of SKINS) {
-    await open(id); await wait(600);
+    await open(await atStart(base, id)); await wait(600);
     await shot(`${id}-open`);
     await p.click('#top-close'); await frames(2); await wait(300); await shot(`${id}-closed`);
     await p.click('#immersive-btn'); await frames(2); await wait(300);
     const s = await mode(); await shot(`${id}-immersive`);
-    ok(s.on && !s.panels.length && s.exit, `${id}: immersive mode leaves only the map and Leave immersive`);
+    ok(s.on && s.panels.every(id => FLOAT.includes(id)) && s.exit, `${id}: immersive mode leaves the map, Leave immersive and ${s.panels.join(', ')}`);
     await p.keyboard.press('Escape');
   }
 

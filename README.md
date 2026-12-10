@@ -44,19 +44,23 @@ into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, serve
 The vause.io zone redirects only the bare domain and www to vauseware.com.
 
 Static files only. `index.html` is the shell, `app.js` runs the camera, the clock and the panels, the skins in
-`themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle at a time of day
-(`#yorktown@1781-10-14T20:00` for a dated one); `#cowpens@07:45,play` starts it playing. `,warp` pre-runs five
-seconds of frames, which is how headless screenshots see smoke and the camera; `,warp,title` also holds the chapter
-title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
+`themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle paused at a time of day
+(`#yorktown@1781-10-14T20:00` for a dated one); `#cowpens@07:45,play` starts it playing. A bare `#cowpens` opens on
+the cover, below. `,warp` pre-runs five seconds of frames, which is how headless screenshots see smoke and the camera;
+`,warp,title` also holds the chapter title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
 
 A battle started from its beginning opens like a television programme: the whole map with every unit in place and
 no panels, the battle's name over its date fading in and out, then a four-second ease in to the frame Follow
 action gives the first chapter. The panels fade back as the camera settles, and only then does the clock start.
-It runs once per load, from the start screen or on the first Play of a bare link such as `#cowpens`. A link with a
-time or a flag, Play after a seek, and a replay go straight to the battle, and any click, key, scroll or drag cuts to
-the landing. A battle that opens before sunrise keeps its night wash at dawn under the title. Under reduced motion
-the title holds still and the camera cuts. Each skin dresses the title. `,opening` on a link holds the opening at
-its title, for screenshots. See [ADR-0009](docs/adr/0009-opening-shot.md).
+It runs once per load, from the start screen or from the cover. A bare link such as `#cowpens` opens on the cover:
+the opening held at its title over the whole map, with "Click to begin" under the date and the drawer shut. Browsers
+let a page play sound only after a click or a key, so the cover waits for one. The first click, or any key but Esc,
+runs the opening on from the title with narration and sound, and does nothing else. Back and Forward into a battle
+reload its bare link, so they show the cover too. A link with a time or a flag goes straight to the battle, and Play
+there never runs the opening. During the opening any click, key, scroll or drag cuts to the landing. A battle that
+opens before sunrise keeps its night wash at dawn under the title. Under reduced motion the title holds still and the
+camera cuts. Each skin dresses the title. `,opening` on a link holds the opening at its title, for screenshots. See
+[ADR-0009](docs/adr/0009-opening-shot.md) and [ADR-0034](docs/adr/0034-click-to-start-cover.md).
 
 ![Cowpens, the opening shot's title](docs/screenshots/cowpens-opening.jpg)
 
@@ -69,12 +73,18 @@ a click still seeks. The battle's title sits in a chip at the top left. Its info
 left edge with the place and date, the sides, **Outcome** (the result and each side's losses, `outcome` in `make.py`),
 the chapter list, the hint line, and **Sources**. The list gives each chapter's time of
 day and name, under day headings for a battle of more than one day; a click jumps there and turns Follow back on, and
-the current row opens to its whole story. Its **[×]**, Esc and Play close the drawer. A bare or `@time` link opens with it
-open, `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel closes with a [×] and with Esc.
+the current row opens to its whole story. Its **[×]**, Esc and Play close the drawer. An `@time` link opens with it
+open, a bare link and `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel closes with a [×] and with Esc.
 
-**Immersive** (key `i`) hides every panel and leaves only the map, framed over the whole window; play runs on.
-**Leave immersive** at the top right, `i` or Esc brings the panels back exactly as they were. The button fades
-after 3 s without a pointer or key and returns on either.
+**Immersive** (key `i`) hides the drawer and the bar and gives the map the whole window; play runs on. The clock,
+a clicked unit's card, Settings, the chapter title and the caption strip stay, floating over the map: Follow still
+frames the action over the whole window, and the card keeps clear of the clock and the caption. The card is the
+skin's own, leaned back a little on a thicker edge with a shadow under it. The caption strip is quieter: smaller type,
+a narrower strip at the foot of the window, on the skin's paper made solid, and it follows the Captions switch. The
+chapter title shows on its paper band just above it. **Leave immersive** at the top left, `i` or Esc brings the panels
+back exactly as they were. The gear beside it, or `s`, opens Settings under them. The two buttons fade after 3 s
+without a pointer or key and return on either; the rest stays. See
+[ADR-0033](docs/adr/0033-immersive-mode-keeps-its-overlays.md).
 
 In immersive mode the view tilts from overhead to 50° over 1.6 s, as seen from the south with north still up, and
 tilts back on leaving ([ADR-0028](docs/adr/0028-immersive-mode-in-3d.md)). The skin's map lies over the real ground,
@@ -86,7 +96,7 @@ never looks past the map's edge: where it would, it comes closer or slides until
 edge ([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
 wheel zooms out no further, and a Follow frame wider than that is cropped. The skin's scale
 and sheet furniture are not shown, because a scale is true only on a flat map. **3D in immersive mode** in Settings
-turns this off (`fieldglass.3d`), and immersive mode then stays overhead. So does it in a browser without WebGL, and
+turns this off (`fieldglass.3d`), and immersive mode then stays overhead; turned off inside immersive mode, the view tilts back at once. So does it in a browser without WebGL, and
 under reduced motion the view changes at once. `view3d.js` draws it with [three.js](https://threejs.org/), which the
 page loads from `vendor/three/` only when immersive mode first needs it. The view draws fewer block sides, then
 smaller canvases, if frames run slower than 30 a second.
@@ -105,6 +115,7 @@ lists them from `SHORTCUTS` in `app.js`:
 | `t` | Time-lapse on or off |
 | `c` | Chapter titles on or off |
 | `m` | Battle sound on or off |
+| `s` | Settings open or closed |
 | `i` | Immersive mode on or off |
 | `l` | The Legend |
 | `k` | The keyboard shortcuts |

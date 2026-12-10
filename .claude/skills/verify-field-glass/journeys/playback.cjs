@@ -17,11 +17,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.goto(`${base}#${id}`, { waitUntil: 'networkidle0' });
   ok(await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 }).then(() => true, () => false), `#${id} opens the battle`);
   let s = await hud(); await shot('1-open');
-  ok(s.play === 'Play' && s.scrub === s.min, `it opens paused at the start (${s.clock}, caption "${s.cap}")`);
+  const cover = await p.$eval('body', b => b.classList.contains('cover'));
+  ok(cover && s.play === 'Play' && s.scrub === s.min, `it opens on the cover, paused at the start (${s.clock}, caption "${s.cap}")`);
   const blur = () => p.evaluate(() => document.activeElement?.blur()); // Space on a focused button is the button's own click
-  await p.click('#play'); const op = await p.$eval('#opening', el => !el.hidden); // the first Play from the start runs the opening shot
+  await p.mouse.click(720, 600); const op = await p.$eval('#opening', el => !el.hidden && !document.body.classList.contains('cover')); // a click on the cover runs the opening shot
   await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 }); await wait(3000); const a = await hud();
-  ok(op && a.play === 'Pause' && a.scrub > s.scrub, `Play runs the opening shot, then the clock (+${a.scrub - s.scrub} s of battle time)`);
+  ok(op && a.play === 'Pause' && a.scrub > s.scrub, `a click on the cover runs the opening shot, then the clock (+${a.scrub - s.scrub} s of battle time)`);
   await p.click('#play'); const b = await hud(); await wait(1500); const c = await hud();
   ok(b.play === 'Play' && c.scrub === b.scrub, `Pause holds the clock at ${c.clock}`);
   await blur(); await p.keyboard.press('Space'); await wait(1000); const d = await hud(); await p.keyboard.press('Space');

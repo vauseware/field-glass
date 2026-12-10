@@ -1,5 +1,5 @@
 // The opening shot: the whole field, the title, the camera closing in, the clock held until it lands; what starts it and
-// what skips it; reduced motion; the dawn cap on the night wash; the title at the laptop sizes. Then the field, title and
+// what skips it; the cover on a bare link, and the click or key that runs the opening from it; reduced motion; the dawn cap on the night wash; the title at the laptop sizes. Then the field, title and
 // landing frames of each battle named, shot at fixed moments. `clip` also writes 15 fps frames of the first battle's
 // opening to <dir>/clip/ for ffmpeg.
 // Run: bash fg.sh drive <dir> journeys/opening.cjs [battle ids, default cowpens,sidi-bou-zid] [clip]
@@ -41,6 +41,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
   });
   const log = () => p.evaluate(() => rec);
   const px = (a, b) => Math.max(Math.abs(a.x - b.x) * b.zoom, Math.abs(a.y - b.y) * b.zoom, Math.abs(a.zoom / b.zoom - 1) * 1536); // how far apart two frames are, in screen pixels at 1536 wide
+  const begin = () => p.mouse.click(768, 600); // the cover on a bare link: a click on the map runs the opening
   const panelsBack = () => p.evaluate(() => ['#top', '#clock-box', '#bar', '#caption'].map(s => getComputedStyle(document.querySelector(s))).every(cs => cs.filter === 'none' && cs.pointerEvents !== 'none'));
 
   // 1-3: from the start screen
@@ -68,23 +69,52 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
   ok(easing.length > 30 && steady, `the ease is one move: ${easing.length} frames, zoom ${o0.cam.zoom.toFixed(4)} -> ${target.zoom.toFixed(4)} without turning back`);
 
   // 4: what does not start it, and what does
-  await open('#cowpens@07:45'); await record(); await p.click('#play'); await wait(1500);
+  await open('#cowpens@07:45'); const drawer0 = await p.$eval('#top', t => t.classList.contains('open')); await record(); await p.click('#play'); await wait(1500);
   let R = await log();
   const late = !R.some(r => r.e != null) && R.at(-1).t > R[0].t;
-  await open('#cowpens'); await record();
-  await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) / 3); el.dispatchEvent(new Event('input', { bubbles: true })); });
-  await p.click('#play'); await wait(1500); R = await log();
+  await p.click('#play'); await p.$eval('#scrub', el => { el.value = String(+el.min); el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await record(); await p.click('#play'); await wait(1500); R = await log();
   const seeked = !R.some(r => r.e != null) && R.at(-1).t > R[0].t;
-  await open('#cowpens'); const drawer0 = await p.$eval('#top', t => t.classList.contains('open')); await record(); await p.click('#play'); await wait(500); R = await log();
-  const bare = R.some(r => r.e != null), shut = R.filter(r => r.e != null).every(r => !r.drawer && r.clock === 'opacity(0)');
   await open('#cowpens@07:45,play,warp'); await record(); await wait(500); R = await log();
   const warp = !R.some(r => r.e != null);
-  ok(late && seeked && warp && bare, `#cowpens@07:45 + Play: no opening (${late}); Play after a seek: none (${seeked}); ,play,warp: none (${warp}); bare #cowpens + Play: runs (${bare})`);
-  ok(drawer0 && shut, `a bare link opens with the drawer open (${drawer0}); from Play's first opening frame the drawer is closed and the clock hidden (${shut})`);
+  ok(late && seeked && warp, `#cowpens@07:45 + Play: no opening (${late}); Play after a seek to the start: none (${seeked}); ,play,warp: none (${warp})`);
+  ok(drawer0, `#cowpens@07:45 opens paused with the drawer open (${drawer0})`);
+
+  // 4b: the cover on a bare link: the opening held at its title, still and silent, until a click or a key
+  const cover = () => p.evaluate(() => {
+    const s = fg.state(), b = document.querySelector('#op-begin'), el = document.querySelector('#opening');
+    return { e: s.opening?.e ?? null, cover: !!s.opening?.cover, t: s.t, playing: s.playing, op: el.hidden ? 0 : +getComputedStyle(el).opacity, cls: document.body.classList.contains('cover'),
+      begin: b.checkVisibility() ? b.textContent : null, name: document.querySelector('#op-name').textContent, drawer: document.querySelector('#top').classList.contains('open'),
+      bar: getComputedStyle(document.querySelector('#bar')).filter, hash: location.hash };
+  });
+  await open('#cowpens'); const c0 = await cover(); await wait(1500); await p.mouse.wheel({ deltaY: -400 }); await p.keyboard.press('Escape'); await wait(500); const c1 = await cover();
+  await shot('cover-cowpens');
+  ok(c0.cover && c0.cls && c0.op === 1 && c0.name === cow.name && c0.begin === 'Click to begin' && !c0.drawer && !c0.playing && c0.bar === 'opacity(0)' && c0.hash === '#cowpens',
+    `bare #cowpens: the cover, "${c0.name}" at opacity ${c0.op} with "${c0.begin}", drawer ${c0.drawer ? 'open' : 'shut'}, panels ${c0.bar}, playing ${c0.playing}, opening held at e ${f2(c0.e)}`);
+  ok(c1.cover && c1.e === c0.e && c1.t === c0.t && !c1.playing, `two seconds, a scroll and Esc later it still holds: e ${f2(c1.e)}, clock ${c0.t} -> ${c1.t}, playing ${c1.playing}`);
+  await record(); await begin();
+  await p.waitForFunction(() => !fg.state().opening, { timeout: 30000, polling: 'raf' }); await wait(500); const said = await st(); // no autoplay flag: the click is what lets it speak
+  await p.waitForFunction(() => fg.state().t > rec[0].t, { timeout: 90000, polling: 'raf' });
+  R = await log();
+  ok(said.voice === 0 && said.speaking, `as the opening ends the narrator reads the first chapter (voice ${said.voice}, speaking ${said.speaking})`);
+  const ran = R.filter(r => r.e != null);
+  ok(ran.length && ran[0].e - c0.e < 0.1 && ran.at(-1).e > c0.e && ran.every(r => r.playing && !r.drawer && (r.e >= 8 || r.clock === 'opacity(0)')) && ran.every(r => r.t === R[0].t) && R.at(-1).t > R[0].t,
+    `a click on the cover runs the opening on from e ${f2(ran[0]?.e)} to ${f2(ran.at(-1)?.e)}, playing, drawer shut throughout and clock hidden until the panels fade back at e 8, then the clock moves ${R[0].t} -> ${R.at(-1).t}`);
+  await open('#cowpens'); await p.keyboard.press(' '); await frames(3); const k = await cover(); await wait(1000); const k1 = await cover();
+  ok(!k.cover && !k.cls && k.playing && k.begin === null && k1.e > k.e && k1.playing, `Space on the cover runs the opening and plays (e ${f2(k.e)} -> ${f2(k1.e)}, playing ${k1.playing}), rather than pausing`);
+  // Back and Forward into a battle reload the page on its bare link, so they land on the cover too
+  await p.goto(base, { waitUntil: 'networkidle0' }); await p.waitForFunction(() => document.querySelector('.row[data-id="cowpens"]'), { timeout: 60000 });
+  await p.click('.row[data-id="cowpens"]'); await p.waitForFunction(() => location.hash === '#cowpens' && window.fg && fg.state().opening, { timeout: 60000 });
+  const fromList = await cover();
+  await p.goBack(); await p.waitForFunction(() => !document.querySelector('#splash').hidden, { timeout: 60000 }); // the page reloads on the start screen
+  await p.evaluate(() => { window.mark = 1; }); await p.goForward();
+  await p.waitForFunction(() => !window.mark && window.fg && document.querySelector('#title').textContent !== 'Loading…' && fg.state().opening, { timeout: 60000 }); await frames(2); // a new page
+  const fwd = await cover();
+  ok(!fromList.cover && fromList.playing && fwd.cover && fwd.hash === '#cowpens' && !fwd.playing, `chosen on the start screen the opening runs at once (cover ${fromList.cover}); Back then Forward to ${fwd.hash} lands on the cover (${fwd.cover})`);
 
   // 5: a click skips it
-  await open('#cowpens'); await p.click('#play');
-  await p.waitForFunction(() => fg.state().opening?.e >= 2, { polling: 'raf' });
+  await open('#cowpens'); await begin();
+  await p.waitForFunction(() => fg.state().opening?.e >= 3, { polling: 'raf' });
   const before = await st();
   await p.mouse.click(60, 415);
   const next = await p.evaluate(() => new Promise(r => requestAnimationFrame(() => r({ s: fg.state(), cls: document.body.classList.contains('opening') }))));
@@ -94,7 +124,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
 
   // 6: reduced motion
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await open('#cowpens'); await record(); await p.click('#play');
+  await open('#cowpens'); await record(); await begin();
   await p.waitForFunction(() => rec.some(r => r.e != null) && !fg.state().opening, { timeout: 20000, polling: 'raf' });
   await frames(3); R = await log();
   const rm = R.filter(r => r.e != null), w0 = rm[0].wide, t0 = rm[0].target, mids = rm.filter(r => px(r.cam, w0) > 1e-6), rl = R[R.findIndex(r => r.e != null) + rm.length];
@@ -109,7 +139,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
     let sum = 0; for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
     return sum / (d.length / 4);
   }, cow.extent);
-  await open('#cowpens'); await p.click('#play'); await p.evaluate(() => fg.hold(0)); await frames(2);
+  await open('#cowpens'); await begin(); await p.evaluate(() => fg.hold(0)); await frames(2);
   const lOpen = await lum();
   await p.evaluate(() => fg.hold(9.19)); await frames(2); const lLand = await lum();
   ok(lOpen > 60 && lOpen > lLand, `first frame on Cowpens: mean luminance ${lOpen.toFixed(1)} of 255 under the dawn cap, against ${lLand.toFixed(1)} at the landing in the true dark`);
@@ -131,7 +161,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
   // the frames for the PR: field, title and landing
   await p.setViewport({ width: 1536, height: 830 });
   for (const id of ids.split(',')) {
-    await open(`#${id}`); await p.click('#play');
+    await open(`#${id}`); await shot(`${id}-cover`); await begin();
     for (const [n, e] of [['field', 0.5], ['title', 3.2]]) { await p.evaluate(e => fg.hold(e), e); await frames(3); await shot(`${id}-${n}`); }
     await p.evaluate(() => fg.hold(9.2)); await wait(1500); await shot(`${id}-landing`);
   }
@@ -139,7 +169,7 @@ const f2 = v => (v == null ? '-' : v.toFixed(2));
   if (clip) { // 15 fps, the panels' fade held to the same clock
     await p.setViewport({ width: 1536, height: 830 });
     const fs = require('fs'); fs.mkdirSync(`${dir}/clip`, { recursive: true });
-    await open(`#${ids.split(',')[0]}`); await p.click('#play');
+    await open(`#${ids.split(',')[0]}`); await begin();
     for (let i = 0; i <= 150; i++) {
       const e = i / 15;
       await p.evaluate(e => {

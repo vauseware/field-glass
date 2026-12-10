@@ -25,8 +25,8 @@ const MAIN = 'antietam';
     await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
   };
-  const play = async () => {
-    await p.click('#play');
+  const play = async () => { // a bare link opens on the cover: a click on the map runs the opening
+    await p.mouse.click(720, 600);
     await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
   };
   const label = title => p.evaluate(t => { document.querySelector('#top').classList.add('open'); [...document.querySelectorAll('#chapter-list .ch button')].find(b => b.textContent.endsWith(t)).click(); }, title);

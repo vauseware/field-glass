@@ -18,7 +18,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
+  immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveGear: $('#immersive-gear'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'),
   soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
@@ -31,7 +31,7 @@ let airClock = 0; // real seconds of play, which fly the aircraft of an air stri
 const smoke = [], pops = [], placed = []; // placed: label boxes drawn this frame, so labels avoid each other
 let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are kept for reuse
 let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
-let opening = null, openingDue = false; // the opening shot while it runs, { e, wide, target, beats, hold }; due: the next Play runs it
+let opening = null; // the opening shot while it runs, { e, wide, target, beats, hold, cover }
 let snd = null; // the battle's sound (sound.js), silent until the first Play
 // Battle sound is held off for every visitor until the soundscape is settled: no sound is built, and its controls are
 // greyed out. Add ?sound (or ?mixer) to the address to hear it while working on the mix.
@@ -107,8 +107,8 @@ async function loadBattle(id) {
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,bench)?$/) ?? [];
   seek(at ? parseTime(at) : b.startT);
-  openingDue = link === `#${id}`; // a bare link opens on the first Play; any time or flag goes straight to the battle
   setPlaying(!!play); setDrawer(!play || !!outcome);
+  if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
@@ -149,7 +149,7 @@ const w2sy = y => (cam.y - y) * cam.zoom + H / 2;
 // Screen rects {l,t,r,b} the panels leave clear: each panel is cut away by trimming one side, every combination of trims
 // giving one candidate. Measured only when a panel or the window changes. `clear` is the candidate in use; the camera moves it to whichever shows the action
 // biggest, and a re-measure keeps the nearest new one, so a panel growing a few pixels never swings the view across.
-let rects = null, clear = null;
+let rects = null, clear = null, cardClear = null; // cardClear: in immersive mode, the card's room clear of the overlays
 const area = r => (r.r - r.l) * (r.b - r.t), gap = (r, c) => Math.abs(r.l - c.l) + Math.abs(r.t - c.t) + Math.abs(r.r - c.r) + Math.abs(r.b - c.b);
 function safeRect() {
   if (!rects) {
@@ -159,7 +159,7 @@ function safeRect() {
   return clear;
 }
 function measureSafe() {
-  const shows = el => el.checkVisibility({ visibilityProperty: true }); // immersive mode hides them all, and the map takes the window
+  const shows = el => el.checkVisibility({ visibilityProperty: true });
   const m = 10, panels = [...document.querySelectorAll('[data-clear]')].filter(el => shows(el) && (el !== ui.caption || captionShows())).map(el => el.getBoundingClientRect());
   V.avoid = panels.map(p => ({ l: p.left, t: p.top, r: p.right, b: p.bottom })); // for the skin's map furniture
   const out = [], bar = shows(ui.bar) ? ui.bar.getBoundingClientRect().top : H;
@@ -171,8 +171,12 @@ function measureSafe() {
     trim(i + 1, { ...s, t: p.bottom + m }); trim(i + 1, { ...s, b: p.top - m });
     trim(i + 1, { ...s, l: p.right + m }); trim(i + 1, { ...s, r: p.left - m });
   };
-  trim(0, { l: 0, t: 0, r: W, b: H, bar });
-  return out.length ? out : [{ l: 0, t: 0, r: W, b: H, bar }];
+  const whole = { l: 0, t: 0, r: W, b: H, bar };
+  trim(0, whole);
+  if (!out.length) out.push(whole);
+  if (!immersive()) return out;
+  cardClear = out.reduce((a, r) => (area(r) > area(a) ? r : a)); // the card keeps off the clock, the caption and the way out,
+  return [whole]; // which float over the map: Follow frames the whole window under them (ADR-0033)
 }
 // A panel that changes size moves the clear rect and the chapter title; a caption strip that changes width re-pages.
 let capWidth = 0;
@@ -330,16 +334,19 @@ const ramp = x => Math.min(1, Math.max(0, x)), smooth = x => { const u = ramp(x)
 const easeAt = ({ e, beats: b }) => (b.easeFor ? smooth((e - b.ease) / b.easeFor) : +(e >= b.ease));
 
 // The target is where Follow settles for the first chapter, worked out now against the panels play will show.
-function startOpening() {
+// A bare link opens on the cover: the opening held at its title over the whole field, still and silent, with "Click to
+// begin", since browsers allow sound only after a click or a key. That input runs the opening on from its title.
+function startOpening(cover = false) {
+  const from = opening?.e ?? 0; opening = null; // from the cover, on from where it holds
   setDrawer(false); // first, so the landing is worked out against the closed drawer and the strip as play shows it
-  openingDue = false;
   step(0); updateHud(0);
   for (let i = 0; i < 400; i++) updateCamera(0.1);
-  opening = { e: 0, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats: BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'] };
+  const beats = BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'];
+  opening = { e: from, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
-  snd?.start();
-  ui.opening.hidden = false; document.body.classList.add('opening'); showTitle(null);
-  setPlaying(true);
+  ui.opening.hidden = false; document.body.classList.add('opening'); document.body.classList.toggle('cover', cover); showTitle(null);
+  if (cover) opening.e = opening.hold = beats.titleIn + beats.titleInFor;
+  else { snd?.start(); setPlaying(true); }
   stepOpening(0);
 }
 function stepOpening(dt) {
@@ -402,7 +409,11 @@ function voicePage() {
   while (i + 1 < capTimes.length && (a.ended || capTimes[i + 1] <= a.currentTime)) i++;
   return i;
 }
-for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { if (opening) endOpening(); }, { capture: true });
+for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
+  if (!opening?.cover) { if (opening) endOpening(); return; }
+  e.stopPropagation(); // the cover takes the input whole, so it opens nothing and pauses nothing
+  if (type !== 'wheel' && e.key !== 'Escape') startOpening(); // a scroll or Esc does not let a page start sound
+}, { capture: true });
 
 // The frame, back to front: the layer and what lies beyond it, the skin's underlay, the features that come and go, the
 // fallen, the units and the ring round the one on the card, smoke, names, the skin's furniture, night and weather, then
@@ -830,8 +841,8 @@ function placeTitle() {
   const el = ui.chTitle, box = e => e.getBoundingClientRect();
   const bottom = box(captionShows() ? ui.caption : ui.bar).top - 14, top = bottom - el.offsetHeight;
   let l = 48, r = W - 48;
-  for (const p of [ui.top, ui.clockBox, ui.settings].map(box)) {
-    if (!p.width || p.bottom <= top || p.top >= bottom) continue;
+  for (const p of [ui.top, ui.clockBox, ui.settings].filter(e => e.checkVisibility({ visibilityProperty: true })).map(box)) {
+    if (p.bottom <= top || p.top >= bottom) continue;
     if (p.left + p.right < W) l = Math.max(l, p.right + 24); else r = Math.min(r, p.left - 24);
   }
   Object.assign(el.style, { bottom: `${H - bottom}px`, left: `${(l + r) / 2}px`, maxWidth: `${Math.max(0, r - l)}px` });
@@ -1050,14 +1061,17 @@ function select(u, link = false) {
 }
 ui.cardClose.onclick = () => select(null);
 
-// The card rides beside its unit on whichever side covers the unit least, inside the clear rect, easing after it.
+// The card rides beside its unit on whichever side covers the unit least, inside the clear rect, easing after it. In the
+// tilted view it rides beside the unit where the view shows it.
 function placeCard(dt) {
-  const u = selected, s = u?.screen;
+  const u = selected;
   if (!u) return;
   if (!u.pose) return select(null); // gone from the field
+  let s = u.screen;
+  if (s && v3 && tilt3) { const at = v3.project(u.pose.x, u.pose.y), k = (v3.cam?.zoom ?? cam.zoom) / cam.zoom; s = at && { ...s, x: at[0], y: at[1], w: s.w * k, h: s.h * k }; }
   if (!s) return;
   if (!ui.card.classList.contains('swap')) { const live = liveText(u); if (live !== cardLive) ui.cardLive.textContent = cardLive = live; }
-  const [cw, ch] = cardSize, S = safeRect(), g = 14, c = Math.cos(s.a), n = Math.sin(s.a), mid = s.h / 2;
+  const [cw, ch] = cardSize, S = immersive() ? (safeRect(), cardClear) : safeRect(), g = 14, c = Math.cos(s.a), n = Math.sin(s.a), mid = s.h / 2;
   let target;
   const cx = s.x - n * mid, cy = s.y + c * mid; // centre of the body, whose ranks run back from the front edge
   const ex = Math.abs((s.w / 2) * c) + Math.abs(mid * n) + 10, ey = Math.abs((s.w / 2) * n) + Math.abs(mid * c) + 10;
@@ -1075,7 +1089,7 @@ function placeCard(dt) {
   cardSide = side;
   const k = cardAt && dt ? 1 - Math.exp(-dt * 8) : 1;
   cardAt = cardAt ? [cardAt[0] + (target[0] - cardAt[0]) * k, cardAt[1] + (target[1] - cardAt[1]) * k] : target;
-  ui.card.style.transform = `translate(${cardAt[0].toFixed(1)}px, ${cardAt[1].toFixed(1)}px)`;
+  ui.card.style.translate = `${cardAt[0].toFixed(1)}px ${cardAt[1].toFixed(1)}px`; // immersive mode adds its tilt as a transform (index.html)
 }
 
 // "About 3 PM", or "26 Dec, about noon": times between recorded moments are estimates, so the story gives the nearest hour.
@@ -1124,20 +1138,22 @@ function setDrawer(v) {
 }
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
-function setSettings(v) { ui.settings.hidden = !v; ui.settingsBtn.setAttribute('aria-expanded', v); placeTitle(); }
-ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
+function setSettings(v) { ui.settings.hidden = !v; for (const b of [ui.settingsBtn, ui.immersiveGear]) b.setAttribute('aria-expanded', v); placeTitle(); }
+ui.settingsBtn.onclick = ui.immersiveGear.onclick = () => setSettings(ui.settings.hidden);
 addEventListener('pointerdown', e => { // a click elsewhere closes Settings, but not one that enters or leaves immersive mode, which keeps them open
-  if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveBtn].some(el => el.contains(e.target))) setSettings(false);
+  if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveGear, ui.immersiveBtn, ui.immersiveExit].some(el => el.contains(e.target))) setSettings(false);
 }, { capture: true });
 ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
-// Immersive mode (#124): body.immersive hides the panels in CSS and nothing else changes, so leaving restores the layout
-// exactly and play runs on. The camera frames the action over the whole window while it lasts.
+// Immersive mode (#124, ADR-0033): body.immersive hides the drawer and the bar in CSS and nothing else changes, so leaving
+// restores the layout exactly and play runs on. The camera frames the action over the whole window while it lasts, under
+// the clock, the card, Settings and the caption, which float over the map. The way out and its gear fade when idle.
 const immersive = () => document.body.classList.contains('immersive');
 let idleTimer = 0;
-function wake() { ui.immersiveExit.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => ui.immersiveExit.classList.add('idle'), 3000); }
+const idle = v => { for (const b of [ui.immersiveExit, ui.immersiveGear]) b.classList.toggle('idle', v); };
+function wake() { idle(false); clearTimeout(idleTimer); idleTimer = setTimeout(() => idle(true), 3000); }
 function setImmersive(v) {
   document.body.classList.toggle('immersive', v);
-  rects = null; placeTitle();
+  rects = null; capWeights = null; placeTitle(); // the caption's type changes size, so it re-pages
   ui.immersiveSay.textContent = v ? 'Immersive mode. Press I or Esc to leave.' : 'Immersive mode off.';
   if (v) { wake(); ui.immersiveExit.focus(); } else { clearTimeout(idleTimer); ui.immersiveBtn.focus(); }
 }
@@ -1212,12 +1228,11 @@ function setPlaying(v) {
   else if (voice.ev && !voice.audio.ended) voice.audio.play().catch(() => {}); // a seek stops the voice, so a line left is this chapter's, or one a joined chapter waits for
   else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
 }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; openingDue = false; stopVoice(); }
+function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); }
 
 ui.play.onclick = () => {
   snd?.start(); // browsers allow sound only after a gesture
   if (!playing) setDrawer(false);
-  if (!playing && openingDue) return startOpening();
   if (!playing && t >= B.endT) seek(B.startT);
   setPlaying(!playing);
 };
@@ -1247,7 +1262,8 @@ const SHORTCUTS = [
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Battle sound on or off', run: () => ui.soundBtn.click() },
-  { key: 'i', label: 'I', does: 'Immersive mode: only the map, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
+  { key: 'i', label: 'I', does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
   { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
@@ -1276,7 +1292,7 @@ function sizeClock() {
   }
   ui.clock.style.width = `${w + 4}px`;
 }
-addEventListener('resize', () => { resize(); if (opening) endOpening(); if (B) { clampCam(); sizeClock(); } if (selected) fillCard(selected); });
+addEventListener('resize', () => { resize(); if (opening?.cover) startOpening(true); else if (opening) endOpening(); if (B) { clampCam(); sizeClock(); } if (selected) fillCard(selected); });
 new ResizeObserver(() => B && layoutTrack()).observe(ui.track);
 resize();
 
@@ -1306,7 +1322,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres

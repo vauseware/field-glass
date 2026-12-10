@@ -1,6 +1,6 @@
 # Screenshot links
 
-A battle link can open a battle at a set moment and state, which is how README images, PR screenshots and data checks are made. The hash is `#<battle>[@<time>][,play][,select=<unit id>][,warp][,title][,legend][,outcome][,opening][,bench]`, with the flags in that order. One anchored pattern reads it, so a flag out of order, or one it does not know, drops every flag: the battle opens at its start with the drawer open. Only a bare `#<battle>` runs the opening shot on the first Play; a time or any flag skips it. Once the battle loads, the hash settles to `#<battle>` without a reload.
+A battle link can open a battle at a set moment and state, which is how README images, PR screenshots and data checks are made. The hash is `#<battle>[@<time>][,play][,select=<unit id>][,warp][,title][,legend][,outcome][,opening][,bench]`, with the flags in that order. One anchored pattern reads it, so a flag out of order, or one it does not know, drops every flag: the battle opens at its start on the cover. Only a bare `#<battle>` opens on the cover, which runs the opening shot on the first click or key; a time or any flag skips both. Once the battle loads, the hash settles to `#<battle>` without a reload.
 
 ## Sub-features
 
