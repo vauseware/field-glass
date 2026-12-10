@@ -24,6 +24,8 @@
     "maxAir": 22,
     "beat": 1,
     "minPace": 0.75,
+    "maxSync": 1,
+    "maxFollow": 6,
     "predictMargin": 0.1,
     "show": 5
   },

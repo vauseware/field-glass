@@ -9,6 +9,14 @@ library had, and it did not work. The sound is now built up as a mix, one layer 
 to each layer before the next one goes in. Where this section and the rest of the spec disagree, this
 section wins.
 
+- **Scripted sounds are the base layer (2026-12-10, ADR-0038; a pilot on Lexington and Concord, for Dave's review).**
+  A battle's `cues` may each name a sound and the library take that plays for it. The take plays once, as the narrator
+  speaks the cue's words, heard from the cue's unit through the same ear as every other sound. In a battle with such
+  cues the chance events of guns, ships and small arms do not play. The held layers, aircraft and mines still follow
+  the map. For a scripted cue, four rules below do not hold: a single shot recorded close may play; a cue skips the
+  gap and the budget of three; it does not duck under the narrator, whose words call it; and it may name a sound
+  from the "Out" list (feet, horses, engines, voices, drums and fifes), which then goes on the search list until Dave
+  auditions a take. `npm run audit:sync` prints each battle's cues, their takes and the search list.
 - **The listener is above the field.** Every sound is heard from there. Something a viewer could not hear
   from a mile up is out.
 - **In, in this order:** aircraft, artillery, naval guns, the biggest explosions (the Somme mines, bombs),

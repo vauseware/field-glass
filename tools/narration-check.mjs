@@ -168,9 +168,18 @@ export function checkNarration(dir, raw, war) {
     if (!line) return;
     if (line.file !== want) problems.push(`"${ev.title}": its audio is for an older script, voice or encoding (run tools/narrate.py)`);
     else if (!existsSync(`${dir}/audio/${line.file}`)) problems.push(`"${ev.title}": audio/${line.file} is missing`);
-    else problems.push(...marksProblems(ev, line));
+    else problems.push(...marksProblems(ev, line), ...cueProblems(ev, line));
   });
   return problems;
+}
+
+// A line's `cues` give the second each of the chapter's cues is spoken at, so the clock and the scripted sounds follow
+// the voice (ADR-0038, tools/narration-cues.mjs): one per cue, in order, each for the same words, rising inside the line.
+export function cueProblems(ev, line) {
+  const want = ev.cues ?? [], have = line.cues ?? [], fix = '(run npm run cues:narration)';
+  if (want.length !== have.length || want.some((c, k) => have[k].at !== c.at)) return [`"${ev.title}": its line's cue moments are not those of its ${want.length} cues ${fix}`];
+  if (have.some((x, k) => !(x.s >= (k ? have[k - 1].s : 0) && x.s < line.seconds))) return [`"${ev.title}": its cue moments do not rise inside the line's ${line.seconds} s ${fix}`];
+  return [];
 }
 
 // A line's `marks` start its sentences, so the caption strip turns with the voice (tools/narration-marks.mjs).
