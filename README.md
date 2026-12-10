@@ -92,8 +92,11 @@ with heights drawn 3 times too tall, and each unit stands up from it as a solid 
 top. Unit names stand upright. An aircraft, a glider in the air or an open canopy flies level above the highest ground
 it crosses and keeps its shape, while its shadow lies on the ground and follows the relief
 ([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map. The tilted view
-never looks past the map's edge: where it would, it comes closer or slides until the map fills the window to every
-edge ([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
+never looks past the map's edge. Near the edge it first lowers its tilt, down to 30°, so Follow keeps action near the
+edge close to the middle of the window. The tilt eases down and back up, at most 12° a second, and never jumps
+([ADR-0036](docs/adr/0036-tilt-lowers-before-it-slides.md)). Where 30° still looks past the edge, or the view is too big
+for the map, it comes closer or slides until the map fills the window to every edge
+([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
 wheel zooms out no further, and a Follow frame wider than that is cropped. The skin's scale
 and sheet furniture are not shown, because a scale is true only on a flat map. **3D in immersive mode** in Settings
 turns this off (`fieldglass.3d`), and immersive mode then stays overhead; turned off inside immersive mode, the view tilts back at once. So does it in a browser without WebGL, and
@@ -145,7 +148,11 @@ is not on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links
 The clock sits in the top right corner with the skin's dial, the time over its date, the speed under the time, and to
 the right two switches, **Follow action** and under it **Time-lapse** (see [ADR-0018](docs/adr/0018-follow-action-on-the-clock.md)
 and [ADR-0020](docs/adr/0020-speed-under-the-clock.md)); while
-time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. **Settings** holds **Chapter titles**
+time-lapse is hurrying, the speed reads `»` and the lapse rate in the accent. It reads the same way while the clock
+hurries after a narrated line: with Follow on and the chapter's own speed, once a chapter's line and a one-second beat
+are over, the clock runs just fast enough that the next chapter's line starts 20 seconds after the line before, at up
+to four times the chapter's speed, and eases in over a second. The closing chapter hurries to the battle's end (see
+[ADR-0035](docs/adr/0035-the-clock-hurries-after-a-line.md)). The start screen's runtimes count the hurry. **Settings** holds **Chapter titles**
 (key `c`), **Captions**, **3D in immersive mode** and **Battle sound**, and three volume sliders, Sound, Music and Narration (`localStorage` key
 `fieldglass.volume`). Narration sets the level of the voice that reads a narrated battle; at zero nothing is read.
 Sound sets the level of the battle sound. The Battle sound switch, the speaker on the bar and `m` all turn it off and on for every battle, and stay in step (`fieldglass.sound`). For now battle sound is held off for everyone until the soundscape is settled: the switch, the speaker and the Sound slider are greyed out, and no sound loads. Add `?sound` (or `?mixer`) to the address to hear it while working on the mix; Music only stores its value. Battle sound is heard as from above the field, in eight layers: aircraft (matched to the type each air strike names), artillery, naval guns (ship fire and naval gunfire salvos), big explosions (mines and bombs under air strikes), massed small arms, cavalry charging at the gallop, airborne transports and glider tugs while they fly, and, in the World Wars, a far rumble of guns while fighting is on screen (`sound.js`, `docs/specs/battle-sound.md`, [ADR-0027](docs/adr/0027-held-sound-layers.md)). The mix is sparse: at most three sounds at once, and each layer makes one event at a time from where the fighting is loudest, never one sound per shot ([ADR-0029](docs/adr/0029-sparse-representative-mix.md)). Add `?mixer` to the address for a fader per layer, and a slider for the sound budget, each layer's gap and rate, and small arms on or off. The browser keeps

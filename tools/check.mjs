@@ -1,8 +1,8 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds } from '../sim.js';
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC,
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
@@ -200,6 +200,33 @@ for (const [ev, end] of [[e0, e1.t], [e1, e2.t]]) {
   const n = per.reduce((a, c) => a + c);
   assert.ok(per.every((c, i) => Math.abs(c - (n * w[i]) / 240) <= 1), `each page's share of the chapter's playing time is its share of the characters (${per} of ${n} steps)`);
 }
+// The hurry after a line (ADR-0035): the next line starts within HURRY.within s of the line before, at no more than HURRY.most.
+assert.equal(hurryRate(10), 1, 'no hurry when the next line is already near');
+assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat)), 2, 'just fast enough to bring the next line within reach');
+assert.equal(hurryRate(1e4), HURRY.most, 'never faster than the cap');
+assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat) - 20, 10), 2, 'Time-lapse is not shortened, so the busy part hurries more');
+assert.equal(hurryRate(10, HURRY.within), HURRY.most, 'all the room lapsing: the cap');
+assert.equal(HURRY.beat, JSON.parse(readFileSync('narration.json', 'utf8')).audit.beat, 'the hurry waits the beat the audit counts');
+assert.equal(hurryAt(HURRY.beat / 2, 3), 1, 'no hurry during the beat');
+assert.equal(hurryAt(HURRY.beat + HURRY.ramp, 3), 3, 'the whole hurry once it has eased in');
+const hb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400, speed: 60 }, { t: '08:40', at: [0, 0], view: 400, speed: 60 }] });
+const hLines = [20, 10, 25], paced = chapterSeconds(hb), hurried = chapterSeconds(hb, 1 / 30, hb.endT, hLines);
+assert.deepEqual(paced.map(Math.round), [360, 40, 20], 'no lines, no hurry: each chapter at its own pace');
+assert.ok(Math.abs(hurried[0] - (hLines[0] + HURRY.beat + (360 - hLines[0] - HURRY.beat) / HURRY.most)) < 1, `a long quiet stretch runs at the cap (${hurried[0].toFixed(1)} s)`);
+assert.ok(hurried[1] - hLines[1] <= HURRY.within + 0.5 && hurried[1] - hLines[1] > HURRY.within - 1, `the next line starts within ${HURRY.within} s of the line before (${(hurried[1] - hLines[1]).toFixed(1)} s)`);
+assert.equal(Math.round(hurried[2]), 20, 'a line longer than its chapter: no hurry');
+assert.ok(playTime(hb, hLines) < playTime(hb), 'the battle plays shorter with its lines');
+// A quiet stretch at the chapter's end: 10 s under Time-lapse, which the hurry leaves alone, after 60 s of movement.
+const qb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 300, units: [{ id: 'q', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '07:10', x: 500, y: 0 }, { t: '08:40', x: 500, y: 0 }, { t: '09:00', x: 900, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400 }] });
+const qGap = chapterSeconds(qb, 1 / 30, qb.endT, [30, null])[0] - 30;
+assert.ok(qGap <= HURRY.within + 0.5 && qGap > HURRY.within - 1, `with Time-lapse in the rest, the next line still starts within ${HURRY.within} s (${qGap.toFixed(1)} s)`);
+// A joined chapter's line starts as the line before it ends, and its hurry counts from its own end.
+const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
+const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
+assert.ok(Math.abs(jSecs[0] + jSecs[1] - (5 + 10 + HURRY.within)) < 1, `a joined line is heard after the line before, then the hurry (${(jSecs[0] + jSecs[1]).toFixed(1)} s)`);
 assert.deepEqual(sentences('Maj. Gen. S. D. Lee opened fire. Brig. Gen. Hood advanced; he was stopped. The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'),
   ['Maj. Gen. S. D. Lee opened fire.', 'Brig. Gen. Hood advanced; he was stopped.', 'The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'], 'sentences keep names, ranks, initialisms and ellipses whole');
 assert.deepEqual(sentences('“Hold!” he cried. ‘Fire,’ said Col. Smith. 3,000 men fell.'), ['“Hold!” he cried.', '‘Fire,’ said Col. Smith.', '3,000 men fell.'], 'a sentence may end in a quote or open with one or a figure');
@@ -212,6 +239,8 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
 { // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
   const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });
   assert.deepEqual(chapterSeconds(lb).map(Math.round), [40, 20], 'the ten minutes before the first chapter are counted in its time on screen');
+  const early = chapterSeconds(lb, 1 / 30, lb.endT, [10, null])[0] - 10; // and the hurry after its line runs there too (ADR-0035)
+  assert.ok(early <= HURRY.within + 0.5 && early > HURRY.within - 1, `the first chapter's line, read before its time, still brings the next within ${HURRY.within} s (${early.toFixed(1)} s)`);
 }
 { // the strip turns with the voice (#293): a page starts at its first sentence's mark
   const script = 'One two three. Four five six; seven eight nine. Ten.', pages = ['One two three.', 'Four five six;', 'seven eight nine. Ten.'];
@@ -298,6 +327,43 @@ const hilly = { ...TILT, look: 150, lo: 0, hi: 240 }, onHill = tiltFit(whole, ..
 assert.ok(onMap(onHill, LAP, hilly, 2000, [0, 240]) && onHill.zoom > fitted.zoom, 'over a rim that rises and falls the view is over the map at the lowest and at the highest rim, so it comes closer still');
 assert.ok(onMap(tiltFit(whole, ...LAP, 2000, { ...TILT, inset: 10 }), LAP, TILT, 1980), 'an inset keeps the view that far inside the edge');
 assert.equal(tiltFit({ x: 0, y: 0, zoom: 12 }, ...LAP, 40, TILT).zoom, 12, 'a camera as close as the app allows is never moved closer');
+
+// Near the map's edge the tilted view lowers its tilt before it slides (ADR-0036). tiltAim gives the tilt; easeTilt
+// eases the tilt shown toward it.
+const EDGE = { ...TILT, floor: 30 * DEG }, still = (c, a) => { const f = tiltFit(c, ...LAP, 2000, { ...EDGE, a }); return f.x === c.x && f.y === c.y && f.zoom === c.zoom; };
+assert.equal(tiltAim(close, ...LAP, 2000, EDGE), EDGE.a, 'a camera that keeps to the map at the full tilt keeps the full tilt');
+assert.ok(still(close, EDGE.a), 'and does not move');
+const north = { x: 0, y: 700, zoom: 2 }, northA = tiltAim(north, ...LAP, 2000, EDGE);
+assert.ok(!still(north, EDGE.a), 'the full tilt would slide a camera near the north edge');
+assert.ok(northA < EDGE.a - DEG && northA >= EDGE.floor, `so it gets a lower tilt, no lower than the floor (${(northA / DEG).toFixed(1)}°)`);
+assert.ok(still(north, northA) && onMap(north, LAP, { ...TILT, a: northA }, 2000), 'at which it does not move, and its whole view is over the map');
+assert.ok(!still(north, northA + 0.5 * DEG), 'and it is the highest such tilt');
+for (const [x, y] of [[0, 990], [990, 990], [-990, 0], [0, -990]]) {
+  const c = { x, y, zoom: 5 }, a = tiltAim(c, ...LAP, 2000, EDGE), now = tiltFit(c, ...LAP, 2000, { ...EDGE, a }), then = tiltFit(c, ...LAP, 2000, EDGE);
+  assert.ok(a === EDGE.floor && !still(c, a), `a camera at the edge (${x}, ${y}) that does not fit at the floor gets the floor`);
+  assert.ok(now.zoom === 5 && Math.hypot(now.x - x, now.y - y) <= Math.hypot(then.x - x, then.y - y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000), 'and slides no further than at the full tilt, onto the map');
+}
+assert.equal(tiltAim(whole, ...LAP, 2000, EDGE), EDGE.a, 'a camera too big for the map keeps the full tilt');
+assert.deepEqual(tiltShow(whole, ...LAP, 2000, EDGE, tiltAim(whole, ...LAP, 2000, EDGE)), fitted, 'and gets the camera tiltFit gave it before');
+for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40, 45].map(d => d * DEG)) {
+  const now = tiltShow(c, ...LAP, 2000, EDGE, a), then = tiltFit(c, ...LAP, 2000, EDGE);
+  assert.ok(now.zoom === then.zoom && Math.hypot(now.x - c.x, now.y - c.y) <= Math.hypot(then.x - c.x, then.y - c.y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000),
+    `while the tilt shown is below the full tilt (${a / DEG}°), a camera too big for the map comes as close as at the full tilt and slides no further`);
+}
+{
+  const st = {}, dt = 1 / 60, trail = [];
+  easeTilt(st, EDGE.a, dt, EDGE.floor, EDGE.a);
+  for (let i = 0; i < 240; i++) trail.push(easeTilt(st, EDGE.floor, dt, EDGE.floor, EDGE.a)); // the aim jumps 20° down
+  const speeds = trail.map((a, i) => (a - (i ? trail[i - 1] : EDGE.a)) / dt);
+  assert.ok(Math.abs(trail[0] - EDGE.a) <= TILT_ACC * dt * dt + 1e-12, `when the aim jumps, the tilt shown does not (${((EDGE.a - trail[0]) / DEG).toFixed(4)}° in the first frame)`);
+  assert.ok(speeds.every(v => Math.abs(v) <= TILT_RATE + 1e-9) && speeds.every((v, i) => !i || Math.abs(v - speeds[i - 1]) <= TILT_ACC * dt + 1e-9), 'it moves no faster than TILT_RATE and gathers its speed no faster than TILT_ACC');
+  assert.ok(trail.every(a => a >= EDGE.floor) && Math.abs(trail.at(-1) - EDGE.floor) < 0.01 * DEG, `and comes to rest on the floor without passing it, in ${(trail.findIndex(a => a - EDGE.floor < 0.1 * DEG) * dt).toFixed(1)} s`);
+  let worst = 0;
+  for (let i = 0; i < 300; i++) { const aim = EDGE.floor + 8 * (1 - Math.cos(i / 60)) * DEG; worst = Math.max(worst, Math.abs(easeTilt(st, aim, dt, EDGE.floor, EDGE.a) - aim)); }
+  assert.ok(worst < 0.2 * DEG, `it follows an aim that moves smoothly closely (${(worst / DEG).toFixed(3)}° behind at most)`);
+  const moving = { ...st }, held = easeTilt(st, EDGE.floor + 10 * DEG, 0, EDGE.floor, EDGE.a);
+  assert.ok(held === moving.a && st.v === moving.v, 'a frame with no time passed leaves the tilt and its speed as they were');
+}
 
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
 const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
@@ -645,7 +711,8 @@ for (const entry of index) {
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
-  entry.runtime = playTime(battle); // shown on the start screen; kept here so the page need not load every battle
+  const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;
+  entry.runtime = playTime(battle, manifest?.chapters.map(c => c.seconds)); // shown on the start screen, with the hurry after each line; kept here so the page need not load every battle
 }
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');

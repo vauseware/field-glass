@@ -1,5 +1,5 @@
 import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt } from './sim.js';
+  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
@@ -28,6 +28,7 @@ let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
 // read and its caption shown from the end of the opening shot, so the shot lands on the frame Follow keeps.
 const story = () => curEvent ?? B?.events[0] ?? null;
 let cam = { x: 0, y: 0, zoom: 0.5 }, framing = {}, lapsing = false; // framing: what Follow remembers between frames (sim.js followBox)
+let hurry = { ev: null, quiet: 0, rate: 0 }, pace = 10; // the hurry after a line (ADR-0035): its chapter, real seconds since the line ended, its rate; pace: the clock's speed this frame
 let quiet = false; // the scrubber or an arrow key moved the clock since the last frame: a chapter it lands in gets no title
 let W = 0, H = 0, DPR = 1, last = performance.now();
 let airClock = 0; // real seconds of play, which fly the aircraft of an air strike
@@ -214,7 +215,7 @@ function userMoved() { ui.follow.checked = false; }
 // Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
 function updateCamera(dt) {
   if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
-  const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
+  const bx = followBox(framing, B, t, lookAhead(B, t, pace, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
   safeRect();
@@ -279,8 +280,16 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); asSeen(); zoomAt(...
 // Advance the clock, camera, unit poses and smoke by dt real seconds. Drawing reads the results.
 function step(dt) {
   if (opening) return stepOpening(dt);
+  pace = speed;
   if (playing) {
-    const [next, lapse] = advance(B, t, dt, speed, ui.lapse.checked);
+    // After the chapter's line, at story pace, the clock hurries so the next line starts soon (sim.js HURRY).
+    // The line read last is this chapter's, or one joined to it that the opening read ahead.
+    const told = story(), ci = B.events.indexOf(told), vi = B.events.indexOf(voice.ev), ours = vi >= ci && B.events.slice(ci + 1, vi + 1).every(e => e.joined);
+    const done = ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && !!told?.line && ours && voice.audio.ended && !voice.queue.length && level() > 0;
+    if (!done || hurry.ev !== told) hurry = { ev: done ? told : null, quiet: 0, rate: 0 };
+    if (done && (hurry.quiet += dt) >= HURRY.beat && !hurry.rate) hurry.rate = hurryRate(...secondsTo(B, t, B.events[ci + 1]?.t ?? B.endT, speed, ui.lapse.checked));
+    pace = hurry.rate ? speed * hurryAt(hurry.quiet, hurry.rate) : speed;
+    const [next, lapse] = advance(B, t, dt, pace, ui.lapse.checked);
     const into = next < B.endT && eventAt(B, next), waiting = preroll > 0 && ui.follow.checked && reading();
     if (waiting) preroll -= dt; // the opening lines are read over the still first frame, so the map never stops once it moves
     const hold = waiting || (ui.follow.checked && reading() && (next >= B.endT || (into && into !== curEvent && into !== voice.ev && !into.joined))); // the lines finish first
@@ -376,8 +385,9 @@ function endOpening() {
 // Each chapter read aloud as play enters it (docs/specs/narration.md), from the files tools/narrate.py writes. A
 // `joined` chapter's line waits for the line before it to end, and starts then, while the map, title and camera move on
 // to the chapter on time. While a line plays with Follow on, the clock holds at the end of the chapter, or of the run of
-// joined chapters, until every line in it is read. The Narration slider sets the level; at zero nothing plays and
-// nothing holds.
+// joined chapters, until every line in it is read. When the line is over, at story pace, the clock hurries on to the
+// next chapter (step, ADR-0035). The Narration slider sets the level; at zero nothing plays, nothing holds and nothing
+// hurries.
 let preroll = 0, prerollFor = 0; // real seconds the clock still waits at the first chapter's start, and how long it waits there
 const voice = { audio: new Audio(), ev: null, queue: [], off: false }; // ev: the chapter being read; queue: joined chapters waiting for it; off: ,warp screenshots
 const level = () => +ui.narrationVol.value / 100;
@@ -428,7 +438,7 @@ let unitLabels = [];
 const flying = []; // the air strikes and drops under way this frame, each followed by its drop's frame (null for a strike)
 function flights() {
   flying.length = 0;
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : speed) : null);
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : pace) : null);
 }
 function drawAir(layer = 0) { for (let i = 0; i < flying.length; i += 2) skin.air(ctx, V, flying[i], airClock, flying[i + 1], layer); } // the skin's layers: themes.js
 function draw(part = 0) {
@@ -466,12 +476,12 @@ function drawGround(r) {
 // goes onto a canvas of its own, which the view holds level above the highest ground it crosses. The names are
 // then drawn upright on the map's own canvas, which lies over the view and is otherwise clear. Returns false while the
 // view is overhead and off, and the frame is drawn flat as ever.
-const TALL = 3, TILT = 50; // how many times the heights are exaggerated; degrees off overhead
+const TALL = 3, TILT = 50, FLOOR = 30; // how many times the heights are exaggerated; degrees off overhead, and the least near the map's edge (ADR-0036)
 let v3 = null, ground = null, tilt3 = 0; // the view (false: no WebGL, or it is still loading), the battle's terrain.json, and 0 overhead to 1 fully tilted
 const peaks = new WeakMap(); // an air feature => the highest ground it flies over, as the view's mesh has it
 async function build3d() {
   v3 = false;
-  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT }); }
+  try { v3 = (await import('./view3d.js')).make(ui.map3d, B, ground, sheet, skin, { ex: TALL, tilt: TILT, floor: FLOOR }); }
   catch { ui.threeD.checked = false; ui.threeD.disabled = true; } // no WebGL here: immersive mode stays overhead
 }
 function draw3d(dt) {
@@ -480,7 +490,7 @@ function draw3d(dt) {
   if (!v3) return false;
   tilt3 = matchMedia('(prefers-reduced-motion: reduce)').matches ? want : Math.max(0, Math.min(1, tilt3 + (want ? dt : -dt) / 1.6));
   ui.map3d.classList.toggle('on', tilt3 > 0);
-  if (!tilt3) return false;
+  if (!tilt3) { v3.rest(); return false; }
   safeRect(); // measured against the real window, before the sizes below stand in for it
   flights();
   let sky = null;
@@ -998,7 +1008,9 @@ function showClock(at) {
   if (s !== clockShown) ui.clock.innerHTML = clockShown = s;
 }
 function updateHud(dt) {
-  showClock(t); ui.clockBox.classList.toggle('lapsing', playing && lapsing);
+  const hurried = playing && !lapsing && pace > speed * 1.05, lapseText = `» ${hurried ? Math.round(speed * hurry.rate) : B.lapse}×`; // the hurry reads like the time-lapse
+  if (ui.speedBox.dataset.lapse !== lapseText) ui.speedBox.dataset.lapse = lapseText;
+  showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
   // The caption and title follow the voice: a joined chapter is announced when its line starts. The map does not wait.
   const ev = voice.ev && !voice.audio.ended ? voice.ev : story(), turned = ev !== shownEvent;
@@ -1325,9 +1337,9 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
-  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
+  three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030) and its tilt in degrees (ADR-0036)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,

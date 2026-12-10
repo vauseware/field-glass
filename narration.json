@@ -21,7 +21,7 @@
     "dcDb": -60,
     "seamJumpLu": 5.5,
     "rateSpread": 0.15,
-    "maxAir": 6,
+    "maxAir": 22,
     "beat": 1,
     "minPace": 0.75,
     "predictMargin": 0.1,

@@ -145,28 +145,55 @@ export function lookAhead(b, t, speed, lapse, secs = 4) {
 }
 export const defaultSpeed = b => (SPEEDS.includes(b.speed) ? b.speed : 10);
 
-// Real seconds to play the whole battle as it opens: default speed, chapter speeds, Follow and Time-lapse on.
-export function playTime(b, dt = 1 / 30) {
-  let t = b.startT, cur, speed = defaultSpeed(b), secs = 0;
-  while (t < b.endT) {
-    const ev = eventAt(b, t);
-    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
-    [t] = advance(b, t, dt, speed, true);
-    secs += dt;
+// The hurry after a line (ADR-0035). Once a chapter's line and a beat are over, at story pace, the clock runs fast
+// enough that the next chapter, and its line, starts `within` real seconds after the line ended, and never faster than
+// `most` times the chapter's pace. It eases in over `ramp` seconds. The beat is narration.json audit.beat (tools/check.mjs).
+export const HURRY = { within: 20, most: 4, beat: 1, ramp: 1 };
+// The hurry for a chapter whose rest, when the beat ends, is `busy` real seconds at its own pace and `lapsing` seconds
+// under Time-lapse. Time-lapse runs at the battle's own rate, so the hurry shortens only the busy part.
+export const hurryRate = (busy, lapsing = 0) => {
+  const room = HURRY.within - HURRY.beat - lapsing;
+  return room > 0 ? Math.min(HURRY.most, Math.max(1, busy / room)) : HURRY.most;
+};
+// The clock's share of that hurry `quiet` real seconds after the line ended: none during the beat, then easing up.
+export const hurryAt = (quiet, rate) => 1 + (rate - 1) * smooth01(Math.min(1, Math.max(0, (quiet - HURRY.beat) / HURRY.ramp)));
+// Real seconds from battle time t to `until` at this speed, as advance() plays them: [busy, lapsing].
+export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
+  const s = [0, 0];
+  for (let lapsing; t < Math.min(until, b.endT); s[+lapsing] += dt) [t, lapsing] = advance(b, t, dt, speed, lapse);
+  return s;
+}
+// Plays the battle as it opens (default speed, chapter speeds, Follow and Time-lapse on, no hold for a line) in steps of
+// dt real seconds up to battle time `until`, and calls visit(chapter index or -1, dt) for each step. With `lines`, each
+// chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or a
+// joined one as the line before it ends.
+function walk(b, visit, dt, until = b.endT, lines = null) {
+  let t = b.startT, cur, read, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // read: the chapter being told; end: when its line ends
+  while (t < Math.min(until, b.endT)) {
+    const at = eventAt(b, t), ev = at ?? b.events[0], i = ev ? b.events.indexOf(ev) : -1; // before the first chapter, the first
+    if (at !== cur) { cur = at; speed = at?.speed ?? defaultSpeed(b); }
+    if (ev !== read) {
+      read = ev; rate = 0;
+      end = lines?.[i] ? (ev.joined ? Math.max(now, end ?? now) : now) + lines[i] : null;
+    }
+    const quiet = end == null ? -1 : now - end;
+    if (!rate && quiet >= HURRY.beat) rate = hurryRate(...secondsTo(b, t, b.events[i + 1]?.t ?? b.endT, speed, true, dt));
+    [t] = advance(b, t, dt, rate ? speed * hurryAt(quiet, rate) : speed, true);
+    now += dt;
+    visit(i, dt);
   }
+}
+// Real seconds to play the whole battle as it opens, with the hurry after each line when `lines` are given.
+export function playTime(b, lines = null, dt = 1 / 30) {
+  let secs = 0;
+  walk(b, () => { secs += dt; }, dt, b.endT, lines);
   return Math.round(secs);
 }
-// Real seconds each chapter lasts on screen, played the same way with no hold for a line, up to battle time `until`.
-// The time before the first chapter counts as the first chapter's: its line is read from the end of the opening shot.
-export function chapterSeconds(b, dt = 1 / 30, until = b.endT) {
+// Real seconds each chapter lasts on screen, played the same way, up to battle time `until`. The time before the first
+// chapter counts as the first chapter's: its line is read from the end of the opening shot.
+export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
   const out = b.events.map(() => 0);
-  let t = b.startT, cur, speed = defaultSpeed(b);
-  while (t < Math.min(until, b.endT)) {
-    const ev = eventAt(b, t);
-    if (ev !== cur) { cur = ev; speed = ev?.speed ?? defaultSpeed(b); }
-    [t] = advance(b, t, dt, speed, true);
-    if (out.length) out[ev ? b.events.indexOf(ev) : 0] += dt;
-  }
+  walk(b, i => { if (i >= 0) out[i] += dt; }, dt, until, lines);
   return out;
 }
 
@@ -457,6 +484,44 @@ export function tiltFit(cam, W, H, E, { a, fov, look = 0, lo = 0, hi = 0, inset 
   }
   const v = view(d), mid = (c, min, max) => (min > max ? (min + max) / 2 : Math.max(min, Math.min(max, c)));
   return { x: mid(cam.x, v.w - half, half - v.w), y: mid(cam.y, -half - v.s, half - v.n), zoom };
+}
+
+// Near the map's edge the tilted view lowers its tilt before it slides (docs/adr/0036-tilt-lowers-before-it-slides.md).
+// This is the tilt, in radians, at which `cam` keeps to the map without moving: `o.a` where it already does, else the
+// highest tilt down to `o.floor` that does, else the floor, where tiltFit then slides it less than at `o.a`. A view too
+// big for the map at `o.a` keeps `o.a`, so tiltFit brings it closer as before. `o` is tiltFit's, with `floor`. A lower
+// tilt reaches less far on every side, so the highest tilt that fits is found by halving.
+export function tiltAim(cam, W, H, E, o) {
+  const still = a => { const f = tiltFit(cam, W, H, E, { ...o, a }); return f.x === cam.x && f.y === cam.y && f.zoom === cam.zoom; };
+  if (still(o.a) || tiltFit(cam, W, H, E, o).zoom !== cam.zoom) return o.a;
+  if (!still(o.floor)) return o.floor;
+  let lo = o.floor, hi = o.a;
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (still(m)) lo = m; else hi = m; }
+  return lo;
+}
+// The camera the view shows for `cam` at the tilt `a`, where `o.a` is the full tilt. A camera too big for the map at the
+// full tilt comes as close as the full tilt brings it, whatever tilt the view has eased to, so it never slides further
+// than it would at the full tilt. Then tiltFit keeps it to the map at `a`.
+export function tiltShow(cam, W, H, E, o, a) {
+  const full = tiltFit(cam, W, H, E, o);
+  return tiltFit(full.zoom === cam.zoom ? cam : { ...cam, zoom: full.zoom }, W, H, E, { ...o, a });
+}
+// The tilt shown for tiltAim's, after dt more seconds, in `state`. The aim follows the 2D camera, which Follow already
+// eases and holds, so the tilt shown moves as the aim moves and closes any gap to it at TILT_CHASE times the gap a
+// second. Its speed is never more than TILT_RATE radians a second, and it changes by no more than TILT_ACC radians a
+// second each second. So where the aim jumps (the view stops or starts being too big for the map, the window changes
+// shape), the tilt shown gathers speed, travels and slows down, and never jumps or jolts. It closes on `lo` and `hi`,
+// the floor and the full tilt, as on its aim, so it never passes them. TILT_CHASE times TILT_RATE is TILT_ACC: it can
+// always slow down as fast as the chase asks.
+export const TILT_RATE = (12 * Math.PI) / 180, TILT_ACC = (48 * Math.PI) / 180, TILT_CHASE = 4;
+export function easeTilt(state, aim, dt, lo = -Infinity, hi = Infinity) {
+  if (state.a == null) return Object.assign(state, { a: aim, v: 0, aim }).a;
+  if (!(dt > 0)) return state.a; // no time has passed: the aim's move is judged against the next frame's time
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v)), room = gap => TILT_CHASE * Math.max(0, gap);
+  const chase = clamp((aim - state.aim) / dt + TILT_CHASE * (aim - state.a), TILT_RATE), want = Math.max(-room(state.a - lo), Math.min(room(hi - state.a), chase));
+  state.v += clamp(want - state.v, TILT_ACC * dt);
+  state.aim = aim; state.a = Math.max(lo, Math.min(hi, state.a + state.v * dt));
+  return state.a;
 }
 
 // An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
