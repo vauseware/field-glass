@@ -4,6 +4,10 @@
 // (Ju 87, P-47), American guns by calibre and German guns from their own stand-in takes, sources panned and muffled for the
 // observer's height, Sources dialog credits every playable CC BY take, nothing while paused, the speaker and `m`, a mute
 // that survives a reload, and the battle ducking under narration. Reads what played through fg.sound(), webdriver only.
+// The mix is sparse and its events are chance (ADR-0029), so a short listen can hear nothing. The journey turns the
+// mixer's budget up and its gaps down, and sets every rate to 1 (the ?mixer setting `fieldglass.mix`, kept in the
+// browser), so every layer that may sound does. Then it waits for each sound it checks, not for a fixed time. The checks
+// are about which takes play, never how often.
 // Run: bash fg.sh drive <dir> journeys/sound.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
@@ -22,6 +26,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   };
   // The take lists come from the manifests, so a new export or a parked take does not break the journey.
   let lib = null;
+  const DENSE = { budget: 8, gapGuns: 0.5, gapNaval: 0.5, gapArms: 0.5, gapBlasts: 0.5, rateGuns: 1, rateNaval: 1, rateArms: 1, rateBlasts: 1 };
   const takes = (era, keep) => lib[era].filter(m => m.file && !m.parked && keep(m)).map(m => m.file);
   const srcText = () => p.evaluate(() => [...document.querySelectorAll('#src-sound-list li')].map(li => li.textContent));
 
@@ -33,6 +38,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await p.click('#settings-btn'); await p.click('label:has(#sound-on)'); await wait(300);
   ok((await p.evaluate(() => fg.sound())) === null && !(await p.$eval('#sound-on', e => e.checked)), 'm and a click on the switch cannot turn it on');
   await p.screenshot({ path: `${dir}/sound-held-off.png` });
+  await p.evaluate(m => localStorage.setItem('fieldglass.mix', JSON.stringify(m)), DENSE); // read as each page loads
 
   // 1. Sidi Bou Zid: aircraft (Ju 87), artillery by calibre (US) and the German field and tank guns, bombs under strikes, Sources credits, pause & mute
   await open('#sidi-bou-zid@1943-02-14T09:50');
@@ -44,13 +50,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
      `Sources credits Sidi Bou Zid's playable CC BY takes (${sbzCredits.length} lines)`);
   await p.click('#play');
   await p.waitForFunction(() => fg.sound().loaded > 0, { timeout: 30000 }).catch(() => {});
-  await p.waitForFunction(() => { const d = fg.sound(); return d.log.some(e => e.layer === 'air') && d.log.some(e => e.layer === 'blasts'); }, { timeout: 60000 }).catch(() => {});
-  await wait(8000);
+  const usGuns = takes('ww2', m => m.cue === 'gun' && m.kit === 'us'), deGuns = takes('ww2', m => m.cue === 'gun' && m.kit === 'de');
+  // The German guns fire from the start; the American guns come in as the clock nears 10:30. Ten shots at least, for
+  // the rate check. The Stukas strike from 10:00 to 11:00 and again from 11:25.
+  await p.waitForFunction((us, de) => { const l = fg.sound().log, g = l.filter(e => e.layer === 'guns');
+    return l.some(e => e.layer === 'air') && l.some(e => e.layer === 'blasts') && g.some(e => us.includes(e.take)) && g.some(e => de.includes(e.take)) && g.length >= 10; },
+    { timeout: 90000, polling: 500 }, usGuns, deGuns).catch(() => {});
   s = await snd();
   const air = s.log.filter(e => e.layer === 'air'), guns = s.log.filter(e => e.layer === 'guns'), blasts = s.log.filter(e => e.layer === 'blasts');
   ok(s.state === 'running' && s.loaded > 0, `Play starts the context and loads the takes (${s.state}, ${s.loaded} takes)`);
-  ok(air.length && air.every(e => e.take === 'air-3.m4a'), `the Stukas are heard as the Ju 87 and nothing else (${[...new Set(air.map(e => e.take))].join(', ') || 'none'})`);
-  const usGuns = takes('ww2', m => m.cue === 'gun' && m.kit === 'us'), deGuns = takes('ww2', m => m.cue === 'gun' && m.kit === 'de');
+  const ju87 = takes('ww2', m => m.cue === 'air' && m.aircraft === 'Ju 87');
+  ok(air.length && air.every(e => ju87.includes(e.take)), `the Stukas are heard as the Ju 87 and nothing else (${[...new Set(air.map(e => e.take))].join(', ') || 'none'})`);
   ok(guns.length && guns.every(e => usGuns.includes(e.take) || deGuns.includes(e.take)), `the guns and tanks are heard from their own kit's takes (${[...new Set(guns.map(e => e.take))].join(', ') || 'none'})`);
   ok(guns.some(e => usGuns.includes(e.take)), `the American guns are heard by calibre (${[...new Set(guns.filter(e => usGuns.includes(e.take)).map(e => e.take))].join(', ') || 'none'})`);
   ok(guns.some(e => deGuns.includes(e.take)), `the German guns play their stand-in takes (${[...new Set(guns.filter(e => deGuns.includes(e.take)).map(e => e.take))].join(', ') || 'none'})`);
@@ -58,8 +68,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(blasts.length && blasts.every(e => blastTakes.includes(e.take)), `bombs under the Stukas play common blast takes (${[...new Set(blasts.map(e => e.take))].join(', ') || 'none'})`);
   ok(!s.gaps.some(g => /^gun de/.test(g)), `no German gun is left silent (${s.gaps.join('; ') || 'no gaps'})`);
   ok(s.log.every(e => Math.abs(e.pan) <= 0.8 && e.cutoff >= 450 && e.cutoff <= 9000), `every source is panned and muffled for the observer's height (cutoffs ${[...new Set(s.log.map(e => e.cutoff))].join(', ')} Hz)`);
-  const g = guns.map(e => e.rate);
-  ok(new Set(g).size === g.length, 'no two gun shots share a rate: each is varied');
+  // Each shot's rate is 1 ± 0.05 at four places: 1000 values, so in ten or more shots two may share one by chance. Each
+  // shot is pitched afresh when the rates spread across the range and nearly all differ.
+  const g = guns.slice(0, 40).map(e => e.rate), spread = g.length ? Math.max(...g) - Math.min(...g) : 0, distinct = new Set(g).size;
+  ok(g.length >= 10 && distinct >= 0.8 * g.length && spread > 0.02 && g.every(r => Math.abs(r - 1) <= 0.0501),
+     `each gun shot is pitched afresh: ${distinct} rates in ${g.length} shots, spread ${spread.toFixed(3)}`);
   await p.screenshot({ path: `${dir}/sound-sidi-bou-zid.png` });
 
   await p.click('#play'); await wait(500); const n0 = (await snd()).log.length; await wait(3000); const paused = await snd();
@@ -91,10 +104,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // 2. Omaha Beach: US destroyers firing naval guns (ship units) + massed small arms
   await open('#omaha-beach@08:05');
   await p.click('#play');
-  await p.waitForFunction(() => { const d = fg.sound(); return d.log.some(e => e.layer === 'naval') && d.log.some(e => e.layer === 'arms'); }, { timeout: 45000 }).catch(() => {});
+  await p.waitForFunction(() => { const d = fg.sound(); return d.log.some(e => e.layer === 'naval') && d.log.some(e => e.layer === 'arms'); }, { timeout: 60000, polling: 500 }).catch(() => {});
   s = await snd();
   const omahaNaval = s.log.filter(e => e.layer === 'naval'), omahaArms = s.log.filter(e => e.layer === 'arms');
-  ok(omahaNaval.length && omahaNaval.every(e => ['heavy-3.m4a', 'heavy-4.m4a'].includes(e.take)), `Omaha destroyers fire the US naval guns (${[...new Set(omahaNaval.map(e => e.take))].join(', ') || 'none'})`);
+  const usNaval = takes('ww2', m => m.cue === 'heavy' && m.kit === 'us' && m.units?.includes('ship'));
+  ok(omahaNaval.length && omahaNaval.every(e => usNaval.includes(e.take)), `Omaha destroyers fire the US naval guns (${[...new Set(omahaNaval.map(e => e.take))].join(', ') || 'none'})`);
   const usArms = takes('ww2', m => (m.cue === 'volley' || m.cue === 'mg') && (m.kit === 'us' || m.kit === 'de')); // both sides fire
   ok(omahaArms.length && omahaArms.every(e => usArms.includes(e.take)),
      `Omaha infantry plays massed/MG takes and never parked single rifle shots (${[...new Set(omahaArms.map(e => e.take))].join(', ') || 'none'})`);

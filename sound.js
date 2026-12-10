@@ -465,11 +465,13 @@ export function soundFor(b, era, lib) {
     for (const [f, S] of strikes) if (!live.has(f)) endStrike(f, S);
   }
   // The strike is over: a pass already sounding rings out; one not yet begun is called off; the drone sweeps fade.
+  // A sweep that starts on this very tick is called off too: the audio clock can stand still for a frame, and Chrome
+  // keeps a curve that starts at the cancel time, so a fade set there would throw.
   function endStrike(f, S, hard = false) {
     const now = c.currentTime;
     for (const x of S.scheduled) if (x.at > now + 0.02 || hard) { x.v.g.gain.setTargetAtTime(0, now, 0.15); x.v.src.stop(now + 0.6); }
     for (const x of S.sweeps) {
-      if (x.at > now + 0.02) { x.v.src.stop(now); continue; }
+      if (x.at >= now) { x.v.src.stop(now); continue; }
       const g = x.v.g.gain;
       if (!g.cancelAndHoldAtTime) { x.v.src.stop(now + 0.05); continue; } // no way to break into a running curve: cut it
       g.cancelAndHoldAtTime(now); g.setTargetAtTime(0, now, hard ? 0.15 : 0.6); x.v.src.stop(now + 3);

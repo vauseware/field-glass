@@ -30,7 +30,9 @@ const MAIN = 'antietam';
     await p.mouse.click(720, 600);
     await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 });
   };
-  const label = title => p.evaluate(t => { document.querySelector('#top').classList.add('open'); [...document.querySelectorAll('#chapter-list .ch button')].find(b => b.textContent.endsWith(t)).click(); }, title);
+  // A chapter's label is clicked by its place in the list, never by its text: one title may end another ("Concord" and
+  // "On to Concord" at Lexington and Concord). The rows are the battle's events in order; day headings are not rows.
+  const label = i => p.evaluate(i => { document.querySelector('#top').classList.add('open'); document.querySelectorAll('#chapter-list .ch')[i].querySelector('button').click(); }, i);
   const setSpeed = s => p.$eval('#speed', (el, s) => { el.value = String(s); el.dispatchEvent(new Event('change', { bubbles: true })); }, s);
   // The clock has stopped: two reads half a second apart give the same time.
   const held = () => p.waitForFunction(() => new Promise(r => { const a = fg.state(); setTimeout(() => { const b = fg.state(); r(b.playing && b.speaking && b.t === a.t); }, 500); }), { timeout: 60000, polling: 1000 });
@@ -48,6 +50,8 @@ const MAIN = 'antietam';
     return { narrated, silent };
   }, base);
   ok(found.narrated.some(n => n.id === MAIN), `${MAIN} has an audio manifest (narrated: ${found.narrated.map(n => n.id).join(', ')})`);
+  const mainChapters = found.narrated.find(n => n.id === MAIN)?.chapters ?? [];
+  const chapter = title => { const i = mainChapters.findIndex(ch => ch.title === title); if (i < 0) throw new Error(`${MAIN} has no chapter "${title}"`); return i; };
 
   // The hurry after a line (ADR-0035): Antietam's first line is 29 s in a chapter about 107 s on screen, so once the line
   // and its beat are over the clock runs at up to 4× the chapter's speed, and the next line starts about 20 s after it.
@@ -79,7 +83,7 @@ const MAIN = 'antietam';
   ok(e2.voice === 0 && e2.page > 0, `the caption turns with the voice: page ${e2.page + 1} of ${e2.pages} about 21 s into a 29 s line`);
 
   // "Hooker attacks" is half an hour of battle and a 23 s line. At 600× the chapter is over in 3 s, so the clock must hold.
-  await label('Hooker attacks'); await wait(500); const g = await st();
+  await label(chapter('Hooker attacks')); await wait(500); const g = await st();
   ok(g.follow && g.speaking && g.cap === 'Hooker attacks' && g.voice === 3, `a label click reads its chapter from the start (voice ${g.voice}, "${g.cap}")`);
   await setSpeed(600); await held(); const h = await st();
   ok(h.voice === 3 && h.cap === 'Hooker attacks', `the clock holds at the end of "${h.cap}" while its line plays, at 600×`);
@@ -90,7 +94,7 @@ const MAIN = 'antietam';
   ok(h3.t > h.t && h3.voice === 4 && h3.speaking && h3.cap === 'The Cornfield', `when the line ends the clock goes on (+${Math.round(h3.t - h.t)} s of battle time), and the next chapter is read as play reaches it (voice ${h3.voice}, "${h3.cap}")`);
 
   // Follow off: the clock runs past the held line, and the next chapter cuts it off.
-  await label('Greene to the Dunker Church'); await wait(300); await setSpeed(600); await held(); const f0 = await st();
+  await label(chapter('Greene to the Dunker Church')); await wait(300); await setSpeed(600); await held(); const f0 = await st();
   await p.keyboard.press('f'); await wait(1500); const f = await st();
   ok(f0.voice === 8 && !f.follow && f.t > f0.t && f.cap !== f0.cap && f.voice !== 8, `with Follow off the clock runs on past the line, and the next chapter cuts it off ("${f.cap}", voice ${f.voice})`);
 
@@ -99,12 +103,12 @@ const MAIN = 'antietam';
   ok(i.voice === null && !i.speaking, `dragging the scrubber stops the voice and reads nothing ("${i.cap}")`);
 
   await p.$eval('#vol-narration', el => { el.value = '0'; el.dispatchEvent(new Event('input', { bubbles: true })); });
-  await label('Bloody Lane'); await wait(300); const j0 = await st(); await wait(2000); const j = await st();
+  await label(chapter('Bloody Lane')); await wait(300); const j0 = await st(); await wait(2000); const j = await st();
   ok(!j.speaking && j.t > j0.t, `with the Narration slider at zero nothing is read and the clock runs (+${Math.round(j.t - j0.t)} s of battle time in 2 s)`);
   await p.$eval('#vol-narration', el => { el.value = '80'; el.dispatchEvent(new Event('input', { bubbles: true })); });
 
   // The hold keeps the clock one step short of the end while the last line plays, so wait for the clock to stop, not to reach the end.
-  await label('The last brigade over'); await wait(300); await setSpeed(600); await held();
+  await label(chapter('The last brigade over')); await wait(300); await setSpeed(600); await held();
   const k = await st(); const end = await p.$eval('#scrub', el => +el.max);
   ok(k.playing && k.speaking && k.cap === 'The last brigade over' && end - k.t < 300, `the last chapter holds play open at the battle's end while its line plays (clock held ${Math.round(end - k.t)} s short of the end)`);
   await p.waitForFunction(() => !fg.state().speaking, { timeout: 60000 }); await wait(500); const k2 = await st();
@@ -145,7 +149,7 @@ const MAIN = 'antietam';
     if (jn < 0) continue;
     joinedRun = true;
     const before = chapters[jn - 1].title, after = chapters[jn].title;
-    await label(before); await wait(500); const q0 = await st();
+    await label(jn - 1); await wait(500); const q0 = await st();
     ok(q0.voice === jn - 1 && q0.speaking && q0.cap === before, `${id}: a label click reads "${before}" (voice ${q0.voice})`);
     await p.waitForFunction(() => fg.state().queued.length > 0, { timeout: 60000 }); await wait(300); const q1 = await st(); await wait(1500); const q2 = await st();
     ok(q1.voice === jn - 1 && q1.speaking && q1.queued[0] === jn, `${id}: entering the joined chapter does not cut the line before it: it waits (voice ${q1.voice}, queued ${q1.queued})`);
