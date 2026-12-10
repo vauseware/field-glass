@@ -201,7 +201,7 @@ features = [
     *[dict(type="battery", poly=rect(p, HBR, 50 if id != "brL" else 24, 14), **{"from": D(1, "02:00"), "until": D(1, "22:00")}) for id, p in BR_BATT.items()],
     dict(type="battery", poly=rect(front(400, 731), HBR, 50, 14), **{"from": D(8, "03:00")}),
     CAROLINA_HULL := dict(type="ship", poly=hull(CAROLINA, 60, 13, 90), **{"until": D(27, "08:30")}),
-    dict(type="smoke", at=list(CAROLINA), rate=10, spread=50, **{"from": D(27, "07:20"), "until": D(27, "11:00")}),
+    dict(type="smoke", at=list(CAROLINA), rate=10, spread=50, **{"from": D(27, "07:03"), "until": D(27, "11:00")}),
     dict(type="ship", poly=hull(LOUISIANA_AT, 60, 13, 120), **{"from": D(28, "06:00"), "until": D(28, "18:00")}),
     dict(name="Mississippi River", **label_on((-2300, -138), (-2000, -358))),
     dict(name="Mississippi River", **label_on((2600, -1939), (2900, -1939))),
@@ -329,36 +329,37 @@ for id, p0, n in (("r85", (3460, 900), 0), ("r95", (3470, 1150), 1), ("r4", (348
     appear(id, START, p0, "column", h=190)
     move(id, START, [(3420 - 60 * n, -350 - 60 * n)], h=270, kmh=3)
     at(id, D(23, "11:40"), state="column"); move(id, D(23, "11:41"), [CAMP23[id]], h=270)
-appear("carolina", D(23, "17:20"), CENTRE[1], "column")
-CAROLINA_HULL["from"] = move("carolina", D(23, "17:20"), [p for p in CENTRE[2:] if p[0] < 2100] + [CAROLINA], h=90, kmh=4)
+appear("carolina", D(23, "17:50"), CENTRE[1], "column")
+CAROLINA_HULL["from"] = move("carolina", D(23, "17:50"), [p for p in CENTRE[2:] if p[0] < 2100] + [CAROLINA], h=90, kmh=5)
 keys("carolina", [K(D(23, "19:30"), CAROLINA, state="firing"), K(D(23, "21:00"), CAROLINA, state="line")])
 # Coffee, with Beale's rifles, up the de la Ronde avenue to the house at nightfall, then round against the British right
-for id, t, dx in (("coffee", "16:00", 0), ("beale", "16:06", 80)):
+for id, t, dx in (("coffee", "16:25", 0), ("beale", "16:31", 80)):
     appear(id, D(23, t), ENTRY_E, "column")
     move(id, D(23, t), road(ENTRY_E, on_road(DLR[0])) + [(DLR[0] + dx, DLR[1])], h=60, kmh=5.8)
     move(id, D(23, "18:50"), [(1500 + dx, 50)], h=150)
-    move(id, D(23, "20:00"), [(2100 + dx, -450)], h=150, state="firing", moving="charge")
-JACKSON = [("marines", "17:15", on_road(2050), on_road(1800), on_road(1200)), ("bat7", "17:18", on_road(1980), on_road(1720), on_road(1150)),
-           ("us7", "17:21", (2000, -1200), on_road(1640), (1100, -1050)), ("us44", "17:26", (1950, -1060), on_road(1560), (1000, -1000)),
-           ("plauche", "17:31", (1900, -900), (1550, -950), (1050, -850)), ("daquin", "17:36", (1850, -760), (1500, -800), (1000, -700))]
-for id, t, fight, wait, rally in JACKSON:
+    move(id, D(23, "20:10"), [(2100 + dx, -450)], h=150, state="firing", moving="charge")
+# (id, at the map's edge, where it fights, where it waits, where it rallies, when it goes forward from where it waits)
+JACKSON = [("marines", "17:15", on_road(2050), on_road(1800), on_road(1200), "19:54"), ("bat7", "17:18", on_road(1980), on_road(1720), on_road(1150), "19:54"),
+           ("us7", "17:21", (2000, -1200), on_road(1640), (1100, -1050), "19:50"), ("us44", "17:26", (1950, -1060), on_road(1560), (1000, -1000), "19:46"),
+           ("plauche", "17:31", (1900, -900), (1550, -950), (1050, -850), "19:58"), ("daquin", "17:36", (1850, -760), (1500, -800), (1000, -700), "19:59")]
+for id, t, fight, wait, rally, go in JACKSON:
     appear(id, D(23, t), ENTRY_E, "column")
     move(id, D(23, t), road(ENTRY_E, on_road(wait[0])) + [wait], h=90, kmh=4.5)
-    move(id, D(23, "19:40"), [fight], h=80, state="firing", kmh=1.5)  # feeling forward in the dark, at the camp by eight
+    move(id, D(23, go), [fight], h=80, state="firing", kmh=1.5)  # feeling forward in the dark, at the camp soon after eight
 # the British stand to; the 21st comes up from the canal against Coffee, the 93rd later in the night
 for id in ("r85", "r95", "r4"): at(id, D(23, "19:59"))
 keys("r85", [K(D(23, "20:00"), CAMP23["r85"], state="firing", h=260)]); keys("r4", [K(D(23, "20:00"), CAMP23["r4"], state="column")])
 move("r4", D(23, "20:00"), [(2300, -950)], h=250, state="firing")
 keys("r95", [K(D(23, "20:00"), CAMP23["r95"], state="firing", h=320)])
 appear("r21", D(23, "20:15"), VILLERE, "column"); move("r21", D(23, "20:15"), [(2350, -600)], h=300, state="firing")
-appear("r93", D(23, "22:30"), VILLERE, "column"); move("r93", D(23, "22:30"), [CAMP23["r93"]], h=270)
+appear("r93", D(23, "22:00"), VILLERE, "column"); move("r93", D(23, "22:00"), [CAMP23["r93"]], h=270)
 # the losses: 213 American (24 killed, 115 wounded, 74 missing) and 277 British, shared by strength
-for id, n in share(213, ["coffee", "beale", "us7", "us44", "marines", "plauche", "daquin", "bat7"]).items(): lose(id, D(23, "20:15"), D(23, "20:49" if id in ("coffee", "beale") else "21:30"), n)
-for id, dx in (("coffee", 0), ("beale", 80)): move(id, D(23, "20:50"), [(1450 + dx, -200)], h=150, state="firing", moving="retreat")
+for id, n in share(213, ["coffee", "beale", "us7", "us44", "marines", "plauche", "daquin", "bat7"]).items(): lose(id, D(23, "20:23" if id in ("coffee", "beale") else "20:15"), D(23, "20:35" if id in ("coffee", "beale") else "21:30"), n)
+for id, dx in (("coffee", 0), ("beale", 80)): move(id, D(23, "20:36"), [(1450 + dx, -200)], h=150, state="firing", moving="retreat")
 for id, n in share(277, ["r85", "r95", "r4", "r21"]).items(): lose(id, D(23, "20:45"), D(23, "21:30"), n)
 FALLBACK = {"r85": (2650, -1100), "r95": (2400, -850), "r4": (2650, -900), "r21": (2700, -600)}
 for id, p in FALLBACK.items(): move(id, D(23, "21:31"), [p], h=270, moving="retreat")
-for id, t, fight, wait, rally in JACKSON: move(id, D(23, "21:31"), [rally], h=90, moving="retreat")
+for id, t, fight, wait, rally, go in JACKSON: move(id, D(23, "21:31"), [rally], h=90, moving="retreat")
 for id, dx in (("coffee", 0), ("beale", 80)): move(id, D(23, "21:31"), [(DLR[0] + dx, DLR[1] - 100)], h=90, moving="retreat")
 # 24 December, four in the morning: back two miles to the Rodriguez Canal
 for n, id in enumerate(["marines", "bat7", "us7", "us44", "plauche", "daquin", "coffee", "beale"]):
@@ -380,16 +381,16 @@ for n, id in enumerate(["wi5", "r44", "wi1", "ld14"]):
 at("carolina", D(27, "07:00"), state="retreat"); at("carolina", D(27, "08:30"), state="hidden")
 # 28 December: the reconnaissance in force, in two columns by the river and the swamp, skirmishers between
 appear("louisiana", D(28, "06:00"), LOUISIANA_AT, h=120)
-keys("louisiana", [K(D(28, "09:00"), LOUISIANA_AT, state="firing"), K(D(28, "11:30"), LOUISIANA_AT, state="line"), K(D(28, "18:00"), LOUISIANA_AT, state="hidden")])
+keys("louisiana", [K(D(28, "08:50"), LOUISIANA_AT, state="firing"), K(D(28, "10:00"), LOUISIANA_AT, state="line"), K(D(28, "18:00"), LOUISIANA_AT, state="hidden")])
 RIVER_COL = {"r93": front(60, 760), "r85": front(90, 900), "wi1": front(110, 1050)}
 SWAMP_COL = {"r21": front(780, 700), "r4": front(760, 830), "r44": front(740, 960), "wi5": front(720, 1090)}
 for n, (id, p) in enumerate([*RIVER_COL.items(), *SWAMP_COL.items(), ("r95", front(420, 620))]):
-    move(id, D(28, f"08:{30 + n * 2:02d}"), [p], h=HBR, state="firing", kmh=3)
-for id in [*BATTERIES]: keys(id, [K(D(28, "09:20"), POST[id], state="firing"), K(D(28, "11:30"), POST[id], state="line")])
-for id, n in share(15, ["carroll", "coffee"]).items(): lose(id, D(28, "09:40"), D(28, "10:40"), n)  # the Tennesseans on the swamp flank, where Hutchinson was driven in
-for id, n in share(56, [*RIVER_COL, *SWAMP_COL, "r95"]).items(): lose(id, D(28, "09:50"), D(28, "10:30"), n)
+    move(id, D(28, f"08:{30 + n * 2:02d}"), [p], h=HBR, state="firing", kmh=PACE)
+for id in [*BATTERIES]: keys(id, [K(D(28, "08:58"), POST[id], state="firing"), K(D(28, "10:00"), POST[id], state="line")])
+for id, n in share(15, ["carroll", "coffee"]).items(): lose(id, D(28, "09:10"), D(28, "09:30"), n)  # the Tennesseans on the swamp flank, where Hutchinson was driven in
+for id, n in share(56, [*RIVER_COL, *SWAMP_COL, "r95"]).items(): lose(id, max(KEYS[id][-1]["t"], D(28, "09:07")), D(28, "09:12" if id in RIVER_COL else "09:30"), n)
 for n, id in enumerate([*RIVER_COL, "r95", *SWAMP_COL]):
-    move(id, D(28, f"{10 if id in RIVER_COL else 11}:{30 + n:02d}"), [CAMP_A[id]], h=HBR, moving="retreat" if id in RIVER_COL else "column")
+    move(id, plus(D(28, "09:13" if id in RIVER_COL else "09:31"), n), [CAMP_A[id]], h=HBR, moving="retreat" if id in RIVER_COL else "column")
 # 29 December: Patterson's first guns ashore on the west bank; Morgan's militia drawn from 1 January
 PATTERSON_H = heading(PATTERSON, front(300, 500))
 appear("patterson2", D(29, "18:00"), PATTERSON, h=PATTERSON_H)
@@ -408,8 +409,12 @@ keys("coffee", [K(D(1, "09:20"), POST["coffee"], state="firing"), K(D(1, "11:00"
 move("r95", D(1, "11:00"), [ASSAULT1["r95"]], h=HBR, moving="retreat")
 for n, id in enumerate(ASSAULT1): move(id, D(1, f"15:{n * 2:02d}"), [CAMP_A[id]], h=HBR)
 for id in BR_BATT: at(id, D(1, "22:00"), state="hidden")
-# after the duel the camp moves back from the river to the back grounds of de la Ronde's and Bienvenu's
-for n, id in enumerate(CAMP_A): move(id, D(2, f"10:{n * 3:02d}"), [CAMP_B[id]], h=HBR)
+# Patterson's battery opens on the camp, and the camp moves back from the river to the back grounds of de la Ronde's
+# and Bienvenu's, each regiment once it is in from the field
+at("patterson3", D(1, "15:10"), state="firing"); at("patterson3", D(1, "17:30"), state="line")
+for n, id in enumerate(["ld14", "r85", "r95", "wi5", "r4", "r44", "r21", "wi1", "r93"]):
+    move(id, fmt(max(sec(KEYS[id][-1]["t"]) + 120, sec(D(1, "15:30")) + 60 * n)), [CAMP_B[id]], h=HBR)
+assert set(CAMP_A) == {"ld14", "r85", "r95", "wi5", "r4", "r44", "r21", "wi1", "r93"}
 # 4 January: the Kentuckians; 6 January: Lambert with the 7th and 43rd
 for id, t in (("adair", "12:00"), ("harrison", "12:10")):
     appear(id, D(4, t), ENTRY_E, "column"); move(id, D(4, t), road(ENTRY_E, on_road(-2300)) + [POST[id]], h=HUS)
@@ -439,53 +444,57 @@ for n, (id, p) in enumerate(FORM.items()): move(id, D(8, f"03:{10 + n * 3:02d}")
 appear("brC", D(8, "03:00"), front(400, 731), h=HBR)
 keys("brC", [K(D(8, "06:20"), front(400, 731), state="firing"), K(D(8, "09:00"), front(400, 731), state="line")])
 for id in [*BATTERIES, "patterson"]: at(id, D(8, "06:20"), state="firing")
-# the rocket at twenty past six; Rennie on the redoubt, Gibbs on Battery 7, the 93rd across the field; broken in
-# about twenty-five minutes, the columns rally four hundred yards out. Losses are the regimental returns.
+# the rocket at twenty past six; the 44th fetched with the ladders after Gibbs's column has moved off; Rennie on the
+# redoubt about half past six, and the right of the line firing into it; Gibbs on Battery 7, where Carroll and Adair open
+# on him as he nears the line, and the 93rd slanting across the field after; broken in about twenty-five minutes, the
+# columns rally four hundred yards out. Losses are the regimental returns.
 LOSS = {"r4": 301, "r21": 411, "rennie": 100, "r44": 278, "wi5": 1, "r93": 545, "wi1": 29}
 ASSAULT = ("r21", "r4", "r44", "r93", "wi5", "wi1")
 def on_arrival(id, n): KEYS[id][-1]["strength"] = carried(id, "strength") - n  # a loss spread over the leg just walked
-move("rennie", D(8, "06:20"), [(REDOUBT[0] + 10 * V[0], REDOUBT[1] + 10 * V[1])], h=HBR, state="firing", moving="charge", kmh=5)
-keys("ross", [K(D(8, "06:22"), REDOUBT, state="firing")]); move("ross", D(8, "06:29"), [line(30, 40)], h=HUS, state="firing", moving="retreat")
+move("rennie", D(8, "06:25"), [(REDOUBT[0] + 10 * V[0], REDOUBT[1] + 10 * V[1])], h=HBR, state="firing", moving="charge", kmh=5)
+keys("ross", [K(D(8, "06:22"), REDOUBT, state="firing")]); move("ross", D(8, "06:30:40"), [line(30, 40)], h=HUS, state="firing", moving="retreat")
 lose("rennie", D(8, "06:31"), D(8, "06:38"), 70); move("rennie", D(8, "06:39"), [front(40, 380)], h=HBR, state="line", moving="rout", kmh=5); on_arrival("rennie", 30)
 move("ross", D(8, "06:50"), [REDOUBT], h=HUS, state="firing")
-for id, d, f in (("r21", 560, 25), ("r4", 520, 70)): move(id, D(8, "06:20"), [front(d, f)], h=HBR, state="charge", moving="charge", kmh=2.2)
-move("r44", D(8, "06:20"), [front(540, 300)], h=HBR, moving="column", state="charge", kmh=3.5)
+for id, d, f in (("r21", 560, 25), ("r4", 520, 70)): move(id, D(8, "06:20"), [front(d, f)], h=HBR, state="charge", moving="charge", kmh=2)
+move("r44", D(8, "06:22"), [front(540, 300)], h=HBR, moving="column", state="charge", kmh=3.5)
 move("r44", D(8, "06:33"), [front(540, 110)], h=HBR, state="firing", moving="charge", kmh=2.5)
 move("wi5", D(8, "06:22"), [front(500, 460)], h=HBR, kmh=2.5)
-move("r93", D(8, "06:22"), [front(470, 220)], h=HBR, state="firing", moving="charge", kmh=2.5)
+move("r93", D(8, "06:38"), [front(470, 220)], h=HBR, state="firing", moving="charge", kmh=4)
 move("wi1", D(8, "06:24"), [front(150, 520)], h=HBR, kmh=2.5)
 for id in ASSAULT: on_arrival(id, round(LOSS[id] * 0.3))
-for id in ASSAULT: lose(id, max(KEYS[id][-1]["t"], D(8, "06:36")), D(8, "06:44"), round(LOSS[id] * 0.4))
-for id in ON_LINE: keys(id, [K(D(8, "06:25"), POST[id], state="firing")])
+for id in ASSAULT: lose(id, max(KEYS[id][-1]["t"], D(8, "06:36")), D(8, "06:49"), round(LOSS[id] * 0.4))
+for id in ON_LINE: keys(id, [K(D(8, "06:31:30" if id in ("beale", "us7") else "06:37"), POST[id], state="firing")])
 RALLY = {"r21": front(560, 366), "r4": front(520, 420), "r44": front(480, 480), "r93": front(380, 420), "wi5": front(480, 600), "wi1": front(150, 600)}
-for id, p in RALLY.items(): move(id, D(8, "06:45"), [p], h=HBR, moving="retreat", kmh=5); on_arrival(id, LOSS[id] - round(LOSS[id] * 0.3) - round(LOSS[id] * 0.4))
+for id, p in RALLY.items(): move(id, D(8, "06:50"), [p], h=HBR, moving="retreat", kmh=5); on_arrival(id, LOSS[id] - round(LOSS[id] * 0.3) - round(LOSS[id] * 0.4))
 # Lambert sends part of the reserve forward, then halts it; it lies down in the stubble about 650 yards out
-for id, d in (("r7", 250), ("r43", 600), ("ld14", 420)): move(id, D(8, "07:00"), [front(d, 594 if id != "ld14" else 700)], h=HBR)
+for id, d, t in (("r7", 250, "07:02"), ("r43", 600, "07:03"), ("ld14", 420, "07:02:30")): move(id, D(8, t), [front(d, 594 if id != "ld14" else 700)], h=HBR)
 for id, n in share(182, ["r7", "r43"]).items(): lose(id, plus(KEYS[id][-1]["t"], 1), D(8, "08:30"), n)
-for id, n in share(34, ON_LINE).items(): lose(id, D(8, "06:30"), D(8, "08:25"), n)
+for id, n in share(34, ON_LINE).items(): lose(id, D(8, "06:40"), D(8, "08:25"), n)
 for id in ON_LINE: at(id, D(8, "08:30"), state="line")
 at("ross", D(8, "08:30"), state="line")
 for id in BATTERIES: at(id, D(8, "14:00"), state="line")
 # 'stayed in position until night, then returned to its previous ground'
 NIGHT = D(8, "17:45")
 for n, id in enumerate([*RALLY, "rennie", "r7", "r43", "ld14"]):
-    move(id, plus(NIGHT, 2 * n), [CAMP_B[id] if id != "rennie" else (CAMP_B["r4"][0] + 150, CAMP_B["r4"][1])], h=HBR)
-# the west bank: Thornton up the bank, Arnaud's picket turned, then Davis, and Morgan's line breaks; Patterson spikes his
-# guns. About ten Lambert orders Gubbins back.
+    move(id, plus(NIGHT, 4 + 1.5 * n), [CAMP_B[id] if id != "rennie" else (CAMP_B["r4"][0] + 150, CAMP_B["r4"][1])], h=HBR)
+# the west bank: Thornton up the bank, Arnaud's picket driven back on Morgan's line; Thornton at the line soon after eight,
+# where he turns Arnaud's men, then Davis's, and Morgan's line breaks; Patterson spikes his guns. About ten Lambert orders
+# Gubbins back.
 t_pk = move("r85", D(8, "06:00"), road(on_road(LANDING[0], ROAD_W), on_road(PICKET[0] + 250, ROAD_W), ROAD_W), h=290, state="firing", kmh=3.5)
 move("seamen", D(8, "06:03"), road(on_road(LANDING[0] + 80, ROAD_W), on_road(PICKET[0] + 380, ROAD_W), ROAD_W), h=290, kmh=3.5)
 move("rmar", D(8, "06:10"), road(on_road(LANDING[0] + 40, ROAD_W), on_road(PICKET[0] + 500, ROAD_W), ROAD_W), h=290, kmh=3.5)
 keys("arnaud", [K(plus(t_pk, 2), PICKET, state="firing")]); move("arnaud", plus(t_pk, 10), [mline(250, -40)], h=HUS, moving="retreat", kmh=5)
 ATTACK_W = {"r85": mline(150, 140), "seamen": mline(80, 170), "rmar": mline(560, 120)}
 for id, p in ATTACK_W.items(): move(id, plus(t_pk, 14), [p], h=HBR, state="firing", kmh=3.5)
-t_hit = max(KEYS[id][-1]["t"] for id in ATTACK_W)
+t_hit = KEYS["r85"][-1]["t"]  # Thornton at Morgan's line
+BREAK = {"arnaud": 2, "davis": 5, "morgan": 8}  # minutes after Thornton reaches the line that each breaks
 for id in ("morgan", "morgan_guns", "davis", "arnaud", "patterson"): at(id, plus(t_hit, -10) if id != "patterson" else t_hit, state="firing")
-for id, n in share(32, ["morgan", "davis", "arnaud"]).items(): lose(id, plus(t_hit, -5), plus(t_hit, 8), n)
-for id, n in (("r85", 44), ("seamen", 20), ("rmar", 18)): lose(id, plus(t_hit, 1), plus(t_hit, 20), n)
+for id, n in share(32, list(BREAK)).items(): lose(id, plus(t_hit, -5), plus(t_hit, BREAK[id] - 1), n)
+for id, n in (("r85", 44), ("seamen", 20), ("rmar", 18)): lose(id, max(KEYS[id][-1]["t"], plus(t_hit, 1)), plus(t_hit, 20), n)
 FLIGHT = road(on_road(R0[0] - 150, ROAD_W), ENTRY_W, ROAD_W)
-move("davis", plus(t_hit, 10), [mline(450, -300)] + FLIGHT, h=300, state="line", moving="rout", kmh=5.5)
-for id, dt_ in (("morgan", 20), ("arnaud", 21), ("morgan_guns", 22)): move(id, plus(t_hit, dt_), FLIGHT, h=300, state="line", moving="rout" if id != "morgan_guns" else "retreat", kmh=5 if id != "morgan_guns" else 4)
-move("patterson", plus(t_hit, 25), FLIGHT[1:], h=300, state="line", moving="retreat")
+move("davis", plus(t_hit, BREAK["davis"]), [mline(450, -300)] + FLIGHT, h=300, state="line", moving="rout", kmh=5.5)
+for id, dt_ in (("arnaud", BREAK["arnaud"]), ("morgan", BREAK["morgan"]), ("morgan_guns", 9)): move(id, plus(t_hit, dt_), FLIGHT, h=300, state="line", moving="rout" if id != "morgan_guns" else "retreat", kmh=5 if id != "morgan_guns" else 4)
+move("patterson", plus(t_hit, 12), FLIGHT[1:], h=300, state="line", moving="retreat")
 for id in ("davis", "morgan", "arnaud", "morgan_guns", "patterson"): at(id, plus(KEYS[id][-1]["t"], 2), state="hidden")
 for id, p in (("r85", mline(120, -30)), ("seamen", mline(30, -30)), ("rmar", mline(300, -30))): move(id, plus(t_hit, 25), [p], h=HBR)
 for n, id in enumerate(("r85", "seamen", "rmar")): move(id, D(8, f"10:{30 + n * 3}"), road(on_road(last(id)[0], ROAD_W), on_road(LANDING[0] - 100 * n, ROAD_W), ROAD_W), h=110)
@@ -523,26 +532,26 @@ CHAPTERS = [
     (D(23, "11:30"), "Villeré's plantation", "At about half past eleven the British advance surrounds Villeré's house, within nine miles of the city. It is about 1,680 men. The house is the British headquarters from now until 19 January. It is gone: an oil refinery covers the site, and this map places it within about 600 m.", [3000, -500], 3200, 120, "about half past 11"),
     (D(23, "16:00"), "Jackson hears", "Latour, Jackson's engineer, saw the British position at half past one, and Jackson had the news within twenty-five minutes; the park handbook says about one o'clock. By half past two his artillery and the 7th Infantry were formed on the river road.", [-1200, -100], 7400, 120, None),
     (D(23, "17:00"), "Jackson marches", "Jackson marches at five, by his report of 27 December, and Plauché's battalion comes up about then. Coffee's mounted Tennesseans reach de la Ronde's plantation at nightfall. Latour counts about 1,800 effective men once the horse-holders are left behind; Jackson's own figure is about 1,500, and a modern count gives 2,131. The units drawn here add up to about 2,070. The schooner Carolina, with Patterson aboard, is on its way down the river.", [-1200, -100], 7400, 120, "5 PM"),
-    (D(23, "19:30"), "The Carolina", "At about half past seven the Carolina opens on the British camp from the river: three 9-pounders and twelve 12-pounder carronades, with more than 100 men aboard. Patterson wrote of 'about forty minutes of most incessant fire'. Jackson reached the camp about seven.", [2000, -1150], 2600, 60, "about half past 7"),
+    (D(23, "19:25"), "The Carolina", "At about half past seven the Carolina opens on the British camp from the river: three 9-pounders and twelve 12-pounder carronades, with more than 100 men aboard. Patterson wrote of 'about forty minutes of most incessant fire'. Jackson reached the camp about seven.", [2000, -1150], 2600, 60, "about half past 7"),
     (D(23, "20:00"), "The night attack", "About half an hour later Jackson attacks by land. The marines go in along the levee with the 7th and 44th behind them, and Plauché's and Daquin's battalions come up from the rear. Coffee swings through de la Ronde's against the British right. In the dark, the fog and the smoke, the fighting breaks into confused clashes, and the 21st, newly arrived, drives Coffee's men back.", [1800, -750], 2400, 60, None),
     (D(23, "21:30"), "The British fall back", "The Carolina stops firing about nine. Latour has the British falling back about half past nine and the fighting over by ten; Keane's despatch says half past twelve, which Latour rejects. The 93rd comes up later in the night. Americans lost 24 killed, 115 wounded and 74 missing; the British 46 killed, 167 wounded and 64 missing, 277 in all. The British report gives 305, and Latour about 400.", [1600, -750], 3000, 120, "about half past 9"),
-    (D(24, "04:00"), "Back to the Rodriguez Canal", "At four in the morning Jackson draws back about two miles to the Rodriguez Canal, a disused millrace on the boundary between the Macarty and Chalmette plantations, 10 to 20 feet wide and 4 to 8 feet deep. It runs from the river back into the swamp. On the 24th his men cut the levee to flood the ground in front; the river falls and the flooding fails.", [-500, -200], 4800, 120, "4 AM"),
+    (D(24, "03:56"), "Back to the Rodriguez Canal", "At four in the morning Jackson draws back about two miles to the Rodriguez Canal, a disused millrace on the boundary between the Macarty and Chalmette plantations, 10 to 20 feet wide and 4 to 8 feet deep. It runs from the river back into the swamp. On the 24th his men cut the levee to flood the ground in front; the river falls and the flooding fails.", [-500, -200], 4800, 120, "4 AM"),
     (D(24, "09:00"), "Line Jackson", "Behind the canal the men build a wall of mud, driving fence rails into the soil and piling earth against them; the ground is too wet for trenches. Latour gives it as much as twenty feet thick at the top though hardly five feet high, and in the wood a double row of logs with two feet of earth between. He measures 815 toises, about a mile, somewhat more than half of it from the river to the wood. It is drawn here as it stood by 8 January, with its eight batteries; it grew over the fortnight. Jackson's headquarters are in the Macarty house, behind the right.", [-1350, 450], 2300, 120, None),
-    (D(27, "07:00"), "The Carolina burned", "At seven on the morning of the 27th a British battery opens on the Carolina with hot shot, and burns her.", [2100, -1500], 2400, 60, "7 AM"),
-    (D(28, "08:30"), "The reconnaissance in force", "On the 28th, as soon as the mist clears, the British come on in two columns, one by the river and one by the swamp, with skirmishers between. The Louisiana, which fires upwards of eight hundred shot today, and the batteries on the line break the river column. On the swamp flank Hutchinson's Tennessee detachment is driven in. Pakenham calls the attack off. The Americans lose 7 killed and 8 or 10 wounded; the British 16 killed, 38 wounded and 2 missing by one count, 9 killed and 8 wounded by another, and two to three hundred by Latour's guess.", [-900, 200], 3200, 60, "as soon as the mist cleared"),
-    (D(1, "08:00"), "The artillery duel", "Overnight the British have built batteries about 600 yards from the line: two 12-pounders on the left, eight 18-pounders and 24-pounder carronades in the centre, and eight more pieces on the right. They open in fog, during breakfast by one account, and their first target is the Macarty house. Across the river Patterson has had guns ashore behind the levee since 29 December.", [-1350, 100], 2700, 120, "during breakfast"),
-    (D(1, "13:00"), "The duel ends", "By noon the British fire has slackened and by one it has stopped, by the park handbook; Latour has it going on until about three. On the line the 32-pounder of Battery 4, a 24-pounder and a 12-pounder are disabled and two caissons blown up; all three guns are firing again by the 8th. Cotton bales tried in the works catch fire. A British probe on the swamp flank is driven off by Coffee. At three Pakenham calls off the assault. The Americans lose 11 killed and 23 wounded, the British 32 killed, 44 wounded and 2 missing. Once Patterson's battery opens across the river, the British camp moves back from the bank.", [-900, 250], 3400, 120, "1 PM"),
-    (D(6, "12:00"), "Reinforcements", "On 4 January some 2,250 Kentucky militia reach Jackson, only 550 of them armed. The order of battle, which this map draws, gives Adair's two regiments 526, or 462, and Harrison's battalion 305; those counts do not square with the 550. On the 6th the British finish the cut from Villeré's canal to the river, and Lambert arrives with the 7th and 43rd; about 8,000 British troops have landed. Across the river Morgan's Louisiana militia hold a line on Raguet's old canal, about 200 yards of it dug, with one 12-pounder and two 6-pounders. The canal runs some 2,000 yards back to the wood.", [0, -400], 7600, 300, None),
+    (D(27, "06:55"), "The Carolina burned", "At seven on the morning of the 27th a British battery opens on the Carolina with hot shot, and burns her.", [2100, -1500], 2400, 60, "7 AM"),
+    (D(28, "08:28"), "The reconnaissance in force", "On the 28th, as soon as the mist clears, the British come on in two columns, one by the river and one by the swamp, with skirmishers between. The Louisiana, which fires upwards of eight hundred shot today, and the batteries on the line break the river column. On the swamp flank Hutchinson's Tennessee detachment is driven in. Pakenham calls the attack off. The Americans lose 7 killed and 8 or 10 wounded; the British 16 killed, 38 wounded and 2 missing by one count, 9 killed and 8 wounded by another, and two to three hundred by Latour's guess.", [-900, 200], 3200, 60, "as soon as the mist cleared"),
+    (D(1, "07:55"), "The artillery duel", "Overnight the British have built batteries about 600 yards from the line: two 12-pounders on the left, eight 18-pounders and 24-pounder carronades in the centre, and eight more pieces on the right. They open in fog, during breakfast by one account, and their first target is the Macarty house. Across the river Patterson has had guns ashore behind the levee since 29 December.", [-1350, 100], 2700, 120, "during breakfast"),
+    (D(1, "12:55"), "The duel ends", "By noon the British fire has slackened and by one it has stopped, by the park handbook; Latour has it going on until about three. On the line the 32-pounder of Battery 4, a 24-pounder and a 12-pounder are disabled and two caissons blown up; all three guns are firing again by the 8th. Cotton bales tried in the works catch fire. A British probe on the swamp flank is driven off by Coffee. At three Pakenham calls off the assault. The Americans lose 11 killed and 23 wounded, the British 32 killed, 44 wounded and 2 missing. Once Patterson's battery opens across the river, the British camp moves back from the bank.", [-900, 250], 3400, 120, "1 PM"),
+    (D(6, "11:50"), "Reinforcements", "On 4 January some 2,250 Kentucky militia reach Jackson, only 550 of them armed. The order of battle, which this map draws, gives Adair's two regiments 526, or 462, and Harrison's battalion 305; those counts do not square with the 550. On the 6th the British finish the cut from Villeré's canal to the river, and Lambert arrives with the 7th and 43rd; about 8,000 British troops have landed. Across the river Morgan's Louisiana militia hold a line on Raguet's old canal, about 200 yards of it dug, with one 12-pounder and two 6-pounders. The canal runs some 2,000 yards back to the wood.", [0, -400], 7600, 300, None),
     (D(8, "01:00"), "The night of the 7th", "Through the night Thornton's boats are dragged along the canal to the river. A dam fails, and the crossing loses four or five hours by Lambert's account, about eight by Thornton's. At one in the morning Patterson learns that the British have launched barges.", [2800, -1731], 4000, 120, "1 AM"),
-    (D(8, "05:30"), "Over the river", "Only by half past five are Thornton's first 500 men over, landing about a thousand yards below the point intended; in all about a third of the planned force crosses, 298 of the 85th with seamen and marines. Davis's Kentuckians reached Morgan's line at four after a five-mile march: about 500 set out and about 250 armed men arrived. The counts for this bank disagree: the order of battle gives Morgan's brigade 640, the returns 546 on this bank, and Latour no more than 800 effective, against Thornton's claim of 1,500. The map draws the brigade's 640 and Davis's 250.", [1200, -2193], 6800, 60, "half past 5"),
+    (D(8, "05:27"), "Over the river", "Only by half past five are Thornton's first 500 men over, landing about a thousand yards below the point intended; in all about a third of the planned force crosses, 298 of the 85th with seamen and marines. Davis's Kentuckians reached Morgan's line at four after a five-mile march: about 500 set out and about 250 armed men arrived. The counts for this bank disagree: the order of battle gives Morgan's brigade 640, the returns 546 on this bank, and Latour no more than 800 effective, against Thornton's claim of 1,500. The map draws the brigade's 640 and Davis's 250.", [1200, -2193], 6800, 60, "half past 5"),
     (D(8, "06:00"), "Dawn", "Dawn, Latour writes, 'discovered to us the enemy occupying two-thirds of the space between the wood and the Mississippi'. Jackson has about 3,200 men on the parapet out of about 4,000; the returns give 4,698 on this bank and 546 across the river. Gibbs's brigade is to attack toward Battery 7, Keane's by the river, with Lambert's in reserve. The sun will not be up until about seven, and there is fog.", [-1150, 250], 2300, 30, None),
-    (D(8, "06:20"), "The rocket", "At twenty past six a signal rocket goes up; Latour saw 'a Congreve rocket' go off 'from the skirt of the wood, in the direction of the river'. The British guns open on the Macarty house. The 44th, which was to carry the fascines and ladders, has gone to the wrong place, and they are fetched after the column is already moving. The fascines are nine or ten inches thick and four feet long, the ladders ten to twelve feet.", [-1150, 300], 1900, 15, "6:20 AM"),
+    (D(8, "06:19:30"), "The rocket", "At twenty past six a signal rocket goes up; Latour saw 'a Congreve rocket' go off 'from the skirt of the wood, in the direction of the river'. The British guns open on the Macarty house. The 44th, which was to carry the fascines and ladders, has gone to the wrong place, and they are fetched after the column is already moving. The fascines are nine or ten inches thick and four feet long, the ladders ten to twelve feet.", [-1150, 300], 1900, 15, "6:20 AM"),
     (D(8, "06:30"), "The redoubt", "By the river Rennie's light companies of the 4th and 21st come along the bank and take the unfinished redoubt in front of the line, held by a company of the 7th under Lieutenant Ross. The line fires into it, and they are shot down there; Rennie is killed.", [-1620, -40], 900, 15, "about half past 6"),
     (D(8, "06:35"), "Gibbs's column", "Gibbs's column comes on toward Battery 7, about sixty men in front. The fog lifts as it nears the line; Lambert says the columns could be seen 'at more than two hundred yards'. Carroll's Tennesseans and Adair's Kentuckians fire over the mud wall. Keane's 93rd Highlanders cross the field at a slant to join the attack, and lose more than 500 men, by the returns.", [-1250, 450], 1300, 20, "soon after half past 6"),
     (D(8, "06:45"), "Pakenham", "Pakenham is hit in the knee and then 'fatally in the body', and falls 'in the arms of major M'Dougall'. Gibbs is mortally wounded and Keane carried off wounded soon after. Latour says the grape that killed Pakenham came from Battery 8's twelve-pounder, though his own list gives that battery a small brass carronade; the park handbook calls it 'the Mysterious Gun'. The attack has broken after about twenty-five minutes, and the columns fall back to rally about four hundred yards out.", [-1150, 350], 1800, 30, "about a quarter to 7"),
     (D(8, "07:00"), "Lambert", "Lambert, now in command, sends part of the reserve forward, then halts it. The 7th and 43rd lie down in the stubble about 650 yards from the line, where the edition of Dickson's journal counts 182 casualties, the loss drawn here. The regimental returns give the 7th 102 and the 43rd 218 for the day, but they also count companies not drawn: two of the 7th with Keane, and light companies of both with Jones on the swamp flank.", [-1000, 150], 2600, 60, None),
     (D(8, "08:00"), "The west bank", "Across the river Thornton has come up the bank; no clock time for it is recorded. He turns Arnaud's picket of 100, then Davis's Kentuckians, and Morgan's line breaks. Patterson's battery, its fire masked by the militia, spikes its guns and the crews withdraw. Thornton is wounded and Gubbins takes command. Humbert, sent across with 400 reinforcements, is rebuffed by Morgan.", [-1300, -1731], 3600, 60, None),
-    (D(8, "08:30"), "Half past eight", "By half past eight the musketry has stopped, by Latour; the British guns stop at nine. Remini puts the British loss at 2,037: 291 killed, 1,262 wounded and 484 missing. By the regimental returns the 21st lost 461, 236 of them missing, the 4th 351 and the 44th 278. The 4th's and 21st's returns include their light companies with Rennie; how the loss splits between Rennie's party and the regiments is a guess here. On this bank the Americans lost 11 killed and 23 wounded.", [-1150, 300], 2600, 60, "half past 8"),
+    (D(8, "08:29"), "Half past eight", "By half past eight the musketry has stopped, by Latour; the British guns stop at nine. Remini puts the British loss at 2,037: 291 killed, 1,262 wounded and 484 missing. By the regimental returns the 21st lost 461, 236 of them missing, the 4th 351 and the 44th 278. The 4th's and 21st's returns include their light companies with Rennie; how the loss splits between Rennie's party and the regiments is a guess here. On this bank the Americans lost 11 killed and 23 wounded.", [-1150, 300], 2600, 60, "half past 8"),
     (D(8, "10:00"), "Gubbins recalled", "About ten Lambert learns of the success across the river by a rocket from Gubbins. Dickson advises that about two thousand men would be needed to hold the battery, and Lambert orders Gubbins back. The west bank, the one way past Jackson's line won today, is given up.", [-300, -1269], 6400, 120, "about 10"),
     (NIGHT, "Back to camp", "The American batteries stopped firing at two in the afternoon, and a truce was agreed for burying the dead; Jackson wrote on the 9th that 'upwards of three hundred' had already been handed over for burial. The British army stayed where it was until night. Now it goes back to its camp.", [200, 100], 4400, 120, "after dark"),
     (D(8, "18:15"), "Ghent", "The British leave Villeré's by 19 January, leaving behind, by a letter of Lambert's, 80 men wounded too badly to be taken home, and the last are back aboard the fleet on the 27th. Butler's return of 16 January gives the American loss on 8 January as 71: 13 killed, 39 wounded and 19 missing. Over the whole campaign Butler counted 333 Americans killed, wounded and missing; the British official returns give 2,459. The British never got past Jackson's line; and the treaty that ended the war had been signed at Ghent on 24 December, the day after the night battle.", [0, -300], 9000, 120, None),
@@ -586,8 +595,86 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED | BRIEF <= set(NARRATION), "a joined or brief chapter that does not exist"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it; a sound with no take is on the search list. The volleys
+# are the library's black-powder musketry; volley-6 and volley-7 are Civil War rifle-muskets standing in for flintlocks.
+# Moved to the narrator's order, all reconstructed (see sources): Coffee's march and the Carolina's start on 23 December,
+# the night attack's advance, Coffee's charge and his falling back, and the 93rd's coming up; 28 December from the
+# columns' advance to their withdrawal; the camp's move back on 1 January, and Patterson's battery opening on it; and on 8
+# January the 44th's start, Rennie's advance, the line's first fire, the 93rd's slant, the rally, Lambert's reserve,
+# the breaking of Morgan's line and the march back to camp. Ten chapters start a few minutes before a recorded hour, so
+# the action at that hour falls on its words; those whose first cue is guns or a ship, which the time-lapse does not slow
+# for, start five minutes before it, more than one time-lapse step.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"flintlock/{take}") + ".m4a")
+    return {k: v for k, v in c.items() if v is not None}
+def arr(id, after, state):  # the first key of a unit, from `after` on, that puts it in `state`: an arrival
+    return next(k["t"] for k in KEYS[id] if sec(k["t"]) >= sec(after) and k.get("state") == state)
+CUES = {
+    "Villeré's plantation": [cue("surrounded Villeré's house", arr("r95", D(23, "11:00"), "line"), "r95", "line")],
+    "Jackson marches": [
+        cue("marched at five", D(23, "17:15"), "marines", "column"),
+        cue("reached de la Ronde's", arr("coffee", D(23, "17:00"), "line"), "coffee", "line", sound="Coffee's mounted gunmen riding in", take="common/hooves-4"),
+        cue("schooner Carolina", D(23, "17:50"), "carolina", "column")],
+    "The Carolina": [cue("opened upon the British camp", D(23, "19:30"), "carolina", "firing", sound="the Carolina's broadside from the river", take="heavy-1")],
+    "The night attack": [
+        cue("marines went in", arr("marines", D(23, "19:55"), "firing"), "marines", "firing", sound="the marines' musketry along the levee", take="volley-4"),
+        cue("Seventh and Forty-fourth", arr("us7", D(23, "19:50"), "firing"), "us7", "firing"),
+        cue("against the British right", arr("coffee", D(23, "20:10"), "firing"), "coffee", "firing"),
+        cue("confused clashes", sound="scattered musketry in the dark", take="scatter-3"),
+        cue("Twenty-first, newly arrived", arr("r21", D(23, "20:15"), "firing"), "r21", "firing", sound="the 21st's volleys", take="volley-6"),
+        cue("drove Coffee's men back", D(23, "20:36"), "coffee", "retreat")],
+    "The British fall back": [cue("fell back", D(23, "21:31"), "r85", "retreat"), cue("came up in the night", D(23, "22:00"), "r93", "column")],
+    "Back to the Rodriguez Canal": [cue("drew back about two miles", D(24, "04:00"), "marines", "column")],
+    "Line Jackson": [cue("eight batteries were planted", D(24, "10:00"), "bat1", "line")],
+    "The Carolina burned": [cue("opened upon the Carolina", D(27, "07:00"), "carolina", "retreat", sound="a shore battery firing hot shot", take="gun-4")],
+    "The reconnaissance in force": [
+        cue("came on in two columns", D(28, "08:30"), "r93", "column"),
+        cue("Louisiana fired upwards", D(28, "08:50"), "louisiana", "firing", sound="the Louisiana's guns from the river", take="heavy-2"),
+        cue("batteries upon the line", sound="the guns of the line", take="gun-5"),
+        cue("broke the river column", D(28, "09:13"), "r93", "retreat"),
+        cue("called the attack off", D(28, "09:34"), "r95", "column")],
+    "The artillery duel": [cue("British opened from batteries", D(1, "08:00"), "brC", "firing", sound="eighteen-pounders and carronades opening", take="heavy-3")],
+    "The duel ends": [
+        cue("fire had stopped", D(1, "13:00"), "brC", "line"),
+        cue("called off the assault", D(1, "15:00"), "r85", "column"),
+        cue("Patterson's battery opened", D(1, "15:10"), "patterson3", "firing", sound="Patterson's guns across the river", take="gun-6"),
+        cue("camp moved back", D(1, "15:30"), "ld14", "column")],
+    "Reinforcements": [cue("came with the Seventh", D(6, "12:00"), "r7", "column")],
+    "Over the river": [cue("were over", D(8, "05:30"), "r85", "column")],
+    "The rocket": [
+        cue("signal rocket", sound="a Congreve rocket going up"),
+        cue("British guns opened", D(8, "06:20"), "brC", "firing", sound="the British guns opening", take="heavy-1"),
+        cue("were fetched", D(8, "06:22"), "r44", "column"),
+        cue("column was already moving", D(8, "06:22:30"), "r21", "charge")],
+    "The redoubt": [
+        cue("took the unfinished redoubt", D(8, "06:30:40"), "ross", "retreat"),
+        cue("shot down", D(8, "06:31:30"), "us7", "firing", sound="the right of the line firing into the redoubt", take="volley-5")],
+    "Gibbs's column": [
+        cue("came on", D(8, "06:35:30"), "r21", "charge"),
+        cue("neared the line", arr("r21", D(8, "06:30"), "charge"), "r21", "charge"),
+        cue("fired over the mud wall", D(8, "06:37"), "carroll", "firing", sound="the Tennesseans' and Kentuckians' musketry", take="volley-4"),
+        cue("slanted across the open field", D(8, "06:38"), "r93", "charge")],
+    "Pakenham": [cue("columns fell back", D(8, "06:50"), "r21", "retreat")],
+    "Lambert": [
+        cue("sent part of the reserve forward", D(8, "07:02"), "r7", "column"),
+        cue("halted it", arr("r7", D(8, "07:03"), "line"), "r7", "line"),
+        cue("lay down in the stubble", arr("r43", D(8, "07:04"), "line"), "r43", "line")],
+    "The west bank": [
+        cue("come up the bank", t_hit, "r85", "firing", sound="the 85th's musketry against Morgan's line", take="volley-7"),
+        cue("turned Arnaud's picket", plus(t_hit, BREAK["arnaud"]), "arnaud", "rout"),
+        cue("then Davis's Kentuckians", plus(t_hit, BREAK["davis"]), "davis", "rout"),
+        cue("Morgan's line broke", plus(t_hit, BREAK["morgan"]), "morgan", "rout", sound="scattered shots as the militia break", take="scatter-2"),
+        cue("and withdrew", plus(t_hit, 12), "patterson", "retreat")],
+    "Half past eight": [cue("had stopped", D(8, "08:30"), "carroll", "line")],
+    "Gubbins recalled": [cue("rocket from Gubbins", sound="a signal rocket across the river, far off"), cue("ordered Gubbins back", D(8, "10:30"), "r85", "column")],
+    "Back to camp": [cue("went back to its camp", plus(NIGHT, 4), "r21", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

@@ -16,6 +16,12 @@
    "seconds": 10.33,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "surrounded Villeré's house",
+     "s": 5.24
+    }
    ]
   },
   {
@@ -33,6 +39,20 @@
     0,
     2.11,
     16.49
+   ],
+   "cues": [
+    {
+     "at": "marched at five",
+     "s": 2.31
+    },
+    {
+     "at": "reached de la Ronde's",
+     "s": 13.04
+    },
+    {
+     "at": "schooner Carolina",
+     "s": 17.69
+    }
    ]
   },
   {
@@ -40,6 +60,12 @@
    "seconds": 10.24,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "opened upon the British camp",
+     "s": 2.3
+    }
    ]
   },
   {
@@ -49,6 +75,32 @@
     0,
     4.13,
     13.58
+   ],
+   "cues": [
+    {
+     "at": "marines went in",
+     "s": 4.37
+    },
+    {
+     "at": "Seventh and Forty-fourth",
+     "s": 6.86
+    },
+    {
+     "at": "against the British right",
+     "s": 11.63
+    },
+    {
+     "at": "confused clashes",
+     "s": 17.81
+    },
+    {
+     "at": "Twenty-first, newly arrived",
+     "s": 19.98
+    },
+    {
+     "at": "drove Coffee's men back",
+     "s": 21.56
+    }
    ]
   },
   {
@@ -57,6 +109,16 @@
    "marks": [
     0,
     5.79
+   ],
+   "cues": [
+    {
+     "at": "fell back",
+     "s": 2.25
+    },
+    {
+     "at": "came up in the night",
+     "s": 6.6
+    }
    ]
   },
   {
@@ -66,6 +128,12 @@
     0,
     10.81,
     19.22
+   ],
+   "cues": [
+    {
+     "at": "drew back about two miles",
+     "s": 2.09
+    }
    ]
   },
   {
@@ -75,6 +143,12 @@
     0,
     10.93,
     20.64
+   ],
+   "cues": [
+    {
+     "at": "eight batteries were planted",
+     "s": 22.5
+    }
    ]
   },
   {
@@ -82,6 +156,12 @@
    "seconds": 6.57,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "opened upon the Carolina",
+     "s": 2.58
+    }
    ]
   },
   {
@@ -92,6 +172,28 @@
     9.23,
     17.42,
     21.53
+   ],
+   "cues": [
+    {
+     "at": "came on in two columns",
+     "s": 3.95
+    },
+    {
+     "at": "Louisiana fired upwards",
+     "s": 9.41
+    },
+    {
+     "at": "batteries upon the line",
+     "s": 14.45
+    },
+    {
+     "at": "broke the river column",
+     "s": 15.4
+    },
+    {
+     "at": "called the attack off",
+     "s": 22.1
+    }
    ]
   },
   {
@@ -101,6 +203,12 @@
     0,
     13.69,
     17.95
+   ],
+   "cues": [
+    {
+     "at": "British opened from batteries",
+     "s": 2.05
+    }
    ]
   },
   {
@@ -111,6 +219,24 @@
     3.2,
     12.12,
     15.25
+   ],
+   "cues": [
+    {
+     "at": "fire had stopped",
+     "s": 1.76
+    },
+    {
+     "at": "called off the assault",
+     "s": 13.45
+    },
+    {
+     "at": "Patterson's battery opened",
+     "s": 15.48
+    },
+    {
+     "at": "camp moved back",
+     "s": 18.89
+    }
    ]
   },
   {
@@ -120,6 +246,12 @@
     0,
     9.26,
     16.84
+   ],
+   "cues": [
+    {
+     "at": "came with the Seventh",
+     "s": 11.04
+    }
    ]
   },
   {
@@ -135,6 +267,12 @@
    "seconds": 4.41,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "were over",
+     "s": 3.13
+    }
    ]
   },
   {
@@ -153,6 +291,24 @@
    "marks": [
     0,
     5.98
+   ],
+   "cues": [
+    {
+     "at": "signal rocket",
+     "s": 1.69
+    },
+    {
+     "at": "British guns opened",
+     "s": 3.86
+    },
+    {
+     "at": "were fetched",
+     "s": 13.13
+    },
+    {
+     "at": "column was already moving",
+     "s": 14.81
+    }
    ]
   },
   {
@@ -160,6 +316,16 @@
    "seconds": 9.29,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "took the unfinished redoubt",
+     "s": 2.21
+    },
+    {
+     "at": "shot down",
+     "s": 6.4
+    }
    ]
   },
   {
@@ -169,6 +335,24 @@
     0,
     4.85,
     10.6
+   ],
+   "cues": [
+    {
+     "at": "came on",
+     "s": 1.19
+    },
+    {
+     "at": "neared the line",
+     "s": 3.64
+    },
+    {
+     "at": "fired over the mud wall",
+     "s": 7.75
+    },
+    {
+     "at": "slanted across the open field",
+     "s": 12.68
+    }
    ]
   },
   {
@@ -178,6 +362,12 @@
     0,
     4.17,
     8.5
+   ],
+   "cues": [
+    {
+     "at": "columns fell back",
+     "s": 12.23
+    }
    ]
   },
   {
@@ -186,6 +376,20 @@
    "marks": [
     0,
     6.02
+   ],
+   "cues": [
+    {
+     "at": "sent part of the reserve forward",
+     "s": 2.14
+    },
+    {
+     "at": "halted it",
+     "s": 4.57
+    },
+    {
+     "at": "lay down in the stubble",
+     "s": 7.65
+    }
    ]
   },
   {
@@ -196,6 +400,28 @@
     3.47,
     9.29,
     13.02
+   ],
+   "cues": [
+    {
+     "at": "come up the bank",
+     "s": 2.24
+    },
+    {
+     "at": "turned Arnaud's picket",
+     "s": 3.64
+    },
+    {
+     "at": "then Davis's Kentuckians",
+     "s": 5.24
+    },
+    {
+     "at": "Morgan's line broke",
+     "s": 7.5
+    },
+    {
+     "at": "and withdrew",
+     "s": 12.14
+    }
    ]
   },
   {
@@ -205,6 +431,12 @@
     0,
     4.52,
     10.39
+   ],
+   "cues": [
+    {
+     "at": "had stopped",
+     "s": 3.5
+    }
    ]
   },
   {
@@ -214,6 +446,16 @@
     0,
     6.05,
     13.84
+   ],
+   "cues": [
+    {
+     "at": "rocket from Gubbins",
+     "s": 1.4
+    },
+    {
+     "at": "ordered Gubbins back",
+     "s": 11.23
+    }
    ]
   },
   {
@@ -221,6 +463,12 @@
    "seconds": 6.64,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "went back to its camp",
+     "s": 4.44
+    }
    ]
   },
   {

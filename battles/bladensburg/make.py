@@ -302,14 +302,14 @@ for id, t0 in (("pinkney", "10:42"), ("balt_n", "10:44"), ("balt_s", "10:46"), (
     p, h = POST[id]
     route = wash(last(id), P['toll']) + ([] if id in ("pinkney", "balt_s") else geo(P['toll'], (300, 640))[1:])
     move(id, t0, route + [p], h=h)
-for id, t0 in (("ragan", "10:50"), ("schutz", "10:55")):
+for id, t0 in (("ragan", "10:56"), ("schutz", "10:59")):
     p, h = POST[id]
     move(id, t0, wash(last(id), (-96, 314)) + [p], h=h)
 # Burch from the lower bridge, relieved at ten; Laval with Winder. Smith's brigade, Scott, Peter and Barney, who "came up
 # in a trot", enter by the turnpike from 11:40 and take their ground by 12:25, barely before the action (the note's times).
-ARRIVE = [("burch3", "11:05", 6), ("burch2", "11:06", 6), ("laval", "11:25", 8), ("scott", "11:40", 5), ("peter", "11:42", 5), ("dc1", "11:44", 5),
+ARRIVE = [("burch3", "11:05", 6), ("burch2", "11:06", 6), ("laval", "11:25", 8), ("barney", "11:39", 6.5), ("scott", "11:40", 5), ("peter", "11:42", 5), ("dc1", "11:44", 5),
           ("rifles", "11:46", 5), ("dc2", "11:48", 5), ("kramer", "11:50", 5), ("waring", "11:52", 5),
-          ("barney", "11:53", 6), ("miller", "11:55", 6), ("flotilla", "11:57", 5.8)]
+          ("miller", "11:55", 6), ("flotilla", "11:57", 5.8)]
 THIRD = [id for id, *_ in ARRIVE[3:]]
 for id, t0, kmh in ARRIVE:
     p, h = POST[id]
@@ -341,30 +341,31 @@ for id, t0 in ENTER:
 
 # 12:10, the light brigade comes down the Annapolis Road into the town; the battery opens on it in the street
 TOWN_END = (640, 668)  # the east end of the bridge, in the town
-move("r85", "12:08", [(1059, 600), (1045, 699), (723, 705), (700, 690)], h=250, state="column")
+move("r85", "12:12", [(1059, 600), (1045, 699), (723, 705), TOWN_END], h=250, state="column")
 move("lightcos", "12:10", [(1045, 699), (723, 705), (760, 660)], h=250, state="column")
 move("marines", "12:12", [(1045, 699), (800, 690)], h=250, state="column")
 move("rockets", "12:12", [(1045, 699), P['rockets']], h=245, state="line")
 move("ra", "12:14", [(1045, 699), (723, 705), (700, 625)], h=250, state="line")
-at("rockets", "12:24", state="firing"); at("ra", "12:25", state="firing")
+at("rockets", "12:24:10", state="firing"); at("ra", "12:25", state="firing")
 for id in ("balt_n", "balt_s"): at(id, "12:15", state="firing")
 at("pinkney", "12:18", state="firing")
-# the first rush over the bridge is stopped by the battery and the riflemen
-move("r85", "12:19", [TOWN_END, P['bridge']], h=250, state="column", moving="column", kmh=5.8)
-lose("r85", "12:22", 25)
-move("r85", "12:23", [TOWN_END, (700, 690)], h=250, state="line", moving="column", kmh=5.8)
+# the first rush onto the bridge is stopped by the battery and the riflemen; the column halts there and goes again
+SPAN = [TOWN_END, (591, 650), P['bridge'], P['toll']]
+STOP = point(SPAN, 84)
+move("r85", "12:26:50", [STOP], h=250, state="column", moving="column", kmh=5.5)
+lose("r85", "12:27:47", 25)
 # 12:30, after several attempts, Thornton is over (ABT), and a smaller force fords
-move("r85", "12:27", [TOWN_END, P['bridge'], P['toll'], (330, 600)], h=250, state="charge", moving="column", kmh=5.8)
+move("r85", "12:28:05", stretch(SPAN, STOP, P['toll'])[1:] + [(330, 600)], h=250, state="charge", moving="column", kmh=5.5)
 lose("r85", "12:33", 10, state="firing")
 move("lightcos", "12:29", [TOWN_END, P['bridge'], P['toll'], (330, 520)], h=230, state="firing", moving="column", kmh=5.8)
 move("marines", "12:31", [TOWN_END, P['bridge'], P['toll'], (300, 660)], h=270, state="firing", moving="column", kmh=5.8)
 # the first line gives way: the riflemen fall back on the 5th, the Baltimore guns withdraw, one spiked and left
-lose("pinkney", "12:30", 10)
-move("pinkney", "12:33", [(-60, 780)], h=90, state="line", moving="retreat", kmh=5.8)
-lose("balt_s", "12:32", 10)
-move("balt_n", "12:34", geo((300, 640), (-500, 724))[1:], h=90, state="line", moving="retreat", kmh=5.8)
-move("balt_s", "12:33", [(0, 600), (-300, 720)], h=90, state="line", moving="retreat", kmh=5.8)
-move("barn", "12:34", [(-120, 900)], h=90, state="line", moving="retreat", kmh=5.8)
+lose("pinkney", "12:34:30", 10)
+move("pinkney", "12:35", [(-60, 780)], h=90, state="line", moving="retreat", kmh=5.8)
+lose("balt_s", "12:37", 10)
+move("balt_n", "12:37:40", geo((300, 640), (-500, 724))[1:], h=90, state="line", moving="retreat", kmh=5.8)
+move("balt_s", "12:37:30", [(0, 600), (-300, 720)], h=90, state="line", moving="retreat", kmh=5.8)
+move("barn", "12:38", [(-120, 900)], h=90, state="line", moving="retreat", kmh=5.8)
 # the British light troops come on through the orchard
 move("r85", "12:38", [(40, 560)], h=255, state="firing", moving="column")
 move("lightcos", "12:37", [(80, 430)], h=250, state="firing", moving="column")
@@ -379,8 +380,9 @@ move("r44", "12:50", [(60, 990)], h=250, state="line")
 
 # 12:45, Thornton attacks the second line. Winder sends the 5th forward; rockets fly low over Schutz and Ragan and both
 # regiments run; then the 5th, Burch's guns and Laval's horse go too. The right and centre broke first, then the left.
-for id in ("md5", "schutz", "ragan", "burch3", "burch2"): at(id, "12:40", state="firing")
-move("md5", "12:44", [(-110, 800)], h=95, state="firing", moving="line")
+for id in ("md5", "schutz", "ragan"): at(id, "12:40", state="firing")
+for id in ("burch3", "burch2"): at(id, "12:46:30", state="firing")
+move("md5", "12:45:20", [(-110, 800)], h=95, state="firing", moving="line")
 move("r85", "12:45", [(-20, 520)], h=260, state="charge", moving="charge", kmh=5)
 move("lightcos", "12:45", [(-10, 380)], h=255, state="charge", moving="charge", kmh=5)
 lose("schutz", "12:47", 10)
@@ -392,7 +394,7 @@ move("pinkney", "12:53", [(-500, 760)], moving="retreat", kmh=5.8); leave("pinkn
 leave("md5", "12:55", [(-400, 760)] + ROUT_W, moving="rout", kmh=5.8)
 leave("burch3", "12:57", geo((-227, 669), W_EDGE), moving="retreat", kmh=5.8)
 leave("burch2", "12:58", wash((-80, 300), SW_EDGE), moving="retreat", kmh=5.8)
-leave("laval", "13:00", [(-700, 950), (-1200, 800)] + geo((-1171, 594), W_EDGE)[1:], moving="retreat", kmh=5)
+leave("laval", "12:55:40", [(-700, 950), (-1200, 800)] + geo((-1171, 594), W_EDGE)[1:], moving="retreat", kmh=5)
 leave("balt_n", "12:56", ROUT_W, moving="retreat", kmh=5.8)
 leave("balt_s", "12:56", [(-643, 730)] + ROUT_W, moving="retreat", kmh=5.8)
 leave("barn", "12:56", [(-400, 900), (-643, 730)] + ROUT_W, moving="rout", kmh=5.8)
@@ -405,28 +407,28 @@ lose("r4", "12:58", 6)
 # 13:00, Brooke's brigade moves along the Georgetown Pike against the left of the third line (ABT); the 44th leads
 move("r44", "13:00", [(-100, 900), (-227, 669)] + geo((-227, 669), (-945, 639))[1:] + [(-1150, 520), (-1267, 423)], h=150, state="firing")
 # 13:15, Thornton crosses the Tunnicliff bridge at Kramer, who is driven from the woods and falls back on Beall
-move("r85", "13:05", wash((-96, 314), P['tunnicliff']) + [(-470, 70)], h=225, state="charge", moving="column")
+move("r85", "13:07:40", wash((-96, 314), P['tunnicliff']) + [(-470, 70)], h=225, state="charge", moving="column")
 move("marines", "13:02", wash((-96, 314), P['tunnicliff']) + [(-380, 40)], h=210, state="charge", moving="column")
 move("lightcos", "13:03", [(-250, 180), (-300, 60)], h=225, state="firing")
-at("kramer", "13:12", state="firing")
-move("kramer", "13:20", [(-560, -280), (-470, -510)], h=17, state="line", moving="retreat", kmh=5.8)
-move("r4", "13:05", wash((-96, 314), P['tunnicliff'])[:-1] + [(-330, 180)], h=225, state="line")
+at("kramer", "13:14", state="firing")
+move("kramer", "13:15:40", [(-560, -280), (-470, -510)], h=17, state="line", moving="retreat", kmh=5.8)
+move("r4", "13:03", wash((-96, 314), P['tunnicliff'])[:-1] + [(-330, 180)], h=225, state="line")
 
-# Barney's 18-pounder clears the road; the light brigade tries the road three times, then the open field on his right
+# Barney's 18-pounder clears the road; the light brigade tries the road twice, then the open field on his right
 for id in ("barney", "miller", "peter"): at(id, "13:15", state="firing")
 for id in ("flotilla", "dc1", "scott", "rifles"): at(id, "13:17", state="firing")
-move("r85", "13:19", [(-600, -40)], h=230, state="charge", moving="charge", kmh=5)
-lose("r85", "13:22", 15)
-move("r85", "13:23", [(-500, 40)], h=230, state="line", moving="retreat", kmh=5)
-move("r85", "13:26", [(-620, -60)], h=230, state="charge", moving="charge", kmh=5)
-lose("r85", "13:29", 15)
-move("r85", "13:30", [(-520, 20)], h=230, state="firing", moving="retreat", kmh=5)
-move("marines", "13:20", [(-470, -100), (-560, -170)], h=245, state="charge", moving="charge", kmh=5)
-lose("marines", "13:25", 6)
-move("marines", "13:26", [(-470, -110)], h=245, state="firing", moving="retreat", kmh=5)
-move("flotilla", "13:27", [ahead(POST["flotilla"][0], POST["flotilla"][1], 90)], h=POST["flotilla"][1], state="charge", moving="charge", kmh=5)
-lose("flotilla", "13:30", 10)
-move("flotilla", "13:31", [POST["flotilla"][0]], h=POST["flotilla"][1], state="firing", moving="retreat", kmh=5)
+move("r85", "13:17", [(-600, -40)], h=230, state="charge", moving="charge", kmh=5)
+lose("r85", "13:19:10", 15)
+move("r85", "13:19:15", [(-545, 15)], h=230, state="line", moving="retreat", kmh=5)
+move("r85", "13:20:15", [(-610, -50)], h=230, state="charge", moving="charge", kmh=5)
+lose("r85", "13:21:25", 15)
+move("r85", "13:21:30", [(-520, 20)], h=230, state="firing", moving="retreat", kmh=5)
+move("marines", "13:21", [(-470, -100), (-560, -170)], h=245, state="charge", moving="charge", kmh=5)
+lose("marines", "13:24:30", 6)
+move("marines", "13:25", [(-470, -110)], h=245, state="firing", moving="retreat", kmh=5)
+move("flotilla", "13:24", [ahead(POST["flotilla"][0], POST["flotilla"][1], 90)], h=POST["flotilla"][1], state="charge", moving="charge", kmh=5)
+lose("flotilla", "13:26", 10)
+move("flotilla", "13:26:30", [POST["flotilla"][0]], h=POST["flotilla"][1], state="firing", moving="retreat", kmh=5)
 
 # 13:30, Winder orders the third line back; only Smith's and Scott's men get the order (ABT). Barney's ammunition
 # carts go off without notice. The 44th comes in on the left of the line.
@@ -440,23 +442,23 @@ lose("r4", "13:40", 40)
 
 # 13:45, two or three hundred of the enemy go up the hill at Beall, who gives way after a shot or two
 move("lightcos", "13:32", [(-150, -100), (-300, -330)], h=270, state="firing", moving="column")
-at("beall", "13:47", state="firing")
-leave("beall", "13:50", [(-750, -700)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
-leave("kramer", "13:51", [(-800, -720)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
-move("lightcos", "13:52", [(-520, -400)], h=290, state="firing")
+move("lightcos", "13:45:10", [(-440, -380)], h=290, state="firing", moving="line")
+at("beall", "13:45:30", state="firing")
+leave("beall", "13:46:40", [(-750, -700)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
+leave("kramer", "13:47:30", [(-800, -720)] + wash((-1474, -822), SW_EDGE)[1:], moving="rout", kmh=5.8)
 lose("lightcos", "13:56", 15)
 
 # 14:00, Thornton's brigade, now under Ross, comes at Barney twice more and turns his right; the 4th and 44th close on
 # his left. Out of ammunition and shot in the thigh, Barney orders his men off, is left, and is taken.
-move("r85", "13:55", [(-700, -150)], h=230, state="charge", moving="charge", kmh=5)
+move("r85", "13:55:20", [(-700, -150)], h=230, state="charge", moving="charge", kmh=5)
 move("r4", "13:56", [(-830, -50)], h=200, state="charge", moving="charge", kmh=5)
 move("r44", "13:52", [(-1000, -130)], h=120, state="firing", moving="line")
-lose("r85", "14:00", 14); lose("r4", "14:00", 41); lose("r44", "14:00", 34); lose("lightcos", "14:00", 0)
+move("lightcos", "13:57", [(-700, -330)], h=300, state="line", moving="charge", kmh=5)
+lose("r85", "14:00", 14); lose("r4", "14:00", 41); lose("r44", "14:00", 34)
 lose("barney", "13:58", 10); lose("miller", "13:58", 10)
 # the gun crews left at the guns are taken with them: prisoners, not fallen, so their strength stays
-at("barney", "14:02", state="surrender"); at("miller", "14:02", state="surrender")
-leave("flotilla", "14:03", wash((-822, -227), SW_EDGE), moving="retreat", kmh=5)
-move("lightcos", "14:02", [(-700, -330)], h=300, state="line")
+leave("flotilla", "13:59:30", wash((-822, -227), SW_EDGE), moving="retreat", kmh=5)
+at("barney", "14:00", state="surrender"); at("miller", "14:00", state="surrender")
 
 # ---- after: two hours' rest, the rear brigade comes up, then the march on Washington ----
 # Cockburn gives the army "about two hours rest". The order of march to the city is inferred: the 3rd Brigade, which
@@ -522,7 +524,7 @@ assert drawn("american") == 70, (drawn("american"), "the outcome says seventy dr
 # where it gives one; the American statements put the opening at half past twelve or one and the end about two.
 CHAPTERS = [
     ("10:00", "The morning of the 24th", "Ross's army, about 4,500 men, landed at Benedict on the Patuxent on the 19th and 20th and has marched by Nottingham and Upper Marlborough; at daylight it moves on Bladensburg. Brig. Gen. William Winder's army fell back into Washington over the lower Eastern Branch bridge last night. Brig. Gen. Tobias Stansbury's Maryland brigade gave up Lowndes Hill and crossed the bridge at Bladensburg about half past three, and halted at daylight near a brickyard about a mile and a half out, here on the Washington road; it is not the brickyard on the heights. About ten, Winder learns the British have turned the head of their column toward Bladensburg. Bladensburg is on the road to Washington. The question is whether Winder's army, most of it militia, can hold the bridge and the heights behind it.", (-700, -200), 4800, 300, "about 10 AM"),
-    ("10:50", "Stansbury goes back", "Winder's positive orders turn Stansbury round, and his men retrace their steps. About eleven the 5th Maryland countermarches and forms in the orchard on the west side of the bridge. Pinkney's riflemen and two Baltimore gun companies, six 6-pounders, go on to the battery by the bridge; Schutz's and Ragan's Baltimore County regiments form about 230 yards above the orchard.", (-400, 0), 3000, 120, "about 11 AM"),
+    ("10:38", "Stansbury goes back", "Winder's positive orders turn Stansbury round, and his men retrace their steps. About eleven the 5th Maryland countermarches and forms in the orchard on the west side of the bridge. Pinkney's riflemen and two Baltimore gun companies, six 6-pounders, go on to the battery by the bridge; Schutz's and Ragan's Baltimore County regiments form about 230 yards above the orchard.", (-400, 0), 3000, 120, "about 11 AM"),
     ("11:55", "The third line", "Smith's District brigade, Scott's regulars and Peter's six guns come up the turnpike from the city in the heat, and Barney's flotillamen after them at a trot; they barely reach the ground before the action. Over the next half hour Smith takes ground on the heights at the District line, behind Stansbury: Scott on the left, Magruder's regiment with Peter's battery, Brent's in reserve, Kramer's battalion forward in the woods by the creek. Barney plants his two 18-pounders in the road, with Miller's marines and three 12-pounders on his right. Monroe has moved the 5th from the orchard to the left of Stansbury's line.", (-1200, -450), 2900, 60, None),
     ("12:02", "Lowndes Hill", "About noon the British are seen coming by the River Road and halt on the heights beyond the town, by the American report for about twenty minutes. Ross watches from Lowndes Hill behind Bostwick House. Winder reaches the bridge as Beall's Annapolis militia, about seven or eight hundred, come into Bladensburg by another road; they cross the bridge about half an hour before the action and are sent to Veitch's Hill, on the right of the turnpike.", (900, 450), 2200, 60, "about noon"),
     ("12:10", "Into the town", "Thornton's light brigade, the 85th and the light companies of the army, comes down the street toward the bridge, and the battery opens on it. Brooke's brigade, the 4th and the 44th, follows into the town. Cockburn found the Americans drawn up in force on a rising ground beyond the town.", (750, 620), 1700, 20, None),
@@ -531,7 +533,7 @@ CHAPTERS = [
     ("12:44", "Rockets and the second line", "At a quarter to one Thornton attacks the second line. Winder sends the 5th forward to sustain the artillery, and Burch's guns fire. The rockets come lower over Schutz's and Ragan's regiments, and a universal flight of the two regiments follows. The right and centre break first.", (-100, 620), 1300, 10, "a quarter to 1"),
     ("12:54", "Down the Georgetown road", "The 5th, left alone, falls back and breaks, sweeping Laval's horse with it. Burch is ordered to limber and retreat. Stansbury's men go off to the right on the Georgetown road toward Montgomery Court House.", (-650, 680), 2000, 20, None),
     ("13:00", "Brooke on the left", "At one, Brooke's 2nd Brigade moves along the Georgetown Pike to come at the left of the third line, the 44th leading; the 4th presses down the turnpike against the American right.", (-650, 550), 2000, 20, "1 PM"),
-    ("13:12", "The Tunnicliff bridge", "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road and halts in front of Barney's battery, and an 18-pounder clears the road. Two more attempts fail. An attempt on his right, across an open field, meets the 12-pounders, Miller's marines and the flotillamen, and Barney's men counterattack. Thornton is badly wounded.", (-550, 0), 1300, 10, "a quarter past 1"),
+    ("13:14", "The Tunnicliff bridge", "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road and halts in front of Barney's battery, and an 18-pounder clears the road. Two more attempts fail. An attempt on his right, across an open field, meets the 12-pounders, Miller's marines and the flotillamen, and Barney's men counterattack. Thornton is badly wounded.", (-550, 0), 1300, 10, "a quarter past 1"),
     ("13:29", "Winder's order", "At half past one Winder orders the third line back; only Smith's and Scott's men on the left receive it, and they fall back toward Washington. Barney's ammunition train leaves without notice, which will leave his guns out of ammunition.", (-900, -100), 1800, 20, "half past 1"),
     ("13:45", "Veitch's Hill", "Two or three hundred of the enemy push up the hill toward Beall's men, who retire after a shot or two, Barney wrote. Kramer's men go with them.", (-550, -380), 1300, 10, None),
     ("13:55", "Barney taken", "At two, Thornton's brigade, now under Ross, attacks Barney's position twice, then shifts to the American right flank and drives it back. Out of ammunition and wounded in the thigh, Barney orders the retreat and is left on the field. Ross and Cockburn have his wound dressed and parole him, and he is carried to Bladensburg. The battle has lasted about an hour and a half; by the committee's report it ended about two, or before.", (-780, -170), 1100, 10, "about 2 PM"),
@@ -565,8 +567,60 @@ NARRATION = {
     "On to Washington": "After about two hours' rest, the British army moved upon Washington by the turnpike that Barney had held. Smith's men rallied for a time upon the heights west of the turnpike gate, then fell back by Georgetown; and Winder's army gathered at Montgomery Court House upon the twenty-fifth. Ross reached the city at eight o'clock that night.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it; a sound with no take is on the search list.
+# Moved to the narrator's order, all reconstructed (see sources): Stansbury's chapter to 10:38 and Ragan's and Schutz's
+# start to 10:56 and 10:59; Barney's guns first up the turnpike, at 11:39; Thornton's street march, his rush and halt on
+# the bridge (still over at 12:30); Pinkney's and the Baltimore guns' withdrawal; Burch opening, Laval going; the
+# Tunnicliff chapter to 13:14, Thornton there at a quarter past, and his attempts on Barney, the marines' and the
+# flotillamen's at 13:17 to 13:26; Beall and Kramer at 13:46; the light companies on Barney's right and Barney taken at 14:00.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Stansbury goes back": [cue("turned Stansbury about", "10:40", "md5", "column"), cue("formed in the orchard", "11:11:29", "md5", "line"),
+                            cue("Pinkney's riflemen", "11:20:20", "pinkney", "line"), cue("took post at the battery", "11:27:50", "balt_s", "line"),
+                            cue("formed two hundred and thirty yards", "11:32:47", "schutz", "line")],
+    "The third line": [cue("Scott's regulars came up", "11:56", "scott", "column"), cue("Commodore Barney's flotillamen", "11:58", "flotilla", "column"),
+                       cue("Barney planted his two", "11:59:58", "barney", "line")],
+    "Lowndes Hill": [cue("the British were seen coming", "12:05:30", "r4", "column")],
+    "Into the town": [cue("came down the street", "12:13", "r85", "column"),
+                      cue("battery opened upon it", "12:15", "balt_n", "firing", sound="the Baltimore battery's six-pounders opening", take="flintlock/gun-4.m4a")],
+    "The bridge": [cue("opened from the town", "12:24:10", "rockets", "firing", sound="Congreve rockets launching from the town"),
+                   cue("first rush over the bridge", "12:26:50", "r85", "column"),
+                   cue("stopped by the Baltimore guns", "12:27:45", "r85", "column", sound="the Baltimore guns firing down the bridge", take="flintlock/gun-7.m4a"),
+                   cue("tried it again", "12:28:05", "r85", "column"), cue("the light brigade was over", "12:30", "r85", "column")],
+    "The first line driven": [cue("spread themselves out", "12:34:02", "lightcos", "firing", sound="the light troops' scattered fire", take="flintlock/scatter-3.m4a"),
+                              cue("his riflemen fell back", "12:35", "pinkney", "retreat"), cue("withdrew", "12:37:30", "balt_s", "retreat"),
+                              cue("Forty-fourth crossed at a ford", "12:43", "r44", "column")],
+    "Rockets and the second line": [cue("came on against the second line", "12:45", "r85", "charge"), cue("sent the Fifth forward", "12:45:20", "md5", "line"),
+                                    cue("Burch's guns opened", "12:46:30", "burch3", "firing", sound="Burch's guns opening", take="flintlock/gun-5.m4a"),
+                                    cue("the rockets came lower", "12:47:15", "rockets", "firing", sound="rockets screaming low over the militia's heads"),
+                                    cue("a universal flight", "12:49", "ragan", "rout"), cue("the right and centre", "12:50", "schutz", "rout")],
+    "Down the Georgetown road": [cue("fell back and broke", "12:55", "md5", "rout"), cue("sweeping Laval's horse", "12:55:40", "laval", "retreat"),
+                                 cue("Stansbury's men went off", "12:57", "balt_n", "retreat")],
+    "Brooke on the left": [cue("the Forty-fourth along the Georgetown Pike", "13:01", "r44", "column"), cue("the Fourth down the turnpike", "13:03:15", "r4", "column")],
+    "The Tunnicliff bridge": [cue("crossed the Tunnicliff bridge", "13:14:48", "r85", "column"), cue("drove Kramer's battalion", "13:15:40", "kramer", "retreat"),
+                              cue("came on up the road", "13:17:10", "r85", "charge"),
+                              cue("A single eighteen-pounder", "13:18:30", "barney", "firing", sound="one eighteen-pounder firing down the road", take="flintlock/heavy-1.m4a"),
+                              cue("cleared the road", "13:19:15", "r85", "retreat"), cue("attempts failed", "13:20:15", "r85", "charge"),
+                              cue("tried across an open field", "13:21:10", "marines", "charge"),
+                              cue("met the twelve-pounders", "13:22:30", "miller", "firing", sound="Miller's three twelve-pounders firing", take="flintlock/gun-6.m4a"),
+                              cue("Barney's seamen counterattacked", "13:24", "flotilla", "charge")],
+    "Winder's order": [cue("they fell back toward Washington", "13:31", "scott", "retreat")],
+    "Veitch's Hill": [cue("pushed up Veitch's Hill", "13:45:10", "lightcos", "line"), cue("who retired", "13:46:40", "beall", "rout"),
+                      cue("a shot or two", unit="beall", sound="a shot or two from the militia", take="flintlock/scatter-2.m4a"),
+                      cue("Kramer's men went with them", "13:47:30", "kramer", "rout")],
+    "Barney taken": [cue("came on twice more", "13:55:20", "r85", "charge", sound="musketry as the light brigade comes on", take="flintlock/volley-5.m4a"),
+                     cue("turned the open right flank", "13:57", "lightcos", "charge"), cue("ordered the retreat", "13:59:30", "flotilla", "retreat"),
+                     cue("was left upon the field", "14:00", "barney", "surrender")],
+    "On to Washington": [cue("moved upon Washington", "16:00:30", "r21", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

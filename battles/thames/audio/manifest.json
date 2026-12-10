@@ -20,6 +20,24 @@
     6.26,
     23.9,
     26.96
+   ],
+   "cues": [
+    {
+     "at": "form across the road",
+     "s": 8.28
+    },
+    {
+     "at": "a front line",
+     "s": 11.52
+    },
+    {
+     "at": "a second line",
+     "s": 17.82
+    },
+    {
+     "at": "One six-pounder",
+     "s": 24.08
+    }
    ]
   },
   {
@@ -29,6 +47,24 @@
     0,
     9.35,
     15.23
+   ],
+   "cues": [
+    {
+     "at": "came up first",
+     "s": 2.75
+    },
+    {
+     "at": "regiment formed",
+     "s": 12.01
+    },
+    {
+     "at": "Shelby's Kentucky volunteers",
+     "s": 19.37
+    },
+    {
+     "at": "a detachment of the Twenty-seventh",
+     "s": 21.48
+    }
    ]
   },
   {
@@ -38,6 +74,36 @@
     0,
     17.49,
     21.59
+   ],
+   "cues": [
+    {
+     "at": "Trotter's brigade in front",
+     "s": 3.2
+    },
+    {
+     "at": "King's a hundred and fifty yards",
+     "s": 5.04
+    },
+    {
+     "at": "Chiles's in reserve",
+     "s": 7.68
+    },
+    {
+     "at": "Desha's division bent back",
+     "s": 10.39
+    },
+    {
+     "at": "face the great swamp",
+     "s": 13.71
+    },
+    {
+     "at": "Colonel Paul's regulars",
+     "s": 17.74
+    },
+    {
+     "at": "Major Wood's two six-pounders",
+     "s": 21.15
+    }
    ]
   },
   {
@@ -46,6 +112,12 @@
    "marks": [
     0,
     11.95
+   ],
+   "cues": [
+    {
+     "at": "ordered the mounted regiment",
+     "s": 8.11
+    }
    ]
   },
   {
@@ -57,6 +129,32 @@
     20.54,
     23.43,
     33.89
+   ],
+   "cues": [
+    {
+     "at": "the bugles sounded",
+     "s": 22
+    },
+    {
+     "at": "took a volley",
+     "s": 24.82
+    },
+    {
+     "at": "and a second",
+     "s": 25.7
+    },
+    {
+     "at": "columns got in motion",
+     "s": 27.18
+    },
+    {
+     "at": "went through the front line",
+     "s": 28.68
+    },
+    {
+     "at": "contest in front was over",
+     "s": 36.24
+    }
    ]
   },
   {
@@ -66,6 +164,20 @@
     0,
     4.83,
     13.86
+   ],
+   "cues": [
+    {
+     "at": "rode ahead",
+     "s": 1.46
+    },
+    {
+     "at": "nearly all cut down",
+     "s": 10.16
+    },
+    {
+     "at": "ordered his men to dismount",
+     "s": 14.04
+    }
    ]
   },
   {
@@ -77,6 +189,24 @@
     10.95,
     18.07,
     24.07
+   ],
+   "cues": [
+    {
+     "at": "fired into the rear",
+     "s": 1.7
+    },
+    {
+     "at": "laid down its arms",
+     "s": 5.35
+    },
+    {
+     "at": "The gun upon the road",
+     "s": 7.48
+    },
+    {
+     "at": "got away through the wood",
+     "s": 19.06
+    }
    ]
   },
   {
@@ -86,6 +216,24 @@
     0,
     11.91,
     20.4
+   ],
+   "cues": [
+    {
+     "at": "a fierce fight",
+     "s": 0.98
+    },
+    {
+     "at": "came forward against the angle",
+     "s": 5.62
+    },
+    {
+     "at": "Tecumseh was killed",
+     "s": 11.92
+    },
+    {
+     "at": "gave way into the great swamp",
+     "s": 18.03
+    }
    ]
   },
   {
@@ -95,6 +243,28 @@
     0,
     9.31,
     16.32
+   ],
+   "cues": [
+    {
+     "at": "running fire",
+     "s": 6.96
+    },
+    {
+     "at": "Shelby ordered Simrall's regiment",
+     "s": 9.68
+    },
+    {
+     "at": "King's brigade up",
+     "s": 11.92
+    },
+    {
+     "at": "cut off in the wood",
+     "s": 18.13
+    },
+    {
+     "at": "gave themselves up",
+     "s": 23.25
+    }
    ]
   },
   {
@@ -104,6 +274,12 @@
     0,
     11.13,
     17.25
+   ],
+   "cues": [
+    {
+     "at": "rode after Procter",
+     "s": 2.14
+    }
    ]
   },
   {

@@ -82,35 +82,35 @@
   "name": "Queenston Heights, 13 Oct 1812",
   "date": "1812-10-13",
   "war": "War of 1812",
-  "runtime": 688
+  "runtime": 662
  },
  {
   "id": "thames",
   "name": "The Thames, 5 Oct 1813",
   "date": "1813-10-05",
   "war": "War of 1812",
-  "runtime": 469
+  "runtime": 414
  },
  {
   "id": "horseshoe-bend",
   "name": "Horseshoe Bend, 27 Mar 1814",
   "date": "1814-03-27",
   "war": "War of 1812",
-  "runtime": 459
+  "runtime": 438
  },
  {
   "id": "chippawa",
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",
   "war": "War of 1812",
-  "runtime": 443
+  "runtime": 414
  },
  {
   "id": "lundys-lane",
   "name": "Lundy's Lane, 25 Jul 1814",
   "date": "1814-07-25",
   "war": "War of 1812",
-  "runtime": 747,
+  "runtime": 784,
   "band": true
  },
  {
@@ -118,21 +118,21 @@
   "name": "Bladensburg, 24 Aug 1814",
   "date": "1814-08-24",
   "war": "War of 1812",
-  "runtime": 530
+  "runtime": 513
  },
  {
   "id": "baltimore",
   "name": "Baltimore: North Point, 12–14 Sep 1814",
   "date": "1814-09-12",
   "war": "War of 1812",
-  "runtime": 560
+  "runtime": 537
  },
  {
   "id": "new-orleans",
   "name": "New Orleans, 23 Dec 1814 – 8 Jan 1815",
   "date": "1814-12-23",
   "war": "War of 1812",
-  "runtime": 977
+  "runtime": 948
  },
  {
   "id": "first-manassas",

@@ -200,7 +200,7 @@ DAWN = dict(
     lincoln=((300, -1040), 180), western=((700, -1000), 200),
 )
 for id, (p, h) in DAWN.items(): appear(id, START, p, h=h)
-appear("fenton", "12:00", ROAD_S[0], "column", h=0); appear("sixnations", "12:04", ROAD_S[0], "column", h=0)
+appear("fenton", "12:00", ROAD_S[0], "column", h=0); appear("sixnations", "12:28", ROAD_S[0], "column", h=0)
 
 PACE = 4  # km/h, a column of foot on the road
 def walk(t0, pts, state="column", kmh=PACE):  # keys along a path at a marching pace
@@ -241,11 +241,11 @@ for id in ("lincoln", "western"): at(id, START, state="firing"); at(id, "05:40",
 move("lincoln", "11:50", [(-100, -1090)], 200, "firing"); at("lincoln", "12:12", state="line")
 move("lincoln", "12:15", [(-400, -400), (-500, 450)], 180); move("western", "12:15", [(300, -500), (-200, 200), (-700, 470)], 180)
 # ---- Porter's brigade comes up the road from Buffalo and camps in the rear ----
-move("fenton", "12:00", [(1380, -1700), (750, -1680)], 0); move("sixnations", "12:04", [(1390, -1720), (1000, -1705)], 0)
+move("fenton", "12:00", [(1380, -1700), (750, -1680)], 0); move("sixnations", "12:28", [(1390, -1720), (1000, -1705)], 0)
 
 # ---- half past three: Riall over the King's Bridge in three columns, the King's in advance; the line forms south of
 # the strip of trees by a quarter past four. The light troops go into the woods on the right, Norton far out beyond them.
-for id, t, spot, h in (("r8", "15:28", (320, 500), 180), ("ra6", "15:34", (80, 440), 180), ("royals", "15:36", (200, 440), 180),
+for id, t, spot, h in (("r8", "15:31", (320, 500), 180), ("ra6", "15:34", (80, 440), 180), ("royals", "15:36", (200, 440), 180),
                        ("r100", "15:44", (440, 440), 180), ("ra24", "15:50", (600, 430), 160), ("ld19", "15:54", (540, 490), 180)):
     move(id, t, out_of_works(id) + [(min(spot[0], 300), 620), spot], h)
 move("lights", "15:30", [BRIDGE_N, KB, (-600, 620), (-850, -560)], 180, moving="line", kmh=2.5)
@@ -253,69 +253,69 @@ go("lincoln", "15:50", "16:30", [(-350, -580)], 180, moving="line"); go("western
 go("norton", "15:50", "17:15", out_of_works("norton")[:2] + [(-900, 600), (-1150, 0), (-1000, -800), (-750, -1450)], 60, moving="line")
 
 # ---- four o'clock: Porter takes the volunteers and warriors from the rear of the camp into the woods ----
-go("fenton", "16:00", "16:15", [(-150, -1560), (-450, -1250)]); go("fenton", "16:15", "16:30", [(-450, -720)], 0, "firing", "line")
+go("fenton", "16:00", "16:15", [(-150, -1560), (-450, -1250)]); go("fenton", "16:17", "16:30", [(-450, -720)], 0, "firing", "line")
 go("sixnations", "16:00", "16:20", [(-150, -1640), (-850, -1250)]); go("sixnations", "16:20", "16:30", [(-850, -720)], 0, "firing", "line")
 # ---- half past four: the woods fight. The Western Indians break at the first volleys; the 2nd Lincoln stands about
 # fifteen minutes and is driven; Porter drives them three-quarters of a mile, to the edge of the woods opposite Chippawa ----
 for id in ("lincoln", "lights"): at(id, "16:30", state="firing")
 at("western", "16:30", state="firing"); lose("western", "16:32", 16); go("western", "16:33", "16:47", [(-700, 480)], 180, moving="rout")
-lose("lincoln", "16:34", 14); go("lincoln", "16:35", "16:49", [(-100, 500)], 180, moving="retreat"); lose("lincoln", "16:50", 14)
+lose("lincoln", "16:37", 14); go("lincoln", "16:38", "16:50", [(-100, 500)], 180, moving="retreat"); lose("lincoln", "16:50", 14)
 go("lights", "16:35", "16:50", [(-480, 480)], 180, moving="retreat")
 go("fenton", "16:31", "16:45", [(-250, 300)], 0, "firing", "firing"); go("sixnations", "16:31", "16:45", [(-700, 250)], 0, "firing", "firing")
 # ---- a quarter to five: Porter meets the whole British line in order of battle, and his men break ----
 for id in ("royals", "ra6"): at(id, "16:44", state="firing"); at(id, "16:50", state="line")
-lose("fenton", "16:47", 5); lose("sixnations", "16:47", 13)
-go("fenton", "16:48", "17:12", [(-200, -1300), (100, -1500)], 0, moving="rout"); go("sixnations", "16:48", "17:15", [(-350, -1600)], 0, moving="rout")
+lose("fenton", "16:46", 5); lose("sixnations", "16:46", 13)
+go("fenton", "16:46:30", "17:12", [(-200, -1300), (100, -1500)], 0, moving="rout"); go("sixnations", "16:46:30", "17:15", [(-350, -1600)], 0, moving="rout")
 move("harris", "16:50", [(0, -1480)], 0)  # Harris's dragoons stop the fugitives behind the creek
 
 # ---- Brown sends Scott forward. Towson first, then the brigade up the river road and over the creek bridge under the
 # British guns; it forms line to the left and front along Ussher's lane, the 25th detached into the woods on the left ----
 USSHER = M(*N(1000, -250)); LANE_E, LANE_W = LANE
-move("towson", "16:42", to_bridge(None) + [(980, -190)], 330, "firing", kmh=5.9)
-move("r9", "16:43", to_bridge(None) + [USSHER, (800, -240), (700, -200)], 345, kmh=5.5)
-move("r11", "16:45", to_bridge(None) + [USSHER, (500, -240), (420, -200)], 15, kmh=5.5)
-move("r25", "16:44", to_bridge(None) + [USSHER, LANE_W, (-200, -130)], 50, "firing", kmh=5.9)
-move("ritchie", "16:52", to_bridge(None) + [USSHER, (515, -240), (515, -160)], 0, "firing", kmh=4.5)
-move("hall", "16:53", to_bridge(None) + [USSHER, (560, -240), (560, -160)], 0, "firing", kmh=4.5)
+move("towson", "16:47:30", to_bridge(None) + [(980, -190)], 330, "firing", kmh=5.9)
+move("r9", "16:48", to_bridge(None) + [USSHER, (800, -240), (700, -200)], 345, kmh=5.5)
+move("r11", "16:49", to_bridge(None) + [USSHER, (500, -240), (420, -200)], 15, kmh=5.5)
+move("r25", "16:48:30", to_bridge(None) + [USSHER, LANE_W, (-200, -130)], 50, "firing", kmh=5.9)
+move("ritchie", "16:55", to_bridge(None) + [USSHER, (515, -240), (515, -160)], 0, "firing", kmh=4.5)
+move("hall", "16:56", to_bridge(None) + [USSHER, (560, -240), (560, -160)], 0, "firing", kmh=4.5)
 # the 21st round the woods against the British right rear, wading the creek; it comes out of the woods too late
-go("r21", "16:50", "18:00", [(-250, -1560), (-350, -1300), (-500, -500), (-500, 200), (-380, 380)], 45)
+go("r21", "16:48:30", "18:08", [(-250, -1560), (-350, -1300), (-500, -500), (-500, 200), (-380, 380)], 45)
 
 # ---- the British line comes on, halting to fire; its guns on the river road open on the bridge ----
 move("ra24", "16:48", [(771, 140)], 160, "firing")
 for id, mid, spot in (("royals", (310, 150), (400, -60)), ("r100", (550, 150), (650, -60)), ("ra6", (190, 150), (280, -60))):
-    go(id, "16:52", "17:05", [mid], 180, "firing", "line"); go(id, "17:08", "17:15", [spot], 180, "firing", "line")
+    go(id, "16:52", "17:05", [mid], 180, "firing", "line"); go(id, "17:16", "17:21", [spot], 180, "firing", "line")
 go("r8", "16:55", "17:10", [(300, 200)], 180); go("r8", "17:10", "17:22", [(160, -10)], 225, "firing")
 go("ra24", "17:08", "17:12", [(865, 0)], 160, "firing"); go("ld19", "17:20", "17:30", [(780, 150)], 180)
 go("lincoln", "16:52", "17:12", [(-150, 80)], 200); go("lights", "16:52", "17:12", [(-330, 20)], 180)
 for id in ("lincoln", "lights"): at(id, "17:22", state="firing")
 # ---- the firefight, about twenty-five minutes at seventy paces: the 11th's left wing and the 9th's right thrown
 # forward into an obtuse angle, Towson on the extreme right; he blows up a 24-pounder's limber ----
-for id, y in (("r9", -150), ("r11", -150)): go(id, "17:12", "17:15", [(last(id)[0], y)], carried(id, "h"), "firing", "line")
+for id, y in (("r9", -150), ("r11", -150)): go(id, "17:17", "17:20", [(last(id)[0], y)], carried(id, "h"), "firing", "line")
 lose("r9", "17:22", 55); lose("r11", "17:22", 38); lose("royals", "17:22", 80); lose("r100", "17:22", 80)
-lose("towson", "17:25", 10); lose("ra24", "17:25", 3); lose("r25", "17:30", 76); lose("r8", "17:32", 27)
+lose("towson", "17:25", 10); at("ra24", "17:30:30", state="line", strength=carried("ra24", "strength") - 3); lose("r25", "17:30", 76); lose("r8", "17:32", 27)
 # Riall orders the Royals and the 100th to charge, and withdraws them under a most destructive fire
-for id in ("royals", "r100"): go(id, "17:25", "17:30", [(last(id)[0], last(id)[1] - 25)], 180, "charge", "charge")
-lose("royals", "17:31", 103); lose("r100", "17:31", 123); lose("r9", "17:31", 54); lose("r11", "17:31", 37); lose("ritchie", "17:32", 8); lose("ra6", "17:32", 2)
-go("r11", "17:33", "17:37", [(430, -90)], 15, "charge", "charge")
+for id in ("royals", "r100"): go(id, "17:31:30", "17:32:30", [(last(id)[0], last(id)[1] - 25)], 180, "charge", "charge")
+lose("royals", "17:32:30", 103); lose("r100", "17:32:30", 123); lose("r9", "17:32:30", 54); lose("r11", "17:32:30", 37); lose("ritchie", "17:32", 8); lose("ra6", "17:32", 2)
+go("r11", "17:33:30", "17:37", [(430, -90)], 15, "charge", "charge")
 # ---- the British fall back a quarter of a mile; at the slope down to the Chippawa they break and run for the bridge.
 # The 8th and the 6-pounders cover; the 19th Dragoons save the disabled 24-pounder ----
-go("royals", "17:32", "17:45", [(230, 450)], 180, "retreat", "retreat"); go("r100", "17:33", "17:46", [(470, 460)], 180, "retreat", "retreat")
-go("ra24", "17:33", "17:45", road((865, 0), (655, 361)), 180, "retreat", "retreat"); go("ld19", "17:32", "17:45", [(600, 420)], 180)
-go("ra6", "17:36", "17:48", [(150, 400)], 180, "firing", "retreat"); go("r8", "17:36", "17:50", [(60, 420)], 180, "line", "retreat")
+go("royals", "17:33:15", "17:39:30", [(260, 320)], 180, "retreat", "retreat"); go("r100", "17:33:15", "17:40", [(470, 330)], 180, "retreat", "retreat")
+go("ra24", "17:42", "17:50", road((865, 0), (655, 361)), 180, "retreat", "retreat"); go("ld19", "17:41", "17:47", [(600, 420)], 180)
+go("ra6", "17:35", "17:41", [(150, 400)], 180, "firing", "retreat"); go("r8", "17:35:30", "17:41:30", [(60, 420)], 180, "line", "retreat")
 for id in ("lincoln", "lights"): go(id, "17:36", "17:50", [(-300, 560)] if id == "lincoln" else [(-480, 560)], 180, "retreat", "retreat")
-for id, t in (("royals", "17:46"), ("r100", "17:48"), ("ra24", "17:47"), ("ld19", "17:52"), ("lincoln", "17:52"), ("lights", "17:54"), ("western", "17:50")):
+for id, t in (("royals", "17:39:30"), ("r100", "17:40"), ("ra24", "17:50"), ("ld19", "17:52"), ("lincoln", "17:52"), ("lights", "17:54"), ("western", "17:50")):
     move(id, t, home(id), 150, "line", "rout" if id in ("royals", "r100", "lincoln", "lights", "western") else "column", kmh=5.5 if id != "ld19" else 8)
 move("ra6", "17:56", road((150, 400), KB)[:-1] + [P['tete_de_pont']], 200, "firing")  # into the tête-de-pont, whose guns fire on the pursuit
 move("r8", "18:00", home("r8"), 150)  # the last over
 move("ra6", "18:25", [KB, BRIDGE_N, DAWN["ra6"][0]], 160)
 go("norton", "17:45", "19:00", [(-1000, -800), (-1150, 0), (-900, 600), KB, BRIDGE_N, DAWN["norton"][0]], 150, moving="line")
 # ---- the pursuit to within half gunshot of the batteries; Hall's 12-pounder is dismounted in sight of the Chippawa ----
-go("r9", "17:36", "18:00", [(330, 430)], 315); go("r11", "17:38", "18:00", [(40, 440)], 315); go("r25", "17:36", "18:00", [(-180, 520)], 300)
-go("hall", "17:40", "17:56", [(130, 400)], 300, "firing"); lose("hall", "17:58", 2); at("hall", "18:00", state="line"); at("ritchie", "17:40", state="line")
+go("r9", "17:44", "18:00", [(330, 430)], 315); go("r11", "17:44:30", "18:00", [(40, 440)], 315); go("r25", "17:44", "18:00", [(-180, 520)], 300)
+go("hall", "17:45", "17:56", [(130, 400)], 300, "firing"); lose("hall", "17:58", 2); at("hall", "18:00", state="line"); at("ritchie", "17:40", state="line")
 at("towson", "17:38", state="line")
 
 # ---- about half past six the troops are ordered back; at sunset they reach their camp behind Street's Creek ----
-for id, t in (("r9", "18:38"), ("r11", "18:42"), ("r25", "18:46"), ("hall", "18:50"), ("ritchie", "18:52"), ("towson", "18:54")):
+for id, t in (("r9", "18:34"), ("r11", "18:36"), ("r25", "18:42"), ("hall", "18:46"), ("ritchie", "18:48"), ("towson", "18:50")):
     move(id, t, ([] if id in ("ritchie", "towson") else [LANE_W]) + [LANE_E, CB] + from_bridge(DAWN[id][0]), 0)
 go("r21", "18:40", "19:40", [(-500, -500), (-350, -1300), (-250, -1560), DAWN["r21"][0]], 0)
 for id, p in (("fenton", (750, -1680)), ("sixnations", (1000, -1705)), ("harris", DAWN["harris"][0])): move(id, "18:45", [p], 0)
@@ -358,7 +358,7 @@ CHAPTERS = [
     ("17:00", "Over the bridge", "Riall comes out in order of battle about five, by Brown's report. Scott's brigade reaches the bridge over Street's Creek and is met by fire from nine field guns, by Scott's count. Towson's three guns open before the infantry is formed and take post by the river on the right. The battalions cross and form line to the left and front along Ussher's farm lane, while the 25th goes into the woods on the left. Seeing grey jackets, Riall takes them for 'a body of Buffalo militia'.", [900, -550], 900, 20, "about five o'clock"),
     ("17:15", "Why, these are regulars!", "The Americans advance about 50 metres from the lane. Both lines halt to fire more than once, and close to within sixty or seventy paces by Scott's memoir, 75 metres by the park's panels. Scott throws the 11th's left wing and the 9th's right forward into an obtuse angle, with Towson on the extreme right, while the 25th in the woods checks the British right. The musketry lasts about 25 minutes. Scott's brigade is meeting Riall's regulars in the open field, and holding.", [450, -100], 900, 10, None),
     ("17:30", "The charge", "Towson silences the most effective British battery by blowing up an ammunition wagon, then turns canister on the infantry, now nearly in contact. Riall orders the Royal Scots and the 100th to charge, under a most destructive fire, and withdraws them; the King's moves up on the right.", [450, -30], 900, 10, "after about twenty-five minutes"),
-    ("17:45", "The break", "The whole British line falls back. Where the ground slopes down toward the Chippawa, a quarter of a mile on, it breaks and runs for its works. The 8th and the 6-pounders cover the retreat, and the 19th Light Dragoons save a 24-pounder whose limber was blown up. The Americans pursue to within half gunshot of the batteries, and Hall's 12-pounder is dismounted in sight of the Chippawa.", [-150, 550], 1800, 20, "before six o'clock"),
+    ("17:34", "The break", "The whole British line falls back. Where the ground slopes down toward the Chippawa, a quarter of a mile on, it breaks and runs for its works. The 8th and the 6-pounders cover the retreat, and the 19th Light Dragoons save a 24-pounder whose limber was blown up. The Americans pursue to within half gunshot of the batteries, and Hall's 12-pounder is dismounted in sight of the Chippawa.", [-150, 550], 1800, 20, "before six o'clock"),
     ("18:00", "The thunder-gust", "Over the river the British take up the planks of the bridge, and a building near it is set alight. A thunder-gust and then gentle rain sweep up the river, filling the air with blinding dust. Ripley's 21st comes out of the woods too late. Brown considers forcing the works; the lateness of the hour decides him against it.", [-450, 650], 2000, 60, None),
     ("18:30", "Ordered back", "Around half past six the troops are ordered back to camp. Merritt writes that the men had to lie out all night, every house being filled with the wounded; out of fourteen officers the 100th has only three unhurt.", [100, 250], 1200, 60, "around 6:30 PM"),
     ("19:00", "Back behind the creek", "The army marches back over the creek bridge and reaches its camp at sunset. Gardner's return gives the American loss as 328: 60 killed, 249 wounded and 19 missing. The Montreal return gives the British 515: 148 killed, 321 wounded and 46 missing, of whom the Royal Scots lost 213 and the 100th 204. On the 8th Riall withdraws to Fort George. On 25 July the armies meet again at Lundy's Lane, about 7 km to the north-west.", [900, -1100], 1300, 60, "toward sunset"),
@@ -387,8 +387,52 @@ NARRATION = {
     "Back behind the creek": "The army marched back over the creek bridge, and reached its camp at sunset. The British had lost five hundred and fifteen men by their own return; the Americans three hundred and twenty-eight. Upon the eighth Riall withdrew to Fort George; and upon the twenty-fifth of July the two armies met again, at Lundy's Lane.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. The hours moved to the narrator's order are reconstructed
+# (sources, "Clock times between the recorded ones"): the warriors' arrival at noon, the King's march off, Porter into the
+# woods, the 2nd Lincoln's stand, the rout of Porter's men and Scott's march to the bridge, the British close and the
+# obtuse angle, the blown limber and the charge, the fall-back and break (and with it The break from 17:45 to 17:34), the
+# pursuit, the 21st's arrival and the march back.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Noon": [cue("Porter came up", "12:04", "fenton", "column"), cue("about four hundred Indians", "12:28", "sixnations", "column")],
+    "Riall marches": [cue("Riall marched out", "15:31", "r8", "column"), cue("crossed the King's Bridge", "15:35", "r8", "column"),
+                      cue("three columns", "15:36", "royals", "column")],
+    "Into the woods": [cue("Porter led", "16:17", "fenton", "line"), cue("the Indians into", "16:20", "sixnations", "line")],
+    "The woods fight": [cue("Porter's men met", "16:30:30", "fenton", "firing", sound="musketry in the woods", take="flintlock/scatter-3.m4a"),
+                        cue("and drove them", "16:33", "western", "rout"), cue("Lincoln stood", "16:34", "lincoln", "firing"),
+                        cue("The Pennsylvanians drove them", "16:38", "lincoln", "retreat")],
+    "Porter routed": [cue("the whole British line", "16:45:30", "royals", "firing"), cue("they fled", "16:46:30", "fenton", "rout"),
+                      cue("the heavy firing", "16:47", "royals", "firing", sound="the British line's volleys", take="flintlock/volley-4.m4a"),
+                      cue("Brown ordered Scott forward", "16:48", "r9", "column"), cue("sent Gardner", "16:48:30", "r21", "column")],
+    "Over the bridge": [cue("reached the bridge", "17:00:30", "towson", "column"),
+                        cue("the fire of nine field guns", "17:01:30", "ra24", "firing", sound="the British field guns firing on the bridge", take="flintlock/gun-5.m4a"),
+                        cue("Towson's three guns opened", "17:02:25", "towson", "firing", sound="three American guns opening", take="flintlock/gun-6.m4a"),
+                        cue("battalions crossed under fire", "17:04:30", "r25", "column"), cue("line along Ussher's farm lane", "17:07:55", "r9", "line")],
+    "Why, these are regulars!": [cue("halted to fire", "17:15:20", "royals", "firing", sound="two lines of muskets firing", take="flintlock/volley-5.m4a"),
+                                 cue("closed to within", "17:16", "royals", "line"), cue("threw part", "17:17", "r11", "line"),
+                                 cue("Towson's guns upon", "17:18", "towson", "firing", sound="Towson's guns on the right", take="flintlock/gun-4.m4a"),
+                                 cue("the Twenty-fifth", "17:19", "r25", "firing")],
+    "The charge": [cue("blowing up an ammunition wagon", "17:30:30", "ra24", "line", sound="an ammunition wagon blowing up", take="common/blast-5.m4a"),
+                   cue("turned canister", "17:31", "towson", "firing", sound="canister from three guns", take="flintlock/gun-7.m4a"),
+                   cue("Riall ordered the Royal Scots", "17:31:30", "royals", "charge"),
+                   cue("most destructive fire", "17:32:30", "r9", "firing", sound="American volleys into the charge", take="flintlock/volley-6.m4a"),
+                   cue("he withdrew them", "17:33:15", "royals", "retreat")],
+    "The break": [cue("fell back", "17:35:30", "r8", "retreat"), cue("broke and ran", "17:39:30", "royals", "rout"),
+                  cue("The Eighth and the six-pounders", "17:41", "ra6", "firing", sound="six-pounders covering the retreat", take="flintlock/gun-5.m4a"),
+                  cue("the Nineteenth Light Dragoons saved", "17:42", "ld19", "column", sound="dragoons riding to the gun", take="common/hooves-4.m4a"),
+                  cue("The Americans pursued", "17:44", "r9", "column")],
+    "The thunder-gust": [cue("A thunder-gust", sound="a thunder-gust: thunder and a gust of wind"), cue("Ripley's Twenty-first came out", "18:08", "r21", "line")],
+    "Ordered back": [cue("ordered back", "18:34", "r9", "column")],
+    "Back behind the creek": [cue("over the creek bridge", "19:01:40", "r11", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

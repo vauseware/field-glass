@@ -212,33 +212,33 @@ for id, (u, b) in C_SLOT.items(): mv(id, "10:12", "10:30", slot(P['coffee_line']
 for id in ("dyer", "dyer_bank", "brown"): at(id, "10:36", h=250)
 
 # ---- 10:30 to 12:30: the guns on Gun Hill, two hours of fire with intermissions; the line closes to 300 yards ----
-at("guns", "10:30", state="firing"); lose("guns", "11:30", 6); lose("guns", "12:20", 5); at("guns", "12:30", state="line")
-for id in ("advance", "gordon"): fire(id, "10:30", "10:50")
-for id in ("us39", "bunch", "allison", "mcmurry"): fire(id, "10:31", "10:45")
+at("guns", "10:30:30", state="firing"); lose("guns", "11:30", 6); lose("guns", "12:20", 5); at("guns", "12:30", state="line")
+for id in ("advance", "gordon"): fire(id, "10:33", "10:50")
+for id in ("us39", "bunch", "allison", "mcmurry"): fire(id, "10:33", "10:45")
 for id, (u, b) in LINE1.items(): mv(id, "11:25", "11:35", slot(P['line2'], FACE, u, b), h=FACE)
 for id in ("advance", "gordon", "us39", "bunch", "allison", "mcmurry"): fire(id, "11:45", "12:28")
-for id in RS_WALL: at(id, "10:32", state="firing"); down_to(id, "12:30", 0.9)
+for id in RS_WALL: at(id, "10:34", state="firing"); down_to(id, "12:30", 0.9)
 # Coffee's Indians take the bank round the toe; Hammond's rangers go round to the east bank opposite the upper end of
 # the wall; Bean takes forty men round by the west bank and over to the island
-mv("cherokee", "10:32", "11:00", ((P['bank_w'][0] + P['bank_e'][0]) / 2, -828), h=0)
-mv("cherokee_x", "10:34", "11:00", (-480, -880), h=0)
-mv("russell", "10:34", "11:00", (-430, -890), h=0)
-mv("creeks", "10:36", "11:00", (-120, -805), h=350)
-walk("hammond", "10:32", (100, -900), (450, -500), (430, -100), P['hammond'], kmh=3.6, h=230)
-walk("bean", "10:31", (-900, -800), (-850, -200), (-650, 150), (-470, 230), kmh=4.8, h=90)
-mv("bean", "10:56", "11:04", P['bean_island'], h=90, moving="column")
-fire("hammond", "11:05", "11:20")
+mv("cherokee", "10:32", "11:10", ((P['bank_w'][0] + P['bank_e'][0]) / 2, -828), h=0)
+mv("cherokee_x", "10:34", "11:10", (-480, -880), h=0)
+mv("russell", "10:34", "11:10", (-430, -890), h=0)
+mv("creeks", "10:36", "11:10", (-120, -805), h=350)
+mv("hammond", "10:47", "11:15", (100, -900), (450, -500), (430, -100), P['hammond'], h=230)
+mv("bean", "10:46", "11:08", (-900, -800), (-850, -200), (-650, 150), (-470, 230), h=90)
+mv("bean", "11:12", "11:20", P['bean_island'], h=90, moving="column")
+fire("hammond", "11:20", "11:35")
 
 # ---- 12:00: the Cherokee swim for the canoes and cross; Tohopeka burns ----
 for id in ("cherokee_x", "russell"):
     mv(id, "11:52", "11:58", (P['launch'][0] + (40 if id == "russell" else 0), P['launch'][1] + 10), h=0)
-    mv(id, "12:00", "12:10", (P['landing'][0] + (40 if id == "russell" else 0), P['landing'][1]), h=10, moving="column")
-    mv(id, "12:10", "12:16", (P['tohopeka'][0] + (60 if id == "russell" else 0), P['tohopeka'][1] + 20), h=20, moving="charge", state="firing")
-fire("town", "12:06", "12:14", after="retreat")
+    mv(id, "12:04", "12:07:15", (P['landing'][0] + (40 if id == "russell" else 0), P['landing'][1]), h=10, moving="column")
+    mv(id, "12:07:15", "12:11", (P['tohopeka'][0] + (60 if id == "russell" else 0), P['tohopeka'][1] + 20), h=20, moving="charge", state="firing")
+fire("town", "12:07", "12:14", after="retreat")
 mv("town", "12:14", "12:26", (-300, -380), (-150, -120), h=200, moving="retreat", state="firing", strength=80)
 mv("cherokee_x", "12:17", "12:27", (-358, -361), (-220, -190), h=40, moving="line", state="firing", strength=185)
 mv("russell", "12:17", "12:27", (-300, -400), (-150, -260), h=30, moving="line", state="firing")
-mv("hillabee", "12:18", "12:22", (-60, -60), h=220, state="firing")
+mv("hillabee", "12:12", "12:14", (-60, -60), h=220, state="firing")
 # Coffee posts a third of his men round the bend once the Indians have crossed: Brown on the west bluff, part of
 # Dyer's on the east bank
 walk("brown", "12:15", (-900, -800), P['post_bluff'], kmh=6, h=80)
@@ -246,43 +246,48 @@ walk("dyer_bank", "12:15", (100, -900), (400, -600), P['post_east'], kmh=6, h=27
 
 # ---- 12:30: the storm. Eight minutes muzzle to muzzle at the port-holes, then over the works ----
 W_SLOT = dict(allison=0.14, bunch=0.33, advance=0.46, us39=0.66, mcmurry=0.9, gordon=0.9)
-for id, f in W_SLOT.items(): mv(id, "12:30", "12:34", WALL(f, 14 + (30 if id == "gordon" else 0)), h=FACE, moving="charge", state="firing")
+def gap(id): return 30 if id == "gordon" else 0
+for id, f in W_SLOT.items(): mv(id, "12:30:30", "12:33:30", WALL(f, 14 + gap(id)), h=FACE, moving="charge", state="firing")
 lose("us39", "12:38", 40); lose("allison", "12:38", 6); lose("bunch", "12:38", 6); lose("mcmurry", "12:38", 5)
-for id, f in W_SLOT.items(): mv(id, "12:40", "12:50", WALL(f, -100 + (30 if id == "gordon" else 0)), h=FACE, moving="charge", state="line", **({"strength": strength("us39") - 32} if id == "us39" else {}))
+# Over the wall, and hand to hand with the Red Sticks behind it until they break
+for id, f in W_SLOT.items(): mv(id, "12:41:30", "12:43", WALL(f, -8 + gap(id)), h=FACE, moving="charge", state="firing")
 mv("cheatham", "12:36", "12:50", WALL(0.5, 60), h=FACE)
 mv("copeland", "12:40", "12:58", WALL(0.75, 40), h=FACE)
 # The Red Sticks leave the wall and go down the peninsula into the brush and timber, and to the banks
 RS_BACK = dict(oakchaya=(-150, -20), newyaucau=(-220, -110), oakfuskee=(-110, -160), eufaula=(10, -150), fishponds=(70, -80), hillabee=(-150, -200), town=(-260, -300))
-for id, p in RS_BACK.items(): mv(id, "12:40", "12:52", p, h=FACE, moving="retreat", state="rout", strength=round(strength(id) * 0.85))
-fire("cherokee_x", "12:40", "13:00"); fire("russell", "12:40", "13:00")
+for id, p in RS_BACK.items(): mv(id, "12:46", "12:49", p, h=FACE, moving="retreat", state="rout", strength=round(strength(id) * 0.85))
+for id, f in W_SLOT.items(): mv(id, "12:47", "12:55", WALL(f, -100 + gap(id)), h=FACE, moving="charge", state="line", **({"strength": strength("us39") - 32} if id == "us39" else {}))
+fire("cherokee_x", "12:40", "13:04"); fire("russell", "12:40", "13:04")
 
 # ---- 13:00 to 15:30: down the peninsula to the banks. Not one would ask for quarter; those who swam were shot from
 # the island and both shores ----
 RS_BANK = dict(oakchaya=(-200, 30), newyaucau=P['last_stand'], oakfuskee=(-600, -450), eufaula=(80, -250), fishponds=(170, -30), hillabee=(-300, -650), town=(-350, -690))
 for id, p in RS_BANK.items():
-    mv(id, "13:00", "14:00", p, h=heading(RS_BACK[id], p), moving="rout", state="line", strength=round(BASE[id][6] * 0.5))
+    mv(id, "12:53", "14:03", p, h=heading(RS_BACK[id], p), moving="rout", state="line", strength=round(BASE[id][6] * 0.5))
     down_to(id, "15:30", 0.66 if id == "newyaucau" else 0.33)
-mv("us39", "13:00", "14:00", (-150, -180), moving="line", h=215); mv("us39", "14:00", "15:00", (-358, -361), moving="line", h=230)
-mv("bunch", "13:00", "14:00", (-60, -140), moving="line", h=215); mv("bunch", "14:00", "15:00", (-250, -480), moving="line", h=220, strength=strength("bunch") - 9)
+mv("us39", "12:58", "14:00", (-150, -180), moving="line", h=215); mv("us39", "14:00", "15:00", (-358, -361), moving="line", h=230)
+mv("bunch", "12:58", "14:00", (-60, -140), moving="line", h=215); mv("bunch", "14:00", "15:00", (-250, -480), moving="line", h=220, strength=strength("bunch") - 9)
 mv("advance", "13:02", "14:00", (-40, -240), moving="line", h=210); mv("advance", "14:00", "15:00", (-200, -560), moving="line", h=215)
-mv("allison", "13:00", "14:00", (-180, 20), moving="line", h=230); mv("allison", "14:00", "15:00", (-330, -60), moving="line", h=230, strength=strength("allison") - 9)
-mv("mcmurry", "13:00", "14:00", (90, -120), moving="line", h=200); mv("mcmurry", "14:00", "15:00", (20, -300), moving="line", h=200, strength=strength("mcmurry") - 7)
-mv("gordon", "13:00", "13:50", (130, -20), moving="line", h=190); mv("gordon", "14:00", "15:00", (-50, -420), moving="line", h=210)
+mv("allison", "12:58", "14:00", (-180, 20), moving="line", h=230); mv("allison", "14:00", "15:00", (-330, -60), moving="line", h=230, strength=strength("allison") - 9)
+mv("mcmurry", "12:58", "14:00", (90, -120), moving="line", h=200); mv("mcmurry", "14:00", "15:00", (20, -300), moving="line", h=200, strength=strength("mcmurry") - 7)
+mv("gordon", "12:58", "13:50", (130, -20), moving="line", h=190); mv("gordon", "14:00", "15:00", (-50, -420), moving="line", h=210)
 mv("copeland", "13:05", "14:15", (40, -200), moving="line", h=210); mv("copeland", "14:15", "15:30", (-150, -550), moving="line", h=220, strength=strength("copeland") - 8)
-mv("cherokee_x", "13:05", "14:00", (-300, -330), moving="line", h=200); mv("cherokee_x", "14:00", "15:30", (-420, -560), moving="line", h=210, strength=BASE["cherokee_x"][6] - 54)
-mv("russell", "13:05", "14:00", (-180, -420), moving="line", h=200); mv("russell", "14:00", "15:30", (-250, -620), moving="line", h=200)
-for id in ("cherokee", "creeks", "bean", "hammond", "brown", "dyer_bank"): fire(id, "12:50", "15:30")
+mv("cherokee_x", "13:04", "14:00", (-300, -330), moving="line", h=200); mv("cherokee_x", "14:00", "15:30", (-420, -560), moving="line", h=210, strength=BASE["cherokee_x"][6] - 54)
+mv("russell", "13:04", "14:00", (-180, -420), moving="line", h=200); mv("russell", "14:00", "15:30", (-250, -620), moving="line", h=200)
+for id in ("cherokee", "creeks", "brown", "dyer_bank"): fire(id, "12:50", "15:30")
+# Bean's men and Hammond's rangers fire on those who take to the water
+fire("bean", "14:12", "15:30"); fire("hammond", "14:16", "15:30")
 lose("creeks", "15:30", 16)
 
 # ---- 15:30 to 18:15: the last stand under the bluff. The flag is fired on; a gun is brought up to little effect;
 # torches are thrown down the steeps and the brush burns. The firing goes on until darkness [CLR p.24; J-BLO]: the last
 # party and the two units at the bluff fire until 18:15, and all is quiet by 18:45 ----
-at("newyaucau", "15:32", state="firing")
+at("newyaucau", "15:35", state="firing")
 mv("allison", "15:30", "15:40", (-360, -70), h=225, state="firing")
 mv("us39", "15:30", "15:45", (-420, -320), h=355, state="firing")
-walk("guns", "15:35", (-120, 120), (-260, -40), kmh=2.5, h=230, state="line"); fire("guns", "16:10", "16:35")
+walk("guns", "15:58", (-120, 120), (-260, -40), kmh=2.5, h=230, state="line"); fire("guns", "16:10", "16:35")
 down_to("newyaucau", "16:45", 0.4); down_to("newyaucau", "18:00", 0.13)
-for id in ("newyaucau", "allison", "us39"): at(id, "18:15", state="line")
+for id in ("newyaucau", "allison", "us39"): at(id, "18:24", state="line")
 down_to("newyaucau", "18:30", 0)
 for id in RS_BANK:
     if id != "newyaucau": down_to(id, "18:30", 0)
@@ -300,8 +305,8 @@ for id, p in JOIN.items():
     walk(id, plus(arr, 1), p, kmh=4, h=200)
 
 # The Cherokee set fire to some of the town's buildings; at dusk torches are thrown down the steeps onto the last party
-features += [dict(type="smoke", at=list(P['tohopeka']), rate=6, spread=150, **{"from": "12:12", "until": "15:00"}),
-             dict(type="smoke", at=list(P['last_stand']), rate=4, spread=80, **{"from": "17:40", "until": "18:50"})]
+features += [dict(type="smoke", at=list(P['tohopeka']), rate=6, spread=150, **{"from": "12:08:30", "until": "15:00"}),
+             dict(type="smoke", at=list(P['last_stand']), rate=4, spread=80, **{"from": "18:17", "until": "18:50"})]
 
 # ---- assemble ----
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
@@ -332,7 +337,7 @@ CHAPTERS = [
     ("11:00", "The bend is closed", "Coffee closes the bend from outside. The Cherokee regiment, about 500 under Colonel Gideon Morgan and its chief, Colonel Richard Brown, and 100 Lower Creeks under Major William McIntosh line the south bank round the toe. Captain Hammond's rangers take post on the far bank opposite the upper end of the wall. Lieutenant Bean takes forty men to the island below, to keep the Red Sticks from taking refuge there. In the bend Jackson's line closes from 400 to about 300 yards, and the guns keep firing. The river behind the town is now shut.", [-150, -450], 2400, 60, None),
     ("12:00", "The Cherokee cross", "The cannon fire grows general and heavy, and it stirs the Indians on the bank. Three Cherokee, led by Tuq-qua, The Whale, swim over first for the canoes that lie on the far shore in considerable numbers, and bring them back. More Cherokee and part of Russell's spies embark and land in the bend; Morgan and Captain Kerr are among the first over. They go into the village and drive the Red Sticks up from the river toward the wall, set fire to some of the buildings, and open a spirited fire on the back of the breastwork. They are too few to carry it. Coffee posts about a third of his mounted men round the bend in their place. The park puts the crossing at noon; no report gives the clock.", [-380, -520], 1000, 20, None),
     ("12:30", "The storm", "Jackson decides to take the works by storm. His men have waited impatiently for the order and hail it with cheers; a drum roll sends them forward. The 39th, led by Colonel Williams and Major Montgomery, goes at the centre with the advance guard. Bunch's companies are on the right, and Gordon's spies and McMurry's company on the left. For a few minutes they fight muzzle to muzzle through the port-holes, and many of the Red Sticks' balls are welded to the bayonets. Montgomery leaps onto the wall, calls on his men to follow, and falls dead with a bullet in his head. Third Lieutenant Sam Houston takes a barbed arrow in the thigh. Then the troops are over. The park gives the time; no report does, and Carroll's map notes would put it about an hour later.", [40, 170], 700, 12, "about 12:30"),
-    ("13:00", "Over the wall", "The Red Sticks leave the wall. Some hide in the brush and timber that lie thick over the peninsula; others leap down the banks and hide along the cliffs. The heaviest fighting moves to the high ground in the middle of the peninsula as the Cherokee come up from the burning town. Not one, Lossing writes, asks for quarter. The 39th has lost 17 killed and 55 wounded by Jackson's return, among them Lieutenants Moulton and Somerville killed.", [-150, -150], 1300, 30, None),
+    ("12:45", "Over the wall","The Red Sticks leave the wall. Some hide in the brush and timber that lie thick over the peninsula; others leap down the banks and hide along the cliffs. The heaviest fighting moves to the high ground in the middle of the peninsula as the Cherokee come up from the burning town. Not one, Lossing writes, asks for quarter. The 39th has lost 17 killed and 55 wounded by Jackson's return, among them Lieutenants Moulton and Somerville killed.", [-150, -150], 1300, 30, None),
     ("14:00", "The river", "The Red Sticks try to cross the river at every point of the bend, and, Coffee writes, not one escapes. Those who swim for the island are sunk by Bean's men before they reach its bank. Hammond's rangers on the far shore kill a large share of those later found dead under the bank; Quartermaster Haskell fires at least fifty rounds with them. Coffee puts the Red Sticks buried under the water at 250 to 300.", [-200, -250], 2000, 60, None),
     ("15:30", "Under the bluff", "The heaviest fighting ends about half past three, by the park's account, but the firing goes on until dark. A good number have taken refuge under the river bluffs. Jackson sends the interpreter forward with a flag; he is fired on and badly wounded in the breast. A cannon is brought up, to little effect. Jackson calls for volunteers, and Houston is the first to step out; he takes two bullets in the shoulder. The record does not fix the place: this replay puts it under the west bluff, within 300 m.", [-360, -150], 900, 120, "around 3:30"),
     ("18:15", "Darkness", "Lighted torches are thrown down the steeps and the brush catches. The battle, Jackson writes, went on with severity for about five hours, until the darkness of the night suspended it; 'it was dark before we finished killing them,' he tells his wife. The sun sets at 6:16. Menawa, wounded seven times, lies among the dead and gets away by canoe after dark.", [-330, -150], 1200, 60, "sunset, about 6:15"),
@@ -360,8 +365,49 @@ NARRATION = {
     "The count": "Officers counted five hundred and fifty-seven Red Sticks dead upon the peninsula, and Coffee put two hundred and fifty to three hundred more in the river. About three hundred and fifty women and children were taken. Upon the ninth of August the Treaty of Fort Jackson ended the Creek War; and the Creeks ceded over twenty million acres.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed (see sources): the line's and the Red Sticks' first fire (10:33,
+# 10:34); the Indians on the bank (11:10), Hammond (11:15) and Bean (11:20); the crossing (12:04 to 12:11), Hillabee
+# turning (12:14) and the town's smoke; the storm's start (12:30:30), going over (12:41:30) and the flight from the wall
+# (12:46), with "Over the wall" from 13:00 to 12:45; the bank fire of Bean and Hammond (14:12, 14:16); the last party's
+# fire (15:35) and the gun's walk (15:58); the torches (18:17) and the end of the firing (18:24). The guns open at
+# 10:30:30, inside Jackson's "half past ten".
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Jackson at the neck": [cue("formed his line", "10:21:03", "mcmurry", "line")],
+    "The guns open": [cue("guns opened", "10:30:30", "guns", "firing", sound="two field guns opening on the wall", take="flintlock/gun-4.m4a"),
+                      cue("the muskets and rifles joined in", "10:33", "us39", "firing", sound="muskets and rifles joining the guns", take="flintlock/volley-4.m4a")],
+    "The bend is closed": [cue("lined the south bank", "11:10", "cherokee", "line"), cue("Hammond's rangers took", "11:15", "hammond", "line"),
+                           cue("Lieutenant Bean took", "11:20", "bean", "line")],
+    "The Cherokee cross": [cue("The cannon fire stirred", sound="the guns firing on the wall", take="flintlock/gun-6.m4a"),
+                           cue("crossed in them", "12:04", "cherokee_x", "column"), cue("went into the village", "12:07:15", "cherokee_x", "charge"),
+                           cue("set fire to some", "12:08:30", "cherokee_x", "charge"),
+                           cue("opened a spirited fire", "12:11", "cherokee_x", "firing", sound="rifles and muskets at the back of the wall", take="flintlock/volley-6.m4a"),
+                           cue("had fighting behind them", "12:14", "hillabee", "firing")],
+    "The storm": [cue("drum roll sent his men forward", "12:30:30", "us39", "charge", sound="a drum roll"),
+                  cue("went at the centre", "12:32", "us39", "charge"),
+                  cue("fought muzzle to muzzle", "12:33:30", "us39", "firing", sound="musketry muzzle to muzzle at the port-holes", take="flintlock/volley-5.m4a"),
+                  cue("Then the troops were over", "12:41:30", "us39", "charge")],
+    "Over the wall": [cue("left the wall", "12:46", "oakfuskee", "retreat"), cue("hid in the brush", "12:49", "oakfuskee", "rout"),
+                      cue("others leapt down the banks", "12:53", "oakfuskee", "rout"), cue("The heaviest fighting moved", "12:58", "us39", "line"),
+                      cue("Cherokee came up", "13:04", "cherokee_x", "line")],
+    "The river": [cue("tried to cross", "14:03", "hillabee", "line"),
+                  cue("sunk by Bean's men", "14:12", "bean", "firing", sound="rifle shots at men in the water", take="flintlock/scatter-2.m4a"),
+                  cue("Hammond's rangers fired", "14:16", "hammond", "firing", sound="the rangers' rifles from the far shore", take="flintlock/volley-7.m4a")],
+    "Under the bluff": [cue("a good number had taken refuge", "15:35", "newyaucau", "firing"),
+                        cue("the firing went on", "15:45", "us39", "firing", sound="scattered musketry at the bluff", take="flintlock/scatter-3.m4a"),
+                        cue("he was fired upon", sound="a shot at the flag", take="flintlock/scatter-1.m4a"),
+                        cue("A cannon was brought up", "16:10", "guns", "firing", sound="a field gun", take="flintlock/gun-5.m4a")],
+    "Darkness": [cue("the brush took fire", "18:17", "newyaucau", "firing"), cue("suspended it", "18:24", "us39", "line")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour, so it must be near the frame's clock
     hh = [n % 12 or 12 for n in (sec(e["t"]) // 3600, sec(e["t"]) // 3600 + 1)]
     num = re.search(r"\d+", e.get("when", ""))

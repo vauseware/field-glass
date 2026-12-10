@@ -16,6 +16,16 @@
    "seconds": 11.61,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "Porter came up",
+     "s": 0.85
+    },
+    {
+     "at": "about four hundred Indians",
+     "s": 5.64
+    }
    ]
   },
   {
@@ -26,6 +36,20 @@
     3.82,
     11.51,
     15.51
+   ],
+   "cues": [
+    {
+     "at": "Riall marched out",
+     "s": 1.23
+    },
+    {
+     "at": "crossed the King's Bridge",
+     "s": 3.98
+    },
+    {
+     "at": "three columns",
+     "s": 5.68
+    }
    ]
   },
   {
@@ -33,6 +57,16 @@
    "seconds": 7.29,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "Porter led",
+     "s": 2.74
+    },
+    {
+     "at": "the Indians into",
+     "s": 4.44
+    }
    ]
   },
   {
@@ -42,6 +76,24 @@
     0,
     7.54,
     16.56
+   ],
+   "cues": [
+    {
+     "at": "Porter's men met",
+     "s": 1.05
+    },
+    {
+     "at": "and drove them",
+     "s": 6.07
+    },
+    {
+     "at": "Lincoln stood",
+     "s": 8.15
+    },
+    {
+     "at": "The Pennsylvanians drove them",
+     "s": 16.6
+    }
    ]
   },
   {
@@ -50,6 +102,28 @@
    "marks": [
     0,
     10.73
+   ],
+   "cues": [
+    {
+     "at": "the whole British line",
+     "s": 3.65
+    },
+    {
+     "at": "they fled",
+     "s": 7.98
+    },
+    {
+     "at": "the heavy firing",
+     "s": 12.31
+    },
+    {
+     "at": "Brown ordered Scott forward",
+     "s": 13.44
+    },
+    {
+     "at": "sent Gardner",
+     "s": 15.37
+    }
    ]
   },
   {
@@ -59,6 +133,28 @@
     0,
     6.71,
     16
+   ],
+   "cues": [
+    {
+     "at": "reached the bridge",
+     "s": 0.86
+    },
+    {
+     "at": "the fire of nine field guns",
+     "s": 3.83
+    },
+    {
+     "at": "Towson's three guns opened",
+     "s": 6.68
+    },
+    {
+     "at": "battalions crossed under fire",
+     "s": 10.87
+    },
+    {
+     "at": "line along Ussher's farm lane",
+     "s": 13.9
+    }
    ]
   },
   {
@@ -69,6 +165,28 @@
     2.03,
     8.65,
     20.08
+   ],
+   "cues": [
+    {
+     "at": "halted to fire",
+     "s": 2.98
+    },
+    {
+     "at": "closed to within",
+     "s": 5.28
+    },
+    {
+     "at": "threw part",
+     "s": 9.31
+    },
+    {
+     "at": "Towson's guns upon",
+     "s": 12.84
+    },
+    {
+     "at": "the Twenty-fifth",
+     "s": 15.75
+    }
    ]
   },
   {
@@ -77,6 +195,28 @@
    "marks": [
     0,
     10.37
+   ],
+   "cues": [
+    {
+     "at": "blowing up an ammunition wagon",
+     "s": 3.16
+    },
+    {
+     "at": "turned canister",
+     "s": 5.94
+    },
+    {
+     "at": "Riall ordered the Royal Scots",
+     "s": 10.4
+    },
+    {
+     "at": "most destructive fire",
+     "s": 15.74
+    },
+    {
+     "at": "he withdrew them",
+     "s": 17.21
+    }
    ]
   },
   {
@@ -86,6 +226,28 @@
     0,
     8.55,
     15.46
+   ],
+   "cues": [
+    {
+     "at": "fell back",
+     "s": 2.11
+    },
+    {
+     "at": "broke and ran",
+     "s": 5.76
+    },
+    {
+     "at": "The Eighth and the six-pounders",
+     "s": 7.75
+    },
+    {
+     "at": "the Nineteenth Light Dragoons saved",
+     "s": 11.53
+    },
+    {
+     "at": "The Americans pursued",
+     "s": 15.28
+    }
    ]
   },
   {
@@ -95,6 +257,16 @@
     0,
     3.66,
     8.87
+   ],
+   "cues": [
+    {
+     "at": "A thunder-gust",
+     "s": 3.64
+    },
+    {
+     "at": "Ripley's Twenty-first came out",
+     "s": 9.12
+    }
    ]
   },
   {
@@ -103,6 +275,12 @@
    "marks": [
     0,
     4.59
+   ],
+   "cues": [
+    {
+     "at": "ordered back",
+     "s": 2.87
+    }
    ]
   },
   {
@@ -112,6 +290,12 @@
     0,
     5.11,
     12.6
+   ],
+   "cues": [
+    {
+     "at": "over the creek bridge",
+     "s": 1.27
+    }
    ]
   }
  ]

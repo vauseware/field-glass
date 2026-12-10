@@ -165,7 +165,7 @@ features = [
     dict(type="camp", poly=CAMP_US, **{"until": D(12, "07:30")}),
     dict(type="camp", poly=CAMP_BR, **{"from": D(12, "18:00"), "until": D(13, "05:30")}),
     dict(type="smoke", at=list(P['haystack']), rate=6, spread=30, **{"from": D(12, "14:35"), "until": D(12, "17:30")}),  # fired by a rocket
-    dict(type="smoke", at=list(P['log_house']), rate=8, spread=25, **{"from": D(12, "14:55"), "until": D(12, "18:00")}),  # fired as Sadtler's men left
+    dict(type="smoke", at=list(P['log_house']), rate=8, spread=25, **{"from": D(12, "14:55:30"), "until": D(12, "18:00")}),  # fired as Sadtler's men left
     dict(name="Methodist Meeting House", at=[P['meeting'][0] - 40, P['meeting'][1] + 70]),
     dict(name="Godly Wood", at=[-1300, 700]),
     dict(name="Cook's Tavern", at=[P['cooks'][0], P['cooks'][1] + 70]),
@@ -313,9 +313,9 @@ for i, id in enumerate(COLUMN):
 # map's skirmish ground, by the Randall monument and Ross's cross. The British advance resumes at one.
 HEATH_AT, AISQ_AT, HDIR = (830, 175), (690, 20), 135
 detach("md5", "heath", D(12, "13:00"), (-700, 690), 105, "column")
-move("heath", D(12, "13:01"), road(FORK, (770, 216)) + [HEATH_AT], h=HDIR, state="firing", kmh=4.5)
+move("heath", D(12, "13:01"), road(FORK, (770, 216)) + [HEATH_AT], h=HDIR, state="firing", kmh=3.25)
 detach("rifles", "aisquith", D(12, "13:00"), ahead(FIRST["rifles"][0], 0, 40), 90, "column")
-move("aisquith", D(12, "13:01"), [(-350, 330), (0, 330), (400, 200), (650, 200), AISQ_AT], h=HDIR, state="skirmish", kmh=4.5)
+move("aisquith", D(12, "13:01"), [(-350, 330), (0, 330), (400, 200), (650, 200), AISQ_AT], h=HDIR, state="skirmish", kmh=2.8)
 move("cavalry", D(12, "13:02"), road(FORK, (600, 275)), h=HDIR, state="line", kmh=6)
 move("lightcos", D(12, "13:00"), [(1157, -200), (1010, -20)], h=315, state="skirmish")
 move("r85", D(12, "13:02"), road(last("r85"), (1157, -200)), h=330, state="column")
@@ -352,41 +352,43 @@ for i, id in enumerate(["lightcos", "r85", "ra", "r4", "r44", "robyns", "seamen"
     else: move(id, t0, road(last(id), post), h=h, state="column")
 
 # ---- half past two: rockets; the 39th and the 51st come up on the left ----
-at("ra", D(12, "14:30"), state="firing")
+at("ra", D(12, "14:30:20"), state="firing")
+# Montgomery's guns open on the right column, then hold their fire for canister range.
+at("montgomery", D(12, "14:31"), state="firing"); at("montgomery", D(12, "14:32:30"), state="line")
 # The 51st is ordered to form at right angles to the line on its left, facing the way the 4th is coming; the order is
 # badly carried out and it crosses the 39th, which is brought up into line on the 27th's left, with two guns beyond it.
 # The 51st stands just south of the pond behind the left, so its right stays dry as it turns to run.
 SECOND = {"md39": line_at((-468, 1249), (-533, 1033), (0, 1100)), "md51": ((-680, 1500), 23), "montgomery2": ((-462, 1334), 70)}
-move("md51", D(12, "14:30"), [SECOND["md51"][0]], h=SECOND["md51"][1], kmh=2.4)
-move("md39", D(12, "14:36"), [SECOND["md39"][0]], h=SECOND["md39"][1], kmh=2.6)
+move("md39", D(12, "14:34"), [SECOND["md39"][0]], h=SECOND["md39"][1], kmh=2.6)
+move("md51", D(12, "14:35"), [SECOND["md51"][0]], h=SECOND["md51"][1], kmh=3.4)
 move("montgomery2", D(12, "14:32"), [(-560, 1000), SECOND["montgomery2"][0]], h=SECOND["montgomery2"][1])
 # The 4th goes round by the hollow ways and the thicket north of the road, by the ABT map's route, to a lodgement close
 # on the American left by a quarter past three.
 R4_LODGE = line_at((-147, 1659), (-75, 1447), (-500, 1100))  # the note's line
-move("r4", D(12, "14:30"), [(640, 140), (364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=2.4)  # first round the head of a branch of Bear Creek
+move("r4", D(12, "14:40:30"), [(640, 140), (364, 772), (152, 1189), R4_LODGE[0]], h=R4_LODGE[1], kmh=3.3)  # first round the head of a branch of Bear Creek
 
 # ---- ten minutes before three: the British line advances ----
 # The right column deploys and comes on against the 39th and 27th; the 51st delivers one random fire and runs, taking
 # part of the 39th's second battalion with it. The left column comes up the road under canister toward the log house,
 # then deploys to its left against the 5th. Sadtler's Yagers leave the log house, which is set on fire.
-at("md51", D(12, "14:50"), state="firing")
+at("md51", D(12, "14:51"), state="firing")
 move("md51", D(12, "14:52"), [(-1000, 1450), (-1437, 1241)] + road((-1437, 1241), (-1818, 1476))[1:] + [(-2060, 1480)], h=120, state="line", moving="rout", kmh=5.5)
 regroup("md39", D(12, "14:52"), carried("md39", "strength") - 100)
 for id in ("md39", "md27", "md5", "montgomery", "montgomery2", "rifles"): at(id, D(12, "14:53"), state="firing")  # not Heath's men, too exhausted to fight in the line
-move("sadtler", D(12, "14:53"), [(-720, 650)], h=96, state="line", moving="retreat")
+move("sadtler", D(12, "14:54:30"), [(-720, 650)], h=96, state="line", moving="retreat")
 LINE = {"r44": ((-330, 1085), 280), "seamen": ((-370, 860), 285), "r85": ((-470, 800), 282), "robyns": ((-400, 165), 285),
         "lightcos": ((-470, 290), 282)}
 for id, (p, h) in LINE.items():  # Robyns's marines round the head of a branch of Bear Creek
-    move(id, D(12, "14:50"), ([(-370, 320)] if id == "robyns" else []) + [p], h=h, state="skirmish" if id == "r85" else "firing", moving="line", kmh=2)
-move("r21", D(12, "14:50"), road(last("r21"), (-430, 650))[1:], h=280, state="column", kmh=3)
+    move(id, D(12, "14:50"), ([(-370, 320)] if id == "robyns" else []) + [p], h=h, state="skirmish" if id == "r85" else "firing", moving="firing" if id == "lightcos" else "line", kmh=2)
+move("r21", D(12, "15:14"), road(last("r21"), (-430, 650))[1:], h=280, state="column", kmh=3)
 move("r21", plus(KEYS["r21"][-1]["t"], 1), [(-450, 590)], h=280, state="firing")
-move("rm2", D(12, "14:55"), road(last("rm2"), (-303, 594))[1:] + [(-430, 345)], h=280, state="firing", kmh=3)
-move("lewis", D(12, "15:00"), road(last("lewis"), (-150, 590)), h=290, state="column", kmh=3)
+move("rm2", D(12, "15:16"), road(last("rm2"), (-303, 594))[1:] + [(-430, 345)], h=280, state="firing", kmh=3)
+move("lewis", D(12, "15:20"), road(last("lewis"), (-150, 590)), h=290, state="column", kmh=3)
 at("r4", D(12, "15:15"), state="firing")
-move("r4", D(12, "15:20"), [(-290, 1310)], h=235, state="firing", moving="line", kmh=2)
+move("r4", D(12, "15:19"), [(-290, 1310)], h=235, state="firing", moving="line", kmh=2)
 # The fire is general from left to right until a quarter to four; the British close to canister range and charge.
 CHARGE = {"r44": (-370, 1110), "seamen": (-440, 870), "r21": (-500, 610), "rm2": (-530, 380), "robyns": (-470, 200), "r4": (-350, 1270), "r85": (-490, 800)}
-for id, p in CHARGE.items(): move(id, D(12, "15:35"), [p], h=carried(id, "h"), state="firing", moving="charge", kmh=3)
+for id, p in CHARGE.items(): move(id, D(12, "15:25" if id in ("r44", "seamen", "robyns", "r85") else "15:35"), [p], h=carried(id, "h"), state="firing", moving="charge", kmh=3)
 
 # ---- a quarter to four: Stricker falls back through the 6th to Cook's Tavern ----
 # His line, now 1,400 strong, with its left exposed, falls back on the reserve, the 5th covering the withdrawal. It falls
@@ -413,9 +415,9 @@ for i, id in enumerate(NIGHT):
     move(id, t0, [NIGHT[id][0]], h=NIGHT[id][1], state="line", moving="line" if id not in ("lewis", "ra") else "column", kmh=2.5)
 
 # ---- 13 September: away to Baltimore at day-break, a guard left at the meeting house ----
-detach("r21", "guard", D(13, "05:29"), (MH[0] + 60, MH[1] - 50), 120)
+detach("r21", "guard", D(13, "05:35"), (MH[0] + 60, MH[1] - 50), 120)
 for i, id in enumerate(COLUMN):
-    t0 = plus(D(13, "05:30"), 4 * i)
+    t0 = plus(D(13, "05:32"), 4 * i)
     move(id, t0, [road(last(id), (-1188, 1140))[0]] + road(last(id), NW_EDGE)[1:], state="column")
     at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
 
@@ -431,8 +433,8 @@ for i, id in enumerate(COLUMN):
     at(id, plus(KEYS[id][-1]["t"], 1), state="hidden")
 
 # ---- losses: Frailey's list by regiment and Debbieg's return by corps, spread over the fighting ----
-for id, n in (("heath", 8), ("aisquith", 2), ("r85", 8)): bleed(id, D(12, "13:22"), D(12, "13:40"), n)
-for id, n in (("md51", 4),): bleed(id, D(12, "14:50"), D(12, "14:52"), n)
+for id, n in (("heath", 8), ("aisquith", 2), ("r85", 8)): bleed(id, D(12, "13:32"), D(12, "13:40"), n)
+for id, n in (("md51", 4),): bleed(id, D(12, "14:51"), D(12, "14:52"), n)
 for id, n in (("md5", 40), ("md27", 51), ("md39", 24), ("rifles", 1), ("montgomery", 10), ("montgomery2", 2),
               ("r21", 92), ("r44", 99), ("seamen", 33), ("r4", 15), ("rm2", 17), ("lewis", 12), ("robyns", 12), ("r85", 24), ("ra", 10)):
     bleed(id, D(12, "14:55"), D(12, "15:45"), n)
@@ -524,8 +526,54 @@ NARRATION = {
     "Away to North Point": "Upon the fifteenth it re-embarked at North Point, \"not leaving a man behind\". It had driven Stricker's brigade from the field, and lost its general in doing so; and it never entered Baltimore.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `t` is "day HH:MM[:SS]", a key of `unit` above: while the line is read, the clock follows the voice to
+# it. `sound` says what is heard, and `take` is the library take that stands in for it until Dave auditions it. The
+# bombardment of Fort McHenry is off the map, so its sounds have no unit and play from the middle of the view.
+# Moved to the narrator's order, all reconstructed (see sources): Heath's and Aisquith's march out, slowed to arrive at
+# about half past one; the 39th's and 51st's moves (14:34, 14:35) and the 4th's flank march (14:40:30); Montgomery's
+# guns opening at 14:31 and holding; the 51st's fire (14:51), Sadtler leaving the log house (14:54:30) and its fire;
+# the left brigade's road march (15:14 on) and the right brigade's charge (15:25); the march of the 13th (05:32, the
+# guard at 05:35). The rockets go from 14:30 to 14:30:20, inside Stricker's half past two.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+F = "flintlock/"
+CUES = {
+    "The column on North Point Road": [cue("halted for an hour", "12 11:57:46", "lightcos", "line")],
+    "Heath goes out": [cue("sent Major Richard Heath", "12 13:00:01", "heath", "column"), cue("and the cavalry", "12 13:02", "cavalry", "column"),
+                       cue("moving again", "12 13:05", "r44", "column")],
+    "Ross falls": [cue("Heath attacked it", "12 13:31:30", "heath", "firing"),
+                   cue("a sharp fire", "12 13:32:51", "aisquith", "skirmish", sound="a sharp fire of muskets and rifles", take=F + "volley-5.m4a"),
+                   cue("shot by a rifleman", unit="aisquith", sound="one rifle shot", take=F + "scatter-1.m4a"),
+                   cue("detachment fell back", "12 13:41", "heath", "retreat")],
+    "The British deploy": [cue("formed line along their front", "12 14:29:13", "r44", "line"), cue("stayed in column", "12 14:29:30", "r21", "column")],
+    "Rockets on the left": [cue("throw rockets", "12 14:30:20", "ra", "firing", sound="Congreve rockets going over"),
+                            cue("guns opened", "12 14:31", "montgomery", "firing", sound="four-pounders opening", take=F + "gun-4.m4a"),
+                            cue("held his fire", "12 14:32:30", "montgomery", "line"),
+                            cue("brought the Thirty-ninth up", "12 14:34", "md39", "column"), cue("ordered the Fifty-first", "12 14:35", "md51", "column")],
+    "The 4th goes round": [cue("round the American left", "12 14:40:30", "r4", "column")],
+    "The line advances": [cue("came on with a severe fire", "12 14:50:30", "lightcos", "firing", sound="the British light troops firing as they come on", take=F + "volley-4.m4a"),
+                          cue("delivered one random fire", "12 14:51", "md51", "firing", sound="one ragged fire from seven hundred militia", take=F + "scatter-3.m4a"),
+                          cue("retreated precipitately", "12 14:52", "md51", "rout"), cue("part of the Thirty-ninth", "12 14:52:01", "md39", "line"),
+                          cue("The rest of the Thirty-ninth", "12 14:53", "md39", "firing"), cue("Sadtler's riflemen left", "12 14:54:30", "sadtler", "retreat"),
+                          cue("set on fire", "12 14:55:30", "sadtler", "retreat", sound="a log house catching fire")],
+    "Canister at the log house": [cue("The fire became general", unit="md27", sound="musketry along both lines", take=F + "volley-6.m4a"),
+                                  cue("poured canister", "12 15:16", "montgomery", "firing", sound="four-pounders firing canister", take=F + "gun-6.m4a"),
+                                  cue("line closed", "12 15:25", "r44", "charge"), cue("pressed the Fifth", "12 15:26:18", "r21", "firing"),
+                                  cue("came in upon the American left", "12 15:28:03", "r4", "firing", sound="the King's Own's volley on the left", take=F + "volley-7.m4a")],
+    "Stricker falls back": [cue("ordered his line back", "12 15:47", "md27", "retreat"), cue("The Fifth covered the withdrawal", "12 15:51", "md5", "retreat")],
+    "Cook's Tavern": [cue("to Cook's Tavern", "12 16:18:43", "md27", "line"), cue("in good order", "12 16:22:53", "md5", "line"),
+                      cue("and stopped", "12 16:31:06", "ra", "line"), cue("Stricker went on", "12 16:45", "cavalry", "column")],
+    "Toward Baltimore": [cue("army advanced again", "13 05:32", "lightcos", "column"), cue("leaving a small guard", "13 05:35:01", "guard", "line"),
+                         cue("five bomb vessels opened", sound="five bomb vessels' mortars opening on Fort McHenry, five miles off", take=F + "heavy-1.m4a")],
+    "Back past the meeting house": [cue("The troops fell back", "14 08:00", "lightcos", "column"),
+                                    cue("the shelling of Fort McHenry", sound="the last shells over Fort McHenry, far off", take=F + "heavy-3.m4a"),
+                                    cue("retired leisurely", "14 08:46:45", "lightcos", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

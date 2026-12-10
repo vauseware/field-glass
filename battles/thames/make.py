@@ -202,10 +202,10 @@ EDGE = (-1400, -823)  # where the road comes in at the west edge
 
 # The British: halted on the road at a quarter to two, the men sitting on logs; formed across it about two.
 # The dragoons and the warriors are first keyed at two, as in the note; it does not say where they were before.
-note_keys("b41", [("13:45", 446, -295, 245, "column"), ("13:58", 446, -295, 245, "column"), ("14:00", 378, -247, 245, "line")])
-note_keys("b41lt", [("13:45", 476, -285, 245, "column"), ("13:58", 476, -285, 245, "column"), ("14:01", 334, -167, 250, "line")])
-note_keys("b41res", [("13:45", 506, -270, 245, "column"), ("14:00", 506, -270, 245, "column"), ("14:03", 530, -211, 240, "line")])
-note_keys("bgun", [("13:45", 633, -112, 230, "column"), ("13:50", 633, -112, 230, "column")]); by_road("bgun", "14:00", (413, -318)); note_keys("bgun", [("14:00", 413, -318, 245, "line")])
+note_keys("b41", [("13:45", 446, -295, 245, "column"), ("14:04", 446, -295, 245, "column"), ("14:06", 378, -247, 245, "line")])
+note_keys("b41lt", [("13:45", 476, -285, 245, "column"), ("14:05", 476, -285, 245, "column"), ("14:08", 334, -167, 250, "line")])
+note_keys("b41res", [("13:45", 506, -270, 245, "column"), ("14:10", 506, -270, 245, "column"), ("14:12", 530, -211, 240, "line")])
+note_keys("bgun", [("13:45", 633, -112, 230, "column"), ("14:06", 633, -112, 230, "column")]); by_road("bgun", "14:14", (413, -318)); note_keys("bgun", [("14:14", 413, -318, 245, "line")])
 note_keys("bdrag", [("14:00", 436, -303, 245, "line")])
 note_keys("itec", [("14:00", 216, -67, 205, "line")])
 note_keys("iosh", [("14:00", -184, 50, 200, "line")])
@@ -217,50 +217,49 @@ for id in ("umr1", "umr2", "ufh", "u27", "utr1", "utr2", "uking", "uchi", "ucal"
 # ---- 13:45 to 16:00: the approach and the deployment ----
 def come_on(id, t_in, t_road, at_road, rest):  # in at the west edge, up the road, then the note's keys
     note_keys(id, [(t_in, *EDGE, 70, "column")]); by_road(id, t_road, at_road); note_keys(id, rest)
-come_on("umr1", "14:20", "14:32", (-234, -481), [("14:36", 106, -310, 65, "line"), ("15:45", 106, -310, 65, "column"), ("15:57", 106, -310, 65, "column")])
-come_on("umr2", "14:22", "14:34", (-234, -481), [("14:38", 16, -345, 65, "line"), ("15:35", 16, -345, 65, "column"), ("15:45", -84, -115, 75, "column"), ("15:58", -84, -115, 75, "column")])
-come_on("u27", "14:40", "15:00", (-234, -481), [("15:08", 136, -450, 70, "column")])
-come_on("utr1", "14:45", "15:05", (-234, -481), [("15:10", -116, -377, 65, "line"), ("15:57", -116, -377, 65, "line")])
-come_on("utr2", "14:50", "15:10", (-234, -481), [("15:17", -179, -241, 65, "line"), ("15:57", -179, -241, 65, "line")])
-come_on("uking", "14:57", "15:17", (-234, -481), [("15:22", -272, -367, 65, "line")])
-come_on("ucal", "15:00", "15:20", (-234, -481), [("15:30", -320, -122, 25, "line")])
-come_on("uall", "15:08", "15:23", (-514, -549), [("15:32", -538, -20, 25, "line")])
-come_on("usim", "15:12", "15:27", (-514, -549), [("15:38", -701, 56, 25, "line")])
-note_keys("uchi", [("15:05", *EDGE, 70, "column")]); by_road("uchi", "15:20", (-514, -549))
-note_keys("uwood", [("15:15", *EDGE, 70, "column")]); by_road("uwood", "15:28", (-654, -585)); note_keys("uwood", [("15:28", -654, -585, 75, "line")])
+come_on("umr1", "14:30", "14:50", (-234, -481), [("14:55", 106, -310, 65, "line"), ("15:49", 106, -310, 65, "column"), ("15:57", 106, -310, 65, "column")])
+come_on("umr2", "14:32", "14:51", (-234, -481), [("14:56", 16, -345, 65, "line"), ("15:50", 16, -345, 65, "column"), ("15:55", -84, -115, 75, "column"), ("15:58", -84, -115, 75, "column")])
+come_on("utr1", "14:57", "15:10", (-234, -481), [("15:12:30", -116, -377, 65, "line"), ("15:57", -116, -377, 65, "line")])
+come_on("u27", "14:58", "15:11", (-234, -481), [("15:28", 136, -450, 70, "column")])
+come_on("utr2", "14:59", "15:12", (-234, -481), [("15:16", -179, -241, 65, "line"), ("15:57", -179, -241, 65, "line")])
+come_on("uking", "15:00", "15:13", (-234, -481), [("15:15", -272, -367, 65, "line")])
+note_keys("uchi", [("15:01", *EDGE, 70, "column")]); by_road("uchi", "15:17", (-514, -549))
+come_on("ucal", "15:02", "15:15", (-234, -481), [("15:21", -320, -122, 25, "line")])
+come_on("uall", "15:04", "15:16", (-514, -549), [("15:25", -538, -20, 25, "line")])
+come_on("usim", "15:06", "15:18", (-514, -549), [("15:30", -701, 56, 25, "line")])
+note_keys("uwood", [("15:18", *EDGE, 70, "column")]); by_road("uwood", "15:32", (-654, -585)); note_keys("uwood", [("15:32", -654, -585, 75, "line")])
 
 # ---- 16:00: the charge on the right; the Forlorn Hope on the left ----
-note_keys("umr1", [("16:00", 186, -280, 70, "column"), ("16:01", 186, -280, 70, "column"), ("16:02", 378, -247, 75, "charge"), ("16:03", 530, -211, 75, "charge", 477),
-                   ("16:05", 546, -225, 245, "firing"), ("16:08", 496, -255, 245, "line")])
-note_keys("b41", [("16:00", 378, -247, 245, "firing"), ("16:01", 378, -247, 245, "firing"), ("16:02", 378, -247, 245, "rout", 125), ("16:03", 476, -245, 245, "rout"), ("16:05", 496, -280, 245, "surrender")])
-note_keys("bgun", [("16:01", 413, -318, 245, "line"), ("16:02", 413, -318, 245, "surrender")])
-note_keys("b41res", [("16:02", 530, -211, 240, "firing"), ("16:03", 530, -211, 240, "firing", 125), ("16:04", 530, -211, 240, "rout")])
-regroup("b41res", "16:04", 75)  # Bullock's party slips away through the wood
-note_keys("b41res", [("16:05", 516, -255, 240, "surrender")])
-note_keys("bbull", [("16:04", 499, -171, 0, "retreat"), ("16:14", 446, 355, 10, "retreat"), ("16:32", 746, 955, 30, "retreat"), ("16:33", 746, 955, 30, "hidden")])
+note_keys("umr1", [("16:00", 186, -280, 70, "column"), ("16:00:52", 334, -255, 75, "charge"), ("16:01:04", 378, -247, 75, "charge"), ("16:01:46", 530, -211, 75, "charge", 477),
+                   ("16:04:20", 546, -225, 245, "firing"), ("16:08", 496, -255, 245, "line")])
+note_keys("b41", [("16:00", 378, -247, 245, "line"), ("16:00:36", 378, -247, 245, "firing"), ("16:01:04", 378, -247, 245, "rout", 125), ("16:02:30", 476, -245, 245, "rout"), ("16:04:50", 496, -280, 245, "surrender")])
+note_keys("bgun", [("16:05", 413, -318, 245, "line"), ("16:05:05", 413, -318, 245, "surrender")])
+note_keys("b41res", [("16:01:20", 530, -211, 240, "firing"), ("16:01:46", 530, -211, 240, "rout", 125), ("16:04:50", 516, -255, 240, "surrender")])
+regroup("b41res", "16:05:58", 75)  # Bullock's party slips away through the wood
+note_keys("bbull", [("16:06", 499, -171, 0, "retreat"), ("16:16", 446, 355, 10, "retreat"), ("16:32", 746, 955, 30, "retreat"), ("16:33", 746, 955, 30, "hidden")])
 note_keys("bdrag", [("16:01", 436, -303, 60, "retreat")]); by_road("bdrag", "16:03", (655, -11), "retreat"); by_road("bdrag", "16:05", (854, 248), "retreat")
 by_road("bdrag", "16:07", (1159, 348), "retreat"); by_road("bdrag", "16:09", (1400, 464), "retreat"); note_keys("bdrag", [("16:10", 1400, 464, 60, "hidden")])
 note_keys("u27", [("16:00", 136, -450, 70, "column"), ("16:05", 396, -340, 70, "column"), ("16:06", 406, -325, 70, "line")])
 note_keys("utr1", [("16:00", -44, -350, 65, "line"), ("16:10", 186, -295, 65, "line"), ("16:20", 366, -255, 65, "line")])
-note_keys("ufh", [("15:57", -24, -100, 80, "hidden"), ("15:58", -24, -100, 80, "column"), ("16:00", -24, -100, 80, "column"), ("16:02", 171, -69, 80, "charge"),
-                  ("16:03", 161, -71, 80, "rout", 5), ("16:10", 106, -77, 80, "hidden")])
+note_keys("ufh", [("15:57", -24, -100, 80, "hidden"), ("15:58", -24, -100, 80, "column"), ("16:00", -24, -100, 80, "column"), ("16:02:12", 52, -88, 80, "charge"),
+                  ("16:03:12", 171, -69, 80, "rout", 5), ("16:10", 106, -77, 80, "hidden")])
 # The 2nd Battalion works west along the swamp edge facing the warriors, 60 m short of them, not through their line.
-note_keys("umr2", [("16:02", 96, -80, 80, "column"), ("16:03", 106, -77, 80, "firing"), ("16:11", 136, -70, 80, "firing", 420), ("16:13", 136, -70, 300, "firing"),
+note_keys("umr2", [("16:03:30", 96, -80, 80, "column"), ("16:03:40", 106, -77, 80, "firing"), ("16:13:30", 136, -70, 80, "firing", 420), ("16:14:30", 136, -70, 300, "firing"),
                    ("16:25", -54, -15, 330, "firing"), ("16:40", -234, -15, 340, "firing"), ("16:45", -234, -15, 340, "line")])
-note_keys("itec", [("16:02", 216, -67, 205, "firing"), ("16:12", 216, -67, 205, "firing", 185), ("16:13", 216, -67, 0, "retreat"), ("16:25", 186, 275, 0, "retreat"), ("16:26", 186, 275, 0, "hidden")])
-note_keys("utr2", [("16:00", -109, -215, 65, "line"), ("16:03", -109, -215, 65, "line"), ("16:07", 76, -105, 70, "firing"), ("16:12", 76, -105, 70, "firing", 245), ("16:13", 76, -105, 70, "line")])
-note_keys("iosh", [("16:05", -184, 50, 200, "firing"), ("16:08", -194, -55, 190, "firing"), ("16:12", -194, -55, 190, "firing"), ("16:16", -184, 50, 200, "firing"),
+note_keys("itec", [("16:03:12", 216, -67, 205, "firing"), ("16:13:30", 216, -67, 205, "firing", 185), ("16:14:10", 216, -67, 0, "retreat"), ("16:25", 186, 275, 0, "retreat"), ("16:26", 186, 275, 0, "hidden")])
+note_keys("utr2", [("16:00", -109, -215, 65, "line"), ("16:03", -109, -215, 65, "line"), ("16:07", 76, -105, 70, "firing"), ("16:13:30", 76, -105, 70, "firing", 245), ("16:14:30", 76, -105, 70, "line")])
+note_keys("iosh", [("16:05", -184, 50, 200, "firing"), ("16:12:30", -184, 50, 190, "firing"), ("16:13:35", -194, -55, 190, "firing"), ("16:14:10", -194, -55, 190, "firing"), ("16:16", -184, 50, 200, "firing"),
                    ("16:40", -184, 50, 200, "firing", 285), ("16:41", -184, 50, 0, "retreat"), ("16:55", -234, 415, 0, "retreat"), ("16:56", -234, 415, 0, "hidden")])
-note_keys("uking", [("16:08", -272, -367, 65, "line"), ("16:16", -184, -275, 65, "line")])
-note_keys("usim", [("16:28", -701, 56, 25, "line"), ("16:40", -554, 185, 40, "line")])
+note_keys("uking", [("16:20", -272, -367, 65, "line"), ("16:35", -184, -275, 65, "line")])
+note_keys("usim", [("16:19", -701, 56, 25, "line"), ("16:40", -554, 185, 40, "line")])
 # The light company, cut off on the right: ten fall, fifteen slip away, and about twenty give up on the road.
 note_keys("b41lt", [("16:01", 334, -167, 250, "skirmish"), ("16:20", 334, -167, 250, "skirmish", 35)])
 regroup("b41lt", "16:20", 20)
-note_keys("b41lt", [("16:21", 334, -167, 60, "retreat"), ("16:27", 716, 140, 60, "retreat"), ("16:28", 716, 140, 60, "surrender")])
+note_keys("b41lt", [("16:21", 334, -167, 60, "retreat"), ("16:26:30", 716, 140, 60, "retreat"), ("16:27", 716, 140, 60, "surrender")])
 # Half past four: Payne and about sixty men ride off after Procter.
 note_keys("umr1", [("16:30", 496, -255, 245, "line")]); regroup("umr1", "16:30", 417)
-note_keys("upayne", [("16:29", 496, -255, 60, "hidden"), ("16:30", 496, -255, 60, "column")])
-by_road("upayne", "16:32", (655, -11)); by_road("upayne", "16:34", (854, 248)); by_road("upayne", "16:36", (1159, 348)); by_road("upayne", "16:38", (1400, 464))
+note_keys("upayne", [("16:29", 496, -255, 60, "hidden"), ("16:30", 496, -255, 60, "column"), ("16:30:40", 496, -255, 60, "column")])
+by_road("upayne", "16:32:20", (655, -11)); by_road("upayne", "16:34", (854, 248)); by_road("upayne", "16:36", (1159, 348)); by_road("upayne", "16:38", (1400, 464))
 note_keys("upayne", [("16:39", 1400, 464, 60, "hidden")])
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
@@ -332,8 +331,50 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED | BRIEF <= set(NARRATION) and CHAPTERS[0][1] not in JOINED, "a joined or brief chapter is a chapter, and the first is never joined"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. A charge needs no take: the held hooves layer plays it.
+# Moved to the narrator's order, all reconstructed (see sources): the 41st's forming (14:04-14:14), the Americans coming
+# up and forming (14:30-15:32), the mounted regiment's columns (15:49-15:58), the minutes inside the charge and the
+# surrender (16:00-16:06), the warriors' advance on the angle and Tecumseh's fall (16:12-16:14), Shelby's orders and the
+# light company (16:19-16:27), and Payne's start 40 s after half past four.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Across the road": [cue("form across the road", "14:06", "b41", "line"), cue("a front line", "14:08", "b41lt", "line"),
+                        cue("a second line", "14:12", "b41res", "line"), cue("One six-pounder", "14:14", "bgun", "line")],
+    "The Kentuckians come up": [cue("came up first", "14:51", "umr1", "column", sound="the mounted regiment coming up the road", take="common/hooves-5.m4a"),
+                                cue("regiment formed", "14:55", "umr1", "line"), cue("Shelby's Kentucky volunteers", "14:57", "utr1", "column"),
+                                cue("a detachment of the Twenty-seventh", "14:58", "u27", "column")],
+    "Harrison's order of battle": [cue("Trotter's brigade in front", "15:12:30", "utr1", "line"), cue("King's a hundred and fifty yards", "15:15", "uking", "line"),
+                                   cue("Chiles's in reserve", "15:17", "uchi", "column"), cue("Desha's division bent back", "15:21", "ucal", "line"),
+                                   cue("face the great swamp", "15:25", "uall", "line"), cue("Colonel Paul's regulars", "15:28", "u27", "column"),
+                                   cue("Major Wood's two six-pounders", "15:32", "uwood", "line")],
+    "A change of plan": [cue("ordered the mounted regiment", "15:49", "umr1", "column")],
+    "The charge": [cue("the bugles sounded", sound="bugles sounding the advance"),
+                   cue("took a volley", "16:00:36", "b41", "firing", sound="a distant volley from the 41st's front line", take="flintlock/volley-5.m4a"),
+                   cue("and a second", "16:00:43", "b41", "firing", sound="a second volley", take="flintlock/volley-4.m4a"),
+                   cue("columns got in motion", "16:00:52", "umr1", "charge"), cue("went through the front line", "16:01:04", "b41", "rout"),
+                   cue("contest in front was over", "16:01:46", "b41res", "rout")],
+    "The Forlorn Hope": [cue("rode ahead", "16:02:12", "ufh", "charge"),
+                         cue("nearly all cut down", "16:03:12", "ufh", "rout", sound="the warriors' fire at a few paces", take="flintlock/volley-7.m4a"),
+                         cue("ordered his men to dismount", "16:03:40", "umr2", "firing")],
+    "The 41st lays down its arms": [cue("fired into the rear", "16:04:20", "umr1", "firing", sound="the horsemen firing into the rear of the British lines", take="flintlock/volley-6.m4a"),
+                                    cue("laid down its arms", "16:04:50", "b41", "surrender"), cue("The gun upon the road", "16:05:05", "bgun", "surrender"),
+                                    cue("got away through the wood", "16:06", "bbull", "retreat")],
+    "Tecumseh falls": [cue("a fierce fight", "16:12:05", "itec", "firing", sound="a fierce fight on the neck, muskets and rifles", take="flintlock/volley-5.m4a"),
+                       cue("came forward against the angle", "16:12:30", "iosh", "firing"), cue("Tecumseh was killed", "16:13:30", "itec", "firing"),
+                       cue("gave way into the great swamp", "16:14:10", "itec", "retreat")],
+    "The fight along the swamp": [cue("running fire", "16:16:30", "iosh", "firing", sound="a scattering, running fire along the swamp", take="flintlock/scatter-3.m4a"),
+                                  cue("Shelby ordered Simrall's regiment", "16:19", "usim", "line"), cue("King's brigade up", "16:20", "uking", "line"),
+                                  cue("cut off in the wood", "16:21", "b41lt", "retreat"), cue("gave themselves up", "16:27", "b41lt", "surrender")],
+    "After Procter": [cue("rode after Procter", "16:30:40", "upayne", "column", sound="about sixty horsemen riding off", take="common/hooves-4.m4a")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(NM(*at_)), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(NM(*at_)), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

@@ -17,6 +17,12 @@
    "marks": [
     0,
     9.09
+   ],
+   "cues": [
+    {
+     "at": "formed his line",
+     "s": 5.24
+    }
    ]
   },
   {
@@ -25,6 +31,16 @@
    "marks": [
     0,
     9.26
+   ],
+   "cues": [
+    {
+     "at": "guns opened",
+     "s": 2.37
+    },
+    {
+     "at": "the muskets and rifles joined in",
+     "s": 6.55
+    }
    ]
   },
   {
@@ -35,6 +51,20 @@
     3.83,
     22.78,
     25.31
+   ],
+   "cues": [
+    {
+     "at": "lined the south bank",
+     "s": 11.38
+    },
+    {
+     "at": "Hammond's rangers took",
+     "s": 14.97
+    },
+    {
+     "at": "Lieutenant Bean took",
+     "s": 18.99
+    }
    ]
   },
   {
@@ -46,6 +76,32 @@
     12.86,
     19,
     26.27
+   ],
+   "cues": [
+    {
+     "at": "The cannon fire stirred",
+     "s": 0.04
+    },
+    {
+     "at": "crossed in them",
+     "s": 15.7
+    },
+    {
+     "at": "went into the village",
+     "s": 19.25
+    },
+    {
+     "at": "set fire to some",
+     "s": 20.5
+    },
+    {
+     "at": "opened a spirited fire",
+     "s": 22.88
+    },
+    {
+     "at": "had fighting behind them",
+     "s": 29.37
+    }
    ]
   },
   {
@@ -58,6 +114,24 @@
     19.5,
     26.42,
     30.61
+   ],
+   "cues": [
+    {
+     "at": "drum roll sent his men forward",
+     "s": 3.08
+    },
+    {
+     "at": "went at the centre",
+     "s": 10.11
+    },
+    {
+     "at": "fought muzzle to muzzle",
+     "s": 12.64
+    },
+    {
+     "at": "Then the troops were over",
+     "s": 30.58
+    }
    ]
   },
   {
@@ -68,6 +142,28 @@
     2.42,
     10.5,
     17.43
+   ],
+   "cues": [
+    {
+     "at": "left the wall",
+     "s": 1.28
+    },
+    {
+     "at": "hid in the brush",
+     "s": 2.96
+    },
+    {
+     "at": "others leapt down the banks",
+     "s": 6.52
+    },
+    {
+     "at": "The heaviest fighting moved",
+     "s": 10.59
+    },
+    {
+     "at": "Cherokee came up",
+     "s": 14.34
+    }
    ]
   },
   {
@@ -78,6 +174,20 @@
     3.11,
     9.99,
     19.44
+   ],
+   "cues": [
+    {
+     "at": "tried to cross",
+     "s": 3.37
+    },
+    {
+     "at": "sunk by Bean's men",
+     "s": 11.96
+    },
+    {
+     "at": "Hammond's rangers fired",
+     "s": 15.44
+    }
    ]
   },
   {
@@ -88,6 +198,24 @@
     9.02,
     15.08,
     18.29
+   ],
+   "cues": [
+    {
+     "at": "a good number had taken refuge",
+     "s": 3.58
+    },
+    {
+     "at": "the firing went on",
+     "s": 7.51
+    },
+    {
+     "at": "he was fired upon",
+     "s": 12.83
+    },
+    {
+     "at": "A cannon was brought up",
+     "s": 15.04
+    }
    ]
   },
   {
@@ -98,6 +226,16 @@
     5.03,
     12.12,
     16.72
+   ],
+   "cues": [
+    {
+     "at": "the brush took fire",
+     "s": 2.78
+    },
+    {
+     "at": "suspended it",
+     "s": 10.4
+    }
    ]
   },
   {
