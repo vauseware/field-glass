@@ -39,8 +39,8 @@ npm run check      # validates every battle and self-checks sim.js
 
 ## Deploy
 
-`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json` and `terrain.json`
-into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
+`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
+`band.json` where it has one and narration audio into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
 
 Static files only. `index.html` is the shell, `app.js` runs the camera, the clock and the panels, the skins in
@@ -91,7 +91,13 @@ tilts back on leaving ([ADR-0028](docs/adr/0028-immersive-mode-in-3d.md)). The s
 with heights drawn 3 times too tall, and each unit stands up from it as a solid block with the skin's own drawing on
 top. Unit names stand upright. An aircraft, a glider in the air or an open canopy flies level above the highest ground
 it crosses and keeps its shape, while its shadow lies on the ground and follows the relief
-([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map. The tilted view
+([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map.
+A battle with a `band.json` has a band of real ground round its map, in the tilted view only. The band is the skin's
+plain relief of the country round the map, with its water, and the lines of the battle's own roads and streams that
+already run past the map's edge. Nothing else is drawn on it. It fades to the skin's paper at its outer edge, and the
+view keeps to the band inside that fade, so Follow's own camera shows at the full tilt even when the action is at the
+map's edge ([ADR-0037](docs/adr/0037-a-band-of-real-ground-round-the-map.md)). Saratoga, Lundy's Lane, Gettysburg, the
+Somme and Bastogne have one. Without a band the tilted view
 never looks past the map's edge. Near the edge it first lowers its tilt, down to 30°, so Follow keeps action near the
 edge close to the middle of the window. The tilt eases down and back up, at most 12° a second, and never jumps
 ([ADR-0036](docs/adr/0036-tilt-lowers-before-it-slides.md)). Where 30° still looks past the edge, or the view is too big
@@ -246,7 +252,9 @@ blue and the last red. The start screen draws the war's backdrop from the same g
 ![The Great War skin previewed on Fort Fisher](docs/screenshots/ww1-fort-fisher.jpg)
 
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
-Chrome and prints milliseconds per frame and the time the layer took to build.
+Chrome and prints milliseconds per frame and the time the layer took to build. `,immersive` before it
+(`'gettysburg@1863-07-03T15:20,warp,immersive'`) opens the battle in immersive mode, already tilted, and the bench then
+measures the tilted view's frame, its WebGL work included.
 
 **Follow action** (on by default, key `f`, on the clock card) frames the chapter's focus and every unit near it that moves or fights
 in the next four seconds of play, with a margin round them. It holds that frame until the action leaves it or has shrunk
@@ -286,7 +294,22 @@ of `#landing-fixture` and `#caves-fixture`.
    HALF_METRES must be half of `extent` in battle.json. US battlefields come from USGS 3DEP at 10 m.
    Elsewhere add `--copernicus` for the Copernicus GLO-30 surface model at 30 m, and put its licence
    credit (the `source` in terrain.json) in the battle's `sources`.
-3. `npm run check`.
+3. Optionally, fetch a band of real ground round the map for immersive mode's tilted view (see `band.json` below).
+4. `npm run check`.
+
+### band.json
+
+A coarse elevation grid of the country round the map, for immersive mode's tilted view only
+([ADR-0037](docs/adr/0037-a-band-of-real-ground-round-the-map.md)). It has the fields of `terrain.json`: `origin`
+(`lat`, `lon`), `spacing` in metres, `cols`, `rows`, `source` and `z`, row-major, north row first, in metres above sea
+level. Fetch it with the same tool, from the same source as `terrain.json`, on the battle's own `origin`, 256 cells a
+side: `python3 tools/fetch_terrain.py [--copernicus] LAT LON HALF_METRES 256 battles/<id>/band.json`. `npm run check`
+fails a band whose `origin` is not the map's, which is what centres it on the map, whose grid is not square, or which is
+not wider than `extent` by two of its cells a side. It also fails one of 1 MB or more. It sets `band: true` on the
+battle's entry in `battles/index.json`, so the page fetches `band.json` only for a battle that has one, and only when
+the tilted view is first built. Choose HALF_METRES as the least that keeps `node tools/motion-audit.mjs --tilted <id>`
+at 0 in its `edge` and `lowered %` columns. The outer quarter of the band's width on each side is its fade, which the
+view does not show at the full tilt. The pilots use 1.075 times `extent` (0.95 for Bastogne).
 
 ### battle.json
 

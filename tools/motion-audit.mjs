@@ -16,7 +16,9 @@
 // With --tilted it runs the tilted pass instead (docs/adr/0036-tilt-lowers-before-it-slides.md): immersive mode's view
 // at the full tilt in a 1536 x 830 window, with Follow framing the whole window, as view3d.js shows it. For each Follow
 // frame it finds the tilt shown and how far the shown camera is from the 2D camera, and, as it was before that ADR, the
-// slide at the full tilt. The ground is the view's mesh, without its flat ponds.
+// slide at the full tilt. The ground is the view's mesh, without its flat ponds, and the band of real ground round the
+// map where the battle has one (docs/adr/0037-a-band-of-real-ground-round-the-map.md): then the view keeps to the square
+// inside the band's fade, not to the map.
 //
 //   frames      Follow frames; `edge` of them the full tilt would slide
 //   floor fits  frames whose camera keeps to the map at the floor tilt; `off` of those show a camera over 1 m from the
@@ -30,8 +32,8 @@
 //   low         under the table, the frame with the lowest tilt that shows Follow's own camera where the full tilt slid it
 //               over 50 m: where the change shows most
 //   tilt jolts  frames where the tilt's speed changes by more than TILT_JOLT degrees a second at once; `fastest` its top speed
-import { readFileSync, writeFileSync } from 'node:fs';
-import { normalizeBattle, unitAt, shape, dots, eventAt, advance, defaultSpeed, lookAhead, actionBox, followBox, followAim, easeCam, terrainGrid, tiltFit, tiltAim, tiltShow, easeTilt } from '../sim.js';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { normalizeBattle, unitAt, shape, dots, eventAt, advance, defaultSpeed, lookAhead, actionBox, followBox, followAim, easeCam, terrainGrid, tiltFit, tiltAim, tiltShow, easeTilt, bandGround } from '../sim.js';
 
 const W = 1440, H = 900, CLEAR = { l: 10, t: 10, r: 1430, b: 770 }, DT = 1 / 30;
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? null : args.splice(i, 2)[1]; };
@@ -124,7 +126,7 @@ function audit(id) {
 // numbers are view3d.js's and app.js's: a 30° field of view, 50° off overhead, the floor,
 // heights 3 times, and the view half a mesh cell inside the edge.
 const DEG = Math.PI / 180, TW = 1536, TH = 830, TCLEAR = { l: 0, t: 0, r: TW, b: TH }, TILT = 50 * DEG, FLOOR = 30 * DEG, FOV = 30 * DEG, EX = 3, TILT_JOLT = 2;
-function mesh(b, terrain) { // the view's ground: its height at a point, and the lowest and highest on its rim
+function mesh(b, terrain, band) { // the view's ground: its height at a point, the square the view keeps to, and the lowest and highest on its rim
   const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E), nx = Math.min(256, terrain.cols), ny = Math.min(256, terrain.rows);
   const G = new Float32Array((nx + 1) * (ny + 1));
   for (let i = 0; i <= ny; i++) for (let j = 0; j <= nx; j++) {
@@ -139,7 +141,9 @@ function mesh(b, terrain) { // the view's ground: its height at a point, and the
     const j = Math.floor(fj), i = Math.floor(fi), u = fj - j, v = fi - i, k = i * (nx + 1) + j;
     return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + nx + 1] * (1 - u) + G[k + nx + 2] * u) * v;
   };
-  return { lo, hi, height, inset: E / 512 };
+  if (!band) return { lo, hi, height, keep: E, inset: E / 512 };
+  const g = bandGround(b, terrain, band, EX, height);
+  return { lo: g.lo, hi: g.hi, height: g.height, keep: g.keep, inset: E / 512 };
 }
 // app.js clampCam in immersive mode, whose clear rect is the whole window: zoom between the whole map and 12 px a metre,
 // and the map's edge no further in than the window's.
@@ -150,7 +154,8 @@ function clamp(c, E) {
 }
 function tiltPass(id) {
   const b = normalizeBattle(JSON.parse(readFileSync(`battles/${id}/battle.json`, 'utf8'))), E = b.extent;
-  const m = mesh(b, JSON.parse(readFileSync(`battles/${id}/terrain.json`, 'utf8'))), win = [TW, TH, TCLEAR];
+  const read = f => JSON.parse(readFileSync(`battles/${id}/${f}`, 'utf8')), win = [TW, TH, TCLEAR];
+  const m = mesh(b, read('terrain.json'), existsSync(`battles/${id}/band.json`) ? read('band.json') : null), K = m.keep;
   let t = b.startT, cur, speed = defaultSpeed(b);
   const cam = { x: 0, y: 0, zoom: Math.min(TW, TH) / E }, state = {}, ease = {};
   for (let i = 0; i < 400; i++) { follow(state, cam, b, t, lookAhead(b, t, speed, true), 0.1, win); clamp(cam, E); }
@@ -168,14 +173,14 @@ function tiltPass(id) {
     look = look == null ? h : look + (h - look) * Math.min(1, DT * 2);
     look0 = look0 == null ? h0 : look0 + (h0 - look0) * Math.min(1, DT * 2);
     const o = { a: TILT, floor: FLOOR, fov: FOV, look, lo: m.lo, hi: m.hi, inset: m.inset };
-    const was = a, full = tiltFit(cam, TW, TH, E, o), full0 = (shown0 = tiltFit(cam, TW, TH, E, { ...o, look: look0 }));
-    a = easeTilt(ease, tiltAim(cam, TW, TH, E, o), DT, FLOOR, TILT);
-    shown = tiltShow(cam, TW, TH, E, o, a);
+    const was = a, full = tiltFit(cam, TW, TH, K, o), full0 = (shown0 = tiltFit(cam, TW, TH, K, { ...o, look: look0 }));
+    a = easeTilt(ease, tiltAim(cam, TW, TH, K, o), DT, FLOOR, TILT);
+    shown = tiltShow(cam, TW, TH, K, o, a);
     const slid = Math.hypot(shown.x - cam.x, shown.y - cam.y), slide0 = Math.hypot(full0.x - cam.x, full0.y - cam.y);
     frames++;
     if (slide0 > 0) edge++;
     if (full.zoom === cam.zoom) {
-      const f = tiltFit(cam, TW, TH, E, { ...o, a: FLOOR });
+      const f = tiltFit(cam, TW, TH, K, { ...o, a: FLOOR });
       if (f.x === cam.x && f.y === cam.y) {
         fits++;
         if (slide0 > 1) off0++;

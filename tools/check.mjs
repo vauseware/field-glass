@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC,
+import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
@@ -365,6 +365,35 @@ for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40
   assert.ok(held === moving.a && st.v === moving.v, 'a frame with no time passed leaves the tilt and its speed as they were');
 }
 
+// A band of real ground round the map (ADR-0037): the tilted view keeps to the band inside its fade, not to the map.
+{
+  const E = 2000, band = { origin: { lat: 40, lon: -77 }, cols: 100, rows: 100, spacing: 42, z: new Array(10000).fill(100) }, K = tiltKeep(E, band); // 4200 m a side
+  assert.equal(tiltKeep(E, null), E, 'without a band the tilted view keeps to the map');
+  assert.ok(Math.abs(K - (4200 - 2200 * BAND_FADE)) < 1e-9, `with one it keeps to the band inside its fade (${K} m)`);
+  // Follow's frames as followAim leaves them, the map filling the window or closer, at its corners and its north edge.
+  for (const zoom of [1536 / E, 1, 2, 5]) for (const [sx, sy] of [[1, 1], [-1, 1], [0, 1], [1, -1], [-1, -1]]) {
+    const c = { x: sx * Math.max(0, E / 2 - 768 / zoom), y: sy * Math.max(0, E / 2 - 415 / zoom), zoom };
+    if (zoom >= 1) assert.notDeepEqual(tiltFit(c, ...LAP, E, TILT), c, `without a band the full tilt slides Follow's frame at (${c.x.toFixed(0)}, ${c.y.toFixed(0)}) at ${zoom.toFixed(2)} px a metre`);
+    assert.deepEqual(tiltFit(c, ...LAP, K, TILT), c, `with a band that frame stays where Follow put it (${c.x.toFixed(0)}, ${c.y.toFixed(0)}, ${zoom.toFixed(2)} px a metre)`);
+    assert.ok(tiltAim(c, ...LAP, K, EDGE) === EDGE.a && onMap(c, LAP, TILT, K), 'at the full tilt, its whole view over the band short of the fade');
+  }
+  // The band's ground: the map's at its edge, the band's own three cells out, and its rim's heights for tiltFit.
+  const terrain = { origin: band.origin, cols: 10, rows: 10, spacing: 200, z: new Array(100).fill(50) }, b = { extent: E, water: null };
+  const g = bandGround(b, terrain, band, 3, (x, y) => x / 100), out = BAND_BLEND * band.spacing;
+  assert.ok(g.height(500, 200) === 5 && g.height(1000, 0) === 10, 'on the map the height is the map mesh\'s');
+  assert.ok(Math.abs(g.height(1000.01, 300) - 10) < 0.01, 'just past the edge the band meets the map without a step');
+  assert.ok(g.height(1000 + out, 300) === 150 && g.height(-1000 - out - 1, 0) === 150, `and ${out} m out it is the band's own, 50 m over the map's lowest ground, 3 times`);
+  assert.ok(g.lo === 150 && g.hi === 150 && g.keep === K, "the rim tiltFit keeps to is the band's");
+  assert.equal(bandGround({ extent: E, water: 120 }, terrain, band, 3, () => 0).height(2000, 0), 210, 'water in the band lies flat at the battle\'s water level');
+  // validate: a band must share the map's origin, which centres it on the map, and be wider than the map.
+  const raw = JSON.parse(readFileSync('battles/gettysburg/battle.json', 'utf8')), gb = normalizeBattle(structuredClone(raw)), gt = JSON.parse(readFileSync('battles/gettysburg/terrain.json', 'utf8'));
+  const gband = JSON.parse(readFileSync('battles/gettysburg/band.json', 'utf8')), bandProblems = x => validate(gb, gt, x).filter(p => p.startsWith('band:'));
+  assert.deepEqual(bandProblems(gband), [], "Gettysburg's band is valid");
+  assert.equal(bandProblems({ ...gband, origin: { ...gband.origin, lat: gband.origin.lat + 0.01 } }).length, 1, 'a band with another origin is not');
+  assert.equal(bandProblems({ ...gband, spacing: gb.extent / gband.cols }).length, 1, 'nor is one no wider than the map');
+  assert.equal(bandProblems({ ...gband, rows: gband.rows - 1 }).length, 2, 'nor one whose grid is not square');
+}
+
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
 const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
 const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll(), [, lvtWave, boatWave] = fx.features;
@@ -700,8 +729,11 @@ for (const entry of index) {
   const raw = JSON.parse(readFileSync(`${dir}/battle.json`, 'utf8'));
   const battle = normalizeBattle(structuredClone(raw));
   const terrain = existsSync(`${dir}/terrain.json`) ? JSON.parse(readFileSync(`${dir}/terrain.json`, 'utf8')) : null;
-  const problems = validate(battle, terrain);
+  const band = existsSync(`${dir}/band.json`) ? JSON.parse(readFileSync(`${dir}/band.json`, 'utf8')) : null; // ADR-0037
+  const problems = validate(battle, terrain, band);
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
+  if (band && statSync(`${dir}/band.json`).size >= 1e6) problems.push('band.json is 1 MB or more: fetch it with fewer cells');
+  if (band) entry.band = true; else delete entry.band; // the page loads band.json only for a battle that has one
   problems.push(...checkNarration(dir, raw, entry.war));
   const skin = themeFor(raw);
   if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);

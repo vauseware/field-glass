@@ -11,8 +11,8 @@ Each battle's `sources` in `battles/<id>/battle.json` gives the full credit line
 
 | Data | Used in | Licence | Credit |
 | --- | --- | --- | --- |
-| [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) elevation, 10 m | `terrain.json` for every battle in the United States | Public domain (US federal government work) | "USGS 3DEP" requested, not required |
-| [Copernicus GLO-30 DSM](https://registry.opendata.aws/copernicus-dem/), 30 m, via AWS Open Data | `terrain.json` for every battle outside the United States | Copernicus DEM licence (ESA): free use, credit required | "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved" (the `source` field in each `terrain.json`) |
+| [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) elevation, 10 m | `terrain.json` and `band.json` for every battle in the United States | Public domain (US federal government work) | "USGS 3DEP" requested, not required |
+| [Copernicus GLO-30 DSM](https://registry.opendata.aws/copernicus-dem/), 30 m, via AWS Open Data | `terrain.json` and `band.json` for every battle outside the United States | Copernicus DEM licence (ESA): free use, credit required | "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved" (the `source` field in each `terrain.json`) |
 
 `tools/fetch_terrain.py` writes the credit into `terrain.json`. A battle that uses Copernicus terrain must repeat
 it in its `sources`.

@@ -2,7 +2,8 @@
 // on; a click on a unit in the tilted view picks it; under reduced motion the change is at once; with the Settings
 // switch off immersive mode stays overhead, and the switch is remembered. Then a still of each skin, and one by night.
 // The tilted view keeps to the map (ADR-0030): in every still, at the opening shot's wide frame, zoomed right out and
-// dragged to a corner, the window's border lands on the map, and a drag back moves the view at once.
+// dragged to a corner, the window's border lands on the map, and a drag back moves the view at once. A battle with a band
+// of real ground round its map keeps to the band instead, short of its fade (ADR-0037).
 // Headless Chrome draws WebGL on the Mac mini's GPU only when asked (--use-angle=metal); look at the stills.
 // Run: bash fg.sh drive <dir> journeys/immersive-3d.cjs
 const puppeteer = require('puppeteer-core');
@@ -25,9 +26,10 @@ const STILLS = ['cowpens@07:30', 'kings-mountain@15:20', 'new-orleans@1815-01-08
   };
   const three = () => p.evaluate(() => fg.three()), clock = () => p.evaluate(() => fg.state().t);
   const tilted = v => p.waitForFunction(v => fg.three().tilt === v, { timeout: 15000 }, v).then(() => true, () => false);
-  // How far inside the map's edge the window's border lands, in metres. Below zero the view looks past the map.
+  // How far inside the map's edge the window's border lands, in metres. Below zero the view looks past the map. Where the
+  // battle has a band of real ground round its map (ADR-0037), the edge is the band's, inside its fade.
   const inside = async id => {
-    const E = (await (await fetch(`${base}battles/${id}/battle.json`)).json()).extent;
+    const E = (await p.evaluate(() => fg.three().keep)) ?? (await (await fetch(`${base}battles/${id}/battle.json`)).json()).extent;
     return p.evaluate(E => {
       let m = Infinity;
       for (let i = 0; i <= 40; i++) for (const [x, y] of [[innerWidth * i / 40, 0], [innerWidth * i / 40, innerHeight], [0, innerHeight * i / 40], [innerWidth, innerHeight * i / 40]]) {

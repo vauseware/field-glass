@@ -11,6 +11,11 @@
 // Outside the square the skin's baked layer
 // shows, without units. app.js draws the names itself, upright, at the points `project` gives it.
 //
+// A battle with a band.json has a band of real ground round its map (docs/adr/0037-a-band-of-real-ground-round-the-map.md):
+// a ring of mesh that meets the map's rim vertex for vertex, wearing the skin's plain relief of the band
+// (themes/paint.js bandLayer) and fading to the skin's paper at its outer edge. It takes the place of the wall, and the
+// view keeps to the band inside its fade, not to the map.
+//
 // The 2D camera still decides everything: Follow, the opening shot and a drag move `cam`, and the 3D camera looks at the
 // same point from the same distance, tilted south of overhead by `amount` (0 overhead, 1 the full tilt). Where that
 // view would look past the map's edge, it first lowers its tilt, down to a floor, and eases there (sim.js tiltAim and
@@ -20,7 +25,8 @@
 // Quality steps down, never up, when frames run slower than 30 a second for a while: first fewer block sides and a
 // plainer pixel ratio, then canvases of half the side.
 import * as THREE from './vendor/three/three.module.min.js';
-import { terrainGrid, inZone, tiltShow, tiltAim, easeTilt } from './sim.js';
+import { terrainGrid, inZone, tiltShow, tiltAim, easeTilt, bandGround, BAND_FADE } from './sim.js';
+import { bandLayer } from './themes/paint.js';
 
 THREE.ColorManagement.enabled = false; // the canvases hold display colours; pass them through untouched
 
@@ -44,7 +50,8 @@ uniform vec3 tc; // the canvases' camera: world x, y of the middle, px per metre
 uniform float size, extent, fogA, fogB;
 uniform vec3 paper;
 uniform vec2 sun; // the shadow's offset in canvas uv
-uniform int mode; // 0 the ground, 1 a block's side, 2 a block's top or the floating canvas
+uniform int mode; // 0 the ground, 1 a block's side, 2 a block's top or the floating canvas, 3 the band round the map
+uniform sampler2D band; uniform vec3 ring; // the band's layer; its side, the width of its fade, and how far the view has tilted
 varying vec2 vW; varying float vDist; varying float vLit;
 void main() {
   vec2 uv = (vW - tc.xy) * tc.z / size + 0.5;
@@ -54,6 +61,9 @@ void main() {
   if (mode == 0) {
     c = vec4(mix(texture2D(base, vW / extent + 0.5).rgb, texture2D(live, uv).rgb, inside) * vLit, 1.0);
     c.rgb *= 1.0 - 0.38 * inside * texture2D(units, uv + sun).a;
+  } else if (mode == 3) {
+    float rim = 0.5 * ring.x - max(abs(vW.x), abs(vW.y));
+    c = vec4(mix(paper, texture2D(band, vW / ring.x + 0.5).rgb * vLit, ring.z * smoothstep(0.0, ring.y, rim)), 1.0);
   } else {
     c = texture2D(live, uv);
     c.a *= inside;
@@ -64,7 +74,7 @@ void main() {
   gl_FragColor = c;
 }`;
 
-export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 30 } = {}) {
+export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 30, band = null } = {}) {
   const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E);
   const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -88,7 +98,7 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
     G[i * (nx + 1) + j] = (z - zmin) * ex;
     pos[p++] = x; pos[p++] = G[i * (nx + 1) + j]; pos[p++] = -y;
   }
-  const height = (x, y) => { // the ground's height as the mesh has it, at world metres
+  const onMap = (x, y) => { // the ground's height as the map's mesh has it, at world metres
     const fj = Math.max(0, Math.min(nx - 1e-3, ((x + E / 2) / E) * nx)), fi = Math.max(0, Math.min(ny - 1e-3, ((E / 2 - y) / E) * ny));
     const j = Math.floor(fj), i = Math.floor(fi), u = fj - j, v = fi - i, k = i * (nx + 1) + j;
     return (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + nx + 1] * (1 - u) + G[k + nx + 2] * u) * v;
@@ -100,11 +110,14 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setIndex(idx); geo.computeVertexNormals();
+  const round = band && bandGround(b, terrain, band, ex, onMap), height = round ? round.height : onMap; // the ground's height at world metres, on the band too
 
   // The table's edge: a wall from the ground's rim down, so the field reads as a slab and not a floating sheet. It shows
-  // only while the view tilts: at the full tilt the camera keeps to the map. `low` and `high` are the rim's heights.
+  // only while the view tilts: at the full tilt the camera keeps to the map. `low` and `high` are the rim's heights. A
+  // band takes its place: there the view keeps to the band, and the band's rim is what counts.
   let low = Infinity, high = -Infinity;
-  {
+  if (round) ({ lo: low, hi: high } = round);
+  else {
     const rim = [], v = [], ix = [], deep = -0.03 * E;
     for (let j = 0; j <= nx; j++) rim.push(j);
     for (let i = 1; i <= ny; i++) rim.push(i * (nx + 1) + nx);
@@ -125,14 +138,43 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
   const ctx = canvases.map(c => c.getContext('2d')), [ground, units, floats, aloft] = canvases.map(tex);
   const shared = { base: { value: tex(sheet.layer) }, units: { value: units }, tc: { value: new THREE.Vector3() }, size: { value: 0 }, extent: { value: E },
     fogA: { value: 1 }, fogB: { value: 2 }, paper: { value: paper }, sun: { value: new THREE.Vector2() } };
-  const sheetOf = (live, mode, order, shape = geo) => {
+  const sheetOf = (live, mode, order, shape = geo, more = {}) => {
     const lift = { value: 0 };
-    const m = new THREE.Mesh(shape, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...shared, live: { value: live }, mode: { value: mode }, lift },
+    const m = new THREE.Mesh(shape, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...shared, ...more, live: { value: live }, mode: { value: mode }, lift },
       transparent: mode === 2, depthWrite: mode !== 2 }));
     m.renderOrder = order; m.frustumCulled = false; scene.add(m);
     return { m, lift };
   };
   sheetOf(ground, 0, 0);
+  const ring = round && { value: new THREE.Vector3(round.S, ((round.S - E) / 2) * BAND_FADE, 0) }, rings = [];
+  if (round) {
+    // The band: one grid whose lines are the map mesh's own across the map and k even steps across the band on each
+    // side, less the cells over the map. So its inner edge is the map's rim, vertex for vertex: no crack and no step.
+    // Where the two meshes share a rim vertex, they share its normal too, so the light does not change at the seam.
+    const w = (round.S - E) / 2, k = Math.max(2, Math.min(64, Math.round(w / band.spacing)));
+    const steps = (n, s) => [...Array.from({ length: k }, (_, i) => -round.S / 2 + (w * i) / k), ...Array.from({ length: n + 1 }, (_, j) => -E / 2 + (E * j) / n), ...Array.from({ length: k }, (_, i) => E / 2 + (w * (i + 1)) / k)].map(v => v * s);
+    const xs = steps(nx, 1), ys = steps(ny, -1), NX = xs.length, ring3 = new Float32Array(NX * ys.length * 3), ix = [], seam = [];
+    for (let i = 0, p = 0; i < ys.length; i++) for (let j = 0; j < NX; j++) {
+      const mi = i - k, mj = j - k, on = mi >= 0 && mi <= ny && mj >= 0 && mj <= nx;
+      if (on && (!mi || !mj || mi === ny || mj === nx)) seam.push([i * NX + j, mi * (nx + 1) + mj]);
+      ring3[p++] = xs[j]; ring3[p++] = on ? G[mi * (nx + 1) + mj] : round.height(xs[j], ys[i]); ring3[p++] = -ys[i];
+    }
+    for (let i = 0; i < ys.length - 1; i++) for (let j = 0; j < NX - 1; j++) {
+      if (i >= k && i < k + ny && j >= k && j < k + nx) continue; // over the map
+      const a = i * NX + j, c = a + NX;
+      ix.push(a, c, a + 1, a + 1, c, c + 1);
+    }
+    const shape = new THREE.BufferGeometry();
+    shape.setAttribute('position', new THREE.BufferAttribute(ring3, 3)); shape.setIndex(ix); shape.computeVertexNormals();
+    const nr = shape.attributes.normal, nm = geo.attributes.normal, v = new THREE.Vector3();
+    for (const [r, m] of seam) {
+      v.set(nr.getX(r) + nm.getX(m), nr.getY(r) + nm.getY(m), nr.getZ(r) + nm.getZ(m)).normalize();
+      nr.setXYZ(r, v.x, v.y, v.z); nm.setXYZ(m, v.x, v.y, v.z);
+    }
+    const layer = tex(bandLayer(b, terrain, band, skin));
+    rings.push(shape, layer);
+    sheetOf(ground, 3, 0, shape, { band: { value: layer }, ring });
+  }
   const sides = LEVELS[0].sides, walls = Array.from({ length: sides }, (_, i) => sheetOf(units, 1, i + 1)), top = sheetOf(units, 2, sides + 1), over = sheetOf(floats, 2, sides + 2);
   // What flies: a level sheet, wide enough for the canvases wherever they lie. `lift` is its height. It is drawn over
   // everything, so a hill nearer the camera never cuts an aircraft in two.
@@ -155,15 +197,16 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
   let seen = null, tilted = 0, angle = 0; // the camera the view last showed, how far it had tilted (0 to 1) and by what angle
   let eased = {}; // the tilt the full tilt has eased to near the map's edge (sim.js easeTilt), before `tilted` scales it
   const RAD = Math.PI / 180, FULL = tilt * RAD, FLOOR = Math.min(floor, tilt) * RAD;
+  const KEEP = round ? round.keep : E; // the side of the square the view keeps to: the map, or the band inside its fade
   const corner = new THREE.Vector3(), W2 = new THREE.Vector2();
   // The camera the view shows for the 2D camera `c`: as the view tilts it gives way to the nearest one that keeps to the
-  // map at the tilt it has eased to, half a ground cell inside the edge, and at the full tilt it is that one.
+  // map, or to the band, at the tilt it has eased to, half a ground cell inside the edge, and at the full tilt it is that one.
   const fit = c => {
-    const f = tiltShow(c, W2.x, W2.y, E, { a: tilted * FULL, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }, angle), mix = (p, q) => p + (q - p) * tilted;
+    const f = tiltShow(c, W2.x, W2.y, KEEP, { a: tilted * FULL, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }, angle), mix = (p, q) => p + (q - p) * tilted;
     return { x: mix(c.x, f.x), y: mix(c.y, f.y), zoom: Math.exp(mix(Math.log(c.zoom), Math.log(f.zoom))) };
   };
   return {
-    get size() { return size; }, get level() { return level; }, get cam() { return seen; }, get angle() { return angle / RAD; }, ctx,
+    get size() { return size; }, get level() { return level; }, get cam() { return seen; }, get angle() { return angle / RAD; }, keep: KEEP, ctx,
     // The view is overhead again: the next tilt starts from the aim, not from where the last one eased to.
     rest() { eased = {}; },
     // What `fit` gives as the view now stands, for a drag or a zoom to start from what the viewer sees.
@@ -177,9 +220,10 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
       W2.set(W, H);
       const h = seen ? height(seen.x, seen.y) : height(cam.x, cam.y);
       ty = ty == null ? h : ty + (h - ty) * Math.min(1, dt * 2);
-      const full = easeTilt(eased, tiltAim(cam, W, H, E, { a: FULL, floor: FLOOR, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }), dt, FLOOR, FULL);
+      const full = easeTilt(eased, tiltAim(cam, W, H, KEEP, { a: FULL, floor: FLOOR, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }), dt, FLOOR, FULL);
       const a = amount * full; // the tilt in and out scales the eased tilt, so the change from the flat map is one move
       tilted = amount; angle = a;
+      if (ring) ring.value.z = amount; // the band comes in with the tilt, from the paper the flat map has round it
       cam = seen = fit(cam);
       const d = H / cam.zoom / (2 * Math.tan((FOV * Math.PI) / 360));
       camera.aspect = W / H; camera.near = d / 40; camera.far = d * 12; camera.updateProjectionMatrix();
@@ -231,6 +275,6 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 3
       }
       return [x, -z];
     },
-    dispose() { renderer.dispose(); geo.dispose(); flat.dispose(); },
+    dispose() { renderer.dispose(); geo.dispose(); flat.dispose(); for (const r of rings) r.dispose(); },
   };
 }
