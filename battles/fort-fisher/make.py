@@ -113,8 +113,9 @@ cs = lambda *a, **k: unit(a[0], "confederate", *a[1:], **k)
 END = D(15, "22:30")
 
 # ---- the fleet: Line No. 1, the ironclads and the ships that fit the frame, as batteries on the water over a hull ----
-# They come in from the east on the morning of the 13th and fire through daylight on three days; at 3:25 on the 15th
-# the wooden ships lift their fire and the ironclads keep shelling the land face ahead of the assault.
+# They come in from the east on the morning of the 13th and fire through daylight on three days; on the 15th, after
+# Terry's signal at three, the wooden ships lift their fire and the ironclads keep shelling the land face ahead of the
+# assault. The sources give three, 3:25 and 3:30 for the lift; it is drawn at 3:06, in the chapter whose line tells it.
 SHIPS = [("ironsides", "New Ironsides", "USS New Ironsides, broadside ironclad, the head of Line No. 1", "Commodore William Radford", 7, (1480, 420), 76),
          ("monadnock", "Monadnock", "USS Monadnock, double-turreted monitor", "", 4, (1530, 170), 68), ("canonicus", "Canonicus", "USS Canonicus, monitor", "", 2, (1570, -90), 68),
          ("saugus", "Saugus", "USS Saugus, monitor", "", 2, (1540, 660), 68), ("mahopac", "Mahopac", "USS Mahopac, monitor", "", 2, (1590, 900), 68),
@@ -125,12 +126,15 @@ SHIPS = [("ironsides", "New Ironsides", "USS New Ironsides, broadside ironclad, 
 IRONCLADS = ("ironsides", "monadnock", "canonicus", "saugus", "mahopac")
 ship_features = []
 for id, short, name, cmd, guns, st, L in SHIPS:
-    h = heading(st, BASTION); iron = id in IRONCLADS
-    ks = go(D(13, "07:20"), D(13, "08:30"), [(1995, st[1] + 60), st], h)
-    for day in (13, 14):
-        ks += [K(D(day, "09:00" if day == 13 else "08:00"), st, state="firing", fire=0.6 if iron else 0.4), K(D(day, "17:15"), st, state="line")]
+    h = heading(st, BASTION); iron = id in IRONCLADS; p0 = (1995, st[1] + 60)
+    # In from the east from 7:20, opening on the fort at 7:40 as they close; the hour they opened on the fort is not
+    # recorded (the gunboats' 7:20 was on the peninsula four miles north).
+    ks = [K(D(13, "07:20"), p0, h=h, state="column"), K(D(13, "07:40"), [p0[i] + (st[i] - p0[i]) * 20 / 70 for i in (0, 1)], state="firing", fire=0.6 if iron else 0.4),
+          K(D(13, "08:30"), st, h=h), K(D(13, "17:15"), st, state="line")]
+    ks += [K(D(14, "08:00"), st, state="firing", fire=0.6 if iron else 0.4), K(D(14, "17:15"), st, state="line")]
     ks += [K(D(15, "08:00"), st, state="firing", fire=0.8 if iron else 0.5)]
-    ks += [K(D(15, "15:25"), st, fire=0.3), K(D(15, "17:30"), st, state="line"), K(END, st)] if iron else [K(D(15, "15:25"), st, state="line"), K(END, st)]
+    # The shift of fire: Towle has Terry's signal at three "precisely"; the ships lift a few minutes after it.
+    ks += [K(D(15, "15:06"), st, fire=0.3), K(D(15, "17:30"), st, state="line"), K(END, st)] if iron else [K(D(15, "15:06"), st, state="line"), K(END, st)]
     us(id, short, name, cmd, "artillery", guns * 15, ks, guns=guns)
     ship_features.append(dict(type="ship", poly=ship(st, L, 16 if iron else 13, 180 - h), **{"from": D(13, "08:30")}))  # broadside on, the hull along the shore
 
@@ -182,17 +186,18 @@ def hold(back, lane, s, lost, start):  # a regiment following the front `back` o
         if sec(t) < sec(start): continue
         ks.append(K(t, face(max(0.05, f - back), -lane), h=ALONG, state="firing" if i < len(FRONT) - 1 else "line", strength=s - round(lost * (i + 1) / len(FRONT))))
     return ks + [K(END, (ks[-1]["x"], ks[-1]["y"]))]
-def assault(id, path, t_form, t_go, hit, back, lane, lost):
-    """Form in line at the end of `path` on the 15th, charge at `t_go` to `hit` on the face, then fight along it."""
+def assault(id, path, t_form, t_go, hit, back, lane, lost, reach=7):
+    """Form in line at the end of `path` on the 15th, charge at `t_go` to `hit` on the face `reach` minutes later, then fight along it."""
     s = STR[id]
-    U(id)["keys"] += go(t_form, plus(t_form, 60), path, IN) + [K(t_go, path[-1], state="charge"), K(plus(t_go, 7), hit, state="firing", strength=s - lost // 3)] \
+    U(id)["keys"] += go(t_form, plus(t_form, 60), path, IN) + [K(t_go, path[-1], state="charge"), K(plus(t_go, reach), hit, state="firing", strength=s - lost // 3)] \
         + hold(back, lane, s - lost // 3, lost - lost // 3, plus(t_go, 10))
 # Curtis: deployed 300 yards north at two; the axemen cut the palisade at 3:25 and the brigade lodged on the western salient.
 for n, (id, f) in enumerate([("ny117", 0.04), ("ny142", 0.14), ("ny112", 0.24), ("ny3", 0.34)]):
     assault(id, [BIV[id], (520 + 70 * n, 900), face(f, 270)], D(15, "13:00"), D(15, "15:25"), face(f * 0.6 + 0.02, 12), 0.04 + 0.06 * n, 25 + 18 * n, 57)
 # Pennypacker at 3:35, overlapping Curtis's right: the 203rd Pennsylvania breaks the river gate, the rest go over the palisade.
 for n, (id, f, back) in enumerate([("pa203", -0.08, 0.1), ("pa97", 0.02, 0.0), ("ny47", 0.12, 0.05), ("ny48", 0.22, 0.1), ("pa76", 0.32, 0.15)]):
-    assault(id, [BIV[id], (500 + 70 * n, 900), face(f, 440)], D(15, "13:40"), D(15, "15:35"), GATE if id == "pa203" else face(max(0.02, f * 0.6), 12), back, 50 + 12 * n, 56)
+    assault(id, [BIV[id], (500 + 70 * n, 900), face(f, 440)], D(15, "13:25"), D(15, "15:35"), GATE if id == "pa203" else face(max(0.02, f * 0.6), 12), back, 50 + 12 * n, 56,
+            reach=5 if id == "pa203" else 7)
 # Bell at 3:50 over the causeway at the river gate; Bell shot crossing it.
 for n, id in enumerate(["in13", "nh4", "ny115", "ny169"]):
     s, t_go = STR[id], plus(D(15, "15:50"), 3 * n)
@@ -202,9 +207,9 @@ for n, id in enumerate(["in13", "nh4", "ny115", "ny169"]):
 # face, between the palisade and the rifle pits, to turn the flank of the last traverses.
 for n, (id, short, name, cmd, s, biv) in enumerate(ABBOTT):
     f0, f1 = 0.16 + 0.08 * n, 0.6 + 0.08 * n
-    U(id)["keys"] += go(plus(D(15, "17:15"), 5 * n), plus(D(15, "18:00"), 5 * n), [biv, (470, 1000), (430, 700), (410, 480), GATE, face(f0, -110)], ALONG) \
+    U(id)["keys"] += go(plus(D(15, "17:20"), 5 * n), plus(D(15, "18:05"), 5 * n), [biv, (470, 1000), (430, 700), (410, 480), GATE, face(f0, -110)], ALONG) \
         + march(plus(D(15, "19:30"), 4 * n), plus(D(15, "20:05"), 4 * n), [face(f0, -110), GATE, face(0.1, 70), face(f1 - 0.12, 70)]) \
-        + [K(plus(D(15, "20:06"), 4 * n), face(f1 - 0.12, 70), state="charge", h=IN), K(plus(D(15, "20:25"), 4 * n), face(f1, 10), state="firing", strength=s - 6),
+        + [K(plus(D(15, "20:06"), 4 * n), face(f1 - 0.12, 70), state="charge", h=IN), K(plus(D(15, "20:18"), 4 * n), face(f1, 10), state="firing", strength=s - 6),
            K(D(15, "21:00"), face(f1, 10), state="line"), K(END, face(f1, 10))]
 # The 27th U.S.C.T. down the beach to the empty bastion, then down the sea face to Buchanan at half past nine; the
 # garrison surrenders there about ten.
@@ -217,7 +222,7 @@ U("usct27")["keys"] += [K(D(15, "20:55"), (860, 1680), state="column")] + march(
 # Bastion, Hagood's 350 in a commissary bombproof. The gun crews are the 36th North Carolina by sector; most land-face
 # guns were in ruins by the night of the 14th. Terry's "some 400 prisoners" at the gate are the river end of the face.
 BOMBARD = [(13, "09:00"), (14, "08:00"), (15, "08:00")]
-REINF = D(13, "16:00")       # the 700 are in their sectors
+REINF = D(13, "11:20")       # the 700 are in their sectors ("during the day"; the hour is not recorded)
 def under_fire(p, h, n0, n, fall, fire=None):  # a sector of n0, n once the 700 are in, thinned by the shelling; a battery (fire given) answers the fleet by day
     ks = [K(D(13, "07:00"), p, h=h, state="line")]
     for day, t in BOMBARD:
@@ -229,12 +234,12 @@ GIVE_UP = iter([(-1440, -900), (-1480, -950), (-1440, -1000), (-1540, -975), (-1
 def to_buchanan(t0, p, n):  # the retreat from p down the sea face and across the sand plain to Buchanan at nine; the surrender about ten
     end = next(GIVE_UP)
     return [K(t0, p, state="retreat")] + march(plus(t0, 1), D(15, "21:45"), [p] + onward(ROUTE, p) + [end], "retreat")[1:] \
-        + [K(D(15, "21:50"), end, h=70, state="line", strength=n), K(D(15, "22:00"), end, state="surrender"), K(END, end)]
+        + [K(D(15, "21:50"), end, h=70, state="line", strength=n), K(D(15, "22:01"), end, state="surrender"), K(END, end)]
 cs("reinf", "From Wilmington", "About 700 men sent down from Wilmington by steamer to Buchanan's wharf on the 13th, who fill out the sectors", "", "infantry", 700,
-   go(D(13, "13:00"), plus(REINF, -10), PLAIN[::-1] + [HQ], OUT) + [K(REINF, HQ, state="hidden")], ranks=8)
+   go(D(13, "10:10"), plus(REINF, -10), PLAIN[::-1] + [HQ], OUT) + [K(REINF, HQ, state="hidden")], ranks=8)
 cs("salient", "Western salient", "The western salient: about 250 men at Shepherd's Battery", "Col. William Lamb", "infantry", 130,
    under_fire(face(0.08, -20), OUT, 130, 250, 20) + [K(D(15, "15:25"), face(0.08, -20), state="firing"), K(D(15, "15:33"), face(0.08, -20), strength=205), K(D(15, "15:36"), face(0.22, -25), state="retreat", h=OUT),
-   K(D(15, "15:45"), face(0.3, -25), state="firing", strength=180), K(D(15, "16:00"), face(0.23, -20), state="charge"), K(D(15, "16:08"), face(0.33, -25), state="firing", strength=140),
+   K(D(15, "15:45"), face(0.3, -25), state="firing", strength=180), K(D(15, "16:00"), face(0.23, -20), state="charge"), K(D(15, "16:04"), face(0.33, -25), state="firing", strength=140),
    K(D(15, "16:45"), face(0.5, -25), strength=110), K(D(15, "20:00"), face(0.62, -25), strength=90), K(D(15, "20:40"), face(0.85, -30), strength=70)] + to_buchanan(D(15, "21:00"), face(0.85, -30), 65), ranks=4)
 cs("gateguns", "Gate guns", "A Parrott rifle and a 12-pounder Napoleon at the river gate", "", "artillery", 20,
    [K(D(13, "07:00"), (408, 338), h=OUT, state="line"), K(D(15, "15:25"), (408, 338), state="firing"), K(D(15, "15:38"), (408, 338), state="surrender", strength=12), K(D(15, "16:30"), (408, 338), state="hidden")], guns=2)
@@ -242,15 +247,15 @@ cs("rivergate", "River-end crews", "The river end of the land face: about 400 me
    under_fire(face(0.25, -22), OUT, 200, 400, 40) + [K(D(15, "15:25"), face(0.25, -22), state="firing"), K(D(15, "15:38"), face(0.2, -30), state="surrender", strength=340), K(D(15, "16:00"), face(0.2, -30), state="hidden")], ranks=4)
 cs("landface", "Land-face guns", "The land-face gun crews east of the sally port, 36th North Carolina: 24 guns among the traverses, most dismounted by the night of the 14th", "", "infantry", 50,
    under_fire(face(0.65, -14), OUT, 50, 100, 30) + [K(D(15, "15:25"), face(0.65, -14), state="firing"), K(D(15, "15:45"), face(0.65, -14), strength=60), K(D(15, "15:50"), face(0.58, -18), state="retreat", h=OUT),
-   K(D(15, "16:00"), face(0.4, -18), state="charge"), K(D(15, "16:10"), face(0.55, -18), state="firing", strength=50), K(D(15, "16:45"), face(0.66, -18), strength=45), K(D(15, "20:00"), face(0.74, -18), strength=40),
+   K(D(15, "16:00"), face(0.4, -18), state="charge"), K(D(15, "16:04"), face(0.55, -18), state="firing", strength=50), K(D(15, "16:45"), face(0.66, -18), strength=45), K(D(15, "20:00"), face(0.74, -18), strength=40),
    K(D(15, "20:40"), face(0.9, -25), strength=35)] + to_buchanan(D(15, "21:00"), face(0.9, -25), 30), ranks=4)
 cs("bastion", "Bastion garrison", "The Northeast Bastion: about 500 men with Reilly's party, who broke the naval column", "Maj. Gen. W. H. C. Whiting; Col. Lamb", "infantry", 60,
-   under_fire(face(0.95, -30), 30, 60, 300, 40) + [K(D(15, "15:00"), face(0.95, -30), h=OUT), K(D(15, "15:25"), face(0.95, -30), state="firing"), K(D(15, "15:50"), face(0.95, -30), strength=230),
+   under_fire(face(0.95, -30), 30, 60, 300, 40) + [K(D(15, "15:14"), face(0.95, -30), h=OUT), K(D(15, "15:25"), face(0.95, -30), state="firing"), K(D(15, "15:50"), face(0.95, -30), strength=230),
    K(D(15, "16:45"), face(0.95, -30), strength=220), K(D(15, "20:00"), face(0.95, -30), strength=205),
-   K(D(15, "20:40"), face(0.98, -60), state="retreat", h=200)] + to_buchanan(D(15, "20:50"), face(0.98, -60), 190), ranks=4)
+   K(D(15, "20:30"), face(0.98, -60), state="retreat", h=200)] + to_buchanan(D(15, "20:50"), face(0.98, -60), 190), ranks=4)
 cs("reilly", "Reilly's party", "About 150 men held at the bastion; Reilly led them back along the land face at half past four, two-thirds fell, and he carried Lamb and Whiting to Buchanan that night", "Maj. James Reilly", "infantry", 150,
    under_fire(face(0.9, -50), OUT, 150, 150, 10) + [K(D(15, "16:30"), face(0.9, -50), h=(ALONG + 180) % 360, state="charge"), K(D(15, "16:38"), face(0.47, -22), state="firing", strength=70),
-    K(D(15, "16:44"), face(0.47, -22), state="retreat", h=ALONG, strength=50), K(D(15, "16:52"), face(0.9, -50), state="line", h=OUT)] + to_buchanan(D(15, "20:50"), face(0.9, -50), 45), ranks=4)
+    K(D(15, "16:44"), face(0.47, -22), state="retreat", h=ALONG, strength=50), K(D(15, "16:52"), face(0.9, -50), state="line", h=OUT)] + to_buchanan(D(15, "21:00"), face(0.9, -50), 45), ranks=4)
 cs("seaface", "Sea-face guns", "The sea-face batteries and the Pulpit: 22 guns, 36th and 40th North Carolina", "", "infantry", 100,
    under_fire(sea(450, 30), heading(BASTION, (1800, 300)), 100, 190, 40) + [K(D(15, "15:25"), sea(450, 30), state="line")] + to_buchanan(D(15, "21:00"), sea(450, 30), 145), ranks=4)
 cs("mound", "Mound guns", "The Mound Battery: two heavy guns on a mound 43 or 60 feet high, by one account or the other", "", "artillery", 40,
@@ -258,16 +263,16 @@ cs("mound", "Mound guns", "The Mound Battery: two heavy guns on a mound 43 or 60
 cs("buchanan", "Chapman's sailors", "Battery Buchanan: four guns and a Confederate Navy detachment, which left by boat at nine", "Capt. Robert T. Chapman, CSN", "artillery", 100,
    under_fire(BUCHANAN, 80, 100, 100, 5, fire=0.3) + [K(D(15, "14:30"), BUCHANAN, state="line"), K(D(15, "21:00"), BUCHANAN, state="column"), K(D(15, "21:10"), WHARF), K(D(15, "21:12"), WHARF, state="hidden")], guns=4)
 cs("sc21", "21st S.C.", "21st South Carolina (Hagood's brigade), landed at Buchanan before dawn on the 15th", "", "infantry", 100,
-   go(D(15, "05:00"), D(15, "06:40"), PLAIN[::-1] + [HQ], OUT) + [K(D(15, "15:25"), HQ, state="line"), K(D(15, "15:40"), HQ, state="column"), K(D(15, "15:50"), face(0.4, -60), h=OUT, state="firing"),
-   K(D(15, "16:00"), face(0.3, -40), state="charge"), K(D(15, "16:10"), face(0.42, -50), state="firing", strength=75), K(D(15, "16:45"), face(0.55, -50), strength=65), K(D(15, "20:00"), face(0.68, -50), strength=60),
+   march(D(15, "05:00"), D(15, "05:45"), PLAIN[::-1]) + [K(D(15, "06:40"), HQ, h=OUT, state="line"), K(D(15, "15:25"), HQ, state="line"), K(D(15, "15:40"), HQ, state="column"), K(D(15, "15:50"), face(0.4, -60), h=OUT, state="firing"),
+   K(D(15, "16:00"), face(0.3, -40), state="charge"), K(D(15, "16:04"), face(0.42, -50), state="firing", strength=75), K(D(15, "16:45"), face(0.55, -50), strength=65), K(D(15, "20:00"), face(0.68, -50), strength=60),
    K(D(15, "20:40"), face(0.9, -70), strength=55)] + to_buchanan(D(15, "21:00"), face(0.9, -70), 50), ranks=4)
 cs("sc11", "11th and 25th S.C.", "11th and 25th South Carolina (Hagood's brigade): 250 who reached the fort from Buchanan at half past two, under the fleet's fire", "", "infantry", 250,
    go(D(15, "12:45"), D(15, "14:30"), PLAIN[::-1] + [face(0.6, -80)], OUT) + [K(D(15, "14:31"), face(0.6, -80), strength=235), K(D(15, "15:35"), face(0.6, -80), state="firing"),
-   K(D(15, "16:00"), face(0.5, -60), state="charge"), K(D(15, "16:10"), face(0.62, -70), state="firing", strength=200), K(D(15, "16:45"), face(0.72, -70), strength=175), K(D(15, "20:00"), face(0.8, -70), strength=160),
+   K(D(15, "16:00"), face(0.5, -60), state="charge"), K(D(15, "16:04"), face(0.62, -70), state="firing", strength=200), K(D(15, "16:45"), face(0.72, -70), strength=175), K(D(15, "20:00"), face(0.8, -70), strength=160),
    K(D(15, "20:40"), face(0.95, -90), strength=145)] + to_buchanan(D(15, "21:00"), face(0.95, -90), 140), ranks=4)
 
 # ---- the naval column: 1,600 sailors and 400 marines on the beach north of the bastion ----
-# Landed about midday, worked forward in trenches, and charged the bastion in one mass at 3:25; stopped at the palisade
+# Landed in the late morning (the hour is not recorded), worked forward in trenches, and charged the bastion in one mass at 3:25; stopped at the palisade
 # below the bastion, a few men on the parapet, and routed up the beach. Losses are the Navy's return, 332 sailors and 61 marines, split by division.
 NAVY = [("cushman", "Cushman's sailors", "1st Division of the naval landing party", "Lt. Cdr. Charles H. Cushman", 530, 0, 40, 111),
         ("parker", "Parker's sailors", "2nd Division of the naval landing party", "Lt. Cdr. James Parker", 530, 1, 110, 111),
@@ -276,9 +281,9 @@ NAVY = [("cushman", "Cushman's sailors", "1st Division of the naval landing part
 def on_beach(d): return (BEACH[-1][0] + 140 + d * 0.22, BASTION[1] + 150 + d * 0.97)  # d metres up the beach from the bastion, on the sand by the surf
 for id, short, name, cmd, s, n, stop, lost in NAVY:
     land = (1150 + 60 * (n % 2), 1600 - 90 * n)
-    us(id, short, name, cmd, "infantry", s, [K(plus(D(15, "11:40"), 5 * n), land, h=200, state="line")]
-       + go(plus(D(15, "12:20"), 5 * n), plus(D(15, "14:30"), 5 * n), [land, on_beach(1000 + 120 * n), on_beach(620 + 110 * n)], heading(on_beach(600), BASTION))
-       + [K(D(15, "15:25"), on_beach(620 + 110 * n), state="charge"), K(plus(D(15, "15:33"), n), on_beach(stop), state="firing"), K(plus(D(15, "15:40"), n), on_beach(stop), state="rout", h=20, strength=s - lost // 2),
+    us(id, short, name, cmd, "infantry", s, [K(plus(D(15, "10:45"), 5 * n), land, h=200, state="line")]
+       + go(plus(D(15, "10:50"), 5 * n), plus(D(15, "14:30"), 5 * n), [land, on_beach(1000 + 120 * n), on_beach(620 + 110 * n)], heading(on_beach(600), BASTION))
+       + [K(D(15, "15:25"), on_beach(620 + 110 * n), state="charge"), K(plus(D(15, "15:29"), n // 2), on_beach(stop), state="firing"), K(plus(D(15, "15:40"), n), on_beach(stop), state="rout", h=20, strength=s - lost // 2),
           K(plus(D(15, "15:58"), 2 * n), on_beach(900 + 120 * n), strength=s - lost), K(plus(D(15, "16:10"), 2 * n), on_beach(1050 + 120 * n), h=200, state="line"), K(END, on_beach(1050 + 120 * n))], ranks=6)
 
 # ---- hold in place through long gaps, so the time-lapse engages over the bombardment days ----
@@ -337,7 +342,7 @@ CHAPTERS = [
     (D(13, "07:20"), "The fleet returns", "At twenty past seven on 13 January the gunboats open on the peninsula four miles north, and the second bombardment begins. Porter has 58 warships and 627 guns; five ironclads close in on the land face, the wooden lines beyond them. Terry's provisional corps, 9,632 men on the returns, is in the transports.", [1200, 300], 3000, 300, "7:20 AM"),
     (D(13, "08:00"), "The landing", "At eight the landing begins near Myrtle Sound, beyond the north edge of this sheet, and is not opposed; Hoke's division, about 6,400 at Sugar Loaf, does not attack. The fleet fires all day. Inside the fort Lamb has about 850 men, and 700 more come in during the day.", [700, 1500], 2600, 120, "8:00 AM"),
     (D(13, "17:00"), "South toward the fort", "At five Terry moves south with Paine's two brigades of U.S. Colored Troops and two of Ames's. Between two and eight next morning a line is dug across the peninsula from Battery Anderson to the river, two miles north of the fort, and Paine holds it facing Hoke. By Terry's count 4,700 stay on that line and 3,300 are for the fort.", [700, 1500], 2600, 120, "5 PM"),
-    (D(14, "16:00"), "Battery Holland", "Late on the 14th Terry and Comstock go forward to Battery Holland, 500 yards north of the fort, and Porter agrees to the plan: the army on the western salient, a column of sailors and marines on the bastion. By nightfall most of the land-face guns are in ruins.", [800, 500], 1800, 120, None),
+    (D(14, "16:45"), "Battery Holland", "Late on the 14th Terry and Comstock go forward to Battery Holland, 500 yards north of the fort, and Porter agrees to the plan: the army on the western salient, a column of sailors and marines on the bastion. By nightfall most of the land-face guns are in ruins.", [800, 500], 1800, 120, None),
     (D(15, "05:00"), "Hagood's men", "Before dawn on the 15th the 21st South Carolina lands at Battery Buchanan from the river. Of about 1,000 of Hagood's brigade sent, 350 reach the fort; the 11th and 25th come across the sand plain at half past two under the fleet's fire. With them the garrison is about 1,900.", [-600, -700], 3000, 120, None),
     (D(15, "08:00"), "The last bombardment", "From eight the fleet fires on the land face alone; by noon all but two 8-inch columbiads there are silenced. Terry is at Battery Holland by midday. The naval column lands on the beach north of the fort and works forward in trenches.", [900, 500], 2000, 120, "8 AM"),
     (D(15, "14:00"), "Three hundred yards", "By two the sharpshooters of the 13th Indiana are within 175 yards of the western salient and Curtis's brigade is deployed 300 yards north of the fort, Pennypacker and Bell behind it. The 11th and 25th South Carolina are still coming up the sea face from Buchanan under the fleet's fire.", [500, 100], 1800, 60, "2 PM"),
@@ -349,7 +354,7 @@ CHAPTERS = [
     (D(15, "16:30"), "Traverse by traverse", "The ironclads shell the land face ahead of the Federals, and the garrison falls back toward the bastion. At half past four Lamb is wounded and carried to the Pulpit bombproof. Reilly leads about 150 men back along the face; two-thirds fall, and the rest go to the bastion. By a quarter to five seven traverses are held.", [560, 200], 800, 30, "4:30 PM"),
     (D(15, "17:12"), "Sunset", "The sun sets at twelve past five and the fight goes on among the traverses in the dark. Curtis is wounded at half past five.", [580, 180], 900, 60, "sunset"),
     (D(15, "18:00"), "Abbott", "At six Abbott's brigade, 1,494 men, comes through the river gate from Terry's line and forms inside the fort.", [460, 230], 1000, 60, "6 PM"),
-    (D(15, "19:30"), "The last traverses", "In the evening Ames turns the flank of the remaining traverses, and the last of them falls within a few minutes; nine traverses are taken in all, and the garrison abandons the bastion for the sea face and the sand plain.", [600, 100], 1000, 60, None),
+    (D(15, "20:02"), "The last traverses", "In the evening Ames turns the flank of the remaining traverses, and the last of them falls within a few minutes; nine traverses are taken in all, and the garrison abandons the bastion for the sea face and the sand plain.", [600, 100], 1000, 60, None),
     (D(15, "21:00"), "Battery Buchanan", "At nine Reilly carries Lamb and Whiting to Battery Buchanan, where Chapman's sailors have left by boat. At half past nine the 27th U.S. Colored Troops comes down the sea face after them; Colquitt, sent by Bragg to take command, rows away as it passes the wharf.", [-700, -750], 2800, 120, "9 PM"),
     (D(15, "22:00"), "Surrender", "About ten o'clock the garrison surrenders at Buchanan and Whiting gives up the fort to Terry: 112 officers and 1,971 men, by Terry's count. The army's official loss is 664, the Navy's 393; the Confederates lost about 500 killed and wounded and the rest captured. Next morning the main magazine blows up and kills or wounds about 200 more. Wilmington's last port is shut.", [-900, -850], 2200, 120, "about 10 PM"),
 ]
@@ -383,7 +388,52 @@ NARRATION = {
     "Surrender": "About ten o'clock, the garrison surrendered. Wilmington's last port was shut.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed (see sources): the fleet opens on the fort at 7:40 on the 13th, the
+# 700 march in at 10:10, Battery Holland at 4:45 on the 14th, Hagood's 21st in the fort by 5:45, the naval column
+# ashore at 10:45 and stopped by 3:29, Pennypacker formed by 2:25, the fire lifted at 3:06, the bastion's men turned out
+# at 3:14, the gate broken at 3:40 and its 400 taken at 3:41, Whiting's counterattack stopped at 4:04, Abbott through
+# the gate from 6:00, the last traverses at 8:02 with Abbott on the face by 8:18 and the bastion given up at 8:30,
+# Reilly off to Buchanan at nine, and the surrender at 10:01.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+P, C = "percussion/", "common/"
+CUES = {
+    "Christmas 1864": [cue("A powder ship blown up", sound="a powder ship blowing up off the fort, far out at sea", take=C + "blast-5.m4a")],
+    "The fleet returns": [cue("opened fire again", "13 07:40", "ironsides", "firing", sound="the fleet's heavy guns opening on the fort", take=P + "heavy-1.m4a")],
+    "The landing": [cue("The fleet fired all day", unit="brooklyn", sound="the fleet's guns, steady and distant", take=P + "heavy-2.m4a"),
+                    cue("seven hundred more came in", "13 10:12", "reinf", "column")],
+    "South toward the fort": [cue("Terry moved south", "13 17:01", "paine2", "column"), cue("held it, facing Hoke", "13 18:07", "paine3", "line")],
+    "Battery Holland": [cue("By nightfall", "14 17:15", "ironsides", "line")],
+    "Hagood's men": [cue("came in by the river", "15 05:05", "sc21", "column"), cue("reached the fort", "15 05:45", "sc21")],
+    "The last bombardment": [cue("fired on the land face alone", unit="monadnock", sound="ironclads' heavy guns on the land face", take=P + "heavy-3.m4a"),
+                             cue("landed on the beach", "15 10:45", "cushman", "line"), cue("worked forward in trenches", "15 10:51", "cushman", "column")],
+    "Three hundred yards": [cue("Pennypacker's and Bell's behind it", "15 14:25", "pa97", "line")],
+    "The signal": [cue("As the fire lifted", "15 15:06", "brooklyn", "line"), cue("five hundred along the Northeast Bastion", "15 15:14", "bastion", "line")],
+    "The naval column": [cue("charged the bastion", "15 15:25", "cushman", "charge"),
+                         cue("stopped them at the palisade", "15 15:29", "cushman", "firing", sound="musketry from the bastion's parapet", take=P + "volley-4.m4a")],
+    "The western salient": [cue("Axemen cut the palisade", sound="axes on the palisade timbers"), cue("went over the parapet", "15 15:32", "ny117", "firing")],
+    "The river gate": [cue("broke the river gate", "15 15:40", "pa203", "firing"), cue("some four hundred prisoners", "15 15:41", "rivergate", "surrender"),
+                       cue("Pennypacker was shot down", "15 15:45", "pa97", "firing", sound="a shot", take=P + "scatter-2.m4a")],
+    "Bell": [cue("Bell was shot crossing it", "15 15:55", "in13", "charge", sound="a shot at the causeway", take=P + "scatter-1.m4a"),
+             cue("Whiting led a counterattack", "15 16:00", "salient", "charge"), cue("fell wounded", "15 16:04", "salient", "firing"),
+             cue("More than four thousand", "15 16:08", "ny169", "firing")],
+    "Traverse by traverse": [cue("The ironclads shelled the face", unit="ironsides", sound="the ironclads' shells on the land face", take=P + "heavy-1.m4a"),
+                             cue("fell back toward the bastion", "15 16:44", "reilly", "retreat"), cue("seven traverses were held", "15 16:45", "ny117", "firing")],
+    "Sunset": [cue("the fight went on", unit="ny142", sound="rifle-muskets among the traverses in the dark", take=P + "volley-6.m4a")],
+    "Abbott": [cue("came in through the river gate", "15 18:05", "ct7", "column")],
+    "The last traverses": [cue("turned the flank", "15 20:06", "ct6", "charge"), cue("last of them fell", "15 20:18", "ct6", "firing"),
+                           cue("gave up the bastion", "15 20:30", "bastion", "retreat")],
+    "Battery Buchanan": [cue("carried Lamb and Whiting", "15 21:02", "reilly", "retreat"), cue("gone by boat", "15 21:10", "buchanan", "column"),
+                         cue("came down the sea face", "15 21:32", "usct27", "column")],
+    "Surrender": [cue("the garrison surrendered", "15 22:01", "salient", "surrender")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v, s, w in CHAPTERS]
 battle = dict(
     id="fort-fisher", name="Fort Fisher", date="1865-01-13", dateText="13 to 15 January 1865", place="Federal Point, below Wilmington, North Carolina",
     origin=dict(lat=LAT0, lon=LON0), extent=4000, start=D(13, "07:00"), end=END, sunrise="07:05", sunset="17:12", speed=60, lapse=7200, menPerDot=10,

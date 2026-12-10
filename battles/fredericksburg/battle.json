@@ -1248,33 +1248,33 @@
      "state": "column"
     },
     {
-     "t": "12:04:14",
+     "t": "12:03:46",
      "x": -869,
      "y": 2497,
      "h": 247
     },
     {
-     "t": "12:13:33",
+     "t": "12:12:02",
      "x": -1078,
      "y": 2408,
      "h": 261
     },
     {
-     "t": "12:20:41",
+     "t": "12:18:23",
      "x": -1250,
      "y": 2380,
      "h": 261,
      "state": "line"
     },
     {
-     "t": "12:21:41",
+     "t": "12:19:23",
      "x": -1250,
      "y": 2380,
      "h": 261,
      "state": "line"
     },
     {
-     "t": "12:45",
+     "t": "12:40",
      "x": -1836,
      "y": 2284,
      "h": 255,
@@ -1354,33 +1354,33 @@
      "state": "column"
     },
     {
-     "t": "12:25:47",
+     "t": "12:24:41",
      "x": -996,
      "y": 2865,
      "h": 246
     },
     {
-     "t": "12:29:23",
+     "t": "12:27:35",
      "x": -1087,
      "y": 2824,
      "h": 242
     },
     {
-     "t": "12:49:42",
+     "t": "12:44",
+     "x": -1583,
+     "y": 2558,
+     "h": 242,
+     "state": "column"
+    },
+    {
+     "t": "12:45",
      "x": -1583,
      "y": 2558,
      "h": 230,
      "state": "line"
     },
     {
-     "t": "12:50:42",
-     "x": -1583,
-     "y": 2558,
-     "h": 230,
-     "state": "line"
-    },
-    {
-     "t": "13:00",
+     "t": "12:50",
      "x": -1801,
      "y": 2373,
      "h": 255,
@@ -1460,33 +1460,33 @@
      "state": "column"
     },
     {
-     "t": "12:42:06",
+     "t": "12:36:39",
      "x": -869,
      "y": 2497,
      "h": 247
     },
     {
-     "t": "12:48:32",
+     "t": "12:40:11",
      "x": -1078,
      "y": 2408,
      "h": 261
     },
     {
-     "t": "12:53:28",
+     "t": "12:42:54",
      "x": -1250,
      "y": 2380,
      "h": 246,
      "state": "line"
     },
     {
-     "t": "12:54:28",
+     "t": "12:43:54",
      "x": -1250,
      "y": 2380,
      "h": 246,
      "state": "line"
     },
     {
-     "t": "13:10",
+     "t": "12:52",
      "x": -1785,
      "y": 2145,
      "h": 255,
@@ -1635,27 +1635,20 @@
      "state": "column"
     },
     {
-     "t": "12:39:15",
+     "t": "12:41:53",
      "x": -1087,
      "y": 2824,
      "h": 242
     },
     {
-     "t": "13:03:58",
+     "t": "13:10",
      "x": -1583,
      "y": 2558,
      "h": 210,
      "state": "line"
     },
     {
-     "t": "13:04:58",
-     "x": -1583,
-     "y": 2558,
-     "h": 210,
-     "state": "line"
-    },
-    {
-     "t": "13:20",
+     "t": "13:15",
      "x": -1768,
      "y": 2243,
      "h": 255,
@@ -1853,33 +1846,34 @@
      "state": "column"
     },
     {
-     "t": "12:03:46",
+     "t": "11:59:54",
      "x": -922,
      "y": 2491,
      "h": 242
     },
     {
-     "t": "12:09:18",
+     "t": "12:03",
      "x": -1078,
      "y": 2408,
-     "h": 261
+     "h": 261,
+     "state": "column"
     },
     {
-     "t": "12:14:45",
+     "t": "12:06",
      "x": -1250,
      "y": 2380,
      "h": 263,
      "state": "line"
     },
     {
-     "t": "12:15:45",
+     "t": "12:07",
      "x": -1250,
      "y": 2380,
      "h": 263,
      "state": "line"
     },
     {
-     "t": "12:30",
+     "t": "12:19",
      "x": -1734,
      "y": 2325,
      "h": 255,
@@ -1959,40 +1953,40 @@
      "state": "column"
     },
     {
-     "t": "12:13:54",
+     "t": "12:10:47",
      "x": -922,
      "y": 2491,
      "h": 242
     },
     {
-     "t": "12:20:27",
+     "t": "12:13:52",
      "x": -1078,
      "y": 2408,
      "h": 261
     },
     {
-     "t": "12:26:55",
+     "t": "12:16:54",
      "x": -1250,
      "y": 2380,
      "h": 252,
      "state": "line"
     },
     {
-     "t": "12:27:55",
+     "t": "12:17:54",
      "x": -1250,
      "y": 2380,
      "h": 252,
      "state": "line"
     },
     {
-     "t": "12:42",
+     "t": "12:24",
      "x": -1636,
      "y": 2252,
      "h": 255,
      "state": "firing"
     },
     {
-     "t": "13:02",
+     "t": "12:42",
      "x": -1636,
      "y": 2252,
      "strength": 950
@@ -2394,14 +2388,19 @@
      "state": "line"
     },
     {
-     "t": "13:06",
+     "t": "13:16",
+     "x": -1300,
+     "y": 2150
+    },
+    {
+     "t": "13:17",
      "x": -1300,
      "y": 2150,
      "h": 256,
      "state": "line"
     },
     {
-     "t": "13:30",
+     "t": "13:21",
      "x": -1641,
      "y": 2065,
      "h": 255,
@@ -2482,32 +2481,33 @@
      "state": "charge"
     },
     {
-     "t": "17:14:39",
+     "t": "17:08",
      "x": -1250,
      "y": 1880,
-     "h": 276
+     "h": 276,
+     "state": "charge"
     },
     {
-     "t": "17:25",
+     "t": "17:14",
      "x": -1780,
      "y": 1935,
      "h": 255,
      "state": "firing"
     },
     {
-     "t": "17:31",
+     "t": "17:20",
      "x": -1780,
      "y": 1935
     },
     {
-     "t": "17:32",
+     "t": "17:21",
      "x": -1780,
      "y": 1935,
      "h": 96,
      "state": "retreat"
     },
     {
-     "t": "17:50",
+     "t": "17:40",
      "x": -1250,
      "y": 1880,
      "h": 255,
@@ -2639,14 +2639,14 @@
      "state": "column"
     },
     {
-     "t": "14:05",
+     "t": "14:11",
      "x": 1150,
      "y": -1650,
      "h": 187,
      "state": "charge"
     },
     {
-     "t": "14:12",
+     "t": "14:15",
      "x": 1120,
      "y": -1880,
      "h": 223,
@@ -3319,33 +3319,33 @@
      "state": "line"
     },
     {
-     "t": "14:59",
+     "t": "15:14",
      "x": -800,
      "y": 2350
     },
     {
-     "t": "15:00",
+     "t": "15:15",
      "x": -800,
      "y": 2350,
      "h": 248,
      "state": "column"
     },
     {
-     "t": "15:15",
+     "t": "15:30",
      "x": -1300,
      "y": 2150,
      "h": 255,
      "state": "line"
     },
     {
-     "t": "15:16",
+     "t": "15:31",
      "x": -1300,
      "y": 2150,
      "h": 265,
      "state": "line"
     },
     {
-     "t": "15:35",
+     "t": "15:36",
      "x": -1698,
      "y": 2115,
      "h": 255,
@@ -3909,45 +3909,45 @@
      "state": "line"
     },
     {
-     "t": "16:09",
+     "t": "16:30",
      "x": -1450,
      "y": 2200
     },
     {
-     "t": "16:10",
+     "t": "16:31",
      "x": -1450,
      "y": 2200,
      "h": 291,
      "state": "line"
     },
     {
-     "t": "16:22",
+     "t": "16:34",
      "x": -1689,
      "y": 2290,
      "h": 255,
      "state": "line"
     },
     {
-     "t": "16:30",
+     "t": "16:36",
      "x": -1689,
      "y": 2290,
      "h": 255,
      "state": "charge"
     },
     {
-     "t": "16:38",
+     "t": "16:39",
      "x": -1834,
      "y": 2252,
      "h": 255,
      "state": "firing"
     },
     {
-     "t": "16:41",
+     "t": "16:42",
      "x": -1834,
      "y": 2252
     },
     {
-     "t": "16:42",
+     "t": "16:43",
      "x": -1834,
      "y": 2252,
      "h": 75,
@@ -4038,52 +4038,47 @@
      "state": "line"
     },
     {
-     "t": "16:44",
+     "t": "16:41",
      "x": -1400,
      "y": 2280
     },
     {
-     "t": "16:45",
+     "t": "16:42",
      "x": -1400,
      "y": 2280,
      "h": 279,
      "state": "line"
     },
     {
-     "t": "16:58",
+     "t": "16:49",
      "x": -1636,
      "y": 2318,
      "h": 255,
      "state": "line"
     },
     {
-     "t": "17:00",
+     "t": "16:50",
      "x": -1636,
      "y": 2318,
      "h": 255,
      "state": "charge"
     },
     {
-     "t": "17:08",
+     "t": "16:53",
      "x": -1839,
      "y": 2264,
      "h": 255,
      "state": "firing"
     },
     {
-     "t": "17:11",
-     "x": -1839,
-     "y": 2264
-    },
-    {
-     "t": "17:12",
+     "t": "16:53:30",
      "x": -1839,
      "y": 2264,
      "h": 88,
      "state": "retreat"
     },
     {
-     "t": "17:30",
+     "t": "17:10",
      "x": -1400,
      "y": 2280,
      "h": 255,
@@ -4587,25 +4582,26 @@
      "state": "column"
     },
     {
-     "t": "08:33:30",
+     "t": "08:31:32",
      "x": 1700,
      "y": -1400,
      "h": 176
     },
     {
-     "t": "09:00:06",
+     "t": "08:43:08",
      "x": 1750,
      "y": -2050,
      "h": 287
     },
     {
-     "t": "09:20:26",
+     "t": "08:52",
      "x": 1274,
      "y": -1901,
-     "h": 212
+     "h": 212,
+     "state": "column"
     },
     {
-     "t": "09:30",
+     "t": "09:15",
      "x": 1150,
      "y": -2100,
      "h": 225,
@@ -4620,37 +4616,44 @@
      "t": "11:00",
      "x": 1150,
      "y": -2100,
-     "h": 241,
-     "state": "column"
+     "h": 234,
+     "state": "line"
     },
     {
-     "t": "11:20",
-     "x": 1040,
-     "y": -2160,
+     "t": "11:14",
+     "x": 1000,
+     "y": -2210,
      "h": 225,
      "state": "line"
     },
     {
      "t": "12:59",
-     "x": 1040,
-     "y": -2160
+     "x": 1000,
+     "y": -2210
     },
     {
      "t": "13:00",
-     "x": 1040,
-     "y": -2160,
-     "h": 236,
+     "x": 1000,
+     "y": -2210,
+     "h": 220,
+     "state": "charge"
+    },
+    {
+     "t": "13:03",
+     "x": 844,
+     "y": -2399,
+     "h": 221,
+     "state": "charge"
+    },
+    {
+     "t": "13:05:30",
+     "x": 684,
+     "y": -2583,
+     "h": 307,
      "state": "charge"
     },
     {
      "t": "13:12",
-     "x": 565,
-     "y": -2480,
-     "h": 306,
-     "state": "charge"
-    },
-    {
-     "t": "13:20",
      "x": 250,
      "y": -2250,
      "h": 300,
@@ -4688,13 +4691,13 @@
      "state": "retreat"
     },
     {
-     "t": "13:58:06",
+     "t": "13:56:47",
      "x": 605,
      "y": -2434,
      "h": 43
     },
     {
-     "t": "14:15",
+     "t": "14:12",
      "x": 1050,
      "y": -1950,
      "h": 45,
@@ -4702,25 +4705,20 @@
      "strength": 982
     },
     {
-     "t": "14:29",
-     "x": 1050,
-     "y": -1950
-    },
-    {
-     "t": "14:30",
+     "t": "14:13",
      "x": 1050,
      "y": -1950,
      "h": 78,
      "state": "column"
     },
     {
-     "t": "14:41:40",
+     "t": "14:16:21",
      "x": 1274,
      "y": -1901,
      "h": 36
     },
     {
-     "t": "15:10",
+     "t": "14:24:30",
      "x": 1600,
      "y": -1450,
      "h": 200,
@@ -4825,13 +4823,13 @@
      "state": "retreat"
     },
     {
-     "t": "13:53:17",
+     "t": "13:52:32",
      "x": 540,
      "y": -2377,
      "h": 49
     },
     {
-     "t": "14:15",
+     "t": "14:12",
      "x": 1150,
      "y": -1850,
      "h": 45,
@@ -4839,25 +4837,20 @@
      "strength": 760
     },
     {
-     "t": "14:31",
-     "x": 1150,
-     "y": -1850
-    },
-    {
-     "t": "14:32",
+     "t": "14:13",
      "x": 1150,
      "y": -1850,
      "h": 112,
      "state": "column"
     },
     {
-     "t": "14:38:10",
+     "t": "14:15:07",
      "x": 1274,
      "y": -1901,
      "h": 44
     },
     {
-     "t": "15:10",
+     "t": "14:26",
      "x": 1750,
      "y": -1400,
      "h": 200,
@@ -4981,25 +4974,25 @@
      "state": "firing"
     },
     {
-     "t": "13:41",
+     "t": "13:39",
      "x": 650,
      "y": -2780
     },
     {
-     "t": "13:42",
+     "t": "13:40",
      "x": 650,
      "y": -2780,
      "h": 48,
      "state": "retreat"
     },
     {
-     "t": "13:50:48",
+     "t": "13:48:32",
      "x": 822,
      "y": -2625,
      "h": 42
     },
     {
-     "t": "14:15",
+     "t": "14:12",
      "x": 1250,
      "y": -2150,
      "h": 45,
@@ -5007,25 +5000,20 @@
      "strength": 988
     },
     {
-     "t": "14:33",
-     "x": 1250,
-     "y": -2150
-    },
-    {
-     "t": "14:34",
+     "t": "14:13",
      "x": 1250,
      "y": -2150,
      "h": 6,
      "state": "column"
     },
     {
-     "t": "14:43:04",
+     "t": "14:16:47",
      "x": 1274,
      "y": -1901,
      "h": 57
     },
     {
-     "t": "15:10",
+     "t": "14:28",
      "x": 1900,
      "y": -1500,
      "h": 200,
@@ -5097,26 +5085,26 @@
      "state": "charge"
     },
     {
-     "t": "15:12",
+     "t": "15:07",
      "x": -737,
      "y": -909,
      "h": 220,
      "state": "firing"
     },
     {
-     "t": "15:19",
+     "t": "15:13:30",
      "x": -737,
      "y": -909
     },
     {
-     "t": "15:20",
+     "t": "15:14:30",
      "x": -737,
      "y": -909,
      "h": 26,
      "state": "retreat"
     },
     {
-     "t": "15:40",
+     "t": "15:34",
      "x": -450,
      "y": -330,
      "h": 220,
@@ -5498,7 +5486,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 1950,
      "y": -50,
      "state": "line"
@@ -5564,31 +5552,32 @@
      "state": "column"
     },
     {
-     "t": "15:19",
+     "t": "15:29",
      "x": -940,
      "y": 2860
     },
     {
-     "t": "15:20",
+     "t": "15:30",
      "x": -940,
      "y": 2860,
      "h": 256,
      "state": "column"
     },
     {
-     "t": "15:22:47",
+     "t": "15:31:42",
      "x": -1087,
      "y": 2824,
      "h": 242
     },
     {
-     "t": "15:33:09",
+     "t": "15:38",
      "x": -1583,
      "y": 2558,
-     "h": 235
+     "h": 235,
+     "state": "column"
     },
     {
-     "t": "15:38",
+     "t": "15:41",
      "x": -1799,
      "y": 2407,
      "h": 255,
@@ -5727,7 +5716,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 1230,
      "y": -2010,
      "state": "line"
@@ -5801,7 +5790,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 700,
      "y": -1250,
      "state": "line"
@@ -5862,7 +5851,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 1950,
      "y": -2250,
      "state": "line"
@@ -5948,7 +5937,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 1020,
      "y": -1800,
      "state": "line"
@@ -6146,7 +6135,7 @@
      "state": "line"
     },
     {
-     "t": "12:30",
+     "t": "12:12",
      "x": -1922,
      "y": 2321,
      "state": "firing"
@@ -6195,19 +6184,19 @@
      "state": "column"
     },
     {
-     "t": "13:19:04",
+     "t": "13:13:33",
      "x": -2120,
      "y": 1780,
      "h": 22
     },
     {
-     "t": "13:32:17",
+     "t": "13:22:56",
      "x": -2000,
      "y": 2080,
      "h": 72
     },
     {
-     "t": "13:38",
+     "t": "13:27",
      "x": -1867,
      "y": 2123,
      "h": 75,
@@ -6398,7 +6387,7 @@
      "state": "firing"
     },
     {
-     "t": "16:15",
+     "t": "16:00",
      "x": -1995,
      "y": 2195,
      "state": "column",
@@ -6406,7 +6395,7 @@
      "h": 277
     },
     {
-     "t": "16:30",
+     "t": "16:15",
      "x": -2450,
      "y": 2250,
      "h": 75,
@@ -6437,19 +6426,19 @@
      "state": "line"
     },
     {
-     "t": "15:49",
+     "t": "15:51",
      "x": -2800,
      "y": 1900
     },
     {
-     "t": "15:50",
+     "t": "15:52",
      "x": -2800,
      "y": 1900,
      "h": 70,
      "state": "column"
     },
     {
-     "t": "16:15",
+     "t": "16:00",
      "x": -1995,
      "y": 2195,
      "h": 75,
@@ -6814,63 +6803,63 @@
      "t": "14:20",
      "x": -1350,
      "y": -2000,
-     "h": 67,
+     "h": 38,
      "state": "column"
     },
     {
      "t": "14:50",
-     "x": -650,
-     "y": -1700,
+     "x": -800,
+     "y": -1300,
      "h": 30,
      "state": "line"
     },
     {
-     "t": "15:04",
-     "x": -650,
-     "y": -1700
+     "t": "15:08",
+     "x": -800,
+     "y": -1300
     },
     {
-     "t": "15:05",
-     "x": -650,
-     "y": -1700,
-     "h": 353,
+     "t": "15:09",
+     "x": -800,
+     "y": -1300,
+     "h": 8,
      "state": "charge"
     },
     {
-     "t": "15:20",
+     "t": "15:14",
      "x": -747,
      "y": -913,
      "h": 30,
      "state": "charge"
     },
     {
-     "t": "15:21",
+     "t": "15:14:30",
      "x": -747,
      "y": -913,
      "h": 53,
      "state": "charge"
     },
     {
-     "t": "15:31",
+     "t": "15:20:30",
      "x": -289,
      "y": -572,
      "h": 45,
      "state": "firing"
     },
     {
-     "t": "15:34",
+     "t": "15:22",
      "x": -289,
      "y": -572
     },
     {
-     "t": "15:35",
+     "t": "15:23",
      "x": -289,
      "y": -572,
      "h": 234,
      "state": "retreat"
     },
     {
-     "t": "15:52",
+     "t": "15:40",
      "x": -756,
      "y": -917,
      "h": 45,
@@ -7067,7 +7056,7 @@
      "state": "line"
     },
     {
-     "t": "13:05",
+     "t": "13:06",
      "x": 15,
      "y": -1955,
      "state": "firing",
@@ -7292,52 +7281,45 @@
      "state": "charge"
     },
     {
-     "t": "13:44:13",
+     "t": "13:37:45",
      "x": 480,
      "y": -2800,
      "h": 16
     },
     {
-     "t": "13:52",
-     "x": 570,
-     "y": -2484,
-     "h": 40,
-     "state": "charge"
-    },
-    {
-     "t": "13:53",
+     "t": "13:42",
      "x": 570,
      "y": -2484,
      "h": 33,
      "state": "charge"
     },
     {
-     "t": "14:08",
+     "t": "13:50",
      "x": 980,
      "y": -1860,
      "h": 40,
      "state": "firing"
     },
     {
-     "t": "14:11",
+     "t": "14:15",
      "x": 980,
      "y": -1860
     },
     {
-     "t": "14:12",
+     "t": "14:16",
      "x": 980,
      "y": -1860,
      "h": 213,
      "state": "retreat"
     },
     {
-     "t": "14:23:52",
+     "t": "14:27:52",
      "x": 570,
      "y": -2484,
      "h": 215
     },
     {
-     "t": "14:30",
+     "t": "14:34",
      "x": 350,
      "y": -2800,
      "h": 40,
@@ -7892,14 +7874,14 @@
      "state": "line"
     },
     {
-     "t": "11:00",
+     "t": "11:03",
      "x": 967,
      "y": -3129,
      "state": "firing",
      "h": 40
     },
     {
-     "t": "12:00",
+     "t": "11:34",
      "x": 967,
      "y": -3129,
      "state": "line",
@@ -7912,7 +7894,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 967,
      "y": -3129,
      "state": "line"
@@ -7980,7 +7962,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": -650,
      "y": -2150,
      "state": "line"
@@ -8124,7 +8106,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": -420,
      "y": -1560,
      "state": "line"
@@ -8170,6 +8152,12 @@
      "x": 1818,
      "y": -2550,
      "h": 300,
+     "state": "line"
+    },
+    {
+     "t": "10:02",
+     "x": 1818,
+     "y": -2550,
      "state": "firing"
     },
     {
@@ -8249,7 +8237,7 @@
      "state": "firing"
     },
     {
-     "t": "17:15",
+     "t": "17:25",
      "x": 1500,
      "y": -3450,
      "state": "line"
@@ -8287,7 +8275,33 @@
    ],
    "view": 2000,
    "speed": 60,
-   "when": "8:30 AM"
+   "when": "8:30 AM",
+   "cues": [
+    {
+     "at": "At half past eight",
+     "t": "08:30",
+     "unit": "sinclair",
+     "state": "column"
+    },
+    {
+     "at": "crossed the Bowling Green road",
+     "t": "08:52",
+     "unit": "sinclair",
+     "state": "column"
+    },
+    {
+     "at": "Gibbon's division came up",
+     "t": "09:00",
+     "unit": "taylor",
+     "state": "line"
+    },
+    {
+     "at": "Meade formed his column",
+     "t": "09:15",
+     "unit": "sinclair",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "10:00",
@@ -8300,7 +8314,25 @@
    ],
    "view": 1300,
    "speed": 60,
-   "when": "about 10 AM"
+   "when": "about 10 AM",
+   "cues": [
+    {
+     "at": "Pelham opened",
+     "t": "10:02",
+     "unit": "pelham",
+     "state": "firing",
+     "sound": "two guns of the horse artillery opening",
+     "take": "percussion/gun-4.m4a"
+    },
+    {
+     "at": "Three Union batteries turned on him",
+     "t": "10:05",
+     "unit": "meade_guns",
+     "state": "firing",
+     "sound": "three batteries answering",
+     "take": "percussion/gun-2.m4a"
+    }
+   ]
   },
   {
    "t": "11:00",
@@ -8313,7 +8345,40 @@
    ],
    "view": 1400,
    "speed": 60,
-   "when": "about 11 AM"
+   "when": "about 11 AM",
+   "cues": [
+    {
+     "at": "Meade's line moved",
+     "t": "11:00",
+     "unit": "sinclair",
+     "state": "line"
+    },
+    {
+     "at": "opened on it",
+     "t": "11:03",
+     "unit": "walker_guns",
+     "state": "firing",
+     "sound": "fourteen guns opening at eight hundred yards",
+     "take": "percussion/gun-6.m4a"
+    },
+    {
+     "at": "The men lay down",
+     "t": "11:14",
+     "unit": "sinclair",
+     "state": "line"
+    },
+    {
+     "at": "the guns fought it out",
+     "sound": "an artillery duel, far off",
+     "take": "percussion/heavy-1.m4a"
+    },
+    {
+     "at": "By noon the Confederate guns were silent",
+     "t": "11:34",
+     "unit": "walker_guns",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "12:00",
@@ -8326,7 +8391,47 @@
    ],
    "view": 1000,
    "speed": 30,
-   "when": "noon"
+   "when": "noon",
+   "cues": [
+    {
+     "at": "over a canal ditch",
+     "t": "12:03",
+     "unit": "kimball",
+     "state": "column"
+    },
+    {
+     "at": "formed under a low bluff",
+     "t": "12:06",
+     "unit": "kimball",
+     "state": "line"
+    },
+    {
+     "at": "went up over mud and fences",
+     "t": "12:07",
+     "unit": "kimball",
+     "state": "line"
+    },
+    {
+     "at": "A fourth of the brigade fell",
+     "t": "12:12",
+     "unit": "cobb",
+     "state": "firing",
+     "sound": "the Georgians' volleys from the Sunken Road",
+     "take": "percussion/volley-6.m4a"
+    },
+    {
+     "at": "It stopped at a swale",
+     "t": "12:19",
+     "unit": "kimball",
+     "state": "firing"
+    },
+    {
+     "at": "The brigades behind it stopped",
+     "t": "12:24",
+     "unit": "andrews",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "12:30",
@@ -8339,7 +8444,33 @@
    ],
    "view": 800,
    "speed": 30,
-   "when": "about 12:30 PM"
+   "when": "about 12:30 PM",
+   "cues": [
+    {
+     "at": "within twenty-five paces",
+     "t": "12:40",
+     "unit": "zook",
+     "state": "firing"
+    },
+    {
+     "at": "waited under fire",
+     "unit": "meagher",
+     "sound": "rifle-musket fire from the wall",
+     "take": "percussion/volley-5.m4a"
+    },
+    {
+     "at": "crossed a single bridge",
+     "t": "12:44",
+     "unit": "meagher",
+     "state": "column"
+    },
+    {
+     "at": "within forty yards",
+     "t": "12:52",
+     "unit": "caldwell",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "13:00",
@@ -8352,7 +8483,35 @@
    ],
    "view": 1000,
    "speed": 10,
-   "when": "about 1 PM"
+   "when": "about 1 PM",
+   "cues": [
+    {
+     "at": "Meade's division went in",
+     "t": "13:00",
+     "unit": "sinclair",
+     "state": "charge"
+    },
+    {
+     "at": "into the boggy wood",
+     "t": "13:03",
+     "unit": "sinclair",
+     "state": "charge"
+    },
+    {
+     "at": "through the gap",
+     "t": "13:05:30",
+     "unit": "sinclair",
+     "state": "charge"
+    },
+    {
+     "at": "turned on the flank of the line",
+     "t": "13:06",
+     "unit": "lane",
+     "state": "firing",
+     "sound": "the North Carolinians' fire at a hundred and fifty yards",
+     "take": "percussion/volley-7.m4a"
+    }
+   ]
   },
   {
    "t": "13:10",
@@ -8365,7 +8524,45 @@
    ],
    "view": 900,
    "speed": 20,
-   "when": "1:10 PM"
+   "when": "1:10 PM",
+   "cues": [
+    {
+     "at": "Howard's division went in",
+     "t": "13:10",
+     "unit": "owen",
+     "state": "line"
+    },
+    {
+     "at": "at the double",
+     "t": "13:15",
+     "unit": "owen",
+     "state": "firing"
+    },
+    {
+     "at": "Sturgis's division went in",
+     "t": "13:17",
+     "unit": "ferrero",
+     "state": "line"
+    },
+    {
+     "at": "stopped well short of the wall",
+     "t": "13:21",
+     "unit": "ferrero",
+     "state": "firing"
+    },
+    {
+     "at": "stayed under fire",
+     "unit": "ferrero",
+     "sound": "rifle and cannon fire, farther off",
+     "take": "percussion/volley-1.m4a"
+    },
+    {
+     "at": "Kershaw brought his South Carolinians",
+     "t": "13:27",
+     "unit": "kershaw",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "13:30",
@@ -8378,7 +8575,33 @@
    ],
    "view": 1200,
    "speed": 30,
-   "when": "about 1:30 PM"
+   "when": "about 1:30 PM",
+   "cues": [
+    {
+     "at": "Early's division came down",
+     "t": "13:30",
+     "unit": "atkinson",
+     "state": "charge"
+    },
+    {
+     "at": "went back over the railroad",
+     "t": "13:40",
+     "unit": "fjackson",
+     "state": "retreat"
+    },
+    {
+     "at": "the Georgians and Virginians followed",
+     "t": "13:42",
+     "unit": "atkinson",
+     "state": "charge"
+    },
+    {
+     "at": "Birney's guns",
+     "t": "13:50",
+     "unit": "atkinson",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "14:00",
@@ -8390,7 +8613,45 @@
     -2050
    ],
    "view": 1200,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "to the railroad ditch",
+     "t": "14:04",
+     "unit": "ward3",
+     "state": "firing"
+    },
+    {
+     "at": "The canister of the batteries",
+     "unit": "birney_guns",
+     "sound": "canister from two batteries",
+     "take": "percussion/gun-5.m4a"
+    },
+    {
+     "at": "Robinson's brigade coming up",
+     "t": "14:11",
+     "unit": "robinson",
+     "state": "charge"
+    },
+    {
+     "at": "drove the Georgians back",
+     "t": "14:16",
+     "unit": "atkinson",
+     "state": "retreat"
+    },
+    {
+     "at": "Meade was back at the Smithfield ravine",
+     "t": "14:24:30",
+     "unit": "sinclair",
+     "state": "line"
+    },
+    {
+     "at": "Gibbon's division had fallen back",
+     "t": "14:30",
+     "unit": "taylor",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "15:00",
@@ -8403,7 +8664,43 @@
    ],
    "view": 1100,
    "speed": 30,
-   "when": "about 3 PM"
+   "when": "about 3 PM",
+   "cues": [
+    {
+     "at": "took the railroad cut",
+     "t": "15:07",
+     "unit": "torbert_nj",
+     "state": "firing",
+     "sound": "two regiments firing at the cut",
+     "take": "percussion/volley-4.m4a"
+    },
+    {
+     "at": "The Fifty-seventh North Carolina came out",
+     "t": "15:09",
+     "unit": "law_nc",
+     "state": "charge"
+    },
+    {
+     "at": "drove them off",
+     "t": "15:14:30",
+     "unit": "torbert_nj",
+     "state": "retreat"
+    },
+    {
+     "at": "was taken in flank",
+     "t": "15:20:30",
+     "unit": "law_nc",
+     "state": "firing",
+     "sound": "fire from the wood along the run",
+     "take": "percussion/scatter-3.m4a"
+    },
+    {
+     "at": "came back to the railroad",
+     "t": "15:23",
+     "unit": "law_nc",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "15:30",
@@ -8416,7 +8713,43 @@
    ],
    "view": 900,
    "speed": 30,
-   "when": "about 3:30 PM"
+   "when": "about 3:30 PM",
+   "cues": [
+    {
+     "at": "Griffin's division went in",
+     "t": "15:31",
+     "unit": "barnes",
+     "state": "line"
+    },
+    {
+     "at": "gained little or nothing",
+     "t": "15:36",
+     "unit": "barnes",
+     "state": "firing"
+    },
+    {
+     "at": "went out over the ditch bridge",
+     "t": "15:38",
+     "unit": "hazard",
+     "state": "column"
+    },
+    {
+     "at": "unlimbered within",
+     "t": "15:41",
+     "unit": "hazard",
+     "state": "firing",
+     "sound": "six Napoleons firing at a hundred and fifty yards",
+     "take": "percussion/gun-7.m4a"
+    },
+    {
+     "at": "galloped in",
+     "t": "16:00",
+     "unit": "alexander",
+     "state": "firing",
+     "sound": "nine gun teams at the gallop",
+     "take": "common/hooves-4.m4a"
+    }
+   ]
   },
   {
    "t": "16:30",
@@ -8429,7 +8762,47 @@
    ],
    "view": 800,
    "speed": 30,
-   "when": "4:30 PM"
+   "when": "4:30 PM",
+   "cues": [
+    {
+     "at": "Allabach's brigade went forward",
+     "t": "16:31",
+     "unit": "allabach",
+     "state": "line"
+    },
+    {
+     "at": "lay down with them",
+     "t": "16:34",
+     "unit": "allabach",
+     "state": "line"
+    },
+    {
+     "at": "got up to charge",
+     "t": "16:36",
+     "unit": "allabach",
+     "state": "charge"
+    },
+    {
+     "at": "It got within about fifty yards",
+     "t": "16:39",
+     "unit": "allabach",
+     "state": "firing",
+     "sound": "the wall's volley at fifty yards",
+     "take": "percussion/volley-6.m4a"
+    },
+    {
+     "at": "Tyler's brigade charged",
+     "t": "16:50",
+     "unit": "tyler",
+     "state": "charge"
+    },
+    {
+     "at": "broke about fifty yards on",
+     "t": "16:53:30",
+     "unit": "tyler",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "17:00",
@@ -8442,7 +8815,45 @@
    ],
    "view": 1100,
    "speed": 30,
-   "when": "about 5 PM"
+   "when": "about 5 PM",
+   "cues": [
+    {
+     "at": "Getty's division went in",
+     "t": "17:00",
+     "unit": "hawkins",
+     "state": "charge"
+    },
+    {
+     "at": "crossed a deep mud slough",
+     "t": "17:08",
+     "unit": "hawkins",
+     "state": "charge"
+    },
+    {
+     "at": "came near the south end",
+     "t": "17:14",
+     "unit": "hawkins",
+     "state": "firing"
+    },
+    {
+     "at": "fire from the front and left",
+     "unit": "hawkins",
+     "sound": "fire from the wall and the left, in the dark",
+     "take": "percussion/volley-7.m4a"
+    },
+    {
+     "at": "broke it in about seven minutes",
+     "t": "17:21",
+     "unit": "hawkins",
+     "state": "retreat"
+    },
+    {
+     "at": "Jackson gave up his evening advance",
+     "t": "17:25",
+     "unit": "walker_guns",
+     "state": "line"
+    }
+   ]
   }
  ],
  "outcome": {
@@ -8464,6 +8875,6 @@
   "Wikipedia, <a href='https://en.wikipedia.org/wiki/Battle_of_Fredericksburg' target='_blank'>Battle of Fredericksburg</a> and the <a href='https://en.wikipedia.org/wiki/Fredericksburg_Union_order_of_battle' target='_blank'>Union</a> and <a href='https://en.wikipedia.org/wiki/Fredericksburg_Confederate_order_of_battle' target='_blank'>Confederate</a> orders of battle (read 29 November 2026), which follow O'Reilly, Rable, Goolrick, Eicher and Welcher: the armies' totals, the Confederate losses, the fog, Pelham's guns, the fourteen charges. Francis A. O'Reilly's <i>The Fredericksburg Campaign</i> (2003) and the park's troop-movement maps were not consulted.",
   "National Park Service, <a href='https://www.nps.gov/articles/000/assault-on-maryes-heights.htm' target='_blank'>Assault on Marye's Heights</a> and <a href='https://www.nps.gov/places/the-sunken-road.htm' target='_blank'>The Sunken Road</a>: the canal ditch under Kenmore Avenue, the swale by Littlepage Street, the Stratton house, Hazard's battery, the nearest any body of men came to the wall. American Battlefield Trust, <a href='https://www.battlefields.org/learn/civil-war/battles/fredericksburg' target='_blank'>Fredericksburg</a>, and Chris Mackowski and Kristopher D. White, <a href='https://www.battlefields.org/learn/articles/after-crossing-maryes-heights-and-prospect-hill' target='_blank'>After the Crossing</a>.",
   "Terrain: USGS 3DEP via elevation.nationalmap.gov, 10 m, sampled to 22.5 m; the town, the national cemetery's terraces, the railroad's later embankment and Blue and Gray Parkway are left as the elevation model shows them. Places, roads, the runs and the railroad from OpenStreetMap contributors (ODbL), on their 1862 lines where the reports allow: Chatham, the depot, Brompton, the Innis house, the Sunken Road, Kenmore Avenue for the canal ditch, Lee Drive for the military road, Tidewater Trail for the Bowling Green road, Benchmark Road for the road to Hamilton's, the Meade Pyramid. Sunrise, sunset and the moon computed for the place and date, local mean time.",
-  "What is reconstructed: most brigade strengths, which are a division's or corps's total shared evenly; only fourteen come from a report. The places of Anderson's, Pickett's and Hood's brigades, spaced evenly along their lines, and of Taliaferro's and D. H. Hill's divisions, Early's road in and the order of his brigades on it, and the Union reserves. Franklin's bridges, the middle bridge, Mannsfield, Smithfield, Bernard's cabins, Taylor's Hill and the brick-kilns are placed from the reports' distances, within 150 to 400 m, and labelled 'about here'; the Stratton house is placed within 60 m. The gap in A. P. Hill's line is drawn from the Meade Pyramid north-west for 550 m, taking the pyramid as its south-east edge. The railroad cut at Deep Run is drawn where the railroad crosses the run on this map, 180 m from the reports' place. The woods are drawn from the reports' words. Cobb's brigade is drawn on over the ditch north of Hanover Street, where the 24th North Carolina lay, and Ransom's brigade whole behind the hill. The 4th and 15th New Jersey, Law's 57th and 54th North Carolina, Ward's three regiments, Brockenbrough's two halves and French's skirmish line are drawn apart from their brigades, their strengths shared by regiments. Where the reports' watches differ this replay takes Meade's assault at one, Ferrero's advance at a quarter to one, Alexander's relief of the Washington Artillery at a quarter past four, Hazard's advance at half past three and Getty's at five. The hours the guns on the heights fired, the crossings of Whipple's and Sykes's divisions, and the moves of Burns's and Newton's are inferred. Each brigade's loss on the map is an estimate except where a report gives it. The fighting of the 11th and 12th is told in the first chapter and not drawn."
+  "What is reconstructed: most brigade strengths, which are a division's or corps's total shared evenly; only fourteen come from a report. The places of Anderson's, Pickett's and Hood's brigades, spaced evenly along their lines, and of Taliaferro's and D. H. Hill's divisions, Early's road in and the order of his brigades on it, and the Union reserves. Franklin's bridges, the middle bridge, Mannsfield, Smithfield, Bernard's cabins, Taylor's Hill and the brick-kilns are placed from the reports' distances, within 150 to 400 m, and labelled 'about here'; the Stratton house is placed within 60 m. The gap in A. P. Hill's line is drawn from the Meade Pyramid north-west for 550 m, taking the pyramid as its south-east edge. The railroad cut at Deep Run is drawn where the railroad crosses the run on this map, 180 m from the reports' place. The woods are drawn from the reports' words. Cobb's brigade is drawn on over the ditch north of Hanover Street, where the 24th North Carolina lay, and Ransom's brigade whole behind the hill. The 4th and 15th New Jersey, Law's 57th and 54th North Carolina, Ward's three regiments, Brockenbrough's two halves and French's skirmish line are drawn apart from their brigades, their strengths shared by regiments. Where the reports' watches differ this replay takes Meade's assault at one, Ferrero's advance at a quarter to one, Alexander's relief of the Washington Artillery at four, as Lee and Ransom have it, Hazard's advance at half past three and Getty's at five. The hours the guns on the heights fired, the crossings of Whipple's and Sykes's divisions, and the moves of Burns's and Newton's are inferred. Each brigade's loss on the map is an estimate except where a report gives it. The fighting of the 11th and 12th is told in the first chapter and not drawn."
  ]
 }

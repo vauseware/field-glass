@@ -386,12 +386,12 @@ for n, id in enumerate(["ny69", "ny79", "wi2", "ny13"]):
     keys(id, march(t0, plus("13:00", 5 * n), [(spot["x"], spot["y"])] + CROSSING + [rel('pittsylvania', -300, 0), (REAR_OF_PORTER[0] + 120 * n, REAR_OF_PORTER[1] - 60 * n)]))
     keys(id, [K(plus("13:05", 5 * n), (REAR_OF_PORTER[0] + 120 * n, REAR_OF_PORTER[1] - 60 * n), h=170, state="line")])
 for n, id in enumerate(["ct1", "ct2", "ct3", "me2"]):
-    t0 = plus("12:20", 5 * n); spot = KEYS[id][-1]
-    keys(id, go(t0, plus("13:15", 5 * n), [(spot["x"], spot["y"])] + CROSSING + [rel('pittsylvania', 100 + 150 * n, -350)], 190))
+    t0 = plus("12:27", 5 * n); spot = KEYS[id][-1]
+    keys(id, go(t0, plus("13:22", 5 * n), [(spot["x"], spot["y"])] + CROSSING + [rel('pittsylvania', 100 + 150 * n, -350)], 190))
 # Keyes's charge up the Robinson hill at about two, then east under the brow of the hills to half a mile below the bridge.
 for id, n_front, lost in [("me2", (-2560, 600), 37), ("ct3", (-2380, 640), 17)]:
     k0 = KEYS[id][-1]; s = dict(me2=640, ct3=600)[id]
-    keys(id, [K("13:55", (k0["x"], k0["y"]), h=195, state="charge"), K("14:05", n_front, state="firing"), K("14:12", n_front, state="retreat", h=60, strength=s - lost)])
+    keys(id, [K("13:48", (k0["x"], k0["y"]), h=195, state="charge"), K("13:53", n_front, state="firing"), K("13:58", n_front, state="retreat", h=60, strength=s - lost)])
 for id, d in [("me2", 0), ("ct3", 120), ("ct1", 240), ("ct2", 360)]:
     keys(id, [K("14:30", (-2050 + d, 760 + d / 3), h=120, state="column"), K("15:00", (-1750 + d / 2, 560 + d / 3), h=200, state="line"),
               K("15:30", (-1850 + d / 2, 820 + d / 3), h=200), K("16:05", (-1850 + d / 2, 820 + d / 3), h=0)])
@@ -412,7 +412,7 @@ for id, n_end in [("ny13", 480 - 58), ("ny69", 950 - 192), ("ny79", 760 - 198), 
 # Schenck's brigade and the guns hold the east bank until the retreat; Carlisle's guns and the 30-pounder are lost at Cub Run.
 for id, d, n_end in [("nysm2", 0, 550 - 35), ("oh1", 80, 650 - 12), ("oh2", 160, 650 - 11), ("ayres", 240, 100), ("hains", 300, 25), ("carlisle", 340, 80)]:
     k0 = KEYS[id][-1]; path = [(k0["x"], k0["y"])] + pike((k0["x"], k0["y"]), P[CAMP_T]) + [P[CAMP_T]]
-    ks = move(plus("17:10", d / 40), path, 4, "retreat")
+    ks = move(plus("16:55" if id in ("hains", "carlisle") else "17:10", d / 40), path, 4, "retreat")
     if id in ("hains", "carlisle"):  # abandoned when a wagon upset on the Cub Run bridge
         t = next(k["t"] for k in ks if k["x"] > 2100)
         ks = [k for k in ks if sec(k["t"]) < sec(t)] + [K(t, (2250, 2010), state="surrender", strength=n_end), K(plus(t, 20), (2250, 2010), state="hidden")]
@@ -424,7 +424,7 @@ ORDER = [("ri2", 0), ("riB", 4), ("ny71", 8), ("nh2", 12), ("ri1", 16), ("griffi
          ("sykes", 42), ("palmer", 46), ("ma5", 54), ("ma11", 58), ("mn1", 62), ("ricketts", 66), ("ny11", 72), ("ny38", 76), ("mi1", 80), ("arnold", 84)]
 for id, shift in ORDER: keys(id, flank('hunter_camp' if shift < 50 else 'heintzelman_camp', shift))
 # Burnside's men halted at the ford to drink, then came down the road onto Matthews Hill and found Evans.
-MH = [("ri2", (-3700, 1550), 180, "10:10"), ("riB", (-3560, 1640), 185, "10:15"), ("ny71", (-3950, 1560), 170, "10:30"), ("nh2", (-3420, 1600), 185, "10:35"),
+MH = [("ri2", (-3700, 1550), 180, "10:12"), ("riB", (-3560, 1640), 185, "10:15"), ("ny71", (-3950, 1560), 170, "10:30"), ("nh2", (-3420, 1600), 185, "10:35"),
       ("ri1", (-3230, 1560), 190, "10:40"), ("griffin", (-4050, 1680), 150, "10:45"), ("marines", (-4120, 1800), 150, "10:50"), ("ny27", (-4200, 1450), 160, "10:55"),
       ("ny14", (-4350, 1350), 150, "11:00"), ("nysm8", (-4450, 1250), 140, "11:05"), ("sykes", (-3300, 1720), 180, "11:10"), ("palmer", (-4150, 1950), 170, "11:15")]
 for id, spot, h, t1 in MH:
@@ -441,11 +441,11 @@ keys("griffin", [K("10:50", (-4050, 1680), state="firing", fire=0.6), K("11:45",
 for id, spot in [("ri2", (-3750, 2000)), ("ny71", (-3950, 2080)), ("nh2", (-3560, 2050)), ("ri1", (-3400, 2000))]:
     keys(id, go("11:50", "12:10", [(KEYS[id][-1]["x"], KEYS[id][-1]["y"]), spot], 180))
 # Porter's men followed the Confederates down to Young's Branch and the turnpike; the 27th went for the Stone House.
-keys("ny27", [K("11:12", (-4200, 1450), state="line"), K("11:15", (-4200, 1450), state="charge"), K("11:25", (-3500, 760), state="firing"), K("11:50", (-3500, 760), state="line", strength=800 - 70),
+keys("ny27", [K("11:07", (-4200, 1450), state="line"), K("11:10", (-4200, 1450), state="charge"), K("11:25", (-3500, 760), state="firing"), K("11:50", (-3500, 760), state="line", strength=800 - 70),
               K("12:10", (-3620, 900), h=150)])
 keys("ny14", [K("11:40", (-4350, 1350), state="line")] + go("11:45", "12:25", [(-4350, 1350), (-3550, 620), (-3400, 560)], 110))
 keys("nysm8", [K("11:45", (-4450, 1250), state="line")] + go("11:50", "12:30", [(-4450, 1250), (-3700, 650), (-3600, 480)], 110))
-keys("sykes", [K("11:30", (-3300, 1720), state="line"), K("11:35", (-3300, 1720), state="firing"), K("11:50", (-3400, 1050), state="firing"), K("12:10", (-3350, 820), h=150, state="line")])
+keys("sykes", [K("11:11", (-3300, 1720), state="line"), K("11:14", (-3300, 1720), state="firing"), K("11:50", (-3400, 1050), state="firing"), K("12:10", (-3350, 820), h=150, state="line")])
 keys("palmer", [K("15:30", (-4150, 1950), h=170)])
 keys("marines", go("12:00", "12:25", [(-4120, 1800), (-3950, 900)], 110))
 # Heintzelman's division came up about noon and formed west of the road; Ricketts's guns opened from Dogan Ridge.
@@ -460,16 +460,16 @@ keys("arnold", [K("12:20", (-3800, 1150), state="firing", fire=0.4), K("13:50", 
 # About two Ricketts and Griffin took their eleven guns onto Henry Hill south of the house, 300 yards from Jackson's line.
 for id, spot, h in [("ricketts", P['ricketts_guns'], 95), ("griffin", P['griffin_guns'], 85)]:
     k0 = KEYS[id][-1]
-    keys(id, go("13:55", "14:12", [(k0["x"], k0["y"])] + sudley((k0["x"], k0["y"]), spot) + [spot], h) + [K("14:15", spot, state="firing", fire=0.8), K("14:58", spot, state="firing"),
-         K("15:00", spot, state="surrender", strength=73), K("15:40", spot, state="hidden")])
-HH = [("marines", (-2760, -430), 85, "14:15"), ("ny11", (-2920, -330), 90, "14:15"), ("ny14", (-2970, -200), 90, "14:15"), ("mn1", (-3050, -520), 80, "14:20"),
+    keys(id, go("14:00:10", "14:10:30", [(k0["x"], k0["y"])] + sudley((k0["x"], k0["y"]), spot) + [spot], h) + [K("14:13", spot, state="firing", fire=0.8), K("14:57", spot, state="firing"),
+         K("14:58", spot, state="surrender", strength=73), K("15:40", spot, state="hidden")])
+HH = [("marines", (-2760, -430), 85, "14:15"), ("ny11", (-2920, -330), 90, "14:11"), ("ny14", (-2970, -200), 90, "14:15"), ("mn1", (-3050, -520), 80, "14:20"),
       ("ny38", (-3100, 50), 90, "14:25"), ("ma5", (-3280, 250), 90, "14:30"), ("ma11", (-3250, 60), 90, "14:30"), ("mi1", (-3150, -650), 80, "14:30")]
 for id, spot, h, t1 in HH:
     k0 = KEYS[id][-1]; t0 = max(plus(t1, -25), k0["t"], key=sec)
     keys(id, go(t0, t1, [(k0["x"], k0["y"]), spot], h))
 # Stuart's troopers rode into the Fire Zouaves' flank on the road; then the 33rd Virginia, taken for friends, shot down Griffin's
 # gunners at 70 yards. The guns changed hands three times as the Union regiments went up one after another.
-keys("ny11", [K("14:30", (-2920, -330), state="line"), K("14:33", (-3000, -250), state="rout", strength=860), K("14:40", (-3150, -80), strength=840), K("14:50", (-3120, -60), h=90, state="line"),
+keys("ny11", [K("14:30", (-2920, -330), state="line"), K("14:32", (-3000, -250), state="rout", strength=860), K("14:40", (-3150, -80), strength=840), K("14:50", (-3120, -60), h=90, state="line"),
               K("15:05", (-3120, -60), state="charge"), K("15:12", (-2850, -200), state="firing"), K("15:25", (-3130, -50), state="retreat", strength=775), K("15:35", (-3130, -50), h=90, state="line")])
 keys("marines", [K("14:55", (-2760, -430), state="firing"), K("15:00", (-2760, -430), state="rout", strength=330), K("15:10", (-3100, -250), strength=322), K("15:20", (-3150, -250), h=80, state="line")])
 keys("ny14", [K("15:00", (-2970, -200), state="charge"), K("15:06", (-2720, -220), state="firing"), K("15:16", (-3050, -120), state="retreat", strength=673), K("15:25", (-3050, -120), h=90, state="line")])
@@ -487,7 +487,7 @@ for id, shift in [("me3", 90), ("me4", 94), ("me5", 98), ("vt2", 102)]:
 HOWARD = [("me4", (-3620, -430)), ("vt2", (-3450, -560)), ("me3", (-3720, -290)), ("me5", (-3540, -410))]
 for id, spot in HOWARD:
     t0 = plus(KEYS[id][-1]["t"], 2)
-    keys(id, go(t0, "15:50", sudley(P['sudley_church'], (-3747, 1052)) + [(-3900, 300), spot], 140) + [K("16:00", spot, state="firing")])
+    keys(id, go(t0, "16:14", sudley(P['sudley_church'], (-3747, 1052)) + [(-3900, 300), spot], 140) + [K("16:16", spot, state="firing")])
 # The Union line breaks: from about 3:30 the men went back of their own accord, most by the Sudley road and the woods.
 HOWARD_LOSS = dict(me3=(580, 25, 25), me4=(600, 35, 35), me5=(570, 25, 25), vt2=(580, 30, 25))
 for id, spot in HOWARD:
@@ -500,10 +500,10 @@ for id, t0, n_end, state in [("ny11", "15:50", 723, "rout"), ("marines", "15:50"
     k0 = KEYS[id][-1]
     keys(id, home(t0, by_sudley((k0["x"], k0["y"]), HC if id in ("ny11", "ny14", "mn1", "ny38", "ma5", "ma11", "mi1", "marines") else 'hunter_camp'), n_end, 4.5, state))
 # The rear guard: Sykes's regulars, Palmer's cavalry and Arnold's guns on Buck Hill and Matthews Hill until about five.
-keys("sykes", go("15:55", "16:20", [(-3150, 420), (-3450, 1000)], 170) + [K("16:30", (-3450, 1000), state="firing"), K("17:05", (-3450, 1000), state="line", strength=367)]
+keys("sykes", go("15:55", "16:20", [(-3150, 420), (-3450, 1000)], 170) + [K("16:36", (-3450, 1000), state="firing"), K("17:05", (-3450, 1000), state="line", strength=367)]
      + home("17:10", by_sudley((-3450, 1000), 'hunter_camp'), 367, 4, "retreat"))
 keys("palmer", go("16:00", "16:20", [(-4150, 1950), (-3700, 1350)], 170) + home("17:15", by_sudley((-3700, 1350), 'hunter_camp'), 391, 5, "retreat"))
-keys("arnold", go("15:55", "16:15", [(-3550, 700), (-3550, 1200)], 170) + [K("16:25", (-3550, 1200), state="firing", fire=0.5), K("17:05", (-3550, 1200), state="line")]
+keys("arnold", go("15:55", "16:15", [(-3550, 700), (-3550, 1200)], 170) + [K("16:38", (-3550, 1200), state="firing", fire=0.5), K("17:05", (-3550, 1200), state="line")]
      + home("17:10", by_sudley((-3550, 1200), HC), 70, 4.5, "retreat"))
 
 # ---- Union: Richardson and Davies at Blackburn's Ford, Blenker at Centreville ----
@@ -536,29 +536,30 @@ keys("tidball", [K("21:00", (3300, 2330))]); keys("brookwood", [K("21:00", (4050
 
 # ---- Confederate: Evans, Bee and Bartow on Matthews Hill ----
 EVANS_RT = [(-1450, 980)] + L['carter_rd'][1:6] + [(-3000, 1300)]
-keys("sc4", [K("02:30", (-1450, 980), h=80, state="line")] + go("08:45", "09:30", EVANS_RT + [(-3620, 1000)], 355)
+keys("sc4", [K("02:30", (-1450, 980), h=80, state="line")] + go("08:57", "09:30", EVANS_RT + [(-3620, 1000)], 355)
      + [K("10:15", (-3620, 1000), state="firing"), K("11:35", (-3620, 1000), state="retreat", strength=290, h=130)] + go("11:36", "12:15", [(-3620, 1000), (-2900, 500), (-2250, -50)], 280, "line", "retreat"))
-keys("wheat", [K("02:30", (-1500, 900), h=80, state="line")] + go("08:47", "09:32", [(-1500, 900)] + EVANS_RT[1:] + [(-3380, 1180)], 345)
-     + [K("10:15", (-3380, 1180), state="firing"), K("10:30", (-3380, 1180), state="charge"), K("10:36", (-3420, 1380), state="firing", strength=420), K("10:50", (-3300, 1050), state="retreat"),
-        K("11:00", (-3300, 1050), h=345, state="firing"), K("11:35", (-3300, 1050), state="retreat", strength=402)] + go("11:36", "12:15", [(-3300, 1050), (-2800, 450), (-2250, -250)], 280, "line", "retreat"))
-keys("davidson", [K("02:30", (-1550, 850), h=80, state="line")] + go("08:50", "09:40", [(-1550, 850)] + EVANS_RT[1:] + [(-3450, 780)], 345)
+keys("wheat", [K("02:30", (-1500, 900), h=80, state="line")] + go("08:59", "09:32", [(-1500, 900)] + EVANS_RT[1:] + [(-3380, 1180)], 345)
+     + [K("10:15", (-3380, 1180), state="firing"), K("10:18", (-3380, 1180), state="charge"), K("10:20:30", (-3420, 1380), state="firing", strength=420), K("10:21", (-3420, 1380), state="retreat"),
+        K("10:27", (-3300, 1050)), K("10:30", (-3300, 1050), h=345, state="firing"), K("11:35", (-3300, 1050), state="retreat", strength=402)] + go("11:36", "12:15", [(-3300, 1050), (-2800, 450), (-2250, -250)], 280, "line", "retreat"))
+keys("davidson", [K("02:30", (-1550, 850), h=80, state="line")] + go("09:02", "09:40", [(-1550, 850)] + EVANS_RT[1:] + [(-3450, 780)], 345)
      + [K("09:45", (-3450, 780), state="firing", fire=0.5), K("11:35", (-3450, 780), state="line", strength=34)] + go("11:40", "12:10", [(-3450, 780), (-2800, 300), (-2350, -450)], 280))
-keys("terry", [K("02:30", (-1650, 780), h=80, state="line")] + go("08:50", "09:40", [(-1650, 780)] + EVANS_RT[1:] + [(-3300, 700)], 0) + go("11:40", "12:00", [(-3300, 700), (-2100, 350)], 270))
+keys("terry", [K("02:30", (-1650, 780), h=80, state="line")] + go("09:02", "09:40", [(-1650, 780)] + EVANS_RT[1:] + [(-3300, 700)], 0) + go("11:40", "12:00", [(-3300, 700), (-2100, 350)], 270))
 keys("sc4b", [K("02:30", (-1300, 980), h=80, state="line"), K("05:30", (-1300, 980), state="skirmish"), K("06:40", (-1300, 980), state="line"), K("17:30", (-1300, 980), strength=235), K("21:00", (-1300, 980))])
 # Bee and Bartow, behind McLean's Ford at dawn, were sent toward the Stone Bridge and went on to Evans's right about eleven.
 BEE_RT = [(4100, -3000), (2700, -3100), (800, -2600), P['portici'], rel('henry_hill', 0, 250)]
+BEE_ARRIVE = dict(al4="11:01", ms2="11:02", ms11="11:03", ga7="11:04", ga8="11:06", pelham="11:06")  # the 8th Georgia last, into the thicket
 for id, shift, spot, h, s, lost in [("al4", 0, (-3250, 1050), 345, 750, 120), ("ms2", 5, (-3020, 1090), 335, 530, 60), ("ms11", 9, (-2880, 1060), 330, 150, 15),
                                     ("ga7", 13, (-3080, 1300), 330, 700, 80), ("ga8", 17, (-3230, 1360), 340, 700, 140), ("pelham", 21, (-2650, 150), 330, 90, 0)]:
-    camp = (BEE_RT[0][0] - 60 * shift, BEE_RT[0][1])
-    keys(id, [K("02:30", camp, h=0, state="line")] + go(plus("07:45", shift), plus("10:45", shift), [camp] + BEE_RT[1:] + ([spot] if id != "pelham" else [spot]), h))
+    camp = (BEE_RT[0][0] - 60 * shift, BEE_RT[0][1]); arrive = BEE_ARRIVE[id]
+    keys(id, [K("02:30", camp, h=0, state="line")] + go(plus("07:45", shift), arrive, [camp] + BEE_RT[1:] + ([spot] if id != "pelham" else [spot]), h))
     if id == "pelham":
         keys(id, [K("11:10", spot, state="firing", fire=0.5), K("11:45", spot, state="line")] + go("11:50", "12:05", [spot, (-2490, 300)], 290)
              + [K("12:15", (-2490, 300), state="firing", fire=0.4), K("14:00", (-2490, 300), fire=0.9), K("15:45", (-2490, 300), state="line"), K("21:00", (-2490, 300))])
         continue
-    keys(id, [K(plus("10:47", shift), spot, state="firing"), K("11:35", spot, state="retreat", strength=s - lost, h=140)])
+    keys(id, [K(plus(arrive, 2), spot, state="firing"), K("11:35", spot, state="retreat", strength=s - lost, h=140)])
 BEHIND_JACKSON = dict(al4=(-2200, -300), ms2=(-2150, -150), ms11=(-2100, -50), ga7=(-2200, 250), ga8=(-2150, 100))
 for id, p in BEHIND_JACKSON.items():
-    k0 = KEYS[id][-1]; keys(id, go("11:36", "12:15", [(k0["x"], k0["y"]), (-2800, 400), p], 280, "line", "retreat"))
+    k0 = KEYS[id][-1]; keys(id, go("11:36", "12:05", [(k0["x"], k0["y"]), (-2800, 400), p], 280, "line", "retreat"))
 
 # ---- Confederate: Jackson's line on Henry Hill, Hampton at the Robinson House ----
 JACKSON_CAMP = (3200, -2900)
@@ -578,7 +579,7 @@ for id in ("rockbridge", "walton", "stanard"):
     spot = (KEYS[id][-1]["x"], KEYS[id][-1]["y"])
     keys(id, [K("12:15", spot, state="firing", fire=0.4), K("14:00", spot, state="firing", fire=0.9), K("15:45", spot, state="line"), K("21:00", spot)])
 # The 33rd Virginia on the left went for Griffin's guns; the 4th and 27th charged through them; Bee and Bartow fell leading what they had left.
-keys("va33", [K("14:45", (-2430, -560), state="line"), K("14:52", (-2560, -420), state="firing"), K("15:00", (-2560, -420), state="charge"), K("15:04", (-2650, -320), state="firing", strength=410),
+keys("va33", [K("14:50:40", (-2430, -560), state="line"), K("14:56", (-2560, -420), state="line"), K("14:57", (-2560, -420), state="firing"), K("15:00", (-2560, -420), state="charge"), K("15:04", (-2650, -320), state="firing", strength=410),
               K("15:12", (-2470, -520), state="retreat", strength=370), K("15:20", (-2470, -520), h=270, state="line")])
 keys("va4", [K("15:08", (-2310, 0), state="charge"), K("15:15", (-2700, -120), state="firing", strength=530), K("15:30", (-2650, -100), state="line")])
 keys("va27", [K("15:08", (-2320, -200), state="charge"), K("15:15", (-2720, -260), state="firing", strength=330), K("15:30", (-2650, -250), state="line")])
@@ -589,7 +590,7 @@ keys("ms2", [K("14:45", (-2150, -150), state="line")] + go("14:47", "15:00", [(-
 keys("ga7", [K("14:45", (-2200, 250), state="line")] + go("14:46", "14:58", [(-2200, 250), (-2450, 380)], 290) + [K("15:00", (-2450, 380), state="firing"), K("15:25", (-2450, 380), state="line", strength=560)])
 keys("ga8", [K("14:50", (-2150, 100), state="line")] + go("14:52", "15:02", [(-2150, 100), (-2330, 420)], 290) + [K("15:05", (-2330, 420), state="firing"), K("15:25", (-2330, 420), state="line", strength=520)])
 keys("hampton", march("08:45", "10:30", [(-600, -5450), (-900, -3000), (-1300, -1200), P['portici']]) + [K("10:35", P['portici'], h=330, state="line")]
-     + go("11:05", "11:25", [P['portici'], L['lewis_rd'][2], L['lewis_rd'][1], (-2500, 600)], 320) + [K("11:30", (-2500, 600), state="firing"), K("12:10", (-2500, 600), state="retreat", strength=545, h=120)]
+     + go("11:15", "11:37", [P['portici'], L['lewis_rd'][2], L['lewis_rd'][1], (-2500, 600)], 320) + [K("11:38", (-2500, 600), state="firing"), K("12:10", (-2500, 600), state="retreat", strength=545, h=120)]
      + go("12:12", "12:25", [(-2500, 600), (-2350, 450)], 300) + [K("14:50", (-2350, 450), state="firing"), K("15:40", (-2350, 450), state="line", strength=515)])
 # Fisher's 6th North Carolina came up from the Junction to the left just before three.
 keys("nc6", march("13:50", "14:55", [(-1700, -5450), (-2403, -2026), (-2600, -1300), (-2700, -760)]) + [K("14:58", (-2700, -760), h=330, state="line"), K("15:05", (-2700, -760), state="charge"),
@@ -600,7 +601,7 @@ for id, spot in COCKE: keys(id, [K("02:30", spot, h=60, state="line")])
 keys("latham", [K("12:15", (-1550, 1150), state="firing", fire=0.5), K("12:40", (-1550, 1150), state="line"), K("21:00", (-1550, 1150))])
 keys("rogers", [K("21:00", (-850, 50))]); keys("va19", [K("21:00", (-750, 200), strength=645)])
 keys("va49", go("13:30", "14:20", [(-1400, -300), P['portici'], (-2550, -750)], 280))
-keys("va18", go("14:50", "15:35", [(-300, -250), P['portici'], (-1900, -300), (-2300, 150)], 280) + [K("15:40", (-2300, 150), state="charge"), K("15:50", (-2770, -150), state="firing", strength=620)])
+keys("va18", go("14:50", "15:35", [(-300, -250), P['portici'], (-1900, -300), (-2300, 150)], 280) + [K("15:46", (-2300, 150), state="charge"), K("15:52", (-2770, -150), state="firing", strength=620)])
 keys("va28", go("15:00", "15:45", [(-500, -650), P['portici'], (-2700, -1000)], 290))
 keys("va8", go("15:00", "15:50", [(-950, 450), L['lewis_rd'][2], P['portici'], (-2800, -1100)], 290))
 # About 3:45 Beauregard's whole line went forward and swept the plateau to the Sudley road.
@@ -609,8 +610,8 @@ FINAL = [("hampton", 420), ("va5", 290), ("ga7", 170), ("va4", 50), ("va18", -60
 FINAL_LOSS = dict(hampton=479, va5=587, ga7=547, va4=469, va18=590, va27=259, va2=430, va33=304, al4=553, nc6=528, va49=190, ms2=422, ga8=500, ms11=122, sc4=275, wheat=402)
 for id, y in FINAL:
     k0 = KEYS[id][-1]; spot = (road_cut(y)[0] + 120, y)
-    pre = [] if sec(k0["t"]) >= sec("15:45") else [K("15:45", (k0["x"], k0["y"]), h=275, state="line")]
-    keys(id, pre + [K("16:02", spot, state="firing"), K("16:20", spot, state="line", strength=FINAL_LOSS[id])])
+    pre = [] if sec(k0["t"]) >= sec("15:46") else [K("15:46", (k0["x"], k0["y"]), h=275, state="line")]
+    keys(id, pre + [K("15:58", spot, state="firing"), K("16:20", spot, state="line", strength=FINAL_LOSS[id])])
 
 # ---- Confederate: Stuart, Kirby Smith, Early and Kershaw on the left; Chinn Ridge ----
 keys("stuart", [K("02:30", (1000, -1300), h=0, state="line")] + go("11:00", "12:15", [(1000, -1300), (-300, -1300), P['portici'], (-2400, -1200), (-3050, -950)], 10)
@@ -623,7 +624,7 @@ ELZEY_C, ELZEY_H = (-3000, -1180), 310
 def eline(right, fwd=0, c=ELZEY_C): return (c[0] + right * math.cos(math.radians(ELZEY_H)) + fwd * math.sin(math.radians(ELZEY_H)), c[1] - right * math.sin(math.radians(ELZEY_H)) + fwd * math.cos(math.radians(ELZEY_H)))
 for id, shift, r, s, lost in [("va10", 0, -250, 550, 10), ("tn3", 4, 0, 650, 8), ("md1", 8, 250, 500, 9)]:
     keys(id, march(plus("14:22", shift), plus("15:30", shift), ELZEY_RT[:-1] + [eline(r)]) + [K(plus("15:35", shift), eline(r), h=ELZEY_H, state="line"),
-         K("16:08", eline(r), state="line"), K("16:15", eline(r, 420), state="firing"), K("16:25", eline(r, 420), state="charge"), K("16:38", eline(r, 760), state="firing", h=330),
+         K("16:08", eline(r), state="line"), K("16:17", eline(r, 420), state="firing"), K("16:25", eline(r, 420), state="charge"), K("16:38", eline(r, 760), state="firing", h=330),
          K("16:55", eline(r, 760), state="line", strength=s - lost), K("21:00", eline(r, 760))])
 keys("beckham", march("14:34", "15:42", ELZEY_RT[:-1] + [(-2900, -1350)]) + [K("15:45", (-2900, -1350), h=310, state="line"), K("15:50", (-2900, -1350), state="firing", fire=0.6),
      K("16:30", (-2900, -1350), state="line")] + go("16:35", "16:50", [(-2900, -1350), (-3650, -600)], 0) + [K("16:52", (-3650, -600), state="firing", fire=0.5), K("17:15", (-3650, -600), state="line"), K("21:00", (-3650, -600))])
@@ -686,11 +687,11 @@ JONES = [("sc5", (4450, -2850), (5100, -1950), (4350, -200), 740, 50), ("ms18", 
          ("ms17", (4800, -2900), (5400, -1900), (4750, 30), 630, 3), ("waJones", (4650, -2800), (5300, -1850), (4700, 120), 40, 0)]
 for id, south, kinch, attack, s, lost in JONES:
     keys(id, [K("02:30", south, h=330, state="line")] + go("03:30", "04:30", [south, P['mcleans_ford'], kinch], 330) + go("10:35", "11:20", [kinch, P['mcleans_ford'], south], 200)
-         + go("13:30", "15:45", [south, P['mcleans_ford'], (5000, -1500), (4900, -600), attack], 280))
+         + go("13:30", "16:01", [south, P['mcleans_ford'], (5000, -1500), (4900, -600), attack], 280))
 keys("sc5", [K("16:05", (4350, -200), state="firing"), K("16:50", (4350, -200), state="retreat", strength=690)])
-keys("ms18", [K("16:05", (4520, -320), state="firing"), K("16:15", (4520, -320), state="retreat", strength=740), K("16:25", (4800, -450), state="line", h=280)])
+keys("ms18", [K("16:05", (4520, -320), state="firing"), K("16:10", (4520, -320), state="retreat", strength=740), K("16:25", (4800, -450), state="line", h=280)])
 keys("ms17", [K("16:05", (4750, 30), state="line"), K("16:50", (4750, 30), strength=627)])
-keys("waJones", [K("15:55", (4700, 120), state="firing", fire=0.4), K("16:08", (4700, 120), state="retreat"), K("16:20", (4950, -350), state="line", h=280)])
+keys("waJones", [K("16:02", (4700, 120), state="firing", fire=0.4), K("16:08", (4700, 120), state="retreat"), K("16:20", (4950, -350), state="line", h=280)])
 for id, south, kinch, attack, s, lost in JONES:
     k0 = KEYS[id][-1]; keys(id, go("16:55", "17:50", [(k0["x"], k0["y"]), (4900, -600), (5000, -1500), P['mcleans_ford'], south], 0) + [K("21:00", south)])
 for id in ("va18", "va27", "va4", "va2", "va33", "va5", "al4", "nc6", "va49", "ms2", "ga7", "ga8", "ms11", "sc4", "wheat", "davidson", "sc4b", "stanard", "rockbridge", "walton"):
@@ -725,19 +726,19 @@ features += [dict(type="battery", poly=gun_park(P['ricketts_guns'], 95), **{"fro
 # The morning follows Wilshin's times and the afternoon the Park Service's; where they disagree the caption says so.
 CHAPTERS = [
     ("02:30", "The march from Centreville", "Under a moon a day short of full, McDowell's army leaves its camps round Centreville at half past two. Tyler's division takes the Warrenton Turnpike to make a show at the Stone Bridge; Hunter's and Heintzelman's follow it, to turn off past Cub Run and go round by Sudley Springs onto the Confederate left. About 18,000 men will cross Bull Run. The road is choked and the column crawls. The whole plan turns on the flank march. The question is whether it can get round the Confederate left before Beauregard knows of it, and break him.", [3500, 2500], 3600, 300, "2:30 AM"),
-    ("05:15", "The first gun", "Tyler's head halts before the Stone Bridge. Lieutenant Hains's 30-pounder Parrott fires down the turnpike, the first shot of the day: a quarter past five by Wilshin, half past by the Park Service. Evans, holding the bridge with about 1,100 men and two guns, does not answer. Across the valley the Union guns at Blackburn's Ford open too.", [-800, 1150], 2600, 120, "about 5:15 AM"),
-    ("05:30", "The road through the woods", "At the blacksmith's shop half a mile past Cub Run, Hunter's division turns right onto a narrow track through the woods, Heintzelman's behind it. It was to reach Sudley Springs by seven; the road is twice as long as anyone thought, and the head will not get there until half past nine. Howard's brigade halts at the turn as a reserve.", [-500, 3300], 5000, 300, None),
-    ("07:00", "The Confederate right", "Beauregard means to attack Centreville with his right. D. R. Jones has crossed McLean's Ford to wait for Ewell, who never gets the order; Longstreet lies under the Union guns across Blackburn's Ford. Seeing columns moving to the north, Beauregard sends Jackson's brigade about seven to the gap between Bonham and Cocke, and Bee and Bartow toward the Stone Bridge.", [2400, -2000], 4500, 300, "about 7 AM"),
+    ("05:14:40", "The first gun", "Tyler's head halts before the Stone Bridge. Lieutenant Hains's 30-pounder Parrott fires down the turnpike, the first shot of the day: a quarter past five by Wilshin, half past by the Park Service. Evans, holding the bridge with about 1,100 men and two guns, does not answer. Across the valley the Union guns at Blackburn's Ford open too.", [-800, 1150], 2600, 120, "about 5:15 AM"),
+    ("05:28", "The road through the woods", "At the blacksmith's shop half a mile past Cub Run, Hunter's division turns right onto a narrow track through the woods, Heintzelman's behind it. It was to reach Sudley Springs by seven; the road is twice as long as anyone thought, and the head will not get there until half past nine. Howard's brigade halts at the turn as a reserve.", [-500, 3300], 5000, 300, None),
+    ("06:59", "The Confederate right", "Beauregard means to attack Centreville with his right. D. R. Jones has crossed McLean's Ford to wait for Ewell, who never gets the order; Longstreet lies under the Union guns across Blackburn's Ford. Seeing columns moving to the north, Beauregard sends Jackson's brigade about seven to the gap between Bonham and Cocke, and Bee and Bartow toward the Stone Bridge.", [2400, -2000], 4500, 300, "about 7 AM"),
     ("08:45", "You are turned", "From the signal station on Wilcoxen's farm Captain Alexander sees the glint of guns and bayonets near Sudley and flags Evans: 'Look out for your left; you are turned.' Evans leaves four companies at the bridge and takes the rest by the Carter farm to Matthews Hill. Wilshin has it at a quarter to nine, the Park Service at nine.", [-2500, 1250], 3300, 60, "8:45 AM"),
     ("09:30", "Sudley Springs", "Hunter's head fords Bull Run at Sudley Springs at half past nine and halts so the men can drink. Then it comes on down the Manassas-Sudley road toward Evans's skirmishers.", [-3900, 2300], 2600, 60, "9:30 AM"),
-    ("10:15", "Matthews Hill", "Burnside's 2nd Rhode Island walks into Evans's line on Matthews Hill; its battery and the rest of the brigade come into line beside it. Wheat's Louisianans charge and are shot back, Wheat badly wounded. Evans's 900 hold the head of Hunter's column for an hour. Wilshin puts the attack at a quarter past ten, Fry at a quarter to.", [-3550, 1300], 1700, 30, "about 10:15 AM"),
+    ("10:13", "Matthews Hill", "Burnside's 2nd Rhode Island walks into Evans's line on Matthews Hill; its battery and the rest of the brigade come into line beside it. Wheat's Louisianans charge and are shot back, Wheat badly wounded. Evans's 900 hold the head of Hunter's column for an hour. Wilshin puts the attack at a quarter past ten, Fry at a quarter to.", [-3550, 1300], 1700, 30, "about 10:15 AM"),
     ("11:00", "Bee and Bartow", "Bee and Bartow bring five regiments up on Evans's right, with Imboden's guns firing from Henry Hill behind them; the 8th Georgia goes into a thicket ahead of the line and is cut to pieces. Porter's brigade comes in on Burnside's right, Sykes's regulars on his left.", [-3450, 1250], 1700, 30, "about 11 AM"),
     ("11:30", "The line breaks", "Outflanked by Porter, with Heintzelman's division coming down the road behind him, the Confederate line breaks about half past eleven and runs back over Young's Branch and the turnpike. Hampton's Legion, off the train that morning, stands by the Robinson house to cover it and loses heavily.", [-3000, 650], 2300, 30, "11:30 AM"),
     ("11:50", "A stone wall", "Jackson has formed his five Virginia regiments behind the crest of Henry Hill with thirteen guns in front of them. Bee, trying to rally his brigade, points to them: 'There is Jackson standing like a stone wall.' Johnston and Beauregard come up; Johnston goes back to Portici to send on the reinforcements.", [-2550, -80], 1700, 60, "about noon"),
     ("12:10", "The Farm Ford", "Ordered over about noon, Sherman takes his brigade across Bull Run at a ford 800 yards above the Stone Bridge, where he had seen a horseman cross; Keyes follows. Their guns cannot climb the far bluff. Sherman forms behind Porter's brigade on Matthews Hill.", [-2300, 1350], 3000, 60, None),
     ("12:45", "The lull", "For two hours the Union regiments re-form north of Young's Branch while McDowell readies an attack on Henry Hill; Ricketts's and Griffin's batteries shell it from Dogan Ridge. About two Keyes sends the 2nd Maine and 3rd Connecticut up the bare slope to the Robinson house. They reach the top, are driven off, and file away down Young's Branch out of the fight. The flank march has done its work on the Confederate left. Henry Hill is still to take.", [-3000, 600], 3000, 120, None),
     ("14:00", "Ricketts and Griffin", "McDowell sends the two regular batteries onto Henry Hill south of the house, eleven guns 300 yards from Jackson's line, the Fire Zouaves and the Marines behind them. For a quarter of an hour the guns duel. Mrs. Judith Henry, bedridden, is mortally wounded in her house.", [-2700, -200], 1300, 20, "2:00 PM"),
-    ("14:28", "Stuart's charge", "On the right of the guns the Fire Zouaves face the woods along the Sudley road. Stuart's 1st Virginia Cavalry rides out of them into the regiment's flank and scatters it.", [-2950, -450], 1200, 20, None),
+    ("14:25", "Stuart's charge", "On the right of the guns the Fire Zouaves face the woods along the Sudley road. Stuart's 1st Virginia Cavalry rides out of them into the regiment's flank and scatters it.", [-2950, -450], 1200, 20, None),
     ("14:50", "The 33rd Virginia", "A regiment comes out of the brush toward Griffin's guns. Griffin takes it for the enemy; Major Barry, chief of artillery, tells him it is his support, and he holds his fire. At seventy yards the 33rd Virginia fires a volley that kills most of the gunners and horses. In 1861 both armies have men in blue and in grey.", [-2620, -330], 1000, 20, "about 3 PM"),
     ("15:05", "Up the hill one at a time", "The Union regiments go up from the Sudley road one at a time: the 14th Brooklyn, the 38th New York, the Massachusetts regiments, then Sherman's 2nd Wisconsin twice, the 79th and the 69th New York. The guns change hands three times and are never fired again. Bee and Bartow fall leading what is left of their brigades; Fisher of the 6th North Carolina is killed by the guns.", [-2800, -80], 1100, 20, None),
     ("15:30", "Kirby Smith", "Kirby Smith's brigade, off the cars near Manassas Junction, comes up from the south about half past three. Smith falls as it arrives and Elzey leads it on to the left. Sherman: 'Here, about 3.30 p.m., began the scene of confusion and disorder that characterized the remainder of the day.'", [-2900, -900], 2400, 30, "half past 3"),
@@ -745,7 +746,7 @@ CHAPTERS = [
     ("16:00", "Blackburn's Ford", "On the Union left D. R. Jones's brigade comes down a ravine onto Davies's flank. Davies has his men lie down and six guns fire grape and canister into the column for half an hour; the 5th South Carolina holds the far slope three-quarters of an hour, alone, and goes back.", [4300, -150], 1700, 30, "about 4 PM"),
     ("16:12", "Chinn Ridge", "Howard's brigade, the last Union reserve, comes onto Chinn Ridge after the whole flank march. Elzey strikes it from the south-east, and Early, who has marched round the field, from the west; Kershaw's South Carolinians and Kemper's guns join in.", [-3600, -650], 1800, 20, None),
     ("16:30", "The retreat", "There is no order to retreat; the men go back of their own accord, most up the Sudley road and the woods road they came by, Sherman's and Keyes's over the Farm Ford. Sykes's regulars, Palmer's cavalry and Arnold's guns hold Buck Hill as the rear guard.", [-3200, 1500], 2800, 60, "4:30 PM"),
-    ("18:12", "Cub Run", "Kemper's guns, pushed down the turnpike behind Kershaw, shell the Cub Run bridge; Edmund Ruffin is given the first shot. A wagon upsets on the bridge and the retreat becomes a panic. Guns, wagons and the carriages of the sightseers out from Washington are left behind, and Radford's troopers ride into the column.", [1500, 1800], 2400, 30, None),
+    ("18:10", "Cub Run", "Kemper's guns, pushed down the turnpike behind Kershaw, shell the Cub Run bridge; Edmund Ruffin is given the first shot. A wagon upsets on the bridge and the retreat becomes a panic. Guns, wagons and the carriages of the sightseers out from Washington are left behind, and Radford's troopers ride into the column.", [1500, 1800], 2400, 30, None),
     ("19:14", "Sunset", "McDowell reaches Centreville about sunset and tries to make a stand behind Miles's division. The Confederates are nearly as disordered by victory as the Union army by defeat, and there is no pursuit past Cub Run. Longstreet and Bonham, pushing up the roads from the fords, halt at dark and go back to Bull Run for water.", [3600, 1500], 4000, 120, "about sunset"),
     ("20:15", "Blenker's line", "Until about nine the stragglers stream through Blenker's regiments across the turnpike, the 8th New York a mile and a half out and the 29th half a mile behind. At midnight McDowell orders the army back to Washington. It rains on the 22nd.", [3300, 2250], 3200, 60, None),
 ]
@@ -783,7 +784,60 @@ NARRATION = {
     "Blenker's line": "Until about nine, the stragglers streamed back through Blenker's regiments on the turnpike. At midnight, McDowell ordered the army back to Washington. On the twenty-second, it rained.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. Stuart's and Radford's charges need no take: the held
+# hooves layer plays them. Moved to the narrator's order, all reconstructed (see sources): Evans's start for Matthews Hill
+# (8:45 to 8:57, after the signal), the hour of Wheat's charge, Bee's and Bartow's arrival (10:45-11:02 to 11:01-11:06),
+# Porter's and Sykes's going in, Hampton's stand (11:30 to 11:38), Bee's rally, Keyes's start (12:20 to 12:27) and his
+# charge (13:55 to 13:48, still about two), the batteries' move onto Henry Hill (13:55 to 14:00), the 33rd Virginia's
+# volley and the guns' fall (15:00 to 14:58), the general advance (15:45-16:02 to 15:46-15:58), Jones's arrival in the
+# ravine (15:45 to 16:01), Howard's arrival on Chinn Ridge (15:50 to 16:14), the rear guard's opening, and the hour the
+# guns were lost at Cub Run (18:30 to 18:15). Six chapter starts moved by three minutes or less, and their `when` stays;
+# no recorded hour moved outside its "about".
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+HAINS_LOST = next(k["t"] for k in KEYS["hains"] if k.get("state") == "surrender")  # where the 30-pounder is left at Cub Run
+CUES = {
+    "The first gun": [cue("Union gun fired", "05:15", "hains", "firing", sound="the 30-pounder Parrott's first shot down the turnpike", take="percussion/heavy-2.m4a")],
+    "The road through the woods": [cue("turned onto a narrow track", "05:30", "ri2", "column")],
+    "The Confederate right": [cue("sent Jackson's brigade", "07:00", "va5", "column"), cue("toward the Stone Bridge", "07:45", "al4", "column")],
+    "You are turned": [cue("took the rest to Matthews Hill", "08:57", "sc4", "column")],
+    "Sudley Springs": [cue("came on down the road", "09:42", "ri2", "column")],
+    "Matthews Hill": [cue("walked straight into", "10:15", "ri2", "firing"), cue("Wheat's Tigers charged", "10:18", "wheat", "charge"),
+                      cue("shot back", "10:21", "wheat", "retreat", sound="the Rhode Islanders' volley", take="percussion/volley-7.m4a")],
+    "Bee and Bartow": [cue("five regiments up", "11:01", "al4", "line"),
+                       cue("Imboden's guns firing", unit="imboden", sound="Imboden's guns firing from Henry Hill", take="percussion/gun-1.m4a"),
+                       cue("went into a thicket", "11:06", "ga8", "line"), cue("Porter's brigade came in", "11:10", "ny27", "charge"),
+                       cue("Sykes's regulars", "11:14", "sykes", "firing")],
+    "The line breaks": [cue("line broke", "11:35", "sc4", "retreat"), cue("stood by the Robinson house", "11:38", "hampton", "firing")],
+    "A stone wall": [cue("formed five Virginia regiments", "11:53", "va33", "line"), cue("thirteen guns", "11:59", "stanard", "line"),
+                     cue("rally his men", "12:05", "al4", "line")],
+    "The Farm Ford": [cue("took his brigade over", "12:25:32", "ny69", "column"), cue("Keyes followed", "12:27", "ct1", "column")],
+    "The lull": [cue("up the bare slope", "13:48", "me2", "charge"), cue("reached the top", "13:53", "me2", "firing"), cue("driven off", "13:58", "me2", "retreat")],
+    "Ricketts and Griffin": [cue("sent his two regular batteries", "14:00:10", "ricketts", "column"), cue("Fire Zouaves", "14:11", "ny11", "line"),
+                             cue("the guns dueled", "14:13", "ricketts", "firing", sound="eleven guns and Jackson's thirteen firing", take="percussion/gun-5.m4a")],
+    "Stuart's charge": [cue("rode Stuart's First Virginia Cavalry", "14:28", "stuart", "charge"), cue("scattered it", "14:32", "ny11", "rout")],
+    "The 33rd Virginia": [cue("came out of the brush", "14:50:40", "va33", "line"),
+                          cue("fired a volley", "14:57", "va33", "firing", sound="the 33rd Virginia's volley at seventy yards", take="percussion/volley-4.m4a"),
+                          cue("killed most of the gunners", "14:58", "griffin", "surrender")],
+    "Up the hill one at a time": [cue("went up after the guns", "15:06", "wi2", "charge"), cue("changed hands", "15:08", "va4", "charge")],
+    "Kirby Smith": [cue("fell as it arrived", "15:35", "va10", "line")],
+    "The general advance": [cue("whole line forward", "15:46", "va5", "line"), cue("took the guns for good", "15:52", "va18", "firing")],
+    "Blackburn's Ford": [cue("came down a ravine", "16:01", "sc5", "line"),
+                         cue("six guns fired", "16:05", "greene", "firing", sound="six guns firing grape and canister", take="percussion/gun-4.m4a"),
+                         cue("Jones's men went back", "16:10", "ms18", "retreat")],
+    "Chinn Ridge": [cue("came onto Chinn Ridge", "16:14", "me4", "line"), cue("Elzey struck it", "16:17", "va10", "firing"), cue("from the west", "16:22", "va7", "firing")],
+    "The retreat": [cue("The men went back", "16:32", "me4", "rout"), cue("Sykes's regulars", "16:36", "sykes", "firing"), cue("Arnold's guns", "16:38", "arnold", "firing")],
+    "Cub Run": [cue("shelled the bridge", "18:12", "kemper", "firing", sound="Kemper's guns shelling the bridge", take="percussion/gun-6.m4a"),
+                cue("A wagon upset", HAINS_LOST, "hains", "surrender"), cue("Radford's troopers rode", "18:18", "radford", "charge")],
+    "Sunset": [cue("no pursuit past Cub Run", "19:20", "radford", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at, view=v, speed=s, **({"when": w} if w else {}),
+               **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v, s, w in CHAPTERS]
 battle = dict(
     id="first-manassas", name="First Manassas", date="1861-07-21", dateText="21 July 1861", place="Bull Run, near Manassas Junction, Virginia",
     origin=dict(lat=LAT0, lon=LON0), extent=11000, start="02:30", end="21:00", sunrise="04:46", sunset="19:14", speed=60, lapse=1800, menPerDot=20,

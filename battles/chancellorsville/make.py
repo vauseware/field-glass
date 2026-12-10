@@ -589,7 +589,7 @@ mv("perry", A("16:00"), A("16:30"), (4400, 1150), h=260)
 back("candy", A("16:30"), A("17:00"), (2330, 1160), h=180, loss=40)
 # Pleasonton's cavalry goes by Hazel Grove to Sickles; Howard goes himself with Barlow's brigade, the only reserve
 walk("huey", A("16:00"), (1700, 1350), (650, 1000), h=0, kmh=6); walk("devin", A("16:05"), (1700, 1300), (1000, 850), h=180, kmh=6)
-walk("barlow", A("16:00"), (-200, 1790), (582, 1890), *VISTA[::-1][1:], (1282, 755), (1259, 343), (1140, 93), FURNACE, (1093, -893), (300, -1200), h=200, kmh=5.4)
+walk("barlow", A("16:05"), (-200, 1790), (582, 1890), *VISTA[::-1][1:], (1282, 755), (1259, 343), (1140, 93), FURNACE, (1093, -893), (300, -1200), h=200, kmh=5.8)
 # Williams's division leaves its works for Birney's left, and Whipple fills the gap between them
 walk("knipe", A("16:30"), (1500, 350), h=180, kmh=3.6); walk("ross", A("16:35"), (1700, 250), h=180, kmh=3.6); walk("ruger", A("16:40"), (1900, 150), h=180, kmh=3.6)
 walk("franklin", A("16:30"), (1300, -100), h=180, kmh=3.6); walk("bowman", A("16:40"), (1500, -150), h=180, kmh=3.6)
@@ -609,10 +609,10 @@ walk("thomas", plus(t_thomas, 1), *pike(P['brock_pike'], (721, 1873)), (900, 265
 # Colquitt, on the right, halts for a small body of cavalry, and Ramseur and Paxton behind him must halt too
 charge("colquitt", A("17:15"), A("17:30"), (-3000, 1900), h=110, state="line"); stand("ramseur", A("17:30"), h=110)
 # Doles strikes von Gilsa at the angle and charges without halting; von Gilsa's men fire three rounds and break
-charge("doles", A("17:15"), A("17:30"), (-2150, 2480), h=80)
-fight("vongilsa", A("17:26"), A("17:33"), h=270, loss=120); fight("dieckmann", A("17:26"), A("17:33"), h=270)
-stand("dieckmann", A("17:34"), state="surrender", strength=60); hide("dieckmann", A("20:00"))  # the captured guns go to the rear
-flee("vongilsa", A("17:34"), A("19:30"), (2350, 2350), loss=144)
+charge("doles", A("17:15"), A("17:25"), (-2150, 2480), h=80)
+fight("vongilsa", A("17:25"), A("17:29"), h=270, loss=120); fight("dieckmann", A("17:25"), A("17:29"), h=270)
+stand("dieckmann", A("17:30"), state="surrender", strength=60); hide("dieckmann", A("20:00"))  # the captured guns go to the rear
+flee("vongilsa", A("17:29"), A("19:30"), (2350, 2350), loss=144)
 charge("oneal", A("17:15"), A("17:50"), (-1850, 2650), h=110); charge("iverson", A("17:15"), A("17:55"), (-1400, 3250), h=110, state="line")
 # McLean makes a line at Talley's, facing west, and is enveloped by three brigades; the 75th Ohio holds for ten minutes
 mv("mclean", A("17:35"), A("17:48"), (-1700, 2000), h=270)
@@ -620,7 +620,7 @@ fight("mclean", A("17:50"), A("18:10"), loss=450, h=270)
 flee("mclean", A("18:10"), A("19:40"), (2450, 2450), loss=242)
 charge("doles", A("17:36"), A("17:55"), (-1850, 2150), h=100); fight("doles", A("17:55"), A("18:10"), loss=150)
 # Schurz's line from the church round Dowdall's and north by Hawkins's; after about twenty minutes, about 6:30, it goes
-mv("schimmelfennig", A("17:55"), A("18:08"), (-950, 1900), h=260); mv("krzyzanowski", A("17:55"), A("18:08"), (-1130, 2420), h=270)
+mv("schimmelfennig", A("18:00"), A("18:08"), (-950, 1900), h=260); mv("krzyzanowski", A("18:00"), A("18:08"), (-1130, 2420), h=270)
 fight("schimmelfennig", A("18:10"), A("18:30"), loss=300, h=260); fight("krzyzanowski", A("18:10"), A("18:30"), loss=250, h=270)
 fight("dilger", A("18:00"), A("18:30"), h=270)
 charge("doles", A("18:11"), A("18:28"), (-1150, 1950), h=95); charge("oneal", A("17:51"), A("18:30"), (-823, 2187), h=110)
@@ -635,12 +635,12 @@ mv("buschbeck", A("18:15"), A("18:30"), (-300, 2150), h=270); mv("dilger", A("18
 fight("buschbeck", A("18:30"), A("19:10"), loss=300); fight("dilger", A("18:40"), A("19:10"), loss=20); fight("wiedrich", A("18:30"), A("19:05"), loss=30)
 charge("oneal", A("18:40"), A("19:08"), (-380, 2250), h=100); charge("doles", A("18:40"), A("19:08"), (-380, 1750), h=90); charge("iverson", A("18:40"), A("19:08"), (-380, 2750), h=120)
 charge("jones", A("18:40"), A("19:08"), (-600, 2600), h=110, state="line"); charge("warren", A("18:40"), A("19:08"), (-650, 2000), h=100, state="line")
-for id, loss in (("oneal", 250), ("doles", 150), ("iverson", 200), ("jones", 80), ("warren", 80)): stand(id, A("19:12"), state="line", strength=carried(id, "strength") - loss)
+for id, loss in (("oneal", 250), ("doles", 150), ("iverson", 200), ("jones", 80), ("warren", 80)): stand(id, A("19:10"), state="line", strength=carried(id, "strength") - loss)
 back("buschbeck", A("19:10"), A("19:45"), (721, 1910), (1500, 1560), h=270, loss=150)  # to Fairview with about 1,000 men, in front of Best's guns
 back("dilger", A("19:10"), A("19:45"), (721, 1910), (1560, 1760), h=270)
 back("wiedrich", A("19:06"), A("20:00"), (721, 1910), (1450, 1950), (2250, 2250), h=90, loss=40)
 # the pursuit stops at the edge of the woods east of Dowdall's, in the dark and confusion
-for id, p in (("oneal", (400, 2150)), ("doles", (450, 1700)), ("iverson", (350, 2650)), ("jones", (150, 2450)), ("warren", (200, 1950))): charge(id, A("19:13"), A("19:35"), p, h=90, state="line")
+for id, p in (("oneal", (400, 2150)), ("doles", (450, 1700)), ("iverson", (350, 2650)), ("jones", (150, 2450)), ("warren", (200, 1950))): charge(id, A("19:10:30"), A("19:22"), p, h=90, state="line")
 # the second and third lines follow
 for id, p1, p2 in (("heth", (-1500, 3000), (-700, 2600)), ("pender", (-1700, 2500), (-800, 2300)), ("nicholls", (-1300, 3600), (-500, 3100))):
     mv(id, A("17:45"), A("18:50"), p1, h=110, moving="column"); mv(id, A("18:55"), A("19:50"), p2, h=100, moving="column")
@@ -666,7 +666,7 @@ walk("huey", A("18:45"), *VISTA[1:4], h=0, kmh=2.4)
 charge("huey", A("19:25"), A("19:28"), (582, 1890), h=0, state="charge"); charge("huey", A("19:28"), A("19:30"), (480, 1895), h=270, state="charge", loss=60)
 rout("huey", A("19:31"), A("19:42"), (900, 1700), (1500, 1650), h=90, loss=30)
 # the stampede, then 22 guns firing canister save Hazel Grove
-fight("huntington", A("19:30"), A("19:45"), h=300); fight("devin", A("19:30"), A("19:45"), h=300)
+fight("huntington", A("19:33"), A("19:45"), h=300); fight("devin", A("19:33"), A("19:45"), h=300)
 # ======== 2 May: night ========
 fight("best", A("19:45"), A("20:30"), h=270)
 walk("beckham", A("19:55"), *pike(last("beckham"), (340, 1830)), h=90, kmh=4, state="firing")  # three guns half a mile beyond Dowdall's fire on Fairview
@@ -679,13 +679,13 @@ walk("heth", A("21:00"), (600, 1930), h=90, kmh=2.4)
 walk("pender", A("21:15"), (850, 2250), h=90, kmh=3.0)                            # "about 9:45 p.m."
 walk("hays", A("20:30"), (1650, 2350), h=270, kmh=2.4)                            # 300 yards behind Berry's right
 walk("comstock", A("20:40"), (2150, 1750), h=270, kmh=4)                          # 15 guns north-west of the Chancellor house
-fight("lane", A("21:10"), A("21:20"), loss=20)                                    # the skirmish line's fire in which Jackson is shot
+fight("lane", A("21:15"), A("21:25"), loss=20)                                   # the skirmish line's fire in which Jackson is shot
 fight("best", A("21:30"), A("22:00"), h=270)                                      # canister down the Plank Road by the light of the moon
 walk("barlow", A("21:00"), (1093, -893), FURNACE, (1140, 93), (1259, 343), (950, 860), h=330, kmh=3.0)
 # Sickles's night attack from Hazel Grove toward the Plank Road with Ward's and Hayman's brigades
 charge("ward", A("23:45"), B("00:05"), (900, 1600), h=0); charge("hayman", A("23:45"), B("00:05"), (1150, 1550), h=10)
 fight("lane", B("00:00"), B("00:25"), loss=80); fight("knipe", B("00:05"), B("00:20")); fight("carr", B("00:05"), B("00:20"))
-back("ward", B("00:25"), B("00:50"), (1000, 1180), h=330, loss=150); back("hayman", B("00:25"), B("00:50"), (850, 1150), h=330, loss=150)
+back("ward", B("00:20"), B("00:45"), (1000, 1180), h=330, loss=150); back("hayman", B("00:20"), B("00:45"), (850, 1150), h=330, loss=150)
 walk("mcgowan", A("23:30"), (800, 1450), h=135, kmh=3.2)                         # on Lane's right, facing south-east
 # The XI Corps re-forms near Chancellorsville and at dawn takes the V Corps' old line on the Mineral Spring Road
 for id, p in (("vongilsa", (2700, 2850)), ("mclean", (2950, 2980)), ("buschbeck", (3683, 3621)), ("schimmelfennig", (4400, 4050)), ("krzyzanowski", (4650, 4250)), ("dilger", (3300, 3350)), ("wiedrich", (3900, 3750))):
@@ -727,8 +727,8 @@ walk("barlow", B("05:00"), FAIRVIEW, *pike(FAIRVIEW, CROSS), *elys(CROSS, (2190,
 walk("devin", B("05:00"), (2300, 3050), h=180, kmh=5)
 mv("huntington", B("05:00"), B("05:10"), (850, 1080), h=290)
 # McGowan and Archer take an order to wheel for an order to attack; Stuart orders the whole line forward
-charge("archer", B("06:00"), B("06:15"), (880, 1060), h=80)
-fight("huntington", B("06:00"), B("06:12"), h=290, loss=20); back("huntington", B("06:13"), B("06:35"), (1640, 1650), h=270, loss=40)  # three guns lost
+charge("archer", B("06:00"), B("06:10"), (880, 1060), h=80)
+fight("huntington", B("06:00"), B("06:11"), h=290, loss=20); back("huntington", B("06:11"), B("06:35"), (1640, 1650), h=270, loss=40)  # three guns lost
 back("graham", B("06:05"), B("06:30"), (1800, 1150), h=270, loss=60)
 charge("archer", B("06:20"), B("06:32"), (1250, 1050), h=90, loss=120); back("archer", B("06:33"), B("06:45"), (900, 1050), h=90, loss=80)  # sharply repulsed by Ross
 fight("ross", B("06:20"), B("06:40"), loss=160, h=240)  # Lane breaks the 3rd Maryland at the road
@@ -756,7 +756,7 @@ fight("hays", B("07:20"), B("07:40"), loss=150, h=270); rout("hays", B("07:41"),
 # French's counter-attack: Carroll's, then Albright's, charge west from the plain and drive Thomas and Pender back over
 # Berry's works upon Slocum's log works and Jones's guns, which stop them with canister
 charge("carroll", B("07:40"), B("08:15"), (1100, 2450), h=270); charge("albright", B("07:45"), B("08:15"), (1150, 2250), h=270)
-rout("thomas", B("07:45"), B("08:15"), (1000, 2450), h=90, loss=250); rout("pender", B("07:45"), B("08:15"), (950, 2300), h=90, loss=200)
+rout("thomas", B("07:43"), B("08:15"), (1000, 2450), h=90, loss=250); rout("pender", B("07:43"), B("08:15"), (950, 2300), h=90, loss=200)
 fight("carroll", B("08:15"), B("08:45"), loss=300); fight("albright", B("08:15"), B("08:45"), loss=100)
 back("carroll", B("08:45"), B("09:05"), (1550, 2450), h=270, loss=60); back("albright", B("08:45"), B("09:05"), (1550, 2300), h=270, loss=40)
 # Stuart's second line: Paxton's and Garnett's brigades go over the men lying behind Slocum's log works, get within 70
@@ -802,7 +802,7 @@ for id, p in (("alexander", (1640, 1350)), ("pegram", (1600, 1200))): mv(id, B("
 fight("greene", B("09:45"), B("10:00"), loss=80); fight("kane", B("09:45"), B("10:00"), loss=80); fight("candy", B("09:45"), B("10:00"), loss=60)
 for i, id in enumerate(("greene", "kane", "candy")): march_off(id, plus(B("10:00"), 5 * i), [(2250, 1450), CROSS] + NORTH(CROSS))
 for i, id in enumerate(("franklin", "bowman", "berdan", "ward", "hayman", "graham", "carr", "mott", "birneyguns", "huntington", "best", "muhlenberg", "huey")):
-    march_off(id, plus(B("10:00"), 4 * i), [(2250, 1700), CROSS] + NORTH(CROSS))
+    march_off(id, plus(B("09:58"), 4 * i), [(2250, 1700), CROSS] + NORTH(CROSS))
 # Hancock holds the crossroads alone, in two lines back to back, one facing west and one east, with 18 guns under fire
 # from three sides; Meagher's brigade has come up from Scott's Ford
 enter("meagher", B("08:00"), N_US, *DOWN_US, *road(ELYS, (1777, 2935), (2291, 2330)), (2550, 2050), h=90)
@@ -903,13 +903,13 @@ CHAPTERS = [
     (A("17:15"), "'Are you ready, General Rodes?'", "Jackson to Rodes: 'Are you ready?' 'Yes.' At 5.15, by Rodes's report, the word is given to move forward; Colston says six precisely, Lee and Howard about six. Bigelow counts about 26,500 men going in, in lines two miles wide, and deer and rabbits run ahead of them through the Union camps. Doles strikes von Gilsa at the angle, sends two regiments round the position and charges without halting; the two guns there are taken, and von Gilsa's men fire three rounds and break. On the right Colquitt halts for a small body of cavalry on his flank, and Ramseur and Paxton behind him must halt too: thirteen regiments, Bigelow says, out of the fight.", [-2300, 2500], 2800, 30, "5:15 PM"),
     (A("18:00"), "Talley's and the church", "McLean's brigade makes a line at Talley's facing west and is enveloped by three brigades; Devens's four guns are taken without firing. The 75th Ohio changes front alone and holds for ten minutes; its colonel is killed, its adjutant wounded and 150 of its men struck down. In about an hour Jackson wrecks Devens's division and takes the Talley farm and Howard's second line at the Hawkins farm, and Howard, a flag under the stump of his arm, tries to rally them. Schurz's line from the church round Dowdall's and north by Hawkins's stands for about twenty minutes, and about half past six Jackson's men plant their colours on it. Far to the south, at the railroad cut, the 23rd Georgia lays down its arms: 26 officers and 250 men.", [-1400, 2150], 2200, 60, "6 PM"),
     (A("18:45"), "The Buschbeck line", "East of Dowdall's Tavern Buschbeck's four regiments, parts of Schurz's and fragments of Devens's, with Dilger's guns, stand in a shallow shelter trench facing west: Bigelow puts the whole force at 4,000 men. At the Chancellor house Hooker hears the guns, and Capt. Russell, with a glass: 'My God, here they come!' Meade sends Sykes at the double-quick to cover the Ely's Ford Road. At a quarter to seven the 8th Pennsylvania Cavalry leaves Hazel Grove for the Plank Road, knowing nothing of the rout. The sun set at 6.52, and about ten past seven the Buschbeck line, the last of the XI Corps, is taken; Hamlin says the fighting there did not last over twenty minutes, Hooker an hour.", [-450, 2150], 2000, 60, "6:45 PM"),
-    (A("19:30"), "Dusk: the halt, the cavalry, the guns at Hazel Grove", "Rodes's right is entangled in an abatis near the Union works east of Dowdall's, and in the confusion and darkness the advance halts about a quarter past seven. Hooker sends Berry: 'throw your men into the breach; receive the enemy on your bayonets'. Birney, Whipple and Williams are called back from the furnace. The 8th Pennsylvania Cavalry meets Confederates on its track, gallops to the Plank Road, turns left into a murderous volley and breaks east through the woods to Fairview. At Hazel Grove a stampede of wagons, cattle and men runs through the guns, and then 22 guns firing canister drive back a regiment that comes out of the woods. Buschbeck reaches Fairview with about 1,000 men; the XI Corps has lost nine of its 36 guns.", [700, 1550], 2400, 60, "7:30 PM"),
-    (A("21:15"), "Jackson shot", "The moon is full. Hill's division has come up the road, and Lane's brigade has deployed on either side of it just in advance of Slocum's log works. 'Push right ahead, Lane; right ahead,' Jackson tells him, and to Hill: 'Press them; cut them off from the United States Ford, Hill; press them.' Jackson rides out in front of Lane's line with Hill and his staff to listen, turns back and leaves the road for the woods on its north side. Firing breaks out on the skirmish line, and the 18th North Carolina, warned of cavalry, fires at the horsemen not more than 20 paces away. Jackson receives three balls at once, two in the left arm. At half past nine Best's guns at Fairview fire canister down the road by the light of the moon; the litter is dropped twice, and A. P. Hill is hit soon after. To Pender: 'You must hold your ground, General Pender.'", [1000, 1850], 1800, 60, "about 9:15 PM"),
-    (B("00:00"), "Sickles's midnight attack; Stuart takes command", "Between twelve and one Sickles attacks from Hazel Grove toward the Plank Road with Ward's and Hayman's brigades, bayonets fixed and muskets uncapped. Lane: 'Sickles' command rushed upon us.' The right of the attack charges a XII Corps battery, and Williams's and Berry's lines fire on it; it retakes a gun and three caissons and falls back. Stuart has come from Ely's Ford and taken command of Jackson's corps, and McGowan forms on Lane's right. In the night the I Corps comes up along Hunting Run and Hooker's last line is laid out behind the army. At three Lee writes to Stuart: 'Endeavor, therefore, to dispossess them of Chancellorsville, which will permit the union of the whole army.'", [1000, 1600], 1800, 120, "midnight"),
+    (A("19:15"), "Dusk: the halt, the cavalry, the guns at Hazel Grove", "Rodes's right is entangled in an abatis near the Union works east of Dowdall's, and in the confusion and darkness the advance halts about a quarter past seven. Hooker sends Berry: 'throw your men into the breach; receive the enemy on your bayonets'. Birney, Whipple and Williams are called back from the furnace. The 8th Pennsylvania Cavalry meets Confederates on its track, gallops to the Plank Road, turns left into a murderous volley and breaks east through the woods to Fairview. At Hazel Grove a stampede of wagons, cattle and men runs through the guns, and then 22 guns firing canister drive back a regiment that comes out of the woods. Buschbeck reaches Fairview with about 1,000 men; the XI Corps has lost nine of its 36 guns.", [700, 1550], 2400, 60, "7:15 PM"),
+    (A("21:00"), "Jackson shot", "The moon is full. Hill's division has come up the road, and Lane's brigade has deployed on either side of it just in advance of Slocum's log works. 'Push right ahead, Lane; right ahead,' Jackson tells him, and to Hill: 'Press them; cut them off from the United States Ford, Hill; press them.' Jackson rides out in front of Lane's line with Hill and his staff to listen, turns back and leaves the road for the woods on its north side. Firing breaks out on the skirmish line, and the 18th North Carolina, warned of cavalry, fires at the horsemen not more than 20 paces away. Jackson receives three balls at once, two in the left arm. At half past nine Best's guns at Fairview fire canister down the road by the light of the moon; the litter is dropped twice, and A. P. Hill is hit soon after. To Pender: 'You must hold your ground, General Pender.'", [1000, 1850], 1800, 60, "9 PM"),
+    (A("23:45"), "Sickles's midnight attack; Stuart takes command", "Between twelve and one Sickles attacks from Hazel Grove toward the Plank Road with Ward's and Hayman's brigades, bayonets fixed and muskets uncapped. Lane: 'Sickles' command rushed upon us.' The right of the attack charges a XII Corps battery, and Williams's and Berry's lines fire on it; it retakes a gun and three caissons and falls back. Stuart has come from Ely's Ford and taken command of Jackson's corps, and McGowan forms on Lane's right. In the night the I Corps comes up along Hunting Run and Hooker's last line is laid out behind the army. At three Lee writes to Stuart: 'Endeavor, therefore, to dispossess them of Chancellorsville, which will permit the union of the whole army.'", [1000, 1600], 1800, 120, "midnight"),
     (B("05:00"), "Hooker gives up Hazel Grove", "At daylight Hooker rides to Hazel Grove and orders Sickles to give it up and fall back to Fairview: Whipple's division leaves first, then Birney's, with Graham's brigade and Huntington's battery covering. Barlow rejoins the XI Corps, now in the V Corps' old line on the Mineral Spring Road. Stuart has Heth's division in front, Colston's second and Rodes's third, about 1,300 yards deep; Archer has come into line on the right before dawn. Bigelow counts about 21,500 Union infantry at Fairview and Hazel Grove against Stuart's 26,500. A mist lies over the field.", [1100, 1450], 2000, 60, "daylight"),
     (B("06:00"), "Stuart's first line; Archer on Hazel Grove", "Lane begins a wheel to straighten the line, and McGowan and Archer take the order for one to attack and go straight forward; Stuart orders the whole line to advance. Hancock puts it at half past five, Rodes at six. Archer's brigade comes through a dense pine thicket onto the open field at Hazel Grove and takes the rear guard's guns, three of them from Huntington's batteries, then turns against Ross's line and is sharply repulsed. McGowan, after a musketry duel of about half an hour with Ruger, is thrown back in disorder to Slocum's log works. Lane breaks the 3rd Maryland at the road and takes a gun, and two New Jersey regiments of Mott's brigade stop him.", [1000, 1450], 1600, 60, "about 6 AM"),
     (B("07:26"), "Thirty guns; Berry killed; French's charge", "As the sun lifts the mist, Stuart sees that Hazel Grove is a fine place for guns and orders thirty there; they enfilade the southern front of the XII Corps, about twenty more fire from the Plank Road, and Best has forty at Fairview. Crossing the road to speak to Mott, Berry is shot from a tree by a sharpshooter and dies at 7.26. Pender and Thomas turn his left and his regiments break one after another; Thomas goes on, breaks Hays's right and takes Hays prisoner. Then French's division charges west from the plain, Carroll's western regiments first, and drives Thomas and Pender back over the works: Stuart's first line is completely shattered. Revere marches the larger part of nine regiments off the field to United States Ford.", [1400, 2000], 1800, 60, "7:26 AM"),
-    (B("08:30"), "The second and third lines; flags on Fairview", "About eight the Stonewall Brigade and Garnett's go over McGowan's and Lane's men lying six and eight deep behind Slocum's log works, get within 70 yards of Ruger's line and break; Paxton and Garnett both fall. Geary, raked from Hazel Grove, is ordered to draw back. Rodes's division, the third line, passes the second, most of which will not go forward, and O'Neal is wounded. Ruger, out of ammunition after three hours and three assaults, is relieved by Graham and marches off. Doles breaks Ross's regiments, which have no ammunition left, and goes past the left of Best's guns toward Chancellorsville. The 5th and 26th Alabama and the 23rd North Carolina plant their flags inside the works at Fairview and are driven out.", [1250, 1550], 1600, 60, "about 8:30 AM"),
+    (B("08:00"), "The second and third lines; flags on Fairview", "About eight the Stonewall Brigade and Garnett's go over McGowan's and Lane's men lying six and eight deep behind Slocum's log works, get within 70 yards of Ruger's line and break; Paxton and Garnett both fall. Geary, raked from Hazel Grove, is ordered to draw back. Rodes's division, the third line, passes the second, most of which will not go forward, and O'Neal is wounded. Ruger, out of ammunition after three hours and three assaults, is relieved by Graham and marches off. Doles breaks Ross's regiments, which have no ammunition left, and goes past the left of Best's guns toward Chancellorsville. The 5th and 26th Alabama and the 23rd North Carolina plant their flags inside the works at Fairview and are driven out.", [1250, 1550], 1600, 60, "about 8 AM"),
     (B("09:15"), "The pillar; Fairview lost", "About nine the last of Best's guns, short of ammunition and under fire from the infantry on their right, leave Fairview; requests for ammunition get the impatient reply 'I can't make ammunition.' A solid shot splits the porch pillar of the Chancellor house that Hooker is leaning on; stunned, he rides to Chandler's, and at half past nine hands the army to Couch with orders to withdraw it. Graham's brigade breaks and Hayman's charge covers it. The Stonewall Brigade and the 30th North Carolina take Fairview, the third time, and Franklin's and Sewell's men drive them back. Then Lee sends Archer forward, Anderson's brigades come over Geary's works from the south, and Sickles's line is forced out of Fairview. Lee: 'By 10 a.m. we were in full possession of the field.'", [1650, 1400], 1800, 60, "about 9:15 AM"),
     (B("11:00"), "The crossroads given up; Lee at the burning house", "Hancock has held the crossroads alone, his division in two lines back to back, one facing west and one east, with 18 guns under fire from three sides; by eleven his withdrawal is complete. Shells set the Chancellor house on fire: nineteen women and children are brought out of the cellar and run across the field to the Union line, and the woods burn with the wounded in them. Eight companies of the 27th Connecticut march into the enemy's lines by mistake. Lee rides to the burning house among his men to one long, unbroken cheer, and answers a note from Jackson: 'Could I have directed events, I should have chosen, for the good of the country, to be disabled in your stead.' Then word comes that Sedgwick has taken Marye's Heights, and McLaws is sent east. Hooker recrossed the river on the night of 5 May; Jackson died on 10 May.", [2300, 2000], 2400, 60, "11 AM"),
 ]
@@ -948,8 +948,84 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief title that is not a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. A charge needs no take: the held layers play it.
+# Moved to the narrator's order, all reconstructed or inferred in the note: Barlow's start (16:00 to 16:05), Doles at the
+# angle and von Gilsa's break (17:30 and 17:34 to 17:25 and 17:29), Schurz's change of front (17:55 to 18:00), the halt
+# east of Dowdall's (19:35 to 19:22), the canister at Hazel Grove (19:30 to 19:33), the shots at Jackson (21:10 to 21:15,
+# the record's time), Sickles's fall back (00:25 to 00:20), Archer at Hazel Grove and Huntington's loss (06:15 and 06:13 to
+# 06:10 and 06:11), Thomas's and Pender's rout (07:45 to 07:43) and Sickles leaving Fairview (10:00 to 09:58); and the
+# chapters "Dusk" (19:30 to 19:15, the recorded halt), "Jackson shot" (21:15 to 21:00, Jackson to Lane and Hill), the
+# midnight attack (00:00 to 23:45, the record's start) and "The second and third lines" (08:30 to 08:00, the second line).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The last meeting": [cue("watched the column go by", A("07:25"), "doles", "column")],
+    "The furnace": [cue("the column crossed open ground", A("08:01"), "colquitt", "column"), cue("the road turned south", A("08:15"), "colquitt", "column")],
+    "Left on the Brock Road, right into the woods": [cue("the column turned south", A("10:15:30"), "colquitt", "column"),
+                                                     cue("right into a woods road", A("10:28:30"), "colquitt", "column")],
+    "Sickles goes for the wagons": [cue("brigades pushed south", A("12:31"), "hayman", "column"),
+                                    cue("guns and wagons were passing it", A("12:35"), "reserve", "column")],
+    "Burton's farm": [cue("move across the Plank Road", A("14:00:30"), "colquitt", "column")],
+    "'For God's sake, make disposition to receive him'": [cue("turned east along it", A("14:46"), "colquitt", "column")],
+    "Three lines at Luckett's; Barlow marches away": [cue("Hill's coming up", A("16:02"), "heth", "column"),
+                                                      cue("went himself with Barlow's", A("16:05:30"), "barlow", "column")],
+    "'Are you ready, General Rodes?'": [cue("the word was given", A("17:15"), "doles", "charge"), cue("went forward", A("17:16"), "oneal", "charge"),
+                                        cue("Doles struck von Gilsa", A("17:25"), "doles", "firing"),
+                                        cue("fired three rounds", A("17:27"), "vongilsa", "firing", sound="von Gilsa's two regiments firing", take="volley-4"),
+                                        cue("and broke", A("17:29"), "vongilsa", "rout")],
+    "Talley's and the church": [cue("tried to change front", A("18:00:30"), "schimmelfennig", "column"),
+                                cue("The Seventy-fifth Ohio turned alone", A("18:02"), "mclean", "firing", sound="a regiment's musketry, holding", take="volley-5"),
+                                cue("Jackson wrecked Devens's division", A("18:10"), "mclean", "rout"),
+                                cue("Schurz's line by the church stood", A("18:14"), "schimmelfennig", "firing"),
+                                cue("planted their colours", A("18:30"), "schimmelfennig", "rout")],
+    "The Buschbeck line": [cue("Dilger's guns", A("18:46"), "dilger", "firing", sound="Dilger's guns firing down the road", take="gun-4"),
+                           cue("Hooker heard the guns", sound="guns far off to the west", take="heavy-1"),
+                           cue("the Buschbeck line, the last", A("19:10"), "buschbeck", "retreat")],
+    "Dusk: the halt, the cavalry, the guns at Hazel Grove": [cue("the advance halted", A("19:22"), "oneal", "line"),
+                                                             cue("twenty-two guns firing canister", A("19:33"), "huntington", "firing", sound="twenty-two guns firing canister", take="gun-5")],
+    "Jackson shot": [cue("Hill's division came up", A("21:01"), "heth", "column"),
+                     cue("Firing broke out", A("21:15"), "lane", "firing", sound="scattered shots on the skirmish line", take="scatter-3"),
+                     cue("fired at the horsemen", A("21:16"), "lane", "firing", sound="a regiment's volley at twenty paces", take="volley-6"),
+                     cue("Union canister swept down the road", A("21:30"), "best", "firing", sound="guns firing canister down the road", take="gun-1")],
+    "Sickles's midnight attack; Stuart takes command": [cue("Sickles struck from Hazel Grove", A("23:46"), "ward", "charge"),
+                                                        cue("Union lines fired into his men", B("00:05"), "knipe", "firing", sound="musketry in the dark woods", take="volley-7"),
+                                                        cue("the attack fell back", B("00:20"), "ward", "retreat"),
+                                                        cue("Hooker's last line was laid out", B("01:01"), "wadsworth", "column")],
+    "Hooker gives up Hazel Grove": [cue("fall back to Fairview", B("05:05"), "bowman", "column")],
+    "Stuart's first line; Archer on Hazel Grove": [cue("ordered the whole line forward", B("06:00:20"), "mcgowan", "charge"),
+                                                   cue("onto the open field", B("06:10"), "archer", "firing"),
+                                                   cue("rear guard was leaving", B("06:11"), "huntington", "retreat"),
+                                                   cue("half an hour's musketry", sound="a musketry duel", take="volley-1"),
+                                                   cue("fell back in disorder", B("06:46"), "mcgowan", "rout")],
+    "Thirty guns; Berry killed; French's charge": [cue("raked the Union line", B("07:27"), "alexander", "firing", sound="thirty guns firing from Hazel Grove", take="gun-2"),
+                                                   cue("shot from a tree", sound="a sharpshooter's single shot", take="scatter-1"),
+                                                   cue("French's division charged", B("07:40"), "carroll", "charge"),
+                                                   cue("drove the Confederates back", B("07:43"), "thomas", "rout", sound="musketry as French's men drive them", take="volley-5"),
+                                                   cue("first line was shattered", B("07:46"), "pender", "rout")],
+    "The second and third lines; flags on Fairview": [cue("the Stonewall Brigade went in", B("08:01"), "paxton", "charge"),
+                                                      cue("within seventy yards", sound="Ruger's volley at seventy yards", take="volley-6"),
+                                                      cue("and broke", B("08:16"), "paxton", "retreat"),
+                                                      cue("Rodes's division", B("08:17"), "oneal", "charge"),
+                                                      cue("were relieved", B("08:45"), "ruger", "column"),
+                                                      cue("planted their flags", B("08:46"), "oneal", "firing"),
+                                                      cue("driven out", B("08:50"), "oneal", "retreat", sound="the volleys that drive them out", take="volley-7")],
+    "The pillar; Fairview lost": [cue("left Fairview", B("09:16"), "best", "retreat"),
+                                  cue("a solid shot split", sound="a solid shot striking the porch pillar"),
+                                  cue("Fairview was taken", B("09:30"), "paxton", "firing"),
+                                  cue("sent Archer forward", B("09:45"), "archer", "charge"),
+                                  cue("Anderson's brigades came over", B("09:46"), "perry", "charge"),
+                                  cue("Sickles's line was forced out", B("09:58"), "franklin", "column")],
+    "The crossroads given up; Lee at the burning house": [cue("he too was gone", B("11:01"), "caldwell", "retreat"),
+                                                          cue("Shells set the Chancellor house on fire", sound="shells bursting around the house", take="heavy-2"),
+                                                          cue("unbroken cheer", sound="one long cheer from the army")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

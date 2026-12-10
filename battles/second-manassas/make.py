@@ -429,15 +429,15 @@ U1, U2 = (-3150, -480), (-2250, -230)
 def U(f): return (U1[0] + f * (U2[0] - U1[0]), U1[1] + f * (U2[1] - U1[1]))
 FACE = (heading(U1, U2) - 90) % 360
 def CL(f): ux, uy = dv(FACE); p = U(f); return (p[0] + 75 * ux, p[1] + 75 * uy)
-fight("jguns", A("18:30"), A("21:00"), 640, h=150); fight("eguns", A("18:40"), A("21:00"), 560, h=150)
-mv("gibbon", A("18:35"), A("18:55"), U(0.45), h=FACE, state="firing", moving="line")
+fight("jguns", A("18:31"), A("21:00"), 640, h=150); fight("eguns", A("18:40"), A("21:00"), 560, h=150)
+mv("gibbon", A("18:41"), A("18:57"), U(0.45), h=FACE, state="firing", moving="line")
 mv("b4us", A("18:35"), A("18:50"), (-2560, -700), h=FACE, state="firing")
-for id, f, t0 in (("taliaferro_ag", 0.1, "18:40"), ("stonewall", 0.35, "18:40"), ("lawton", 0.62, "18:50"), ("trimble", 0.88, "19:10")):
+for id, f, t0 in (("taliaferro_ag", 0.1, "18:40"), ("stonewall", 0.35, "18:40"), ("lawton", 0.62, "19:00"), ("trimble", 0.88, "19:02")):
     mv(id, A(t0), plus(A(t0), 18), CL(f), h=(FACE + 180) % 360, state="firing", moving="line")
 mv("pelham", A("18:45"), A("19:05"), (-3170, -390), h=110, state="firing")
-mv("doubleday", A("19:20"), A("19:45"), PIKE_AT(-2550), U(0.85), h=FACE, state="firing", moving="line")
+mv("doubleday", A("19:15"), A("19:31"), PIKE_AT(-2550), U(0.85), h=FACE, state="firing", moving="line")
 fight("gibbon", A("19:00"), A("21:00"), 1300); fight("b4us", A("18:50"), A("21:00"), 80)
-fight("doubleday", A("19:45"), A("21:00"), 850)
+fight("doubleday", A("19:31"), A("21:00"), 850)
 for id, n in (("taliaferro_ag", 300), ("stonewall", 300), ("lawton", 400), ("trimble", 250)): fight(id, KEYS[id][-1]["t"], A("21:00"), lose(id, n))
 fight("pelham", A("19:05"), A("21:00"), 90)
 mv("gibbon", A("21:00"), A("21:20"), PIKE_AT(-2700), h=70); mv("doubleday", A("21:00"), A("21:20"), PIKE_AT(-2450), h=70)
@@ -458,21 +458,21 @@ for n, (id, end) in enumerate((("schimmelfennig", (0, 650)), ("krzyzanowski", (1
     walk(id, plus(B("02:00"), n * 10), *sudley(SOUTH_IN, (400, -300)), end, h=290, kmh=3)
 for id, s in (("schimmelfennig", 1150), ("krzyzanowski", 650)):
     walk(id, B("06:00"), *sudley(last(id), (-470, 1400)), gp(s, 320), h=NW(s), kmh=3)
-    stand(id, B("07:00"), state="firing")
+    stand(id, B("07:05"), state="firing")
     stand(id, B("09:40"), state="line")
-    mv(id, B("10:00"), B("10:10"), gp(s, 80), h=NW(s), state="firing", moving="charge")
-    fight(id, B("10:10"), B("10:35"), lose(id, 250))
+    mv(id, B("10:03"), B("10:12"), gp(s, 80), h=NW(s), state="firing", moving="charge")
+    fight(id, B("10:12"), B("10:35"), lose(id, 250))
     mv(id, B("10:35"), B("10:55"), gp(s, 420), h=NW(s), moving="retreat")
-for id in ("gregg", "thomas"): fight(id, B("07:00"), B("10:40"), lose(id, 120))
+for id in ("gregg", "thomas"): fight(id, B("07:05"), B("10:40"), lose(id, 120))
 # Schenck and Reynolds west on the pike into the Groveton woods; Milroy up the Groveton-Sudley road
 for id, end in (("stahel", (-1850, -900)), ("mclean", (-2050, -1100)), ("meade", (-1650, -1200)), ("seymour", (-1950, -1300)), ("hardin", (-1550, -980))):
     walk(id, B("06:30"), *pike(PIKE_AT(last(id)[0]) if last(id)[1] > -700 else P['stone_house'], PIKE_AT(end[0])), end, h=270, kmh=3)
 walk("dogan_guns", B("06:30"), (-1300, -300), h=300, kmh=3)
-walk("koltes", B("07:00"), (-800, -200), h=290, kmh=3)
-walk("milroy", B("07:00"), (-1200, -300), *along(FB, (-1650, -300), (-1650, 300)), gp(2120, 450), h=NW(2120), kmh=3)
-for id in ("dogan_guns", "jguns", "eguns"): fight(id, B("10:00"), B("12:00"), lose(id, 30))
-mv("milroy", B("10:00"), B("10:12"), gp(2120, 30), h=NW(2120), state="firing", moving="charge")
-fight("milroy", B("10:12"), B("10:25"), lose("milroy", 300)); fight("lawton", B("10:05"), B("10:30"), lose("lawton", 80))
+walk("koltes", B("07:03"), (-800, -200), h=290, kmh=3)
+walk("milroy", B("07:03"), (-1200, -300), *along(FB, (-1650, -300), (-1650, 300)), gp(2120, 450), h=NW(2120), kmh=3)
+for id in ("dogan_guns", "jguns", "eguns"): fight(id, B("10:01") if id == "dogan_guns" else B("10:02"), B("12:00"), lose(id, 30))
+mv("milroy", B("10:05"), B("10:14"), gp(2120, 30), h=NW(2120), state="firing", moving="charge")
+fight("milroy", B("10:14"), B("10:25"), lose("milroy", 300)); fight("lawton", B("10:14"), B("10:30"), lose("lawton", 80))
 mv("milroy", B("10:25"), B("10:50"), gp(2120, 650), (-1500, -250), h=60, moving="retreat")
 
 # Longstreet in on the turnpike from Gainesville and deployed across the Union left, unseen by Pope
@@ -482,7 +482,7 @@ LONG = [("hood", (-2950, -1180), 70), ("law", (-3000, -850), 70), ("frobel", P['
         ("benning", (-3350, -2450), 60), ("drayton", (-3550, -2800), 60), ("gtanderson", (-3750, -3150), 60),
         ("robertson", (-3700, -3500), 60), ("fitzlee", (-4000, -3900), 60)]
 for n, (id, end, h) in enumerate(LONG):
-    t0 = plus(B("10:30"), n * 8); kmh = 8 if BASE[id][5] == "cavalry" else 3
+    t0 = plus(B("11:01"), n * 7); kmh = 8 if BASE[id][5] == "cavalry" else 3
     show(id, t0, WEST_IN, 70)
     walk(id, t0, *pike(WEST_IN, PIKE_AT(max(-3700, min(end[0], -2600)))), end, h=h, kmh=kmh)
 
@@ -496,13 +496,13 @@ for n, (id, end, h) in enumerate((("robinson", gp(560, 300), NW(560)), ("birney"
 for id in ("schimmelfennig", "krzyzanowski"): walk(id, B("13:30"), (-100, 500) if id == "schimmelfennig" else (100, 350), h=290, kmh=3)
 # Grover's bayonet charge at three into the 125-yard (115 m) gap between Thomas's and Gregg's brigades. The note sets the
 # break-in at the Dump, but also puts Gregg by Sudley Church, 2.3 km up the grade; the gap stays by Gregg.
-mv("grover", B("15:00"), B("15:10"), gp(755, 20), h=NW(755), state="charge", moving="charge")
-mv("grover", B("15:10"), B("15:15"), gp(755, -80), h=NW(755), state="firing", moving="charge")
-fight("grover", B("15:15"), B("15:30"), 1013)
-mv("grover", B("15:30"), B("15:50"), gp(755, 450), h=NW(755), moving="retreat")
+mv("grover", B("15:02"), B("15:11"), gp(755, 20), h=NW(755), state="charge", moving="charge")
+mv("grover", B("15:11"), B("15:15"), gp(755, -80), h=NW(755), state="firing", moving="charge")
+fight("grover", B("15:15"), B("15:20"), 1013)
+mv("grover", B("15:20"), B("15:40"), gp(755, 450), h=NW(755), moving="retreat")
 fight("gregg", B("15:10"), B("15:35"), lose("gregg", 150), h=SE(755) + 60); stand("gregg", B("15:45"), h=SE(450))
-mv("pender", B("15:12"), B("15:22"), gp(770, -180), h=SE(770), state="firing", moving="charge")
-fight("pender", B("15:22"), B("15:40"), lose("pender", 150)); fight("thomas", B("15:10"), B("15:35"), lose("thomas", 150))
+mv("pender", B("15:12"), B("15:19"), gp(770, -180), h=SE(770), state="firing", moving="charge")
+fight("pender", B("15:19"), B("15:40"), lose("pender", 150)); fight("thomas", B("15:10"), B("15:35"), lose("thomas", 150))
 mv("pender", B("15:45"), B("16:05"), gp(950, -380), h=SE(950))
 # About four Hays's brigade and then Early come up on Gregg's left by Sudley Church
 walk("hays", B("15:40"), gp(1500, -420), gp(150, -60), h=SE(150), kmh=4)
@@ -517,25 +517,25 @@ mv("birney", B("18:00"), B("18:20"), (-520, 2120), h=250)
 fight("gregg", B("17:10"), B("17:35"), lose("gregg", 300)); fight("hays", B("17:10"), B("17:35"), lose("hays", 150))
 mv("branch", B("17:20"), B("17:32"), gp(450, -130), h=SE(450), state="firing", moving="charge")
 mv("early", B("17:20"), B("17:35"), gp(250, -130), h=SE(250), state="firing", moving="charge")
-mv("early", B("17:40"), B("17:55"), gp(250, 60), h=SE(250), state="firing", moving="charge")
-fight("branch", B("17:32"), B("17:50"), lose("branch", 120)); fight("early", B("17:55"), B("18:10"), lose("early", 100))
+mv("early", B("17:37"), B("17:52"), gp(250, 60), h=SE(250), state="firing", moving="charge")
+fight("branch", B("17:32"), B("17:50"), lose("branch", 120)); fight("early", B("17:52"), B("18:10"), lose("early", 100))
 mv("early", B("18:10"), B("18:30"), gp(250, -100), h=SE(250)); mv("branch", B("18:00"), B("18:20"), gp(350, -350), h=SE(350))
 # Schenck and Reynolds draw back from the Groveton woods in the afternoon; King's division comes back up the Sudley road
 for id, end in (("stahel", (-650, -450)), ("mclean", (-450, -700)), ("meade", (-950, -700)), ("seymour", (-750, -900)), ("hardin", (-1050, -500))):
     walk(id, B("16:00"), end, h=270, kmh=3)
 for n, (id, end) in enumerate((("hatch", (600, 350)), ("patrick", (750, 520)), ("doubleday", (900, 300)), ("gibbon", (1050, 470)), ("b4us", (800, 180)))):
-    show(id, plus(B("14:00"), n * 10), SOUTH_IN, 0)
-    walk(id, plus(B("14:00"), n * 10), *sudley(SOUTH_IN, (330, 0)), end, h=280, kmh=3)
+    show(id, plus(B("13:04"), n * 10), SOUTH_IN, 0)
+    walk(id, plus(B("13:04"), n * 10), *sudley(SOUTH_IN, (330, 0)), end, h=280, kmh=3)
 # Sunset: Hood's reconnaissance east along the pike meets Hatch's division coming west near Groveton about seven
 for id, end, t0 in (("hatch", PIKE_AT(-1420), "18:25"), ("doubleday", PIKE_AT(-1150), "18:30"), ("patrick", PIKE_AT(-950), "18:35")):
     walk(id, B(t0), *pike(STONE_X, end), h=260, state="line", kmh=4)
-mv("hood", B("18:30"), B("19:00"), (-1650, -700), h=70, state="firing", moving="line")
-mv("law", B("18:30"), B("19:00"), (-1700, -480), h=70, state="firing", moving="line")
-mv("evans", B("18:35"), B("19:05"), (-2000, -850), h=70)
-fight("hatch", B("19:00"), B("19:35"), lose("hatch", 250), h=250); fight("doubleday", B("19:05"), B("19:35"), lose("doubleday", 120), h=250)
-fight("hood", B("19:00"), B("19:35"), lose("hood", 150)); fight("law", B("19:00"), B("19:35"), lose("law", 120))
+mv("hood", B("18:39"), B("19:00"), (-1650, -700), h=70, state="firing", moving="line")
+mv("law", B("18:39"), B("19:00"), (-1700, -480), h=70, state="firing", moving="line")
+mv("evans", B("18:40"), B("19:05"), (-2000, -850), h=70)
+fight("hatch", B("19:00"), B("19:10"), lose("hatch", 250), h=250); fight("doubleday", B("19:05"), B("19:10"), lose("doubleday", 120), h=250)
+fight("hood", B("19:00"), B("19:12"), lose("hood", 150)); fight("law", B("19:00"), B("19:12"), lose("law", 120))
 for id, end in (("hatch", (-150, -100)), ("doubleday", (50, -50)), ("patrick", (-100, 100))):
-    mv(id, B("19:35"), B("20:05"), *pike(last(id), PIKE_AT(end[0])), h=280, moving="retreat")
+    mv(id, B("19:10"), B("19:40"), *pike(last(id), PIKE_AT(end[0])), h=280, moving="retreat")
 for id, (end, h) in (("hood", ((-2950, -1180), 70)), ("law", ((-3000, -850), 70)), ("evans", ((-3200, -1300), 70))):
     walk(id, B("22:30"), end, h=h, kmh=2)
 
@@ -544,7 +544,7 @@ for n, (id, end) in enumerate((("duryee", (250, 950)), ("tower", (400, 800)), ("
     show(id, plus(B("21:00"), n * 10), SOUTH_IN, 0)
     walk(id, plus(B("21:00"), n * 10), *sudley(SOUTH_IN, (289, 36)), (0, 200), end, h=290, kmh=3)
 for n, (id, x) in enumerate((("armistead", -1450), ("mahone", -1330), ("wright", -1210))):
-    show(id, plus(C("01:55"), n * 8), WEST_IN, 70); walk(id, plus(C("01:55"), n * 8), *pike(WEST_IN, PIKE_AT(x)), state="column", kmh=3)
+    show(id, plus(C("02:05"), n * 8), WEST_IN, 70); walk(id, plus(C("02:05"), n * 8), *pike(WEST_IN, PIKE_AT(x)), state="column", kmh=3)
 for n, (id, end) in enumerate((("armistead", (-3250, -1350)), ("mahone", (-3400, -1500)), ("wright", (-3550, -1650)))):
     walk(id, plus(C("05:00"), n * 6), *pike(last(id), PIKE_AT(-3100)), end, h=70, kmh=3)
 show("walton", C("04:00"), WEST_IN, 70); walk("walton", C("04:00"), *pike(WEST_IN, PIKE_AT(-3000)), (-3000, -1300), h=70, kmh=3)
@@ -560,19 +560,19 @@ walk("milroy", C("06:00"), (-700, 150), h=290, kmh=3)
 mv("stevens", C("10:00"), C("10:40"), (-700, 1050), h=300); mv("stevens", C("11:30"), C("12:10"), (-150, 350), h=290)
 for id, s in (("duryee", 1500), ("thoburn", 1300)):
     walk(id, C("10:00"), gp(s, 420), h=NW(s), kmh=3)
-    mv(id, C("11:00"), C("11:10"), gp(s, 40), h=NW(s), state="firing", moving="charge")
-    fight(id, C("11:10"), C("11:25"), lose(id, 150))
-    mv(id, C("11:25"), C("11:45"), gp(s, 500), h=NW(s), moving="retreat")
+    mv(id, C("11:12"), C("11:18"), gp(s, 40), h=NW(s), state="firing", moving="charge")
+    fight(id, C("11:18"), C("11:21"), lose(id, 150))
+    mv(id, C("11:21"), C("11:41"), gp(s, 500), h=NW(s), moving="retreat")
     walk(id, C("12:00"), (250, 950) if id == "duryee" else (150, 1100), h=290, kmh=3)
-fight("trimble", C("11:05"), C("11:25"), lose("trimble", 60)); fight("field", C("11:05"), C("11:25"), lose("field", 40), h=SE(1300))
+fight("trimble", C("11:14"), C("11:28"), lose("trimble", 60)); fight("field", C("11:14"), C("11:28"), lose("field", 40), h=SE(1300))
 # Reynolds to Chinn Ridge with McLean; then McDowell takes him across the pike, leaving McLean and Warren south of it
 for id, end in (("meade", (-350, -800)), ("seymour", (-250, -1050)), ("hardin", (150, -1150))): walk(id, C("12:20"), end, h=270, kmh=3)
-walk("mclean", C("12:40"), P['chinn_ridge'], h=270, kmh=3)
+walk("mclean", C("13:10"), P['chinn_ridge'], h=270, kmh=3)
 for id, end in (("meade", (-750, -80)), ("seymour", (-550, 20)), ("hardin", (-350, -150))): walk(id, C("13:40"), *pike(PIKE_AT(last(id)[0]), PIKE_AT(end[0])), end, h=290, kmh=3)
-walk("sdlee", C("11:30"), (-2800, -320), h=75, kmh=3)
+walk("sdlee", C("13:20"), (-2800, -320), h=75, kmh=3)
 # Porter forms in the Groveton woods and north of the pike: Weeks and Roberts left and centre, Hatch's division right
 FORM = (("weeks", 2750, 560), ("roberts", 2480, 560), ("hatch", 2150, 280), ("patrick", 1900, 300), ("doubleday", 2050, 620), ("gibbon", 1800, 650))
-for id, s, off in FORM: walk(id, C("13:00"), *pike(PIKE_AT(last(id)[0]), PIKE_AT(gp(s, off)[0])), gp(s, off), h=NW(s), kmh=2.5)
+for id, s, off in FORM: walk(id, C("13:02"), *pike(PIKE_AT(last(id)[0]), PIKE_AT(gp(s, off)[0])), gp(s, off), h=NW(s), kmh=2.5)
 walk("berdan", C("12:40"), *pike(PIKE_AT(last("berdan")[0]), PIKE_AT(-1700)), gp(2600, 300), h=NW(2600), state="skirmish", kmh=3)
 for id, end in (("buchanan", (-900, 250)), ("chapman", (-700, 350))): walk(id, C("13:00"), *pike(PIKE_AT(last(id)[0]), PIKE_AT(end[0])), end, h=300, kmh=3)
 walk("warren", C("13:20"), *pike(PIKE_AT(last("warren")[0]), LEWIS_LANE[0]), P['ny5'], h=250, kmh=3)
@@ -581,34 +581,34 @@ walk("b4us", C("13:00"), (-1250, -250), h=300, kmh=3)
 fight("berdan", C("14:30"), C("15:00"), lose("berdan", 40))
 for id in ("dogan_guns", "b4us"): fight(id, C("14:30"), C("16:00"), lose(id, 20))
 for id, s, off in FORM[:4]:
-    mv(id, C("15:00"), C("15:12"), gp(s, 40), h=NW(s), state="firing", moving="charge")
+    mv(id, C("15:01"), C("15:12"), gp(s, 40), h=NW(s), state="firing", moving="charge")
     fight(id, C("15:12"), C("15:35"), lose(id, 450 if id in ("weeks", "roberts") else 350))
     mv(id, C("15:35"), C("15:55"), gp(s, 750), h=NW(s), moving="retreat"); stand(id, C("16:00"), state="line")
 mv("berdan", C("15:00"), C("15:15"), gp(2600, 650), h=NW(2600), moving="retreat")
 for id, end in (("roberts", (-1000, 500)), ("weeks", (-800, 650)), ("hatch", (-1200, 300)), ("patrick", (-1000, 800)), ("berdan", (-1250, 100))):
     walk(id, C("16:05"), end, h=290, kmh=3)
 for id in ("stafford", "jones_bj", "stonewall", "taliaferro_ag"): fight(id, C("15:05"), C("15:40"), lose(id, 250))
-fight("sdlee", C("15:00"), C("15:50"), lose("sdlee", 20), h=60); fight("jguns", C("15:00"), C("15:50"), lose("jguns", 20), h=120)
-mv("lawton", C("15:10"), C("15:30"), gp(2200, -160), h=SE(2200), state="firing"); fight("lawton", C("15:30"), C("15:45"), lose("lawton", 60))
-mv("field", C("15:05"), C("15:35"), gp(2000, -200), h=SE(2000), state="firing"); fight("field", C("15:35"), C("15:50"), lose("field", 40))
+fight("sdlee", C("15:14"), C("15:50"), lose("sdlee", 20), h=60); fight("jguns", C("15:00"), C("15:50"), lose("jguns", 20), h=120)
+mv("lawton", C("15:16"), C("15:30"), gp(2200, -160), h=SE(2200), state="firing"); fight("lawton", C("15:30"), C("15:45"), lose("lawton", 60))
+mv("field", C("15:17"), C("15:35"), gp(2000, -200), h=SE(2000), state="firing"); fight("field", C("15:35"), C("15:50"), lose("field", 40))
 
 # ---- Longstreet's counterattack: Hood overruns Warren at four ----
 mv("hood", C("15:20"), C("15:50"), (-1950, -880), h=90, moving="line"); mv("law", C("15:20"), C("15:50"), (-1950, -720), h=80, moving="line")
 mv("evans", C("15:25"), C("15:55"), (-2150, -1000), h=90, moving="line")
-mv("hood", C("16:00"), C("16:08"), (P['ny5'][0] - 90, P['ny5'][1]), h=90, state="firing", moving="charge")
+mv("hood", C("16:02"), C("16:09"), (P['ny5'][0] - 90, P['ny5'][1]), h=90, state="firing", moving="charge")
 fight("warren", C("16:00"), C("16:10"), 588, h=250)
 mv("warren", C("16:10"), C("16:45"), (1000, -900), h=90, state="line", moving="rout")
 mv("hazlett", C("16:08"), C("16:40"), (1050, -150), h=90, moving="retreat")
-mv("law", C("16:00"), C("16:12"), (LEWIS_LANE[0][0] - 100, LEWIS_LANE[0][1] - 120), h=80, state="firing", moving="charge")
-fight("hood", C("16:08"), C("16:15"), lose("hood", 150)); fight("law", C("16:12"), C("16:20"), lose("law", 80))
+mv("law", C("16:02"), C("16:12"), (LEWIS_LANE[0][0] - 100, LEWIS_LANE[0][1] - 120), h=80, state="firing", moving="charge")
+fight("hood", C("16:09"), C("16:15"), lose("hood", 150)); fight("law", C("16:12"), C("16:20"), lose("law", 80))
 mv("hood", C("16:15"), C("16:45"), (-480, -870), h=95, state="firing", moving="charge")
 mv("law", C("16:20"), C("16:55"), (-450, -520), h=110, state="firing", moving="line")
-mv("evans", C("16:00"), C("16:35"), (-850, -1000), h=100, moving="line")  # behind Hood's right, clear of his line
+mv("evans", C("16:02"), C("16:35"), (-850, -1000), h=100, moving="line")  # behind Hood's right, clear of his line
 # McLean's Ohioans at the fence line on Chinn Ridge; Corse's Virginians and Evans's charge on his flank; Hardin shattered
-fight("mclean", C("16:25"), C("17:00"), 800, h=270)
-for id, end, t0, t1 in (("corse", (-500, -1050), "15:50", "16:30"), ("jenkins", (-480, -1330), "15:55", "16:50"), ("hunton", (-430, -1560), "16:00", "16:55")):
+fight("mclean", C("16:34"), C("17:00"), 800, h=270)
+for id, end, t0, t1 in (("corse", (-500, -1050), "15:50", "16:33"), ("jenkins", (-480, -1330), "15:55", "16:50"), ("hunton", (-430, -1560), "16:00", "16:55")):
     mv(id, C(t0), C(t1), end, h=75, state="firing", moving="line")
-fight("corse", C("16:30"), C("17:10"), lose("corse", 300)); fight("jenkins", C("16:50"), C("17:50"), lose("jenkins", 250)); fight("hunton", C("16:55"), C("17:50"), lose("hunton", 200))
+fight("corse", C("16:33"), C("17:10"), lose("corse", 300)); fight("jenkins", C("16:50"), C("17:50"), lose("jenkins", 250)); fight("hunton", C("16:55"), C("17:50"), lose("hunton", 200))
 mv("evans", C("16:40"), C("16:50"), (-350, -800), h=150, state="firing", moving="charge")
 mv("evans", C("16:50"), C("17:10"), (-750, -700), h=150, moving="retreat", strength=lose("evans", 200))
 walk("hardin", C("16:00"), (150, -1150), h=260, kmh=4)
@@ -620,60 +620,62 @@ for id, end, t0 in (("tower", (-30, -850), "16:30"), ("stiles", (80, -700), "16:
                     ("koltes", (-60, -600), "16:20"), ("stahel", (150, -560), "16:25")):
     walk(id, C(t0), end, h=260, state="firing", kmh=4.5)
 for id, n in (("tower", 400), ("stiles", 350), ("koltes", 400), ("stahel", 350)): fight(id, KEYS[id][-1]["t"], C("17:50"), lose(id, n))
-fight("leppien", C("17:30"), C("18:00"), 20)
+fight("leppien", C("17:15"), C("17:45"), 20)
 for id, end in (("tower", (1100, -300)), ("stiles", (1200, -100)), ("koltes", (1300, -450)), ("stahel", (1400, -250))):
     mv(id, C("17:50"), C("18:25"), end, h=80, moving="retreat")
-mv("leppien", C("18:00"), C("18:30"), (1250, -600), h=80, moving="retreat")
+mv("leppien", C("17:45"), C("18:15"), (1250, -600), h=80, moving="retreat")
 # About five Lee sends Dick Anderson's three brigades and part of Wilcox's division from the Brawner farm to Chinn Ridge
 for id, end, t0 in (("armistead", (-350, -1000), "17:00"), ("mahone", (-250, -1250), "17:05"), ("wright", (-150, -1450), "17:10"), ("wilcox", (-650, -780), "17:00")):
     walk(id, C(t0), end, h=90, kmh=3.6)
 for id, end in (("mahone", (420, -1150)), ("wright", (480, -1350))):
-    mv(id, C("18:15"), C("18:45"), end, h=60, state="firing", moving="line"); fight(id, C("18:45"), C("19:20"), lose(id, 250))
+    mv(id, C("18:40"), C("18:50"), end, h=60, state="firing", moving="line"); fight(id, C("18:50"), C("19:20"), lose(id, 250))
 # Benning's and G. T. Anderson's Georgians against Henry Hill; Milroy in the Sudley road's bed; the 15th Georgia breaks him
-for id, mid, end in (("benning", (-200, -1250), (380, -780)), ("gtanderson", (-100, -1500), (430, -1080))):
+for id, mid, near, end in (("benning", (-200, -1250), (60, -1000), (380, -780)), ("gtanderson", (-100, -1500), (130, -1300), (430, -1080))):
     walk(id, C("16:05"), (-1600, -2000), mid, h=70, kmh=3.6)
-    mv(id, C("17:40"), C("17:55"), end, h=70, state="firing", moving="charge")
+    walk(id, C("18:10"), near, h=70, kmh=3.6)
+    mv(id, C("18:33"), C("18:38"), end, h=70, state="firing", moving="charge")
 walk("drayton", C("16:10"), (-1300, -2100), h=60, kmh=3)
 # Pope's line on Henry Hill: Reynolds's Reserves and Sykes's regulars, Milroy in front in the road's cut
 for id, end, t0 in (("buchanan", (620, -430), "16:40"), ("chapman", (660, -660), "16:45"), ("meade", (720, -900), "16:50"), ("seymour", (780, -1120), "16:55")):
     walk(id, C(t0), *pike(PIKE_AT(last(id)[0]), STONE_X), end, h=255, kmh=4.5)
 walk("milroy", C("17:10"), *pike(PIKE_AT(last("milroy")[0]), STONE_X), *sudley(STONE_X, (520, -650)), h=250, kmh=4.5)
 walk("piatt", C("17:00"), (980, -700), h=260, kmh=3)
-for id in ("buchanan", "chapman", "meade", "seymour"): fight(id, C("17:55"), C("19:00"), lose(id, 250))
-fight("milroy", C("17:55"), C("18:30"), lose("milroy", 300))
-mv("milroy", C("18:30"), C("18:50"), (850, -500), h=80, moving="retreat")
-fight("benning", C("17:55"), C("18:40"), lose("benning", 300)); fight("gtanderson", C("17:55"), C("18:40"), lose("gtanderson", 300))
-for id, end in (("benning", (60, -900)), ("gtanderson", (120, -1250))): mv(id, C("18:40"), C("19:05"), end, h=70, moving="retreat")
+for id in ("buchanan", "chapman", "meade"): fight(id, C("18:33"), C("19:00"), lose(id, 250))
+fight("seymour", C("18:33"), C("18:44"), lose("seymour", 200)); mv("seymour", C("18:44"), C("19:00"), (850, -800), h=255, moving="retreat")
+fight("milroy", C("18:31"), C("18:38"), lose("milroy", 300))
+mv("milroy", C("18:38"), C("18:55"), (850, -500), h=80, moving="retreat")
+fight("benning", C("18:38"), C("18:50"), lose("benning", 300)); fight("gtanderson", C("18:38"), C("18:50"), lose("gtanderson", 300))
+for id, end in (("benning", (60, -900)), ("gtanderson", (120, -1250))): mv(id, C("18:50"), C("19:10"), end, h=70, moving="retreat")
 
 # ---- six o'clock: Jackson comes down off the railroad; the Union right goes back to the Sudley road ----
 for id, end, t0 in (("taliaferro_ag", (-1400, -350), "18:00"), ("stonewall", (-1250, -150), "18:00"), ("jones_bj", (-1100, 50), "18:00"), ("stafford", (-950, 250), "18:00"),
                     ("lawton", (-850, 450), "18:05"), ("trimble", (-750, 650), "18:05"), ("hays", (-650, 1100), "18:10"), ("early", (-600, 1350), "18:10"),
                     ("thomas", (-750, 850), "18:05"), ("pender", (-650, 1550), "18:10"), ("field", (-1000, 650), "18:05"), ("archer", (-800, 1750), "18:15"),
                     ("jguns", (-1650, -350), "18:20"), ("eguns", (-1300, 300), "18:20"), ("hguns", (-1050, 1300), "18:20")):
-    mv(id, C(t0), plus(C(t0), 50), end, h=100, state="firing", moving="line")
+    mv(id, plus(C(t0), 1), plus(C(t0), 51), end, h=100, state="firing", moving="line")
 UNION_RIGHT = (("dogan_guns", (350, 250)), ("b4us", (450, 150)), ("weeks", (200, 350)), ("roberts", (250, 500)), ("hatch", (150, 650)), ("patrick", (200, 800)),
                ("doubleday", (300, 950)), ("gibbon", (350, 1100)), ("duryee", (100, 1000)), ("thoburn", (50, 1200)), ("schimmelfennig", (-50, 1050)),
                ("krzyzanowski", (250, 1250)), ("stevens", (150, 1400)), ("nagle", (300, 1550)), ("ferrero", (-100, 1550)), ("grover", (-150, 1350)),
                ("taylor", (0, 1650)), ("carr", (200, 1750)), ("robinson", (-250, 1800)), ("birney", (-300, 2000)), ("poe", (-100, 1900)))
 for id, end in UNION_RIGHT:
-    mv(id, C("18:05"), C("18:50"), end, h=270, moving="retreat")
+    mv(id, C("18:08") if id in ("dogan_guns", "b4us") else C("18:10"), C("18:50"), end, h=270, moving="retreat")
 for id in ("taliaferro_ag", "stonewall", "jones_bj", "stafford", "lawton", "trimble", "thomas", "field"): stand(id, C("19:10"), state="line")
 for id in ("hood", "corse", "jenkins", "hunton", "armistead", "wilcox", "evans", "law"): stand(id, C("18:00"), state="line")
 
 # ---- seven: Lewis Ford. Robertson's cavalry round the south end; Buford meets it for ten minutes ----
 walk("robertson", C("17:40"), (-1500, -3200), (1200, -2500), (2700, -1950), h=90, kmh=9)
 show("buford", C("18:20"), (4480, -900), 240); walk("buford", C("18:20"), (3300, -1900), (2950, -1960), h=270, kmh=9)
-mv("robertson", C("19:00"), C("19:03"), (2850, -1950), h=90, state="firing", moving="charge")
-fight("robertson", C("19:03"), C("19:12"), lose("robertson", 100)); fight("buford", C("19:00"), C("19:12"), lose("buford", 150), h=270)
-mv("buford", C("19:12"), C("19:35"), (3300, -1900), (3700, -1650), h=60, moving="retreat")
-mv("robertson", C("19:20"), C("19:50"), (2200, -1900), h=250)
+mv("robertson", C("19:05"), C("19:08"), (2850, -1950), h=90, state="firing", moving="charge")
+fight("robertson", C("19:08"), C("19:17"), lose("robertson", 100)); fight("buford", C("19:08"), C("19:17"), lose("buford", 150), h=270)
+mv("buford", C("19:17"), C("19:40"), (3300, -1900), (3700, -1650), h=60, moving="retreat")
+mv("robertson", C("19:25"), C("19:55"), (2200, -1900), h=250)
 
 # ---- eight: Pope orders the retreat to Centreville, by the Stone Bridge and the turnpike, and by Lewis Ford ----
 SOUTHERN = ("hardin", "seymour", "meade", "piatt", "chapman", "warren", "mclean", "milroy")
 order = [id for id, end in UNION_RIGHT] + ["berdan", "hazlett", "stiles", "tower", "leppien", "koltes", "stahel", "buchanan"]
 for n, id in enumerate(order):
     p = last(id); way = sudley(p, STONE_X) + pike(STONE_X, EAST_IN) if p[1] > 300 else pike(PIKE_AT(max(-90, min(1500, p[0]))), EAST_IN)
-    hide(id, plus(walk(id, plus(C("20:00"), n * 3), *way, kmh=4), 1))
+    hide(id, plus(walk(id, plus(C("20:01"), n * 3), *way, kmh=4), 1))
 for n, id in enumerate(SOUTHERN):
     t0 = plus(C("20:10"), n * 6)
     hide(id, plus(walk(id, t0, (1600, -1500), (LEWIS_FORD[0] - 100, LEWIS_FORD[1] + 30), (LEWIS_FORD[0] + 100, LEWIS_FORD[1] - 10), (4450, -1700), kmh=3.5), 1))
@@ -714,7 +716,7 @@ CHAPTERS = [
     (A("05:30"), "Jackson behind the railroad", "On the 27th Hill's and Taliaferro's divisions moved to Manassas Junction, south of this map, and routed Taylor's New Jersey brigade there; Taylor was mortally wounded. At nine that night Taliaferro's division marched up the Manassas-Sudley road, reached the turnpike near the Stone House at midnight, crossed it near Groveton and halted near the battlefield of July 1861, in the woods of Stony Ridge, 1,000 yards north of the turnpike. Ewell's and Hill's divisions, misdirected across Bull Run, Hill all the way to Centreville, join Jackson today. Jackson is on his own until Longstreet comes up. The question is whether Pope can find him and beat him first.", [-1200, 500], 5000, 300, "sunrise"),
     (A("14:00"), "McDowell on the turnpike", "About ten this morning McDowell's corps pushed east on the turnpike, Reynolds's division leading, then King's four brigades, Ricketts's division in the rear. Ricketts turned off to Thoroughfare Gap, 16 km west, where Wyndham's troopers met Longstreet's vanguard at half past nine; by two he had only reached Haymarket. Jackson's divisions lie in the woods of Stony Ridge, unseen.", [-2700, -700], 3500, 300, None),
     (A("18:30"), "Brawner farm", "About five McDowell had Pope's order to march to Centreville, King's division leading. About half past six Jackson's guns on Stony Ridge open on Gibbon's brigade on the turnpike. 'By this time it was sunset,' Jackson reported. 'I determined to attack at once, which was vigorously done by the divisions of Taliaferro and Ewell.' Gibbon turns north into the Brawner farm to meet them.", [-2450, -600], 1800, 60, "about 6:30 PM"),
-    (A("20:00"), "Seventy-five yards apart", "The two lines trade volleys 75 yards apart. Trimble's and Lawton's brigades attack without coordination; A. G. Taliaferro's three regiments go against the 19th Indiana, and Pelham's guns fire at the Hoosiers from less than 100 yards. After dark Doubleday's 56th Pennsylvania and 76th New York go into the gap between the 6th and 7th Wisconsin, and fire at the muzzle flashes.", [-2500, -400], 1500, 60, None),
+    (A("18:57"), "Seventy-five yards apart", "The two lines trade volleys 75 yards apart. Trimble's and Lawton's brigades attack without coordination; A. G. Taliaferro's three regiments go against the 19th Indiana, and Pelham's guns fire at the Hoosiers from less than 100 yards. After dark Doubleday's 56th Pennsylvania and 76th New York go into the gap between the 6th and 7th Wisconsin, and fire at the muzzle flashes.", [-2500, -400], 1500, 60, None),
     (A("21:00"), "Back to the turnpike", "Both lines stood 'exposed to the discharges of musketry and artillery until about 9 o'clock,' Jackson reported. At nine Gibbon and Doubleday withdraw to the turnpike in good order. Of about 7,000 men engaged, nearly a third have fallen: about 1,150 Federals and 1,250 Confederates. Ewell and W. B. Taliaferro are wounded.", [-2400, -600], 1800, 300, "9 PM"),
     (B("00:00"), "King's division marches off", "At midnight King's division leaves the turnpike for Manassas. At daybreak Pope learns that Ricketts and King have gone south.", [-1900, -1400], 3500, 600, "midnight"),
     (B("07:00"), "Schurz finds Jackson", "Jackson's line runs about 3,000 yards along the unfinished railroad, from near the turnpike toward Sudley Church: his own division under Starke on the right, Ewell's under Lawton in the centre, A. P. Hill's on the left by the church, Gregg's and Thomas's brigades in front. About 20,000 men. Sigel's corps, fewer than 12,000, comes on. Schurz's division, north on the Sudley road, finds Jackson about seven and skirmishes with Gregg and Thomas in the woods south of the railroad; Milroy moves on the centre, Schenck and Reynolds west on the turnpike toward Groveton.", [-600, 1300], 3500, 120, "about 7 AM"),
@@ -723,7 +725,7 @@ CHAPTERS = [
     (B("13:00"), "Pope on the field", "Pope reaches the field at one. Hooker's division and Stevens's come up to reinforce Sigel, and Kearny's and Reno's divisions come up as well. About two, by Jackson's report, 'the Federal infantry in large force advanced to the attack of our left.'", [-300, 900], 3500, 120, "1 PM"),
     (B("15:00"), "Grover's bayonet charge", "About three Cuvier Grover's brigade, five regiments and about 1,500 men, attacks with bayonets fixed along a front about a quarter mile wide, into the 125-yard gap between Thomas's and Gregg's brigades. Gregg's regiments strike its flank and Pender's brigade its front, and within 30 minutes Grover's men fall back. The brigade loses 487.", list(gp(755, 150)), 1400, 60, "about 3 PM"),
     (B("17:00"), "Kearny at Sudley", "About four Hays's brigade, under Forno, came to help Gregg, and Early's came up to relieve him. At five Phil Kearny attacks Hill's Light Division with nearly 3,000 men and breaks through the unfinished railroad. Gregg's brigade is badly hit, and Branch's North Carolinians and Jubal Early's troops stop and push back the attack; Early 'drove them from the wood and railroad cut.' Hill reports six separate and distinct assaults met and repulsed today.", list(gp(380, 0)), 1500, 60, "5 PM"),
-    (B("19:00"), "Hood and Hatch at dusk", "At sunset Hood's brigades, parts of Wilcox's and Kemper's divisions behind them, go forward south of the turnpike in a reconnaissance in force. About seven they meet Hatch's division, King's under Hatch, near Groveton, in a brief, violent clash in the dark, and the Union troops fall back. At half past four Pope sent Porter an explicit order; it was delivered at half past six. Porter's corps stands at Dawkins Branch, off this map to the south-west.", [-1500, -550], 2000, 60, "7 PM"),
+    (B("18:38"), "Hood and Hatch at dusk", "At sunset Hood's brigades, parts of Wilcox's and Kemper's divisions behind them, go forward south of the turnpike in a reconnaissance in force. About seven they meet Hatch's division, King's under Hatch, near Groveton, in a brief, violent clash in the dark, and the Union troops fall back. At half past four Pope sent Porter an explicit order; it was delivered at half past six. Porter's corps stands at Dawkins Branch, off this map to the south-west.", [-1500, -550], 2000, 60, "sunset"),
     (B("20:50"), "The night of the 29th", "At ten to nine Pope orders Fitz John Porter to join the army by morning. In the dark Hood draws back to the Brawner farm.", [-1500, -400], 5000, 600, "8:50 PM"),
     (C("03:00"), "Anderson's division in the dark", "At three in the morning Richard H. Anderson's division arrives after a seventeen-mile march and halts east of Groveton. At dawn, finding itself alone, it falls back. Longstreet's last divisions and his reserve artillery come up before dawn.", [-2400, -950], 3500, 300, "3 AM"),
     (C("08:00"), "Pope's council on Buck Hill", "At eight Pope holds a council of war at his headquarters above the Stone House on Buck Hill. About 70,000 Northerners face 55,000 Southerners; about 25,000 men of the Army of the Potomac are held back, Franklin's corps at Annandale and Sumner's.", [0, 300], 3500, 300, "8 AM"),
@@ -778,8 +780,88 @@ NARRATION = {
     "The field at night": "By eleven, Pope's army had left the field. In the morning, Jackson found \"that the Federal Army had retreated in the direction of Centreville.\"",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. A charging cavalry brigade needs no take: the held hooves
+# layer plays it.
+# Moved to the narrator's order, all reconstructed minutes ("What is reconstructed" in sources): on the 28th Gibbon's turn
+# (18:41), Lawton's and Trimble's attacks (19:00, 19:02), Doubleday's regiments (19:15 to 19:31) and the chapter
+# "Seventy-five yards apart" (18:57, from 20:00); on the 29th Schurz's first fire (07:05), Milroy's and Koltes's start (07:03),
+# the guns at ten (10:01), Schurz's and Milroy's attacks (10:03, 10:05), Longstreet's column (from 11:01, from 10:30),
+# King's division up the Sudley road (from 13:04, from 14:00), Grover's charge and fall back (15:02, 15:20), Early's second
+# push (17:37), Hood's advance at sunset (18:39), the clash's end (19:10) and the chapter "Hood and Hatch at dusk" (18:38,
+# sunset, from 19:00); on the 30th Anderson's march (from 02:05), Ricketts's attack (11:12 to 11:21), McLean's move to
+# Chinn Ridge (13:10), S. D. Lee's guns (13:20), Porter's start (13:02, 15:01), Lawton's and Field's advance (15:16, 15:17),
+# Hood's charge (16:02), Corse's and McLean's fire (16:33), the 5th Maine's fight (17:15 to 17:45), Jackson's advance
+# (18:01), the Union right's retreat (18:08), Henry Hill (18:31 to 18:50), Lewis Ford (19:05 to 19:17) and the retreat (20:01).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "McDowell on the turnpike": [cue("pushed east on the turnpike", A("14:05"), "hardin", "column")],
+    "Brawner farm": [cue("Jackson's guns opened", A("18:31"), "jguns", "firing", sound="Jackson's guns opening from Stony Ridge", take="gun-4"),
+                     cue("determined to attack", A("18:40"), "taliaferro_ag", "line"), cue("Gibbon turned north", A("18:41"), "gibbon", "line")],
+    "Seventy-five yards apart": [cue("traded volleys", A("18:58"), "stonewall", "firing", sound="two lines trading volleys at seventy-five yards", take="volley-6"),
+                                 cue("Trimble's and Lawton's brigades went in", A("19:00"), "lawton", "line"),
+                                 cue("Pelham's guns fired", A("19:05"), "pelham", "firing", sound="Pelham's horse artillery at under a hundred yards", take="gun-2"),
+                                 cue("Doubleday sent two regiments", A("19:15"), "doubleday", "line"),
+                                 cue("they fired at the muzzle flashes", A("19:31"), "doubleday", "firing", sound="volleys in the dark", take="volley-7")],
+    "Back to the turnpike": [cue("Gibbon and Doubleday drew back", A("21:00"), "gibbon", "column")],
+    "King's division marches off": [cue("King's division left the turnpike", B("00:10"), "gibbon", "column")],
+    "Schurz finds Jackson": [cue("Against them came Sigel's corps", B("07:03"), "milroy", "column"),
+                             cue("Schurz's division found Jackson's left", B("07:05"), "schimmelfennig", "firing", sound="skirmish fire in the woods", take="scatter-3")],
+    "The 82nd Ohio at the Dump": [cue("the Union guns opened", B("10:01"), "dogan_guns", "firing", sound="the Union guns on Dogan Ridge", take="gun-6"),
+                                  cue("Schurz went at Hill's division", B("10:03"), "schimmelfennig", "charge"),
+                                  cue("Milroy's two regiments", B("10:05"), "milroy", "charge"),
+                                  cue("Part of the Eighty-second Ohio broke briefly", B("10:14"), "milroy", "firing", sound="musketry at the Dump", take="volley-5")],
+    "Longstreet from Gainesville": [cue("Lee came up with Longstreet's wing", B("11:01"), "hood", "column"),
+                                    cue("Hood's division formed astride the turnpike", B("11:36"), "hood", "line"),
+                                    cue("the rest stretched south", B("11:53"), "evans", "line")],
+    "Pope on the field": [cue("more divisions came up behind him", B("13:04"), "hatch", "column")],
+    "Grover's bayonet charge": [cue("went with fixed bayonets", B("15:02"), "grover", "charge"),
+                                cue("Gregg struck its flank", B("15:10"), "gregg", "firing", sound="Gregg's South Carolinians firing into the flank", take="volley-4"),
+                                cue("Pender its front", B("15:12"), "pender", "charge"), cue("Grover's men fell back", B("15:20"), "grover", "retreat")],
+    "Kearny at Sudley": [cue("Phil Kearny attacked", B("17:00"), "robinson", "charge"),
+                         cue("broke through at the unfinished railroad", B("17:12"), "robinson", "charge", sound="musketry at the railroad", take="volley-1"),
+                         cue("Branch's North Carolinians and Early's brigade stopped the attack", B("17:20"), "branch", "charge"),
+                         cue("pushed it back", B("17:35"), "robinson", "retreat"), cue("drove them from the wood", B("17:37"), "early", "charge")],
+    "Hood and Hatch at dusk": [cue("Hood went forward", B("18:39"), "hood", "line"),
+                               cue("In a brief, violent clash", B("19:00"), "hatch", "firing", sound="volleys in the dusk near Groveton", take="volley-5"),
+                               cue("the Union troops fell back", B("19:10"), "hatch", "retreat")],
+    "The night of the 29th": [cue("Hood drew back to the Brawner farm", B("22:30"), "hood", "column")],
+    "Anderson's division in the dark": [cue("came up after a seventeen-mile march", C("03:10"), "armistead", "column"),
+                                        cue("halted east of Groveton", C("03:31"), "wright", "column"), cue("it fell back", C("05:00"), "armistead", "column")],
+    "Ricketts is repulsed": [cue("Ricketts attacked", C("11:12"), "duryee", "charge"), cue("was repulsed", C("11:21"), "duryee", "retreat")],
+    "Pope orders the attack": [cue("Pope ordered Porter's corps", C("13:02"), "weeks", "column"),
+                               cue("South of the turnpike, about eight thousand Federals", C("13:17"), "mclean", "line"),
+                               cue("eighteen of S. D. Lee's guns were placed", C("13:40"), "sdlee", "line")],
+    "Porter at the Deep Cut": [cue("Porter attacked", C("15:01"), "weeks", "charge"), cue("to reach the railroad", C("15:12"), "weeks", "firing"),
+                               cue("held the Dump and the Deep Cut", C("15:13"), "stafford", "firing", sound="Starke's men firing from the railroad", take="volley-6"),
+                               cue("S. D. Lee's guns fired", C("15:14"), "sdlee", "firing", sound="S. D. Lee's eighteen guns", take="gun-5"),
+                               cue("Fresh Confederate brigades came up", C("15:16"), "lawton", "column")],
+    "Hood overruns Warren": [cue("Longstreet struck", C("16:02"), "hood", "charge", sound="Hood's Texans firing as they charge", take="volley-4"),
+                             cue("were overrun", C("16:10"), "warren", "rout")],
+    "McLean on Chinn Ridge": [cue("Corse's Virginians came at it", C("16:33"), "corse", "firing"),
+                              cue("The firing at the fence line", C("16:34"), "mclean", "firing", sound="musketry at the fence line", take="volley-7")],
+    "The 5th Maine's guns": [cue("After a fight of about half an hour", unit="leppien", sound="the 5th Maine Battery's guns", take="gun-3"),
+                             cue("the Confederates took four", C("17:45"), "leppien", "retreat"),
+                             cue("By about six, Longstreet held Chinn Ridge", C("17:50"), "tower", "retreat")],
+    "Jackson off the railroad": [cue("came down off the railroad grade", C("18:01"), "stonewall", "line"),
+                                 cue("They overran the Union guns", C("18:08"), "dogan_guns", "retreat", sound="rifles and cannon as the guns are overrun", take="volley-1"),
+                                 cue("the Union right fell back east", C("18:10"), "hatch", "retreat")],
+    "Henry Hill": [cue("Milroy's brigade held", C("18:31"), "milroy", "firing", sound="Milroy's men firing from the road bed", take="volley-5"),
+                   cue("charged again and again", C("18:33"), "benning", "charge"),
+                   cue("Fifteenth Georgia broke the Union line", C("18:38"), "milroy", "retreat"),
+                   cue("Mahone's and Wright's brigades came up", C("18:40"), "mahone", "line"),
+                   cue("pushed the Union reserves back", C("18:44"), "seymour", "retreat")],
+    "Lewis Ford": [cue("Stuart's cavalry tried to get round", C("19:05"), "robertson", "charge"),
+                   cue("Buford's troopers blocked it", C("19:08"), "buford", "firing", sound="carbines and pistols at Lewis Ford", take="scatter-2")],
+    "Pope orders the retreat": [cue("Pope ordered a general withdrawal", C("20:01"), "dogan_guns", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

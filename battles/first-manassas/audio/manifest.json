@@ -19,6 +19,12 @@
    "marks": [
     0,
     4.79
+   ],
+   "cues": [
+    {
+     "at": "Union gun fired",
+     "s": 1.79
+    }
    ]
   },
   {
@@ -28,6 +34,12 @@
     0,
     5.69,
     8.65
+   ],
+   "cues": [
+    {
+     "at": "turned onto a narrow track",
+     "s": 2.45
+    }
    ]
   },
   {
@@ -36,6 +48,16 @@
    "marks": [
     0,
     7.05
+   ],
+   "cues": [
+    {
+     "at": "sent Jackson's brigade",
+     "s": 9.96
+    },
+    {
+     "at": "toward the Stone Bridge",
+     "s": 13.42
+    }
    ]
   },
   {
@@ -45,6 +67,12 @@
     0,
     7.99,
     13.08
+   ],
+   "cues": [
+    {
+     "at": "took the rest to Matthews Hill",
+     "s": 15.38
+    }
    ]
   },
   {
@@ -53,6 +81,12 @@
    "marks": [
     0,
     10.16
+   ],
+   "cues": [
+    {
+     "at": "came on down the road",
+     "s": 10.52
+    }
    ]
   },
   {
@@ -62,6 +96,20 @@
     0,
     6.09,
     10.96
+   ],
+   "cues": [
+    {
+     "at": "walked straight into",
+     "s": 3.32
+    },
+    {
+     "at": "Wheat's Tigers charged",
+     "s": 6.14
+    },
+    {
+     "at": "shot back",
+     "s": 8.15
+    }
    ]
   },
   {
@@ -71,6 +119,28 @@
     0,
     7.81,
     12.77
+   ],
+   "cues": [
+    {
+     "at": "five regiments up",
+     "s": 1.49
+    },
+    {
+     "at": "Imboden's guns firing",
+     "s": 4.33
+    },
+    {
+     "at": "went into a thicket",
+     "s": 8.96
+    },
+    {
+     "at": "Porter's brigade came in",
+     "s": 13.02
+    },
+    {
+     "at": "Sykes's regulars",
+     "s": 16.06
+    }
    ]
   },
   {
@@ -79,6 +149,16 @@
    "marks": [
     0,
     10.86
+   ],
+   "cues": [
+    {
+     "at": "line broke",
+     "s": 5.72
+    },
+    {
+     "at": "stood by the Robinson house",
+     "s": 13.85
+    }
    ]
   },
   {
@@ -87,6 +167,20 @@
    "marks": [
     0,
     7.51
+   ],
+   "cues": [
+    {
+     "at": "formed five Virginia regiments",
+     "s": 2.68
+    },
+    {
+     "at": "thirteen guns",
+     "s": 5.18
+    },
+    {
+     "at": "rally his men",
+     "s": 8.56
+    }
    ]
   },
   {
@@ -96,6 +190,16 @@
     0,
     8.2,
     9.92
+   ],
+   "cues": [
+    {
+     "at": "took his brigade over",
+     "s": 6.11
+    },
+    {
+     "at": "Keyes followed",
+     "s": 8.24
+    }
    ]
   },
   {
@@ -106,6 +210,20 @@
     8.05,
     17.95,
     20.95
+   ],
+   "cues": [
+    {
+     "at": "up the bare slope",
+     "s": 10.62
+    },
+    {
+     "at": "reached the top",
+     "s": 14.05
+    },
+    {
+     "at": "driven off",
+     "s": 15.43
+    }
    ]
   },
   {
@@ -115,6 +233,20 @@
     0,
     13.52,
     16.43
+   ],
+   "cues": [
+    {
+     "at": "sent his two regular batteries",
+     "s": 0.56
+    },
+    {
+     "at": "Fire Zouaves",
+     "s": 10.69
+    },
+    {
+     "at": "the guns dueled",
+     "s": 15.16
+    }
    ]
   },
   {
@@ -123,6 +255,16 @@
    "marks": [
     0,
     5.49
+   ],
+   "cues": [
+    {
+     "at": "rode Stuart's First Virginia Cavalry",
+     "s": 6.65
+    },
+    {
+     "at": "scattered it",
+     "s": 11.12
+    }
    ]
   },
   {
@@ -133,6 +275,20 @@
     3.85,
     9.05,
     16.84
+   ],
+   "cues": [
+    {
+     "at": "came out of the brush",
+     "s": 0.83
+    },
+    {
+     "at": "fired a volley",
+     "s": 19.24
+    },
+    {
+     "at": "killed most of the gunners",
+     "s": 20.75
+    }
    ]
   },
   {
@@ -142,6 +298,16 @@
     0,
     8.97,
     13.48
+   ],
+   "cues": [
+    {
+     "at": "went up after the guns",
+     "s": 2.61
+    },
+    {
+     "at": "changed hands",
+     "s": 9.58
+    }
    ]
   },
   {
@@ -151,6 +317,12 @@
     0,
     7.93,
     11.85
+   ],
+   "cues": [
+    {
+     "at": "fell as it arrived",
+     "s": 8.39
+    }
    ]
   },
   {
@@ -159,6 +331,16 @@
    "marks": [
     0,
     3.29
+   ],
+   "cues": [
+    {
+     "at": "whole line forward",
+     "s": 1.65
+    },
+    {
+     "at": "took the guns for good",
+     "s": 8.18
+    }
    ]
   },
   {
@@ -168,6 +350,20 @@
     0,
     6.51,
     13.25
+   ],
+   "cues": [
+    {
+     "at": "came down a ravine",
+     "s": 3.3
+    },
+    {
+     "at": "six guns fired",
+     "s": 8.68
+    },
+    {
+     "at": "Jones's men went back",
+     "s": 13.24
+    }
    ]
   },
   {
@@ -176,6 +372,20 @@
    "marks": [
     0,
     7.35
+   ],
+   "cues": [
+    {
+     "at": "came onto Chinn Ridge",
+     "s": 3.39
+    },
+    {
+     "at": "Elzey struck it",
+     "s": 7.34
+    },
+    {
+     "at": "from the west",
+     "s": 12.66
+    }
    ]
   },
   {
@@ -185,6 +395,20 @@
     0,
     2.23,
     10.85
+   ],
+   "cues": [
+    {
+     "at": "The men went back",
+     "s": 2.24
+    },
+    {
+     "at": "Sykes's regulars",
+     "s": 10.96
+    },
+    {
+     "at": "Arnold's guns",
+     "s": 13.57
+    }
    ]
   },
   {
@@ -194,6 +418,20 @@
     0,
     4.99,
     9.29
+   ],
+   "cues": [
+    {
+     "at": "shelled the bridge",
+     "s": 2.56
+    },
+    {
+     "at": "A wagon upset",
+     "s": 4.96
+    },
+    {
+     "at": "Radford's troopers rode",
+     "s": 15.11
+    }
    ]
   },
   {
@@ -203,6 +441,12 @@
     0,
     4.76,
     7.55
+   ],
+   "cues": [
+    {
+     "at": "no pursuit past Cub Run",
+     "s": 5.52
+    }
    ]
   },
   {

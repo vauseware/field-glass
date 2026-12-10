@@ -20,6 +20,12 @@
     5.27,
     8.87,
     12.05
+   ],
+   "cues": [
+    {
+     "at": "drove in the pickets",
+     "s": 3.38
+    }
    ]
   },
   {
@@ -29,6 +35,16 @@
     0,
     11.86,
     13.41
+   ],
+   "cues": [
+    {
+     "at": "Hood's line advanced",
+     "s": 0.06
+    },
+    {
+     "at": "Bands were playing",
+     "s": 12.12
+    }
    ]
   },
   {
@@ -38,6 +54,20 @@
     0,
     2.94,
     8.21
+   ],
+   "cues": [
+    {
+     "at": "Union guns opened",
+     "s": 1.09
+    },
+    {
+     "at": "rifles in Fort Granger",
+     "s": 4.54
+    },
+    {
+     "at": "his front closed",
+     "s": 10.58
+    }
    ]
   },
   {
@@ -47,6 +77,20 @@
     0,
     4.43,
     11.94
+   ],
+   "cues": [
+    {
+     "at": "struck the two outpost brigades",
+     "s": 1.84
+    },
+    {
+     "at": "both broke",
+     "s": 6.84
+    },
+    {
+     "at": "with the Confederates among them",
+     "s": 9.54
+    }
    ]
   },
   {
@@ -57,6 +101,32 @@
     10.99,
     19.88,
     22.09
+   ],
+   "cues": [
+    {
+     "at": "poured together",
+     "s": 1.42
+    },
+    {
+     "at": "Union guns were overrun",
+     "s": 8.76
+    },
+    {
+     "at": "charged across the pike",
+     "s": 14.48
+    },
+    {
+     "at": "Reilly's second line",
+     "s": 16.38
+    },
+    {
+     "at": "hand to hand",
+     "s": 20.6
+    },
+    {
+     "at": "Every Confederate inside",
+     "s": 21.92
+    }
    ]
   },
   {
@@ -66,6 +136,16 @@
     0,
     11.13,
     17.13
+   ],
+   "cues": [
+    {
+     "at": "the guns on the knoll",
+     "s": 6.81
+    },
+    {
+     "at": "John Adams rode at the works",
+     "s": 11.08
+    }
    ]
   },
   {
@@ -75,6 +155,20 @@
     0,
     9.74,
     13.56
+   ],
+   "cues": [
+    {
+     "at": "struck about five",
+     "s": 6.97
+    },
+    {
+     "at": "His left stopped",
+     "s": 9.93
+    },
+    {
+     "at": "was shot",
+     "s": 16.19
+    }
    ]
   },
   {
@@ -86,6 +180,20 @@
     21.21,
     24.32,
     30.24
+   ],
+   "cues": [
+    {
+     "at": "came at the works",
+     "s": 5.48
+    },
+    {
+     "at": "fired some five hundred",
+     "s": 14.76
+    },
+    {
+     "at": "Six o'clock",
+     "s": 30.24
+    }
    ]
   },
   {
@@ -95,6 +203,24 @@
     0,
     6.29,
     9.48
+   ],
+   "cues": [
+    {
+     "at": "came up",
+     "s": 3
+    },
+    {
+     "at": "went in west",
+     "s": 3.76
+    },
+    {
+     "at": "thrown back",
+     "s": 6.74
+    },
+    {
+     "at": "those who fired",
+     "s": 18.32
+    }
    ]
   },
   {
@@ -103,6 +229,12 @@
    "marks": [
     0,
     2.89
+   ],
+   "cues": [
+    {
+     "at": "the firing died",
+     "s": 1.2
+    }
    ]
   },
   {
@@ -114,6 +246,12 @@
     11.21,
     17.34,
     21.39
+   ],
+   "cues": [
+    {
+     "at": "left its works",
+     "s": 2.09
+    }
    ]
   }
  ]
