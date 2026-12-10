@@ -35,7 +35,7 @@ Preconditions:
 
 ## Gotchas
 
-- A bare or `@time` link opens with the drawer open and Follow on. Wait until the camera holds still for 30 frames before reading it, or the move you measure is Follow's.
+- An `@time` link opens with the drawer open and Follow on. Wait until the camera holds still for 30 frames before reading it, or the move you measure is Follow's.
 - The skin's ambient layers move over the map in their own elements. To see whether the ring changes, read the `#map` canvas, not a screenshot.
 - Near a map's edge a drag stops at the edge. Zoom in before dragging a unit off screen, and start the drag on bare map, not on the card.
 - After a click the pointer rests on the name, so it shows its hover dress in the screenshot.

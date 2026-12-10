@@ -33,4 +33,4 @@ Preconditions:
 - Each journey's browser starts with empty storage, but `c` or a click on Chapter titles or Captions stores the choice for every later battle on that origin, and so does any volume slider (`fieldglass.volume`, one JSON object). Clear `localStorage` between checks that need the default.
 - Read the title's opacity with `getComputedStyle`, which follows the CSS animation. Under `,warp` it is `visibility: hidden` unless `,title` holds it, and Chapter titles off hides it with `visibility: hidden` too.
 - After a click focus stays on that control. The app ignores keys aimed at an input or select, and Space aimed at a button. Blur first. Esc works from a control.
-- A bare link opens with the drawer covering the left 460 px, so a click meant for the map at the left lands in the drawer. Close it first, or use `,play`.
+- An `@time` link opens with the drawer covering the left 460 px, so a click meant for the map at the left lands in the drawer. Close it first, or use `,play`.

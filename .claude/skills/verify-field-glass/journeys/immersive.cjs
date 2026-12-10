@@ -7,6 +7,7 @@
 // Run: bash fg.sh drive <dir> journeys/immersive.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
+const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
@@ -118,7 +119,7 @@ const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas'
 
   // 7: per skin, the closed chip with the bar, the open drawer, and immersive mode
   for (const id of SKINS) {
-    await open(id); await wait(600);
+    await open(await atStart(base, id)); await wait(600);
     await shot(`${id}-open`);
     await p.click('#top-close'); await frames(2); await wait(300); await shot(`${id}-closed`);
     await p.click('#immersive-btn'); await frames(2); await wait(300);

@@ -30,7 +30,6 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await frames(3);
   };
-  const reload = async () => { await p.reload({ waitUntil: 'networkidle0' }); await p.waitForFunction(() => document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 }); await frames(3); };
   const blur = () => p.evaluate(() => document.activeElement?.blur());
   const row = async i => (await p.$$('#chapter-list .ch > button'))[i].click();
   const state = () => p.evaluate(() => ({ open: document.querySelector('#top').classList.contains('open'), settings: !document.querySelector('#settings').hidden,
@@ -98,7 +97,7 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
 
   // 4: Captions hides the strip, kept on reload
   await open('cowpens@07:45'); await p.click('#settings-btn'); await p.click('#captions'); await frames(2); const a4 = await state(); await shot('4-captions-off');
-  await reload(); const b4 = await state();
+  await open('cowpens@07:45'); const b4 = await state(); // a reload: the hash has settled to the bare link, which opens on the cover
   await p.click('#settings-btn'); await p.click('#captions'); await frames(2); const c4 = await state();
   ok(!a4.captions && a4.capVis === 'hidden' && a4.stored[1] === 'off' && !b4.captions && b4.capVis === 'hidden' && c4.captions && c4.capVis === 'visible',
     `Captions off hides the strip (${a4.capVis}, stored ${a4.stored[1]}); after a reload still hidden (${b4.capVis}); on again shows it (${c4.capVis})`);
@@ -168,8 +167,8 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
   const during = R.filter(r => r.opening), end = R.findIndex((r, i) => i && !r.opening && R[i - 1].opening), firstUp = R.slice(end).find(r => r.op > 0.9);
   const upIn = firstUp ? ((firstUp.now - R[end].now) / 1000).toFixed(2) : '-';
   const o1 = during.length > 100 && during.every(r => r.op === 0) && firstUp && +upIn <= 1 && firstUp.text === cow.events[0].title && rises(R) === 1;
-  await open('cowpens'); await wait(4000); await record(); await p.click('#play');
-  await p.waitForFunction(() => fg.state().opening?.e >= 2, { polling: 'raf' }); await p.mouse.click(60, 415); await wait(1200); R = await log();
+  await open('cowpens'); await wait(4000); await record(); await p.mouse.click(768, 600); // the cover: a click runs the opening
+  await p.waitForFunction(() => fg.state().opening?.e >= 3, { polling: 'raf' }); await p.mouse.click(60, 415); await wait(1200); R = await log();
   const skip = R.findIndex((r, i) => i && !r.opening && R[i - 1].opening), skipUp = R.slice(skip).find(r => r.op > 0.9);
   const o2 = R.filter(r => r.opening).every(r => r.op === 0) && skipUp && skipUp.now - R[skip].now <= 1000 && rises(R) === 1;
   await open('cowpens,opening'); await record(); await wait(1500); R = await log();

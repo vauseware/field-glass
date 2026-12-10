@@ -44,19 +44,23 @@ into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, serve
 The vause.io zone redirects only the bare domain and www to vauseware.com.
 
 Static files only. `index.html` is the shell, `app.js` runs the camera, the clock and the panels, the skins in
-`themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle at a time of day
-(`#yorktown@1781-10-14T20:00` for a dated one); `#cowpens@07:45,play` starts it playing. `,warp` pre-runs five
-seconds of frames, which is how headless screenshots see smoke and the camera; `,warp,title` also holds the chapter
-title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
+`themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle paused at a time of day
+(`#yorktown@1781-10-14T20:00` for a dated one); `#cowpens@07:45,play` starts it playing. A bare `#cowpens` opens on
+the cover, below. `,warp` pre-runs five seconds of frames, which is how headless screenshots see smoke and the camera;
+`,warp,title` also holds the chapter title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
 
 A battle started from its beginning opens like a television programme: the whole map with every unit in place and
 no panels, the battle's name over its date fading in and out, then a four-second ease in to the frame Follow
 action gives the first chapter. The panels fade back as the camera settles, and only then does the clock start.
-It runs once per load, from the start screen or on the first Play of a bare link such as `#cowpens`. A link with a
-time or a flag, Play after a seek, and a replay go straight to the battle, and any click, key, scroll or drag cuts to
-the landing. A battle that opens before sunrise keeps its night wash at dawn under the title. Under reduced motion
-the title holds still and the camera cuts. Each skin dresses the title. `,opening` on a link holds the opening at
-its title, for screenshots. See [ADR-0009](docs/adr/0009-opening-shot.md).
+It runs once per load, from the start screen or from the cover. A bare link such as `#cowpens` opens on the cover:
+the opening held at its title over the whole map, with "Click to begin" under the date and the drawer shut. Browsers
+let a page play sound only after a click or a key, so the cover waits for one. The first click, or any key but Esc,
+runs the opening on from the title with narration and sound, and does nothing else. Back and Forward into a battle
+reload its bare link, so they show the cover too. A link with a time or a flag goes straight to the battle, and Play
+there never runs the opening. During the opening any click, key, scroll or drag cuts to the landing. A battle that
+opens before sunrise keeps its night wash at dawn under the title. Under reduced motion the title holds still and the
+camera cuts. Each skin dresses the title. `,opening` on a link holds the opening at its title, for screenshots. See
+[ADR-0009](docs/adr/0009-opening-shot.md) and [ADR-0034](docs/adr/0034-click-to-start-cover.md).
 
 ![Cowpens, the opening shot's title](docs/screenshots/cowpens-opening.jpg)
 
@@ -69,8 +73,8 @@ a click still seeks. The battle's title sits in a chip at the top left. Its info
 left edge with the place and date, the sides, **Outcome** (the result and each side's losses, `outcome` in `make.py`),
 the chapter list, the hint line, and **Sources**. The list gives each chapter's time of
 day and name, under day headings for a battle of more than one day; a click jumps there and turns Follow back on, and
-the current row opens to its whole story. Its **[×]**, Esc and Play close the drawer. A bare or `@time` link opens with it
-open, `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel closes with a [×] and with Esc.
+the current row opens to its whole story. Its **[×]**, Esc and Play close the drawer. An `@time` link opens with it
+open, a bare link and `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel closes with a [×] and with Esc.
 
 **Immersive** (key `i`) hides the drawer and the bar and gives the map the whole window; play runs on. The clock,
 a clicked unit's card, Settings, the chapter title and the caption strip stay, floating over the map: Follow still

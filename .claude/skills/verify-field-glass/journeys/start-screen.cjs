@@ -35,8 +35,8 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   await p.goBack(); await p.waitForFunction(() => !document.querySelector('#splash').hidden, { timeout: 30000 }).catch(() => {}); await p.waitForNetworkIdle();
   s = await state(); ok(s.hash === '#ww2' && !s.hidden && s.war === 'war-ww2', `Back from a battle opened on the list returns to its war (${s.hash})`);
 
-  await p.goto('about:blank'); await p.goto(`${base}#sidi-bou-zid`, { waitUntil: 'networkidle0' });
-  ok(await battleUp('sidi-bou-zid'), '#sidi-bou-zid opens the battle directly');
+  await p.goto('about:blank'); await p.goto(`${base}#sidi-bou-zid@1943-02-14T04:00`, { waitUntil: 'networkidle0' }); // a bare link would open on the cover, with the bar hidden
+  ok(await battleUp('sidi-bou-zid'), '#sidi-bou-zid@1943-02-14T04:00 opens the battle directly');
   await Promise.all([new Promise(r => p.once('load', r)), p.$eval('#home', b => b.click())]); await p.waitForNetworkIdle();
   s = await state(); await shot('5-all-battles');
   ok(s.hash === '#ww2' && !s.hidden && s.war === 'war-ww2', `All battles from #sidi-bou-zid lands on #ww2 with the WW2 card (${s.hash}, ${s.war})`);
