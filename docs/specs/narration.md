@@ -377,6 +377,17 @@ three quarters is a guess: Dave judges it on the four narrated battles, and the 
 At a chapter's end the clock still holds for whatever is left of the line. After the fit check
 that is the closing chapter only.
 
+### After the line, at story pace: the clock hurries
+
+Most chapters last much longer than their lines. Measured on 2026-12-09 over the 955 lines of 47
+battles, speech was 304 of 1,117 minutes of play, and the median gap between lines was 39 seconds
+(#297). So when a line and its beat are over, the clock hurries to the next chapter. It runs just fast
+enough that the next chapter, and its line, starts 20 seconds after the line ended, and never faster
+than four times the chapter's pace. It eases in over one second, and the closing chapter hurries to
+the battle's end. During the hurry the speed under the
+clock reads `»` and the rate, as it does under Time-lapse. A chapter too long for four times keeps a
+longer gap, and the audit lists it (ADR-0035).
+
 ### At the viewer's pace: a line needs room
 
 The clock belongs to the viewer. It never eases and never holds.
@@ -404,8 +415,8 @@ and its line has no room. That is the price of taking the clock. The panel still
   the opening shot (ADR-0009), the first chapter's narration starts as the shot ends, and with
   Follow on the clock waits there for the opening lines (The opening may wait). At the viewer's
   pace a line starts only with room (The line and its chapter).
-- **The clock and the voice.** At story pace the clock eases for the line. At the viewer's pace
-  it never does, and a line that loses its room fades out.
+- **The clock and the voice.** At story pace the clock eases for the line, and hurries once the
+  line is over. At the viewer's pace it does neither, and a line that loses its room fades out.
 - **A joined chapter.** Entering it while the line before still plays queues its line instead of
   cutting the line before. The caption, the title and the chapter list stay on the chapter being
   read until the queued line starts. A scrub, an arrow key or a label click clears the queue. If
@@ -537,6 +548,12 @@ Dave said on 2026-12-07:
 14. The live caption strip (`#caption`) displays `ev.narration || ev.text` so captions match what
     the narrator speaks word for word and page turns stay in sync with the voice. The info drawer's
     chapter list (`#chapter-list`) keeps `ev.text` as the full reference record.
+
+Dave said on 2026-12-09:
+
+15. After a line, the clock hurries so the next line starts within 20 seconds, at up to four times
+    the chapter's pace (#297, ADR-0035). The audit's dead air limit (`audit.maxAir`) is 22 seconds:
+    those 20, each file's edge silence and the hurry's ease-in.
 
 ## On ship
 
