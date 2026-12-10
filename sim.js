@@ -484,6 +484,44 @@ export function tiltFit(cam, W, H, E, { a, fov, look = 0, lo = 0, hi = 0, inset 
   return { x: mid(cam.x, v.w - half, half - v.w), y: mid(cam.y, -half - v.s, half - v.n), zoom };
 }
 
+// Near the map's edge the tilted view lowers its tilt before it slides (docs/adr/0036-tilt-lowers-before-it-slides.md).
+// This is the tilt, in radians, at which `cam` keeps to the map without moving: `o.a` where it already does, else the
+// highest tilt down to `o.floor` that does, else the floor, where tiltFit then slides it less than at `o.a`. A view too
+// big for the map at `o.a` keeps `o.a`, so tiltFit brings it closer as before. `o` is tiltFit's, with `floor`. A lower
+// tilt reaches less far on every side, so the highest tilt that fits is found by halving.
+export function tiltAim(cam, W, H, E, o) {
+  const still = a => { const f = tiltFit(cam, W, H, E, { ...o, a }); return f.x === cam.x && f.y === cam.y && f.zoom === cam.zoom; };
+  if (still(o.a) || tiltFit(cam, W, H, E, o).zoom !== cam.zoom) return o.a;
+  if (!still(o.floor)) return o.floor;
+  let lo = o.floor, hi = o.a;
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (still(m)) lo = m; else hi = m; }
+  return lo;
+}
+// The camera the view shows for `cam` at the tilt `a`, where `o.a` is the full tilt. A camera too big for the map at the
+// full tilt comes as close as the full tilt brings it, whatever tilt the view has eased to, so it never slides further
+// than it would at the full tilt. Then tiltFit keeps it to the map at `a`.
+export function tiltShow(cam, W, H, E, o, a) {
+  const full = tiltFit(cam, W, H, E, o);
+  return tiltFit(full.zoom === cam.zoom ? cam : { ...cam, zoom: full.zoom }, W, H, E, { ...o, a });
+}
+// The tilt shown for tiltAim's, after dt more seconds, in `state`. The aim follows the 2D camera, which Follow already
+// eases and holds, so the tilt shown moves as the aim moves and closes any gap to it at TILT_CHASE times the gap a
+// second. Its speed is never more than TILT_RATE radians a second, and it changes by no more than TILT_ACC radians a
+// second each second. So where the aim jumps (the view stops or starts being too big for the map, the window changes
+// shape), the tilt shown gathers speed, travels and slows down, and never jumps or jolts. It closes on `lo` and `hi`,
+// the floor and the full tilt, as on its aim, so it never passes them. TILT_CHASE times TILT_RATE is TILT_ACC: it can
+// always slow down as fast as the chase asks.
+export const TILT_RATE = (12 * Math.PI) / 180, TILT_ACC = (48 * Math.PI) / 180, TILT_CHASE = 4;
+export function easeTilt(state, aim, dt, lo = -Infinity, hi = Infinity) {
+  if (state.a == null) return Object.assign(state, { a: aim, v: 0, aim }).a;
+  if (!(dt > 0)) return state.a; // no time has passed: the aim's move is judged against the next frame's time
+  const clamp = (v, m) => Math.max(-m, Math.min(m, v)), room = gap => TILT_CHASE * Math.max(0, gap);
+  const chase = clamp((aim - state.aim) / dt + TILT_CHASE * (aim - state.a), TILT_RATE), want = Math.max(-room(state.a - lo), Math.min(room(hi - state.a), chase));
+  state.v += clamp(want - state.v, TILT_ACC * dt);
+  state.aim = aim; state.a = Math.max(lo, Math.min(hi, state.a + state.v * dt));
+  return state.a;
+}
+
 // An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
 // each one lost.
 export const perDot = (u, mpd) => (u.type === 'armor' || u.type === 'ship' ? 1 : mpd);

@@ -92,8 +92,11 @@ with heights drawn 3 times too tall, and each unit stands up from it as a solid 
 top. Unit names stand upright. An aircraft, a glider in the air or an open canopy flies level above the highest ground
 it crosses and keeps its shape, while its shadow lies on the ground and follows the relief
 ([ADR-0031](docs/adr/0031-what-flies-keeps-its-shape.md)). Follow, a drag, the wheel and a click on a unit work as on the flat map. The tilted view
-never looks past the map's edge: where it would, it comes closer or slides until the map fills the window to every
-edge ([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
+never looks past the map's edge. Near the edge it first lowers its tilt, down to 30°, so Follow keeps action near the
+edge close to the middle of the window. The tilt eases down and back up, at most 12° a second, and never jumps
+([ADR-0036](docs/adr/0036-tilt-lowers-before-it-slides.md)). Where 30° still looks past the edge, or the view is too big
+for the map, it comes closer or slides until the map fills the window to every edge
+([ADR-0030](docs/adr/0030-tilted-view-keeps-to-the-map.md)). So its widest view shows about half of the map, the
 wheel zooms out no further, and a Follow frame wider than that is cropped. The skin's scale
 and sheet furniture are not shown, because a scale is true only on a flat map. **3D in immersive mode** in Settings
 turns this off (`fieldglass.3d`), and immersive mode then stays overhead; turned off inside immersive mode, the view tilts back at once. So does it in a browser without WebGL, and

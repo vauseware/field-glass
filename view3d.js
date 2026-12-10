@@ -13,13 +13,14 @@
 //
 // The 2D camera still decides everything: Follow, the opening shot and a drag move `cam`, and the 3D camera looks at the
 // same point from the same distance, tilted south of overhead by `amount` (0 overhead, 1 the full tilt). Where that
-// view would look past the map's edge, the 3D camera stands at the nearest place that keeps the map over the whole
-// window (sim.js tiltFit, docs/adr/0030-tilted-view-keeps-to-the-map.md).
+// view would look past the map's edge, it first lowers its tilt, down to a floor, and eases there (sim.js tiltAim and
+// easeTilt, docs/adr/0036-tilt-lowers-before-it-slides.md). Where it still would, the 3D camera stands at the nearest
+// place that keeps the map over the whole window (sim.js tiltFit, docs/adr/0030-tilted-view-keeps-to-the-map.md).
 //
 // Quality steps down, never up, when frames run slower than 30 a second for a while: first fewer block sides and a
 // plainer pixel ratio, then canvases of half the side.
 import * as THREE from './vendor/three/three.module.min.js';
-import { terrainGrid, inZone, tiltFit } from './sim.js';
+import { terrainGrid, inZone, tiltShow, tiltAim, easeTilt } from './sim.js';
 
 THREE.ColorManagement.enabled = false; // the canvases hold display colours; pass them through untouched
 
@@ -63,7 +64,7 @@ void main() {
   gl_FragColor = c;
 }`;
 
-export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
+export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50, floor = 30 } = {}) {
   const E = b.extent, { Z, zmin, sample } = terrainGrid(terrain, E);
   const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -152,15 +153,19 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
 
   let ty = null; // the height the camera looks at, eased so a pan over a ridge does not bob the view
   let seen = null, tilted = 0, angle = 0; // the camera the view last showed, how far it had tilted (0 to 1) and by what angle
+  let eased = {}; // the tilt the full tilt has eased to near the map's edge (sim.js easeTilt), before `tilted` scales it
+  const RAD = Math.PI / 180, FULL = tilt * RAD, FLOOR = Math.min(floor, tilt) * RAD;
   const corner = new THREE.Vector3(), W2 = new THREE.Vector2();
   // The camera the view shows for the 2D camera `c`: as the view tilts it gives way to the nearest one that keeps to the
-  // map, half a ground cell inside the edge, and at the full tilt it is that one.
+  // map at the tilt it has eased to, half a ground cell inside the edge, and at the full tilt it is that one.
   const fit = c => {
-    const f = tiltFit(c, W2.x, W2.y, E, { a: angle, fov: (FOV * Math.PI) / 180, look: ty, lo: low, hi: high, inset: E / 512 }), mix = (p, q) => p + (q - p) * tilted;
+    const f = tiltShow(c, W2.x, W2.y, E, { a: tilted * FULL, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }, angle), mix = (p, q) => p + (q - p) * tilted;
     return { x: mix(c.x, f.x), y: mix(c.y, f.y), zoom: Math.exp(mix(Math.log(c.zoom), Math.log(f.zoom))) };
   };
   return {
-    get size() { return size; }, get level() { return level; }, get cam() { return seen; }, ctx,
+    get size() { return size; }, get level() { return level; }, get cam() { return seen; }, get angle() { return angle / RAD; }, ctx,
+    // The view is overhead again: the next tilt starts from the aim, not from where the last one eased to.
+    rest() { eased = {}; },
     // What `fit` gives as the view now stands, for a drag or a zoom to start from what the viewer sees.
     fit: c => (seen ? fit(c) : c),
     // Point the 3D camera where the 2D camera `cam` looks, and return the camera the three canvases are drawn with.
@@ -170,8 +175,10 @@ export function make(el, b, terrain, sheet, skin, { ex = 3, tilt = 50 } = {}) {
       renderer.getSize(W2);
       if (W2.x !== W || W2.y !== H) renderer.setSize(W, H, false);
       W2.set(W, H);
-      const a = (amount * tilt * Math.PI) / 180, h = seen ? height(seen.x, seen.y) : height(cam.x, cam.y);
+      const h = seen ? height(seen.x, seen.y) : height(cam.x, cam.y);
       ty = ty == null ? h : ty + (h - ty) * Math.min(1, dt * 2);
+      const full = easeTilt(eased, tiltAim(cam, W, H, E, { a: FULL, floor: FLOOR, fov: FOV * RAD, look: ty, lo: low, hi: high, inset: E / 512 }), dt, FLOOR, FULL);
+      const a = amount * full; // the tilt in and out scales the eased tilt, so the change from the flat map is one move
       tilted = amount; angle = a;
       cam = seen = fit(cam);
       const d = H / cam.zoom / (2 * Math.tan((FOV * Math.PI) / 360));
