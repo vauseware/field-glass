@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
@@ -209,6 +209,10 @@ assert.deepEqual(paginate('The first line holds here. The second line follows it
 const long = 'The brigade crossed the creek under fire and went on up the slope; the guns on the ridge tore it apart. They fell back.';
 assert.deepEqual(paginate(long, fit60), ['The brigade crossed the creek under fire and went on up the slope;', 'the guns on the ridge tore it apart. They fell back.'], 'a sentence too long breaks after its semicolon');
 assert.ok(paginate('A sentence that runs well past sixty characters with no semicolon at all in it. Short.', fit60).length === 2, 'a clause too long keeps a page to itself');
+{ // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
+  const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });
+  assert.deepEqual(chapterSeconds(lb).map(Math.round), [40, 20], 'the ten minutes before the first chapter are counted in its time on screen');
+}
 { // the strip turns with the voice (#293): a page starts at its first sentence's mark
   const script = 'One two three. Four five six; seven eight nine. Ten.', pages = ['One two three.', 'Four five six;', 'seven eight nine. Ten.'];
   assert.deepEqual(pageTimes(script, pages, [0.1, 2, 6], 8), [0.1, 2, 2 + (15 / 33) * 4], 'a page that opens a sentence starts at its mark; one after a semicolon at its share of the sentence');

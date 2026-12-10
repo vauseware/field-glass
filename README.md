@@ -130,7 +130,9 @@ starts its first sentence, at that sentence's mark in the line's `audio/manifest
 sentence too long for three lines breaks at a semicolon, or else the strip grows. When a chapter's line ends and no
 joined line waits for it, the strip fades out over 1 s (at once with reduced motion) and comes back with the next line
 or chapter. It keeps its place while it is out, so the chapter title and Follow's framing do not move. A chapter with
-no audio, and every chapter with Narration at zero, keeps its strip until the next chapter.
+no audio, and every chapter with Narration at zero, keeps its strip until the next chapter. A battle that starts before
+its first chapter shows that chapter's strip and title, and reads its line, as the opening shot ends: the time before
+the chapter counts as the chapter's.
 
 A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
 or Tab and Enter, opens the unit's card and rings the unit where it stands. The camera does not move, and Follow action

@@ -3,7 +3,8 @@
 // next chapter read after it, Follow off letting the clock run on, a scrub stopping the line, the Narration slider at
 // zero, the last chapter held at the battle's end, ,warp silent and an unnarrated battle silent. Then, for every battle
 // with an audio manifest: its first line, an opening that waits for its lines, and a joined chapter waiting for the line
-// before it while the clock runs on.
+// before it while the clock runs on. A battle that starts before its first chapter reads that chapter as the opening ends.
+// Every battle may be narrated, so the silent check withholds Antietam's manifest when no battle lacks one.
 // The main run uses Antietam, the narrated battle that every war's rewrite keeps. The other battles are found by their
 // manifest, so the journey does not go stale when a war's audio is removed or made again.
 // Run: bash fg.sh drive <dir> journeys/narration.cjs
@@ -136,15 +137,20 @@ const MAIN = 'antietam';
     ok(q1.cap === before && q2.cap === before, `${id}: the caption stays with the voice until the joined line starts ("${q2.cap}")`);
     await p.screenshot({ path: `${dir}/narration-2-joined-${id}.png` });
     await p.waitForFunction(n => fg.state().voice === n, { timeout: 60000 }, jn); await wait(300); const q3 = await st();
-    ok(q3.speaking && !q3.queued.length && q3.cap === after, `${id}: when the line before ends, the joined chapter's line starts and its caption comes up ("${q3.cap}")`);
+    // A chapter joined to this one may already wait behind it, so only this chapter must have left the queue.
+    ok(q3.speaking && q3.queued.every(n => n > jn) && q3.cap === after, `${id}: when the line before ends, the joined chapter's line starts and its caption comes up ("${q3.cap}", queued ${q3.queued})`);
   }
   if (!waited) skip('no narrated battle has an opening that waits for its lines');
   if (!joinedRun) skip('no narrated battle has a joined chapter after its opening');
 
-  const quiet = found.silent[0];
+  const quiet = found.silent[0] ?? MAIN;
+  if (!found.silent.length) { // a 404 for the manifest is what the page gets for a battle not yet narrated
+    await p.setRequestInterception(true);
+    p.on('request', r => (r.url().endsWith(`battles/${quiet}/audio/manifest.json`) ? r.respond({ status: 404, body: '' }) : r.continue()));
+  }
   await open(quiet); await play();
   await wait(300); const m = await st(); await wait(2000); const n = await st();
-  ok(m.voice === null && n.t > m.t, `a battle with no narration plays silent and its clock runs (${quiet})`);
+  ok(m.voice === null && n.t > m.t, `a battle with no narration plays silent and its clock runs (${quiet}${found.silent.length ? '' : ', its manifest withheld'})`);
 
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await br.close();
