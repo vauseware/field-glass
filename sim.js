@@ -78,7 +78,7 @@ export function normalizeBattle(b) {
       a.turnFirst = (a.x !== c.x || a.y !== c.y) && angleGap(c.h, m) < angleGap(a.h, m);
     }
   }
-  b.events = (b.events ?? []).map(e => ({ ...e, t: parseTime(e.t) })).sort((p, q) => p.t - q.t);
+  b.events = (b.events ?? []).map(e => ({ ...e, t: parseTime(e.t), ...(e.cues ? { cues: e.cues.map(c => (c.t == null ? c : { ...c, t: parseTime(c.t) })) } : {}) })).sort((p, q) => p.t - q.t);
   for (const { keys: k } of b.units) { // each key's `run`, the key that began its state, and `turn`, the key that ends it
     for (let i = 0; i < k.length; i++) k[i].run = i && k[i].state === k[i - 1].state ? k[i - 1].run : k[i];
     for (let i = k.length - 1, turn = null; i >= 0; i--) { k[i].turn = turn; if (k[i].run === k[i]) turn = k[i]; }
@@ -163,24 +163,46 @@ export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
   for (let lapsing; t < Math.min(until, b.endT); s[+lapsing] += dt) [t, lapsing] = advance(b, t, dt, speed, lapse);
   return s;
 }
+// The clock follows the voice (ADR-0038). A chapter's `cues` tie words of its line to moments of the battle. A cue's
+// `at` is the words, `s` the second of the line they are spoken at (the audio manifest's `cues`, tools/narration-cues.mjs)
+// and `t` the battle time of the action they name. The anchors of a line are its cues that have all three, in order.
+export function anchors(ev, line = ev?.line) {
+  return (ev?.cues ?? []).map((c, k) => ({ s: line?.cues?.[k]?.at === c.at ? line.cues[k].s : null, t: c.t })).filter(a => a.t != null && a.s != null);
+}
+// The clock's rate while a line is read: `w` seconds into the line, at battle time t, it runs so that it reaches the
+// next anchor's time as that anchor's words are spoken. 0 when the clock is there already: it waits for the words.
+// null when no anchor is ahead: the clock keeps the chapter's pace. Returns [rate, the anchor's time].
+export function followRate(as, w, t) {
+  const a = as.find(x => x.s > w);
+  return a ? [a.t <= t ? 0 : (a.t - t) / (a.s - w), a.t] : null;
+}
+const lineSeconds = l => (typeof l === 'number' ? l : l?.seconds ?? null);
 // Plays the battle as it opens (default speed, chapter speeds, Follow and Time-lapse on, no hold for a line) in steps of
-// dt real seconds up to battle time `until`, and calls visit(chapter index or -1, dt) for each step. With `lines`, each
-// chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or a
-// joined one as the line before it ends.
-function walk(b, visit, dt, until = b.endT, lines = null) {
+// dt real seconds up to battle time `until`, and calls visit(chapter index or -1, dt, state) for each step. With `lines`,
+// each chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or
+// a joined one as the line before it ends. A line may also be its audio manifest entry ({ seconds, cues }): then, with
+// `follow`, the clock follows the voice through the line's anchors while it is read, as the page does.
+function walk(b, visit, dt, until = b.endT, lines = null, follow = true) {
   let t = b.startT, cur, read, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // read: the chapter being told; end: when its line ends
+  const said = []; // the lines read so far: { i, start, end, as }
   while (t < Math.min(until, b.endT)) {
     const at = eventAt(b, t), ev = at ?? b.events[0], i = ev ? b.events.indexOf(ev) : -1; // before the first chapter, the first
     if (at !== cur) { cur = at; speed = at?.speed ?? defaultSpeed(b); }
     if (ev !== read) {
       read = ev; rate = 0;
-      end = lines?.[i] ? (ev.joined ? Math.max(now, end ?? now) : now) + lines[i] : null;
+      const secs = lineSeconds(lines?.[i]), start = secs ? (ev.joined ? Math.max(now, end ?? now) : now) : null;
+      end = secs ? start + secs : null;
+      if (secs) said.push({ i, start, end, as: follow && typeof lines[i] === 'object' ? anchors(ev, lines[i]) : [] });
     }
-    const quiet = end == null ? -1 : now - end;
-    if (!rate && quiet >= HURRY.beat) rate = hurryRate(...secondsTo(b, t, b.events[i + 1]?.t ?? b.endT, speed, true, dt));
-    [t] = advance(b, t, dt, rate ? speed * hurryAt(quiet, rate) : speed, true);
+    const quiet = end == null ? -1 : now - end, line = said.findLast(l => now >= l.start && now < l.end);
+    const led = line?.as.length ? followRate(line.as, now - line.start, t) : null;
+    if (led) t = Math.min(t + led[0] * dt, led[1], b.endT);
+    else {
+      if (!rate && quiet >= HURRY.beat) rate = hurryRate(...secondsTo(b, t, b.events[i + 1]?.t ?? b.endT, speed, true, dt));
+      [t] = advance(b, t, dt, rate ? speed * hurryAt(quiet, rate) : speed, true);
+    }
     now += dt;
-    visit(i, dt);
+    visit(i, dt, { now, t, said });
   }
 }
 // Real seconds to play the whole battle as it opens, with the hurry after each line when `lines` are given.
@@ -194,6 +216,35 @@ export function playTime(b, lines = null, dt = 1 / 30) {
 export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
   const out = b.events.map(() => 0);
   walk(b, i => { if (i >= 0) out[i] += dt; }, dt, until, lines);
+  return out;
+}
+// The cue sheet's timing: for each cue that has a battle time and a moment in its line, how the map keeps to the voice
+// as the battle plays (tools/sync-audit.mjs). `lines` are the audio manifest's entries. With `follow` false the clock
+// keeps each chapter's pace, as it did before the clock followed the voice. Each row is { i, k, s, t, clock, late, pace }:
+// the chapter and the cue, the battle clock as the words are spoken, the real seconds from the words to the action
+// (negative when the map showed it first; null when the battle ends first), and the clock's rate in the stretch that
+// leads to the words, as a multiple of the chapter's speed.
+export function cueSheet(b, lines, follow = true, dt = 1 / 30) {
+  const trace = [[0, b.startT]];
+  let said = [];
+  walk(b, (i, d, s) => { trace.push([s.now, s.t]); said = s.said; }, dt, b.endT, lines, follow);
+  const clockAt = now => { // the trace is one step apart, so the nearest step before is within dt
+    const j = Math.min(trace.length - 1, Math.max(0, Math.floor(now / dt)));
+    return trace[j][1];
+  };
+  const passed = t => { let lo = 0, hi = trace.length - 1; if (trace[hi][1] <= t) return null; while (lo < hi) { const m = (lo + hi) >> 1; if (trace[m][1] > t) hi = m; else lo = m + 1; } return trace[Math.max(0, lo - 1)][0]; }; // the last moment the clock is at t or before it: the action starts as the clock goes past
+  const out = [];
+  for (const l of said) {
+    const ev = b.events[l.i], speed = ev.speed ?? defaultSpeed(b);
+    let from = l.start;
+    (ev.cues ?? []).forEach((c, k) => {
+      const s = lines[l.i]?.cues?.[k]?.at === c.at ? lines[l.i].cues[k].s : null;
+      if (c.t == null || s == null) return;
+      const word = l.start + s, hit = passed(c.t);
+      out.push({ i: l.i, k, s, t: c.t, clock: clockAt(word), late: hit == null ? null : hit - word, pace: word > from ? (clockAt(word) - clockAt(from)) / (word - from) / speed : null });
+      from = word;
+    });
+  }
   return out;
 }
 
@@ -268,6 +319,17 @@ export function paginate(text, fits, min = 25) {
     else if (prev?.length > 1 && say(prev.slice(0, -1)).length >= min && fits(say([prev.at(-1), ...p]))) p.unshift(prev.pop());
   }
   return pages.map(say);
+}
+
+// Where a cue's words stand in its chapter's script (ADR-0038): the place of `at` in the script as the strip joins it
+// (sentences joined by one space), or -1 unless the words are there exactly once, as whole words. Case counts.
+export function cuePlace(script, at) {
+  const text = sentences(script).join(' '), found = [];
+  if (!at?.trim()) return -1;
+  for (let i = text.indexOf(at); i >= 0; i = text.indexOf(at, i + 1)) {
+    if (!/[\p{L}\p{N}]/u.test(text[i - 1] ?? ' ') && !/[\p{L}\p{N}]/u.test(text[i + at.length] ?? ' ')) found.push(i);
+  }
+  return found.length === 1 ? found[0] : -1;
 }
 
 // When each caption page starts in its chapter's line, in seconds, so the strip turns with the voice (#293). `marks`
@@ -1137,6 +1199,35 @@ export function validate(b, terrain, band = null) {
     if (e.at && !inMap(e.at[0], e.at[1])) p.push(`event "${e.title}": focus off map`);
   }
   if (b.events[0]?.joined) p.push(`event "${b.events[0].title}": the first chapter has no line before it to join`);
+  b.events.forEach((e, i) => { // cues: words of the chapter's line tied to a moment of the battle, a sound, or both (ADR-0038)
+    if (e.cues == null) return;
+    if (!Array.isArray(e.cues)) return void p.push(`event "${e.title}": cues must be a list`);
+    let n = i + 1;
+    while (b.events[n]?.joined) n++;
+    const script = e.narration || e.text || '', end = b.events[n]?.t ?? b.endT;
+    let place = -1, time = e.t;
+    for (const c of e.cues) {
+      const name = `event "${e.title}" cue "${c?.at}"`, at = typeof c?.at === 'string' ? cuePlace(script, c.at) : -1;
+      if (at < 0) { p.push(`${name}: its words must stand once in the chapter's line, as whole words`); continue; }
+      if (at <= place) p.push(`${name}: cues go in the order their words are spoken`);
+      place = at;
+      if (c.t == null && !c.sound) p.push(`${name}: needs a time (t), a sound, or both`);
+      if (c.take != null && !c.sound) p.push(`${name}: a take needs the sound it stands for`);
+      if (c.take != null && !/^[a-z0-9-]+\/[\w.-]+\.m4a$/.test(c.take)) p.push(`${name}: take must be "<era or common>/<file>.m4a"`);
+      const u = c.unit == null ? null : byId.get(c.unit);
+      if (c.unit != null && !u) p.push(`${name}: unknown unit ${c.unit}`);
+      if (c.state != null && (!u || c.t == null)) p.push(`${name}: a state needs a unit and a time`);
+      if (c.t == null) continue;
+      if (!Number.isFinite(c.t) || c.t < e.t || c.t >= end) p.push(`${name}: its time is outside the chapter`);
+      else if (c.t < time) p.push(`${name}: its time is before the cue ahead of it, so the clock cannot follow the voice`);
+      else time = c.t;
+      if (u && Number.isFinite(c.t)) {
+        const pose = unitAt(u, c.t);
+        if (!pose) p.push(`${name}: ${c.unit} is not on the map then`);
+        else if (c.state != null && pose.state !== c.state) p.push(`${name}: ${c.unit} is ${pose.state} then, not ${c.state}`);
+      }
+    }
+  });
   if (terrain) {
     if (terrain.z.length !== terrain.cols * terrain.rows) p.push('terrain: z length does not match cols*rows');
     if (Math.abs(terrain.cols * terrain.spacing - b.extent) > 1) p.push(`terrain: covers ${terrain.cols * terrain.spacing} m but battle extent is ${b.extent} m`);

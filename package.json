@@ -8,6 +8,8 @@
     "audit:narration": "node tools/narration-audit.mjs",
     "audit:sound": "node tools/sound-audit.mjs",
     "marks:narration": "node tools/narration-marks.mjs",
+    "cues:narration": "node tools/narration-cues.mjs",
+    "audit:sync": "node tools/sync-audit.mjs",
     "deploy": "bash tools/build.sh && npx -y wrangler@4 deploy"
   }
 }

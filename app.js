@@ -1,5 +1,5 @@
 import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo } from './sim.js';
+  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
@@ -29,6 +29,7 @@ let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
 const story = () => curEvent ?? B?.events[0] ?? null;
 let cam = { x: 0, y: 0, zoom: 0.5 }, framing = {}, lapsing = false; // framing: what Follow remembers between frames (sim.js followBox)
 let hurry = { ev: null, quiet: 0, rate: 0 }, pace = 10; // the hurry after a line (ADR-0035): its chapter, real seconds since the line ended, its rate; pace: the clock's speed this frame
+let led = null, cuesAt = null; // the clock following the voice this frame (ADR-0038), [rate, the anchor's time] or null; cuesAt: the clock when the cues were last heard
 let quiet = false; // the scrubber or an arrow key moved the clock since the last frame: a chapter it lands in gets no title
 let W = 0, H = 0, DPR = 1, last = performance.now();
 let airClock = 0; // real seconds of play, which fly the aircraft of an air strike
@@ -287,7 +288,7 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); asSeen(); zoomAt(...
 // Advance the clock, camera, unit poses and smoke by dt real seconds. Drawing reads the results.
 function step(dt) {
   if (opening) return stepOpening(dt);
-  pace = speed;
+  pace = speed; led = null;
   if (playing) {
     // After the chapter's line, at story pace, the clock hurries so the next line starts soon (sim.js HURRY).
     // The line read last is this chapter's, or one joined to it that the opening read ahead.
@@ -296,8 +297,13 @@ function step(dt) {
     if (!done || hurry.ev !== told) hurry = { ev: done ? told : null, quiet: 0, rate: 0 };
     if (done && (hurry.quiet += dt) >= HURRY.beat && !hurry.rate) hurry.rate = hurryRate(...secondsTo(B, t, B.events[ci + 1]?.t ?? B.endT, speed, ui.lapse.checked));
     pace = hurry.rate ? speed * hurryAt(hurry.quiet, hurry.rate) : speed;
-    const [next, lapse] = advance(B, t, dt, pace, ui.lapse.checked);
-    const into = next < B.endT && eventAt(B, next), waiting = preroll > 0 && ui.follow.checked && reading();
+    let [next, lapse] = advance(B, t, dt, pace, ui.lapse.checked);
+    const waiting = preroll > 0 && ui.follow.checked && reading();
+    // While a line is read, at story pace, the clock follows the voice (ADR-0038): it runs so as to reach each anchor's
+    // time as the anchor's words are spoken, and waits for them when it is there first. Follow's look-ahead keeps `pace`.
+    led = !waiting && ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && speaking() ? followRate(voice.ev.anchors ??= anchors(voice.ev), voice.audio.currentTime, t) : null;
+    if (led) [next, lapse] = [Math.min(t + led[0] * dt, led[1], B.endT), false];
+    const into = next < B.endT && eventAt(B, next);
     if (waiting) preroll -= dt; // the opening lines are read over the still first frame, so the map never stops once it moves
     const hold = waiting || (ui.follow.checked && reading() && (next >= B.endT || (into && into !== curEvent && into !== voice.ev && !into.joined))); // the lines finish first
     if (!hold) [t, lapsing] = [next, lapse];
@@ -418,6 +424,25 @@ function speak(ev) {
   for (let i = 1; B.events[i]?.joined; i++) if (B.events[i].line) voice.queue.push(B.events[i]);
 }
 voice.audio.addEventListener('ended', () => { const next = voice.queue.shift(); if (next && level()) readLine(next); });
+// The scripted sounds (ADR-0038). A cue with a take sounds as its words are spoken. When no line is read (the Narration
+// slider at zero, or a chapter with no file) a cue that has a time sounds as the clock passes it instead, so the battle
+// keeps its base layer of sound. `heard` holds the cues sounded since the clock last jumped (seek): none sounds twice. A cue is heard from its unit, or from the middle of the view.
+const heard = new Set();
+function soundCue(c) {
+  const u = c.unit && B.units.find(x => x.id === c.unit), p = u?.pose;
+  snd?.script(c, p ? { x: p.x, y: p.y } : null, { sx: w2sx, sy: w2sy, W, H });
+}
+function hearCues(prev) {
+  const ev = voice.ev, a = voice.audio;
+  if (ev && !a.paused && level() > 0) ev.cues?.forEach((c, k) => {
+    const s = ev.line?.cues?.[k]?.at === c.at ? ev.line.cues[k].s : null;
+    if (c.take && s != null && !heard.has(c) && a.currentTime >= s && a.currentTime - s < 1) { heard.add(c); soundCue(c); } // within a second of its words, or not at all
+  });
+  if (prev == null || !(t > prev)) return; // the clock did not run on: a jump or a pause
+  for (const e of B.events) for (const c of e.cues ?? []) {
+    if (c.take && c.t != null && c.t > prev && c.t <= t && !heard.has(c) && !(speaking() && voice.ev === e)) { heard.add(c); soundCue(c); }
+  }
+}
 ui.narrationVol.addEventListener('input', () => { voice.audio.volume = level(); });
 // While a line is read, the battle sound ducks under it (sound.js duck), and comes back when the line ends or stops.
 for (const ev of ['playing', 'pause', 'ended', 'emptied']) voice.audio.addEventListener(ev, () => snd?.duck(!voice.audio.paused && !voice.audio.ended));
@@ -445,7 +470,7 @@ let unitLabels = [];
 const flying = []; // the air strikes and drops under way this frame, each followed by its drop's frame (null for a strike)
 function flights() {
   flying.length = 0;
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : pace) : null);
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : led ? led[0] : pace) : null);
 }
 function drawAir(layer = 0) { for (let i = 0; i < flying.length; i += 2) skin.air(ctx, V, flying[i], airClock, flying[i + 1], layer); } // the skin's layers: themes.js
 function draw(part = 0) {
@@ -1018,7 +1043,7 @@ function showClock(at) {
   if (s !== clockShown) ui.clock.innerHTML = clockShown = s;
 }
 function updateHud(dt) {
-  const hurried = playing && !lapsing && pace > speed * 1.05, lapseText = `» ${hurried ? Math.round(speed * hurry.rate) : B.lapse}×`; // the hurry reads like the time-lapse
+  const fast = led ? led[0] : pace, hurried = playing && !lapsing && fast > speed * 1.05, lapseText = `» ${hurried ? Math.round(led ? led[0] : speed * hurry.rate) : B.lapse}×`; // the hurry, and a clock running to keep up with the voice, read like the time-lapse
   if (ui.speedBox.dataset.lapse !== lapseText) ui.speedBox.dataset.lapse = lapseText;
   showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
@@ -1253,7 +1278,7 @@ function setPlaying(v) {
   else if (voice.ev && !voice.audio.ended) voice.audio.play().catch(() => {}); // a seek stops the voice, so a line left is this chapter's, or one a joined chapter waits for
   else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
 }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); }
+function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null; } // a jump sounds no cue it passes over
 
 ui.play.onclick = () => {
   snd?.start(); // browsers allow sound only after a gesture
@@ -1330,6 +1355,8 @@ function frame(now) {
     pointOut();
     updateHud(dt);
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: airClock }, dt);
+    if (snd && !opening && playing && !scrubbed) hearCues(cuesAt);
+    cuesAt = !opening && playing && !scrubbed ? t : null;
   }
   requestAnimationFrame(frame);
 }
