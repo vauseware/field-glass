@@ -7,7 +7,8 @@ Each chapter's script is its `narration`, or its `text` when it has none. The vo
 the battle's war. ElevenLabs' own MP3 of each script is kept, never deleted, in battles/<id>/audio-src/ of the main
 checkout, which git ignores, so a change of filter or encoding costs no characters and a worktree's originals outlive it. Every file is named by a hash of what made it, so a rerun sends only the
 scripts whose text, voice or model changed, and files no chapter uses any more are removed.
-battles/<id>/audio/manifest.json gives the page each chapter's file and length.
+battles/<id>/audio/manifest.json gives the page each chapter's file and length, and the time each sentence starts
+(`marks`, from tools/narration-marks.mjs, which reads only the encoded files and can run on its own).
 
 Before a battle's scripts are sent, tools/narration-audit.mjs checks that each line fits its chapter, from the script
 alone. Nothing is sent while one does not, so no line is paid for and then rewritten; --force sends them anyway.
@@ -110,6 +111,7 @@ def narrate(config, war, battle_id, dry_run, force, over):
     manifest = {"model": model, "voice": voice["voiceId"],
                 "chapters": [{"file": f, "seconds": seconds(audio / f)} for f in files]}
     (audio / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    subprocess.run(["npm", "run", "--silent", "marks:narration", "--", battle_id], cwd=ROOT, check=True)  # the caption strip's page turns
     for stale in set(p.name for p in audio.glob("*.m4a")) - set(files):
         (audio / stale).unlink()
         print(f"  removed {stale}")

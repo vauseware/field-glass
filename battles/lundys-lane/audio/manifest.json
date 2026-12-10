@@ -4,79 +4,173 @@
  "chapters": [
   {
    "file": "44bd26bfc47b1845.m4a",
-   "seconds": 33.04
+   "seconds": 33.04,
+   "marks": [
+    0,
+    8.69,
+    22.5
+   ]
   },
   {
    "file": "49c56bfc397492d8.m4a",
-   "seconds": 4.18
+   "seconds": 4.18,
+   "marks": [
+    0
+   ]
   },
   {
    "file": "63fcd807d74f580d.m4a",
-   "seconds": 16.02
+   "seconds": 16.02,
+   "marks": [
+    0,
+    6.38
+   ]
   },
   {
    "file": "b105a991213283be.m4a",
-   "seconds": 5.13
+   "seconds": 5.13,
+   "marks": [
+    0
+   ]
   },
   {
    "file": "675b1261526be90d.m4a",
-   "seconds": 23.52
+   "seconds": 23.52,
+   "marks": [
+    0,
+    12.85
+   ]
   },
   {
    "file": "787253f6eeeadab9.m4a",
-   "seconds": 16.09
+   "seconds": 16.09,
+   "marks": [
+    0,
+    7.72
+   ]
   },
   {
    "file": "f236cc9d2c3aacc4.m4a",
-   "seconds": 27.05
+   "seconds": 27.05,
+   "marks": [
+    0,
+    6.31,
+    13.87,
+    22.95
+   ]
   },
   {
    "file": "2c5afa561219a93d.m4a",
-   "seconds": 18.97
+   "seconds": 18.97,
+   "marks": [
+    0,
+    8.86,
+    13.07
+   ]
   },
   {
    "file": "6d2ee28b2171917d.m4a",
-   "seconds": 20.02
+   "seconds": 20.02,
+   "marks": [
+    0,
+    7.53,
+    12,
+    17.78
+   ]
   },
   {
    "file": "d1c0129d85f74d05.m4a",
-   "seconds": 33.62
+   "seconds": 33.62,
+   "marks": [
+    0,
+    11.66,
+    18.32,
+    26.6
+   ]
   },
   {
    "file": "cdb754cbccf665a7.m4a",
-   "seconds": 19.62
+   "seconds": 19.62,
+   "marks": [
+    0,
+    2.38,
+    13.78
+   ]
   },
   {
    "file": "db4de414a2ee7956.m4a",
-   "seconds": 24.89
+   "seconds": 24.89,
+   "marks": [
+    0,
+    2.94,
+    8.03,
+    21.05
+   ]
   },
   {
    "file": "99d2cb4e0cdf48bd.m4a",
-   "seconds": 31.53
+   "seconds": 31.53,
+   "marks": [
+    0,
+    4.19,
+    18.25,
+    24.09
+   ]
   },
   {
    "file": "b77ee15a4e91ec67.m4a",
-   "seconds": 25.61
+   "seconds": 25.61,
+   "marks": [
+    0,
+    9.02,
+    12.51,
+    16.27
+   ]
   },
   {
    "file": "599bfaa59126e66a.m4a",
-   "seconds": 26.01
+   "seconds": 26.01,
+   "marks": [
+    0,
+    5.03,
+    13.84,
+    18.26
+   ]
   },
   {
    "file": "89eab07fda7f6232.m4a",
-   "seconds": 19.62
+   "seconds": 19.62,
+   "marks": [
+    0,
+    10.84
+   ]
   },
   {
    "file": "5e45b171141a861c.m4a",
-   "seconds": 21.94
+   "seconds": 21.94,
+   "marks": [
+    0,
+    6.57,
+    14.94,
+    19.38
+   ]
   },
   {
    "file": "5aa1ffc3ece33af5.m4a",
-   "seconds": 17.93
+   "seconds": 17.93,
+   "marks": [
+    0,
+    7.4
+   ]
   },
   {
    "file": "0dafefc9fc40ba82.m4a",
-   "seconds": 20.64
+   "seconds": 20.64,
+   "marks": [
+    0,
+    6.29,
+    12.72
+   ]
   }
  ]
 }

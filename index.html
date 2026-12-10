@@ -171,13 +171,16 @@
   dialog .x { position: absolute; top: 8px; right: 8px; }
   #card-close { position: absolute; top: 4px; right: 4px; }
   /* The caption strip: the chapter's time and name, then its story a page at a time (app.js pages it to three lines and
-     turns the pages on the battle clock), with a dot a page. Centred on the map, or right of the open drawer. */
+     turns the pages on the battle clock, or with the voice), with a dot a page. Centred on the map, or right of the open
+     drawer. When a chapter's line has been read to its end, .done fades it out and leaves it in place. */
   #caption { --l: 16px; --r: 16px; left: var(--l); right: var(--r); bottom: 106px; z-index: 1; width: min(900px, calc(100% - var(--l) - var(--r))); margin-inline: auto;
     padding: 9px 26px 12px; text-align: center; opacity: 0; transition: opacity 0.4s, filter 1.2s; }
   #top.open ~ #caption { --l: 476px; }
   #settings:not([hidden]) ~ #caption { --r: 352px; }
   #caption.show { opacity: 1; }
+  #caption.show.done { opacity: 0; transition: opacity 1s, filter 1.2s; } /* the line is read: out over 1 s, as the chapter title goes */
   .nofade #caption { transition: none; }
+  @media (prefers-reduced-motion: reduce) { #caption.show.done { transition: none; } }
   body:has(#captions:not(:checked)) #caption { visibility: hidden; }
   .cap-head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #cap-when { margin-right: 10px; color: var(--muted); font: 19px/1.3 var(--sc); }

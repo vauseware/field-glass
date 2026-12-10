@@ -266,7 +266,14 @@ transcript and the script differ by more than a few words. Dave listens to those
   text: `battles/<id>/audio/<hash>.m4a`. A changed chapter gets a new file and an unchanged one is
   skipped, so a rerun costs only what changed. Files no chapter points to are deleted.
 - Writes `battles/<id>/audio/manifest.json`: for each event index, the file and its length in
-  seconds. The page needs the length to hold the clock.
+  seconds. The page needs the length to hold the clock. Then `npm run marks:narration -- <id>`
+  (`tools/narration-marks.mjs`) adds `marks`, the second each sentence of the script starts, so
+  the caption strip turns its pages with the voice. It finds the pauses with ffmpeg's
+  `silencedetect` and pairs the script's sentence breaks, commas, semicolons, colons and dashes
+  with them in order, so a sentence starts after the pause at its full stop and not one at a
+  clause mark. A sentence break no pause takes falls back to its share of the characters, and the
+  tool names the line. It reads only the encoded files: no network and no credits, so it can run
+  on its own over existing audio.
 - Sends the previous and next chapter's text with each request where the service takes them, so
   tone carries across chapters.
 - Reads the key from the environment. `narration.json` at the repo root holds each war's voice id,
@@ -403,6 +410,12 @@ and its line has no room. That is the price of taking the clock. The panel still
   cutting the line before. The caption, the title and the chapter list stay on the chapter being
   read until the queued line starts. A scrub, an arrow key or a label click clears the queue. If
   a line cannot play, the lines waiting for it are dropped, so the clock never waits on nothing.
+- **The caption and the voice.** While a line plays, each caption page turns at the mark of its
+  first sentence, and a page that opens after a semicolon at its share of that sentence. When the
+  line ends and no joined line waits for it, the strip fades out over 1 s, at once with reduced
+  motion, and comes back when the next line starts or play enters the next chapter. It keeps its
+  `show` state while out, so the clear rect, the chapter title and Follow's framing do not move.
+  Without audio, or with the slider at zero, the strip stays until the next chapter (#292, #293).
 - **Pause and resume.** Pause stops the voice where it is. Resume continues from there.
 - **Moving the clock.** Scrubbing or an arrow key stops the voice, and the chapter landed in reads
   nothing, the same `quiet` rule the title follows. Clicking a chapter label starts that chapter's
@@ -413,7 +426,8 @@ and its line has no room. That is the price of taking the clock. The panel still
 ## Verification
 
 - `npm run check` fails when a chapter's current spoken text has no file of that hash, or when a
-  manifest names a missing file or lists a different number of chapters.
+  manifest names a missing file or lists a different number of chapters, or when a line's
+  `marks` are missing, are not one for each sentence, do not rise, or run past the line's end.
 - A journey, `journeys/narration.cjs`, with a hook available only under `navigator.webdriver`:
   on Fort Fisher the first chapter is read as the opening shot ends, and the caption turns with
   the voice; in a chapter whose line runs over, the clock runs slower from the line's start and

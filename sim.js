@@ -242,6 +242,25 @@ export function paginate(text, fits, min = 25) {
   return pages.map(say);
 }
 
+// When each caption page starts in its chapter's line, in seconds, so the strip turns with the voice (#293). `marks`
+// hold the start of each of the script's sentences (tools/narration-marks.mjs). A page that opens a sentence starts at
+// that sentence's mark; one that opens after a semicolon inside it, at its share of the sentence's characters. With no
+// marks the line counts as one sentence, so each page starts at its share of the line's characters.
+export function pageTimes(script, pages, marks, seconds) {
+  const cut = sentences(script), said = cut.length === marks?.length ? cut : [script], at = said === cut ? marks : [0];
+  const ends = [...at.slice(1), seconds], from = [];
+  let o = 0;
+  for (const s of said) { from.push(o); o += s.length + 1; } // pages and sentences are both joined by one space
+  o = 0;
+  return pages.map(p => {
+    let i = from.length - 1;
+    while (from[i] > o) i--;
+    const r = (o - from[i]) / (said[i].length + 1);
+    o += p.length + 1;
+    return at[i] + Math.min(r, 1) * (ends[i] - at[i]);
+  });
+}
+
 // The unit names in a battle's stories (docs/adr/0019-story-unit-links.md). Returns a function that cuts a story into
 // segments: a plain string, or { text, units } where a unit's `short` stands as a whole word, with every unit of that
 // name in data order. Case counts, and the longest name wins. A name under 4 characters is never matched: "7th" would

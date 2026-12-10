@@ -1,5 +1,5 @@
 import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt } from './sim.js';
+  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
@@ -401,12 +401,12 @@ voice.audio.addEventListener('ended', () => { const next = voice.queue.shift(); 
 ui.narrationVol.addEventListener('input', () => { voice.audio.volume = level(); });
 // While a line is read, the battle sound ducks under it (sound.js duck), and comes back when the line ends or stops.
 for (const ev of ['playing', 'pause', 'ended', 'emptied']) voice.audio.addEventListener(ev, () => snd?.duck(!voice.audio.paused && !voice.audio.ended));
-// The caption page the voice has reached, by the share of the chapter's characters before each page. The clock holds
-// for the voice, so paging by battle time would show the last page while the first is still being read.
-function voicePage(weights) {
-  const a = voice.audio, done = a.ended ? 1 : a.currentTime / (a.duration || Infinity), total = weights.reduce((x, y) => x + y, 0);
-  let i = 0, before = weights[0];
-  while (i < weights.length - 1 && before / total <= done) before += weights[++i];
+// The caption page the voice has reached: the last page whose start (capTimes, from the line's sentence marks) the line
+// has passed. The clock holds for the voice, so paging by battle time would show the last page while the first is read.
+function voicePage() {
+  const a = voice.audio;
+  let i = 0;
+  while (i + 1 < capTimes.length && (a.ended || capTimes[i + 1] <= a.currentTime)) i++;
   return i;
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
@@ -1007,7 +1007,11 @@ function updateHud(dt) {
     markOn(ev);
   }
   if (!capWeights) pageCaption(ev);
-  if (ev) turnPage(voice.ev === ev ? voicePage(capWeights) : captionPage(B, ev, t, capWeights));
+  if (ev) turnPage(voice.ev === ev ? voicePage() : captionPage(B, ev, t, capWeights));
+  // A line read to its end, with no joined line waiting, fades the strip out (#292) until the next line or chapter. It
+  // keeps `show`, so the clear rect, the chapter title and Follow's framing stay where they are.
+  const done = !!ev && voice.ev === ev && voice.audio.ended && level() > 0;
+  if (done !== ui.caption.classList.contains('done')) { ui.caption.classList.toggle('done', done); ui.caption.inert = done; }
   linkStates(capLinks); linkStates(rowLinks);
   if (turned && !quiet && !opening) showTitle(ev);
   quiet = false;
@@ -1099,7 +1103,7 @@ function chapterWhen(ev) {
 // sentences that fit three lines, measured on the real element so the skin's face, case and suffix count. The drawer's
 // chapter list keeps the full reference `text`. Run when the chapter or the strip's width changes, never per frame. The
 // strip is held at its tallest page, so a page turn never moves the clear rect.
-let capWeights = null; // the pages' character counts; null re-pages on the next frame
+let capWeights = null, capTimes = []; // the pages' character counts, null to re-page on the next frame; when each page starts in the line
 const captionShows = () => ui.caption.classList.contains('show') && ui.captions.checked;
 function pageCaption(ev) {
   const probe = document.createElement('p'), was = [...ui.capText.children];
@@ -1114,6 +1118,7 @@ function pageCaption(ev) {
   }
   ui.capText.style.minHeight = `${tall}px`;
   capWeights = pages.map(s => s.length); rects = null;
+  capTimes = ev?.line ? pageTimes(ev.narration || ev.text, pages, ev.line.marks, ev.line.seconds) : [];
 }
 function turnPage(i) {
   const p = ui.capText.children[i];
@@ -1317,7 +1322,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null }), // immersive mode in 3D (ADR-0028), and the camera it shows (ADR-0030)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
