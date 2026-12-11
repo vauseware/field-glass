@@ -23,6 +23,16 @@
     4.74,
     8.54,
     12.93
+   ],
+   "cues": [
+    {
+     "at": "open fire",
+     "s": 3.52
+    },
+    {
+     "at": "answer almost at once",
+     "s": 7.18
+    }
    ]
   },
   {
@@ -34,6 +44,12 @@
     5.94,
     11.91,
     15.83
+   ],
+   "cues": [
+    {
+     "at": "open fire again",
+     "s": 2.26
+    }
    ]
   },
   {
@@ -45,6 +61,12 @@
     9.83,
     14.68,
     17.95
+   ],
+   "cues": [
+    {
+     "at": "The destroyers Ringgold",
+     "s": 1.48
+    }
    ]
   },
   {
@@ -56,6 +78,24 @@
     7.13,
     10.09,
     18.06
+   ],
+   "cues": [
+    {
+     "at": "Aircraft strafe the beaches",
+     "s": 7.02
+    },
+    {
+     "at": "Two boats dart",
+     "s": 10.02
+    },
+    {
+     "at": "clear its machine guns",
+     "s": 14.56
+    },
+    {
+     "at": "The amtracs reach the reef",
+     "s": 18.24
+    }
    ]
   },
   {
@@ -68,6 +108,20 @@
     8.09,
     14.42,
     18.57
+   ],
+   "cues": [
+    {
+     "at": "Red Three follows",
+     "s": 5.36
+    },
+    {
+     "at": "Machine guns and antiboat guns rake",
+     "s": 7.92
+    },
+    {
+     "at": "within ten minutes",
+     "s": 14.66
+    }
    ]
   },
   {
@@ -79,6 +133,16 @@
     7.99,
     13.72,
     17.87
+   ],
+   "cues": [
+    {
+     "at": "is shot dead in the water",
+     "s": 16.12
+    },
+    {
+     "at": "Major Ryan's L Company wades in",
+     "s": 17.88
+    }
    ]
   },
   {
@@ -93,6 +157,12 @@
     14.27,
     17.41,
     25.84
+   ],
+   "cues": [
+    {
+     "at": "the strongpoints in the re-entrant",
+     "s": 23.1
+    }
    ]
   },
   {
@@ -107,6 +177,24 @@
     17.78,
     22.26,
     24.34
+   ],
+   "cues": [
+    {
+     "at": "Antiboat guns hit the boats",
+     "s": 8.68
+    },
+    {
+     "at": "Four Shermans reach Red Three",
+     "s": 22.28
+    },
+    {
+     "at": "waves them forward",
+     "s": 24.96
+    },
+    {
+     "at": "they are lost one by one",
+     "s": 27.29
+    }
    ]
   },
   {
@@ -119,6 +207,20 @@
     12.86,
     16.91,
     18.91
+   ],
+   "cues": [
+    {
+     "at": "Shoup reaches Betio",
+     "s": 1.19
+    },
+    {
+     "at": "Six Shermans try Red One",
+     "s": 16.8
+    },
+    {
+     "at": "Four founder in shell holes",
+     "s": 18.73
+    }
    ]
   },
   {
@@ -130,6 +232,12 @@
     10.12,
     16.41,
     20.78
+   ],
+   "cues": [
+    {
+     "at": "he pulls back",
+     "s": 21.84
+    }
    ]
   },
   {
@@ -141,6 +249,12 @@
     5.15,
     10.91,
     13.46
+   ],
+   "cues": [
+    {
+     "at": "leads what is left",
+     "s": 2.3
+    }
    ]
   },
   {
@@ -168,6 +282,24 @@
     17.19,
     22.04,
     25.98
+   ],
+   "cues": [
+    {
+     "at": "the men wade",
+     "s": 11.85
+    },
+    {
+     "at": "into the guns of the re-entrant",
+     "s": 15.47
+    },
+    {
+     "at": "Snipers fire",
+     "s": 17.24
+    },
+    {
+     "at": "At eight Hays reports",
+     "s": 22.08
+    }
    ]
   },
   {
@@ -180,6 +312,20 @@
     11.67,
     15.98,
     20.17
+   ],
+   "cues": [
+    {
+     "at": "Two destroyers in the lagoon shell",
+     "s": 7.8
+    },
+    {
+     "at": "launches tanks and infantry together",
+     "s": 13.33
+    },
+    {
+     "at": "holds all of Green Beach",
+     "s": 17.96
+    }
    ]
   },
   {
@@ -189,6 +335,20 @@
     0,
     5.29,
     9.76
+   ],
+   "cues": [
+    {
+     "at": "to the south shore",
+     "s": 3.9
+    },
+    {
+     "at": "fight the three big bunkers",
+     "s": 11.62
+    },
+    {
+     "at": "a destroyer in the lagoon fires",
+     "s": 14.37
+    }
    ]
   },
   {
@@ -210,6 +370,16 @@
     12.54,
     16.12,
     18.87
+   ],
+   "cues": [
+    {
+     "at": "At six forty it lands",
+     "s": 6.24
+    },
+    {
+     "at": "After dark it takes up positions",
+     "s": 12.48
+    }
    ]
   },
   {
@@ -220,6 +390,20 @@
     1.82,
     6.21,
     13.57
+   ],
+   "cues": [
+    {
+     "at": "ships and aircraft strike",
+     "s": 2.67
+    },
+    {
+     "at": "curve round behind",
+     "s": 11.16
+    },
+    {
+     "at": "Jones goes east",
+     "s": 13.75
+    }
    ]
   },
   {
@@ -232,6 +416,28 @@
     12.06,
     14.11,
     21.1
+   ],
+   "cues": [
+    {
+     "at": "hits the top",
+     "s": 3.47
+    },
+    {
+     "at": "puts its seventy-five through",
+     "s": 9.16
+    },
+    {
+     "at": "engineers climb it",
+     "s": 15.54
+    },
+    {
+     "at": "Several hundred break out",
+     "s": 21.2
+    },
+    {
+     "at": "shot down by the dozens",
+     "s": 24.5
+    }
    ]
   },
   {
@@ -252,6 +458,16 @@
     4.5,
     10.06,
     15.83
+   ],
+   "cues": [
+    {
+     "at": "a Sherman's seventy-five",
+     "s": 14.54
+    },
+    {
+     "at": "run out of steam",
+     "s": 21.86
+    }
    ]
   },
   {
@@ -263,6 +479,20 @@
     9.5,
     15.15,
     21
+   ],
+   "cues": [
+    {
+     "at": "kills them in two hours",
+     "s": 18.24
+    },
+    {
+     "at": "a noisy feint",
+     "s": 23.41
+    },
+    {
+     "at": "a silent rush on B",
+     "s": 25.59
+    }
    ]
   },
   {
@@ -276,6 +506,24 @@
     13.29,
     15.31,
     17.16
+   ],
+   "cues": [
+    {
+     "at": "charge A and B Companies",
+     "s": 4.9
+    },
+    {
+     "at": "Howitzers on Red Two",
+     "s": 6.74
+    },
+    {
+     "at": "the destroyers Schroeder and Sigsbee",
+     "s": 9.54
+    },
+    {
+     "at": "Men fight hand to hand",
+     "s": 13.28
+    }
    ]
   },
   {
@@ -287,6 +535,24 @@
     10.32,
     13.27,
     18.23
+   ],
+   "cues": [
+    {
+     "at": "After a systematic bombardment",
+     "s": 2.25
+    },
+    {
+     "at": "attacks east",
+     "s": 7.41
+    },
+    {
+     "at": "with tanks and flamethrowers",
+     "s": 8.24
+    },
+    {
+     "at": "holds out",
+     "s": 12.06
+    }
    ]
   },
   {
@@ -298,6 +564,28 @@
     14.01,
     19.04,
     22.19
+   ],
+   "cues": [
+    {
+     "at": "the re-entrant still holds",
+     "s": 2.78
+    },
+    {
+     "at": "Shoup sends Hays's men",
+     "s": 9.26
+    },
+    {
+     "at": "Schoettel's from the west",
+     "s": 11.91
+    },
+    {
+     "at": "Flamethrowers take the largest pillbox",
+     "s": 18.98
+    },
+    {
+     "at": "By one o'clock",
+     "s": 22.22
+    }
    ]
   },
   {

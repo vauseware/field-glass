@@ -566,9 +566,10 @@ export function soundFor(b, era, lib) {
     set(on, volume) { level = { on, volume }; apply(); },
     // While narration speaks, the whole battle drops about 12 dB over 150 ms and comes back over 600 ms.
     duck(on) { if (c) duck.gain.setTargetAtTime(on ? 0.25 : 1, c.currentTime, on ? 0.05 : 0.2); },
-    // One-off events from the map (`fieldglass:cue`, ADR-0025): naval gunfire salvos landing at (x, y).
+    // One-off events from the map (`fieldglass:cue`, ADR-0025): naval gunfire salvos landing at (x, y). They are the
+    // ships' chance events, so a battle with scripted sounds keeps them silent too (ADR-0038).
     cue(detail, view) {
-      if (!c || c.state !== 'running' || !liveMode || detail?.kind !== 'salvo') return;
+      if (!c || c.state !== 'running' || !liveMode || byScript || detail?.kind !== 'salvo') return;
       const pool = salvoPool(lib, era);
       if (!pool.length) { gaps.add(`salvo ${era}`); return; }
       const now = c.currentTime;

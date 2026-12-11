@@ -375,7 +375,7 @@ drive("cherry_hq", D(18, "16:25"), east(B, NEFFE) + [CHATEAU], h=90)
 drive("ohara_t", D(18, "16:35"), along(R_WILTZ, B, OHARA), h=100); drive("ohara_i", D(18, "16:38"), along(R_WILTZ, B, off(OHARA, -300, 0)), h=100)
 drive("ohara_l", D(18, "16:32"), along(R_WILTZ, B, (3600, -760)), h=100)
 drive("fa420", D(18, "16:40"), [off(B, 800, 1200)], h=60)
-drive("desobry_t", D(18, "22:00"), north(B, NOV), h=30); drive("desobry_i", D(18, "22:05"), north(B, off(NOV, -150, -100)), h=30)
+go("desobry_t", D(18, "22:35"), D(18, "23:00"), north(B, NOV), h=30); go("desobry_i", D(18, "22:40"), D(18, "23:05"), north(B, off(NOV, -150, -100)), h=30)
 # Task Force Harper at Allerborn, under fire late in the afternoon; "after dark" panzers destroy two tank platoons and it is
 # overrun [C13]. The survivors fall back on CCR's jam at Longvilly [INF].
 appear("harper_t", START, off(P['allerborn'], -200, 0), 90); appear("harper_i", START, off(P['allerborn'], -400, 150), 90)
@@ -438,7 +438,7 @@ fire("kg902_t", D(19, "08:20"), D(19, "09:00")); fire("kg902_i", D(19, "08:20"),
 lose("kg902_i", D(19, "08:20"), D(19, "09:30"), 80)
 at("p501_1", D(19, "09:30"), state="line")
 move("kg902_t", D(19, "09:01"), [off(NEFFE, 500, 250)], h=250)
-fire("cherry_hq", D(19, "10:05"), D(19, "17:00"), state="retreat")
+fire("cherry_hq", D(19, "10:00"), D(19, "17:00"), state="retreat")
 smoke(CHATEAU, D(19, "14:00"), D(19, "17:30"), rate=6, spread=150)
 move("cherry_hq", D(19, "17:01"), [MONT], h=80, kmh=6)
 fire("kg902_i", D(19, "13:30"), D(19, "17:00"))
@@ -479,7 +479,7 @@ for id, p in (("pzg2_1", off(NOV, 900, 1400)), ("pzg2_2", off(NOV, 1300, 600)), 
 # [M p60-61]. The 506th has come through Bastogne from Mande [INF: the times].
 for i, id in enumerate(("p506_1", "p506_2", "p506_3")):
     move(id, plus(D(19, "07:30"), 10 * i), marche(last(id), B) + [off(B, 100 * i, 500)], h=30, state="column")
-move("p506_1", D(19, "11:40"), north(B, off(NOV, -100, -300)), h=20)
+go("p506_1", D(19, "10:52"), D(19, "13:30"), north(B, off(NOV, -100, -300)), h=20)
 # 14:30: the Noville counterattack: three tanks up the Houffalize road, four east toward Bourcy, three companies between;
 # held until dark, then back into Noville [M p62-63]
 for id, p in (("p506_1", off(NOV, 650, 650)), ("desobry_t", off(NOV, 500, 900))):
@@ -493,13 +493,13 @@ smoke(off(NOV, 0, 50), D(19, "14:00"), D(20, "13:30"), rate=10, spread=250)
 # to the woods west of Wardin, "no enemy" at 13:30; at 14:15 it is attacked in Wardin by seven tanks and a battalion of
 # Panzer Lehr and scattered, 45 men and 4 officers lost [M p39-46]
 go("p501_2", D(19, "10:00"), D(19, "12:03"), along(R_BIZORY, off(B, -500, 300), BIZORY), h=90, state="line")
-go("p501_3", D(19, "10:05"), D(19, "12:00"), east(off(B, -500, 300), MONT) + [off(MONT, 200, 0)], h=100, state="line")
+go("p501_3", D(19, "10:45"), D(19, "12:35"), east(off(B, -500, 300), MONT) + [off(MONT, 200, 0)], h=100, state="line")
 go("p501_i", D(19, "10:10"), D(19, "12:00"), east(off(B, -500, 300), MONT) + [off(MONT, 150, -150)], h=100, state="column")
 go("p501_i", D(19, "12:15"), D(19, "13:30"), [(2600, 300)], h=110, state="line")
 appear("kunkel", D(19, "10:30"), EDGE_ESE, 270, "column")
 go("kunkel", D(19, "10:30"), D(19, "12:00"), along(R_BENON, EDGE_ESE, MAGERET) + [off(HILL510, 350, -100)], h=290, state="line")
-go("p501_2", D(19, "12:10"), D(19, "12:45"), [off(HILL510, -300, 50)], h=110, state="firing")
-fire("kunkel", D(19, "12:45"), D(19, "13:45"))
+go("p501_2", D(19, "12:05"), D(19, "12:20"), [off(HILL510, -300, 50)], h=110, state="firing")
+fire("kunkel", D(19, "12:20"), D(19, "13:45"))
 at("p501_2", D(19, "13:45"), state="line")
 appear("pl_wardin_t", D(19, "10:30"), EDGE_SE, 280, "column"); appear("pl_recce", D(19, "10:40"), EDGE_SE, 280, "column")
 drive("pl_wardin_t", D(19, "10:30"), along(R_WILTZ, EDGE_SE, off(BRAS, -800, 0)), h=280, state="line", kmh=12)
@@ -510,7 +510,7 @@ go("pl_wardin_t", D(19, "13:30"), D(19, "14:15"), [off(WARDIN, 700, -300)], h=29
 go("pl_recce", D(19, "13:35"), D(19, "14:15"), [off(WARDIN, 600, 100)], h=280, state="firing")
 go("p501_i", D(19, "13:45"), D(19, "14:10"), [off(WARDIN, -100, 0)], h=100, state="firing")
 lose("p501_i", D(19, "14:15"), D(19, "15:00"), 49)
-at("p501_i", D(19, "15:00"), state="rout"); go("p501_i", D(19, "15:01"), D(19, "16:30"), [off(MONT, 300, -300)], h=280, state="line", moving="rout")
+at("p501_i", D(19, "14:22"), state="rout"); go("p501_i", D(19, "14:23"), D(19, "16:30"), [off(MONT, 300, -300)], h=280, state="line", moving="rout")
 go("pl_recce", D(19, "15:00"), D(19, "15:30"), [off(WARDIN, 100, 0)], h=280, state="line"); at("pl_wardin_t", D(19, "15:30"), state="line")
 # The Longvilly road, 14:00 to about 16:00: Hyduke under direct fire at 14:00 and ordered back at 14:30, the road blocked;
 # the Benonchamps force, the 901st and about twenty TDs, on Hill 490 a little after 14:00; the 77th VGR's guns; 2d Panzer's
@@ -521,7 +521,7 @@ for i, id in enumerate(("pl_td", "pl901_1", "pl901_2", "pl_art")):
     drive(id, plus(D(19, "11:00"), 6 * i), along(R_BENON, EDGE_ESE, BENON), h=320, state="column", kmh=10)
 drive("pl_td", D(19, "13:40"), [HILL490], h=10, state="firing", kmh=10); drive("pl901_1", D(19, "13:45"), [off(HILL490, -300, -150)], h=10, state="line", kmh=8)
 drive("pl901_2", D(19, "13:50"), [off(HILL490, 300, -200)], h=10, state="line", kmh=8); drive("pl_art", D(19, "13:55"), [off(BENON, 300, -300)], h=10, state="firing", kmh=8)
-appear("pz2_88", D(19, "13:30"), off(P['chifontaine'], -100, -350), 270); fire("pz2_88", D(19, "14:00"), D(19, "16:00"))
+appear("pz2_88", D(19, "13:30"), off(P['chifontaine'], -100, -350), 270); fire("pz2_88", D(19, "14:02"), D(19, "16:00"))
 appear("gr77_1", D(19, "11:30"), EDGE_ESE, 280, "column"); appear("gr77_2", D(19, "11:45"), EDGE_ESE, 280, "column")
 for id in ("hyduke", "harper_t", "harper_i"): fire(id, D(19, "14:00"), D(19, "15:00"), state="rout")
 lose("hyduke", D(19, "14:00"), D(19, "15:00"), 9); lose("harper_t", D(19, "14:00"), D(19, "15:00"), 15); lose("harper_i", D(19, "14:00"), D(19, "15:00"), 150)
@@ -594,8 +594,8 @@ appear("pl901_tk", D(20, "10:30"), off(MARVIE, 1300, -800), 300, "line")
 drive("pl901_1", D(20, "08:00"), along(R_WILTZ, BRAS, OHARA) + [off(MARVIE, 1000, -700)], h=300, kmh=8)
 go("pl901_tk", D(20, "11:25"), D(20, "11:40"), [off(MARVIE, 450, -350)], h=300, state="firing")
 go("pl901_1", D(20, "11:25"), D(20, "11:50"), [off(MARVIE, 300, -250)], h=300, state="firing")
-lose("pl901_tk", D(20, "11:30"), D(20, "11:45"), 2); lose("pl901_1", D(20, "11:30"), D(20, "13:00"), 50); lose("g327_2", D(20, "11:30"), D(20, "13:00"), 20)
-for id in ("ohara_t", "g327_2"): fire(id, D(20, "11:30"), D(20, "13:00"))
+lose("pl901_tk", D(20, "11:45"), D(20, "11:50"), 2); lose("pl901_1", D(20, "11:30"), D(20, "13:00"), 50); lose("g327_2", D(20, "11:45"), D(20, "13:00"), 20)
+for id in ("ohara_t", "g327_2"): fire(id, D(20, "11:45"), D(20, "13:00"))
 for id in ("pl901_tk", "pl901_1"): at(id, D(20, "13:00"), state="retreat")
 go("pl901_tk", D(20, "13:01"), D(20, "13:30"), [off(MARVIE, 1300, -1300)], h=300, state="line", moving="retreat")
 go("pl901_1", D(20, "13:01"), D(20, "13:50"), [off(MARVIE, 1100, -1100)], h=300, state="line", moving="retreat")
@@ -633,11 +633,11 @@ move("gr39_2", D(20, "12:40"), [(1600, -4400), P['villers'], P['hompre'], off(AS
 drive("fa420", D(20, "14:00"), marche(last("fa420"), P['isle_hesse']) + along(R_SENON, P['isle_hesse'], off(SENON, 200, 300)), h=200, kmh=10)
 drive("td705a", D(20, "16:00"), east(off(B, -300, 400), MONT) + [off(MONT, 350, 200)], h=80, kmh=8)
 drive("kg902_t", D(20, "18:00"), east(last("kg902_t"), off(NEFFE, 300, 100)), h=250, kmh=10)
-go("kg902_t", D(20, "19:00"), D(20, "19:15"), [off(NEFFE, -250, -20)], h=250, state="firing")
+go("kg902_t", D(20, "19:00"), D(20, "19:15"), [off(NEFFE, -250, -20)], h=250, state="firing", moving="charge")
 lose("kg902_t", D(20, "19:05"), D(20, "19:30"), 3)
-go("kg902_i", D(20, "19:00"), D(20, "19:40"), [(1100, 1500)], h=260, state="firing")
+go("kg902_i", D(20, "19:00"), D(20, "19:35"), [(1100, 1500)], h=260, state="firing", moving="charge")
 for id in ("p501_3", "td705a", "p501_1"): fire(id, D(20, "19:00"), D(20, "23:00"))
-for id in ("fa907", "fa321", "fa377", "fa463", "fa755", "fa969", "fa109", "fa420"): fire(id, D(20, "19:00"), D(20, "19:40"))
+for id in ("fa907", "fa321", "fa377", "fa463", "fa755", "fa969", "fa109", "fa420"): fire(id, D(20, "19:03"), D(20, "19:40"))
 lose("kg902_i", D(20, "19:40"), D(20, "23:00"), 120)
 go("kg902_t", D(20, "19:45"), D(20, "20:15"), [off(NEFFE, 500, 200)], h=250, state="line", moving="retreat")
 at("kg902_i", D(20, "23:00"), state="retreat"); go("kg902_i", D(20, "23:01"), D(20, "23:45"), [off(NEFFE, 200, -100)], h=250, state="line", moving="retreat")
@@ -671,7 +671,7 @@ go("p506_1", D(21, "12:00"), D(21, "13:30"), [off(P['luzery'], 200, 300)], h=40,
 # they took are not recorded [INF].
 LEHR_W = [(2500, -2500), (-200, -4500), P['hompre'], P['sibret'], off(P['morhet'], 300, 0)]
 for i, id in enumerate(("kg902_t", "kg902_b", "kg902_i", "pl_recce", "pl_wardin_t", "pl_art")):
-    drive(id, plus(D(21, "06:00"), 15 * i), LEHR_W, h=270, state="column", kmh=12); hide(id, plus(KEYS[id][-1]["t"], 2))
+    drive(id, plus(D(21, "11:10"), 15 * i), LEHR_W, h=270, state="column", kmh=12); hide(id, plus(KEYS[id][-1]["t"], 2))
 go("gr77_2", D(21, "07:00"), D(21, "09:00"), [off(NEFFE, 400, 0)], h=250, state="line")
 for i, id in enumerate(("pz2_t1", "pz2_t2", "pzg2_1", "pzg2_2", "pzg304_2", "pz2_88")):
     drive(id, plus(D(21, "08:00"), 20 * i), [off(NOV, -800, 900), (-2500, 9800), (-7000, 9600), (-11900, 9400)], h=270, state="column", kmh=12)
@@ -742,7 +742,7 @@ move("pl901_2", D(20, "09:00"), [(2700, -1800)], h=280, kmh=8)
 # 09:35: "several large planes were circling"; the pathfinders jump in the 2d Bn 327th's area [M p137]. Three aircraft, the
 # run-in heading and the rally at 09:45 on the zone are [INF].
 drop("Pathfinders over the 327th", "para", DZ, D(23, "09:35"), D(23, "09:37"), ["pf327"], 60, 3)
-appear("pf327", D(23, "09:45"), DZ_C, 60, "line")
+appear("pf327", D(23, "09:38"), DZ_C, 60, "line")
 features.append(label("drop zone (about here)", DZ_C, dy=-420, **{"from": D(23, "09:00"), "until": D(24, "16:00")}))
 # Noon to dark: twelve tanks and infantry in snow suits come out of the woods south of the St Hubert road; 3/327's outposts
 # withdraw about 13:30 and the Germans halt on the ridge near Cochleval (not placed) and fire into C Company; at dark the
@@ -770,8 +770,8 @@ fire("fj14", D(23, "13:30"), D(23, "14:30"), state="retreat"); go("fj14", D(23, 
 go("b8tk", D(23, "14:00"), D(23, "14:40"), [off(P['chaumont'], -100, -100)], h=10, state="line")
 go("b10aib", D(23, "14:05"), D(23, "14:45"), [off(P['chaumont'], 150, 0)], h=10, state="line")
 appear("stug11", D(23, "14:00"), off(P['hompre'], -100, -400), 200, "column")
-go("stug11", D(23, "15:00"), D(23, "15:40"), [off(P['chaumont'], 500, 600)], h=210, state="firing")
-for id in ("b8tk", "b10aib"): fire(id, D(23, "15:40"), D(23, "16:30"), state="retreat")
+go("stug11", D(23, "14:45"), D(23, "15:15"), [off(P['chaumont'], 500, 600)], h=210, state="firing")
+for id in ("b8tk", "b10aib"): fire(id, D(23, "15:15"), D(23, "16:30"), state="retreat")
 lose("b8tk", D(23, "13:30"), D(23, "16:30"), 11); lose("b10aib", D(23, "13:30"), D(23, "16:30"), 65)
 go("b8tk", D(23, "16:31"), D(23, "17:15"), [off(P['chaumont'], -300, -1500)], h=10, state="line", moving="retreat")
 go("b10aib", D(23, "16:31"), D(23, "17:20"), [off(P['chaumont'], 0, -1400)], h=10, state="line", moving="retreat")
@@ -791,7 +791,7 @@ fire("g327_2", D(23, "17:35"), D(24, "01:00"))
 go("pl901_2", D(23, "18:00"), D(23, "18:40"), [off(HILL500, 350, -150)], h=290, state="firing")
 lose("g327_2", D(23, "18:40"), D(23, "19:30"), 60); lose("g327_2", D(23, "20:00"), D(24, "01:00"), 12)
 at("pl901_2", D(23, "19:40"), state="line")
-go("pl901_1", D(23, "20:00"), D(23, "20:30"), [off(MARVIE, 0, -250)], h=340, state="firing")
+go("pl901_1", D(23, "19:35"), D(23, "19:55"), [off(MARVIE, 0, -250)], h=340, state="firing")
 for id, p in (("ryerson_t", off(MARVIE, -100, 200)), ("ryerson_i", off(MARVIE, -300, 250))): drive(id, D(23, "18:30"), along(R_WILTZ, last(id), MARVIE)[:-1] + [p], h=160, kmh=8)
 fire("ryerson_t", D(23, "23:45"), D(24, "00:45")); lose("pl901_tk", D(23, "23:50"), D(24, "00:10"), 1)
 drive("aa81", D(23, "23:00"), along(R_WILTZ, last("aa81"), MARVIE)[:-1] + [off(MARVIE, -350, 400)], h=150, kmh=8)
@@ -800,7 +800,7 @@ for id in ("pl901_1", "pl901_tk"): at(id, D(24, "01:00"), state="line")
 smoke(off(MARVIE, 0, -150), D(23, "20:00"), D(24, "06:00"), rate=8, spread=200)
 # 20:00: twelve tanks come north up the Arlon road at F Company; two break through into Bastogne [M p123, p129]
 appear("arlon_t", D(23, "19:20"), on_road(R_ARLON, 0.55), 0, "column")
-go("arlon_t", D(23, "19:30"), D(23, "20:00"), along(R_ARLON, last("arlon_t"), off(F_COY, 0, -400)), h=0, state="firing")
+go("arlon_t", D(23, "19:35"), D(23, "20:05"), along(R_ARLON, last("arlon_t"), off(F_COY, 0, -400)), h=0, state="firing")
 at("arlon_t", D(23, "20:45"), state="retreat"); go("arlon_t", D(23, "20:46"), D(23, "21:20"), [on_road(R_ARLON, 0.55)], h=180, state="line", moving="retreat")
 hide("arlon_t", D(23, "21:30"))
 
@@ -845,7 +845,7 @@ go("m115_t7", D(25, "07:15"), D(25, "07:45"), [off(ROLLEY, -500, -400)], h=30, s
 go("m115_t", D(25, "07:15"), D(25, "07:45"), [off(HEMROULLE, -500, 100)], h=80, state="firing", moving="charge")
 go("m115_1", D(25, "07:15"), D(25, "07:50"), [off(HEMROULLE, -700, 300)], h=70, state="firing")
 lose("m115_t7", D(25, "07:30"), D(25, "09:00"), 7); lose("m115_t", D(25, "07:30"), D(25, "09:00"), 11); lose("m115_1", D(25, "07:10"), D(25, "09:00"), 194)
-for id in ("td705c", "fa463"): fire(id, D(25, "07:30"), D(25, "09:00"))
+fire("td705c", D(25, "07:45"), D(25, "09:00")); fire("fa463", D(25, "07:30"), D(25, "09:00"))
 for id in ("m115_t7", "m115_t"): hide(id, D(25, "09:10"))
 at("m115_1", D(25, "09:00"), state="retreat"); go("m115_1", D(25, "09:01"), D(25, "10:00"), [off(MANDE, 900, 500)], h=60, state="line", moving="retreat")
 # about 08:00: Force Cherry through Hemroulle to the high ground south of the 502d [M p169]
@@ -886,7 +886,7 @@ for i, id in enumerate(("dwight", "r37tk", "r53aib")):
 at("dwight", D(26, "14:20"), state="line")
 for i, id in enumerate(("dwight", "r37tk", "r53aib")):
     go(id, plus(D(26, "14:20"), 5 * i), plus(D(26, "15:00"), 5 * i), along(R_ASSENOIS, last(id), P['remichampagne'])[:-1] + [P['remichampagne'], off(OVER_CLOCHIMONT, 150 * i, -150 * i)], h=40, state="line")
-drive("r94fa", D(26, "11:00"), along(R_ASSENOIS, last("r94fa"), P['remichampagne'])[:-1] + [off(P['remichampagne'], 300, -300)], h=40, kmh=8)
+go("r94fa", D(26, "15:40"), D(26, "16:25"), along(R_ASSENOIS, last("r94fa"), P['remichampagne'])[:-1] + [off(P['remichampagne'], 300, -300)], h=40)
 fire("r94fa", D(26, "16:34"), D(26, "16:50"))
 go("dwight", D(26, "16:20"), D(26, "16:50"), along(R_ASSENOIS, P['clochimont'], LINE_326), h=30, state="line", moving="charge")
 fire("assenois_g", D(26, "16:34"), D(26, "20:00"), state="surrender"); lose("assenois_g", D(26, "16:40"), D(26, "20:00"), 428)
@@ -978,31 +978,31 @@ for f in features:
 # `when` holds the clock time the sources record, GMT+1. Where Marshall and Cole differ, Marshall's time is used.
 CHAPTERS = [
     (D(18, "16:00"), "Three teams", "Monday 18 December 1944, the third day of the German offensive in the Ardennes. Bastogne is the hub of a radial road net. At four the 101st Airborne Division's party under Brig. Gen. A. C. McAuliffe reaches the VIII Corps command post, and Col. W. L. Roberts of Combat Command B, 10th Armored Division, ahead of his column, reports to Middleton at the same moment. Middleton's order: 'One team will go to the southeast of Wardin, one team to the vicinity of Longvilly and one team to the vicinity of Noville ... Hold these positions at all costs.' Teams Cherry and O'Hara get through the town in daylight; sunset is at 4:37.", (-1300, -1500), 11000, 300, "4:00 PM"),
-    (D(18, "19:20"), "Longvilly", "Team Cherry drives east on the Longvilly road. At 7:20 Lt. E. P. Hyduke's advance guard, four Shermans and seven light tanks, halts just short of Longvilly, whose streets are jammed with the vehicles of CCR 9th Armored. Beyond it CCR's Task Force Harper has been under fire at Allerborn since late afternoon; after dark German armour destroys two of its tank platoons and overruns it, and Lt. Col. Harper is killed. At 11:40 that night CCR begins to pull out of Longvilly, and its column freezes on the road until morning.", (7600, 4200), 5000, 300, "7:20 PM"),
-    (D(18, "23:00"), "Noville", "Team Desobry left the town after dark, the last of the three. At eleven it assembles at Noville with fifteen tanks, and Maj. W. R. Desobry posts three outposts 800 yards out on the Bourcy, Houffalize and Vaux roads. Noville lies under two ridges about 800 yards off and is 'a perfect sinkhole for fog'. The 101st has driven through the night from Mourmelon in 380 trucks; by midnight its 501st Parachute Infantry has closed into Mande-Saint-Étienne, half an hour early.", (1700, 8300), 3200, 300, "11:00 PM"),
-    (D(19, "02:00"), "Bayerlein at Mageret", "Tuesday. Panzer Lehr's advance guard, about fifteen tanks and four companies of the 902d, left Niederwampach at ten on a mud road, Lt. Gen. F. Bayerlein in a lead tank, and reached Benonchamps an hour after midnight, 'so dark was the night'. At two it is in Mageret, behind Team Cherry. A Belgian tells Bayerlein of 'fifty tanks and forty other armored vehicles' gone east, and he blocks the road east with three tanks, infantry and mines.", (3600, 2600), 4500, 300, "2:00 AM"),
-    (D(19, "06:00"), "Ewell moves out", "The 101st's advance party reached Bastogne at three. At six the 501st Parachute Infantry passes Ewell's command post 'on the minute', heading east on the Neffe road into fog. Bayerlein's column moved off from Mageret at 5:30; its lead tank hit a mine at Cherry's roadblock east of Neffe, and at 5:50 it came on with eleven tanks on the highway and a company south of the tracks toward the château. At six Cherry's reconnaissance platoon at the Neffe road junction is hit and breaks back. At Noville the outposts have fought half-tracks of the 2d Panzer Division's reconnaissance battalion on the Bourcy road since 5:30, and three tanks in the fog on the Houffalize road.", (600, 1700), 5000, 120, "6:00 AM"),
-    (D(19, "08:20"), "Contact at Neffe", "Fog limits sight to 500 yards. About 8:20, a little more than two hours after starting, the 1st Battalion 501st, Maj. R. V. Bottomly, is fired on west of Neffe. Bayerlein's tanks, which reached the Neffe station at seven and waited almost an hour, recoil, and his infantry will not move; about eighty Germans are killed or wounded at Neffe in the first hour or so. Team Cherry's headquarters holds the walled château 300 yards south of the village.", (1500, 1650), 2600, 120, "8:20 AM"),
-    (D(19, "10:30"), "The fog lifts at Noville", "At 8:30 two tanks Marshall calls Tigers nosed out of the fog into Noville and were destroyed by bazookas at 20 yards. At 10:30 'the fog lifted like a curtain going up': more than 30 tanks are in sight, fourteen in a line along the ridge short of Vaux, and nine are hit straightaway. The fight dies at 11:30. At 10:50 Higgins sends Lt. Col. J. L. LaPrade's 1st Battalion 506th to Noville, and the 506th's other two battalions to reserve north of the town.", (1600, 8800), 3200, 120, "10:30 AM"),
-    (D(19, "12:03"), "Bizory and Hill 510", "At 12:03 the 2d Battalion 501st, Maj. S. N. Homan, takes Bizory. Ordered on to Mageret, it meets the 26th Volksgrenadier Division's reconnaissance on the crest of Hill 510 and stops. The 3d Battalion reaches Mont, and its Company I goes on to the woods west of Wardin: 'no enemy' at 1:30. Battery B of the 907th Glider Field Artillery opened a few minutes after ten. At 11:40 O'Hara's screen met the head of a German column on the Wiltz road near Bras, two Mark IVs and a carrier.", (2200, 2300), 4600, 120, "12:03 PM"),
+    (D(18, "19:12"), "Longvilly", "Team Cherry drives east on the Longvilly road. At 7:20 Lt. E. P. Hyduke's advance guard, four Shermans and seven light tanks, halts just short of Longvilly, whose streets are jammed with the vehicles of CCR 9th Armored. Beyond it CCR's Task Force Harper has been under fire at Allerborn since late afternoon; after dark German armour destroys two of its tank platoons and overruns it, and Lt. Col. Harper is killed. At 11:40 that night CCR begins to pull out of Longvilly, and its column freezes on the road until morning.", (7600, 4200), 5000, 300, "7:20 PM"),
+    (D(18, "22:56"), "Noville", "Team Desobry left the town after dark, the last of the three. At eleven it assembles at Noville with fifteen tanks, and Maj. W. R. Desobry posts three outposts 800 yards out on the Bourcy, Houffalize and Vaux roads. Noville lies under two ridges about 800 yards off and is 'a perfect sinkhole for fog'. The 101st has driven through the night from Mourmelon in 380 trucks; by midnight its 501st Parachute Infantry has closed into Mande-Saint-Étienne, half an hour early.", (1700, 8300), 3200, 300, "11:00 PM"),
+    (D(19, "01:55"), "Bayerlein at Mageret", "Tuesday. Panzer Lehr's advance guard, about fifteen tanks and four companies of the 902d, left Niederwampach at ten on a mud road, Lt. Gen. F. Bayerlein in a lead tank, and reached Benonchamps an hour after midnight, 'so dark was the night'. At two it is in Mageret, behind Team Cherry. A Belgian tells Bayerlein of 'fifty tanks and forty other armored vehicles' gone east, and he blocks the road east with three tanks, infantry and mines.", (3600, 2600), 4500, 300, "2:00 AM"),
+    (D(19, "05:58"), "Ewell moves out", "The 101st's advance party reached Bastogne at three. At six the 501st Parachute Infantry passes Ewell's command post 'on the minute', heading east on the Neffe road into fog. Bayerlein's column moved off from Mageret at 5:30; its lead tank hit a mine at Cherry's roadblock east of Neffe, and at 5:50 it came on with eleven tanks on the highway and a company south of the tracks toward the château. At six Cherry's reconnaissance platoon at the Neffe road junction is hit and breaks back. At Noville the outposts have fought half-tracks of the 2d Panzer Division's reconnaissance battalion on the Bourcy road since 5:30, and three tanks in the fog on the Houffalize road.", (600, 1700), 5000, 120, "6:00 AM"),
+    (D(19, "08:15"), "Contact at Neffe", "Fog limits sight to 500 yards. About 8:20, a little more than two hours after starting, the 1st Battalion 501st, Maj. R. V. Bottomly, is fired on west of Neffe. Bayerlein's tanks, which reached the Neffe station at seven and waited almost an hour, recoil, and his infantry will not move; about eighty Germans are killed or wounded at Neffe in the first hour or so. Team Cherry's headquarters holds the walled château 300 yards south of the village.", (1500, 1650), 2600, 120, "8:20 AM"),
+    (D(19, "10:25"), "The fog lifts at Noville", "At 8:30 two tanks Marshall calls Tigers nosed out of the fog into Noville and were destroyed by bazookas at 20 yards. At 10:30 'the fog lifted like a curtain going up': more than 30 tanks are in sight, fourteen in a line along the ridge short of Vaux, and nine are hit straightaway. The fight dies at 11:30. At 10:50 Higgins sends Lt. Col. J. L. LaPrade's 1st Battalion 506th to Noville, and the 506th's other two battalions to reserve north of the town.", (1600, 8800), 3200, 120, "10:30 AM"),
+    (D(19, "12:00"), "Bizory and Hill 510", "At 12:03 the 2d Battalion 501st, Maj. S. N. Homan, takes Bizory. Ordered on to Mageret, it meets the 26th Volksgrenadier Division's reconnaissance on the crest of Hill 510 and stops. The 3d Battalion reaches Mont, and its Company I goes on to the woods west of Wardin: 'no enemy' at 1:30. Battery B of the 907th Glider Field Artillery opened a few minutes after ten. At 11:40 O'Hara's screen met the head of a German column on the Wiltz road near Bras, two Mark IVs and a carrier.", (2200, 2300), 4600, 120, "12:03 PM"),
     (D(19, "14:00"), "The Longvilly road", "At two the German armour puts direct fire on Hyduke's position at Longvilly. He is ordered back at 2:30, but the road is blocked. The 901st Panzergrenadiers, with about twenty tank destroyers and a battalion of guns, come up from Benonchamps to Hill 490 and fire at 1,500 to 2,000 yards; the 77th Volksgrenadiers' guns join from the south-east and 2d Panzer's 88s from the road junction below Chifontaine: 'all three divisions engaged at one time', for about two hours. Hyduke loses five of his seven light tanks and his mediums, and by three most of the survivors have joined Ryerson east of Mageret.", (6300, 3500), 5200, 20, "2:00 PM"),
-    (D(19, "14:15"), "Wardin", "Company I 501st is in Wardin when, at 2:15, 'seven tanks and one infantry battalion from Panzer Lehr' attack it. The company is scattered, losing 45 men and 4 officers, and Panzer Lehr's reconnaissance battalion holds the village.", (3200, 0), 2600, 30, "2:15 PM"),
-    (D(19, "14:30"), "Counterattack from Noville", "The 1st Battalion 506th reached Noville at 1:30. At 2:30 it attacks with Desobry's tanks: three tanks north up the Houffalize road, four east toward the high ground west of Bourcy, three paratroop companies fanned out between. They hold the slopes until dark, then fall back into Noville, which is burning. In the evening an 88 shell kills LaPrade and wounds Desobry; Maj. R. F. Harwick and Maj. C. L. Hustead take over. At 6:20 Sink asks to pull Noville back. Middleton: 'No; if we are to hold on to Bastogne, you cannot keep falling back.'", (2000, 8600), 3200, 300, "2:30 PM"),
-    (D(20, "07:30"), "Bizory holds", "Wednesday. At dusk on the 19th the 501st fell back to the high ground west of Bizory and Neffe, and Cherry led his men out of the burning château to Mont: 'We're not driven out ... we were burned out.' The 705th Tank Destroyer Battalion came in from the north-west at 8:30 that evening, and four of its B Company's TDs reached the south edge of Bizory at two. From 5:30 a battalion of the 26th Volksgrenadiers comes over the hill east of the village with a Mark IV, a Mark V and two self-propelled guns. Firing opens at 7:30, and in about two hours the attack is broken by the TDs and 'all the artillery that General McAuliffe could turn eastward'.", (2100, 3000), 3200, 120, "7:30 AM"),
-    (D(20, "11:25"), "Marvie", "The 2d Battalion 327th Glider Infantry marched into Bastogne at six and went straight on to Marvie, relieving the engineers. At 11:25 four tanks and six half-tracks attack from the woods south-east. O'Hara's Shermans kill two Mark IVs and a half-track broadside at 700 yards, and the glider infantry clears the houses: 20 prisoners and 30 German dead, and the village clear by about one, for 5 killed and 15 wounded. At Foy the 3d Battalion 506th, attacked by two companies and three tanks from eight, withdrew at 10:30 to the high ground south of the village.", (700, -500), 2600, 120, "11:25 AM"),
+    (D(19, "14:14"), "Wardin", "Company I 501st is in Wardin when, at 2:15, 'seven tanks and one infantry battalion from Panzer Lehr' attack it. The company is scattered, losing 45 men and 4 officers, and Panzer Lehr's reconnaissance battalion holds the village.", (3200, 0), 2600, 30, "2:15 PM"),
+    (D(19, "14:28"), "Counterattack from Noville", "The 1st Battalion 506th reached Noville at 1:30. At 2:30 it attacks with Desobry's tanks: three tanks north up the Houffalize road, four east toward the high ground west of Bourcy, three paratroop companies fanned out between. They hold the slopes until dark, then fall back into Noville, which is burning. In the evening an 88 shell kills LaPrade and wounds Desobry; Maj. R. F. Harwick and Maj. C. L. Hustead take over. At 6:20 Sink asks to pull Noville back. Middleton: 'No; if we are to hold on to Bastogne, you cannot keep falling back.'", (2000, 8600), 3200, 300, "2:30 PM"),
+    (D(20, "07:05"), "Bizory holds", "Wednesday. At dusk on the 19th the 501st fell back to the high ground west of Bizory and Neffe, and Cherry led his men out of the burning château to Mont: 'We're not driven out ... we were burned out.' The 705th Tank Destroyer Battalion came in from the north-west at 8:30 that evening, and four of its B Company's TDs reached the south edge of Bizory at two. From 5:30 a battalion of the 26th Volksgrenadiers comes over the hill east of the village with a Mark IV, a Mark V and two self-propelled guns. Firing opens at 7:30, and in about two hours the attack is broken by the TDs and 'all the artillery that General McAuliffe could turn eastward'.", (2100, 3000), 3200, 120, "7:30 AM"),
+    (D(20, "11:20"), "Marvie", "The 2d Battalion 327th Glider Infantry marched into Bastogne at six and went straight on to Marvie, relieving the engineers. At 11:25 four tanks and six half-tracks attack from the woods south-east. O'Hara's Shermans kill two Mark IVs and a half-track broadside at 700 yards, and the glider infantry clears the houses: 20 prisoners and 30 German dead, and the village clear by about one, for 5 killed and 15 wounded. At Foy the 3d Battalion 506th, attacked by two companies and three tanks from eight, withdrew at 10:30 to the high ground south of the village.", (700, -500), 2600, 120, "11:25 AM"),
     (D(20, "13:15"), "Out of Noville", "Radio contact with Noville is restored at one, with the order to withdraw. C Company 506th leaves at 1:15 and the vehicles at 1:25, the ammunition dump blown behind them, as the fog closes in again. A farmhouse 500 yards short of Foy hides an ambush; Shermans burn, and the infantry hooks right through the fields and takes 43 prisoners. Toms's tank destroyers enter Foy at 2:30, and at dusk the column finds its way through. Desobry's team went to Noville with fifteen tanks and comes back with four, and the 1st Battalion 506th has lost 13 officers and 199 men. 2d Panzer takes Noville in the middle of the afternoon.", (1300, 7000), 4200, 120, "1:15 PM"),
-    (D(20, "19:00"), "The dam of fire", "Heavy shelling falls along the 501st, and at seven Panzer Lehr's 902d charges down the road from Neffe. 'All the guns from the eleven artillery battalions in Bastogne dropped a dam of fire across the road one or two hundred yards west of Neffe'; two Panthers and a Tiger Royal are destroyed at the last houses. Until eleven the attack between Neffe and Mont dies on the barbed-wire fences of the pasture, five or six strands thirty to fifty yards apart, under the 3d Battalion 501st and Andrews's tank destroyers. To the north seven tanks and two companies of the 77th come down the railway at Halt, into Company A 501st's ambush in the fog.", (1300, 2300), 3600, 60, "7:00 PM"),
+    (D(20, "18:58"), "The dam of fire", "Heavy shelling falls along the 501st, and at seven Panzer Lehr's 902d charges down the road from Neffe. 'All the guns from the eleven artillery battalions in Bastogne dropped a dam of fire across the road one or two hundred yards west of Neffe'; two Panthers and a Tiger Royal are destroyed at the last houses. Until eleven the attack between Neffe and Mont dies on the barbed-wire fences of the pasture, five or six strands thirty to fifty yards apart, under the 3d Battalion 501st and Andrews's tank destroyers. To the north seven tanks and two companies of the 77th come down the railway at Halt, into Company A 501st's ambush in the fog.", (1300, 2300), 3600, 60, "7:00 PM"),
     (D(20, "20:00"), "Sibret", "Since the afternoon Maj. Gen. H. Kokott's 39th Grenadier Regiment and his reconnaissance battalion have swung south and west round the town by Villers-la-Bonne-Eau and Hompré. 'Sibret was captured about 2000.' The 39th is checked a kilometre north of Remoifosse and in the wood a kilometre north of Assenois, the reconnaissance battalion at Chenogne. That night the Neufchâteau road is cut, isolating Bastogne; McAuliffe had driven it a few hours before. The first snow flurries fall.", (-4300, -2300), 9000, 300, "8:00 PM"),
     (D(21, "08:15"), "The Halt woods", "Thursday, heavy with fog. The 77th's men who came down the railway in the night turned D Company 506th's flank at four. A and C Companies arrive about 8:15, and 'by about 1100 ... the envelopment was complete': the 506th captures about 100 and kills 55, and drives 80 more into the 501st. Kokott has moved his command post to Bras. Panzer Lehr leaves for Morhet and the west, its 901st staying under Kokott, and 2d Panzer is strung out from Bourcy west toward Tenneville. By noon the Germans have cut all seven roads into Bastogne.", (1200, 4300), 3000, 300, "8:15 AM"),
     (D(22, "11:30"), "The surrender demand", "Friday. Since the 21st Team Pyle, 14 tanks and 200 men, has fought Kampfgruppe Kunkel into the Bois de Fragotte by Senonchamps, and by night Lt. Col. B. D. Browne held 4,000 yards there with 300 infantry and 19 tanks. At 11:30 four Germans with a white flag come up the road from Remoifosse to F Company 327th with Lüttwitz's demand for surrender. McAuliffe: 'Aw, nuts!' The reply goes back at 1:50: 'Nuts!' Two small attacks on F Company, at 3:55 and five, are beaten off by fire. That night the Luftwaffe begins bombing the town, and repeats it on the next four nights.", (-900, -1500), 3200, 300, "11:30 AM"),
-    (D(23, "09:35"), "The pathfinders", "Saturday 23 December is clear and cold, visibility unlimited. At 9:35 'several large planes were circling', and pathfinders jump into the 2d Battalion 327th's area to mark a drop zone. Its place is not recorded; it is drawn here, in that battalion's area.", DZ_C, 1400, 30, "9:35 AM"),
+    (D(23, "09:32"), "The pathfinders", "Saturday 23 December is clear and cold, visibility unlimited. At 9:35 'several large planes were circling', and pathfinders jump into the 2d Battalion 327th's area to mark a drop zone. Its place is not recorded; it is drawn here, in that battalion's area.", DZ_C, 1400, 30, "9:35 AM"),
     (D(23, "11:50"), "Supplies from the sky", "At 11:50 'men all along the front saw the planes coming in'. By 4:06, '241 planes had dropped 1,446 bundles weighing 144 tons by parachute into the mile-square drop zone', and 95 per cent are recovered. Kokott sees the drop and thinks it reinforcements. On the 24th 160 planes drop about 100 tons more.", DZ_C, 4000, 300, "11:50 AM"),
-    (D(23, "13:30"), "Chaumont", "III Corps attacked at six on the 22nd, its 4th Armored Division from north of Arlon by three separate routes; by noon its CCB, Brig. Gen. H. E. Dager, was in sight of Burnon, about seven miles from Bastogne. Today, after fighter-bomber strikes, CCB's 8th Tank Battalion, 22 Shermans fit to fight, and the 10th Armored Infantry assault Chaumont at 1:30, the Shermans churning in the mud of the afternoon thaw. Ten to fifteen assault guns of the 11th Brigade counterattack, and at dusk CCB is thrown back with eleven Shermans lost and about 65 men of A Company. In the west, twelve tanks and infantry in snow suits come out of the woods south of the St Hubert road toward Flamierge.", (-4800, -8300), 3800, 300, "1:30 PM"),
-    (D(23, "17:35"), "Hill 500", "At 5:25 tanks in a small plantation of firs above Martaimont shell Marvie, and at 5:35, in a light snow, tanks and snow-suited infantry of the 901st attack. After 6:40 a platoon of G Company 327th is surrounded on Hill 500 ('We're still holding on') and overwhelmed some time after seven. McAuliffe sent Team Cherry at 6:30. By eight German infantry are in the south end of Marvie, and twelve tanks come up the Arlon road at F Company, two of them breaking into the town. Near midnight the Shermans knock out the lead German tank, and twelve guns of the 81st close the gap. At dark the Flamierge roadblock was overrun, and the 327th's 3d Battalion fell back to the high ground west of Champs.", (300, -1100), 3000, 300, "5:35 PM"),
-    (D(25, "03:30"), "Christmas at Champs", "Sunday brought the second airdrop and, twice, six P-47s bombing Marvie in error; Bastogne was bombed at 7:45 that evening. At ten the forward elements of the 15th Panzergrenadier Division reached the sector facing Champs and Hemroulle, and Kokott set the attack for three, Bastogne to be taken by eight. Christmas morning: the 502d's officers turned in at 1:30 after midnight Mass at Rolley; at 2:45 comes 'an intense shelling', and at 3:30 two battalions of the 77th are in Champs, 'on top of' A Company 502d. They fight house to house, and B Company holds at the edge till light.", (-4700, 5400), 2600, 120, "3:30 AM"),
-    (D(25, "07:10"), "Eighteen tanks", "Eighteen tanks of Kampfgruppe Maucke formed just east of Mande-Saint-Étienne at five. At 7:10, in ground fog, the tanks and the 77th's infantry break through A and B Companies of 3/327, the 115th Panzergrenadiers with them, and split: seven north toward Rolley, the rest toward Hemroulle. C Company 502d falls back to the woods and fires into the riders, two hidden TDs of the 705th's C Company take the turning tanks in flank, and the 463d fires over open sights. 'By 0900, December 25, the action was cleared up around Rolle.' All eighteen tanks are disabled. Force Cherry comes through Hemroulle about eight. By ten Kokott knows his plan is lost.", (-4600, 4300), 3200, 120, "7:10 AM"),
+    (D(23, "13:20"), "Chaumont", "III Corps attacked at six on the 22nd, its 4th Armored Division from north of Arlon by three separate routes; by noon its CCB, Brig. Gen. H. E. Dager, was in sight of Burnon, about seven miles from Bastogne. Today, after fighter-bomber strikes, CCB's 8th Tank Battalion, 22 Shermans fit to fight, and the 10th Armored Infantry assault Chaumont at 1:30, the Shermans churning in the mud of the afternoon thaw. Ten to fifteen assault guns of the 11th Brigade counterattack, and at dusk CCB is thrown back with eleven Shermans lost and about 65 men of A Company. In the west, twelve tanks and infantry in snow suits come out of the woods south of the St Hubert road toward Flamierge.", (-4800, -8300), 3800, 300, "1:30 PM"),
+    (D(23, "17:30"), "Hill 500", "At 5:25 tanks in a small plantation of firs above Martaimont shell Marvie, and at 5:35, in a light snow, tanks and snow-suited infantry of the 901st attack. After 6:40 a platoon of G Company 327th is surrounded on Hill 500 ('We're still holding on') and overwhelmed some time after seven. McAuliffe sent Team Cherry at 6:30. By eight German infantry are in the south end of Marvie, and twelve tanks come up the Arlon road at F Company, two of them breaking into the town. Near midnight the Shermans knock out the lead German tank, and twelve guns of the 81st close the gap. At dark the Flamierge roadblock was overrun, and the 327th's 3d Battalion fell back to the high ground west of Champs.", (300, -1100), 3000, 300, "5:35 PM"),
+    (D(25, "03:10"), "Christmas at Champs", "Sunday brought the second airdrop and, twice, six P-47s bombing Marvie in error; Bastogne was bombed at 7:45 that evening. At ten the forward elements of the 15th Panzergrenadier Division reached the sector facing Champs and Hemroulle, and Kokott set the attack for three, Bastogne to be taken by eight. Christmas morning: the 502d's officers turned in at 1:30 after midnight Mass at Rolley; at 2:45 comes 'an intense shelling', and at 3:30 two battalions of the 77th are in Champs, 'on top of' A Company 502d. They fight house to house, and B Company holds at the edge till light.", (-4700, 5400), 2600, 120, "3:30 AM"),
+    (D(25, "07:00"), "Eighteen tanks", "Eighteen tanks of Kampfgruppe Maucke formed just east of Mande-Saint-Étienne at five. At 7:10, in ground fog, the tanks and the 77th's infantry break through A and B Companies of 3/327, the 115th Panzergrenadiers with them, and split: seven north toward Rolley, the rest toward Hemroulle. C Company 502d falls back to the woods and fires into the riders, two hidden TDs of the 705th's C Company take the turning tanks in flank, and the 463d fires over open sights. 'By 0900, December 25, the action was cleared up around Rolle.' All eighteen tanks are disabled. Force Cherry comes through Hemroulle about eight. By ten Kokott knows his plan is lost.", (-4600, 4300), 3200, 120, "7:10 AM"),
     (D(26, "15:20"), "Abrams turns for Assenois", "On Christmas Day CCB took Chaumont, and the 4th Armored's CCR, Col. W. Blanchard, came up from Bercheux by Vaux-lez-Rosières. About two its advance guard was checked at a creek near Cobreville where the bridge had been blown; it took Remonville by dusk and halted at a crater beyond it. This morning it started again for Remichampagne behind P-47 strikes, and by three it is on the high ground over Clochimont, ordered on to Sibret, with C-47s overhead. Lt. Col. C. W. Abrams's 37th Tank Battalion has no more than twenty Shermans in operation. At 3:20 he calls Capt. W. A. Dwight forward with a light team for Assenois.", (-5300, -4700), 4200, 120, "3:20 PM"),
-    (D(26, "16:50"), "The ring is broken", "Dwight's team moves at 4:20. At 4:34 Abrams calls down ten volleys from thirteen batteries on Assenois. At 4:50, ten minutes after sunset, 1st Lt. Charles P. Boggess drives the first vehicle of the 4th Armored Division into the lines of the 326th Airborne Engineer Battalion, and about 5:10 Abrams meets McAuliffe. Assenois is cleared by eight with 428 prisoners, and the convoys enter Bastogne after midnight. The 101st counted 105 officers and 1,536 men as battle casualties, CCB 10th Armored about 25 officers and 478 men, and the 4th Armored about 1,000 men in seven days. German losses for the siege were not found. The order on the 18th was to hold at all costs. Eight days on, Bastogne is held and the ring is broken.", (-3400, -1800), 3600, 120, "4:50 PM"),
+    (D(26, "16:30"), "The ring is broken", "Dwight's team moves at 4:20. At 4:34 Abrams calls down ten volleys from thirteen batteries on Assenois. At 4:50, ten minutes after sunset, 1st Lt. Charles P. Boggess drives the first vehicle of the 4th Armored Division into the lines of the 326th Airborne Engineer Battalion, and about 5:10 Abrams meets McAuliffe. Assenois is cleared by eight with 428 prisoners, and the convoys enter Bastogne after midnight. The 101st counted 105 officers and 1,536 men as battle casualties, CCB 10th Armored about 25 officers and 478 men, and the 4th Armored about 1,000 men in seven days. German losses for the siege were not found. The order on the 18th was to hold at all costs. Eight days on, Bastogne is held and the ring is broken.", (-3400, -1800), 3600, 120, "4:50 PM"),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in 1940s newsreel and
 # radio copy, numbers written as they are said.
@@ -1041,7 +1041,95 @@ NARRATION = {
     "The ring is broken": "Ten to five, ten minutes after sunset. The light team has gone in at twenty past four, behind ten volleys from thirteen batteries on Assenois. Now Lieutenant Boggess drives the first vehicle of the Fourth Armored Division into the lines of the airborne engineers. About ten past five Abrams meets McAuliffe. The order on the eighteenth was to hold at all costs. Eight days on, Bastogne is held, and the ring is broken.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. Moved so the action falls in the chapter that tells it, in
+# the narrator's order, all reconstructed ([INF] above): Desobry's drive (22:00 to 22:35, at Noville at eleven), 1/506's
+# start for Noville (11:40 to 10:52, still there at 1:30), 3/501 at Mont (12:00 to 12:35), 2/501 on Hill 510 (12:45 to
+# 12:20), the 88s' first rounds (14:00 to 14:02), Company I scattered at Wardin (15:00 to 2:22), O'Hara's Shermans firing
+# at Marvie (11:30 to 11:45), the guns' dam of fire (7:00 to 7:03 p.m.), the 902d's infantry on the wire (7:40 to 7:35),
+# Panzer Lehr's start west on the 21st (6:00 to 11:10), the pathfinders' rally (9:45 to 9:38), the assault guns at
+# Chaumont (3:40 to 3:15), the 901st's infantry into Marvie (8:30 to 7:55; the record has them there at eight), the Arlon
+# road tanks (8:00 to 8:05), the 705th's TDs at Hemroulle (7:30 to 7:45) and CCR's guns coming up on the 26th (11:00 to
+# 3:40, so the chapter before the relief lasts as long as its line); Cherry's château fight from "about 10:00"
+# (10:05 to 10:00); and eighteen chapter starts, none of them recorded, two to twenty-five minutes earlier so that a
+# recorded hour is not on a chapter's first frame.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Three teams": [cue("sends Roberts's tanks out", sound="CCB's Shermans moving off through the town", take="engine-2")],
+    "Longvilly": [cue("halts just short", D(18, "19:20"), "hyduke", "line"),
+                  cue("German armour overruns", D(18, "20:00"), "harper_t", "retreat", sound="German tank guns at Allerborn", take="gun-14")],
+    "Noville": [cue("reaches Noville", D(18, "23:00"), "desobry_t", "line"),
+                cue("drives up from Mourmelon", sound="the 101st's trucks on the road from Mourmelon", take="wheels-2"),
+                cue("By midnight", D(18, "23:54:07"), "p501_1", "line")],
+    "Bayerlein at Mageret": [cue("is in Mageret", D(19, "02:00"), "kg902_t", "column"),
+                             cue("half past five", D(19, "05:30"), "kg902_t", "column")],
+    "Ewell moves out": [cue("passes Ewell's command post", D(19, "06:00"), "p501_1", "column"),
+                        cue("hit a mine", sound="the lead tank hitting a mine at Cherry's roadblock", take="common/blast-6.m4a"),
+                        cue("outposts have been fighting", sound="the outposts' firefight at Noville in the fog", take="volley-24")],
+    "Contact at Neffe": [cue("fired on", D(19, "08:20"), "p501_1", "firing", sound="German machine guns west of Neffe", take="mg-6"),
+                         cue("they recoil", D(19, "09:01"), "kg902_t", "column"),
+                         cue("Cherry's headquarters holds", D(19, "10:00"), "cherry_hq", "firing", sound="rifle fire at the château", take="volley-23")],
+    "The fog lifts at Noville": [cue("the fog lifts", D(19, "10:30"), "desobry_t", "firing"),
+                                 cue("Nine are hit", D(19, "10:45"), "pz2_t1", "firing", sound="Desobry's tank guns and tank destroyers", take="gun-2"),
+                                 cue("sends a parachute battalion", D(19, "10:52"), "p506_1", "column")],
+    "Bizory and Hill 510": [cue("takes Bizory", D(19, "12:03"), "p501_2", "line"),
+                            cue("meets German reconnaissance", D(19, "12:20"), "p501_2", "firing", sound="German machine guns on Hill 510", take="mg-7"),
+                            cue("reaches Mont", D(19, "12:35"), "p501_3", "line")],
+    "The Longvilly road": [cue("Guns of all three", D(19, "14:02"), "pz2_88", "firing", sound="88s and tank destroyers firing on the road", take="gun-15"),
+                           cue("Hyduke loses", D(19, "14:04"), "hyduke", "firing")],
+    "Wardin": [cue("Seven tanks", D(19, "14:15"), "pl_wardin_t", "firing", sound="Panzer Lehr's tank guns at Wardin", take="gun-18"),
+               cue("is scattered", D(19, "14:22"), "p501_i", "rout")],
+    "Counterattack from Noville": [cue("paratroopers attack", D(19, "14:30"), "p506_1", "charge", sound="rifles and machine guns on the slopes", take="mg-18"),
+                                   cue("fall back into the village", D(19, "16:45"), "p506_1", "retreat"),
+                                   cue("a shell kills LaPrade", sound="an 88 shell bursting by the command post", take="heavy-1")],
+    "Bizory holds": [cue("Firing opens", D(20, "07:30"), "td705b", "firing", sound="the tank destroyers' guns", take="gun-22"),
+                     cue("all the artillery", sound="the American guns turned eastward", take="gun-6")],
+    "Marvie": [cue("attack from the woods", D(20, "11:40"), "pl901_tk", "firing"),
+               cue("O'Hara's Shermans kill", D(20, "11:45"), "ohara_t", "firing", sound="O'Hara's Shermans firing broadside", take="gun-5"),
+               cue("the village is clear", D(20, "13:00"), "pl901_1", "retreat")],
+    "Out of Noville": [cue("column leaves", D(20, "13:25"), "desobry_t", "column"),
+                       cue("ammunition dump blown", sound="the ammunition dump blown at Noville", take="common/blast-5.m4a"),
+                       cue("Shermans burn", D(20, "14:05"), "desobry_t", "firing", sound="German tank guns in the ambush short of Foy", take="gun-19"),
+                       cue("takes Noville", D(20, "15:30"), "pz2_t1", "line")],
+    "The dam of fire": [cue("charges down the road", D(20, "19:00"), "kg902_t", "charge"),
+                        cue("drop a dam of fire", D(20, "19:03"), "fa907", "firing", sound="the shells of eleven battalions bursting across the road", take="heavy-9"),
+                        cue("are destroyed at the last houses", D(20, "19:15"), "kg902_t", "firing"),
+                        cue("dies on the barbed-wire fences", D(20, "19:35"), "kg902_i", "firing", sound="American machine guns along the wire", take="mg-16")],
+    "Sibret": [cue("Sibret is captured", D(20, "20:10"), "kunkel", "line", sound="German rifle fire in Sibret", take="volley-15")],
+    "The Halt woods": [cue("has them enveloped", D(21, "11:00"), "p506_2", "line", sound="the 506th's rifles in the Halt woods", take="volley-22"),
+                       cue("is leaving for the west", D(21, "11:10"), "kg902_t", "column")],
+    "The surrender demand": [cue("Two small attacks", D(22, "15:55"), "gr39_1", "firing", sound="the glider infantry's machine guns", take="mg-17"),
+                             cue("Luftwaffe begins bombing", sound="German bombers over the town at night", take="air-15")],
+    "The pathfinders": [cue("pathfinders jump", D(23, "09:38"), "pf327", "line")],
+    "Supplies from the sky": [cue("see the planes coming in", sound="C-47s coming in over the perimeter", take="transport-5"),
+                              cue("drop a hundred", sound="C-47s over the drop zone", take="transport-17")],
+    "Chaumont": [cue("assaults the village", D(23, "13:30"), "b8tk", "firing", sound="the Shermans' guns at Chaumont", take="gun-2"),
+                 cue("churning in the mud", sound="Shermans churning in the mud", take="engine-3"),
+                 cue("Assault guns counterattack", D(23, "15:15"), "stug11", "firing", sound="the assault guns' 75s", take="gun-14"),
+                 cue("is thrown back", D(23, "16:30"), "b8tk", "retreat")],
+    "Hill 500": [cue("Tanks and snow-suited infantry", D(23, "17:35"), "g327_2", "firing", sound="German machine guns on Marvie", take="mg-14"),
+                 cue("is surrounded", D(23, "18:40"), "pl901_2", "firing"),
+                 cue("Germans are in the south end", D(23, "19:55"), "pl901_1", "firing"),
+                 cue("come up the Arlon road", D(23, "20:05"), "arlon_t", "firing", sound="German tank guns on the Arlon road", take="gun-18"),
+                 cue("knock out the lead German tank", sound="a Sherman's gun in the dark", take="gun-2"),
+                 cue("close the gap", sound="the 81st's guns closing the gap", take="gun-3")],
+    "Christmas at Champs": [cue("comes an intense shelling", sound="German shells bursting round Champs and Rolley", take="heavy-8"),
+                            cue("two German battalions", D(25, "03:30"), "gr77_1", "firing", sound="German machine guns in Champs", take="mg-8"),
+                            cue("fight house to house", D(25, "03:45"), "p502_1", "firing", sound="rifle fire house to house", take="volley-23")],
+    "Eighteen tanks": [cue("break through", D(25, "07:10"), "m115_t", "firing", sound="German tank guns in the ground fog", take="gun-15"),
+                       cue("seven north toward Rolley", D(25, "07:15"), "m115_t7", "charge"),
+                       cue("Two hidden tank destroyers", D(25, "07:45"), "td705c", "firing", sound="the hidden TDs' guns", take="gun-22"),
+                       cue("fire over open sights", sound="the 463d's pack howitzers over open sights", take="gun-4"),
+                       cue("it is over", D(25, "09:00"), "m115_1", "retreat")],
+    "The ring is broken": [cue("ten volleys", D(26, "16:34"), "r94fa", "firing", sound="ten volleys from thirteen batteries", take="gun-23"),
+                           cue("drives the first vehicle", D(26, "16:50"), "dwight", "line", sound="Boggess's Sherman", take="engine-1")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

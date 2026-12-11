@@ -22,6 +22,16 @@
     3.06,
     9.35,
     11.44
+   ],
+   "cues": [
+    {
+     "at": "swimming tanks are launched",
+     "s": 3.39
+    },
+    {
+     "at": "Twenty-seven founder",
+     "s": 9.32
+    }
    ]
   },
   {
@@ -33,6 +43,20 @@
     7.6,
     10.36,
     13.78
+   ],
+   "cues": [
+    {
+     "at": "fires about six hundred heavy rounds",
+     "s": 0.7
+    },
+    {
+     "at": "Liberators come over",
+     "s": 7.89
+    },
+    {
+     "at": "bomb about three miles inland",
+     "s": 10.27
+    }
    ]
   },
   {
@@ -43,6 +67,20 @@
     1.54,
     6.14,
     12.41
+   ],
+   "cues": [
+    {
+     "at": "The tanks come in",
+     "s": 1.53
+    },
+    {
+     "at": "first wave",
+     "s": 3.41
+    },
+    {
+     "at": "engineers' sixteen assault teams",
+     "s": 12.97
+    }
    ]
   },
   {
@@ -53,6 +91,20 @@
     3.14,
     10.47,
     14.05
+   ],
+   "cues": [
+    {
+     "at": "grounds thirty yards short",
+     "s": 5.07
+    },
+    {
+     "at": "fire down the sand",
+     "s": 12.27
+    },
+    {
+     "at": "out of action",
+     "s": 15.88
+    }
    ]
   },
   {
@@ -65,6 +117,16 @@
     6.15,
     11.2,
     16.25
+   ],
+   "cues": [
+    {
+     "at": "comes in",
+     "s": 5.68
+    },
+    {
+     "at": "go up the cliff",
+     "s": 11.53
+    }
    ]
   },
   {
@@ -75,6 +137,12 @@
     1.27,
     5.9,
     9.78
+   ],
+   "cues": [
+    {
+     "at": "blown six complete gaps",
+     "s": 7.27
+    }
    ]
   },
   {
@@ -85,6 +153,12 @@
     1.6,
     8.93,
     14.56
+   ],
+   "cues": [
+    {
+     "at": "re-forms under the sea wall",
+     "s": 20.78
+    }
    ]
   },
   {
@@ -96,6 +170,16 @@
     5.27,
     9.37,
     14.04
+   ],
+   "cues": [
+    {
+     "at": "land near les Moulins",
+     "s": 7.56
+    },
+    {
+     "at": "land on Dog Green",
+     "s": 12.21
+    }
    ]
   },
   {
@@ -108,6 +192,20 @@
     9.11,
     12.58,
     18.82
+   ],
+   "cues": [
+    {
+     "at": "craft are hit",
+     "s": 3.76
+    },
+    {
+     "at": "cross the road",
+     "s": 17.56
+    },
+    {
+     "at": "begin to engage",
+     "s": 20.09
+    }
    ]
   },
   {
@@ -119,6 +217,28 @@
     17.47,
     21.42,
     23.5
+   ],
+   "cues": [
+    {
+     "at": "go off Dog White",
+     "s": 2.97
+    },
+    {
+     "at": "the remnants of another company",
+     "s": 7.85
+    },
+    {
+     "at": "works up the slope",
+     "s": 16.28
+    },
+    {
+     "at": "is on the bluff top",
+     "s": 20.02
+    },
+    {
+     "at": "climb the bluffs between them",
+     "s": 23.82
+    }
    ]
   },
   {
@@ -129,6 +249,20 @@
     1.22,
     10.54,
     19.91
+   ],
+   "cues": [
+    {
+     "at": "subdues strongpoint sixty",
+     "s": 5.2
+    },
+    {
+     "at": "reported lost",
+     "s": 17.13
+    },
+    {
+     "at": "is at the crest",
+     "s": 22.92
+    }
    ]
   },
   {
@@ -138,6 +272,20 @@
     0,
     1.16,
     9.52
+   ],
+   "cues": [
+    {
+     "at": "comes on strongpoint sixty-four",
+     "s": 2.63
+    },
+    {
+     "at": "takes twenty-one prisoners",
+     "s": 6.99
+    },
+    {
+     "at": "engineers bulldoze",
+     "s": 10.03
+    }
    ]
   },
   {
@@ -147,6 +295,24 @@
     0,
     6.41,
     10.99
+   ],
+   "cues": [
+    {
+     "at": "close to within",
+     "s": 2.64
+    },
+    {
+     "at": "fire on the strongpoints",
+     "s": 4.76
+    },
+    {
+     "at": "starts the units moving inland",
+     "s": 8.98
+    },
+    {
+     "at": "enters Vierville",
+     "s": 12.16
+    }
    ]
   },
   {
@@ -159,6 +325,20 @@
     4.97,
     8.37,
     11.56
+   ],
+   "cues": [
+    {
+     "at": "Vierville is clear",
+     "s": 3.08
+    },
+    {
+     "at": "two are knocked out",
+     "s": 9.57
+    },
+    {
+     "at": "is still firing",
+     "s": 14.71
+    }
    ]
   },
   {
@@ -171,6 +351,24 @@
     11.09,
     14.66,
     21.8
+   ],
+   "cues": [
+    {
+     "at": "pillbox surrenders",
+     "s": 3.33
+    },
+    {
+     "at": "is off the beach",
+     "s": 12.71
+    },
+    {
+     "at": "land together",
+     "s": 17.92
+    },
+    {
+     "at": "set off along the coast road",
+     "s": 25.34
+    }
    ]
   },
   {
@@ -181,6 +379,24 @@
     2.22,
     8.54,
     20.06
+   ],
+   "cues": [
+    {
+     "at": "gets into the west edge",
+     "s": 4.28
+    },
+    {
+     "at": "fights on the defensive",
+     "s": 9.45
+    },
+    {
+     "at": "come up in the early afternoon",
+     "s": 16.85
+    },
+    {
+     "at": "stopped",
+     "s": 19.29
+    }
    ]
   },
   {
@@ -192,6 +408,16 @@
     5.66,
     14.74,
     20.77
+   ],
+   "cues": [
+    {
+     "at": "reaches Colleville",
+     "s": 4.15
+    },
+    {
+     "at": "is fighting for the village",
+     "s": 12.73
+    }
    ]
   },
   {
@@ -203,6 +429,24 @@
     3.26,
     8.3,
     10.84
+   ],
+   "cues": [
+    {
+     "at": "Vierville draw is open",
+     "s": 1.42
+    },
+    {
+     "at": "Tanks go inland",
+     "s": 3.24
+    },
+    {
+     "at": "four attack Saint-Laurent",
+     "s": 5.73
+    },
+    {
+     "at": "first howitzers ashore",
+     "s": 8.49
+    }
    ]
   },
   {
@@ -213,6 +457,16 @@
     2.1,
     6.77,
     11.8
+   ],
+   "cues": [
+    {
+     "at": "comes in at Easy Three",
+     "s": 3.52
+    },
+    {
+     "at": "fights on until dusk",
+     "s": 13.88
+    }
    ]
   },
   {

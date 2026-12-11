@@ -115338,37 +115338,37 @@
      "state": "line"
     },
     {
-     "t": "09:59",
+     "t": "10:36",
      "x": -800,
      "y": 390
     },
     {
-     "t": "10:00",
+     "t": "10:37",
      "x": -800,
      "y": 390,
      "h": 226,
      "state": "column"
     },
     {
-     "t": "10:14:10",
+     "t": "10:41:38",
      "x": -1100,
      "y": 100,
      "h": 306
     },
     {
-     "t": "10:26:42",
+     "t": "10:45:44",
      "x": -1398,
      "y": 317,
      "h": 306
     },
     {
-     "t": "10:39:14",
+     "t": "10:49:51",
      "x": -1697,
      "y": 534,
      "h": 300
     },
     {
-     "t": "10:52:33",
+     "t": "10:54:12",
      "x": -2037,
      "y": 729,
      "h": 56
@@ -115954,13 +115954,13 @@
      "strength": 180
     },
     {
-     "t": "09:59",
+     "t": "10:36",
      "x": -880,
      "y": 270,
      "strength": 180
     },
     {
-     "t": "10:00",
+     "t": "10:37",
      "x": -880,
      "y": 270,
      "h": 232,
@@ -115968,35 +115968,35 @@
      "strength": 180
     },
     {
-     "t": "10:10:34",
+     "t": "10:40:16",
      "x": -1100,
      "y": 100,
      "h": 306,
      "strength": 180
     },
     {
-     "t": "10:24:35",
+     "t": "10:44:36",
      "x": -1398,
      "y": 317,
      "h": 306,
      "strength": 180
     },
     {
-     "t": "10:38:36",
+     "t": "10:48:56",
      "x": -1697,
      "y": 534,
      "h": 300,
      "strength": 180
     },
     {
-     "t": "10:53:29",
+     "t": "10:53:32",
      "x": -2037,
      "y": 729,
      "h": 180,
      "strength": 180
     },
     {
-     "t": "10:55",
+     "t": "10:54",
      "x": -2037,
      "y": 689,
      "h": 250,
@@ -116004,13 +116004,13 @@
      "strength": 180
     },
     {
-     "t": "10:59",
+     "t": "11:55",
      "x": -2037,
      "y": 689,
      "strength": 180
     },
     {
-     "t": "11:00",
+     "t": "11:56",
      "x": -2037,
      "y": 689,
      "h": 277,
@@ -116018,14 +116018,14 @@
      "strength": 180
     },
     {
-     "t": "11:25",
+     "t": "12:18",
      "x": -2469,
      "y": 741,
      "h": 277,
      "strength": 180
     },
     {
-     "t": "11:50",
+     "t": "12:40",
      "x": -2901,
      "y": 793,
      "h": 270,
@@ -116033,13 +116033,13 @@
      "strength": 180
     },
     {
-     "t": "12:29",
+     "t": "13:19",
      "x": -2901,
      "y": 793,
      "strength": 180
     },
     {
-     "t": "12:30",
+     "t": "13:20",
      "x": -2901,
      "y": 793,
      "state": "line",
@@ -117350,11 +117350,17 @@
      "strength": 186
     },
     {
-     "t": "09:30",
+     "t": "09:28",
      "x": 1328,
      "y": -743,
      "h": 210,
      "state": "line",
+     "strength": 140
+    },
+    {
+     "t": "09:30",
+     "x": 1328,
+     "y": -743,
      "strength": 138
     },
     {
@@ -117444,7 +117450,7 @@
      "state": "column"
     },
     {
-     "t": "09:30",
+     "t": "09:28",
      "x": 1361,
      "y": -758,
      "h": 210,
@@ -117558,7 +117564,7 @@
      "state": "column"
     },
     {
-     "t": "09:30",
+     "t": "09:28",
      "x": 1657,
      "y": -906,
      "h": 210,
@@ -117678,7 +117684,7 @@
      "state": "column"
     },
     {
-     "t": "09:30",
+     "t": "09:28",
      "x": 1480,
      "y": -816,
      "h": 210,
@@ -117886,25 +117892,25 @@
      "state": "column"
     },
     {
-     "t": "09:50",
+     "t": "10:01",
      "x": 1325,
      "y": -764,
      "h": 330,
      "state": "line"
     },
     {
-     "t": "09:51",
+     "t": "10:02",
      "x": 1325,
      "y": -764,
      "state": "firing"
     },
     {
-     "t": "09:59",
+     "t": "10:05",
      "x": 1325,
      "y": -764
     },
     {
-     "t": "10:00",
+     "t": "10:06",
      "x": 1325,
      "y": -764,
      "state": "line"
@@ -118090,21 +118096,21 @@
      "strength": 123
     },
     {
-     "t": "10:17:06",
+     "t": "10:25:18",
      "x": 1650,
      "y": -1200,
      "h": 183,
      "strength": 123
     },
     {
-     "t": "11:11:03",
+     "t": "11:28:39",
      "x": 1625,
      "y": -1630,
      "h": 183,
      "strength": 123
     },
     {
-     "t": "12:05",
+     "t": "12:32",
      "x": 1600,
      "y": -2060,
      "h": 120,
@@ -118112,20 +118118,20 @@
      "strength": 123
     },
     {
-     "t": "12:06",
+     "t": "12:33",
      "x": 1600,
      "y": -2060,
      "state": "firing",
      "strength": 123
     },
     {
-     "t": "13:59",
+     "t": "14:29",
      "x": 1600,
      "y": -2060,
      "strength": 123
     },
     {
-     "t": "14:00",
+     "t": "14:30",
      "x": 1600,
      "y": -2060,
      "state": "line",
@@ -118534,13 +118540,13 @@
      "strength": 125
     },
     {
-     "t": "08:59",
+     "t": "09:02",
      "x": 3398,
      "y": -1118,
      "strength": 125
     },
     {
-     "t": "09:00",
+     "t": "09:03",
      "x": 3398,
      "y": -1118,
      "state": "line",
@@ -118759,13 +118765,13 @@
      "strength": 35
     },
     {
-     "t": "09:59",
+     "t": "10:36",
      "x": -1345,
      "y": 576,
      "strength": 35
     },
     {
-     "t": "10:00",
+     "t": "10:37",
      "x": -1345,
      "y": 576,
      "h": 263,
@@ -118773,21 +118779,21 @@
      "strength": 35
     },
     {
-     "t": "10:20:31",
+     "t": "10:41:51",
      "x": -1697,
      "y": 534,
      "h": 300,
      "strength": 35
     },
     {
-     "t": "10:43:12",
+     "t": "10:47:13",
      "x": -2037,
      "y": 729,
      "h": 281,
      "strength": 35
     },
     {
-     "t": "10:55",
+     "t": "10:50",
      "x": -2237,
      "y": 769,
      "h": 250,
@@ -118894,13 +118900,13 @@
      "strength": 27
     },
     {
-     "t": "09:59",
+     "t": "10:36",
      "x": -1263,
      "y": 534,
      "strength": 27
     },
     {
-     "t": "10:00",
+     "t": "10:37",
      "x": -1263,
      "y": 534,
      "h": 270,
@@ -118908,21 +118914,21 @@
      "strength": 27
     },
     {
-     "t": "10:21:55",
+     "t": "10:42:35",
      "x": -1697,
      "y": 534,
      "h": 300,
      "strength": 27
     },
     {
-     "t": "10:41:43",
+     "t": "10:47:37",
      "x": -2037,
      "y": 729,
      "h": 279,
      "strength": 27
     },
     {
-     "t": "10:55",
+     "t": "10:51",
      "x": -2297,
      "y": 769,
      "h": 250,
@@ -118993,11 +118999,25 @@
      "strength": 62
     },
     {
-     "t": "07:00",
+     "t": "06:51",
+     "x": -2287,
+     "y": 1563,
+     "h": 225,
+     "state": "line",
+     "strength": 50
+    },
+    {
+     "t": "06:52",
      "x": -2287,
      "y": 1563,
      "h": 299,
      "state": "column",
+     "strength": 48
+    },
+    {
+     "t": "07:00",
+     "x": -2339,
+     "y": 1592,
      "strength": 29
     },
     {
@@ -119135,13 +119155,13 @@
      "strength": 372
     },
     {
-     "t": "09:59",
+     "t": "10:36",
      "x": -1030,
      "y": 310,
      "strength": 372
     },
     {
-     "t": "10:00",
+     "t": "10:37",
      "x": -1030,
      "y": 310,
      "h": 289,
@@ -119149,28 +119169,28 @@
      "strength": 372
     },
     {
-     "t": "10:15:50",
+     "t": "10:41:19",
      "x": -1364,
      "y": 422,
      "h": 289,
      "strength": 372
     },
     {
-     "t": "10:31:40",
+     "t": "10:45:38",
      "x": -1697,
      "y": 534,
      "h": 300,
      "strength": 372
     },
     {
-     "t": "10:49:18",
+     "t": "10:50:27",
      "x": -2037,
      "y": 729,
      "h": 288,
      "strength": 372
     },
     {
-     "t": "10:55",
+     "t": "10:52",
      "x": -2157,
      "y": 769,
      "h": 250,
@@ -122228,13 +122248,13 @@
      "strength": 5
     },
     {
-     "t": "17:09",
+     "t": "17:01",
      "x": 1855,
      "y": -643,
      "strength": 5
     },
     {
-     "t": "17:10",
+     "t": "17:02",
      "x": 1855,
      "y": -643,
      "h": 15,
@@ -122242,294 +122262,294 @@
      "strength": 5
     },
     {
-     "t": "17:10:06",
+     "t": "17:02:06",
      "x": 1858,
      "y": -633,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:10:16",
+     "t": "17:02:16",
      "x": 1841,
      "y": -629,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:10:36",
+     "t": "17:02:36",
      "x": 1811,
      "y": -614,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:10:56",
+     "t": "17:02:56",
      "x": 1781,
      "y": -599,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:11:17",
+     "t": "17:03:17",
      "x": 1751,
      "y": -584,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:11:36",
+     "t": "17:03:36",
      "x": 1722,
      "y": -569,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:11:56",
+     "t": "17:03:56",
      "x": 1692,
      "y": -554,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:12:16",
+     "t": "17:04:16",
      "x": 1662,
      "y": -539,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:12:37",
+     "t": "17:04:37",
      "x": 1632,
      "y": -524,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:12:57",
+     "t": "17:04:57",
      "x": 1602,
      "y": -509,
      "h": 295,
      "strength": 5
     },
     {
-     "t": "17:13:17",
+     "t": "17:05:17",
      "x": 1572,
      "y": -495,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:13:37",
+     "t": "17:05:37",
      "x": 1542,
      "y": -480,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:13:57",
+     "t": "17:05:57",
      "x": 1512,
      "y": -465,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:14:17",
+     "t": "17:06:17",
      "x": 1482,
      "y": -450,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:14:37",
+     "t": "17:06:37",
      "x": 1452,
      "y": -435,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:14:56",
+     "t": "17:06:56",
      "x": 1422,
      "y": -427,
      "h": 283,
      "strength": 5
     },
     {
-     "t": "17:15:14",
+     "t": "17:07:14",
      "x": 1392,
      "y": -420,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:15:34",
+     "t": "17:07:34",
      "x": 1362,
      "y": -405,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:15:53",
+     "t": "17:07:53",
      "x": 1332,
      "y": -397,
      "h": 283,
      "strength": 5
     },
     {
-     "t": "17:16:11",
+     "t": "17:08:11",
      "x": 1302,
      "y": -390,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:16:32",
+     "t": "17:08:32",
      "x": 1272,
      "y": -375,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:16:50",
+     "t": "17:08:50",
      "x": 1243,
      "y": -367,
      "h": 283,
      "strength": 5
     },
     {
-     "t": "17:17:08",
+     "t": "17:09:08",
      "x": 1213,
      "y": -360,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:17:28",
+     "t": "17:09:28",
      "x": 1183,
      "y": -345,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:17:48",
+     "t": "17:09:48",
      "x": 1153,
      "y": -330,
      "h": 297,
      "strength": 5
     },
     {
-     "t": "17:18:08",
+     "t": "17:10:08",
      "x": 1123,
      "y": -315,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:18:27",
+     "t": "17:10:27",
      "x": 1093,
      "y": -307,
      "h": 283,
      "strength": 5
     },
     {
-     "t": "17:18:46",
+     "t": "17:10:46",
      "x": 1063,
      "y": -300,
      "h": 307,
      "strength": 5
     },
     {
-     "t": "17:19:08",
+     "t": "17:11:08",
      "x": 1033,
      "y": -277,
      "h": 306,
      "strength": 5
     },
     {
-     "t": "17:19:31",
+     "t": "17:11:31",
      "x": 1003,
      "y": -255,
      "h": 283,
      "strength": 5
     },
     {
-     "t": "17:19:49",
+     "t": "17:11:49",
      "x": 973,
      "y": -248,
      "h": 285,
      "strength": 5
     },
     {
-     "t": "17:20:08",
+     "t": "17:12:08",
      "x": 943,
      "y": -240,
      "h": 199,
      "strength": 5
     },
     {
-     "t": "17:20:18",
+     "t": "17:12:18",
      "x": 937,
      "y": -257,
      "h": 221,
      "strength": 5
     },
     {
-     "t": "17:21:12",
+     "t": "17:13:12",
      "x": 878,
      "y": -325,
      "h": 203,
      "strength": 5
     },
     {
-     "t": "17:22:09",
+     "t": "17:14:09",
      "x": 841,
      "y": -412,
      "h": 177,
      "strength": 5
     },
     {
-     "t": "17:23:32",
+     "t": "17:15:32",
      "x": 848,
      "y": -549,
      "h": 209,
      "strength": 5
     },
     {
-     "t": "17:24:31",
+     "t": "17:16:31",
      "x": 800,
      "y": -636,
      "h": 202,
      "strength": 5
     },
     {
-     "t": "17:25:40",
+     "t": "17:17:40",
      "x": 757,
      "y": -743,
      "h": 227,
      "strength": 5
     },
     {
-     "t": "17:26:36",
+     "t": "17:18:36",
      "x": 689,
      "y": -807,
      "h": 256,
      "strength": 5
     },
     {
-     "t": "17:27:30",
+     "t": "17:19:30",
      "x": 602,
      "y": -829,
      "h": 256,
      "strength": 5
     },
     {
-     "t": "17:29:35",
+     "t": "17:21:35",
      "x": 400,
      "y": -880,
      "h": 270,
      "strength": 5
     },
     {
-     "t": "17:32:05",
+     "t": "17:24:05",
      "x": 150,
      "y": -880,
      "h": 260,
@@ -122537,13 +122557,7 @@
      "strength": 5
     },
     {
-     "t": "19:29",
-     "x": 150,
-     "y": -880,
-     "strength": 5
-    },
-    {
-     "t": "19:30",
+     "t": "17:25",
      "x": 150,
      "y": -880,
      "state": "firing",
@@ -124272,7 +124286,7 @@
      "state": "column"
     },
     {
-     "t": "11:50",
+     "t": "11:45",
      "x": 1002,
      "y": -702,
      "h": 200,
@@ -125640,25 +125654,25 @@
      "state": "firing"
     },
     {
-     "t": "09:59",
+     "t": "10:30",
      "x": 8,
      "y": 2449
     },
     {
-     "t": "10:00",
+     "t": "10:31",
      "x": 8,
      "y": 2449,
      "h": 210,
      "state": "firing"
     },
     {
-     "t": "10:03",
+     "t": "10:33",
      "x": -269,
      "y": 1974,
      "h": 210
     },
     {
-     "t": "10:06",
+     "t": "10:35",
      "x": -546,
      "y": 1498,
      "h": 114,
@@ -125828,25 +125842,25 @@
      "state": "firing"
     },
     {
-     "t": "09:59",
+     "t": "10:30",
      "x": 3046,
      "y": 894
     },
     {
-     "t": "10:00",
+     "t": "10:31",
      "x": 3046,
      "y": 894,
      "h": 195,
      "state": "firing"
     },
     {
-     "t": "10:03",
+     "t": "10:33",
      "x": 2930,
      "y": 460,
      "h": 195
     },
     {
-     "t": "10:06",
+     "t": "10:35",
      "x": 2815,
      "y": 25,
      "h": 114,
@@ -126135,19 +126149,19 @@
      "strength": 40
     },
     {
-     "t": "08:46",
+     "t": "08:49",
      "x": 3248,
      "y": -1287,
      "strength": 40
     },
     {
-     "t": "08:59",
+     "t": "09:02",
      "x": 3248,
      "y": -1287,
      "strength": 32
     },
     {
-     "t": "09:00",
+     "t": "09:03",
      "x": 3248,
      "y": -1287,
      "state": "surrender",
@@ -126281,23 +126295,23 @@
      "state": "line"
     },
     {
-     "t": "12:04",
+     "t": "12:32",
      "x": 2044,
      "y": -2150
     },
     {
-     "t": "12:05",
+     "t": "12:33",
      "x": 2044,
      "y": -2150,
      "state": "firing"
     },
     {
-     "t": "13:59",
+     "t": "14:29",
      "x": 2044,
      "y": -2150
     },
     {
-     "t": "14:00",
+     "t": "14:30",
      "x": 2044,
      "y": -2150,
      "state": "line"
@@ -126340,19 +126354,19 @@
      "strength": 25
     },
     {
-     "t": "09:51",
+     "t": "10:02",
      "x": 1245,
      "y": -594,
      "strength": 25
     },
     {
-     "t": "09:59",
+     "t": "10:05",
      "x": 1245,
      "y": -594,
-     "strength": 21
+     "strength": 22
     },
     {
-     "t": "10:00",
+     "t": "10:06",
      "x": 1245,
      "y": -594,
      "state": "surrender",
@@ -126403,13 +126417,13 @@
      "strength": 25
     },
     {
-     "t": "11:29",
+     "t": "11:31",
      "x": 893,
      "y": -392,
      "strength": 20
     },
     {
-     "t": "11:30",
+     "t": "11:32",
      "x": 893,
      "y": -392,
      "state": "surrender",
@@ -127266,19 +127280,19 @@
      "state": "line"
     },
     {
-     "t": "13:09",
+     "t": "13:05",
      "x": 2700,
      "y": -2600
     },
     {
-     "t": "13:10",
+     "t": "13:06",
      "x": 2700,
      "y": -2600,
      "h": 299,
      "state": "charge"
     },
     {
-     "t": "13:30",
+     "t": "13:14",
      "x": 2250,
      "y": -2350,
      "h": 290,
@@ -127417,7 +127431,21 @@
    ],
    "view": 3500,
    "speed": 30,
-   "when": "5:40 AM"
+   "when": "5:40 AM",
+   "cues": [
+    {
+     "at": "swimming tanks are launched",
+     "t": "05:41",
+     "unit": "t741dd",
+     "state": "line"
+    },
+    {
+     "at": "Twenty-seven founder",
+     "t": "05:45",
+     "unit": "t741dd",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "05:50",
@@ -127430,7 +127458,27 @@
    ],
    "view": 7000,
    "speed": 30,
-   "when": "5:50 AM"
+   "when": "5:50 AM",
+   "cues": [
+    {
+     "at": "fires about six hundred heavy rounds",
+     "t": "05:50:15",
+     "unit": "dd_frankford",
+     "state": "firing",
+     "sound": "the fleet's heavy guns firing",
+     "take": "ww2/heavy-12.m4a"
+    },
+    {
+     "at": "Liberators come over",
+     "sound": "Liberators passing high overhead",
+     "take": "ww2/transport-9.m4a"
+    },
+    {
+     "at": "bomb about three miles inland",
+     "sound": "bombs bursting three miles inland",
+     "take": "ww2/field-3.m4a"
+    }
+   ]
   },
   {
    "t": "06:30",
@@ -127443,7 +127491,29 @@
    ],
    "view": 6500,
    "speed": 10,
-   "when": "6:30 AM"
+   "when": "6:30 AM",
+   "cues": [
+    {
+     "at": "The tanks come in",
+     "t": "06:30:40",
+     "unit": "t743a",
+     "state": "line",
+     "sound": "Shermans coming ashore",
+     "take": "ww2/engine-3.m4a"
+    },
+    {
+     "at": "first wave",
+     "t": "06:31",
+     "unit": "f116",
+     "state": "line"
+    },
+    {
+     "at": "engineers' sixteen assault teams",
+     "t": "06:35",
+     "unit": "setf116",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "06:36",
@@ -127456,7 +127526,29 @@
    ],
    "view": 1800,
    "speed": 20,
-   "when": "6:36 AM"
+   "when": "6:36 AM",
+   "cues": [
+    {
+     "at": "grounds thirty yards short",
+     "t": "06:37",
+     "unit": "a116",
+     "state": "line"
+    },
+    {
+     "at": "fire down the sand",
+     "t": "06:40",
+     "unit": "wn72",
+     "state": "firing",
+     "sound": "MG 42s firing down the beach",
+     "take": "ww2/mg-6.m4a"
+    },
+    {
+     "at": "out of action",
+     "t": "06:43",
+     "unit": "a116",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "06:45",
@@ -127469,7 +127561,21 @@
    ],
    "view": 1600,
    "speed": 20,
-   "when": "6:45 AM"
+   "when": "6:45 AM",
+   "cues": [
+    {
+     "at": "comes in",
+     "t": "06:46",
+     "unit": "rgr2c",
+     "state": "line"
+    },
+    {
+     "at": "go up the cliff",
+     "t": "06:52",
+     "unit": "rgr2c",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "07:00",
@@ -127482,7 +127588,14 @@
    ],
    "view": 5500,
    "speed": 30,
-   "when": "7:00 AM"
+   "when": "7:00 AM",
+   "cues": [
+    {
+     "at": "blown six complete gaps",
+     "sound": "demolition charges blowing gaps in the obstacles",
+     "take": "common/blast-5.m4a"
+    }
+   ]
   },
   {
    "t": "07:10",
@@ -127495,7 +127608,15 @@
    ],
    "view": 4000,
    "speed": 30,
-   "when": "7:10 AM"
+   "when": "7:10 AM",
+   "cues": [
+    {
+     "at": "re-forms under the sea wall",
+     "t": "07:20",
+     "unit": "c116",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "07:30",
@@ -127508,7 +127629,21 @@
    ],
    "view": 2600,
    "speed": 30,
-   "when": "7:30 AM"
+   "when": "7:30 AM",
+   "cues": [
+    {
+     "at": "land near les Moulins",
+     "t": "07:31",
+     "unit": "cmd116",
+     "state": "line"
+    },
+    {
+     "at": "land on Dog Green",
+     "t": "07:35",
+     "unit": "rgr2a",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "08:00",
@@ -127521,7 +127656,28 @@
    ],
    "view": 2400,
    "speed": 30,
-   "when": "8:00 AM"
+   "when": "8:00 AM",
+   "cues": [
+    {
+     "at": "craft are hit",
+     "sound": "shells bursting on the landing craft",
+     "take": "ww2/heavy-5.m4a"
+    },
+    {
+     "at": "cross the road",
+     "t": "08:10",
+     "unit": "rgr5",
+     "state": "column"
+    },
+    {
+     "at": "begin to engage",
+     "t": "08:12",
+     "unit": "dd_harding",
+     "state": "firing",
+     "sound": "a destroyer's five-inch guns",
+     "take": "ww2/heavy-11.m4a"
+    }
+   ]
   },
   {
    "t": "08:30",
@@ -127534,7 +127690,39 @@
    ],
    "view": 4500,
    "speed": 30,
-   "when": "8:30 AM"
+   "when": "8:30 AM",
+   "cues": [
+    {
+     "at": "go off Dog White",
+     "t": "08:31",
+     "unit": "rgr5",
+     "state": "column"
+    },
+    {
+     "at": "the remnants of another company",
+     "t": "08:35",
+     "unit": "g116",
+     "state": "column"
+    },
+    {
+     "at": "works up the slope",
+     "t": "08:45",
+     "unit": "i116",
+     "state": "column"
+    },
+    {
+     "at": "is on the bluff top",
+     "t": "08:48",
+     "unit": "g16",
+     "state": "line"
+    },
+    {
+     "at": "climb the bluffs between them",
+     "t": "08:52",
+     "unit": "k116",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "09:00",
@@ -127547,7 +127735,29 @@
    ],
    "view": 2400,
    "speed": 60,
-   "when": "9:00 AM"
+   "when": "9:00 AM",
+   "cues": [
+    {
+     "at": "subdues strongpoint sixty",
+     "t": "09:03",
+     "unit": "wn60",
+     "state": "surrender",
+     "sound": "L Company's rifles and machine guns on the strongpoint",
+     "take": "ww2/volley-24.m4a"
+    },
+    {
+     "at": "reported lost",
+     "t": "09:05",
+     "unit": "wn61",
+     "state": "surrender"
+    },
+    {
+     "at": "is at the crest",
+     "t": "09:28",
+     "unit": "b16",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "10:00",
@@ -127560,7 +127770,28 @@
    ],
    "view": 1800,
    "speed": 60,
-   "when": "about 10 AM"
+   "when": "about 10 AM",
+   "cues": [
+    {
+     "at": "comes on strongpoint sixty-four",
+     "t": "10:01",
+     "unit": "spalding",
+     "state": "line"
+    },
+    {
+     "at": "takes twenty-one prisoners",
+     "t": "10:06",
+     "unit": "wn64",
+     "state": "surrender"
+    },
+    {
+     "at": "engineers bulldoze",
+     "t": "10:10",
+     "unit": "eng149",
+     "state": "line",
+     "sound": "a bulldozer cutting a gap through the dunes"
+    }
+   ]
   },
   {
    "t": "10:30",
@@ -127573,7 +127804,35 @@
    ],
    "view": 6000,
    "speed": 60,
-   "when": "about 10:30 AM"
+   "when": "about 10:30 AM",
+   "cues": [
+    {
+     "at": "close to within",
+     "t": "10:32",
+     "unit": "dd_carmick",
+     "state": "firing"
+    },
+    {
+     "at": "fire on the strongpoints",
+     "t": "10:36",
+     "unit": "dd_doyle",
+     "state": "firing",
+     "sound": "two destroyers' guns at a thousand yards",
+     "take": "ww2/heavy-3.m4a"
+    },
+    {
+     "at": "starts the units moving inland",
+     "t": "10:38",
+     "unit": "c116",
+     "state": "column"
+    },
+    {
+     "at": "enters Vierville",
+     "t": "10:50",
+     "unit": "rgr2a",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "11:00",
@@ -127586,7 +127845,28 @@
    ],
    "view": 2600,
    "speed": 60,
-   "when": "11:00 AM"
+   "when": "11:00 AM",
+   "cues": [
+    {
+     "at": "Vierville is clear",
+     "t": "11:03",
+     "unit": "c116",
+     "state": "line"
+    },
+    {
+     "at": "two are knocked out",
+     "sound": "German anti-tank guns hitting two tanks in the draw",
+     "take": "ww2/gun-18.m4a"
+    },
+    {
+     "at": "is still firing",
+     "t": "11:14",
+     "unit": "wn62",
+     "state": "firing",
+     "sound": "WN 62's guns firing",
+     "take": "ww2/gun-19.m4a"
+    }
+   ]
   },
   {
    "t": "11:30",
@@ -127599,7 +127879,33 @@
    ],
    "view": 2200,
    "speed": 60,
-   "when": "11:30 AM"
+   "when": "11:30 AM",
+   "cues": [
+    {
+     "at": "pillbox surrenders",
+     "t": "11:32",
+     "unit": "wn65",
+     "state": "surrender"
+    },
+    {
+     "at": "is off the beach",
+     "t": "11:45",
+     "unit": "r18_2",
+     "state": "line"
+    },
+    {
+     "at": "land together",
+     "t": "11:50",
+     "unit": "r115_2",
+     "state": "line"
+    },
+    {
+     "at": "set off along the coast road",
+     "t": "11:57",
+     "unit": "c116",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "12:30",
@@ -127612,7 +127918,37 @@
    ],
    "view": 2800,
    "speed": 60,
-   "when": "12:30 PM"
+   "when": "12:30 PM",
+   "cues": [
+    {
+     "at": "gets into the west edge",
+     "t": "12:32",
+     "unit": "g16",
+     "state": "line"
+    },
+    {
+     "at": "fights on the defensive",
+     "t": "12:40",
+     "unit": "g16",
+     "state": "firing",
+     "sound": "G Company's rifles and machine guns in the village",
+     "take": "ww2/volley-22.m4a"
+    },
+    {
+     "at": "come up in the early afternoon",
+     "t": "13:06",
+     "unit": "ii915",
+     "state": "charge"
+    },
+    {
+     "at": "stopped",
+     "t": "13:14",
+     "unit": "ii915",
+     "state": "firing",
+     "sound": "the German battalion's machine guns",
+     "take": "ww2/mg-14.m4a"
+    }
+   ]
   },
   {
    "t": "15:00",
@@ -127625,7 +127961,23 @@
    ],
    "view": 4500,
    "speed": 120,
-   "when": "3:00 PM"
+   "when": "3:00 PM",
+   "cues": [
+    {
+     "at": "reaches Colleville",
+     "t": "15:00",
+     "unit": "r18_2",
+     "state": "line"
+    },
+    {
+     "at": "is fighting for the village",
+     "t": "15:15",
+     "unit": "r115_2",
+     "state": "firing",
+     "sound": "MG 42s in the streets of St-Laurent",
+     "take": "ww2/mg-8.m4a"
+    }
+   ]
   },
   {
    "t": "17:00",
@@ -127638,7 +127990,37 @@
    ],
    "view": 6500,
    "speed": 120,
-   "when": "5:00 PM"
+   "when": "5:00 PM",
+   "cues": [
+    {
+     "at": "Vierville draw is open",
+     "t": "17:01",
+     "unit": "t743b",
+     "state": "column",
+     "sound": "Shermans driving up the draw",
+     "take": "ww2/engine-2.m4a"
+    },
+    {
+     "at": "Tanks go inland",
+     "t": "17:10",
+     "unit": "t741dd",
+     "state": "column"
+    },
+    {
+     "at": "four attack Saint-Laurent",
+     "t": "17:25",
+     "unit": "t741dd",
+     "state": "firing"
+    },
+    {
+     "at": "first howitzers ashore",
+     "t": "17:30",
+     "unit": "fa7",
+     "state": "firing",
+     "sound": "105 mm howitzers firing",
+     "take": "ww2/gun-4.m4a"
+    }
+   ]
   },
   {
    "t": "19:30",
@@ -127651,7 +128033,23 @@
    ],
    "view": 5000,
    "speed": 120,
-   "when": "7:30 PM"
+   "when": "7:30 PM",
+   "cues": [
+    {
+     "at": "comes in at Easy Three",
+     "t": "19:40",
+     "unit": "r26_2",
+     "state": "line"
+    },
+    {
+     "at": "fights on until dusk",
+     "t": "20:00",
+     "unit": "r115_2",
+     "state": "firing",
+     "sound": "rifle fire in St-Laurent",
+     "take": "ww2/volley-23.m4a"
+    }
+   ]
   },
   {
    "t": "22:05",

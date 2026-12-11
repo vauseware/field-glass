@@ -613,7 +613,7 @@
      "state": "firing"
     },
     {
-     "t": "1943-02-19 21:30",
+     "t": "1943-02-19 20:15",
      "x": 11118,
      "y": -10509,
      "state": "line",
@@ -709,7 +709,7 @@
      "state": "firing"
     },
     {
-     "t": "1943-02-19 21:30",
+     "t": "1943-02-19 20:15",
      "x": 11518,
      "y": -10809,
      "state": "line",
@@ -1029,7 +1029,7 @@
      "h": 90
     },
     {
-     "t": "1943-02-22 08:30",
+     "t": "1943-02-22 07:20",
      "x": -9531,
      "y": -11466,
      "state": "line",
@@ -1087,13 +1087,13 @@
      "fire": 0.5
     },
     {
-     "t": "1943-02-20 13:30",
+     "t": "1943-02-20 14:40",
      "x": 8714,
      "y": -12913,
      "state": "line"
     },
     {
-     "t": "1943-02-20 13:40",
+     "t": "1943-02-20 14:50",
      "x": 8714,
      "y": -12913,
      "state": "hidden"
@@ -1211,37 +1211,50 @@
      "h": 140
     },
     {
-     "t": "1943-02-20 17:30",
-     "x": 7697,
-     "y": -13159,
-     "strength": 3
-    },
-    {
-     "t": "1943-02-20 18:13",
+     "t": "1943-02-20 15:23",
      "x": 7697,
      "y": -13159
     },
     {
-     "t": "1943-02-20 18:15",
+     "t": "1943-02-20 15:25",
      "x": 7697,
      "y": -13159,
      "state": "retreat",
      "h": 300
     },
     {
-     "t": "1943-02-20 18:53",
+     "t": "1943-02-20 16:00",
      "x": 5982,
      "y": -12368,
-     "h": 307
+     "state": "line",
+     "h": 120
     },
     {
-     "t": "1943-02-20 20:05",
+     "t": "1943-02-20 17:30",
+     "x": 5982,
+     "y": -12368,
+     "strength": 3
+    },
+    {
+     "t": "1943-02-20 18:13",
+     "x": 5982,
+     "y": -12368
+    },
+    {
+     "t": "1943-02-20 18:15",
+     "x": 5982,
+     "y": -12368,
+     "state": "retreat",
+     "h": 300
+    },
+    {
+     "t": "1943-02-20 19:46",
      "x": 1507,
      "y": -8950,
      "h": 301
     },
     {
-     "t": "1943-02-20 21:16",
+     "t": "1943-02-20 21:03",
      "x": -3313,
      "y": -6011,
      "h": 284
@@ -1523,37 +1536,37 @@
      "h": 130
     },
     {
-     "t": "1943-02-20 16:30",
+     "t": "1943-02-20 15:00",
      "x": 5900,
      "y": -12468,
      "strength": 10
     },
     {
-     "t": "1943-02-20 16:58",
+     "t": "1943-02-20 15:13",
      "x": 5900,
      "y": -12468
     },
     {
-     "t": "1943-02-20 17:00",
+     "t": "1943-02-20 15:15",
      "x": 5900,
      "y": -12468,
      "state": "retreat",
      "h": 300
     },
     {
-     "t": "1943-02-20 20:07",
+     "t": "1943-02-20 18:46",
      "x": 1507,
      "y": -8950,
      "h": 301
     },
     {
-     "t": "1943-02-20 23:01",
+     "t": "1943-02-20 22:03",
      "x": -3313,
      "y": -6011,
      "h": 292
     },
     {
-     "t": "1943-02-21 03:26",
+     "t": "1943-02-21 03:05",
      "x": -11337,
      "y": -2794,
      "h": 255
@@ -2575,25 +2588,25 @@
      "state": "column"
     },
     {
-     "t": "1943-02-21 02:19",
+     "t": "1943-02-21 02:12",
      "x": -17064,
      "y": 10575,
      "h": 175
     },
     {
-     "t": "1943-02-21 04:43",
+     "t": "1943-02-21 04:29",
      "x": -16111,
      "y": -334,
      "h": 156
     },
     {
-     "t": "1943-02-21 05:00",
+     "t": "1943-02-21 04:45",
      "x": -15612,
      "y": -1447,
      "h": 156
     },
     {
-     "t": "1943-02-21 07:05",
+     "t": "1943-02-21 04:50",
      "x": -15612,
      "y": -1447,
      "state": "line",
@@ -3223,32 +3236,50 @@
      "state": "column"
     },
     {
-     "t": "1943-02-21 03:21",
+     "t": "1943-02-21 02:50",
      "x": 1507,
      "y": -8950,
      "h": 306
     },
     {
-     "t": "1943-02-21 03:50",
+     "t": "1943-02-21 03:08",
      "x": -263,
      "y": -7681,
-     "h": 262
+     "h": 299
     },
     {
-     "t": "1943-02-21 04:30",
-     "x": -3249,
-     "y": -8105,
-     "h": 262
+     "t": "1943-02-21 03:36",
+     "x": -3313,
+     "y": -6011,
+     "h": 282
     },
     {
-     "t": "1943-02-21 04:35",
-     "x": -3249,
-     "y": -8105,
+     "t": "1943-02-21 03:45",
+     "x": -4357,
+     "y": -5789,
+     "h": 282
+    },
+    {
+     "t": "1943-02-21 03:47",
+     "x": -4357,
+     "y": -5789,
      "state": "skirmish",
      "h": 280
     },
     {
-     "t": "1943-02-21 05:30",
+     "t": "1943-02-21 04:03",
+     "x": -4357,
+     "y": -5789
+    },
+    {
+     "t": "1943-02-21 04:05",
+     "x": -4357,
+     "y": -5789,
+     "state": "retreat",
+     "h": 100
+    },
+    {
+     "t": "1943-02-21 04:50",
      "x": -3249,
      "y": -8105,
      "state": "line",
@@ -3886,13 +3917,13 @@
      "state": "column"
     },
     {
-     "t": "1943-02-19 20:30",
+     "t": "1943-02-19 19:50",
      "x": 11918,
      "y": -11109,
      "h": 304
     },
     {
-     "t": "1943-02-19 20:35",
+     "t": "1943-02-19 19:55",
      "x": 11918,
      "y": -11109,
      "state": "firing",
@@ -3943,38 +3974,38 @@
      "state": "column"
     },
     {
-     "t": "1943-02-20 11:15",
+     "t": "1943-02-20 11:18",
      "x": 9712,
      "y": -14850,
-     "h": 311
-    },
-    {
-     "t": "1943-02-20 11:45",
-     "x": 8260,
-     "y": -13581,
      "h": 311
     },
     {
      "t": "1943-02-20 11:50",
      "x": 8260,
      "y": -13581,
+     "h": 311
+    },
+    {
+     "t": "1943-02-20 11:55",
+     "x": 8260,
+     "y": -13581,
      "state": "firing",
      "h": 300
     },
     {
-     "t": "1943-02-20 15:58",
+     "t": "1943-02-20 16:28",
      "x": 8260,
      "y": -13581
     },
     {
-     "t": "1943-02-20 16:00",
+     "t": "1943-02-20 16:30",
      "x": 8260,
      "y": -13581,
      "state": "charge",
      "h": 258
     },
     {
-     "t": "1943-02-20 16:30",
+     "t": "1943-02-20 17:05",
      "x": 7244,
      "y": -13804,
      "state": "firing",
@@ -4178,7 +4209,7 @@
      "h": 300
     },
     {
-     "t": "1943-02-19 17:30",
+     "t": "1943-02-19 16:45",
      "x": 9168,
      "y": -14694,
      "strength": 20
@@ -4215,37 +4246,37 @@
      "h": 300
     },
     {
-     "t": "1943-02-20 12:58",
+     "t": "1943-02-20 12:28",
      "x": 9984,
      "y": -22821
     },
     {
-     "t": "1943-02-20 13:00",
+     "t": "1943-02-20 12:30",
      "x": 9984,
      "y": -22821,
      "h": 36,
      "state": "column"
     },
     {
-     "t": "1943-02-20 13:43",
+     "t": "1943-02-20 13:13",
      "x": 13615,
      "y": -17811,
      "h": 307
     },
     {
-     "t": "1943-02-20 14:17",
+     "t": "1943-02-20 13:47",
      "x": 9712,
      "y": -14850,
      "h": 299
     },
     {
-     "t": "1943-02-20 14:30",
+     "t": "1943-02-20 14:00",
      "x": 8097,
      "y": -13959,
      "h": 299
     },
     {
-     "t": "1943-02-20 14:35",
+     "t": "1943-02-20 14:05",
      "x": 8097,
      "y": -13959,
      "state": "firing",
@@ -4448,14 +4479,14 @@
    "strength": 20,
    "keys": [
     {
-     "t": "1943-02-19 23:30",
+     "t": "1943-02-19 23:00",
      "x": 17246,
      "y": -25938,
      "h": 11,
      "state": "column"
     },
     {
-     "t": "1943-02-20 00:23",
+     "t": "1943-02-20 00:04",
      "x": 17845,
      "y": -22954,
      "h": 289
@@ -4511,20 +4542,20 @@
      "h": 300
     },
     {
-     "t": "1943-02-20 16:30",
+     "t": "1943-02-20 17:10",
      "x": 7797,
      "y": -14159,
      "state": "column",
      "h": 300
     },
     {
-     "t": "1943-02-20 16:48",
+     "t": "1943-02-20 17:28",
      "x": 5982,
      "y": -12368,
      "h": 307
     },
     {
-     "t": "1943-02-20 17:30",
+     "t": "1943-02-20 18:10",
      "x": 1507,
      "y": -8950,
      "h": 307
@@ -4732,14 +4763,14 @@
    "strength": 600,
    "keys": [
     {
-     "t": "1943-02-19 23:00",
+     "t": "1943-02-19 23:15",
      "x": 17246,
      "y": -25938,
      "h": 11,
      "state": "column"
     },
     {
-     "t": "1943-02-20 00:16",
+     "t": "1943-02-20 00:25",
      "x": 17845,
      "y": -22954,
      "h": 305
@@ -4894,7 +4925,7 @@
      "h": 34
     },
     {
-     "t": "1943-02-22 17:00",
+     "t": "1943-02-22 17:20",
      "x": -3249,
      "y": -9205,
      "state": "rout",
@@ -5287,31 +5318,31 @@
      "strength": 470
     },
     {
-     "t": "1943-02-21 02:58",
+     "t": "1943-02-20 21:58",
      "x": 8569,
      "y": -9062
     },
     {
-     "t": "1943-02-21 03:00",
+     "t": "1943-02-20 22:00",
      "x": 8569,
      "y": -9062,
      "h": 342,
      "state": "column"
     },
     {
-     "t": "1943-02-21 04:46",
+     "t": "1943-02-20 23:46",
      "x": 6862,
      "y": -3729,
      "h": 355
     },
     {
-     "t": "1943-02-21 07:00",
+     "t": "1943-02-21 02:00",
      "x": 6298,
      "y": 3283,
      "h": 355
     },
     {
-     "t": "1943-02-21 07:05",
+     "t": "1943-02-21 02:05",
      "x": 6298,
      "y": 3283,
      "state": "skirmish",
@@ -5673,7 +5704,7 @@
      "h": 265
     },
     {
-     "t": "1943-02-20 18:00",
+     "t": "1943-02-20 16:55",
      "x": 7352,
      "y": -6345,
      "state": "firing",
@@ -5999,7 +6030,15 @@
     -13358
    ],
    "view": 10000,
-   "when": "7:30 AM"
+   "when": "7:30 AM",
+   "cues": [
+    {
+     "at": "tries to take the pass",
+     "t": "1943-02-19 07:31",
+     "unit": "recon33",
+     "state": "skirmish"
+    }
+   ]
   },
   {
    "t": "1943-02-19 10:15",
@@ -6011,7 +6050,33 @@
     -16311
    ],
    "view": 12000,
-   "when": "10:15 AM"
+   "when": "10:15 AM",
+   "cues": [
+    {
+     "at": "infantry unload",
+     "t": "1943-02-19 10:17",
+     "unit": "menton1",
+     "state": "column"
+    },
+    {
+     "at": "they are climbing both sides",
+     "t": "1943-02-19 12:20",
+     "unit": "menton1",
+     "state": "column"
+    },
+    {
+     "at": "Stark reports",
+     "t": "1943-02-19 12:30",
+     "unit": "i26_1",
+     "state": "firing"
+    },
+    {
+     "at": "sends Company L up",
+     "t": "1943-02-19 14:05",
+     "unit": "l39",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1943-02-19 15:30",
@@ -6024,7 +6089,43 @@
    ],
    "view": 7000,
    "speed": 120,
-   "when": "3:30 PM"
+   "when": "3:30 PM",
+   "cues": [
+    {
+     "at": "The attack comes again",
+     "t": "1943-02-19 15:44",
+     "unit": "stotten",
+     "state": "firing",
+     "sound": "German tank guns opening down the Tébessa road",
+     "take": "ww2/gun-18.m4a"
+    },
+    {
+     "at": "Five German tanks are lost",
+     "t": "1943-02-19 16:45",
+     "unit": "stotten",
+     "state": "firing",
+     "sound": "a tank going up on a mine",
+     "take": "common/blast-5.m4a"
+    },
+    {
+     "at": "A mountain company",
+     "t": "1943-02-19 17:11",
+     "unit": "mtnco",
+     "state": "skirmish"
+    },
+    {
+     "at": "and fails",
+     "t": "1943-02-19 18:00",
+     "unit": "mtnco",
+     "state": "retreat"
+    },
+    {
+     "at": "the attack breaks off",
+     "t": "1943-02-19 18:15",
+     "unit": "stotten",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1943-02-19 19:30",
@@ -6036,7 +6137,41 @@
     -10909
    ],
    "view": 8000,
-   "when": "after dark"
+   "when": "after dark",
+   "cues": [
+    {
+     "at": "the top of Hill",
+     "t": "1943-02-19 19:55",
+     "unit": "menton2_det",
+     "state": "firing",
+     "sound": "German machine guns on the hilltop in the dark",
+     "take": "ww2/mg-7.m4a"
+    },
+    {
+     "at": "Company A is cut off",
+     "t": "1943-02-19 20:15",
+     "unit": "a26",
+     "state": "line"
+    },
+    {
+     "at": "At eight thirty-five Stark asks",
+     "t": "1943-02-19 20:35",
+     "unit": "i26_1",
+     "state": "line"
+    },
+    {
+     "at": "Italian tanks",
+     "t": "1943-02-19 23:05",
+     "unit": "centauro",
+     "state": "column"
+    },
+    {
+     "at": "Fifth Bersaglieri",
+     "t": "1943-02-19 23:20",
+     "unit": "bersag",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1943-02-20 04:00",
@@ -6048,7 +6183,28 @@
     -9462
    ],
    "view": 9000,
-   "when": "about 4:00 AM"
+   "when": "about 4:00 AM",
+   "cues": [
+    {
+     "at": "Gore Force comes into",
+     "t": "1943-02-20 04:05",
+     "unit": "gore",
+     "state": "line",
+     "sound": "British tanks grinding up in the rain"
+    },
+    {
+     "at": "climbs toward Hill",
+     "t": "1943-02-20 05:30",
+     "unit": "ai6_3",
+     "state": "column"
+    },
+    {
+     "at": "tank destroyers move up",
+     "t": "1943-02-20 05:45",
+     "unit": "td894",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1943-02-20 08:30",
@@ -6060,10 +6216,55 @@
     -13358
    ],
    "view": 10000,
-   "when": "8:30 AM"
+   "when": "8:30 AM",
+   "cues": [
+    {
+     "at": "attack, behind all",
+     "t": "1943-02-20 08:31",
+     "unit": "menton1",
+     "state": "firing",
+     "sound": "German machine guns opening the assault",
+     "take": "ww2/mg-8.m4a"
+    },
+    {
+     "at": "the eighty-eights",
+     "t": "1943-02-20 08:33",
+     "unit": "dak_arty",
+     "state": "firing",
+     "sound": "88 mm guns firing",
+     "take": "ww2/gun-15.m4a"
+    },
+    {
+     "at": "first barrage",
+     "t": "1943-02-20 09:00",
+     "unit": "dak_arty",
+     "state": "firing",
+     "sound": "a Nebelwerfer salvo, rockets howling in",
+     "take": "ww2/heavy-10.m4a"
+    },
+    {
+     "at": "Gore forward",
+     "t": "1943-02-20 10:00",
+     "unit": "gore",
+     "state": "column"
+    },
+    {
+     "at": "raises Menton's infantry",
+     "t": "1943-02-20 10:15",
+     "unit": "menton3",
+     "state": "column"
+    },
+    {
+     "at": "motorcycle battalion",
+     "t": "1943-02-20 11:05",
+     "unit": "krad10",
+     "state": "column",
+     "sound": "a motorcycle battalion on the road"
+    }
+   ]
   },
   {
-   "t": "1943-02-20 12:00",
+   "t": "1943-02-20 11:45",
    "title": "Moore's command post",
    "text": "Before noon a German column penetrates between two of Moore's engineer companies and 'Colonel Moore's command post had been overrun'. At noon Kesselring meets Rommel at his advanced post north-west of Kasserine and they agree to break out that day. Early in the afternoon German tanks come through the minefield on the Tébessa road, the 33d Field Artillery is pulled back, the French fire off their last rounds and disable their 75s, and the tank destroyers and then Company I's tanks give way at the inner defile.",
    "narration": "Before noon a German column slips between two of Moore's engineer companies and overruns his command post. Engineers hold this part of the line, spread thin. At noon Kesselring meets Rommel north-west of Kasserine, and they agree to break out that day. Early in the afternoon German tanks come through the minefield on the Tébessa road. The French fire their last rounds and disable their seventy-fives. At the inner defile the tank destroyers give way, then the tanks of the Thirteenth Armored.",
@@ -6072,7 +6273,61 @@
     -13459
    ],
    "view": 8000,
-   "when": "before noon"
+   "when": "before noon",
+   "cues": [
+    {
+     "at": "slips between",
+     "t": "1943-02-20 11:47",
+     "unit": "menton3",
+     "state": "column"
+    },
+    {
+     "at": "overruns his command post",
+     "t": "1943-02-20 11:55",
+     "unit": "menton3",
+     "state": "firing",
+     "sound": "MG 42 bursts at close range",
+     "take": "ww2/mg-14.m4a"
+    },
+    {
+     "at": "Engineers hold this part",
+     "t": "1943-02-20 12:00",
+     "unit": "eng19e",
+     "state": "firing"
+    },
+    {
+     "at": "German tanks come through the minefield",
+     "t": "1943-02-20 13:55",
+     "unit": "stotten",
+     "state": "column"
+    },
+    {
+     "at": "fire their last rounds",
+     "t": "1943-02-20 14:20",
+     "unit": "fr75",
+     "state": "firing",
+     "sound": "French 75s firing their last rounds",
+     "take": "ww2/gun-2.m4a"
+    },
+    {
+     "at": "disable their seventy-fives",
+     "t": "1943-02-20 14:40",
+     "unit": "fr75",
+     "state": "line"
+    },
+    {
+     "at": "tank destroyers give way",
+     "t": "1943-02-20 15:15",
+     "unit": "td894",
+     "state": "retreat"
+    },
+    {
+     "at": "then the tanks of the Thirteenth Armored",
+     "t": "1943-02-20 15:30",
+     "unit": "i13",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1943-02-20 16:30",
@@ -6085,7 +6340,60 @@
    ],
    "view": 12000,
    "speed": 120,
-   "when": "4:30 PM"
+   "when": "4:30 PM",
+   "cues": [
+    {
+     "at": "armoured infantry",
+     "t": "1943-02-20 16:35",
+     "unit": "pzgren10",
+     "state": "charge"
+    },
+    {
+     "at": "valley floor",
+     "t": "1943-02-20 16:55",
+     "unit": "pzgren10",
+     "state": "firing"
+    },
+    {
+     "at": "along the Tébessa road onto Djebel Zebbeus",
+     "t": "1943-02-20 17:05",
+     "unit": "menton3",
+     "state": "firing"
+    },
+    {
+     "at": "chase five miles",
+     "t": "1943-02-20 17:15",
+     "unit": "centauro",
+     "state": "column",
+     "sound": "Italian tanks running down the road"
+    },
+    {
+     "at": "its last tank is destroyed",
+     "t": "1943-02-20 17:40",
+     "unit": "gore",
+     "state": "firing",
+     "sound": "a tank gun firing, then a hit",
+     "take": "ww2/gun-20.m4a"
+    },
+    {
+     "at": "pulls back past Hill",
+     "t": "1943-02-20 18:00",
+     "unit": "gore_inf",
+     "state": "retreat"
+    },
+    {
+     "at": "are cut off",
+     "t": "1943-02-20 18:25",
+     "unit": "ai6_3",
+     "state": "firing"
+    },
+    {
+     "at": "slip away",
+     "t": "1943-02-20 18:32",
+     "unit": "ai6_3",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1943-02-20 22:00",
@@ -6097,7 +6405,23 @@
     -3729
    ],
    "view": 26000,
-   "when": "midnight"
+   "when": "midnight",
+   "cues": [
+    {
+     "at": "German armoured cars",
+     "t": "1943-02-20 22:05",
+     "unit": "krad10",
+     "state": "column",
+     "sound": "armoured cars on the road at night"
+    },
+    {
+     "at": "struggles south",
+     "t": "1943-02-21 00:05",
+     "unit": "ar13_2",
+     "state": "column",
+     "sound": "a tank column on a dirt road at night"
+    }
+   ]
   },
   {
    "t": "1943-02-21 02:00",
@@ -6109,7 +6433,39 @@
     -7005
    ],
    "view": 24000,
-   "when": "2:00 AM"
+   "when": "2:00 AM",
+   "cues": [
+    {
+     "at": "feel their way",
+     "t": "1943-02-21 02:50",
+     "unit": "recon33",
+     "state": "column"
+    },
+    {
+     "at": "meet American reconnaissance",
+     "t": "1943-02-21 03:47",
+     "unit": "recon33",
+     "state": "skirmish"
+    },
+    {
+     "at": "draw back",
+     "t": "1943-02-21 04:05",
+     "unit": "recon33",
+     "state": "retreat"
+    },
+    {
+     "at": "hull defilade astride",
+     "t": "1943-02-21 04:55",
+     "unit": "ar13_2",
+     "state": "line"
+    },
+    {
+     "at": "a British force under Brigadier Nicholson",
+     "t": "1943-02-21 06:00",
+     "unit": "leic",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1943-02-21 09:30",
@@ -6121,7 +6477,24 @@
     9651
    ],
    "view": 20000,
-   "when": "about 9:30 AM"
+   "when": "about 9:30 AM",
+   "cues": [
+    {
+     "at": "starts north",
+     "t": "1943-02-21 09:35",
+     "unit": "pz7",
+     "state": "column",
+     "sound": "a panzer regiment moving off"
+    },
+    {
+     "at": "give ground slowly",
+     "t": "1943-02-21 11:00",
+     "unit": "pz7",
+     "state": "firing",
+     "sound": "German tank guns on the ridge",
+     "take": "ww2/gun-14.m4a"
+    }
+   ]
   },
   {
    "t": "1943-02-21 14:00",
@@ -6133,7 +6506,45 @@
     -7236
    ],
    "view": 24000,
-   "when": "2:00 PM"
+   "when": "2:00 PM",
+   "cues": [
+    {
+     "at": "main force leaves the pass",
+     "t": "1943-02-21 14:01",
+     "unit": "menton1",
+     "state": "column"
+    },
+    {
+     "at": "Combat Command",
+     "t": "1943-02-21 16:30",
+     "unit": "afa27",
+     "state": "firing",
+     "sound": "American 105 mm self-propelled howitzers",
+     "take": "ww2/gun-4.m4a"
+    },
+    {
+     "at": "Stukas strike the ridge",
+     "t": "1943-02-21 16:32",
+     "unit": "ar13_2",
+     "state": "firing",
+     "sound": "Ju 87s diving on the ridge",
+     "take": "ww2/air-42.m4a"
+    },
+    {
+     "at": "stop the attack",
+     "t": "1943-02-21 16:45",
+     "unit": "ar13_2",
+     "state": "firing",
+     "sound": "American tank guns from hull defilade",
+     "take": "ww2/gun-5.m4a"
+    },
+    {
+     "at": "pull back south-east",
+     "t": "1943-02-21 18:00",
+     "unit": "menton1",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1943-02-21 19:00",
@@ -6145,8 +6556,38 @@
     18924
    ],
    "view": 8000,
-   "speed": 60,
-   "when": "about 7:00 PM"
+   "when": "about 7:00 PM",
+   "cues": [
+    {
+     "at": "pass back through",
+     "t": "1943-02-21 19:05",
+     "unit": "lancers",
+     "state": "column"
+    },
+    {
+     "at": "come directly after them",
+     "t": "1943-02-21 19:10",
+     "unit": "pz7",
+     "state": "charge"
+    },
+    {
+     "at": "fight the Tenth Panzer",
+     "sound": "tank and anti-tank guns at close range in the dark",
+     "take": "ww2/gun-21.m4a"
+    },
+    {
+     "at": "the attack stops",
+     "t": "1943-02-21 22:00",
+     "unit": "pz7",
+     "state": "retreat"
+    },
+    {
+     "at": "draw back twelve hundred yards",
+     "t": "1943-02-21 22:05",
+     "unit": "pz7",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1943-02-22 03:00",
@@ -6158,7 +6599,31 @@
     20817
    ],
    "view": 10000,
-   "when": "the early hours"
+   "when": "the early hours",
+   "cues": [
+    {
+     "at": "go in along the road",
+     "t": "1943-02-22 03:15",
+     "unit": "irwin105",
+     "state": "column"
+    },
+    {
+     "at": "forty-eight guns",
+     "t": "1943-02-22 03:30",
+     "unit": "irwin105",
+     "state": "line"
+    },
+    {
+     "at": "answer the German shelling",
+     "sound": "the 9th Division's 155s and 105s firing",
+     "take": "ww2/gun-6.m4a"
+    },
+    {
+     "at": "flies a hundred and fourteen sorties",
+     "sound": "P-40s overhead in low cloud",
+     "take": "ww2/air-34.m4a"
+    }
+   ]
   },
   {
    "t": "1943-02-22 07:00",
@@ -6171,7 +6636,31 @@
    ],
    "view": 14000,
    "speed": 120,
-   "when": "daylight"
+   "when": "daylight",
+   "cues": [
+    {
+     "at": "strikes the Americans",
+     "t": "1943-02-22 07:05",
+     "unit": "menton1",
+     "state": "firing",
+     "sound": "MG 42s opening on the American line",
+     "take": "ww2/mg-6.m4a"
+    },
+    {
+     "at": "Field Artillery",
+     "t": "1943-02-22 07:12",
+     "unit": "fa33",
+     "state": "firing",
+     "sound": "105 mm howitzers firing",
+     "take": "ww2/gun-24.m4a"
+    },
+    {
+     "at": "is cut off",
+     "t": "1943-02-22 07:20",
+     "unit": "fa33",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1943-02-22 16:00",
@@ -6183,7 +6672,29 @@
     -8906
    ],
    "view": 20000,
-   "when": "4:00 PM"
+   "when": "4:00 PM",
+   "cues": [
+    {
+     "at": "Combat Command B counterattacks",
+     "t": "1943-02-22 16:05",
+     "unit": "g13",
+     "state": "column"
+    },
+    {
+     "at": "American tanks overtake",
+     "t": "1943-02-22 17:20",
+     "unit": "g13",
+     "state": "firing",
+     "sound": "tank machine guns on a column of vehicles",
+     "take": "ww2/mg-17.m4a"
+    },
+    {
+     "at": "lose many vehicles",
+     "t": "1943-02-22 17:25",
+     "unit": "bersag",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "1943-02-23 07:00",

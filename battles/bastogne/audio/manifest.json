@@ -12,6 +12,12 @@
     9.42,
     17.73,
     25.23
+   ],
+   "cues": [
+    {
+     "at": "sends Roberts's tanks out",
+     "s": 18.36
+    }
    ]
   },
   {
@@ -22,6 +28,16 @@
     1.74,
     8.59,
     14.26
+   ],
+   "cues": [
+    {
+     "at": "halts just short",
+     "s": 3.38
+    },
+    {
+     "at": "German armour overruns",
+     "s": 9.25
+    }
    ]
   },
   {
@@ -33,6 +49,20 @@
     6.38,
     10.86,
     15.81
+   ],
+   "cues": [
+    {
+     "at": "reaches Noville",
+     "s": 3.76
+    },
+    {
+     "at": "drives up from Mourmelon",
+     "s": 12.4
+    },
+    {
+     "at": "By midnight",
+     "s": 15.78
+    }
    ]
   },
   {
@@ -44,6 +74,16 @@
     7.99,
     13.47,
     17.39
+   ],
+   "cues": [
+    {
+     "at": "is in Mageret",
+     "s": 5.33
+    },
+    {
+     "at": "half past five",
+     "s": 18.89
+    }
    ]
   },
   {
@@ -54,6 +94,20 @@
     1.2,
     8.55,
     14.09
+   ],
+   "cues": [
+    {
+     "at": "passes Ewell's command post",
+     "s": 3.24
+    },
+    {
+     "at": "hit a mine",
+     "s": 10.82
+    },
+    {
+     "at": "outposts have been fighting",
+     "s": 14.94
+    }
    ]
   },
   {
@@ -66,6 +120,20 @@
     12.08,
     15.4,
     19.49
+   ],
+   "cues": [
+    {
+     "at": "fired on",
+     "s": 6.02
+    },
+    {
+     "at": "they recoil",
+     "s": 12.04
+    },
+    {
+     "at": "Cherry's headquarters holds",
+     "s": 19.44
+    }
    ]
   },
   {
@@ -76,6 +144,20 @@
     4.55,
     9.97,
     12
+   ],
+   "cues": [
+    {
+     "at": "the fog lifts",
+     "s": 2.06
+    },
+    {
+     "at": "Nine are hit",
+     "s": 10.08
+    },
+    {
+     "at": "sends a parachute battalion",
+     "s": 12.52
+    }
    ]
   },
   {
@@ -87,6 +169,20 @@
     4.36,
     10.45,
     12.42
+   ],
+   "cues": [
+    {
+     "at": "takes Bizory",
+     "s": 3.17
+    },
+    {
+     "at": "meets German reconnaissance",
+     "s": 5.85
+    },
+    {
+     "at": "reaches Mont",
+     "s": 11.45
+    }
    ]
   },
   {
@@ -97,6 +193,16 @@
     2.57,
     6.49,
     11.49
+   ],
+   "cues": [
+    {
+     "at": "Guns of all three",
+     "s": 6.56
+    },
+    {
+     "at": "Hyduke loses",
+     "s": 11.48
+    }
    ]
   },
   {
@@ -106,6 +212,16 @@
     0,
     2.62,
     8.97
+   ],
+   "cues": [
+    {
+     "at": "Seven tanks",
+     "s": 2.71
+    },
+    {
+     "at": "is scattered",
+     "s": 9.7
+    }
    ]
   },
   {
@@ -118,6 +234,20 @@
     10.84,
     14.67,
     17.66
+   ],
+   "cues": [
+    {
+     "at": "paratroopers attack",
+     "s": 2.29
+    },
+    {
+     "at": "fall back into the village",
+     "s": 8.11
+    },
+    {
+     "at": "a shell kills LaPrade",
+     "s": 12.01
+    }
    ]
   },
   {
@@ -129,6 +259,16 @@
     9.02,
     10.95,
     17.36
+   ],
+   "cues": [
+    {
+     "at": "Firing opens",
+     "s": 17.36
+    },
+    {
+     "at": "all the artillery",
+     "s": 23.36
+    }
    ]
   },
   {
@@ -140,6 +280,20 @@
     6.97,
     10.35,
     18.41
+   ],
+   "cues": [
+    {
+     "at": "attack from the woods",
+     "s": 8.7
+    },
+    {
+     "at": "O'Hara's Shermans kill",
+     "s": 10.32
+    },
+    {
+     "at": "the village is clear",
+     "s": 19.12
+    }
    ]
   },
   {
@@ -155,6 +309,24 @@
     22.21,
     24.13,
     29.27
+   ],
+   "cues": [
+    {
+     "at": "column leaves",
+     "s": 6.14
+    },
+    {
+     "at": "ammunition dump blown",
+     "s": 7.38
+    },
+    {
+     "at": "Shermans burn",
+     "s": 12.75
+    },
+    {
+     "at": "takes Noville",
+     "s": 32.08
+    }
    ]
   },
   {
@@ -166,6 +338,24 @@
     4.65,
     11.37,
     15.17
+   ],
+   "cues": [
+    {
+     "at": "charges down the road",
+     "s": 2.54
+    },
+    {
+     "at": "drop a dam of fire",
+     "s": 7.92
+    },
+    {
+     "at": "are destroyed at the last houses",
+     "s": 13.08
+    },
+    {
+     "at": "dies on the barbed-wire fences",
+     "s": 17.85
+    }
    ]
   },
   {
@@ -177,6 +367,12 @@
     7.02,
     11.29,
     14.17
+   ],
+   "cues": [
+    {
+     "at": "Sibret is captured",
+     "s": 5.28
+    }
    ]
   },
   {
@@ -188,6 +384,16 @@
     6.92,
     12.82,
     16.01
+   ],
+   "cues": [
+    {
+     "at": "has them enveloped",
+     "s": 8.54
+    },
+    {
+     "at": "is leaving for the west",
+     "s": 13.7
+    }
    ]
   },
   {
@@ -200,6 +406,16 @@
     11.65,
     14.81,
     18.35
+   ],
+   "cues": [
+    {
+     "at": "Two small attacks",
+     "s": 14.78
+    },
+    {
+     "at": "Luftwaffe begins bombing",
+     "s": 19.02
+    }
    ]
   },
   {
@@ -209,6 +425,12 @@
     0,
     1.91,
     5.05
+   ],
+   "cues": [
+    {
+     "at": "pathfinders jump",
+     "s": 8.4
+    }
    ]
   },
   {
@@ -219,6 +441,16 @@
     1.31,
     4.55,
     9.59
+   ],
+   "cues": [
+    {
+     "at": "see the planes coming in",
+     "s": 2.79
+    },
+    {
+     "at": "drop a hundred",
+     "s": 6.14
+    }
    ]
   },
   {
@@ -229,6 +461,24 @@
     2.42,
     5.3,
     11.13
+   ],
+   "cues": [
+    {
+     "at": "assaults the village",
+     "s": 6.8
+    },
+    {
+     "at": "churning in the mud",
+     "s": 8.68
+    },
+    {
+     "at": "Assault guns counterattack",
+     "s": 11.16
+    },
+    {
+     "at": "is thrown back",
+     "s": 14.26
+    }
    ]
   },
   {
@@ -240,6 +490,32 @@
     5.95,
     10.81,
     16.53
+   ],
+   "cues": [
+    {
+     "at": "Tanks and snow-suited infantry",
+     "s": 3.24
+    },
+    {
+     "at": "is surrounded",
+     "s": 7.38
+    },
+    {
+     "at": "Germans are in the south end",
+     "s": 11.6
+    },
+    {
+     "at": "come up the Arlon road",
+     "s": 14.92
+    },
+    {
+     "at": "knock out the lead German tank",
+     "s": 17.99
+    },
+    {
+     "at": "close the gap",
+     "s": 21.95
+    }
    ]
   },
   {
@@ -252,6 +528,20 @@
     11.21,
     14.02,
     18.91
+   ],
+   "cues": [
+    {
+     "at": "comes an intense shelling",
+     "s": 12.67
+    },
+    {
+     "at": "two German battalions",
+     "s": 15.47
+    },
+    {
+     "at": "fight house to house",
+     "s": 19.22
+    }
    ]
   },
   {
@@ -266,6 +556,28 @@
     30.97,
     32.66,
     35.09
+   ],
+   "cues": [
+    {
+     "at": "break through",
+     "s": 9.12
+    },
+    {
+     "at": "seven north toward Rolley",
+     "s": 12.83
+    },
+    {
+     "at": "Two hidden tank destroyers",
+     "s": 21.62
+    },
+    {
+     "at": "fire over open sights",
+     "s": 26.23
+    },
+    {
+     "at": "it is over",
+     "s": 31.61
+    }
    ]
   },
   {
@@ -288,6 +600,16 @@
     16.07,
     19.33,
     22.98
+   ],
+   "cues": [
+    {
+     "at": "ten volleys",
+     "s": 6.03
+    },
+    {
+     "at": "drives the first vehicle",
+     "s": 10.68
+    }
    ]
   }
  ]

@@ -464,8 +464,8 @@ for id in ("t741dd", "t741a", "t743b", "t743c", "t743a"):
 for id, dx in (("t743b", 0), ("t743c", 120)):
     move(id, "17:00", along(SEA_WALL, last(id), D1[0]) + D1 + [off(VIERVILLE, 150 + dx, 60)], h=200, kmh=6)
 move("t741a", "17:00", along(SHINGLE, last("t741a"), E1[0]) + E1 + [(650, -900)], h=230, kmh=6)
-move("t741dd", "17:10", along(SHINGLE, last("t741dd"), E1[0]) + E1 + [(150, -880)], h=260, kmh=6)
-fire("t741dd", "19:30", "21:30")
+move("t741dd", "17:02", along(SHINGLE, last("t741dd"), E1[0]) + E1 + [(150, -880)], h=260, kmh=6)
+fire("t741dd", "17:25", "21:30")
 move("t743a", "17:20", along(SHINGLE, last("t743a"), E1[0]) + E1[:4], h=200, kmh=6)
 land("t745b", "16:30", off(BOUNDS[5], 700, -170), craft=0)
 cross("t745b", "16:31", "16:50"); move("t745b", "19:00", along(SHINGLE, last("t745b"), F1[0]) + F1[:7], h=200, kmh=4)
@@ -479,7 +479,7 @@ for id, (p, w) in STATIONS.items():  # on station each lies along the shore, its
     st = to_line(p, w); appear(id, START, st, ALONG)
     fire(id, "05:50", "06:27"); at(id, "08:00", state="firing")
     if id in ("dd_carmick", "dd_doyle"):  # in and out bow first, lying along the shore again at each end
-        close = to_line(p, 900); go(id, "10:00", "10:06", [close], h=ALONG, state="firing", moving="firing")
+        close = to_line(p, 900); go(id, "10:31", "10:35", [close], h=ALONG, state="firing", moving="firing")
         go(id, "11:00", "11:06", [st], h=ALONG, state="firing", moving="firing")
     at(id, "14:00", state="line")
 AFLOAT = {id: END for id in STATIONS} | {"t741dd": "06:29"}
@@ -497,9 +497,9 @@ wade("a116", "06:37")
 for id in ("setf116", "setf16"): cross(id, "06:36", "07:15")
 # C Company of the 2nd Rangers on Charlie at H+15: about 30 of 64 cross the sand, and go up the cliff 300 yards west;
 # all are up by 07:30 and fight on the cliff top into the afternoon [OBH ch. 3, 4].
-land("rgr2c", "06:45", TD['rgr2c'], craft=2); lose("rgr2c", "06:45", "07:00", 35); cross("rgr2c", "06:46", "07:00")
+land("rgr2c", "06:45", TD['rgr2c'], craft=2); lose("rgr2c", "06:45", "07:00", 35); cross("rgr2c", "06:46", "06:51")
 CLIFF = to_line(off(TD['rgr2c'], -220, 165), -70)
-go("rgr2c", "07:00", "07:30", [CLIFF], h=heading(CLIFF, P['wn73']), moving="column"); fire("rgr2c", "07:35", "14:00")
+go("rgr2c", "06:52", "07:30", [CLIFF], h=heading(CLIFF, P['wn73']), moving="column"); fire("rgr2c", "07:35", "14:00")
 
 # ---- the second group of waves, 07:00 to 07:40 ----
 land("d116", "07:00", TD['d116']); land("b116", "07:00", TD['b116']); land("h116", "07:00", TD['h116'])
@@ -528,11 +528,11 @@ go("rgr5", "08:10", "09:00", [off(DW_TOP, -150, 40)], h=230); go("rgr5a", "08:12
 go("rgr2a", "08:00", "08:30", [to_line(last("rgr2a"), -280)], h=210); go("rgr2b", "08:01", "08:30", [to_line(last("rgr2b"), -280)], h=210)
 move("g116", "07:30", along(SEA_WALL, last("g116"), shore(off(TD['c116'], 120, -40))), h=30, state="line", kmh=1.5)  # G's remnants reach Dog White about 08:30
 go("g116", "08:35", "09:25", [off(DW_TOP, 160, 120)], h=180)
-for id, dx in (("c116", 0), ("cmd116", 60), ("rgr5", -120), ("rgr2a", -200), ("rgr2b", -260)):  # Vierville by 11:00 [OBH ch. 5; HAR]
-    go(id, "10:00", "10:55", along(COAST_RD, last(id), VIERVILLE)[1:] + [off(VIERVILLE, dx, 40 if dx else -40)], h=250)
+for id, dx, t1 in (("c116", 0, "10:54"), ("cmd116", 60, "10:55"), ("rgr5", -120, "10:52"), ("rgr2a", -200, "10:50"), ("rgr2b", -260, "10:51")):  # Vierville by 11:00 [OBH ch. 5; HAR]
+    go(id, "10:37", t1, along(COAST_RD, last(id), VIERVILLE)[1:] + [off(VIERVILLE, dx, 40 if dx else -40)], h=250)
 # C/116 and B Company of the 5th Rangers go west on the coast road before noon; the Rangers' attempt south is given up
 # at 14:00; the main Ranger force is on the coast road west of Vierville at 17:00 [OBH ch. 5]
-go("c116", "11:00", "11:50", along(COAST_RD, VIERVILLE, (-2900, 800))[1:], h=270, state="firing"); at("c116", "12:30", state="line")
+go("c116", "11:56", "12:40", along(COAST_RD, VIERVILLE, (-2900, 800))[1:], h=270, state="firing"); at("c116", "13:20", state="line")
 go("rgr5", "12:00", "12:50", [(-2250, 250)], h=200, state="firing"); go("rgr5", "14:00", "14:40", [(-2550, 700)], h=230)
 go("rgr5", "16:20", "17:00", along(COAST_RD, (-2550, 700), (-2750, 780))[1:], h=260)
 for id, p in (("c116", off(MAPIX['vgroup'], -80, 60)), ("rgr5", off(MAPIX['vgroup'], 60, -60)), ("rgr2a", off(MAPIX['vgroup'], 140, 60)), ("rgr2b", off(MAPIX['vgroup'], -160, -40))):
@@ -563,13 +563,13 @@ lose("k116", "08:30", "09:00", 18)
 # 09:30 and on the highway at 13:00 [OBH ch. 4, 5] ----
 G_TOP = to_line(off(TD['g16'], -40, -40), -320)
 go("g16", "07:31", "08:30", [G_TOP], h=200, moving="column")
-go("g16", "09:30", "12:05", [(1650, -1200), COLLEVILLE_W], h=120); fire("g16", "12:06", "14:00")
+go("g16", "09:30", "12:32", [(1650, -1200), COLLEVILLE_W], h=120); fire("g16", "12:33", "14:30")
 go("g16", "20:00", "20:40", [off(MAPIX['bn2_16'], -80, 40)], h=150)
 go("spalding", "07:45", "08:45", [to_line(off(last("spalding"), -60, 0), -300)], h=230, moving="column")
-go("spalding", "09:00", "09:50", [off(P['wn64'], 80, -170)], h=330); fire("spalding", "09:51", "10:00")
+go("spalding", "09:00", "10:01", [off(P['wn64'], 80, -170)], h=330); fire("spalding", "10:02", "10:06")
 go("spalding", "13:00", "15:00", [(1400, -1400), off(MAPIX['bn2_16'], 100, 120)], h=150)
 for id, dx in (("a16", -120), ("b16", 0), ("c16", 120), ("d16", 60)):
-    go(id, "08:30", "09:30", [to_line(off(last(id), 0, 0), -330)], h=210, moving="column")
+    go(id, "08:30", "09:28", [to_line(off(last(id), 0, 0), -330)], h=210, moving="column")
 lose("a16", "08:30", "09:30", 48)
 go("b16", "11:30", "13:00", [(900, -1250)], h=200); go("c16", "11:30", "13:00", [(1150, -1400)], h=200)
 go("a16", "12:00", "13:30", [(1000, -1650)], h=190); go("d16", "12:00", "13:30", [(1250, -1600)], h=190)
@@ -583,7 +583,7 @@ go("cmd16", "09:00", "09:30", [to_line(last("cmd16"), -120)], h=200); go("cmd16"
 
 # ---- 3rd Battalion, 16th: L Company up F-1 against WN 60, which falls at 09:00 with 31 prisoners; the battalion holds
 # le Grand Hameau at night with about 100 men [OBH ch. 4; HAR; Map IX] ----
-go("l16", "07:45", "08:45", [to_line(off(P['wn60'], 150, 150), -40)], h=230, moving="column"); fire("l16", "08:46", "09:00")
+go("l16", "07:45", "08:45", [to_line(off(P['wn60'], 150, 150), -40)], h=230, moving="column"); fire("l16", "08:46", "09:03")
 go("l16", "10:00", "12:30", [(3200, -1900)], h=180); go("l16", "18:00", "21:00", [off(P['hameau'], -80, 60)], h=120)
 lose("l16", "12:30", "21:00", 25)
 for id, dx in (("k16", -100), ("m16", 0), ("i16", 110)):
@@ -603,7 +603,7 @@ fire("fa7", "16:15", "18:00"); fire("fa62", "17:00", "19:00")
 move("fa58", "18:00", along(SHINGLE, last("fa58"), E1[0]) + E1 + [(250, -950)], h=200, kmh=5); fire("fa58", "19:30", "21:30")
 # 2nd Battalion, 18th, lands shortly after 10:00, is off the beach before noon and at Colleville at 15:00 [OBH ch. 4, 5]
 land("r18_2", "10:15", off(P['ruquet'], 200, 30), craft=6); cross("r18_2", "10:16", "10:30")
-go("r18_2", "10:45", "11:50", [to_line(off(last("r18_2"), 100, 0), -400)], h=200); go("r18_2", "13:30", "15:00", [(1350, -1500), (1500, -2350)], h=150)
+go("r18_2", "10:45", "11:45", [to_line(off(last("r18_2"), 100, 0), -400)], h=200); go("r18_2", "13:30", "15:00", [(1350, -1500), (1500, -2350)], h=150)
 go("r18_2", "18:00", "20:00", [MAPIX['bn2_18']], h=150)
 # the 115th lands together on Easy Red near E-1 just before noon and is inland by nearly 14:00; 2/115 fights in
 # St-Laurent till dusk; 3/115 is on a strongpoint at D-3 in the evening [OBH ch. 4, 5; G3]
@@ -633,10 +633,10 @@ for k, t1 in (("wn74", "09:50"), ("wn73", "13:00"), ("wn72", "13:00"), ("wn71", 
     fire(k, "06:45" if k == "wn74" else "06:30", t1)
 fire("wn66", "19:00", "21:00"); fire("wn68", "19:00", "21:00")
 at("wn61", "09:05", state="surrender")  # reported lost [WP]
-fire("wn60", "06:30", "09:00", state="surrender"); lose("wn60", "08:46", "09:00", 9)  # 31 prisoners
-fire("wn64", "06:30", "10:00", state="surrender"); lose("wn64", "09:51", "10:00", 4)  # 21 prisoners
-fire("wn65", "06:30", "11:30", state="surrender"); lose("wn65", "10:00", "11:30", 5)  # 20 prisoners
-fire("wn63", "12:05", "14:00"); fire("wn69", "14:30", "21:50")
+fire("wn60", "06:30", "09:03", state="surrender"); lose("wn60", "08:49", "09:03", 9)  # 31 prisoners
+fire("wn64", "06:30", "10:06", state="surrender"); lose("wn64", "10:02", "10:06", 4)  # 21 prisoners
+fire("wn65", "06:30", "11:32", state="surrender"); lose("wn65", "10:00", "11:32", 5)  # 20 prisoners
+fire("wn63", "12:33", "14:30"); fire("wn69", "14:30", "21:50")
 # the 352nd Artillery Regiment's four batteries behind the bluffs (places not found) [the note]
 for id, p in (("art1", (-2600, -3500)), ("art2", (-700, -3900)), ("art3", (1300, -3400)), ("art4", (3200, -3700))):
     appear(id, START, p, 20); fire(id, "06:30", "18:00")
@@ -646,7 +646,7 @@ appear("res916", START, off(P['formigny'], 0, 80), 20)
 go("res916", "08:30", "09:30", along(FORMIGNY_RD, P['formigny'], (-2100, -1300))[1:] + [(-600, -900)], h=70)
 fire("res916", "15:00", "21:50"); go("res916", "22:10", "23:30", [(-1250, -2600)], h=200, moving="retreat")
 appear("ii915", "11:00", (4900, -4300), 300, state="column")
-go("ii915", "11:01", "12:50", [(3800, -3500), (2700, -2600)], h=290); go("ii915", "13:10", "13:30", [(2250, -2350)], h=290, state="firing", moving="charge")
+go("ii915", "11:01", "12:50", [(3800, -3500), (2700, -2600)], h=290); go("ii915", "13:06", "13:14", [(2250, -2350)], h=290, state="firing", moving="charge")
 at("ii915", "14:00", h=120, state="retreat"); go("ii915", "14:01", "15:30", [(3400, -3800)], h=150, state="line", moving="retreat")
 appear("eng352", "19:00", (900, -4900), 0, state="column"); go("eng352", "19:01", "20:30", [(900, -3400)], h=0)
 
@@ -694,7 +694,7 @@ assert strength("e16", "08:00") == 50 and strength("g16", "08:00") == 123 and st
 assert strength("l16", "08:30") == 125 and strength("l16", "23:00") == 100, "L/16 reduced to 125; about 100 at le Grand Hameau"
 assert strength("rgr2c", "07:10") == 29 and strength("rgr2a", "07:45") == 35 and strength("rgr2b", "07:45") == 27, "the Rangers who crossed"
 assert strength("t741dd", "06:30") == 5 and strength("t743b", "07:00") == 8, "five DD tanks ashore; eight of B/743"
-assert strength("wn60", "09:00") == 31 and strength("wn64", "10:00") == 21 and strength("wn65", "11:30") == 20, "the prisoners"
+assert strength("wn60", "09:03") == 31 and strength("wn64", "10:06") == 21 and strength("wn65", "11:32") == 20, "the prisoners"
 assert round(strength("setf116", "07:30") / 492, 2) == 0.59, "the engineers' 41%"
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
@@ -783,7 +783,66 @@ NARRATION = {
     "Night": "Sunset, five past ten, under a full moon. At midnight the beachhead is hardly more than a mile and a half deep. Some thirty-four thousand men are ashore. Fifth Corps has lost between two and three thousand, killed, wounded and missing. This morning the observers on the bluff judged the landing stopped. Tonight Fifth Corps is ashore on Omaha Beach.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. To keep the map to the narrator, reconstructed hours were
+# moved (see sources, "Placed by inference"): C Company of the 2nd Rangers starts up the cliff at 6.52, Spalding's
+# section reaches WN 64 at 10.01 and takes it at 10.06, the two destroyers close in from 10.31 to 10.35, the march to
+# Vierville starts at 10.37, the 18th's 2nd Battalion is up the bluff at 11.45, C/116 sets off west at 11.56, G/16 is in
+# Colleville at 12.32, II./915's attack runs from 13.06 to 13.14, and the 741st's tanks go up E-1 from 17.02 and fire on
+# St-Laurent from 17.25. "About" times were kept within minutes: WN 60 falls at 9.03, WN 65 at 11.32, and the 1st
+# Battalion, 16th, is at the crest by 9.28.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+W2 = "ww2/"
+CUES = {
+    "The DD tanks": [cue("swimming tanks are launched", "05:41", "t741dd", "line"), cue("Twenty-seven founder", "05:45", "t741dd", "line")],
+    "The bombardment": [cue("fires about six hundred heavy rounds", "05:50:15", "dd_frankford", "firing", sound="the fleet's heavy guns firing", take=W2 + "heavy-12.m4a"),
+                        cue("Liberators come over", sound="Liberators passing high overhead", take=W2 + "transport-9.m4a"),
+                        cue("bomb about three miles inland", sound="bombs bursting three miles inland", take=W2 + "field-3.m4a")],
+    "H-Hour": [cue("The tanks come in", "06:30:40", "t743a", "line", sound="Shermans coming ashore", take=W2 + "engine-3.m4a"),
+               cue("first wave", "06:31", "f116", "line"), cue("engineers' sixteen assault teams", "06:35", "setf116", "line")],
+    "Dog Green": [cue("grounds thirty yards short", "06:37", "a116", "line"),
+                  cue("fire down the sand", "06:40", "wn72", "firing", sound="MG 42s firing down the beach", take=W2 + "mg-6.m4a"),
+                  cue("out of action", "06:43", "a116", "line")],
+    "Charlie": [cue("comes in", "06:46", "rgr2c", "line"), cue("go up the cliff", "06:52", "rgr2c", "column")],
+    "The tide in the obstacles": [cue("blown six complete gaps", sound="demolition charges blowing gaps in the obstacles", take="common/blast-5.m4a")],
+    "Pointe du Hoc": [cue("re-forms under the sea wall", "07:20", "c116", "line")],
+    "Cota on Dog White": [cue("land near les Moulins", "07:31", "cmd116", "line"), cue("land on Dog Green", "07:35", "rgr2a", "line")],
+    "The beach stopped": [cue("craft are hit", sound="shells bursting on the landing craft", take=W2 + "heavy-5.m4a"),
+                          cue("cross the road", "08:10", "rgr5", "column"),
+                          cue("begin to engage", "08:12", "dd_harding", "firing", sound="a destroyer's five-inch guns", take=W2 + "heavy-11.m4a")],
+    "Up the bluff": [cue("go off Dog White", "08:31", "rgr5", "column"), cue("the remnants of another company", "08:35", "g116", "column"),
+                     cue("works up the slope", "08:45", "i116", "column"), cue("is on the bluff top", "08:48", "g16", "line"),
+                     cue("climb the bluffs between them", "08:52", "k116", "column")],
+    "F-1 falls": [cue("subdues strongpoint sixty", "09:03", "wn60", "surrender", sound="L Company's rifles and machine guns on the strongpoint", take=W2 + "volley-24.m4a"),
+                  cue("reported lost", "09:05", "wn61", "surrender"), cue("is at the crest", "09:28", "b16", "line")],
+    "Spalding": [cue("comes on strongpoint sixty-four", "10:01", "spalding", "line"), cue("takes twenty-one prisoners", "10:06", "wn64", "surrender"),
+                 cue("engineers bulldoze", "10:10", "eng149", "line", sound="a bulldozer cutting a gap through the dunes")],
+    "The destroyers close in": [cue("close to within", "10:32", "dd_carmick", "firing"),
+                                cue("fire on the strongpoints", "10:36", "dd_doyle", "firing", sound="two destroyers' guns at a thousand yards", take=W2 + "heavy-3.m4a"),
+                                cue("starts the units moving inland", "10:38", "c116", "column"), cue("enters Vierville", "10:50", "rgr2a", "line")],
+    "High water": [cue("Vierville is clear", "11:03", "c116", "line"),
+                   cue("two are knocked out", sound="German anti-tank guns hitting two tanks in the draw", take=W2 + "gun-18.m4a"),
+                   cue("is still firing", "11:14", "wn62", "firing", sound="WN 62's guns firing", take=W2 + "gun-19.m4a")],
+    "E-1 opens": [cue("pillbox surrenders", "11:32", "wn65", "surrender"), cue("is off the beach", "11:45", "r18_2", "line"),
+                  cue("land together", "11:50", "r115_2", "line"), cue("set off along the coast road", "11:57", "c116", "column")],
+    "Colleville": [cue("gets into the west edge", "12:32", "g16", "line"),
+                   cue("fights on the defensive", "12:40", "g16", "firing", sound="G Company's rifles and machine guns in the village", take=W2 + "volley-22.m4a"),
+                   cue("come up in the early afternoon", "13:06", "ii915", "charge"),
+                   cue("stopped", "13:14", "ii915", "firing", sound="the German battalion's machine guns", take=W2 + "mg-14.m4a")],
+    "The 18th at Colleville": [cue("reaches Colleville", "15:00", "r18_2", "line"),
+                               cue("is fighting for the village", "15:15", "r115_2", "firing", sound="MG 42s in the streets of St-Laurent", take=W2 + "mg-8.m4a")],
+    "The exits open": [cue("Vierville draw is open", "17:01", "t743b", "column", sound="Shermans driving up the draw", take=W2 + "engine-2.m4a"),
+                       cue("Tanks go inland", "17:10", "t741dd", "column"), cue("four attack Saint-Laurent", "17:25", "t741dd", "firing"),
+                       cue("first howitzers ashore", "17:30", "fa7", "firing", sound="105 mm howitzers firing", take=W2 + "gun-4.m4a")],
+    "The 26th lands": [cue("comes in at Easy Three", "19:40", "r26_2", "line"),
+                       cue("fights on until dusk", "20:00", "r115_2", "firing", sound="rifle fire in St-Laurent", take=W2 + "volley-23.m4a")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

@@ -223,25 +223,25 @@ place("jpick", (-300, -1450), 10, "hidden")
 # hour round each move: a long stand in the `firing` state would hold the time-lapse for hours.
 appear("tk12", D(12, "07:44"), (-150, 1450), 170)
 go("tk12", D(12, "07:45"), D(12, "08:07"), [off(LINE, -30, -20)], 170)
-go("g22", D(12, "08:07"), D(12, "08:50"), [off(SL, -20, 560)], 160, state="skirmish", moving="line")
+go("g22", D(12, "08:07"), D(12, "08:35"), [off(SL, -20, 560)], 160, state="skirmish", moving="line")
 go("ef22", D(12, "08:07"), D(12, "09:00"), [off(SL, -180, 560)], 170, state="skirmish", moving="line")
-go("tk12", D(12, "08:08"), D(12, "08:50"), [off(SL, 40, 540)], 160, state="firing")
-for t in ("09:00", "09:05", "09:10"): lose("tk12", D(12, t), 1)  # "three tanks were quickly knocked out"
+go("tk12", D(12, "08:08"), D(12, "08:35"), [off(SL, 40, 540)], 160, state="firing")
+for t in ("08:36", "08:38", "08:40"): lose("tk12", D(12, t), 1)  # "three tanks were quickly knocked out"
 lose("g22", D(12, "09:15"), 25); at("g22", D(12, "09:20"), state="line"); at("tk12", D(12, "09:20"), state="line")
 at("ef22", D(12, "09:30"), state="line")
 go("g22", D(12, "13:20"), D(12, "14:00"), [P['g14']], 160, moving="line")
 go("tk12", D(12, "13:20"), D(12, "14:00"), [off(P['g14'], 60, -20)], 160)
-go("g22", D(12, "15:00"), D(12, "15:25"), [FOOT], 175, state="firing", moving="line")
-go("tk12", D(12, "15:00"), D(12, "15:25"), [off(SL, 40, 170)], 175, state="firing")
-go("g22", D(12, "15:25"), D(12, "15:30"), [off(CREST, 0, 15)], 175, state="firing", moving="charge")
-lose("tk12", D(12, "15:33"), 1); lose("tk12", D(12, "15:37"), 1)  # two lost to mines
+go("g22", D(12, "14:15"), D(12, "14:25"), [FOOT], 175, state="firing", moving="line")
+go("tk12", D(12, "14:15"), D(12, "14:25"), [off(SL, 40, 170)], 175, state="firing")
+go("g22", D(12, "14:25"), D(12, "14:27"), [off(CREST, 0, 15)], 175, state="firing", moving="charge")
+lose("tk12", D(12, "14:30"), 1); lose("tk12", D(12, "14:34"), 1)  # two lost to mines
 # the Japanese who "fled from their positions" when G reached the hill: out of the reverse slope and off to the Horseshoe
-keys("jsl", [K(D(12, "15:31"), off(SL, 0, -45), h=200, state="retreat")])
-go("jsl", D(12, "15:32"), D(12, "15:39"), [off(HS, 20, 40)], 200, state="retreat", moving="retreat")
-hide("jsl", D(12, "15:40"))
-lose("g22", D(12, "15:44"), 60)
-go("g22", D(12, "15:45"), D(12, "15:50"), [FOOT], 175, state="line", moving="retreat")
-at("tk12", D(12, "15:50"), state="line")
+keys("jsl", [K(D(12, "14:28"), off(SL, 0, -45), h=200, state="retreat")])
+go("jsl", D(12, "14:29"), D(12, "14:36"), [off(HS, 20, 40)], 200, state="retreat", moving="retreat")
+hide("jsl", D(12, "14:37"))
+lose("g22", D(12, "14:44"), 60)
+go("g22", D(12, "14:45"), D(12, "14:50"), [FOOT], 175, state="line", moving="retreat")
+at("tk12", D(12, "14:50"), state="line")
 lose("g22", D(12, "17:00"), 40)
 go("g22", D(12, "19:00"), D(12, "19:20"), [P['line13']], 170, moving="retreat", strength=75)
 go("tk12", D(12, "18:40"), D(12, "19:10"), [(-150, 1450)], 0)
@@ -250,11 +250,14 @@ go("ef22", D(12, "19:30"), D(12, "20:00"), [off(P['line13'], -240, 15)], 170)
 
 # Sunday 13 May. 3/29 comes in east of the 22nd in the morning. The attack set for 7:30 goes at 11:15: E and F go
 # forward toward the hill and are thrown back by late afternoon, short of the summit. No one reaches the top.
-appear("b329", D(13, "07:58"), off(P['e29'], 50, 1150), 190, "column")
-go("b329", D(13, "08:00"), D(13, "08:40"), [P['e29']], 200)
-go("ef22", D(13, "11:15"), D(13, "12:00"), [off(SL, -60, 170)], 175, state="firing", moving="line")
-at("ef22", D(13, "12:30"), state="line")
-lose("ef22", D(13, "15:00"), 40)
+appear("b329", D(13, "08:01"), off(P['e29'], 50, 1150), 190, "column")
+go("b329", D(13, "08:03"), D(13, "08:40"), [P['e29']], 200)
+go("ef22", D(13, "11:15"), D(13, "11:30"), [off(SL, -60, 170)], 175, state="firing", moving="line")
+lose("ef22", D(13, "11:39"), 20)  # E is forced back; F, which waited for the 29th, attacks in the afternoon and is driven back by late afternoon
+go("ef22", D(13, "11:40"), D(13, "11:45"), [off(SL, -110, 240)], 175, moving="retreat")
+at("ef22", D(13, "12:00"), state="line")
+go("ef22", D(13, "15:00"), D(13, "15:10"), [off(SL, -60, 170)], 175, state="firing", moving="charge")
+lose("ef22", D(13, "15:29"), 20)
 go("ef22", D(13, "15:30"), D(13, "16:00"), [off(P['line13'], -240, 15)], 170, moving="retreat")
 
 # Monday 14 May. At 7:30 E and F go forward; F takes a foothold on the high ground north of the hill, past three tanks
@@ -262,15 +265,15 @@ go("ef22", D(13, "15:30"), D(13, "16:00"), [off(P['line13'], -240, 15)], 170, mo
 # attached at 15:45 and 1/29 comes into the line east of 3/29 at about 16:30. At 17:22 F, with G, attacks behind tanks
 # and smoke and is thrown back. At 19:30 Courtney has some forty survivors of F and G at the foot; at 23:00 they storm up
 # to the west hump. He is killed soon after midnight; about fifteen are left at dawn.
-go("ef22", D(14, "07:30"), D(14, "08:30"), [P['f14']], 175, state="skirmish", moving="line")
-go("g22", D(14, "07:30"), D(14, "08:30"), [off(SL, -60, 110)], 175, state="skirmish", moving="line")
+go("ef22", D(14, "07:30"), D(14, "08:20"), [P['f14']], 175, state="skirmish", moving="line")
+go("g22", D(14, "07:30"), D(14, "08:20"), [off(SL, -60, 110)], 175, state="skirmish", moving="line")
 appear("tk12", D(14, "07:20"), (-150, 1450), 170)
 go("tk12", D(14, "07:22"), D(14, "07:45"), [off(SL, -120, 300)], 175)
-go("tk12", D(14, "07:45"), D(14, "08:30"), [off(P['f14'], 40, 80)], 175, state="firing")
-for t in ("08:36", "08:41", "08:46"): lose("tk12", D(14, t), 1)  # three burned by 47 mm guns
-at("tk12", D(14, "08:50"), state="line")
-at("ef22", D(14, "08:50"), state="line"); at("g22", D(14, "08:50"), state="line")
-lose("ef22", D(14, "09:30"), 40)
+go("tk12", D(14, "07:45"), D(14, "08:20"), [off(P['f14'], 40, 80)], 175, state="firing")
+for t in ("08:30", "08:33", "08:36"): lose("tk12", D(14, t), 1)  # three burned by 47 mm guns
+at("tk12", D(14, "08:40"), state="line")
+at("ef22", D(14, "08:40"), state="line"); at("g22", D(14, "08:40"), state="line")
+lose("ef22", D(14, "08:52"), 40)
 go("tk12", D(14, "09:30"), D(14, "09:50"), [(-150, 1450)], 0)
 hide("tk12", D(14, "09:51"))
 go("b122", D(14, "12:00"), D(14, "12:30"), [off(SL, -330, 300)], 175, moving="line")  # 1/22 advances at 12:00, on 2/22's right
@@ -291,7 +294,7 @@ go("tk12", D(14, "18:30"), D(14, "18:55"), [(-150, 1450)], 0)
 hide("tk12", D(14, "18:56"))
 hide("g22", D(14, "19:29"))  # its survivors are drawn in Courtney's group from 19:30
 appear("courtney", D(14, "19:29"), off(SL, -60, 110), 200)
-go("courtney", D(14, "23:00"), D(14, "23:12"), [HUMP], 180, state="firing", moving="charge")
+go("courtney", D(14, "23:00"), D(14, "23:06"), [HUMP], 180, state="firing", moving="charge")
 at("courtney", D(14, "23:40"), state="line")
 lose("courtney", D(15, "00:15"), 12); lose("courtney", D(15, "02:00"), 8); lose("courtney", D(15, "04:30"), 5)
 
@@ -331,9 +334,9 @@ go("i322", D(15, "15:30"), D(15, "16:15"), [off(SL, -170, 60)], 175)
 go("b322", D(15, "15:30"), D(15, "16:15"), [off(SL, -280, 80)], 175)
 hide("k322", D(15, "16:15"))  # back with the 3rd Battalion
 lose("b329", D(15, "17:00"), 80); lose("b129", D(15, "17:00"), 60)
-appear("jpick", D(15, "22:56"), (-300, -1450), 10, "column")
-go("jpick", D(15, "22:58"), D(15, "23:35"), [off(P['asato'], -200, -150), off(HS, 30, 60)], 20)
-hide("jpick", D(15, "23:36"))
+appear("jpick", D(15, "23:01"), (-300, -1450), 10, "column")
+go("jpick", D(15, "23:03"), D(15, "23:40"), [off(P['asato'], -200, -150), off(HS, 30, 60)], 20)
+hide("jpick", D(15, "23:41"))
 
 # Wednesday 16 May. At 8:00 five companies attack: 3/22 is stopped at its 8:30 jump-off, 1/29's attack with tanks is
 # driven back, and 3/29 reaches Half Moon's north slope and is pulled back. At 15:00 I Company and its tanks go out; by
@@ -341,38 +344,37 @@ hide("jpick", D(15, "23:36"))
 # Fire from both flanks forces I Company down by about 17:50. After dark Sugar Loaf passes to the 29th: 2/29 comes up
 # east of the hill and 1/22 sidesteps west.
 go("b129", D(16, "08:00"), D(16, "08:30"), [off(P['b129'], 0, -160)], 200, state="firing", moving="line")
-go("b329", D(16, "08:00"), D(16, "08:30"), [P['hmn']], 160, state="firing", moving="line")
-at("b329", D(16, "08:50"), state="line")
+go("b329", D(16, "08:32"), D(16, "08:42"), [P['hmn']], 160, state="firing", moving="line")
 at("b322", D(16, "08:30"), state="firing"); at("b322", D(16, "09:00"), state="line")
 lose("b129", D(16, "08:40"), 60)
 go("b129", D(16, "08:45"), D(16, "09:05"), [P['b129']], 200, moving="retreat")
-lose("b329", D(16, "09:00"), 80)
+lose("b329", D(16, "08:50"), 80)
 go("b329", D(16, "09:00"), D(16, "09:25"), [P['e29']], 160, moving="retreat")
 for id, edge, start in (("tkw", (-300, 1450), off(SL, -120, 360)), ("tke", (200, 1450), off(SL, 60, 360))):
     appear(id, D(16, "14:40"), edge, 180)
     go(id, D(16, "14:41"), D(16, "14:58"), [start], 175)
-go("i322", D(16, "15:00"), D(16, "15:40"), [FOOT], 175, moving="line")
-go("tkw", D(16, "15:00"), D(16, "15:30"), [off(WFLANK, 0, 120)], 150, state="firing")
-go("tke", D(16, "15:00"), D(16, "15:20"), [off(EFLANK, 0, 120)], 210, state="firing")
-lose("tke", D(16, "15:25"), 1)  # the minefield
+go("i322", D(16, "15:00"), D(16, "15:18"), [FOOT], 175, moving="line")
+go("tkw", D(16, "15:20"), D(16, "15:38"), [off(WFLANK, 0, 120)], 150, state="firing")
+go("tke", D(16, "15:20"), D(16, "15:30"), [off(EFLANK, 0, 120)], 210, state="firing")
+lose("tke", D(16, "15:32"), 1)  # the minefield
 for id, edge in (("tkw", (-300, 1450)), ("tke", (200, 1450))):
-    go(id, D(16, "15:35"), D(16, "16:00"), [off(edge, 0, -800), edge], 0, moving="retreat")
-    hide(id, D(16, "16:01"))
+    go(id, D(16, "15:50"), D(16, "16:15"), [off(edge, 0, -800), edge], 0, moving="retreat")
+    hide(id, D(16, "16:16"))
 go("i322", D(16, "16:40"), D(16, "17:10"), [off(CREST, 0, 15)], 175, state="firing", moving="charge")
 at("i322", D(16, "17:30"), state="line")
 lose("i322", D(16, "17:40"), 60)
 go("i322", D(16, "17:50"), D(16, "18:10"), [off(SL, -170, 60)], 175, moving="retreat")
-go("b122", D(16, "21:30"), D(16, "22:00"), [off(SL, -480, 260)], 170)
+go("b122", D(16, "19:40"), D(16, "20:10"), [off(SL, -480, 260)], 170)
 for id, p in (("e229", off(SL, 300, 200)), ("d229", off(SL, 350, 320)), ("f229", off(SL, 400, 450))):
-    appear(id, D(16, "21:30"), (p[0], 1450), 190, "column")
-    go(id, D(16, "21:32"), D(16, "22:02"), [p], 200)
+    appear(id, D(16, "19:44"), (p[0], 1450), 190, "column")
+    go(id, D(16, "19:46"), D(16, "20:16"), [p], 200)
 
 # Thursday 17 May. A Japanese account has the 1st Battalion 15th IMR come out at first light and take the top. At 8:55
 # the 29th attacks three abreast; E Company works round to the north-east foot of the hill. A Japanese account has the
 # Yamaguchi Battalion counterattack at noon and be cut down. From 17:00 E Company reaches the crest three times and is
 # thrown off; at 18:30 it goes up a fourth time and at 18:40 Robb orders it off. It has lost 160 men.
-keys("j151", [K(D(17, "05:40"), off(SL, 0, -80), h=0, state="charge")])
-go("j151", D(17, "05:41"), D(17, "05:50"), [off(CREST, 0, 10)], 0, state="firing", moving="charge")
+keys("j151", [K(D(17, "05:46"), off(SL, 0, -80), h=0, state="charge")])
+go("j151", D(17, "05:47"), D(17, "05:51"), [off(CREST, 0, 10)], 0, state="firing", moving="charge")
 at("j151", D(17, "06:10"), state="line")
 lose("j151", D(17, "08:50"), 60)
 go("j151", D(17, "09:00"), D(17, "09:10"), [off(SL, 0, -80)], 180, state="line", moving="retreat")
@@ -382,16 +384,16 @@ go("b329", D(17, "08:55"), D(17, "09:40"), [P['b329_17']], 180, state="firing", 
 go("b129", D(17, "08:55"), D(17, "09:50"), [P['a129']], 200, state="firing", moving="line")
 at("e229", D(17, "09:45"), state="line"); at("b329", D(17, "10:00"), state="line"); at("b129", D(17, "10:10"), state="line")
 keys("jyama", [K(D(17, "11:58"), off(SL, 95, -60), h=40, state="charge")])
-go("jyama", D(17, "11:59"), D(17, "12:08"), [off(SL, 140, 40)], 45, state="firing", moving="charge")
-at("e229", D(17, "12:08"), state="firing")
-for t, n in (("12:12", 60), ("12:18", 60), ("12:24", 60), ("12:28", 50)): lose("jyama", D(17, t), n)  # cut down over a quarter hour
-go("jyama", D(17, "12:32"), D(17, "12:45"), [off(SL, 95, -60)], 220, state="line", moving="retreat")
-hide("jyama", D(17, "12:46"))
-at("e229", D(17, "12:35"), state="line")
+go("jyama", D(17, "11:59"), D(17, "12:03"), [off(SL, 140, 40)], 45, state="firing", moving="charge")
+at("e229", D(17, "12:03"), state="firing")
+for t, n in (("12:04", 60), ("12:08", 60), ("12:12", 60), ("12:16", 50)): lose("jyama", D(17, t), n)  # cut down over a quarter hour
+go("jyama", D(17, "12:20"), D(17, "12:33"), [off(SL, 95, -60)], 220, state="line", moving="retreat")
+hide("jyama", D(17, "12:34"))
+at("e229", D(17, "12:25"), state="line")
 lose("b329", D(17, "15:00"), 60); lose("b129", D(17, "15:00"), 60)
-CLIMBS = (("17:00", "17:15"), ("17:30", "17:45"), ("18:00", "18:15"), ("18:30", "18:40"))  # three times on the crest, then the fourth
-for (up, down), n in zip(CLIMBS, (40, 40, 40, 40)):
-    go("e229", D(17, up), plus(D(17, up), 6), [off(CREST, 15, 0)], 240, state="firing", moving="charge")
+CLIMBS = (("17:00", "17:05", "17:08"), ("17:30", "17:36", "17:45"), ("18:00", "18:06", "18:15"), ("18:30", "18:36", "18:40"))  # three times on the crest, then the fourth
+for (up, top, down), n in zip(CLIMBS, (40, 40, 40, 40)):
+    go("e229", D(17, up), D(17, top), [off(CREST, 15, 0)], 240, state="firing", moving="charge")
     lose("e229", plus(D(17, down), -1), n)
     go("e229", D(17, down), plus(D(17, down), 5), [P['e17']], 240, state="line", moving="retreat")
 go("e229", D(17, "19:00"), D(17, "19:20"), [off(SL, 300, 200)], 200, moving="retreat")
@@ -403,8 +405,11 @@ for id, edge, start, flank, h in (("tkw", (-300, 1450), off(SL, -150, 330), off(
                                   ("tke", (200, 1450), off(SL, 120, 300), off(EFLANK, 10, -50), 270)):
     appear(id, D(18, "07:40"), edge, 180)
     go(id, D(18, "07:41"), D(18, "08:00"), [start], 175)
-    go(id, D(18, "08:10"), D(18, "08:50"), [off(flank, 0, 150), flank], h, state="firing")
-    for t in ("09:00", "09:15", "09:30"): lose(id, D(18, t), 1)
+    go(id, D(18, "08:01"), D(18, "08:17"), [off(flank, 0, 150)], h)
+    lose(id, D(18, "08:18"), 1)
+    go(id, D(18, "08:19"), D(18, "08:28"), [flank], h)
+    at(id, D(18, "08:33"), state="firing")
+    for t in ("08:40", "08:50"): lose(id, D(18, t), 1)
     at(id, D(18, "09:40"), state="line")
 go("d229", D(18, "08:30"), D(18, "09:10"), [off(SL, 170, 100)], 230, moving="line")
 go("d229", D(18, "09:25"), D(18, "09:40"), [off(SL, 80, -10)], 250, moving="line")
@@ -519,9 +524,99 @@ NARRATION = {
     "Tanks on both flanks": "Friday, the eighteenth. Through mines and accurate antitank fire, at a cost of six tanks, a company of Shermans reaches positions on each flank of Sugar Loaf. From there they can fire into the reverse slopes.",
     "Dog Company": "Nine forty-six. Captain Howard Mabie's D Company works round both sides of the hill with the tanks, reaches the top, and holds it. Mortar fire from the Horseshoe falls on Sugar Loaf, and by about one the company is dug in. Since the eleventh of May, the Sixth Marine Division has had two thousand six hundred and sixty-two battle casualties. This time the Marines on top of Sugar Loaf are not thrown off.",
 }
+# Cues (ADR-0038): words of a chapter's line tied to a moment of the battle, a sound, or both, in the order they are
+# spoken. `at` is the words; the cue's moment is the first of them. `t` is the time of the action they name (day, then
+# clock time), a key of `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is
+# heard, and `take` is the library take that stands in for it until Dave auditions it; a sound with no take is on the
+# search list. To keep the map to the narrator, reconstructed hours were moved (see sources, "Placed by inference"): on
+# 12 May G Company and its tanks reach the hill at 8:35 and lose three tanks by 8:40, and the afternoon attack goes at
+# 14:15 and reaches the top at 14:27; on 13 May 3/29 comes in at 8:01, and E is forced back at 11:40 (F's attack
+# stays in the afternoon); on 14 May F's foothold is at 8:20, the three tanks burn by 8:36 and the forty are lost at 8:52, and Courtney is
+# on the hump at 23:06; the picked battalion comes up at 23:01 on 15 May; on 16 May 3/29 races to Half Moon at 8:32, I
+# Company is at the foot at 15:18, the tanks go round at 15:20, and the 29th takes over from 19:40; on 17 May the 1st
+# Battalion comes out at 5:46, the naval battalion is cut down from 12:04 and E Company's first climb is 17:00 to 17:08;
+# on 18 May the tanks lose their first two at 8:18 and are on the flanks at 8:28.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(*t) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "George Company": [
+        cue("jumps off", (12, "08:08"), "tk12", "column", sound="Shermans moving off", take="engine-1"),
+        cue("slowed by fire", unit="ef22", sound="Japanese machine guns at a distance", take="mg-11"),
+        cue("quickly knocked out", (12, "08:40"), "tk12", "firing", sound="a Sherman hit and blowing up", take="common/blast-5.m4a")],
+    "Sugar Loaf": [
+        cue("mortar barrage", unit="g22", sound="Japanese mortar bombs bursting", take="heavy-5"),
+        cue("goes forward", (12, "14:16"), "g22", "line", sound="Shermans moving up with the infantry", take="engine-3"),
+        cue("reach Sugar Loaf", (12, "14:27"), "g22", "firing"),
+        cue("leave their positions", (12, "14:28"), "jsl", "retreat"),
+        cue("Stebbins is shot", unit="g22", sound="a single Japanese rifle shot", take="volley-12")],
+    "Seventy-five": [
+        cue("withering crossfire", unit="g22", sound="Japanese machine guns firing from two sides", take="mg-10"),
+        cue("pulls back", (12, "19:04"), "g22", "retreat")],
+    "The 29th Marines": [cue("comes into the battle", (13, "08:04"), "b329", "column")],
+    "The delayed attack": [
+        cue("goes in late", (13, "11:18"), "ef22", "line"),
+        cue("reaches the low hill", (13, "11:30"), "ef22", "firing"),
+        cue("forced back", (13, "11:40"), "ef22", "retreat"),
+        cue("attacks", sound="Marine rifles and machine guns", take="volley-23")],
+    "Fox Company": [
+        cue("gains a foothold", (14, "08:20"), "ef22", "skirmish"),
+        cue("burning hulks", (14, "08:36"), "tk12", "firing"),
+        cue("only ten return", (14, "08:52"), "ef22", "line")],
+    "Tanks and smoke": [
+        cue("attacks Sugar Loaf", (14, "17:25"), "ef22", "charge"),
+        cue("line of tanks", (14, "17:28"), "tk12", "column", sound="a line of Shermans moving up", take="engine-2"),
+        cue("artillery smoke screen", sound="105 mm howitzers firing smoke shell", take="gun-23")],
+    "Courtney": [
+        cue("Throwing grenades", unit="courtney", sound="hand grenades bursting close"),
+        cue("storm up the hill", (14, "23:04"), "courtney", "charge"),
+        cue("dig in at the top", (14, "23:06"), "courtney", "firing")],
+    "Called off": [
+        cue("ordered off", (15, "08:02"), "courtney", "retreat"),
+        cue("goes up", (15, "08:10"), "dplt", "line"),
+        cue("new Japanese attack", (15, "08:12"), "jyama", "charge", sound="Japanese light and heavy machine guns", take="mg-9")],
+    "Eleven of sixty": [cue("draws back", (15, "11:40"), "dplt", "retreat")],
+    "Reinforcements in the dark": [cue("picked battalion", (15, "23:04"), "jpick", "column")],
+    "Five companies": [
+        cue("Five companies attack", unit="b129", sound="Marine rifles and machine guns along a wide front", take="volley-22"),
+        cue("Fire stops", (16, "08:30"), "b322", "firing", sound="Japanese machine guns", take="mg-13"),
+        cue("race to", (16, "08:38"), "b329", "line"),
+        cue("Grenades from caves", unit="b329", sound="hand grenades bursting close"),
+        cue("fire crossing", unit="b329", sound="Japanese machine guns firing from both flanks", take="mg-11"),
+        cue("sweep them", (16, "08:50"), "b329", "firing")],
+    "Item Company": [
+        cue("with its tanks", unit="tke", sound="Shermans moving out", take="engine-1"),
+        cue("reaches the hill", (16, "15:18"), "i322", "line"),
+        cue("try to go round", (16, "15:26"), "tkw", "column"),
+        cue("minefield stops them", (16, "15:32"), "tke", "firing", sound="a mine exploding under a Sherman", take="common/blast-6.m4a"),
+        cue("antitank fire keeps them off", (16, "15:38"), "tkw", "firing", sound="a Japanese 47 mm antitank gun firing")],
+    "The bitterest day": [
+        cue("boundary moves west", (16, "19:42"), "b122", "column"),
+        cue("passes to the Twenty-ninth", (16, "19:50"), "e229", "column")],
+    "First light on Hill 52": [
+        cue("comes out", (17, "05:47"), "j151", "charge"),
+        cue("secures Hill Fifty-two", (17, "05:51"), "j151", "firing")],
+    "Three battalions abreast": [
+        cue("attack with three battalions", (17, "08:58"), "b129", "line", sound="Marine rifles and machine guns, far off", take="volley-24"),
+        cue("E Company leading", (17, "09:10"), "e229", "line")],
+    "The naval battalion": [
+        cue("counterattacks", (17, "11:58"), "jyama", "charge", sound="Japanese machine guns in a counterattack", take="mg-12"),
+        cue("are killed", (17, "12:04"), "jyama", "firing")],
+    "Easy Company": [
+        cue("starts up", (17, "17:01"), "e229", "charge"),
+        cue("reaches the crest", (17, "17:05"), "e229", "firing"),
+        cue("thrown off", (17, "17:08"), "e229", "retreat", sound="Japanese mortar bombs and grenades bursting on the crest", take="heavy-6")],
+    "Tanks on both flanks": [
+        cue("mines and accurate antitank fire", unit="tkw", sound="a mine exploding under a Sherman", take="common/blast-7.m4a"),
+        cue("cost of six tanks", (18, "08:18"), "tkw"),
+        cue("reaches positions", (18, "08:28"), "tke", "line"),
+        cue("fire into the reverse slopes", (18, "08:33"), "tkw", "firing", sound="Shermans' 75 mm guns firing", take="gun-2")],
+    "Dog Company": [cue("Mortar fire from the Horseshoe", unit="d229", sound="Japanese mortar bombs bursting on the hill", take="heavy-5")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]) % 86400 + 7 * 3600; hh = [n % 12 or 12 for n in (int(s // 3600) % 24, int(s // 3600 + 1) % 24)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

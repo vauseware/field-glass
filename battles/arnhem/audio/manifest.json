@@ -13,6 +13,12 @@
     17.91,
     19.05,
     21.71
+   ],
+   "cues": [
+    {
+     "at": "The pathfinders jump",
+     "s": 18.84
+    }
    ]
   },
   {
@@ -21,6 +27,20 @@
    "marks": [
     0,
     8.47
+   ],
+   "cues": [
+    {
+     "at": "the gliders come down",
+     "s": 1.1
+    },
+    {
+     "at": "The First Border is down",
+     "s": 8.58
+    },
+    {
+     "at": "under light flak and small-arms fire",
+     "s": 11.17
+    }
    ]
   },
   {
@@ -31,6 +51,12 @@
     1.24,
     5.37,
     9.95
+   ],
+   "cues": [
+    {
+     "at": "The First Parachute Brigade jumps",
+     "s": 1.28
+    }
    ]
   },
   {
@@ -41,6 +67,20 @@
     1.16,
     3.61,
     5.99
+   ],
+   "cues": [
+    {
+     "at": "The battalions march",
+     "s": 1.27
+    },
+    {
+     "at": "Frost's Second takes the river road",
+     "s": 3.69
+    },
+    {
+     "at": "Dobie's First",
+     "s": 7.12
+    }
    ]
   },
   {
@@ -53,6 +93,20 @@
     13.01,
     16.1,
     21.38
+   ],
+   "cues": [
+    {
+     "at": "holds a blocking line",
+     "s": 9.31
+    },
+    {
+     "at": "outposts stop the reconnaissance jeeps",
+     "s": 13.48
+    },
+    {
+     "at": "meets infantry along the railway",
+     "s": 17.76
+    }
    ]
   },
   {
@@ -65,6 +119,20 @@
     11.1,
     14.94,
     21.19
+   ],
+   "cues": [
+    {
+     "at": "A Company takes the north end",
+     "s": 3.44
+    },
+    {
+     "at": "An attempt on the south end",
+     "s": 14.96
+    },
+    {
+     "at": "a second blocking line is forming",
+     "s": 25.83
+    }
    ]
   },
   {
@@ -76,6 +144,12 @@
     5.54,
     10.62,
     12.25
+   ],
+   "cues": [
+    {
+     "at": "fights its way into Arnhem",
+     "s": 6.63
+    }
    ]
   },
   {
@@ -86,6 +160,16 @@
     1.47,
     9.77,
     16.34
+   ],
+   "cues": [
+    {
+     "at": "charge north over the bridge",
+     "s": 6.44
+    },
+    {
+     "at": "into Frost's men",
+     "s": 8.32
+    }
    ]
   },
   {
@@ -97,6 +181,20 @@
     14.39,
     17.71,
     19.77
+   ],
+   "cues": [
+    {
+     "at": "jumps on Ginkel Heath",
+     "s": 8.43
+    },
+    {
+     "at": "under fire",
+     "s": 9.72
+    },
+    {
+     "at": "gliders come down",
+     "s": 21.45
+    }
    ]
   },
   {
@@ -107,6 +205,12 @@
     2.82,
     8.74,
     11.27
+   ],
+   "cues": [
+    {
+     "at": "have come up behind the First Battalion",
+     "s": 3.76
+    }
    ]
   },
   {
@@ -120,6 +224,20 @@
     13.87,
     17.89,
     20.23
+   ],
+   "cues": [
+    {
+     "at": "goes in along the river road",
+     "s": 2.31
+    },
+    {
+     "at": "attacked by tanks",
+     "s": 9.26
+    },
+    {
+     "at": "orders his remnant back",
+     "s": 21.54
+    }
    ]
   },
   {
@@ -130,6 +248,16 @@
     5.3,
     8.26,
     12.28
+   ],
+   "cues": [
+    {
+     "at": "attacks Spindler's blocking line",
+     "s": 2.08
+    },
+    {
+     "at": "Self-propelled guns and armoured cars halt it",
+     "s": 5.48
+    }
    ]
   },
   {
@@ -141,6 +269,16 @@
     6.24,
     8.06,
     13.66
+   ],
+   "cues": [
+    {
+     "at": "Tanks have been against the Staffords",
+     "s": 2.24
+    },
+    {
+     "at": "the battalion is split",
+     "s": 6.43
+    }
    ]
   },
   {
@@ -152,6 +290,24 @@
     8.66,
     12.18,
     15.3
+   ],
+   "cues": [
+    {
+     "at": "thirty land",
+     "s": 5.64
+    },
+    {
+     "at": "greeted by very heavy flak",
+     "s": 6.64
+    },
+    {
+     "at": "land into the fight",
+     "s": 10.09
+    },
+    {
+     "at": "is pulling back",
+     "s": 17.64
+    }
    ]
   },
   {
@@ -164,6 +320,20 @@
     7.39,
     14.03,
     18.02
+   ],
+   "cues": [
+    {
+     "at": "fall on a zone the Germans hold",
+     "s": 5.08
+    },
+    {
+     "at": "are shot down",
+     "s": 9.89
+    },
+    {
+     "at": "By night",
+     "s": 18
+    }
    ]
   },
   {
@@ -174,6 +344,20 @@
     1.12,
     6.61,
     10.94
+   ],
+   "cues": [
+    {
+     "at": "Mortar fire over the whole area",
+     "s": 1.27
+    },
+    {
+     "at": "Nebelwerfers every forty-five minutes",
+     "s": 4.35
+    },
+    {
+     "at": "The Scottish Borderers hold the north face",
+     "s": 10.98
+    }
    ]
   },
   {
@@ -185,6 +369,16 @@
     5.78,
     12.63,
     14.27
+   ],
+   "cues": [
+    {
+     "at": "rush into the perimeter",
+     "s": 3.46
+    },
+    {
+     "at": "is encircled in a hollow",
+     "s": 7.98
+    }
    ]
   },
   {
@@ -197,6 +391,12 @@
     8.03,
     10.59,
     14.66
+   ],
+   "cues": [
+    {
+     "at": "the Germans are levelling the buildings",
+     "s": 0.77
+    }
    ]
   },
   {
@@ -207,6 +407,16 @@
     3.26,
     6.3,
     11.53
+   ],
+   "cues": [
+    {
+     "at": "are rounded up",
+     "s": 2.08
+    },
+    {
+     "at": "German armour crosses the bridge",
+     "s": 11.74
+    }
    ]
   },
   {
@@ -218,6 +428,24 @@
     10.42,
     14.35,
     18.09
+   ],
+   "cues": [
+    {
+     "at": "attacks the First Border",
+     "s": 5.78
+    },
+    {
+     "at": "Three tanks are destroyed",
+     "s": 10.6
+    },
+    {
+     "at": "forced off the heights",
+     "s": 12.99
+    },
+    {
+     "at": "a medium regiment fires",
+     "s": 21.94
+    }
    ]
   },
   {
@@ -227,6 +455,16 @@
     0,
     3.54,
     11.13
+   ],
+   "cues": [
+    {
+     "at": "attacks the Scottish Borderers",
+     "s": 4.36
+    },
+    {
+     "at": "is destroyed by two bayonet charges",
+     "s": 6.72
+    }
    ]
   },
   {
@@ -238,6 +476,16 @@
     7.68,
     9.88,
     12.44
+   ],
+   "cues": [
+    {
+     "at": "drops south of the river",
+     "s": 4.75
+    },
+    {
+     "at": "They make for Driel",
+     "s": 7.88
+    }
    ]
   },
   {
@@ -251,6 +499,24 @@
     10.65,
     14.11,
     19.1
+   ],
+   "cues": [
+    {
+     "at": "reaches the Poles at Driel",
+     "s": 5.83
+    },
+    {
+     "at": "The Germans attack Driel",
+     "s": 8.08
+    },
+    {
+     "at": "is shelled from first light",
+     "s": 12.2
+    },
+    {
+     "at": "with tanks",
+     "s": 18.04
+    }
    ]
   },
   {
@@ -261,6 +527,16 @@
     1.35,
     6.27,
     8.64
+   ],
+   "cues": [
+    {
+     "at": "fifty-two are over",
+     "s": 7.09
+    },
+    {
+     "at": "Thirty-five reach the perimeter",
+     "s": 8.62
+    }
    ]
   },
   {
@@ -271,6 +547,20 @@
     5.76,
     7.41,
     11.83
+   ],
+   "cues": [
+    {
+     "at": "under mortar fire",
+     "s": 9.19
+    },
+    {
+     "at": "reach the north bank",
+     "s": 13.75
+    },
+    {
+     "at": "go into the eastern face",
+     "s": 14.85
+    }
    ]
   },
   {
@@ -293,6 +583,20 @@
     9.51,
     12.21,
     18.06
+   ],
+   "cues": [
+    {
+     "at": "cross in assault boats",
+     "s": 3.09
+    },
+    {
+     "at": "The Germans hold it",
+     "s": 6.88
+    },
+    {
+     "at": "reach the perimeter",
+     "s": 10.45
+    }
    ]
   },
   {
@@ -303,6 +607,24 @@
     2.97,
     6.33,
     12.41
+   ],
+   "cues": [
+    {
+     "at": "the worst mortaring yet",
+     "s": 1.34
+    },
+    {
+     "at": "Three Tigers overrun",
+     "s": 2.92
+    },
+    {
+     "at": "break into the gun area",
+     "s": 7.5
+    },
+    {
+     "at": "broken up by the medium guns",
+     "s": 9.12
+    }
    ]
   },
   {
@@ -314,6 +636,20 @@
     9.35,
     12.22,
     16.84
+   ],
+   "cues": [
+    {
+     "at": "the Scottish Borderers first",
+     "s": 4.32
+    },
+    {
+     "at": "Thirty Corps's guns fire",
+     "s": 9.34
+    },
+    {
+     "at": "engineers in storm boats",
+     "s": 13.16
+    }
    ]
   },
   {
