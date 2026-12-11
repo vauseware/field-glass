@@ -229,6 +229,10 @@ def rewrite(src, call, field, literal):
     off = offsets(src)
     kw = next((k for k in call.keywords if k.arg == field), None)
     node = kw.value if kw else call.args[FIELDS[field]] if len(call.args) > FIELDS[field] else None
+    if kw and field == 'shift' and literal == 'None':  # a sound back on its words loses the argument, so make.py reads as it did
+        before = max((n for n in call.args + [k.value for k in call.keywords] if (n.end_lineno, n.end_col_offset) <= (kw.value.lineno, kw.value.col_offset)),
+                     key=lambda n: (n.end_lineno, n.end_col_offset))
+        return src[:off(before.end_lineno, before.end_col_offset)] + src[off(kw.value.end_lineno, kw.value.end_col_offset):]
     if node is not None:
         a, b = off(node.lineno, node.col_offset), off(node.end_lineno, node.end_col_offset)
         return src[:a] + literal.encode() + src[b:]

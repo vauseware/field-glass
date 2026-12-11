@@ -34,8 +34,6 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
   on them at the scripted layer's level. This is how a viewer meets it.
 - **Timing** moves a scripted sound against the narrator: `,` and `.` nudge it 0.1 s earlier or later (0.5 s with
   Shift). It plays again under the line after each nudge and saves itself as the cue's `shift` (ADR-0039).
-- **Undo** (Z or ⌘Z), under the wave, takes back the last change to the marks or the playhead: a stray click, a
-  wrong drag, or a run of arrow nudges. Each sound keeps its own list. It does not undo a cut, a save or a swap.
 - The waveform is the review page's: marks to drag, Take and Source views, zoom to single samples. **Spectrum** (H)
   draws frequency against time; a voice shows as stacked wavy bands. The stats give the selection's loudness in LUFS.
 - **Cut to the marks** cuts the take again from its source clip with `apply_trims.py`: mono, -18 LUFS, 50 ms fades.
@@ -45,6 +43,10 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
   that named it go to the gap list, unless you untick that.
 - **Mark final** (F) marks the scripted sound final and moves to the next. A sound stops being final when its take is
   changed or cut again. **Keep** (K) does the same for a background take.
+- **Undo** (Z, or Ctrl or ⌘ Z; the button is at the top right) takes back the last change, one step a press: a click
+  or drag on the waveform, a moved mark, final, keep, reject, restore, a changed take or description, a move against
+  the words, and a cut. Undoing a cut cuts the old span again, so the file is encoded afresh. A downloaded clip, a new
+  take and a note are not undone. The list of steps is the page's own, and a reload empties it.
 
 ## Change a sound for another
 

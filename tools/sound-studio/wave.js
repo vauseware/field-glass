@@ -140,14 +140,14 @@ const KEYS = [
   ['Space', 'play or stop from the playhead'], ['P', 'play the selection'], ['I O', 'in or out at the playhead'], ['L', 'loop the selection'],
   ['D', 'far filter'], ['T', 'take or source'], ['H', 'spectrum, to see a voice'], ['= - 0 S', 'zoom in, out, fit, to the selection'],
   ['← →', 'nudge the last mark 1 ms (Shift 10 ms, Alt one sample)'], ['Drag', 'a flag moves a mark; the wave selects; a click moves the playhead'],
-  ['⌘/Ctrl + wheel', 'zoom at the pointer; the wheel alone scrolls'], ['Z or ⌘/Ctrl Z', 'undo the last change to the marks or the playhead'],
+  ['⌘/Ctrl + wheel', 'zoom at the pointer; the wheel alone scrolls'],
 ];
 
-// createEditor(root, { onMarks }) builds the editor inside `root` and returns its handle. load() takes a subject:
+// createEditor(root, { onMarks, onEdit }) builds the editor inside `root` and returns its handle. load() takes a subject:
 //   { key, url, src?, lo, hi, limit, peak?, heard? }
 // `url` is the sound as it plays; `src` the clip it was cut from, in whose seconds `lo`, `hi` and the marks are counted.
 // With no `src` the marks are seconds of `url` itself. `heard` is [{ s, e, text }] in `url`'s seconds: words whisper heard.
-export function createEditor(root, { onMarks = () => {} } = {}) {
+export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSeek = () => {} } = {}) {
   const el = {};
   const seg = (id, items) => (el[id] = h('div', { class: 'seg' }, items.map(([v, text, title, on]) => h('button', { 'data-v': v, text, title, class: on ? 'on' : null }))));
   const chk = (id, text, title, on) => h('label', { title }, (el[id] = h('input', { type: 'checkbox', checked: on })), ` ${text}`);
@@ -164,7 +164,6 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     (el.over = h('canvas', { class: 'over', 'aria-label': 'Overview: click or drag to move the view' })),
     (el.wave = h('canvas', { class: 'wave', 'aria-label': 'Waveform' })),
     h('div', { class: 'readouts' },
-      (el.undo = h('button', { text: '↶ Undo', title: 'Z or ⌘Z: undo the last change to the marks or the playhead on this sound', disabled: true })),
       h('label', {}, 'In ', (el.in = h('input', { inputmode: 'decimal' }))), h('label', {}, 'Out ', (el.out = h('input', { inputmode: 'decimal' }))),
       h('label', {}, 'Length ', (el.len = h('span', { class: 'val' }))), h('label', {}, 'Playhead ', (el.ph = h('span', { class: 'val' }))),
       (el.setIn = h('button', { text: 'In at playhead', title: 'I' })), (el.setOut = h('button', { text: 'Out at playhead', title: 'O' })), (el.reset = h('button', { text: 'Reset marks', title: 'Back to the shipped span' }))),
@@ -184,31 +183,9 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     if (!quiet) { readouts(); onMarks(E.it); }
     draw();
   }
-  // Undo: every change to the marks or the playhead made by hand, kept per sound, so a slip of the mouse can be taken back.
-  // A change is recorded when it ends (a drag when the button is let go), and only if something moved.
-  const undos = new Map(); // subject key → [{ m, ph }]
-  let arrowAt = 0;
-  const before = () => ({ key: E.it?.key, m: E.it && kept.get(E.it.key) ? { ...kept.get(E.it.key) } : null, ph: E.ph });
-  const same = (a, b) => a.ph === b.ph && JSON.stringify(a.m) === JSON.stringify(b.m);
-  function record(was, coalesce = false) {
-    if (!E.it || was.key !== E.it.key || same(was, before())) return;
-    const list = undos.get(was.key) ?? undos.set(was.key, []).get(was.key);
-    if (!(coalesce && list.length && performance.now() - arrowAt < 1500)) { list.push({ m: was.m, ph: was.ph }); if (list.length > 300) list.shift(); }
-    if (coalesce) arrowAt = performance.now();
-    undoState();
-  }
-  function undoState() { el.undo.disabled = !E.it || !undos.get(E.it.key)?.length; el.undo.textContent = el.undo.disabled ? '↶ Undo' : `↶ Undo (${undos.get(E.it.key).length})`; }
-  function undo() {
-    const u = E.it && undos.get(E.it.key)?.pop();
-    if (!u) return false;
-    stop();
-    if (u.m) kept.set(E.it.key, u.m); else kept.delete(E.it.key);
-    if (E.W) E.ph = Math.max(0, Math.min(E.W.dur, u.ph));
-    arrowAt = 0; readouts(); draw(); onMarks(E.it); undoState();
-    return true;
-  }
-  const undoable = fn => (...a) => { const was = before(); const r = fn(...a); record(was); return r; };
-
+  // Tell the page what the marks were before one edit of them, so it can undo it. `before` is null for the shipped span.
+  const was = () => kept.get(E.it.key) ?? null;
+  const edit = (before = was()) => onEdit(E.it, before && { ...before });
   function snap(t) {
     if (!el.snap.checked) return t;
     const d = E.W.chans[0], s = Math.round(t * E.W.sr), R = Math.round(E.W.sr * 0.005);
@@ -219,7 +196,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
   async function load(it, view = 'take') {
     stop();
     E.it = it; E.W = null; E.spec = null; E.loud = null;
-    el.view.hidden = !it.src; undoState();
+    el.view.hidden = !it.src;
     await show(view);
   }
   async function show(view) {
@@ -376,11 +353,10 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     });
   }
   const parseT = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
-  for (const which of ['in', 'out']) el[which].addEventListener('change', undoable(e => { const t = parseT(e.target.value); if (t != null) setMk(which, t); e.target.blur(); }));
-  el.setIn.onclick = undoable(() => setMk('in', snap(E.ph)));
-  el.setOut.onclick = undoable(() => setMk('out', snap(E.ph)));
-  el.reset.onclick = undoable(() => { if (!E.it) return; kept.delete(E.it.key); readouts(); draw(); onMarks(E.it); });
-  el.undo.onclick = undo;
+  for (const which of ['in', 'out']) el[which].addEventListener('change', e => { const t = parseT(e.target.value); if (t != null) { edit(); setMk(which, t); } e.target.blur(); });
+  el.setIn.onclick = () => { edit(); setMk('in', snap(E.ph)); };
+  el.setOut.onclick = () => { edit(); setMk('out', snap(E.ph)); };
+  el.reset.onclick = () => { if (!E.it) return; if (was()) edit(); kept.delete(E.it.key); readouts(); draw(); onMarks(E.it); };
   el.view.addEventListener('click', e => { if (e.target.dataset?.v) show(e.target.dataset.v); });
   el.scale.addEventListener('click', e => { if (!e.target.dataset?.v) return; E.scale = e.target.dataset.v; for (const b of el.scale.children) b.classList.toggle('on', b.dataset.v === E.scale); draw(); });
   el.spec.addEventListener('change', draw);
@@ -392,7 +368,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     if (!E.W) return;
     const x = e.offsetX, k = mk(), near = w => Math.abs(tx(k[w]) - x) <= 7 || (e.offsetY < 16 && (w === 'in' ? x >= tx(k.in) && x <= tx(k.in) + 30 : x <= tx(k.out) && x >= tx(k.out) - 30));
     const which = near('in') && near('out') ? (x < tx(k.in) ? 'in' : 'out') : near('in') ? 'in' : near('out') ? 'out' : null;
-    drag = which ? { mark: which, was: before() } : { x0: x, t0: xt(x), sel: false, was: before() };
+    drag = which ? { mark: which, before: was() } : { x0: x, t0: xt(x), sel: false, before: was() };
     wave.setPointerCapture(e.pointerId);
   });
   wave.addEventListener('pointermove', e => {
@@ -401,7 +377,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     wave.style.cursor = drag?.mark || [k.in, k.out].some(t => Math.abs(tx(t) - x) <= 7) ? 'ew-resize' : 'crosshair';
     if (!drag) return;
     if (drag.mark) { setMk(drag.mark, xt(x), true); return; }
-    if (Math.abs(x - drag.x0) > 3) drag.sel = true;
+    if (Math.abs(x - drag.x0) > 6) drag.sel = true;
     if (drag.sel) {
       const a = Math.min(drag.t0, xt(x)), b = Math.max(drag.t0, xt(x));
       kept.set(E.it.key, { in: +(Math.max(0, a) + E.off).toFixed(5), out: +(Math.min(E.W.dur, b) + E.off).toFixed(5) }); E.last = x < drag.x0 ? 'in' : 'out';
@@ -410,10 +386,10 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
   });
   wave.addEventListener('pointerup', e => {
     if (!drag) return;
+    if (drag.mark || drag.sel) edit(drag.before);
     if (drag.mark) setMk(drag.mark, snap(xt(e.offsetX)));
     else if (drag.sel) { const k = mk(); setMk('in', snap(k.in), true); setMk('out', snap(k.out)); }
-    else seek(xt(e.offsetX));
-    record(drag.was);
+    else { onSeek(E.it, E.ph); seek(xt(e.offsetX)); }
     drag = null;
   });
   wave.addEventListener('wheel', e => {
@@ -477,12 +453,11 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
   // A key press the page did not use itself. True when the editor took it.
   function key(e) {
     if (!E.W) return false;
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, was = before();
-    if (k === 'z' && !e.shiftKey) undo();
-    else if (k === ' ') E.play ? stop() : play();
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === ' ') E.play ? stop() : play();
     else if (k === 'p') play(true);
-    else if (k === 'i') setMk('in', snap(E.ph));
-    else if (k === 'o') setMk('out', snap(E.ph));
+    else if (k === 'i') { edit(); setMk('in', snap(E.ph)); }
+    else if (k === 'o') { edit(); setMk('out', snap(E.ph)); }
     else if (k === 'l') el.loop.checked = !el.loop.checked;
     else if (k === 'd') { el.far.checked = !el.far.checked; el.far.dispatchEvent(new Event('change')); }
     else if (k === 'h') { el.spec.checked = !el.spec.checked; draw(); }
@@ -491,16 +466,17 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     else if (k === '-' || k === '_') zoomBy(2);
     else if (k === '0') zoomTo(0, E.W.dur);
     else if (k === 's') el.zsel.click();
-    else if (k === 'ArrowLeft' || k === 'ArrowRight') { setMk(E.last, mk()[E.last] + (k === 'ArrowLeft' ? -1 : 1) * (e.altKey ? 1 / E.W.sr : e.shiftKey ? 0.01 : 0.001)); record(was, true); } // a run of nudges is one step
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') { edit(); setMk(E.last, mk()[E.last] + (k === 'ArrowLeft' ? -1 : 1) * (e.altKey ? 1 / E.W.sr : e.shiftKey ? 0.01 : 0.001)); }
     else return false;
-    if (k === 'i' || k === 'o') record(was);
     e.preventDefault();
     return true;
   }
   return {
-    load, show, play, stop, key, changed, draw, E, undo,
+    load, show, play, stop, key, changed, draw, E,
     marks: (it = E.it) => { const m = kept.get(it.key); return { in: m?.in ?? it.lo, out: m?.out ?? it.hi }; },
     clearMarks: it => kept.delete(it.key),
+    seek: t => { if (E.W) seek(t); },
+    setMarks: (it, m) => { if (m) kept.set(it.key, m); else kept.delete(it.key); if (E.it?.key === it.key && E.W) { readouts(); draw(); onMarks(E.it); } },
     setHeard: heard => { if (E.it) { E.it.heard = heard; draw(); } },
     get playing() { return !!E.play; },
   };
