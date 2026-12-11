@@ -5,6 +5,7 @@
 import { ERAS, LAYERS, playable, audit } from '../../sound.js';
 import { ac, h, fmt, decode, forget, scan, lufs, thumb, createEditor } from './wave.js';
 import { RECIPES, render as renderSynth, wav } from './synth.js';
+import { CUE_SHIFT, cueSecond } from '../../sim.js';
 
 const ROOT = '../../', TARGET = 6;
 const $ = s => document.querySelector(s);
@@ -103,7 +104,7 @@ async function refresh({ battles = [], lib = false } = {}) {
 
 // ---------- state of the page ----------
 
-const S = { tab: 'scripted', battle: null, filter: 'all', q: '', bgRole: 'background', bgStatus: '', bgEra: '', cue: null, take: null, cand: null, clip: null, swap: 'library', rejecting: false, shown: [], search: { q: '', results: [], busy: false }, synth: null };
+const S = { tab: 'scripted', battle: null, filter: 'all', q: '', bgRole: 'background', bgStatus: '', bgEra: '', cue: null, take: null, cand: null, clip: null, swap: 'library', rejecting: false, shown: [], search: { q: '', results: [], busy: false }, synth: null, nudge: {} };
 const edRoot = h('div'), editor = createEditor(edRoot, {}), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
 let edHost = null;
 
@@ -134,8 +135,8 @@ async function inContext() {
   let buf = W, off = a ?? 0, len = isTake ? W.dur : mk.out - mk.in, gain = LAYERS.script;
   if (a == null) { buf = await decode(sub.src); off = mk.in; len = mk.out - mk.in; }
   if (buf !== W || !isTake) { const l = await lufs(buf, off, off + len); gain += l != null && Number.isFinite(l) ? Math.min(30, -18 - l) : 0; }
-  const lead = Math.min(row.s, 3.5), t0 = ac.currentTime + 0.05;
-  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, row.s - lead, lead + len + 2.5);
+  const at = cueSecond({ shift: shiftOf(row) }, row.s), lead = Math.min(at, 3.5), t0 = ac.currentTime + 0.05; // the take's own second, shifted
+  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, at - lead, lead + len + 2.5);
   const s = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(); s.buffer = buf.buf; g.gain.value = 10 ** (gain / 20);
   lp.type = 'lowpass'; lp.frequency.value = 5000; s.connect(g); g.connect(lp); lp.connect(ac.destination); s.start(t0 + lead, off, len);
   quick = { nodes: [n, s] };
@@ -202,6 +203,7 @@ function cueChips(r) {
   else if (r.status === 'parked') out.push(chip('bad', 'rejected take', r.take.m.parked));
   else if (r.status === 'lapsed') out.push(chip('warn', 'changed', 'the take changed after you marked this final'));
   if (D.state.cues[r.id]?.note) out.push(chip('info', 'note', D.state.cues[r.id].note));
+  if (shiftOf(r)) out.push(chip(S.nudge[r.id] != null ? 'warn' : 'info', `${shiftOf(r) > 0 ? '+' : '−'}${Math.abs(shiftOf(r))} s`, `${shiftWords(shiftOf(r))}${S.nudge[r.id] != null ? ', not saved yet' : ''}`));
   if (r.take) out.push(...takeChips(r.take, true));
   return out;
 }
@@ -292,6 +294,37 @@ function renderBench() {
   if (sub && editor.E.it !== sub) editor.load(sub); else editor.draw();
 }
 
+// ---------- a scripted sound's timing ----------
+// A cue's take sounds on its words, or `shift` seconds before or after them (sim.js cueSecond, ADR-0039). Nudges are a
+// draft kept per cue until Save timing writes them to make.py, so they can be heard under the narrator first.
+const shiftOf = r => S.nudge[r.id] ?? r.c.shift ?? 0;
+const round = v => Math.round(v * 20) / 20; // to the twentieth of a second
+const shiftWords = v => (v === 0 ? 'on the words' : `${Math.abs(v).toFixed(2)} s ${v < 0 ? 'before' : 'after'} the words`);
+function nudge(r, d) {
+  if (!r?.c.take) return toast('This cue has no take to move yet', true);
+  const v = round(Math.min(CUE_SHIFT[1], Math.max(CUE_SHIFT[0], (d == null ? 0 : shiftOf(r) + d))));
+  if (v === (r.c.shift ?? 0)) delete S.nudge[r.id]; else S.nudge[r.id] = v;
+  $('#timing')?.replaceWith(timingRow(r));
+  r.row?.querySelector('.chips')?.replaceWith(r.row._chips());
+}
+async function saveTiming(r) {
+  const v = shiftOf(r);
+  if (await editCues('Timing', [[r, { shift: v === 0 ? null : v }]])) delete S.nudge[r.id];
+  renderBench();
+}
+function timingRow(r) {
+  const v = shiftOf(r), saved = r.c.shift ?? 0, draft = v !== saved, at = cueSecond({ shift: v }, r.s);
+  const b = (text, d, title) => h('button', { class: 'small', text, title, onclick: () => nudge(r, d) });
+  return h('div', { class: 'row', id: 'timing' }, h('label', { text: 'Timing' }),
+    h('span', { class: 'seg' }, b('−1 s', -1, '< is −0.5 s'), b('−0.25', -0.25), b('−0.1', -0.1, ', (comma)')),
+    h('b', { class: draft ? 'warn' : '', style: 'min-width: 15ch; text-align: center', text: shiftWords(v) }),
+    h('span', { class: 'seg' }, b('+0.1', 0.1, '. (full stop)'), b('+0.25', 0.25), b('+1 s', 1, '> is +0.5 s')),
+    v !== 0 ? b('On the words', null, 'Back to the first of the cue’s words') : null,
+    at != null ? h('span', { class: 'muted', text: `sounds ${at.toFixed(2)} s into the line` }) : null,
+    draft ? h('button', { class: 'primary', text: 'Save timing', title: `Write it to make.py (it was ${shiftWords(saved)})`, onclick: () => saveTiming(r) }) : null,
+    draft ? h('button', { text: 'Undo', title: `Back to ${shiftWords(saved)}`, onclick: () => { delete S.nudge[r.id]; $('#timing')?.replaceWith(timingRow(r)); } }) : null);
+}
+
 function cueHead(r) {
   const line = r.ev.narration ?? r.ev.text ?? '', at = line.indexOf(r.c.at), rec = D.state.cues[r.id];
   const sound = h('input', { type: 'text', value: r.c.sound ?? '', title: 'What is heard. Enter saves it to make.py', onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
@@ -299,7 +332,8 @@ function cueHead(r) {
   return h('div', { class: 'head' }, h('div', {},
     h('div', { class: 'path', text: `${r.battle.name} · chapter ${r.i + 1}, ${r.ev.title} · cue ${r.k + 1}${r.s != null ? ` · ${r.s.toFixed(1)} s into the line` : ''}` }),
     h('p', { class: 'line' }, at < 0 ? line : [line.slice(0, at), h('mark', { text: r.c.at }), line.slice(at + r.c.at.length)]),
-    h('div', { class: 'row' }, h('label', { text: 'Heard' }), sound, h('span', { class: 'chips' }, cueChips(r).slice(0, 2)))),
+    h('div', { class: 'row' }, h('label', { text: 'Heard' }), sound, h('span', { class: 'chips' }, cueChips(r).slice(0, 2))),
+    r.c.take ? timingRow(r) : null),
     h('div', { class: 'row' },
       h('button', { class: r.status === 'final' ? 'on' : 'primary', text: r.status === 'final' ? '✓ Final' : 'Mark final', title: 'F: final, and on to the next one', disabled: !r.take || !!r.take.m.parked, onclick: () => setFinal(r, r.status !== 'final') }),
       rec?.at ? h('span', { class: 'muted', text: `${r.status === 'final' ? 'since' : 'was final'} ${rec.at.slice(0, 10)}` }) : null));
@@ -599,6 +633,7 @@ const HELP = [
   ['↑ ↓', 'previous or next in the list'], ['N', 'next one that still needs work'], ['Enter', 'play the sound under the narrator’s line (Scripted)'], ['Space', 'play or stop the sound alone'],
   ['F', 'mark the scripted sound final, and go to the next not final'], ['K', 'keep the take, and go to the next not heard (Background)'], ['X', 'reject the take: it leaves play, its file stays'],
   ['[ ]', 'step through the takes in the swap list, playing each'], ['U', 'use the take on the bench for this cue'], ['Esc', 'back to the cue’s own take'], ['V', 'listen for voices with whisper'],
+  [', .', 'move the scripted sound 0.1 s earlier or later; Enter hears it'], ['< >', 'move it 0.5 s earlier or later'],
   ['H', 'spectrum view: a voice shows as stacked wavy bands'], ['I O', 'in and out marks at the playhead'], ['P', 'play the marked span'], ['T', 'take or its source clip'], ['D', 'far filter'], ['L', 'loop'], ['= - 0 S', 'zoom'], ['?', 'this list'],
 ];
 function help() { const el = $('#help'); el.hidden = !el.hidden; if (!el.hidden) el.replaceChildren(h('div', {}, h('h2', { text: 'Keys' }), h('table', {}, HELP.map(([k, t]) => h('tr', {}, h('td', {}, k.split(' ').map(x => [h('kbd', { text: x }), ' '])), h('td', { text: t })))), h('p', { class: 'muted', text: 'Click anywhere to close.' }))); }
@@ -617,6 +652,7 @@ addEventListener('keydown', e => {
   else if (k === 'x' && sub?.m && !sub.m.parked) { S.rejecting = true; renderBench(); }
   else if (k === 'u' && S.cand && S.cue) useCand();
   else if (k === 'v' && sub?.m) voices(sub);
+  else if ((k === ',' || k === '.' || k === '<' || k === '>') && S.cue && S.tab !== 'background') nudge(S.cue, { ',': -0.1, '.': 0.1, '<': -0.5, '>': 0.5 }[k]);
   else if (k === '[' || k === ']') { if (S.swap === 'library' && S.tab !== 'background') stepCand(k === ']' ? 1 : -1); }
   else if (k === 'Escape') { if (S.rejecting) { S.rejecting = false; renderBench(); } else back(); }
   else { if (k === ' ' && quick) { hush(); e.preventDefault(); return; } if (k === ' ') hush(); editor.key(e); return; }

@@ -395,8 +395,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # woods, the 2nd Lincoln's stand, the rout of Porter's men and Scott's march to the bridge, the British close and the
 # obtuse angle, the blown limber and the charge, the fall-back and break (and with it The break from 17:45 to 17:34), the
 # pursuit, the 21st's arrival and the march back.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Noon": [cue("Porter came up", "12:04", "fenton", "column"), cue("about four hundred Indians", "12:28", "sixnations", "column")],

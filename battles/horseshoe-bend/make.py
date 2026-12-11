@@ -375,8 +375,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # (12:46), with "Over the wall" from 13:00 to 12:45; the bank fire of Bean and Hammond (14:12, 14:16); the last party's
 # fire (15:35) and the gun's walk (15:58); the torches (18:17) and the end of the firing (18:24). The guns open at
 # 10:30:30, inside Jackson's "half past ten".
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Jackson at the neck": [cue("formed his line", "10:21:03", "mcmurry", "line")],

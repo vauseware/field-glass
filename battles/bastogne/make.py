@@ -1055,8 +1055,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # 3:40, so the chapter before the relief lasts as long as its line); Cherry's château fight from "about 10:00"
 # (10:05 to 10:00); and eighteen chapter starts, none of them recorded, two to twenty-five minutes earlier so that a
 # recorded hour is not on a chapter's first frame.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Three teams": [cue("sends Roberts's tanks out", sound="CCB's Shermans moving off through the town", take="engine-2")],

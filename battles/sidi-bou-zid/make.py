@@ -310,8 +310,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # the third battery on the road from 15.25 and bombed at 15.45, a strike on the second at 15.12; the stragglers off at 16.20;
 # Stenkhoff formed at 17.07; the 3rd Battalion's move into the Ksaira hills from 19.00 to 19.30; Combat Command C's tanks turn
 # back at six; and Drake's column off at 21.58, with its chapter at 21.50, the start of the recorded 9.50 to ten.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=f"1943-02-{t}" if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=f"1943-02-{t}" if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Out of Faïd Pass": [cue("swings round", "14 06:31", "g7pz", "column"), cue("comes straight down", "14 06:33", "pg86", "column"),

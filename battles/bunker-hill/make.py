@@ -216,8 +216,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # the breastwork's 9 o'clock, the Lively's first shot, the landings, Knowlton's and the New Hampshire men's arrivals, the
 # minutes of each assault and of the American fire, Clinton's crossing, the retreat from the redoubt, the British arrival
 # on Bunker Hill, the burning of the town; and the chapter times of the second wave, Clinton and the retreat over the Neck.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The march from Cambridge": [cue("over Charlestown Neck", D("21:12", 16), "prescott", "column"), cue("disputed for an hour", D("21:20", 16), "prescott", "column")],

@@ -472,8 +472,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Moved to the narrator's order, all reconstructed: the garrison's surrender 7.15 to 7.03, the tanks' return 7.40 to 8.03,
 # the 4th Company's break 7.00 to 6.48 p.m. and the second wave's 7.00 to 6.50 p.m. on the 28th, the 28th's left drawing
 # back at 5.52 p.m. not 5.45 on the 29th, and the relief chapter from 10 to 9.45 p.m. on the 30th.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The guns register": [cue("began firing for adjustment", sound="field guns registering, a few shots each", take="gun-1")],

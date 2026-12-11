@@ -536,8 +536,8 @@ NARRATION = {
 # Company is at the foot at 15:18, the tanks go round at 15:20, and the 29th takes over from 19:40; on 17 May the 1st
 # Battalion comes out at 5:46, the naval battalion is cut down from 12:04 and E Company's first climb is 17:00 to 17:08;
 # on 18 May the tanks lose their first two at 8:18 and are on the flanks at 8:28.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=D(*t) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=D(*t) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "George Company": [

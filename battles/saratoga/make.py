@@ -399,8 +399,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # light infantry, the 24th, Learned's repulse, the Germans' break, the attack on the Balcarres Redoubt, Arnold's ride,
 # the Canadians, the storm of Breymann's works, and the night march; on 8 October Riedesel's start and Fraser's burial
 # party. "Back to the works" moves from 16:00 to 15:50, 52 minutes after the guns opened.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Three columns": [cue("marched south", "19 09:05", "prov", "column"), cue("Burgoyne with the centre", "19 10:00", "picquets", "column"),

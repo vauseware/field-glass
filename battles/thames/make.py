@@ -339,8 +339,8 @@ assert JOINED | BRIEF <= set(NARRATION) and CHAPTERS[0][1] not in JOINED, "a joi
 # up and forming (14:30-15:32), the mounted regiment's columns (15:49-15:58), the minutes inside the charge and the
 # surrender (16:00-16:06), the warriors' advance on the angle and Tecumseh's fall (16:12-16:14), Shelby's orders and the
 # light company (16:19-16:27), and Payne's start 40 s after half past four.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Across the road": [cue("form across the road", "14:06", "b41", "line"), cue("a front line", "14:08", "b41lt", "line"),

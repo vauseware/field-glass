@@ -9,7 +9,7 @@ Each command reads one JSON object on stdin and prints one on stdout. A failure 
     pull    { cand }                  download a candidate into tools/sound-audition/refs9/ as an MP3, with its credit
     keep    { path, title, recipe }   file a sound the page rendered (a synth) in refs9/ as Dave's own
     add     { clip, era, cue, span, meta }   cut a new library take from a clip with export_pools.prepare()
-    cue     { battle, edits }         change a cue's take or sound in the battle's make.py, and regenerate battle.json
+    cue     { battle, edits }         change a cue's take, sound or shift in the battle's make.py, and regenerate battle.json
 
 It makes nothing up: searching and licences are fetch_refs8.py's, cutting and levelling are export_pools.py's, and a
 battle's data still comes only from its make.py.
@@ -206,7 +206,7 @@ def add(req):
 
 # ---------- a cue's take or sound, in make.py ----------
 
-FIELDS = {'sound': 4, 'take': 5}  # where cue(at_, t, unit, state, sound, take) takes each one by position
+FIELDS = {'sound': 4, 'take': 5, 'shift': 6}  # where cue(at_, t, unit, state, sound, take, shift) takes each one by position
 
 
 def cue_calls(src):
@@ -228,6 +228,10 @@ def rewrite(src, call, field, literal):
     """`src` (bytes) with `field` of one cue(...) call set to the Python literal."""
     off = offsets(src)
     kw = next((k for k in call.keywords if k.arg == field), None)
+    if kw and field == 'shift' and literal == 'None':  # back on the words: take the keyword out, not leave shift=None
+        a, b = off(kw.lineno, kw.col_offset), off(kw.value.end_lineno, kw.value.end_col_offset)
+        a = src.rindex(b',', 0, a)
+        return src[:a] + src[b:]
     node = kw.value if kw else call.args[FIELDS[field]] if len(call.args) > FIELDS[field] else None
     if node is not None:
         a, b = off(node.lineno, node.col_offset), off(node.end_lineno, node.end_col_offset)
@@ -241,6 +245,8 @@ def forms(field, value):
         return ['None']
     if field == 'sound':
         return [json.dumps(value, ensure_ascii=False)]
+    if field == 'shift':
+        return [json.dumps(value)]
     d, stem = value[:-4].split('/')
     return [json.dumps(x) for x in (stem, '%s/%s' % (d, stem), value)]
 
@@ -272,6 +278,8 @@ def cue(req):
                 die('a cue\'s %s is not the studio\'s to change' % f)
             if f == 'take' and v is not None and not re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]+\.m4a', v):
                 die('a take is "<era or common>/<file>.m4a", not %r' % v)
+            if f == 'shift' and v is not None and not (isinstance(v, (int, float)) and not isinstance(v, bool) and -5 <= v <= 10):
+                die('a shift is seconds from -5 to 10, not %r' % v)
         want = copy.deepcopy(old)
         for f, v in set_.items():
             if v is None:

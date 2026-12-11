@@ -699,8 +699,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # from 11:53, 3/28 forms at 13:09, 1/26 lands from 14:05, 1/24's first boats are at 14:40, 3/13 is in place at 14:56,
 # the caves open at 10:03 and the neck's blockhouses at 10:46, 1/28 fires on the barge at 23:15, the infiltrators reach
 # 2/28 at 21:10, and 2/28 and 3/28 are on the shoulder at 11:00 on the 22nd. "The first night" starts at 19:00.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=fmt(sec(D(*t.split(" ", 1)))) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=fmt(sec(D(*t.split(" ", 1)))) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The bombardment": [cue("the ships open the heaviest bombardment", sound="battleships, cruisers and destroyers firing, the shells bursting ashore", take="heavy-9")],

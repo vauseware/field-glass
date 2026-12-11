@@ -576,8 +576,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # the bridge (still over at 12:30); Pinkney's and the Baltimore guns' withdrawal; Burch opening, Laval going; the
 # Tunnicliff chapter to 13:14, Thornton there at a quarter past, and his attempts on Barney, the marines' and the
 # flotillamen's at 13:17 to 13:26; Beall and Kramer at 13:46; the light companies on Barney's right and Barney taken at 14:00.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Stansbury goes back": [cue("turned Stansbury about", "10:40", "md5", "column"), cue("formed in the orchard", "11:11:29", "md5", "line"),

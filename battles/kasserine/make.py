@@ -442,8 +442,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # 03:47 and its draw-back, CCB's tanks on the ridge at 04:50; on the 22nd Battery C cut off at 07:20 and the
 # Bersaglieri overtaken at 17:20. The Leicesters' ridge keeps the battle's pace, not 60, so the clock can cross the
 # three hours of the night fight as the narrator does.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The probe": [cue("tries to take the pass", D(19, "07:31"), "recon33", "skirmish")],

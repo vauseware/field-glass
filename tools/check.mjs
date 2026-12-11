@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet, CUE_SHIFT, cueSecond } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
 import { themeFor } from '../themes.js';
@@ -276,6 +276,15 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
   cueErr([{ at: 'fired', t: '07:10', unit: 'x' }], 'event "One" cue "fired": unknown unit x');
+  // a scripted sound may be set a little before or after its words
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: -1.5 }, { at: 'ran', sound: 'men running', take: 'common/run-1.m4a', shift: 2 }]);
+  cueErr([{ at: 'fired', sound: 'a volley', shift: 1 }], 'event "One" cue "fired": a shift moves a take, and this cue has none');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: '1' }], `event "One" cue "fired": shift is seconds from ${CUE_SHIFT[0]} to ${CUE_SHIFT[1]}`);
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: CUE_SHIFT[1] + 0.5 }], `event "One" cue "fired": shift is seconds from ${CUE_SHIFT[0]} to ${CUE_SHIFT[1]}`);
+  assert.equal(cueSecond({ shift: 1.5 }, 4), 5.5, 'a shifted take sounds after its words by the shift');
+  assert.equal(cueSecond({ shift: -3 }, 2), 0, 'and never before its line starts');
+  assert.equal(cueSecond({}, 4), 4, 'an unshifted take sounds on its words');
+  assert.equal(cueSecond({ shift: 1 }, null), null, 'a cue whose words were never placed has no second');
 }
 { // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
   const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });

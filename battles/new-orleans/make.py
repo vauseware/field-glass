@@ -607,8 +607,8 @@ assert JOINED | BRIEF <= set(NARRATION), "a joined or brief chapter that does no
 # the breaking of Morgan's line and the march back to camp. Ten chapters start a few minutes before a recorded hour, so
 # the action at that hour falls on its words; those whose first cue is guns or a ship, which the time-lapse does not slow
 # for, start five minutes before it, more than one time-lapse step.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"flintlock/{take}") + ".m4a")
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"flintlock/{take}") + ".m4a", shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 def arr(id, after, state):  # the first key of a unit, from `after` on, that puts it in `state`: an arrival
     return next(k["t"] for k in KEYS[id] if sec(k["t"]) >= sec(after) and k.get("state") == state)

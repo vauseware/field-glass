@@ -1095,8 +1095,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # 146th Brigade at Thiepval (3.50-4.05 to 3.51-4.06), B.R.I.R. 8's attack (4.11 to 4.07) and the Ulster garrison's
 # withdrawal (10.00 to 10.02 p.m.); and thirteen chapter starts, none of them recorded, a few seconds to five minutes
 # earlier so that a recorded hour is not on a chapter's first frame.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"great-war/{take}.m4a") if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"great-war/{take}.m4a") if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The last hour": [cue("an incessant roar", sound="the final bombardment, continuous gunfire all along the front", take="gun-3")],

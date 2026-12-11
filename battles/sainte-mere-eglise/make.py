@@ -801,8 +801,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # come in from 13.48, Carquebut falls at 9.05 on the 8th, Millett is fired on at 1.25 on the 9th, the 1/325 attack runs
 # 3.25 to 4.45, and E Company crosses at 11.04. Ste-Mère-Église, Neuville-au-Plain and the causeway start five minutes
 # early, and the two causeway chapters play faster, so each action falls on the words that tell it.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 def arrives(id, after, state):  # the time a unit next comes into `state` after `after`
     return next(k["t"] for k in KEYS[id] if sec(k["t"]) > sec(after) and k.get("state") == state)

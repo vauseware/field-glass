@@ -32,6 +32,10 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
 
 - **Under the narrator** (Enter) plays the line from a few seconds before the cue's words, with the sound coming in
   on them at the scripted layer's level. This is how a viewer meets it.
+- **Timing** moves the scripted sound before or after its words: by 0.1 s (`,` and `.`), 0.5 s (`<` and `>`), or with
+  the buttons. The move is a draft, so press Enter to hear it under the narrator. **Save timing** writes it to the
+  cue's `shift` in `make.py`, and **On the words** puts it back. A cue moved from its words shows a chip such as
+  `+0.8 s` in the list (ADR-0039).
 - The waveform is the review page's: marks to drag, Take and Source views, zoom to single samples. **Spectrum** (H)
   draws frequency against time; a voice shows as stacked wavy bands. The stats give the selection's loudness in LUFS.
 - **Cut to the marks** cuts the take again from its source clip with `apply_trims.py`: mono, -18 LUFS, 50 ms fades.

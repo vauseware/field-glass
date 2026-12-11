@@ -561,8 +561,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # (11:06) and the scouting party's loss (11:10); Sheaffe's column on the upper plain (14:25 to 14:42) and Bullock's
 # arrival (14:45); the advance, fire and charge (15:01 to 15:12); the retreat, break and surrenders (15:16 to 15:38);
 # and the chapters "The verge of the cliff" (15:45 to 15:21) and "After" (16:30 to 15:58).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The crossing": [cue("pushed off", "04:00", "vrm", "column"),

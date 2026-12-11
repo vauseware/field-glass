@@ -163,6 +163,11 @@ export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
   for (let lapsing; t < Math.min(until, b.endT); s[+lapsing] += dt) [t, lapsing] = advance(b, t, dt, speed, lapse);
   return s;
 }
+// A cue's take sounds on its words, or `shift` seconds before (less than 0) or after them, never before its line starts
+// (ADR-0039). `s` is the second of the line the words are spoken at, or null when it is not known.
+export const CUE_SHIFT = [-5, 10];
+export const cueSecond = (c, s) => (s == null ? null : Math.max(0, s + (c.shift ?? 0)));
+
 // The clock follows the voice (ADR-0038). A chapter's `cues` tie words of its line to moments of the battle. A cue's
 // `at` is the words, `s` the second of the line they are spoken at (the audio manifest's `cues`, tools/narration-cues.mjs)
 // and `t` the battle time of the action they name. The anchors of a line are its cues that have all three, in order.
@@ -1214,6 +1219,8 @@ export function validate(b, terrain, band = null) {
       if (c.t == null && !c.sound) p.push(`${name}: needs a time (t), a sound, or both`);
       if (c.take != null && !c.sound) p.push(`${name}: a take needs the sound it stands for`);
       if (c.take != null && !/^[a-z0-9-]+\/[\w.-]+\.m4a$/.test(c.take)) p.push(`${name}: take must be "<era or common>/<file>.m4a"`);
+      if (c.shift != null && c.take == null) p.push(`${name}: a shift moves a take, and this cue has none`);
+      else if (c.shift != null && !(typeof c.shift === 'number' && c.shift >= CUE_SHIFT[0] && c.shift <= CUE_SHIFT[1])) p.push(`${name}: shift is seconds from ${CUE_SHIFT[0]} to ${CUE_SHIFT[1]}`);
       const u = c.unit == null ? null : byId.get(c.unit);
       if (c.unit != null && !u) p.push(`${name}: unknown unit ${c.unit}`);
       if (c.state != null && (!u || c.t == null)) p.push(`${name}: a state needs a unit and a time`);

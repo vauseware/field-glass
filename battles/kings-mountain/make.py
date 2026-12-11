@@ -131,8 +131,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # Cleveland's, Winston's and Hambright's arrival (15:24), the Ninety Six men's fire (15:26), Mills' break (15:43), the
 # Provincials' retreat (15:45), Sevier's and Cleveland's charges (15:47, 15:49:45), Ferguson's ride (15:51-15:55) and
 # DePeyster's flag (15:59).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The Overmountain men arrive": [cue("Nine hundred picked horsemen", sound="nine hundred horsemen riding in", take="common/hooves-3.m4a"),

@@ -1085,8 +1085,8 @@ assert not BRIEF - set(NARRATION) and not JOINED - set(NARRATION), "a joined or 
 # finish their ride at 11.50, the battery south of Beaucourt Wood opens at 2.03, and the 11th Canadian Brigade's rush
 # reaches the wood's south edge at 4.40. Hourges starts at 4.23, Accroche Wood at 5.00 and the Morcourt valley at 9.30,
 # and Zero plays at 10x for its three minutes, so each action falls in the chapter whose line tells it.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 GW = "great-war/"
 CUES = {
