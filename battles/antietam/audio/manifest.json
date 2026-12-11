@@ -18,6 +18,12 @@
    "marks": [
     0,
     5.22
+   ],
+   "cues": [
+    {
+     "at": "firing died out",
+     "s": 5.48
+    }
    ]
   },
   {
@@ -26,6 +32,16 @@
    "marks": [
     0,
     3.14
+   ],
+   "cues": [
+    {
+     "at": "relieve Hood",
+     "s": 6.23
+    },
+    {
+     "at": "filed over the Upper Bridge",
+     "s": 11.18
+    }
    ]
   },
   {
@@ -35,6 +51,16 @@
     0,
     2.76,
     13.2
+   ],
+   "cues": [
+    {
+     "at": "Hooker sent his First Corps",
+     "s": 4.24
+    },
+    {
+     "at": "shells raked Jackson's line",
+     "s": 18.48
+    }
    ]
   },
   {
@@ -44,6 +70,20 @@
     0,
     3.27,
     9.95
+   ],
+   "cues": [
+    {
+     "at": "caught Gibbon's Iron Brigade",
+     "s": 7.06
+    },
+    {
+     "at": "Hays carried",
+     "s": 11.1
+    },
+    {
+     "at": "pushed into the corn",
+     "s": 17.24
+    }
    ]
   },
   {
@@ -52,6 +92,24 @@
    "marks": [
     0,
     11.23
+   ],
+   "cues": [
+    {
+     "at": "caught from the flank",
+     "s": 4.6
+    },
+    {
+     "at": "fell back into the West Woods",
+     "s": 8.71
+    },
+    {
+     "at": "set fire to the Mumma farm",
+     "s": 13.6
+    },
+    {
+     "at": "crossed the Smoketown Road",
+     "s": 15.94
+    }
    ]
   },
   {
@@ -61,6 +119,24 @@
     0,
     7.15,
     16.38
+   ],
+   "cues": [
+    {
+     "at": "came back across the Pike",
+     "s": 2.76
+    },
+    {
+     "at": "Union fire stopped them",
+     "s": 10.49
+    },
+    {
+     "at": "turned Gibbon's flank",
+     "s": 17.84
+    },
+    {
+     "at": "pressed the Union right back",
+     "s": 20.43
+    }
    ]
   },
   {
@@ -70,6 +146,16 @@
     0,
     6.74,
     15.07
+   ],
+   "cues": [
+    {
+     "at": "came up to take his ground",
+     "s": 8.32
+    },
+    {
+     "at": "Sedgwick's Union division began crossing",
+     "s": 20.52
+    }
    ]
   },
   {
@@ -79,6 +165,24 @@
     0,
     10.02,
     12.93
+   ],
+   "cues": [
+    {
+     "at": "turned the Confederate right",
+     "s": 3.54
+    },
+    {
+     "at": "pressed on to the ridge",
+     "s": 6.52
+    },
+    {
+     "at": "batteries pulled off the ridge",
+     "s": 11.24
+    },
+    {
+     "at": "Walker's division left",
+     "s": 14.74
+    }
    ]
   },
   {
@@ -88,6 +192,24 @@
     0,
     9.23,
     18.64
+   ],
+   "cues": [
+    {
+     "at": "across the Pike into the West Woods",
+     "s": 3.36
+    },
+    {
+     "at": "came in with Walker's brigades",
+     "s": 12.47
+    },
+    {
+     "at": "took them squarely on the open flank",
+     "s": 15.78
+    },
+    {
+     "at": "struck down",
+     "s": 22.53
+    }
    ]
   },
   {
@@ -97,6 +219,12 @@
     0,
     6.58,
     9.19
+   ],
+   "cues": [
+    {
+     "at": "came upon D. H. Hill's brigades",
+     "s": 12.01
+    }
    ]
   },
   {
@@ -106,6 +234,12 @@
     0,
     5.88,
     21.54
+   ],
+   "cues": [
+    {
+     "at": "could not get across",
+     "s": 22.89
+    }
    ]
   },
   {
@@ -114,6 +248,20 @@
    "marks": [
     0,
     8.05
+   ],
+   "cues": [
+    {
+     "at": "were shot to pieces",
+     "s": 6.35
+    },
+    {
+     "at": "shore up D. H. Hill",
+     "s": 10.49
+    },
+    {
+     "at": "up on French's left",
+     "s": 16.46
+    }
    ]
   },
   {
@@ -121,6 +269,12 @@
    "seconds": 12.49,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "sent Rodman's division",
+     "s": 2.45
+    }
    ]
   },
   {
@@ -131,6 +285,24 @@
     4.28,
     14.71,
     22.22
+   ],
+   "cues": [
+    {
+     "at": "pulled Rodes's brigade out",
+     "s": 5.27
+    },
+    {
+     "at": "fired straight down its length",
+     "s": 12.37
+    },
+    {
+     "at": "French and Richardson carried",
+     "s": 14.66
+    },
+    {
+     "at": "went forward toward the church",
+     "s": 28.67
+    }
    ]
   },
   {
@@ -139,6 +311,12 @@
    "marks": [
     0,
     4.99
+   ],
+   "cues": [
+    {
+     "at": "Ferrero sent the Fifty-first",
+     "s": 6.34
+    }
    ]
   },
   {
@@ -149,6 +327,20 @@
     6.28,
     10.84,
     19.23
+   ],
+   "cues": [
+    {
+     "at": "carried the bridge",
+     "s": 2.43
+    },
+    {
+     "at": "got over Snavely's Ford",
+     "s": 8.13
+    },
+    {
+     "at": "back to the edge of Sharpsburg",
+     "s": 17.08
+    }
    ]
   },
   {
@@ -159,6 +351,16 @@
     8.43,
     11.34,
     22.79
+   ],
+   "cues": [
+    {
+     "at": "took nearly two hours",
+     "s": 2.72
+    },
+    {
+     "at": "leading brigades came up",
+     "s": 24.14
+    }
    ]
   },
   {
@@ -168,6 +370,16 @@
     0,
     9.77,
     15.73
+   ],
+   "cues": [
+    {
+     "at": "Burnside's three divisions",
+     "s": 1.31
+    },
+    {
+     "at": "batteries left Cemetery Hill",
+     "s": 13.82
+    }
    ]
   },
   {
@@ -177,6 +389,16 @@
     0,
     9.87,
     18.68
+   ],
+   "cues": [
+    {
+     "at": "struck Burnside's open left flank",
+     "s": 5.27
+    },
+    {
+     "at": "left gave way",
+     "s": 11.64
+    }
    ]
   },
   {
@@ -188,6 +410,20 @@
     14.25,
     19.34,
     29.12
+   ],
+   "cues": [
+    {
+     "at": "drew back to the high ground",
+     "s": 0.83
+    },
+    {
+     "at": "alone across the Bloody Lane",
+     "s": 9.46
+    },
+    {
+     "at": "was driven back",
+     "s": 12.77
+    }
    ]
   },
   {
@@ -205,6 +441,12 @@
    "marks": [
     0,
     3.17
+   ],
+   "cues": [
+    {
+     "at": "back over the Potomac",
+     "s": 5.22
+    }
    ]
   },
   {

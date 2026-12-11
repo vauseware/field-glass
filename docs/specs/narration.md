@@ -392,7 +392,7 @@ clock runs so that it reaches each such time as the words are spoken, and waits 
 seconds from its words, or that needs the clock at more than `audit.maxFollow` times the chapter's speed. A cue may
 also name a sound and the library take that plays for it (docs/specs/battle-sound.md).
 
-Dave accepted the pilot on Lexington and Concord. The other battles get their cues one war at a time; every battle of the American Revolution and the War of 1812 has them.
+Dave accepted the pilot on Lexington and Concord. The other battles get their cues one war at a time; every battle of the American Revolution, the War of 1812 and the Civil War has them.
 
 ### After the line, at story pace: the clock hurries
 

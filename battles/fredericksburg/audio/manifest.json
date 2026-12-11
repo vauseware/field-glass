@@ -21,6 +21,24 @@
     9.19,
     17.58,
     20.24
+   ],
+   "cues": [
+    {
+     "at": "At half past eight",
+     "s": 9.16
+    },
+    {
+     "at": "crossed the Bowling Green road",
+     "s": 15.43
+    },
+    {
+     "at": "Gibbon's division came up",
+     "s": 17.56
+    },
+    {
+     "at": "Meade formed his column",
+     "s": 21.68
+    }
    ]
   },
   {
@@ -31,6 +49,16 @@
     3.03,
     10.76,
     14.72
+   ],
+   "cues": [
+    {
+     "at": "Pelham opened",
+     "s": 5.4
+    },
+    {
+     "at": "Three Union batteries turned on him",
+     "s": 14.91
+    }
    ]
   },
   {
@@ -41,6 +69,28 @@
     9.95,
     15.15,
     18.36
+   ],
+   "cues": [
+    {
+     "at": "Meade's line moved",
+     "s": 1.2
+    },
+    {
+     "at": "opened on it",
+     "s": 6.71
+    },
+    {
+     "at": "The men lay down",
+     "s": 9.96
+    },
+    {
+     "at": "the guns fought it out",
+     "s": 13.69
+    },
+    {
+     "at": "By noon the Confederate guns were silent",
+     "s": 15.2
+    }
    ]
   },
   {
@@ -53,6 +103,32 @@
     26.36,
     29.83,
     33.77
+   ],
+   "cues": [
+    {
+     "at": "over a canal ditch",
+     "s": 17.3
+    },
+    {
+     "at": "formed under a low bluff",
+     "s": 20.94
+    },
+    {
+     "at": "went up over mud and fences",
+     "s": 23.18
+    },
+    {
+     "at": "A fourth of the brigade fell",
+     "s": 26.34
+    },
+    {
+     "at": "It stopped at a swale",
+     "s": 29.81
+    },
+    {
+     "at": "The brigades behind it stopped",
+     "s": 33.74
+    }
    ]
   },
   {
@@ -63,6 +139,24 @@
     5.1,
     11.04,
     21.81
+   ],
+   "cues": [
+    {
+     "at": "within twenty-five paces",
+     "s": 8.86
+    },
+    {
+     "at": "waited under fire",
+     "s": 13.14
+    },
+    {
+     "at": "crossed a single bridge",
+     "s": 14.97
+    },
+    {
+     "at": "within forty yards",
+     "s": 20.19
+    }
    ]
   },
   {
@@ -74,6 +168,24 @@
     14.03,
     17.35,
     24.97
+   ],
+   "cues": [
+    {
+     "at": "Meade's division went in",
+     "s": 2.35
+    },
+    {
+     "at": "into the boggy wood",
+     "s": 6.88
+    },
+    {
+     "at": "through the gap",
+     "s": 10.69
+    },
+    {
+     "at": "turned on the flank of the line",
+     "s": 11.76
+    }
    ]
   },
   {
@@ -86,6 +198,32 @@
     19.89,
     23.6,
     28.2
+   ],
+   "cues": [
+    {
+     "at": "Howard's division went in",
+     "s": 3.42
+    },
+    {
+     "at": "at the double",
+     "s": 7.2
+    },
+    {
+     "at": "Sturgis's division went in",
+     "s": 10.66
+    },
+    {
+     "at": "stopped well short of the wall",
+     "s": 14.85
+    },
+    {
+     "at": "stayed under fire",
+     "s": 16.71
+    },
+    {
+     "at": "Kershaw brought his South Carolinians",
+     "s": 23.58
+    }
    ]
   },
   {
@@ -95,6 +233,24 @@
     0,
     2.11,
     10.11
+   ],
+   "cues": [
+    {
+     "at": "Early's division came down",
+     "s": 3.82
+    },
+    {
+     "at": "went back over the railroad",
+     "s": 13.04
+    },
+    {
+     "at": "the Georgians and Virginians followed",
+     "s": 14.6
+    },
+    {
+     "at": "Birney's guns",
+     "s": 19.94
+    }
    ]
   },
   {
@@ -107,6 +263,32 @@
     19.25,
     27.36,
     31.49
+   ],
+   "cues": [
+    {
+     "at": "to the railroad ditch",
+     "s": 5.28
+    },
+    {
+     "at": "The canister of the batteries",
+     "s": 11.86
+    },
+    {
+     "at": "Robinson's brigade coming up",
+     "s": 13.82
+    },
+    {
+     "at": "drove the Georgians back",
+     "s": 16.52
+    },
+    {
+     "at": "Meade was back at the Smithfield ravine",
+     "s": 20.7
+    },
+    {
+     "at": "Gibbon's division had fallen back",
+     "s": 23.5
+    }
    ]
   },
   {
@@ -115,6 +297,28 @@
    "marks": [
     0,
     7.63
+   ],
+   "cues": [
+    {
+     "at": "took the railroad cut",
+     "s": 3.68
+    },
+    {
+     "at": "The Fifty-seventh North Carolina came out",
+     "s": 7.6
+    },
+    {
+     "at": "drove them off",
+     "s": 10.5
+    },
+    {
+     "at": "was taken in flank",
+     "s": 13.98
+    },
+    {
+     "at": "came back to the railroad",
+     "s": 16.93
+    }
    ]
   },
   {
@@ -126,6 +330,28 @@
     12.18,
     21.8,
     25.31
+   ],
+   "cues": [
+    {
+     "at": "Griffin's division went in",
+     "s": 7
+    },
+    {
+     "at": "gained little or nothing",
+     "s": 10.13
+    },
+    {
+     "at": "went out over the ditch bridge",
+     "s": 16.04
+    },
+    {
+     "at": "unlimbered within",
+     "s": 18.16
+    },
+    {
+     "at": "galloped in",
+     "s": 27.62
+    }
    ]
   },
   {
@@ -137,6 +363,32 @@
     12.49,
     15.38,
     17.97
+   ],
+   "cues": [
+    {
+     "at": "Allabach's brigade went forward",
+     "s": 3.92
+    },
+    {
+     "at": "lay down with them",
+     "s": 7.96
+    },
+    {
+     "at": "got up to charge",
+     "s": 10.09
+    },
+    {
+     "at": "It got within about fifty yards",
+     "s": 12.44
+    },
+    {
+     "at": "Tyler's brigade charged",
+     "s": 18.76
+    },
+    {
+     "at": "broke about fifty yards on",
+     "s": 21.93
+    }
    ]
   },
   {
@@ -150,6 +402,32 @@
     23.76,
     30.14,
     36.75
+   ],
+   "cues": [
+    {
+     "at": "Getty's division went in",
+     "s": 1.79
+    },
+    {
+     "at": "crossed a deep mud slough",
+     "s": 6.24
+    },
+    {
+     "at": "came near the south end",
+     "s": 9.2
+    },
+    {
+     "at": "fire from the front and left",
+     "s": 12.13
+    },
+    {
+     "at": "broke it in about seven minutes",
+     "s": 14.26
+    },
+    {
+     "at": "Jackson gave up his evening advance",
+     "s": 17.81
+    }
    ]
   }
  ]

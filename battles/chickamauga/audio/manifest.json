@@ -18,6 +18,16 @@
     0,
     8.51,
     16.02
+   ],
+   "cues": [
+    {
+     "at": "sent Brannan's division east",
+     "s": 5.56
+    },
+    {
+     "at": "met Davidson's dismounted troopers",
+     "s": 11.17
+    }
    ]
   },
   {
@@ -26,6 +36,24 @@
    "marks": [
     0,
     7.29
+   ],
+   "cues": [
+    {
+     "at": "onto Croxton's flank",
+     "s": 3.16
+    },
+    {
+     "at": "Croxton gave ground",
+     "s": 5.08
+    },
+    {
+     "at": "Baird's division came out",
+     "s": 7.56
+    },
+    {
+     "at": "drove it back",
+     "s": 9.8
+    }
    ]
   },
   {
@@ -34,6 +62,28 @@
    "marks": [
     0,
     10.37
+   ],
+   "cues": [
+    {
+     "at": "broke Baird's brigades",
+     "s": 3.62
+    },
+    {
+     "at": "ran back over the LaFayette Road",
+     "s": 7.84
+    },
+    {
+     "at": "stopped Liddell",
+     "s": 11.85
+    },
+    {
+     "at": "Croxton came back on his flank",
+     "s": 13.2
+    },
+    {
+     "at": "Liddell went back the way",
+     "s": 15.26
+    }
    ]
   },
   {
@@ -43,6 +93,24 @@
     0,
     6.44,
     13.24
+   ],
+   "cues": [
+    {
+     "at": "attacked to the north-west",
+     "s": 4.12
+    },
+    {
+     "at": "went in beside Baird",
+     "s": 7.68
+    },
+    {
+     "at": "then Van Cleve's",
+     "s": 11.24
+    },
+    {
+     "at": "where the firing was",
+     "s": 17.23
+    }
    ]
   },
   {
@@ -52,6 +120,20 @@
     0,
     4.17,
     13.37
+   ],
+   "cues": [
+    {
+     "at": "attacked west along",
+     "s": 5.34
+    },
+    {
+     "at": "went east over the LaFayette Road",
+     "s": 15.43
+    },
+    {
+     "at": "met Bushrod Johnson's division",
+     "s": 18.88
+    }
    ]
   },
   {
@@ -61,6 +143,28 @@
     0,
     3.95,
     8.84
+   ],
+   "cues": [
+    {
+     "at": "Bushrod Johnson attacked west",
+     "s": 1.25
+    },
+    {
+     "at": "Gregg drove Heg back",
+     "s": 3.94
+    },
+    {
+     "at": "pushed into the Glenn field",
+     "s": 10.33
+    },
+    {
+     "at": "were thrown back",
+     "s": 12.3
+    },
+    {
+     "at": "Wilder's fire from the flank",
+     "s": 13.38
+    }
    ]
   },
   {
@@ -70,6 +174,32 @@
     0,
     9.67,
     14.29
+   ],
+   "cues": [
+    {
+     "at": "Bate broke Van Cleve's line",
+     "s": 1.82
+    },
+    {
+     "at": "into the Dyer field",
+     "s": 8.03
+    },
+    {
+     "at": "drove the Union brigades",
+     "s": 17.79
+    },
+    {
+     "at": "Wilder's Spencers",
+     "s": 21.42
+    },
+    {
+     "at": "Lilly's canister",
+     "s": 22.72
+    },
+    {
+     "at": "stopped them",
+     "s": 23.79
+    }
    ]
   },
   {
@@ -79,6 +209,20 @@
     0,
     5.95,
     12.4
+   ],
+   "cues": [
+    {
+     "at": "closed on Stewart's flanks",
+     "s": 1.32
+    },
+    {
+     "at": "went back east of the road",
+     "s": 3.61
+    },
+    {
+     "at": "counter-attacks went in",
+     "s": 7.3
+    }
    ]
   },
   {
@@ -89,6 +233,28 @@
     8.59,
     12.94,
     16.79
+   ],
+   "cues": [
+    {
+     "at": "attacked west under a half moon",
+     "s": 2.24
+    },
+    {
+     "at": "struck Johnson and Baird",
+     "s": 4.98
+    },
+    {
+     "at": "fired into each other",
+     "s": 11.2
+    },
+    {
+     "at": "was shot",
+     "s": 15.89
+    },
+    {
+     "at": "went back to the Kelly field",
+     "s": 20.32
+    }
    ]
   },
   {
@@ -106,6 +272,12 @@
     0,
     3.48,
     10.44
+   ],
+   "cues": [
+    {
+     "at": "began shifting troops",
+     "s": 11.54
+    }
    ]
   },
   {
@@ -115,6 +287,32 @@
     0,
     5.13,
     10.82
+   ],
+   "cues": [
+    {
+     "at": "Breckinridge attacked the north end",
+     "s": 1.27
+    },
+    {
+     "at": "struck the breastworks",
+     "s": 6.14
+    },
+    {
+     "at": "was raked",
+     "s": 7.94
+    },
+    {
+     "at": "broke the thin line",
+     "s": 14.86
+    },
+    {
+     "at": "reached the LaFayette Road",
+     "s": 17.2
+    },
+    {
+     "at": "wheeled south",
+     "s": 19.18
+    }
    ]
   },
   {
@@ -124,6 +322,28 @@
     0,
     12.41,
     19.89
+   ],
+   "cues": [
+    {
+     "at": "came into the Kelly field",
+     "s": 2.7
+    },
+    {
+     "at": "charged over a quarter",
+     "s": 5.45
+    },
+    {
+     "at": "were driven off",
+     "s": 10.78
+    },
+    {
+     "at": "Cleburne attacked the works",
+     "s": 12.56
+    },
+    {
+     "at": "attacks on Thomas failed",
+     "s": 21.37
+    }
    ]
   },
   {
@@ -135,6 +355,16 @@
     9.65,
     17.78,
     19.86
+   ],
+   "cues": [
+    {
+     "at": "pulled his whole division",
+     "s": 20.63
+    },
+    {
+     "at": "marched north behind Brannan",
+     "s": 22.98
+    }
    ]
   },
   {
@@ -144,6 +374,24 @@
     0,
     10.01,
     20.31
+   ],
+   "cues": [
+    {
+     "at": "stepped off",
+     "s": 3.63
+    },
+    {
+     "at": "across the LaFayette Road",
+     "s": 13.95
+    },
+    {
+     "at": "straight into the gap",
+     "s": 17.26
+    },
+    {
+     "at": "was routed",
+     "s": 21.66
+    }
    ]
   },
   {
@@ -153,6 +401,28 @@
     0,
     7.5,
     12.51
+   ],
+   "cues": [
+    {
+     "at": "struck the Union brigades",
+     "s": 2.72
+    },
+    {
+     "at": "broke them",
+     "s": 6.47
+    },
+    {
+     "at": "made a stand",
+     "s": 8
+    },
+    {
+     "at": "striking from the south",
+     "s": 14.06
+    },
+    {
+     "at": "drove part of Hindman's line back",
+     "s": 15.61
+    }
    ]
   },
   {
@@ -163,6 +433,28 @@
     7.47,
     13.77,
     17.97
+   ],
+   "cues": [
+    {
+     "at": "wheeled north up the Dyer field",
+     "s": 1.23
+    },
+    {
+     "at": "took fifteen",
+     "s": 3.42
+    },
+    {
+     "at": "turned at the north end",
+     "s": 14.64
+    },
+    {
+     "at": "struck back",
+     "s": 16.9
+    },
+    {
+     "at": "was shot",
+     "s": 19.88
+    }
    ]
   },
   {
@@ -171,6 +463,20 @@
    "marks": [
     0,
     10.27
+   ],
+   "cues": [
+    {
+     "at": "Kershaw charged across",
+     "s": 10.3
+    },
+    {
+     "at": "went three times up the slope",
+     "s": 12.94
+    },
+    {
+     "at": "pinned below the crest",
+     "s": 16.62
+    }
    ]
   },
   {
@@ -181,6 +487,24 @@
     7.62,
     13,
     22.09
+   ],
+   "cues": [
+    {
+     "at": "heard the guns",
+     "s": 0.7
+    },
+    {
+     "at": "attacked the west end",
+     "s": 15.43
+    },
+    {
+     "at": "Fulton gained the crest",
+     "s": 17.82
+    },
+    {
+     "at": "came over the top",
+     "s": 22.8
+    }
    ]
   },
   {
@@ -190,6 +514,16 @@
     0,
     5.23,
     10.63
+   ],
+   "cues": [
+    {
+     "at": "went up the ridge again",
+     "s": 8.22
+    },
+    {
+     "at": "and failed",
+     "s": 9.79
+    }
    ]
   },
   {
@@ -198,6 +532,16 @@
    "marks": [
     0,
     5.12
+   ],
+   "cues": [
+    {
+     "at": "assaulted the ridge",
+     "s": 3.28
+    },
+    {
+     "at": "got a hold on the crest",
+     "s": 6.2
+    }
    ]
   },
   {
@@ -211,6 +555,24 @@
     17.2,
     24.07,
     26.46
+   ],
+   "cues": [
+    {
+     "at": "Reynolds went first",
+     "s": 4.48
+    },
+    {
+     "at": "Turchin charged",
+     "s": 13.58
+    },
+    {
+     "at": "followed across the Kelly field",
+     "s": 18.07
+    },
+    {
+     "at": "under fire",
+     "s": 19.88
+    }
    ]
   },
   {
@@ -222,6 +584,28 @@
     8.13,
     12.56,
     18.54
+   ],
+   "cues": [
+    {
+     "at": "drew off",
+     "s": 4.16
+    },
+    {
+     "at": "Trigg came up a ravine",
+     "s": 9.05
+    },
+    {
+     "at": "took them",
+     "s": 11.54
+    },
+    {
+     "at": "gave up about seven",
+     "s": 16.58
+    },
+    {
+     "at": "the last fire ceased",
+     "s": 19.81
+    }
    ]
   },
   {

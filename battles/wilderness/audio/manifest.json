@@ -18,6 +18,16 @@
     0,
     9.1,
     15.61
+   ],
+   "cues": [
+    {
+     "at": "forming a line of battle",
+     "s": 3.13
+    },
+    {
+     "at": "began breastworks",
+     "s": 16.63
+    }
    ]
   },
   {
@@ -27,6 +37,16 @@
     0,
     8.96,
     17.27
+   ],
+   "cues": [
+    {
+     "at": "Hill's corps came east",
+     "s": 9.88
+    },
+    {
+     "at": "fell back before it",
+     "s": 14.3
+    }
    ]
   },
   {
@@ -37,6 +57,20 @@
     6.44,
     9.22,
     21.87
+   ],
+   "cues": [
+    {
+     "at": "Confederate skirmishers appeared",
+     "s": 11.52
+    },
+    {
+     "at": "Wheaton's brigade came up",
+     "s": 17.18
+    },
+    {
+     "at": "fired a volley",
+     "s": 20.43
+    }
    ]
   },
   {
@@ -46,6 +80,28 @@
     0,
     7.36,
     12.7
+   ],
+   "cues": [
+    {
+     "at": "Griffin's division attacked across",
+     "s": 3.76
+    },
+    {
+     "at": "Bartlett broke the Confederate centre",
+     "s": 8.51
+    },
+    {
+     "at": "Jones was killed",
+     "s": 11.3
+    },
+    {
+     "at": "a counter-attack",
+     "s": 13.45
+    },
+    {
+     "at": "threw Ayres back",
+     "s": 14.43
+    }
    ]
   },
   {
@@ -56,6 +112,36 @@
     4.98,
     12.76,
     20.12
+   ],
+   "cues": [
+    {
+     "at": "Wadsworth's division went forward",
+     "s": 1.43
+    },
+    {
+     "at": "one stuck in a marsh",
+     "s": 8.12
+    },
+    {
+     "at": "another drifted across",
+     "s": 9.76
+    },
+    {
+     "at": "Gordon's brigade struck",
+     "s": 13.06
+    },
+    {
+     "at": "broke the line in front of it",
+     "s": 14.92
+    },
+    {
+     "at": "Wadsworth's division went back",
+     "s": 20.12
+    },
+    {
+     "at": "was taken",
+     "s": 26.43
+    }
    ]
   },
   {
@@ -66,6 +152,16 @@
     7.77,
     9.64,
     17.83
+   ],
+   "cues": [
+    {
+     "at": "Hancock's divisions came up",
+     "s": 10.88
+    },
+    {
+     "at": "formed on Getty's left",
+     "s": 13.61
+    }
    ]
   },
   {
@@ -74,6 +170,20 @@
    "marks": [
     0,
     9.66
+   ],
+   "cues": [
+    {
+     "at": "Getty went forward",
+     "s": 1.71
+    },
+    {
+     "at": "met Heth's line",
+     "s": 5.21
+    },
+    {
+     "at": "very hotly engaged",
+     "s": 10.99
+    }
    ]
   },
   {
@@ -84,6 +194,24 @@
     3.8,
     9.77,
     16.29
+   ],
+   "cues": [
+    {
+     "at": "Hays was killed",
+     "s": 4.46
+    },
+    {
+     "at": "Mott's line broke",
+     "s": 10.69
+    },
+    {
+     "at": "a Confederate colour was planted",
+     "s": 17.8
+    },
+    {
+     "at": "the gun was retaken",
+     "s": 21.62
+    }
    ]
   },
   {
@@ -95,6 +223,16 @@
     16.67,
     19.22,
     24.61
+   ],
+   "cues": [
+    {
+     "at": "Seymour tried to swing round",
+     "s": 9.22
+    },
+    {
+     "at": "found him behind log breastworks",
+     "s": 12.19
+    }
    ]
   },
   {
@@ -115,6 +253,24 @@
     11.86,
     21.07,
     25.08
+   ],
+   "cues": [
+    {
+     "at": "Hancock's divisions went forward",
+     "s": 1.74
+    },
+    {
+     "at": "Wadsworth's came down from the north",
+     "s": 6.27
+    },
+    {
+     "at": "Hill's men gave way",
+     "s": 9.96
+    },
+    {
+     "at": "was driven in confusion",
+     "s": 16.17
+    }
    ]
   },
   {
@@ -126,6 +282,28 @@
     11.39,
     19.04,
     23.08
+   ],
+   "cues": [
+    {
+     "at": "Poague's twelve guns",
+     "s": 5.11
+    },
+    {
+     "at": "drove them back into the woods",
+     "s": 6.22
+    },
+    {
+     "at": "Longstreet's corps came straight up",
+     "s": 11.7
+    },
+    {
+     "at": "Hill's broken divisions went back",
+     "s": 15.37
+    },
+    {
+     "at": "the Texas Brigade went in",
+     "s": 20.26
+    }
    ]
   },
   {
@@ -135,6 +313,28 @@
     0,
     6.26,
     13.97
+   ],
+   "cues": [
+    {
+     "at": "came out unscathed",
+     "s": 4.13
+    },
+    {
+     "at": "Kershaw led a charge",
+     "s": 6.55
+    },
+    {
+     "at": "drove the Union line",
+     "s": 9.26
+    },
+    {
+     "at": "routed Kitching's heavy artillerymen",
+     "s": 18.24
+    },
+    {
+     "at": "routed all four",
+     "s": 23.54
+    }
    ]
   },
   {
@@ -145,6 +345,24 @@
     8.5,
     11.01,
     18.73
+   ],
+   "cues": [
+    {
+     "at": "Hancock's divisions went forward again",
+     "s": 1.12
+    },
+    {
+     "at": "very furiously engaged",
+     "s": 5.91
+    },
+    {
+     "at": "Firing toward Todd's Tavern",
+     "s": 11.12
+    },
+    {
+     "at": "a report of infantry",
+     "s": 13.17
+    }
    ]
   },
   {
@@ -154,6 +372,16 @@
     0,
     4.5,
     15.98
+   ],
+   "cues": [
+    {
+     "at": "Three brigades went round",
+     "s": 16.18
+    },
+    {
+     "at": "formed on it facing north",
+     "s": 18.13
+    }
    ]
   },
   {
@@ -164,6 +392,24 @@
     8.8,
     17.77,
     20.95
+   ],
+   "cues": [
+    {
+     "at": "came up through the woods",
+     "s": 1.9
+    },
+    {
+     "at": "Frank's brigade",
+     "s": 8.76
+    },
+    {
+     "at": "then McAllister's",
+     "s": 12.54
+    },
+    {
+     "at": "then the Vermont Brigade",
+     "s": 15.96
+    }
    ]
   },
   {
@@ -175,6 +421,24 @@
     13.4,
     19.11,
     29
+   ],
+   "cues": [
+    {
+     "at": "was shot from his horse",
+     "s": 1.67
+    },
+    {
+     "at": "Longstreet rode east",
+     "s": 6.88
+    },
+    {
+     "at": "fired a volley into the column",
+     "s": 16.72
+    },
+    {
+     "at": "The attack stopped",
+     "s": 28.82
+    }
    ]
   },
   {
@@ -184,6 +448,16 @@
     0,
     7.83,
     17.91
+   ],
+   "cues": [
+    {
+     "at": "attacked across a swampy ravine",
+     "s": 15.21
+    },
+    {
+     "at": "could not be held",
+     "s": 19.8
+    }
    ]
   },
   {
@@ -196,6 +470,32 @@
     25.18,
     32.22,
     35.7
+   ],
+   "cues": [
+    {
+     "at": "sent his brigades against",
+     "s": 5.13
+    },
+    {
+     "at": "halted and fired",
+     "s": 12.8
+    },
+    {
+     "at": "part of the line gave way",
+     "s": 26.52
+    },
+    {
+     "at": "three Confederate brigades planted",
+     "s": 28.12
+    },
+    {
+     "at": "Carroll's brigade came",
+     "s": 32.04
+    },
+    {
+     "at": "retook them",
+     "s": 34.69
+    }
    ]
   },
   {
@@ -208,6 +508,20 @@
     14.72,
     20.09,
     28.5
+   ],
+   "cues": [
+    {
+     "at": "Gordon's brigade went in",
+     "s": 12.81
+    },
+    {
+     "at": "Two Union brigades",
+     "s": 20.16
+    },
+    {
+     "at": "both their generals taken",
+     "s": 22.26
+    }
    ]
   },
   {
@@ -216,6 +530,12 @@
    "marks": [
     0,
     3.96
+   ],
+   "cues": [
+    {
+     "at": "fell back about a mile",
+     "s": 1.17
+    }
    ]
   },
   {
@@ -234,6 +554,16 @@
     6.82,
     9.96,
     13
+   ],
+   "cues": [
+    {
+     "at": "left its works",
+     "s": 2.92
+    },
+    {
+     "at": "its men cheered",
+     "s": 17.22
+    }
    ]
   }
  ]

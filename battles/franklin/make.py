@@ -403,11 +403,11 @@ CHEATHAM = {'govan': (-140, -1350), 'granbury': (-420, -1450), 'lowrey': (-280, 
 for i, (id, p) in enumerate(CHEATHAM.items()): mv(id, plus(START, 5 + 2 * i), A("15:38"), p, h=0)
 # Croxton's cavalry, pressed by infantry since two, falls back down the Lewisburg pike; Buford's dismounted men drive
 # his rear guard over McGavock's Ford, and he goes off east to the fight at Hughes's Ford
-mv("buford", A("15:35"), A("15:55"), (1700, -20), h=320)
-fight("buford", A("15:55"), A("16:15"))
-back("croxton", A("15:40"), A("15:50"), FORD_LINE[0], h=40, state="retreat")
-mv("croxton", A("15:51"), A("16:00"), FORD_LINE[1], h=80, state="column", moving="column")
-walk("croxton", A("16:01"), (2300, 280), (2950, 350), state="column", kmh=8); hide("croxton", A("16:30"))
+mv("buford", A("15:33"), A("15:53"), (1700, -20), h=320)
+fight("buford", A("15:53"), A("16:15"))
+back("croxton", A("15:36"), A("15:46"), FORD_LINE[0], h=40, state="retreat")
+mv("croxton", A("15:47"), A("15:56"), FORD_LINE[1], h=80, state="column", moving="column")
+walk("croxton", A("15:57"), (2300, 280), (2950, 350), state="column", kmh=8); hide("croxton", A("16:30"))
 # Wood's division north of the river: Beatty's brigade is started for Hughes's Ford at 15:30 and sent instead to the
 # left flank of the fort at 15:45
 mv("beatty", A("15:30"), A("15:45"), (1250, 2200), h=90)
@@ -427,7 +427,7 @@ for id, t in (('lowrey', "16:15"), ('strahl', "16:15"), ('jcarter', "16:16")): a
 # when Reynolds goes round a brier thicket
 STEWART = {  # (halfway, at the halt; the front of the works or the hedge; time there)
     'scott': ((900, 50), (400, 815), "16:20"), 'featherston': ((830, 150), (230, 830), "16:20"),
-    'adams': ((800, 80), (90, 885), "16:30"), 'quarles': ((560, -100), (-40, 910), "16:28"),
+    'adams': ((800, 80), (90, 860), "16:30"), 'quarles': ((560, -100), (-40, 910), "16:28"),
     'shelley': ((520, -170), (-70, 870), "16:30"), 'reynolds': ((420, -80), (60, 760), "16:35"),
     'sears': ((350, 300), (-120, 860), "16:32"),
 }
@@ -446,55 +446,58 @@ enter("clayton", A("16:05"), COLUMBIA[0], *road(COLUMBIA, COLUMBIA[0], on_pike(-
 walk("presstman", A("15:50"), *road(COLUMBIA, last("presstman"), on_pike(0)), (-650, 30), h=0)
 
 # ---- 16:00 to 16:30: the guns open, the outpost breaks, the break at the Carter house (note 3.3, 3.4) ----
-for id in ("thomasson", "baldwin", "baldwin2", "canby", "marshall", "cockerill", "burdick", "scovill"): stand(id, A("16:00"), state="firing")
-fight("thomasson", A("16:00"), A("16:20"))           # at 1,700 yards; then masked by the men running in
-fight("mitchell", A("16:08"), A("16:20"))
-fight("lane", A("16:10"), A("16:20"), loss=60, after="firing")
-fight("conrad", A("16:10"), A("16:20"), loss=50, after="firing")
-for id in ("granbury", "govan", "gordon", "gist"): fight(id, A("16:10"), A("16:20"), after="firing")
+GUNS_OPEN, BREAK, CHASE, DIES = A("16:00:30"), A("16:16:40"), A("16:18"), A("21:01")  # the guns open, the outpost breaks, the chase, the firing dies
+for id in ("thomasson", "baldwin", "baldwin2", "canby", "marshall", "burdick", "scovill"): stand(id, GUNS_OPEN, state="firing")
+stand("cockerill", A("16:02"), state="firing")
+fight("thomasson", GUNS_OPEN, A("16:20"))           # at 1,700 yards; then masked by the men running in
+fight("mitchell", A("16:08"), BREAK)
+fight("lane", A("16:10"), BREAK, loss=60, after="firing")
+fight("conrad", A("16:10"), BREAK, loss=50, after="firing")
+for id in ("granbury", "govan", "gordon", "gist"): fight(id, A("16:10"), CHASE, after="firing")
 # After about a quarter of an hour both outpost brigades run for the works, the enemy among them; Lane's men are held
 # up by the locust abatis. The section with Wagner comes in firing canister
-rout("lane", A("16:20"), A("16:30"), (-560, 1040), (-480, 1330), loss=450, h=180, state="rout")
-rout("conrad", A("16:20"), A("16:30"), (-200, 1000), (-130, 1330), loss=300, h=180, state="rout")
-back("mitchell", A("16:20"), A("16:26"), (-290, 1060), loss=7, h=180, state="line")
-charge("granbury", A("16:20"), A("16:27"), (-265, 968), h=0)
-charge("govan", A("16:20"), A("16:27"), (-150, 945), h=10)
-charge("gordon", A("16:20"), A("16:27"), (-330, 1070), h=0)      # through the gap in the pike, to the Carter house yard
-charge("gist", A("16:20"), A("16:28"), (-560, 1012), h=10)
+rout("lane", BREAK, A("16:32"), (-560, 1040), (-480, 1330), loss=450, h=180, state="rout")
+rout("conrad", BREAK, A("16:31"), (-200, 1000), (-130, 1330), loss=300, h=180, state="rout")
+back("mitchell", BREAK, A("16:26"), (-290, 1060), loss=7, h=180, state="line")
+charge("granbury", CHASE, A("16:30"), (-265, 968), h=0)
+charge("govan", CHASE, A("16:30"), (-150, 945), h=10)
+charge("gordon", CHASE, A("16:31"), (-312, 985), (-330, 1070), h=0)  # through the gap in the pike, to the Carter house yard
+charge("gist", CHASE, A("16:31"), (-560, 1012), h=10)
 charge("lowrey", A("16:22"), A("16:33"), (-200, 905), h=0)
 charge("strahl", A("16:22"), A("16:34"), (-450, 1010), h=0)
 charge("jcarter", A("16:22"), A("16:36"), (-650, 1012), h=10)
 # The break: east of the pike the 100th Ohio's right is pushed back over the works and the 1st Kentucky's gunners are
 # driven from their guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment,
 # and the 20th Ohio's guns by the Carter house are overrun for a time
-back("reilly", A("16:25"), A("16:27"), (-205, 1045), loss=30, h=199, state="firing")
-stand("thomasson", A("16:25"), state="line", strength=93)
-back("strickland", A("16:24"), A("16:28"), (-480, 1100), loss=120, h=180, state="firing")
-fight("strickland2", A("16:25"), A("21:00"), loss=273)
-fight("burdick", A("16:00"), A("16:26"), after="line"); stand("burdick", A("16:27"), strength=87)
+back("reilly", A("16:30:40"), A("16:32"), (-205, 1045), loss=30, h=199, state="firing")
+stand("thomasson", A("16:31:30"), state="line", strength=93)
+back("strickland", A("16:30:40"), A("16:33"), (-480, 1100), loss=120, h=180, state="firing")
+fight("strickland2", A("16:31"), DIES, loss=273)
+fight("burdick", GUNS_OPEN, A("16:32"), after="line"); stand("burdick", A("16:32:30"), strength=87)
 # Opdycke's charge from behind the Carter house across the pike, and Reilly's second line into the breach east of it
-charge("opdycke", A("16:30"), A("16:36"), (-330, 1095), h=180)
-charge("reilly2", A("16:30"), A("16:34"), (-195, 1015), h=195)
-charge("reilly", A("16:31"), A("16:35"), (-215, 998), h=199)
-back("gordon", A("16:31"), A("16:40"), (-380, 1012), h=0, state="firing", loss=150)  # driven out of the yard to the outer ditch
-fight("thomasson", A("16:36"), A("19:00"), loss=3)    # the guns retaken and worked by volunteers
-fight("burdick", A("16:40"), A("21:00"))
+charge("opdycke", A("16:33"), A("16:38"), (-330, 1095), h=180)
+charge("reilly2", A("16:33:40"), A("16:38"), (-195, 1015), h=195)
+charge("reilly", A("16:34"), A("16:38"), (-215, 998), h=199)
+back("gordon", A("16:36"), A("16:44"), (-380, 1012), h=0, state="firing", loss=150)  # driven out of the yard to the outer ditch
+fight("thomasson", A("16:40"), A("19:00"), loss=3)    # the guns retaken and worked by volunteers
+fight("burdick", A("16:42"), DIES)
 fight("mitchell", A("16:30"), A("19:00"))
 # Brown's and Cleburne's brigades stay in the ditch of the main works until nine, the two lines in places a few rods
 # apart; Cleburne's and French's men come at the salient by the gin again and again
 for id, loss in (('granbury', 460), ('govan', 540), ('lowrey', 540), ('gordon', 150), ('gist', 360), ('strahl', 240), ('jcarter', 250)):
-    fight(id, A("16:27"), A("21:00"), loss=loss)
+    fight(id, A("16:27"), DIES, loss=loss)
 for id, loss in (('reilly', 89), ('reilly2', 114), ('strickland', 138), ('opdycke', 206), ('moore', 122)):
-    fight(id, A("16:30"), A("21:00"), loss=loss)
+    fight(id, A("16:30"), DIES, loss=loss)
 # Union guns on the left and in the fort; the rifles in Fort Granger fire until dark
-fight("baldwin", A("16:00"), A("20:00")); fight("baldwin2", A("16:00"), A("20:00"))
-fight("canby", A("16:00"), A("20:00"), loss=9); fight("marshall", A("16:00"), A("19:00"), loss=5)
-fight("cockerill", A("16:00"), A("17:15")); fight("scovill", A("16:00"), A("19:00"))
+fight("baldwin", GUNS_OPEN, A("20:00")); fight("baldwin2", GUNS_OPEN, A("20:00"))
+fight("canby", GUNS_OPEN, A("20:00"), loss=9); fight("marshall", GUNS_OPEN, A("19:00"), loss=5)
+fight("cockerill", A("16:02"), A("17:15")); fight("scovill", GUNS_OPEN, A("19:00"))
 fight("ziegler", A("16:45"), A("19:00"))
 
 # ---- 16:20 to 17:45: the Union left (note 3.5) ----
 fight("stiles", A("16:20"), A("17:15"), loss=83)
 fight("casement", A("16:20"), A("17:45"), loss=19)    # the firing kept up until dark
+charge("adams", A("16:47"), A("16:49"), (90, 905), h=0)  # Adams rides at Casement's works
 for id, loss, until in (('scott', 187, "17:15"), ('featherston', 352, "17:15"), ('reynolds', 102, "17:15"),
                         ('adams', 337, "17:45"), ('quarles', 286, "17:45"), ('shelley', 190, "17:45"),
                         ('cockrell', 419, "17:45"), ('sears', 233, "17:45")):
@@ -518,10 +521,10 @@ fight("whitaker", A("16:46"), A("17:01"), loss=9)
 # Bate strikes about five, almost dark: his right passes Lane's empty barricade to the works where Gist's and Carter's
 # men lie, his centre hits Moore, his left beyond the Carter's Creek pike laps Grose and stops 150 yards short. The
 # right holds until morning; the left is driven back to the Bostick hill
-advance("hrjackson", A("16:40"), A("16:55"), (-880, 800), h=52); charge("hrjackson", A("16:55"), A("17:00"), (-760, 995), h=20)
-advance("tbsmith", A("16:40"), A("16:55"), (-1050, 820), h=58); charge("tbsmith", A("16:55"), A("17:00"), (-930, 1000), h=20)
-advance("bullock", A("16:46"), A("16:57"), (-1350, 1000), h=55); charge("bullock", A("16:57"), A("17:03"), (-1140, 1200), h=80)
-fight("hrjackson", A("17:00"), A("21:00"), loss=130)
+advance("hrjackson", A("16:40"), A("16:57"), (-880, 800), h=52); charge("hrjackson", A("16:57"), A("17:02"), (-760, 995), h=20)
+advance("tbsmith", A("16:40"), A("16:57"), (-1050, 820), h=58); charge("tbsmith", A("16:57"), A("17:02"), (-930, 1000), h=20)
+advance("bullock", A("16:46"), A("16:59"), (-1350, 1000), h=55); charge("bullock", A("16:59"), A("17:04"), (-1140, 1200), h=80)
+fight("hrjackson", A("17:02"), DIES, loss=130)
 fight("tbsmith", A("17:00"), A("17:30"), loss=80, after="firing"); back("tbsmith", A("17:30"), A("17:45"), (-900, 720), loss=30, h=20)
 fight("bullock", A("17:03"), A("17:20"), loss=50, after="firing"); back("bullock", A("17:20"), A("17:40"), (-1100, 760), loss=29, h=40)
 # The second battery on the slope of Privet Knob, and later on the Bostick knoll
@@ -531,8 +534,8 @@ walk("presstman", A("17:00"), BOSTICK, h=20); fight("presstman", A("17:12"), A("
 # and Lane's fought from the works
 stand("lane", A("16:50"), state="line", h=180); mv("lane", A("16:55"), A("17:10"), (-640, 1110), h=180)
 stand("conrad", A("16:50"), state="line", h=180); mv("conrad", A("16:55"), A("17:10"), (-120, 1120), h=195)
-fight("lane", A("17:10"), A("21:00"), loss=128)
-fight("conrad", A("17:10"), A("21:00"), loss=47)
+fight("lane", A("17:10"), DIES, loss=128)
+fight("conrad", A("17:10"), DIES, loss=47)
 # Clayton's division moves up at sundown behind Cheatham and halts just beyond musket range; Stovall's brigade holds
 # the old outpost line
 walk("clayton", A("16:46"), *road(COLUMBIA, last("clayton"), on_pike(400)), (-400, 470), h=0)
@@ -542,9 +545,9 @@ JOHNSON = {'deas': ((-450, 650), (-450, 975), 119), 'manigault': ((-630, 660), (
            'sharp': ((-810, 670), (-800, 990), 120), 'brantley': ((-990, 680), (-960, 995), 237)}
 for i, (id, (form, front, loss)) in enumerate(JOHNSON.items()):
     walk(id, plus(A("17:20"), 2 * i), *road(COLUMBIA, last(id), on_pike(300)), form, h=0, kmh=4)
-    charge(id, A("18:30"), plus(A("18:40"), i), front, h=0)
-    fight(id, plus(A("18:40"), i), A("19:05"), loss=loss, after="firing")
-    back(id, A("19:05"), A("19:25"), form, h=0)
+    charge(id, A("18:46"), A("18:50"), front, h=0)
+    fight(id, A("18:50"), A("18:52:30"), loss=loss, after="firing")
+    back(id, A("18:52:30"), A("19:12"), form, h=0)
 
 # ---- 19:00 to 03:00: the guns go over the river, and the army withdraws at midnight (note 3.4, 3.7) ----
 for id in ("thomasson", "mitchell", "white", "scovill"): over_wagon(id, A("19:00"))
@@ -555,8 +558,8 @@ over_wagon("burdick", A("21:30"))
 over_wagon("lane", A("23:00")); over_wagon("conrad", A("23:30"))
 # At twelve: Cox's division by the railroad bridge, Ruger's by the wagon bridge; of the Fourth Corps Wagner's first,
 # then Kimball's
-for i, id in enumerate(("stiles", "casement", "reilly", "reilly2")): over_rail(id, plus(B("00:00"), 5 * i))
-over_wagon("opdycke", B("00:00"))
+for i, id in enumerate(("stiles", "casement", "reilly", "reilly2")): over_rail(id, plus(B("00:02"), 5 * i))
+over_wagon("opdycke", B("00:02"))
 for i, id in enumerate(("strickland2", "strickland", "moore")): over_wagon(id, plus(B("00:05"), 6 * i))
 for i, id in enumerate(("grose", "kirby", "whitaker")): over_wagon(id, plus(B("00:40"), 10 * i), via=CARTERS_CREEK)
 
@@ -593,7 +596,7 @@ CHAPTERS = [
     (A("15:30"), "Hold as long as possible", "About half past three the enemy comes on in three lines and drives in the pickets. Conrad asks whether he is to hold the outpost line. Wagner tells him to hold it as long as possible, and the sergeants are put behind the line with bayonets fixed to keep the men in place; about half of Conrad's brigade are recruits and drafted men. Opdycke would not stay out there: since about half past two his brigade has been massed 200 yards behind the Carter house.", [-400, 650], 2200, 30, "about 3.30 PM"),
     (A("15:45"), "The line steps off", "Hood's line advances, eighteen brigades on a front that runs from the Harpeth to near Privet Knob, nearly 20,000 men by one count. They have two miles of open ground to cross, and the defenders can see the whole of it. Bands are playing. It is a bright, warm afternoon with an hour of sun left. Cheatham's corps comes straight up both sides of the Columbia pike; Stewart's comes down between the pike and the river at a quick step.", [0, -400], 5000, 30, None),
     (A("16:00"), "The guns open", "At four the 1st Kentucky battery, beside the pike, opens with percussion shell on a column 1,700 yards out. The 6th Ohio and 20th Ohio open with it. Across the river, Battery D's rifles in Fort Granger take Stewart's lines in the flank, and Battery M on the knoll by the Lewisburg pike opens at shell range. Squeezed between the river and the pike, Stewart's front closes from more than a mile to under half a mile, and his divisions fall into a column of brigades.", [300, 0], 4000, 30, "4 PM"),
-    (A("16:15"), "The outpost", "Cleburne's division strikes Conrad east of the pike and Brown's strikes Lane west of it, and Stewart's left overlaps Conrad's left. Conrad's men fire, and after the second volley the enemy falls back under a small hill, re-forms and comes on again; the 79th Illinois, 212 men, holds its fire to 150 yards. After about a quarter of an hour of firing both brigades break for the works, a third of a mile back, with the enemy among them, and each later says the other broke first. The men in the works cannot fire without hitting their own. Mitchell's section of Battery G comes in firing canister.", [-400, 650], 1500, 20, None),
+    (A("16:09"), "The outpost", "Cleburne's division strikes Conrad east of the pike and Brown's strikes Lane west of it, and Stewart's left overlaps Conrad's left. Conrad's men fire, and after the second volley the enemy falls back under a small hill, re-forms and comes on again; the 79th Illinois, 212 men, holds its fire to 150 yards. After about a quarter of an hour of firing both brigades break for the works, a third of a mile back, with the enemy among them, and each later says the other broke first. The men in the works cannot fire without hitting their own. Mitchell's section of Battery G comes in firing canister.", [-400, 650], 1500, 20, None),
     (A("16:30"), "The break at the Carter house", "The fugitives and Cleburne's and Brown's men pour through the gap left for the wagons in the pike and over the works on both sides of it. East of the pike the 1st Kentucky's gunners are driven from their four guns; west of it the 50th Ohio and 72nd Illinois fall back some fifty yards to the retrenchment by the Carter buildings, and the 20th Ohio's guns are overrun for a time. Opdycke's brigade charges from behind the Carter house across the pike, and Reilly's second line, the 12th and 16th Kentucky with the 8th Tennessee and the 175th Ohio, goes into the breach east of it. The fighting is hand to hand. Every Confederate inside the works east of the pike is killed or taken, Gordon among the prisoners, and the Kentucky battery's guns are worked again by volunteers.", [-320, 1060], 900, 10, "about 4.30 PM"),
     (A("16:45"), "The hedge and the railroad cut", "Loring's division comes against Stiles and Casement in three lines. The first is stopped at the Osage orange hedge, and part of the second reaches the 128th Indiana's works and plants a colour there; the bearer is killed. By the railroad cut the 120th Indiana is enfiladed. The guns on the knoll and in Fort Granger cross their fire on Stewart's men, and Scott is disabled by a shell. Walthall's line reaches the abatis just east of the pike, and Quarles is wounded. John Adams rides at Casement's works; his horse falls astride the parapet and he dies there. Casement's brigade loses 19 men. The sun sets at a quarter to five.", [200, 840], 1600, 20, None),
     (A("17:00"), "Bate on the Carter's Creek pike", "Bate's division has marched round the hills by the left, about a mile farther than Brown, and strikes about five, almost dark. His right passes Lane's empty barricade to the works where Gist's and Carter's men already lie, his centre hits Moore's thin line, and his left, beyond the Carter's Creek pike, laps round Kimball's line and stops 150 yards short. Two companies of the 183rd Ohio in Moore's centre give way, and Moore fills the gap. Colours are planted twice on the 23rd Michigan's works. Tod Carter, of T. B. Smith's staff, is shot about 500 feet from his father's house. To the north Chalmers's dismounted cavalry come within sixty yards of Kimball's works and go no farther.", [-950, 1050], 1800, 20, "about 5 PM"),
@@ -627,8 +630,51 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief title that is not a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed minutes (see sources): Croxton driven in at 15:36; the guns at 16:00:30
+# and Fort Granger at 16:02; "The outpost" from 16:09, the outpost's break at 16:16:40 and the chase from 16:18; the break
+# at the Carter house and the counter-charge from 16:30 to 16:44; Adams's ride at 16:47; Bate's strike at 17:02 and his
+# left at 17:04; Johnson's assault at 18:46 to 18:52:30; the firing dies at 21:01; the army leaves its works at 00:02.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"percussion/{take}") + ".m4a")
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Hold as long as possible": [cue("drove in the pickets", A("15:36"), "croxton", "retreat")],
+    "The line steps off": [cue("Hood's line advanced", A("15:45"), "granbury", "line"),
+                           cue("Bands were playing", sound="regimental brass bands playing across the plain, far off")],
+    "The guns open": [cue("Union guns opened", A("16:00:30"), "thomasson", "firing", sound="field guns opening with shell", take="gun-4"),
+                      cue("rifles in Fort Granger", A("16:02"), "cockerill", "firing", sound="three-inch rifles firing from across the river", take="gun-5"),
+                      cue("his front closed", A("16:05"), "scott", "line")],
+    "The outpost": [cue("struck the two outpost brigades", A("16:10"), "granbury", "firing", sound="rifle-musket volleys at the outpost line", take="volley-7"),
+                    cue("both broke", BREAK, "conrad", "rout"),
+                    cue("with the Confederates among them", A("16:18"), "granbury", "charge")],
+    "The break at the Carter house": [cue("poured together", A("16:30:20"), "gordon", "charge"),
+                                      cue("Union guns were overrun", A("16:32"), "burdick", "line"),
+                                      cue("charged across the pike", A("16:33"), "opdycke", "charge"),
+                                      cue("Reilly's second line", A("16:33:40"), "reilly2", "charge"),
+                                      cue("hand to hand", unit="opdycke", sound="hand-to-hand fighting at the works: shots, shouts and clubbed muskets"),
+                                      cue("Every Confederate inside", A("16:36"), "gordon", "retreat")],
+    "The hedge and the railroad cut": [cue("the guns on the knoll", A("16:46"), "canby", "firing", sound="guns on two sides crossing their fire", take="heavy-1"),
+                                       cue("John Adams rode at the works", A("16:47"), "adams", "charge")],
+    "Bate on the Carter's Creek pike": [cue("struck about five", A("17:02"), "hrjackson", "firing", sound="a division's volleys at the works", take="volley-5"),
+                                        cue("His left stopped", A("17:04"), "bullock", "firing"),
+                                        cue("was shot", A("17:06"), "tbsmith", "firing", sound="a single rifle shot", take="scatter-2")],
+    "The cotton gin": [cue("came at the works", A("17:20"), "govan", "firing", sound="volleys at the works, over and over", take="volley-6"),
+                       cue("fired some five hundred", A("17:35"), "baldwin", "firing", sound="two field guns firing canister at close range", take="gun-7"),
+                       cue("Six o'clock", A("18:00"), "reilly", "firing")],
+    "Johnson's Division, in the dark": [cue("came up", A("18:46"), "deas", "charge"),
+                                        cue("went in west", unit="deas", sound="a brigade's volley in the dark", take="volley-4"),
+                                        cue("thrown back", A("18:52:30"), "deas", "retreat"),
+                                        cue("those who fired", A("18:58"), "gist", "firing", sound="muskets fired from a ditch, one after another", take="scatter-3")],
+    "Nine o'clock": [cue("the firing died", DIES, "reilly", "line")],
+    "Over the Harpeth": [cue("left its works", B("00:02"), "stiles", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

@@ -20,6 +20,12 @@
     0,
     4.43,
     11.92
+   ],
+   "cues": [
+    {
+     "at": "pushed east on the turnpike",
+     "s": 2.13
+    }
    ]
   },
   {
@@ -31,6 +37,20 @@
     13.38,
     16.66,
     19.36
+   ],
+   "cues": [
+    {
+     "at": "Jackson's guns opened",
+     "s": 8.94
+    },
+    {
+     "at": "determined to attack",
+     "s": 16.54
+    },
+    {
+     "at": "Gibbon turned north",
+     "s": 19.64
+    }
    ]
   },
   {
@@ -40,6 +60,28 @@
     0,
     5.04,
     14.27
+   ],
+   "cues": [
+    {
+     "at": "traded volleys",
+     "s": 3.5
+    },
+    {
+     "at": "Trimble's and Lawton's brigades went in",
+     "s": 5
+    },
+    {
+     "at": "Pelham's guns fired",
+     "s": 9
+    },
+    {
+     "at": "Doubleday sent two regiments",
+     "s": 15.14
+    },
+    {
+     "at": "they fired at the muzzle flashes",
+     "s": 19.44
+    }
    ]
   },
   {
@@ -48,6 +90,12 @@
    "marks": [
     0,
     5.04
+   ],
+   "cues": [
+    {
+     "at": "Gibbon and Doubleday drew back",
+     "s": 0.63
+    }
    ]
   },
   {
@@ -56,6 +104,12 @@
    "marks": [
     0,
     4.36
+   ],
+   "cues": [
+    {
+     "at": "King's division left the turnpike",
+     "s": 1.06
+    }
    ]
   },
   {
@@ -66,6 +120,16 @@
     12.58,
     15.05,
     19.22
+   ],
+   "cues": [
+    {
+     "at": "Against them came Sigel's corps",
+     "s": 15.44
+    },
+    {
+     "at": "Schurz's division found Jackson's left",
+     "s": 20.25
+    }
    ]
   },
   {
@@ -75,6 +139,24 @@
     0,
     4.27,
     10.82
+   ],
+   "cues": [
+    {
+     "at": "the Union guns opened",
+     "s": 1.19
+    },
+    {
+     "at": "Schurz went at Hill's division",
+     "s": 4.24
+    },
+    {
+     "at": "Milroy's two regiments",
+     "s": 7.27
+    },
+    {
+     "at": "Part of the Eighty-second Ohio broke briefly",
+     "s": 10.78
+    }
    ]
   },
   {
@@ -84,6 +166,20 @@
     0,
     9.19,
     16.52
+   ],
+   "cues": [
+    {
+     "at": "Lee came up with Longstreet's wing",
+     "s": 1.3
+    },
+    {
+     "at": "Hood's division formed astride the turnpike",
+     "s": 9.14
+    },
+    {
+     "at": "the rest stretched south",
+     "s": 13.11
+    }
    ]
   },
   {
@@ -92,6 +188,12 @@
    "marks": [
     0,
     4.84
+   ],
+   "cues": [
+    {
+     "at": "more divisions came up behind him",
+     "s": 2.18
+    }
    ]
   },
   {
@@ -101,6 +203,24 @@
     0,
     12.01,
     18.7
+   ],
+   "cues": [
+    {
+     "at": "went with fixed bayonets",
+     "s": 5.24
+    },
+    {
+     "at": "Gregg struck its flank",
+     "s": 12.08
+    },
+    {
+     "at": "Pender its front",
+     "s": 13.58
+    },
+    {
+     "at": "Grover's men fell back",
+     "s": 16.29
+    }
    ]
   },
   {
@@ -111,6 +231,28 @@
     8.65,
     11.26,
     20.63
+   ],
+   "cues": [
+    {
+     "at": "Phil Kearny attacked",
+     "s": 0.65
+    },
+    {
+     "at": "broke through at the unfinished railroad",
+     "s": 5.79
+    },
+    {
+     "at": "Branch's North Carolinians and Early's brigade stopped the attack",
+     "s": 11.22
+    },
+    {
+     "at": "pushed it back",
+     "s": 15.5
+    },
+    {
+     "at": "drove them from the wood",
+     "s": 17.16
+    }
    ]
   },
   {
@@ -120,6 +262,20 @@
     0,
     7.82,
     12.67
+   ],
+   "cues": [
+    {
+     "at": "Hood went forward",
+     "s": 1.07
+    },
+    {
+     "at": "In a brief, violent clash",
+     "s": 7.8
+    },
+    {
+     "at": "the Union troops fell back",
+     "s": 10.56
+    }
    ]
   },
   {
@@ -128,6 +284,12 @@
    "marks": [
     0,
     5.08
+   ],
+   "cues": [
+    {
+     "at": "Hood drew back to the Brawner farm",
+     "s": 5.92
+    }
    ]
   },
   {
@@ -137,6 +299,20 @@
     0,
     8.59,
     12.78
+   ],
+   "cues": [
+    {
+     "at": "came up after a seventeen-mile march",
+     "s": 3.37
+    },
+    {
+     "at": "halted east of Groveton",
+     "s": 6.28
+    },
+    {
+     "at": "it fell back",
+     "s": 11.51
+    }
    ]
   },
   {
@@ -153,6 +329,16 @@
    "marks": [
     0,
     8.07
+   ],
+   "cues": [
+    {
+     "at": "Ricketts attacked",
+     "s": 9.43
+    },
+    {
+     "at": "was repulsed",
+     "s": 10.64
+    }
    ]
   },
   {
@@ -163,6 +349,20 @@
     6.47,
     10.37,
     16.77
+   ],
+   "cues": [
+    {
+     "at": "Pope ordered Porter's corps",
+     "s": 1.92
+    },
+    {
+     "at": "South of the turnpike, about eight thousand Federals",
+     "s": 10.34
+    },
+    {
+     "at": "eighteen of S. D. Lee's guns were placed",
+     "s": 18.66
+    }
    ]
   },
   {
@@ -173,6 +373,28 @@
     2.7,
     10.75,
     20.47
+   ],
+   "cues": [
+    {
+     "at": "Porter attacked",
+     "s": 1.08
+    },
+    {
+     "at": "to reach the railroad",
+     "s": 8.84
+    },
+    {
+     "at": "held the Dump and the Deep Cut",
+     "s": 12.57
+    },
+    {
+     "at": "S. D. Lee's guns fired",
+     "s": 15.07
+    },
+    {
+     "at": "Fresh Confederate brigades came up",
+     "s": 20.44
+    }
    ]
   },
   {
@@ -183,6 +405,16 @@
     6.84,
     12.33,
     17.7
+   ],
+   "cues": [
+    {
+     "at": "Longstreet struck",
+     "s": 8.06
+    },
+    {
+     "at": "were overrun",
+     "s": 16.54
+    }
    ]
   },
   {
@@ -192,6 +424,16 @@
     0,
     9.5,
     13.05
+   ],
+   "cues": [
+    {
+     "at": "Corse's Virginians came at it",
+     "s": 6.92
+    },
+    {
+     "at": "The firing at the fence line",
+     "s": 9.52
+    }
    ]
   },
   {
@@ -202,6 +444,20 @@
     6.48,
     13.16,
     16.91
+   ],
+   "cues": [
+    {
+     "at": "After a fight of about half an hour",
+     "s": 6.44
+    },
+    {
+     "at": "the Confederates took four",
+     "s": 8.42
+    },
+    {
+     "at": "By about six, Longstreet held Chinn Ridge",
+     "s": 16.96
+    }
    ]
   },
   {
@@ -210,6 +466,20 @@
    "marks": [
     0,
     8.66
+   ],
+   "cues": [
+    {
+     "at": "came down off the railroad grade",
+     "s": 2.16
+    },
+    {
+     "at": "They overran the Union guns",
+     "s": 8.72
+    },
+    {
+     "at": "the Union right fell back east",
+     "s": 12.15
+    }
    ]
   },
   {
@@ -220,6 +490,28 @@
     4.67,
     9.36,
     19.44
+   ],
+   "cues": [
+    {
+     "at": "Milroy's brigade held",
+     "s": 4.6
+    },
+    {
+     "at": "charged again and again",
+     "s": 13.99
+    },
+    {
+     "at": "Fifteenth Georgia broke the Union line",
+     "s": 16.56
+    },
+    {
+     "at": "Mahone's and Wright's brigades came up",
+     "s": 19.4
+    },
+    {
+     "at": "pushed the Union reserves back",
+     "s": 21.66
+    }
    ]
   },
   {
@@ -229,6 +521,16 @@
     0,
     7.13,
     15.69
+   ],
+   "cues": [
+    {
+     "at": "Stuart's cavalry tried to get round",
+     "s": 6.92
+    },
+    {
+     "at": "Buford's troopers blocked it",
+     "s": 11.39
+    }
    ]
   },
   {
@@ -238,6 +540,12 @@
     0,
     4.44,
     13.13
+   ],
+   "cues": [
+    {
+     "at": "Pope ordered a general withdrawal",
+     "s": 0.97
+    }
    ]
   },
   {

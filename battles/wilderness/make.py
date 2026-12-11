@@ -435,12 +435,12 @@ walk("neill", A("10:40"), *pike(TAVERN, (-839, 1916)), h=270)
 # Meade sends Getty to the crossroads. Getty and his staff stand on it under fire until Wheaton comes up at the
 # double-quick and fires a volley; the dead are 30 yards from the crossroads. Then Eustis north of the Plank Road,
 # Wheaton astride it and the Vermont Brigade south of it, along the Brock Road
-walk("wheaton", A("10:44"), TAVERN, *TAVERN_TO_JUNCTION, kmh=5.0, h=250)
+walk("wheaton", A("10:50"), TAVERN, *TAVERN_TO_JUNCTION, kmh=5.0, h=250)
 walk("plankguns", A("10:50"), TAVERN, *TAVERN_TO_JUNCTION, (2070, -200), kmh=4.4, h=250)
 walk("lgrant", A("10:48"), TAVERN, *TAVERN_TO_JUNCTION, kmh=4.4, h=240)
 walk("eustis", A("10:52"), TAVERN, *TAVERN_TO_JUNCTION, kmh=4.4, h=250)
-mv("kirkland", A("11:22"), A("11:31"), (1605, -556), (1850, -380), h=50, state="firing", moving="skirmish")
-fight("wheaton", A("11:31"), A("11:45"), loss=40, h=250)
+mv("kirkland", A("11:25"), A("11:36"), (1605, -556), (1850, -380), h=50, state="firing", moving="skirmish")
+fight("wheaton", A("11:37"), A("11:45"), loss=40, h=250)
 mv("wheaton", A("11:46"), A("12:00"), (2000, -250), h=245)
 back("kirkland", A("11:40"), A("12:00"), (1600, -560), loss=60)
 mv("lgrant", A("11:50"), A("12:10"), (1984, -439), h=230)
@@ -465,15 +465,15 @@ walk("fisher", A("12:00"), (-1150, -300), (-1210, 280), (-1000, 510), (-660, 790
 # Saunders Field, 1 PM. Ayres goes in north of the turnpike with Winslow's two guns and drives Steuart; Stafford strikes
 # his right and throws him back. South of the road Bartlett, Sweitzer behind him, breaks Jones's brigade; Jones is killed
 walk("winslow", A("12:40"), *pike((-330, 1880), (-2040, 1590)), h=270, state="firing", kmh=4.5)
-charge("ayres", A("13:00"), A("13:20"), (-2150, 1700), h=260)
-charge("bartlett", A("13:00"), A("13:15"), (-2050, 1450), h=260)
+charge("ayres", A("13:00"), A("13:06"), (-2150, 1700), h=260)
+charge("bartlett", A("13:00"), A("13:06"), (-2050, 1450), h=260)
 charge("sweitzer", A("13:05"), A("13:25"), (-2000, 1420), h=260)
-back("steuart", A("13:20"), A("13:35"), (-2500, 1650), loss=150)
-charge("bartlett", A("13:16"), A("13:35"), (-2500, 1300), h=255, loss=150)
-rout("jones", A("13:18"), A("13:45"), (-2850, 1150), loss=450, h=80)
-charge("ayres", A("13:21"), A("13:32"), (-2290, 1660), h=260, loss=200)
-charge("stafford", A("13:30"), A("13:42"), (-2180, 1790), h=150, loss=80)
-back("ayres", A("13:40"), A("14:05"), (-1760, 1810), h=270, loss=450)
+back("steuart", A("13:05"), A("13:12"), (-2500, 1650), loss=150)
+charge("bartlett", A("13:07"), A("13:25"), (-2500, 1300), h=255, loss=150)
+rout("jones", A("13:07"), A("13:45"), (-2850, 1150), loss=450, h=80)
+charge("ayres", A("13:06"), A("13:09"), (-2290, 1660), h=260, loss=200)
+charge("stafford", A("13:08"), A("13:12"), (-2180, 1790), h=150, loss=80)
+back("ayres", A("13:10"), A("14:05"), (-1760, 1810), h=270, loss=450)
 back("bartlett", A("13:50"), A("14:15"), (-1720, 1580), h=270, loss=350)
 back("sweitzer", A("13:55"), A("14:15"), (-1500, 1440), h=270, loss=120)
 mv("stafford", A("13:50"), A("14:10"), (-2260, 1770), h=90)
@@ -481,19 +481,19 @@ mv("stafford", A("13:50"), A("14:10"), (-2260, 1770), h=90)
 # sticks in the marsh of Mill Branch; Rice drifts right across Daniel's front. Gordon forms at right angles to the road,
 # breaks the line in his front and turns on its flanks; Stone gives way, Cutler fights his way back, Daniel turns Rice,
 # and McCandless, cut off near the Jones field, loses the 7th Pennsylvania Reserves
-charge("cutler", A("13:00"), A("13:30"), (-1750, 1250), h=260, state="firing")
+charge("cutler", A("13:00"), A("13:20"), (-1750, 1250), h=260, state="firing")
 back("doles", A("13:25"), A("13:40"), (-2150, 1180), loss=180)
-charge("cutler", A("13:31"), A("13:45"), (-2000, 1150), h=260, loss=150)
-mv("stone", A("13:00"), A("13:25"), (-1150, 930), h=265, state="firing")
+charge("cutler", A("13:21"), A("13:30"), (-2000, 1150), h=260, loss=150)
+mv("stone", A("13:00"), A("13:19"), (-1150, 930), h=265, state="firing")
 mv("rice", A("13:00"), A("13:35"), (-1500, 780), h=290, state="firing")
-fight("mccandless", A("13:00"), A("13:45"), loss=60, h=250)
-walk("gordon", A("13:20"), (-2300, 900), (-2040, 770), h=60, kmh=4)
-charge("gordon", A("13:45"), A("14:05"), (-1620, 480), h=60, loss=120)
-rout("stone", A("13:55"), A("14:40"), (-1000, 1000), (-250, 950), loss=420)
+fight("mccandless", A("13:00"), A("13:35"), loss=60, h=250)
+walk("gordon", A("13:10"), (-2300, 900), (-2040, 770), h=60, kmh=4)
+charge("gordon", A("13:25"), A("13:45"), (-1620, 480), h=60, loss=120)
+rout("stone", A("13:27"), A("14:40"), (-1000, 1000), (-250, 950), loss=420)
 charge("daniel", A("13:50"), A("14:10"), (-1700, 980), h=90, loss=150)
 rout("rice", A("14:05"), A("14:55"), (-1100, 850), (-450, 900), loss=480)
-back("cutler", A("13:55"), A("14:50"), (-1500, 1250), (-400, 1170), loss=650)
-rout("mccandless", A("14:10"), A("15:05"), (-1000, 650), (-250, 1060), loss=380)
+back("cutler", A("13:31"), A("14:50"), (-1500, 1250), (-400, 1170), loss=650)
+rout("mccandless", A("13:36"), A("15:05"), (-1000, 650), (-250, 1060), loss=380)
 mv("doles", A("14:15"), A("14:40"), (-1840, 1230), h=90)
 mv("daniel", A("14:20"), A("14:45"), (-1640, 930), h=90)
 mv("gordon", A("14:30"), A("15:00"), (-1900, 650), h=60)
@@ -525,11 +525,11 @@ for id, t, spot, h in (("frank", "14:15", (3100, -1580), 240), ("miles", "14:20"
 enter("webb", A("16:02"), SE_BR, *brock(SE_BR, (2200, -500)), h=240)
 # Getty attacks at a quarter past four and meets Heth's line about 300 paces in front of the Brock Road; a section of
 # Ricketts's battery goes down the road with the line
-charge("eustis", A("16:15"), A("16:30"), (1720, -110), h=235)
-charge("wheaton", A("16:15"), A("16:30"), (1880, -370), h=240)
-charge("lgrant", A("16:15"), A("16:30"), (2000, -610), h=210)
+charge("eustis", A("16:15"), A("16:21"), (1720, -110), h=235)
+charge("wheaton", A("16:15"), A("16:21"), (1880, -370), h=240)
+charge("lgrant", A("16:15"), A("16:21"), (2000, -610), h=210)
 mv("plankguns", A("16:20"), A("16:35"), *plank((2070, -200), (1900, -380)), h=240, state="firing")
-for id in ("davis", "cooke", "walker", "kirkland"): stand(id, A("16:28"), state="firing")
+for id in ("davis", "cooke", "walker", "kirkland"): stand(id, A("16:20"), state="firing")
 # Carroll goes in on the right of the road at half past four, Owen a few minutes later astride it; Birney sends Hays to
 # Getty's right and Ward behind the Vermont Brigade, and Mott's two brigades go in on the left
 charge("carroll", A("16:30"), A("16:50"), (1780, 40), h=240)
@@ -541,20 +541,20 @@ charge("brewster", A("16:45"), A("17:05"), (2250, -1030), h=235)
 # Hays's brigade attacks on Getty's right at five; Hays is killed rallying the 63rd Pennsylvania
 charge("hays", A("17:00"), A("17:12"), (1560, 30), h=235, loss=450)
 # Walker's brigade breaks Mott's line from its left: first the Excelsior Brigade, then McAllister, back to the works
-charge("walker", A("17:00"), A("17:10"), (2120, -900), h=60, loss=120)
-rout("brewster", A("17:08"), A("17:25"), (2520, -800), loss=200)
-rout("mcallister", A("17:12"), A("17:30"), (2400, -880), loss=220)
-mv("walker", A("17:25"), A("17:45"), (1990, -750), h=40)
+charge("walker", A("17:00"), A("17:12"), (2120, -900), h=60, loss=120)
+rout("brewster", A("17:12"), A("17:30"), (2520, -800), loss=200)
+rout("mcallister", A("17:15"), A("17:35"), (2400, -880), loss=220)
+mv("walker", A("17:30"), A("17:45"), (1990, -750), h=40)
 # Wilcox is called back from the Chewning farm; part of his division passes through Heth. Which brigade went where is
 # not in the record read: McGowan on the road, Scales south of it, Thomas north, Lane last on the far right
 for id, t, spot, h in (("mcgowan", "16:40", (1650, -470), 60), ("scales", "16:45", (1720, -800), 50), ("thomas", "16:50", (1400, -150), 30), ("lane", "17:00", (1950, -1050), 40)):
     walk(id, A(t), (300, -1000), (874, -1325), (1207, -987), (1381, -796), spot, h=h, kmh=4.2)
 # About half past five the enemy charges and forces the line back 50 yards, and plants a colour at one of Ricketts's
 # guns; Grant's and Wheaton's men, or the 14th Indiana and 8th Ohio, take it back
-charge("cooke", A("17:30"), A("17:40"), (1820, -440), h=60, loss=180)
-back("wheaton", A("17:30"), A("17:40"), (1920, -340), h=240, loss=350)
+charge("cooke", A("17:22"), A("17:28"), (1820, -440), h=60, loss=180)
+back("wheaton", A("17:24"), A("17:30"), (1920, -340), h=240, loss=350)
 fight("plankguns", A("17:35"), A("17:50"), loss=10)
-back("cooke", A("17:45"), A("17:58"), (1750, -500), h=60, loss=60)
+back("cooke", A("17:29"), A("17:40"), (1750, -500), h=60, loss=60)
 fight("mcgowan", A("17:30"), A("19:45"), loss=300, h=60)
 fight("scales", A("17:40"), A("19:45"), loss=250, h=50)
 fight("lane", A("18:10"), A("18:30"), loss=150, h=40)
@@ -604,7 +604,7 @@ back("stafford", A("16:50"), A("17:10"), (-2620, 2110), h=70); back("stonewall",
 # About five Seymour drives in the skirmishers; about six he attacks to take the enemy in flank, but the enemy lies
 # behind log works and reaches beyond him. The fighting closes at dusk with a fierce attack on Pegram's brigade
 mv("seymour", A("17:00"), A("17:20"), (-2650, 2620), h=245, state="skirmish")
-charge("seymour", A("18:00"), A("18:20"), (-2780, 2560), h=240, loss=150)
+charge("seymour", A("18:00"), A("18:14"), (-2780, 2560), h=240, loss=150)
 for id in ("brown", "neill", "russell", "upton"): fight(id, A("18:00"), A("18:40"), loss=100)
 fight("seymour", A("18:20"), A("18:50"), loss=180)
 for id in ("pegram", "hays_la", "stafford", "stonewall"): fight(id, A("18:00"), A("19:00"), loss={"pegram": 220, "hays_la": 80}.get(id, 40))
@@ -664,7 +664,7 @@ charge("wheaton", B("05:00"), B("05:20"), (1550, -650), h=245, state="line"); ch
 charge("eustis", B("05:00"), B("05:20"), (1550, -400), h=245, state="line")
 charge("cutler", B("05:00"), B("05:15"), (1050, -100), h=215); charge("rice", B("05:02"), B("05:18"), (1250, -250), h=215)
 mv("baxter", B("05:05"), B("05:25"), (1150, 0), h=215); mv("stone", B("05:05"), B("05:25"), (950, 150), h=215)
-rout("scales", B("05:12"), B("05:45"), (700, -1250), loss=350); rout("kirkland", B("05:15"), B("05:45"), (550, -650), loss=350)
+rout("scales", B("05:09"), B("05:45"), (700, -1250), loss=350); rout("kirkland", B("05:15"), B("05:45"), (550, -650), loss=350)
 back("mcgowan", B("05:18"), B("05:50"), (800, -1100), loss=250); back("lane", B("05:20"), B("05:50"), (650, -1450), loss=150)
 back("thomas", B("05:15"), B("05:45"), (650, -700), loss=100); back("cooke", B("05:20"), B("05:50"), (500, -850), loss=100)
 back("davis", B("05:22"), B("05:50"), (400, -1000), loss=80); back("walker", B("05:25"), B("05:55"), (350, -1300), loss=80)
@@ -685,18 +685,19 @@ for id in ("ward", "hays"): fight(id, B("05:52"), B("06:30"), loss=80)
 ON_PLANK = plank(PARKER, (600, -1580))
 for id, t, spot, h in (("henagan", "05:22", (700, -1500), 60), ("humphreys", "05:30", (800, -1360), 60), ("bryan", "05:38", (650, -1720), 70)):
     enter(id, B(t), PARKER, *ON_PLANK, spot, h=h, kmh=5.5)
-for id, t, spot in (("gregg", "05:45", (500, -1050)), ("benning", "05:52", (420, -980)), ("law", "06:00", (560, -940)), ("ganderson", "06:10", (250, -1120)), ("jenkins", "06:20", (150, -1380))):
+enter("gregg", B("05:43"), PARKER, *ON_PLANK[:-1], h=70, kmh=5.5)  # the Texas Brigade goes in from the march
+for id, t, spot in (("benning", "05:52", (420, -980)), ("law", "06:00", (560, -940)), ("ganderson", "06:10", (250, -1120)), ("jenkins", "06:20", (150, -1380))):
     enter(id, B(t), PARKER, *ON_PLANK[:-1], spot, h=70, kmh=5.5)
 for id, spot in (("kirkland", (-150, -800)), ("cooke", (250, -650)), ("davis", (0, -1000)), ("walker", (-100, -1200)), ("thomas", (200, -450)),
                  ("mcgowan", (100, -1250)), ("scales", (-50, -1500)), ("lane", (150, -1650))):
     rout(id, B("06:05"), B("06:40"), spot, h=60) if id in ("scales", "kirkland") else back(id, B("06:05"), B("06:40"), spot, h=60)
 # North of the road Field sends in the Texas Brigade from the march; Lee rides forward with it until the men turn him
 # back. Half of it falls. Benning follows and is cut up; Perry's Alabamians form a line and a stalemate sets in
-charge("gregg", B("06:30"), B("06:45"), (1100, -800), h=70); fight("gregg", B("06:45"), B("07:00"), loss=425)
+charge("gregg", B("06:18"), B("06:45"), (1100, -800), h=70); fight("gregg", B("06:45"), B("07:00"), loss=425)
 back("gregg", B("07:00"), B("07:15"), (700, -950), h=70)
 charge("benning", B("06:50"), B("07:02"), (1050, -760), h=70); fight("benning", B("07:02"), B("07:15"), loss=450)
 back("benning", B("07:15"), B("07:30"), (650, -900), h=70)
-charge("law", B("07:05"), B("07:20"), (1100, -780), h=60, state="line")
+charge("law", B("07:02"), B("07:12"), (1100, -780), h=60, state="line")
 fight("eustis", B("06:30"), B("07:00"), loss=150); fight("wheaton", B("06:30"), B("07:00"), loss=150); fight("rice", B("06:30"), B("07:00"), loss=100)
 # Webb comes up from the left about six and relieves Getty's men, who go back to the Brock Road; Getty is shot
 walk("webb", B("06:00"), (2000, -350), (1450, -830), h=250, state="firing", kmh=4)
@@ -706,7 +707,7 @@ back("eustis", B("07:00"), B("07:30"), (2080, 420), h=250); back("wheaton", B("0
 charge("henagan", B("07:00"), B("07:30"), (1300, -1080), h=60, loss=150); charge("humphreys", B("07:00"), B("07:30"), (1250, -920), h=60, loss=100)
 charge("bryan", B("07:05"), B("07:35"), (1400, -1260), h=60, loss=100)
 for id, spot in (("ward", (1450, -980)), ("hays", (1520, -1120)), ("mcallister", (1700, -1250)), ("brewster", (1800, -1380))):
-    back(id, B("07:10"), B("07:40"), spot, h=245, loss={"ward": 250, "hays": 300}.get(id, 60))
+    back(id, B("07:08"), B("07:38"), spot, h=245, loss={"ward": 250, "hays": 300}.get(id, 60))
 mv("owen", B("07:15"), B("07:40"), (1500, -1000), h=245, state="firing"); mv("carroll", B("07:15"), B("07:40"), (1350, -600), h=240, state="firing")
 # At seven Hancock orders Gibbon to attack the enemy's right with Barlow's division; only Frank's brigade goes
 charge("frank", B("07:05"), B("08:00"), (2300, -1150), (1900, -1300), h=270, state="firing")
@@ -714,11 +715,11 @@ fight("frank", B("08:00"), B("09:00"), loss=150, after="line")
 # North of the road the Iron Brigade is stopped at a stream in a ravine. Kitching's heavy artillerymen come down from the
 # north and the 15th Alabama, 450 men, routs them; Perry's whole brigade joins in and routs all four of Wadsworth's
 # brigades: Cutler's and Stone's fall back north-east toward the Lacy house, Baxter's and Rice's down the Plank Road
-charge("law", B("07:30"), B("07:45"), (1300, -450), h=50, state="firing", loss=150)
-rout("kitching", B("07:32"), B("08:05"), (1700, 350), loss=400); walk("kitching", B("08:10"), (2350, 250), h=250)
-rout("cutler", B("07:40"), B("08:20"), (600, 500), loss=250); rout("cutler", B("08:20"), B("09:20"), (-100, 1250), h=230)
-rout("stone", B("07:40"), B("08:20"), (900, 700), loss=200)
-back("baxter", B("07:45"), B("08:25"), (1700, -350), (2150, -150), h=250, loss=250); back("rice", B("07:45"), B("08:25"), (1700, -250), (2150, 0), h=250, loss=150)
+charge("law", B("07:14"), B("07:26"), (1300, -450), h=50, state="firing", loss=150)
+rout("kitching", B("07:16"), B("08:00"), (1700, 350), loss=400); walk("kitching", B("08:10"), (2350, 250), h=250)
+rout("cutler", B("07:22"), B("08:20"), (600, 500), loss=250); rout("cutler", B("08:20"), B("09:20"), (-100, 1250), h=230)
+rout("stone", B("07:22"), B("08:20"), (900, 700), loss=200)
+back("baxter", B("07:25"), B("08:25"), (1700, -350), (2150, -150), h=250, loss=250); back("rice", B("07:25"), B("08:25"), (1700, -250), (2150, 0), h=250, loss=150)
 mv("law", B("08:00"), B("08:30"), (1150, -620), h=60)
 # The line settles east of the Tapp field, about 900 m from the junction
 # At eight Stevenson's division of Burnside's corps reports at the intersection; Wadsworth's men are placed under Hancock
@@ -748,18 +749,18 @@ for id, spot, h in (("sgriffin", (1100, -230), 200), ("bliss", (1290, -240), 200
 # Ten o'clock: Lee's engineer finds the unfinished railroad running past the Union left, unguarded. Longstreet's chief of
 # staff takes G. T. Anderson's, Mahone's and Wofford's brigades round by it; they form on the railroad facing north,
 # Anderson on the right, Mahone in the centre, Wofford on the left
-walk("ganderson", B("10:00"), (700, -1500), (700, -2540), *road(RR, (700, -2540), (2000, -2210)), (2000, -2170), h=0, kmh=4.2)
-walk("mahone", B("10:05"), (800, -2520), *road(RR, (800, -2520), (1780, -2240)), (1780, -2200), h=0, kmh=4.2)
-walk("wofford", B("10:10"), (700, -2540), *road(RR, (700, -2540), (1550, -2300)), (1550, -2260), h=0, kmh=4.2)
+walk("ganderson", B("10:00"), (700, -1500), (700, -2540), *road(RR, (700, -2540), (2000, -2210)), (2000, -2170), h=0, kmh=5.5)
+walk("mahone", B("10:00"), (800, -2520), *road(RR, (800, -2520), (1780, -2240)), (1780, -2200), h=0, kmh=5.5)
+walk("wofford", B("10:00"), (700, -2540), *road(RR, (700, -2540), (1550, -2300)), (1550, -2260), h=0, kmh=5.5)
 # Eleven o'clock: the flank attack. Frank's brigade, out of ammunition, goes first, then McAllister, then the rest of Mott's
 # division, then the Vermont Brigade; by noon Longstreet's lead units reach the Plank Road
-charge("ganderson", B("11:00"), B("11:15"), (1980, -1380), h=350); charge("mahone", B("11:00"), B("11:15"), (1780, -1380), h=0); charge("wofford", B("11:00"), B("11:15"), (1560, -1420), h=10)
-rout("frank", B("11:12"), B("11:45"), (2310, -700), loss=250)
-rout("mcallister", B("11:20"), B("11:55"), (2170, -460), loss=90); rout("brewster", B("11:25"), B("12:00"), (2230, -500), loss=70)
-back("lgrant", B("11:35"), B("12:10"), (2030, -380), (2050, 140), h=250, loss=150)
+charge("ganderson", B("11:00"), B("11:09"), (1980, -1380), h=350); charge("mahone", B("11:00"), B("11:09"), (1780, -1380), h=0); charge("wofford", B("11:00"), B("11:09"), (1560, -1420), h=10)
+rout("frank", B("11:09"), B("11:45"), (2310, -700), loss=250)
+rout("mcallister", B("11:12"), B("11:55"), (2170, -460), loss=90); rout("brewster", B("11:15"), B("12:00"), (2230, -500), loss=70)
+back("lgrant", B("11:17"), B("12:10"), (2030, -380), (2050, 140), h=250, loss=150)
 for id, spot in (("hays", (2180, -290)), ("ward", (2050, -320)), ("carruth", (2110, 650))): back(id, B("11:40"), B("12:30"), spot, h=250, loss=100)
-charge("ganderson", B("11:16"), B("12:00"), (1900, -420), h=0, loss=100); charge("mahone", B("11:16"), B("12:00"), (1620, -630), h=0, loss=100)
-charge("wofford", B("11:16"), B("12:15"), (1450, -480), h=10, loss=100)
+charge("ganderson", B("11:10"), B("12:00"), (1900, -420), h=0, loss=100); charge("mahone", B("11:10"), B("12:00"), (1620, -630), h=0, loss=100)
+charge("wofford", B("11:10"), B("12:15"), (1450, -480), h=10, loss=100)
 fight("ganderson", B("12:00"), B("12:30")); fight("mahone", B("12:00"), B("12:30"))
 # Wadsworth is shot from his horse leading a counter-attack north of the road. Carroll, shortly after noon, sees the enemy
 # coming round the left, changes front and fights them for some twenty minutes
@@ -770,7 +771,7 @@ back("baxter", B("12:00"), B("13:10"), (1900, -500), (2400, -900), (2650, -1080)
 # About half past twelve Longstreet rides east on the Plank Road at the head of Jenkins's brigade to attack the Brock Road.
 # Mahone's men, drawn up 60 yards from the road, fire a volley into the head of the column: Jenkins is killed and
 # Longstreet badly wounded
-walk("jenkins", B("11:50"), *plank((600, -1580), (1520, -650)), h=60, kmh=4.4)
+walk("jenkins", B("12:05"), *plank((600, -1580), (1520, -650)), h=60, kmh=4.4)
 stand("jenkins", B("12:30"), state="firing", strength=carried("jenkins", "strength") - 60); stand("jenkins", B("12:34"), state="line")
 # By two every Union brigade is back in the Brock Road works. Robinson reports with Lyle's and Denison's brigades and two
 # regiments of heavy artillery; Stone's brigade, now Irvin's, comes in from the woods
@@ -790,7 +791,7 @@ for id in ("mcallister", "brewster", "frank", "ward"): stand(id, B("13:30"), h=2
 for id, spot in (("harris", (870, -540)), ("davis", (1040, -600)), ("benning", (1310, -640)), ("eperry", (1410, -400)), ("law", (1210, -580))):
     mv(id, B("12:40"), B("13:30"), spot, h=20)
 for i, (id, dy) in enumerate((("sgriffin", -120), ("bliss", -120), ("hartranft", -100), ("christ", -110))):
-    for n, t in enumerate(("14:00", "14:25", "14:45")):
+    for n, t in enumerate(("14:10", "14:28", "14:45")):
         a = last(id); charge(id, B(t), plus(B(t), 6), (a[0], a[1] + dy), h=200, loss=70 + 20 * n)
         back(id, plus(B(t), 10), plus(B(t), 16), a, h=200)
 for id in ("harris", "davis", "law", "benning", "eperry"): fight(id, B("14:00"), B("15:00"), loss={"eperry": 150, "harris": 120}.get(id, 60))
@@ -808,7 +809,7 @@ mv("davis", B("15:15"), B("15:55"), (1600, -250), h=70)
 # halts and fires; the front works are on fire, and the smoke blows into the defenders' faces
 ASSAULT = {"mahone": (1930, -150), "perrin": (1940, -330), "henagan": (2060, -500), "ganderson": (2110, -580), "jenkins": (2200, -760), "wofford": (2440, -960), "bryan": (2560, -1150),
            "davis": (1900, -260), "humphreys": (1800, -650), "arwright": (1650, -900)}
-for id, spot in ASSAULT.items(): charge(id, B("16:15"), B("16:30"), spot, h=70)
+for id, spot in ASSAULT.items(): charge(id, B("16:15"), B("16:26"), spot, h=70)
 for id in ASSAULT: fight(id, B("16:30"), B("16:45"), loss=50)
 for id in ("owen", "webb", "carroll", "lgrant", "ward", "hays", "mcallister", "brewster", "frank", "brooke", "baxter", "leasure", "stone"): fight(id, B("16:30"), B("16:45"), loss=40)
 fight("plankguns", B("16:30"), B("17:05"))
@@ -818,7 +819,7 @@ fight("plankguns", B("16:30"), B("17:05"))
 rout("ward", B("16:46"), B("17:05"), *plank((2050, -320), (2850, -40)), loss=150); rout("mcallister", B("16:46"), B("17:05"), *plank((2170, -460), (2950, 40))[:-1], (2950, -150), loss=60)
 rout("brewster", B("16:47"), B("17:06"), *plank((2230, -500), (2950, 40))[:-1], (2900, -250), loss=60)
 for id, spot in (("henagan", (2140, -400)), ("ganderson", (2180, -470)), ("davis", (2100, -320))): charge(id, B("16:47"), B("16:55"), spot, h=70, loss=100)
-charge("carroll", B("16:55"), B("17:05"), (2150, -150), (2170, -330), h=200)
+charge("carroll", B("16:52"), B("16:57"), (2150, -150), (2170, -330), h=200)
 for id in ("henagan", "ganderson", "davis"): fight(id, B("16:55"), B("17:05"), loss=60)
 fight("carroll", B("17:05"), B("17:15"), loss=80)
 # They fall back to the line they hold through the 7th, about 600 m west of the Brock Road
@@ -834,7 +835,7 @@ enter("johnston", B("13:00"), W_TP, *PIKE_IN[:-3], (-3300, 1300), h=80)
 walk("gordon", B("17:20"), (-2720, 2880), h=150); walk("johnston", B("17:15"), (-3150, 2000), (-2320, 2910), h=160)
 charge("gordon", B("18:30"), B("18:50"), (-2450, 2560), h=150, loss=20); charge("johnston", B("18:30"), B("19:00"), (-2100, 2620), h=160, loss=20)
 rout("shaler", B("18:38"), B("19:50"), (-1700, 2900), (-230, 3030), loss=450, h=270)
-rout("seymour", B("18:48"), B("19:55"), (-1600, 2700), (-400, 2850), loss=380, h=270)
+rout("seymour", B("18:43"), B("19:55"), (-1600, 2700), (-400, 2850), loss=380, h=270)
 charge("gordon", B("18:51"), B("19:20"), (-2270, 2320), h=150, loss=30, state="firing"); charge("johnston", B("19:01"), B("19:25"), (-1950, 2480), h=160)
 mv("pegram", B("18:45"), B("19:15"), (-2550, 2500), h=90, moving="charge", state="firing")
 fight("neill", B("18:50"), B("19:40"), h=330, loss=400); fight("brown", B("18:55"), B("19:40"), loss=60, h=330)
@@ -992,8 +993,73 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief title that is not a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it; a sound with no take is on the search list.
+# Moved to the narrator's order, all within the recorded hours and all reconstructed (see sources): on the 5th, Wheaton's
+# arrival and Kirkland's skirmishers at the crossroads; the minutes of Saunders Field after one and of Higgerson's field
+# (Gordon's attack, Stone's and Cutler's going back, the 7th Reserves taken); Getty meeting Heth; Walker breaking Mott and
+# Cooke's colour at the gun; Seymour's attack. On the 6th: Scales giving way at dawn; Gregg going in from the march;
+# Kershaw's drive, the 15th Alabama and Wadsworth's rout; the flanking column's march and the flank attack; Jenkins's march;
+# Burnside's charges; Lee's assault and Carroll's counter-charge; Seymour's rout.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Rebel infantry on the turnpike": [cue("forming a line of battle", A("07:18"), "stafford", "column"), cue("began breastworks", A("07:30"), "sweitzer", "line")],
+    "Hill on the Plank Road": [cue("Hill's corps came east", A("09:20"), "kirkland", "column"),
+                               cue("fell back before it", A("09:29"), "ny5cav", "skirmish", sound="Spencer carbines fired on foot, scattered", take="scatter-3")],
+    "Getty and his staff hold the crossroads": [cue("Confederate skirmishers appeared", A("11:33"), "kirkland", "skirmish"),
+                                                cue("Wheaton's brigade came up", A("11:35"), "wheaton", "column"),
+                                                cue("fired a volley", A("11:37"), "wheaton", "firing", sound="one brigade's volley, rifle-muskets", take="volley-6")],
+    "Saunders Field": [cue("Griffin's division attacked across", A("13:02"), "ayres", "charge"), cue("Bartlett broke the Confederate centre", A("13:05"), "bartlett", "charge"),
+                       cue("Jones was killed", A("13:07:30"), "jones", "rout"), cue("a counter-attack", A("13:09"), "stafford", "charge"),
+                       cue("threw Ayres back", A("13:10:30"), "ayres", "retreat")],
+    "Higgerson's field": [cue("Wadsworth's division went forward", A("13:16"), "cutler", "charge"), cue("one stuck in a marsh", A("13:19"), "stone", "firing"),
+                          cue("another drifted across", A("13:21"), "rice", "column"), cue("Gordon's brigade struck", A("13:26"), "gordon", "charge"),
+                          cue("broke the line in front of it", A("13:28"), "stone", "rout"), cue("Wadsworth's division went back", A("13:32"), "cutler", "retreat"),
+                          cue("was taken", A("13:37"), "mccandless", "rout")],
+    "Works and fire; Hancock comes up": [cue("Hancock's divisions came up", A("14:52"), "carroll", "column"), cue("formed on Getty's left", A("15:02"), "brooke", "line")],
+    "Getty attacks Heth": [cue("Getty went forward", A("16:16"), "eustis", "charge"), cue("met Heth's line", A("16:20"), "davis", "firing"),
+                           cue("very hotly engaged", A("16:22"), "wheaton", "firing", sound="heavy musketry in the woods", take="volley-5")],
+    "Hays falls; Mott's line breaks": [cue("Hays was killed", A("17:05"), "hays", "charge"), cue("Mott's line broke", A("17:13"), "brewster", "rout"),
+                                       cue("a Confederate colour was planted", A("17:25"), "cooke", "charge"), cue("the gun was retaken", A("17:30"), "cooke", "retreat")],
+    "Sedgwick against Ewell's left": [cue("Seymour tried to swing round", A("18:05"), "seymour", "charge"), cue("found him behind log breastworks", A("18:14"), "seymour", "firing")],
+    "Hancock's attack": [cue("Hancock's divisions went forward", B("05:01"), "ward", "charge"), cue("Wadsworth's came down from the north", B("05:05"), "cutler", "charge"),
+                         cue("Hill's men gave way", B("05:10"), "scales", "rout"), cue("was driven in confusion", B("05:16"), "kirkland", "rout")],
+    "Poague's guns; Longstreet arrives": [cue("Poague's twelve guns", B("06:01"), "poague", "firing", sound="a battalion of field guns firing together", take="gun-4"),
+                                          cue("drove them back into the woods", B("06:02"), "cutler", "retreat"),
+                                          cue("Longstreet's corps came straight up", B("06:07"), "bryan", "column"),
+                                          cue("Hill's broken divisions went back", B("06:12"), "kirkland", "rout"),
+                                          cue("the Texas Brigade went in", B("06:19"), "gregg", "charge")],
+    "Kershaw and Field strike back": [cue("came out unscathed", B("07:04"), "gregg", "retreat"), cue("Kershaw led a charge", B("07:06"), "henagan", "charge"),
+                                      cue("drove the Union line", B("07:09"), "ward", "retreat"), cue("routed Kitching's heavy artillerymen", B("07:17"), "kitching", "rout"),
+                                      cue("routed all four", B("07:23"), "cutler", "rout")],
+    "The second advance": [cue("Hancock's divisions went forward again", B("08:52"), "ward", "charge"),
+                           cue("very furiously engaged", B("08:56"), "humphreys", "firing", sound="two lines of battle firing in the woods", take="volley-4"),
+                           cue("Firing toward Todd's Tavern", sound="firing far off to the south-east", take="volley-1"),
+                           cue("a report of infantry", B("09:05"), "brooke", "column")],
+    "The railroad cut": [cue("Three brigades went round", B("10:14"), "wofford", "column"), cue("formed on it facing north", B("10:21"), "wofford", "line")],
+    "The flank attack": [cue("came up through the woods", B("11:01"), "ganderson", "charge"), cue("Frank's brigade", B("11:09:30"), "frank", "rout"),
+                         cue("then McAllister's", B("11:13"), "mcallister", "rout"), cue("then the Vermont Brigade", B("11:18"), "lgrant", "retreat")],
+    "Wadsworth falls; Longstreet is shot": [cue("was shot from his horse", sound="a single rifle shot", take="scatter-2"),
+                                            cue("Longstreet rode east", B("12:19"), "jenkins", "column"),
+                                            cue("fired a volley into the column", B("12:30"), "jenkins", "firing", sound="a volley at close range in the woods", take="volley-7"),
+                                            cue("The attack stopped", B("12:34"), "jenkins", "line")],
+    "Burnside attacks at last": [cue("attacked across a swampy ravine", B("14:11"), "sgriffin", "charge"), cue("could not be held", B("14:20"), "sgriffin", "retreat")],
+    "Lee's assault on the burning works": [cue("sent his brigades against", B("16:17"), "mahone", "charge"),
+                                           cue("halted and fired", B("16:26"), "mahone", "firing", sound="a line of battle firing at the works", take="volley-5"),
+                                           cue("part of the line gave way", B("16:47"), "ward", "rout"), cue("three Confederate brigades planted", B("16:49"), "henagan", "charge"),
+                                           cue("Carroll's brigade came", B("16:53"), "carroll", "charge"), cue("retook them", B("16:57"), "carroll", "firing")],
+    "Gordon's flank attack": [cue("Gordon's brigade went in", B("18:34"), "gordon", "charge"), cue("Two Union brigades", B("18:40"), "shaler", "rout"),
+                              cue("both their generals taken", B("18:44"), "seymour", "rout")],
+    "Darkness and new lines": [cue("fell back about a mile", B("20:03"), "upton", "retreat")],
+    "Grant turns south": [cue("left its works", C("20:32"), "cutler", "column"), cue("its men cheered", sound="the men of the Second Corps cheering the column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

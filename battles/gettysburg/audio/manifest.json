@@ -19,6 +19,16 @@
     0,
     5.86,
     11.47
+   ],
+   "cues": [
+    {
+     "at": "vedettes fired",
+     "s": 0.56
+    },
+    {
+     "at": "deployed on Herr Ridge",
+     "s": 9.52
+    }
    ]
   },
   {
@@ -28,6 +38,16 @@
     0,
     7.47,
     15.85
+   ],
+   "cues": [
+    {
+     "at": "the Iron Brigade charged",
+     "s": 8.3
+    },
+    {
+     "at": "drove it back",
+     "s": 11.65
+    }
    ]
   },
   {
@@ -36,6 +56,24 @@
    "marks": [
     0,
     9.77
+   ],
+   "cues": [
+    {
+     "at": "drove back Cutler's right",
+     "s": 2.47
+    },
+    {
+     "at": "wheeled into the railroad cut",
+     "s": 4.68
+    },
+    {
+     "at": "the Sixth Wisconsin",
+     "s": 10.7
+    },
+    {
+     "at": "took many prisoners",
+     "s": 13.49
+    }
    ]
   },
   {
@@ -45,6 +83,20 @@
     0,
     3.35,
     8.98
+   ],
+   "cues": [
+    {
+     "at": "Eleventh Corps marched",
+     "s": 5.82
+    },
+    {
+     "at": "Rodes's down the Carlisle Road",
+     "s": 11.7
+    },
+    {
+     "at": "Early's by the Harrisburg Road",
+     "s": 15.22
+    }
    ]
   },
   {
@@ -55,6 +107,32 @@
     5.95,
     13.77,
     18.6
+   ],
+   "cues": [
+    {
+     "at": "Rodes's guns opened",
+     "s": 0.96
+    },
+    {
+     "at": "his brigades came down",
+     "s": 3.94
+    },
+    {
+     "at": "attacked Baxter's line",
+     "s": 7.62
+    },
+    {
+     "at": "caught by fire",
+     "s": 10.76
+    },
+    {
+     "at": "Iverson lost",
+     "s": 15.95
+    },
+    {
+     "at": "Pettigrew's brigade crossed",
+     "s": 19.54
+    }
    ]
   },
   {
@@ -64,6 +142,24 @@
     0,
     2.77,
     6.94
+   ],
+   "cues": [
+    {
+     "at": "Early's division struck",
+     "s": 3.9
+    },
+    {
+     "at": "charged Barlow's Knoll",
+     "s": 9.66
+    },
+    {
+     "at": "Hays and Hoke came in",
+     "s": 11.39
+    },
+    {
+     "at": "forced back",
+     "s": 14.63
+    }
    ]
   },
   {
@@ -73,6 +169,32 @@
     0,
     6.53,
     15.83
+   ],
+   "cues": [
+    {
+     "at": "enveloped both Union flanks",
+     "s": 4.06
+    },
+    {
+     "at": "Scales's brigade lost",
+     "s": 6.52
+    },
+    {
+     "at": "broke it",
+     "s": 13.5
+    },
+    {
+     "at": "followed into the town",
+     "s": 14.03
+    },
+    {
+     "at": "fell back to Cemetery Hill",
+     "s": 17.02
+    },
+    {
+     "at": "went back through",
+     "s": 20.06
+    }
    ]
   },
   {
@@ -90,6 +212,12 @@
    "marks": [
     0,
     3.49
+   ],
+   "cues": [
+    {
+     "at": "moved through the town",
+     "s": 6.6
+    }
    ]
   },
   {
@@ -99,6 +227,16 @@
     0,
     10.11,
     14.33
+   ],
+   "cues": [
+    {
+     "at": "Second Corps came up",
+     "s": 14.56
+    },
+    {
+     "at": "Birney's division took the left",
+     "s": 17.36
+    }
    ]
   },
   {
@@ -108,6 +246,20 @@
     0,
     2.56,
     9.59
+   ],
+   "cues": [
+    {
+     "at": "Law's brigade rejoined",
+     "s": 2.6
+    },
+    {
+     "at": "turned off",
+     "s": 10.72
+    },
+    {
+     "at": "and formed",
+     "s": 15.39
+    }
    ]
   },
   {
@@ -117,6 +269,20 @@
     0,
     9.54,
     16.48
+   ],
+   "cues": [
+    {
+     "at": "moved forward",
+     "s": 2.59
+    },
+    {
+     "at": "at the Peach Orchard",
+     "s": 6.08
+    },
+    {
+     "at": "his two divisions stood",
+     "s": 10.78
+    }
    ]
   },
   {
@@ -126,6 +292,16 @@
     0,
     4.73,
     10.88
+   ],
+   "cues": [
+    {
+     "at": "the batteries opened",
+     "s": 11.46
+    },
+    {
+     "at": "went forward",
+     "s": 14.8
+    }
    ]
   },
   {
@@ -135,6 +311,20 @@
     0,
     7.55,
     15.13
+   ],
+   "cues": [
+    {
+     "at": "took three Union guns",
+     "s": 2.52
+    },
+    {
+     "at": "climbed against Little Round Top",
+     "s": 5.04
+    },
+    {
+     "at": "reached the hill",
+     "s": 10.13
+    }
    ]
   },
   {
@@ -143,6 +333,20 @@
    "marks": [
     0,
     12.85
+   ],
+   "cues": [
+    {
+     "at": "struck the Union line",
+     "s": 2
+    },
+    {
+     "at": "drew back across",
+     "s": 6.96
+    },
+    {
+     "at": "reached the summit",
+     "s": 14.98
+    }
    ]
   },
   {
@@ -151,6 +355,16 @@
    "marks": [
     0,
     3.25
+   ],
+   "cues": [
+    {
+     "at": "went for the Peach Orchard",
+     "s": 5.88
+    },
+    {
+     "at": "guns along the Wheatfield Road",
+     "s": 11.2
+    }
    ]
   },
   {
@@ -160,6 +374,20 @@
     0,
     7.54,
     14.89
+   ],
+   "cues": [
+    {
+     "at": "came into the Wheatfield",
+     "s": 1.23
+    },
+    {
+     "at": "Wofford came along",
+     "s": 7.5
+    },
+    {
+     "at": "turned Caldwell's flank",
+     "s": 12.35
+    }
    ]
   },
   {
@@ -171,6 +399,20 @@
     7.21,
     13.94,
     19.32
+   ],
+   "cues": [
+    {
+     "at": "Peach Orchard broke",
+     "s": 2.01
+    },
+    {
+     "at": "Wright broke through",
+     "s": 9.51
+    },
+    {
+     "at": "charged Wilcox's brigade",
+     "s": 16.85
+    }
    ]
   },
   {
@@ -180,6 +422,20 @@
     0,
     4.57,
     9.59
+   ],
+   "cues": [
+    {
+     "at": "had left Culp's Hill",
+     "s": 1.46
+    },
+    {
+     "at": "climbed the hill",
+     "s": 8.07
+    },
+    {
+     "at": "held off four distinct charges",
+     "s": 11.22
+    }
    ]
   },
   {
@@ -188,6 +444,16 @@
    "marks": [
     0,
     9.63
+   ],
+   "cues": [
+    {
+     "at": "charged down",
+     "s": 3.55
+    },
+    {
+     "at": "into the Wheatfield",
+     "s": 7.89
+    }
    ]
   },
   {
@@ -198,6 +464,28 @@
     11.22,
     15.8,
     22.55
+   ],
+   "cues": [
+    {
+     "at": "planted their colours",
+     "s": 6.84
+    },
+    {
+     "at": "broke into the batteries",
+     "s": 9.23
+    },
+    {
+     "at": "retook the guns",
+     "s": 17.81
+    },
+    {
+     "at": "was repulsed",
+     "s": 20.84
+    },
+    {
+     "at": "took the empty works",
+     "s": 24.25
+    }
    ]
   },
   {
@@ -216,6 +504,16 @@
    "marks": [
     0,
     8.52
+   ],
+   "cues": [
+    {
+     "at": "twenty-six Union guns opened",
+     "s": 1.74
+    },
+    {
+     "at": "fierce engagement",
+     "s": 8.56
+    }
    ]
   },
   {
@@ -226,6 +524,24 @@
     4.37,
     12.83,
     19.99
+   ],
+   "cues": [
+    {
+     "at": "struck again",
+     "s": 1.85
+    },
+    {
+     "at": "charged across the swale",
+     "s": 5.64
+    },
+    {
+     "at": "thrown back",
+     "s": 9.13
+    },
+    {
+     "at": "Confederates withdrew",
+     "s": 14.15
+    }
    ]
   },
   {
@@ -235,6 +551,16 @@
     0,
     9.4,
     21.22
+   ],
+   "cues": [
+    {
+     "at": "Confederate guns opened",
+     "s": 12.64
+    },
+    {
+     "at": "Union guns replied",
+     "s": 19.37
+    }
    ]
   },
   {
@@ -245,6 +571,20 @@
     7.95,
     10.31,
     15.27
+   ],
+   "cues": [
+    {
+     "at": "infantry went forward",
+     "s": 1.02
+    },
+    {
+     "at": "lines broke",
+     "s": 19.5
+    },
+    {
+     "at": "went on to the wall",
+     "s": 21.12
+    }
    ]
   },
   {
@@ -258,6 +598,28 @@
     22.34,
     27.35,
     29.74
+   ],
+   "cues": [
+    {
+     "at": "went over the wall",
+     "s": 0.98
+    },
+    {
+     "at": "reached the wall",
+     "s": 11.89
+    },
+    {
+     "at": "fell back first",
+     "s": 20.86
+    },
+    {
+     "at": "struck Pickett's flank",
+     "s": 25.62
+    },
+    {
+     "at": "The charge cost",
+     "s": 29.72
+    }
    ]
   },
   {
@@ -268,6 +630,24 @@
     5.64,
     16.53,
     21.56
+   ],
+   "cues": [
+    {
+     "at": "Farnsworth led",
+     "s": 8.64
+    },
+    {
+     "at": "Plum Run valley",
+     "s": 15.18
+    },
+    {
+     "at": "threw them back",
+     "s": 18.28
+    },
+    {
+     "at": "Heavy rain ended",
+     "s": 21.52
+    }
    ]
   },
   {
@@ -275,6 +655,12 @@
    "seconds": 6.25,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "drew his army back",
+     "s": 1.16
+    }
    ]
   },
   {

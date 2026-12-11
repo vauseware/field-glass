@@ -19,6 +19,12 @@
    "marks": [
     0,
     5.99
+   ],
+   "cues": [
+    {
+     "at": "watched the column go by",
+     "s": 3.83
+    }
    ]
   },
   {
@@ -27,6 +33,16 @@
    "marks": [
     0,
     8.79
+   ],
+   "cues": [
+    {
+     "at": "the column crossed open ground",
+     "s": 0.76
+    },
+    {
+     "at": "the road turned south",
+     "s": 8.73
+    }
    ]
   },
   {
@@ -43,6 +59,16 @@
     0,
     5.74,
     9.05
+   ],
+   "cues": [
+    {
+     "at": "the column turned south",
+     "s": 1.29
+    },
+    {
+     "at": "right into a woods road",
+     "s": 3.3
+    }
    ]
   },
   {
@@ -51,6 +77,16 @@
    "marks": [
     0,
     4.45
+   ],
+   "cues": [
+    {
+     "at": "brigades pushed south",
+     "s": 5.01
+    },
+    {
+     "at": "guns and wagons were passing it",
+     "s": 10.24
+    }
    ]
   },
   {
@@ -60,6 +96,12 @@
     0,
     5.87,
     14.17
+   ],
+   "cues": [
+    {
+     "at": "move across the Plank Road",
+     "s": 16.97
+    }
    ]
   },
   {
@@ -71,6 +113,12 @@
     13.88,
     21.37,
     24.78
+   ],
+   "cues": [
+    {
+     "at": "turned east along it",
+     "s": 4.68
+    }
    ]
   },
   {
@@ -79,6 +127,16 @@
    "marks": [
     0,
     12.03
+   ],
+   "cues": [
+    {
+     "at": "Hill's coming up",
+     "s": 9.24
+    },
+    {
+     "at": "went himself with Barlow's",
+     "s": 15.95
+    }
    ]
   },
   {
@@ -92,6 +150,28 @@
     7.53,
     16.34,
     20.11
+   ],
+   "cues": [
+    {
+     "at": "the word was given",
+     "s": 5.92
+    },
+    {
+     "at": "went forward",
+     "s": 9.58
+    },
+    {
+     "at": "Doles struck von Gilsa",
+     "s": 16.23
+    },
+    {
+     "at": "fired three rounds",
+     "s": 21.04
+    },
+    {
+     "at": "and broke",
+     "s": 22.44
+    }
    ]
   },
   {
@@ -103,6 +183,28 @@
     13.92,
     21.83,
     25.33
+   ],
+   "cues": [
+    {
+     "at": "tried to change front",
+     "s": 0.93
+    },
+    {
+     "at": "The Seventy-fifth Ohio turned alone",
+     "s": 6.68
+    },
+    {
+     "at": "Jackson wrecked Devens's division",
+     "s": 15.01
+    },
+    {
+     "at": "Schurz's line by the church stood",
+     "s": 21.76
+    },
+    {
+     "at": "planted their colours",
+     "s": 27.7
+    }
    ]
   },
   {
@@ -112,6 +214,20 @@
     0,
     10.36,
     17.9
+   ],
+   "cues": [
+    {
+     "at": "Dilger's guns",
+     "s": 5.28
+    },
+    {
+     "at": "Hooker heard the guns",
+     "s": 11.87
+    },
+    {
+     "at": "the Buschbeck line, the last",
+     "s": 20.54
+    }
    ]
   },
   {
@@ -121,6 +237,16 @@
     0,
     9.73,
     16.29
+   ],
+   "cues": [
+    {
+     "at": "the advance halted",
+     "s": 8.35
+    },
+    {
+     "at": "twenty-two guns firing canister",
+     "s": 22.68
+    }
    ]
   },
   {
@@ -135,6 +261,24 @@
     28.72,
     33.16,
     38.37
+   ],
+   "cues": [
+    {
+     "at": "Hill's division came up",
+     "s": 2.06
+    },
+    {
+     "at": "Firing broke out",
+     "s": 19.62
+    },
+    {
+     "at": "fired at the horsemen",
+     "s": 25.26
+    },
+    {
+     "at": "Union canister swept down the road",
+     "s": 34.51
+    }
    ]
   },
   {
@@ -146,6 +290,24 @@
     14.3,
     18.18,
     22.84
+   ],
+   "cues": [
+    {
+     "at": "Sickles struck from Hazel Grove",
+     "s": 1.78
+    },
+    {
+     "at": "Union lines fired into his men",
+     "s": 9.79
+    },
+    {
+     "at": "the attack fell back",
+     "s": 12.79
+    },
+    {
+     "at": "Hooker's last line was laid out",
+     "s": 19.96
+    }
    ]
   },
   {
@@ -155,6 +317,12 @@
     0,
     6.89,
     13.17
+   ],
+   "cues": [
+    {
+     "at": "fall back to Fairview",
+     "s": 5.09
+    }
    ]
   },
   {
@@ -165,6 +333,28 @@
     2.91,
     12.88,
     15.75
+   ],
+   "cues": [
+    {
+     "at": "ordered the whole line forward",
+     "s": 0.61
+    },
+    {
+     "at": "onto the open field",
+     "s": 5.76
+    },
+    {
+     "at": "rear guard was leaving",
+     "s": 9.05
+    },
+    {
+     "at": "half an hour's musketry",
+     "s": 16.74
+    },
+    {
+     "at": "fell back in disorder",
+     "s": 19.12
+    }
    ]
   },
   {
@@ -176,6 +366,28 @@
     13.38,
     18.64,
     23.44
+   ],
+   "cues": [
+    {
+     "at": "raked the Union line",
+     "s": 8.55
+    },
+    {
+     "at": "shot from a tree",
+     "s": 14.15
+    },
+    {
+     "at": "French's division charged",
+     "s": 19.09
+    },
+    {
+     "at": "drove the Confederates back",
+     "s": 20.98
+    },
+    {
+     "at": "first line was shattered",
+     "s": 24.39
+    }
    ]
   },
   {
@@ -186,6 +398,36 @@
     12.21,
     15.91,
     21.63
+   ],
+   "cues": [
+    {
+     "at": "the Stonewall Brigade went in",
+     "s": 0.77
+    },
+    {
+     "at": "within seventy yards",
+     "s": 6.92
+    },
+    {
+     "at": "and broke",
+     "s": 9.61
+    },
+    {
+     "at": "Rodes's division",
+     "s": 12.2
+    },
+    {
+     "at": "were relieved",
+     "s": 20.23
+    },
+    {
+     "at": "planted their flags",
+     "s": 23.08
+    },
+    {
+     "at": "driven out",
+     "s": 26.37
+    }
    ]
   },
   {
@@ -198,6 +440,32 @@
     19.73,
     23.44,
     31.43
+   ],
+   "cues": [
+    {
+     "at": "left Fairview",
+     "s": 4.48
+    },
+    {
+     "at": "a solid shot split",
+     "s": 7.68
+    },
+    {
+     "at": "Fairview was taken",
+     "s": 19.68
+    },
+    {
+     "at": "sent Archer forward",
+     "s": 23.94
+    },
+    {
+     "at": "Anderson's brigades came over",
+     "s": 25.52
+    },
+    {
+     "at": "Sickles's line was forced out",
+     "s": 28.87
+    }
    ]
   },
   {
@@ -211,6 +479,20 @@
     21.38,
     31.27,
     34.75
+   ],
+   "cues": [
+    {
+     "at": "he too was gone",
+     "s": 9.1
+    },
+    {
+     "at": "Shells set the Chancellor house on fire",
+     "s": 10.75
+    },
+    {
+     "at": "unbroken cheer",
+     "s": 19.31
+    }
    ]
   }
  ]
