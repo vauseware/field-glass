@@ -159,7 +159,7 @@ function tally(rows) { return { n: rows.length, f: rows.filter(r => r.status ===
 function renderBattles() {
   const nav = $('#battles'), all = tally(D.cues), kids = [];
   const entry = (id, name, t) => h('div', { class: `battle${S.battle === id ? ' cur' : ''}${t.n && t.f === t.n ? ' done' : ''}`, onclick: () => { S.battle = id; S.cue = null; S.cand = S.clip = null; renderBattles(); renderList(); renderBench(); } },
-    h('span', { text: name }), h('span', { class: 'n' }, t.g ? h('span', { class: 'bad', text: `${t.g} gap${t.g > 1 ? 's' : ''} ` }) : null, `${t.f}/${t.n}`),
+    h('span', { text: name }), h('span', { class: 'n', title: `${t.f} of ${t.n} scripted sounds final${t.g ? `, ${t.g} with nothing to play` : ''}` }, t.g ? h('span', { class: 'gaps', text: `${t.g} ●` }) : null, `${t.f}/${t.n}`),
     h('span', { class: 'bar' }, h('i', { style: `width:${(100 * t.f) / Math.max(1, t.n)}%` })));
   kids.push(entry(null, 'Every battle', all));
   let war = null;

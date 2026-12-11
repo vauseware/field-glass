@@ -130,6 +130,55 @@ pre.log { font: 12px var(--mono); background: var(--panel); border: 1px solid va
 #help { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 8; display: grid; place-items: center; }
 #help > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 22px; max-width: 760px; max-height: 86vh; overflow: auto; }
 #help table { border-collapse: collapse; } #help td { padding: 2px 14px 2px 0; font-size: 13px; }
+
+/* Room to read (Dave, 2026-12-11): larger type that grows with a wide screen, taller rows, and space between the
+   bench's parts. Sizes below are in em of the body's size. */
+body { font-size: clamp(15px, 0.72vw + 4px, 20px); line-height: 1.5; }
+header { padding: .8em 1.4em; gap: .6em 1.6em; }
+h1 { font-size: 1.9em; } h2 { font-size: 1.7em; margin: .15em 0 .25em; } h3 { font-size: 1.25em; margin: 1.6em 0 .5em; }
+button, .btn, input, select, textarea, label { font-size: .93em; }
+button, .btn { padding: .45em .95em; border-radius: 6px; }
+button.small { padding: .25em .7em; font-size: .85em; }
+input, select, textarea { padding: .5em .7em; border-radius: 6px; }
+#tabs button { padding: .5em 1.2em; font-size: 1em; }
+#overall { font-size: .95em; gap: 1em; }
+#work { grid-template-columns: minmax(15em, 17%) minmax(24em, 27%) 1fr; }
+#work.nobattles { grid-template-columns: minmax(26em, 30%) 1fr; }
+.war { padding: 1.6em 1.2em .5em; font-size: .72em; letter-spacing: .1em; }
+.battle { padding: .6em 1.2em .65em; font-size: 1em; gap: .35em .6em; border-left-width: 4px; }
+.battle .n { font-size: .8em; align-self: center; }
+.battle .gaps { color: var(--bad); margin-right: .6em; }
+.battle .bar { height: 3px; opacity: .8; }
+.filters { padding: .9em 1em; gap: .6em; }
+.group { padding: 1.1em 1.1em .45em; font-size: 1.15em; }
+.item { grid-template-columns: 6.5em 1fr auto; gap: .2em 1em; padding: .8em 1.1em; border-left-width: 4px; border-bottom: 1px solid var(--line); }
+.item canvas { width: 6.5em; height: 2.6em; }
+.item .name { font-size: 1.02em; white-space: normal; } .item .name.mono { font-size: .88em; }
+.item .secs { font-size: .78em; }
+.item .what { font-size: .9em; white-space: normal; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.chip { font-size: .66em; line-height: 1.6; padding: 0 .5em; border-radius: 4px; }
+#bench { padding: 1.6em 2em 5em; gap: 1.3em; }
+#bench > * { max-width: 100em; }
+.path { font-size: .82em; margin-bottom: .4em; }
+.line { font-size: 1.1em; line-height: 1.6; max-width: 75ch; margin: .2em 0 .7em; }
+.meta { font-size: .92em; gap: .3em 1.6em; }
+.row { gap: .6em .8em; }
+.box { padding: 1em 1.2em; gap: .8em; border-radius: 8px; }
+.toolbar { padding: .7em .9em; gap: .6em 1.1em; border-radius: 8px; }
+#editor { gap: .7em; }
+canvas.over { height: 3em; } canvas.wave { height: 17em; }
+.readouts { gap: .6em 1.4em; } .readouts input { width: 7em; font-size: .9em; } .readouts .val { font-size: .95em; }
+.stats { font-size: .82em; gap: .1em 1.6em; line-height: 1.8; }
+details.keys { font-size: .85em; }
+.cands { max-height: 26em; border-radius: 6px; }
+.cand { padding: .6em .9em; font-size: .95em; gap: 0 .9em; }
+.cand .s { font-size: .82em; }
+#toast { font-size: .95em; padding: .7em 1.2em; }
+#finish { padding: 1em 2.4em 5em; }
+table.t { font-size: .95em; } table.t th { font-size: .72em; padding: .6em 1.6em .6em 0; } table.t td { padding: .55em 1.6em .55em 0; } table.t td.n { font-size: .88em; }
+pre.log { font-size: .82em; }
+kbd { font-size: .8em; padding: .05em .4em; }
+#help td { font-size: 1em; padding: .3em 1.4em .3em 0; }
 </style>
 </head>
 <body>
