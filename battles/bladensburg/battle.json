@@ -1495,25 +1495,25 @@
      "state": "firing"
     },
     {
-     "t": "12:33",
+     "t": "12:36:40",
      "x": 124,
      "y": 767
     },
     {
-     "t": "12:34",
+     "t": "12:37:40",
      "x": 124,
      "y": 767,
      "h": 254,
      "state": "retreat"
     },
     {
-     "t": "12:37:46",
+     "t": "12:41:26",
      "x": -227,
      "y": 669,
      "h": 278
     },
     {
-     "t": "12:40:39",
+     "t": "12:44:19",
      "x": -502,
      "y": 709,
      "h": 90,
@@ -1660,26 +1660,26 @@
      "state": "firing"
     },
     {
-     "t": "12:32",
+     "t": "12:37",
      "x": 207,
      "y": 540,
      "strength": 65
     },
     {
-     "t": "12:33",
+     "t": "12:37:30",
      "x": 207,
      "y": 540,
      "h": 286,
      "state": "retreat"
     },
     {
-     "t": "12:35:14",
+     "t": "12:39:44",
      "x": 0,
      "y": 600,
      "h": 292
     },
     {
-     "t": "12:38:34",
+     "t": "12:43:04",
      "x": -300,
      "y": 720,
      "h": 90,
@@ -1826,25 +1826,20 @@
      "state": "firing"
     },
     {
-     "t": "12:30",
+     "t": "12:34:30",
      "x": 334,
      "y": 596,
      "strength": 170
     },
     {
-     "t": "12:32",
-     "x": 334,
-     "y": 596
-    },
-    {
-     "t": "12:33",
+     "t": "12:35",
      "x": 334,
      "y": 596,
      "h": 295,
      "state": "retreat"
     },
     {
-     "t": "12:37:30",
+     "t": "12:39:30",
      "x": -60,
      "y": 780,
      "h": 90,
@@ -2016,19 +2011,19 @@
      "state": "line"
     },
     {
-     "t": "12:33",
+     "t": "12:37",
      "x": 138,
      "y": 846
     },
     {
-     "t": "12:34",
+     "t": "12:38",
      "x": 138,
      "y": 846,
      "h": 282,
      "state": "retreat"
     },
     {
-     "t": "12:36:44",
+     "t": "12:40:44",
      "x": -120,
      "y": 900,
      "h": 90,
@@ -2187,19 +2182,19 @@
      "state": "firing"
     },
     {
-     "t": "12:43",
+     "t": "12:44:20",
      "x": -206,
      "y": 816
     },
     {
-     "t": "12:44",
+     "t": "12:45:20",
      "x": -206,
      "y": 816,
      "h": 99,
      "state": "line"
     },
     {
-     "t": "12:45:28",
+     "t": "12:46:48",
      "x": -110,
      "y": 800,
      "h": 95,
@@ -2296,49 +2291,49 @@
      "h": 45
     },
     {
-     "t": "10:54",
+     "t": "10:58",
      "x": -1594,
      "y": -769
     },
     {
-     "t": "10:55",
+     "t": "10:59",
      "x": -1594,
      "y": -769,
      "h": 138,
      "state": "column"
     },
     {
-     "t": "10:56:48",
+     "t": "11:00:48",
      "x": -1513,
      "y": -858,
      "h": 47
     },
     {
-     "t": "10:57:36",
+     "t": "11:01:36",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:10:50",
+     "t": "11:14:50",
      "x": -822,
      "y": -227,
      "h": 50
     },
     {
-     "t": "11:19:07",
+     "t": "11:23:07",
      "x": -401,
      "y": 129,
      "h": 59
     },
     {
-     "t": "11:24:28",
+     "t": "11:28:28",
      "x": -96,
      "y": 314,
      "h": 340
     },
     {
-     "t": "11:28:47",
+     "t": "11:32:47",
      "x": -196,
      "y": 584,
      "h": 74,
@@ -2442,49 +2437,49 @@
      "h": 45
     },
     {
-     "t": "10:49",
+     "t": "10:55",
      "x": -1672,
      "y": -691
     },
     {
-     "t": "10:50",
+     "t": "10:56",
      "x": -1672,
      "y": -691,
      "h": 138,
      "state": "column"
     },
     {
-     "t": "10:53:27",
+     "t": "10:59:27",
      "x": -1517,
      "y": -861,
      "h": 48
     },
     {
-     "t": "10:54:19",
+     "t": "11:00:19",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "11:07:34",
+     "t": "11:13:34",
      "x": -822,
      "y": -227,
      "h": 50
     },
     {
-     "t": "11:15:50",
+     "t": "11:21:50",
      "x": -401,
      "y": 129,
      "h": 59
     },
     {
-     "t": "11:21:11",
+     "t": "11:27:11",
      "x": -96,
      "y": 314,
      "h": 342
     },
     {
-     "t": "11:22:42",
+     "t": "11:28:42",
      "x": -128,
      "y": 410,
      "h": 68,
@@ -2637,7 +2632,7 @@
      "state": "line"
     },
     {
-     "t": "12:40",
+     "t": "12:46:30",
      "x": -227,
      "y": 680,
      "state": "firing"
@@ -2772,7 +2767,7 @@
      "state": "line"
     },
     {
-     "t": "12:40",
+     "t": "12:46:30",
      "x": -80,
      "y": 300,
      "state": "firing"
@@ -2913,44 +2908,44 @@
      "state": "line"
     },
     {
-     "t": "12:59",
+     "t": "12:54:40",
      "x": -430,
      "y": 1050
     },
     {
-     "t": "13:00",
+     "t": "12:55:40",
      "x": -430,
      "y": 1050,
      "h": 250,
      "state": "retreat"
     },
     {
-     "t": "13:03:27",
+     "t": "12:59:07",
      "x": -700,
      "y": 950,
      "h": 253
     },
     {
-     "t": "13:09:43",
+     "t": "13:05:23",
      "x": -1200,
      "y": 800,
      "h": 244
     },
     {
-     "t": "13:15:41",
+     "t": "13:11:21",
      "x": -1647,
      "y": 584,
      "h": 270
     },
     {
-     "t": "13:25:55",
+     "t": "13:21:35",
      "x": -2500,
      "y": 590,
      "h": 270,
      "state": "retreat"
     },
     {
-     "t": "13:26:55",
+     "t": "13:22:35",
      "x": -2500,
      "y": 590,
      "state": "hidden"
@@ -3649,63 +3644,63 @@
      "state": "line"
     },
     {
-     "t": "13:12",
+     "t": "13:14",
      "x": -394,
      "y": -38,
      "state": "firing"
     },
     {
-     "t": "13:19",
+     "t": "13:14:40",
      "x": -394,
      "y": -38
     },
     {
-     "t": "13:20",
+     "t": "13:15:40",
      "x": -394,
      "y": -38,
      "h": 214,
      "state": "retreat"
     },
     {
-     "t": "13:23:02",
+     "t": "13:18:42",
      "x": -560,
      "y": -280,
      "h": 159
     },
     {
-     "t": "13:25:35",
+     "t": "13:21:15",
      "x": -470,
      "y": -510,
      "h": 17,
      "state": "line"
     },
     {
-     "t": "13:50",
+     "t": "13:46:30",
      "x": -470,
      "y": -510
     },
     {
-     "t": "13:51",
+     "t": "13:47:30",
      "x": -470,
      "y": -510,
      "h": 238,
      "state": "rout"
     },
     {
-     "t": "13:55:03",
+     "t": "13:51:33",
      "x": -800,
      "y": -720,
      "h": 239
     },
     {
-     "t": "14:15:39",
+     "t": "14:12:09",
      "x": -2500,
      "y": -1758,
      "h": 239,
      "state": "rout"
     },
     {
-     "t": "14:16:39",
+     "t": "14:13:09",
      "x": -2500,
      "y": -1758,
      "state": "hidden"
@@ -3772,77 +3767,77 @@
      "state": "firing"
     },
     {
-     "t": "13:26",
+     "t": "13:23",
      "x": -890,
      "y": -182
     },
     {
-     "t": "13:27",
+     "t": "13:24",
      "x": -890,
      "y": -182,
      "h": 40,
      "state": "charge"
     },
     {
-     "t": "13:28:05",
+     "t": "13:25:05",
      "x": -832,
      "y": -113,
      "h": 40,
      "state": "charge"
     },
     {
-     "t": "13:30",
+     "t": "13:26",
      "x": -832,
      "y": -113,
      "strength": 390
     },
     {
-     "t": "13:31",
+     "t": "13:26:30",
      "x": -832,
      "y": -113,
      "h": 220,
      "state": "retreat"
     },
     {
-     "t": "13:32:05",
+     "t": "13:27:35",
      "x": -890,
      "y": -182,
      "h": 40,
      "state": "firing"
     },
     {
-     "t": "14:02",
+     "t": "13:58:30",
      "x": -890,
      "y": -182
     },
     {
-     "t": "14:03",
+     "t": "13:59:30",
      "x": -890,
      "y": -182,
      "h": 123,
      "state": "retreat"
     },
     {
-     "t": "14:03:59",
+     "t": "14:00:29",
      "x": -822,
      "y": -227,
      "h": 228
     },
     {
-     "t": "14:14:34",
+     "t": "14:11:04",
      "x": -1474,
      "y": -822,
      "h": 228
     },
     {
-     "t": "14:31:14",
+     "t": "14:27:44",
      "x": -2500,
      "y": -1758,
      "h": 228,
      "state": "retreat"
     },
     {
-     "t": "14:32:14",
+     "t": "14:28:44",
      "x": -2500,
      "y": -1758,
      "state": "hidden"
@@ -3871,32 +3866,32 @@
      "h": 45
     },
     {
-     "t": "11:52",
+     "t": "11:38",
      "x": -2500,
      "y": -1758,
      "state": "column"
     },
     {
-     "t": "11:53",
+     "t": "11:39",
      "x": -2500,
      "y": -1758,
      "h": 48,
      "state": "column"
     },
     {
-     "t": "12:06:53",
+     "t": "11:51:49",
      "x": -1474,
      "y": -822,
      "h": 48
     },
     {
-     "t": "12:14:31",
+     "t": "11:58:51",
      "x": -911,
      "y": -308,
      "h": 48
     },
     {
-     "t": "12:15:43",
+     "t": "11:59:58",
      "x": -822,
      "y": -227,
      "h": 50,
@@ -3915,7 +3910,7 @@
      "strength": 90
     },
     {
-     "t": "14:02",
+     "t": "14:00",
      "x": -822,
      "y": -227,
      "state": "surrender"
@@ -3989,7 +3984,7 @@
      "strength": 100
     },
     {
-     "t": "14:02",
+     "t": "14:00",
      "x": -750,
      "y": -300,
      "state": "surrender"
@@ -4099,38 +4094,38 @@
      "state": "line"
     },
     {
-     "t": "13:47",
+     "t": "13:45:30",
      "x": -516,
      "y": -412,
      "state": "firing"
     },
     {
-     "t": "13:49",
+     "t": "13:45:40",
      "x": -516,
      "y": -412
     },
     {
-     "t": "13:50",
+     "t": "13:46:40",
      "x": -516,
      "y": -412,
      "h": 219,
      "state": "rout"
     },
     {
-     "t": "13:53:50",
+     "t": "13:50:30",
      "x": -750,
      "y": -700,
      "h": 239
     },
     {
-     "t": "14:15",
+     "t": "14:11:40",
      "x": -2500,
      "y": -1758,
      "h": 239,
      "state": "rout"
     },
     {
-     "t": "14:16",
+     "t": "14:12:40",
      "x": -2500,
      "y": -1758,
      "state": "hidden"
@@ -4197,125 +4192,88 @@
      "state": "line"
     },
     {
-     "t": "12:07",
+     "t": "12:11",
      "x": 1150,
      "y": 560
     },
     {
-     "t": "12:08",
+     "t": "12:12",
      "x": 1150,
      "y": 560,
      "h": 294,
      "state": "column"
     },
     {
-     "t": "12:09:29",
+     "t": "12:13:29",
      "x": 1059,
      "y": 600,
      "h": 352
     },
     {
-     "t": "12:10:59",
+     "t": "12:14:59",
      "x": 1045,
      "y": 699,
      "h": 271
     },
     {
-     "t": "12:15:49",
+     "t": "12:19:49",
      "x": 723,
      "y": 705,
-     "h": 237
+     "h": 246
     },
     {
-     "t": "12:16:14",
-     "x": 700,
-     "y": 690,
-     "h": 250,
-     "state": "column"
-    },
-    {
-     "t": "12:18",
-     "x": 700,
-     "y": 690
-    },
-    {
-     "t": "12:19",
-     "x": 700,
-     "y": 690,
-     "h": 250,
-     "state": "column"
-    },
-    {
-     "t": "12:19:40",
+     "t": "12:21:11",
      "x": 640,
      "y": 668,
-     "h": 252
-    },
-    {
-     "t": "12:20:57",
-     "x": 522,
-     "y": 629,
      "h": 250,
      "state": "column"
     },
     {
-     "t": "12:22",
-     "x": 522,
-     "y": 629,
+     "t": "12:25:50",
+     "x": 640,
+     "y": 668
+    },
+    {
+     "t": "12:26:50",
+     "x": 640,
+     "y": 668,
+     "h": 251,
+     "state": "column"
+    },
+    {
+     "t": "12:27:45",
+     "x": 561,
+     "y": 641,
+     "h": 250,
+     "state": "column"
+    },
+    {
+     "t": "12:27:47",
+     "x": 561,
+     "y": 641,
      "strength": 625
     },
     {
-     "t": "12:23",
-     "x": 522,
-     "y": 629,
-     "h": 72,
+     "t": "12:28:05",
+     "x": 561,
+     "y": 641,
+     "h": 253,
      "state": "column"
     },
     {
-     "t": "12:24:17",
-     "x": 640,
-     "y": 668,
-     "h": 70
-    },
-    {
-     "t": "12:24:57",
-     "x": 700,
-     "y": 690,
-     "h": 250,
-     "state": "line"
-    },
-    {
-     "t": "12:26",
-     "x": 700,
-     "y": 690
-    },
-    {
-     "t": "12:27",
-     "x": 700,
-     "y": 690,
-     "h": 250,
-     "state": "column"
-    },
-    {
-     "t": "12:27:40",
-     "x": 640,
-     "y": 668,
-     "h": 252
-    },
-    {
-     "t": "12:28:57",
+     "t": "12:28:32",
      "x": 522,
      "y": 629,
      "h": 261
     },
     {
-     "t": "12:30:24",
+     "t": "12:30:03",
      "x": 384,
      "y": 606,
      "h": 264
     },
     {
-     "t": "12:30:57",
+     "t": "12:30:39",
      "x": 330,
      "y": 600,
      "h": 250,
@@ -4386,128 +4344,118 @@
      "state": "line"
     },
     {
-     "t": "13:04",
+     "t": "13:06:40",
      "x": -150,
      "y": 420
     },
     {
-     "t": "13:05",
+     "t": "13:07:40",
      "x": -150,
      "y": 420,
      "h": 153,
      "state": "column"
     },
     {
-     "t": "13:06:47",
+     "t": "13:09:27",
      "x": -96,
      "y": 314,
      "h": 239
     },
     {
-     "t": "13:12:08",
+     "t": "13:14:48",
      "x": -401,
      "y": 129,
      "h": 229
     },
     {
-     "t": "13:13:30",
+     "t": "13:16:10",
      "x": -470,
      "y": 70,
      "h": 225,
      "state": "charge"
     },
     {
-     "t": "13:18",
-     "x": -470,
-     "y": 70
-    },
-    {
-     "t": "13:19",
+     "t": "13:17",
      "x": -470,
      "y": 70,
      "h": 230,
      "state": "charge"
     },
     {
-     "t": "13:21:03",
+     "t": "13:19:03",
      "x": -600,
      "y": -40,
      "h": 230,
      "state": "charge"
     },
     {
-     "t": "13:22",
+     "t": "13:19:10",
      "x": -600,
      "y": -40,
      "strength": 600
     },
     {
-     "t": "13:23",
+     "t": "13:19:15",
      "x": -600,
      "y": -40,
-     "h": 51,
+     "h": 45,
      "state": "retreat"
     },
     {
-     "t": "13:24:32",
-     "x": -500,
-     "y": 40,
+     "t": "13:20:11",
+     "x": -545,
+     "y": 15,
      "h": 230,
      "state": "line"
     },
     {
-     "t": "13:25",
-     "x": -500,
-     "y": 40
+     "t": "13:20:15",
+     "x": -545,
+     "y": 15,
+     "h": 225,
+     "state": "charge"
     },
     {
-     "t": "13:26",
-     "x": -500,
-     "y": 40,
+     "t": "13:21:21",
+     "x": -610,
+     "y": -50,
      "h": 230,
      "state": "charge"
     },
     {
-     "t": "13:27:52",
-     "x": -620,
-     "y": -60,
-     "h": 230,
-     "state": "charge"
-    },
-    {
-     "t": "13:29",
-     "x": -620,
-     "y": -60,
+     "t": "13:21:25",
+     "x": -610,
+     "y": -50,
      "strength": 585
     },
     {
-     "t": "13:30",
-     "x": -620,
-     "y": -60,
-     "h": 51,
+     "t": "13:21:30",
+     "x": -610,
+     "y": -50,
+     "h": 52,
      "state": "retreat"
     },
     {
-     "t": "13:31:32",
+     "t": "13:22:52",
      "x": -520,
      "y": 20,
      "h": 230,
      "state": "firing"
     },
     {
-     "t": "13:54",
+     "t": "13:54:20",
      "x": -520,
      "y": 20
     },
     {
-     "t": "13:55",
+     "t": "13:55:20",
      "x": -520,
      "y": 20,
      "h": 227,
      "state": "charge"
     },
     {
-     "t": "13:57:58",
+     "t": "13:58:18",
      "x": -700,
      "y": -150,
      "h": 230,
@@ -4818,50 +4766,39 @@
      "state": "firing"
     },
     {
-     "t": "13:51",
+     "t": "13:44:10",
      "x": -300,
      "y": -330
     },
     {
-     "t": "13:52",
+     "t": "13:45:10",
      "x": -300,
      "y": -330,
-     "h": 252,
-     "state": "column"
+     "h": 250,
+     "state": "line"
     },
     {
-     "t": "13:55:28",
-     "x": -520,
-     "y": -400,
+     "t": "13:47:24",
+     "x": -440,
+     "y": -380,
      "h": 290,
      "state": "firing"
     },
     {
      "t": "13:56",
-     "x": -520,
-     "y": -400,
+     "x": -440,
+     "y": -380,
      "strength": 285
     },
     {
-     "t": "14:00",
-     "x": -520,
-     "y": -400,
-     "strength": 285
+     "t": "13:57",
+     "x": -440,
+     "y": -380,
+     "h": 281,
+     "state": "charge"
     },
     {
-     "t": "14:01",
-     "x": -520,
-     "y": -400
-    },
-    {
-     "t": "14:02",
-     "x": -520,
-     "y": -400,
-     "h": 291,
-     "state": "column"
-    },
-    {
-     "t": "14:04:54",
+     "t": "14:00:11",
      "x": -700,
      "y": -330,
      "h": 300,
@@ -5104,45 +5041,45 @@
      "state": "charge"
     },
     {
-     "t": "13:19",
+     "t": "13:20",
      "x": -380,
      "y": 40
     },
     {
-     "t": "13:20",
+     "t": "13:21",
      "x": -380,
      "y": 40,
      "h": 213,
      "state": "charge"
     },
     {
-     "t": "13:22",
+     "t": "13:23",
      "x": -470,
      "y": -100,
      "h": 232
     },
     {
-     "t": "13:23:22",
+     "t": "13:24:22",
      "x": -560,
      "y": -170,
      "h": 245,
      "state": "charge"
     },
     {
-     "t": "13:25",
+     "t": "13:24:30",
      "x": -560,
      "y": -170,
      "strength": 144
     },
     {
-     "t": "13:26",
+     "t": "13:25",
      "x": -560,
      "y": -170,
      "h": 56,
      "state": "retreat"
     },
     {
-     "t": "13:27:18",
+     "t": "13:26:18",
      "x": -470,
      "y": -110,
      "h": 245,
@@ -5354,25 +5291,25 @@
      "strength": 754
     },
     {
-     "t": "13:04",
+     "t": "13:02",
      "x": 60,
      "y": 480
     },
     {
-     "t": "13:05",
+     "t": "13:03",
      "x": 60,
      "y": 480,
      "h": 223,
      "state": "column"
     },
     {
-     "t": "13:08:25",
+     "t": "13:06:25",
      "x": -96,
      "y": 314,
      "h": 240
     },
     {
-     "t": "13:12:28",
+     "t": "13:10:28",
      "x": -330,
      "y": 180,
      "h": 225,
@@ -5910,7 +5847,7 @@
      "state": "line"
     },
     {
-     "t": "12:24",
+     "t": "12:24:10",
      "x": 780,
      "y": 777,
      "state": "firing"
@@ -6442,7 +6379,7 @@
    "when": "about 10 AM"
   },
   {
-   "t": "10:50",
+   "t": "10:38",
    "title": "Stansbury goes back",
    "text": "Winder's positive orders turn Stansbury round, and his men retrace their steps. About eleven the 5th Maryland countermarches and forms in the orchard on the west side of the bridge. Pinkney's riflemen and two Baltimore gun companies, six 6-pounders, go on to the battery by the bridge; Schutz's and Ragan's Baltimore County regiments form about 230 yards above the orchard.",
    "narration": "Winder's positive orders turned Stansbury about, and his men retraced their steps. The Fifth Maryland formed in the orchard on the west side of the bridge; Pinkney's riflemen and six Baltimore guns took post at the battery beside it; whilst Schutz's and Ragan's regiments, drafted militia of Baltimore County, formed two hundred and thirty yards above the orchard.",
@@ -6452,7 +6389,39 @@
    ],
    "view": 3000,
    "speed": 120,
-   "when": "about 11 AM"
+   "when": "about 11 AM",
+   "cues": [
+    {
+     "at": "turned Stansbury about",
+     "t": "10:40",
+     "unit": "md5",
+     "state": "column"
+    },
+    {
+     "at": "formed in the orchard",
+     "t": "11:11:29",
+     "unit": "md5",
+     "state": "line"
+    },
+    {
+     "at": "Pinkney's riflemen",
+     "t": "11:20:20",
+     "unit": "pinkney",
+     "state": "line"
+    },
+    {
+     "at": "took post at the battery",
+     "t": "11:27:50",
+     "unit": "balt_s",
+     "state": "line"
+    },
+    {
+     "at": "formed two hundred and thirty yards",
+     "t": "11:32:47",
+     "unit": "schutz",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "11:55",
@@ -6465,7 +6434,27 @@
     -450
    ],
    "view": 2900,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "Scott's regulars came up",
+     "t": "11:56",
+     "unit": "scott",
+     "state": "column"
+    },
+    {
+     "at": "Commodore Barney's flotillamen",
+     "t": "11:58",
+     "unit": "flotilla",
+     "state": "column"
+    },
+    {
+     "at": "Barney planted his two",
+     "t": "11:59:58",
+     "unit": "barney",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "12:02",
@@ -6480,7 +6469,15 @@
    ],
    "view": 2200,
    "speed": 60,
-   "when": "about noon"
+   "when": "about noon",
+   "cues": [
+    {
+     "at": "the British were seen coming",
+     "t": "12:05:30",
+     "unit": "r4",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "12:10",
@@ -6493,7 +6490,23 @@
     620
    ],
    "view": 1700,
-   "speed": 20
+   "speed": 20,
+   "cues": [
+    {
+     "at": "came down the street",
+     "t": "12:13",
+     "unit": "r85",
+     "state": "column"
+    },
+    {
+     "at": "battery opened upon it",
+     "t": "12:15",
+     "unit": "balt_n",
+     "state": "firing",
+     "sound": "the Baltimore battery's six-pounders opening",
+     "take": "flintlock/gun-4.m4a"
+    }
+   ]
   },
   {
    "t": "12:24",
@@ -6506,7 +6519,42 @@
    ],
    "view": 900,
    "speed": 10,
-   "when": "about half past 12"
+   "when": "about half past 12",
+   "cues": [
+    {
+     "at": "opened from the town",
+     "t": "12:24:10",
+     "unit": "rockets",
+     "state": "firing",
+     "sound": "Congreve rockets launching from the town"
+    },
+    {
+     "at": "first rush over the bridge",
+     "t": "12:26:50",
+     "unit": "r85",
+     "state": "column"
+    },
+    {
+     "at": "stopped by the Baltimore guns",
+     "t": "12:27:45",
+     "unit": "r85",
+     "state": "column",
+     "sound": "the Baltimore guns firing down the bridge",
+     "take": "flintlock/gun-7.m4a"
+    },
+    {
+     "at": "tried it again",
+     "t": "12:28:05",
+     "unit": "r85",
+     "state": "column"
+    },
+    {
+     "at": "the light brigade was over",
+     "t": "12:30",
+     "unit": "r85",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "12:33",
@@ -6519,7 +6567,35 @@
    ],
    "view": 1300,
    "speed": 20,
-   "when": "just after half past 12"
+   "when": "just after half past 12",
+   "cues": [
+    {
+     "at": "spread themselves out",
+     "t": "12:34:02",
+     "unit": "lightcos",
+     "state": "firing",
+     "sound": "the light troops' scattered fire",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "his riflemen fell back",
+     "t": "12:35",
+     "unit": "pinkney",
+     "state": "retreat"
+    },
+    {
+     "at": "withdrew",
+     "t": "12:37:30",
+     "unit": "balt_s",
+     "state": "retreat"
+    },
+    {
+     "at": "Forty-fourth crossed at a ford",
+     "t": "12:43",
+     "unit": "r44",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "12:44",
@@ -6532,7 +6608,48 @@
    ],
    "view": 1300,
    "speed": 10,
-   "when": "a quarter to 1"
+   "when": "a quarter to 1",
+   "cues": [
+    {
+     "at": "came on against the second line",
+     "t": "12:45",
+     "unit": "r85",
+     "state": "charge"
+    },
+    {
+     "at": "sent the Fifth forward",
+     "t": "12:45:20",
+     "unit": "md5",
+     "state": "line"
+    },
+    {
+     "at": "Burch's guns opened",
+     "t": "12:46:30",
+     "unit": "burch3",
+     "state": "firing",
+     "sound": "Burch's guns opening",
+     "take": "flintlock/gun-5.m4a"
+    },
+    {
+     "at": "the rockets came lower",
+     "t": "12:47:15",
+     "unit": "rockets",
+     "state": "firing",
+     "sound": "rockets screaming low over the militia's heads"
+    },
+    {
+     "at": "a universal flight",
+     "t": "12:49",
+     "unit": "ragan",
+     "state": "rout"
+    },
+    {
+     "at": "the right and centre",
+     "t": "12:50",
+     "unit": "schutz",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "12:54",
@@ -6544,7 +6661,27 @@
     680
    ],
    "view": 2000,
-   "speed": 20
+   "speed": 20,
+   "cues": [
+    {
+     "at": "fell back and broke",
+     "t": "12:55",
+     "unit": "md5",
+     "state": "rout"
+    },
+    {
+     "at": "sweeping Laval's horse",
+     "t": "12:55:40",
+     "unit": "laval",
+     "state": "retreat"
+    },
+    {
+     "at": "Stansbury's men went off",
+     "t": "12:57",
+     "unit": "balt_n",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "13:00",
@@ -6557,10 +6694,24 @@
    ],
    "view": 2000,
    "speed": 20,
-   "when": "1 PM"
+   "when": "1 PM",
+   "cues": [
+    {
+     "at": "the Forty-fourth along the Georgetown Pike",
+     "t": "13:01",
+     "unit": "r44",
+     "state": "column"
+    },
+    {
+     "at": "the Fourth down the turnpike",
+     "t": "13:03:15",
+     "unit": "r4",
+     "state": "column"
+    }
+   ]
   },
   {
-   "t": "13:12",
+   "t": "13:14",
    "title": "The Tunnicliff bridge",
    "text": "At a quarter past one Thornton crosses the Tunnicliff bridge at Kramer, whose battalion is driven from the woods by the creek and falls back on Beall. The column comes on up the road and halts in front of Barney's battery, and an 18-pounder clears the road. Two more attempts fail. An attempt on his right, across an open field, meets the 12-pounders, Miller's marines and the flotillamen, and Barney's men counterattack. Thornton is badly wounded.",
    "narration": "At a quarter past one Thornton crossed the Tunnicliff bridge, drove Kramer's battalion from the woods by the creek, and came on up the road, straight upon Barney's battery. A single eighteen-pounder cleared the road. Two more attempts failed. Thornton then tried across an open field upon Barney's right, and met the twelve-pounders, Miller's marines and the flotillamen; and Barney's seamen counterattacked. Thornton was badly wounded. For a time, the sailors of a burnt flotilla held the road to Washington that two lines of militia had given up.",
@@ -6570,7 +6721,67 @@
    ],
    "view": 1300,
    "speed": 10,
-   "when": "a quarter past 1"
+   "when": "a quarter past 1",
+   "cues": [
+    {
+     "at": "crossed the Tunnicliff bridge",
+     "t": "13:14:48",
+     "unit": "r85",
+     "state": "column"
+    },
+    {
+     "at": "drove Kramer's battalion",
+     "t": "13:15:40",
+     "unit": "kramer",
+     "state": "retreat"
+    },
+    {
+     "at": "came on up the road",
+     "t": "13:17:10",
+     "unit": "r85",
+     "state": "charge"
+    },
+    {
+     "at": "A single eighteen-pounder",
+     "t": "13:18:30",
+     "unit": "barney",
+     "state": "firing",
+     "sound": "one eighteen-pounder firing down the road",
+     "take": "flintlock/heavy-1.m4a"
+    },
+    {
+     "at": "cleared the road",
+     "t": "13:19:15",
+     "unit": "r85",
+     "state": "retreat"
+    },
+    {
+     "at": "attempts failed",
+     "t": "13:20:15",
+     "unit": "r85",
+     "state": "charge"
+    },
+    {
+     "at": "tried across an open field",
+     "t": "13:21:10",
+     "unit": "marines",
+     "state": "charge"
+    },
+    {
+     "at": "met the twelve-pounders",
+     "t": "13:22:30",
+     "unit": "miller",
+     "state": "firing",
+     "sound": "Miller's three twelve-pounders firing",
+     "take": "flintlock/gun-6.m4a"
+    },
+    {
+     "at": "Barney's seamen counterattacked",
+     "t": "13:24",
+     "unit": "flotilla",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "13:29",
@@ -6583,7 +6794,15 @@
    ],
    "view": 1800,
    "speed": 20,
-   "when": "half past 1"
+   "when": "half past 1",
+   "cues": [
+    {
+     "at": "they fell back toward Washington",
+     "t": "13:31",
+     "unit": "scott",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "13:45",
@@ -6595,7 +6814,33 @@
     -380
    ],
    "view": 1300,
-   "speed": 10
+   "speed": 10,
+   "cues": [
+    {
+     "at": "pushed up Veitch's Hill",
+     "t": "13:45:10",
+     "unit": "lightcos",
+     "state": "line"
+    },
+    {
+     "at": "who retired",
+     "t": "13:46:40",
+     "unit": "beall",
+     "state": "rout"
+    },
+    {
+     "at": "a shot or two",
+     "unit": "beall",
+     "sound": "a shot or two from the militia",
+     "take": "flintlock/scatter-2.m4a"
+    },
+    {
+     "at": "Kramer's men went with them",
+     "t": "13:47:30",
+     "unit": "kramer",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "13:55",
@@ -6608,7 +6853,35 @@
    ],
    "view": 1100,
    "speed": 10,
-   "when": "about 2 PM"
+   "when": "about 2 PM",
+   "cues": [
+    {
+     "at": "came on twice more",
+     "t": "13:55:20",
+     "unit": "r85",
+     "state": "charge",
+     "sound": "musketry as the light brigade comes on",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "turned the open right flank",
+     "t": "13:57",
+     "unit": "lightcos",
+     "state": "charge"
+    },
+    {
+     "at": "ordered the retreat",
+     "t": "13:59:30",
+     "unit": "flotilla",
+     "state": "retreat"
+    },
+    {
+     "at": "was left upon the field",
+     "t": "14:00",
+     "unit": "barney",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "14:10",
@@ -6633,7 +6906,15 @@
    ],
    "view": 3600,
    "speed": 120,
-   "when": "about 4 PM"
+   "when": "about 4 PM",
+   "cues": [
+    {
+     "at": "moved upon Washington",
+     "t": "16:00:30",
+     "unit": "r21",
+     "state": "column"
+    }
+   ]
   }
  ],
  "outcome": {

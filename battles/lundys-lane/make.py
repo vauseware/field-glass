@@ -285,7 +285,7 @@ for n, id in enumerate(("glengarry", "incmil", "k8lc", "tomkins", "parry", "nort
     go(id, plus(A("06:10"), 3 * n), plus(A("06:45"), 3 * n), to_hill(id), HILL[id][1])
 WILSON = rd(760)
 move("ld19", A("08:00"), road(last("ld19"), J) + [HILL["ld19"][0]], HILL["ld19"][1], kmh=8)
-move("pld", A("08:00"), road(last("pld"), WILSON), 150, kmh=8)
+go("pld", A("07:47"), A("08:01"), road(last("pld"), WILSON), 150)
 
 # ---- four o'clock: Scott's brigade from the camp over the King's Bridge up the Portage road for Queenston, Harris's
 # dragoons ahead. At five they drive in the picket at Mrs. Wilson's. The column halts short of the wood while Scott
@@ -295,25 +295,24 @@ for id, (t, y) in COL.items():
     appear(id, A(t), EAST, 270, "column"); move(id, A(t), road(EAST, rd(y)), state="column", kmh=4.5 if id != "harris" else 5)
 move("pld", A("17:02"), road(WILSON, J) + [(-1450, 2200)], 180, kmh=10)
 for id in ("glengarry", "incmil", "k8lc", "parry", "norton", "tomkins"):  # a few hundred metres up the road and the lane
-    p = HILL[id][0]; go(id, A("17:15"), A("17:40"), [(p[0], p[1] + 380)], 180, "retreat", "retreat")
-    at(id, A("17:41"), state="line")
+    p = HILL[id][0]; go(id, A("17:15"), A("18:04"), [(p[0], p[1] + 380)], 180, "line", "retreat")
 
 # ---- towards six: Drummond meets Morrison's column on the Queenston road and brings it on. He countermands the retreat
 # and forms the line: the guns on the summit, the 89th, the Royals detachment and the 41st light company in the rear of
 # the hill, the Glengarry on the right, the Incorporated Militia and the King's on the left of the road ----
 BEHIND = dict(r89=(-1600, 1910), royalsdet=(-1780, 1905), lc41=(-1960, 1915), ra24=(-1700, 1748))
 for n, id in enumerate(("ra24", "r89", "royalsdet", "lc41")):
-    t = plus(A("17:40"), 3 * n); appear(id, t, NORTH, 180, "column")
+    t = plus(A("17:54"), 3 * n); appear(id, t, NORTH, 180, "column")
     move(id, t, road(NORTH, J) + [BEHIND[id]], 180, kmh=5)
 for id in ("glengarry", "incmil", "k8lc", "parry", "norton", "tomkins"):
-    go(id, A("17:55"), A("18:15"), [HILL[id][0]], HILL[id][1])
+    go(id, A("18:04:30" if id == "tomkins" else "18:05"), A("18:08:30" if id == "tomkins" else "18:14"), [HILL[id][0]], HILL[id][1])
 at("tomkins", A("18:45"), state="firing"); at("ra24", A("18:45"), state="firing")
 
 # ---- between six and seven: Scott clears the wood. The 9th, 11th and 22nd deploy in the fields on the left of the
 # road, the 25th on the right; Towson unlimbers on the highway ----
 DEPLOY = dict(r9=((-1680, 1330), 15), r11=((-1420, 1320), 5), towson=(rd(1330), 315), r25=((-1140, 1370), 345), harris=(rd(1080), 330))
-for n, id in enumerate(("harris", "towson", "r9", "r11", "r25")):
-    p, h = DEPLOY[id]; t = plus(A("18:33"), 2 * n)
+for id, t in (("harris", "18:26"), ("towson", "18:42:50"), ("r9", "18:30:40"), ("r11", "18:33"), ("r25", "18:35")):
+    p, h = DEPLOY[id]; t = A(t)
     move(id, t, road(last(id), rd(min(p[1], 1250))) + [p], h, "line", kmh=5)
 for id in ("r9", "r11", "towson"): at(id, A("19:00"), state="firing")
 for id in ("glengarry", "incmil", "k8lc"): at(id, A("19:00"), state="firing")
@@ -322,15 +321,15 @@ for id in ("glengarry", "incmil", "k8lc"): at(id, A("19:00"), state="firing")
 # Towson's ammunition wagons ----
 go("r11", A("19:15"), A("19:30"), [(-1440, 1540)], 345, "firing", "line")
 go("r9", A("19:15"), A("19:35"), [(-1900, 1520)], 20, "firing", "line")
-lose("towson", A("19:17"), 12)
+lose("towson", A("19:23"), 12)
 for id, n in (("r9", 90), ("r11", 45), ("glengarry", 20), ("incmil", 25), ("k8lc", 5)): lose(id, A("19:40"), n)
 
 # ---- Jesup's 25th through the thickets to the interval by the bank, into the Incorporated Militia's flank and onto
 # the Queenston road behind the British left. Riall is taken on the road; Lisle's dragoons run to Muddy Run ----
-move("r25", A("19:30"), [JESUP[1], (-900, 1720)], 270, "firing", kmh=3)
-lose("r25", A("20:00"), 30); lose("incmil", A("20:00"), 50); lose("k8lc", A("20:00"), 10)
-for id, p in (("incmil", (-1480, 2140)), ("k8lc", (-1380, 2160))): go(id, A("20:01"), A("20:15"), [p], 180, "line", "retreat")
-go("r25", A("20:05"), A("20:20"), [(-1000, 1950), (-1420, 2050)], 270, "firing", "line")
+go("r25", A("19:57"), A("20:04"), [JESUP[1], (-900, 1720)], 270, "firing", "column")
+lose("r25", A("20:05"), 30); lose("incmil", A("20:05"), 50); lose("k8lc", A("20:05"), 10)
+for id, p in (("incmil", (-1480, 2140)), ("k8lc", (-1380, 2160))): go(id, A("20:05:30"), A("20:15"), [p], 180, "line", "retreat")
+go("r25", A("20:06:30"), A("20:16"), [(-1000, 1950), (-1420, 2050)], 270, "firing", "line")
 move("ld19", A("20:08"), road(last("ld19"), NORTH), kmh=12, moving="rout", state="rout"); hide("ld19", plus(KEYS["ld19"][-1]["t"], 1))
 go("pld", A("20:08"), A("20:20"), [(-1720, 2230)], 140, "line", "retreat"); lose("pld", A("20:21"), 3)
 go("r89", A("20:12"), A("20:20"), [(-1570, 1960)], 95, "firing", "line")  # its left thrown back to face the road
@@ -352,42 +351,46 @@ for n, id in enumerate(("r23", "r1", "r21", "ritchie", "porter")):
     go(id, t, plus(A("20:58"), 3 * n), road(EAST, rd(1250)) + [HOLLOW[id]], 330, "column")
 LINE2 = dict(r103=(-1880, 2030), k8=(-2070, 2010), r104=(-1970, 2100), royals=(-2260, 1990), hamilton=(-2180, 2130))
 for n, id in enumerate(("r103", "k8", "r104", "royals", "hamilton")):
-    t = plus(A("20:44"), 4 * n); appear(id, t, WEST, 90, "column")
+    t = plus(A("20:52"), 4 * n); appear(id, t, WEST, 90, "column")
     move(id, t, [(-2450, 1802), (LINE2[id][0], 1950), LINE2[id]], 180, kmh=4.5)
 for id, p in (("glengarry", (-2450, 1960)), ("parry", (-2760, 1960)), ("norton", (-2700, 2110))): go(id, A("21:10"), A("21:25"), [p], 180, "line", "retreat")
 
 # ---- Miller's 21st up through the dark from the hollow to the log fence; one volley, then the battery. The 1st gives
 # way, the 23rd lost heavily, Porter on their left, the 25th in the thickets on the right ----
-go("r21", A("21:15"), A("21:27"), [(FENCE[0][0] + 80, FENCE[0][1] - 10)], 320, "firing", "line")
-go("r21", A("21:28"), A("21:30"), [(-1745, 1830)], 0, "firing", "charge")
-for id, n in (("tomkins", 12), ("ra24", 10)): at(id, A("21:30"), state="surrender", strength=carried(id, "strength") - n)
-lose("r21", A("21:31"), 25)
-go("r23", A("21:18"), A("21:33"), [(-1590, 1800)], 0, "firing", "line")
-go("r1", A("21:18"), A("21:33"), [(-1950, 1770)], 355, "firing", "line")
-lose("r1", A("21:35"), 20); go("r1", A("21:36"), A("21:45"), [(-1920, 1560)], 180, "line", "retreat"); at("r1", A("21:47"), h=355)
-go("r1", A("21:50"), A("21:58"), [(-1960, 1770)], 355, "line", "line")
-go("porter", A("21:20"), A("21:40"), [(-2180, 1730)], 345, "firing", "line")
-go("ritchie", A("21:35"), A("21:50"), [(-1660, 1700)], 0, "line", "column")
-for id, p in (("r89", (-1560, 2010)), ("royalsdet", (-1720, 2040)), ("lc41", (-1720, 2120))): go(id, A("21:31"), A("21:40"), [p], 180, "line", "retreat")
-lose("r23", A("21:40"), 45); lose("r89", A("21:40"), 40); lose("royalsdet", A("21:40"), 15)
-for id, p in (("r9", (-1840, 1590)), ("r11", (-1600, 1620)), ("towson", (-1480, 1650))): go(id, A("21:40"), A("21:55"), [p], 0, "line", "column")
+at("r21", A("21:31"), state="line")
+go("r21", A("21:32"), A("21:37"), [(FENCE[0][0] + 80, FENCE[0][1] - 10)], 320, "line", "line")
+at("r21", A("21:37:30"), state="firing")
+go("r21", A("21:38"), A("21:40"), [(-1745, 1830)], 0, "firing", "charge")
+for id, n in (("tomkins", 12), ("ra24", 10)): at(id, A("21:40"), state="surrender", strength=carried(id, "strength") - n)
+lose("r21", A("21:41"), 25)
+go("r23", A("21:38"), A("21:44:30"), [(-1590, 1800)], 0, "firing", "line")
+go("r1", A("21:36"), A("21:43"), [(-1950, 1770)], 355, "firing", "line")
+lose("r1", A("21:44"), 20); go("r1", A("21:45"), A("21:50"), [(-1920, 1560)], 180, "line", "retreat"); at("r1", A("21:51"), h=355)
+go("r1", A("21:52"), A("21:59"), [(-1960, 1770)], 355, "line", "line")
+go("porter", A("21:36"), A("21:52"), [(-2180, 1730)], 345, "firing", "line")
+go("ritchie", A("21:42"), A("21:56"), [(-1660, 1700)], 0, "line", "column")
+for id, p in (("r89", (-1560, 2010)), ("royalsdet", (-1720, 2040)), ("lc41", (-1720, 2120))): go(id, A("21:41"), A("21:50"), [p], 180, "line", "retreat")
+lose("r23", A("21:45"), 45); lose("r89", A("21:51"), 40); lose("royalsdet", A("21:51"), 15)
+for id, p in (("r9", (-1840, 1590)), ("r11", (-1600, 1620)), ("towson", (-1480, 1650))): go(id, A("21:42"), A("21:57"), [p], 0, "line", "column")
 
 # ---- about ten, by moonlight: the first counterattack, in the darkness straight at the centre; the lines twenty
 # yards apart; repelled ----
 FRONT = ("r103", "r89", "k8", "royalsdet", "royals")
 REFORM = dict(LINE2, r89=(-1560, 2010), royalsdet=(-1720, 2040))
-for id in FRONT: go(id, A("22:00"), A("22:06"), [(last(id)[0], 1895 if id != "royals" else 1880)], 180, "firing", "charge")
+for id in FRONT: go(id, A("22:06" if id == "r103" else "22:00"), A("22:11" if id == "r103" else "22:05"), [(last(id)[0], 1895 if id != "royals" else 1880)], 180, "firing", "charge")
 for id in ("r21", "r23", "r1", "porter", "ritchie"): at(id, A("22:00"), state="firing")
-for id, n in (("r103", 25), ("r89", 60), ("k8", 30), ("royalsdet", 20), ("royals", 35), ("r21", 25), ("r23", 30), ("r1", 13), ("porter", 25), ("ritchie", 10)): lose(id, A("22:12"), n)
-for id in FRONT: go(id, A("22:14"), A("22:24"), [REFORM[id]], 180, "line", "retreat")
+for id, n in (("r89", 60), ("k8", 30), ("royalsdet", 20), ("royals", 35)): lose(id, A("22:05:10"), n)
+for id, n in (("r103", 25), ("r21", 25), ("r23", 30), ("r1", 13), ("porter", 25), ("ritchie", 10)): lose(id, A("22:13"), n)
+for id in FRONT: go(id, A("22:14" if id == "r103" else "22:05:20"), A("22:24" if id == "r103" else "22:15"), [REFORM[id]], 180, "line", "retreat")
 
 # ---- after half past ten: the second attack. Scott leads about 250 men past the guns; the 89th is repulsed at
 # about twenty paces, Ripley's men fire into Scott's column from behind, and it breaks. Scott and Brown are wounded ----
-for id in FRONT: go(id, A("22:45"), A("22:51"), [(last(id)[0], 1935)], 180, "firing", "charge")
+for id in FRONT: go(id, A("22:45"), A("22:50" if id == "r89" else "22:51"), [(last(id)[0], 1935)], 180, "firing", "charge")
 go("r9", A("22:44"), A("22:52"), [(-1680, 1880)], 10, "charge", "charge"); go("r11", A("22:44"), A("22:52"), [(-1580, 1880)], 10, "charge", "charge")
-for id, n in (("r9", 40), ("r11", 20), ("r89", 70), ("r103", 20), ("k8", 25), ("royals", 40), ("r21", 25), ("r23", 14), ("porter", 15), ("ritchie", 8)): lose(id, A("22:56"), n)
-go("r9", A("22:57"), A("23:10"), [(-1850, 1580)], 180, "line", "rout"); go("r11", A("22:57"), A("23:10"), [(-1600, 1600)], 180, "line", "rout")
-go("r89", A("22:57"), A("23:07"), [REFORM["r89"]], 180, "line", "retreat")
+lose("r89", A("22:50:30"), 70); go("r89", A("22:51"), A("23:00"), [REFORM["r89"]], 180, "line", "retreat")
+lose("r9", A("22:53"), 40); lose("r11", A("22:53"), 20)
+go("r9", A("22:54"), A("23:07"), [(-1850, 1580)], 180, "line", "rout"); go("r11", A("22:54"), A("23:07"), [(-1600, 1600)], 180, "line", "rout")
+for id, n in (("r103", 20), ("k8", 25), ("royals", 40), ("r21", 25), ("r23", 14), ("porter", 15), ("ritchie", 8)): lose(id, A("22:56"), n)
 go("r103", A("22:57"), A("23:05"), [(-1830, 2160)], 180, "line", "rout"); go("r103", A("23:15"), A("23:25"), [LINE2["r103"]], 180)
 for id in ("k8", "royalsdet", "royals"): go(id, A("22:57"), A("23:07"), [REFORM[id]], 180, "line", "retreat")
 for id in ("r21", "r23", "r1", "porter"): at(id, A("23:10"), state="line")
@@ -401,7 +404,7 @@ for id, n in (("lc41", 37), ("r89", 64), ("r103", 15), ("k8", 15), ("royalsdet",
     if n: lose(id, A("23:52"), n)
 for id, p in (("r21", (-1745, 1700)), ("r23", (-1580, 1700)), ("r1", (-1950, 1650)), ("porter", (-2150, 1630)), ("ritchie", (-1650, 1620))):
     go(id, A("23:53"), B("00:02"), [p], carried(id, "h"), "firing", "line")
-for id in ("tomkins", "ra24"): at(id, B("00:00"), state="line")
+for id in ("tomkins", "ra24"): at(id, A("23:53"), state="line")
 go("lc41", B("00:00"), B("00:05"), [(-1740, 1805)], 180, "line", "charge")
 
 # ---- twelve o'clock: Brown, exhausted by loss of blood, hands over to Ripley, who withdraws to the camp beyond the
@@ -423,7 +426,7 @@ for n, id in enumerate(BACK):
 for n, id in enumerate(BACK):  # in line across the fields short of the wood, facing the hill
     go(id, plus(B("08:52"), n), B("09:05"), [(-650 - 110 * n, 620 + 15 * n)], 330)
 for n, id in enumerate(BACK):
-    t = plus(B("09:45"), 3 * n); move(id, t, road(last(id), EAST), state="column", kmh=4.5); hide(id, plus(KEYS[id][-1]["t"], 1))
+    t = plus(B("10:24"), 3 * n); move(id, t, road(last(id), EAST), state="column", kmh=4.5); hide(id, plus(KEYS[id][-1]["t"], 1))
 
 assert set(KEYS) == set(BASE), set(KEYS) ^ set(BASE)
 for id in KEYS:
@@ -454,7 +457,7 @@ for id, side, short, name, commander, type, strength, extra in OOB:
     units.append(dict(id=id, side=side, name=name, short=short, commander=commander, type=type, strength=strength, keys=ks, **extra))
 MILLS_SMOKE = dry(P['mills'], 300)
 assert not wet(MILLS_SMOKE)
-features.append(dict(type="smoke", at=list(MILLS_SMOKE), rate=5, spread=350, **{"from": B("10:00")}))
+features.append(dict(type="smoke", at=list(MILLS_SMOKE), rate=5, spread=350, **{"from": B("10:50")}))
 
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
 # `when` holds a clock time the sources record, or a phrase; without one the card gives the nearest hour.
@@ -507,7 +510,60 @@ NARRATION = {
     "The bridge and the mills": "Ripley retired, destroying the bridge behind him, and burned the mills at Bridgewater. It had been the bloodiest battle of the war: more than eight hundred men lost upon either side. Brown's army had carried the hill and its guns, and had not kept them; that night it reached Fort Erie, and entrenched.",
 }
 assert set(NARRATION) == {e[1] for e in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above ("26 HH:MM" for the 26th): while the line is read, the clock follows the voice to it. `sound` says what is
+# heard, and `take` is the library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed (sources): the picket's ride to Mrs. Wilson's (07:47), the light
+# brigade's retreat and return (17:15 to 18:14), Morrison's column (from 17:54), Scott's deployment (18:26 to 18:53),
+# the wagon's explosion (19:23), Jesup's circuit (19:57), Hercules Scott's column (from 20:52), Miller's charge and the
+# lines round it (21:31 to 21:59), the two counterattacks' halves (22:00 to 22:24, 22:45 to 23:07), the guns retaken
+# (23:53), and Ripley's going and the mills' smoke on the 26th (10:24, 10:50).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=(B(t[3:]) if t.startswith("26 ") else A(t)) if t else None, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+F, C = "flintlock/", "common/"
+CUES = {
+    "A picket at Mrs. Wilson's": [cue("left a picket", "08:01", "pld", "line")],
+    "For Queenston": [cue("march upon Queenston", "16:05", "r9", "column")],
+    "Mrs. Wilson's": [cue("Scott came up", "17:00:45", "harris", "column"),
+                      cue("mounted their horses", "17:02:30", "pld", "column", sound="a few horsemen riding off up the road", take=C + "hooves-3.m4a"),
+                      cue("ordered a retreat", "17:15", "glengarry", "retreat")],
+    "Drummond": [cue("pushed on to the head", "18:02", "ra24", "column"), cue("found the light brigade retiring", "18:03", "glengarry", "retreat"),
+                 cue("countermanded the order", "18:04", "glengarry", "line"), cue("planted his guns", "18:08:30", "tomkins", "line"),
+                 cue("the two brass twenty-four-pounders", "18:10:30", "ra24", "line"), cue("formed his line about them", "18:14", "glengarry", "line")],
+    "Out of the wood": [cue("deployed his regiments", "18:47:15", "r9", "line"), cue("Towson's guns upon the highway", "18:53:20", "towson", "line"),
+                        cue("began the engagement", "19:00", "towson", "firing", sound="Towson's guns open the engagement", take=F + "gun-4.m4a")],
+    "The attack on the hill": [cue("straight at the hill", "19:16", "r11", "line"), cue("round its flanks", "19:18", "r9", "line"),
+                               cue("took the first fire", "19:20", "glengarry", "firing", sound="the first volleys on the hill", take=F + "volley-5.m4a"),
+                               cue("which blew up", "19:23", "towson", sound="an ammunition wagon blowing up", take=C + "blast-5.m4a")],
+    "Riall taken": [cue("made a wide circuit", "20:00:30", "r25", "column"), cue("came into a gap", "20:04", "r25", "firing"),
+                    cue("struck the Incorporated Militia", "20:06", "incmil", "retreat"), cue("held the Queenston road", "20:08", "r25", "line")],
+    "To pieces": [cue("musketry went on", "20:30:40", "glengarry", "firing", sound="musketry, line against line", take=F + "volley-6.m4a"),
+                  cue("went entirely to pieces", "20:31:30", "r11", "rout"), cue("kept its formation", "20:35", "r9", "line")],
+    "Nine o'clock": [cue("came up the road", "21:03", "r21", "column"), cue("came in upon the British right", "21:05", "r103", "column"),
+                     cue("formed a second line", "21:08:30", "r103", "line")],
+    "I'll try, Sir": [cue("formed in the hollow", "21:31", "r21", "line"), cue("advanced silently", "21:33", "r21", "line"),
+                      cue("to a log fence", "21:37", "r21", "line"),
+                      cue("fired one volley", "21:37:30", "r21", "firing", sound="one volley at twenty yards", take=F + "volley-4.m4a"),
+                      cue("rushed the battery", "21:38:15", "r21", "charge"), cue("the height and the cannon", "21:40", "tomkins", "surrender"),
+                      cue("the Twenty-third came on", "21:41", "r23", "line"), cue("lost heavily", "21:45", "r23")],
+    "By moonlight": [cue("His first counterattack", "22:04", "r89", "charge"), cue("repelled with heavy loss", "22:05:20", "r89", "retreat"),
+                     cue("Hundred and Third marched", "22:08:30", "r103", "charge"), cue("the lines were scarcely", "22:11", "r103", "firing")],
+    "Scott's last charge": [cue("artillery went on", "22:45:10", "ritchie", "firing", sound="field guns firing in the dark", take=F + "gun-5.m4a"),
+                            cue("Scott led a column", "22:47", "r9", "charge"), cue("was repulsed", "22:51", "r89", "retreat"),
+                            cue("fired into the column's rear", "22:53", "r21", "firing", sound="a volley into the column's rear", take=F + "volley-7.m4a"),
+                            cue("it broke", "22:54", "r9", "rout"),
+                            cue("wounded by a musket ball", "22:54:30", "r9", sound="a single musket shot", take=F + "scatter-2.m4a")],
+    "Almost midnight": [cue("headed by the light company", "23:47", "lc41", "charge"), cue("reached the summit", "23:52", "lc41", "firing"),
+                        cue("recovered the guns", "23:53", "tomkins", "line")],
+    "Back to camp": [cue("fell back to their camp", "26 00:18", "ritchie", "retreat"),
+                     cue("desultory firing", "26 00:30", "r21", sound="desultory firing in the dark", take=F + "scatter-3.m4a")],
+    "Ripley comes back": [cue("came back over the Chippawa", "26 09:01", "r11", "column"), cue("found the field occupied", "26 09:05", "r11", "line")],
+    "The bridge and the mills": [cue("destroying the bridge", "26 11:01:30", "r11", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

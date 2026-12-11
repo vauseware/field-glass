@@ -314,16 +314,16 @@ FENCE_AT = dict(nymil1=(360, -720), mullany=(480, -735), chrystie=(600, -750), m
 # ---- four o'clock: the first wave pushes off from the old portage landing. Fort Gray's guns and the 2nd Artillery's
 # at the Lewiston dock open on the village and the redan; the redan, Vrooman's Point and the village's 9-pounder fire on
 # the boats. Chrystie's boat breaks a rowlock, drifts down under fire toward Hamilton Cove and goes back. ----
-fire("gray", "04:00", "15:30"); fire("art2", "04:00", "15:00")
+fire("gray", "04:02", "15:30"); fire("art2", "04:02", "15:00")
 cross("vrm", "04:00", "04:30", off(B, -30, 40), "firing", 230); cross("wool", "04:00", "04:30", off(B, 15, -25), "firing", 230)
 DRIFT = dry((860, 420))  # on the American shore, downstream opposite the cove
-cross("chrystie", "04:00", "04:25", DRIFT, "column", 0); cross("chrystie", "04:25", "04:45", off(E, 110, 90), "line", 230)
-fire("redan_gun", "04:30", "07:00"); fire("vgun", "04:30", "15:00"); fire("ninepdr", "04:30", "06:45")
+cross("chrystie", "04:00", "04:10", DRIFT, "column", 0); cross("chrystie", "04:10", "04:35", off(E, 110, 90), "line", 230)
+fire("redan_gun", "04:04", "07:05"); fire("vgun", "04:04", "15:00"); fire("ninepdr", "04:04", "06:45")
 fire("brock49", "04:30", "06:15"); fire("light49", "04:30", "06:15")
 # ---- about 4:30 the first wave lands on the narrow beach 500 yards south of the village, below the redan; about five
 # Dennis's grenadiers open on it from the Queenston landing, and it loses about fifty men ----
-go("gren49", "04:25", "04:32", [(480, -70)], 125, "firing")
-lose("vrm", "05:00", 40); lose("wool", "05:00", 10); lose("gren49", "05:10", 10)
+go("gren49", "04:25", "04:32", [(480, -70)], 125, "line"); at("gren49", "05:00", state="firing")
+lose("vrm", "05:02", 40); lose("wool", "05:02", 10); lose("gren49", "05:10", 10)
 at("vrm", "06:00", state="line"); at("wool", "06:00", state="line"); at("gren49", "06:00", state="line")
 # ---- 5:30 to 7:00: Fenwick's boats, with part of Mullany's, cross in the second phase, are swept down past the
 # village and land at Hamilton Cove about 6:30; one boat is sunk on the way. Dennis goes north to contain them.
@@ -331,23 +331,23 @@ at("vrm", "06:00", state="line"); at("wool", "06:00", state="line"); at("gren49"
 to_embark("fenwick", "06:00", 40, -30); to_embark("mullany_f", "06:00", 70, 30)
 cross("fenwick", "06:00", "06:30", off(COVE, -20, 0), "firing", 250); cross("mullany_f", "06:00", "06:30", off(COVE, -40, -50), "firing", 250)
 lose("mullany_f", "06:31", 50)  # the boat sunk on the way over: a key in mid-river would be afloat
-go("gren49", "06:15", "06:35", [(300, 220)], 0, "firing")
+go("gren49", "06:35", "06:50", [(300, 220)], 0, "firing")
 go("brock49", "06:20", "06:35", [(380, -150)], 300, "line"); go("light49", "06:22", "06:37", [(440, -120)], 300, "line")
-go("wool", "06:00", "06:15", PATH[1:5], 180, "column"); go("wool", "06:15", "06:45", [BR], 300, "column")
-go("wool", "06:45", "06:55", [CA], 40, "column"); go("wool", "06:55", "07:00", [off(R, 10, -25)], 330, "line", "charge")
+go("wool", "06:00", "06:40", PATH[1:5], 180, "column"); go("wool", "06:40", "06:55", [BR], 300, "column")
+go("wool", "06:55", "07:02", [CA], 40, "column"); go("wool", "07:02", "07:05", [off(R, 10, -25)], 330, "line", "charge")
 # ---- about seven Wool's party comes in behind the redan and takes it; the Americans turn the 18-pounder on the
 # British. The 9-pounder in the village is silent: Fort Gray's guns put it out of action ----
-at("redan_gun", "07:00", state="surrender"); at("redan_gun", "07:05", state="hidden")
+go("redan_gun", "07:07", "07:15", [(450, -150)], 300, "hidden", "retreat")  # the gunners go down the slope to the village
 # ---- about 7:30: Brock leads fewer than fifty, most of them Williams's men, up the hollow of Queen Street and from the
 # foot of the slope by the St Davids road toward the redan, with the 5th Lincoln's and 2nd York's companies behind. He
 # is shot, and the attack falls back into the village. At Hamilton Cove Fenwick's men are beaten and taken; the boats
 # with Mullany's men get away ----
-go("brock49", "07:10", "07:20", [(250, -250)], 120, "line"); go("brock49", "07:25", "07:35", [(380, -360)], 60, "line", "charge")
-go("lin5", "07:12", "07:22", [(200, -210)], 120, "line"); go("york2", "07:12", "07:22", [(290, -190)], 120, "line")
-lose("brock49", "07:35", 15); at("wool", "07:20", state="firing"); lose("wool", "07:34", 10); at("wool", "07:40", state="line")
-go("brock49", "07:37", "07:47", [(360, -140)], 300, "line", "retreat")
-go("lin5", "07:40", "07:50", [(230, -120)], 120, "line"); go("york2", "07:40", "07:50", [(330, -150)], 120, "line")
-lose("fenwick", "07:10", 20); at("fenwick", "07:30", state="surrender"); at("fenwick", "08:15", state="hidden")
+go("brock49", "07:32", "07:36", [(250, -250)], 120, "line"); go("brock49", "07:37", "07:40", [(330, -320)], 60, "charge", "charge")
+go("lin5", "07:32", "07:38", [(200, -210)], 120, "line"); go("york2", "07:32", "07:38", [(290, -190)], 120, "line")
+at("wool", "07:38", state="firing"); lose("brock49", "07:40", 15); lose("wool", "07:41", 10); at("wool", "07:50", state="line")
+go("brock49", "07:42", "07:52", [(360, -140)], 300, "line", "retreat")
+go("lin5", "07:44", "07:54", [(230, -120)], 120, "line"); go("york2", "07:44", "07:54", [(330, -150)], 120, "line")
+lose("fenwick", "07:40", 20); at("fenwick", "07:46", state="surrender"); at("fenwick", "08:15", state="hidden")
 cross("mullany_f", "07:15", "07:40", off(E, 20, -60), "line", 230)
 go("gren49", "07:35", "07:50", [(450, -50)], 120, "line")
 # ---- 8:00 to 9:00: more Americans land on the beach and go up the fisherman's path to Wool (the village is still the
@@ -361,10 +361,10 @@ appear("york3", "07:30", P['north_rd'], "column", h=180)
 t = move("york3", "07:31", road(RIVER_RD, P['north_rd'], P['village'])[1:] + [(260, -150)], 140)
 assert sec(t) < sec("08:15"), t
 for id, p in (("brock49", (300, -440)), ("r41q", (260, -460)), ("york3", (220, -430))):
-    go(id, "08:15", "08:27", [p], 90, "line"); go(id, "08:30", "08:40", [off(p, 170, 30)], 90, "line", "charge")
-at("wool", "08:15", state="firing"); lose("wool", "08:38", 5); at("wool", "08:45", state="line"); fire("rifles", "08:25", "08:45")
+    go(id, "08:20", "08:32", [p], 90, "line"); go(id, "08:35", "08:40", [off(p, 170, 30)], 90, "charge", "charge")
+at("wool", "08:35", state="firing"); lose("wool", "08:40", 5); at("wool", "08:45", state="line"); fire("rifles", "08:35", "08:45")
 lose("york3", "08:40", 10); lose("brock49", "08:40", 5); lose("r41q", "08:40", 2)
-for id, p in (("brock49", (360, -140)), ("r41q", (420, -110)), ("york3", (260, -150))): go(id, "08:45", "08:57", [p], 300, "line", "retreat")
+for id, p in (("brock49", (360, -140)), ("r41q", (420, -110)), ("york3", (260, -150))): go(id, "08:42", "08:54", [p], 300, "line", "retreat")
 # ---- shortly after nine the British leave the village and march north about a mile to James Durham's farm, across
 # the road from Vrooman's Point. Sheaffe's column from Fort George gathers there ----
 DURHAM = dict(gren49=(-330, 1460), light49=(-400, 1390), brock49=(-410, 1310), r41q=(-330, 1320), lin5=(-490, 1460),
@@ -379,22 +379,22 @@ for i, id in enumerate(GATHER):
 # ---- after nine the village is empty, and the later waves land at the village dock and climb the Portage road's line
 # to the crest. The militia of the first wave and Wool's men take their places. Chrystie crosses, takes command and
 # sends Wool back; Gibson's iron 6-pounder comes over in pieces ----
-for id, t in (("chrystie", "09:05"), ("gibson", "09:30")):
+for id, t in (("chrystie", "09:12"), ("gibson", "09:45")):
     if id != "chrystie": to_embark(id, t, 40, 30)
     cross(id, t, plus(t, 20), off(P['dock'], 30, -20), "column", 220)
     move(id, plus(t, 21), UP_RD[1:] + [FENCE_AT.get(id) or CREST_AT[id]], 180 if id == "chrystie" else 330)
 go("vrm", "09:30", "09:55", PATH[1:], 300, "column"); move("vrm", "09:56", [CREST_AT["vrm"]], 330)
 for id in ("wool", "rifles"): move(id, "09:30", [CREST_AT[id]], 330)
-move("mullany", "09:35", [FENCE_AT["mullany"]], 180)
+move("mullany", "10:00", [FENCE_AT["mullany"]], 180)
 # ---- shortly after ten Holcroft's guns reach Vrooman's Point; about eleven they go into the north end of the village,
 # by the milk house on the Hamilton property, with Derenzy's men to cover them, and fire on the heights and the boats.
 # The 16th and 17th Militia cross to the dock, then the rest ----
 appear("holcroft", "09:55", P['north_rd'], "column", h=180)
 move("holcroft", "09:56", road(RIVER_RD, P['north_rd'], (-28, 1400))[1:] + [(-80, 1460)], 180)
 HOL = (350, 150)
-go("holcroft", "10:20", "10:58", road(RIVER_RD, (-40, 1000), (120, 250)) + [HOL], 100, "line")
+go("holcroft", "10:25", "11:01", road(RIVER_RD, (-40, 1000), (120, 250)) + [HOL], 100, "line")
 go("derenzy", "10:10", "10:55", road(RIVER_RD, (-20, 1800), (120, 250)) + [(240, 220)], 100, "line")
-fire("holcroft", "11:00", "15:00")
+fire("holcroft", "11:03", "15:00")
 for id, t in (("nymil1", "10:30"), ("mullany_f", "11:00"), ("nymil2", "11:20")):
     to_embark(id, t, 50, 60 if id != "mullany_f" else -40)
     cross(id, t, plus(t, 20), off(P['dock'], 20, -10), "column", 220)
@@ -404,8 +404,8 @@ for id, t in (("nymil1", "10:30"), ("mullany_f", "11:00"), ("nymil2", "11:20")):
 # against the warriors, with some success, and goes back to the fence; the warriors keep up their fire ----
 appear("norton", "10:00", P['sheaffe_foot'], "skirmish", h=180)
 go("norton", "10:01", "10:20", BRANCH[1:], 160, "skirmish", "skirmish"); go("norton", "10:21", "10:55", [(200, -930)], 40, "skirmish", "skirmish")
-go("vrm", "10:42", "10:55", [(400, -880)], 180, "skirmish", "skirmish"); at("norton", "11:00", state="firing")
-lose("vrm", "11:02", 8); go("vrm", "11:03", "11:12", [CREST_AT["vrm"]], 330, "line", "retreat")
+go("vrm", "10:42", "10:55", [(400, -880)], 180, "skirmish", "skirmish"); at("norton", "11:06", state="firing")
+lose("vrm", "11:10", 8); go("vrm", "11:10", "11:19", [CREST_AT["vrm"]], 330, "line", "retreat")
 for id in ("chrystie", "mullany"):
     p = FENCE_AT[id]; go(id, "11:30", "11:40", [off(p, -120, -170)], 210, "line", "charge"); go(id, "11:48", "12:00", [p], 180, "line", "column")
 go("norton", "11:32", "11:45", [(-60, -1070)], 60, "skirmish", "retreat"); lose("norton", "11:45", 3)
@@ -427,43 +427,48 @@ WEST_AT = dict(gren49=(140, -890), light49=(90, -840), brock49=(40, -790), york3
 COLUMN = ["mcintyre", "crooks", "martin", "r41q", "crowther", "dragoons", "gren49", "light49", "brock49", "york3", "lin5", "york2", "runchey"]
 for q, id in enumerate(COLUMN):
     go(id, plus("13:00", q), plus("14:00", q), [(-420, 1120), off(FOOT, 0, 0)], 200, "column")
-    go(id, plus("14:00", q), plus("14:10", q), BRANCH[1:], 180, "column")
+    go(id, plus("14:00", q), plus("14:07", q), BRANCH[1:], 180, "column")
     if id in PHELPS_AT:
-        go(id, plus("14:10", q), plus("14:33", q), [P['junction']], 120, "column")
-        go(id, plus("14:33", q), plus("14:50", q), road(PORTAGE, P['junction'], P['phelps'])[1:] + [PHELPS_AT[id]], 180, "line")
-        at(id, plus("14:56", q / 3), h=0)  # the column faced about: it had formed with its back to the American position
+        go(id, plus("14:07", q), plus("14:25", q), [P['junction']], 120, "column")
+        go(id, plus("14:25", q), plus("14:40", q), road(PORTAGE, P['junction'], P['phelps'])[1:] + [PHELPS_AT[id]], 180, "line")
+        at(id, plus("14:42", q), h=0)  # the column faced about: it had formed with its back to the American position
     else:
-        go(id, plus("14:10", q), plus("14:50", q / 2), [(-600, -950), WEST_AT[id]], 80, "line")
-for id, t in (("bullock", "14:00"), ("lin2", "14:03")):
+        go(id, plus("14:07", q), plus("14:50", q / 2), [(-600, -950), WEST_AT[id]], 80, "line")
+for id, t, t1 in (("bullock", "14:00", "14:45"), ("lin2", "14:03", "14:46")):
     appear(id, t, P['portage_s'], "column", h=40)
-    go(id, plus(t, 1), "14:55", road(PORTAGE, P['portage_s'], P['phelps'])[1:] + [PHELPS_AT[id]], 0, "line")
+    go(id, plus(t, 1), t1, road(PORTAGE, P['portage_s'], P['phelps'])[1:] + [PHELPS_AT[id]], 0, "line")
 go("norton", "14:30", "14:50", [(-80, -820)], 80, "skirmish", "skirmish")
 # ---- just after three Sheaffe orders the advance, northward and eastward across Street's fields: the regulars fire a
 # volley and the light company charges with the bayonet; the warriors and Runchey's company come in along the brow from
 # the west, and the car brigade's 3-pounders come up the Portage road on the east flank. The Americans resist briefly,
 # and Wadsworth orders a retreat ----
-for id in PHELPS_AT:
-    if id != "dragoons": at(id, "15:00", state="firing")
-for id in WEST_AT: at(id, "15:00", state="firing")
-for id in list(FENCE_AT) + list(CREST_AT): at(id, "15:00", state="firing", **({"h": 180} if id in CREST_AT else {}))
-for id, n in (("chrystie", 10), ("mullany", 15), ("nymil1", 20), ("mullany_f", 5), ("nymil2", 0), ("vrm", 5), ("wool", 10), ("rifles", 5), ("gibson", 3)):
-    if n: lose(id, "15:04", n)
-for id, n in (("mcintyre", 8), ("crooks", 5), ("martin", 4)): lose(id, "15:04", n)
 CHARGE_AT = dict(martin=(430, -800), crooks=(500, -800), mcintyre=(580, -810), r41q=(640, -820), bullock=(700, -820), lin2=(780, -830))
-for id, p in CHARGE_AT.items(): go(id, "15:05", "15:15", [p], 0, "line", "charge")
-go("crowther", "15:02", "15:15", road(PORTAGE, PHELPS_AT["crowther"], (650, -900))[1:] + [(650, -900)], 0, "firing", "column")
+for id, p in CHARGE_AT.items():  # the advance to within about a hundred yards of the fence, and the regulars' fire
+    go(id, "15:01", "15:06", [(p[0], -880)], 0, "line" if id == "mcintyre" else "firing", "line")
+for id in WEST_AT: at(id, "15:06", state="firing")
+for id in list(FENCE_AT) + list(CREST_AT): at(id, "15:05", state="firing", **({"h": 180} if id in CREST_AT else {}))
+for id, n in (("chrystie", 10), ("mullany", 15), ("nymil1", 20), ("mullany_f", 5), ("nymil2", 0), ("vrm", 5), ("wool", 10), ("rifles", 5), ("gibson", 3)):
+    if n: lose(id, "15:07", n)
+for id, n in (("mcintyre", 8), ("crooks", 5), ("martin", 4)): lose(id, "15:07", n)
+at("mcintyre", "15:08", state="firing")  # the 41st's light company: a single volley, then the bayonet
+for id, p in CHARGE_AT.items(): go(id, "15:09", "15:14", [p], 0, "line", "charge")
+for id, p in WEST_AT.items(): go(id, "15:11", "15:18", [off(p, 180, 20)], 80, "line", "charge" if id != "runchey" else "skirmish")
+go("norton", "15:11", "15:20", [(120, -640)], 70, "firing", "skirmish"); lose("norton", "15:21", 2)
+go("crowther", "15:12", "15:20", road(PORTAGE, PHELPS_AT["crowther"], (650, -900))[1:] + [(650, -900)], 0, "firing", "column")
 go("dragoons", "15:05", "15:20", [(600, -950)], 0, "line")
-for id, p in WEST_AT.items(): go(id, "15:03", "15:15", [off(p, 180, 20)], 80, "line", "charge" if id != "runchey" else "skirmish")
-go("norton", "15:00", "15:15", [(120, -640)], 70, "firing", "skirmish"); lose("norton", "15:16", 2)
-# ---- the American line breaks: part of it for the verge of the cliff above the redan, where Wadsworth and Chrystie
-# surrender; Wool's men and Mullany's down the gorge face to the shore, where Scott surrenders with 290 after three
-# flags of truce. A bugle, about four, stops the musketry ----
+# ---- Wadsworth orders a retreat; then the American line breaks: part of it for the verge of the cliff above the
+# redan, where Wadsworth and Chrystie surrender; Wool's men and Mullany's to the brow and down the gorge face to the
+# shore, where Scott surrenders with 290 after three flags of truce. A bugle, about four, stops the musketry ----
 VERGE_AT = dict(chrystie=(700, -520), nymil1=(540, -500), vrm=(620, -480), gibson=(600, -540), rifles=(660, -560))
 RIVER_AT = dict(wool=PATH[4], mullany=PATH[3], mullany_f=PATH[2])
-for id, p in VERGE_AT.items(): go(id, "15:15", "15:27", [p], 30, "line", "rout")
-for id, p in RIVER_AT.items(): go(id, "15:15", "15:35", [BR, p] if id == "wool" else [p], 0, "line", "rout")
-for id in VERGE_AT: at(id, "15:30", state="surrender")
-for id in list(RIVER_AT) + ["nymil2"]: at(id, "15:50", state="surrender")
+def halfway(a, b): return ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+for id, p in VERGE_AT.items():
+    go(id, "15:16", "15:21", [halfway(last(id), p)], 30, "retreat", "retreat"); go(id, "15:22", "15:27", [p], 30, "rout", "rout")
+for (id, p), d in zip(RIVER_AT.items(), ((0, 0), (-40, 20), (-20, 50))):
+    b = off(BR, *d); go(id, "15:16", "15:21", [halfway(last(id), b)], 60, "retreat", "retreat"); go(id, "15:22", "15:28", [b], 60, "rout", "rout")
+    go(id, "15:30", "15:36", [p], 0, "rout", "rout")
+for id in VERGE_AT: at(id, "15:28", state="surrender")
+for id in list(RIVER_AT) + ["nymil2"]: at(id, "15:38", state="surrender")
 CRESTED = dict(martin=(430, -640), crooks=(500, -650), mcintyre=(560, -660), r41q=(620, -670), bullock=(690, -680), lin2=(770, -690))
 for id, p in CRESTED.items(): go(id, "15:20", "15:45", [p], 0, "line")
 for id in WEST_AT: at(id, "15:30", state="line")
@@ -514,8 +519,8 @@ CHAPTERS = [
     ("14:00", "Not a regiment, not a company", "About two Mead and Stranahan see a British column passing slantwise through the fields at the foot of the mountain. About then, Mead writes, Wadsworth receives orders from General Van Rensselaer to retreat. The general cannot make the militia at Lewiston cross; they refuse in the face of his orders, threats and pleas, Chrystie writes. His note to the heights reads: \"Not a regiment, not a company is willing to join you. Save yourselves by a retreat, if you can.\" And, Scott writes, \"No boats had arrived!\"", [-450, -700], 2400, 30, "about two o'clock"),
     ("14:15", "Round by the Portage road", "At about a quarter past two, Chrystie writes, the British troops parade in front of the Americans. Malcomson has the column cross the upper plain to the Portage road and turn north-east past Daniel Rose's fields into Elijah Phelps's, where Sheaffe must reverse it: it had formed with its back to the American position. Bullock's 150 of the 41st and the 2nd Lincoln's flank companies come down the Portage road from Chippawa, and arrive just before Sheaffe gives the order to advance. On the left, next to the warriors, are the 49th's companies, with militia and Runchey's company.", [100, -1450], 2400, 60, "a quarter after two"),
     ("15:00", "The volley and the charge", "Just after three Sheaffe orders the advance, on two fronts, northward and eastward across Street's fields. The regulars come within about a hundred yards and fire; the 41st's light company fires a single volley and charges with the bayonet. The warriors and Runchey's Company of Coloured Men come in along the brow from the west, and the car brigade's two 3-pounders come up the Portage road on the east flank. At the same moment, Mead writes, Wadsworth orders a retreat.", [430, -800], 1300, 20, "just after three"),
-    ("15:45", "The verge of the cliff", "The Americans resist briefly, then break for the edge of the heights and the river. Wadsworth and Chrystie \"surrendered on the verge of the cliff\". Scott goes down to the boats at the water's edge and, after three attempts with a flag of truce, surrenders there with 290 officers and men; Captain Jacobs and young Brant seize his party first. Chrystie writes that not a boat was ready, nor any sign of one coming. About four a bugle, sounded again and again, stops the musketry. Sheaffe put the end at nearly three, others at four.", [680, -540], 1000, 30, "about four"),
-    ("16:30", "After", "The prisoners march to Newark: 925 by the British return, 436 regulars and 489 militia by Malcomson, 958 by Cruikshank, Wadsworth among them; Sheaffe takes his sword on the field. Van Rensselaer reports 60 killed and 170 wounded; no exact count was ever made. Malcomson gives the British 20 killed, 85 wounded and 22 captured, and five Grand River warriors killed, whom the despatches leave out. A truce of three days follows for the wounded. Brock and Macdonell are buried at Fort George and later moved to the monument on these heights. Van Rensselaer resigns; Smyth takes command, and Sheaffe is made a baronet.", [450, -400], 2600, 60, "late afternoon"),
+    ("15:21", "The verge of the cliff", "The Americans resist briefly, then break for the edge of the heights and the river. Wadsworth and Chrystie \"surrendered on the verge of the cliff\". Scott goes down to the boats at the water's edge and, after three attempts with a flag of truce, surrenders there with 290 officers and men; Captain Jacobs and young Brant seize his party first. Chrystie writes that not a boat was ready, nor any sign of one coming. About four a bugle, sounded again and again, stops the musketry. Sheaffe put the end at nearly three, others at four.", [680, -540], 1000, 30, "about four"),
+    ("15:58", "After", "The prisoners march to Newark: 925 by the British return, 436 regulars and 489 militia by Malcomson, 958 by Cruikshank, Wadsworth among them; Sheaffe takes his sword on the field. Van Rensselaer reports 60 killed and 170 wounded; no exact count was ever made. Malcomson gives the British 20 killed, 85 wounded and 22 captured, and five Grand River warriors killed, whom the despatches leave out. A truce of three days follows for the wounded. Brock and Macdonell are buried at Fort George and later moved to the monument on these heights. Van Rensselaer resigns; Smyth takes command, and Sheaffe is made a baronet.", [450, -400], 2600, 60, "late afternoon"),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of an
 # officer's letter or dispatch of 1812, numbers written as they are said.
@@ -544,8 +549,60 @@ NARRATION = {
     "After": "About four o'clock a bugle, sounded again and again, stopped the musketry. Nine hundred and twenty-five Americans marched to Newark as prisoners, by the British return, Wadsworth among them; and General Van Rensselaer resigned his command. The British had held the heights at the cost of a score of dead. But Brock and Macdonell were among them; and they lie now in the monument upon these heights.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it; a sound with no take is on the search list.
+# Moved to the narrator's order, all reconstructed minutes inside the sources' "about" hours (see sources, What is
+# reconstructed): the guns opening at 04:02 and 04:04, not 04:00 and 04:30; Chrystie's drift; Dennis's march north and
+# Wool's climb (06:35, 06:40); Wool's rush on the redan (07:02 to 07:05) and the gunners going down the slope (07:07);
+# Brock's charge (07:32 to 07:42) and Fenwick's surrender (07:46); Macdonell's charge (08:35 to 08:42); Chrystie's and
+# Gibson's crossings (09:12, 09:45) and Mullany's move to the fence (10:00); Holcroft's arrival (11:01), Norton's fire
+# (11:06) and the scouting party's loss (11:10); Sheaffe's column on the upper plain (14:25 to 14:42) and Bullock's
+# arrival (14:45); the advance, fire and charge (15:01 to 15:12); the retreat, break and surrenders (15:16 to 15:38);
+# and the chapters "The verge of the cliff" (15:45 to 15:21) and "After" (16:30 to 15:58).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The crossing": [cue("pushed off", "04:00", "vrm", "column"),
+                     cue("fired upon the village", "04:02", "gray", "firing", sound="Fort Gray's two eighteen-pounders", take="flintlock/heavy-1.m4a"),
+                     cue("fired upon the boats", "04:04", "redan_gun", "firing", sound="the redan's eighteen-pounder and Vrooman's guns", take="flintlock/heavy-2.m4a"),
+                     cue("went back", "04:10", "chrystie", "column")],
+    "The landing": [cue("opened upon it", "05:00", "gren49", "firing", sound="the grenadiers' musketry", take="flintlock/volley-5.m4a"),
+                    cue("was hit six times", "05:02", "vrm", "firing")],
+    "Brock rides in": [cue("went north to hold them", "06:35", "gren49", "column"), cue("was climbing the wall", "06:40", "wool", "column")],
+    "The point of the rock": [cue("came in behind the redan", "07:02", "wool", "charge"), cue("which they took", "07:05", "wool", "line"),
+                              cue("Brock and the gunners went down", "07:07", "redan_gun", "retreat")],
+    "Take breath, boys": [cue("he gathered part of the light company", "07:32", "brock49", "column"), cue("led fewer than fifty men", "07:37", "brock49", "charge"),
+                          cue("He was hit in the wrist", "07:40", "brock49", "charge", sound="a rifle shot", take="flintlock/scatter-2.m4a"),
+                          cue("he fell at the foot of the heights", "07:42", "brock49", "retreat"), cue("were beaten and taken", "07:46", "fenwick", "surrender")],
+    "Macdonell's charge": [cue("tried the slope a second time", "08:35", "brock49", "charge"),
+                           cue("was shot", "08:40", "york3", "charge", sound="a shot", take="flintlock/scatter-1.m4a"),
+                           cue("the attack was driven back", "08:42", "brock49", "retreat")],
+    "To Durham's": [cue("left the village altogether", "09:02", "gren49", "column"), cue("gathered", "09:08:09", "crooks", "line"),
+                    cue("Chrystie crossed", "09:12", "chrystie", "column")],
+    "The heights held": [cue("another facing south", "10:03:33", "mullany", "line"), cue("Gibson's iron six-pounder", "10:13:56", "gibson", "line")],
+    "Norton strikes": [cue("came into the north end", "11:01", "holcroft", "line"),
+                       cue("fired upon the heights", "11:03", "holcroft", "firing", sound="Holcroft's six-pounders and howitzer", take="flintlock/gun-5.m4a"),
+                       cue("fighting broke out", "11:06", "norton", "firing", sound="scattered musketry to the south", take="flintlock/scatter-3.m4a"),
+                       cue("struck a militia party", "11:10", "vrm", "retreat"), cue("heard the war cries", sound="war cries across the river"),
+                       cue("drove the warriors back", "11:30", "chrystie", "charge")],
+    "Sheaffe goes round": [cue("set off from Durham's", "13:00", "mcintyre", "column")],
+    "Round by the Portage road": [cue("Portage road", "14:25", "mcintyre", "column"), cue("reverse it", "14:42", "mcintyre", "line"),
+                                  cue("came down the road from Chippawa", "14:45", "bullock", "line")],
+    "The volley and the charge": [cue("ordered the advance", "15:01", "martin", "line"),
+                                  cue("and fired", "15:06", "martin", "firing", sound="the regulars' fire at a hundred yards", take="flintlock/volley-6.m4a"),
+                                  cue("fired a single volley", "15:08", "mcintyre", "firing", sound="one volley from the light company", take="flintlock/volley-4.m4a"),
+                                  cue("charged with the bayonet", "15:09", "mcintyre", "charge"), cue("came in along the brow", "15:11", "gren49", "charge"),
+                                  cue("car brigade's two guns", "15:12", "crowther", "column"), cue("ordered a retreat", "15:16", "chrystie", "retreat")],
+    "The verge of the cliff": [cue("broke for the edge", "15:22", "chrystie", "rout"), cue("surrendered on the verge", "15:28", "chrystie", "surrender"),
+                               cue("went down to the water's edge", "15:30", "wool", "rout"), cue("he surrendered", "15:38", "wool", "surrender")],
+    "After": [cue("a bugle", sound="a bugle, sounded again and again"), cue("stopped the musketry", "16:00", "crowther", "line")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

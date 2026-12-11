@@ -24,6 +24,12 @@
    "marks": [
     0,
     6.38
+   ],
+   "cues": [
+    {
+     "at": "left a picket",
+     "s": 1.25
+    }
    ]
   },
   {
@@ -39,6 +45,12 @@
    "marks": [
     0,
     12.85
+   ],
+   "cues": [
+    {
+     "at": "march upon Queenston",
+     "s": 15.06
+    }
    ]
   },
   {
@@ -47,6 +59,20 @@
    "marks": [
     0,
     7.72
+   ],
+   "cues": [
+    {
+     "at": "Scott came up",
+     "s": 1.13
+    },
+    {
+     "at": "mounted their horses",
+     "s": 4.56
+    },
+    {
+     "at": "ordered a retreat",
+     "s": 13.96
+    }
    ]
   },
   {
@@ -57,6 +83,32 @@
     6.31,
     13.87,
     22.95
+   ],
+   "cues": [
+    {
+     "at": "pushed on to the head",
+     "s": 7.15
+    },
+    {
+     "at": "found the light brigade retiring",
+     "s": 9.56
+    },
+    {
+     "at": "countermanded the order",
+     "s": 11.85
+    },
+    {
+     "at": "planted his guns",
+     "s": 14.06
+    },
+    {
+     "at": "the two brass twenty-four-pounders",
+     "s": 16.63
+    },
+    {
+     "at": "formed his line about them",
+     "s": 20.88
+    }
    ]
   },
   {
@@ -66,6 +118,20 @@
     0,
     8.86,
     13.07
+   ],
+   "cues": [
+    {
+     "at": "deployed his regiments",
+     "s": 1.69
+    },
+    {
+     "at": "Towson's guns upon the highway",
+     "s": 6.22
+    },
+    {
+     "at": "began the engagement",
+     "s": 11.08
+    }
    ]
   },
   {
@@ -76,6 +142,24 @@
     7.53,
     12,
     17.78
+   ],
+   "cues": [
+    {
+     "at": "straight at the hill",
+     "s": 2.44
+    },
+    {
+     "at": "round its flanks",
+     "s": 5.67
+    },
+    {
+     "at": "took the first fire",
+     "s": 10.42
+    },
+    {
+     "at": "which blew up",
+     "s": 15.82
+    }
    ]
   },
   {
@@ -86,6 +170,24 @@
     11.66,
     18.32,
     26.6
+   ],
+   "cues": [
+    {
+     "at": "made a wide circuit",
+     "s": 3.03
+    },
+    {
+     "at": "came into a gap",
+     "s": 5.96
+    },
+    {
+     "at": "struck the Incorporated Militia",
+     "s": 11.74
+    },
+    {
+     "at": "held the Queenston road",
+     "s": 14.62
+    }
    ]
   },
   {
@@ -95,6 +197,20 @@
     0,
     2.38,
     13.78
+   ],
+   "cues": [
+    {
+     "at": "musketry went on",
+     "s": 2.64
+    },
+    {
+     "at": "went entirely to pieces",
+     "s": 7.09
+    },
+    {
+     "at": "kept its formation",
+     "s": 12.17
+    }
    ]
   },
   {
@@ -105,6 +221,20 @@
     2.94,
     8.03,
     21.05
+   ],
+   "cues": [
+    {
+     "at": "came up the road",
+     "s": 4.64
+    },
+    {
+     "at": "came in upon the British right",
+     "s": 15.42
+    },
+    {
+     "at": "formed a second line",
+     "s": 17.66
+    }
    ]
   },
   {
@@ -115,6 +245,40 @@
     4.19,
     18.25,
     24.09
+   ],
+   "cues": [
+    {
+     "at": "formed in the hollow",
+     "s": 1.08
+    },
+    {
+     "at": "advanced silently",
+     "s": 10.35
+    },
+    {
+     "at": "to a log fence",
+     "s": 14.51
+    },
+    {
+     "at": "fired one volley",
+     "s": 18.56
+    },
+    {
+     "at": "rushed the battery",
+     "s": 19.82
+    },
+    {
+     "at": "the height and the cannon",
+     "s": 21.47
+    },
+    {
+     "at": "the Twenty-third came on",
+     "s": 25.14
+    },
+    {
+     "at": "lost heavily",
+     "s": 28.64
+    }
    ]
   },
   {
@@ -125,6 +289,24 @@
     9.02,
     12.51,
     16.27
+   ],
+   "cues": [
+    {
+     "at": "His first counterattack",
+     "s": 12.32
+    },
+    {
+     "at": "repelled with heavy loss",
+     "s": 13.42
+    },
+    {
+     "at": "Hundred and Third marched",
+     "s": 16.15
+    },
+    {
+     "at": "the lines were scarcely",
+     "s": 21.59
+    }
    ]
   },
   {
@@ -135,6 +317,32 @@
     5.03,
     13.84,
     18.26
+   ],
+   "cues": [
+    {
+     "at": "artillery went on",
+     "s": 0.27
+    },
+    {
+     "at": "Scott led a column",
+     "s": 5.42
+    },
+    {
+     "at": "was repulsed",
+     "s": 10.78
+    },
+    {
+     "at": "fired into the column's rear",
+     "s": 15.35
+    },
+    {
+     "at": "it broke",
+     "s": 17.74
+    },
+    {
+     "at": "wounded by a musket ball",
+     "s": 19.13
+    }
    ]
   },
   {
@@ -143,6 +351,20 @@
    "marks": [
     0,
     10.84
+   ],
+   "cues": [
+    {
+     "at": "headed by the light company",
+     "s": 3.6
+    },
+    {
+     "at": "reached the summit",
+     "s": 7.68
+    },
+    {
+     "at": "recovered the guns",
+     "s": 9.44
+    }
    ]
   },
   {
@@ -153,6 +375,16 @@
     6.57,
     14.94,
     19.38
+   ],
+   "cues": [
+    {
+     "at": "fell back to their camp",
+     "s": 3.18
+    },
+    {
+     "at": "desultory firing",
+     "s": 12.9
+    }
    ]
   },
   {
@@ -161,6 +393,16 @@
    "marks": [
     0,
     7.4
+   ],
+   "cues": [
+    {
+     "at": "came back over the Chippawa",
+     "s": 8.68
+    },
+    {
+     "at": "found the field occupied",
+     "s": 14.85
+    }
    ]
   },
   {
@@ -170,6 +412,12 @@
     0,
     6.29,
     12.72
+   ],
+   "cues": [
+    {
+     "at": "destroying the bridge",
+     "s": 1.43
+    }
    ]
   }
  ]

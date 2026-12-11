@@ -18,6 +18,28 @@
    "marks": [
     0,
     6.09
+   ],
+   "cues": [
+    {
+     "at": "turned Stansbury about",
+     "s": 1.73
+    },
+    {
+     "at": "formed in the orchard",
+     "s": 7.28
+    },
+    {
+     "at": "Pinkney's riflemen",
+     "s": 10.6
+    },
+    {
+     "at": "took post at the battery",
+     "s": 13.05
+    },
+    {
+     "at": "formed two hundred and thirty yards",
+     "s": 20.7
+    }
    ]
   },
   {
@@ -26,6 +48,20 @@
    "marks": [
     0,
     14.61
+   ],
+   "cues": [
+    {
+     "at": "Scott's regulars came up",
+     "s": 2.8
+    },
+    {
+     "at": "Commodore Barney's flotillamen",
+     "s": 6.92
+    },
+    {
+     "at": "Barney planted his two",
+     "s": 14.56
+    }
    ]
   },
   {
@@ -33,6 +69,12 @@
    "seconds": 9.68,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "the British were seen coming",
+     "s": 0.68
+    }
    ]
   },
   {
@@ -41,6 +83,16 @@
    "marks": [
     0,
     6.57
+   ],
+   "cues": [
+    {
+     "at": "came down the street",
+     "s": 1.31
+    },
+    {
+     "at": "battery opened upon it",
+     "s": 4.28
+    }
    ]
   },
   {
@@ -50,6 +102,28 @@
     0,
     5.85,
     11.85
+   ],
+   "cues": [
+    {
+     "at": "opened from the town",
+     "s": 1.23
+    },
+    {
+     "at": "first rush over the bridge",
+     "s": 12.71
+    },
+    {
+     "at": "stopped by the Baltimore guns",
+     "s": 14.68
+    },
+    {
+     "at": "tried it again",
+     "s": 18.03
+    },
+    {
+     "at": "the light brigade was over",
+     "s": 21.29
+    }
    ]
   },
   {
@@ -60,6 +134,24 @@
     5.14,
     12.34,
     19.16
+   ],
+   "cues": [
+    {
+     "at": "spread themselves out",
+     "s": 1.76
+    },
+    {
+     "at": "his riflemen fell back",
+     "s": 6.86
+    },
+    {
+     "at": "withdrew",
+     "s": 15.65
+    },
+    {
+     "at": "Forty-fourth crossed at a ford",
+     "s": 21.3
+    }
    ]
   },
   {
@@ -69,6 +161,32 @@
     0,
     4.37,
     9.8
+   ],
+   "cues": [
+    {
+     "at": "came on against the second line",
+     "s": 1.9
+    },
+    {
+     "at": "sent the Fifth forward",
+     "s": 5.07
+    },
+    {
+     "at": "Burch's guns opened",
+     "s": 7.98
+    },
+    {
+     "at": "the rockets came lower",
+     "s": 10.31
+    },
+    {
+     "at": "a universal flight",
+     "s": 14.8
+    },
+    {
+     "at": "the right and centre",
+     "s": 17.55
+    }
    ]
   },
   {
@@ -76,6 +194,20 @@
    "seconds": 11.45,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "fell back and broke",
+     "s": 1.89
+    },
+    {
+     "at": "sweeping Laval's horse",
+     "s": 3.53
+    },
+    {
+     "at": "Stansbury's men went off",
+     "s": 6.07
+    }
    ]
   },
   {
@@ -84,6 +216,16 @@
    "marks": [
     0,
     10.83
+   ],
+   "cues": [
+    {
+     "at": "the Forty-fourth along the Georgetown Pike",
+     "s": 2.8
+    },
+    {
+     "at": "the Fourth down the turnpike",
+     "s": 7.42
+    }
    ]
   },
   {
@@ -96,6 +238,44 @@
     16.43,
     27.02,
     29.33
+   ],
+   "cues": [
+    {
+     "at": "crossed the Tunnicliff bridge",
+     "s": 1.92
+    },
+    {
+     "at": "drove Kramer's battalion",
+     "s": 4.09
+    },
+    {
+     "at": "came on up the road",
+     "s": 7.26
+    },
+    {
+     "at": "A single eighteen-pounder",
+     "s": 11.18
+    },
+    {
+     "at": "cleared the road",
+     "s": 13.04
+    },
+    {
+     "at": "attempts failed",
+     "s": 15.12
+    },
+    {
+     "at": "tried across an open field",
+     "s": 17.52
+    },
+    {
+     "at": "met the twelve-pounders",
+     "s": 20.58
+    },
+    {
+     "at": "Barney's seamen counterattacked",
+     "s": 24.83
+    }
    ]
   },
   {
@@ -105,6 +285,12 @@
     0,
     4.13,
     15.81
+   ],
+   "cues": [
+    {
+     "at": "they fell back toward Washington",
+     "s": 8.12
+    }
    ]
   },
   {
@@ -113,6 +299,24 @@
    "marks": [
     0,
     11.84
+   ],
+   "cues": [
+    {
+     "at": "pushed up Veitch's Hill",
+     "s": 1.87
+    },
+    {
+     "at": "who retired",
+     "s": 5.33
+    },
+    {
+     "at": "a shot or two",
+     "s": 8.02
+    },
+    {
+     "at": "Kramer's men went with them",
+     "s": 9.28
+    }
    ]
   },
   {
@@ -123,6 +327,24 @@
     11.47,
     18.52,
     24.87
+   ],
+   "cues": [
+    {
+     "at": "came on twice more",
+     "s": 4.47
+    },
+    {
+     "at": "turned the open right flank",
+     "s": 7.81
+    },
+    {
+     "at": "ordered the retreat",
+     "s": 14.67
+    },
+    {
+     "at": "was left upon the field",
+     "s": 16.17
+    }
    ]
   },
   {
@@ -142,6 +364,12 @@
     0,
     7.49,
     19.96
+   ],
+   "cues": [
+    {
+     "at": "moved upon Washington",
+     "s": 2.96
+    }
    ]
   }
  ]
