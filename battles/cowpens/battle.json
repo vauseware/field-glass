@@ -163,7 +163,7 @@
      "state": "line"
     },
     {
-     "t": "07:28",
+     "t": "07:31:30",
      "x": 77,
      "y": 55,
      "state": "firing"
@@ -177,19 +177,19 @@
      "strength": 114
     },
     {
-     "t": "07:45",
+     "t": "07:46:05",
      "x": 3,
      "y": 107
     },
     {
-     "t": "07:46",
+     "t": "07:46:20",
      "x": 3,
      "y": 107,
      "h": 125,
      "state": "firing"
     },
     {
-     "t": "07:48",
+     "t": "07:47",
      "x": 3,
      "y": 107,
      "state": "charge"
@@ -229,7 +229,7 @@
      "state": "line"
     },
     {
-     "t": "07:28",
+     "t": "07:31:30",
      "x": 31,
      "y": -10,
      "state": "firing"
@@ -243,19 +243,19 @@
      "strength": 288
     },
     {
-     "t": "07:45",
+     "t": "07:46:05",
      "x": -43,
      "y": 41
     },
     {
-     "t": "07:46",
+     "t": "07:46:20",
      "x": -43,
      "y": 41,
      "h": 125,
      "state": "firing"
     },
     {
-     "t": "07:48",
+     "t": "07:47",
      "x": -43,
      "y": 41,
      "state": "charge"
@@ -295,7 +295,7 @@
      "state": "line"
     },
     {
-     "t": "07:28",
+     "t": "07:31:30",
      "x": -19,
      "y": -81,
      "state": "firing"
@@ -309,19 +309,19 @@
      "strength": 158
     },
     {
-     "t": "07:45",
+     "t": "07:46:05",
      "x": -92,
      "y": -29
     },
     {
-     "t": "07:46",
+     "t": "07:46:20",
      "x": -92,
      "y": -29,
      "h": 125,
      "state": "firing"
     },
     {
-     "t": "07:48",
+     "t": "07:47",
      "x": -92,
      "y": -29,
      "state": "charge"
@@ -374,7 +374,7 @@
      "state": "line"
     },
     {
-     "t": "07:28",
+     "t": "07:31:30",
      "x": -40,
      "y": -112,
      "state": "firing"
@@ -388,19 +388,19 @@
      "strength": 19
     },
     {
-     "t": "07:45",
+     "t": "07:46:05",
      "x": -114,
      "y": -60
     },
     {
-     "t": "07:46",
+     "t": "07:46:20",
      "x": -114,
      "y": -60,
      "h": 125,
      "state": "firing"
     },
     {
-     "t": "07:48",
+     "t": "07:47",
      "x": -114,
      "y": -60,
      "state": "charge"
@@ -453,7 +453,7 @@
      "state": "line"
     },
     {
-     "t": "07:20",
+     "t": "07:21:15",
      "x": 209,
      "y": 5,
      "state": "firing"
@@ -483,13 +483,13 @@
      "state": "line"
     },
     {
-     "t": "07:46",
+     "t": "07:50:40",
      "x": 60,
      "y": 230,
      "state": "charge"
     },
     {
-     "t": "07:51",
+     "t": "07:52:30",
      "x": 110,
      "y": 160,
      "h": 235,
@@ -525,7 +525,7 @@
      "state": "line"
     },
     {
-     "t": "07:20",
+     "t": "07:21:15",
      "x": 157,
      "y": -69,
      "state": "firing"
@@ -555,13 +555,13 @@
      "state": "line"
     },
     {
-     "t": "07:46",
+     "t": "07:50:40",
      "x": 20,
      "y": 215,
      "state": "charge"
     },
     {
-     "t": "07:51",
+     "t": "07:52:30",
      "x": 150,
      "y": 100,
      "h": 275,
@@ -597,7 +597,7 @@
      "state": "line"
     },
     {
-     "t": "07:20",
+     "t": "07:21:15",
      "x": 123,
      "y": -118,
      "state": "firing"
@@ -627,13 +627,13 @@
      "state": "line"
     },
     {
-     "t": "07:44",
+     "t": "07:51",
      "x": -150,
      "y": -60,
      "state": "charge"
     },
     {
-     "t": "07:50",
+     "t": "07:52:30",
      "x": -80,
      "y": -230,
      "h": 60,
@@ -669,7 +669,7 @@
      "state": "line"
     },
     {
-     "t": "07:20",
+     "t": "07:21:15",
      "x": 93,
      "y": -161,
      "state": "firing"
@@ -699,13 +699,13 @@
      "state": "line"
     },
     {
-     "t": "07:44",
+     "t": "07:51",
      "x": -200,
      "y": -100,
      "state": "charge"
     },
     {
-     "t": "07:50",
+     "t": "07:52:30",
      "x": -20,
      "y": -290,
      "h": 350,
@@ -741,7 +741,7 @@
      "state": "line"
     },
     {
-     "t": "07:20",
+     "t": "07:21:15",
      "x": 62,
      "y": -204,
      "state": "firing"
@@ -771,13 +771,13 @@
      "state": "line"
     },
     {
-     "t": "07:44",
+     "t": "07:51",
      "x": -250,
      "y": -140,
      "state": "charge"
     },
     {
-     "t": "07:50",
+     "t": "07:52:30",
      "x": 50,
      "y": -275,
      "h": 320,
@@ -813,7 +813,7 @@
      "state": "skirmish"
     },
     {
-     "t": "06:56",
+     "t": "06:56:30",
      "x": 155,
      "y": -263,
      "state": "firing"
@@ -825,13 +825,19 @@
      "state": "skirmish"
     },
     {
-     "t": "07:13",
+     "t": "07:16",
      "x": 155,
      "y": -263,
      "state": "retreat"
     },
     {
-     "t": "07:17",
+     "t": "07:18:30",
+     "x": 37,
+     "y": -241,
+     "state": "skirmish"
+    },
+    {
+     "t": "07:21:15",
      "x": 37,
      "y": -241,
      "state": "firing"
@@ -861,13 +867,13 @@
      "state": "line"
     },
     {
-     "t": "07:44",
+     "t": "07:51",
      "x": -290,
      "y": -170,
      "state": "charge"
     },
     {
-     "t": "07:50",
+     "t": "07:52:30",
      "x": -130,
      "y": -190,
      "h": 80,
@@ -903,7 +909,7 @@
      "state": "skirmish"
     },
     {
-     "t": "06:56",
+     "t": "06:56:30",
      "x": 302,
      "y": -53,
      "state": "firing"
@@ -915,13 +921,19 @@
      "state": "skirmish"
     },
     {
-     "t": "07:13",
+     "t": "07:16",
      "x": 302,
      "y": -53,
      "state": "retreat"
     },
     {
-     "t": "07:17",
+     "t": "07:18:30",
+     "x": 243,
+     "y": 54,
+     "state": "skirmish"
+    },
+    {
+     "t": "07:21:15",
      "x": 243,
      "y": 54,
      "state": "firing"
@@ -951,13 +963,13 @@
      "state": "line"
     },
     {
-     "t": "07:46",
+     "t": "07:50:40",
      "x": 100,
      "y": 250,
      "state": "charge"
     },
     {
-     "t": "07:51",
+     "t": "07:52:30",
      "x": 170,
      "y": 150,
      "h": 253,
@@ -993,7 +1005,7 @@
      "state": "skirmish"
     },
     {
-     "t": "06:56",
+     "t": "06:56:30",
      "x": 247,
      "y": -132,
      "state": "firing"
@@ -1005,13 +1017,19 @@
      "state": "skirmish"
     },
     {
-     "t": "07:13",
+     "t": "07:16",
      "x": 247,
      "y": -132,
      "state": "retreat"
     },
     {
-     "t": "07:17",
+     "t": "07:18:30",
+     "x": 266,
+     "y": 87,
+     "state": "skirmish"
+    },
+    {
+     "t": "07:21:15",
      "x": 266,
      "y": 87,
      "state": "firing"
@@ -1041,13 +1059,13 @@
      "state": "line"
     },
     {
-     "t": "07:46",
+     "t": "07:50:40",
      "x": 140,
      "y": 270,
      "state": "charge"
     },
     {
-     "t": "07:51",
+     "t": "07:52:30",
      "x": 200,
      "y": 120,
      "h": 266,
@@ -1083,26 +1101,26 @@
      "state": "line"
     },
     {
-     "t": "07:08",
+     "t": "07:14",
      "x": 40,
      "y": 100,
      "state": "retreat"
     },
     {
-     "t": "07:10",
+     "t": "07:16",
      "x": -10,
      "y": 125,
      "h": 125,
      "state": "line"
     },
     {
-     "t": "07:24",
+     "t": "07:27",
      "x": -10,
      "y": 125,
      "state": "charge"
     },
     {
-     "t": "07:28",
+     "t": "07:27:45",
      "x": 190,
      "y": 130,
      "strength": 80
@@ -1115,14 +1133,14 @@
      "state": "line"
     },
     {
-     "t": "07:47",
+     "t": "07:50:15",
      "x": 150,
      "y": 110,
      "h": 230,
      "state": "charge"
     },
     {
-     "t": "07:50",
+     "t": "07:51:30",
      "x": 80,
      "y": 150
     },
@@ -1137,19 +1155,19 @@
      "y": 60
     },
     {
-     "t": "08:00",
+     "t": "07:59:30",
      "x": 60,
      "y": -50,
      "h": 125
     },
     {
-     "t": "08:01",
+     "t": "08:02:15",
      "x": 60,
      "y": -50,
      "state": "charge"
     },
     {
-     "t": "08:05",
+     "t": "08:06",
      "x": 330,
      "y": -150,
      "strength": 79
@@ -1178,7 +1196,7 @@
      "state": "line"
     },
     {
-     "t": "07:25",
+     "t": "07:27",
      "x": 30,
      "y": 170,
      "state": "charge"
@@ -1208,14 +1226,14 @@
      "y": -110
     },
     {
-     "t": "07:49",
+     "t": "07:50:50",
      "x": -230,
      "y": -110,
      "h": 330,
      "state": "charge"
     },
     {
-     "t": "07:52",
+     "t": "07:52:30",
      "x": -70,
      "y": -260
     },
@@ -1250,19 +1268,19 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 462,
      "y": -185
     },
     {
-     "t": "07:12",
+     "t": "07:10:30",
      "x": 532,
      "y": -126,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 532,
      "y": -126
     },
@@ -1280,27 +1298,32 @@
      "strength": 90
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
+     "x": 145,
+     "y": 31
+    },
+    {
+     "t": "07:31:30",
      "x": 145,
      "y": 31,
      "state": "firing"
     },
     {
-     "t": "07:41",
+     "t": "07:44:15",
      "x": 145,
      "y": 31,
      "state": "charge",
      "strength": 80
     },
     {
-     "t": "07:46",
+     "t": "07:46:30",
      "x": 36,
      "y": 107,
      "state": "rout",
      "strength": 60
     },
     {
-     "t": "07:50",
+     "t": "07:47:50",
      "x": 56,
      "y": 93,
      "state": "surrender"
@@ -1329,19 +1352,19 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 512,
      "y": -194
     },
     {
-     "t": "07:12",
+     "t": "07:11",
      "x": 494,
      "y": -191,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 494,
      "y": -191
     },
@@ -1359,27 +1382,32 @@
      "strength": 185
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
+     "x": 102,
+     "y": -30
+    },
+    {
+     "t": "07:31:30",
      "x": 102,
      "y": -30,
      "state": "firing"
     },
     {
-     "t": "07:41",
+     "t": "07:44:15",
      "x": 102,
      "y": -30,
      "state": "charge",
      "strength": 165
     },
     {
-     "t": "07:46",
+     "t": "07:46:30",
      "x": -7,
      "y": 46,
      "state": "rout",
      "strength": 120
     },
     {
-     "t": "07:50",
+     "t": "07:47:50",
      "x": 13,
      "y": 32,
      "state": "surrender"
@@ -1408,19 +1436,19 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 571,
      "y": -205
     },
     {
-     "t": "07:12",
+     "t": "07:11:30",
      "x": 449,
      "y": -269,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 449,
      "y": -269
     },
@@ -1438,27 +1466,32 @@
      "strength": 160
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
+     "x": 50,
+     "y": -104
+    },
+    {
+     "t": "07:31:30",
      "x": 50,
      "y": -104,
      "state": "firing"
     },
     {
-     "t": "07:41",
+     "t": "07:44:15",
      "x": 50,
      "y": -104,
      "state": "charge",
      "strength": 140
     },
     {
-     "t": "07:46",
+     "t": "07:46:30",
      "x": -59,
      "y": -28,
      "state": "rout",
      "strength": 100
     },
     {
-     "t": "07:50",
+     "t": "07:55",
      "x": -38,
      "y": -42,
      "state": "surrender"
@@ -1487,27 +1520,28 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 615,
      "y": -212
     },
     {
-     "t": "07:12",
+     "t": "07:11:15",
      "x": 512,
      "y": -159,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:05",
+     "t": "07:13:15",
      "x": 512,
      "y": -159,
      "state": "firing"
     },
     {
-     "t": "07:14",
+     "t": "07:17",
      "x": 512,
-     "y": -159
+     "y": -159,
+     "state": "line"
     },
     {
      "t": "07:21",
@@ -1516,22 +1550,22 @@
      "h": 305
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
      "x": 123,
      "y": 0
     },
     {
-     "t": "07:41",
+     "t": "07:44:15",
      "x": 123,
      "y": 0
     },
     {
-     "t": "07:46",
+     "t": "07:46:30",
      "x": 39,
      "y": 59
     },
     {
-     "t": "07:47",
+     "t": "07:47:30",
      "x": 39,
      "y": 59,
      "state": "surrender",
@@ -1562,27 +1596,28 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 630,
      "y": -214
     },
     {
-     "t": "07:12",
+     "t": "07:11:15",
      "x": 472,
      "y": -230,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:05",
+     "t": "07:13:15",
      "x": 472,
      "y": -230,
      "state": "firing"
     },
     {
-     "t": "07:14",
+     "t": "07:17",
      "x": 472,
-     "y": -230
+     "y": -230,
+     "state": "line"
     },
     {
      "t": "07:21",
@@ -1591,22 +1626,22 @@
      "h": 305
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
      "x": 76,
      "y": -67
     },
     {
-     "t": "07:41",
+     "t": "07:44:15",
      "x": 76,
      "y": -67
     },
     {
-     "t": "07:46",
+     "t": "07:46:30",
      "x": -8,
      "y": -8
     },
     {
-     "t": "07:47",
+     "t": "07:47:30",
      "x": -8,
      "y": -8,
      "state": "surrender",
@@ -1637,7 +1672,7 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 443,
      "y": -181
     },
@@ -1649,7 +1684,7 @@
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 559,
      "y": -78
     },
@@ -1660,18 +1695,18 @@
      "h": 305
     },
     {
-     "t": "07:23",
+     "t": "07:25:30",
      "x": 281,
      "y": 3,
      "state": "charge"
     },
     {
-     "t": "07:27",
+     "t": "07:26:45",
      "x": 240,
      "y": 120
     },
     {
-     "t": "07:28",
+     "t": "07:27:45",
      "x": 240,
      "y": 120,
      "h": 120,
@@ -1721,11 +1756,6 @@
      "state": "column"
     },
     {
-     "t": "07:00",
-     "x": 413,
-     "y": -176
-    },
-    {
      "t": "07:12",
      "x": 422,
      "y": -317,
@@ -1733,18 +1763,18 @@
      "state": "line"
     },
     {
-     "t": "06:52",
+     "t": "06:53:30",
      "x": 659,
      "y": -219,
      "state": "charge"
     },
     {
-     "t": "06:57",
+     "t": "06:56:45",
      "x": 335,
      "y": -155
     },
     {
-     "t": "06:59",
+     "t": "06:57",
      "x": 335,
      "y": -155,
      "h": 120,
@@ -1757,14 +1787,7 @@
      "y": -230
     },
     {
-     "t": "07:12",
-     "x": 422,
-     "y": -317,
-     "h": 300,
-     "state": "line"
-    },
-    {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 422,
      "y": -317
     },
@@ -1775,7 +1798,7 @@
      "h": 305
     },
     {
-     "t": "07:29",
+     "t": "07:30:45",
      "x": 60,
      "y": -177
     },
@@ -1827,19 +1850,19 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 669,
      "y": -220
     },
     {
-     "t": "07:12",
+     "t": "07:12:30",
      "x": 558,
      "y": -355,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 558,
      "y": -355
     },
@@ -1850,7 +1873,7 @@
      "h": 305
     },
     {
-     "t": "07:40",
+     "t": "07:40:10",
      "x": 255,
      "y": -272,
      "state": "charge"
@@ -1862,14 +1885,14 @@
      "state": "firing"
     },
     {
-     "t": "07:50",
+     "t": "07:52:45",
      "x": -13,
      "y": -194,
      "state": "rout",
      "strength": 320
     },
     {
-     "t": "07:55",
+     "t": "07:54:30",
      "x": -13,
      "y": -194,
      "state": "surrender",
@@ -1899,19 +1922,19 @@
      "state": "column"
     },
     {
-     "t": "07:00",
+     "t": "07:07",
      "x": 748,
      "y": -232
     },
     {
-     "t": "07:12",
+     "t": "07:12:30",
      "x": 667,
      "y": -291,
      "h": 300,
      "state": "line"
     },
     {
-     "t": "07:14",
+     "t": "07:15:15",
      "x": 667,
      "y": -291
     },
@@ -1922,14 +1945,14 @@
      "h": 305
     },
     {
-     "t": "07:52",
+     "t": "07:56",
      "x": 392,
      "y": -172,
      "h": 120,
      "state": "retreat"
     },
     {
-     "t": "07:55",
+     "t": "07:57:30",
      "x": 600,
      "y": -210,
      "state": "rout"
@@ -1964,18 +1987,18 @@
      "state": "hidden"
     },
     {
-     "t": "07:58",
+     "t": "07:58:30",
      "x": 520,
      "y": -150,
      "state": "charge"
     },
     {
-     "t": "08:01",
+     "t": "07:59:45",
      "x": 60,
      "y": 20
     },
     {
-     "t": "08:03",
+     "t": "08:02",
      "x": 60,
      "y": 20,
      "h": 115,
@@ -2050,10 +2073,34 @@
     330,
     -190
    ],
-   "view": 650
+   "view": 650,
+   "cues": [
+    {
+     "at": "sent Ogilvie's",
+     "t": "06:53:30",
+     "unit": "ogilvie",
+     "state": "charge"
+    },
+    {
+     "at": "emptied saddles",
+     "t": "06:56:30",
+     "unit": "mcdowell",
+     "state": "firing",
+     "sound": "rifle shots along the skirmish line",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "horsemen recoiled",
+     "t": "06:57",
+     "unit": "ogilvie",
+     "state": "retreat",
+     "sound": "horsemen riding back down the road",
+     "take": "common/hooves-3.m4a"
+    }
+   ]
   },
   {
-   "t": "07:03",
+   "t": "07:10",
    "title": "Tarleton deploys",
    "text": "Light infantry on the right, Legion infantry in the centre, the 7th Foot on the left, a three-pounder in each gap and fifty dragoons on each flank. The 71st and two hundred Legion cavalry wait in reserve. The guns open fire.",
    "narration": "Then he formed for the attack: light infantry upon the right, the Legion infantry in the centre and the Seventh Foot upon the left, with a three-pounder in each gap and fifty dragoons upon either flank. The Seventy-first and two hundred Legion horse he kept in reserve. The guns opened fire.",
@@ -2061,7 +2108,47 @@
     470,
     -230
    ],
-   "view": 800
+   "view": 800,
+   "cues": [
+    {
+     "at": "light infantry upon the right",
+     "t": "07:10:30",
+     "unit": "lightinf",
+     "state": "line"
+    },
+    {
+     "at": "Legion infantry",
+     "t": "07:11",
+     "unit": "legioninf",
+     "state": "line"
+    },
+    {
+     "at": "Seventh Foot",
+     "t": "07:11:30",
+     "unit": "fusiliers",
+     "state": "line"
+    },
+    {
+     "at": "fifty dragoons upon either flank",
+     "t": "07:12",
+     "unit": "ogilvie",
+     "state": "line"
+    },
+    {
+     "at": "Seventy-first",
+     "t": "07:12:30",
+     "unit": "highlanders",
+     "state": "line"
+    },
+    {
+     "at": "guns opened fire",
+     "t": "07:13:15",
+     "unit": "gun1",
+     "state": "firing",
+     "sound": "two three-pounders opening fire",
+     "take": "flintlock/gun-4.m4a"
+    }
+   ]
   },
   {
    "t": "07:15",
@@ -2072,7 +2159,15 @@
     230,
     -120
    ],
-   "view": 650
+   "view": 650,
+   "cues": [
+    {
+     "at": "came up the slope",
+     "t": "07:15:15",
+     "unit": "lightinf",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "07:21",
@@ -2083,7 +2178,23 @@
     160,
     -70
    ],
-   "view": 550
+   "view": 550,
+   "cues": [
+    {
+     "at": "militia fired",
+     "t": "07:21:15",
+     "unit": "brandon",
+     "state": "firing",
+     "sound": "the militia's volley at fifty yards",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "militia withdrew",
+     "t": "07:23",
+     "unit": "brandon",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "07:25",
@@ -2094,7 +2205,33 @@
     200,
     110
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "rode round the American left",
+     "t": "07:25:30",
+     "unit": "ld17",
+     "state": "charge"
+    },
+    {
+     "at": "began to cut them down",
+     "t": "07:26:45",
+     "unit": "ld17",
+     "state": "charge"
+    },
+    {
+     "at": "Washington's dragoons burst",
+     "t": "07:27",
+     "unit": "washington",
+     "state": "charge"
+    },
+    {
+     "at": "drove them off",
+     "t": "07:27:45",
+     "unit": "ld17",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "07:30",
@@ -2105,7 +2242,29 @@
     80,
     -20
    ],
-   "view": 500
+   "view": 500,
+   "cues": [
+    {
+     "at": "met a British line",
+     "t": "07:30:45",
+     "unit": "legioninf",
+     "state": "line"
+    },
+    {
+     "at": "Both sides stood and fired",
+     "t": "07:31:30",
+     "unit": "howard",
+     "state": "firing",
+     "sound": "both lines firing",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "The British fired high",
+     "t": "07:31:45",
+     "unit": "legioninf",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "07:40",
@@ -2116,7 +2275,21 @@
     -20,
     -140
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "sent the Seventy-first",
+     "t": "07:40:10",
+     "unit": "highlanders",
+     "state": "charge"
+    },
+    {
+     "at": "whole line marched",
+     "t": "07:41",
+     "unit": "howard",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "07:43",
@@ -2127,7 +2300,15 @@
     -20,
     50
    ],
-   "view": 450
+   "view": 450,
+   "cues": [
+    {
+     "at": "broke their ranks",
+     "t": "07:44:15",
+     "unit": "legioninf",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "07:46",
@@ -2138,7 +2319,35 @@
     -20,
     50
    ],
-   "view": 450
+   "view": 450,
+   "cues": [
+    {
+     "at": "fired at thirty yards",
+     "t": "07:46:20",
+     "unit": "howard",
+     "state": "firing",
+     "sound": "the Continentals' volley at thirty yards",
+     "take": "flintlock/volley-6.m4a"
+    },
+    {
+     "at": "Howard called for the bayonet",
+     "t": "07:47",
+     "unit": "howard",
+     "state": "charge"
+    },
+    {
+     "at": "guns were taken",
+     "t": "07:47:30",
+     "unit": "gun1",
+     "state": "surrender"
+    },
+    {
+     "at": "men surrendered",
+     "t": "07:47:50",
+     "unit": "legioninf",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "07:50",
@@ -2149,7 +2358,33 @@
     0,
     -60
    ],
-   "view": 700
+   "view": 700,
+   "cues": [
+    {
+     "at": "swept into the British right",
+     "t": "07:50:15",
+     "unit": "washington",
+     "state": "charge"
+    },
+    {
+     "at": "Pickens' militia",
+     "t": "07:50:40",
+     "unit": "brandon",
+     "state": "charge"
+    },
+    {
+     "at": "came back upon the Seventy-first",
+     "t": "07:51",
+     "unit": "thomas",
+     "state": "charge"
+    },
+    {
+     "at": "Virginians went at it",
+     "t": "07:52",
+     "unit": "varight",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "07:54",
@@ -2160,7 +2395,29 @@
     20,
     -100
    ],
-   "view": 650
+   "view": 650,
+   "cues": [
+    {
+     "at": "laid down its arms",
+     "t": "07:54:30",
+     "unit": "highlanders",
+     "state": "surrender"
+    },
+    {
+     "at": "Seventh lost its colours",
+     "t": "07:55",
+     "unit": "fusiliers",
+     "state": "surrender"
+    },
+    {
+     "at": "rode off instead",
+     "t": "07:56",
+     "unit": "legioncav",
+     "state": "retreat",
+     "sound": "two hundred horsemen riding away",
+     "take": "common/hooves-4.m4a"
+    }
+   ]
   },
   {
    "t": "07:58",
@@ -2171,7 +2428,35 @@
     200,
     -80
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "rode for the guns",
+     "t": "07:58:30",
+     "unit": "tarleton",
+     "state": "charge"
+    },
+    {
+     "at": "met Washington's troopers",
+     "t": "07:59:45",
+     "unit": "tarleton",
+     "state": "charge"
+    },
+    {
+     "at": "pistols wounded",
+     "unit": "tarleton",
+     "sound": "pistol shots",
+     "take": "flintlock/scatter-1.m4a"
+    },
+    {
+     "at": "British rode off",
+     "t": "08:02",
+     "unit": "tarleton",
+     "state": "retreat",
+     "sound": "horsemen galloping off down the road",
+     "take": "common/hooves-6.m4a"
+    }
+   ]
   },
   {
    "t": "08:06",

@@ -9,6 +9,20 @@
     0,
     14.88,
     17.94
+   ],
+   "cues": [
+    {
+     "at": "marched south",
+     "s": 3.26
+    },
+    {
+     "at": "Burgoyne with the centre",
+     "s": 10.27
+    },
+    {
+     "at": "Riedesel upon the river road",
+     "s": 12.56
+    }
    ]
   },
   {
@@ -17,6 +31,16 @@
    "marks": [
     0,
     2.86
+   ],
+   "cues": [
+    {
+     "at": "signal gun fired",
+     "s": 1.2
+    },
+    {
+     "at": "sent Morgan's riflemen",
+     "s": 5.64
+    }
    ]
   },
   {
@@ -25,6 +49,28 @@
    "marks": [
     0,
     13.36
+   ],
+   "cues": [
+    {
+     "at": "came out into Freeman's clearing",
+     "s": 1.14
+    },
+    {
+     "at": "Morgan's riflemen shot them down",
+     "s": 6.05
+    },
+    {
+     "at": "Chasing the survivors",
+     "s": 13.37
+    },
+    {
+     "at": "ran straight into",
+     "s": 15.38
+    },
+    {
+     "at": "scattered back into the woods",
+     "s": 17.83
+    }
    ]
   },
   {
@@ -33,6 +79,20 @@
    "marks": [
     0,
     7.46
+   ],
+   "cues": [
+    {
+     "at": "rallied his men",
+     "s": 0.45
+    },
+    {
+     "at": "Gates sent two",
+     "s": 3.62
+    },
+    {
+     "at": "the firing died down",
+     "s": 9.03
+    }
    ]
   },
   {
@@ -41,6 +101,24 @@
    "marks": [
     0,
     7.6
+   ],
+   "cues": [
+    {
+     "at": "came out opposite",
+     "s": 2.38
+    },
+    {
+     "at": "Jones's four guns",
+     "s": 4.81
+    },
+    {
+     "at": "came up one after another",
+     "s": 8.84
+    },
+    {
+     "at": "toward Fraser",
+     "s": 11.93
+    }
    ]
   },
   {
@@ -49,6 +127,16 @@
    "marks": [
     0,
     10.95
+   ],
+   "cues": [
+    {
+     "at": "firing from the edge of the woods",
+     "s": 6.68
+    },
+    {
+     "at": "partly engaged",
+     "s": 13.82
+    }
    ]
   },
   {
@@ -58,6 +146,28 @@
     0,
     4.57,
     10.55
+   ],
+   "cues": [
+    {
+     "at": "Sixty-second charged",
+     "s": 4.82
+    },
+    {
+     "at": "shot back each time",
+     "s": 8.47
+    },
+    {
+     "at": "guns were taken",
+     "s": 10.83
+    },
+    {
+     "at": "retaken",
+     "s": 12.28
+    },
+    {
+     "at": "Jones was killed",
+     "s": 16.83
+    }
    ]
   },
   {
@@ -66,6 +176,16 @@
    "marks": [
     0,
     6.11
+   ],
+   "cues": [
+    {
+     "at": "He took his own regiment",
+     "s": 6.14
+    },
+    {
+     "at": "two guns back",
+     "s": 7.85
+    }
    ]
   },
   {
@@ -74,6 +194,32 @@
    "marks": [
     0,
     11.55
+   ],
+   "cues": [
+    {
+     "at": "came out upon the American right",
+     "s": 3.71
+    },
+    {
+     "at": "drums beating",
+     "s": 7.04
+    },
+    {
+     "at": "Pausch's guns fired grape",
+     "s": 8.45
+    },
+    {
+     "at": "They fired into the flank",
+     "s": 11.62
+    },
+    {
+     "at": "went in with the bayonet",
+     "s": 13.3
+    },
+    {
+     "at": "Americans gave way",
+     "s": 15.14
+    }
    ]
   },
   {
@@ -97,6 +243,12 @@
    "seconds": 7.13,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "sniping every night",
+     "s": 5.1
+    }
    ]
   },
   {
@@ -128,6 +280,24 @@
     0,
     11.53,
     14.95
+   ],
+   "cues": [
+    {
+     "at": "They deployed across",
+     "s": 0.04
+    },
+    {
+     "at": "there they stood",
+     "s": 7.77
+    },
+    {
+     "at": "Morgan circled west",
+     "s": 15.28
+    },
+    {
+     "at": "Poor went for their left",
+     "s": 18.68
+    }
    ]
   },
   {
@@ -136,6 +306,36 @@
    "marks": [
     0,
     10.96
+   ],
+   "cues": [
+    {
+     "at": "Poor's brigade came up",
+     "s": 0.83
+    },
+    {
+     "at": "took their fire",
+     "s": 4.53
+    },
+    {
+     "at": "charged",
+     "s": 5.79
+    },
+    {
+     "at": "grenadiers broke",
+     "s": 7.55
+    },
+    {
+     "at": "rallied",
+     "s": 8.89
+    },
+    {
+     "at": "overrun",
+     "s": 10.28
+    },
+    {
+     "at": "Morgan's riflemen came in",
+     "s": 12.06
+    }
    ]
   },
   {
@@ -145,6 +345,24 @@
     0,
     6.82,
     13.58
+   ],
+   "cues": [
+    {
+     "at": "threw Learned back",
+     "s": 1.82
+    },
+    {
+     "at": "came on again",
+     "s": 3.78
+    },
+    {
+     "at": "called back by a misunderstanding",
+     "s": 8
+    },
+    {
+     "at": "was shot through the body",
+     "s": 17.4
+    }
    ]
   },
   {
@@ -153,6 +371,16 @@
    "marks": [
     0,
     4.71
+   ],
+   "cues": [
+    {
+     "at": "line gave way",
+     "s": 3.5
+    },
+    {
+     "at": "back in the Balcarres Redoubt",
+     "s": 6.5
+    }
    ]
   },
   {
@@ -160,6 +388,20 @@
    "seconds": 7.52,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "straight at",
+     "s": 1.14
+    },
+    {
+     "at": "grape and musketry",
+     "s": 4.83
+    },
+    {
+     "at": "beat them off",
+     "s": 6.16
+    }
    ]
   },
   {
@@ -168,6 +410,20 @@
    "marks": [
     0,
     6.09
+   ],
+   "cues": [
+    {
+     "at": "rode north between the lines",
+     "s": 0.79
+    },
+    {
+     "at": "to Learned's men",
+     "s": 4.31
+    },
+    {
+     "at": "drove the Canadians out",
+     "s": 6.4
+    }
    ]
   },
   {
@@ -178,6 +434,28 @@
     11.5,
     16.46,
     20.63
+   ],
+   "cues": [
+    {
+     "at": "stormed into the front",
+     "s": 3.6
+    },
+    {
+     "at": "Learned's came in",
+     "s": 7.02
+    },
+    {
+     "at": "Arnold rode in",
+     "s": 9.57
+    },
+    {
+     "at": "Germans were overturned",
+     "s": 13.67
+    },
+    {
+     "at": "Arnold's horse was killed",
+     "s": 16.72
+    }
    ]
   },
   {
@@ -186,6 +464,16 @@
    "marks": [
     0,
     2.41
+   ],
+   "cues": [
+    {
+     "at": "gave up the camp",
+     "s": 2.96
+    },
+    {
+     "at": "round the Great Redoubt",
+     "s": 8.41
+    }
    ]
   },
   {
@@ -194,6 +482,12 @@
    "marks": [
     0,
     3.74
+   ],
+   "cues": [
+    {
+     "at": "vanguard of the retreat",
+     "s": 4.64
+    }
    ]
   },
   {
@@ -201,6 +495,16 @@
    "seconds": 8.24,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "was buried",
+     "s": 1.78
+    },
+    {
+     "at": "American cannon fire",
+     "s": 6.08
+    }
    ]
   },
   {
@@ -209,6 +513,16 @@
    "marks": [
     0,
     6.15
+   ],
+   "cues": [
+    {
+     "at": "heavy rain",
+     "s": 1.38
+    },
+    {
+     "at": "the army moved off north",
+     "s": 2.57
+    }
    ]
   },
   {

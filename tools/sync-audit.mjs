@@ -32,6 +32,9 @@ export function auditBattle(id, war, lib, free = false) {
     const name = `${id} ${i + 1}. ${ev.title} "${c.at}"`, s = lines[i]?.cues?.[k]?.at === c.at ? lines[i].cues[k].s : null;
     const r = led.find(x => x.i === i && x.k === k), w = was.find(x => x.i === i && x.k === k);
     if (lines[i] && s == null) finds.push(`${name}: no moment in the audio manifest; run npm run cues:narration -- ${id}`);
+    // The first line is read while the clock still waits at the battle's start, and the clock does not follow the voice
+    // in that wait (ADR-0009). cueSheet does not model the wait, so a time it reports there is not what the page shows.
+    if (i === 0 && c.t != null && b.events[0].t > b.startT) finds.push(`${name}: the first line is read while the clock waits at the battle's start, so a time here cannot be followed; drop the time, or start the first chapter at the battle's start`);
     if (c.t != null && r) {
       if (r.late == null || Math.abs(r.late) > A.maxSync) finds.push(`${name}: the map shows it ${r.late == null ? 'never' : `${Math.abs(r.late).toFixed(1)} s ${r.late > 0 ? 'after' : 'before'} the words`} (limit ${A.maxSync} s)`);
       if (r.pace > A.maxFollow) finds.push(`${name}: the clock runs ${r.pace.toFixed(1)} times the chapter's speed to keep up (limit ${A.maxFollow})`);

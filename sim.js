@@ -1219,6 +1219,9 @@ export function validate(b, terrain, band = null) {
       if (c.state != null && (!u || c.t == null)) p.push(`${name}: a state needs a unit and a time`);
       if (c.t == null) continue;
       if (!Number.isFinite(c.t) || c.t < e.t || c.t >= end) p.push(`${name}: its time is outside the chapter`);
+      // At the chapter's own start the clock reaches the cue as the line before ends, before this line is read, and the
+      // page would sound the take there by the clock. Set it a moment later, while this line is read.
+      else if (c.take != null && c.t === e.t) p.push(`${name}: a cue with a take must come after the chapter's start, or it sounds between two lines`);
       else if (c.t < time) p.push(`${name}: its time is before the cue ahead of it, so the clock cannot follow the voice`);
       else time = c.t;
       if (u && Number.isFinite(c.t)) {

@@ -10,6 +10,16 @@
     7.09,
     22.64,
     25.7
+   ],
+   "cues": [
+    {
+     "at": "Nine hundred picked horsemen",
+     "s": 6.5
+    },
+    {
+     "at": "halted a quarter",
+     "s": 14.1
+    }
    ]
   },
   {
@@ -18,6 +28,20 @@
    "marks": [
     0,
     5.19
+   ],
+   "cues": [
+    {
+     "at": "Loyalist pickets fired",
+     "s": 0.2
+    },
+    {
+     "at": "opened upon the narrow",
+     "s": 7.87
+    },
+    {
+     "at": "wings ran to circle",
+     "s": 10.85
+    }
    ]
   },
   {
@@ -26,6 +50,24 @@
    "marks": [
     0,
     5.39
+   ],
+   "cues": [
+    {
+     "at": "DePeyster's Provincials came down",
+     "s": 0.51
+    },
+    {
+     "at": "gave way to the foot",
+     "s": 9.2
+    },
+    {
+     "at": "re-formed among the trees",
+     "s": 11.09
+    },
+    {
+     "at": "climbed again",
+     "s": 12.95
+    }
    ]
   },
   {
@@ -34,6 +76,20 @@
    "marks": [
     0,
     4.57
+   ],
+   "cues": [
+    {
+     "at": "second charge came down",
+     "s": 0.24
+    },
+    {
+     "at": "fell back before it",
+     "s": 4.85
+    },
+    {
+     "at": "bayonets turned about",
+     "s": 7.59
+    }
    ]
   },
   {
@@ -43,6 +99,20 @@
     0,
     7.54,
     11.18
+   ],
+   "cues": [
+    {
+     "at": "came up at the north-east",
+     "s": 5.21
+    },
+    {
+     "at": "Chronicle fell",
+     "s": 8
+    },
+    {
+     "at": "fire was now general",
+     "s": 11.41
+    }
    ]
   },
   {
@@ -52,6 +122,24 @@
     0,
     5.41,
     12.09
+   ],
+   "cues": [
+    {
+     "at": "last charge drove",
+     "s": 0.2
+    },
+    {
+     "at": "something close to a rout",
+     "s": 3.06
+    },
+    {
+     "at": "Campbell rallied them",
+     "s": 5.72
+    },
+    {
+     "at": "drew the Provincials back",
+     "s": 9.46
+    }
    ]
   },
   {
@@ -61,6 +149,16 @@
     0,
     3.31,
     13.06
+   ],
+   "cues": [
+    {
+     "at": "the Loyalists overshot",
+     "s": 1.15
+    },
+    {
+     "at": "Mills' North Carolinians",
+     "s": 13.4
+    }
    ]
   },
   {
@@ -69,6 +167,24 @@
    "marks": [
     0,
     4.51
+   ],
+   "cues": [
+    {
+     "at": "gained the south-west summit",
+     "s": 1.27
+    },
+    {
+     "at": "right wing came over",
+     "s": 4.74
+    },
+    {
+     "at": "drove the Loyalists north-east",
+     "s": 6.68
+    },
+    {
+     "at": "into Cleveland's men",
+     "s": 9.56
+    }
    ]
   },
   {
@@ -77,6 +193,16 @@
    "marks": [
     0,
     7.81
+   ],
+   "cues": [
+    {
+     "at": "tried to cut his way",
+     "s": 3.9
+    },
+    {
+     "at": "struck by six balls",
+     "s": 8.24
+    }
    ]
   },
   {
@@ -85,6 +211,16 @@
    "marks": [
     0,
     4.56
+   ],
+   "cues": [
+    {
+     "at": "crowded among their wagons",
+     "s": 1.07
+    },
+    {
+     "at": "DePeyster raised a white handkerchief",
+     "s": 7.64
+    }
    ]
   },
   {
@@ -95,6 +231,20 @@
     2.78,
     8.7,
     11.26
+   ],
+   "cues": [
+    {
+     "at": "the firing did not cease",
+     "s": 0.4
+    },
+    {
+     "at": "Williams fell mortally",
+     "s": 9.54
+    },
+    {
+     "at": "a second flag",
+     "s": 14.4
+    }
    ]
   },
   {

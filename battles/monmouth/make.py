@@ -211,24 +211,24 @@ keys("dickinson", [K("04:00", (-250, -360), h=100, state="line"), K("08:00", (-2
 def advance(id, camp, t_leave, t_bridge, halt_at, t_on, t_clash, spot, h):
     keys(id, [K("04:00", camp, h=120, state="line"), K(t_leave, camp, state="column")] + go(plus(t_leave, 1), t_bridge, [camp] + road(ENG, BRG) + [halt_at], h=100, state="line") + [K(t_on, halt_at, state="column")]
          + walk(plus(t_on, 1), [halt_at] + road(halt_at, CSW) + [(3000, -400), spot]) + [K(t_clash, spot, h=h, state="line")])
-advance("grayson", (-4150, 2650), "06:00", "07:50", (-150, -400), "08:45", "10:25", (3000, 100), 90)
-advance("oswald", (-4300, 2450), "06:05", "07:55", (-220, -330), "08:46", "10:30", (2950, -20), 90)
-advance("oswald4", (-4350, 2550), "06:08", "07:58", (-300, -300), "08:47", "10:32", (2900, 220), 90)
-advance("durkee", (-4100, 2450), "06:15", "08:05", (-350, -420), "08:50", "10:35", (2900, -120), 90)
-advance("wayne", (-4000, 2800), "06:20", "08:10", (-450, -250), "08:55", "10:20", (3400, 300), 70)
+advance("grayson", (-4150, 2650), "06:00", "08:14", (-150, -400), "08:45", "10:25", (3000, 100), 90)
+advance("oswald", (-4300, 2450), "06:05", "08:15", (-220, -330), "08:46", "10:30", (2950, -20), 90)
+advance("oswald4", (-4350, 2550), "06:08", "08:16", (-300, -300), "08:47", "10:32", (2900, 220), 90)
+advance("durkee", (-4100, 2450), "06:15", "08:17", (-350, -420), "08:50", "10:35", (2900, -120), 90)
+advance("wayne", (-4000, 2800), "06:20", "08:18", (-450, -250), "08:55", "10:20", (3400, 300), 70)
 advance("scott", (-4250, 2850), "06:30", "08:20", (-600, -200), "09:00", "10:45", (2650, 350), 70)
 advance("jackson", (-4400, 2750), "06:40", "08:30", (-700, -140), "09:05", "10:40", (2400, 650), 60)
 advance("maxwell", (-4150, 2300), "06:50", "08:40", (-800, -80), "09:10", "10:50", (2600, -150), 90)
 # the clash: Wayne attacks the rear guard, the dragoons charge and are shot back, then Clinton's division comes back
-keys("wayne", [K("10:30", (3400, 300), state="charge"), K("10:42", (3700, 420), state="firing", strength=975), K("10:55", (3700, 420), strength=960), K("11:05", (3700, 420), h=250, state="retreat"),
+keys("wayne", [K("10:30", (3400, 300), state="charge"), K("10:37", (3700, 420), state="firing", strength=975), K("10:55", (3700, 420), strength=960), K("11:05", (3700, 420), h=250, state="retreat"),
                K("11:25", (3100, 0)), K("11:40", (2700, -700), strength=955)])
 keys("grayson", [K("10:40", (3000, 100), state="firing"), K("11:00", (3000, 100), strength=590), K("11:08", (3000, 100), h=250, state="retreat")])
 keys("durkee", [K("10:45", (2900, -120), state="firing"), K("11:05", (2900, -120), strength=295), K("11:10", (2900, -120), h=250, state="retreat")])
 keys("oswald", [K("10:35", (2950, -20), state="firing"), K("11:00", (2950, -20), state="line"), K("11:05", (2950, -20), h=250, state="retreat")])
 keys("oswald4", [K("10:40", (2900, 220), state="firing"), K("11:00", (2900, 220), state="line"), K("11:05", (2900, 220), h=250, state="retreat")])
-keys("scott", [K("11:00", (2650, 350), h=220, state="retreat"), K("11:30", (2300, -500), strength=1420)])
+keys("scott", [K("11:42", (2650, 350), h=220, state="retreat"), K("11:52", (2300, -500), strength=1420)])
 keys("jackson", [K("11:20", (2400, 650), h=240, state="retreat"), K("11:50", (1600, -400), strength=245)])
-keys("maxwell", [K("11:15", (2600, -150), h=240, state="retreat"), K("11:45", (2000, -650), strength=990)])
+keys("maxwell", [K("11:47", (2600, -150), h=240, state="retreat"), K("11:57", (2000, -650), strength=990)])
 # the retreat to the Craig-Ker line, which is given up as soon as it is reached, then on to the hill east of the bridge
 # and the Point of Woods, where Washington meets Lee and the rearguard turns to fight
 def back(id, t_leave, t_ker, ker, t_on, t_stand, stand, h, **kw):
@@ -239,15 +239,15 @@ back("durkee", "11:11", "12:05", (1050, -700), "12:20", "12:42", (-300, -380), 1
 back("oswald4", "11:06", "11:55", (950, -520), "12:15", "12:35", (-240, -330), 100)
 back("oswald", "11:06", "11:50", (900, -450), "12:05", "12:55", (-650, 60), 150)
 back("wayne", "11:41", "12:00", (1150, -760), "12:22", "12:45", (-85, -560), 90)
-back("scott", "11:31", "12:10", (1000, -950), "12:30", "13:40", (-800, 300), 150)
+back("scott", "11:53", "12:14", (1000, -950), "12:30", "13:40", (-800, 300), 150)
 back("jackson", "11:51", "12:12", (950, -380), "12:28", "13:30", (-1300, 900), 150)
-back("maxwell", "11:46", "12:15", (1100, -880), "12:35", "13:35", (-1200, 800), 150)
+back("maxwell", "11:58", "12:17", (1100, -880), "12:35", "13:35", (-1200, 800), 150)
 # the rearguard fight, a quarter to one to half past: two battalions and four guns on the hill east of the bridge,
 # pushed back to the hedgerow; Wayne in the Point of Woods; Monckton killed; the last men over the bridge about half past one
 def stand(id, t_fire, hill, t_hedge, hedge, t_off, n1, n2, rear, t_rear):
     keys(id, [K(t_fire, hill, state="firing"), K(plus(t_fire, 15), hill, strength=n1), K(t_hedge, hedge, h=90, state="firing"), K(plus(t_hedge, 12), hedge, strength=n2),
               K(t_off, hedge, h=300, state="retreat")] + go(plus(t_off, 1), t_rear, [hedge, BRG, (-900, 300), rear], 150, moving="retreat"))
-stand("grayson", "12:45", (-200, -280), "13:05", (-560, -480), "13:28", 580, 570, (-1400, 950), "14:05")
+stand("grayson", "12:45", (-200, -280), "13:05", (-560, -480), "13:22", 580, 570, (-1400, 950), "14:05")
 stand("durkee", "12:47", (-300, -380), "13:08", (-640, -640), "13:29", 285, 275, (-1500, 850), "14:08")
 stand("oswald4", "12:45", (-240, -330), "13:04", (-520, -420), "13:25", 50, 45, (-1050, 420), "13:50")
 keys("wayne", [K("13:00", (-85, -560), state="firing"), K("13:12", (-85, -560), strength=935), K("13:24", (-85, -560), strength=915), K("13:32", (-85, -560), h=300, state="retreat")]
@@ -278,7 +278,7 @@ main_body("smallwood", "10:10", (-1620, 1370), "12:30", "13:02", (-1000, 850), R
 for id, t_in, halt, spot, h in (("woodford", "10:00", (-1700, 1450), (-1060, -1260), 40), ("duplessis", "10:04", (-1780, 1530), COMBS, 35)):
     keys(id, march(t_in, plus(t_in, 30), [EDGE_NW, ENG]) + march(plus(t_in, 35), plus(t_in, 85), road(ENG, TEN) + [halt]) + [K("13:40", halt, state="column")]
          + go("13:41", "15:00", [halt, TEN, (-1900, 400), (-2050, -400), (-1650, -900), (-1300, -1020), spot], h))
-keys("duplessis", [K("15:15", COMBS, state="firing"), K("16:30", COMBS, state="line"), K("24:00", COMBS)])
+keys("duplessis", [K("15:36", COMBS, state="firing"), K("16:30", COMBS, state="line"), K("24:00", COMBS)])
 keys("woodford", [K("24:00", (-1060, -1260))])
 # Steuben's four brigades wait at Englishtown and are ordered forward at six; they reach Tennent as the sun sets
 for id, t_in, spot, rear in (("paterson", "10:20", (-4000, 2450), (-1750, 1250)), ("md2", "10:25", (-4050, 2250), (-1900, 1150)),
@@ -289,11 +289,11 @@ for id, t_in, spot, rear in (("paterson", "10:20", (-4000, 2450), (-1750, 1250))
 keys("knox", [K("13:30", slot(RIDGE, RH, 0, -60), state="firing"), K("14:30", slot(RIDGE, RH, 0, -60), strength=145), K("15:30", slot(RIDGE, RH, 0, -60), state="line"), K("17:00", slot(RIDGE, RH, 0, -60), state="firing"),
               K("17:45", slot(RIDGE, RH, 0, -60), state="line"), K("24:00", slot(RIDGE, RH, 0, -60))])
 # Wayne over the bridge at a quarter to five with the 3rd Pennsylvania, against the grenadiers at the Parsonage; repulsed
-keys("pa3", [K("16:40", (-650, 420), state="column")] + go("16:41", "16:55", [(-650, 420), BRG, (-330, -300)], 120, moving="charge")
-     + [K("17:00", (-330, -300), state="firing"), K("17:06", (-330, -300), strength=420), K("17:10", (-330, -300), h=300, state="retreat", strength=408), K("17:20", (-420, -200), h=120, state="line"), K("24:00", (-420, -200))])
+keys("pa3", [K("16:46", (-650, 420), state="column")] + go("16:47", "16:55:30", [(-650, 420), BRG, (-330, -300)], 120, state="firing", moving="charge")
+     + [K("16:57:30", (-330, -300), strength=420), K("16:58:30", (-330, -300), h=300, state="retreat", strength=408), K("17:08", (-420, -200), h=120, state="line"), K("24:00", (-420, -200))])
 # Cilley's battalion works down from the left, along the brook, onto the 42nd in the Sutfin orchard; the 42nd gives way
 keys("cilley", [K("16:55", slot(RIDGE, RH, -700), state="column")] + go("16:56", "17:25", [slot(RIDGE, RH, -700), (100, 900), (350, 650), (150, 380)], 230, state="firing")
-     + [K("17:40", (150, 380), strength=345), K("17:50", (150, 380), state="charge"), K("18:00", (-100, 250), state="line", strength=340), K("24:00", (-100, 250))])
+     + [K("17:35", (150, 380), strength=345), K("17:38", (150, 380), state="charge"), K("17:48", (-100, 250), state="line", strength=340), K("24:00", (-100, 250))])
 # Poor's brigade probes the British right at seven and is halted by sunset
 keys("poor", [K("19:00", slot(RIDGE, RH, -450), state="column")] + go("19:01", "19:31", [slot(RIDGE, RH, -450), (0, 500), (300, 420)], 100) + [K("24:00", (300, 420))])
 for id in ("learned", "glover", "huntington", "irvine", "pa2", "clark", "smallwood"): hold(id, "24:00")
@@ -316,7 +316,7 @@ keys("rangers", [K("04:00", CAMP["rangers"], h=270, state="line"), K("06:40", CA
 keys("li1", [K("04:00", CAMP["li1"], h=270, state="line"), K("09:00", CAMP["li1"], state="column")] + go("09:01", "09:15", [CAMP["li1"], (3900, 300)], 270))
 keys("dragoons16", [K("04:00", CAMP["dragoons16"], h=270, state="line"), K("09:00", CAMP["dragoons16"], state="column")] + go("09:01", "09:15", [CAMP["dragoons16"], (4000, 650)], 270))
 # the clash: Wayne comes on, the dragoons charge and are shot back, the rear guard holds until the division returns
-keys("dragoons16", [K("10:35", (4000, 650), h=250, state="charge"), K("10:44", (3800, 500), strength=353), K("10:48", (3800, 500), h=70, state="retreat"), K("11:00", (4050, 700), h=250, state="line")])
+keys("dragoons16", [K("10:36", (4000, 650), h=250, state="charge"), K("10:37:30", (3800, 500), strength=353), K("10:38", (3800, 500), h=70, state="retreat"), K("11:00", (4050, 700), h=250, state="line")])
 keys("li1", [K("10:40", (3900, 300), state="firing"), K("11:00", (3900, 300), strength=720), K("11:10", (3900, 300), state="line")])
 keys("rangers", [K("10:40", P['clash_br'], state="firing"), K("11:00", P['clash_br'], strength=448), K("11:10", P['clash_br'], state="line")])
 # Clinton turns Cornwallis back between half past ten and half past eleven: Guards on the right and Grenadiers on the
@@ -355,7 +355,7 @@ keys("gren1", [K("13:00", (60, -340), state="firing"), K("13:10", (60, -340), st
 keys("gren2", [K("13:05", (0, -470), state="firing"), K("13:14", (0, -470), strength=720), K("13:16", (0, -470), state="charge"), K("13:26", (-430, -520), state="firing", strength=690), K("13:38", (-430, -520), h=290, state="line", strength=665)])
 # the artillery duel, half past one to half past three; Greene's guns on Combs Hill rake the hedgerow and the British
 # guns limber up; the right wing crosses the creek toward the Sutfin farm and the American left and is held there
-keys("ra", [K("13:30", (-380, -470), state="firing"), K("14:30", (-380, -470), strength=145), K("15:25", (-380, -470), strength=140), K("15:30", (-380, -470), h=100, state="retreat"), K("15:50", (250, -520), h=320, state="line")])
+keys("ra", [K("13:30", (-380, -470), state="firing"), K("14:30", (-380, -470), strength=145), K("15:25", (-380, -470), strength=140), K("15:40", (-380, -470), h=100, state="retreat"), K("16:00", (250, -520), h=320, state="line")])
 keys("li1", [K("13:38", (300, -300), state="column")] + go("13:39", "14:03", [(300, -300), (350, -150), (300, 150)], 300, state="firing") + [K("15:00", (300, 150), strength=715, state="line")])
 keys("rangers", [K("13:40", (500, -250), state="column")] + go("13:41", "14:05", [(500, -250), (550, -120), (520, 300)], 300, state="firing") + [K("15:00", (520, 300), strength=444, state="line")])
 keys("dragoons16", [K("14:10", (700, -300), state="column")] + go("14:11", "14:35", [(700, -300), (750, -150), (720, 100)], 300))
@@ -363,15 +363,15 @@ keys("bde3", [K("14:30", (600, -400), state="column")] + go("14:31", "14:55", [(
 keys("r42", [K("14:35", (500, -550), state="column")] + go("14:36", "15:05", [(500, -550), (100, -100), (-300, 120)], 330) + [K("15:20", (-300, 120), state="firing"), K("16:00", (-300, 120), strength=615), K("16:30", (-300, 120), state="line")])
 # Half past four: the 3rd Brigade withdraws and Washington orders an attack. Wayne is repulsed at the Parsonage; the
 # 42nd holds the Sutfin orchard against Cilley until about six, then gives way. By five the British are spent.
-keys("gren1", [K("16:55", (-350, -330), state="firing"), K("17:08", (-350, -330), strength=706), K("17:15", (-350, -330), state="line")])
-keys("gren2", [K("16:55", (-430, -520), state="firing"), K("17:08", (-430, -520), strength=657), K("17:15", (-430, -520), state="line")])
-keys("r42", [K("17:25", (-300, 120), state="firing"), K("17:45", (-300, 120), strength=599), K("17:50", (-300, 120), h=110, state="retreat")] + go("17:51", "18:15", [(-300, 120), (100, -120), (600, -250)], 270, moving="retreat"))
+keys("gren1", [K("16:54:30", (-350, -330), state="firing"), K("17:08", (-350, -330), strength=706), K("17:15", (-350, -330), state="line")])
+keys("gren2", [K("16:54:30", (-430, -520), state="firing"), K("17:08", (-430, -520), strength=657), K("17:15", (-430, -520), state="line")])
+keys("r42", [K("17:25", (-300, 120), state="firing"), K("17:35", (-300, 120), strength=599), K("17:38", (-300, 120), h=110, state="retreat")] + go("17:39", "18:03", [(-300, 120), (100, -120), (600, -250)], 270, moving="retreat"))
 # ---- the withdrawal east of the Middle Ravine at dusk, and the march for Middletown at eleven ----
 def dusk(id, t0, t1, spot, h=270):
     keys(id, [K(t0, last(id), state="column")] + go(plus(t0, 1), t1, [last(id), spot], h))
 dusk("bde3", "16:30", "17:00", (1200, -600)); dusk("li1", "16:35", "17:10", (1300, -250)); dusk("rangers", "16:40", "17:15", (1450, -150), 290); dusk("dragoons16", "16:45", "17:15", (1500, -400))
-dusk("gren1", "17:30", "18:10", (1150, -450)); dusk("gren2", "17:35", "18:15", (1200, -600)); dusk("guards1", "17:40", "18:20", (1100, -700)); dusk("guards2", "17:45", "18:25", (1150, -850))
-dusk("ra", "17:30", "18:00", (1250, -520)); dusk("bde4", "17:50", "18:30", (1350, -700)); dusk("bde5", "18:00", "18:30", (1550, -550)); dusk("r42", "18:16", "18:45", (1250, -300))
+dusk("gren1", "17:41", "18:10", (1150, -450)); dusk("gren2", "17:43", "18:15", (1200, -600)); dusk("guards1", "17:40", "18:20", (1100, -700)); dusk("guards2", "17:45", "18:25", (1150, -850))
+dusk("ra", "17:42", "18:05", (1250, -520)); dusk("bde4", "17:50", "18:30", (1350, -700)); dusk("bde5", "18:00", "18:30", (1550, -550)); dusk("r42", "18:16", "18:45", (1250, -300))
 # the rear guard at Ker's house; at eleven the division files off through the court house for Middletown
 NIGHT = [("hessians", "23:00"), ("bde5", "23:05"), ("bde4", "23:12"), ("bde3", "23:18"), ("r42", "23:22"), ("ra", "23:26"), ("guards2", "23:30"), ("guards1", "23:34"), ("gren2", "23:38"), ("gren1", "23:42"),
          ("dragoons16", "23:46"), ("rangers", "23:48"), ("li1", "23:50")]
@@ -438,8 +438,49 @@ NARRATION = {
     "In silence": "About eleven, Clinton filed his division off through the court house for Middletown, without a drum, and got his army and his train away. Lee demanded a court martial; he was found guilty upon all three charges, and suspended for a year.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. The dragoons' charge needs no take: the held hooves layer
+# plays it. Moved to the order the narrator tells them in, all reconstructed (see sources): the vanguard's arrival at the
+# bridge (08:14 to 08:18), the dragoons' charge (10:36 to 10:38) and Wayne's fire (10:37), Scott's and Maxwell's retreat
+# (11:42 to 12:17), Grayson leaving the hedgerow (13:22), du Plessis's guns opening (15:36) and the British guns' withdrawal
+# (15:40), the 3rd Pennsylvania's attack (16:46 to 17:08) and the grenadiers' fire (16:54:30), the 42nd giving way (17:35 to 17:38), Cilley's charge (17:38),
+# and the grenadiers and guns drawing back (17:41 to 17:43).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Lee's advance": [cue("left Englishtown", "06:01", "grayson", "column"), cue("filed after it", "06:16", "durkee", "column")],
+    "First shots at the bridge": [cue("fired upon", "08:00:05", "rangers", "firing", sound="the Rangers' scattered musketry on the militia", take="flintlock/scatter-3.m4a"),
+                                  cue("Grayson came up", "08:14", "grayson", "line"), cue("column halted", "08:20", "scott", "line"),
+                                  cue("go on", "08:46", "grayson", "column")],
+    "Over the East Morass": [cue("crossed the East Morass", "09:49:38", "wayne", "column")],
+    "The first clash": [cue("came out of the woods", "10:30", "oswald", "line"), cue("Wayne already engaged", "10:31", "wayne", "charge"),
+                        cue("dragoons charged", "10:36", "dragoons16", "charge"),
+                        cue("were shot back", "10:38", "dragoons16", "retreat", sound="the volley that shot the dragoons back", take="flintlock/volley-4.m4a"),
+                        cue("was turning", "10:40", "guards1", "column"), cue("bringing it back", "10:44", "guards2", "column")],
+    "The retreat over the ravines": [cue("came back down", "11:36", "guards1", "column"), cue("Scott drew off", "11:42", "scott", "retreat"),
+                                     cue("Maxwell after him", "11:47", "maxwell", "retreat"), cue("He fell back", "12:00", "wayne", "line"),
+                                     cue("gave up that line", "12:05", "oswald", "column")],
+    "Washington meets Lee": [cue("to hold the British", "12:47", "durkee", "firing"), cue("line formed", "12:50", "irvine", "line")],
+    "The hedgerow": [cue("fell back to a hedgerow", "13:08", "durkee", "firing"),
+                     cue("firing from the Point of Woods", "13:10", "wayne", "firing", sound="Wayne's men firing from the wood", take="flintlock/volley-5.m4a"),
+                     cue("grenadiers carried", "13:12", "gren1", "charge"), cue("leading the second battalion", "13:16", "gren2", "charge"),
+                     cue("last over the bridge", "13:30:50", "grayson", "retreat")],
+    "Perrine Hill: the artillery duel": [cue("fired upon each other", "13:50", "knox", "firing", sound="field guns firing across the valley", take="flintlock/gun-4.m4a"),
+                                         cue("tried the American left", "14:03", "li1", "firing")],
+    "Combs Hill": [cue("the guns raked", "15:36", "duplessis", "firing", sound="four field guns firing from the flank", take="flintlock/gun-5.m4a"),
+                   cue("British artillery withdrew", "15:40", "ra", "retreat")],
+    "Wayne at the Parsonage": [cue("ordered an attack", "16:47", "pa3", "charge"), cue("over the bridge", "16:53:45", "pa3", "charge"),
+                               cue("against the grenadiers", "16:54:30", "gren1", "firing"), cue("repulsed", "16:58:30", "pa3", "retreat")],
+    "The British withdrawal": [cue("upon the Forty-second", "17:25", "cilley", "firing"), cue("gave way", "17:38", "r42", "retreat"),
+                               cue("began to draw", "17:41", "gren1", "column")],
+    "In silence": [cue("filed his division off", "23:01", "hessians", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at, v, s, w in CHAPTERS]
+               at=at, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     hh = [n % 12 or 12 for n in (sec(e["t"]) // 3600, sec(e["t"]) // 3600 + 1)]
     assert "when" not in e or int(re.search(r"\d+", e["when"])[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

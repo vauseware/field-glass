@@ -9,7 +9,7 @@ library had, and it did not work. The sound is now built up as a mix, one layer 
 to each layer before the next one goes in. Where this section and the rest of the spec disagree, this
 section wins.
 
-- **Scripted sounds are the base layer (2026-12-10, ADR-0038; a pilot on Lexington and Concord, for Dave's review).**
+- **Scripted sounds are the base layer (2026-12-10, ADR-0038; accepted on the Lexington and Concord pilot, and added one war at a time).**
   A battle's `cues` may each name a sound and the library take that plays for it. The take plays once, as the narrator
   speaks the cue's words, heard from the cue's unit through the same ear as every other sound. In a battle with such
   cues the chance events of guns, ships and small arms do not play. The held layers, aircraft and mines still follow

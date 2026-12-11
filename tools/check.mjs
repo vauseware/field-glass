@@ -268,6 +268,8 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   cueErr([{ at: 'fired', t: '07:10' }, { at: 'came on', t: '07:12' }], 'event "One" cue "came on": cues go in the order their words are spoken');
   cueErr([{ at: 'came on', t: '07:12' }, { at: 'fired', t: '07:10' }], 'event "One" cue "fired": its time is before the cue ahead of it, so the clock cannot follow the voice');
   cueErr([{ at: 'fired', t: '08:10' }], 'event "One" cue "fired": its time is outside the chapter');
+  cueErr([{ at: 'came on', t: '07:00' }]); // a cue with no take may stand on the chapter's start
+  cueErr([{ at: 'came on', t: '07:00', sound: 'a volley', take: 'flintlock/volley-4.m4a' }], 'event "One" cue "came on": a cue with a take must come after the chapter\'s start, or it sounds between two lines');
   cueErr([{ at: 'fired' }], 'event "One" cue "fired": needs a time (t), a sound, or both');
   cueErr([{ at: 'fired', take: 'flintlock/volley-4.m4a' }], 'event "One" cue "fired": needs a time (t), a sound, or both', 'event "One" cue "fired": a take needs the sound it stands for');
   cueErr([{ at: 'fired', sound: 'a volley', take: 'volley-4' }], 'event "One" cue "fired": take must be "<era or common>/<file>.m4a"');

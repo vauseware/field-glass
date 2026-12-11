@@ -388,7 +388,7 @@
      "strength": 196
     },
     {
-     "t": "15:08",
+     "t": "15:08:30",
      "x": -91,
      "y": -215,
      "h": 141,
@@ -396,26 +396,31 @@
      "strength": 192
     },
     {
-     "t": "15:11",
+     "t": "15:09:30",
      "x": -34,
      "y": -285
     },
     {
-     "t": "15:13",
+     "t": "15:09:40",
      "x": -34,
      "y": -285,
      "h": 321,
      "state": "skirmish"
     },
     {
-     "t": "15:17",
+     "t": "15:10:40",
+     "x": -34,
+     "y": -285
+    },
+    {
+     "t": "15:14:30",
      "x": -91,
      "y": -215,
      "state": "firing",
      "strength": 186
     },
     {
-     "t": "15:30",
+     "t": "15:29:40",
      "x": -91,
      "y": -215,
      "h": 141,
@@ -423,13 +428,13 @@
      "strength": 180
     },
     {
-     "t": "15:33",
+     "t": "15:31:05",
      "x": -36,
      "y": -298,
      "strength": 176
     },
     {
-     "t": "15:35",
+     "t": "15:31:20",
      "x": -36,
      "y": -298,
      "h": 321,
@@ -443,13 +448,13 @@
      "strength": 175
     },
     {
-     "t": "15:46",
+     "t": "15:45",
      "x": -91,
      "y": -215,
      "state": "charge"
     },
     {
-     "t": "15:50",
+     "t": "15:46:30",
      "x": -179,
      "y": -170,
      "state": "firing",
@@ -515,7 +520,7 @@
      "strength": 118
     },
     {
-     "t": "15:18",
+     "t": "15:18:15",
      "x": -234,
      "y": -70,
      "h": 321,
@@ -523,32 +528,37 @@
      "strength": 115
     },
     {
-     "t": "15:21",
+     "t": "15:19:30",
      "x": -290,
      "y": 0
     },
     {
-     "t": "15:23",
+     "t": "15:19:45",
      "x": -290,
      "y": 0,
      "h": 141,
      "state": "skirmish"
     },
     {
-     "t": "15:27",
+     "t": "15:20",
+     "x": -290,
+     "y": 0
+    },
+    {
+     "t": "15:23",
      "x": -234,
      "y": -70,
      "state": "firing",
      "strength": 112
     },
     {
-     "t": "15:46",
+     "t": "15:45",
      "x": -234,
      "y": -70,
      "state": "charge"
     },
     {
-     "t": "15:50",
+     "t": "15:46:30",
      "x": -189,
      "y": -142,
      "state": "firing",
@@ -619,7 +629,7 @@
      "state": "firing"
     },
     {
-     "t": "15:46",
+     "t": "15:47",
      "x": 78,
      "y": -74,
      "state": "charge",
@@ -752,12 +762,12 @@
      "y": -620
     },
     {
-     "t": "15:14",
+     "t": "15:16",
      "x": 280,
      "y": -380
     },
     {
-     "t": "15:22",
+     "t": "15:24",
      "x": 243,
      "y": 72,
      "h": 300,
@@ -981,19 +991,19 @@
      "y": 200
     },
     {
-     "t": "15:14",
+     "t": "15:16",
      "x": -100,
      "y": 240
     },
     {
-     "t": "15:20",
+     "t": "15:24",
      "x": 90,
      "y": 165,
      "h": 141,
      "state": "firing"
     },
     {
-     "t": "15:50",
+     "t": "15:49:45",
      "x": 90,
      "y": 165,
      "state": "charge",
@@ -1059,12 +1069,12 @@
      "y": 290
     },
     {
-     "t": "15:14",
+     "t": "15:16",
      "x": 100,
      "y": 310
     },
     {
-     "t": "15:20",
+     "t": "15:24",
      "x": 239,
      "y": 172,
      "h": 231,
@@ -1252,7 +1262,7 @@
      "strength": 80
     },
     {
-     "t": "15:40",
+     "t": "15:45",
      "x": -146,
      "y": -131,
      "h": 51,
@@ -1268,7 +1278,7 @@
      "strength": 60
     },
     {
-     "t": "16:00",
+     "t": "15:59",
      "x": 80,
      "y": 51,
      "state": "surrender",
@@ -1310,7 +1320,7 @@
      "state": "firing"
     },
     {
-     "t": "15:40",
+     "t": "15:43",
      "x": -72,
      "y": -79,
      "h": 51,
@@ -1589,7 +1599,7 @@
      "state": "line"
     },
     {
-     "t": "15:22",
+     "t": "15:26",
      "x": 171,
      "y": 97,
      "state": "firing"
@@ -1668,27 +1678,27 @@
    "strength": 10,
    "keys": [
     {
-     "t": "15:49",
+     "t": "15:51",
      "x": 80,
      "y": 51,
      "h": 51,
      "state": "hidden"
     },
     {
-     "t": "15:50",
+     "t": "15:52",
      "x": 80,
      "y": 51,
      "state": "charge"
     },
     {
-     "t": "15:52",
+     "t": "15:53",
      "x": 157,
      "y": 84,
      "state": "rout",
      "strength": 3
     },
     {
-     "t": "15:54",
+     "t": "15:55",
      "x": 157,
      "y": 84,
      "state": "hidden"
@@ -1706,7 +1716,20 @@
     -450,
     60
    ],
-   "view": 1400
+   "view": 1400,
+   "cues": [
+    {
+     "at": "Nine hundred picked horsemen",
+     "sound": "nine hundred horsemen riding in",
+     "take": "common/hooves-3.m4a"
+    },
+    {
+     "at": "halted a quarter",
+     "t": "14:58",
+     "unit": "campbell",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "15:00",
@@ -1717,7 +1740,31 @@
     -230,
     -180
    ],
-   "view": 700
+   "view": 700,
+   "cues": [
+    {
+     "at": "Loyalist pickets fired",
+     "t": "15:00:05",
+     "unit": "picket",
+     "state": "firing",
+     "sound": "the pickets' scattered shots",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "opened upon the narrow",
+     "t": "15:04",
+     "unit": "campbell",
+     "state": "firing",
+     "sound": "rifles opening on the south-west end",
+     "take": "flintlock/volley-5.m4a"
+    },
+    {
+     "at": "wings ran to circle",
+     "t": "15:05",
+     "unit": "sevier",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "15:06",
@@ -1728,7 +1775,33 @@
     -170,
     -230
    ],
-   "view": 550
+   "view": 550,
+   "cues": [
+    {
+     "at": "DePeyster's Provincials came down",
+     "t": "15:06",
+     "unit": "volunteers",
+     "state": "charge"
+    },
+    {
+     "at": "gave way to the foot",
+     "t": "15:08:30",
+     "unit": "campbell",
+     "state": "retreat"
+    },
+    {
+     "at": "re-formed among the trees",
+     "t": "15:09:40",
+     "unit": "campbell",
+     "state": "skirmish"
+    },
+    {
+     "at": "climbed again",
+     "t": "15:10:40",
+     "unit": "campbell",
+     "state": "skirmish"
+    }
+   ]
   },
   {
    "t": "15:16",
@@ -1739,7 +1812,27 @@
     -240,
     -100
    ],
-   "view": 550
+   "view": 550,
+   "cues": [
+    {
+     "at": "second charge came down",
+     "t": "15:16",
+     "unit": "volunteers",
+     "state": "charge"
+    },
+    {
+     "at": "fell back before it",
+     "t": "15:18:15",
+     "unit": "shelby",
+     "state": "retreat"
+    },
+    {
+     "at": "bayonets turned about",
+     "t": "15:20",
+     "unit": "volunteers",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "15:22",
@@ -1750,7 +1843,31 @@
     80,
     70
    ],
-   "view": 900
+   "view": 900,
+   "cues": [
+    {
+     "at": "came up at the north-east",
+     "t": "15:24",
+     "unit": "cleveland",
+     "state": "firing"
+    },
+    {
+     "at": "Chronicle fell",
+     "t": "15:25",
+     "unit": "hambright",
+     "state": "firing",
+     "sound": "a shot that killed Chronicle",
+     "take": "flintlock/scatter-1.m4a"
+    },
+    {
+     "at": "fire was now general",
+     "t": "15:26",
+     "unit": "ninetysix",
+     "state": "firing",
+     "sound": "fire all round the mountain",
+     "take": "flintlock/volley-6.m4a"
+    }
+   ]
   },
   {
    "t": "15:28",
@@ -1761,7 +1878,33 @@
     -170,
     -230
    ],
-   "view": 550
+   "view": 550,
+   "cues": [
+    {
+     "at": "last charge drove",
+     "t": "15:28",
+     "unit": "volunteers",
+     "state": "charge"
+    },
+    {
+     "at": "something close to a rout",
+     "t": "15:29:40",
+     "unit": "campbell",
+     "state": "rout"
+    },
+    {
+     "at": "Campbell rallied them",
+     "t": "15:31:20",
+     "unit": "campbell",
+     "state": "skirmish"
+    },
+    {
+     "at": "drew the Provincials back",
+     "t": "15:32",
+     "unit": "volunteers",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "15:40",
@@ -1772,7 +1915,23 @@
     -60,
     -70
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "the Loyalists overshot",
+     "t": "15:40:05",
+     "unit": "volunteers",
+     "state": "firing",
+     "sound": "a volley fired high from the crest",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "Mills' North Carolinians",
+     "t": "15:43",
+     "unit": "mills",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "15:46",
@@ -1783,7 +1942,33 @@
     -120,
     -120
    ],
-   "view": 600
+   "view": 600,
+   "cues": [
+    {
+     "at": "gained the south-west summit",
+     "t": "15:46:30",
+     "unit": "campbell",
+     "state": "firing"
+    },
+    {
+     "at": "right wing came over",
+     "t": "15:47",
+     "unit": "sevier",
+     "state": "charge"
+    },
+    {
+     "at": "drove the Loyalists north-east",
+     "t": "15:48",
+     "unit": "green",
+     "state": "retreat"
+    },
+    {
+     "at": "into Cleveland's men",
+     "t": "15:49:45",
+     "unit": "cleveland",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "15:51",
@@ -1794,7 +1979,23 @@
     157,
     84
    ],
-   "view": 450
+   "view": 450,
+   "cues": [
+    {
+     "at": "tried to cut his way",
+     "t": "15:52",
+     "unit": "ferguson",
+     "state": "charge"
+    },
+    {
+     "at": "struck by six balls",
+     "t": "15:53",
+     "unit": "ferguson",
+     "state": "rout",
+     "sound": "six rifles or more at once",
+     "take": "flintlock/volley-7.m4a"
+    }
+   ]
   },
   {
    "t": "15:56",
@@ -1805,7 +2006,21 @@
     110,
     80
    ],
-   "view": 450
+   "view": 450,
+   "cues": [
+    {
+     "at": "crowded among their wagons",
+     "t": "15:56",
+     "unit": "plummer",
+     "state": "line"
+    },
+    {
+     "at": "DePeyster raised a white handkerchief",
+     "t": "15:59",
+     "unit": "volunteers",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "16:00",
@@ -1816,7 +2031,25 @@
     110,
     80
    ],
-   "view": 450
+   "view": 450,
+   "cues": [
+    {
+     "at": "the firing did not cease",
+     "sound": "firing that goes on after the flag",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "Williams fell mortally",
+     "sound": "the shot that hit Williams",
+     "take": "flintlock/scatter-2.m4a"
+    },
+    {
+     "at": "a second flag",
+     "t": "16:06",
+     "unit": "campbell",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "16:08",

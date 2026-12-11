@@ -30,22 +30,22 @@ def patriot(id, short, name, cmd, n, path, **extra):
     unit(id, short, "patriot", name, cmd, "riflemen", n, [K("14:50", (-900, 230), h=120, state="column"), K("14:58", F0)] + path, loose=True, **extra)
 END = lambda p, n: [K("16:05", p, strength=n), K("16:06", p, state="line"), K("16:15", p)]
 patriot("campbell", "Campbell", "Washington County, Virginia, militia", "Col. William Campbell", 200, [
-    K("15:00", F0, state="column"), K("15:04", (-330, -230), state="firing"), K("15:06", R(80, 100), strength=196), K("15:08", R(80, 100), h=141, state="retreat", strength=192),
-    K("15:11", R(80, 190)), K("15:13", R(80, 190), h=SE, state="skirmish"), K("15:17", R(80, 100), state="firing", strength=186), K("15:30", R(80, 100), h=141, state="rout", strength=180),
-    K("15:33", R(70, 200), strength=176), K("15:35", R(70, 200), h=SE, state="skirmish"), K("15:40", R(80, 100), state="firing", strength=175), K("15:46", R(80, 100), state="charge"),
-    K("15:50", R(40, 15), state="firing", strength=172)] + END(R(40, 15), 170))
+    K("15:00", F0, state="column"), K("15:04", (-330, -230), state="firing"), K("15:06", R(80, 100), strength=196), K("15:08:30", R(80, 100), h=141, state="retreat", strength=192),
+    K("15:09:30", R(80, 190)), K("15:09:40", R(80, 190), h=SE, state="skirmish"), K("15:10:40", R(80, 190)), K("15:14:30", R(80, 100), state="firing", strength=186),
+    K("15:29:40", R(80, 100), h=141, state="rout", strength=180), K("15:31:05", R(70, 200), strength=176), K("15:31:20", R(70, 200), h=SE, state="skirmish"),
+    K("15:40", R(80, 100), state="firing", strength=175), K("15:45", R(80, 100), state="charge"), K("15:46:30", R(40, 15), state="firing", strength=172)] + END(R(40, 15), 170))
 patriot("shelby", "Shelby", "Sullivan County militia", "Col. Isaac Shelby", 120, [
-    K("15:00", F0, state="column"), K("15:04", (-330, -60), state="firing"), K("15:06", R(60, -100), strength=118), K("15:18", R(60, -100), h=321, state="retreat", strength=115),
-    K("15:21", R(60, -190)), K("15:23", R(60, -190), h=NW, state="skirmish"), K("15:27", R(60, -100), state="firing", strength=112), K("15:46", R(60, -100), state="charge"),
-    K("15:50", R(50, -15), state="firing", strength=110)] + END(R(50, -15), 108))
+    K("15:00", F0, state="column"), K("15:04", (-330, -60), state="firing"), K("15:06", R(60, -100), strength=118), K("15:18:15", R(60, -100), h=321, state="retreat", strength=115),
+    K("15:19:30", R(60, -190)), K("15:19:45", R(60, -190), h=NW, state="skirmish"), K("15:20", R(60, -190)), K("15:23", R(60, -100), state="firing", strength=112),
+    K("15:45", R(60, -100), state="charge"), K("15:46:30", R(50, -15), state="firing", strength=110)] + END(R(50, -15), 108))
 patriot("sevier", "Sevier", "Washington County, North Carolina, militia", "Lt. Col. John Sevier", 120, [
-    K("15:00", F0, state="column"), K("15:05", (-420, -230)), K("15:09", (-150, -340)), K("15:14", R(300, 100), h=SE, state="firing"), K("15:46", R(300, 100), state="charge", strength=115),
+    K("15:00", F0, state="column"), K("15:05", (-420, -230)), K("15:09", (-150, -340)), K("15:14", R(300, 100), h=SE, state="firing"), K("15:47", R(300, 100), state="charge", strength=115),
     K("15:52", R(220, 15), state="firing", strength=113)] + END(R(220, 15), 112))
 patriot("mcdowell", "McDowell", "Burke County militia", "Maj. Joseph McDowell", 90, [
     K("15:00", F0, state="column"), K("15:06", (-420, -250)), K("15:10", (-100, -390)), K("15:16", R(430, 100), h=SE, state="firing"), K("15:48", R(430, 100), state="charge", strength=87),
     K("15:54", R(360, 20), state="firing", strength=86)] + END(R(360, 20), 85))
 unit("winston", "Winston", "patriot", "Surry County militia (part of Cleveland's regiment), sent round to the enemy's right", "Maj. Joseph Winston", "riflemen", 60, [
-    K("14:50", (-900, -450), h=100, state="column"), K("15:05", (-200, -620)), K("15:14", (280, -380)), K("15:22", R(520, 60), h=300, state="firing"), K("15:50", R(520, 60), state="charge", strength=59),
+    K("14:50", (-900, -450), h=100, state="column"), K("15:05", (-200, -620)), K("15:16", (280, -380)), K("15:24", R(520, 60), h=300, state="firing"), K("15:50", R(520, 60), state="charge", strength=59),
     K("15:56", R(470, 30), state="firing")] + END(R(470, 30), 58), loose=True)
 patriot("williams", "Williams", "Little River District, South Carolina, with Brandon's, Hammond's and Candler's men", "Col. James Williams", 60, [
     K("15:00", F0, state="column"), K("15:04", (-330, 40)), K("15:08", R(190, -100), h=NW, state="firing"), K("15:46", R(190, -100), state="charge", strength=58),
@@ -54,10 +54,10 @@ patriot("lacey", "Lacey", "Sumter's brigade: New Acquisition and Turkey Creek re
     K("15:00", F0, state="column"), K("15:05", (-300, 100)), K("15:11", R(320, -100), h=NW, state="firing"), K("15:48", R(320, -100), state="charge", strength=97),
     K("15:54", R(300, -20), state="firing", strength=96)] + END(R(300, -20), 96))
 patriot("cleveland", "Cleveland", "Wilkes County militia", "Col. Benjamin Cleveland", 110, [
-    K("15:00", F0, state="column"), K("15:06", (-250, 200)), K("15:14", (-100, 240)), K("15:20", R(460, -100), h=NW, state="firing"), K("15:50", R(460, -100), state="charge", strength=106),
+    K("15:00", F0, state="column"), K("15:06", (-250, 200)), K("15:16", (-100, 240)), K("15:24", R(460, -100), h=NW, state="firing"), K("15:49:45", R(460, -100), state="charge", strength=106),
     K("15:56", R(440, -30), state="firing", strength=105)] + END(R(440, -30), 104))
 patriot("hambright", "Hambright & Chronicle", "Lincoln County 'South Fork' men", "Lt. Col. Frederick Hambright and Maj. William Chronicle", 50, [
-    K("15:00", F0, state="column"), K("15:07", (-200, 290)), K("15:14", (100, 310)), K("15:20", R(580, -20), h=SW, state="firing"), K("15:25", R(580, -20), strength=46),
+    K("15:00", F0, state="column"), K("15:07", (-200, 290)), K("15:16", (100, 310)), K("15:24", R(580, -20), h=SW, state="firing"), K("15:25", R(580, -20), strength=46),
     K("15:52", R(580, -20), state="charge"), K("15:57", R(520, 0), state="firing")] + END(R(520, 0), 46))
 
 # ---------------- Loyalists: Provincials and militia along the bare crest, compressed to the north-east end ----------------
@@ -69,21 +69,21 @@ loyal("volunteers", "American Volunteers", "American Volunteers: Provincials of 
     K("14:50", av, h=SW, state="line"), K("15:03", av, state="firing"), K("15:06", av, h=141, state="charge"), K("15:09", R(70, 75), strength=96), K("15:10", R(70, 75), h=321, state="retreat"),
     K("15:13", av, h=SW, state="firing"), K("15:16", av, h=321, state="charge"), K("15:19", R(60, -75), strength=92), K("15:20", R(60, -75), h=141, state="retreat"), K("15:23", av, h=SW, state="firing"),
     K("15:28", av, h=141, state="charge", strength=88), K("15:31", R(60, 85), strength=84), K("15:32", R(60, 85), h=321, state="retreat"), K("15:36", R(90, 0), h=SW, state="firing", strength=80),
-    K("15:40", R(90, 0), h=NE, state="retreat", strength=75), K("15:50", R(380, 0), h=SW, state="firing", strength=60), K("16:00", R(380, 0), state="surrender", strength=55), K("16:05", R(380, 0), strength=50), K("16:15", R(380, 0))])
+    K("15:45", R(90, 0), h=NE, state="retreat", strength=75), K("15:50", R(380, 0), h=SW, state="firing", strength=60), K("15:59", R(380, 0), state="surrender", strength=55), K("16:05", R(380, 0), strength=50), K("16:15", R(380, 0))])
 def militia(id, short, name, cmd, n, s, h, t_fire, t_back, pocket, losses):
     a, b, c = losses
     loyal(id, short, name, cmd, "militia", n, [K("14:50", R(s, 0), h=h, state="line"), K(t_fire, R(s, 0), state="firing"), K(t_back, R(s, 0), h=NE, state="retreat", strength=n - a),
           K(pocket[0], R(*pocket[1]), h=h, state="line"), K("16:00", R(*pocket[1]), state="surrender", strength=n - a - b), K("16:05", R(*pocket[1]), strength=n - a - b - c), K("16:15", R(*pocket[1]))])
-militia("mills", "Mills", "Tryon County Loyalist militia, North Carolina", "Col. Ambrose Mills", 250, 180, SE, "15:05", "15:40", ("15:48", (400, 10)), (40, 30, 10))
+militia("mills", "Mills", "Tryon County Loyalist militia, North Carolina", "Col. Ambrose Mills", 250, 180, SE, "15:05", "15:43", ("15:48", (400, 10)), (40, 30, 10))
 militia("husbands", "Husbands", "Burke County Loyalist militia, North Carolina", "Col. Vezey Husbands", 100, 260, NW, "15:08", "15:44", ("15:50", (400, -15)), (20, 10, 5))
 militia("green", "Green", "Rutherford County Loyalist militia, North Carolina", "Maj. William Green", 100, 320, SE, "15:16", "15:48", ("15:54", (415, 0)), (15, 10, 5))
 militia("plummer", "Plummer", "Fair Forest Loyalist militia, South Carolina", "Maj. Daniel Plummer", 150, 390, NW, "15:20", "15:52", ("15:56", (430, 12)), (25, 15, 10))
 militia("spartan", "Spartan Loyalists", "Spartan District Loyalist militia, South Carolina", "", 100, 440, SE, "15:22", "15:54", ("15:57", (430, -12)), (15, 10, 5))
-militia("ninetysix", "Ninety Six Loyalists", "Ninety Six District Loyalist militia (Little River, Long Cane, Stevens Creek, Dutch Fork)", "", 100, 480, NE, "15:22", "15:55", ("15:58", (445, 0)), (15, 5, 5))
+militia("ninetysix", "Ninety Six Loyalists", "Ninety Six District Loyalist militia (Little River, Long Cane, Stevens Creek, Dutch Fork)", "", 100, 480, NE, "15:26", "15:55", ("15:58", (445, 0)), (15, 5, 5))
 loyal("wagons", "Wagons", "Seventeen baggage wagons and their drivers, drawn across the north-east end", "", "infantry", 10, [
     K("14:50", R(500, -25), h=NE, state="column"), K("16:00", R(500, -25), state="surrender"), K("16:15", R(500, -25))])
 loyal("ferguson", "Ferguson", "Ferguson with two Loyalist officers and his mounted men, trying to cut through", "Maj. Patrick Ferguson", "cavalry", 10, [
-    K("15:49", R(380, 0), h=NE, state="hidden"), K("15:50", R(380, 0), state="charge"), K("15:52", (157, 84), state="rout", strength=3), K("15:54", (157, 84), state="hidden")])
+    K("15:51", R(380, 0), h=NE, state="hidden"), K("15:52", R(380, 0), state="charge"), K("15:53", (157, 84), state="rout", strength=3), K("15:55", (157, 84), state="hidden")])
 
 ROAD = [(-900, 250), (-650, 180), (-400, 260), (-150, 300), (100, 290), (240, 250), (400, 120), (520, -80), (620, -350), (760, -900)]
 events = [
@@ -123,6 +123,44 @@ NARRATION = {
     "An hour and five minutes": "In an hour and five minutes, Ferguson's force was killed, wounded or taken, and not one man escaped. Here the march of Cornwallis into North Carolina was stopped.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. Moved to the narrator's order, all reconstructed (see
+# sources): Campbell's and Shelby's repulses and climbs (15:08-15:23, 15:29-15:31) and their last charge (15:45),
+# Cleveland's, Winston's and Hambright's arrival (15:24), the Ninety Six men's fire (15:26), Mills' break (15:43), the
+# Provincials' retreat (15:45), Sevier's and Cleveland's charges (15:47, 15:49:45), Ferguson's ride (15:51-15:55) and
+# DePeyster's flag (15:59).
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The Overmountain men arrive": [cue("Nine hundred picked horsemen", sound="nine hundred horsemen riding in", take="common/hooves-3.m4a"),
+                                    cue("halted a quarter", "14:58", "campbell", "column")],
+    "Here they are, my brave boys": [cue("Loyalist pickets fired", "15:00:05", "picket", "firing", sound="the pickets' scattered shots", take="flintlock/scatter-3.m4a"),
+                                     cue("opened upon the narrow", "15:04", "campbell", "firing", sound="rifles opening on the south-west end", take="flintlock/volley-5.m4a"),
+                                     cue("wings ran to circle", "15:05", "sevier", "column")],
+    "The bayonet": [cue("DePeyster's Provincials came down", "15:06", "volunteers", "charge"), cue("gave way to the foot", "15:08:30", "campbell", "retreat"),
+                    cue("re-formed among the trees", "15:09:40", "campbell", "skirmish"), cue("climbed again", "15:10:40", "campbell", "skirmish")],
+    "Shelby's turn": [cue("second charge came down", "15:16", "volunteers", "charge"), cue("fell back before it", "15:18:15", "shelby", "retreat"),
+                      cue("bayonets turned about", "15:20", "volunteers", "retreat")],
+    "The noose closes": [cue("came up at the north-east", "15:24", "cleveland", "firing"),
+                         cue("Chronicle fell", "15:25", "hambright", "firing", sound="a shot that killed Chronicle", take="flintlock/scatter-1.m4a"),
+                         cue("fire was now general", "15:26", "ninetysix", "firing", sound="fire all round the mountain", take="flintlock/volley-6.m4a")],
+    "The third charge": [cue("last charge drove", "15:28", "volunteers", "charge"), cue("something close to a rout", "15:29:40", "campbell", "rout"),
+                         cue("Campbell rallied them", "15:31:20", "campbell", "skirmish"), cue("drew the Provincials back", "15:32", "volunteers", "retreat")],
+    "Downhill fire": [cue("the Loyalists overshot", "15:40:05", "volunteers", "firing", sound="a volley fired high from the crest", take="flintlock/volley-4.m4a"),
+                      cue("Mills' North Carolinians", "15:43", "mills", "retreat")],
+    "The summit taken": [cue("gained the south-west summit", "15:46:30", "campbell", "firing"), cue("right wing came over", "15:47", "sevier", "charge"),
+                         cue("drove the Loyalists north-east", "15:48", "green", "retreat"), cue("into Cleveland's men", "15:49:45", "cleveland", "charge")],
+    "Ferguson falls": [cue("tried to cut his way", "15:52", "ferguson", "charge"),
+                       cue("struck by six balls", "15:53", "ferguson", "rout", sound="six rifles or more at once", take="flintlock/volley-7.m4a")],
+    "Sixty yards by forty": [cue("crowded among their wagons", "15:56", "plummer", "line"), cue("DePeyster raised a white handkerchief", "15:59", "volunteers", "surrender")],
+    "Buford's play": [cue("the firing did not cease", sound="firing that goes on after the flag", take="flintlock/scatter-3.m4a"),
+                      cue("Williams fell mortally", sound="the shot that hit Williams", take="flintlock/scatter-2.m4a"),
+                      cue("a second flag", "16:06", "campbell", "line")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 crest_poly = [R(s, w) for s, w in [(-50, 15), (0, 25), (100, 30), (250, 30), (350, 45), (450, 55), (520, 40), (570, 15)]] + [R(s, -w) for s, w in [(570, 15), (520, 40), (450, 55), (350, 45), (250, 30), (100, 30), (0, 25), (-50, 15)]]
 battle = dict(
     id="kings-mountain", name="Battle of Kings Mountain", date="1780-10-07", dateText="7 October 1780", place="Kings Mountain, South Carolina",
@@ -140,7 +178,7 @@ battle = dict(
               dict(name="Chronicle fell", at=[260, 190]), dict(name="Hoover monument", at=[-411, -130]), dict(name="Visitor Center", at=[354, -140]),
               dict(name="horses left here", at=[-650, 150]), dict(name="Ferguson's camp and wagons", at=[118, 126])],
     units=units,
-    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v, **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v in events],
     outcome={"result": "Patriot victory", "losses": [["patriot", "28 killed, 62 wounded."], ["loyalist", "157 killed, 163 wounded, nearly 700 prisoners. Ferguson killed; no one escaped."]], "note": "The Patriot colonels' report gave 225 Loyalists killed and 716 prisoners."},
     sources=[
         "Lyman C. Draper, <i>King's Mountain and Its Heroes</i> (1881): column order, regimental strengths (910 men), the three bayonet charges, Ferguson's death.",
