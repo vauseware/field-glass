@@ -9598,7 +9598,7 @@
    ],
    "rate": 12,
    "spread": 500,
-   "from": "1918-06-09 04:00",
+   "from": "1918-06-09 00:00",
    "until": "1918-06-10 04:30"
   },
   {
@@ -9609,7 +9609,7 @@
    ],
    "rate": 12,
    "spread": 500,
-   "from": "1918-06-09 04:00",
+   "from": "1918-06-09 00:00",
    "until": "1918-06-10 04:30"
   },
   {
@@ -9620,7 +9620,7 @@
    ],
    "rate": 12,
    "spread": 500,
-   "from": "1918-06-09 04:00",
+   "from": "1918-06-09 00:00",
    "until": "1918-06-10 04:30"
   },
   {
@@ -9631,7 +9631,7 @@
    ],
    "rate": 12,
    "spread": 500,
-   "from": "1918-06-09 04:00",
+   "from": "1918-06-09 00:00",
    "until": "1918-06-10 04:30"
   },
   {
@@ -9642,7 +9642,7 @@
    ],
    "rate": 12,
    "spread": 500,
-   "from": "1918-06-09 04:00",
+   "from": "1918-06-09 00:00",
    "until": "1918-06-10 04:30"
   },
   {
@@ -9774,7 +9774,7 @@
    ],
    "rate": 20,
    "spread": 400,
-   "from": "1918-06-11 05:57",
+   "from": "1918-06-11 06:00",
    "until": "1918-06-11 06:15"
   },
   {
@@ -9975,20 +9975,20 @@
      "strength": 244
     },
     {
-     "t": "1918-06-03 15:59",
+     "t": "1918-06-03 16:09",
      "x": -3200,
      "y": 200,
      "strength": 244
     },
     {
-     "t": "1918-06-03 16:00",
+     "t": "1918-06-03 16:10",
      "x": -3200,
      "y": 200,
      "state": "firing",
      "strength": 244
     },
     {
-     "t": "1918-06-03 16:12",
+     "t": "1918-06-03 16:20",
      "x": -3200,
      "y": 200,
      "state": "line",
@@ -10307,62 +10307,62 @@
      "strength": 227
     },
     {
-     "t": "1918-06-06 06:59",
+     "t": "1918-06-06 07:05",
      "x": -600,
      "y": 980,
-     "strength": 182
+     "strength": 180
     },
     {
-     "t": "1918-06-06 07:00",
+     "t": "1918-06-06 07:06",
      "x": -600,
      "y": 980,
      "h": 0,
      "state": "charge",
-     "strength": 182
+     "strength": 180
     },
     {
-     "t": "1918-06-06 07:09:41",
+     "t": "1918-06-06 07:15:18",
      "x": -600,
      "y": 1250,
      "h": 339,
-     "strength": 179
+     "strength": 177
     },
     {
-     "t": "1918-06-06 07:25",
+     "t": "1918-06-06 07:30",
      "x": -750,
      "y": 1650,
      "h": 339,
      "state": "firing",
-     "strength": 174
+     "strength": 172
     },
     {
-     "t": "1918-06-06 07:59",
+     "t": "1918-06-06 07:39",
      "x": -750,
      "y": 1650,
-     "strength": 163
+     "strength": 169
     },
     {
-     "t": "1918-06-06 08:00",
+     "t": "1918-06-06 07:40",
      "x": -750,
      "y": 1650,
      "h": 159,
      "state": "retreat",
-     "strength": 163
+     "strength": 169
     },
     {
-     "t": "1918-06-06 08:27:47",
+     "t": "1918-06-06 08:07:47",
      "x": -600,
      "y": 1250,
      "h": 155,
-     "strength": 154
+     "strength": 160
     },
     {
-     "t": "1918-06-06 08:40",
+     "t": "1918-06-06 08:20",
      "x": -520,
      "y": 1080,
      "h": 0,
      "state": "line",
-     "strength": 150
+     "strength": 156
     },
     {
      "t": "1918-06-06 09:34",
@@ -10511,20 +10511,20 @@
      "strength": 244
     },
     {
-     "t": "1918-06-03 15:59",
+     "t": "1918-06-03 16:09",
      "x": -2750,
      "y": 450,
      "strength": 244
     },
     {
-     "t": "1918-06-03 16:00",
+     "t": "1918-06-03 16:10",
      "x": -2750,
      "y": 450,
      "state": "firing",
      "strength": 244
     },
     {
-     "t": "1918-06-03 16:15",
+     "t": "1918-06-03 16:22",
      "x": -2750,
      "y": 450,
      "state": "line",
@@ -10894,20 +10894,20 @@
      "strength": 750
     },
     {
-     "t": "1918-06-03 15:57",
+     "t": "1918-06-03 16:09",
      "x": -2900,
      "y": 250,
      "strength": 750
     },
     {
-     "t": "1918-06-03 15:58",
+     "t": "1918-06-03 16:10",
      "x": -2900,
      "y": 250,
      "state": "firing",
      "strength": 750
     },
     {
-     "t": "1918-06-03 16:15",
+     "t": "1918-06-03 16:22",
      "x": -2900,
      "y": 250,
      "state": "line",
@@ -11079,27 +11079,27 @@
      "strength": 550
     },
     {
-     "t": "1918-06-11 11:01",
+     "t": "1918-06-11 11:46",
      "x": 1450,
      "y": 330,
      "strength": 550
     },
     {
-     "t": "1918-06-11 11:02",
+     "t": "1918-06-11 11:47",
      "x": 1450,
      "y": 330,
      "state": "firing",
      "strength": 550
     },
     {
-     "t": "1918-06-11 11:14",
+     "t": "1918-06-11 11:59",
      "x": 1450,
      "y": 330,
      "state": "line",
      "strength": 550
     },
     {
-     "t": "1918-06-11 11:15",
+     "t": "1918-06-11 12:00",
      "x": 1450,
      "y": 330,
      "h": 252,
@@ -11107,7 +11107,7 @@
      "strength": 550
     },
     {
-     "t": "1918-06-11 11:45",
+     "t": "1918-06-11 12:30",
      "x": 1300,
      "y": 280,
      "h": 80,
@@ -11342,20 +11342,20 @@
      "strength": 250
     },
     {
-     "t": "1918-06-03 15:59",
+     "t": "1918-06-03 16:09",
      "x": -2600,
      "y": 300,
      "strength": 250
     },
     {
-     "t": "1918-06-03 16:00",
+     "t": "1918-06-03 16:10",
      "x": -2600,
      "y": 300,
      "state": "firing",
      "strength": 250
     },
     {
-     "t": "1918-06-03 16:15",
+     "t": "1918-06-03 16:22",
      "x": -2600,
      "y": 300,
      "state": "line",
@@ -11925,12 +11925,12 @@
      "strength": 500
     },
     {
-     "t": "1918-06-23 20:15",
+     "t": "1918-06-23 19:30",
      "x": 640,
      "y": 600,
      "h": 10,
      "state": "firing",
-     "strength": 407
+     "strength": 463
     },
     {
      "t": "1918-06-23 20:45",
@@ -13301,19 +13301,19 @@
      "strength": 250
     },
     {
-     "t": "1918-06-06 17:08",
+     "t": "1918-06-06 17:31",
      "x": 380,
      "y": -1440,
      "h": 32,
      "state": "charge",
-     "strength": 247
+     "strength": 237
     },
     {
-     "t": "1918-06-06 17:43:42",
+     "t": "1918-06-06 17:56:41",
      "x": 500,
      "y": -1250,
      "h": 31,
-     "strength": 231
+     "strength": 226
     },
     {
      "t": "1918-06-06 18:30",
@@ -13739,13 +13739,13 @@
      "strength": 190
     },
     {
-     "t": "1918-06-07 23:32",
+     "t": "1918-06-07 23:39",
      "x": 1900,
      "y": -650,
      "strength": 190
     },
     {
-     "t": "1918-06-07 23:33",
+     "t": "1918-06-07 23:40",
      "x": 1900,
      "y": -650,
      "state": "firing",
@@ -15168,35 +15168,41 @@
     },
     {
      "t": "1918-06-20 03:52",
-     "x": 353,
-     "y": 360,
+     "x": 376,
+     "y": 380,
      "strength": 1000
     },
     {
-     "t": "1918-06-20 04:10",
+     "t": "1918-06-20 04:00",
      "x": 560,
      "y": 540,
      "h": 40,
      "state": "firing",
-     "strength": 970
+     "strength": 987
     },
     {
-     "t": "1918-06-20 04:30",
+     "t": "1918-06-20 04:05",
      "x": 560,
      "y": 540,
      "state": "retreat",
-     "strength": 937
+     "strength": 978
     },
     {
-     "t": "1918-06-20 04:31",
+     "t": "1918-06-20 04:06",
      "x": 560,
      "y": 540,
      "h": 229,
      "state": "retreat",
+     "strength": 977
+    },
+    {
+     "t": "1918-06-20 04:30",
+     "x": 370,
+     "y": 374,
      "strength": 937
     },
     {
-     "t": "1918-06-20 05:00",
+     "t": "1918-06-20 04:35",
      "x": 330,
      "y": 340,
      "h": 40,
@@ -16198,10 +16204,16 @@
      "strength": 120
     },
     {
-     "t": "1918-06-06 04:03",
+     "t": "1918-06-06 03:57",
      "x": -600,
      "y": 1000,
      "state": "surrender",
+     "strength": 72
+    },
+    {
+     "t": "1918-06-06 04:03",
+     "x": -600,
+     "y": 1000,
      "strength": 30
     },
     {
@@ -16901,17 +16913,23 @@
      "strength": 585
     },
     {
-     "t": "1918-06-06 17:04",
+     "t": "1918-06-06 17:05",
      "x": 520,
      "y": 250,
      "strength": 585
     },
     {
-     "t": "1918-06-06 17:05",
+     "t": "1918-06-06 17:06",
+     "x": 520,
+     "y": 250,
+     "strength": 584
+    },
+    {
+     "t": "1918-06-06 17:07",
      "x": 520,
      "y": 250,
      "state": "firing",
-     "strength": 585
+     "strength": 584
     },
     {
      "t": "1918-06-06 18:40",
@@ -17025,13 +17043,13 @@
      "strength": 265
     },
     {
-     "t": "1918-06-11 11:29",
+     "t": "1918-06-11 11:39",
      "x": 700,
      "y": 750,
      "strength": 265
     },
     {
-     "t": "1918-06-11 11:30",
+     "t": "1918-06-11 11:40",
      "x": 700,
      "y": 750,
      "h": 200,
@@ -18727,35 +18745,47 @@
      "strength": 350
     },
     {
-     "t": "1918-06-11 05:04",
+     "t": "1918-06-11 04:59",
      "x": 1050,
      "y": -450,
      "strength": 350
     },
     {
-     "t": "1918-06-11 05:05",
+     "t": "1918-06-11 05:00",
      "x": 1050,
      "y": -450,
      "state": "firing",
      "strength": 350
     },
     {
-     "t": "1918-06-11 05:40",
+     "t": "1918-06-11 05:05",
+     "x": 1050,
+     "y": -450,
+     "strength": 350
+    },
+    {
+     "t": "1918-06-11 05:10",
      "x": 1050,
      "y": -450,
      "state": "rout",
-     "strength": 70
+     "strength": 310
     },
     {
-     "t": "1918-06-11 05:41",
+     "t": "1918-06-11 05:11",
      "x": 1050,
      "y": -450,
      "h": 45,
      "state": "rout",
+     "strength": 302
+    },
+    {
+     "t": "1918-06-11 05:40",
+     "x": 1682,
+     "y": 182,
      "strength": 70
     },
     {
-     "t": "1918-06-11 06:20",
+     "t": "1918-06-11 05:50",
      "x": 1900,
      "y": 400,
      "h": 60,
@@ -18827,13 +18857,13 @@
      "strength": 600
     },
     {
-     "t": "1918-06-11 10:59",
+     "t": "1918-06-11 11:44",
      "x": 1900,
      "y": 650,
      "strength": 600
     },
     {
-     "t": "1918-06-11 11:00",
+     "t": "1918-06-11 11:45",
      "x": 1900,
      "y": 650,
      "h": 236,
@@ -18841,15 +18871,15 @@
      "strength": 600
     },
     {
-     "t": "1918-06-11 11:15",
+     "t": "1918-06-11 12:00",
      "x": 1650,
      "y": 480,
      "h": 236,
      "state": "firing",
-     "strength": 570
+     "strength": 540
     },
     {
-     "t": "1918-06-11 12:00",
+     "t": "1918-06-11 12:15",
      "x": 1650,
      "y": 480,
      "state": "line",
@@ -19223,7 +19253,7 @@
      "strength": 700
     },
     {
-     "t": "1918-06-08 23:30",
+     "t": "1918-06-09 00:30",
      "x": 3450,
      "y": 100,
      "h": 249,
@@ -19231,7 +19261,7 @@
      "strength": 700
     },
     {
-     "t": "1918-06-09 00:10",
+     "t": "1918-06-09 01:10",
      "x": 2400,
      "y": -300,
      "h": 220,
@@ -19397,14 +19427,22 @@
      "t": "1918-06-11 05:55",
      "x": 2250,
      "y": 100,
+     "h": 200,
+     "state": "line",
+     "strength": 500
+    },
+    {
+     "t": "1918-06-11 05:57",
+     "x": 2250,
+     "y": 100,
      "h": 190,
      "state": "charge",
      "strength": 500
     },
     {
      "t": "1918-06-11 06:00",
-     "x": 2200,
-     "y": -175,
+     "x": 2212,
+     "y": -106,
      "strength": 500
     },
     {
@@ -19664,12 +19702,12 @@
     },
     {
      "t": "1918-06-25 19:45",
-     "x": 889,
-     "y": 872,
+     "x": 871,
+     "y": 910,
      "strength": 160
     },
     {
-     "t": "1918-06-25 21:15",
+     "t": "1918-06-25 20:15",
      "x": 700,
      "y": 1270,
      "h": 180,
@@ -19942,7 +19980,15 @@
     -1900
    ],
    "view": 4600,
-   "speed": 300
+   "speed": 300,
+   "cues": [
+    {
+     "at": "went into line",
+     "t": "1918-06-01 14:36:09",
+     "unit": "m6_1",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-06-02 19:45",
@@ -19955,7 +20001,15 @@
    ],
    "view": 4400,
    "speed": 120,
-   "when": "8.10 p.m."
+   "when": "8.10 p.m.",
+   "cues": [
+    {
+     "at": "came out of the woods",
+     "t": "1918-06-02 20:00",
+     "unit": "g462",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "1918-06-03 11:30",
@@ -19968,7 +20022,21 @@
    ],
    "view": 3600,
    "speed": 120,
-   "when": "11.30 a.m."
+   "when": "11.30 a.m.",
+   "cues": [
+    {
+     "at": "attacked",
+     "t": "1918-06-03 11:36",
+     "unit": "g462",
+     "state": "charge"
+    },
+    {
+     "at": "occupied the wood",
+     "t": "1918-06-03 12:10",
+     "unit": "g461_1",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-06-03 15:50",
@@ -19981,7 +20049,26 @@
    ],
    "view": 2800,
    "speed": 120,
-   "when": "in the afternoon"
+   "when": "in the afternoon",
+   "cues": [
+    {
+     "at": "came through the wheat",
+     "t": "1918-06-03 16:00",
+     "unit": "g273",
+     "state": "charge"
+    },
+    {
+     "at": "then stopped them",
+     "t": "1918-06-03 16:10",
+     "unit": "m5_2",
+     "state": "firing"
+    },
+    {
+     "at": "rifle fire reached out",
+     "sound": "aimed Springfield rifle fire",
+     "take": "great-war/volley-13.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-04 08:00",
@@ -20008,7 +20095,29 @@
    ],
    "view": 1900,
    "speed": 60,
-   "when": "3.45 a.m."
+   "when": "3.45 a.m.",
+   "cues": [
+    {
+     "at": "stepped off",
+     "t": "1918-06-06 03:45",
+     "unit": "m5_49",
+     "state": "charge"
+    },
+    {
+     "at": "fired on after",
+     "t": "1918-06-06 03:46",
+     "unit": "g460_9",
+     "state": "firing",
+     "sound": "German machine guns and rifles opening",
+     "take": "great-war/mg-1.m4a"
+    },
+    {
+     "at": "overran the German company",
+     "t": "1918-06-06 03:57",
+     "unit": "g462_10",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "1918-06-06 05:15",
@@ -20021,7 +20130,15 @@
    ],
    "view": 3200,
    "speed": 120,
-   "when": "5.15 a.m."
+   "when": "5.15 a.m.",
+   "cues": [
+    {
+     "at": "fell on Hill",
+     "t": "1918-06-06 06:10",
+     "sound": "German shells bursting on the hill",
+     "take": "great-war/heavy-5.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-06 07:00",
@@ -20034,7 +20151,21 @@
    ],
    "view": 3400,
    "speed": 120,
-   "when": "7 a.m."
+   "when": "7 a.m.",
+   "cues": [
+    {
+     "at": "run on past them",
+     "t": "1918-06-06 07:06",
+     "unit": "m5_49",
+     "state": "charge"
+    },
+    {
+     "at": "brought it back",
+     "t": "1918-06-06 07:40",
+     "unit": "m5_49",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1918-06-06 09:30",
@@ -20047,7 +20178,17 @@
    ],
    "view": 2600,
    "speed": 120,
-   "when": "9.50 a.m."
+   "when": "9.50 a.m.",
+   "cues": [
+    {
+     "at": "counter-attacked five times",
+     "t": "1918-06-06 11:00",
+     "unit": "g_jager",
+     "state": "charge",
+     "sound": "rifles and machine guns on the hill",
+     "take": "great-war/volley-18.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-06 14:05",
@@ -20073,7 +20214,35 @@
    ],
    "view": 2600,
    "speed": 60,
-   "when": "5 p.m."
+   "when": "5 p.m.",
+   "cues": [
+    {
+     "at": "crossed four hundred yards",
+     "t": "1918-06-06 17:01",
+     "unit": "m5_3",
+     "state": "charge"
+    },
+    {
+     "at": "German machine guns and rifles",
+     "t": "1918-06-06 17:07",
+     "unit": "g461_1",
+     "state": "firing",
+     "sound": "German machine guns and rifles opening up",
+     "take": "great-war/mg-3.m4a"
+    },
+    {
+     "at": "Catlin was shot",
+     "t": "1918-06-06 17:30",
+     "sound": "a rifle shot from the wood",
+     "take": "great-war/volley-20.m4a"
+    },
+    {
+     "at": "men reach the wood",
+     "t": "1918-06-06 17:31",
+     "unit": "m6_82",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "1918-06-06 19:15",
@@ -20086,7 +20255,29 @@
    ],
    "view": 2400,
    "speed": 120,
-   "when": "7.15 p.m."
+   "when": "7.15 p.m.",
+   "cues": [
+    {
+     "at": "entered Bouresches",
+     "t": "1918-06-06 19:30",
+     "unit": "m6_96",
+     "state": "firing"
+    },
+    {
+     "at": "cleared it house by house",
+     "t": "1918-06-06 19:40",
+     "unit": "g398_out",
+     "state": "retreat",
+     "sound": "rifle shots in the village streets",
+     "take": "great-war/volley-6.m4a"
+    },
+    {
+     "at": "held the village",
+     "t": "1918-06-06 20:00",
+     "unit": "m6_96",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-06-06 21:40",
@@ -20112,7 +20303,23 @@
    ],
    "view": 2800,
    "speed": 120,
-   "when": "11.30 p.m."
+   "when": "11.30 p.m.",
+   "cues": [
+    {
+     "at": "attacked the wood's east edge",
+     "t": "1918-06-07 23:32",
+     "unit": "g6g_2",
+     "state": "charge"
+    },
+    {
+     "at": "shot the attack down",
+     "t": "1918-06-07 23:40",
+     "unit": "m6_83",
+     "state": "firing",
+     "sound": "automatic rifles and captured machine guns",
+     "take": "great-war/mg-12.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-08 04:00",
@@ -20125,7 +20332,20 @@
    ],
    "view": 1800,
    "speed": 120,
-   "when": "4 a.m."
+   "when": "4 a.m.",
+   "cues": [
+    {
+     "at": "attacked north",
+     "t": "1918-06-08 04:03",
+     "unit": "m6_83",
+     "state": "charge"
+    },
+    {
+     "at": "one flanked the other",
+     "sound": "German machine guns firing from the rocks",
+     "take": "great-war/mg-6.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-08 22:00",
@@ -20137,7 +20357,27 @@
     900
    ],
    "view": 5600,
-   "speed": 600
+   "speed": 600,
+   "cues": [
+    {
+     "at": "was left to the artillery",
+     "t": "1918-06-08 22:05",
+     "unit": "m6_82",
+     "state": "column"
+    },
+    {
+     "at": "guns fired",
+     "t": "1918-06-09 00:00",
+     "sound": "French 75s and 155s firing on the wood",
+     "take": "great-war/gun-3.m4a"
+    },
+    {
+     "at": "brought in fresh troops",
+     "t": "1918-06-09 00:30",
+     "unit": "g109",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1918-06-10 04:30",
@@ -20150,7 +20390,26 @@
    ],
    "view": 1800,
    "speed": 120,
-   "when": "4.30 a.m."
+   "when": "4.30 a.m.",
+   "cues": [
+    {
+     "at": "attacked the south",
+     "t": "1918-06-10 04:35",
+     "unit": "m6_1",
+     "state": "charge"
+    },
+    {
+     "at": "rolling barrage",
+     "sound": "a rolling barrage bursting ahead of the line",
+     "take": "great-war/gun-4.m4a"
+    },
+    {
+     "at": "objective reached",
+     "t": "1918-06-10 05:10",
+     "unit": "m6_1",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1918-06-11 04:30",
@@ -20163,7 +20422,29 @@
    ],
    "view": 2400,
    "speed": 120,
-   "when": "4.30 a.m."
+   "when": "4.30 a.m.",
+   "cues": [
+    {
+     "at": "attacked from the west edge",
+     "t": "1918-06-11 04:35",
+     "unit": "m5_2",
+     "state": "charge"
+    },
+    {
+     "at": "broke through",
+     "t": "1918-06-11 05:00",
+     "unit": "m5_2",
+     "state": "charge",
+     "sound": "rifles and machine guns in the wood",
+     "take": "great-war/volley-16.m4a"
+    },
+    {
+     "at": "took the German companies",
+     "t": "1918-06-11 05:10",
+     "unit": "g40_2",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "1918-06-11 05:55",
@@ -20176,7 +20457,29 @@
    ],
    "view": 2600,
    "speed": 120,
-   "when": "5.55 a.m."
+   "when": "5.55 a.m.",
+   "cues": [
+    {
+     "at": "formed in the ravine",
+     "t": "1918-06-11 05:55",
+     "unit": "g_rav",
+     "state": "line"
+    },
+    {
+     "at": "attacked en masse",
+     "t": "1918-06-11 05:57",
+     "unit": "g_rav",
+     "state": "charge"
+    },
+    {
+     "at": "first volley of the field artillery",
+     "t": "1918-06-11 06:00",
+     "unit": "g_rav",
+     "state": "charge",
+     "sound": "field-gun shells bursting among the battalion",
+     "take": "great-war/heavy-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-11 11:30",
@@ -20189,7 +20492,21 @@
    ],
    "view": 2200,
    "speed": 120,
-   "when": "about noon"
+   "when": "about noon",
+   "cues": [
+    {
+     "at": "Hartlieb's counter-attack",
+     "t": "1918-06-11 11:40",
+     "unit": "g461_1",
+     "state": "charge"
+    },
+    {
+     "at": "pulled back a little",
+     "t": "1918-06-11 12:00",
+     "unit": "m5_2",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1918-06-12 03:15",
@@ -20202,7 +20519,14 @@
    ],
    "view": 2200,
    "speed": 120,
-   "when": "3.15 a.m."
+   "when": "3.15 a.m.",
+   "cues": [
+    {
+     "at": "their guns put",
+     "sound": "German shells falling on the wood for hours",
+     "take": "great-war/field-3.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-12 16:30",
@@ -20215,7 +20539,35 @@
    ],
    "view": 2600,
    "speed": 120,
-   "when": "4.30 p.m."
+   "when": "4.30 p.m.",
+   "cues": [
+    {
+     "at": "attacked again",
+     "t": "1918-06-12 16:32",
+     "unit": "m5_2",
+     "state": "charge"
+    },
+    {
+     "at": "broken into",
+     "t": "1918-06-12 16:40",
+     "unit": "g461_2",
+     "state": "retreat",
+     "sound": "rifles and machine guns at close quarters",
+     "take": "great-war/mg-9.m4a"
+    },
+    {
+     "at": "driven out",
+     "t": "1918-06-12 16:51",
+     "unit": "g110_2",
+     "state": "rout"
+    },
+    {
+     "at": "held on",
+     "t": "1918-06-12 17:00",
+     "unit": "g461_2",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-06-12 20:45",
@@ -20241,7 +20593,20 @@
    ],
    "view": 2800,
    "speed": 120,
-   "when": "2.30 a.m."
+   "when": "2.30 a.m.",
+   "cues": [
+    {
+     "at": "intense barrage",
+     "sound": "an intense German barrage with gas shells",
+     "take": "great-war/heavy-4.m4a"
+    },
+    {
+     "at": "attacked Bouresches",
+     "t": "1918-06-13 02:40",
+     "unit": "g109",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "1918-06-14 02:00",
@@ -20254,7 +20619,13 @@
    ],
    "view": 3800,
    "speed": 300,
-   "when": "2 a.m."
+   "when": "2 a.m.",
+   "cues": [
+    {
+     "at": "mustard gas fell",
+     "sound": "gas shells bursting with a soft pop"
+    }
+   ]
   },
   {
    "t": "1918-06-15 21:00",
@@ -20266,7 +20637,15 @@
     0
    ],
    "view": 5200,
-   "speed": 600
+   "speed": 600,
+   "cues": [
+    {
+     "at": "came up to relieve",
+     "t": "1918-06-15 21:10",
+     "unit": "inf7_1",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1918-06-20 03:50",
@@ -20279,7 +20658,26 @@
    ],
    "view": 1800,
    "speed": 120,
-   "when": "3.50 a.m."
+   "when": "3.50 a.m.",
+   "cues": [
+    {
+     "at": "attacked the north end",
+     "t": "1918-06-20 03:52",
+     "unit": "inf7_1",
+     "state": "charge"
+    },
+    {
+     "at": "failed",
+     "t": "1918-06-20 04:05",
+     "unit": "inf7_1",
+     "state": "retreat"
+    },
+    {
+     "at": "German counter-barrage",
+     "sound": "a German counter-barrage and machine guns",
+     "take": "great-war/gun-10.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-22 21:00",
@@ -20291,7 +20689,15 @@
     -800
    ],
    "view": 5000,
-   "speed": 600
+   "speed": 600,
+   "cues": [
+    {
+     "at": "came back into the line",
+     "t": "1918-06-22 21:15",
+     "unit": "m5_3",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1918-06-23 19:00",
@@ -20304,7 +20710,31 @@
    ],
    "view": 2600,
    "speed": 120,
-   "when": "7 p.m."
+   "when": "7 p.m.",
+   "cues": [
+    {
+     "at": "attacked the north end",
+     "t": "1918-06-23 19:05",
+     "unit": "m5_3",
+     "state": "charge"
+    },
+    {
+     "at": "small barrage",
+     "sound": "a short barrage on the north end",
+     "take": "great-war/gun-5.m4a"
+    },
+    {
+     "at": "gained two hundred yards",
+     "t": "1918-06-23 19:30",
+     "unit": "m5_3",
+     "state": "firing"
+    },
+    {
+     "at": "machine-gun nests that covered",
+     "sound": "German machine guns firing from nest to nest",
+     "take": "great-war/mg-2.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-25 03:00",
@@ -20318,7 +20748,15 @@
    ],
    "view": 1800,
    "speed": 300,
-   "when": "3 a.m."
+   "when": "3 a.m.",
+   "cues": [
+    {
+     "at": "guns went first",
+     "t": "1918-06-25 03:02",
+     "sound": "French 75s and 155s firing on the north of the wood",
+     "take": "great-war/gun-9.m4a"
+    }
+   ]
   },
   {
    "t": "1918-06-25 17:00",
@@ -20332,7 +20770,19 @@
    ],
    "view": 1600,
    "speed": 120,
-   "when": "5 p.m."
+   "when": "5 p.m.",
+   "cues": [
+    {
+     "at": "Shearer's battalion attacked",
+     "t": "1918-06-25 17:14",
+     "unit": "m5_3",
+     "state": "charge"
+    },
+    {
+     "at": "mist came down",
+     "t": "1918-06-25 17:30"
+    }
+   ]
   },
   {
    "t": "1918-06-25 19:30",
@@ -20345,7 +20795,29 @@
    ],
    "view": 3200,
    "speed": 120,
-   "when": "7.30 p.m."
+   "when": "7.30 p.m.",
+   "cues": [
+    {
+     "at": "broke in between",
+     "t": "1918-06-25 19:31",
+     "unit": "m5_3",
+     "state": "charge",
+     "sound": "rifle fire as the Marines break in",
+     "take": "great-war/volley-7.m4a"
+    },
+    {
+     "at": "rolled both up",
+     "t": "1918-06-25 19:38",
+     "unit": "g347_1",
+     "state": "rout"
+    },
+    {
+     "at": "back along the road",
+     "t": "1918-06-25 20:15",
+     "unit": "g347_1",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-06-26 07:00",

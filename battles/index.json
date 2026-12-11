@@ -217,14 +217,14 @@
   "name": "The First Marne: the Ourcq, 5–10 Sep 1914",
   "date": "1914-09-05",
   "war": "World War I",
-  "runtime": 950
+  "runtime": 915
  },
  {
   "id": "somme",
   "name": "The Somme, 1 Jul 1916",
   "date": "1916-07-01",
   "war": "World War I",
-  "runtime": 1341,
+  "runtime": 1248,
   "band": true
  },
  {
@@ -232,28 +232,28 @@
   "name": "Cantigny, 28–31 May 1918",
   "date": "1918-05-28",
   "war": "World War I",
-  "runtime": 507
+  "runtime": 489
  },
  {
   "id": "belleau-wood",
   "name": "Belleau Wood, 1–26 Jun 1918",
   "date": "1918-06-01",
   "war": "World War I",
-  "runtime": 1083
+  "runtime": 1071
  },
  {
   "id": "second-marne",
   "name": "The Second Marne, 15 Jul 1918",
   "date": "1918-07-15",
   "war": "World War I",
-  "runtime": 628
+  "runtime": 595
  },
  {
   "id": "amiens",
   "name": "Amiens, 8 Aug 1918",
   "date": "1918-08-08",
   "war": "World War I",
-  "runtime": 683
+  "runtime": 633
  },
  {
   "id": "saint-mihiel",
@@ -267,7 +267,7 @@
   "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
   "date": "1918-09-26",
   "war": "World War I",
-  "runtime": 1124
+  "runtime": 1058
  },
  {
   "id": "sidi-bou-zid",

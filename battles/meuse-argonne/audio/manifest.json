@@ -8,6 +8,12 @@
    "marks": [
     0,
     10.74
+   ],
+   "cues": [
+    {
+     "at": "the heavy guns opened",
+     "s": 11.85
+    }
    ]
   },
   {
@@ -19,6 +25,12 @@
     11.55,
     14.85,
     21.34
+   ],
+   "cues": [
+    {
+     "at": "guns began three hours",
+     "s": 3.6
+    }
    ]
   },
   {
@@ -28,6 +40,20 @@
     0,
     5.8,
     12.42
+   ],
+   "cues": [
+    {
+     "at": "the infantry went over",
+     "s": 3.38
+    },
+    {
+     "at": "went round the Butte de Vauquois",
+     "s": 7.75
+    },
+    {
+     "at": "advanced by compass",
+     "s": 14.09
+    }
    ]
   },
   {
@@ -37,6 +63,16 @@
     0,
     5.08,
     12.34
+   ],
+   "cues": [
+    {
+     "at": "reached the German main line",
+     "s": 2.01
+    },
+    {
+     "at": "went forward with the division",
+     "s": 13.22
+    }
    ]
   },
   {
@@ -45,6 +81,12 @@
    "marks": [
     0,
     3.97
+   ],
+   "cues": [
+    {
+     "at": "ran into the Golfe de Malancourt",
+     "s": 5.9
+    }
    ]
   },
   {
@@ -62,6 +104,12 @@
    "marks": [
     0,
     2.2
+   ],
+   "cues": [
+    {
+     "at": "fired into the Third Corps' flank",
+     "s": 5.5
+    }
    ]
   },
   {
@@ -70,6 +118,12 @@
    "marks": [
     0,
     4.99
+   ],
+   "cues": [
+    {
+     "at": "came out of the Bois de Montfaucon",
+     "s": 1.84
+    }
    ]
   },
   {
@@ -78,6 +132,12 @@
    "marks": [
     0,
     9.95
+   ],
+   "cues": [
+    {
+     "at": "on the corps objective",
+     "s": 2.92
+    }
    ]
   },
   {
@@ -96,6 +156,16 @@
     0,
     5.32,
     10.06
+   ],
+   "cues": [
+    {
+     "at": "took about three hundred prisoners",
+     "s": 2.28
+    },
+    {
+     "at": "attack on machine-gun nests",
+     "s": 8.11
+    }
    ]
   },
   {
@@ -105,6 +175,20 @@
     0,
     7.9,
     9.74
+   ],
+   "cues": [
+    {
+     "at": "made its last attack",
+     "s": 1.44
+    },
+    {
+     "at": "with French light tanks",
+     "s": 4.45
+    },
+    {
+     "at": "under heavy machine-gun fire",
+     "s": 5.82
+    }
    ]
   },
   {
@@ -115,6 +199,12 @@
     2.84,
     9.02,
     11.69
+   ],
+   "cues": [
+    {
+     "at": "arrived opposite the Seventy-ninth",
+     "s": 13.82
+    }
    ]
   },
   {
@@ -126,6 +216,24 @@
     8.38,
     16.38,
     22.06
+   ],
+   "cues": [
+    {
+     "at": "fired on from both flanks",
+     "s": 6.16
+    },
+    {
+     "at": "from the west",
+     "s": 10.92
+    },
+    {
+     "at": "and from the east",
+     "s": 11.77
+    },
+    {
+     "at": "the conquest was completed",
+     "s": 14.36
+    }
    ]
   },
   {
@@ -134,6 +242,12 @@
    "marks": [
     0,
     3.82
+   ],
+   "cues": [
+    {
+     "at": "halted in the open fields",
+     "s": 1.93
+    }
    ]
   },
   {
@@ -143,6 +257,24 @@
     0,
     2.78,
     8.9
+   ],
+   "cues": [
+    {
+     "at": "took Éclisfontaine",
+     "s": 3.62
+    },
+    {
+     "at": "withdrew",
+     "s": 5.58
+    },
+    {
+     "at": "took Ivoiry",
+     "s": 6.82
+    },
+    {
+     "at": "gave it up",
+     "s": 7.98
+    }
    ]
   },
   {
@@ -153,6 +285,16 @@
     6.71,
     12.77,
     18.69
+   ],
+   "cues": [
+    {
+     "at": "attacked",
+     "s": 8.55
+    },
+    {
+     "at": "took Charpentry",
+     "s": 9.46
+    }
    ]
   },
   {
@@ -161,6 +303,16 @@
    "marks": [
     0,
     7.97
+   ],
+   "cues": [
+    {
+     "at": "attacked without a covering barrage",
+     "s": 1.54
+    },
+    {
+     "at": "came the message",
+     "s": 12
+    }
    ]
   },
   {
@@ -169,6 +321,12 @@
    "marks": [
     0,
     5.12
+   ],
+   "cues": [
+    {
+     "at": "losing severely to artillery",
+     "s": 8.24
+    }
    ]
   },
   {
@@ -179,6 +337,12 @@
     4.3,
     11.49,
     15.15
+   ],
+   "cues": [
+    {
+     "at": "was stopped at the edge",
+     "s": 1.35
+    }
    ]
   },
   {
@@ -187,6 +351,20 @@
    "marks": [
     0,
     5.11
+   ],
+   "cues": [
+    {
+     "at": "attacked Exermont",
+     "s": 1.66
+    },
+    {
+     "at": "took Exermont",
+     "s": 7.14
+    },
+    {
+     "at": "dug in beyond it",
+     "s": 8.33
+    }
    ]
   },
   {
@@ -196,6 +374,12 @@
     0,
     5.31,
     12.85
+   ],
+   "cues": [
+    {
+     "at": "attacked toward the Bois des Ogons",
+     "s": 1.3
+    }
    ]
   },
   {
@@ -206,6 +390,20 @@
     7,
     13.08,
     16.69
+   ],
+   "cues": [
+    {
+     "at": "counter-attacked the Thirty-fifth",
+     "s": 2.15
+    },
+    {
+     "at": "given up",
+     "s": 5.47
+    },
+    {
+     "at": "beat off two German attacks",
+     "s": 14.78
+    }
    ]
   },
   {
@@ -213,6 +411,20 @@
    "seconds": 9.52,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "began to relieve",
+     "s": 1.76
+    },
+    {
+     "at": "Third relieved the Seventy-ninth",
+     "s": 5.18
+    },
+    {
+     "at": "Thirty-second the Thirty-seventh",
+     "s": 7.38
+    }
    ]
   },
   {
@@ -222,6 +434,12 @@
     0,
     5.98,
     10.25
+   ],
+   "cues": [
+    {
+     "at": "came in to relieve",
+     "s": 3.53
+    }
    ]
   },
   {

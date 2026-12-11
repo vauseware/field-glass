@@ -39368,7 +39368,7 @@
    ],
    "rate": 6,
    "spread": 400,
-   "from": "1918-09-12 18:00",
+   "from": "1918-09-12 17:46",
    "until": "1918-09-12 22:00"
   },
   {
@@ -39379,7 +39379,7 @@
    ],
    "rate": 6,
    "spread": 250,
-   "from": "1918-09-12 14:00",
+   "from": "1918-09-12 11:15",
    "until": "1918-09-13 02:00"
   },
   {
@@ -42443,57 +42443,53 @@
      "state": "column"
     },
     {
-     "t": "1918-09-12 17:32:30",
+     "t": "1918-09-12 17:25:30",
      "x": -2264,
      "y": -4088,
      "h": 321
     },
     {
-     "t": "1918-09-12 17:45",
+     "t": "1918-09-12 17:31",
      "x": -2900,
      "y": -3300,
      "h": 320,
+     "state": "line"
+    },
+    {
+     "t": "1918-09-12 17:32",
+     "x": -2900,
+     "y": -3300,
      "state": "firing"
     },
     {
-     "t": "1918-09-12 17:59",
-     "x": -2900,
-     "y": -3300
-    },
-    {
-     "t": "1918-09-12 18:00",
+     "t": "1918-09-12 17:33",
      "x": -2900,
      "y": -3300,
      "h": 135,
      "state": "retreat"
     },
     {
-     "t": "1918-09-12 18:05",
+     "t": "1918-09-12 17:35",
      "x": -2700,
      "y": -3500,
      "h": 320,
      "state": "skirmish"
     },
     {
-     "t": "1918-09-12 18:29",
-     "x": -2700,
-     "y": -3500
-    },
-    {
-     "t": "1918-09-12 18:30",
+     "t": "1918-09-12 17:36",
      "x": -2700,
      "y": -3500,
      "h": 147,
      "state": "retreat"
     },
     {
-     "t": "1918-09-12 18:45",
+     "t": "1918-09-12 17:40:30",
      "x": -2150,
      "y": -4350,
      "h": 147
     },
     {
-     "t": "1918-09-12 19:00",
+     "t": "1918-09-12 17:45",
      "x": -1600,
      "y": -5200,
      "h": 0,
@@ -42959,10 +42955,29 @@
      "state": "line"
     },
     {
-     "t": "1918-09-12 09:52:30",
-     "x": 1879,
-     "y": -7528,
+     "t": "1918-09-12 09:15",
+     "x": 1850,
+     "y": -7900,
      "h": 5
+    },
+    {
+     "t": "1918-09-12 10:45",
+     "x": 1900,
+     "y": -7300,
+     "h": 0,
+     "state": "firing"
+    },
+    {
+     "t": "1918-09-12 10:59",
+     "x": 1900,
+     "y": -7300
+    },
+    {
+     "t": "1918-09-12 11:00",
+     "x": 1900,
+     "y": -7300,
+     "h": 4,
+     "state": "line"
     },
     {
      "t": "1918-09-12 12:00",
@@ -44279,79 +44294,77 @@
      "state": "line"
     },
     {
-     "t": "1918-09-12 11:49",
+     "t": "1918-09-12 14:02",
      "x": 2158,
      "y": -6456
     },
     {
-     "t": "1918-09-12 11:50",
+     "t": "1918-09-12 14:03",
      "x": 2158,
      "y": -6456,
      "h": 330,
      "state": "line"
     },
     {
-     "t": "1918-09-12 12:17:30",
+     "t": "1918-09-12 14:08:30",
      "x": 1829,
      "y": -5878,
      "h": 330
     },
     {
-     "t": "1918-09-12 12:45",
+     "t": "1918-09-12 14:14",
      "x": 1500,
      "y": -5300,
      "h": 0,
      "state": "line"
     },
     {
-     "t": "1918-09-12 14:14",
+     "t": "1918-09-12 14:17",
      "x": 1500,
      "y": -5300
     },
     {
-     "t": "1918-09-12 14:15",
+     "t": "1918-09-12 14:18",
      "x": 1500,
      "y": -5300,
      "h": 7,
      "state": "line"
     },
     {
-     "t": "1918-09-12 14:45",
+     "t": "1918-09-12 14:23:22",
      "x": 1581,
      "y": -4675,
-     "h": 0,
-     "state": "line"
+     "h": 25
     },
     {
-     "t": "1918-09-12 14:49",
-     "x": 1581,
-     "y": -4675
-    },
-    {
-     "t": "1918-09-12 14:50",
-     "x": 1581,
-     "y": -4675,
-     "h": 25,
-     "state": "line"
-    },
-    {
-     "t": "1918-09-12 15:18:20",
+     "t": "1918-09-12 14:32:55",
      "x": 2062,
      "y": -3664,
      "h": 25
     },
     {
-     "t": "1918-09-12 15:46:40",
+     "t": "1918-09-12 14:42:27",
      "x": 2544,
      "y": -2653,
      "h": 25
     },
     {
-     "t": "1918-09-12 16:15",
+     "t": "1918-09-12 14:52",
      "x": 3025,
      "y": -1642,
      "h": 15,
      "state": "firing"
+    },
+    {
+     "t": "1918-09-12 15:29",
+     "x": 3025,
+     "y": -1642
+    },
+    {
+     "t": "1918-09-12 15:30",
+     "x": 3025,
+     "y": -1642,
+     "state": "line"
     },
     {
      "t": "1918-09-12 16:44",
@@ -45275,26 +45288,26 @@
      "strength": 3550
     },
     {
-     "t": "1918-09-15 09:59",
+     "t": "1918-09-15 12:49",
      "x": 7409,
      "y": -745,
      "strength": 3550
     },
     {
-     "t": "1918-09-15 10:00",
+     "t": "1918-09-15 12:50",
      "x": 7409,
      "y": -745,
      "state": "firing",
      "strength": 3550
     },
     {
-     "t": "1918-09-15 11:59",
+     "t": "1918-09-15 14:29",
      "x": 7409,
      "y": -745,
      "strength": 3550
     },
     {
-     "t": "1918-09-15 12:00",
+     "t": "1918-09-15 14:30",
      "x": 7409,
      "y": -745,
      "state": "line",
@@ -45491,26 +45504,26 @@
      "strength": 3550
     },
     {
-     "t": "1918-09-15 09:59",
+     "t": "1918-09-15 12:49",
      "x": 8400,
      "y": -1500,
      "strength": 3550
     },
     {
-     "t": "1918-09-15 10:00",
+     "t": "1918-09-15 12:50",
      "x": 8400,
      "y": -1500,
      "state": "firing",
      "strength": 3550
     },
     {
-     "t": "1918-09-15 11:59",
+     "t": "1918-09-15 14:29",
      "x": 8400,
      "y": -1500,
      "strength": 3550
     },
     {
-     "t": "1918-09-15 12:00",
+     "t": "1918-09-15 14:30",
      "x": 8400,
      "y": -1500,
      "state": "line",
@@ -45642,26 +45655,26 @@
      "strength": 3600
     },
     {
-     "t": "1918-09-13 13:59",
+     "t": "1918-09-13 16:14",
      "x": 9600,
      "y": -3500,
      "strength": 3600
     },
     {
-     "t": "1918-09-13 14:00",
+     "t": "1918-09-13 16:15",
      "x": 9600,
      "y": -3500,
      "state": "firing",
      "strength": 3600
     },
     {
-     "t": "1918-09-13 16:59",
+     "t": "1918-09-13 17:29",
      "x": 9600,
      "y": -3500,
-     "strength": 3520
+     "strength": 3521
     },
     {
-     "t": "1918-09-13 17:00",
+     "t": "1918-09-13 17:30",
      "x": 9600,
      "y": -3500,
      "state": "line",
@@ -45783,26 +45796,26 @@
      "strength": 3600
     },
     {
-     "t": "1918-09-13 13:59",
+     "t": "1918-09-13 16:14",
      "x": 10498,
      "y": -3307,
      "strength": 3600
     },
     {
-     "t": "1918-09-13 14:00",
+     "t": "1918-09-13 16:15",
      "x": 10498,
      "y": -3307,
      "state": "firing",
      "strength": 3600
     },
     {
-     "t": "1918-09-13 16:59",
+     "t": "1918-09-13 17:29",
      "x": 10498,
      "y": -3307,
-     "strength": 3520
+     "strength": 3521
     },
     {
-     "t": "1918-09-13 17:00",
+     "t": "1918-09-13 17:30",
      "x": 10498,
      "y": -3307,
      "state": "line",
@@ -46494,25 +46507,25 @@
      "state": "line"
     },
     {
-     "t": "1918-09-16 04:59",
+     "t": "1918-09-16 06:09",
      "x": 17513,
      "y": -2510
     },
     {
-     "t": "1918-09-16 05:00",
+     "t": "1918-09-16 06:10",
      "x": 17513,
      "y": -2510,
      "h": 176,
      "state": "retreat"
     },
     {
-     "t": "1918-09-16 06:00",
+     "t": "1918-09-16 07:05",
      "x": 17594,
      "y": -3659,
      "h": 176
     },
     {
-     "t": "1918-09-16 07:00",
+     "t": "1918-09-16 08:00",
      "x": 17675,
      "y": -4808,
      "h": 180,
@@ -50371,49 +50384,49 @@
      "state": "column"
     },
     {
-     "t": "1918-09-13 11:20:40",
+     "t": "1918-09-13 12:05:40",
      "x": 10763,
      "y": 367,
      "h": 192
     },
     {
-     "t": "1918-09-13 12:40:20",
+     "t": "1918-09-13 14:10:20",
      "x": 10527,
      "y": -767,
      "h": 192
     },
     {
-     "t": "1918-09-13 14:00",
+     "t": "1918-09-13 16:15",
      "x": 10290,
      "y": -1900,
      "h": 200,
      "state": "firing"
     },
     {
-     "t": "1918-09-13 16:59",
+     "t": "1918-09-13 17:29",
      "x": 10290,
      "y": -1900
     },
     {
-     "t": "1918-09-13 17:00",
+     "t": "1918-09-13 17:30",
      "x": 10290,
      "y": -1900,
      "state": "line"
     },
     {
-     "t": "1918-09-13 17:14",
+     "t": "1918-09-13 17:44",
      "x": 10290,
      "y": -1900
     },
     {
-     "t": "1918-09-13 17:15",
+     "t": "1918-09-13 17:45",
      "x": 10290,
      "y": -1900,
      "h": 15,
      "state": "retreat"
     },
     {
-     "t": "1918-09-13 18:37:30",
+     "t": "1918-09-13 18:52:30",
      "x": 10545,
      "y": -950,
      "h": 15
@@ -50506,7 +50519,14 @@
    ],
    "view": 28000,
    "speed": 300,
-   "when": "1.00 a.m."
+   "when": "1.00 a.m.",
+   "cues": [
+    {
+     "at": "guns opened together",
+     "sound": "about three thousand guns opening together",
+     "take": "great-war/gun-3.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-12 05:00",
@@ -50519,7 +50539,35 @@
    ],
    "view": 9000,
    "speed": 60,
-   "when": "5.00 a.m."
+   "when": "5.00 a.m.",
+   "cues": [
+    {
+     "at": "went over",
+     "t": "1918-09-12 05:01",
+     "unit": "i26",
+     "state": "line"
+    },
+    {
+     "at": "seventy-fives laid down",
+     "t": "1918-09-12 05:03",
+     "unit": "a1",
+     "state": "firing",
+     "sound": "French seventy-fives firing a rolling barrage",
+     "take": "great-war/gun-2.m4a"
+    },
+    {
+     "at": "infantry followed",
+     "t": "1918-09-12 05:10",
+     "unit": "i16",
+     "state": "line"
+    },
+    {
+     "at": "light tanks under Patton",
+     "t": "1918-09-12 05:30",
+     "unit": "t326n",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-12 06:00",
@@ -50532,7 +50580,21 @@
    ],
    "view": 6000,
    "speed": 60,
-   "when": "6.00 a.m."
+   "when": "6.00 a.m.",
+   "cues": [
+    {
+     "at": "began limited attacks",
+     "t": "1918-09-12 06:01",
+     "unit": "fr26",
+     "state": "firing"
+    },
+    {
+     "at": "Thirty-ninth Division under Montsec",
+     "t": "1918-09-12 06:05",
+     "unit": "fr39",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-12 06:30",
@@ -50545,7 +50607,20 @@
    ],
    "view": 7000,
    "speed": 60,
-   "when": "6.30 a.m."
+   "when": "6.30 a.m.",
+   "cues": [
+    {
+     "at": "was through the wood",
+     "t": "1918-09-12 06:45",
+     "unit": "i168",
+     "state": "line"
+    },
+    {
+     "at": "machine guns",
+     "sound": "German machine guns in a wood",
+     "take": "great-war/mg-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-12 08:00",
@@ -50558,7 +50633,23 @@
    ],
    "view": 9000,
    "speed": 120,
-   "when": "8.00 a.m."
+   "when": "8.00 a.m.",
+   "cues": [
+    {
+     "at": "second attack went in",
+     "t": "1918-09-12 08:01",
+     "unit": "i104",
+     "state": "line"
+    },
+    {
+     "at": "behind a rolling barrage",
+     "t": "1918-09-12 08:05",
+     "unit": "i101",
+     "state": "line",
+     "sound": "a rolling barrage of field guns",
+     "take": "great-war/gun-4.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-12 10:00",
@@ -50571,7 +50662,17 @@
    ],
    "view": 6500,
    "speed": 60,
-   "when": "10.00 a.m."
+   "when": "10.00 a.m.",
+   "cues": [
+    {
+     "at": "heavy machine-gun fire",
+     "t": "1918-09-12 10:45",
+     "unit": "i167",
+     "state": "firing",
+     "sound": "heavy German machine-gun fire",
+     "take": "great-war/mg-2.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-12 11:00",
@@ -50585,10 +50686,30 @@
    ],
    "view": 24000,
    "speed": 120,
-   "when": "11.00 a.m."
+   "when": "11.00 a.m.",
+   "cues": [
+    {
+     "at": "ordered the retreat",
+     "t": "1918-09-12 11:01",
+     "unit": "g31",
+     "state": "retreat"
+    },
+    {
+     "at": "began to empty",
+     "t": "1918-09-12 11:05",
+     "unit": "g5l65",
+     "state": "retreat"
+    },
+    {
+     "at": "burning the supplies",
+     "t": "1918-09-12 11:15",
+     "unit": "g31",
+     "state": "retreat"
+    }
+   ]
   },
   {
-   "t": "1918-09-12 12:00",
+   "t": "1918-09-12 11:58",
    "title": "Thiaucourt",
    "text": "About noon the 2nd Division is in Thiaucourt, the largest town in the salient after Saint-Mihiel. Essey falls to the 42nd, Viéville-en-Haye to the 5th and Euvezin to the 89th at about the same time. The German 77th Reserve Division in front of the 2nd and 5th has been 'virtually annihilated', and the 10th is thrown back north of Thiaucourt, practically the whole 3rd Battalion of its 398th Regiment taken. At 1 the 2nd is in Jaulny, which it will give up that evening.",
    "narration": "About noon the Second Division was in Thiaucourt, the largest town in the salient after Saint-Mihiel. The German Seventy-seventh Reserve Division in front of it had been virtually annihilated.",
@@ -50598,10 +50719,18 @@
    ],
    "view": 9000,
    "speed": 60,
-   "when": "about noon"
+   "when": "about noon",
+   "cues": [
+    {
+     "at": "in Thiaucourt",
+     "t": "1918-09-12 12:00",
+     "unit": "i23",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "1918-09-12 12:20",
+   "t": "1918-09-12 12:18",
    "title": "Nonsard",
    "text": "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; tanks were held up at the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.",
    "narration": "At twenty past twelve the First Division was on its day objective, Nonsard and Lamarche. Twenty-five tanks of the Three Hundred and Twenty-sixth had helped take Nonsard, just before they too ran out of gas. The rest were held up at the banks and broken bridges of the Rupt de Mad. By half past twelve the Fourth Corps had advanced eight kilometres, and paused to rest.",
@@ -50611,10 +50740,18 @@
    ],
    "view": 6000,
    "speed": 60,
-   "when": "12.20 p.m."
+   "when": "12.20 p.m.",
+   "cues": [
+    {
+     "at": "on its day objective",
+     "t": "1918-09-12 12:20",
+     "unit": "i18",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "1918-09-12 14:00",
+   "t": "1918-09-12 13:58",
    "title": "Pannes and Beney",
    "text": "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was probably not held: the 89th took it before dawn on the 13th.",
    "narration": "The Forty-second had Pannes about two o'clock. Patton got five Renaults moving at Essey; all but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up to them. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns.",
@@ -50624,7 +50761,39 @@
    ],
    "view": 6500,
    "speed": 120,
-   "when": "2.00 p.m."
+   "when": "2.00 p.m.",
+   "cues": [
+    {
+     "at": "had Pannes",
+     "t": "1918-09-12 14:00",
+     "unit": "i167",
+     "state": "line"
+    },
+    {
+     "at": "moving at Essey",
+     "t": "1918-09-12 14:03",
+     "unit": "t327p",
+     "state": "line"
+    },
+    {
+     "at": "ran out of fuel",
+     "t": "1918-09-12 14:14",
+     "unit": "t327p",
+     "state": "line"
+    },
+    {
+     "at": "Then the five",
+     "t": "1918-09-12 14:18",
+     "unit": "t327p",
+     "state": "line"
+    },
+    {
+     "at": "fell",
+     "t": "1918-09-12 14:52",
+     "unit": "t327p",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1918-09-12 17:20",
@@ -50637,7 +50806,37 @@
    ],
    "view": 4500,
    "speed": 60,
-   "when": "5.20 p.m."
+   "when": "5.20 p.m.",
+   "cues": [
+    {
+     "at": "passed through the infantry",
+     "t": "1918-09-12 17:24",
+     "unit": "cav2",
+     "state": "column",
+     "sound": "a squadron of horse at a trot",
+     "take": "common/hooves-4.m4a"
+    },
+    {
+     "at": "ambushed",
+     "t": "1918-09-12 17:32",
+     "unit": "cav2",
+     "state": "firing",
+     "sound": "fire from the woods",
+     "take": "great-war/volley-12.m4a"
+    },
+    {
+     "at": "dismounted",
+     "t": "1918-09-12 17:35",
+     "unit": "cav2",
+     "state": "skirmish"
+    },
+    {
+     "at": "went forward again",
+     "t": "1918-09-12 17:45",
+     "unit": "i18",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-12 19:30",
@@ -50650,7 +50849,15 @@
    ],
    "view": 13000,
    "speed": 120,
-   "when": "7.30 p.m."
+   "when": "7.30 p.m.",
+   "cues": [
+    {
+     "at": "go straight through",
+     "t": "1918-09-12 20:10",
+     "unit": "i102",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1918-09-12 21:30",
@@ -50663,10 +50870,18 @@
    ],
    "view": 8000,
    "speed": 120,
-   "when": "9.30 p.m."
+   "when": "9.30 p.m.",
+   "cues": [
+    {
+     "at": "was on the Grande Tranchée",
+     "t": "1918-09-12 21:33",
+     "unit": "i102",
+     "state": "column"
+    }
+   ]
   },
   {
-   "t": "1918-09-12 22:00",
+   "t": "1918-09-12 21:57",
    "title": "Astride the road",
    "text": "From the south, the 1st Division went on at 5.45 through the Bois de Nonsard and the Bois de Vigneulles, taking the German light-railway road at 7.45. By 10 a company of the 28th Infantry is astride the Vigneulles–Saint-Benoît road, the 26th and 16th Infantry on its flanks, across a road out of the tip. A brigade of the 3rd Division is hurried to the 1st's left in the night.",
    "narration": "From the south, the First Division had pushed on through the woods since a quarter to six. By ten o'clock a company of the Twenty-eighth Infantry lay astride the road from Vigneulles to Saint-Benoît: one of the roads out of the tip was shut.",
@@ -50676,7 +50891,15 @@
    ],
    "view": 7000,
    "speed": 300,
-   "when": "10.00 p.m."
+   "when": "10.00 p.m.",
+   "cues": [
+    {
+     "at": "lay astride",
+     "t": "1918-09-12 22:00",
+     "unit": "i28",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-13 02:00",
@@ -50689,10 +50912,30 @@
    ],
    "view": 4000,
    "speed": 120,
-   "when": "2.00 a.m."
+   "when": "2.00 a.m.",
+   "cues": [
+    {
+     "at": "stormed into Hattonchâtel",
+     "t": "1918-09-13 02:05",
+     "unit": "i102",
+     "state": "charge"
+    },
+    {
+     "at": "marched into",
+     "t": "1918-09-13 02:50",
+     "unit": "i102",
+     "state": "line"
+    },
+    {
+     "at": "were cut off",
+     "t": "1918-09-13 03:00",
+     "unit": "g5l66",
+     "state": "surrender"
+    }
+   ]
   },
   {
-   "t": "1918-09-13 07:15",
+   "t": "1918-09-13 07:13",
    "title": "The salient closed",
    "text": "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. About 9 Bamford had a report from his scouts; at 9.30 the 1st Division and IV Corps headquarters received the message 'Objective reached, held by 26th Division', its sender not named. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.",
    "narration": "At a quarter past seven, by the First Division's history, the Twenty-eighth Infantry's scout platoon met the Twenty-sixth Division at Hattonchâtel. The two attacks had met. At half past nine the message reached headquarters: 'Objective reached, held by Twenty-sixth Division.' The salient was closed.",
@@ -50702,7 +50945,15 @@
    ],
    "view": 5000,
    "speed": 120,
-   "when": "7.15 a.m."
+   "when": "7.15 a.m.",
+   "cues": [
+    {
+     "at": "met the Twenty-sixth",
+     "t": "1918-09-13 07:15",
+     "unit": "i28s",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-13 15:00",
@@ -50714,7 +50965,17 @@
     -1500
    ],
    "view": 10000,
-   "speed": 300
+   "speed": 300,
+   "cues": [
+    {
+     "at": "counter-attacked the Fifth",
+     "t": "1918-09-13 16:15",
+     "unit": "gfresh",
+     "state": "firing",
+     "sound": "a German counter-attack, rifles and machine guns",
+     "take": "great-war/mg-6.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-14 10:00",
@@ -50726,7 +50987,26 @@
     6500
    ],
    "view": 18000,
-   "speed": 600
+   "speed": 600,
+   "cues": [
+    {
+     "at": "up in large numbers",
+     "sound": "Allied aircraft overhead in numbers",
+     "take": "great-war/air-1.m4a"
+    },
+    {
+     "at": "Woël was taken",
+     "t": "1918-09-14 11:00",
+     "unit": "i102",
+     "state": "line"
+    },
+    {
+     "at": "the line dug in",
+     "t": "1918-09-14 12:00",
+     "unit": "i104",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-09-15 12:00",
@@ -50738,7 +51018,23 @@
     -3000
    ],
    "view": 6000,
-   "speed": 300
+   "speed": 300,
+   "cues": [
+    {
+     "at": "took Vandières",
+     "t": "1918-09-15 12:30",
+     "unit": "d82w",
+     "state": "firing"
+    },
+    {
+     "at": "several counter-attacks",
+     "t": "1918-09-15 12:55",
+     "unit": "m5",
+     "state": "firing",
+     "sound": "rifle and machine-gun fire breaking up a counter-attack",
+     "take": "great-war/volley-15.m4a"
+    }
+   ]
   },
   {
    "t": "1918-09-16 06:00",
@@ -50750,7 +51046,20 @@
     2000
    ],
    "view": 42000,
-   "speed": 300
+   "speed": 300,
+   "cues": [
+    {
+     "at": "gave Vandières up",
+     "t": "1918-09-16 06:10",
+     "unit": "d82w",
+     "state": "retreat"
+    },
+    {
+     "at": "heavy artillery fire",
+     "sound": "heavy German artillery fire on Vandières",
+     "take": "great-war/heavy-2.m4a"
+    }
+   ]
   }
  ],
  "tints": [

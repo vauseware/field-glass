@@ -385,7 +385,8 @@ go("g6_2", "02:36", "03:05", [(-800, 1600), (-800, 1335)], h=180, state="firing"
 appear("g6_3", "01:55", (-640, 2080), 200); go("g6_3", "01:57", "02:40", [X['mezy_e'][0]] + [X['mezy_e'][1]], state="column", strength=600)
 go("g6_3", "02:41", "03:10", [(-600, 1600), (-520, 1305)], h=180, state="firing")
 fire("c30", "01:50", "05:00"); fire("mezy30", "02:40", "07:25", state="line")
-fire("g38", "02:30", "04:14", strength=170); fire("h38", "02:00", "04:14", strength=225); fire("e38", "02:00", "05:00", strength=210)
+fire("g38", "02:30", "02:46", state="firing"); at("g38", "02:48", strength=210); at("g38", "02:56"); at("g38", "02:58", strength=170); at("g38", "04:14", state="line")  # the river platoon, then the second
+fire("h38", "02:20", "04:14", strength=225); fire("e38", "02:00", "05:00", strength=210)
 # Infantry Regiment 398 on the front of Company B, 30th, by ferries and bridges; over by four, its support battalion in the centre
 go("g398_1", "01:50", "02:25", over('r398'), state="column", strength=600); go("g398_1", "02:26", "02:45", [(-2720, 1000)], h=135, state="firing")
 go("g398_3", "02:30", "03:05", over('r398'), state="column", strength=600); go("g398_3", "03:06", "03:25", [(-2640, 1150)], h=135, state="firing")
@@ -393,14 +394,14 @@ go("g398_2", "03:10", "03:45", over('r398'), state="column", strength=300); go("
 fire("b30", "01:50", "04:30", strength=120); move("b30", "04:35", [(-2250, 330)], h=330, moving="retreat", strength=80)
 for id, p in (("g398_1", (-2720, 640)), ("g398_2", (-2560, 850)), ("g398_3", (-2420, 1010))): go(id, "04:10", "04:55", [p], h=160, state="firing", moving="charge")
 # Grenadier Regiment 5: the I Battalion caught on the path to the river; the Fusiliers over in two pontoons to Varennes station
-appear("g5_1", "01:40", (0, 2400), 135); go("g5_1", "01:42", "02:05", [(230, 2000)], h=135, state="firing")
+appear("g5_1", "01:40", (0, 2400), 135); go("g5_1", "01:42", "02:15", [(230, 2000)], h=135, state="firing")
 at("g5_1", "03:30", strength=350); move("g5_1", "03:31", [(0, 2450)], h=315, state="retreat", moving="retreat"); hide("g5_1", "04:15")
 appear("g5_f", "01:40", (500, 3000), 150, strength=450); go("g5_f", "01:42", "02:25", over('fus'), state="column", strength=400)
 go("g5_f", "02:26", "02:45", [(880, 2600)], h=110, state="firing"); fire("fr131_1", "02:20", "03:45")
 go("g5_f", "02:50", "03:05", [(1080, 2620)], h=90, state="firing", strength=380)
 appear("g5_2", "02:20", (420, 3120), 150); go("g5_2", "02:22", "03:00", over('fus'), state="column"); go("g5_2", "03:01", "03:25", [(1000, 2560)], h=150, state="line")
 # Infantry Regiment 175 over the east side of the loop on schedule, on its start line between Varennes and Reuilly before 3.50
-for id, (t0, t1), p in (("g175_1", ("01:50", "02:15"), (1900, 1500)), ("g175_2", ("02:15", "02:40"), (2250, 1150)), ("g175_3", ("02:40", "03:05"), (2600, 760))):
+for id, (t0, t1), p in (("g175_1", ("01:50", "02:10"), (1900, 1500)), ("g175_2", ("02:15", "02:40"), (2250, 1150)), ("g175_3", ("02:40", "03:05"), (2600, 760))):
     appear(id, plus(t0, -30), AT_START[id][0], 250); go(id, plus(t0, -28), t0, [X['r175'][0]], state="column"); go(id, plus(t0, 1), t1, [X['r175'][1]], state="column")
     move(id, plus(t1, 1), [p], h=220)
 fire("fr131_3", "02:00", "03:45")
@@ -413,9 +414,9 @@ for id in ("l109", "m109", "b110"): fire(id, "02:45", "07:30", strength=110)
 
 # ---- 03:50 to 05:00: the barrage moves; the French go; the grenadiers thrown back ----
 # the French 131st off the railway, south and south-east over the ridge, gone from the centre by six; no record where it stopped
-move("fr131_1", "03:50", [(1250, 1750), (1750, 600), (2350, -900), (2700, -2300)], moving="retreat"); hide("fr131_1", "06:00")
-move("fr131_2", "03:50", [(1800, 1900), (2350, 200), (2750, -1700)], moving="retreat"); hide("fr131_2", "06:00")
-move("fr131_3", "03:50", [(2500, 1500), (2800, -300), (3050, -2100)], moving="retreat"); hide("fr131_3", "06:00")
+move("fr131_1", "03:56", [(1250, 1750), (1750, 600), (2350, -900), (2700, -2300)], moving="retreat"); hide("fr131_1", "06:00")
+move("fr131_2", "03:56", [(1800, 1900), (2350, 200), (2750, -1700)], moving="retreat", kmh=2.4); hide("fr131_2", "06:00")
+move("fr131_3", "03:56", [(2500, 1500), (2800, -300), (3050, -2100)], moving="retreat"); hide("fr131_3", "06:00")
 move("fr125_1", "03:45", [(3000, -1500), (3300, -4450)], moving="retreat"); hide("fr125_1", "05:40")
 move("fr125_2", "03:45", [(3800, -1500), (3900, -4450)], moving="retreat"); hide("fr125_2", "05:40")
 # Infantry Regiment 47: the I Battalion over its bridge at four and stopped 200 m south of the river; the III scattered
@@ -429,34 +430,34 @@ appear("g47_2", "04:30", (-2150, 2200), 170, state="line")
 go("g5_f", "03:40", "04:15", [(1250, 2100), (612, 1505), (430, 1260)], h=200, state="firing")
 go("g5_2", "03:45", "04:20", [(1300, 2000), (780, 1620)], h=210, state="firing")
 # Companies G and H counter-attack at 4.15 and drive the 6th Grenadiers back over the river by five
-go("g38", "04:15", "04:40", [(-800, 1640)], h=0, state="firing", moving="charge", strength=150); go("g38", "05:05", "05:30", [(-800, 1215)], h=0, strength=125)
-go("h38", "04:15", "04:40", [(-640, 1460)], h=300, state="firing", moving="charge", strength=215); go("h38", "05:05", "05:25", [(-350, 1210)], h=0, strength=210)
+go("g38", "04:16", "04:40", [(-800, 1640)], h=0, state="firing", moving="charge", strength=150); go("g38", "05:05", "05:30", [(-800, 1215)], h=0, strength=125)
+go("h38", "04:16", "04:40", [(-640, 1460)], h=300, state="firing", moving="charge", strength=215); go("h38", "05:05", "05:25", [(-350, 1210)], h=0, strength=210)
 def thrown_back(id, t0, k, pre, post, strength):  # fighting back to the crossing from t0, over it from 4.52, on the north bank at five
     go(id, t0, "04:51", pre + [X[k][1]], state="column", moving="retreat")
     go(id, "04:52", "05:00", [X[k][0]], state="column", moving="column")
     hide(id, plus(move(id, "05:01", post, h=0, state="retreat", moving="column", strength=strength), 5))
-thrown_back("g6_2", "04:16", 'mezy_e', [(-780, 1700)], [(-800, 2150)], 200)
+thrown_back("g6_2", "04:17", 'mezy_e', [(-780, 1700)], [(-800, 2150)], 200)
 thrown_back("g6_3", "04:20", 'mezy_e', [(-620, 1700)], [(-650, 2150)], 250)
 at("g6_1", "04:15", state="firing", strength=450); thrown_back("g6_1", "04:25", 'mezy_w', [(-1300, 1700)], [(-1250, 2120)], 300)
 # Company F down the hill at 4.30 and, after several counter-attacks, holding the hillside east of Moulins
-go("f38", "04:30", "04:45", [(480, 1120)], h=0, state="firing", moving="charge"); at("f38", "06:00", state="line", strength=170)
-move("g5_f", "04:40", [(800, 1800)], h=30, state="line", moving="retreat", strength=300); move("g5_2", "04:45", [(1050, 2000)], h=210, moving="retreat", strength=520)
+go("f38", "04:31", "04:40", [(480, 1120)], h=0, state="firing", moving="charge"); at("f38", "06:00", state="line", strength=170)
+move("g5_f", "04:41", [(800, 1800)], h=30, state="line", moving="retreat", strength=300); move("g5_2", "04:45", [(1050, 2000)], h=210, moving="retreat", strength=520)
 # by five the 398th on the railway, both flanks exposed; Company B, 30th, overrun
 for id, s in (("g398_1", 520), ("g398_2", 270), ("g398_3", 540)): at(id, "05:00", state="line", strength=s)
-fire("plat7", "04:30", "05:40", strength=20); hide("plat7", "05:45")
+fire("plat7", "04:30", "05:08", state="firing", strength=100); at("plat7", "05:12", state="line", strength=20); hide("plat7", "05:14")
 
 # ---- 05:00 to 09:00: the 398th in the woods, the 175th on the ridge ----
-go("g398_1", "05:10", "08:30", [(-2550, 330), (-2700, -250)], h=200, state="firing"); at("g398_1", "09:00", state="line", strength=440)
+go("g398_1", "05:05", "08:30", [(-2550, 330), (-2700, -250)], h=200, state="firing"); at("g398_1", "08:59", state="line", strength=440)
 go("g398_2", "05:15", "08:00", [(-2200, 650), (-1750, 380)], h=150, state="firing"); at("g398_2", "09:00", state="line", strength=230)
 go("g398_3", "05:20", "08:00", [(-1900, 800), (-1250, 480)], h=150, state="firing"); at("g398_3", "09:00", state="line", strength=470)
 go("bn3_7", "06:40", "07:30", [(-3000, -450)], h=10, state="firing"); go("bn2_7", "06:40", "07:20", [(-2620, -780)], h=40, state="firing")
 at("bn3_7", "09:00", state="line", strength=640); at("bn2_7", "09:00", state="line", strength=880)
 move("d30", "07:30", [(-900, -1950)], h=340)  # the Aqueduct Line evacuated under the belief that it was outflanked
 # the 175th follows the barrage, 100 m in three minutes, up the Moulins ridge and down on Paroy and Launay
-go("g175_1", "03:50", "05:15", [(1500, 800), (800, -250)], h=200, state="firing"); go("g175_1", "05:16", "05:45", [(800, -550)], h=200, state="firing")
-go("g175_2", "03:50", "07:00", [(1900, -200), (1500, -1200)], h=240, state="firing")
-go("g175_3", "03:50", "09:00", [(3300, -800), (4000, -2200)], h=180, state="line")
-go("b38", "05:20", "05:35", [(560, -1380)], h=40, state="firing"); go("d38", "05:20", "05:35", [(720, -1430)], h=40, state="firing")
+go("g175_1", "03:52", "05:15", [(1500, 800), (800, -250)], h=200, state="firing"); go("g175_1", "05:16", "05:45", [(800, -550)], h=200, state="firing")
+go("g175_2", "03:52", "07:00", [(1900, -200), (1500, -1200)], h=240, state="firing")
+go("g175_3", "03:52", "09:00", [(3300, -800), (4000, -2200)], h=180, state="line")
+go("b38", "05:17", "05:26", [(560, -1380)], h=40, state="firing"); go("d38", "05:17", "05:26", [(720, -1430)], h=40, state="firing")
 at("b38", "06:55", state="line", strength=230); at("d38", "06:55", state="line", strength=230)
 move("b38", "07:00", [P['paroy'], (300, -200), (560, 620)], h=90); move("d38", "07:02", [P['paroy'], (330, -230), (500, 520)], h=90)
 move("g175_1", "07:00", [(1150, 450)], h=250, state="line")
@@ -467,8 +468,8 @@ for id in ("l109", "m109", "b110"):
     move(id, "07:35", [{"l109": (2620, 1250), "m109": (3420, -280), "b110": (4150, -400)}[id]], moving="retreat", state="retreat"); at(id, "08:20", state="surrender", strength=70); hide(id, "09:10")
 go("g128_1", "04:00", "08:30", [(3000, -250), (3100, -800)], h=230); go("g128_2", "04:00", "08:30", [(3620, -600), (3600, -1300)], h=230); go("g128_3", "04:00", "08:30", [(4100, -500), (4200, -1100)], h=200)
 # the 47th's II Battalion crosses about 8.45 into a gap the 6th Grenadiers no longer hold, with the detachment that is taken
-appear("g47_det", "08:35", (-2120, 2180), 190); go("g47_det", "08:37", "09:00", over('i47'), state="column"); go("g47_det", "09:01", "10:00", [(-1900, 1600), (-1340, 1335)], h=150, state="line")
-go("g47_2", "08:40", "09:05", over('i47'), state="column"); go("g47_2", "09:06", "12:15", [(-2050, 1520), (-1750, 1320)], h=150, state="line")
+appear("g47_det", "08:44", (-2120, 2180), 190); go("g47_det", "08:46", "09:00", over('i47'), state="column"); go("g47_det", "09:01", "10:00", [(-1900, 1600), (-1340, 1335)], h=150, state="line")
+go("g47_2", "08:46", "09:00", over('i47'), state="column"); go("g47_2", "09:01", "12:15", [(-2050, 1520), (-1750, 1320)], h=150, state="line")
 appear("bn3_4", "09:00", AT_START["bn3_4"][0], 80); move("bn3_4", "09:01", [(-3202, -1423), (-2400, -1900)], h=30)
 
 # ---- 09:00 to 14:00: the counter-attacks ----
@@ -478,11 +479,11 @@ move("g175_1", "09:25", [(1550, 1250)], h=240, moving="retreat", state="line", s
 move("b38", "11:30", [(800, 700)], h=100, strength=200); move("d38", "11:35", [(700, 560)], h=110, strength=200)
 move("f38", "09:45", [P['f_trench']], h=90)  # Keeley finds F reforming and moving back to its position about ten
 move("g5_f", "10:00", [(700, 2050)], h=200); move("g5_2", "10:00", [(950, 2450)], h=220)  # drawn back to the railway
-move("k38", "10:30", [(-350, -1200)], h=30); move("i38", "10:30", [(50, -1500)], h=0)
-go("g38", "10:15", "10:28", [(-1000, 1150)], h=300, state="firing"); at("g38", "11:00", state="line", strength=110)
+move("k38", "10:31", [(-350, -1200)], h=30); move("i38", "10:31", [(50, -1500)], h=0)
+go("g38", "10:31", "10:35", [(-1000, 1150)], h=300, state="firing"); at("g38", "11:00", state="line", strength=110)
 move("k30", "10:40", [(-1300, -1750)], h=340)
-go("g398_1", "11:00", "14:00", [(-2780, 560)], h=160, moving="retreat"); go("g398_2", "11:00", "14:00", [(-2560, 830)], h=150, moving="retreat"); go("g398_3", "11:00", "14:00", [(-2050, 1180)], h=150, moving="retreat")
-move("c30", "11:00", [(-1430, 1420)], h=0, state="firing"); at("g47_det", "11:15", state="surrender"); hide("g47_det", "12:30")
+go("g398_1", "11:01", "14:00", [(-2780, 560)], h=160, moving="retreat"); go("g398_2", "11:01", "14:00", [(-2560, 830)], h=150, moving="retreat"); go("g398_3", "11:01", "14:00", [(-2050, 1180)], h=150, moving="retreat")
+move("c30", "11:05", [(-1430, 1420)], h=0, state="firing"); at("g47_det", "11:15", state="surrender"); hide("g47_det", "12:30")
 move("c30", "11:30", [(-1150, 1000), (-850, 250), (-1550, -1300)], h=340, strength=100)  # in with its prisoners, then back to the Bois d'Aigremont on Walker's order
 fire("mezy30", "12:30", "16:25"); fire("g47_2", "12:30", "16:25")
 
@@ -490,14 +491,14 @@ fire("mezy30", "12:30", "16:25"); fire("g47_2", "12:30", "16:25")
 move("d38", "14:15", [(300, 200), (-350, -50)], h=90); move("i38", "14:15", [(60, -1000)], h=90); move("k38", "14:15", [(-120, -650)], h=90)
 move("g175_3", "13:30", [(3000, -1700), (2500, -1200)], h=270); go("g128_1", "14:50", "15:40", [(2500, -300)], h=270)
 fire("g175_1", "14:50", "18:30"); fire("b38", "14:50", "18:30"); fire("l38", "14:30", "15:30", strength=210)
-go("g175_2", "15:00", "15:20", [(1800, -1600)], h=250, state="firing", moving="charge"); fire("m38", "15:00", "15:45", strength=215)
-move("g175_2", "15:46", [(2250, -1350)], h=250, moving="retreat", strength=450)
+go("g175_2", "15:01", "15:20", [(1800, -1600)], h=250, state="firing", moving="charge"); fire("m38", "15:00", "15:30", strength=215)
+move("g175_2", "15:30", [(2250, -1350)], h=250, moving="retreat", strength=450)
 appear("g372", "15:10", P['passy'], 200); go("g372", "15:12", "15:50", over('passy'), state="column"); move("g372", "15:51", [(2600, -500)], h=270)
-move("bn1_7", "15:00", [(-2100, -2300)], h=330, state="firing"); at("bn1_7", "16:30", state="line", strength=650)
+move("bn1_7", "15:00", [(-2100, -2300)], h=330, state="firing"); at("bn1_7", "15:55", state="line", strength=650)
 # at 4.30 the river companies come away: H, then G, down the Surmelin to Paroy; E up the hill to B and F
-move("h38", "16:30", [(-150, 900), (-200, 500), (-260, 0), (-90, -480)], h=60)
-move("g38", "16:32", [(-700, 1050), (-150, 800), (-230, 400), (-290, -100), (-200, -640)], h=60); move("mezy30", "16:33", [(-700, 1080), (-180, 780), (-260, 380), (-320, -120), (-300, -760)], h=60)
-move("e38", "16:30", [(650, 600)], h=60)
+move("h38", "16:31", [(-150, 900), (-200, 500), (-260, 0), (-90, -480)], h=60)
+move("g38", "16:33", [(-700, 1050), (-150, 800), (-230, 400), (-290, -100), (-200, -640)], h=60); move("mezy30", "16:34", [(-700, 1080), (-180, 780), (-260, 380), (-320, -120), (-300, -760)], h=60)
+move("e38", "16:31", [(650, 600)], h=60)
 move("g47_2", "16:35", [(-1200, 1310)], h=150)
 move("a30", "17:00", [(-2000, -1300)], h=340)  # into reserve: the Aqueduct Line in the 30th's sector is left empty
 move("b30", "17:00", [(-2150, -1400)], h=340)
@@ -507,9 +508,9 @@ appear("g47_3", "18:50", (-1350, 2060), 180); go("g47_3", "18:52", "19:20", over
 for id, t0 in (("g398_1", "20:30"), ("g398_2", "20:45"), ("g398_3", "21:00")):
     move(id, t0, [X['r398'][1]] if id == "g398_1" else [(-2650, 1100), X['r398'][1]], h=300, moving="column", state="column"); move(id, plus(KEYS[id][-1]["t"], 1), [X['r398'][0], (-3300, 1150)], h=300, state="column"); hide(id, plus(KEYS[id][-1]["t"], 5))
 # 7.30: the French 73rd Division's counter-attack retakes Les Étangs farm
-appear("fr73_1", "18:50", AT_START["fr73_1"][0], 30); move("fr73_1", "18:52", [(1700, -2300), (2080, -1560)], h=40, state="firing"); at("fr73_1", "20:30", state="line")
-appear("fr73_2", "18:50", AT_START["fr73_2"][0], 0); move("fr73_2", "18:52", [(2500, -2100)], h=20, state="firing"); at("fr73_2", "20:30", state="line")
-move("g175_2", "19:45", [(2700, -900)], h=230, moving="retreat")
+appear("fr73_1", "19:15", AT_START["fr73_1"][0], 30); go("fr73_1", "19:17", "19:45", [(1700, -2300), (2080, -1560)], h=40, state="firing"); at("fr73_1", "20:30", state="line")
+appear("fr73_2", "19:10", AT_START["fr73_2"][0], 0); go("fr73_2", "19:12", "19:32", [(2500, -2100)], h=20, state="firing"); at("fr73_2", "20:30", state="line")
+move("g175_2", "19:46", [(2700, -900)], h=230, moving="retreat")
 # the 30th's evening advance; the 7th's two companies into Fossoy after dark; the 1st Battalion, 38th, to the Woods Line
 move("a38", "20:00", [(-1000, -1100)], h=10); move("i30", "20:00", [(-2800, -760)], h=0); move("g30", "20:00", [(-1800, -730)], h=0)
 move("d38", "21:00", [(-350, -1000), (-600, -2150)], h=0)
@@ -599,7 +600,7 @@ CHAPTERS = [
     ("08:45", "The 47th crosses", "At 8.10 the 47th's II and III Battalions are ordered over the river west of Le Ru Chailly farm; the route is too exposed, so the order is changed and they are sent over the Mont-Saint-Père bridge to enter the line between the 6th Grenadiers and the 398th. The Germans do not yet know that the 6th Grenadiers have been thrown back across the river. "
      "About 8.45 the II Battalion crosses and makes for the railway, reaching out east for the 6th Grenadiers and west for the 398th; the III does not cross. "
      "About eight the 30th's platoon in Mézy, its Stokes mortars and machine guns came out of the village to the railway between the station and the road from the south.", [-1700, 1500], 3000, 30, "about 8.45 a.m."),
-    ("09:00", "Stopped at Fossoy", "The 398th's 1st Battalion outflanks Le Ru Chailly farm, and by nine it is stopped at the northern edge of Fossoy and the woods to the east by Companies I and F of the 7th. The 7th holds from the highway east of Fossoy round the village to the railway embankment north-west of it. "
+    ("08:58", "Stopped at Fossoy", "The 398th's 1st Battalion outflanks Le Ru Chailly farm, and by nine it is stopped at the northern edge of Fossoy and the woods to the east by Companies I and F of the 7th. The 7th holds from the highway east of Fossoy round the village to the railway embankment north-west of it. "
      "The 2nd and 3rd Battalions stop a short distance in front of Companies D, K and A, 30th. Patrols reach the woods east of Fossoy and south of La Herbennerie, and the woods north of Crézancy, which Company D had left believing itself outflanked; a German company of about forty gets into Crézancy. "
      "By nine the 398th's attack is over. The 3rd Battalion, 4th Infantry, less Company I, is put on the march to the Bois d'Aigremont.", [-2300, -200], 3500, 120, "9 a.m."),
     ("10:30", "Behind Mézy", "At 10.30 McAlexander: 'Div. Comdr. orders counter attack by all units. Co. K cover ground between Aqueduct and St. Eugene-Crezancy road. Co. I north thru Surmelin Valley.' "
@@ -667,7 +668,55 @@ NARRATION = {
     "The Rock of the Marne": "At midnight the Germans in front of the Thirty-eighth were going back over the Marne. West of Reims they had gained about eight kilometres, except where the Third Division stood. It was McAlexander's Rock of the Marne. Hesse wrote: 'It was the severest defeat of the war! Never have I seen so many dead.'",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. The American guns are French 75s and Hotchkiss machine
+# guns, the German machine guns MG 08s.
+# Moved to the narrator's order, all reconstructed hours (see "Placed by inference" and the note's crossing times): the
+# 175th's first crossing (2.15 to 2.10), the 5th Grenadiers' I Battalion caught (2.05 to 2.15), Company H's fire (2 to
+# 2.20), Company G's platoon losses (2.48, 2.58), the 175th and the French off at 3.52 and 3.56, G and H at 4.16, Company
+# F's charge (4.31 to 4.40), the Fusiliers back at 4.41, the 398th off at 5.05, Gray and Baker destroyed by 5.12, B and
+# D at 5.17 to 5.26, one French battalion slower, the 47th over at 8.46, the 398th stopped at 8.59 (by nine) and its
+# chapter at 8.58, Wooldridge at 10.31 to 10.35, the 398th back at 11.01, Gay at 11.05, the 175th's afternoon attack
+# 15.01 to 15.30, the 7th broken up at 3.55, the river companies at 4.31, the 73rd Division at 7.32 and 7.45.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Midnight on the Marne": [cue("the American guns fired first", unit="bat_a", sound="the American seventy-fives on the river and the roads", take="great-war/gun-1.m4a")],
+    "Ten past midnight": [cue("the German guns opened", sound="the German bombardment opening on the valley", take="great-war/gun-3.m4a")],
+    "Boats and footbridges": [cue("bank", "02:10", "g175_1", "column"), cue("caught on the narrow path", "02:15", "g5_1", "firing"),
+                              cue("Company H alone destroyed", "02:20", "h38", "firing", sound="rifles and machine guns on the boats", take="great-war/mg-7.m4a")],
+    "The grenadiers at Mézy": [cue("river platoon was killed", "02:48", "g38", "firing", sound="German machine guns on the bank", take="great-war/mg-1.m4a"),
+                               cue("second platoon was fought out", "02:58", "g38", "firing", sound="a close fire fight", take="great-war/volley-5.m4a")],
+    "The barrage moves": [cue("rolling barrage", sound="the German rolling barrage", take="great-war/heavy-4.m4a"),
+                          cue("ready to follow it", "03:52", "g175_1", "column"), cue("French fell back", "03:56", "fr131_1", "retreat")],
+    "Companies G and H": [cue("counter-attacked the grenadiers", "04:16", "g38", "charge", sound="rifle fire at close quarters", take="great-war/volley-8.m4a"),
+                          cue("drove them back across the river", "04:17", "g6_2", "retreat")],
+    "Behind Company E": [cue("went down the hill", "04:31", "f38", "charge"), cue("storm columns", "04:38", "f38", "charge"),
+                         cue("running back", "04:41", "g5_f", "retreat")],
+    "From the railway": [cue("attacked south", "05:05", "g398_1", "column", sound="German rifles and machine guns", take="great-war/mg-2.m4a"),
+                         cue("destroyed where they stood", "05:12", "plat7", "line")],
+    "The ridge": [cue("Germans came out of the wood", "05:16", "g175_1", "column"),
+                  cue("Companies B and D met them", "05:26", "b38", "firing", sound="a fire fight south of Launay", take="great-war/volley-9.m4a"),
+                  cue("falling back along the hill", "05:45", "fr131_2", "retreat")],
+    "The 47th crosses": [cue("crossed by the Mont-Saint-Père bridge", "08:46", "g47_2", "column")],
+    "Stopped at Fossoy": [cue("stopped at the northern edge", "08:59", "g398_1", "line"), cue("Its attack was over", "09:00", "g398_2", "line")],
+    "Behind Mézy": [cue("ordered a counter-attack by all units", "10:31", "k38", "column"),
+                    cue("broke an attack from the rear", "10:35", "g38", "firing", sound="rifles and Stokes mortars at close range", take="great-war/volley-12.m4a")],
+    "Back to the railway": [cue("went back to the railway", "11:01", "g398_1", "retreat"),
+                            cue("fired on by their own guns", unit="c30", sound="American shells falling short on the bank", take="great-war/heavy-1.m4a"),
+                            cue("came away with Lieutenant James Gay", "11:05", "c30", "column"), cue("prisoners", "11:15", "g47_det", "surrender")],
+    "The Bois d'Aigremont": [cue("attacked the Thirty-eighth's right flank", "15:01", "g175_2", "charge", sound="German rifles and machine guns", take="great-war/mg-3.m4a"),
+                             cue("could not take the west slope", "15:30", "g175_2", "retreat"),
+                             cue("shellfire broke up", "15:55", "bn1_7", "line", sound="shellfire in the wood", take="great-war/heavy-2.m4a")],
+    "Off the river": [cue("came away at last", "16:31", "h38", "column")],
+    "Les Étangs": [cue("met a German attack", "19:32", "fr73_2", "firing", sound="French and German rifles and machine guns", take="great-war/mg-9.m4a"),
+                   cue("retook Les Étangs farm", "19:45", "fr73_1", "firing"), cue("went forward again", "20:00", "i30", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

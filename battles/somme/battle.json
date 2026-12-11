@@ -24727,7 +24727,7 @@
      "h": 58
     },
     {
-     "t": "1916-07-01 07:38",
+     "t": "1916-07-01 07:36",
      "x": -4518,
      "y": 8783,
      "state": "firing",
@@ -24905,7 +24905,7 @@
      "h": 58
     },
     {
-     "t": "1916-07-01 07:38",
+     "t": "1916-07-01 07:36",
      "x": -4427,
      "y": 8638,
      "state": "firing",
@@ -25251,7 +25251,7 @@
      "h": 58
     },
     {
-     "t": "1916-07-01 07:38",
+     "t": "1916-07-01 07:36",
      "x": -4337,
      "y": 8494,
      "state": "firing",
@@ -25429,7 +25429,7 @@
      "h": 58
     },
     {
-     "t": "1916-07-01 07:38",
+     "t": "1916-07-01 07:36",
      "x": -4246,
      "y": 8350,
      "state": "firing",
@@ -26253,7 +26253,7 @@
      "h": 116
     },
     {
-     "t": "1916-07-01 07:42",
+     "t": "1916-07-01 07:39:45",
      "x": -3882,
      "y": 5878,
      "state": "firing",
@@ -26461,7 +26461,7 @@
      "h": 103
     },
     {
-     "t": "1916-07-01 07:32:18",
+     "t": "1916-07-01 07:38:50",
      "x": -4061,
      "y": 5596,
      "state": "line",
@@ -27570,7 +27570,7 @@
      "h": 99
     },
     {
-     "t": "1916-07-01 07:36",
+     "t": "1916-07-01 07:43",
      "x": -4650,
      "y": 3627,
      "state": "line",
@@ -28011,7 +28011,7 @@
      "h": 132
     },
     {
-     "t": "1916-07-01 09:12",
+     "t": "1916-07-01 09:10",
      "x": -4641,
      "y": 2378,
      "state": "charge",
@@ -28019,7 +28019,7 @@
      "strength": 600
     },
     {
-     "t": "1916-07-01 09:20",
+     "t": "1916-07-01 09:12:15",
      "x": -4504,
      "y": 2516,
      "state": "line",
@@ -28398,12 +28398,12 @@
      "strength": 400
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2190,
      "y": 1350
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2190,
      "y": 1350,
      "state": "retreat",
@@ -28566,12 +28566,12 @@
      "strength": 400
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2070,
      "y": 1350
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2070,
      "y": 1350,
      "state": "retreat",
@@ -28734,12 +28734,12 @@
      "strength": 400
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2430,
      "y": 1200
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2430,
      "y": 1200,
      "state": "retreat",
@@ -28902,12 +28902,12 @@
      "strength": 400
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2130,
      "y": 1100
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2130,
      "y": 1100,
      "state": "retreat",
@@ -29016,12 +29016,12 @@
      "strength": 440
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2070,
      "y": 1100
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2070,
      "y": 1100,
      "state": "retreat",
@@ -29130,12 +29130,12 @@
      "strength": 440
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2430,
      "y": 1400
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2430,
      "y": 1400,
      "state": "retreat",
@@ -29224,12 +29224,12 @@
      "strength": 500
     },
     {
-     "t": "1916-07-01 10:09",
+     "t": "1916-07-01 10:17",
      "x": -1350,
      "y": 1850
     },
     {
-     "t": "1916-07-01 10:10",
+     "t": "1916-07-01 10:18",
      "x": -1350,
      "y": 1850,
      "state": "retreat",
@@ -29264,12 +29264,12 @@
      "strength": 300
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2190,
      "y": 1400
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2190,
      "y": 1400,
      "state": "retreat",
@@ -29358,12 +29358,12 @@
      "strength": 500
     },
     {
-     "t": "1916-07-01 10:09",
+     "t": "1916-07-01 10:17",
      "x": -1140,
      "y": 1840
     },
     {
-     "t": "1916-07-01 10:10",
+     "t": "1916-07-01 10:18",
      "x": -1140,
      "y": 1840,
      "state": "retreat",
@@ -29398,12 +29398,12 @@
      "strength": 300
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2130,
      "y": 1400
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2130,
      "y": 1400,
      "state": "retreat",
@@ -29492,12 +29492,12 @@
      "strength": 500
     },
     {
-     "t": "1916-07-01 10:09",
+     "t": "1916-07-01 10:17",
      "x": -1170,
      "y": 1750
     },
     {
-     "t": "1916-07-01 10:10",
+     "t": "1916-07-01 10:18",
      "x": -1170,
      "y": 1750,
      "state": "retreat",
@@ -29532,12 +29532,12 @@
      "strength": 300
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2250,
      "y": 1350
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2250,
      "y": 1350,
      "state": "retreat",
@@ -29626,12 +29626,12 @@
      "strength": 500
     },
     {
-     "t": "1916-07-01 10:09",
+     "t": "1916-07-01 10:17",
      "x": -1350,
      "y": 1750
     },
     {
-     "t": "1916-07-01 10:10",
+     "t": "1916-07-01 10:18",
      "x": -1350,
      "y": 1750,
      "state": "retreat",
@@ -29666,12 +29666,12 @@
      "strength": 300
     },
     {
-     "t": "1916-07-01 21:59",
+     "t": "1916-07-01 22:01",
      "x": -2370,
      "y": 1400
     },
     {
-     "t": "1916-07-01 22:00",
+     "t": "1916-07-01 22:02",
      "x": -2370,
      "y": 1400,
      "state": "retreat",
@@ -29800,7 +29800,7 @@
      "h": 109
     },
     {
-     "t": "1916-07-01 07:35:38",
+     "t": "1916-07-01 07:52",
      "x": -2457,
      "y": -354,
      "state": "line",
@@ -29989,7 +29989,7 @@
      "h": 91
     },
     {
-     "t": "1916-07-01 07:35:49",
+     "t": "1916-07-01 07:51",
      "x": -2391,
      "y": -707,
      "state": "line",
@@ -30527,7 +30527,7 @@
      "h": 38
     },
     {
-     "t": "1916-07-01 07:58",
+     "t": "1916-07-01 07:55:30",
      "x": -1699,
      "y": -1095,
      "state": "firing",
@@ -30636,7 +30636,7 @@
      "h": 90
     },
     {
-     "t": "1916-07-01 07:58",
+     "t": "1916-07-01 07:55:30",
      "x": -1307,
      "y": -2157,
      "state": "firing",
@@ -31170,7 +31170,7 @@
      "h": 135
     },
     {
-     "t": "1916-07-01 07:50",
+     "t": "1916-07-01 07:54:30",
      "x": -1638,
      "y": -3654,
      "state": "firing",
@@ -31837,12 +31837,18 @@
      "h": 352
     },
     {
-     "t": "1916-07-01 13:15",
+     "t": "1916-07-01 13:08",
      "x": -1302,
      "y": -4247,
      "state": "firing",
      "h": 352,
      "strength": 223
+    },
+    {
+     "t": "1916-07-01 13:15",
+     "x": -1302,
+     "y": -4247,
+     "state": "firing"
     },
     {
      "t": "1916-07-01 15:20",
@@ -32349,7 +32355,7 @@
      "h": 39
     },
     {
-     "t": "1916-07-01 08:20",
+     "t": "1916-07-01 08:04",
      "x": -50,
      "y": -4900,
      "state": "firing",
@@ -32979,7 +32985,7 @@
      "h": 35
     },
     {
-     "t": "1916-07-01 14:45",
+     "t": "1916-07-01 14:36",
      "x": 565,
      "y": -6734,
      "state": "firing",
@@ -33049,7 +33055,7 @@
      "h": 17
     },
     {
-     "t": "1916-07-01 14:45",
+     "t": "1916-07-01 14:36",
      "x": 751,
      "y": -6846,
      "state": "firing",
@@ -35693,19 +35699,19 @@
      "state": "line"
     },
     {
-     "t": "1916-07-01 15:49",
+     "t": "1916-07-01 15:50",
      "x": -3183,
      "y": 568
     },
     {
-     "t": "1916-07-01 15:50",
+     "t": "1916-07-01 15:51",
      "x": -3183,
      "y": 568,
      "state": "charge",
      "h": 111
     },
     {
-     "t": "1916-07-01 16:05",
+     "t": "1916-07-01 16:06",
      "x": -2340,
      "y": 247,
      "state": "firing",
@@ -38755,14 +38761,14 @@
      "h": 207
     },
     {
-     "t": "1916-07-01 16:10",
+     "t": "1916-07-01 16:06",
      "x": -950,
      "y": 1900,
      "state": "line",
      "h": 207
     },
     {
-     "t": "1916-07-01 16:11",
+     "t": "1916-07-01 16:07",
      "x": -950,
      "y": 1900,
      "state": "charge",
@@ -38863,14 +38869,14 @@
      "h": 207
     },
     {
-     "t": "1916-07-01 16:10",
+     "t": "1916-07-01 16:06",
      "x": -950,
      "y": 1900,
      "state": "line",
      "h": 207
     },
     {
-     "t": "1916-07-01 16:11",
+     "t": "1916-07-01 16:07",
      "x": -950,
      "y": 1900,
      "state": "charge",
@@ -39450,10 +39456,17 @@
    ],
    "view": 22000,
    "speed": 60,
-   "when": "6.25 a.m."
+   "when": "6.25 a.m.",
+   "cues": [
+    {
+     "at": "an incessant roar",
+     "sound": "the final bombardment, continuous gunfire all along the front",
+     "take": "great-war/gun-3.m4a"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 07:20",
+   "t": "1916-07-01 07:18:15",
    "title": "Hawthorn Ridge",
    "text": "At 7.20, ten minutes before zero, the 252nd Tunnelling Company fires 40,000 lb of ammonal under the Hawthorn Ridge Redoubt above Beaumont-Hamel. At the same moment the heavy guns lift off the German front line all along VIII Corps. Most of the 292 men Reserve Infantry Regiment 119 lost that day were under the mine.",
    "narration": "At twenty past seven, ten minutes before zero, forty thousand pounds of ammonal went up under the Hawthorn Ridge Redoubt, above Beaumont-Hamel. At the same moment the heavy guns lifted off the German front line, all along the Eighth Corps.",
@@ -39463,10 +39476,23 @@
    ],
    "view": 2500,
    "speed": 20,
-   "when": "7.20 a.m."
+   "when": "7.20 a.m.",
+   "cues": [
+    {
+     "at": "went up",
+     "t": "1916-07-01 07:20",
+     "unit": "r119_1",
+     "state": "line"
+    },
+    {
+     "at": "the heavy guns lifted",
+     "sound": "the heavy guns, lifting to the German rear",
+     "take": "great-war/heavy-2.m4a"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 07:28",
+   "t": "1916-07-01 07:27:50",
    "title": "The mines",
    "text": "At 7.28 the mines go up at La Boisselle and Fricourt: Lochnagar, 60,000 lb, under the German line south of the village; Y Sap, 40,600 lb, at its north-west corner; two of 8,000 lb at the Glory Hole, where no man's land is 50 yards wide; two under the Tambour at Fricourt, a third failing; and Bulgar Point before Mametz. Kasino Point at Carnoy went up at 7.27, late, after the 18th Division's first wave had started.",
    "narration": "At twenty-eight minutes past seven the mines went up at La Boisselle and Fricourt. The largest, Lochnagar, sixty thousand pounds, lay under the German line south of La Boisselle.",
@@ -39476,10 +39502,18 @@
    ],
    "view": 5000,
    "speed": 5,
-   "when": "7.28 a.m."
+   "when": "7.28 a.m.",
+   "cues": [
+    {
+     "at": "mines went up",
+     "t": "1916-07-01 07:28",
+     "unit": "r110_2",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 07:30",
+   "t": "1916-07-01 07:29:42",
    "title": "Zero",
    "text": "'At 7.30 a.m. the crisis came.' The British infantry go over along the whole front, in waves about 100 yards apart, and the French beside them. The barrage lifts off the German front line and moves on, 50 yards a minute on VIII Corps' front. The German garrisons have sat out the bombardment in dugouts 20 to 30 feet deep.",
    "narration": "At half past seven the infantry went over along the whole front, in waves about a hundred yards apart. The German garrisons had sat out the bombardment in dugouts twenty to thirty feet deep.",
@@ -39489,7 +39523,17 @@
    ],
    "view": 22000,
    "speed": 10,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "went over",
+     "t": "1916-07-01 07:30",
+     "unit": "kings17",
+     "state": "charge",
+     "sound": "officers' whistles at zero hour",
+     "take": "great-war/bugle-1.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:33",
@@ -39502,7 +39546,23 @@
    ],
    "view": 3500,
    "speed": 6,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "broke through",
+     "t": "1916-07-01 07:36",
+     "unit": "ls",
+     "state": "firing"
+    },
+    {
+     "at": "reached uncut wire",
+     "t": "1916-07-01 07:36:24",
+     "unit": "ns6",
+     "state": "line",
+     "sound": "German machine guns at the wire",
+     "take": "great-war/mg-1.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:37",
@@ -39515,7 +39575,23 @@
    ],
    "view": 3000,
    "speed": 6,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "were wiped out",
+     "t": "1916-07-01 07:38:50",
+     "unit": "wy15",
+     "state": "line",
+     "sound": "German machine guns from Serre",
+     "take": "great-war/mg-2.m4a"
+    },
+    {
+     "at": "got into the German line",
+     "t": "1916-07-01 07:39:45",
+     "unit": "el11",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:41",
@@ -39528,7 +39604,17 @@
    ],
    "view": 3500,
    "speed": 6,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "were mown down",
+     "t": "1916-07-01 07:43",
+     "unit": "lf1",
+     "state": "line",
+     "sound": "German machine guns on the Sunken Lane",
+     "take": "great-war/mg-3.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:45",
@@ -39541,7 +39627,13 @@
    ],
    "view": 3500,
    "speed": 6,
-   "when": "7.15 a.m."
+   "when": "7.15 a.m.",
+   "cues": [
+    {
+     "at": "buglers sounded the advance",
+     "sound": "the Ulster buglers sounding the advance"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:49",
@@ -39554,7 +39646,23 @@
    ],
    "view": 3000,
    "speed": 6,
-   "when": "7.23 a.m."
+   "when": "7.23 a.m.",
+   "cues": [
+    {
+     "at": "stopped the next battalions",
+     "t": "1916-07-01 07:51",
+     "unit": "hli16",
+     "state": "line"
+    },
+    {
+     "at": "were cut down",
+     "t": "1916-07-01 07:52",
+     "unit": "lf15",
+     "state": "line",
+     "sound": "German machine guns before Thiepval",
+     "take": "great-war/mg-6.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:53",
@@ -39567,7 +39675,23 @@
    ],
    "view": 3000,
    "speed": 6,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "reached the German second trench",
+     "t": "1916-07-01 07:54:30",
+     "unit": "mx2",
+     "state": "firing",
+     "sound": "rifle fire in the German trenches",
+     "take": "great-war/volley-7.m4a"
+    },
+    {
+     "at": "got as far as the third",
+     "t": "1916-07-01 07:55:30",
+     "unit": "koyli8",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1916-07-01 07:57",
@@ -39580,7 +39704,20 @@
    ],
    "view": 4000,
    "speed": 6,
-   "when": "7.30 a.m."
+   "when": "7.30 a.m.",
+   "cues": [
+    {
+     "at": "They lost seventy per cent",
+     "sound": "machine guns and shellfire on the Tyneside Irish",
+     "take": "great-war/mg-2.m4a"
+    },
+    {
+     "at": "they reached it",
+     "t": "1916-07-01 07:58",
+     "unit": "nf24",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1916-07-01 08:01",
@@ -39593,7 +39730,20 @@
    ],
    "view": 3000,
    "speed": 6,
-   "when": "8 a.m."
+   "when": "8 a.m.",
+   "cues": [
+    {
+     "at": "the Tambour's guns annihilated",
+     "sound": "the Tambour's machine guns",
+     "take": "great-war/mg-1.m4a"
+    },
+    {
+     "at": "was on the Sunken Road",
+     "t": "1916-07-01 08:04",
+     "unit": "dli15",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1916-07-01 08:05",
@@ -39609,7 +39759,7 @@
    "when": "8 a.m."
   },
   {
-   "t": "1916-07-01 08:35",
+   "t": "1916-07-01 08:34",
    "title": "Kasino Point and Montauban",
    "text": "Kasino Point's mine went up late, at 7.27, as the 18th Division's first wave started. By 7.50 its 53rd and 54th Brigades are in Pommiers Trench. Beside them the 30th Division has crossed 500 yards: at 7.45 the 21st Brigade takes Alt Trench as the barrage lifts, though the 2nd Green Howards lose 200 men to one machine gun, and by 8.35 it is on Glatz Redoubt and in touch with the 89th.",
    "narration": "Beside them, by ten to eight, the Eighteenth Division was in Pommiers Trench. By twenty-five to nine the Thirtieth was on Glatz Redoubt.",
@@ -39619,7 +39769,15 @@
    ],
    "view": 4500,
    "speed": 10,
-   "when": "8.35 a.m."
+   "when": "8.35 a.m.",
+   "cues": [
+    {
+     "at": "was on Glatz Redoubt",
+     "t": "1916-07-01 08:35",
+     "unit": "kings18",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1916-07-01 08:40",
@@ -39632,10 +39790,17 @@
    ],
    "view": 4500,
    "speed": 20,
-   "when": "8.30 a.m."
+   "when": "8.30 a.m.",
+   "cues": [
+    {
+     "at": "two more French corps attacked",
+     "sound": "French guns south of the Somme, far off",
+     "take": "great-war/field-2.m4a"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 09:08",
+   "t": "1916-07-01 09:04",
    "title": "The Newfoundlanders",
    "text": "At 9.05 the 1st Newfoundland Regiment of the 29th Division's reserve brigade advances alone from St John's Road, 230 metres behind the front line, over the open because the trenches are choked. Most are dead within 15 minutes, around the Danger Tree in no man's land. Of 801 who went forward, 710 are casualties. At 10.05 de Lisle halts the division.",
    "narration": "At five past nine the First Newfoundland Regiment advanced alone from Saint John's Road, two hundred and thirty metres behind the front line, over the open, because the trenches were choked. Most were dead within fifteen minutes, around the Danger Tree in no man's land. Of eight hundred and one who went forward, seven hundred and ten were casualties. At five past ten de Lisle halted the division.",
@@ -39645,10 +39810,26 @@
    ],
    "view": 2000,
    "speed": 10,
-   "when": "9.05 a.m."
+   "when": "9.05 a.m.",
+   "cues": [
+    {
+     "at": "advanced alone",
+     "t": "1916-07-01 09:05",
+     "unit": "nfld",
+     "state": "charge"
+    },
+    {
+     "at": "around the Danger Tree",
+     "t": "1916-07-01 09:12:15",
+     "unit": "nfld",
+     "state": "line",
+     "sound": "German machine guns on the open slope",
+     "take": "great-war/mg-2.m4a"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 09:45",
+   "t": "1916-07-01 09:27",
    "title": "Munich Trench and Pendant Copse",
    "text": "VIII Corps signalled at 8.35 to hold back the 4th Division's 10th and 12th Brigades; the order reached them about nine, too late. At 9.30 the 2nd Seaforths and half the 2nd Lancashire Fusiliers swing left under Redan Ridge, cross south of the Quadrilateral and reach Munich Trench, 500 yards beyond the German front; parties of the 2nd Essex and 1st King's Own get to Munich Trench and Pendant Copse. By eleven they are out of bombs and bombed back, and at noon the survivors are in the Quadrilateral.",
    "narration": "The Eighth Corps signalled to hold back the Fourth Division's two following brigades. The order reached them too late. At half past nine the Seaforths swung left under Redan Ridge, and reached Munich Trench, five hundred yards beyond the German front. By eleven they were out of bombs, and were bombed back.",
@@ -39658,10 +39839,18 @@
    ],
    "view": 3000,
    "speed": 20,
-   "when": "9.30 a.m."
+   "when": "9.30 a.m.",
+   "cues": [
+    {
+     "at": "swung left",
+     "t": "1916-07-01 09:30",
+     "unit": "sea2",
+     "state": "charge"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 10:05",
+   "t": "1916-07-01 10:04:20",
    "title": "Montauban",
    "text": "At 10.05 the 90th Brigade's 16th and 17th Manchesters and 2nd Royal Scots Fusiliers enter Montauban and find it deserted. At eleven they are in Montauban Alley beyond it with 100 prisoners. Beside them the 18th Division clears Breslau Support and Beetle Alley, and at 10.20 the Loop surrenders to the 8th Norfolks.",
    "narration": "At five past ten the Manchesters entered Montauban, and found it deserted. By eleven they were beyond it.",
@@ -39671,7 +39860,15 @@
    ],
    "view": 3000,
    "speed": 20,
-   "when": "10.05 a.m."
+   "when": "10.05 a.m.",
+   "cues": [
+    {
+     "at": "entered Montauban",
+     "t": "1916-07-01 10:05",
+     "unit": "man16",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1916-07-01 10:12",
@@ -39684,10 +39881,20 @@
    ],
    "view": 22000,
    "speed": 30,
-   "when": "10 a.m."
+   "when": "10 a.m.",
+   "cues": [
+    {
+     "at": "was thrown back",
+     "t": "1916-07-01 10:18",
+     "unit": "rir9",
+     "state": "retreat",
+     "sound": "rifle fire at Stuff Redoubt",
+     "take": "great-war/volley-9.m4a"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 12:34",
+   "t": "1916-07-01 12:33",
    "title": "La Briqueterie",
    "text": "The heavy guns fired on La Briqueterie, the brickworks east of Montauban, from 11.30. At 12.30 No. 4 Company of the 20th King's attacks it and rushes it at 12.34; the commander of Infantry Regiment 62 is taken with three of his staff. From 1.45 the German guns shell Montauban.",
    "narration": "At twelve thirty-four the Twentieth King's rushed La Briqueterie, the brickworks east of Montauban. The commander of Infantry Regiment Sixty-two was taken, with three of his staff.",
@@ -39697,7 +39904,23 @@
    ],
    "view": 2500,
    "speed": 30,
-   "when": "12.30 p.m."
+   "when": "12.30 p.m.",
+   "cues": [
+    {
+     "at": "rushed La Briqueterie",
+     "t": "1916-07-01 12:34",
+     "unit": "kings20",
+     "state": "firing",
+     "sound": "rifle fire as the brickworks is rushed",
+     "take": "great-war/volley-11.m4a"
+    },
+    {
+     "at": "was taken",
+     "t": "1916-07-01 12:36",
+     "unit": "i62_3",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "1916-07-01 13:00",
@@ -39710,10 +39933,29 @@
    ],
    "view": 2500,
    "speed": 30,
-   "when": "1 p.m."
+   "when": "1 p.m.",
+   "cues": [
+    {
+     "at": "the British guns bombarded",
+     "sound": "British shells bursting on Sausage Redoubt",
+     "take": "great-war/heavy-1.m4a"
+    },
+    {
+     "at": "bombers went for it",
+     "t": "1916-07-01 13:02",
+     "unit": "suff11",
+     "state": "charge"
+    },
+    {
+     "at": "Both failed",
+     "t": "1916-07-01 13:08",
+     "unit": "suff11",
+     "state": "firing"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 14:30",
+   "t": "1916-07-01 14:29",
    "title": "Fricourt attacked",
    "text": "At 2.30 the 50th Brigade's 7th Green Howards and 7th East Yorkshire attack Fricourt from Wing Corner to the Tambour: 351 casualties in three minutes, and one party reaches a cellar. At the same hour the 7th Division's 20th Manchesters and 1st Royal Welch Fusiliers take the Rectangle and bomb along to Apple Alley.",
    "narration": "At half past two the Fiftieth Brigade's Green Howards and East Yorkshire attacked Fricourt: three hundred and fifty-one casualties in three minutes. Beside them the Seventh Division took the Rectangle.",
@@ -39723,10 +39965,32 @@
    ],
    "view": 2500,
    "speed": 20,
-   "when": "2.30 p.m."
+   "when": "2.30 p.m.",
+   "cues": [
+    {
+     "at": "attacked Fricourt",
+     "t": "1916-07-01 14:30",
+     "unit": "gh7",
+     "state": "charge",
+     "sound": "German machine guns from Fricourt",
+     "take": "great-war/mg-3.m4a"
+    },
+    {
+     "at": "in three minutes",
+     "t": "1916-07-01 14:33",
+     "unit": "gh7",
+     "state": "line"
+    },
+    {
+     "at": "took the Rectangle",
+     "t": "1916-07-01 14:36",
+     "unit": "man20",
+     "state": "firing"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 16:00",
+   "t": "1916-07-01 15:59:50",
    "title": "Gommecourt retaken",
    "text": "By four the Germans have retaken the second trench at Gommecourt and have a foothold or two in the first; they hold it all again by about ten. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.",
    "narration": "By four the Germans had retaken the second trench at Gommecourt; by about ten they held it all again. On the north side the attack was set again and again, as the smoke bombs failed to arrive. It never went in.",
@@ -39736,7 +40000,17 @@
    ],
    "view": 3000,
    "speed": 10,
-   "when": "4 p.m."
+   "when": "4 p.m.",
+   "cues": [
+    {
+     "at": "had retaken",
+     "t": "1916-07-01 16:00",
+     "unit": "i170_1",
+     "state": "charge",
+     "sound": "rifle fire in the Gommecourt trenches",
+     "take": "great-war/volley-13.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-01 16:05",
@@ -39749,7 +40023,23 @@
    ],
    "view": 3500,
    "speed": 10,
-   "when": "4 p.m."
+   "when": "4 p.m.",
+   "cues": [
+    {
+     "at": "was shot down",
+     "t": "1916-07-01 16:06",
+     "unit": "b146",
+     "state": "firing",
+     "sound": "German machine guns at Thiepval",
+     "take": "great-war/mg-6.m4a"
+    },
+    {
+     "at": "went in",
+     "t": "1916-07-01 16:07",
+     "unit": "b8_1",
+     "state": "charge"
+    }
+   ]
   },
   {
    "t": "1916-07-01 16:10",
@@ -39765,7 +40055,7 @@
    "when": "4.05 p.m."
   },
   {
-   "t": "1916-07-01 17:40",
+   "t": "1916-07-01 17:38",
    "title": "Montauban Alley",
    "text": "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at about 1.30 the German 12th Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.",
    "narration": "At twenty to six the Eighteenth Division completed its second objective. Here and at Mametz the British line had gone forward to stay. The German Twelfth Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.",
@@ -39775,10 +40065,18 @@
    ],
    "view": 3500,
    "speed": 60,
-   "when": "5.40 p.m."
+   "when": "5.40 p.m.",
+   "cues": [
+    {
+     "at": "completed its second objective",
+     "t": "1916-07-01 17:40",
+     "unit": "berks6",
+     "state": "firing"
+    }
+   ]
   },
   {
-   "t": "1916-07-01 22:00",
+   "t": "1916-07-01 21:55",
    "title": "The Schwaben Redoubt lost",
    "text": "The counter-attacks on the Schwaben Redoubt began at two. At 6.30 the first battalion of Infantry Regiment 185 arrived; a rush on the redoubt's south-east corner at seven failed. About ten the second battalion arrives and the Ulstermen's garrison withdraws. By 10.30 the redoubt is abandoned; the Germans find about 700 Irish dead in it. By 11.30 the 36th Division is back in its own trenches. It has lost 5,104 men.",
    "narration": "The German counter-attacks on the Schwaben Redoubt had begun at two. At seven a rush on its south-east corner failed. About ten that night a fresh German battalion came up, and the Ulstermen's garrison withdrew from the Schwaben Redoubt. The Germans found about seven hundred Irish dead in it. By half past eleven the Ulster Division was back in its own trenches. It had lost five thousand one hundred and four men.",
@@ -39788,10 +40086,24 @@
    ],
    "view": 3000,
    "speed": 60,
-   "when": "10 p.m."
+   "when": "10 p.m.",
+   "cues": [
+    {
+     "at": "came up",
+     "t": "1916-07-01 22:01",
+     "unit": "i185_2",
+     "state": "charge"
+    },
+    {
+     "at": "garrison withdrew",
+     "t": "1916-07-01 22:02",
+     "unit": "innis9",
+     "state": "retreat"
+    }
+   ]
   },
   {
-   "t": "1916-07-02 03:00",
+   "t": "1916-07-02 02:55",
    "title": "The counter-attack at dawn",
    "text": "In the night von Below ordered Reserve Infantry Regiment 111 out of Fricourt, and a British patrol finds the village empty about midnight. At three in the morning of 2 July, with the first grey of dawn, the German counter-attack on Montauban goes in on a four-mile front with Reserve Infantry Regiments 51, 38 and 23 of the 12th Reserve Division. By four it has failed with heavy loss.",
    "narration": "In the night von Below ordered his men out of Fricourt, and a British patrol found the village empty about midnight. At three in the morning, with the first grey of dawn, the Twelfth Reserve Division counter-attacked at Montauban on a four-mile front. By four it had failed, with heavy loss, and Montauban was still held.",
@@ -39801,7 +40113,17 @@
    ],
    "view": 5000,
    "speed": 30,
-   "when": "3 a.m."
+   "when": "3 a.m.",
+   "cues": [
+    {
+     "at": "counter-attacked at Montauban",
+     "t": "1916-07-02 03:00",
+     "unit": "r51",
+     "state": "charge",
+     "sound": "rifle and machine-gun fire at Montauban in the dark",
+     "take": "great-war/volley-15.m4a"
+    }
+   ]
   },
   {
    "t": "1916-07-02 05:40",

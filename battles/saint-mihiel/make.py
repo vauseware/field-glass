@@ -455,10 +455,10 @@ legs("a1", (A("12:30"), A("17:30"), (-1000, -7000), 0, "firing"), moving="column
 # back 300 m, dismounted, and withdrawn behind the 1st [the ambush's times inferred]
 appear("cav2", A("13:35"), P['beaumont'], 0, state="column")
 go("cav2", A("13:36"), A("16:00"), [P['rambucourt'], P['xivray'], P['nonsard']], 0, "line")
-legs("cav2", (A("17:20"), A("17:45"), (-2900, -3300), 320, "firing"), moving="column")
-legs("cav2", (A("18:00"), A("18:05"), (-2700, -3500), 320, "skirmish"), moving="retreat")
-legs("cav2", (A("18:30"), A("19:00"), (-1600, -5200), 0, "line"), moving="retreat")
-smoke((-2500, -3300), A("18:00"), A("22:00"), rate=6, spread=400)  # burning huts in the Bois de Nonsard [CMH]
+legs("cav2", (A("17:20"), A("17:31"), (-2900, -3300), 320, "line"), moving="column"); at("cav2", A("17:32"), state="firing")
+legs("cav2", (A("17:33"), A("17:35"), (-2700, -3500), 320, "skirmish"), moving="retreat")
+legs("cav2", (A("17:36"), A("17:45"), (-1600, -5200), 0, "line"), moving="retreat")
+smoke((-2500, -3300), A("17:46"), A("22:00"), rate=6, spread=400)  # burning huts in the Bois de Nonsard [CMH]
 # a brigade of the 3rd Division to the 1st's left in the night [no time recorded]
 appear("b3", A("20:00"), (-3000, -13000), 0, state="column"); go("b3", A("20:01"), B("02:00"), [P['xivray'], (-3900, -6500)], 270, "line", "column")
 
@@ -466,7 +466,7 @@ appear("b3", A("20:00"), (-3000, -13000), 0, state="column"); go("b3", A("20:01"
 # by 6.30; Essey about noon; 1/165th on its objectives by 2; Pannes about 2; every unit on its objectives by 4.30.
 legs("i166", (A("05:00"), A("06:00"), off(P['lahayville'], 300, 0), 0, "firing"), (A("06:15"), A("10:00"), (300, -7000), 0, "line"), (A("11:00"), A("16:30"), (400, -3900), 0, "line"))
 legs("i165", (A("05:00"), A("07:00"), (1000, -8800), 0, "line"), (A("07:15"), A("12:00"), (1200, -5800), 0, "line"), (A("12:15"), A("14:00"), (1300, -4300), 0, "line"))
-legs("i167", (A("05:00"), A("07:30"), (1800, -8500), 0, "line"), (A("07:45"), A("12:00"), off(P['essey'], 0, -300), 0, "line"), (A("12:15"), A("14:00"), off(P['pannes'], 300, 300), 0, "line"), (A("14:15"), A("16:30"), (1900, -3600), 0, "line"))
+legs("i167", (A("05:00"), A("07:30"), (1800, -8500), 0, "line"), (A("07:45"), A("10:45"), (1900, -7300), 0, "firing"), (A("11:00"), A("12:00"), off(P['essey'], 0, -300), 0, "line"), (A("12:15"), A("14:00"), off(P['pannes'], 300, 300), 0, "line"), (A("14:15"), A("16:30"), (1900, -3600), 0, "line"))
 legs("i168", (A("05:00"), A("05:45"), off(LOC['sonnard'], 0, -600), 0, "line"))
 fire("i168", A("05:45"), A("06:30")); legs("i168", (A("06:30"), A("06:45"), off(LOC['sonnard'], 0, 200), 0, "line"), (A("07:00"), A("11:00"), (2700, -7000), 0, "line"), (A("11:15"), A("16:30"), (2600, -4200), 0, "line"))
 lose("i168", A("05:45"), A("06:30"), 210)
@@ -494,8 +494,9 @@ legs("t326n", (A("05:30"), A("07:00"), (-2600, -10500), 0, "line"), (A("07:15"),
 legs("t326", (A("05:30"), A("08:00"), (-2300, -10700), 0, "line"))
 legs("t304r", (A("06:00"), A("07:00"), (-2800, -12400), 0, "line"), moving="column")
 legs("t327", (A("05:30"), A("09:30"), (1500, -8200), 0, "line"))  # behind the 42nd's infantry, north of Saint-Baussant
-legs("t327p", (A("05:30"), A("09:30"), (1900, -8500), 0, "line"), (A("10:30"), A("11:45"), off(P['essey'], 200, -200), 0, "line"), (A("11:50"), A("12:45"), (1500, -5300), 0, "line"),
-     (A("14:15"), A("14:45"), off(P['pannes'], 200, 0), 0, "line"), (A("14:50"), A("16:15"), off(P['beney'], 0, -250), 15, "firing"), (A("16:45"), A("18:00"), off(P['pannes'], 200, 0), 180, "line"))
+legs("t327p", (A("05:30"), A("09:30"), (1900, -8500), 0, "line"), (A("10:30"), A("11:45"), off(P['essey'], 200, -200), 0, "line"), (A("14:03"), A("14:14"), (1500, -5300), 0, "line"))
+go("t327p", A("14:18"), A("14:52"), [off(P['pannes'], 200, 0), off(P['beney'], 0, -250)], 15, "firing", "line"); at("t327p", A("15:30"), state="line")
+legs("t327p", (A("16:45"), A("18:00"), off(P['pannes'], 200, 0), 180, "line"))
 legs("tschn", (A("05:30"), A("10:00"), (2400, -8500), 0, "line"), (A("10:15"), A("13:00"), (2200, -7000), 0, "line"))
 legs("tstch", (A("05:30"), A("10:00"), (2800, -8800), 0, "line"), (A("10:15"), A("13:00"), (2600, -7400), 0, "line"))
 for id in ("t326n", "t326", "t304r", "t327", "t327p", "tschn", "tstch"): hide(id, A("20:00"))
@@ -511,7 +512,7 @@ legs("m6", (A("05:00"), A("07:00"), (9200, -7200), 340, "line"), (A("07:15"), A(
 for id in ("i23", "i9"): fire(id, A("19:00"), A("20:30"))
 legs("m5", (B("09:00"), B("10:00"), off(P['jaulny'], 0, -200), 0, "line"))
 for id in ("i9", "i23", "m5"): fire(id, B("14:00"), B("16:00"))
-for id in ("m5", "m6"): fire(id, D(15, "10:00"), D(15, "12:00"))
+for id in ("m5", "m6"): fire(id, D(15, "12:50"), D(15, "14:30"))
 lose("i9", A("05:00"), A("12:00"), 150); lose("i23", A("05:00"), A("12:00"), 150); lose("m5", A("05:00"), A("13:00"), 150); lose("m6", A("05:00"), A("12:00"), 150)
 # the 78th up from Limey in the night of the 15th, the 2nd back behind Thiaucourt [times inferred]
 appear("d78", D(15, "22:00"), off(P['limey'], 0, -200), 0, state="column"); go("d78", D(15, "22:01"), D(16, "04:00"), [P['thiaucourt'], (7000, -1000)], 0, "line", "column")
@@ -524,12 +525,12 @@ legs("i6", (A("05:00"), A("06:15"), (10100, -6500), 0, "firing"), (A("06:30"), A
 legs("i11", (A("05:00"), A("06:15"), (10800, -6000), 0, "firing"), (A("06:30"), A("12:00"), off(P['vieville'], 100, 200), 0, "line"))
 legs("i60", (A("05:00"), A("06:30"), (11700, -6200), 0, "line"), (A("06:45"), A("12:30"), (11400, -3700), 0, "line"))
 legs("i61", (A("05:00"), A("07:00"), (12300, -6800), 0, "line"), (A("07:15"), A("13:00"), (12300, -4300), 0, "line"))
-for id in ("i6", "i11"): fire(id, B("14:00"), B("17:00")); fire(id, D(14, "10:00"), D(14, "11:00"))
+for id in ("i6", "i11"): fire(id, B("16:15"), B("17:30")); fire(id, D(14, "10:00"), D(14, "11:00"))
 legs("i61", (D(15, "10:00"), D(15, "14:00"), (12300, -3570), 0, "line"))
-lose("i6", A("05:00"), A("06:15"), 100); lose("i11", A("05:00"), A("06:15"), 100); lose("i6", B("14:00"), B("17:00"), 80); lose("i11", B("14:00"), B("17:00"), 80)
+lose("i6", A("05:00"), A("06:15"), 100); lose("i11", A("05:00"), A("06:15"), 100); lose("i6", B("16:15"), B("17:30"), 80); lose("i11", B("16:15"), B("17:30"), 80)
 appear("gfresh", B("10:00"), (11000, 1500), 180, state="column")
-legs("gfresh", (B("10:01"), B("14:00"), off(LOC['gerard'], 300, 700), 200, "firing"), moving="column"); at("gfresh", B("17:00"), state="line")
-legs("gfresh", (B("17:15"), B("20:00"), (10800, 0), 180, "line"), moving="retreat")
+legs("gfresh", (B("10:01"), B("16:15"), off(LOC['gerard'], 300, 700), 200, "firing"), moving="column"); at("gfresh", B("17:30"), state="line")
+legs("gfresh", (B("17:45"), B("20:00"), (10800, 0), 180, "line"), moving="retreat")
 legs("gfresh", (D(14, "08:00"), D(14, "10:00"), off(LOC['gerard'], 300, 700), 200, "firing"), moving="column"); at("gfresh", D(14, "11:00"), state="line")
 legs("gfresh", (D(14, "11:15"), D(14, "13:00"), (10800, 0), 180, "line"), moving="retreat")
 # The 90th: on its objective by 1.30; on the 13th it attacks in the Forêt des Venchères at 9.30 and is on its objective,
@@ -542,7 +543,7 @@ for id, p1, p2 in (("i357", (13200, -6000), (12900, -4700)), ("i358", (14200, -6
 for id in ("d82w", "d82e"): fire(id, A("05:00"), A("07:00"))
 legs("d82w", (B("15:00"), B("19:00"), off(P['norroy'], 0, -300), 0, "line"), (D(15, "10:00"), D(15, "12:30"), off(P['vandieres'], -900, -250), 30, "firing"))
 at("d82w", D(15, "13:30"), state="line")
-legs("d82w", (D(16, "05:00"), D(16, "07:00"), off(P['norroy'], 0, -300), 180, "line"), moving="retreat")
+legs("d82w", (D(16, "06:10"), D(16, "08:00"), off(P['norroy'], 0, -300), 180, "line"), moving="retreat")
 
 # ---- the Germans: the forward units on the south face give way; Fuchs orders the retreat to the Michel position at 11
 # [the note: his clock is not stated]; the tip drains out north-east through Vigneulles and Saint-Benoît until the gap
@@ -581,7 +582,7 @@ at("g5l3", B("06:00"), state="surrender"); hide("g5l3", B("12:00"))
 fire("g192a", A("06:00"), A("08:00")); go("g192a", A("13:00"), A("23:00"), R_TIP[1:] + TIP_OUT[1:], 0, "line", g)
 fire("g192b", A("06:00"), A("08:00")); go("g192b", A("17:00"), B("00:30"), [P['buxerulles'], P['creue'], P['vigneulles']], 20, "line", g)
 go("g192b", B("00:31"), B("04:30"), [P['hattonville'], P['woel'], (-3000, 9000)], 0, "line", g)
-smoke(P['buxerulles'], A("14:00"), B("02:00"), rate=6, spread=250); smoke(P['creue'], A("18:00"), B("04:00"), rate=6, spread=250)  # supplies burnt [CMH; places inferred]
+smoke(P['buxerulles'], A("11:15"), B("02:00"), rate=6, spread=250); smoke(P['creue'], A("18:00"), B("04:00"), rate=6, spread=250)  # supplies burnt [CMH; places inferred]
 # the west face: the 13th Landwehr in front of the 26th, the 35th Austro-Hungarian Division in front of the French
 for id in ("g13l60", "g13l82", "g13l3"): fire(id, A("08:00"), A("09:30"))
 lose("g13l82", A("08:00"), A("12:00"), 600); lose("g13l60", A("08:00"), A("12:00"), 300)
@@ -730,15 +731,15 @@ CHAPTERS = [
     (D(12, "08:00"), "The west face", "At 8, three hours after the south face, V Corps (Cameron) attacks. The 26th Division (Edwards), on a front of 'just over three kilometers' from Les Éparges to the woods south-east of Mouilly, goes forward behind a rolling barrage: the 104th on the left, the 103rd, the 101st on the right, the 102nd in close reserve. On its left is the French 15th Colonial Division, and farther north the 4th Division's 8th Brigade. In front of it is the 13th Landwehr Division. On the south face the 89th is through the Bois de Mort-Mare, and the 2nd cleared the Bois du Four at 7.", (-15000, 8200), 9000, 120, "8.00 a.m."),
     (D(12, "10:00"), "Patton walks to Essey", "At 10 Patton hears that the 'bad ground' is holding up the 327th Tank Battalion, which was to follow the 42nd's infantry and then lead it to Essey and Pannes. He walks to Essey and finds MacArthur, 'and the two calmly stood talking about the situation as the battle raged.' At 10.45 balloon observers report troops 'flat on their stomachs in front of the trench at Moulin under heavy machine gun fire' with a 'number of tanks behind them'. The 1st Division has cleared the Quart de Réserve and is at its third objective, the north edge of the Bois de Rat.", (1000, -7200), 6500, 60, "10.00 a.m."),
     (D(12, "11:00"), "Fuchs orders the retreat", "Lt. Gen. Georg Fuchs, of Army Detachment C, had 'eight full divisions and two separate brigades along the forward face of the salient'; estimates of his strength 'ranged between 50,000 and 100,000 men'. At 11, by a clock Carter does not name (German clocks ran an hour ahead), he sees that this is a major offensive and orders the retreat to the Michel position across the base. The tip probably begins to empty now, north-east by the roads through Vigneulles and Saint-Benoît, 'burning the supplies they could not move'. On this map the 31st Division and the 65th Landwehr march out first and the 192nd and the rest of the 5th Landwehr in the afternoon; the order and the times are inferred. The 1st Division's barrage drops in front of its third objective and the advance goes on.", (-8000, -3500), 24000, 120, "11.00 a.m."),
-    (D(12, "12:00"), "Thiaucourt", "About noon the 2nd Division is in Thiaucourt, the largest town in the salient after Saint-Mihiel. Essey falls to the 42nd, Viéville-en-Haye to the 5th and Euvezin to the 89th at about the same time. The German 77th Reserve Division in front of the 2nd and 5th has been 'virtually annihilated', and the 10th is thrown back north of Thiaucourt, practically the whole 3rd Battalion of its 398th Regiment taken. At 1 the 2nd is in Jaulny, which it will give up that evening.", (6500, -3500), 9000, 60, "about noon"),
-    (D(12, "12:20"), "Nonsard", "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; tanks were held up at the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.", (-1500, -5500), 6000, 60, "12.20 p.m."),
-    (D(12, "14:00"), "Pannes and Beney", "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was probably not held: the 89th took it before dawn on the 13th.", (2200, -3500), 6500, 120, "2.00 p.m."),
+    (D(12, "11:58"), "Thiaucourt", "About noon the 2nd Division is in Thiaucourt, the largest town in the salient after Saint-Mihiel. Essey falls to the 42nd, Viéville-en-Haye to the 5th and Euvezin to the 89th at about the same time. The German 77th Reserve Division in front of the 2nd and 5th has been 'virtually annihilated', and the 10th is thrown back north of Thiaucourt, practically the whole 3rd Battalion of its 398th Regiment taken. At 1 the 2nd is in Jaulny, which it will give up that evening.", (6500, -3500), 9000, 60, "about noon"),
+    (D(12, "12:18"), "Nonsard", "At 12.20 the 1st Division is on its day objective, Nonsard and Lamarche. Twenty-five tanks of the 326th helped take Nonsard, 'just before they too ran out of gas'; tanks were held up at the Rupt de Mad's banks and broken bridges, and the Madine's high banks delayed the crossing. By 12.30 IV Corps had 'advanced eight kilometers ... and paused to rest' at the south edge of the Bois de Nonsard and Bois de Thiaucourt.", (-1500, -5500), 6000, 60, "12.20 p.m."),
+    (D(12, "13:58"), "Pannes and Beney", "The 42nd has Pannes about 2, and the 1st Battalion 165th, under Lt. Col. William J. Donovan, is on all its objectives by then; the 90th was on its objective at 1.30. Patton got five Renaults moving at Essey. All but one ran out of fuel before Pannes, and tanks pulling sledges brought petrol up. Then the five, line abreast, led the infantry north to Beney, which fell with four field guns and sixteen machine guns. The time is not recorded, and the village was probably not held: the 89th took it before dawn on the 13th.", (2200, -3500), 6500, 120, "2.00 p.m."),
     (D(12, "17:20"), "The cavalry", "The 2nd Cavalry's provisional squadron, Troops D, F and H under Lt. Col. Oliver P. M. Hazard, 'at most 240 fighting men', was ordered to Nonsard at 1.35 and got there about 4. At 5.20 it passes through the infantry, Capt. Ernest N. Harmon's Troop F leading, and rides nearly 2 km before it enters the woods. It is ambushed, falls back 300 metres, dismounts and withdraws behind the 1st. At 5.45 the 1st Division's infantry goes forward again, past burning huts in the Bois de Nonsard.", (-2200, -4200), 4500, 60, "5.20 p.m."),
     (D(12, "19:30"), "Straight through to Vigneulles", "In midafternoon Pershing learned the 26th was short of its objective and urged it on. Its 52nd Brigade reached its first objective, the road from Longeau Farm to Dompierre-aux-Bois 6 km from the start, about 7; the French 15th Colonial had taken Saint-Remy, by 2 in Carter's account, and was held up there. At 7.30 corps telephoned: go straight through to Vigneulles, and 'try to beat the 1st Division in the race and clean up'. The sun set at 6.59.", (-11000, 4500), 13000, 120, "7.30 p.m."),
     (D(12, "21:30"), "The Grande Tranchée de Calonne", "From 8.10 the brigade was alerted and formed in column, and by 9.30 its advance troops are on the Grande Tranchée de Calonne, the straight forest road south-east to Hattonchâtel, with the 102nd Infantry leading. The night is dark and wet; the moon, near first quarter, is behind the cloud and sets about midnight. The 102nd has about 10 km to go. The 52nd Brigade pushes on beside it past La Chanot Bois, and the Germans fall back to Saint-Maurice.", (-11500, 4000), 8000, 120, "9.30 p.m."),
-    (D(12, "22:00"), "Astride the road", "From the south, the 1st Division went on at 5.45 through the Bois de Nonsard and the Bois de Vigneulles, taking the German light-railway road at 7.45. By 10 a company of the 28th Infantry is astride the Vigneulles–Saint-Benoît road, the 26th and 16th Infantry on its flanks, across a road out of the tip. A brigade of the 3rd Division is hurried to the 1st's left in the night.", (-2500, -500), 7000, 300, "10.00 p.m."),
+    (D(12, "21:57"), "Astride the road", "From the south, the 1st Division went on at 5.45 through the Bois de Nonsard and the Bois de Vigneulles, taking the German light-railway road at 7.45. By 10 a company of the 28th Infantry is astride the Vigneulles–Saint-Benoît road, the 26th and 16th Infantry on its flanks, across a road out of the tip. A brigade of the 3rd Division is hurried to the 1st's left in the night.", (-2500, -500), 7000, 300, "10.00 p.m."),
     (D(13, "02:00"), "Hattonchâtel", "Friday 13 September, 'around 0200'. The head of the 102nd storms into Hattonchâtel, on the edge of the escarpment, which the enemy has set on fire, and takes a loaded truck train. Vigneulles lies 'a kilometer to the south and a hundred meters below', and before 3 the regiment marches into the blazing village and sends patrols south toward Creuë and Heudicourt. Some of the Germans still coming up the road from the tip are cut off.", (-6000, 1300), 4000, 120, "2.00 a.m."),
-    (D(13, "07:15"), "The salient closed", "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. About 9 Bamford had a report from his scouts; at 9.30 the 1st Division and IV Corps headquarters received the message 'Objective reached, held by 26th Division', its sender not named. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.", (-5600, 1500), 5000, 120, "7.15 a.m."),
+    (D(13, "07:13"), "The salient closed", "The 1st Division moved again at 3.15 and entered Hattonville at 6.20. At 7.15, in the 1st Division's history, the 28th Infantry's scout platoon meets the 26th Division at Hattonchâtel. The ABMC guide has the meeting at dawn and the 26th's history later in the morning at Heudicourt; patrols met in more than one place. About 9 Bamford had a report from his scouts; at 9.30 the 1st Division and IV Corps headquarters received the message 'Objective reached, held by 26th Division', its sender not named. The 101st occupies Hattonchâtel about 9. The 26th took about 2,400 prisoners; the 1st, 5 officers and 1,190 men, 30 guns and 50 machine guns.", (-5600, 1500), 5000, 120, "7.15 a.m."),
     (D(13, "15:00"), "Counter-attacks", "In the afternoon two fresh German divisions counter-attack the 5th Division; small parties get into the Bois Gérard, and by midnight the line is not much changed. The 2nd beats off two strong counter-attacks near Thiaucourt and the 89th watches the 2nd's advance cut 'to ribbons'; artillery stops the 42nd and 89th. Practically every objective is gained by evening, and the 82nd is in Norroy. Saint-Mihiel fell to the French 26th Division this morning (Wikipedia has the French entering on the 15th). The 107th and 28th Reserve Divisions hold the Combres heights 'long enough to allow most of the defenders around St. Mihiel to escape'.", (8500, -1500), 10000, 300, None),
     (D(14, "10:00"), "The sky clears", "Saturday. On the 12th and 13th 'low clouds, heavy rain, and high winds' kept most of the 1,481 Allied aircraft on the ground. Today the weather clears and they are up 'in large numbers', flying the first photographic reconnaissance. The bomb bursts this map drew on the 12th and 13th, round the Vigneulles roads, at the Chambley rail yards and at Mars-la-Tour, stand for that bombing; their times are not recorded, and the aircraft are not drawn. In all the Americans lost 53 planes, and the Allies shot down 12 balloons and over 60 aircraft. Woël is taken and the line is dug in; another counter-attack on the 5th is beaten off.", (-3000, 6500), 18000, 600, None),
     (D(15, "12:00"), "Vandières", "Sunday. The 82nd Division takes Vandières on the Moselle, and several counter-attacks are broken up in front of the 2nd. Pershing begins moving divisions north.", (17500, -3000), 6000, 300, None),
@@ -776,9 +777,58 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief title that is not a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. The first chapter's line is read while the clock waits at
+# the battle's start, so its guns have a sound and no time.
+# Moved to the narrator's order, all reconstructed (see sources, "Placed by inference"): the 167th under fire at 10.45;
+# Patton's five from Essey at 2.03 to Beney at 2.52; the cavalry's ambush, 5.31 to 5.45; the supplies burning at
+# Buxerulles from 11.15; the counter-attack on the 5th at 4.15 on the 13th; the 2nd's on the 15th at 12.50; the 82nd out of
+# Vandières at 6.10 on the 16th. Five chapters start two or three minutes before the recorded hour they tell.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound,
+             take=(take if "/" in take else f"great-war/{take}.m4a") if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The guns": [cue("guns opened together", sound="about three thousand guns opening together", take="gun-3")],
+    "H-hour on the south face": [cue("went over", A("05:01"), "i26", "line"),
+                                 cue("seventy-fives laid down", A("05:03"), "a1", "firing", sound="French seventy-fives firing a rolling barrage", take="gun-2"),
+                                 cue("infantry followed", A("05:10"), "i16", "line"), cue("light tanks under Patton", A("05:30"), "t326n", "line")],
+    "The French at the tip": [cue("began limited attacks", A("06:01"), "fr26", "firing"), cue("Thirty-ninth Division under Montsec", A("06:05"), "fr39", "line")],
+    "Bois de la Sonnard": [cue("was through the wood", A("06:45"), "i168", "line"),
+                           cue("machine guns", sound="German machine guns in a wood", take="mg-1")],
+    "The west face": [cue("second attack went in", A("08:01"), "i104", "line"),
+                      cue("behind a rolling barrage", A("08:05"), "i101", "line", sound="a rolling barrage of field guns", take="gun-4")],
+    "Patton walks to Essey": [cue("heavy machine-gun fire", A("10:45"), "i167", "firing", sound="heavy German machine-gun fire", take="mg-2")],
+    "Fuchs orders the retreat": [cue("ordered the retreat", A("11:01"), "g31", "retreat"), cue("began to empty", A("11:05"), "g5l65", "retreat"),
+                                 cue("burning the supplies", A("11:15"), "g31", "retreat")],
+    "Thiaucourt": [cue("in Thiaucourt", A("12:00"), "i23", "line")],
+    "Nonsard": [cue("on its day objective", A("12:20"), "i18", "line")],
+    "Pannes and Beney": [cue("had Pannes", A("14:00"), "i167", "line"), cue("moving at Essey", A("14:03"), "t327p", "line"),
+                         cue("ran out of fuel", A("14:14"), "t327p", "line"), cue("Then the five", A("14:18"), "t327p", "line"),
+                         cue("fell", A("14:52"), "t327p", "firing")],
+    "The cavalry": [cue("passed through the infantry", A("17:24"), "cav2", "column", sound="a squadron of horse at a trot", take="common/hooves-4.m4a"),
+                    cue("ambushed", A("17:32"), "cav2", "firing", sound="fire from the woods", take="volley-12"),
+                    cue("dismounted", A("17:35"), "cav2", "skirmish"), cue("went forward again", A("17:45"), "i18", "line")],
+    "Straight through to Vigneulles": [cue("go straight through", A("20:10"), "i102", "column")],
+    "The Grande Tranchée de Calonne": [cue("was on the Grande Tranchée", A("21:33"), "i102", "column")],
+    "Astride the road": [cue("lay astride", A("22:00"), "i28", "line")],
+    "Hattonchâtel": [cue("stormed into Hattonchâtel", B("02:05"), "i102", "charge"), cue("marched into", B("02:50"), "i102", "line"),
+                     cue("were cut off", B("03:00"), "g5l66", "surrender")],
+    "The salient closed": [cue("met the Twenty-sixth", B("07:15"), "i28s", "line")],
+    "Counter-attacks": [cue("counter-attacked the Fifth", B("16:15"), "gfresh", "firing", sound="a German counter-attack, rifles and machine guns", take="mg-6")],
+    "The sky clears": [cue("up in large numbers", sound="Allied aircraft overhead in numbers", take="air-1"),
+                       cue("Woël was taken", D(14, "11:00"), "i102", "line"), cue("the line dug in", D(14, "12:00"), "i104", "line")],
+    "Vandières": [cue("took Vandières", D(15, "12:30"), "d82w", "firing"),
+                  cue("several counter-attacks", D(15, "12:55"), "m5", "firing", sound="rifle and machine-gun fire breaking up a counter-attack", take="volley-15")],
+    "The new line": [cue("gave Vandières up", D(16, "06:10"), "d82w", "retreat"),
+                     cue("heavy artillery fire", sound="heavy German artillery fire on Vandières", take="heavy-2")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 # ==== CHAPTER CHECKS ====
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

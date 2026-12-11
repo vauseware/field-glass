@@ -637,7 +637,7 @@ DARK = A("21:30")  # the men out in no man's land lay there until dark
 LOSS56 = {'ls': 134, 'rangers': 286, 'qvr': 290, 'lrb': 196, 'kens': 424, 'l4': 410, 'qwr': 247}
 for k, id in enumerate(('ls', 'rangers', 'qvr', 'lrb')):
     go(id, A("07:25"), A("07:29"), via(id, 0.4), moving="column")
-    go(id, ZERO, A("07:38"), off(Gp(id), 0, 0), state="firing", strength=680)
+    go(id, ZERO, A("07:36"), off(Gp(id), 0, 0), state="firing", strength=680)
     go(id, A("07:45"), A("07:52"), beyond(id, 150), state="firing", strength=620)
     go(id, A("08:00"), A("08:10"), beyond(id, 300), state="firing", strength=560)
     go(id, A("13:30"), A("13:45"), beyond(id, 150), state="firing", strength=420, moving="retreat")
@@ -676,10 +676,10 @@ go('r55_2', A("16:00"), A("16:30"), off(Gp('ls'), 40, 40), state="firing", stren
 # ---- VIII Corps: Serre, Redan Ridge, Beaumont-Hamel ----
 # The 31st: four waves into the fire; the Leeds and Sheffield battalions wiped out in no man's land, the Accringtons'
 # right company into the German line and 80 to 100 men seen entering Serre; by 4.07 Serre is empty but for small parties.
-stopped('yl12', ZERO, 0.6, 160, DARK); stopped('wy15', ZERO, 0.55, 150, DARK)
+stopped('yl12', ZERO, 0.6, 160, DARK); go('wy15', ZERO, A("07:38:50"), via('wy15', 0.55), strength=150); dusk('wy15', DARK)
 stopped('wy16', A("07:35"), 0.35, 260, DARK); stopped('yl13', A("07:40"), 0.25, 420, DARK); stopped('yl14', A("07:45"), 0.15, 500, DARK)
 stopped('wy18', A("07:50"), 0.12, 520, DARK)
-go('el11', ZERO, A("07:42"), Gp('el11'), state="firing", strength=260)
+go('el11', ZERO, A("07:39:45"), Gp('el11'), state="firing", strength=260)
 go('el11', A("08:15"), A("08:40"), INF['serre_edge'], state="firing", strength=110)
 lose('el11', A("09:15"), A("16:00"), 30); at('el11', A("16:07"), state="surrender"); hide('el11', A("16:30"))
 fire('i169_1', ZERO, A("09:30")); fire('i169_2', ZERO, A("09:30")); fire('i169_3', A("08:30"), A("16:00"))
@@ -711,15 +711,15 @@ H_LIP = off(centre(CRATERS['w117441411']), -60, 0)
 go('rf2', ZERO, A("07:36"), H_LIP, state="firing", strength=500)
 go('rf2', A("08:30"), A("08:45"), via('rf2', 0.3), strength=330, moving="retreat"); dusk('rf2', DARK)
 go('lf1', A("06:30"), A("06:55"), P['sunken_lane'], moving="column", h=95)
-go('lf1', ZERO, A("07:36"), off(P['sunken_lane'], 120, -20), strength=270); dusk('lf1', DARK)
+go('lf1', ZERO, A("07:43"), off(P['sunken_lane'], 120, -20), strength=270); dusk('lf1', DARK)
 stopped('swb2', ZERO, 0.4, 170, DARK); stopped('innis1', ZERO, 0.9, 250, DARK)
 for id, f, n in (('rdf1', 0.15, 420), ('mx16', 0.2, 400), ('kosb1', 0.15, 380), ('border1', 0.2, 370)): stopped(id, A("07:40"), f, n, DARK)
 lose('r119_1', A("07:20"), A("07:21"), 450); fire('r119_1', A("07:21"), A("08:09"), after="firing"); fire('r119_2', ZERO, A("10:00"))
 go('r119_1', A("08:10"), A("08:30"), off(centre(CRATERS['w117441411']), 60, 40), state="firing"); at('r119_1', A("11:00"), state="line")
 # 9.05: the Newfoundlanders advance alone from St John's Road over the open; most dead within fifteen minutes.
 DANGER = (lambda b, g: (b[0] + 0.45 * (g[0] - b[0]), b[1] + 0.45 * (g[1] - b[1])))(on_line(BL, P['newfoundland']), on_line(GL, P['newfoundland']))
-go('nfld', A("09:05"), A("09:12"), on_line(BL, P['newfoundland']), state="charge", moving="charge", strength=600)
-go('nfld', A("09:12"), A("09:20"), DANGER, strength=120); at('nfld', DARK, strength=91); dusk('nfld', A("21:31"))
+go('nfld', A("09:05"), A("09:10"), on_line(BL, P['newfoundland']), state="charge", moving="charge", strength=600)
+go('nfld', A("09:10"), A("09:12:15"), DANGER, strength=120); at('nfld', DARK, strength=91); dusk('nfld', A("21:31"))
 go('essex1', A("09:30"), A("09:45"), off(on_line(BL, P['newfoundland']), -60, 80), strength=600)
 fire('b143', A("07:20"), A("08:00"))
 
@@ -744,13 +744,13 @@ for id, p in (('innis11', off(INF['b_line'], 50, -180)), ('rir14', off(SCH, -60,
 for id, p in (('rir8', off(INF['battery_valley'], 0, 100)), ('rir9', off(DER['stuff'], -90, -60)), ('rir10', off(DER['stuff'], -120, -150)), ('rir15', INF['battery_valley'])):
     go(id, A("09:15"), A("09:45"), SCH, state="charge", strength=640, moving="charge")
     go(id, A("09:46"), A("10:00"), p, state="firing", strength=500)
-    go(id, A("10:10"), A("10:40"), off(SCH, 150, 120), state="firing", strength=380, moving="retreat")
+    go(id, A("10:18"), A("10:40"), off(SCH, 150, 120), state="firing", strength=380, moving="retreat")
 # The afternoon and evening: pushed back on the redoubt from two, out of the ground by St Pierre Divion by six, the redoubt
 # held until ten, then back across no man's land to their own line.
 for id in ('innis9', 'innis10', 'rir11', 'rir13', 'innis11', 'rir14', 'rir8', 'rir9', 'rir10', 'rir15'):
     n = sum(map(ord, id)); p = off(SCH, (n % 7 - 3) * 60, (n // 7 % 7 - 3) * 50)
     go(id, A("16:00"), A("17:30"), p, state="firing", strength=carried(id, "strength") - 80, moving="retreat")
-    go(id, A("22:00"), A("22:40"), Gp(id) if id in ('innis9', 'innis10', 'rir11', 'rir13', 'innis11', 'rir14') else on_line(GL, POS['rir11']), state="line", strength=carried(id, "strength") - 60, moving="retreat")
+    go(id, A("22:02"), A("22:40"), Gp(id) if id in ('innis9', 'innis10', 'rir11', 'rir13', 'innis11', 'rir14') else on_line(GL, POS['rir11']), state="line", strength=carried(id, "strength") - 60, moving="retreat")
     go(id, A("22:41"), A("23:30"), POS[id], state="line", moving="retreat", strength=carried(id, "strength") - 40)
 for id in ('rif9', 'rir12'): stopped(id, ZERO, 0.75, 330, DARK)
 surrender('r99_2', ZERO, A("08:00"), 120, A("08:30"))
@@ -758,8 +758,8 @@ fire('r99_1', ZERO, A("07:40"), after="retreat", strength=250); go('r99_1', A("0
 fire('r99_3', A("09:50"), A("16:00"))
 for id, p0, t in (('b8_1', (-450, 2900), "14:00"), ('b8_2', (-300, 3200), "14:10")):
     appear(id, A(t), p0, state="column", h=230)
-    go(id, A("15:30"), A("16:10"), off(DER['stuff'], 100, 0), moving="column")
-    go(id, A("16:11"), A("17:40"), off(SCH, 300, 150), state="firing")
+    go(id, A("15:30"), A("16:06"), off(DER['stuff'], 100, 0), moving="column")
+    go(id, A("16:07"), A("17:40"), off(SCH, 300, 150), state="firing")
     go(id, A("17:41"), A("18:00"), off(DER['st_pierre'], 300, 100), state="firing")
 appear('i180r', A("15:00"), (-500, -200), state="column", h=300)
 go('i180r', A("15:30"), A("16:30"), off(SCH, 250, -250), state="firing")
@@ -778,8 +778,8 @@ go('hli17', A("07:23"), A("07:28"), step(LEIP, unit(LEIP, POS['hli17']), 40), mo
 go('hli17', ZERO, A("07:32"), LEIP, state="firing", strength=640)
 go('hli17', A("07:33"), A("07:45"), INF['hindenburg'], state="firing", strength=560)
 go('hli17', A("07:50"), A("08:05"), off(LEIP, 40, 30), state="firing", strength=450, moving="retreat")
-for id, n in (('hli16', 320), ('koyli2', 380)): stopped(id, ZERO, 0.85, n, DARK)
-stopped('nf16', ZERO, 0.5, 220, DARK); stopped('lf15', ZERO, 0.6, 230, DARK)
+stopped('koyli2', ZERO, 0.85, 380, DARK); go('hli16', ZERO, A("07:51"), via('hli16', 0.85), strength=320); dusk('hli16', DARK)
+stopped('nf16', ZERO, 0.5, 220, DARK); go('lf15', ZERO, A("07:52"), via('lf15', 0.6), strength=230); dusk('lf15', DARK)
 for id, t0, n in (('border11', "08:30", 260), ('dorset1', "08:45", 240), ('lf19', "08:50", 250)):
     p = step(LEIP, unit(LEIP, POS[id]), 60)
     go(id, A(t0), plus(A(t0), 25), (POS[id][0] + 0.7 * (p[0] - POS[id][0]), POS[id][1] + 0.7 * (p[1] - POS[id][1])), strength=n + 60)
@@ -798,7 +798,7 @@ fire('i180_2', ZERO, A("12:00")); fire('i180_2', A("14:30"), A("15:30"))
 T_WOOD = centre(WOODS['w119243607'])
 walk_to('b147', A("10:55"), [P['authuille'], off(T_WOOD, 150, -250)], kmh=3)
 walk_to('b146', A("11:35"), [(-3400, 300), off(T_WOOD, -100, 100)], kmh=2.5)
-go('b146', A("15:50"), A("16:05"), off(on_line(GL, P['thiepval']), -250, 0), state="firing", strength=2500, moving="charge")
+go('b146', A("15:51"), A("16:06"), off(on_line(GL, P['thiepval']), -250, 0), state="firing", strength=2500, moving="charge")
 go('b146', A("16:30"), A("17:00"), off(T_WOOD, 200, 200), strength=2400, moving="retreat")
 go('b146', A("21:00"), A("21:45"), off(on_line(BL, SCH), 60, 0), strength=2350)
 walk_to('b148', A("17:10"), [off(DER['authuille_wood'], -300, 100)], kmh=3)
@@ -807,13 +807,13 @@ walk_to('b148', A("17:10"), [off(DER['authuille_wood'], -300, 100)], kmh=3)
 # The 8th: the 23rd Brigade across 750 yards of Mash Valley, about 200 into the German second trench; parties of the 2nd
 # Lincolns in the German front trench at 7.50 holding 300 yards of it for two hours; the 70th Brigade's leading battalions
 # to the third trench and cut off; bomb fighting still seen at 2.30.
-go('mx2', ZERO, A("07:50"), beyond('mx2', 120), state="firing", strength=200); lose('mx2', A("09:00"), A("15:00"), 60); dusk('mx2', DARK)
+go('mx2', ZERO, A("07:54:30"), beyond('mx2', 120), state="firing", strength=200); lose('mx2', A("09:00"), A("15:00"), 60); dusk('mx2', DARK)
 stopped('devon2', ZERO, 0.75, 260, DARK)
 go('linc2', ZERO, A("07:50"), Gp('linc2'), state="firing", strength=330)
 go('linc2', A("09:45"), A("10:00"), via('linc2', 0.6), strength=250, moving="retreat"); dusk('linc2', DARK)
 stopped('berks2', ZERO, 0.7, 280, DARK)
 for id in ('koyli8', 'yl8'):
-    go(id, ZERO, A("07:45"), Gp(id), state="firing", strength=520); go(id, A("07:46"), A("07:58"), beyond(id, 300), state="firing", strength=300)
+    go(id, ZERO, A("07:45"), Gp(id), state="firing", strength=520); go(id, A("07:46"), A("07:55:30"), beyond(id, 300), state="firing", strength=300)
     lose(id, A("08:30"), A("14:30"), 90); dusk(id, DARK)
 for id, t0, f, n in (('yl9', "07:40", 0.35, 360), ('rir1', "07:45", 0.3, 400), ('wy2', "08:25", 0.4, 450)): stopped(id, A(t0), f, n, DARK)
 fire('r110_1', ZERO, A("12:00"))
@@ -827,7 +827,7 @@ for id, p, n in (('rs15', INF['fricourt_spur'], 237), ('rs16', off(INF['fricourt
 LOCH = P['lochnagar']
 go('linc10', ZERO, A("07:42"), off(LOCH, -60, 20), state="firing", strength=330); lose('linc10', A("08:00"), A("12:59"), 300)
 stopped('suff11', ZERO, 0.6, 260, A("12:50"))
-go('suff11', A("13:00"), A("13:15"), off(LOCH, -40, -70), state="firing", strength=223)
+go('suff11', A("13:00"), A("13:08"), off(LOCH, -40, -70), state="firing", strength=223)
 fire('linc10', A("13:00"), A("15:20"), strength=273); fire('suff11', A("13:15"), A("15:20"))
 go('nf21', ZERO, A("07:40"), Gp('nf21'), state="charge", strength=520)
 go('nf21', A("07:40"), A("08:15"), P['sausage_v'], state="charge", strength=260)
@@ -856,7 +856,7 @@ for id, p in (('koyli9', off(SR, -150, 100)), ('koyli10', off(SR, 50, -60))):
     go(id, A("07:25"), A("07:29"), via(id, 0.45), moving="column")
     go(id, ZERO, A("07:40"), beyond(id, 100), state="firing", strength=560)
     go(id, A("07:41"), A("08:00"), p, state="firing", strength=430)
-go('dli15', A("07:40"), A("08:20"), off(SR, -250, 0), state="firing", strength=480)
+go('dli15', A("07:40"), A("08:04"), off(SR, -250, 0), state="firing", strength=480)
 go('ey1', A("07:45"), A("08:30"), off(SR, 100, -150), strength=560)
 go('ey1', A("09:30"), A("09:45"), DER['round_wood'], state="firing", strength=480)
 go('ey1', A("10:00"), A("10:15"), off(SR, 100, -150), state="line", strength=420, moving="retreat")
@@ -899,8 +899,8 @@ go('man21', A("13:20"), A("13:40"), off(P['dantzig'], 300, 150), state="firing",
 go('sst1', A("13:10"), A("13:30"), off(P['dantzig'], -400, -60), state="firing", strength=440)
 go('queens2', A("14:40"), A("15:00"), off(INF['fritz'], 150, -50), state="firing", strength=560)
 go('queens2', A("18:00"), A("18:30"), INF['fritz'], state="firing", strength=520); at('queens2', A("19:30"), state="line")
-go('man20', A("14:30"), A("14:45"), beyond('man20', 150), state="firing", strength=520)
-go('rwf1', A("14:30"), A("14:45"), beyond('rwf1', 150), state="firing", strength=560)
+go('man20', A("14:30"), A("14:36"), beyond('man20', 150), state="firing", strength=520)
+go('rwf1', A("14:30"), A("14:36"), beyond('rwf1', 150), state="firing", strength=560)
 go('man20', A("15:00"), A("16:00"), off(P['mametz'], -800, -350), state="firing", strength=470)
 go('devon8', A("15:30"), A("16:00"), INF['shrine'], state="firing", strength=520)
 go('rwar2', A("15:30"), A("16:05"), off(P['mametz'], -300, -300), state="firing", strength=640)
@@ -1006,9 +1006,9 @@ for id, side, short, name, commander, type, strength, extra in OOB:
 # ---- chapters: (time, title, text, camera centre, metres across, playback speed, when) ----
 CHAPTERS = [
     (A("06:25"), "The last hour", "Seven days of bombardment end in an hour of it. At 6.25 the final barrage begins on the German trenches from Gommecourt to the Somme, 'an incessant roar of gun-fire'. Thirteen British divisions of the Fourth Army and of the Third Army's VII Corps stand in their trenches along 25 km of front, with the French XX Corps on their right; among them is the 36th, the Ulster Division, in Thiepval Wood. The red lines are the trenches, British and German alike, as the trench maps of the spring drew them. The day's objectives are the villages behind the German front and the second position beyond them. Whether seven days of shells have left the German garrisons able to stop the infantry is what the next hour will show.", [1500, -1500], 22000, 60, "6.25 a.m."),
-    (A("07:20"), "Hawthorn Ridge", "At 7.20, ten minutes before zero, the 252nd Tunnelling Company fires 40,000 lb of ammonal under the Hawthorn Ridge Redoubt above Beaumont-Hamel. At the same moment the heavy guns lift off the German front line all along VIII Corps. Most of the 292 men Reserve Infantry Regiment 119 lost that day were under the mine.", [-4630, 3375], 2500, 20, "7.20 a.m."),
-    (A("07:28"), "The mines", "At 7.28 the mines go up at La Boisselle and Fricourt: Lochnagar, 60,000 lb, under the German line south of the village; Y Sap, 40,600 lb, at its north-west corner; two of 8,000 lb at the Glory Hole, where no man's land is 50 yards wide; two under the Tambour at Fricourt, a third failing; and Bulgar Point before Mametz. Kasino Point at Carnoy went up at 7.27, late, after the 18th Division's first wave had started.", [-800, -5000], 5000, 5, "7.28 a.m."),
-    (A("07:30"), "Zero", "'At 7.30 a.m. the crisis came.' The British infantry go over along the whole front, in waves about 100 yards apart, and the French beside them. The barrage lifts off the German front line and moves on, 50 yards a minute on VIII Corps' front. The German garrisons have sat out the bombardment in dugouts 20 to 30 feet deep.", [1500, -1500], 22000, 10, "7.30 a.m."),
+    (A("07:18:15"), "Hawthorn Ridge", "At 7.20, ten minutes before zero, the 252nd Tunnelling Company fires 40,000 lb of ammonal under the Hawthorn Ridge Redoubt above Beaumont-Hamel. At the same moment the heavy guns lift off the German front line all along VIII Corps. Most of the 292 men Reserve Infantry Regiment 119 lost that day were under the mine.", [-4630, 3375], 2500, 20, "7.20 a.m."),
+    (A("07:27:50"), "The mines", "At 7.28 the mines go up at La Boisselle and Fricourt: Lochnagar, 60,000 lb, under the German line south of the village; Y Sap, 40,600 lb, at its north-west corner; two of 8,000 lb at the Glory Hole, where no man's land is 50 yards wide; two under the Tambour at Fricourt, a third failing; and Bulgar Point before Mametz. Kasino Point at Carnoy went up at 7.27, late, after the 18th Division's first wave had started.", [-800, -5000], 5000, 5, "7.28 a.m."),
+    (A("07:29:42"), "Zero", "'At 7.30 a.m. the crisis came.' The British infantry go over along the whole front, in waves about 100 yards apart, and the French beside them. The barrage lifts off the German front line and moves on, 50 yards a minute on VIII Corps' front. The German garrisons have sat out the bombardment in dugouts 20 to 30 feet deep.", [1500, -1500], 22000, 10, "7.30 a.m."),
     (A("07:33"), "Gommecourt", "The Third Army's VII Corps attacks the Gommecourt salient from both sides. On the south the 56th (London) Division's leading companies went out to tapes in no man's land under smoke at 7.25, across 800 yards; at 7.30 the London Scottish, Rangers, Queen Victoria's Rifles and London Rifle Brigade rise and break through the first two German trenches, and the third after bombing. On the north the 46th's Staffords reach uncut wire and are shot down; three waves of the 1/5th and 1/7th Sherwood Foresters get into the German front trench, some into the second.", [-4900, 9100], 3500, 6, "7.30 a.m."),
     (A("07:37"), "Serre and the copses", "The 31st Division's Pals battalions walk towards Serre on its knoll, 1,000 yards off. The 15th West Yorkshire, the Leeds Pals, is wiped out. The 11th East Lancashire's right company, from Accrington, gets into the German line; at 8.30 observers report Accrington men in Serre, and at 9.15 an artillery observer sees 80 to 100 men entering the village. The division loses 3,600.", [-3900, 5700], 3000, 6, "7.30 a.m."),
     (A("07:41"), "Beaumont-Hamel", "The 29th Division has 500 yards to cross. Two platoons of the 2nd Royal Fusiliers reach the near lip of the Hawthorn crater; the 1st Lancashire Fusiliers are mown down leaving the Sunken Lane, and 50 men reach the bank beyond; the 2nd South Wales Borderers are destroyed by 7.35 and the 1st Inniskillings killed at the wire of Y Ravine. To the north the 4th Division's 1st Rifle Brigade and 1/8th Warwicks get into the German front trench and the Quadrilateral, while the 1st East Lancashire are stopped by the wire.", [-4500, 3700], 3500, 6, "7.30 a.m."),
@@ -1018,21 +1018,21 @@ CHAPTERS = [
     (A("07:57"), "Sausage Valley", "The 34th Division goes for La Boisselle in four columns, three battalions deep. The Tyneside Scottish's 21st and 22nd Northumberland Fusiliers cross the Schwabenhöhe, where no man's land is 200 yards wide, and go down Sausage Valley; the 20th and 23rd are shot down in Mash Valley. The Royal Scots drift right onto the Fricourt spur by 7.48, leaving Sausage Redoubt behind them. The Grimsby Chums and 11th Suffolks are held in no man's land, and parties get into the Lochnagar crater. The Tyneside Irish, starting from the Tara-Usna line a mile back, lose 70 per cent before they reach the British front line.", [-1300, -4300], 4000, 6, "7.30 a.m."),
     (A("08:01"), "Fricourt and the Sunken Road", "Two companies of the 10th West Yorkshire get through to Red Cottage at Fricourt's north end; the rest of the battalion is annihilated by the Tambour's guns. It loses 710 men, more than any other battalion that day. North of the village the 21st Division's 64th Brigade crept up in the last five minutes, took the German front and support trenches and 200 prisoners in ten, and is on the Sunken Road, a mile on, at eight. At 7.45 a company of the 7th Green Howards attacks the village unordered and is destroyed.", [-100, -5500], 3000, 6, "8 a.m."),
     (A("08:05"), "Mametz", "The 7th Division attacks Mametz: no man's land is 100 to 200 yards wide, and the village 700 yards uphill. The 9th Devons are stopped at Mansel Copse, and at 7.40 their fourth company is sent in. By 7.45 the 22nd Manchesters and 1st South Staffords are 700 yards on, over Cemetery Trench; at 7.55 the 2nd Gordons are in Shrine Alley, and at eight the Manchesters are in Bucket Trench with parties in Mametz.", [1400, -6500], 3000, 10, "8 a.m."),
-    (A("08:35"), "Kasino Point and Montauban", "Kasino Point's mine went up late, at 7.27, as the 18th Division's first wave started. By 7.50 its 53rd and 54th Brigades are in Pommiers Trench. Beside them the 30th Division has crossed 500 yards: at 7.45 the 21st Brigade takes Alt Trench as the barrage lifts, though the 2nd Green Howards lose 200 men to one machine gun, and by 8.35 it is on Glatz Redoubt and in touch with the 89th.", [3900, -6600], 4500, 10, "8.35 a.m."),
+    (A("08:34"), "Kasino Point and Montauban", "Kasino Point's mine went up late, at 7.27, as the 18th Division's first wave started. By 7.50 its 53rd and 54th Brigades are in Pommiers Trench. Beside them the 30th Division has crossed 500 yards: at 7.45 the 21st Brigade takes Alt Trench as the barrage lifts, though the 2nd Green Howards lose 200 men to one machine gun, and by 8.35 it is on Glatz Redoubt and in touch with the 89th.", [3900, -6600], 4500, 10, "8.35 a.m."),
     (A("08:40"), "The French", "On the right the French XX Corps takes Bois Y and Bois Favière 'like clockwork'. At 8.30 the 30th Division finds Dublin Trench empty, with the 3rd Battalion of the French 153rd Infantry in Dublin Redoubt beside it. Curlu, under drumfire since six, is assaulted at nine. South of the Somme, off the map, two more French corps attack at 9.30 and make the day's biggest gain.", [6200, -8200], 4500, 20, "8.30 a.m."),
-    (A("09:08"), "The Newfoundlanders", "At 9.05 the 1st Newfoundland Regiment of the 29th Division's reserve brigade advances alone from St John's Road, 230 metres behind the front line, over the open because the trenches are choked. Most are dead within 15 minutes, around the Danger Tree in no man's land. Of 801 who went forward, 710 are casualties. At 10.05 de Lisle halts the division.", [-4600, 2500], 2000, 10, "9.05 a.m."),
-    (A("09:45"), "Munich Trench and Pendant Copse", "VIII Corps signalled at 8.35 to hold back the 4th Division's 10th and 12th Brigades; the order reached them about nine, too late. At 9.30 the 2nd Seaforths and half the 2nd Lancashire Fusiliers swing left under Redan Ridge, cross south of the Quadrilateral and reach Munich Trench, 500 yards beyond the German front; parties of the 2nd Essex and 1st King's Own get to Munich Trench and Pendant Copse. By eleven they are out of bombs and bombed back, and at noon the survivors are in the Quadrilateral.", [-3900, 4800], 3000, 20, "9.30 a.m."),
-    (A("10:05"), "Montauban", "At 10.05 the 90th Brigade's 16th and 17th Manchesters and 2nd Royal Scots Fusiliers enter Montauban and find it deserted. At eleven they are in Montauban Alley beyond it with 100 prisoners. Beside them the 18th Division clears Breslau Support and Beetle Alley, and at 10.20 the Loop surrenders to the 8th Norfolks.", [4400, -5600], 3000, 20, "10.05 a.m."),
+    (A("09:04"), "The Newfoundlanders", "At 9.05 the 1st Newfoundland Regiment of the 29th Division's reserve brigade advances alone from St John's Road, 230 metres behind the front line, over the open because the trenches are choked. Most are dead within 15 minutes, around the Danger Tree in no man's land. Of 801 who went forward, 710 are casualties. At 10.05 de Lisle halts the division.", [-4600, 2500], 2000, 10, "9.05 a.m."),
+    (A("09:27"), "Munich Trench and Pendant Copse", "VIII Corps signalled at 8.35 to hold back the 4th Division's 10th and 12th Brigades; the order reached them about nine, too late. At 9.30 the 2nd Seaforths and half the 2nd Lancashire Fusiliers swing left under Redan Ridge, cross south of the Quadrilateral and reach Munich Trench, 500 yards beyond the German front; parties of the 2nd Essex and 1st King's Own get to Munich Trench and Pendant Copse. By eleven they are out of bombs and bombed back, and at noon the survivors are in the Quadrilateral.", [-3900, 4800], 3000, 20, "9.30 a.m."),
+    (A("10:04:20"), "Montauban", "At 10.05 the 90th Brigade's 16th and 17th Manchesters and 2nd Royal Scots Fusiliers enter Montauban and find it deserted. At eleven they are in Montauban Alley beyond it with 100 prisoners. Beside them the 18th Division clears Breslau Support and Beetle Alley, and at 10.20 the Loop surrenders to the 8th Norfolks.", [4400, -5600], 3000, 20, "10.05 a.m."),
     (A("10:12"), "The second position", "The plan gave the 4th Division three and a half hours to reach the German second position; Bapaume, beyond it, is the town in the top right corner. At ten the 36th's 107th Brigade is within 100 yards of the second position at Stuff Redoubt, eight minutes before the barrage lifts, and is repulsed; the corps' order to halt never reaches it. North of the Ancre the attack has failed but for the Quadrilateral; from Thiepval to La Boisselle a few parties hold on; in the south the line is 2 to 3 km forward. The bombardment has not silenced the garrisons, and there is no breakthrough.", [1500, -1500], 22000, 30, "10 a.m."),
-    (A("12:34"), "La Briqueterie", "The heavy guns fired on La Briqueterie, the brickworks east of Montauban, from 11.30. At 12.30 No. 4 Company of the 20th King's attacks it and rushes it at 12.34; the commander of Infantry Regiment 62 is taken with three of his staff. From 1.45 the German guns shell Montauban.", [5400, -5600], 2500, 30, "12.30 p.m."),
+    (A("12:33"), "La Briqueterie", "The heavy guns fired on La Briqueterie, the brickworks east of Montauban, from 11.30. At 12.30 No. 4 Company of the 20th King's attacks it and rushes it at 12.34; the commander of Infantry Regiment 62 is taken with three of his staff. From 1.45 the German guns shell Montauban.", [5400, -5600], 2500, 30, "12.30 p.m."),
     (A("13:00"), "The crater and Sausage Redoubt", "From one until 3.20 the British guns bombard Sausage Redoubt. The 21st Division's bombers from the north and the 34th's from the Lochnagar crater in the south both fail; the crater party loses 23 of 30. The survivors of the Grimsby Chums and the 11th Suffolks hold the crater, which Reserve Infantry Regiment 110's 4th Company counter-attacked by midday.", [-1000, -4400], 2500, 30, "1 p.m."),
-    (A("14:30"), "Fricourt attacked", "At 2.30 the 50th Brigade's 7th Green Howards and 7th East Yorkshire attack Fricourt from Wing Corner to the Tambour: 351 casualties in three minutes, and one party reaches a cellar. At the same hour the 7th Division's 20th Manchesters and 1st Royal Welch Fusiliers take the Rectangle and bomb along to Apple Alley.", [-100, -6200], 2500, 20, "2.30 p.m."),
-    (A("16:00"), "Gommecourt retaken", "By four the Germans have retaken the second trench at Gommecourt and have a foothold or two in the first; they hold it all again by about ten. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.", [-4700, 8700], 3000, 10, "4 p.m."),
+    (A("14:29"), "Fricourt attacked", "At 2.30 the 50th Brigade's 7th Green Howards and 7th East Yorkshire attack Fricourt from Wing Corner to the Tambour: 351 casualties in three minutes, and one party reaches a cellar. At the same hour the 7th Division's 20th Manchesters and 1st Royal Welch Fusiliers take the Rectangle and bomb along to Apple Alley.", [-100, -6200], 2500, 20, "2.30 p.m."),
+    (A("15:59:50"), "Gommecourt retaken", "By four the Germans have retaken the second trench at Gommecourt and have a foothold or two in the first; they hold it all again by about ten. The last to get across to the 56th were the Kensingtons and a London Scottish gun about nine; at two the 1/2nd London sent two companies over and they were mown down. On the north side the 46th's attack, set again for 12.15, 1.15, 2.45 and 3.30 as smoke bombs failed to arrive, never went in, and at 3.30 it was called off.", [-4700, 8700], 3000, 10, "4 p.m."),
     (A("16:05"), "Thiepval: the 49th", "The 49th Division, the corps reserve, crossed the Ancre to Thiepval Wood from 10.55. At four its 146th Brigade attacks Thiepval and is shot down. At the Schwaben the counter-attacks of Bavarian Reserve Infantry Regiment 8 and Infantry Regiment 180's recruits go in, held up until now by the British guns.", [-2200, 500], 3500, 10, "4 p.m."),
     (A("16:10"), "Mametz falls", "At three Reserve Infantry Regiment 109's battalion headquarters in Mametz was taken and its defence collapsed. At 3.30 the 2nd Warwicks and 8th Devons went forward after half an hour's bombardment, and 200 Germans surrendered from the Shrine and the village. At 4.05 'the whole of Mametz village' is in British hands. R.I.R. 109 loses about 2,100 men that day, 1,625 of them taken prisoner.", [1500, -6300], 2500, 20, "4.05 p.m."),
-    (A("17:40"), "Montauban Alley", "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at about 1.30 the German 12th Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.", [4300, -5300], 3500, 60, "5.40 p.m."),
-    (A("22:00"), "The Schwaben Redoubt lost", "The counter-attacks on the Schwaben Redoubt began at two. At 6.30 the first battalion of Infantry Regiment 185 arrived; a rush on the redoubt's south-east corner at seven failed. About ten the second battalion arrives and the Ulstermen's garrison withdraws. By 10.30 the redoubt is abandoned; the Germans find about 700 Irish dead in it. By 11.30 the 36th Division is back in its own trenches. It has lost 5,104 men.", [-2200, 1100], 3000, 60, "10 p.m."),
-    (B("03:00"), "The counter-attack at dawn", "In the night von Below ordered Reserve Infantry Regiment 111 out of Fricourt, and a British patrol finds the village empty about midnight. At three in the morning of 2 July, with the first grey of dawn, the German counter-attack on Montauban goes in on a four-mile front with Reserve Infantry Regiments 51, 38 and 23 of the 12th Reserve Division. By four it has failed with heavy loss.", [4800, -4500], 5000, 30, "3 a.m."),
+    (A("17:38"), "Montauban Alley", "At 5.40 the troops in Loop Trench complete the 18th Division's second objective, and the Royal Berkshires and Norfolks meet at White Trench. The 30th Division holds Montauban Alley beyond the village. Here and at Mametz the British line has gone forward to stay; at about 1.30 the German 12th Reserve Division, brought up from the Cambrai area, had been told to be ready to retake the ridge at dark.", [4300, -5300], 3500, 60, "5.40 p.m."),
+    (A("21:55"), "The Schwaben Redoubt lost", "The counter-attacks on the Schwaben Redoubt began at two. At 6.30 the first battalion of Infantry Regiment 185 arrived; a rush on the redoubt's south-east corner at seven failed. About ten the second battalion arrives and the Ulstermen's garrison withdraws. By 10.30 the redoubt is abandoned; the Germans find about 700 Irish dead in it. By 11.30 the 36th Division is back in its own trenches. It has lost 5,104 men.", [-2200, 1100], 3000, 60, "10 p.m."),
+    (B("02:55"), "The counter-attack at dawn", "In the night von Below ordered Reserve Infantry Regiment 111 out of Fricourt, and a British patrol finds the village empty about midnight. At three in the morning of 2 July, with the first grey of dawn, the German counter-attack on Montauban goes in on a four-mile front with Reserve Infantry Regiments 51, 38 and 23 of the 12th Reserve Division. By four it has failed with heavy loss.", [4800, -4500], 5000, 30, "3 a.m."),
     (B("05:40"), "The count", "At 5.40 the 8th Division is relieved and withdrawn north-west of Albert. The first day cost the British 57,470 men, 19,240 of them killed or dead of wounds. The French lost 1,590 and took about 4,500 prisoners; the Germans lost perhaps 10,000 to 12,000. The line had gone forward on a front of 3½ miles, to a mile deep. Of the villages that were the day's objectives Mametz and Montauban fell, and Fricourt in the night; Gommecourt, Serre, Beaumont-Hamel, Thiepval, Ovillers and La Boisselle held out. The 36th, the Ulster Division, is back in the trenches it left, in Thiepval Wood. The Thiepval Memorial, built in 1932 near the château's site, bears 72,246 names, nine in ten of them from the Battle of the Somme.", [1500, -1500], 22000, 60, "5.40 a.m."),
 ]
 OUTCOME = {"result": "No breakthrough. In the south Mametz and Montauban were taken and the Germans left Fricourt in the night; north of the Albert to Bapaume road only the Leipzig Redoubt and the Quadrilateral were still held at nightfall", "losses": [
@@ -1081,7 +1081,67 @@ NARRATION = {
     "The count": "The first day cost the British fifty-seven thousand four hundred and seventy men; nineteen thousand two hundred and forty were killed or died of wounds. Mametz and Montauban had fallen, and Fricourt in the night. Gommecourt, Serre, Beaumont-Hamel, Thiepval, Ovillers and La Boisselle held out. The memorial built at Thiepval in nineteen thirty-two bears seventy-two thousand two hundred and forty-six names.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. The mines need no take: the mine layer plays them as the
+# clock crosses them. Moved so the action falls in the chapter that tells it, all reconstructed (research note §3.5, the
+# arrivals behind the recorded starts): the 56th's leading battalions at the German front trench (7.38 to 7.36), the Leeds
+# Pals shot down (7.32 to 7.38.50), the Accringtons in the German line (7.42 to 7.39.45), the 1st Lancashire Fusiliers
+# (7.36 to 7.43), the 16th HLI (7.35 to 7.51) and the Salford Pals (7.35 to 7.52), the 2nd Middlesex in the second trench
+# (7.50 to 7.54.30), the 8th KOYLI and 8th York and Lancaster at the third (7.58 to 7.55.30), the 15th DLI by the Sunken
+# Road (8.20 to 8.04), the Newfoundlanders at the front line and the Danger Tree (9.12 and 9.20 to 9.10 and 9.12.15),
+# the 107th Brigade thrown back (10.10 to 10.18), the crater party (1.15 to 1.08), the Rectangle (2.45 to 2.36), the
+# 146th Brigade at Thiepval (3.50-4.05 to 3.51-4.06), B.R.I.R. 8's attack (4.11 to 4.07) and the Ulster garrison's
+# withdrawal (10.00 to 10.02 p.m.); and thirteen chapter starts, none of them recorded, a few seconds to five minutes
+# earlier so that a recorded hour is not on a chapter's first frame.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"great-war/{take}.m4a") if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The last hour": [cue("an incessant roar", sound="the final bombardment, continuous gunfire all along the front", take="gun-3")],
+    "Hawthorn Ridge": [cue("went up", A("07:20"), "r119_1", "line"),
+                       cue("the heavy guns lifted", sound="the heavy guns, lifting to the German rear", take="heavy-2")],
+    "The mines": [cue("mines went up", A("07:28"), "r110_2", "line")],
+    "Zero": [cue("went over", ZERO, "kings17", "charge", sound="officers' whistles at zero hour", take="bugle-1")],
+    "Gommecourt": [cue("broke through", A("07:36"), "ls", "firing"),
+                   cue("reached uncut wire", A("07:36:24"), "ns6", "line", sound="German machine guns at the wire", take="mg-1")],
+    "Serre and the copses": [cue("were wiped out", A("07:38:50"), "wy15", "line", sound="German machine guns from Serre", take="mg-2"),
+                             cue("got into the German line", A("07:39:45"), "el11", "firing")],
+    "Beaumont-Hamel": [cue("were mown down", A("07:43"), "lf1", "line", sound="German machine guns on the Sunken Lane", take="mg-3")],
+    "Out of Thiepval Wood": [cue("buglers sounded the advance", sound="the Ulster buglers sounding the advance")],
+    "The Leipzig Salient": [cue("stopped the next battalions", A("07:51"), "hli16", "line"),
+                            cue("were cut down", A("07:52"), "lf15", "line", sound="German machine guns before Thiepval", take="mg-6")],
+    "Mash Valley: Ovillers": [cue("reached the German second trench", A("07:54:30"), "mx2", "firing", sound="rifle fire in the German trenches", take="volley-7"),
+                              cue("got as far as the third", A("07:55:30"), "koyli8", "firing")],
+    "Sausage Valley": [cue("They lost seventy per cent", sound="machine guns and shellfire on the Tyneside Irish", take="mg-2"),
+                       cue("they reached it", A("07:58"), "nf24", "line")],
+    "Fricourt and the Sunken Road": [cue("the Tambour's guns annihilated", sound="the Tambour's machine guns", take="mg-1"),
+                                     cue("was on the Sunken Road", A("08:04"), "dli15", "firing")],
+    "Kasino Point and Montauban": [cue("was on Glatz Redoubt", A("08:35"), "kings18", "firing")],
+    "The French": [cue("two more French corps attacked", sound="French guns south of the Somme, far off", take="field-2")],
+    "The Newfoundlanders": [cue("advanced alone", A("09:05"), "nfld", "charge"),
+                            cue("around the Danger Tree", A("09:12:15"), "nfld", "line", sound="German machine guns on the open slope", take="mg-2")],
+    "Munich Trench and Pendant Copse": [cue("swung left", A("09:30"), "sea2", "charge")],
+    "Montauban": [cue("entered Montauban", A("10:05"), "man16", "firing")],
+    "The second position": [cue("was thrown back", A("10:18"), "rir9", "retreat", sound="rifle fire at Stuff Redoubt", take="volley-9")],
+    "La Briqueterie": [cue("rushed La Briqueterie", A("12:34"), "kings20", "firing", sound="rifle fire as the brickworks is rushed", take="volley-11"),
+                       cue("was taken", A("12:36"), "i62_3", "surrender")],
+    "The crater and Sausage Redoubt": [cue("the British guns bombarded", sound="British shells bursting on Sausage Redoubt", take="heavy-1"),
+                                       cue("bombers went for it", A("13:02"), "suff11", "charge"),
+                                       cue("Both failed", A("13:08"), "suff11", "firing")],
+    "Fricourt attacked": [cue("attacked Fricourt", A("14:30"), "gh7", "charge", sound="German machine guns from Fricourt", take="mg-3"),
+                          cue("in three minutes", A("14:33"), "gh7", "line"),
+                          cue("took the Rectangle", A("14:36"), "man20", "firing")],
+    "Gommecourt retaken": [cue("had retaken", A("16:00"), "i170_1", "charge", sound="rifle fire in the Gommecourt trenches", take="volley-13")],
+    "Thiepval: the 49th": [cue("was shot down", A("16:06"), "b146", "firing", sound="German machine guns at Thiepval", take="mg-6"),
+                           cue("went in", A("16:07"), "b8_1", "charge")],
+    "Montauban Alley": [cue("completed its second objective", A("17:40"), "berks6", "firing")],
+    "The Schwaben Redoubt lost": [cue("came up", A("22:01"), "i185_2", "charge"), cue("garrison withdrew", A("22:02"), "innis9", "retreat")],
+    "The counter-attack at dawn": [cue("counter-attacked at Montauban", B("03:00"), "r51", "charge", sound="rifle and machine-gun fire at Montauban in the dark", take="volley-15")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")
