@@ -327,7 +327,7 @@ fire("g461_1", D(3, "14:00"), D(3, "14:20"))
 go("g273", D(3, "15:00"), D(3, "15:50"), [(-2650, 1300)], h=200)
 go("g273", D(3, "16:00"), D(3, "16:12"), [(-2900, 360)], h=195, state="rout", moving="charge")
 go("g273", D(3, "16:13"), D(3, "16:45"), [(-2500, 1600)], h=200, moving="rout")
-fire("m5_2", D(3, "15:58"), D(3, "16:15")); fire("m5_51", D(3, "16:00"), D(3, "16:15")); fire("m5_17", D(3, "16:00"), D(3, "16:12")); fire("m5_66", D(3, "16:00"), D(3, "16:15"))
+fire("m5_2", D(3, "16:10"), D(3, "16:22")); fire("m5_51", D(3, "16:10"), D(3, "16:22")); fire("m5_17", D(3, "16:10"), D(3, "16:20")); fire("m5_66", D(3, "16:10"), D(3, "16:22"))
 move("m6_83", D(3, "20:40"), [(-400, 620)], h=10)
 
 # ---- night 3/4 and 4 June: the 460th relieves the 462nd; the railway becomes the German line; the French 45th goes ----
@@ -356,7 +356,7 @@ go("m5_49", D(6, "03:45"), D(6, "03:53"), [(-560, 900)], h=0, state="firing", mo
 go("m5_49", D(6, "03:58"), D(6, "04:05"), [(-600, 980)], h=350, state="firing", moving="charge"); at("m5_49", D(6, "04:40"), state="line")
 go("m5_67", D(6, "03:45"), D(6, "03:55"), [(-1000, 880)], h=330, state="firing", moving="charge"); at("m5_67", D(6, "04:40"), state="line")
 fire("g460_9", D(6, "03:46"), D(6, "03:55"), state="rout"); go("g460_9", D(6, "03:56"), D(6, "04:05"), [(-900, 1000)], moving="rout", state="rout"); hide("g460_9", D(6, "04:06"))
-fire("g462_10", D(6, "03:50"), D(6, "04:03"), state="surrender"); hide("g462_10", D(6, "04:20"))
+fire("g462_10", D(6, "03:50"), D(6, "03:57"), state="surrender"); hide("g462_10", D(6, "04:20"))
 fire("g460_1011", D(6, "03:50"), D(6, "04:40")); fire("g273", D(6, "03:55"), D(6, "04:30"))
 move("m5_66", D(6, "04:40"), [(-850, 760)], h=0)
 move("m5_17", D(6, "04:50"), [(-1500, 450), (-250, 950)], h=0)
@@ -365,8 +365,8 @@ move("m5_51", D(6, "06:00"), [P['champillon'], (-1500, 400), (-1150, 650)], h=29
 smoke((-650, 950), D(6, "06:10"), D(6, "18:00"), rate=3, spread=600)
 go("g273", D(6, "07:30"), D(6, "08:15"), [(-1900, 2000)], h=30, moving="retreat")
 # Hamilton runs on through the square woods toward the Bussiares road, then brings the 49th back to the nose of the hill.
-go("m5_49", D(6, "07:00"), D(6, "07:25"), [(-600, 1250), (-750, 1650)], state="firing", moving="charge")
-go("m5_49", D(6, "08:00"), D(6, "08:40"), [(-600, 1250), (-520, 1080)], h=0, moving="retreat")
+go("m5_49", D(6, "07:06"), D(6, "07:30"), [(-600, 1250), (-750, 1650)], state="firing", moving="charge")
+go("m5_49", D(6, "07:40"), D(6, "08:20"), [(-600, 1250), (-520, 1080)], h=0, moving="retreat")
 fire("g460_1011", D(6, "07:10"), D(6, "07:30"))
 appear("fr167", D(6, "07:00"), (-3450, 1900), 80, state="column"); go("fr167", D(6, "07:00"), D(6, "07:40"), [(-2600, 2100)], h=80)
 go("fr167", D(6, "07:40"), D(6, "08:10"), [(-1750, 2380)], state="firing", moving="charge"); at("fr167", D(6, "08:45"), state="retreat")
@@ -392,9 +392,9 @@ move("m6_96", D(6, "16:10"), [(1720, -1230)], h=40)
 appear("eng_c", D(6, "16:00"), SOUTH(1500), 0, state="column"); move("eng_c", D(6, "16:01"), [(1600, -1450)], h=40)
 go("m5_3", D(6, "17:00"), D(6, "17:15"), [(170, 360)], h=80, state="firing", moving="charge")
 go("m5_3", D(6, "17:40"), D(6, "18:10"), [(330, 340)], h=80, state="firing", moving="charge"); at("m5_3", D(6, "18:40"), state="line")
-fire("g461_1", D(6, "17:05"), D(6, "18:40"))
-go("m6_82", D(6, "17:00"), D(6, "17:08"), [(380, -1440)], state="charge", moving="charge")
-go("m6_82", D(6, "17:08"), D(6, "18:30"), [(500, -1250), (650, -1000)], state="firing", moving="charge"); at("m6_82", D(6, "20:30"), state="line")
+fire("g461_1", D(6, "17:07"), D(6, "18:40"))
+go("m6_82", D(6, "17:00"), D(6, "17:31"), [(380, -1440)], state="charge", moving="charge")
+go("m6_82", D(6, "17:31"), D(6, "18:30"), [(500, -1250), (650, -1000)], state="firing", moving="charge"); at("m6_82", D(6, "20:30"), state="line")
 go("m6_83", D(6, "17:00"), D(6, "17:40"), [(700, -1300)], state="charge", moving="charge")
 go("m6_83", D(6, "17:40"), D(6, "19:20"), [(1300, -900), (1900, -600), (2140, -420)], state="firing", moving="charge")
 go("m6_83", D(6, "19:50"), D(6, "20:30"), [(1900, -650)], h=30, moving="retreat")
@@ -426,7 +426,7 @@ leave("g47_1", D(7, "22:50"), [(3450, -1600)])
 move("m6_82", D(7, "22:50"), [(800, -1250), (1200, -1050)], h=340)
 go("g6g_2", D(7, "23:30"), D(7, "23:45"), [(2200, -350)], state="firing", moving="charge"); at("g6g_2", D(7, "23:55"), state="rout")
 go("g6g_2", D(7, "23:56"), D(8, "00:20"), [(2300, 450)], h=200, moving="rout")
-fire("m6_83", D(7, "23:33"), D(7, "23:58")); fire("m6_8497", D(7, "23:35"), D(7, "23:55"))
+fire("m6_83", D(7, "23:40"), D(7, "23:58")); fire("m6_8497", D(7, "23:35"), D(7, "23:55"))
 go("g398_1", D(8, "00:15"), D(8, "00:25"), [(2450, -1350)], state="firing", moving="charge"); at("g398_1", D(8, "00:35"), state="rout")
 go("g398_1", D(8, "00:36"), D(8, "01:00"), [(2700, -1000)], h=230, moving="rout")
 fire("eng_c", D(8, "00:17"), D(8, "00:37")); fire("inf23", D(8, "00:17"), D(8, "00:37"))
@@ -447,11 +447,11 @@ leave("m6_82", D(8, "22:00"), [(800, -2000), SOUTH(-800)]); leave("m6_83", D(8, 
 leave("m6_8497", D(8, "22:10"), [(1200, -1700), (600, -2200), SOUTH(-600)]); leave("eng_b", D(8, "22:15"), [(300, -2000), SOUTH(-500)]); leave("eng_c", D(8, "22:15"), [SOUTH(2000)])
 for id, p in (("g398_3", (3450, 200)), ("g398_out", (3450, 0)), ("g398_1", (3450, -800)), ("g6g_2", (3450, 700)), ("g6g_3", (3450, 400))): leave(id, D(8, "23:00"), [p])
 leave("g273", D(8, "22:00"), [(-1900, 3450)]); leave("g_jager", D(8, "22:00"), [(-1100, 3450)])
-appear("g109", D(8, "23:30"), (3450, 100), 250, state="column"); go("g109", D(8, "23:30"), D(9, "00:10"), [(2400, -300)], h=220)
+appear("g109", D(9, "00:30"), (3450, 100), 250, state="column"); go("g109", D(9, "00:30"), D(9, "01:10"), [(2400, -300)], h=220)
 appear("g20", D(8, "22:30"), (-2600, 3450), 180, state="column"); go("g20", D(8, "22:30"), D(9, "00:00"), [(-2600, 2300), (-2500, 1600)], h=160)
 
 # ---- 9 June: the guns on the wood; the French at Bussiares ----
-for p in ((500, 300), (900, 600), (800, -700), (1200, 0), (600, -1100)): smoke(p, D(9, "04:00"), D(10, "04:30"), rate=12, spread=500)
+for p in ((500, 300), (900, 600), (800, -700), (1200, 0), (600, -1100)): smoke(p, D(9, "00:00"), D(10, "04:30"), rate=12, spread=500)
 go("fr167", D(9, "03:40"), D(9, "04:10"), [(-2350, 1600)], state="firing", moving="charge"); at("fr167", D(9, "04:40"), state="line")
 fire("g20", D(9, "03:45"), D(9, "04:30")); go("g20", D(9, "04:40"), D(9, "05:20"), [(-1750, 2500)], h=200, moving="retreat")
 go("fr167", D(9, "07:40"), D(9, "08:30"), [(-1850, 2350)], state="firing", moving="charge")
@@ -483,20 +483,20 @@ go("m5_2", D(11, "05:00"), D(11, "06:00"), [(1000, 200), (1450, 330)], h=80, mov
 go("m5_51", D(11, "04:30"), D(11, "05:00"), [(700, -180)], h=95, state="firing", moving="charge")
 go("m5_51", D(11, "05:00"), D(11, "05:40"), [(1300, -300)], h=100, state="firing", moving="charge"); at("m5_51", D(11, "06:30"), state="line")
 fire("g461_1", D(11, "04:32"), D(11, "04:50"), state="rout"); go("g461_1", D(11, "04:51"), D(11, "05:20"), [(700, 750)], h=200, moving="rout")
-fire("g40_2", D(11, "05:05"), D(11, "05:40"), state="rout"); go("g40_2", D(11, "05:41"), D(11, "06:20"), [(1900, 400)], h=60, moving="rout")
+fire("g40_2", D(11, "05:00"), D(11, "05:10"), state="rout"); go("g40_2", D(11, "05:11"), D(11, "05:50"), [(1900, 400)], h=60, moving="rout")
 go("m6_1", D(11, "05:00"), D(11, "06:00"), [(1150, -700)], h=40, state="firing", moving="charge"); at("m6_1", D(11, "06:30"), state="line")
 appear("g_rav", D(11, "05:20"), (2900, 600), 220, state="column"); go("g_rav", D(11, "05:20"), D(11, "05:55"), [(2250, 100)], h=200)
-go("g_rav", D(11, "05:55"), D(11, "06:05"), [(2150, -450)], state="firing", moving="charge"); at("g_rav", D(11, "06:08"), state="rout")
+go("g_rav", D(11, "05:57"), D(11, "06:05"), [(2150, -450)], state="firing", moving="charge"); at("g_rav", D(11, "06:08"), state="rout")
 go("g_rav", D(11, "06:09"), D(11, "06:40"), [(2900, 550)], h=50, moving="rout"); hide("g_rav", D(11, "06:41"))
-smoke((2200, -200), D(11, "05:57"), D(11, "06:15"), rate=20, spread=400)
+smoke((2200, -200), D(11, "06:00"), D(11, "06:15"), rate=20, spread=400)
 fire("m5_17", D(11, "05:58"), D(11, "06:15")); fire("m5_66", D(11, "05:58"), D(11, "06:15"))
 # Noon: Hartlieb takes back the west half; the 1/40th and 2/110th push the Marines back from the east edge.
 move("g462", D(11, "09:00"), [P['brusses']], h=200)
-go("g461_1", D(11, "11:30"), D(11, "12:00"), [(520, 250)], state="firing", moving="charge"); at("g461_1", D(11, "12:30"), state="line")
+go("g461_1", D(11, "11:40"), D(11, "12:00"), [(520, 250)], state="firing", moving="charge"); at("g461_1", D(11, "12:30"), state="line")
 fire("m5_3", D(11, "11:35"), D(11, "12:15"))
 appear("g40_1", D(11, "10:30"), (2300, 700), 260, state="column"); go("g40_1", D(11, "10:30"), D(11, "10:40"), [(1900, 650)], h=250)
-go("g40_1", D(11, "11:00"), D(11, "11:15"), [(1650, 480)], state="firing", moving="charge"); at("g40_1", D(11, "12:00"), state="line")
-fire("m5_2", D(11, "11:02"), D(11, "11:14")); go("m5_2", D(11, "11:15"), D(11, "11:45"), [(1300, 280)], h=80, moving="retreat")
+go("g40_1", D(11, "11:45"), D(11, "12:00"), [(1650, 480)], state="firing", moving="charge"); at("g40_1", D(11, "12:15"), state="line")
+fire("m5_2", D(11, "11:47"), D(11, "11:59")); go("m5_2", D(11, "12:00"), D(11, "12:30"), [(1300, 280)], h=80, moving="retreat")
 appear("g110_2", D(11, "13:40"), (2300, 500), 260, state="column"); go("g110_2", D(11, "13:40"), D(11, "13:50"), [(1900, 450)], h=250)
 go("g110_2", D(11, "14:00"), D(11, "14:20"), [(1550, 380)], state="firing", moving="charge"); at("g110_2", D(11, "14:45"), state="line")
 fire("m5_2", D(11, "14:05"), D(11, "14:19")); go("m5_2", D(11, "14:20"), D(11, "14:50"), [(1150, 250)], h=80, moving="retreat")
@@ -566,8 +566,8 @@ leave("m5_2", D(16, "22:00"), [SOUTH(-500)]); leave("m5_51", D(16, "22:00"), [SO
 move("inf7_2", D(18, "22:00"), [(400, -1450), (1050, -750)], h=30); leave("m6_1", D(18, "22:40"), [(400, -1450), SOUTH(300)])
 
 # ---- 20 and 21 June: the 7th Infantry against the north end ----
-go("inf7_1", D(20, "03:50"), D(20, "04:10"), [(560, 540)], h=40, state="firing", moving="charge"); at("inf7_1", D(20, "04:30"), state="retreat")
-go("inf7_1", D(20, "04:31"), D(20, "05:00"), [(330, 340)], h=40, moving="retreat"); fire("g347_3", D(20, "03:52"), D(20, "04:30"))
+go("inf7_1", D(20, "03:50"), D(20, "04:00"), [(560, 540)], h=40, state="firing", moving="charge"); at("inf7_1", D(20, "04:05"), state="retreat")
+go("inf7_1", D(20, "04:06"), D(20, "04:35"), [(330, 340)], h=40, moving="retreat"); fire("g347_3", D(20, "03:52"), D(20, "04:30"))
 smoke((650, 650), D(21, "03:00"), D(21, "03:15"), rate=12, spread=400)
 go("inf7_1", D(21, "03:15"), D(21, "03:35"), [(560, 540)], h=40, state="firing", moving="charge"); at("inf7_1", D(21, "04:00"), state="retreat")
 go("inf7_1", D(21, "04:01"), D(21, "04:20"), [(330, 340)], h=40, moving="retreat"); fire("g347_3", D(21, "03:20"), D(21, "04:00"))
@@ -585,7 +585,7 @@ for id, x, p in (("m6_2", -400, (-500, -700)), ("m6_96", -300, (-400, -800)), ("
     appear(id, D(23, "01:00"), SOUTH(x), 0, state="column"); move(id, D(23, "01:01"), [p], h=30)
 move("m5_3", D(23, "17:30"), [(600, 420)], h=10)
 smoke((650, 700), D(23, "18:50"), D(23, "19:00"), rate=12, spread=400)
-go("m5_3", D(23, "19:00"), D(23, "20:15"), [(640, 600)], h=10, state="firing", moving="charge"); at("m5_3", D(23, "20:45"), state="line")
+go("m5_3", D(23, "19:00"), D(23, "19:30"), [(640, 600)], h=10, state="firing", moving="charge"); at("m5_3", D(23, "20:45"), state="line")
 fire("g347_1", D(23, "19:00"), D(23, "20:45"))
 go("g345", D(23, "21:00"), D(23, "21:12"), [(-300, 1180)], state="firing", moving="charge"); at("g345", D(23, "21:20"), state="rout")
 go("g345", D(23, "21:21"), D(23, "21:45"), [(-300, 1650)], h=180, moving="rout"); fire("m5_45", D(23, "21:02"), D(23, "21:20"))
@@ -600,7 +600,7 @@ go("m6_83", D(25, "17:00"), D(25, "17:30"), [(1250, 700)], h=330, state="firing"
 go("m6_83", D(25, "19:30"), D(25, "20:00"), [(1150, 820)], h=330, state="firing", moving="charge"); at("m6_83", D(25, "20:30"), state="line")
 fire("g347_1", D(25, "17:02"), D(25, "17:30"), state="retreat"); go("g347_1", D(25, "17:31"), D(25, "17:50"), [(950, 950)], state="firing", moving="retreat")
 go("g347_1", D(25, "18:12"), D(25, "18:40"), [(900, 850)], h=190, state="firing", moving="charge"); at("g347_1", D(25, "19:38"), state="rout")
-go("g347_1", D(25, "19:40"), D(25, "21:15"), [(700, 1270)], h=180, moving="rout")
+go("g347_1", D(25, "19:40"), D(25, "20:15"), [(700, 1270)], h=180, moving="rout")
 appear("g347_pow", D(25, "19:45"), (880, 850), 200, state="surrender")
 hide("g347_pow", plus(move("g347_pow", D(25, "19:46"), [(400, 300), (157, -58), (11, -257), (121, -554), (-17, -1009), (-60, -1380)], state="surrender", moving="surrender", kmh=3), 1))
 go("g347_3", D(25, "20:50"), D(25, "21:00"), [(700, 950)], state="firing", moving="charge"); at("g347_3", D(25, "21:05"), state="retreat")
@@ -637,7 +637,7 @@ LOSS = {
     "g462": [S(9, "06:00", "20:00", 80), S(10, "06:00", "20:00", 60), S(11, "12:00", "18:00", 70), S(12, "17:45", "18:30", 63), S(13, "02:30", "06:00", 57), S(15, "06:00", "20:00", 20)],
     "g109": [S(9, "06:00", "20:00", 54), S(10, "06:00", "20:00", 184), S(11, "05:55", "07:00", 49), S(12, "13:00", "20:00", 56), S(13, "02:30", "05:00", 250)],
     "g40_2": [S(10, "01:20", "05:20", 250), S(11, "05:05", "05:40", 280)],
-    "g40_1": [S(11, "11:00", "12:00", 120), S(12, "04:30", "05:01", 75), S(12, "16:32", "16:50", 75), S(13, "02:30", "04:30", 47)],
+    "g40_1": [S(11, "11:45", "12:15", 120), S(12, "04:30", "05:01", 75), S(12, "16:32", "16:50", 75), S(13, "02:30", "04:30", 47)],
     "g110_2": [S(11, "14:00", "14:45", 120), S(12, "04:30", "05:01", 75), S(12, "16:32", "16:50", 75), S(13, "02:30", "05:00", 120)],
     "g398_out": [S(6, "17:30", "19:50", 60), S(7, "06:00", "20:00", 27)], "g398_3": [S(6, "17:00", "23:00", 30), S(7, "06:00", "20:00", 30)],
     "g398_1": [S(6, "17:00", "23:00", 21)], "g47_1": [S(6, "20:14", "20:40", 40)], "g6g_2": [S(7, "23:30", "23:59", 40)],
@@ -792,8 +792,75 @@ NARRATION = {
     "Woods now U.S. Marine Corps entirely": "At seven on the twenty-sixth Shearer reported: 'Woods now United States Marine Corps entirely.' Twenty days after it was thought lightly held, the wood was taken. The French renamed it the Bois de la Brigade de Marine.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# great-war take that stands in for it until Dave auditions it.
+# Hours moved to the narrator's order, all reconstructed (see "Placed by inference" in sources and the research note's
+# inferred hours): 2/5's fire at Les Mares Farm to 4.10 on 3 June; the 10th Company of the 462nd overrun at 3.57 and
+# Hamilton's run past the objective to 7.06-8.20 on 6 June; the 461st's fire to 5.07 and the 82nd Company at the wood at
+# 5.31; the 83rd's fire to 11.40 on 7 June; the 109th Grenadiers' arrival to 12.30 and the guns from midnight on the 9th;
+# the 2/40th taken by 5.10, the ravine battalion's attack to 5.57, Hartlieb's attack to 11.40 and the 1/40th's to 11.45
+# on the 11th; the 7th Infantry's failure at 4.05 on the 20th; 3/5's gain
+# by 7.30 on the 23rd; and the 347th's remnants on the Torcy road by 8.15 on the 25th.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Into the line": [cue("went into line", D(1, "14:36:09"), "m6_1", "line")],
+    "Cote 126": [cue("came out of the woods", D(2, "20:00"), "g462", "charge")],
+    "The 237th Division": [cue("attacked", D(3, "11:36"), "g462", "charge"), cue("occupied the wood", D(3, "12:10"), "g461_1", "line")],
+    "Retreat, hell": [cue("came through the wheat", D(3, "16:00"), "g273", "charge"), cue("then stopped them", D(3, "16:10"), "m5_2", "firing"),
+                      cue("rifle fire reached out", sound="aimed Springfield rifle fire", take="volley-13")],
+    "Hill 142": [cue("stepped off", D(6, "03:45"), "m5_49", "charge"),
+                 cue("fired on after", D(6, "03:46"), "g460_9", "firing", sound="German machine guns and rifles opening", take="mg-1"),
+                 cue("overran the German company", D(6, "03:57"), "g462_10", "surrender")],
+    "The rest of the battalion": [cue("fell on Hill", D(6, "06:10"), sound="German shells bursting on the hill", take="heavy-5")],
+    "Past the objective": [cue("run on past them", D(6, "07:06"), "m5_49", "charge"), cue("brought it back", D(6, "07:40"), "m5_49", "retreat")],
+    "So far have held the hill": [cue("counter-attacked five times", D(6, "11:00"), "g_jager", "charge", sound="rifles and machine guns on the hill", take="volley-18")],
+    "Through the wheat": [cue("crossed four hundred yards", D(6, "17:01"), "m5_3", "charge"),
+                          cue("German machine guns and rifles", D(6, "17:07"), "g461_1", "firing", sound="German machine guns and rifles opening up", take="mg-3"),
+                          cue("Catlin was shot", D(6, "17:30"), sound="a rifle shot from the wood", take="volley-20"),
+                          cue("men reach the wood", D(6, "17:31"), "m6_82", "charge")],
+    "Bouresches": [cue("entered Bouresches", D(6, "19:30"), "m6_96", "firing"),
+                   cue("cleared it house by house", D(6, "19:40"), "g398_out", "retreat", sound="rifle shots in the village streets", take="volley-6"),
+                   cue("held the village", D(6, "20:00"), "m6_96", "line")],
+    "The night attack": [cue("attacked the wood's east edge", D(7, "23:32"), "g6g_2", "charge"),
+                         cue("shot the attack down", D(7, "23:40"), "m6_83", "firing", sound="automatic rifles and captured machine guns", take="mg-12")],
+    "The rocks": [cue("attacked north", D(8, "04:03"), "m6_83", "charge"), cue("one flanked the other", sound="German machine guns firing from the rocks", take="mg-6")],
+    "The guns": [cue("was left to the artillery", D(8, "22:05"), "m6_82", "column"),
+                 cue("guns fired", D(9, "00:00"), sound="French 75s and 155s firing on the wood", take="gun-3"),
+                 cue("brought in fresh troops", D(9, "00:30"), "g109", "column")],
+    "The rolling barrage": [cue("attacked the south", D(10, "04:35"), "m6_1", "charge"), cue("rolling barrage", sound="a rolling barrage bursting ahead of the line", take="gun-4"),
+                            cue("objective reached", D(10, "05:10"), "m6_1", "firing")],
+    "Wise across the wood": [cue("attacked from the west edge", D(11, "04:35"), "m5_2", "charge"),
+                             cue("broke through", D(11, "05:00"), "m5_2", "charge", sound="rifles and machine guns in the wood", take="volley-16"),
+                             cue("took the German companies", D(11, "05:10"), "g40_2", "rout")],
+    "The ravine north of Bouresches": [cue("formed in the ravine", D(11, "05:55"), "g_rav", "line"), cue("attacked en masse", D(11, "05:57"), "g_rav", "charge"),
+                                       cue("first volley of the field artillery", D(11, "06:00"), "g_rav", "charge", sound="field-gun shells bursting among the battalion", take="heavy-1")],
+    "Hartlieb": [cue("Hartlieb's counter-attack", D(11, "11:40"), "g461_1", "charge"), cue("pulled back a little", D(11, "12:00"), "m5_2", "retreat")],
+    "The old line": [cue("their guns put", sound="German shells falling on the wood for hours", take="field-3")],
+    "Without artillery preparation": [cue("attacked again", D(12, "16:32"), "m5_2", "charge"),
+                                      cue("broken into", D(12, "16:40"), "g461_2", "retreat", sound="rifles and machine guns at close quarters", take="mg-9"),
+                                      cue("driven out", D(12, "16:51"), "g110_2", "rout"), cue("held on", D(12, "17:00"), "g461_2", "line")],
+    "The Baden division": [cue("intense barrage", sound="an intense German barrage with gas shells", take="heavy-4"),
+                           cue("attacked Bouresches", D(13, "02:40"), "g109", "charge")],
+    "Mustard gas": [cue("mustard gas fell", sound="gas shells bursting with a soft pop")],
+    "The 7th Infantry": [cue("came up to relieve", D(15, "21:10"), "inf7_1", "column")],
+    "The 7th Infantry attacks": [cue("attacked the north end", D(20, "03:52"), "inf7_1", "charge"), cue("failed", D(20, "04:05"), "inf7_1", "retreat"),
+                                 cue("German counter-barrage", sound="a German counter-barrage and machine guns", take="gun-10")],
+    "The Marines come back": [cue("came back into the line", D(22, "21:15"), "m5_3", "column")],
+    "Shearer's first attack": [cue("attacked the north end", D(23, "19:05"), "m5_3", "charge"), cue("small barrage", sound="a short barrage on the north end", take="gun-5"),
+                               cue("gained two hundred yards", D(23, "19:30"), "m5_3", "firing"),
+                               cue("machine-gun nests that covered", sound="German machine guns firing from nest to nest", take="mg-2")],
+    "Fourteen hours": [cue("guns went first", D(25, "03:02"), sound="French 75s and 155s firing on the north of the wood", take="gun-9")],
+    "The assault": [cue("Shearer's battalion attacked", D(25, "17:14"), "m5_3", "charge"), cue("mist came down", D(25, "17:30"))],
+    "Rolled up": [cue("broke in between", D(25, "19:31"), "m5_3", "charge", sound="rifle fire as the Marines break in", take="volley-7"),
+                  cue("rolled both up", D(25, "19:38"), "g347_1", "rout"), cue("back along the road", D(25, "20:15"), "g347_1", "line")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

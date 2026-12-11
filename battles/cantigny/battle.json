@@ -8055,18 +8055,18 @@
      "strength": 775
     },
     {
-     "t": "1918-05-29 17:44",
+     "t": "1918-05-29 17:51",
      "x": -741,
      "y": 465,
-     "strength": 730
+     "strength": 729
     },
     {
-     "t": "1918-05-29 17:45",
+     "t": "1918-05-29 17:52",
      "x": -741,
      "y": 465,
      "state": "retreat",
      "h": 250,
-     "strength": 730
+     "strength": 729
     },
     {
      "t": "1918-05-29 18:05",
@@ -9260,31 +9260,31 @@
      "h": 60
     },
     {
-     "t": "1918-05-28 07:39",
+     "t": "1918-05-28 08:02",
      "x": -560,
      "y": 330
     },
     {
-     "t": "1918-05-28 07:40",
+     "t": "1918-05-28 08:03",
      "x": -560,
      "y": 330,
      "h": 232,
      "state": "column"
     },
     {
-     "t": "1918-05-28 07:43:42",
+     "t": "1918-05-28 08:06:42",
      "x": -850,
      "y": 100,
      "h": 217
     },
     {
-     "t": "1918-05-28 07:51:12",
+     "t": "1918-05-28 08:14:12",
      "x": -1300,
      "y": -500,
      "h": 236
     },
     {
-     "t": "1918-05-28 08:03:49",
+     "t": "1918-05-28 08:26:49",
      "x": -2350,
      "y": -1200,
      "h": 270,
@@ -9353,31 +9353,31 @@
      "h": 60
     },
     {
-     "t": "1918-05-28 07:39",
+     "t": "1918-05-28 08:02",
      "x": -330,
      "y": 150
     },
     {
-     "t": "1918-05-28 07:40",
+     "t": "1918-05-28 08:03",
      "x": -330,
      "y": 150,
      "h": 265,
      "state": "column"
     },
     {
-     "t": "1918-05-28 07:45:13",
+     "t": "1918-05-28 08:08:13",
      "x": -850,
      "y": 100,
      "h": 217
     },
     {
-     "t": "1918-05-28 07:52:43",
+     "t": "1918-05-28 08:15:43",
      "x": -1300,
      "y": -500,
      "h": 234
     },
     {
-     "t": "1918-05-28 08:05:38",
+     "t": "1918-05-28 08:28:38",
      "x": -2350,
      "y": -1250,
      "h": 270,
@@ -9446,31 +9446,31 @@
      "h": 60
     },
     {
-     "t": "1918-05-28 07:39",
+     "t": "1918-05-28 08:02",
      "x": -650,
      "y": 480
     },
     {
-     "t": "1918-05-28 07:40",
+     "t": "1918-05-28 08:03",
      "x": -650,
      "y": 480,
      "h": 208,
      "state": "column"
     },
     {
-     "t": "1918-05-28 07:44:18",
+     "t": "1918-05-28 08:07:18",
      "x": -850,
      "y": 100,
      "h": 217
     },
     {
-     "t": "1918-05-28 07:51:48",
+     "t": "1918-05-28 08:14:48",
      "x": -1300,
      "y": -500,
      "h": 238
     },
     {
-     "t": "1918-05-28 08:04:09",
+     "t": "1918-05-28 08:27:09",
      "x": -2350,
      "y": -1150,
      "h": 270,
@@ -9507,7 +9507,7 @@
      "state": "firing"
     },
     {
-     "t": "1918-05-28 07:15",
+     "t": "1918-05-28 07:03",
      "x": -430,
      "y": -300,
      "state": "surrender",
@@ -9570,34 +9570,34 @@
      "h": 225
     },
     {
-     "t": "1918-05-28 18:55",
-     "x": 100,
-     "y": -550,
+     "t": "1918-05-28 18:46",
+     "x": 300,
+     "y": -400,
      "state": "firing",
      "h": 225
     },
     {
-     "t": "1918-05-28 19:00",
-     "x": 100,
-     "y": -550,
+     "t": "1918-05-28 18:48",
+     "x": 300,
+     "y": -400,
      "state": "rout"
     },
     {
-     "t": "1918-05-28 19:01",
-     "x": 100,
-     "y": -550,
-     "h": 49,
+     "t": "1918-05-28 18:49",
+     "x": 300,
+     "y": -400,
+     "h": 46,
      "state": "rout"
     },
     {
-     "t": "1918-05-28 19:17:01",
+     "t": "1918-05-28 19:00:02",
      "x": 700,
      "y": -20,
      "h": 45,
      "state": "line"
     },
     {
-     "t": "1918-05-28 19:18:01",
+     "t": "1918-05-28 19:01:02",
      "x": 700,
      "y": -20,
      "state": "hidden"
@@ -10257,39 +10257,39 @@
      "state": "line"
     },
     {
-     "t": "1918-05-28 18:44",
+     "t": "1918-05-28 18:41",
      "x": 900,
      "y": -30
     },
     {
-     "t": "1918-05-28 18:45",
+     "t": "1918-05-28 18:42",
      "x": 900,
      "y": -30,
      "state": "charge",
      "h": 225
     },
     {
-     "t": "1918-05-28 19:00",
-     "x": 400,
-     "y": -500,
+     "t": "1918-05-28 18:50",
+     "x": 450,
+     "y": -450,
      "state": "rout",
      "h": 225
     },
     {
-     "t": "1918-05-28 19:07",
-     "x": 450,
-     "y": -440,
+     "t": "1918-05-28 18:57",
+     "x": 480,
+     "y": -410,
      "strength": 280
     },
     {
-     "t": "1918-05-28 19:08",
-     "x": 450,
-     "y": -440,
+     "t": "1918-05-28 18:58",
+     "x": 480,
+     "y": -410,
      "h": 37,
      "state": "rout"
     },
     {
-     "t": "1918-05-28 19:22:50",
+     "t": "1918-05-28 19:12",
      "x": 900,
      "y": 150,
      "h": 225,
@@ -10584,7 +10584,14 @@
    ],
    "view": 4500,
    "speed": 60,
-   "when": "4.45 a.m."
+   "when": "4.45 a.m.",
+   "cues": [
+    {
+     "at": "began firing for adjustment",
+     "sound": "field guns registering, a few shots each",
+     "take": "great-war/gun-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 05:45",
@@ -10597,7 +10604,24 @@
    ],
    "view": 3000,
    "speed": 60,
-   "when": "5.45 a.m."
+   "when": "5.45 a.m.",
+   "cues": [
+    {
+     "at": "every gun turned",
+     "sound": "three hundred and eighty-six guns opening together",
+     "take": "great-war/gun-3.m4a"
+    },
+    {
+     "at": "The heavy howitzers",
+     "sound": "heavy howitzers firing, shells bursting in the village",
+     "take": "great-war/heavy-2.m4a"
+    },
+    {
+     "at": "Five German batteries",
+     "sound": "German batteries replying, far off",
+     "take": "great-war/field-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 06:45",
@@ -10610,7 +10634,20 @@
    ],
    "view": 2200,
    "speed": 20,
-   "when": "6.45 a.m."
+   "when": "6.45 a.m.",
+   "cues": [
+    {
+     "at": "the infantry rose",
+     "t": "1918-05-28 06:45:20",
+     "unit": "r28_2",
+     "state": "charge"
+    },
+    {
+     "at": "a rolling barrage",
+     "sound": "the 75s' rolling barrage ahead of the infantry",
+     "take": "great-war/gun-4.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 06:56",
@@ -10623,7 +10660,25 @@
    ],
    "view": 1600,
    "speed": 20,
-   "when": "6.56 a.m."
+   "when": "6.56 a.m.",
+   "cues": [
+    {
+     "at": "the men in Cantigny",
+     "t": "1918-05-28 06:56",
+     "unit": "r28_2",
+     "state": "firing"
+    },
+    {
+     "at": "French flame-throwers",
+     "sound": "flame-throwers in the cellars"
+    },
+    {
+     "at": "The garrison was killed",
+     "t": "1918-05-28 07:03",
+     "unit": "g271_1",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "1918-05-28 07:20",
@@ -10636,7 +10691,15 @@
    ],
    "view": 2400,
    "speed": 30,
-   "when": "7.20 a.m."
+   "when": "7.20 a.m.",
+   "cues": [
+    {
+     "at": "The entire objective was reached",
+     "t": "1918-05-28 07:20",
+     "unit": "r28_2",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-05-28 08:03",
@@ -10649,7 +10712,20 @@
    ],
    "view": 3200,
    "speed": 60,
-   "when": "8.03 a.m."
+   "when": "8.03 a.m.",
+   "cues": [
+    {
+     "at": "nine tanks were seen going back",
+     "t": "1918-05-28 08:04:30",
+     "unit": "tank1",
+     "state": "column"
+    },
+    {
+     "at": "Machine guns from the direction of Fontaine",
+     "sound": "German machine guns from Fontaine",
+     "take": "great-war/mg-2.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 12:00",
@@ -10662,7 +10738,14 @@
    ],
    "view": 4800,
    "speed": 300,
-   "when": "About noon"
+   "when": "About noon",
+   "cues": [
+    {
+     "at": "the fire upon the salient",
+     "sound": "German shellfire on the salient",
+     "take": "great-war/heavy-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 17:00",
@@ -10675,7 +10758,29 @@
    ],
    "view": 2200,
    "speed": 30,
-   "when": "5.10 p.m."
+   "when": "5.10 p.m.",
+   "cues": [
+    {
+     "at": "a counter-attack came on",
+     "t": "1918-05-28 17:00:30",
+     "unit": "g271_r",
+     "state": "charge"
+    },
+    {
+     "at": "caught by the barrage",
+     "t": "1918-05-28 17:08",
+     "unit": "g271_r",
+     "state": "charge",
+     "sound": "the barrage bursting on the attack",
+     "take": "great-war/heavy-4.m4a"
+    },
+    {
+     "at": "went to pieces",
+     "t": "1918-05-28 17:10",
+     "unit": "g271_r",
+     "state": "rout"
+    }
+   ]
   },
   {
    "t": "1918-05-28 18:40",
@@ -10688,7 +10793,44 @@
    ],
    "view": 2400,
    "speed": 30,
-   "when": "6.40 p.m."
+   "when": "6.40 p.m.",
+   "cues": [
+    {
+     "at": "several waves more came on",
+     "t": "1918-05-28 18:41",
+     "unit": "g271_4",
+     "state": "charge"
+    },
+    {
+     "at": "rolling barrage",
+     "sound": "the German rolling barrage",
+     "take": "great-war/gun-2.m4a"
+    },
+    {
+     "at": "The first wave broke",
+     "t": "1918-05-28 18:48",
+     "unit": "g271_4",
+     "state": "rout",
+     "sound": "rifles and machine guns from the line",
+     "take": "great-war/mg-7.m4a"
+    },
+    {
+     "at": "the succeeding ones were crushed",
+     "t": "1918-05-28 18:50",
+     "unit": "g271_r",
+     "state": "rout",
+     "sound": "shells bursting among the waves",
+     "take": "great-war/heavy-5.m4a"
+    },
+    {
+     "at": "Much of the German fire fell",
+     "t": "1918-05-28 18:51",
+     "unit": "r26_1",
+     "state": "firing",
+     "sound": "German shells falling on the right",
+     "take": "great-war/heavy-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-28 21:15",
@@ -10701,7 +10843,14 @@
    ],
    "view": 4000,
    "speed": 300,
-   "when": "9.15 p.m."
+   "when": "9.15 p.m.",
+   "cues": [
+    {
+     "at": "the air was in German hands",
+     "sound": "German aeroplanes overhead",
+     "take": "great-war/air-1.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-29 06:00",
@@ -10714,7 +10863,31 @@
    ],
    "view": 2200,
    "speed": 60,
-   "when": "6 a.m."
+   "when": "6 a.m.",
+   "cues": [
+    {
+     "at": "Two small counter-attacks",
+     "t": "1918-05-29 06:00:30",
+     "unit": "g272_1",
+     "state": "charge"
+    },
+    {
+     "at": "were broken up",
+     "t": "1918-05-29 06:12",
+     "unit": "g272_1",
+     "state": "retreat"
+    },
+    {
+     "at": "rifle fire",
+     "sound": "rifle fire from the line",
+     "take": "great-war/volley-8.m4a"
+    },
+    {
+     "at": "The German guns kept up",
+     "sound": "German guns firing all day, far off",
+     "take": "great-war/field-2.m4a"
+    }
+   ]
   },
   {
    "t": "1918-05-29 17:45",
@@ -10727,7 +10900,23 @@
    ],
    "view": 2200,
    "speed": 120,
-   "when": "5.45 p.m."
+   "when": "5.45 p.m.",
+   "cues": [
+    {
+     "at": "determined assault",
+     "t": "1918-05-29 17:46",
+     "unit": "g272_2",
+     "state": "charge",
+     "sound": "rifles and machine guns against the left",
+     "take": "great-war/mg-9.m4a"
+    },
+    {
+     "at": "drew back to the old line",
+     "t": "1918-05-29 18:00",
+     "unit": "r28_3",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1918-05-29 20:11",
@@ -10740,7 +10929,31 @@
    ],
    "view": 2800,
    "speed": 60,
-   "when": "8.11 p.m."
+   "when": "8.11 p.m.",
+   "cues": [
+    {
+     "at": "was reported falling back",
+     "t": "1918-05-29 20:12",
+     "unit": "r28_2",
+     "state": "retreat"
+    },
+    {
+     "at": "An aeroplane saw",
+     "sound": "one aeroplane passing over",
+     "take": "great-war/air-5.m4a"
+    },
+    {
+     "at": "the shellfire had driven",
+     "sound": "shellfire on the line",
+     "take": "great-war/heavy-2.m4a"
+    },
+    {
+     "at": "send the battalion back in",
+     "t": "1918-05-29 20:55",
+     "unit": "r28_2",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1918-05-30 05:30",
@@ -10753,10 +10966,37 @@
    ],
    "view": 2200,
    "speed": 30,
-   "when": "5.30 a.m."
+   "when": "5.30 a.m.",
+   "cues": [
+    {
+     "at": "made their final effort",
+     "t": "1918-05-30 05:30:30",
+     "unit": "g272_2",
+     "state": "charge"
+    },
+    {
+     "at": "Behind a rolling barrage",
+     "sound": "the German rolling barrage of 210s, 150s and 77s",
+     "take": "great-war/gun-5.m4a"
+    },
+    {
+     "at": "two well-formed waves",
+     "t": "1918-05-30 05:35",
+     "unit": "g271_3",
+     "state": "charge"
+    },
+    {
+     "at": "They were swept back",
+     "t": "1918-05-30 05:43",
+     "unit": "g272_2",
+     "state": "rout",
+     "sound": "rifles and machine guns sweeping the waves",
+     "take": "great-war/volley-12.m4a"
+    }
+   ]
   },
   {
-   "t": "1918-05-30 22:00",
+   "t": "1918-05-30 21:45",
    "title": "The relief",
    "text": "In the night the 16th Infantry comes up and relieves the 28th and the 18th; the relief is completed the next night. The division's records count 1,067 casualties for the three days: 199 killed, 652 wounded, 16 missing and 200 gassed. Five German officers and 225 men were taken. Pershing wrote on the 28th that the attack 'marks a distinct step forward in American participation in the war'.",
    "narration": "Pershing had written that the attack marked a distinct step forward in American participation in the war. It had cost the division one thousand and sixty-seven men in three days. In the night of the thirtieth the Sixteenth Infantry came up to relieve the Twenty-eighth, in Cantigny.",
@@ -10765,7 +11005,21 @@
     -500
    ],
    "view": 4500,
-   "speed": 300
+   "speed": 300,
+   "cues": [
+    {
+     "at": "the Sixteenth Infantry came up",
+     "t": "1918-05-30 22:30",
+     "unit": "r16_3",
+     "state": "column"
+    },
+    {
+     "at": "relieve the Twenty-eighth",
+     "t": "1918-05-30 22:49",
+     "unit": "r28_3",
+     "state": "column"
+    }
+   ]
   }
  ],
  "sources": [

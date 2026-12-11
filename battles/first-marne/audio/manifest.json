@@ -20,6 +20,20 @@
     6.48,
     7.99,
     18.37
+   ],
+   "cues": [
+    {
+     "at": "came under fire",
+     "s": 2.33
+    },
+    {
+     "at": "machine guns",
+     "s": 3.86
+    },
+    {
+     "at": "it lost",
+     "s": 14.64
+    }
    ]
   },
   {
@@ -29,6 +43,20 @@
     0,
     3.12,
     11.94
+   ],
+   "cues": [
+    {
+     "at": "could not stay",
+     "s": 6.75
+    },
+    {
+     "at": "had failed",
+     "s": 10.62
+    },
+    {
+     "at": "pressed the French back",
+     "s": 12.23
+    }
    ]
   },
   {
@@ -38,6 +66,20 @@
     0,
     5.4,
     7.18
+   ],
+   "cues": [
+    {
+     "at": "gave up the ground",
+     "s": 0.93
+    },
+    {
+     "at": "went back east",
+     "s": 2.94
+    },
+    {
+     "at": "Lamaze drew back",
+     "s": 7.22
+    }
    ]
   },
   {
@@ -47,6 +89,16 @@
     0,
     6,
     8.33
+   ],
+   "cues": [
+    {
+     "at": "came up in two columns",
+     "s": 9.68
+    },
+    {
+     "at": "at Germigny",
+     "s": 12.52
+    }
    ]
   },
   {
@@ -57,6 +109,20 @@
     1.8,
     10.3,
     15.57
+   ],
+   "cues": [
+    {
+     "at": "taken at nine",
+     "s": 8.73
+    },
+    {
+     "at": "attacked the ridges",
+     "s": 12.4
+    },
+    {
+     "at": "then Penchard",
+     "s": 19.43
+    }
    ]
   },
   {
@@ -66,6 +132,12 @@
     0,
     3.27,
     8.75
+   ],
+   "cues": [
+    {
+     "at": "changed hands",
+     "s": 0.45
+    }
    ]
   },
   {
@@ -75,6 +147,20 @@
     0,
     2.94,
     10.08
+   ],
+   "cues": [
+    {
+     "at": "ran into the Second Corps",
+     "s": 5.75
+    },
+    {
+     "at": "was pushed back",
+     "s": 8.63
+    },
+    {
+     "at": "were halted",
+     "s": 11.17
+    }
    ]
   },
   {
@@ -84,6 +170,20 @@
     0,
     4.34,
     10.44
+   ],
+   "cues": [
+    {
+     "at": "attacked again",
+     "s": 11.3
+    },
+    {
+     "at": "took Étavigny and Acy",
+     "s": 12.54
+    },
+    {
+     "at": "drove it back",
+     "s": 14.92
+    }
    ]
   },
   {
@@ -93,6 +193,24 @@
     0,
     3.5,
     9.98
+   ],
+   "cues": [
+    {
+     "at": "went in",
+     "s": 2.71
+    },
+    {
+     "at": "drove the French back",
+     "s": 4.28
+    },
+    {
+     "at": "took Étrépilly",
+     "s": 8.84
+    },
+    {
+     "at": "fired into the German columns",
+     "s": 13.82
+    }
    ]
   },
   {
@@ -102,6 +220,24 @@
     0,
     6.78,
     11.59
+   ],
+   "cues": [
+    {
+     "at": "detrained",
+     "s": 2.59
+    },
+    {
+     "at": "met Armin's Seventh Division",
+     "s": 7.06
+    },
+    {
+     "at": "was pushed back",
+     "s": 8.8
+    },
+    {
+     "at": "had been driven",
+     "s": 13.33
+    }
    ]
   },
   {
@@ -112,6 +248,24 @@
     5.68,
     9.8,
     16.5
+   ],
+   "cues": [
+    {
+     "at": "attacked Étrépilly",
+     "s": 3.78
+    },
+    {
+     "at": "reached its cemetery",
+     "s": 8.08
+    },
+    {
+     "at": "was back over the Thérouanne",
+     "s": 18.67
+    },
+    {
+     "at": "kept the village",
+     "s": 21.2
+    }
    ]
   },
   {
@@ -123,6 +277,16 @@
     8.91,
     11.57,
     17.5
+   ],
+   "cues": [
+    {
+     "at": "sent the Seventh Division",
+     "s": 1.23
+    },
+    {
+     "at": "in place",
+     "s": 20.48
+    }
    ]
   },
   {
@@ -131,6 +295,20 @@
    "marks": [
     0,
     6.01
+   ],
+   "cues": [
+    {
+     "at": "German airmen",
+     "s": 1.42
+    },
+    {
+     "at": "attacked toward Betz",
+     "s": 6.84
+    },
+    {
+     "at": "neared the road",
+     "s": 10.22
+    }
    ]
   },
   {
@@ -141,6 +319,16 @@
     2.69,
     8.96,
     11.48
+   ],
+   "cues": [
+    {
+     "at": "sent in the Third Corps",
+     "s": 0.43
+    },
+    {
+     "at": "vanguard was at Varinfroy",
+     "s": 7.04
+    }
    ]
   },
   {
@@ -151,6 +339,20 @@
     6.46,
     11.43,
     16.2
+   ],
+   "cues": [
+    {
+     "at": "came down to the Marne",
+     "s": 4.44
+    },
+    {
+     "at": "were in the south part",
+     "s": 12.99
+    },
+    {
+     "at": "guarded Kluck's left",
+     "s": 18.43
+    }
    ]
   },
   {
@@ -159,6 +361,12 @@
    "marks": [
     0,
     6.06
+   ],
+   "cues": [
+    {
+     "at": "pressed on toward Cuvergnon",
+     "s": 6.99
+    }
    ]
   },
   {
@@ -168,6 +376,16 @@
     0,
     9.8,
     13.9
+   ],
+   "cues": [
+    {
+     "at": "was beaten off",
+     "s": 2.76
+    },
+    {
+     "at": "fell back",
+     "s": 6.54
+    }
    ]
   },
   {
@@ -177,6 +395,16 @@
     0,
     5.56,
     12.04
+   ],
+   "cues": [
+    {
+     "at": "came on south-west",
+     "s": 2.31
+    },
+    {
+     "at": "reached Baron",
+     "s": 7.68
+    }
    ]
   },
   {
@@ -197,6 +425,24 @@
     4.23,
     11.17,
     15.47
+   ],
+   "cues": [
+    {
+     "at": "made good progress",
+     "s": 2.44
+    },
+    {
+     "at": "took Lévignen",
+     "s": 4.88
+    },
+    {
+     "at": "pushed back the Third",
+     "s": 5.92
+    },
+    {
+     "at": "Nanteuil was lost",
+     "s": 8.36
+    }
    ]
   },
   {
@@ -207,6 +453,20 @@
     5.86,
     13.11,
     16.18
+   ],
+   "cues": [
+    {
+     "at": "left the approaches",
+     "s": 3.66
+    },
+    {
+     "at": "crossed over the weir",
+     "s": 8.01
+    },
+    {
+     "at": "pushed on",
+     "s": 10.08
+    }
    ]
   },
   {
@@ -216,6 +476,16 @@
     0,
     4.07,
     12.4
+   ],
+   "cues": [
+    {
+     "at": "sent the army",
+     "s": 5.29
+    },
+    {
+     "at": "all but the rear guards went",
+     "s": 13.49
+    }
    ]
   },
   {
@@ -226,6 +496,12 @@
     7.98,
     14.87,
     17.65
+   ],
+   "cues": [
+    {
+     "at": "the pursuit began",
+     "s": 4.49
+    }
    ]
   }
  ]

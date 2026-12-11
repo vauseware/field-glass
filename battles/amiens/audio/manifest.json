@@ -19,6 +19,24 @@
     6.6,
     15.03,
     19.81
+   ],
+   "cues": [
+    {
+     "at": "started almost with a single crash",
+     "s": 3.68
+    },
+    {
+     "at": "went forward together",
+     "s": 8.95
+    },
+    {
+     "at": "tanks moved up",
+     "s": 15.02
+    },
+    {
+     "at": "aircraft had droned",
+     "s": 15.74
+    }
    ]
   },
   {
@@ -27,6 +45,20 @@
    "marks": [
     0,
     6.07
+   ],
+   "cues": [
+    {
+     "at": "attacked out of their bridgehead",
+     "s": 1.34
+    },
+    {
+     "at": "came up over Domart bridge",
+     "s": 7
+    },
+    {
+     "at": "was hit just past it",
+     "s": 11.37
+    }
    ]
   },
   {
@@ -36,6 +68,20 @@
     0,
     5.57,
     12.31
+   ],
+   "cues": [
+    {
+     "at": "went through and round Accroche Wood",
+     "s": 6.59
+    },
+    {
+     "at": "over Gailly Ridge",
+     "s": 10.33
+    },
+    {
+     "at": "were overrun",
+     "s": 13.93
+    }
    ]
   },
   {
@@ -46,6 +92,16 @@
     5.33,
     10.93,
     13.95
+   ],
+   "cues": [
+    {
+     "at": "reached Marcelcave together",
+     "s": 3.4
+    },
+    {
+     "at": "reached the Green Line",
+     "s": 17.05
+    }
    ]
   },
   {
@@ -55,6 +111,16 @@
     0,
     5.81,
     8.69
+   ],
+   "cues": [
+    {
+     "at": "took Warfusée",
+     "s": 2.31
+    },
+    {
+     "at": "were on the Green Line",
+     "s": 7.26
+    }
    ]
   },
   {
@@ -72,6 +138,24 @@
     0,
     4.78,
     10.84
+   ],
+   "cues": [
+    {
+     "at": "the second phase began",
+     "s": 1.2
+    },
+    {
+     "at": "aircraft dropped smoke bombs",
+     "s": 7.79
+    },
+    {
+     "at": "hit six tanks in quick succession",
+     "s": 13.11
+    },
+    {
+     "at": "a seventh charging it",
+     "s": 15.43
+    }
    ]
   },
   {
@@ -79,6 +163,12 @@
    "seconds": 6.34,
    "marks": [
     0
+   ],
+   "cues": [
+    {
+     "at": "had Wiencourt",
+     "s": 0.75
+    }
    ]
   },
   {
@@ -89,6 +179,24 @@
     6.06,
     10.47,
     16.67
+   ],
+   "cues": [
+    {
+     "at": "fired down it",
+     "s": 9.45
+    },
+    {
+     "at": "firing down its length",
+     "s": 13.11
+    },
+    {
+     "at": "took twenty-nine guns",
+     "s": 14.72
+    },
+    {
+     "at": "Red Line",
+     "s": 18.85
+    }
    ]
   },
   {
@@ -98,6 +206,20 @@
     0,
     7.19,
     12.03
+   ],
+   "cues": [
+    {
+     "at": "crossed the Luce",
+     "s": 2.68
+    },
+    {
+     "at": "reached the second objective",
+     "s": 5.22
+    },
+    {
+     "at": "could not keep up",
+     "s": 12.27
+    }
    ]
   },
   {
@@ -108,6 +230,24 @@
     3.69,
     9.83,
     16.25
+   ],
+   "cues": [
+    {
+     "at": "shot up a transport column",
+     "s": 3.99
+    },
+    {
+     "at": "in Proyart",
+     "s": 6.44
+    },
+    {
+     "at": "took the crew",
+     "s": 18.6
+    },
+    {
+     "at": "actually shooting",
+     "s": 20.36
+    }
    ]
   },
   {
@@ -116,6 +256,12 @@
    "marks": [
     0,
     5.81
+   ],
+   "cues": [
+    {
+     "at": "took Harbonnières",
+     "s": 2.41
+    }
    ]
   },
   {
@@ -125,6 +271,12 @@
     0,
     6.6,
     12.55
+   ],
+   "cues": [
+    {
+     "at": "went forward",
+     "s": 2.75
+    }
    ]
   },
   {
@@ -134,6 +286,16 @@
     0,
     6.29,
     13.41
+   ],
+   "cues": [
+    {
+     "at": "guns across the Somme",
+     "s": 1.29
+    },
+    {
+     "at": "began on Chipilly",
+     "s": 14.73
+    }
    ]
   },
   {
@@ -150,6 +312,16 @@
    "marks": [
     0,
     2.38
+   ],
+   "cues": [
+    {
+     "at": "made for Le Quesnel",
+     "s": 0.73
+    },
+    {
+     "at": "received direct hits",
+     "s": 2.65
+    }
    ]
   },
   {
@@ -158,6 +330,20 @@
    "marks": [
     0,
     7.07
+   ],
+   "cues": [
+    {
+     "at": "attacked it without",
+     "s": 8.82
+    },
+    {
+     "at": "met a storm of bullets",
+     "s": 10.84
+    },
+    {
+     "at": "fell back",
+     "s": 12.4
+    }
    ]
   },
   {
@@ -166,6 +352,20 @@
    "marks": [
     0,
     6.6
+   ],
+   "cues": [
+    {
+     "at": "rushed Beaucourt Wood",
+     "s": 2
+    },
+    {
+     "at": "down to the Roye road",
+     "s": 4.6
+    },
+    {
+     "at": "galloped through it",
+     "s": 11.15
+    }
    ]
   },
   {
@@ -183,6 +383,20 @@
     0,
     5.34,
     7.28
+   ],
+   "cues": [
+    {
+     "at": "attacked from Beaufort",
+     "s": 1.97
+    },
+    {
+     "at": "was stopped a mile on",
+     "s": 5.69
+    },
+    {
+     "at": "last shots were fired",
+     "s": 7.59
+    }
    ]
   },
   {

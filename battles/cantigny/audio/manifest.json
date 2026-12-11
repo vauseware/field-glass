@@ -9,6 +9,12 @@
     0,
     10.8,
     15.06
+   ],
+   "cues": [
+    {
+     "at": "began firing for adjustment",
+     "s": 16.63
+    }
    ]
   },
   {
@@ -18,6 +24,20 @@
     0,
     7.24,
     14.52
+   ],
+   "cues": [
+    {
+     "at": "every gun turned",
+     "s": 1.38
+    },
+    {
+     "at": "The heavy howitzers",
+     "s": 7.28
+    },
+    {
+     "at": "Five German batteries",
+     "s": 14.78
+    }
    ]
   },
   {
@@ -27,6 +47,16 @@
     0,
     8.37,
     15.39
+   ],
+   "cues": [
+    {
+     "at": "the infantry rose",
+     "s": 1.02
+    },
+    {
+     "at": "a rolling barrage",
+     "s": 4.58
+    }
    ]
   },
   {
@@ -37,6 +67,20 @@
     5.77,
     9.84,
     12.19
+   ],
+   "cues": [
+    {
+     "at": "the men in Cantigny",
+     "s": 2.58
+    },
+    {
+     "at": "French flame-throwers",
+     "s": 5.88
+    },
+    {
+     "at": "The garrison was killed",
+     "s": 9.88
+    }
    ]
   },
   {
@@ -47,6 +91,12 @@
     4.66,
     11.82,
     14.75
+   ],
+   "cues": [
+    {
+     "at": "The entire objective was reached",
+     "s": 0.05
+    }
    ]
   },
   {
@@ -55,6 +105,16 @@
    "marks": [
     0,
     7.34
+   ],
+   "cues": [
+    {
+     "at": "nine tanks were seen going back",
+     "s": 1.56
+    },
+    {
+     "at": "Machine guns from the direction of Fontaine",
+     "s": 7.36
+    }
    ]
   },
   {
@@ -64,6 +124,12 @@
     0,
     6.49,
     9.73
+   ],
+   "cues": [
+    {
+     "at": "the fire upon the salient",
+     "s": 7.06
+    }
    ]
   },
   {
@@ -72,6 +138,20 @@
    "marks": [
     0,
     4.6
+   ],
+   "cues": [
+    {
+     "at": "a counter-attack came on",
+     "s": 0.85
+    },
+    {
+     "at": "caught by the barrage",
+     "s": 5.97
+    },
+    {
+     "at": "went to pieces",
+     "s": 7.42
+    }
    ]
   },
   {
@@ -81,6 +161,28 @@
     0,
     4.91,
     11.1
+   ],
+   "cues": [
+    {
+     "at": "several waves more came on",
+     "s": 1.18
+    },
+    {
+     "at": "rolling barrage",
+     "s": 3.54
+    },
+    {
+     "at": "The first wave broke",
+     "s": 4.94
+    },
+    {
+     "at": "the succeeding ones were crushed",
+     "s": 8.3
+    },
+    {
+     "at": "Much of the German fire fell",
+     "s": 11.26
+    }
    ]
   },
   {
@@ -91,6 +193,12 @@
     5.67,
     8.77,
     10.55
+   ],
+   "cues": [
+    {
+     "at": "the air was in German hands",
+     "s": 3.63
+    }
    ]
   },
   {
@@ -100,6 +208,24 @@
     0,
     5.11,
     11.2
+   ],
+   "cues": [
+    {
+     "at": "Two small counter-attacks",
+     "s": 5.16
+    },
+    {
+     "at": "were broken up",
+     "s": 8.38
+    },
+    {
+     "at": "rifle fire",
+     "s": 10.27
+    },
+    {
+     "at": "The German guns kept up",
+     "s": 11.22
+    }
    ]
   },
   {
@@ -108,6 +234,16 @@
    "marks": [
     0,
     6.06
+   ],
+   "cues": [
+    {
+     "at": "determined assault",
+     "s": 2.6
+    },
+    {
+     "at": "drew back to the old line",
+     "s": 9.1
+    }
    ]
   },
   {
@@ -118,6 +254,24 @@
     4.77,
     7.44,
     12.88
+   ],
+   "cues": [
+    {
+     "at": "was reported falling back",
+     "s": 2.72
+    },
+    {
+     "at": "An aeroplane saw",
+     "s": 4.78
+    },
+    {
+     "at": "the shellfire had driven",
+     "s": 9.91
+    },
+    {
+     "at": "send the battalion back in",
+     "s": 14.22
+    }
    ]
   },
   {
@@ -127,6 +281,24 @@
     0,
     4.31,
     10.19
+   ],
+   "cues": [
+    {
+     "at": "made their final effort",
+     "s": 2.58
+    },
+    {
+     "at": "Behind a rolling barrage",
+     "s": 4.28
+    },
+    {
+     "at": "two well-formed waves",
+     "s": 5.84
+    },
+    {
+     "at": "They were swept back",
+     "s": 10.18
+    }
    ]
   },
   {
@@ -136,6 +308,16 @@
     0,
     5.99,
     11.16
+   ],
+   "cues": [
+    {
+     "at": "the Sixteenth Infantry came up",
+     "s": 12.85
+    },
+    {
+     "at": "relieve the Twenty-eighth",
+     "s": 14.36
+    }
    ]
   }
  ]

@@ -297,20 +297,20 @@ go("g7r", G(5, "11:00"), D(5, "11:55"), [off(P['monthyon'], 600, 100)], h=260)
 fire("g7r", D(5, "12:00"), D(5, "14:30"), "line"); fire("g22r", D(5, "12:00"), D(5, "13:00"), "line")
 # exactly at noon Lamaze's divisions come under fire; the 5th Battalion of the 276th, at its midday meal, loses 250 of a
 # short thousand in about two and a half hours, Peguy among them, near the Iverny crossroads
-at("f55", D(5, "12:00"), state="line", h=70); fire("f55", D(5, "12:05"), D(5, "14:30"))
+at("f55", D(5, "12:00"), state="line", h=70); fire("f55", D(5, "12:05"), D(5, "12:45"))
 lose("f55", D(5, "12:05"), D(5, "14:30"), 1200)
 fire("f56", D(5, "12:00"), D(5, "13:00"))
 lose("f56", D(5, "12:00"), D(5, "16:00"), 600)
 # the Moroccans from the Chauconin-Neufmontiers line take Penchard about noon, then, Monthyon not taken on their left, go back
 charge("fmar", D(5, "11:10"), D(5, "12:00"), off(P['penchard'], -300, 0), h=60)
 lose("fmar", D(5, "11:10"), D(5, "13:30"), 800)
-fall_back("fmar", D(5, "13:00"), D(5, "13:50"), [off(P['chauconin'], -500, 200)], h=60)
+fall_back("fmar", D(5, "13:04"), D(5, "13:50"), [off(P['chauconin'], -500, 200)], h=60)
 # the 55th's attack on Monthyon fails
-charge("f55", D(5, "14:30"), D(5, "15:15"), off(P['iverny'], 1400, 300), h=70)
-fall_back("f55", D(5, "15:30"), D(5, "16:30"), [off(P['iverny'], -1300, -500)], h=70)
+charge("f55", D(5, "12:45"), D(5, "13:05"), off(P['iverny'], 1400, 300), h=70)
+fall_back("f55", D(5, "13:06"), D(5, "14:00"), [off(P['iverny'], -1300, -500)], h=70)
 # Gronau's attack forces the French back on the whole front; he stops his pursuit on the Cuisy-Iverny line
 charge("g22r", D(5, "13:00"), D(5, "14:30"), off(P['st_soupplets'], 300, -500), h=255, state="line")
-fall_back("f56", D(5, "13:30"), D(5, "14:45"), [off(P['st_soupplets'], -2300, -200)], h=80)
+fall_back("f56", D(5, "13:12"), D(5, "14:30"), [off(P['st_soupplets'], -2300, -200)], h=80)
 fire("f56", D(5, "14:45"), D(5, "16:00"))
 go("g7r", D(5, "14:30"), D(5, "16:00"), [off(P['iverny'], 1300, 600)], h=255, state="firing", moving="charge")
 at("g7r", D(5, "16:30"), state="line")
@@ -325,9 +325,9 @@ go("g7r", D(5, "18:40"), D(5, "21:30"), [P['barcy'], off(P['gue'], -900, 700)], 
 go("g22r", D(5, "19:20"), D(5, "21:45"), [P['marcilly'], off(P['douy'], 500, -900)], h=255)
 go("g4cd", D(5, "18:40"), D(5, "20:00"), [off(P['fosse'], 300, 400)], h=250)
 # Lamaze pulls back to the Montge-Charny line
-go("f56", D(5, "18:30"), D(5, "20:30"), [off(P['montge'], 1500, 300)], h=80)
-go("f55", D(5, "18:30"), D(5, "20:30"), [off(P['charny'], 800, 2400)], h=75)
-go("fmar", D(5, "18:30"), D(5, "19:30"), [off(P['charny'], 900, 300)], h=70)
+go("f56", D(5, "19:40"), D(5, "21:30"), [off(P['montge'], 1500, 300)], h=80)
+go("f55", D(5, "19:40"), D(5, "21:30"), [off(P['charny'], 800, 2400)], h=75)
+go("fmar", D(5, "19:40"), D(5, "20:40"), [off(P['charny'], 900, 300)], h=70)
 
 # ==== 6 September: II Corps comes north; VII Corps on the left ====
 # 3.30 a.m.: Kluck orders II Corps back to the Ourcq, in two columns by Germigny and Isles-les-Meldeuses: the 3rd by
@@ -346,7 +346,7 @@ go("f55", D(6, "05:30"), D(6, "09:00"), [P['monthyon']], h=60)
 # the Moroccans with Zouaves of the 45th retake Neufmontiers in the morning, take Penchard and Chambry; the 45th comes in
 # from Claye [its road in is inferred]
 go("fmar", D(6, "05:00"), D(6, "07:00"), [off(P['chauconin'], 300, 0)], h=70)
-go("fmar", D(6, "07:30"), D(6, "09:00"), [off(P['penchard'], 200, 0)], h=65)
+charge("fmar", D(6, "09:20"), D(6, "09:50"), off(P['penchard'], 200, 0), h=65, state="line")
 appear("f45", D(6, "05:30"), (W, -11400), 80); appear("z2", D(6, "05:30"), (W, -11800), 80)
 go("f45", D(6, "05:30"), D(6, "09:50"), [off(P['chauconin'], -400, 700), off(P['penchard'], -700, 600)], h=70)
 go("z2", D(6, "05:30"), D(6, "09:50"), [off(P['chauconin'], -400, 300), off(P['penchard'], -600, -400)], h=70)
@@ -358,18 +358,18 @@ go("f14", D(6, "08:00"), D(6, "12:15"), [off(P['chevreville'], 0, 400), off(P['b
 appear("f63", D(6, "04:30"), (W, -300), 80); appear("r350", D(6, "04:30"), (W, -700), 80)
 go("f63", D(6, "04:30"), D(6, "08:30"), [off(P['oissery'], -400, 300), off(P['bregy'], -900, 0)], h=80)
 go("r350", D(6, "04:30"), D(6, "08:50"), [off(P['oissery'], -300, -400), off(P['forfry'], 700, 600)], h=90)
-charge("f63", D(6, "08:30"), D(6, "09:10"), off(P['bregy'], 0, 0), h=80, state="line")
-fire("g4cd", D(6, "08:20"), D(6, "09:00")); lose("g4cd", D(6, "08:20"), D(6, "09:10"), 50)
-go("g4cd", D(6, "09:00"), D(6, "10:30"), [off(P['acy'], 800, 1500)], h=250, moving="retreat")
+charge("f63", D(6, "09:10"), D(6, "09:40"), off(P['bregy'], 0, 0), h=80, state="line")
+fire("g4cd", D(6, "09:10"), D(6, "09:40")); lose("g4cd", D(6, "09:10"), D(6, "09:50"), 50)
+go("g4cd", D(6, "09:40"), D(6, "11:00"), [off(P['acy'], 800, 1500)], h=250, moving="retreat")
 # Barcy, taken in the morning by troops from Monthyon, changes hands three times; the 246th loses nearly twenty officers
 # and its colonel; the 289th attacks three times. Gronau counter-attacks between Chambry and Barcy about 16 Uhr, which
 # the note reads as German time, 15:00 French; the French retaking it after is inferred from the three changes
 go("g7r", D(6, "05:00"), D(6, "06:15"), [off(P['barcy'], 900, -500)], h=255)
 charge("f55", D(6, "09:30"), D(6, "10:30"), off(P['barcy'], -300, 0), h=70)
 charge("g7r", G(6, "15:20"), G(6, "16:00"), off(P['barcy'], 200, -200), h=255)
-fall_back("f55", G(6, "15:30"), G(6, "16:10"), [off(P['barcy'], -1300, -300)], h=70, state="firing")
-charge("f55", D(6, "16:00"), D(6, "16:45"), off(P['barcy'], -200, -100), h=70)
-fall_back("g7r", D(6, "16:00"), D(6, "16:45"), [off(P['barcy'], 1300, -300)], h=265, state="firing")
+fall_back("f55", G(6, "15:30"), D(6, "15:00"), [off(P['barcy'], -1300, -300)], h=70, state="firing")
+charge("f55", D(6, "15:02"), D(6, "15:40"), off(P['barcy'], -200, -100), h=70)
+fall_back("g7r", D(6, "15:02"), D(6, "15:40"), [off(P['barcy'], 1300, -300)], h=265, state="firing")
 lose("f55", D(6, "09:30"), D(6, "17:00"), 1200); lose("g7r", D(6, "09:30"), D(6, "17:00"), 600)
 # the 56th takes Marcilly in the afternoon; the 22nd Reserve goes back to Etrepilly by 15 Uhr
 fire("g22r", D(6, "08:00"), D(6, "13:30"))
@@ -389,12 +389,12 @@ lose("fmar", D(6, "10:30"), D(6, "15:30"), 700); lose("z2", D(6, "10:30"), D(6, 
 go("f63", D(6, "10:00"), D(6, "12:30"), [off(P['fosse'], -400, -200)], h=95)
 fire("f63", D(6, "13:00"), D(6, "17:30")); lose("f63", D(6, "13:00"), D(6, "17:30"), 500)
 go("r350", D(6, "12:00"), D(6, "13:30"), [off(P['marcilly'], 900, 900)], h=95)
-charge("f14", D(6, "13:00"), D(6, "14:00"), off(P['acy'], -1300, 400), h=95)
-go("g4", D(6, "11:30"), D(6, "14:00"), [off(P['vincy'], 300, 900), off(P['acy'], 500, -100)], h=275)
-fire("g4", D(6, "14:00"), D(6, "18:00"))
-fall_back("f14", D(6, "14:30"), D(6, "15:30"), [off(P['bouillancy'], -600, 100)], h=95, state="firing")
-at("f14", D(6, "18:00"), state="line")
-lose("f14", D(6, "13:00"), D(6, "17:00"), 900); lose("g4", D(6, "14:00"), D(6, "18:00"), 400)
+charge("f14", D(6, "15:40"), D(6, "16:20"), off(P['acy'], -1300, 400), h=95)
+go("g4", D(6, "13:45"), D(6, "16:10"), [off(P['vincy'], 300, 900), off(P['acy'], 500, -100)], h=275)
+fire("g4", D(6, "16:15"), D(6, "18:00"))
+fall_back("f14", D(6, "16:50"), D(6, "17:25"), [off(P['bouillancy'], -600, 100)], h=95, state="firing")
+at("f14", D(6, "17:30"), state="line")
+lose("f14", D(6, "15:40"), D(6, "17:30"), 900); lose("g4", D(6, "16:15"), D(6, "18:00"), 400)
 for id in ("f55", "f56", "fmar", "f45", "z2", "g7r", "g22r", "g3", "f63"): at(id, D(6, "18:30"), state="line")
 # IV Corps marched north at 4.30 a.m., recrossed the Marne north of La Ferte during the day, and was ordered at 10.30 p.m.
 # on a night march to the right wing [the road by Cocherel, Lizy and May is inferred]
@@ -418,8 +418,9 @@ go("f45", D(7, "04:30"), D(7, "06:00"), [off(P['barcy'], 700, -1200)], h=80)
 go("f56", D(7, "04:30"), D(7, "06:30"), [off(P['marcilly'], 500, 1600)], h=95)
 # VII Corps attacks again in the morning: the 14th and 63rd take Etavigny and Acy [PER], are hit by II Corps' counter-
 # attack and fall back
-charge("f14", D(7, "06:00"), D(7, "07:45"), off(P['acy'], -200, 1400), h=95)
-charge("f63", D(7, "06:00"), D(7, "07:30"), off(P['nogeon'], 300, -300), h=90)
+charge("f14", D(7, "06:20"), D(7, "07:00"), off(P['acy'], -200, 1400), h=95)
+fall_back("f14", D(7, "07:20"), D(7, "08:10"), [off(P['acy'], -1300, 1100)], h=95, state="firing")
+charge("f63", D(7, "06:40"), D(7, "07:30"), off(P['nogeon'], 300, -300), h=90)
 fire("g7", D(7, "06:00"), D(7, "11:10")); fire("g16", D(7, "06:00"), D(7, "11:10")); fire("g4", D(7, "06:00"), D(7, "11:10"))
 fire("g8", D(7, "06:00"), D(7, "11:10")); fire("g7r", D(7, "06:00"), D(7, "11:10")); fire("g22r", D(7, "06:00"), D(7, "11:10"))
 lose("f63", D(7, "06:00"), D(7, "13:00"), 800)
@@ -429,8 +430,8 @@ charge("g7", G(7, "12:15"), D(7, "12:45"), off(P['bas_bouillancy'], 1300, 900), 
 charge("g16", G(7, "12:15"), D(7, "12:45"), off(P['acy'], 500, 1200), h=255)
 charge("g4", G(7, "12:15"), D(7, "12:30"), off(P['acy'], -600, -300), h=265)
 charge("g8", G(7, "12:15"), D(7, "12:30"), off(P['vincy'], -800, -100), h=265)
-charge("g22r", G(7, "12:15"), D(7, "12:00"), off(P['etrepilly'], -200, 100), h=265)
-fall_back("f14", D(7, "11:30"), D(7, "13:00"), [off(P['bas_bouillancy'], -900, 300)], h=100, state="firing")
+charge("g22r", G(7, "12:15"), D(7, "11:30"), off(P['etrepilly'], -200, 100), h=265)
+fall_back("f14", D(7, "11:19"), D(7, "12:45"), [off(P['bas_bouillancy'], -900, 300)], h=100, state="firing")
 fall_back("f63", D(7, "11:30"), D(7, "12:45"), [off(P['fosse'], -300, 300)], h=95, state="firing")
 lose("f14", D(7, "06:00"), D(7, "18:00"), 1500); lose("g7", D(7, "11:15"), D(7, "18:00"), 500); lose("g16", D(7, "11:15"), D(7, "13:00"), 250)
 lose("g4", D(7, "06:00"), D(7, "13:00"), 400); lose("g8", D(7, "06:00"), D(7, "13:00"), 300); lose("g22r", D(7, "11:15"), D(7, "13:00"), 300)
@@ -440,39 +441,39 @@ fall_back("fmar", D(7, "10:30"), D(7, "11:15"), [off(P['chambry'], -100, -200)],
 lose("fmar", D(7, "07:30"), D(7, "11:15"), 600)
 # midday: the 61st detrains at Nanteuil and is pushed back by Armin's 7th Division to Villers-Saint-Genest; the 5th
 # Cavalry Division goes toward Betz and Acy and is driven back to Macquelines
-appear("f61", D(7, "11:30"), off(P['nanteuil'], 400, 0), 90, state="column")
-go("f61", D(7, "12:00"), D(7, "14:30"), [off(P['vsg'], 1200, 300)], h=90)
-fire("f61", D(7, "14:30"), D(7, "15:30"))
-charge("g7", D(7, "14:00"), D(7, "15:30"), off(P['vsg'], 2600, 300), h=270)
-fall_back("f61", D(7, "15:30"), D(7, "16:45"), [off(P['vsg'], -900, 0)], h=90, state="firing")
+appear("f61", D(7, "12:08"), off(P['nanteuil'], 1200, 0), 90, state="column")
+go("f61", D(7, "12:10"), D(7, "13:45"), [off(P['vsg'], 600, 300)], h=90)
+fire("f61", D(7, "13:45"), D(7, "14:00"))
+charge("g7", D(7, "13:30"), D(7, "14:05"), off(P['vsg'], 2600, 300), h=270)
+fall_back("f61", D(7, "14:00"), D(7, "15:15"), [off(P['vsg'], -900, 0)], h=90, state="firing")
 fire("g7", D(7, "15:30"), D(7, "17:00"))
-lose("f61", D(7, "14:30"), D(7, "17:00"), 1200)
+lose("f61", D(7, "13:45"), D(7, "17:00"), 1200)
 appear("f5cd", D(7, "07:00"), (W, 9000), 90)
 go("f5cd", D(7, "07:00"), D(7, "09:30"), [off(P['nanteuil'], 0, 700), off(P['macquelines'], 0, -500)], h=100)
 go("f5cd", D(7, "09:30"), D(7, "10:30"), [off(P['betz'], -300, -900)], h=130)
 fall_back("f5cd", D(7, "12:30"), D(7, "13:15"), [off(P['macquelines'], -300, 200)], h=120)
 lose("f5cd", D(7, "10:30"), D(7, "13:15"), 300)
 # evening: the 14th pushed beyond the Gergogne
-fall_back("f14", D(7, "17:00"), D(7, "18:15"), [off(P['bouillancy'], -1500, 300)], h=95)
+fall_back("f14", D(7, "15:25"), D(7, "16:30"), [off(P['bouillancy'], -1500, 300)], h=95)
 for id in ("g7", "g16", "g4", "g8", "g7r", "g22r", "f63", "f45", "f56", "f55", "fmar", "f61", "f14", "f5cd"): at(id, D(7, "18:30"), state="line")
 # the 7th Division draws back to Antilly for the night, so the French can walk into Betz in the morning [inferred]
 go("g7", D(7, "21:00"), D(7, "23:00"), [off(P['antilly'], -300, -300)], h=265)
 # 8 p.m.: the 2nd Zouaves from Barcy and the 350th attack Etrepilly; the Zouaves take it with the bayonet and reach the
 # cemetery; Dubujadoux is killed; the 350th takes two guns and holds until about 10, then goes back over the Therouanne;
 # the Germans keep the village. Three quarters of the Zouaves' officers and half the men fall
-go("z2", D(7, "17:30"), D(7, "19:15"), [off(P['barcy'], 300, 500)], h=70)
+go("z2", D(7, "17:30"), D(7, "19:15"), [off(P['barcy'], 1800, 1000)], h=70)  # east of Barcy [inferred]
 go("r350", D(7, "17:30"), D(7, "19:30"), [off(P['etrepilly'], -1500, 300)], h=95)  # up to the Therouanne [inferred]
-charge("z2", D(7, "20:00"), D(7, "20:50"), off(P['etrepilly'], 200, -500), h=60)
+charge("z2", D(7, "20:00"), D(7, "20:28"), off(P['etrepilly'], 200, -500), h=60)
 charge("r350", D(7, "20:00"), D(7, "20:45"), off(P['etrepilly'], -100, 300), h=95)
 fire("g22r", D(7, "20:00"), D(7, "22:30")); lose("g22r", D(7, "20:00"), D(7, "22:30"), 300)
 lose("z2", D(7, "20:00"), D(7, "22:30"), 1250); lose("r350", D(7, "20:00"), D(7, "22:45"), 400)
 fall_back("z2", D(7, "21:45"), D(7, "22:45"), [off(P['barcy'], 300, 300)], h=60, state="line")
-fall_back("r350", D(7, "22:00"), D(7, "22:45"), [off(P['marcilly'], 1100, 100)], h=95, state="line")
+fall_back("r350", D(7, "21:25"), D(7, "22:00"), [off(P['marcilly'], 1100, 100)], h=95, state="line")
 # the taxis: at 6 p.m. the cabs line up at Gagny, five men a cab, two trips; the rest of the 7th Division by train. The
 # 103rd to Nanteuil and the 104th to Silly-le-Long, in place at dawn [they come in here on the Paris road; Gagny is off
 # the map, and where the cabs set them down is not recorded]
-appear("f7a", D(7, "23:00"), (W, 2700), 75); appear("f7b", D(8, "00:30"), (W, 2500), 75)
-go("f7a", D(7, "23:00"), D(8, "04:00"), [off(P['plessis_b'], 300, 300), off(P['silly'], 200, 600), off(P['nanteuil'], -200, -400)], h=80)
+appear("f7a", D(7, "23:05"), (W, 2700), 75); appear("f7b", D(8, "00:30"), (W, 2500), 75)
+go("f7a", D(7, "23:05"), D(8, "04:00"), [off(P['plessis_b'], 300, 300), off(P['silly'], 200, 600), off(P['nanteuil'], -200, -400)], h=80)
 go("f7b", D(8, "00:30"), D(8, "03:30"), [off(P['plessis_b'], 300, 0), off(P['silly'], 500, -100)], h=70)
 
 # ==== 8 September: III and IX Corps come in; the French left at Betz and Nanteuil ====
@@ -484,9 +485,9 @@ go("f61", D(8, "06:00"), D(8, "08:00"), [off(P['vsg'], 300, 400)], h=75)
 charge("f61", D(8, "08:00"), D(8, "10:00"), off(P['betz'], -1800, -1000), h=70)
 go("f5cd", D(8, "06:00"), D(8, "07:30"), [off(P['boissy'], 1500, 600)], h=90)
 # the 63rd nears the Acy-Etrepilly road at 10.30
-charge("f63", D(8, "09:00"), D(8, "10:30"), off(P['nogeon'], 300, -900), h=90)
+charge("f63", D(8, "08:08"), D(8, "10:30"), off(P['nogeon'], 300, -900), h=90)
 fire("f63", D(8, "10:30"), D(8, "14:00")); fire("g8", D(8, "10:30"), D(8, "14:00"))
-lose("f63", D(8, "09:00"), D(8, "14:00"), 800); lose("g8", D(8, "10:30"), D(8, "14:00"), 300)
+lose("f63", D(8, "08:08"), D(8, "14:00"), 800); lose("g8", D(8, "10:30"), D(8, "14:00"), 300)
 # III Corps: the 5th Division at 9.15 German time through Cocherel toward Trocy, most of it pinned at Lizy; the 6th Division's guns at
 # Villers-les-Potees from 9.45 German time, its vanguard at Varinfroy after a 35 km forced march [its road is inferred]
 appear("g5", D(8, "06:30"), (E, -6000), 270)
@@ -499,7 +500,8 @@ go("g6", D(8, "05:00"), G(8, "09:45"), [off(P['varinfroy'], 0, 300)], h=320)
 # afternoon: the French 153rd leaves Betz at 4; the Germans occupy Thury and Betz [which units is not recorded, so none
 # is drawn in them]; the 6th Division goes on from Varinfroy and is in action at Cuvergnon, north of Antilly, in the
 # evening [its road there is inferred]
-go("g6", D(8, "13:00"), D(8, "16:30"), [(6200, 7000), (5200, 9600), off(P['cuvergnon'], 200, -500)], h=300)
+go("g6", D(8, "13:00"), D(8, "15:50"), [(6200, 7000), (5200, 9600)], h=300)
+go("g6", D(8, "16:05"), D(8, "16:45"), [off(P['cuvergnon'], 200, -500)], h=300)
 fire("g6", D(8, "17:00"), D(8, "19:00"))
 fire("f61", D(8, "10:00"), D(8, "18:00"))
 fire("g7", D(8, "08:00"), D(8, "15:00")); fire("g16", D(8, "08:00"), D(8, "15:00")); fire("g4", D(8, "08:00"), D(8, "14:00"))
@@ -511,8 +513,8 @@ appear("f8", D(8, "06:00"), (600, S), 0)
 go("f8", D(8, "06:00"), D(8, "08:30"), [off(P['trilport'], -300, -1600)], h=20)
 # 6 p.m.: an attack on Silly-le-Long is repulsed by a regiment of the 7th Division; the 61st falls back to Nanteuil-
 # Bouillancy [the attacker is not named, so no German unit is drawn there]
-fire("f7b", D(8, "17:30"), D(8, "18:30")); lose("f7b", D(8, "17:30"), D(8, "18:30"), 300)
-fall_back("f61", D(8, "18:00"), D(8, "19:15"), [off(P['vsg'], -1700, -1600)], h=55, state="line")
+fire("f7b", D(8, "18:05"), D(8, "18:40")); lose("f7b", D(8, "18:05"), D(8, "18:40"), 300)
+fall_back("f61", D(8, "18:15"), D(8, "19:20"), [off(P['vsg'], -1700, -1600)], h=55, state="line")
 for id in ("g7", "g16", "g4", "f63", "g8"): at(id, D(8, "19:00"), state="line")
 # the British: the 12th and 19th Brigades on Jouarre and Signy-Signets at 6; the 19th's lead on the ridge above the Marne
 # by about 11; the 2/Essex and 2/Inniskillings in the south part of La Ferte by dark. Marwitz guards the Marne
@@ -520,9 +522,9 @@ appear("b12", D(8, "05:30"), (14200, S), 0); appear("b19", D(8, "05:30"), (10300
 go("b12", D(8, "06:00"), D(8, "07:00"), [off(P['jouarre'], -200, 500)], h=0)
 go("b19", D(8, "06:00"), D(8, "07:00"), [off(P['signy'], 300, 400)], h=0)
 go("b19", D(8, "07:30"), D(8, "10:45"), [off(P['signy'], 900, 1500)], h=10)  # the ridge above the Marne [about here]
-go("b12", D(8, "13:00"), D(8, "17:45"), [off(P['ferte_j'], -100, -900)], h=0)
+go("b12", D(8, "11:20"), D(8, "14:00"), [off(P['ferte_j'], -100, -900)], h=0)
 appear("gmar", D(8, "05:30"), off(P['ferte_j'], 0, 1300), 180, state="line")
-fire("gmar", D(8, "16:00"), D(8, "18:00"))
+fire("gmar", D(8, "14:30"), D(8, "18:00"))
 # the Germans recross the Marne at Germigny on the 8th and blow the bridge [drawn as the 3rd Division's last troops
 # south of the ridge going up, inferred]
 # IX Corps leaves south of Chateau-Thierry at 2 German time, its right column by La Ferte-Milon, and its 17th and 18th
@@ -545,21 +547,21 @@ fire("gmar", D(9, "08:00"), D(9, "14:30")); fire("b12", D(9, "08:00"), D(9, "14:
 # Cavalry Division through the Bois du Roi, south of Crepy; IX Corps beside them [the note's inference]; Lepel to Baron
 go("g6", D(9, "01:00"), D(9, "05:00"), [off(P['bargny'], -1500, 1200), off(P['bois_du_roi'], 1500, -700)], h=250)
 go("g4cd", D(9, "00:30"), D(9, "05:00"), [off(P['bargny'], -1000, 2300), off(P['bois_du_roi'], 200, 1700)], h=250)
-go("g6", D(9, "05:00"), D(9, "09:30"), [off(P['bois_du_roi'], -400, -300), off(P['boissy'], -300, 1500)], h=210)
+go("g6", D(9, "05:10"), D(9, "09:30"), [off(P['bois_du_roi'], -400, -300), off(P['boissy'], -300, 1500)], h=210)
 go("g4cd", D(9, "05:00"), D(9, "09:30"), [off(P['ormoy'], 300, -800), off(P['peroy'], -600, 1300)], h=220)
 appear("f3cd", D(9, "05:00"), off(P['ormoy'], -1500, 0), 90)
 go("f3cd", D(9, "05:00"), D(9, "07:00"), [off(P['levignen'], -1300, -400)], h=80, state="line")
-appear("glep", D(9, "07:00"), (-12600, N), 200)
-go("glep", D(9, "07:00"), D(9, "10:15"), [off(P['baron'], 600, 600)], h=150, state="line")
+appear("glep", D(9, "05:00"), (-12600, N), 200)
+go("glep", D(9, "05:00"), D(9, "06:10"), [off(P['baron'], 600, 600)], h=150, state="line")
 at("f61", D(9, "05:00"), state="line"); at("f7a", D(9, "05:00"), state="line")
 go("f5cd", D(9, "06:00"), D(9, "07:00"), [off(P['boissy'], -400, 1000)], h=60)
 # 10.30 the French line stable, the German shelling heavier; 11.45 heavy shelling toward Nanteuil; Boelle to Chevreville.
 # 13.00 [French time]: the Germans attack south of the Bois du Roi, take Levignen and push back the 3rd Cavalry Division.
 # Up till 2 p.m. German time Quast's attack makes good progress
 fire("f61", D(9, "10:30"), D(9, "12:30")); fire("f7a", D(9, "11:45"), D(9, "13:30"))
-charge("g17", D(9, "12:00"), D(9, "13:00"), off(P['levignen'], -600, -100), h=245)
-fall_back("f3cd", D(9, "12:30"), D(9, "13:30"), [off(P['peroy'], -700, 1800)], h=60)
-lose("f3cd", D(9, "12:00"), D(9, "13:30"), 300)
+charge("g17", D(9, "13:00"), D(9, "13:25"), off(P['levignen'], -600, -100), h=245)
+fall_back("f3cd", D(9, "13:28"), D(9, "14:25"), [off(P['peroy'], -700, 1800)], h=60)
+lose("f3cd", D(9, "13:00"), D(9, "14:25"), 300)
 charge("g6", D(9, "11:00"), G(9, "14:00"), off(P['boissy'], -200, 200), h=220)
 charge("g18", D(9, "11:00"), G(9, "14:00"), off(P['vsg'], 800, 700), h=240)
 go("g4cd", D(9, "10:30"), D(9, "12:30"), [off(P['peroy'], -1800, -400)], h=210, state="line")
@@ -569,12 +571,12 @@ fall_back("f61", D(9, "12:30"), D(9, "14:00"), [off(P['chevreville'], -100, 1600
 fall_back("f5cd", D(9, "12:30"), D(9, "13:30"), [off(P['nanteuil'], 1700, 2200)], h=60)
 charge("g18", D(9, "13:15"), D(9, "14:15"), off(P['vsg'], -300, 0), h=240, state="firing")
 charge("g6", D(9, "13:15"), D(9, "14:30"), off(P['nanteuil'], 1500, 1500), h=225)
-fall_back("f7a", D(9, "14:00"), D(9, "14:45"), [off(P['nanteuil'], -1300, -500)], h=60, state="firing")
+fall_back("f7a", D(9, "13:40"), D(9, "14:20"), [off(P['nanteuil'], -1300, -500)], h=60, state="firing")
 charge("g6", D(9, "14:45"), D(9, "15:15"), off(P['nanteuil'], 300, 400), h=225, state="firing")
 charge("f7a", D(9, "15:45"), D(9, "16:30"), off(P['nanteuil'], -300, -300), h=50)
 fall_back("g6", D(9, "16:15"), D(9, "17:45"), [off(P["boissy"], -400, -300)], h=225)
 lose("f61", D(9, "10:30"), D(9, "15:00"), 1500); lose("f7a", D(9, "11:45"), D(9, "16:30"), 800)
-lose("g6", D(9, "11:00"), D(9, "17:00"), 400); lose("g18", D(9, "11:00"), D(9, "15:00"), 300); lose("g17", D(9, "12:00"), D(9, "13:00"), 300)
+lose("g6", D(9, "11:00"), D(9, "17:00"), 400); lose("g18", D(9, "11:00"), D(9, "15:00"), 300); lose("g17", D(9, "13:00"), D(9, "13:25"), 300)
 fire("f7b", D(9, "13:00"), D(9, "16:00"))
 appear("f62", D(9, "11:00"), (W, 1500), 80)
 go("f62", D(9, "11:00"), D(9, "13:30"), [off(P['plessis_b'], 600, -300)], h=45)
@@ -597,10 +599,10 @@ hide("g22r", D(9, "20:46"))
 go("gmar", D(9, "14:30"), D(9, "17:00"), [off(P['ferte_j'], -1800, 5000), off(P['cocherel'], 1800, 200), (E, -4400)], h=20, moving="retreat")
 hide("gmar", D(9, "17:01"))
 lose("gmar", D(9, "08:00"), D(9, "14:30"), 150); lose("b12", D(9, "08:00"), D(9, "15:30"), 100); lose("b11", D(9, "08:00"), D(9, "15:30"), 50)
-go("b12", D(9, "14:30"), D(9, "15:30"), [off(P['ferte_j'], 300, 1000)], h=20)
-go("b12", D(9, "16:00"), D(9, "18:30"), [off(P['chamigny'], 0, -500), (E, -10900)], h=70)
-hide("b12", D(9, "18:31"))
-go("b11", D(9, "14:45"), D(9, "15:45"), [off(P['ferte_j'], -600, 900)], h=10)
+go("b12", D(9, "14:30"), D(9, "14:55"), [off(P['ferte_j'], 300, 1000)], h=20)
+go("b12", D(9, "15:00"), D(9, "17:30"), [off(P['chamigny'], 0, -500), (E, -10900)], h=70)
+hide("b12", D(9, "17:31"))
+go("b11", D(9, "14:55"), D(9, "15:45"), [off(P['ferte_j'], -600, 900)], h=10)
 go("b11", D(9, "16:00"), D(9, "17:30"), [off(P['ferte_j'], -1400, 1600)], h=330)
 go("b10", D(9, "18:30"), D(9, "21:00"), [off(P['ferte_j'], 300, 1000), off(P['ferte_j'], 900, 2100)], h=10)
 go("b19", D(9, "17:30"), D(9, "19:30"), [off(P['jouarre'], -2300, 0)], h=0)
@@ -624,13 +626,13 @@ for id in ("f61", "f7a", "f7b", "f62", "f5cd", "f3cd", "f14", "f63", "r350", "f5
     if carried(id, "state") not in ("hidden", "line", "column"): at(id, D(9, "18:00"), state="line")
 
 # ==== 10 September: daybreak, the pursuit on both sides of the Ourcq [every place is inferred] ====
-go("f63", D(10, "05:30"), D(10, "07:45"), [off(P['vincy'], -300, 0)], h=80)
-go("f56", D(10, "05:30"), D(10, "07:45"), [off(P['etrepilly'], 600, 500), off(P['trocy'], 200, 300)], h=80)
-go("f14", D(10, "05:30"), D(10, "07:45"), [off(P['acy'], 0, 400)], h=75)
-go("f45", D(10, "05:30"), D(10, "07:45"), [off(P['varreddes'], 400, 200)], h=90)
-go("f61", D(10, "05:30"), D(10, "07:45"), [off(P['vsg'], -800, 200)], h=70)
-go("f7a", D(10, "05:30"), D(10, "07:45"), [off(P['nanteuil'], 2600, 700)], h=70)
-go("f3cd", D(10, "05:30"), D(10, "07:00"), [off(P['levignen'], -600, -500)], h=70)
+go("f63", D(10, "05:35"), D(10, "07:45"), [off(P['vincy'], -300, 0)], h=80)
+go("f56", D(10, "05:35"), D(10, "07:45"), [off(P['etrepilly'], 600, 500), off(P['trocy'], 200, 300)], h=80)
+go("f14", D(10, "05:35"), D(10, "07:45"), [off(P['acy'], 0, 400)], h=75)
+go("f45", D(10, "05:35"), D(10, "07:45"), [off(P['varreddes'], 400, 200)], h=90)
+go("f61", D(10, "05:35"), D(10, "07:45"), [off(P['vsg'], -800, 200)], h=70)
+go("f7a", D(10, "05:35"), D(10, "07:45"), [off(P['nanteuil'], 2600, 700)], h=70)
+go("f3cd", D(10, "05:35"), D(10, "07:00"), [off(P['levignen'], -600, -500)], h=70)
 
 # ---- strengths: each unit's losses fall evenly over their span ----
 def pose(id, t):
@@ -708,23 +710,23 @@ CHAPTERS = [
     (D(5, "13:00"), "Penchard", "Attacking from the Chauconin–Neufmontiers line, the Moroccan Brigade takes Penchard about noon. With Monthyon not taken on its left, it cannot stay, and goes back. The 55th's attack on Monthyon fails. At Saint-Soupplets the fighting is inconclusive. Further north, off this view, the 4th Cavalry Division beats off an attack about Ognes and Brégy. Gronau's attack pushes the French back along his whole front, and he stops his pursuit on the Cuisy–Iverny line.", (-7500, -7000), 9000, 120, None),
     (D(5, "18:30"), "Behind the Thérouanne", "About 6, in a German account that does not give its clock, the Germans are back in Neufmontiers and Chauconin, which they pillage and partly burn. Then at dusk Gronau gives up the ground he has won and goes back east, behind the Thérouanne, to the line La Ramée–Gué-à-Tresmes. The French do not follow. Saint-Soupplets is left at 9 p.m. Lamaze draws back to the Montgé–Charny line, still 9 miles from the Ourcq at Lizy.", (-7000, -5500), 12000, 600, "dusk"),
     (D(6, "03:30"), "Kluck turns", "Sunday 6 September. Kluck was told of the French offensive at 1 o'clock, by an account that does not give its clock. At 3.30, at Coulommiers, south of this map, he orders II Corps back north to the Ourcq. Linsingen's two divisions come up in two columns to cross the Marne at Germigny and Isles-lès-Meldeuses: the 3rd Division by Varreddes, the 4th by Lizy toward Trocy. The hours of their march are not recorded.", (3500, -10000), 14000, 300, "3.30 a.m."),
-    (D(6, "09:00"), "Saint-Soupplets and Monthyon", "At daybreak the 56th walks into Saint-Soupplets and goes on to Gesvres, Forfry and Oissery; Monthyon, abandoned by the Germans, is taken at 9. On the left Vautier's VII Corps attacks the ridges of the Multien from the north-west: the 14th Division by Silly-le-Long toward Bouillancy, while the 63rd Reserve Division takes Brégy. On the right the Moroccans, with Zouaves of Drude's 45th Division, take back Neufmontiers in the morning and then Penchard.", (-6500, -2500), 17000, 120, None),
+    (D(6, "08:50"), "Saint-Soupplets and Monthyon", "At daybreak the 56th walks into Saint-Soupplets and goes on to Gesvres, Forfry and Oissery; Monthyon, abandoned by the Germans, is taken at 9. On the left Vautier's VII Corps attacks the ridges of the Multien from the north-west: the 14th Division by Silly-le-Long toward Bouillancy, while the 63rd Reserve Division takes Brégy. On the right the Moroccans, with Zouaves of Drude's 45th Division, take back Neufmontiers in the morning and then Penchard.", (-6500, -2500), 17000, 120, None),
     (D(6, "15:00"), "Barcy", "Barcy, a German division's headquarters on the 4th, is taken in the morning by troops coming from Monthyon, and it changes hands three times during the day. The 246th loses nearly twenty officers, its colonel among them; the 289th attacks three times. A German account has Gronau counter-attack between Chambry and Barcy about 4; read as German time, as this map reads it, that is 3 by French clocks. The 56th takes Marcilly in the afternoon, and Gronau's line is back at Étrépilly. In the south the Moroccans and Zouaves have taken Chambry and failed at the Varreddes ridge, where the 3rd Division has come into line, with II Corps' guns on Trocy.", (-3000, -5000), 7000, 120, None),
     (D(6, "16:00"), "II Corps on the ridge", "In the afternoon VII Corps, at Bouillancy and Puisieux, runs into II Corps, just up from the Marne. The 14th Division makes for Acy and Étavigny and is pushed back toward Bouillancy; the 63rd reaches Fosse-Martin. By evening the French are halted on the line Chambry, Acy-en-Multien, Étavigny.", (0, 2000), 13000, 300, None),
     (D(7, "06:00"), "The German line", "Monday 7 September. IV Corps recrossed the Marne yesterday and marched through the night. Kluck's line now runs from Antilly to Varreddes, longer than this view holds, in groups under Linsingen: in the north Sixt von Armin, with the 7th Division, the 4th and the 16th Brigade, on Antilly–Acy-en-Multien; in the centre Gronau, with the 8th Division and the 7th Reserve, on Vincy-Manœuvre; in the south Trossel, with the 22nd Reserve and the 3rd Division, on Trocy–Varreddes. VII Corps attacks again and takes Étavigny and Acy, then II Corps' counter-attack drives it back.", (1000, 1500), 17000, 300, None),
-    (D(7, "11:15"), "Linsingen attacks", "At 12.15 by German clocks, 11.15 by French ones, Linsingen's attack goes in across the line Antilly–Acy–Trocy. The German right drives the French back through Bas-Bouillancy, and the 22nd Reserve Division takes Étrépilly. Colonel Nivelle runs five batteries of the 5th Artillery forward and fires into the German columns. South of this view the Moroccans have taken Hill 107 and been driven back to Chambry; so many fall that later in September their two regiments are merged into one.", (1000, 2000), 11000, 60, "11.15 a.m."),
+    (D(7, "11:12"), "Linsingen attacks", "At 12.15 by German clocks, 11.15 by French ones, Linsingen's attack goes in across the line Antilly–Acy–Trocy. The German right drives the French back through Bas-Bouillancy, and the 22nd Reserve Division takes Étrépilly. Colonel Nivelle runs five batteries of the 5th Artillery forward and fires into the German columns. South of this view the Moroccans have taken Hill 107 and been driven back to Chambry; so many fall that later in September their two regiments are merged into one.", (1000, 2000), 11000, 60, "11.15 a.m."),
     (D(7, "12:00"), "The 61st at Nanteuil", "At midday the 61st Reserve Division of Ebener's group detrains at Nanteuil-le-Haudouin, on Maunoury's open left. It meets Armin's 7th Division and is pushed back toward Villers-Saint-Genest. The 5th Cavalry Division rides toward Betz and Acy and is driven back to Macquelines. By evening the 14th Division has been pushed beyond the Gergogne.", (-3000, 8000), 12000, 300, None),
-    (D(7, "20:00"), "Étrépilly at night", "At 8 in the evening the 2nd Zouaves, coming from Barcy, and the 350th attack Étrépilly. The Zouaves take the village with the bayonet and reach its cemetery. Lieutenant-Colonel Dubujadoux is killed; three quarters of the Zouaves' officers and half the men fall. The 350th takes two guns and holds on until about 10, then goes back over the Thérouanne. The Germans keep the village. The moon, past full, rises later in the night.", (-1300, -4500), 5000, 120, "8 p.m."),
+    (D(7, "19:57"), "Étrépilly at night", "At 8 in the evening the 2nd Zouaves, coming from Barcy, and the 350th attack Étrépilly. The Zouaves take the village with the bayonet and reach its cemetery. Lieutenant-Colonel Dubujadoux is killed; three quarters of the Zouaves' officers and half the men fall. The 350th takes two guns and holds on until about 10, then goes back over the Thérouanne. The Germans keep the village. The moon, past full, rises later in the night.", (-1300, -4500), 5000, 120, "8 p.m."),
     (D(7, "23:00"), "The taxis", "Paris sends the 7th Division to Maunoury's left. A hundred cabs are ready, and '500 more were requisitioned within an hour'. At 6 p.m. they lined up at Gagny; 'each cab was to carry five men, and to do the journey twice', about 6,000 men, and the rest of the division goes by train. The 103rd Infantry is for Nanteuil and the 104th for Silly-le-Long, and the division is in place at dawn. They come in here on the Paris road; where the cabs set them down is not recorded. Another count has about 600 taxis.", (-11500, 4500), 12000, 300, None),
-    (D(8, "06:00"), "Toward Betz", "Tuesday 8 September. At dawn German airmen report new French columns from Nanteuil toward Betz; the sources do not name them. The 61st takes its start positions at 8 and attacks toward Betz. Bridoux takes over the cavalry corps from Sordet at 9. In the centre the 63rd nears the road from Acy to Étrépilly at 10.30.", (-2500, 7500), 12000, 120, None),
-    (D(8, "08:30"), "III Corps", "Kluck sends III Corps in. At 9.15 German time the 5th Division is sent through Cocherel toward Trocy against a French breakthrough, but most of it is pinned at Lizy by attacks from the south. The 6th Division, about 10,000 men and 108 guns, has made a forced march of 35 km; its vanguard is at Varinfroy, and from 9.45 German time its guns are at Villers-les-Potées, north of Antilly and of this view. IX Corps left south of Château-Thierry at 2 in the morning, German time, its right column for La Ferté-Milon.", (9600, -900), 10000, 120, "8.15 a.m."),
+    (D(8, "07:45"), "Toward Betz", "Tuesday 8 September. At dawn German airmen report new French columns from Nanteuil toward Betz; the sources do not name them. The 61st takes its start positions at 8 and attacks toward Betz. Bridoux takes over the cavalry corps from Sordet at 9. In the centre the 63rd nears the road from Acy to Étrépilly at 10.30.", (-2500, 7500), 12000, 120, None),
+    (D(8, "08:14"), "III Corps", "Kluck sends III Corps in. At 9.15 German time the 5th Division is sent through Cocherel toward Trocy against a French breakthrough, but most of it is pinned at Lizy by attacks from the south. The 6th Division, about 10,000 men and 108 guns, has made a forced march of 35 km; its vanguard is at Varinfroy, and from 9.45 German time its guns are at Villers-les-Potées, north of Antilly and of this view. IX Corps left south of Château-Thierry at 2 in the morning, German time, its right column for La Ferté-Milon.", (9600, -900), 10000, 120, "8.15 a.m."),
     (D(8, "11:00"), "The British at the Marne", "In the south-east corner the British come down to the Marne. At 6 the 12th Brigade of Pulteney's III Corps advances on Jouarre and the 19th on Signy-Signets; by about 11 the 19th's leading battalion is on the ridge above the river. Across the Marne, Marwitz's cavalry corps guards Kluck's left flank; the sources do not name the Germans at La Ferté. By dark the 2/Essex and 2/Inniskilling Fusiliers are in the south part of La Ferté-sous-Jouarre.", (12500, -14000), 8000, 300, None),
     (D(8, "16:00"), "Betz", "At 4 in the afternoon the French 153rd leaves Betz, and by the afternoon the Germans are in Betz and Thury-en-Valois; the sources do not say which units, so the map draws none there. The 6th Division comes on from Varinfroy toward Cuvergnon, north of Antilly.", (-500, 8500), 10000, 120, None),
     (D(8, "18:00"), "Silly-le-Long", "At 6 a German attack on Silly-le-Long is beaten off by a regiment of the 7th Division, and the 61st falls back to the line from Nanteuil to Bouillancy. The 61st 'particularly distinguished itself on the evening of the 8th', the Michelin guide says, at Montrolles. North of Antilly the 6th Division is in action at Cuvergnon, and IX Corps is marching up from Château-Thierry. Kluck's order for the 9th: Quast is to make an enveloping attack from the wooded country north of Cuvergnon toward Nanteuil. To Moltke: 'The decision will be obtained tomorrow by an enveloping attack by General von Quast.'", (-5000, 7500), 15000, 600, None),
     (D(9, "05:00"), "Quast", "Wednesday 9 September. By 5 the Germans have left Bargny and Betz, and Boëlle, commanding IV Corps, organises his defence. Quast's group comes south-west: on its right the 6th Division and the 4th Cavalry Division through the Bois du Roi, south of Crépy-en-Valois, with IX Corps' 17th and 18th Divisions beside them, as this map draws it. Lepel's brigade, up from Brussels, reaches Baron, in the French rear, 'before meeting any opposition'.", (-3500, 11500), 15000, 300, None),
     (D(9, "12:00"), "Hentsch", "At 10.20 German time Marwitz reported 'a strong force of British infantry' crossing the Marne at Nanteuil and Charly, east of this map. About noon Hentsch, the supreme command's envoy, reaches Kluck's headquarters at Mareuil: at 11.30 in Herwig's account, at 1 in a German one. In Moltke's name he orders the retreat. At 2 by German clocks Kluck orders the withdrawal, the left wing first, and Quast, in the west of the map, is to stop. At 11.35 the 5th Division, south of this view, was sent east toward Dhuisy.", (6000, 9000), 10000, 120, None),
     (D(9, "13:00"), "Lévignen", "Quast's attack goes on. At 1 the Germans attack south of the Bois du Roi, take Lévignen and push back the 3rd Cavalry Division; until 2 by German clocks Kluck has it 'still making good progress'. In the afternoon the 61st gives up Villers-Saint-Genest, Boissy and Fresnoy, and Nanteuil is lost and taken back. At 11.45 Boëlle moved his headquarters to Chèvreville; at 3.45 he orders his men to hold at all costs. The French keep Silly-le-Long and Le Plessis-Belleville.", (-4500, 10000), 12000, 120, None),
-    (D(9, "14:30"), "Over the weir", "At La Ferté-sous-Jouarre, about 2.30 the Germans leave the approaches to the bridges. The 1/Rifle Brigade crosses over the weir behind two battalions of the 12th Brigade, and the 12th pushes on into the loop of the river by Chamigny. Repairs to the bridges begin at 4 or later, and the ferrying is not done until 9 at night. The British are over the Marne behind Kluck's left.", (14000, -12800), 5000, 120, "2.30 p.m."),
+    (D(9, "14:27"), "Over the weir", "At La Ferté-sous-Jouarre, about 2.30 the Germans leave the approaches to the bridges. The 1/Rifle Brigade crosses over the weir behind two battalions of the 12th Brigade, and the 12th pushes on into the loop of the river by Chamigny. Repairs to the bridges begin at 4 or later, and the ferrying is not done until 9 at night. The British are over the Marne behind Kluck's left.", (14000, -12800), 5000, 120, "2.30 p.m."),
     (D(9, "19:00"), "Under cover of night", "Kluck's evening order sends the army north-east, east of the Ourcq below La Ferté-Milon, Armin on the right and Quast to his west, and Lepel back toward Compiègne. Rear guards are to hold, and the bridges of the upper Ourcq are to be blown. In the afternoon airmen saw 'long enemy convoys, followed by troop columns of all arms', and Étrépilly, Trocy and Varreddes are empty. At 5 Maunoury reported Kluck 'retiring north-eastward'. Under cover of night all but the rear guards go.", (5000, 4000), 28000, 600, None),
     (D(10, "05:30"), "The pursuit", "Thursday 10 September. The French losses at the Ourcq are not found in the sources read; Kluck's First Army lost 13,254 men from 1 to 10 September. Across the whole Marne front the French lost about 250,000, the British 12,733 and the Germans 298,000. At daybreak the French, 'too weary', find the Germans gone, and the pursuit begins at once on both banks of the Ourcq. The 62nd Reserve Division's brigades are at Ève, Le Plessis-Belleville and Dammartin. Kluck turned in time to hold his flank, but he has broken off the battle and his army is gone north-east. Maunoury's order of the day: 'The 6th Army has supported for five full days, without interruption or slackening'.", (0, 0), 34000, 120, "daybreak"),
 ]
@@ -763,9 +765,67 @@ NARRATION = {
     "The pursuit": "At daybreak on the tenth the weary French found the Germans gone, and the pursuit began at once on both banks of the Ourcq. Maunoury's order of the day said the Sixth Army had endured five full days, without interruption or slackening. Kluck had turned in time to hold his flank. But he had broken off the battle, and his army was marching north-east, away from Paris.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed (sources, "Placed by inference"): the 55th's attack on Monthyon and
+# its failure (5th, 12:45 to 13:06), the Moroccans' and the 56th's falling back (13:04, 13:12), Lamaze's pullback (19:40);
+# on the 6th the 63rd at Brégy (09:10), the Moroccans into Penchard (09:20), the third change at Barcy (15:02), the 14th and
+# II Corps at Acy (15:40 to 17:30); on the 7th the 14th's attack and repulse (06:20 to 08:10), the 63rd's (06:40), the 14th
+# through Bas-Bouillancy (11:19), the 22nd Reserve into Étrépilly (11:30), the 61st's march, meeting and repulse (12:08 to
+# 15:15), the 14th over the Gergogne (15:25), the Zouaves from east of Barcy to the cemetery (20:28), the 350th's return (21:25), the cabs
+# (23:05); on the 8th the 63rd's advance (08:08), the British into La Ferté (11:20 to 14:00), Marwitz's fire (14:30), the
+# 6th Division's last leg (16:05), Silly-le-Long and the 61st's falling back (18:05, 18:15); on the 9th Quast's start
+# (05:10), Lepel at Baron (06:10), Lévignen (13:00 to 13:28), Nanteuil (13:40), the crossings at La Ferté (14:30 to 15:00);
+# on the 10th the pursuit (05:35). Six chapters start a few minutes off their hour, so a cue is not on their first frame.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Exactly at noon": [cue("came under fire", D(5, "12:00:30"), "g7r", "firing", sound="German field guns opening from Monthyon hill", take="gun-1"),
+                        cue("machine guns", sound="German machine guns, hidden, firing into the French", take="mg-1"),
+                        cue("it lost", D(5, "12:05"), "f55", "firing")],
+    "Penchard": [cue("could not stay", D(5, "13:04"), "fmar", "retreat"), cue("had failed", D(5, "13:06"), "f55", "retreat"),
+                 cue("pressed the French back", D(5, "13:12"), "f56", "retreat")],
+    "Behind the Thérouanne": [cue("gave up the ground", D(5, "18:40"), "g7r", "column"), cue("went back east", D(5, "19:20"), "g22r", "column"),
+                              cue("Lamaze drew back", D(5, "19:40"), "f55", "column")],
+    "Kluck turns": [cue("came up in two columns", D(6, "04:00"), "g4", "column"), cue("at Germigny", D(6, "04:30"), "g3", "column")],
+    "Saint-Soupplets and Monthyon": [cue("taken at nine", D(6, "09:00"), "f55", "line"), cue("attacked the ridges", D(6, "09:10"), "f63", "charge"),
+                                     cue("then Penchard", D(6, "09:50"), "fmar", "line")],
+    "Barcy": [cue("changed hands", D(6, "15:02"), "f55", "charge")],
+    "II Corps on the ridge": [cue("ran into the Second Corps", D(6, "16:20"), "f14", "firing"), cue("was pushed back", D(6, "16:50"), "f14", "retreat"),
+                              cue("were halted", D(6, "17:30"), "f14", "line")],
+    "The German line": [cue("attacked again", D(7, "06:40"), "f63", "charge"), cue("took Étavigny and Acy", D(7, "07:00"), "f14", "firing"),
+                        cue("drove it back", D(7, "07:20"), "f14", "retreat")],
+    "Linsingen attacks": [cue("went in", D(7, "11:15"), "g4", "charge"), cue("drove the French back", D(7, "11:19"), "f14", "retreat"),
+                          cue("took Étrépilly", D(7, "11:30"), "g22r", "firing"),
+                          cue("fired into the German columns", sound="French field guns firing fast into columns in the open", take="gun-4")],
+    "The 61st at Nanteuil": [cue("detrained", D(7, "12:08"), "f61", "column"), cue("met Armin's Seventh Division", D(7, "13:30"), "g7", "charge"),
+                             cue("was pushed back", D(7, "14:00"), "f61", "retreat"), cue("had been driven", D(7, "15:25"), "f14", "retreat")],
+    "Étrépilly at night": [cue("attacked Étrépilly", D(7, "20:00"), "z2", "charge"), cue("reached its cemetery", D(7, "20:28"), "z2", "firing"),
+                           cue("was back over the Thérouanne", D(7, "21:25"), "r350", "retreat"), cue("kept the village", D(7, "21:45"), "z2", "retreat")],
+    "The taxis": [cue("sent the Seventh Division", D(7, "23:05"), "f7a", "column"), cue("in place", D(8, "04:00"), "f7a", "line")],
+    "Toward Betz": [cue("German airmen", sound="a German biplane passing over", take="air-2"),
+                    cue("attacked toward Betz", D(8, "08:00"), "f61", "charge"), cue("neared the road", D(8, "08:08"), "f63", "charge")],
+    "III Corps": [cue("sent in the Third Corps", D(8, "08:15"), "g5", "column"), cue("vanguard was at Varinfroy", D(8, "08:45"), "g6", "line")],
+    "The British at the Marne": [cue("came down to the Marne", D(8, "11:20"), "b12", "column"), cue("were in the south part", D(8, "14:00"), "b12", "line"),
+                                 cue("guarded Kluck's left", D(8, "14:30"), "gmar", "firing")],
+    "Betz": [cue("pressed on toward Cuvergnon", D(8, "16:05"), "g6", "column")],
+    "Silly-le-Long": [cue("was beaten off", D(8, "18:05"), "f7b", "firing", sound="French rifle fire beating off an attack", take="volley-17"),
+                      cue("fell back", D(8, "18:15"), "f61", "retreat")],
+    "Quast": [cue("came on south-west", D(9, "05:10"), "g6", "column"), cue("reached Baron", D(9, "06:10"), "glep", "line")],
+    "Lévignen": [cue("made good progress", D(9, "13:15"), "g6", "charge"), cue("took Lévignen", D(9, "13:25"), "g17", "firing"),
+                 cue("pushed back the Third", D(9, "13:28"), "f3cd", "retreat"), cue("Nanteuil was lost", D(9, "13:40"), "f7a", "retreat")],
+    "Over the weir": [cue("left the approaches", D(9, "14:30"), "gmar", "retreat"), cue("crossed over the weir", D(9, "14:55"), "b11", "column"),
+                      cue("pushed on", D(9, "15:00"), "b12", "column")],
+    "Under cover of night": [cue("sent the army", G(9, "20:15"), "g8", "column"), cue("all but the rear guards went", G(9, "21:00"), "g7", "column")],
+    "The pursuit": [cue("the pursuit began", D(10, "05:35"), "f56", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 # ==== CHAPTER CHECKS ====
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

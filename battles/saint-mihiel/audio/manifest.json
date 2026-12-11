@@ -10,6 +10,12 @@
     8.97,
     15.96,
     20.56
+   ],
+   "cues": [
+    {
+     "at": "guns opened together",
+     "s": 5.52
+    }
    ]
   },
   {
@@ -20,6 +26,24 @@
     7.23,
     11.55,
     18.21
+   ],
+   "cues": [
+    {
+     "at": "went over",
+     "s": 4.28
+    },
+    {
+     "at": "seventy-fives laid down",
+     "s": 11.82
+    },
+    {
+     "at": "infantry followed",
+     "s": 16.8
+    },
+    {
+     "at": "light tanks under Patton",
+     "s": 21.86
+    }
    ]
   },
   {
@@ -28,6 +52,16 @@
    "marks": [
     0,
     10.95
+   ],
+   "cues": [
+    {
+     "at": "began limited attacks",
+     "s": 2.52
+    },
+    {
+     "at": "Thirty-ninth Division under Montsec",
+     "s": 5.18
+    }
    ]
   },
   {
@@ -38,6 +72,16 @@
     3,
     13.71,
     15.64
+   ],
+   "cues": [
+    {
+     "at": "was through the wood",
+     "s": 8.66
+    },
+    {
+     "at": "machine guns",
+     "s": 22.39
+    }
    ]
   },
   {
@@ -47,6 +91,16 @@
     0,
     5.99,
     16.77
+   ],
+   "cues": [
+    {
+     "at": "second attack went in",
+     "s": 3.4
+    },
+    {
+     "at": "behind a rolling barrage",
+     "s": 10.08
+    }
    ]
   },
   {
@@ -57,6 +111,12 @@
     5.9,
     13.31,
     21.44
+   ],
+   "cues": [
+    {
+     "at": "heavy machine-gun fire",
+     "s": 18.2
+    }
    ]
   },
   {
@@ -66,6 +126,20 @@
     0,
     8.75,
     15.95
+   ],
+   "cues": [
+    {
+     "at": "ordered the retreat",
+     "s": 5.12
+    },
+    {
+     "at": "began to empty",
+     "s": 9.21
+    },
+    {
+     "at": "burning the supplies",
+     "s": 13.73
+    }
    ]
   },
   {
@@ -74,6 +148,12 @@
    "marks": [
     0,
     6.5
+   ],
+   "cues": [
+    {
+     "at": "in Thiaucourt",
+     "s": 2.6
+    }
    ]
   },
   {
@@ -84,6 +164,12 @@
     5.57,
     12.46,
     16.5
+   ],
+   "cues": [
+    {
+     "at": "on its day objective",
+     "s": 2.32
+    }
    ]
   },
   {
@@ -93,6 +179,28 @@
     0,
     3.35,
     11.96
+   ],
+   "cues": [
+    {
+     "at": "had Pannes",
+     "s": 1.1
+    },
+    {
+     "at": "moving at Essey",
+     "s": 4.86
+    },
+    {
+     "at": "ran out of fuel",
+     "s": 6.96
+    },
+    {
+     "at": "Then the five",
+     "s": 11.94
+    },
+    {
+     "at": "fell",
+     "s": 16.23
+    }
    ]
   },
   {
@@ -103,6 +211,24 @@
     9.97,
     13.3,
     18.77
+   ],
+   "cues": [
+    {
+     "at": "passed through the infantry",
+     "s": 5.8
+    },
+    {
+     "at": "ambushed",
+     "s": 14.04
+    },
+    {
+     "at": "dismounted",
+     "s": 15.56
+    },
+    {
+     "at": "went forward again",
+     "s": 20.9
+    }
    ]
   },
   {
@@ -113,6 +239,12 @@
     3.24,
     8.06,
     16.52
+   ],
+   "cues": [
+    {
+     "at": "go straight through",
+     "s": 18.94
+    }
    ]
   },
   {
@@ -121,6 +253,12 @@
    "marks": [
     0,
     7.92
+   ],
+   "cues": [
+    {
+     "at": "was on the Grande Tranchée",
+     "s": 2.66
+    }
    ]
   },
   {
@@ -129,6 +267,12 @@
    "marks": [
     0,
     5.04
+   ],
+   "cues": [
+    {
+     "at": "lay astride",
+     "s": 7.84
+    }
    ]
   },
   {
@@ -139,6 +283,20 @@
     7.83,
     10.22,
     18.14
+   ],
+   "cues": [
+    {
+     "at": "stormed into Hattonchâtel",
+     "s": 4.19
+    },
+    {
+     "at": "marched into",
+     "s": 16.5
+    },
+    {
+     "at": "were cut off",
+     "s": 20.2
+    }
    ]
   },
   {
@@ -149,6 +307,12 @@
     8.56,
     10.54,
     16.99
+   ],
+   "cues": [
+    {
+     "at": "met the Twenty-sixth",
+     "s": 5.32
+    }
    ]
   },
   {
@@ -159,6 +323,12 @@
     2.62,
     14.91,
     22.27
+   ],
+   "cues": [
+    {
+     "at": "counter-attacked the Fifth",
+     "s": 17.36
+    }
    ]
   },
   {
@@ -168,6 +338,20 @@
     0,
     2.34,
     13.02
+   ],
+   "cues": [
+    {
+     "at": "up in large numbers",
+     "s": 10.78
+    },
+    {
+     "at": "Woël was taken",
+     "s": 12.23
+    },
+    {
+     "at": "the line dug in",
+     "s": 14.49
+    }
    ]
   },
   {
@@ -176,6 +360,16 @@
    "marks": [
     0,
     7.73
+   ],
+   "cues": [
+    {
+     "at": "took Vandières",
+     "s": 1.97
+    },
+    {
+     "at": "several counter-attacks",
+     "s": 4.2
+    }
    ]
   },
   {
@@ -186,6 +380,16 @@
     5.6,
     11.9,
     17.31
+   ],
+   "cues": [
+    {
+     "at": "gave Vandières up",
+     "s": 2.24
+    },
+    {
+     "at": "heavy artillery fire",
+     "s": 3.77
+    }
    ]
   }
  ]

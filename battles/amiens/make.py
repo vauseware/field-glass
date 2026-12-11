@@ -506,7 +506,7 @@ fire("g225b", "04:25", "07:20"); lose("g225b", "04:25", "07:20", 150); give_up("
 # A Company, 5th Tank Battalion, in file on the Roye road at Domart bridge: the last tank hit 150 yards past the bridge
 # four minutes after zero; ditched in the swamp, six more hit before Hamon Wood; six remained.
 go("t5a", "04:08", "04:24", along(ROYE, P['domart_bridge'], off(P['domart_bridge'], 150, -110)), state="column")
-lose("t5a", "04:23", "04:25", 1)
+lose("t5a", "04:24", "04:25", 1)
 go("t5a", "04:25", "04:50", along(ROYE, off(P['domart_bridge'], 150, -110), P['hourges'])[1:], state="line")
 escort("t5a", "c9", "04:50", "07:45", ahead=150, right=500); lose("t5a", "04:55", "07:30", 7)
 go("t5b", "04:08", "04:20", [(-7150, -3950)], h=120, state="line"); escort("t5b", "c9", "04:20", "07:45", ahead=200, right=-200)
@@ -648,7 +648,7 @@ go("t1b", "08:40", "10:30", [(-5100, -3500)], h=120, state="line")
 # The 7th Canadian Brigade left the Green Line at 8.20 with 19 tanks: Wheelbarrow and Jean Woods cleared, a platoon of
 # the R.C.R. into the east edge of Mezieres, the 42nd took two howitzer batteries, the 49th held in Cerfs Wood; on the
 # Red Line 10.20 to 11.00. Eight tanks reached it.
-advance("c7", "08:20", "09:20", [(-3800, -5300)], 115); fire("c7", "09:20", "09:50"); advance("c7", "09:50", "10:40", [(-2450, -5250)], 105)
+advance("c7", "08:20", "09:20", [(-3800, -5300)], 115); fire("c7", "09:20", "09:50"); advance("c7", "09:50", "10:35", [(-2450, -5250)], 105)
 lose("c7", "08:30", "10:40", 400)
 for tid, r, n in (("t5a", 500, 3), ("t5b", 0, 3), ("t5c", -500, 5)):
     go(tid, "07:50", "08:15", [side_of(ahead_of((-4650, -4650), 110, 200), 110, r)], h=110, state="line")
@@ -685,12 +685,12 @@ escort("tw15", "a15", "08:20", "10:15", ahead=200)
 # 31st at Buchanan Wood 10.25, the 30th on the Red Line 10.40.
 advance("a8", "08:20", "08:55", [(1100, 2250)], 105); fire("a8", "08:55", "09:10")
 advance("a8", "09:10", "09:45", [(2300, 2250)], 100); advance("a8", "09:45", "10:40", [(4250, 2450)], 100)
-escort("tw8", "a8", "08:20", "10:40", ahead=200); lose("tw8", "08:45", "08:57", 7); lose("tw8", "09:30", "09:45", 3)
+escort("tw8", "a8", "08:20", "10:40", ahead=200); lose("tw8", "08:42", "08:47", 6); lose("tw8", "08:49", "08:50", 1); lose("tw8", "09:30", "09:45", 3)
 # The 12th Australian Brigade across the Morcourt valley with the R.H.A. firing down it: 29 guns taken; the 46th on the
 # plateau beyond about 10, the 45th on its Red Line at 10.19.
 advance("a12", "08:20", "09:40", [(3500, 4000)], 100); fire("a12", "09:40", "09:55"); advance("a12", "09:55", "10:19", [(4400, 3950)], 100)
 escort("t8", "a12", "08:20", "09:40", ahead=200, right=600)
-fire("gmorc", "08:40", "09:50"); give_up("gmorc", "10:00", 60)
+fire("gmorc", "08:40", "09:50"); give_up("gmorc", "10:03", 60)
 fire("g55r", "09:30", "10:00"); lose("g55r", "09:30", "10:00", 100); rout("g55r", "10:00", "10:45", [(4600, 5400), (5600, 5900)], h=60); hide("g55r", "10:50")
 appear("g152r", "06:00", P['la_flaque'], 270); go("g152r", "06:00", "08:00", along(ROMAN, P['la_flaque'], (3950, 3200))[1:], h=260, state="line")
 fire("g152r", "09:00", "10:00"); lose("g152r", "09:00", "10:00", 100); give_up("g152r", "10:05")
@@ -729,11 +729,11 @@ go("w6", "09:45", "10:25", [(3950, -50)], h=100, state="line"); fire("w6", "10:2
 # batteries and a hospital, round the north and east of Vauvillers to a defended copse south of it, and back on the
 # Australians. "The whole incident had lasted little more than an hour"; 2 officers, 56 men and 122 horses lost.
 go("k5dg", "09:40", "10:00", [(4650, 1450)], h=90, state="line")
-charge("k5dg", "10:00", "10:20", (5900, 1250), h=110); charge("k5dg", "10:20", "10:35", off(RAILGUN, 0, 150), h=120)
-charge("k5dg", "10:35", "10:50", (7250, 1050), h=90); charge("k5dg", "10:50", "11:05", (7900, 350), h=180)
-charge("k5dg", "11:05", "11:15", (7450, -300), h=270); fire("k5dg", "11:15", "11:25"); fall_back("k5dg", "11:25", "11:45", [(5650, 450)], h=90)
-lose("k5dg", "10:20", "11:40", 58)
-fire("grgun", "10:15", "10:30"); give_up("grgun", "10:35", 90)
+go("k5dg", "10:00", "10:40", [(5900, 1250)], h=110, state="line"); charge("k5dg", "10:40", "10:55", off(RAILGUN, 0, 150), h=120)
+charge("k5dg", "10:55", "11:08", (7250, 1050), h=90); charge("k5dg", "11:08", "11:20", (7900, 350), h=180)
+charge("k5dg", "11:20", "11:28", (7450, -300), h=270); fire("k5dg", "11:28", "11:35"); fall_back("k5dg", "11:35", "11:50", [(5650, 450)], h=90)
+lose("k5dg", "10:40", "11:45", 58)
+fire("grgun", "10:15", "10:55"); give_up("grgun", "10:55", 90)
 # The armoured cars fired on the dumps at La Flaque and disabled a train; two miles east of it they fired up and down the
 # Herleville-Chuignes valley and split. South: two cars under Rollings and two under Herd to Framerville, pigeons at
 # 10.30 and 11.05, "Australian flag hoisted at 11.15 on German Corps H.Q.". North: by 10.40 two cars in Proyart, four
@@ -744,7 +744,7 @@ for cid in ("acn", "acs"):
 go("acs", "10:15", "10:28", [off(P['framerville'], 100, 50)], h=230, state="firing"); at("acs", "11:15", state="line")
 go("acs", "11:15", "11:40", along(ROMAN, (8000, 3000), (7300, 3000)), h=85, state="line")
 go("acn", "10:15", "10:22", along(ROMAN, (9600, 3200), (E, 3300))[1:], h=80, state="firing"); go("acn", "10:25", "10:40", [off(P['proyart'], 150, 0)], h=300, state="firing")
-go("acn", "10:40", "11:05", [(9300, 5500)], h=60, state="line"); go("acn", "11:15", "11:45", [along(ROMAN, (8300, 3100), (8300, 3100))[0]], h=250, state="line")
+go("acn", "10:50", "11:05", [(9300, 5500)], h=60, state="line"); go("acn", "11:15", "11:45", [along(ROMAN, (8300, 3100), (8300, 3100))[0]], h=250, state="line")
 smoke("La Flaque: the German dumps", P['la_flaque'], "09:55", "13:00", rate=6, spread=200)
 smoke("the railway-gun train, its engine bombed", RAILGUN, "10:20", "12:30", rate=5, spread=150)
 smoke("an ammunition train blown up west of Framerville", off(P['framerville'], -600, 150), "10:30", "14:00", rate=6, spread=200)
@@ -847,15 +847,15 @@ go("kbays", "11:30", "12:00", [(4950, -800)], h=150, state="line")
 # machine-gunners back 1,500 yards; four more reached it about 3.30.
 advance("c11", "12:10", "13:00", [(-2950, -5000)], 110); advance("c12", "12:10", "13:00", [(-2700, -4000)], 110)
 go("c10", "12:10", "13:30", [(-2600, -3400)], h=110, state="line")
-go("t1a", "12:10", "13:00", [(-2850, -4750)], h=110, state="line"); go("t1a", "13:30", "14:00", [(-200, -6400)], h=120, state="line")
-fire("t1a", "14:00", "14:10"); lose("t1a", "13:58", "14:10", 9); fire("gbtty", "13:55", "14:15")
+go("t1a", "12:10", "13:00", [(-2850, -4750)], h=110, state="line"); go("t1a", "13:30", "14:03", [(-200, -6400)], h=120, state="line")
+fire("t1a", "14:03", "14:14"); lose("t1a", "14:03", "14:14", 9); fire("gbtty", "14:03", "14:15")
 go("t1b", "12:10", "13:00", [(-2700, -4250)], h=110, state="line"); go("t1b", "13:30", "15:00", [(500, -5150)], h=110, state="line")
 go("t1b", "15:00", "15:30", [(2850, -5750)], h=110, state="line"); go("t1b", "15:30", "16:15", [(1500, -5450)], h=270, state="line"); lose("t1b", "13:45", "16:00", 10)
 fire("g1rb", "13:45", "16:30"); lose("g1rb", "13:45", "16:30", 150); fall_back("g1rb", "16:30", "17:15", [(700, -7350)], h=300)
 # The 11th Canadian Brigade stopped before Beaucourt Wood beside the cavalry, two of the 54th's three tanks on fire;
 # the 54th and 102nd with the 75th "rushed the wood about 4.30 p.m." and held its southern edge down to the Roye road.
 # The III Canadian Artillery Brigade shelled Le Quesnel from the White House from about 3.
-advance("c11", "13:30", "15:00", [(-500, -5650)], 100); fire("c11", "15:00", "16:30"); charge("c11", "16:30", "16:45", (-50, -6350), h=120)
+advance("c11", "13:30", "15:00", [(-500, -5650)], 100); fire("c11", "15:00", "16:30"); charge("c11", "16:30", "16:40", (-50, -6350), h=120)
 lose("c11", "13:30", "16:45", 450)
 fire("gbell", "15:00", "16:30"); lose("gbell", "11:30", "16:30", 300); fall_back("gbell", "16:30", "17:15", [(1650, -7250)], h=300)
 fall_back("gbtty", "16:30", "17:15", [(1300, -7500)], h=300)
@@ -1017,15 +1017,15 @@ for f in features:
 # `when` holds the clock time the sources record, British summer time. Quotation marks only round words the note quotes.
 CHAPTERS = [
     ("03:30", "The mist", "Thursday 8 August 1918, east of Amiens. The Canadian Corps and the Australian Corps lie out on their tapes, less than 300 yards from the enemy, on a front from the Roye road south of Hourges to the Somme. The III Corps carries the line on north of the river, and the French First Army south of the Canadians. The Canadians took over their front only two hours before zero; the Australian brigades came up mostly between midnight and 1.30. The night is moonless. From 3 a mist rises, and by 3.30 'it was difficult to see more than twenty yards'. A German bombardment falls by the Villers-Bretonneux railway for three-quarters of an hour, covering a raid by I.R. 148 that finds the trenches empty. The attack is to open with no bombardment before it. Whether the surprise holds, and how far the Canadians and Australians can go before the German reserves arrive, is what the day will show.", (-2500, 2500), 10000, 300, "3.30 a.m."),
-    ("04:20", "Zero", "At 4.20 'the main 2,000 guns of the Fourth Army ... started almost with a single crash'; the III Corps' guns went a minute early. There has been no bombardment before them. A third of the guns fire the creeping barrage, and behind it seven divisions go forward together on a front of 16 km. The tanks began to move at 4.08 in second gear, while aircraft droned over the line to hide their engines; of 435 tanks, 430 will go into action today. The German guns reply five minutes later, and soon stop. In the fog a man can see ten yards, and the brigades break up from the start into small groups.", (-2500, 2500), 10000, 30, "4.20 a.m."),
-    ("04:45", "Hourges", "On the right the 9th Canadian Brigade attacks south-east out of its bridgehead at Hourges, with the Luce, a marsh 200 to 300 yards wide, on its left. A Company of the 5th Tank Battalion came up in file along the Roye road over Domart bridge, 'a narrow defile about 200 yards long'. Four minutes after zero its last tank was hit 150 yards past the bridge, and its tanks went on to ditch in the swamp. The 43rd Battalion goes round the north of Rifle Wood, the 116th along the Luce for Hamon Wood, and the 58th for Démuin. North of the river the 8th Canadian Brigade's 1st Canadian Mounted Rifles take Hangard. Beside them the French 42nd Division goes forward 600 yards, then waits for its own barrage.", (-6000, -3400), 3500, 60, None),
-    ("05:15", "Accroche Wood", "By the Somme the fog is thickest: a man 'could not see his own outstretched hand'. The 9th Australian Brigade goes through and round Accroche Wood, in the German front line, and its 34th Battalion has the wood cleared by 5. The brigade crosses Gailly Ridge and at 5.45 goes down into the long valley beyond. On its left the 11th Australian Brigade goes over the ridge and along the flats beside the river. In front of them I.R. 13 and I.R. 55 of the 13th Division, and the III/97th of the 108th Division, just coming into the line, are overrun in the fog.", (-900, 5000), 5000, 60, None),
+    ("04:20", "Zero", "At 4.20 'the main 2,000 guns of the Fourth Army ... started almost with a single crash'; the III Corps' guns went a minute early. There has been no bombardment before them. A third of the guns fire the creeping barrage, and behind it seven divisions go forward together on a front of 16 km. The tanks began to move at 4.08 in second gear, while aircraft droned over the line to hide their engines; of 435 tanks, 430 will go into action today. The German guns reply five minutes later, and soon stop. In the fog a man can see ten yards, and the brigades break up from the start into small groups.", (-2500, 2500), 10000, 10, "4.20 a.m."),
+    ("04:23", "Hourges", "On the right the 9th Canadian Brigade attacks south-east out of its bridgehead at Hourges, with the Luce, a marsh 200 to 300 yards wide, on its left. A Company of the 5th Tank Battalion came up in file along the Roye road over Domart bridge, 'a narrow defile about 200 yards long'. Four minutes after zero its last tank was hit 150 yards past the bridge, and its tanks went on to ditch in the swamp. The 43rd Battalion goes round the north of Rifle Wood, the 116th along the Luce for Hamon Wood, and the 58th for Démuin. North of the river the 8th Canadian Brigade's 1st Canadian Mounted Rifles take Hangard. Beside them the French 42nd Division goes forward 600 yards, then waits for its own barrage.", (-6000, -3400), 3500, 60, "4.24 a.m."),
+    ("05:00", "Accroche Wood", "By the Somme the fog is thickest: a man 'could not see his own outstretched hand'. The 9th Australian Brigade goes through and round Accroche Wood, in the German front line, and its 34th Battalion has the wood cleared by 5. The brigade crosses Gailly Ridge and at 5.45 goes down into the long valley beyond. On its left the 11th Australian Brigade goes over the ridge and along the flats beside the river. In front of them I.R. 13 and I.R. 55 of the 13th Division, and the III/97th of the 108th Division, just coming into the line, are overrun in the fog.", (-900, 5000), 5000, 60, None),
     ("06:23", "Marcelcave", "The railway is the boundary between the two corps, and they reach Marcelcave together. The 7th Australian Brigade broke through I.R. 18's main line 300 yards west of Card Copse, where Gaby won the Victoria Cross, taking 50 men and four machine guns; of the 715 men I.R. 18 had forward, 58 got away. Two companies of the Australian 21st Battalion kept along the railway and helped the Canadians at an orchard by Jean Rouxin Mill. At 6.23, as the heavy barrage lifts, the 4th Canadian Brigade's 19th Battalion, with the Canadian 21st and two tanks, goes into Marcelcave south of the railway. The Australians reach the Green Line, the first objective, between 6.25 and 6.55. Shortly after 6 the mist begins to thin: a hundred yards, and half an hour later two hundred.", (-2500, 900), 4000, 30, "6.23 a.m."),
     ("07:00", "The valley with the guns", "North of the railway the Green Line lies just beyond the long valley that runs south from Cerisy past Lamotte-Warfusée; in it stood the four batteries of F.A.R. 79, between Marcelcave and Warfusée. The 5th Australian Brigade's 19th and 20th Battalions took the old inner Amiens line, and the 17th and 18th go through either side of Warfusée. Two of I.R. 152's battalion headquarters are taken at the west end of the village about 7, and the brigade is on the Green Line by 7.10. I.R. 15's commander, Major von Bila, is mortally wounded at the east end of Lamotte. Field batteries for the next phase are coming up behind, and at 7.40 the first armoured car is towed over the wreckage into Warfusée by tanks. The Australians have lost under a thousand men to the Green Line.", (-300, 2600), 5000, 60, None),
     ("08:00", "The mist lifts", "'At 8 o'clock, the mist lifted like a curtain' on the Somme. The first phase is done almost everywhere: the Australians on the Green Line since about 7, the 9th Canadian Brigade since about 7.30, the 4th Canadian Brigade's right since 7.45. The 3rd Canadian Brigade, held three-quarters of an hour at a trench north of Aubercourt until Stokes mortars came up, arrives a little after 8. Behind the line the Australian 5th and 4th Divisions and three Canadian brigades have formed to go through. North of the Somme the 174th Brigade has a line east of Malard Wood about 8, though there are still Germans in the wood, and the 2/10th London has Sailly-Laurette.", (-1500, 2000), 12000, 60, None),
     ("08:20", "Through the first wave", "At 8.20 the second phase begins, with no creeping barrage. Tanks lead, with sections of field guns close behind, and aircraft drop smoke bombs before the villages. The 7th Canadian Brigade goes on from the Green Line with 19 tanks of the 5th Tank Battalion. The 1st Canadian Brigade follows up the Luce valley ten to twenty minutes later. The 5th Canadian Brigade goes through the 4th Canadian at 8.20, ten tanks a quarter of an hour behind it. North of the railway the 15th Australian Brigade and the 8th Australian Brigade of the Australian 5th Division, and the 12th Australian and 4th Australian of the 4th, go through. In the 8th Brigade's path a field battery half a mile off hits six tanks in quick succession, and a seventh charging it.", (-2000, -1500), 8000, 60, "8.20 a.m."),
     ("09:20", "Wiencourt and Guillaucourt", "The valley west of Wiencourt, with Pieuret Wood, was 'found to be full of enemy infantry and heavy guns'. Two tanks turned it from the south, while the Australian 60th Battalion fired across the railway into the wood. The 5th Canadian Brigade has Wiencourt by 9.20, and Guillaucourt half an hour later with the nine whippets, six from the south and three from the north. East and south-east of Wiencourt the 117th Division's three resting battalions, up from Harbonnières and Guillaucourt, have come together; shortly after 9 tanks, aircraft and infantry attack them, and the northern battalion gives way first. The 15th Australian Brigade halted near 9 for its own heavy guns, and the 1st Cavalry Brigade and its whippets ride through it about 9.20, south of Bayonvillers.", (1000, 0), 5000, 60, "9.20 a.m."),
-    ("09:45", "The Morcourt valley", "The main Morcourt valley runs from Morcourt south to its head by the Roman road. In it stand thirteen German batteries or parts of batteries, with camps, canteens and a pay office. About 9.30 the armoured cars on the Roman road, ahead of the infantry, fire down it. The 12th Australian Brigade crosses it with the R.H.A.'s guns firing down its length and takes 29 guns; its 46th Battalion is on the plateau beyond about 10, the 45th on the Red Line at 10.19. The II/152nd, which marched up the Roman road with a field gun, is overrun. On the spur south of Morcourt the I/55th and III/15th break away on both flanks about 10. Beside the river the 4th Australian Brigade's 14th Battalion, five of its six tanks hit, goes into Morcourt from the west and takes 300 prisoners, and the 15th Battalion clears Cerisy and is held south-east of it.", (3500, 4300), 5000, 30, None),
+    ("09:30", "The Morcourt valley", "The main Morcourt valley runs from Morcourt south to its head by the Roman road. In it stand thirteen German batteries or parts of batteries, with camps, canteens and a pay office. About 9.30 the armoured cars on the Roman road, ahead of the infantry, fire down it. The 12th Australian Brigade crosses it with the R.H.A.'s guns firing down its length and takes 29 guns; its 46th Battalion is on the plateau beyond about 10, the 45th on the Red Line at 10.19. The II/152nd, which marched up the Roman road with a field gun, is overrun. On the spur south of Morcourt the I/55th and III/15th break away on both flanks about 10. Beside the river the 4th Australian Brigade's 14th Battalion, five of its six tanks hit, goes into Morcourt from the west and takes 300 prisoners, and the 15th Battalion clears Cerisy and is held south-east of it.", (3500, 4300), 5000, 60, "9.30 a.m."),
     ("10:30", "Across the Luce", "About 10.30 the 3rd Cavalry Division crosses the Luce at Ignaucourt, 'just as the Canadian infantry were reaching the second objective'. Up the valley the 1st Canadian Brigade's tanks have silenced Ignaucourt and Cancelette Wood, and at 10.40 the Germans are 'on the run' and the tanks take Cayeux. To the south the 7th Canadian Brigade comes up to the Red Line between 10.20 and 11, a platoon of the Royal Canadian Regiment in the east edge of Mézières. The whippets make '7 miles an hour' on a road and 'not more than half this' across country: they cannot keep up with the horses, and the horses cannot follow them under fire.", (-500, -3500), 7000, 20, "10.30 a.m."),
     ("10:45", "Framerville", "Beyond the old Amiens line the armoured cars are loose. They shot up the dumps at La Flaque and disabled a train, and two miles further east they split. Two cars under Rollings and two under Herd went to Framerville and shot up a transport column; by pigeon at 10.30 and 11.05, 'Australian flag hoisted at 11.15 on German Corps H.Q.' Whose headquarters it was, Bean is not sure. By 10.40 two cars were in Proyart, where they 'machine-gunned soldiers sitting at breakfast'. Past Harbonnières the 5th Dragoon Guards found the old line empty. Beyond it stands a railway gun 'which was actually shooting'; an aeroplane bombed its engine, and its crew is taken. The squadrons ride round the north and east of Vauvillers to a defended copse south of it, then fall back on the Australians: 'little more than an hour', for 2 officers, 56 men and 122 horses.", (7000, 2300), 6500, 30, None),
     ("11:15", "Harbonnières", "The 15th Australian Brigade, with the Queen's Bays and a tank, takes the valley south-west of Harbonnières and the village 'towards 11', and the 59th Battalion puts the Australian flag on the church tower. South-west of the village two troops of the Bays charged a transport escort, took or killed 46, and held on there with the whippets. The 8th Australian Brigade did not wait for its Mark V* tanks: its patrols found the old line empty, and by 11.30 its battalions are on it. On the right the 15th throws back a flank to the railway, because the Canadians are not yet up. South of the railway the I and II/376th, sent over it at 9.15, met the cavalry and whippets from Guillaucourt, and at 11 'their scattered line broke'.", (4700, 300), 5000, 60, None),
@@ -1075,7 +1075,60 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert not BRIEF - set(NARRATION) and not JOINED - set(NARRATION), "a joined or brief title that is not a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it. To keep the map to the narrator, reconstructed hours were
+# moved (see sources, "What is reconstructed"): the tank hit at Domart bridge falls at 4.24 as its words are read, the
+# 8th Brigade's tanks are hit at 8.42 to 8.50, the Morcourt batteries are taken at 10.03, the 7th Canadian Brigade is on
+# the Red Line at 10.35, the cars in Proyart fire until 10.50, the 5th Dragoon Guards take the railway gun at 10.55 and
+# finish their ride at 11.50, the battery south of Beaucourt Wood opens at 2.03, and the 11th Canadian Brigade's rush
+# reaches the wood's south edge at 4.40. Hourges starts at 4.23, Accroche Wood at 5.00 and the Morcourt valley at 9.30,
+# and Zero plays at 10x for its three minutes, so each action falls in the chapter whose line tells it.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+GW = "great-war/"
+CUES = {
+    "Zero": [cue("started almost with a single crash", sound="two thousand guns opening at once", take=GW + "gun-3.m4a"),
+             cue("went forward together", "04:21", "c3", "line"), cue("tanks moved up", "04:21:30", "t5a", "column"),
+             cue("aircraft had droned", sound="aircraft droning low over the line", take=GW + "air-1.m4a")],
+    "Hourges": [cue("attacked out of their bridgehead", "04:23:15", "c9", "line"), cue("came up over Domart bridge", "04:23:40", "t5a", "column"),
+                cue("was hit just past it", "04:24", "t5a", "column", sound="a shell striking the last tank", take=GW + "heavy-1.m4a")],
+    "Accroche Wood": [cue("went through and round Accroche Wood", "05:05", "a9", "firing"), cue("over Gailly Ridge", "05:18", "a9", "line"),
+                      cue("were overrun", "05:30", "g55", "surrender")],
+    "Marcelcave": [cue("reached Marcelcave together", "06:24", "c4", "firing"), cue("reached the Green Line", "06:40", "a7", "line")],
+    "The valley with the guns": [cue("took Warfusée", "07:00:30", "g152", "surrender"), cue("were on the Green Line", "07:10", "a5", "line")],
+    "Through the first wave": [cue("the second phase began", "08:21", "c7", "line"),
+                               cue("aircraft dropped smoke bombs", sound="aircraft passing low over the villages", take=GW + "air-2.m4a"),
+                               cue("hit six tanks in quick succession", "08:42", "tw8", "line", sound="a German field battery firing fast at half a mile", take=GW + "gun-1.m4a"),
+                               cue("a seventh charging it", "08:49", "tw8", "line")],
+    "Wiencourt and Guillaucourt": [cue("had Wiencourt", "09:20", "c5", "line")],
+    "The Morcourt valley": [cue("fired down it", "09:43", "acn", "firing", sound="the armoured cars' machine guns", take=GW + "mg-9.m4a"),
+                            cue("firing down its length", sound="the Royal Horse Artillery's guns firing down the valley", take=GW + "gun-2.m4a"),
+                            cue("took twenty-nine guns", "10:03", "gmorc", "surrender"), cue("Red Line", "10:19", "a12", "line")],
+    "Across the Luce": [cue("crossed the Luce", "10:32", "kcdn", "column"), cue("reached the second objective", "10:35", "c7", "line"),
+                        cue("could not keep up", "10:40", "w3c", "column")],
+    "Framerville": [cue("shot up a transport column", "10:47", "acs", "firing", sound="an armoured car's machine guns", take=GW + "mg-10.m4a"),
+                    cue("in Proyart", "10:48", "acn", "firing", sound="an armoured car's machine guns in the street", take=GW + "mg-12.m4a"),
+                    cue("took the crew", "10:55", "grgun", "surrender"),
+                    cue("actually shooting", sound="a railway gun firing", take=GW + "gun-9.m4a")],
+    "Harbonnières": [cue("took Harbonnières", "11:16", "a15", "line")],
+    "The 4th Canadian Division": [cue("went forward", "12:11", "c11", "line")],
+    "Beside the Somme": [cue("guns across the Somme", "12:31", "gspur", "firing", sound="German field guns firing across the river", take=GW + "gun-4.m4a"),
+                         cue("began on Chipilly", sound="the Australian guns' shells bursting on Chipilly", take=GW + "heavy-2.m4a")],
+    "Le Quesnel": [cue("made for Le Quesnel", "14:01", "t1a", "column"),
+                   cue("received direct hits", "14:04", "gbtty", "firing", sound="a field battery firing at seventy yards", take=GW + "gun-5.m4a")],
+    "Chipilly holds": [cue("attacked it without", "15:01", "b173", "charge"),
+                       cue("met a storm of bullets", "15:08", "g265", "firing", sound="machine guns from Chipilly and Gressaire Wood", take=GW + "mg-2.m4a"),
+                       cue("fell back", "15:20", "b173", "retreat")],
+    "Beaucourt Wood": [cue("rushed Beaucourt Wood", "16:32", "c11", "charge"), cue("down to the Roye road", "16:40", "c11", "line"),
+                       cue("galloped through it", sound="cavalry at the gallop", take="common/hooves-4.m4a")],
+    "From Beaufort": [cue("attacked from Beaufort", "19:21", "g119a", "line"), cue("was stopped a mile on", "19:50", "g119a", "firing"),
+                      cue("last shots were fired", sound="the last scattered rifle shots", take=GW + "volley-5.m4a")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]); hh = [n % 12 or 12 for n in (s // 3600, s // 3600 + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

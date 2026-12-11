@@ -269,11 +269,11 @@ for id in DEP:
     run(id, D(28, "05:50"), [(D(28, "06:30"), DEP[id], dict(state="line", h=70))], state="column")
     timed(id, D(28, "06:42"), D(28, "07:00"), [(-850, 100), GOAL[id]], h=60, state="line")
 for id, back in (("tank3", (-2350, -1150)), ("tank1", (-2350, -1200)), ("tank2", (-2350, -1250))):
-    move(id, D(28, "07:40"), [(-850, 100), (-1300, -500), back], h=270, state="column", moving="column", kmh=6)
+    move(id, D(28, "08:03"), [(-850, 100), (-1300, -500), back], h=270, state="column", moving="column", kmh=6)
     hide(id, D(28, "08:30"))
 # The garrison is killed or captured, 275 dead counted in the village; the troops north of it fall back on the woods.
-fire("g271_1", D(28, "06:50"), D(28, "07:15"), state="firing")
-at("g271_1", D(28, "07:15"), strength=100, state="surrender"); hide("g271_1", D(28, "07:55"))
+fire("g271_1", D(28, "06:50"), D(28, "07:03"), state="firing")
+at("g271_1", D(28, "07:03"), strength=100, state="surrender"); hide("g271_1", D(28, "07:55"))
 at("g271_3", D(28, "06:50"), state="firing"); at("g271_3", D(28, "07:00"), strength=300, state="retreat")
 move("g271_3", D(28, "07:01"), [(-200, 700), (350, 880)], h=240, moving="retreat", kmh=3)
 at("g272_1", D(28, "06:55"), state="firing"); at("g272_1", D(28, "07:05"), strength=380, state="retreat")
@@ -299,11 +299,11 @@ fire("r28_2", D(28, "17:00"), D(28, "17:15")); fire("r28_3", D(28, "17:02"), D(2
 # by rifle and machine-gun fire, by the artillery's report, the second crushed by the guns; much of it falls on the 26th's
 # battalion. The note gives no loss for the 4th Company, so it breaks and goes back at full strength.
 move("g271_4", D(28, "18:25"), [(700, -20)], h=220)
-run("g271_4", D(28, "18:40"), [(D(28, "18:55"), (100, -550), dict(state="firing", h=225)), (D(28, "19:00"), (100, -550), dict(state="rout"))], state="charge", h=225)
-hide("g271_4", plus(move("g271_4", D(28, "19:01"), [(700, -20)], h=45, moving="rout", kmh=3), 1))
+run("g271_4", D(28, "18:40"), [(D(28, "18:46"), (300, -400), dict(state="firing", h=225)), (D(28, "18:48"), (300, -400), dict(state="rout"))], state="charge", h=225)
+hide("g271_4", plus(move("g271_4", D(28, "18:49"), [(700, -20)], h=45, moving="rout", kmh=3), 1))
 move("g271_r", D(28, "18:30"), [(900, -30)], h=225)
-run("g271_r", D(28, "18:45"), [(D(28, "19:00"), (400, -500), dict(state="rout", h=225)), (D(28, "19:07"), (450, -440), dict(strength=280))], state="charge", h=225)
-move("g271_r", D(28, "19:08"), [(900, 150)], h=225, moving="rout", kmh=3)
+run("g271_r", D(28, "18:42"), [(D(28, "18:50"), (450, -450), dict(state="rout", h=225)), (D(28, "18:57"), (480, -410), dict(strength=280))], state="charge", h=225)
+move("g271_r", D(28, "18:58"), [(900, 150)], h=225, moving="rout", kmh=3)
 fire("r28_1", D(28, "18:40"), D(28, "19:10")); fire("r26_1", D(28, "18:40"), D(28, "19:10")); fire("r28_2", D(28, "18:45"), D(28, "19:05"))
 # 7.36: about 200 lying down in front of the Bois de Voyeux.
 move("g25r", D(28, "19:20"), [(1150, -1050)], h=270)
@@ -335,7 +335,7 @@ move("g272_2", D(29, "17:20"), [(250, 720)], h=250)
 move("g271_3", D(29, "17:25"), [(150, 800)], h=255)
 run("g272_2", D(29, "17:45"), [(D(29, "18:00"), (-560, 600), dict(state="firing", h=255))], state="charge", h=255)
 run("g271_3", D(29, "17:50"), [(D(29, "18:05"), (-600, 780), dict(state="firing", h=250))], state="charge", h=250)
-run("r28_3", D(29, "17:45"), [(D(29, "18:05"), J3, dict(state="firing", h=70))], state="retreat", h=250)
+run("r28_3", D(29, "17:52"), [(D(29, "18:05"), J3, dict(state="firing", h=70))], state="retreat", h=250)
 run("g272_2", D(29, "19:38"), [(D(29, "19:45"), (-800, 560), dict(state="firing")), (D(29, "19:55"), (-800, 560), {}), (D(29, "20:05"), (-560, 600), {})], state="charge")
 at("g272_2", D(29, "20:50"), strength=340, state="retreat"); at("g271_3", D(29, "20:50"), strength=220, state="retreat")
 move("g272_2", D(29, "20:51"), [(650, 1000)], h=60, moving="retreat", kmh=3)
@@ -441,7 +441,7 @@ CHAPTERS = [
     (D(29, "17:45"), "The left gives a little", "Tanks were reported coming out of the Framicourt wood in the afternoon, and the infantry claimed two hit by the heavy guns. At 5.45 'a strong and determined assault was made against the left of the line'. On the extreme left the advanced elements of the 28th draw back to the old line near St Aignan. At 7.43 the artillery's Colonel Holbrook sees hand-to-hand fighting.", [-700, 600], 2200, 120, "5.45 p.m."),
     (D(29, "20:11"), "Driven out by the shells", "At 8.11 the 2nd Battalion is reported falling back and asks the heavy guns to fire in front of it; at 8.21 Roosevelt reports a large body of Germans near the château in the Bois de Fontaine. An aeroplane sees no counter-attack and light German fire on the village, and Holbrook thinks shellfire drove the infantry out of the line. Bullard orders Ely to send the battalion back in. By ten past nine things are quieter.", [-400, -200], 2800, 60, "8.11 p.m."),
     (D(30, "05:30"), "The last attack", "Now 'the enemy made his final effort'. Behind a rolling barrage of 210, 150 and 77 mm guns, two well-formed waves, probably a battalion, come on determinedly from the Bois de Lalval and are swept back before they reach the line. Wise counts it the seventh effort. The artillery's journal puts an attack at about 3.30, its first wave through the barrage, its second destroyed by it.", [-250, 750], 2200, 30, "5.30 a.m."),
-    (D(30, "22:00"), "The relief", "In the night the 16th Infantry comes up and relieves the 28th and the 18th; the relief is completed the next night. The division's records count 1,067 casualties for the three days: 199 killed, 652 wounded, 16 missing and 200 gassed. Five German officers and 225 men were taken. Pershing wrote on the 28th that the attack 'marks a distinct step forward in American participation in the war'.", [-1300, -500], 4500, 300, None),
+    (D(30, "21:45"), "The relief", "In the night the 16th Infantry comes up and relieves the 28th and the 18th; the relief is completed the next night. The division's records count 1,067 casualties for the three days: 199 killed, 652 wounded, 16 missing and 200 gassed. Five German officers and 225 men were taken. Pershing wrote on the 28th that the attack 'marks a distinct step forward in American participation in the war'.", [-1300, -500], 4500, 300, None),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of a
 # 1918 staff communiqué, numbers written as they are said. "Enemy" and "Boche" in the sources' words become "German".
@@ -467,7 +467,56 @@ NARRATION = {
     "The relief": "Pershing had written that the attack marked a distinct step forward in American participation in the war. It had cost the division one thousand and sixty-seven men in three days. In the night of the thirtieth the Sixteenth Infantry came up to relieve the Twenty-eighth, in Cantigny.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at_, view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken; `t` is a key of `unit` above, and `take` the great-war library take that stands in until Dave auditions it.
+# Moved to the narrator's order, all reconstructed: the garrison's surrender 7.15 to 7.03, the tanks' return 7.40 to 8.03,
+# the 4th Company's break 7.00 to 6.48 p.m. and the second wave's 7.00 to 6.50 p.m. on the 28th, the 28th's left drawing
+# back at 5.52 p.m. not 5.45 on the 29th, and the relief chapter from 10 to 9.45 p.m. on the 30th.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The guns register": [cue("began firing for adjustment", sound="field guns registering, a few shots each", take="gun-1")],
+    "Fire for destruction": [cue("every gun turned", sound="three hundred and eighty-six guns opening together", take="gun-3"),
+                             cue("The heavy howitzers", sound="heavy howitzers firing, shells bursting in the village", take="heavy-2"),
+                             cue("Five German batteries", sound="German batteries replying, far off", take="field-1")],
+    "H hour": [cue("the infantry rose", D(28, "06:45:20"), "r28_2", "charge"),
+               cue("a rolling barrage", sound="the 75s' rolling barrage ahead of the infantry", take="gun-4")],
+    "Into the village": [cue("the men in Cantigny", D(28, "06:56"), "r28_2", "firing"),
+                         cue("French flame-throwers", sound="flame-throwers in the cellars"),
+                         cue("The garrison was killed", D(28, "07:03"), "g271_1", "surrender")],
+    "On the objective": [cue("The entire objective was reached", D(28, "07:20"), "r28_2", "line")],
+    "The tanks go home": [cue("nine tanks were seen going back", D(28, "08:04:30"), "tank1", "column"),
+                          cue("Machine guns from the direction of Fontaine", sound="German machine guns from Fontaine", take="mg-2")],
+    "The German guns": [cue("the fire upon the salient", sound="German shellfire on the salient", take="heavy-1")],
+    "The first counter-attack": [cue("a counter-attack came on", D(28, "17:00:30"), "g271_r", "charge"),
+                                 cue("caught by the barrage", D(28, "17:08"), "g271_r", "charge", sound="the barrage bursting on the attack", take="heavy-4"),
+                                 cue("went to pieces", D(28, "17:10"), "g271_r", "rout")],
+    "From the Bois de Framicourt": [cue("several waves more came on", D(28, "18:41"), "g271_4", "charge"),
+                                    cue("rolling barrage", sound="the German rolling barrage", take="gun-2"),
+                                    cue("The first wave broke", D(28, "18:48"), "g271_4", "rout", sound="rifles and machine guns from the line", take="mg-7"),
+                                    cue("the succeeding ones were crushed", D(28, "18:50"), "g271_r", "rout", sound="shells bursting among the waves", take="heavy-5"),
+                                    cue("Much of the German fire fell", D(28, "18:51"), "r26_1", "firing", sound="German shells falling on the right", take="heavy-1")],
+    "At all costs": [cue("the air was in German hands", sound="German aeroplanes overhead", take="air-1")],
+    "The morning attacks": [cue("Two small counter-attacks", D(29, "06:00:30"), "g272_1", "charge"),
+                            cue("were broken up", D(29, "06:12"), "g272_1", "retreat"),
+                            cue("rifle fire", sound="rifle fire from the line", take="volley-8"),
+                            cue("The German guns kept up", sound="German guns firing all day, far off", take="field-2")],
+    "The left gives a little": [cue("determined assault", D(29, "17:46"), "g272_2", "charge", sound="rifles and machine guns against the left", take="mg-9"),
+                                cue("drew back to the old line", D(29, "18:00"), "r28_3", "retreat")],
+    "Driven out by the shells": [cue("was reported falling back", D(29, "20:12"), "r28_2", "retreat"),
+                                 cue("An aeroplane saw", sound="one aeroplane passing over", take="air-5"),
+                                 cue("the shellfire had driven", sound="shellfire on the line", take="heavy-2"),
+                                 cue("send the battalion back in", D(29, "20:55"), "r28_2", "line")],
+    "The last attack": [cue("made their final effort", D(30, "05:30:30"), "g272_2", "charge"),
+                        cue("Behind a rolling barrage", sound="the German rolling barrage of 210s, 150s and 77s", take="gun-5"),
+                        cue("two well-formed waves", D(30, "05:35"), "g271_3", "charge"),
+                        cue("They were swept back", D(30, "05:43"), "g272_2", "rout", sound="rifles and machine guns sweeping the waves", take="volley-12")],
+    "The relief": [cue("the Sixteenth Infantry came up", D(30, "22:30"), "r16_3", "column"),
+                   cue("relieve the Twenty-eighth", D(30, "22:49"), "r28_3", "column")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), at=at_, view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

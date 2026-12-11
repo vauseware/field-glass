@@ -439,8 +439,8 @@ for id in ("u39", "u47"): fire(id, d26("17:30"), d26("18:30"))  # resumed withou
 # Neuve Grange, into Épinonville and back to the ravine south of it.
 for id, golfe, cuisy, charge in (("u313_2", (1250, -3700), (1250, -1100), (450, -350)), ("u313_1", (1700, -3600), (1700, -1000), (900, -250)),
                                  ("u313_3", (1450, -4100), (1500, -1500), (700, -700))):
-    route(id, d26("05:30"), [(d26("09:00"), golfe)], h=0)
-    fire(id, d26("09:00"), d26("14:00"))
+    route(id, d26("05:30"), [(d26("09:03"), golfe)], h=0)
+    fire(id, d26("09:03"), d26("14:00"))
     route(id, d26("14:00"), [(d26("16:30"), cuisy)], moving="column", h=320)
     route(id, d26("18:00"), [(d26("18:45"), charge, "firing")], moving="charge", h=300)
     route(id, d26("18:45"), [(d26("19:45"), cuisy)], moving="retreat", h=320)
@@ -448,8 +448,8 @@ route("u314", d26("05:30"), [(d26("07:30"), (2900, -2800), "firing")], h=0); at(
 route("u314", d26("08:00"), [(d26("12:00"), (2900, -1650))], h=340)
 route("u315", d26("05:30"), [(d26("13:00"), (2900, -2700))], moving="column", h=0)
 route("u316", d26("05:30"), [(d26("10:00"), (1300, -4700)), (d26("17:00"), (1400, -2000))], moving="column", h=0)
-route("u145", d26("05:30"), [(d26("11:00"), (-1500, -2700)), (d26("18:00"), (-2300, 850))], h=0)
-route("u146", d26("05:30"), [(d26("11:00"), (-300, -2500)), (d26("18:00"), (-700, -100))], h=10)
+route("u145", d26("05:30"), [(d26("11:04"), (-1500, -2700)), (d26("18:00"), (-2300, 850))], h=0)
+route("u146", d26("05:30"), [(d26("11:04"), (-300, -2500)), (d26("18:00"), (-700, -100))], h=10)
 route("u147", d26("05:30"), [(d26("11:00"), (-1500, -3700)), (d26("18:00"), (-2300, -200))], moving="column", h=0)
 route("u148", d26("05:30"), [(d26("11:00"), (-300, -3500)), (d26("18:00"), (-1000, -1100))], moving="column", h=10)
 route("u363", d26("05:30"), [(d26("09:30"), (-3800, -4500), "firing")], h=345); at("u363", d26("12:00"), state="line")
@@ -479,7 +479,7 @@ route("u112", d26("05:30"), [(d26("12:00"), (-8300, -5800)), (d26("18:00"), (-86
 # Tanks: the 1st Tank Brigade at Vauquois and Cheppy, losing more than a third of its strength on the first day; the
 # French light tanks with the 313th at six; the French with the 91st behind it on the roads.
 for g in ("t344", "tsch"):
-    troute(g, d26("05:30"), [(d26("08:30"), (-5800, -7300)), (d26("12:00"), (-5800, -7300))], h=345)
+    troute(g, d26("05:30"), [(d26("08:45"), (-5800, -7300)), (d26("12:00"), (-5800, -7300))], h=345)
     troute(g, d26("12:00"), [(d26("12:30"), (-5300, -5800)), (d26("14:30"), (-5800, -4200), "firing")], h=345)
     troute(g, d26("15:30"), [(d26("17:00"), (-6000, -4700))], h=345)
 troute("t345", d26("05:30"), [(d26("12:00"), (-8300, -5600)), (d26("13:00"), (-8000, -4900), "firing")], h=345)
@@ -517,21 +517,23 @@ for id, west_east, inside_, north in (("u313_2", (-900, 400), (-650, 600), (-700
                                        ("u313_3", (500, 100), (-300, 350), (-450, 1300))):
     route(id, d27("07:00"), [(d27("11:00"), west_east)], moving="column", h=330)  # the 2nd round the west, the 1st and 3rd the east
     route(id, d27("11:00"), [(d27("11:45"), inside_, "firing")], moving="charge", h=0); at(id, d27("12:00"), state="line")
-    route(id, d27("15:30"), [(d27("17:30"), north)], h=0)
+    route(id, d27("15:30"), [(d27("15:36"), ((inside_[0] + north[0]) / 2, (inside_[1] + north[1]) / 2), "firing")], h=0)
+    route(id, d27("17:00"), [(d27("17:30"), north)], h=0)
 route("u316", d27("06:45"), [(d27("09:45"), (1400, -500)), (d27("13:00"), (200, 1200))], moving="column", h=0)
 route("u315", d27("07:00"), [(d27("12:00"), (1500, 0)), (d27("16:00"), (900, 1000))], moving="column", h=0)
 route("u39", d27("06:30"), [(d27("08:30"), (900, 4100), "firing")], h=320)
 route("u39", d27("09:45"), [(d27("10:45"), (2400, 3600))], moving="retreat", h=310)
 route("u47", d27("06:30"), [(d27("09:00"), (3400, 4700), "firing")], h=340); at("u47", d27("10:00"), state="line")
 route("u58", d27("13:00"), [(d27("15:00"), (1700, 1900))], moving="column", h=280)
-route("u145", d27("14:00"), [(d27("15:30"), (-3000, 1250), "firing")], h=300)
-route("u145", d27("16:30"), [(d27("17:30"), (-2400, 800))], moving="retreat", h=330)
+route("u145", d27("15:30"), [(d27("16:40"), (-3000, 1250), "firing")], h=300)
+route("u145", d27("16:44"), [(d27("17:30"), (-2400, 800))], moving="retreat", h=330)
 route("u146", d27("12:30"), [(d27("16:00"), (-1400, 1900))], h=0)
 route("u147", d27("12:30"), [(d27("16:00"), (-2400, 100))], moving="column", h=0)
 route("u148", d27("12:30"), [(d27("16:00"), (-1500, 300))], moving="column", h=0)
 route("u364", d27("14:00"), [(d27("16:30"), (-5500, 1300), "firing")], h=330)
-route("u364", d27("17:00"), [(d27("18:00"), (-5400, 700))], moving="retreat", h=340)
-route("u139", d27("17:30"), [(d27("18:30"), P['charpentry']), (d27("19:45"), (-9000, -500))], h=330)
+route("u364", d27("16:36"), [(d27("17:15"), (-5400, 700))], moving="retreat", h=340)
+route("u139", d27("15:30"), [(d27("16:30"), (-7750, -1250))], h=330)
+route("u139", d27("17:30"), [(d27("17:37"), P['charpentry']), (d27("19:45"), (-9000, -500))], h=330)
 route("u140", d27("17:30"), [(d27("19:30"), (-6700, -700))], h=345)
 route("u137", d27("17:30"), [(d27("19:30"), (-7600, -1700))], moving="column", h=345)
 route("u138", d27("17:30"), [(d27("19:30"), (-6600, -1900))], moving="column", h=345)
@@ -569,7 +571,7 @@ route("u315", d28("07:30"), [(d28("10:50"), (200, 3600)), (d28("13:00"), (100, 4
 route("u315", d28("18:00"), [(d28("18:40"), (-400, 5500), "firing")], moving="charge", h=340)
 route("u315", d28("18:40"), [(d28("19:40"), (100, 4600))], moving="retreat", h=0)
 route("u316", d28("07:00"), [(d28("08:51"), (-1100, 3900), "firing")], h=340); at("u316", d28("10:15"), state="line")
-route("u39", d28("07:00"), [(d28("13:30"), (900, 4900), "firing")], h=330); at("u39", d28("15:00"), state="line")
+route("u39", d28("07:00"), [(d28("14:03"), (900, 4900), "firing")], h=330); at("u39", d28("15:00"), state="line")
 route("u47", d28("07:00"), [(d28("10:00"), (3800, 5700)), (d28("12:00"), (3600, 6300))], h=340)
 route("u58", d28("07:00"), [(d28("12:00"), (1600, 4000))], moving="column", h=330)
 route("u59", d28("07:00"), [(d28("12:00"), (2600, 4800))], moving="column", h=340)
@@ -613,9 +615,9 @@ for id, x, dest in (("ir111", -10500, (-10500, 5400)), ("ir169", -9000, (-9200, 
 # ---- 29 September: Exermont taken at dawn and given up; the 79th "regardless of cost"; the 35th back to Baulny ----
 FRONT_35 = {"u137": on_frac(L30, 0.25), "u139": on_frac(L30, 0.75)}
 FRONT_35["u138"], FRONT_35["u140"] = off(FRONT_35["u137"], 700, -100), off(FRONT_35["u139"], 700, 0)
-route("u140", d29("06:25"), [(d29("08:00"), (-10000, 3300))], h=345); fire("u140", d29("11:00"), d29("11:30"), after="retreat")
-route("u140", d29("11:30"), [(d29("13:30"), (-9900, 2000))], moving="retreat", h=345)
-route("u139", d29("06:25"), [(d29("08:00"), (-9500, 3500))], h=345); fire("u139", d29("11:00"), d29("12:00"), after="retreat")
+route("u140", d29("06:25"), [(d29("06:48"), (-10000, 3300))], h=345); fire("u140", d29("11:00"), d29("11:25"), after="retreat")
+route("u140", d29("11:25"), [(d29("13:30"), (-9900, 2000))], moving="retreat", h=345)
+route("u139", d29("06:25"), [(d29("06:48"), (-9500, 3500))], h=345); fire("u139", d29("11:00"), d29("12:00"), after="retreat")
 route("u139", d29("12:00"), [(d29("13:30"), (-9400, 2300))], moving="retreat", h=345)
 for id in FRONT_35: route(id, d29("17:00"), [(d29("19:00"), FRONT_35[id])], moving="retreat", h=300)
 for id, dest in (("gd5_3fg", (-10700, 4500)), ("gd5_3gg", (-9600, 4700))):
@@ -624,7 +626,7 @@ for id, hit, after_ in (("gd5_3fg", (-10300, 3400), (-10400, 2500)), ("gd5_3gg",
                         ("ir111", (-11000, 3000), (-11000, 2600)), ("ir169", (-9100, 4100), (-9200, 3200))):
     route(id, d29("11:00"), [(d29("12:30"), hit, "firing")], moving="charge", h=170); at(id, d29("13:00"), state="line")
     route(id, d29("17:30"), [(d29("19:30"), after_)], h=150)
-for t0, t1, t2 in (("11:30", "12:00", "12:40"), ("13:00", "13:30", "14:10")):  # two German attacks at Apremont beaten off
+for t0, t1, t2 in (("11:30", "11:50", "12:10"), ("12:15", "12:35", "12:55")):  # two German attacks at Apremont beaten off
     route("lw_c", d29(t0), [(d29(t1), (-11000, 1000), "firing")], moving="charge", h=170)
     route("lw_c", d29(t1), [(d29(t2), (-11200, 1900))], moving="retreat", h=170)
 fire("u110", d29("11:30"), d29("14:30"))
@@ -667,10 +669,10 @@ def relieve(new, old, t_appear, start, via, t_out, div):  # the new regiment 300
     walk(old, t_out, SOUTH[div])
     if KEYS[old][-1]["t"] < END: hide(old, plus(KEYS[old][-1]["t"], 1))
 for k, (new, old) in enumerate((("u3_4", "u313_1"), ("u3_7", "u315"), ("u3_30", "u316"), ("u3_38", "u314"))):
-    relieve(new, old, d30(f"0{6 + k // 2}:{30 * (k % 2):02d}"), P['malancourt'], [P['montfaucon']], d30(f"12:{15 * k:02d}"), "79")
-for k, old in enumerate(("u313_2", "u313_3")): walk(old, d30(f"13:{15 * k:02d}"), SOUTH["79"]); hide(old, plus(KEYS[old][-1]["t"], 1))
+    relieve(new, old, d30(f"0{6 + k // 2}:{30 * (k % 2):02d}"), P['malancourt'], [P['montfaucon']], d30(f"12:{10 + 10 * k:02d}"), "79")
+for k, old in enumerate(("u313_2", "u313_3")): walk(old, plus(d30("12:50"), 10 * k), SOUTH["79"]); hide(old, plus(KEYS[old][-1]["t"], 1))
 for k, (new, old) in enumerate((("u125", "u145"), ("u126", "u146"), ("u127", "u147"), ("u128", "u148"))):
-    relieve(new, old, d30(f"0{7 + k // 2}:{30 * (k % 2):02d}"), (-4400, -1700), [P['epinonville']], d30(f"12:{15 * k:02d}"), "37")
+    relieve(new, old, d30(f"0{7 + k // 2}:{30 * (k % 2):02d}"), (-4400, -1700), [P['epinonville']], plus(d30("13:30"), 10 * k), "37")
 
 # ---- 1 October: the 1st Division in at three; the 35th marches out ----
 for k, (new, old) in enumerate((("u1_16", "u137"), ("u1_18", "u139"), ("u1_26", "u138"), ("u1_28", "u140"))):
@@ -685,7 +687,7 @@ smoke(P['nantillois'], d28("07:00"), d28("10:50"))
 smoke(DER['bois_ogons'], d28("14:00"), d28("19:00"))
 smoke(P['exermont'], d29("05:30"), d29("12:00"))
 FOG, RAIN = "rgba(222,225,230,0.45)", "rgba(150,158,170,0.24)"
-TINTS = [dict(color=FOG, **{"from": d26("05:00"), "until": d26("10:00")}), dict(color=RAIN, **{"from": d27("05:30"), "until": d27("08:00")}),
+TINTS = [dict(color=FOG, **{"from": d26("05:00"), "until": d26("10:02")}), dict(color=RAIN, **{"from": d27("05:30"), "until": d27("08:00")}),
          dict(color=RAIN, **{"from": d28("18:00"), "until": d29("06:00")})]
 
 # ---- losses, keyed to the note's figures: the 35th to about a half by the 30th; the 79th's leading regiments to two-thirds
@@ -804,29 +806,29 @@ FRONT26 = ((0, -4000), 24000)  # the first day's whole front, the jump-off line 
 CHAPTERS = [
     (d25("23:30"), "The heavy guns", "Wednesday 25 September 1918. Pershing's First Army has nine divisions on a front of about 30 km between the Argonne forest and the Meuse, five of them new to battle; eight are on this map, and the 77th is off it to the west, in the forest. At 11.30 the heavy corps and army artillery opens, half an hour before D day. The 79th's field order, issued at 1.30 that afternoon, gave neither D day nor H hour, and its two leading regiments marched for the line at seven.", *FRONT26, 300, "11.30 p.m."),
     (d26("02:30"), "2,711 guns", "At 2.30 a.m. 2,711 guns open three hours of preparatory fire. In Truman's words, 'the sky was red from one end to the other'. Behind the German front lie four belts of works, 15 to 24 km deep; the third, the Kriemhilde Stellung, runs along the top of this map, and the plan is to break through it, 16 km, on the first day. Montfaucon's butte, about 336 m, is the German observatory over the whole sector. At two the 79th began relieving the 129th Infantry's outpost battalion.", *FRONT26, 120, "2.30 a.m."),
-    (d26("05:30"), "H hour", "H hour all along the front at 5.30, an hour before sunrise, in fog. In front of the 79th the barrage moves north in 100-metre bounds every four minutes; in front of the 91st, 100 yards every five. On the left the 35th's 137th goes round the west of the Butte de Vauquois, mine-cratered since 1915, and the 138th round the east, while G Company of the 139th mops up the hill. On the right the 33d crosses the Forges brook, 'a spongy shell-torn morass', on boards, and the 4th advances by compass. The army has 419 tanks and 840 aircraft.", *FRONT26, 120, "5.30 a.m."),
-    (d26("08:30"), "Vauquois", "'Impossible to find line,' the 35th reports at 8.15. At 8.30 it reaches the German main line on Vauquois Hill. Its first prisoners are men of the 2nd Landwehr Division and the 15th Landsturm. Traub had relieved all his infantry regimental and brigade commanders five days before. Patton's 1st U.S. Tank Brigade, 127 American-crewed Renaults and 28 French-crewed Schneiders, is with the division, the 344th Tank Battalion spread along its front.", (-5600, -5800), 2500, 30, "8.30 a.m."),
+    (d26("05:23"), "H hour", "H hour all along the front at 5.30, an hour before sunrise, in fog. In front of the 79th the barrage moves north in 100-metre bounds every four minutes; in front of the 91st, 100 yards every five. On the left the 35th's 137th goes round the west of the Butte de Vauquois, mine-cratered since 1915, and the 138th round the east, while G Company of the 139th mops up the hill. On the right the 33d crosses the Forges brook, 'a spongy shell-torn morass', on boards, and the 4th advances by compass. The army has 419 tanks and 840 aircraft.", *FRONT26, 120, "5.30 a.m."),
+    (d26("08:29"), "Vauquois", "'Impossible to find line,' the 35th reports at 8.15. At 8.30 it reaches the German main line on Vauquois Hill. Its first prisoners are men of the 2nd Landwehr Division and the 15th Landsturm. Traub had relieved all his infantry regimental and brigade commanders five days before. Patton's 1st U.S. Tank Brigade, 127 American-crewed Renaults and 28 French-crewed Schneiders, is with the division, the 344th Tank Battalion spread along its front.", (-5600, -5800), 2500, 30, "8.30 a.m."),
     (d26("09:00"), "The Golfe de Malancourt", "About nine the 313th's front runs into the Golfe de Malancourt, about 3 km beyond the first German line, and is held there nearly five hours. The 79th attacks with Nicholson's 157th Brigade, the 313th on the left and the 314th on the right, two battalions abreast in each, and Noble's 158th Brigade about 1,000 m behind. The 314th has taken Malancourt early. The division's objectives are Malancourt, Montfaucon and Nantillois.", (1600, -3300), 2500, 30, "about 9 a.m."),
     (d26("09:30"), "Past Montfaucon in the fog", "At 9.30 the 4th's barrage pauses thirty minutes at the German intermediate position south of Cuisy, and the 47th's 3rd Battalion passes through its 2nd. The 39th's 3rd Battalion clears Cuisy and takes twelve German 77s there. The 39th's 1st Battalion, lost in the fog, fights round Montfaucon's east slope until 3 p.m. and takes more than 100 prisoners. Montfaucon lies across the corps boundary, in the 79th's zone.", (2800, -200), 3000, 30, "9.30 a.m."),
     (d26("10:00"), "The fog lifts", "About ten the fog lifts. The 4th takes an undamaged battery near Septsarges, the 80th is near the Bois de Sachet, and the 33d near Drillancourt; the 33d has a line along the Meuse before noon. Across the river, German guns on the heights of the east bank fire into III Corps' flank, as they will all week. The 7th Reserve Division opposite III Corps was 'swamped on the opening attack without offering any considerable resistance'.", *WHOLE, 120, "about 10 a.m."),
     (d26("11:00"), "Out of the Bois de Montfaucon", "About eleven the 37th comes out of the Bois de Montfaucon, south of the butte. On its left the 91st took La Neuve Grange in the morning and is held there by machine guns until about noon; Brig. Gen. Foltz of its 182nd Brigade was relieved about nine by Col. H. C. Jewett. Facing the 79th is the German 117th Division, about 3,300 men, second class and still recovering from Amiens.", (-1500, -2800), 3000, 120, "about 11 a.m."),
-    (d26("12:30"), "The corps objective", "At 12.30 the 4th's 7th Brigade is on the corps objective, an east-west line through Nantillois, with about 1,700 prisoners and more than 40 guns. On the 26th the line goes forward about 5 miles either side of Montfaucon. In the Aire valley the 28th took part of Varennes about noon, and Vauquois Hill is cleared with tanks at 12.30.", (2500, 2500), 5000, 120, "12.30 p.m."),
+    (d26("12:24"), "The corps objective", "At 12.30 the 4th's 7th Brigade is on the corps objective, an east-west line through Nantillois, with about 1,700 prisoners and more than 40 guns. On the 26th the line goes forward about 5 miles either side of Montfaucon. In the Aire valley the 28th took part of Varennes about noon, and Vauquois Hill is cleared with tanks at 12.30.", (2500, 2500), 5000, 120, "12.30 p.m."),
     (d26("14:00"), "Hines asks to cross", "About two Hines asks III Corps to let the 4th cross into the 79th's sector and take the 117th Division in the flank by Nantillois. At 3.30 the corps orders only 'strong patrols to the west'. By eight the 8th Brigade will be in place for a dawn attack west, and shortly after midnight the corps will cancel it. At 2.50 V Corps' Cameron 'desires attack pushed'; the message reaches Nicholson at 5.35.", (900, 1500), 3000, 30, "about 2 p.m."),
     (d26("14:38"), "Cheppy", "At 2.38 Traub's message puts the right of the 138th beyond Cheppy, where its M Company has about 300 prisoners. Maj. Sauerwein of its 1st Battalion was killed near Cheppy at 9.45, and near Cheppy that day Patton is wounded organising an attack on machine-gun nests. At 3.30 the 35th renews its attack from Cheppy. The 1st Tank Brigade loses more than a third of its strength on the first day.", (-5800, -3700), 2500, 120, "2.38 p.m."),
-    (d26("18:00"), "The 313th and the tanks", "At six the 313th makes its last attack of the day on Montfaucon, down the valley slope with French light tanks, under heavy machine-gun fire. It is given up at dark: the tanks withdraw, and the regiment goes back to the Bois de Cuisy. Maj. Israel Putnam of its 1st Battalion is killed. The 314th, about a kilometre north of Malancourt, digs in in a former German trench. At 5.30 the 4th resumed without artillery and was stopped at dark.", (1200, -500), 3500, 30, "6 p.m."),
+    (d26("17:59"), "The 313th and the tanks", "At six the 313th makes its last attack of the day on Montfaucon, down the valley slope with French light tanks, under heavy machine-gun fire. It is given up at dark: the tanks withdraw, and the regiment goes back to the Bois de Cuisy. Maj. Israel Putnam of its 1st Battalion is killed. The 314th, about a kilometre north of Malancourt, digs in in a former German trench. At 5.30 the 4th resumed without artillery and was stopped at dark.", (1200, -500), 3500, 30, "6 p.m."),
     (d26("18:30"), "Night", "Sunset is at 6.31. The 91st has gained 8 km; it entered Épinonville and has fallen back to the ravine south of it, its command post at the Very crossroads. The 35th's 140th is on the high ground south of Very with no casualties, and the 139th digs in, Maj. Stepp killed; the division is short of Charpentry. In the Argonne the 77th has gone less than 2 km. The German first position is in American hands. Overnight the 80th reaches the Meuse on its right, and the German 37th Division arrives opposite the 79th, unknown to the Americans.", *WHOLE, 300, "dusk"),
-    (d27("07:00"), "Montfaucon", "Friday: a rainstorm at dawn. The 314th went forward at four in darkness, fired on from both flanks, and its 3rd Battalion carried the strongpoint in front at dawn. The guns open on Montfaucon's south slope at six. At seven the 313th leaves the Bois de Cuisy down into the valley. At eleven its 2nd Battalion enters Montfaucon from the west and its 1st and 3rd from the east, and at 11.45 'the conquest is completed'. Sweezey's 'Took town of Montfaucon' reaches division at 1.30. Both leading battalions of the 316th are in the town by one.", (200, 0), 3000, 120, "7 a.m."),
+    (d27("07:00"), "Montfaucon", "Friday: a rainstorm at dawn. The 314th went forward at four in darkness, fired on from both flanks, and its 3rd Battalion carried the strongpoint in front at dawn. The guns open on Montfaucon's south slope at six. At seven the 313th leaves the Bois de Cuisy down into the valley. At eleven its 2nd Battalion enters Montfaucon from the west and its 1st and 3rd from the east, and at 11.45 'the conquest is completed'. Sweezey's 'Took town of Montfaucon' reaches division at 1.30. Both leading battalions of the 316th are in the town by one.", (200, 0), 3000, 300, "7 a.m."),
     (d27("15:30"), "The Bois de Beuge", "Word comes at 1.30 and 2.25 of a German counter-attack from Cierges; it never comes. The guns fire on the Bois de Beuge from 2.30 to 3, and the 313th's attack at 3.30 is halted in the open fields north of Montfaucon; at dusk it stops a kilometre north of the town. On the right the 4th's 39th, going down the north slope of Hill 266, broke at about 9.45 under fire from the Bois des Ogons, the Bois de Fays and Nantillois, and fell back to the Bois de Septsarges, Lt. Col. William E. Holliday killed. This afternoon the 58th moves from Cuisy to Septsarges to guard the division's left.", (-300, 2200), 3500, 60, "3.30 p.m."),
-    (d27("16:30"), "Éclisfontaine and Ivoiry", "At 4.30 the 91st's 364th takes Éclisfontaine and Les Bouleaux Bois, then withdraws south of the Éclisfontaine-Varennes road before an army barrage. This afternoon the 37th takes Ivoiry and gives it up. By the morning three full German divisions and part of a fourth were on their way. The 5th Bavarian Reserve, pushed forward to steady the 117th and the 7th Reserve, is engaged at Dannevoux, where the 80th takes the Bois de Dannevoux.", (-4300, 1300), 3500, 60, "4.30 p.m."),
-    (d27("17:30"), "Charpentry and Baulny", "At 4.30 a message from Pershing reached Traub: 'He expects the Division to move forward now.' At 5.30 the 35th attacks, and the 139th takes Charpentry and then Baulny, Capt. Haftle's 3rd Battalion going into Baulny soon after dark. Its commander, Lt. Col. Ristine, is cut off past Charpentry, hides the next day and gets back. Early this morning the 28th took Montblainville across the Aire, and the German 5th Guard Division, Einem's reserve, came into line near Montblainville.", (-8300, -900), 3500, 120, "5.30 p.m."),
-    (d28("07:00"), "Nantillois", "Saturday. Relief orders reached the 313th at two, and the 158th Brigade passes through. The 79th's H hour is seven; the 315th attacks without a covering barrage at 7.30, and at 10.50 its leading battalions enter Nantillois, L Company taking a battery of six 77s at its edge. Maj. J. Baird Atwood of the 316th reports at 8.51 that he is entering the Bois de Beuge, and is killed at nine; from the wood comes 'For God's sake get artillery or we'll be annihilated.' By 10.15 the 316th has lost 17 officers and 250 men. About one the 315th halts on Hill 274. The 4th attacks at seven with full artillery support.", (-200, 2900), 3500, 120, "7 a.m."),
+    (d27("16:26"), "Éclisfontaine and Ivoiry", "At 4.30 the 91st's 364th takes Éclisfontaine and Les Bouleaux Bois, then withdraws south of the Éclisfontaine-Varennes road before an army barrage. This afternoon the 37th takes Ivoiry and gives it up. By the morning three full German divisions and part of a fourth were on their way. The 5th Bavarian Reserve, pushed forward to steady the 117th and the 7th Reserve, is engaged at Dannevoux, where the 80th takes the Bois de Dannevoux.", (-4300, 1300), 3500, 60, "4.30 p.m."),
+    (d27("17:13"), "Charpentry and Baulny", "At 4.30 a message from Pershing reached Traub: 'He expects the Division to move forward now.' At 5.30 the 35th attacks, and the 139th takes Charpentry and then Baulny, Capt. Haftle's 3rd Battalion going into Baulny soon after dark. Its commander, Lt. Col. Ristine, is cut off past Charpentry, hides the next day and gets back. Early this morning the 28th took Montblainville across the Aire, and the German 5th Guard Division, Einem's reserve, came into line near Montblainville.", (-8300, -900), 3500, 120, "5.30 p.m."),
+    (d28("07:20"), "Nantillois", "Saturday. Relief orders reached the 313th at two, and the 158th Brigade passes through. The 79th's H hour is seven; the 315th attacks without a covering barrage at 7.30, and at 10.50 its leading battalions enter Nantillois, L Company taking a battery of six 77s at its edge. Maj. J. Baird Atwood of the 316th reports at 8.51 that he is entering the Bois de Beuge, and is killed at nine; from the wood comes 'For God's sake get artillery or we'll be annihilated.' By 10.15 the 316th has lost 17 officers and 250 men. About one the 315th halts on Hill 274. The 4th attacks at seven with full artillery support.", (-200, 2900), 3500, 120, "7 a.m."),
     (d28("11:30"), "Ahead of the army objective", "At 11.30 Traub reports to corps: 'Our line is now approximately in through EXERMONT ahead of American army objective.' Delaplane's 140th went forward at 5.30 to cover the left, the 137th and 139th attacked at 6.30, and the tanks came back at 9.45; the 140th went forward with them and lost heavily. At 12.30 Lt. Breese of the 137th reports the Germans 'counter-attacking South', and at 3.05 the line in the Bois de Montrebeau reports artillery causing severe losses. On the left the 28th takes Apremont.", (-9300, 1500), 4000, 120, "11.30 a.m."),
     (d28("14:00"), "The Bois des Ogons", "About two the 39th is stopped at the south edge of the Bois des Ogons, its Col. Bolles wounded; this morning the 47th fought its way to the north edge of the Bois de Brieulles. On the left the 91st's 361st went through Épinonville to Les Épinettes and the Bois de Cierges, and the 182nd Brigade took Sérieux Farm by noon. At six the 315th makes a second assault on the Bois des Ogons and Madeleine Farm, and a cold rain starts; the 79th's line is half a kilometre north of Nantillois. At eleven V Corps orders a seven o'clock advance 'regardless of cost'.", (900, 5300), 6000, 120, "about 2 p.m."),
-    (d29("05:30"), "Exermont", "Sunday. The 35th's attack on Exermont: 'the barrage did not come'. Maj. Kalloch goes at 5.34 with about 125 men to the ravine west of Exermont and is back about eight. At 6.25 the 140th advances, and Lt. Sheahan's 140th scouts and Maj. Rieger's battalion of the 139th take Exermont and dig in beyond it.", (-9700, 2900), 3000, 60, "5.30 a.m."),
-    (d29("07:00"), "Regardless of cost", "At seven the 79th attacks, the 315th from Hill 274 toward Madeleine Farm and the Bois de Cunel and the 316th toward the Bois des Ogons. At 9.15 Kuhn asks the 4th to advance on his right, and at 12.45 he tells Knowles to 'hold at all costs' in front of Nantillois. The 91st's 362nd goes through the Bois de Cierges toward Gesnes and is driven back; the 361st takes Grange aux Bois Farm. At five the 4th's 8th Brigade, with the 80th's 318th, passed through the 7th; fire from the Bois de Fays, the Bois des Ogons and across the Meuse stopped it holding the Bois de Fays. By the 29th six fresh German divisions are in the line.", (-1000, 5000), 10000, 120, "7 a.m."),
-    (d29("11:00"), "The counter-attack", "About eleven the 5th Guard and 52nd Divisions counter-attack, and Traub orders Exermont given up: the division 'cannot advance beyond crest south of EXERMONT'. At noon the 110th Engineers' line of resistance is ordered and Rieger withdraws past Exermont; at Apremont the 28th beats off two German attacks. At dusk the 35th's infantry falls back to the Baulny ridge behind the engineers, who 'never went back a foot'. In the centre the 313th has passed through the 316th by 12.30, and falls back to the Bois de Beuge at four, and by 2.45 some of the 315th's companies are at 50 per cent.", (-9600, 2200), 4500, 120, "about 11 a.m."),
+    (d29("06:20"), "Exermont", "Sunday. The 35th's attack on Exermont: 'the barrage did not come'. Maj. Kalloch goes at 5.34 with about 125 men to the ravine west of Exermont and is back about eight. At 6.25 the 140th advances, and Lt. Sheahan's 140th scouts and Maj. Rieger's battalion of the 139th take Exermont and dig in beyond it.", (-9700, 2900), 3000, 60, "6.25 a.m."),
+    (d29("06:57"), "Regardless of cost", "At seven the 79th attacks, the 315th from Hill 274 toward Madeleine Farm and the Bois de Cunel and the 316th toward the Bois des Ogons. At 9.15 Kuhn asks the 4th to advance on his right, and at 12.45 he tells Knowles to 'hold at all costs' in front of Nantillois. The 91st's 362nd goes through the Bois de Cierges toward Gesnes and is driven back; the 361st takes Grange aux Bois Farm. At five the 4th's 8th Brigade, with the 80th's 318th, passed through the 7th; fire from the Bois de Fays, the Bois des Ogons and across the Meuse stopped it holding the Bois de Fays. By the 29th six fresh German divisions are in the line.", (-1000, 5000), 10000, 120, "7 a.m."),
+    (d29("10:56"), "The counter-attack", "About eleven the 5th Guard and 52nd Divisions counter-attack, and Traub orders Exermont given up: the division 'cannot advance beyond crest south of EXERMONT'. At noon the 110th Engineers' line of resistance is ordered and Rieger withdraws past Exermont; at Apremont the 28th beats off two German attacks. At dusk the 35th's infantry falls back to the Baulny ridge behind the engineers, who 'never went back a foot'. In the centre the 313th has passed through the 316th by 12.30, and falls back to the Bois de Beuge at four, and by 2.45 some of the 315th's companies are at 50 per cent.", (-9600, 2200), 4500, 120, "about 11 a.m."),
     (d30("12:00"), "The reliefs", "Monday. At nine the Germans counter-attacked the 35th out of the Bois de Montrebeau, and three attacks are beaten off during the day. The 3d Division relieves the 79th along the Cierges-Nantillois road, and the 32d relieves the 37th about the same time. At nightfall relief orders reach the 35th.", (-2500, 1500), 18000, 300, None),
-    (d1("03:00"), "The 1st Division comes in", "Tuesday. 'At 3 o'clock on the morning of Oct. 1, the First Division came in for the relief.' The 35th sent about 14,000 rifles onto the field. Kenamore counts 8,023 casualties for the operation, 960 killed, 6,894 wounded and 169 captured, and gives approximately 7,000 elsewhere.", (-8600, 0), 3500, 120, "3 a.m."),
+    (d1("02:53"), "The 1st Division comes in", "Tuesday. 'At 3 o'clock on the morning of Oct. 1, the First Division came in for the relief.' The 35th sent about 14,000 rifles onto the field. Kenamore counts 8,023 casualties for the operation, 960 killed, 6,894 wounded and 169 captured, and gives approximately 7,000 elsewhere.", (-8600, 0), 3500, 120, "3 a.m."),
     (d1("05:00"), "The count", "Pershing halts to regroup. The plan was 16 km on the first day; by the 29th the gain was more than 6 miles. American casualties to this time are over 23,000. The offensive resumes on 4 October and ends on 11 November, with 122,063 American casualties, 26,277 of them killed. On 1 October the line stands 1 to 2 km short of the Kriemhilde Stellung, where the Meuse-Argonne American Cemetery now lies.", (0, 3000), 20000, 60, None),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in the prose of a
@@ -867,8 +869,61 @@ NARRATION = {
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief title that is not a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# great-war take that stands in for it until Dave auditions it. The first line is read while the clock waits at the
+# battle's start, so its cue is a sound only.
+# Hours moved to the narrator's order, all reconstructed (see "What is reconstructed" in sources: positions after the
+# first position, and the hours of the reliefs): the 313th at the Golfe 9.03, not 9; the 37th out of the wood 11.04; the
+# tanks at Vauquois 8.45; the fog gone 10.02; the 313th halted in the fields north of Montfaucon at 3.36 and on at five;
+# the 364th back from Éclisfontaine at 4.36 and the 37th at Ivoiry 4.40 to 4.44, not 3.30 to 4.30; the 139th closed up
+# by 4.30 and in Charpentry at 5.37, not 6.30; the 39th stopped at the Bois des Ogons at 2.03, not 1.30; Exermont taken by
+# 6.48, not 8; the 140th back from it at 11.25, not 11.30; the attacks at Apremont 11.30 to 12.55, not 11.30 to 2.10;
+# the reliefs of the 30th from 12.10 and 1.30, not noon. Eleven chapter starts moved up to 50 minutes so the hour a line
+# opens with falls on its words; their `when` stays, but Exermont's, now 6.25, the 140th's recorded advance. Montfaucon
+# plays at 300, not 120: four recorded hours, seven to eleven, pass in ten seconds of speech.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+ARRIVED = lambda id, after: next(k["t"] for k in KEYS[id] if k.get("state") == "line" and sec(k["t"]) >= sec(after))  # the reinforcements' arrival
+CUES = {
+    "The heavy guns": [cue("the heavy guns opened", sound="the heavy corps and army guns opening, far off", take="heavy-2")],
+    "2,711 guns": [cue("guns began three hours", sound="two thousand seven hundred guns in the preparation", take="gun-3")],
+    "H hour": [cue("the infantry went over", d26("05:30"), "u314", "line"), cue("went round the Butte de Vauquois", d26("05:39"), "u137", "line"),
+               cue("advanced by compass", d26("05:52"), "u39", "line")],
+    "Vauquois": [cue("reached the German main line", d26("08:30"), "u138", "firing"), cue("went forward with the division", d26("08:40"), "t344_1", "line")],
+    "The Golfe de Malancourt": [cue("ran into the Golfe de Malancourt", d26("09:03"), "u313_1", "firing")],
+    "The fog lifts": [cue("fired into the Third Corps' flank", sound="German guns firing from the heights across the Meuse", take="field-2")],
+    "Out of the Bois de Montfaucon": [cue("came out of the Bois de Montfaucon", d26("11:04"), "u145", "line")],
+    "The corps objective": [cue("on the corps objective", d26("12:30"), "u39", "line")],
+    "Cheppy": [cue("took about three hundred prisoners", d26("14:43"), "u138", "firing"),
+               cue("attack on machine-gun nests", d26("14:55"), "t344_1", "firing", sound="German machine guns in their nests", take="mg-2")],
+    "The 313th and the tanks": [cue("made its last attack", d26("18:00"), "u313_1", "charge"), cue("with French light tanks", d26("18:02"), "tfr79_1", "line"),
+                                cue("under heavy machine-gun fire", d26("18:03"), "rir11", "firing", sound="heavy German machine-gun fire", take="mg-3")],
+    "Night": [cue("arrived opposite the Seventy-ninth", ARRIVED("ir150", d26("20:00")), "ir150", "line")],
+    "Montfaucon": [cue("fired on from both flanks", sound="machine guns firing into a column from both flanks, in the dark", take="mg-8"),
+                   cue("from the west", d27("11:00"), "u313_2", "charge"), cue("and from the east", d27("11:04"), "u313_1", "charge"),
+                   cue("the conquest was completed", d27("11:45"), "u313_2", "firing")],
+    "The Bois de Beuge": [cue("halted in the open fields", d27("15:36"), "u313_2", "firing")],
+    "Éclisfontaine and Ivoiry": [cue("took Éclisfontaine", d27("16:30"), "u364", "firing"), cue("withdrew", d27("16:36"), "u364", "retreat"),
+                                 cue("took Ivoiry", d27("16:40"), "u145", "firing"), cue("gave it up", d27("16:44"), "u145", "retreat")],
+    "Charpentry and Baulny": [cue("attacked", d27("17:30"), "u139", "line"), cue("took Charpentry", d27("17:37"), "u139", "line")],
+    "Nantillois": [cue("attacked without a covering barrage", d28("07:30"), "u315", "line"), cue("came the message", d28("08:51"), "u316", "firing")],
+    "Ahead of the army objective": [cue("losing severely to artillery", sound="German shells bursting in the wood", take="heavy-1")],
+    "The Bois des Ogons": [cue("was stopped at the edge", d28("14:03"), "u39", "firing")],
+    "Exermont": [cue("attacked Exermont", d29("06:25"), "u140", "line"), cue("took Exermont", d29("06:44"), "u139", "line"),
+                 cue("dug in beyond it", d29("06:48"), "u140", "line")],
+    "Regardless of cost": [cue("attacked toward the Bois des Ogons", d29("07:00"), "u315", "charge")],
+    "The counter-attack": [cue("counter-attacked the Thirty-fifth", d29("11:00"), "gd5_3fg", "charge"), cue("given up", d29("11:25"), "u140", "retreat"),
+                           cue("beat off two German attacks", d29("12:35"), "lw_c", "retreat")],
+    "The reliefs": [cue("began to relieve", d30("12:10"), "u313_1", "column"), cue("Third relieved the Seventy-ninth", d30("13:00"), "u313_3", "column"),
+                    cue("Thirty-second the Thirty-seventh", d30("13:30"), "u145", "column")],
+    "The 1st Division comes in": [cue("came in to relieve", d1("03:00"), "u1_16", "line")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
-               at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+               at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

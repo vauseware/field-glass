@@ -36659,18 +36659,24 @@
      "strength": 3954
     },
     {
-     "t": "10:15",
+     "t": "10:12:30",
      "x": -3125,
      "y": -5275,
      "h": 88,
-     "strength": 3877
+     "strength": 3885
+    },
+    {
+     "t": "10:35",
+     "x": -2450,
+     "y": -5250,
+     "h": 105,
+     "state": "line",
+     "strength": 3815
     },
     {
      "t": "10:40",
      "x": -2450,
      "y": -5250,
-     "h": 105,
-     "state": "line",
      "strength": 3800
     },
     {
@@ -37704,11 +37710,17 @@
      "strength": 3785
     },
     {
-     "t": "16:45",
+     "t": "16:40",
      "x": -50,
      "y": -6350,
      "h": 120,
      "state": "line",
+     "strength": 3762
+    },
+    {
+     "t": "16:45",
+     "x": -50,
+     "y": -6350,
      "strength": 3750
     },
     {
@@ -41428,18 +41440,18 @@
      "x": 4650,
      "y": 1450,
      "h": 99,
-     "state": "charge",
+     "state": "column",
      "strength": 500
     },
     {
-     "t": "10:10",
+     "t": "10:20",
      "x": 5275,
      "y": 1350,
      "h": 99,
      "strength": 500
     },
     {
-     "t": "10:20",
+     "t": "10:40",
      "x": 5900,
      "y": 1250,
      "h": 135,
@@ -41447,66 +41459,66 @@
      "strength": 500
     },
     {
-     "t": "10:35",
+     "t": "10:55",
      "x": 6300,
      "y": 850,
      "h": 78,
      "state": "charge",
-     "strength": 489
+     "strength": 487
     },
     {
-     "t": "10:50",
+     "t": "11:08",
      "x": 7250,
      "y": 1050,
      "h": 137,
      "state": "charge",
-     "strength": 478
+     "strength": 475
     },
     {
-     "t": "11:05",
+     "t": "11:20",
      "x": 7900,
      "y": 350,
      "h": 215,
      "state": "charge",
-     "strength": 467
+     "strength": 464
     },
     {
-     "t": "11:15",
+     "t": "11:28",
      "x": 7450,
      "y": -300,
      "h": 270,
      "state": "firing",
-     "strength": 460
+     "strength": 457
     },
     {
-     "t": "11:24",
+     "t": "11:34",
      "x": 7450,
      "y": -300,
-     "strength": 454
+     "strength": 452
     },
     {
-     "t": "11:25",
+     "t": "11:35",
      "x": 7450,
      "y": -300,
      "state": "retreat",
      "h": 293,
-     "strength": 453
+     "strength": 451
     },
     {
-     "t": "11:35",
+     "t": "11:42:30",
      "x": 6550,
      "y": 75,
      "h": 293,
-     "strength": 446
-    },
-    {
-     "t": "11:40",
-     "x": 6100,
-     "y": 262,
-     "strength": 442
+     "strength": 444
     },
     {
      "t": "11:45",
+     "x": 6250,
+     "y": 200,
+     "strength": 442
+    },
+    {
+     "t": "11:50",
      "x": 5650,
      "y": 450,
      "h": 90,
@@ -42181,22 +42193,22 @@
     },
     {
      "t": "09:55",
-     "x": -3472,
-     "y": -5347,
+     "x": -3457,
+     "y": -5346,
      "h": 88,
      "state": "line",
      "strength": 3
     },
     {
      "t": "10:05",
-     "x": -3202,
-     "y": -5337,
+     "x": -3157,
+     "y": -5335,
      "h": 88,
      "state": "line",
      "strength": 3
     },
     {
-     "t": "10:15",
+     "t": "10:12:30",
      "x": -2932,
      "y": -5327,
      "h": 88,
@@ -42204,19 +42216,33 @@
      "strength": 3
     },
     {
+     "t": "10:15",
+     "x": -2857,
+     "y": -5324,
+     "h": 88,
+     "state": "line",
+     "strength": 3
+    },
+    {
      "t": "10:25",
-     "x": -2662,
-     "y": -5317,
+     "x": -2557,
+     "y": -5313,
      "h": 88,
      "state": "line",
      "strength": 2
     },
     {
      "t": "10:35",
-     "x": -2392,
-     "y": -5307,
-     "h": 88,
+     "x": -2257,
+     "y": -5302,
+     "h": 105,
      "state": "line",
+     "strength": 2
+    },
+    {
+     "t": "10:39",
+     "x": -2257,
+     "y": -5302,
      "strength": 2
     },
     {
@@ -42276,12 +42302,6 @@
      "y": -3095,
      "h": 121,
      "state": "column",
-     "strength": 14
-    },
-    {
-     "t": "04:23",
-     "x": -7712,
-     "y": -3184,
      "strength": 14
     },
     {
@@ -42722,22 +42742,22 @@
     },
     {
      "t": "09:55",
-     "x": -3601,
-     "y": -5830,
+     "x": -3586,
+     "y": -5829,
      "h": 88,
      "state": "line",
      "strength": 4
     },
     {
      "t": "10:05",
-     "x": -3331,
-     "y": -5820,
+     "x": -3286,
+     "y": -5818,
      "h": 88,
      "state": "line",
      "strength": 4
     },
     {
-     "t": "10:15",
+     "t": "10:12:30",
      "x": -3061,
      "y": -5810,
      "h": 88,
@@ -42745,19 +42765,33 @@
      "strength": 4
     },
     {
+     "t": "10:15",
+     "x": -2986,
+     "y": -5807,
+     "h": 88,
+     "state": "line",
+     "strength": 4
+    },
+    {
      "t": "10:25",
-     "x": -2791,
-     "y": -5800,
+     "x": -2686,
+     "y": -5796,
      "h": 88,
      "state": "line",
      "strength": 3
     },
     {
      "t": "10:35",
-     "x": -2521,
-     "y": -5790,
-     "h": 88,
+     "x": -2386,
+     "y": -5785,
+     "h": 105,
      "state": "line",
+     "strength": 3
+    },
+    {
+     "t": "10:39",
+     "x": -2386,
+     "y": -5785,
      "strength": 3
     },
     {
@@ -43188,22 +43222,22 @@
     },
     {
      "t": "09:55",
-     "x": -3343,
-     "y": -4864,
+     "x": -3328,
+     "y": -4863,
      "h": 88,
      "state": "line",
      "strength": 5
     },
     {
      "t": "10:05",
-     "x": -3073,
-     "y": -4854,
+     "x": -3028,
+     "y": -4852,
      "h": 88,
      "state": "line",
      "strength": 4
     },
     {
-     "t": "10:15",
+     "t": "10:12:30",
      "x": -2803,
      "y": -4844,
      "h": 88,
@@ -43211,19 +43245,33 @@
      "strength": 4
     },
     {
+     "t": "10:15",
+     "x": -2728,
+     "y": -4841,
+     "h": 88,
+     "state": "line",
+     "strength": 4
+    },
+    {
      "t": "10:25",
-     "x": -2533,
-     "y": -4834,
+     "x": -2428,
+     "y": -4830,
      "h": 88,
      "state": "line",
      "strength": 4
     },
     {
      "t": "10:35",
-     "x": -2263,
-     "y": -4824,
-     "h": 88,
+     "x": -2128,
+     "y": -4819,
+     "h": 105,
      "state": "line",
+     "strength": 3
+    },
+    {
+     "t": "10:39",
+     "x": -2128,
+     "y": -4819,
      "strength": 3
     },
     {
@@ -44464,54 +44512,48 @@
      "strength": 10
     },
     {
-     "t": "13:40",
+     "t": "13:41",
      "x": -1967,
      "y": -5300,
      "h": 122,
      "strength": 10
     },
     {
-     "t": "13:50",
+     "t": "13:52",
      "x": -1083,
      "y": -5850,
      "h": 122,
      "strength": 10
     },
     {
-     "t": "13:58",
-     "x": -377,
-     "y": -6290,
-     "strength": 10
-    },
-    {
-     "t": "14:00",
+     "t": "14:03",
      "x": -200,
      "y": -6400,
      "h": 120,
      "state": "firing",
-     "strength": 8
+     "strength": 10
     },
     {
-     "t": "14:09",
+     "t": "14:13",
      "x": -200,
      "y": -6400,
      "strength": 2
     },
     {
-     "t": "14:10",
+     "t": "14:14",
      "x": -200,
      "y": -6400,
      "state": "line",
      "strength": 1
     },
     {
-     "t": "14:24",
+     "t": "14:28",
      "x": -200,
      "y": -6400,
      "strength": 1
     },
     {
-     "t": "14:25",
+     "t": "14:29",
      "x": -200,
      "y": -6400,
      "state": "column",
@@ -45554,10 +45596,22 @@
      "strength": 12
     },
     {
-     "t": "08:45",
-     "x": 954,
-     "y": 2286,
+     "t": "08:42",
+     "x": 852,
+     "y": 2308,
      "strength": 12
+    },
+    {
+     "t": "08:47",
+     "x": 1023,
+     "y": 2272,
+     "strength": 6
+    },
+    {
+     "t": "08:49",
+     "x": 1092,
+     "y": 2258,
+     "strength": 6
     },
     {
      "t": "08:50",
@@ -45565,7 +45619,7 @@
      "y": 2251,
      "h": 102,
      "state": "line",
-     "strength": 9
+     "strength": 5
     },
     {
      "t": "08:55",
@@ -45573,12 +45627,6 @@
      "y": 2215,
      "h": 100,
      "state": "line",
-     "strength": 6
-    },
-    {
-     "t": "08:57",
-     "x": 1297,
-     "y": 2215,
      "strength": 5
     },
     {
@@ -48589,11 +48637,23 @@
      "t": "10:40",
      "x": 7642,
      "y": 4668,
+     "h": 300,
+     "state": "firing"
+    },
+    {
+     "t": "10:49",
+     "x": 7642,
+     "y": 4668
+    },
+    {
+     "t": "10:50",
+     "x": 7642,
+     "y": 4668,
      "h": 63,
      "state": "column"
     },
     {
-     "t": "10:52:30",
+     "t": "10:57:30",
      "x": 8471,
      "y": 5084,
      "h": 63
@@ -50611,23 +50671,23 @@
      "state": "line"
     },
     {
-     "t": "09:59",
+     "t": "10:02",
      "x": 4200,
      "y": 4300
     },
     {
-     "t": "10:00",
+     "t": "10:03",
      "x": 4200,
      "y": 4300,
      "state": "surrender"
     },
     {
-     "t": "10:59",
+     "t": "11:02",
      "x": 4200,
      "y": 4300
     },
     {
-     "t": "11:00",
+     "t": "11:03",
      "x": 4200,
      "y": 4300,
      "state": "hidden"
@@ -51986,12 +52046,12 @@
      "state": "line"
     },
     {
-     "t": "13:54",
+     "t": "14:02",
      "x": 202,
      "y": -6499
     },
     {
-     "t": "13:55",
+     "t": "14:03",
      "x": 202,
      "y": -6499,
      "state": "firing"
@@ -52068,34 +52128,23 @@
      "state": "firing"
     },
     {
-     "t": "10:29",
+     "t": "10:54",
      "x": 6300,
      "y": 700
     },
     {
-     "t": "10:30",
-     "x": 6300,
-     "y": 700,
-     "state": "line"
-    },
-    {
-     "t": "10:34",
-     "x": 6300,
-     "y": 700
-    },
-    {
-     "t": "10:35",
+     "t": "10:55",
      "x": 6300,
      "y": 700,
      "state": "surrender"
     },
     {
-     "t": "12:04",
+     "t": "12:24",
      "x": 6300,
      "y": 700
     },
     {
-     "t": "12:05",
+     "t": "12:25",
      "x": 6300,
      "y": 700,
      "state": "hidden"
@@ -53448,11 +53497,35 @@
     2500
    ],
    "view": 10000,
-   "speed": 30,
-   "when": "4.20 a.m."
+   "speed": 10,
+   "when": "4.20 a.m.",
+   "cues": [
+    {
+     "at": "started almost with a single crash",
+     "sound": "two thousand guns opening at once",
+     "take": "great-war/gun-3.m4a"
+    },
+    {
+     "at": "went forward together",
+     "t": "04:21",
+     "unit": "c3",
+     "state": "line"
+    },
+    {
+     "at": "tanks moved up",
+     "t": "04:21:30",
+     "unit": "t5a",
+     "state": "column"
+    },
+    {
+     "at": "aircraft had droned",
+     "sound": "aircraft droning low over the line",
+     "take": "great-war/air-1.m4a"
+    }
+   ]
   },
   {
-   "t": "04:45",
+   "t": "04:23",
    "title": "Hourges",
    "text": "On the right the 9th Canadian Brigade attacks south-east out of its bridgehead at Hourges, with the Luce, a marsh 200 to 300 yards wide, on its left. A Company of the 5th Tank Battalion came up in file along the Roye road over Domart bridge, 'a narrow defile about 200 yards long'. Four minutes after zero its last tank was hit 150 yards past the bridge, and its tanks went on to ditch in the swamp. The 43rd Battalion goes round the north of Rifle Wood, the 116th along the Luce for Hamon Wood, and the 58th for Démuin. North of the river the 8th Canadian Brigade's 1st Canadian Mounted Rifles take Hangard. Beside them the French 42nd Division goes forward 600 yards, then waits for its own barrage.",
    "narration": "On the right the Canadians attacked out of their bridgehead at Hourges, with the marsh of the Luce on their left. Their tanks came up over Domart bridge in file; four minutes after zero the last of them was hit just past it.",
@@ -53462,10 +53535,33 @@
     -3400
    ],
    "view": 3500,
-   "speed": 60
+   "speed": 60,
+   "when": "4.24 a.m.",
+   "cues": [
+    {
+     "at": "attacked out of their bridgehead",
+     "t": "04:23:15",
+     "unit": "c9",
+     "state": "line"
+    },
+    {
+     "at": "came up over Domart bridge",
+     "t": "04:23:40",
+     "unit": "t5a",
+     "state": "column"
+    },
+    {
+     "at": "was hit just past it",
+     "t": "04:24",
+     "unit": "t5a",
+     "state": "column",
+     "sound": "a shell striking the last tank",
+     "take": "great-war/heavy-1.m4a"
+    }
+   ]
   },
   {
-   "t": "05:15",
+   "t": "05:00",
    "title": "Accroche Wood",
    "text": "By the Somme the fog is thickest: a man 'could not see his own outstretched hand'. The 9th Australian Brigade goes through and round Accroche Wood, in the German front line, and its 34th Battalion has the wood cleared by 5. The brigade crosses Gailly Ridge and at 5.45 goes down into the long valley beyond. On its left the 11th Australian Brigade goes over the ridge and along the flats beside the river. In front of them I.R. 13 and I.R. 55 of the 13th Division, and the III/97th of the 108th Division, just coming into the line, are overrun in the fog.",
    "narration": "By the Somme the fog was thickest: a man could not see his own outstretched hand. The Australians went through and round Accroche Wood, in the German front line, and over Gailly Ridge beyond. The German regiments in front of them were overrun in the fog.",
@@ -53474,7 +53570,27 @@
     5000
    ],
    "view": 5000,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "went through and round Accroche Wood",
+     "t": "05:05",
+     "unit": "a9",
+     "state": "firing"
+    },
+    {
+     "at": "over Gailly Ridge",
+     "t": "05:18",
+     "unit": "a9",
+     "state": "line"
+    },
+    {
+     "at": "were overrun",
+     "t": "05:30",
+     "unit": "g55",
+     "state": "surrender"
+    }
+   ]
   },
   {
    "t": "06:23",
@@ -53487,7 +53603,21 @@
    ],
    "view": 4000,
    "speed": 30,
-   "when": "6.23 a.m."
+   "when": "6.23 a.m.",
+   "cues": [
+    {
+     "at": "reached Marcelcave together",
+     "t": "06:24",
+     "unit": "c4",
+     "state": "firing"
+    },
+    {
+     "at": "reached the Green Line",
+     "t": "06:40",
+     "unit": "a7",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "07:00",
@@ -53499,7 +53629,21 @@
     2600
    ],
    "view": 5000,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "took Warfusée",
+     "t": "07:00:30",
+     "unit": "g152",
+     "state": "surrender"
+    },
+    {
+     "at": "were on the Green Line",
+     "t": "07:10",
+     "unit": "a5",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "08:00",
@@ -53525,7 +53669,34 @@
    ],
    "view": 8000,
    "speed": 60,
-   "when": "8.20 a.m."
+   "when": "8.20 a.m.",
+   "cues": [
+    {
+     "at": "the second phase began",
+     "t": "08:21",
+     "unit": "c7",
+     "state": "line"
+    },
+    {
+     "at": "aircraft dropped smoke bombs",
+     "sound": "aircraft passing low over the villages",
+     "take": "great-war/air-2.m4a"
+    },
+    {
+     "at": "hit six tanks in quick succession",
+     "t": "08:42",
+     "unit": "tw8",
+     "state": "line",
+     "sound": "a German field battery firing fast at half a mile",
+     "take": "great-war/gun-1.m4a"
+    },
+    {
+     "at": "a seventh charging it",
+     "t": "08:49",
+     "unit": "tw8",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "09:20",
@@ -53539,10 +53710,18 @@
    ],
    "view": 5000,
    "speed": 60,
-   "when": "9.20 a.m."
+   "when": "9.20 a.m.",
+   "cues": [
+    {
+     "at": "had Wiencourt",
+     "t": "09:20",
+     "unit": "c5",
+     "state": "line"
+    }
+   ]
   },
   {
-   "t": "09:45",
+   "t": "09:30",
    "title": "The Morcourt valley",
    "text": "The main Morcourt valley runs from Morcourt south to its head by the Roman road. In it stand thirteen German batteries or parts of batteries, with camps, canteens and a pay office. About 9.30 the armoured cars on the Roman road, ahead of the infantry, fire down it. The 12th Australian Brigade crosses it with the R.H.A.'s guns firing down its length and takes 29 guns; its 46th Battalion is on the plateau beyond about 10, the 45th on the Red Line at 10.19. The II/152nd, which marched up the Roman road with a field gun, is overrun. On the spur south of Morcourt the I/55th and III/15th break away on both flanks about 10. Beside the river the 4th Australian Brigade's 14th Battalion, five of its six tanks hit, goes into Morcourt from the west and takes 300 prisoners, and the 15th Battalion clears Cerisy and is held south-east of it.",
    "narration": "In the Morcourt valley stood thirteen German batteries, with camps, canteens and a pay office. Armoured cars on the Roman road, ahead of the infantry, fired down it. The Australians crossed it with the horse artillery's guns firing down its length, and took twenty-nine guns. By nineteen minutes past ten they were on the Red Line.",
@@ -53551,7 +53730,35 @@
     4300
    ],
    "view": 5000,
-   "speed": 30
+   "speed": 60,
+   "when": "9.30 a.m.",
+   "cues": [
+    {
+     "at": "fired down it",
+     "t": "09:43",
+     "unit": "acn",
+     "state": "firing",
+     "sound": "the armoured cars' machine guns",
+     "take": "great-war/mg-9.m4a"
+    },
+    {
+     "at": "firing down its length",
+     "sound": "the Royal Horse Artillery's guns firing down the valley",
+     "take": "great-war/gun-2.m4a"
+    },
+    {
+     "at": "took twenty-nine guns",
+     "t": "10:03",
+     "unit": "gmorc",
+     "state": "surrender"
+    },
+    {
+     "at": "Red Line",
+     "t": "10:19",
+     "unit": "a12",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "10:30",
@@ -53564,7 +53771,27 @@
    ],
    "view": 7000,
    "speed": 20,
-   "when": "10.30 a.m."
+   "when": "10.30 a.m.",
+   "cues": [
+    {
+     "at": "crossed the Luce",
+     "t": "10:32",
+     "unit": "kcdn",
+     "state": "column"
+    },
+    {
+     "at": "reached the second objective",
+     "t": "10:35",
+     "unit": "c7",
+     "state": "line"
+    },
+    {
+     "at": "could not keep up",
+     "t": "10:40",
+     "unit": "w3c",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "10:45",
@@ -53576,7 +53803,36 @@
     2300
    ],
    "view": 6500,
-   "speed": 30
+   "speed": 30,
+   "cues": [
+    {
+     "at": "shot up a transport column",
+     "t": "10:47",
+     "unit": "acs",
+     "state": "firing",
+     "sound": "an armoured car's machine guns",
+     "take": "great-war/mg-10.m4a"
+    },
+    {
+     "at": "in Proyart",
+     "t": "10:48",
+     "unit": "acn",
+     "state": "firing",
+     "sound": "an armoured car's machine guns in the street",
+     "take": "great-war/mg-12.m4a"
+    },
+    {
+     "at": "took the crew",
+     "t": "10:55",
+     "unit": "grgun",
+     "state": "surrender"
+    },
+    {
+     "at": "actually shooting",
+     "sound": "a railway gun firing",
+     "take": "great-war/gun-9.m4a"
+    }
+   ]
   },
   {
    "t": "11:15",
@@ -53588,7 +53844,15 @@
     300
    ],
    "view": 5000,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "took Harbonnières",
+     "t": "11:16",
+     "unit": "a15",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "12:10",
@@ -53601,7 +53865,15 @@
    ],
    "view": 7000,
    "speed": 30,
-   "when": "12.10 p.m."
+   "when": "12.10 p.m.",
+   "cues": [
+    {
+     "at": "went forward",
+     "t": "12:11",
+     "unit": "c11",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "12:30",
@@ -53614,7 +53886,22 @@
    ],
    "view": 5000,
    "speed": 30,
-   "when": "12.30 p.m."
+   "when": "12.30 p.m.",
+   "cues": [
+    {
+     "at": "guns across the Somme",
+     "t": "12:31",
+     "unit": "gspur",
+     "state": "firing",
+     "sound": "German field guns firing across the river",
+     "take": "great-war/gun-4.m4a"
+    },
+    {
+     "at": "began on Chipilly",
+     "sound": "the Australian guns' shells bursting on Chipilly",
+     "take": "great-war/heavy-2.m4a"
+    }
+   ]
   },
   {
    "t": "13:15",
@@ -53640,7 +53927,23 @@
     -5300
    ],
    "view": 4000,
-   "speed": 60
+   "speed": 60,
+   "cues": [
+    {
+     "at": "made for Le Quesnel",
+     "t": "14:01",
+     "unit": "t1a",
+     "state": "column"
+    },
+    {
+     "at": "received direct hits",
+     "t": "14:04",
+     "unit": "gbtty",
+     "state": "firing",
+     "sound": "a field battery firing at seventy yards",
+     "take": "great-war/gun-5.m4a"
+    }
+   ]
   },
   {
    "t": "15:00",
@@ -53653,7 +53956,29 @@
    ],
    "view": 4500,
    "speed": 120,
-   "when": "3 p.m."
+   "when": "3 p.m.",
+   "cues": [
+    {
+     "at": "attacked it without",
+     "t": "15:01",
+     "unit": "b173",
+     "state": "charge"
+    },
+    {
+     "at": "met a storm of bullets",
+     "t": "15:08",
+     "unit": "g265",
+     "state": "firing",
+     "sound": "machine guns from Chipilly and Gressaire Wood",
+     "take": "great-war/mg-2.m4a"
+    },
+    {
+     "at": "fell back",
+     "t": "15:20",
+     "unit": "b173",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "16:30",
@@ -53666,7 +53991,26 @@
    ],
    "view": 6000,
    "speed": 60,
-   "when": "4.30 p.m."
+   "when": "4.30 p.m.",
+   "cues": [
+    {
+     "at": "rushed Beaucourt Wood",
+     "t": "16:32",
+     "unit": "c11",
+     "state": "charge"
+    },
+    {
+     "at": "down to the Roye road",
+     "t": "16:40",
+     "unit": "c11",
+     "state": "line"
+    },
+    {
+     "at": "galloped through it",
+     "sound": "cavalry at the gallop",
+     "take": "common/hooves-4.m4a"
+    }
+   ]
   },
   {
    "t": "17:30",
@@ -53693,7 +54037,26 @@
    ],
    "view": 4000,
    "speed": 120,
-   "when": "7.20 p.m."
+   "when": "7.20 p.m.",
+   "cues": [
+    {
+     "at": "attacked from Beaufort",
+     "t": "19:21",
+     "unit": "g119a",
+     "state": "line"
+    },
+    {
+     "at": "was stopped a mile on",
+     "t": "19:50",
+     "unit": "g119a",
+     "state": "firing"
+    },
+    {
+     "at": "last shots were fired",
+     "sound": "the last scattered rifle shots",
+     "take": "great-war/volley-5.m4a"
+    }
+   ]
   },
   {
    "t": "21:00",
