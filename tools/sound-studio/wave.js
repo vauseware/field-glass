@@ -1,6 +1,7 @@
 // The studio's waveform editor: decode, scan, draw, mark and play one sound. Grown from tools/sound-review/index.html.
 // One editor serves a library take (with the clip it was cut from, and marks in that clip's seconds) or a bare clip.
 
+import { loopPlan, fadeCurve } from '../../sound.js';
 export const ac = new AudioContext();
 export const FADE = 0.05; // the fades export_pools.prepare() puts on a cut
 const dbfs = a => (a > 0 ? 20 * Math.log10(a) : -Infinity);
@@ -140,14 +141,16 @@ const KEYS = [
   ['Space', 'play or stop from the playhead'], ['P', 'play the selection'], ['I O', 'in or out at the playhead'], ['L', 'loop the selection'],
   ['D', 'far filter'], ['T', 'take or source'], ['H', 'spectrum, to see a voice'], ['= - 0 S', 'zoom in, out, fit, to the selection'],
   ['← →', 'nudge the last mark 1 ms (Shift 10 ms, Alt one sample)'], ['Drag', 'a flag moves a mark; the wave selects; a click moves the playhead'],
-  ['⌘/Ctrl + wheel', 'zoom at the pointer; the wheel alone scrolls'],
+  ['⌘/Ctrl + wheel', 'zoom at the pointer; the wheel alone scrolls'], ['Shift Space', 'play the take round its loop'],
 ];
 
 // createEditor(root, { onMarks, onEdit }) builds the editor inside `root` and returns its handle. load() takes a subject:
-//   { key, url, src?, lo, hi, limit, peak?, heard? }
+//   { key, url, src?, lo, hi, limit, peak?, heard?, fade?, loop?, m? }
+// `fade` is the take's [in, out] fade in seconds (50 ms each when it has none); `loop` its { a, b, x } in seconds of the
+// take (ADR-0040). Both are edited here and kept with the marks, so Undo takes them back too; the page saves them.
 // `url` is the sound as it plays; `src` the clip it was cut from, in whose seconds `lo`, `hi` and the marks are counted.
 // With no `src` the marks are seconds of `url` itself. `heard` is [{ s, e, text }] in `url`'s seconds: words whisper heard.
-export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSeek = () => {} } = {}) {
+export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSeek = () => {}, onSaveLoop = async () => {}, toast = null } = {}) {
   const el = {};
   const seg = (id, items) => (el[id] = h('div', { class: 'seg' }, items.map(([v, text, title, on]) => h('button', { 'data-v': v, text, title, class: on ? 'on' : null }))));
   const chk = (id, text, title, on) => h('label', { title }, (el[id] = h('input', { type: 'checkbox', checked: on })), ` ${text}`);
@@ -155,7 +158,7 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     h('div', { class: 'toolbar' },
       seg('view', [['take', 'Take', 'The shipped file, as the game plays it (T)', true], ['source', 'Source', 'The whole clip the take was cut from, before levelling (T)']]),
       (el.play = h('button', { text: '▶ Play', title: 'Space' })), (el.playSel = h('button', { text: 'Play selection', title: 'P' })),
-      chk('loop', 'Loop', 'L'), chk('fades', 'Fades', 'Preview the 50 ms fades a cut adds', true), chk('far', 'Far', 'D: a 1.4 kHz low-pass, roughly the far observer'),
+      chk('loop', 'Loop', 'L'), chk('fades', 'Fades', 'Preview the fades a cut adds: the Fade in and Fade out below', true), chk('far', 'Far', 'D: a 1.4 kHz low-pass, roughly the far observer'),
       h('span', { class: 'sep' }), chk('spec', 'Spectrum', 'H: frequency against time, 0 to 8 kHz. A voice shows as stacked wavy bands'),
       seg('scale', [['lin', 'Linear', '', true], ['db', 'dB', 'Log amplitude, -60 to 0 dBFS']]), chk('snap', 'Snap to zero', 'Dropped marks move to the nearest zero crossing within 5 ms'),
       h('span', { class: 'sep' }),
@@ -166,19 +169,37 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     h('div', { class: 'readouts' },
       h('label', {}, 'In ', (el.in = h('input', { inputmode: 'decimal' }))), h('label', {}, 'Out ', (el.out = h('input', { inputmode: 'decimal' }))),
       h('label', {}, 'Length ', (el.len = h('span', { class: 'val' }))), h('label', {}, 'Playhead ', (el.ph = h('span', { class: 'val' }))),
-      (el.setIn = h('button', { text: 'In at playhead', title: 'I' })), (el.setOut = h('button', { text: 'Out at playhead', title: 'O' })), (el.reset = h('button', { text: 'Reset marks', title: 'Back to the shipped span' }))),
+      (el.setIn = h('button', { text: 'In at playhead', title: 'I' })), (el.setOut = h('button', { text: 'Out at playhead', title: 'O' })), (el.reset = h('button', { text: 'Reset marks', title: 'Back to the shipped span' })),
+      h('label', { title: 'Seconds the cut fades in over. Cut to the marks bakes it into the take' }, 'Fade in ', (el.fi = h('input', { inputmode: 'decimal', class: 'short' })), ' s'),
+      h('label', { title: 'Seconds the cut fades out over. Cut to the marks bakes it into the take' }, 'Fade out ', (el.fo = h('input', { inputmode: 'decimal', class: 'short' })), ' s')),
+    (el.loopRow = h('div', { class: 'readouts loop' },
+      h('b', { text: 'Loop' }),
+      (el.loopA = h('button', { text: 'Loop start at playhead', title: '[ in the Take view: where each pass round the loop begins' })),
+      (el.loopB = h('button', { text: 'Loop end at playhead', title: '] in the Take view: where each pass crossfades back to the start' })),
+      h('label', { title: 'Seconds the end of each pass overlaps the start of the next' }, 'Crossfade ', (el.lx = h('input', { inputmode: 'decimal', class: 'short' })), ' s'),
+      h('label', { title: 'How long the audition keeps it going' }, 'For ', (el.lhold = h('input', { inputmode: 'decimal', class: 'short', value: '20' })), ' s'),
+      (el.loopPlay = h('button', { class: 'primary', text: '▶ Play looped', title: 'Shift+Space: the take from its start, round the loop for that long, then out through its tail' })),
+      (el.loopSave = h('button', { class: 'primary', text: 'Save loop', title: 'Write the loop to the take in the library, so a cue can hold it' })),
+      (el.loopClear = h('button', { text: 'No loop', title: 'Take the loop off this take' })),
+      (el.loopSt = h('span', { class: 'muted' })))),
     (el.stats = h('div', { class: 'stats' })),
     h('details', { class: 'keys' }, h('summary', { text: 'Editor keys and mouse' }), h('table', {}, KEYS.map(([k, t]) => h('tr', {}, h('td', {}, k.split(' ').map(x => [h('kbd', { text: x }), ' '])), h('td', { text: t }))))));
   const { wave, over } = el;
   const E = { it: null, view: 'take', W: null, off: 0, t0: 0, t1: 1, ph: 0, last: 'in', scale: 'lin', play: null, spec: null, loud: null };
   const kept = new Map(); // marks by subject key, so a sound keeps its marks while you look at another
   const mk = () => { const m = kept.get(E.it.key); return { in: (m?.in ?? E.it.lo) - E.off, out: (m?.out ?? E.it.hi) - E.off }; };
-  const changed = (it = E.it) => { const m = it && kept.get(it.key); return !!m && (Math.abs(m.in - it.lo) > 5e-4 || Math.abs(m.out - it.hi) > 5e-4); };
+  const fadeOf = (it = E.it) => kept.get(it.key)?.fade ?? it.fade ?? [FADE, FADE];
+  const loopOf = (it = E.it) => { const m = kept.get(it.key); return m && 'loop' in m ? m.loop : it.loop ?? null; };
+  const same = (p, q) => JSON.stringify(p ?? null) === JSON.stringify(q ?? null);
+  // The cut differs from the take: its marks moved, or its fades changed. A changed loop is saved on its own (loopChanged).
+  const changed = (it = E.it) => { const m = it && kept.get(it.key); return !!m && ((m.in != null && (Math.abs(m.in - it.lo) > 5e-4 || Math.abs(m.out - it.hi) > 5e-4)) || !same(fadeOf(it), it.fade ?? [FADE, FADE])); };
+  const loopChanged = (it = E.it) => !!it && !same(loopOf(it), it.loop ?? null);
+  const put = (patch, it = E.it) => kept.set(it.key, { ...kept.get(it.key), ...patch });
   function setMk(which, t, quiet) {
     const k = mk();
     k[which] = Math.max(0, Math.min(E.W.dur, t));
     if (k.in > k.out) [k.in, k.out] = which === 'in' ? [k.out, k.out] : [k.in, k.in];
-    kept.set(E.it.key, { in: +(k.in + E.off).toFixed(5), out: +(k.out + E.off).toFixed(5) });
+    put({ in: +(k.in + E.off).toFixed(5), out: +(k.out + E.off).toFixed(5) });
     E.last = which;
     if (!quiet) { readouts(); onMarks(E.it); }
     draw();
@@ -302,6 +323,24 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
       g.strokeStyle = css('--warn'); g.setLineDash([1, 3]); g.beginPath(); g.moveTo(X, top); g.lineTo(X, Ht); g.stroke(); g.setLineDash([]);
       g.fillStyle = css('--warn'); g.fillText('peak', X + 3, top + 12);
     }
+    { // the fades the cut will have, as ramps from the marks
+      const [fi, fo] = fadeOf();
+      g.strokeStyle = css('--brass'); g.fillStyle = css('--mark'); g.lineWidth = 1.5;
+      for (const [x0, x1, up] of [[xi, tx(k.in + fi), true], [tx(k.out - fo), xo, false]]) {
+        g.beginPath(); g.moveTo(x0, up ? Ht : top); g.lineTo(x1, up ? top : Ht); g.lineTo(up ? x0 : x1, top); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(x0, up ? Ht : top); g.lineTo(x1, up ? top : Ht); g.stroke();
+      }
+      g.lineWidth = 1;
+    }
+    const L = loopOf();
+    if (L && (E.view === 'take' || E.it.src)) { // the loop, in the take's seconds; in the Source view, from where the take begins
+      const o = E.view === 'take' ? 0 : E.it.lo, xa = tx(L.a + o), xb = tx(L.b + o);
+      g.fillStyle = 'rgba(120, 170, 230, .16)'; g.fillRect(xa, top, tx(L.a + L.x + o) - xa, H); g.fillRect(tx(L.b - L.x + o), top, xb - tx(L.b - L.x + o), H);
+      g.strokeStyle = '#78aae6'; g.lineWidth = 2; g.setLineDash([6, 4]);
+      for (const X of [xa, xb]) { g.beginPath(); g.moveTo(Math.round(X) + 0.5, top); g.lineTo(Math.round(X) + 0.5, Ht); g.stroke(); }
+      g.setLineDash([]); g.lineWidth = 1; g.fillStyle = '#78aae6'; g.font = '600 12px system-ui';
+      g.fillText('LOOP START', xa + 5, Ht - 8); g.fillText('LOOP END', xb - g.measureText('LOOP END').width - 5, Ht - 8);
+    }
     for (const [which, X, col] of [['in', xi, css('--in')], ['out', xo, css('--out')]]) {
       g.strokeStyle = col; g.lineWidth = E.last === which ? 2 : 1.5; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, Ht); g.stroke();
       g.fillStyle = col; const fw = 36;
@@ -334,7 +373,15 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   let loudJob = 0;
   function readouts() {
     if (!E.W) return;
-    const k = mk(), W = E.W;
+    const k = mk(), W = E.W, f = fadeOf(), L = loopOf();
+    if (document.activeElement !== el.fi) el.fi.value = fmt(f[0], 3);
+    if (document.activeElement !== el.fo) el.fo.value = fmt(f[1], 3);
+    el.loopRow.hidden = !E.it.m; // a library take; a clip being cut has no loop yet
+    for (const b of [el.loopA, el.loopB]) b.disabled = E.view !== 'take';
+    if (document.activeElement !== el.lx) el.lx.value = L ? fmt(L.x, 2) : '';
+    el.loopClear.disabled = !L; el.loopSave.hidden = !loopChanged(); el.loopSave.disabled = false;
+    el.loopSt.textContent = L ? `${fmt(L.a, 2)} to ${fmt(L.b, 2)} s of the take${loopChanged() ? ' · not saved' : ''}` : 'none: the take plays once';
+    el.loopSt.className = loopChanged() ? 'warn' : 'muted';
     if (document.activeElement !== el.in) el.in.value = fmt(k.in, 4);
     if (document.activeElement !== el.out) el.out.value = fmt(k.out, 4);
     el.len.textContent = `${fmt(k.out - k.in)} s`; el.ph.textContent = `${fmt(E.ph)} s`;
@@ -356,7 +403,28 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   for (const which of ['in', 'out']) el[which].addEventListener('change', e => { const t = parseT(e.target.value); if (t != null) { edit(); setMk(which, t); } e.target.blur(); });
   el.setIn.onclick = () => { edit(); setMk('in', snap(E.ph)); };
   el.setOut.onclick = () => { edit(); setMk('out', snap(E.ph)); };
-  el.reset.onclick = () => { if (!E.it) return; if (was()) edit(); kept.delete(E.it.key); readouts(); draw(); onMarks(E.it); };
+  el.reset.onclick = () => { if (!E.it) return; if (was()) edit(); const { in: _i, out: _o, ...rest } = kept.get(E.it.key) ?? {}; kept.set(E.it.key, rest); readouts(); draw(); onMarks(E.it); };
+  // Fades: seconds, each from 5 ms to 5 s, together no longer than the cut.
+  for (const [i, inp] of [[0, el.fi], [1, el.fo]]) inp.addEventListener('change', e => {
+    const v = parseT(e.target.value), k = mk(), f = [...fadeOf()];
+    if (v != null) { f[i] = Math.round(Math.max(0.005, Math.min(5, v, k.out - k.in - f[1 - i])) * 1000) / 1000; edit(); put({ fade: f }); onMarks(E.it); }
+    readouts(); draw(); e.target.blur();
+  });
+  // The loop, in seconds of the take as it is now: set in the Take view.
+  function setLoop(patch) {
+    if (E.view !== 'take') return toast?.('Loop points are set in the Take view (T)');
+    const L = { ...(loopOf() ?? { a: 0, b: E.W.dur, x: 0.5 }), ...patch };
+    if (L.a > L.b) [L.a, L.b] = [L.b, L.a];
+    L.x = Math.max(0.02, Math.min(L.x, (L.b - L.a) / 2));
+    for (const k of ['a', 'b', 'x']) L[k] = Math.round(L[k] * 1000) / 1000;
+    edit(); put({ loop: L }); readouts(); draw();
+  }
+  el.loopA.onclick = () => setLoop({ a: snap(E.ph) });
+  el.loopB.onclick = () => setLoop({ b: snap(E.ph) });
+  el.lx.addEventListener('change', e => { const v = parseT(e.target.value); if (v != null && loopOf()) setLoop({ x: v }); else readouts(); e.target.blur(); });
+  el.loopClear.onclick = () => { if (!loopOf()) return; edit(); put({ loop: null }); readouts(); draw(); };
+  el.loopPlay.onclick = () => (E.play?.plan ? stop() : playLooped());
+  el.loopSave.onclick = async () => { const it = E.it; el.loopSave.disabled = true; try { await onSaveLoop(it, loopOf(it)); } finally { if (E.it === it) readouts(); } };
   el.view.addEventListener('click', e => { if (e.target.dataset?.v) show(e.target.dataset.v); });
   el.scale.addEventListener('click', e => { if (!e.target.dataset?.v) return; E.scale = e.target.dataset.v; for (const b of el.scale.children) b.classList.toggle('on', b.dataset.v === E.scale); draw(); });
   el.spec.addEventListener('change', draw);
@@ -380,7 +448,7 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     if (Math.abs(x - drag.x0) > 6) drag.sel = true;
     if (drag.sel) {
       const a = Math.min(drag.t0, xt(x)), b = Math.max(drag.t0, xt(x));
-      kept.set(E.it.key, { in: +(Math.max(0, a) + E.off).toFixed(5), out: +(Math.min(E.W.dur, b) + E.off).toFixed(5) }); E.last = x < drag.x0 ? 'in' : 'out';
+      put({ in: +(Math.max(0, a) + E.off).toFixed(5), out: +(Math.min(E.W.dur, b) + E.off).toFixed(5) }); E.last = x < drag.x0 ? 'in' : 'out';
       draw();
     }
   });
@@ -420,11 +488,12 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     const src = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(), now = ac.currentTime + 0.02;
     src.buffer = E.W.buf; lp.type = 'lowpass'; lp.frequency.value = el.far.checked ? 1400 : 22000; lp.Q.value = 0.5;
     src.connect(g); g.connect(lp); lp.connect(ac.destination);
-    if (sel && el.fades.checked && b - a > 2 * FADE) {
+    const [FI, FO] = fadeOf();
+    if (sel && el.fades.checked && b - a > FI + FO) {
       if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
       const len = b - a, reps = loop ? 200 : 1;
       g.gain.setValueAtTime(0, now);
-      for (let r = 0; r < reps; r++) { const s = now + r * len; g.gain.linearRampToValueAtTime(1, s + FADE); g.gain.setValueAtTime(1, s + len - FADE); g.gain.linearRampToValueAtTime(0, s + len); }
+      for (let r = 0; r < reps; r++) { const s = now + r * len; g.gain.linearRampToValueAtTime(1, s + FI); g.gain.setValueAtTime(1, s + len - FO); g.gain.linearRampToValueAtTime(0, s + len); }
     } else if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
     src.start(now, a, loop ? undefined : b - a);
     E.play = { src, at: now, a, b, sel, loop };
@@ -435,12 +504,39 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   function stop() {
     if (!E.play) return;
     const p = E.play; E.play = null;
-    try { p.src.stop(); } catch {}
-    el.play.textContent = '▶ Play';
+    for (const x of p.srcs ?? [p.src]) try { x.stop(); } catch {}
+    el.play.textContent = '▶ Play'; el.loopPlay.textContent = '▶ Play looped';
+  }
+  // The take as the game holds it (sound.js loopPlan, ADR-0040): from its start, round the loop, out through its tail.
+  function playLooped() {
+    if (!E.W) return;
+    if (E.view !== 'take') return show('take').then(playLooped);
+    const L = loopOf();
+    if (!L) { el.loopSt.textContent = 'set a loop start and end first'; el.loopSt.className = 'warn'; return; }
+    stop(); ac.resume();
+    const hold = Math.max(2, Math.min(120, parseT(el.lhold.value) ?? 20)), plan = loopPlan(E.W.dur, L, hold), now = ac.currentTime + 0.05;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = el.far.checked ? 1400 : 22000; lp.Q.value = 0.5; lp.connect(ac.destination);
+    const srcs = plan.map(p => {
+      const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = E.W.buf; src.connect(g); g.connect(lp);
+      g.gain.value = p.fin ? 0 : 1;
+      if (p.fin) g.gain.setValueCurveAtTime(fadeCurve(true), now + p.at, p.fin);
+      if (p.fout) g.gain.setValueCurveAtTime(fadeCurve(false), now + p.at + (p.to - p.from) - p.fout, p.fout);
+      src.start(now + p.at, p.from, p.to - p.from); return src;
+    });
+    const last = plan.at(-1);
+    E.play = { srcs, src: srcs[0], at: now, a: 0, b: E.W.dur, plan, end: last.at + last.to - last.from };
+    el.loopPlay.textContent = '■ Stop'; el.play.textContent = '■ Stop';
+    requestAnimationFrame(tick);
   }
   function tick() {
     const p = E.play; if (!p) return;
     const t = Math.max(0, ac.currentTime - p.at), len = p.b - p.a;
+    if (p.plan) { // a looped audition: the playhead is in the pass now sounding, the newest that has started
+      const g = [...p.plan].reverse().find(g => g.at <= t) ?? p.plan[0];
+      if (t > p.end) { stop(); draw(); return; }
+      E.ph = Math.min(g.to, g.from + (t - g.at));
+      el.loopSt.textContent = `${fmt(t, 1)} of ${fmt(p.end, 1)} s · pass ${p.plan.indexOf(g) + 1} of ${p.plan.length}`;
+    } else
     E.ph = p.loop ? p.a + (t % len) : Math.min(p.b, p.a + t);
     if (E.ph > E.t1 || E.ph < E.t0) { const span = E.t1 - E.t0; zoomTo(E.ph - span * 0.1, E.ph + span * 0.9); } else draw();
     el.ph.textContent = `${fmt(E.ph)} s`;
@@ -454,7 +550,8 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   function key(e) {
     if (!E.W) return false;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (k === ' ') E.play ? stop() : play();
+    if (k === ' ' && e.shiftKey) E.play ? stop() : playLooped();
+    else if (k === ' ') E.play ? stop() : play();
     else if (k === 'p') play(true);
     else if (k === 'i') { edit(); setMk('in', snap(E.ph)); }
     else if (k === 'o') { edit(); setMk('out', snap(E.ph)); }
@@ -473,7 +570,9 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   }
   return {
     load, show, play, stop, key, changed, draw, E,
-    marks: (it = E.it) => { const m = kept.get(it.key); return { in: m?.in ?? it.lo, out: m?.out ?? it.hi }; },
+    marks: (it = E.it) => { const m = kept.get(it.key); return { in: m?.in ?? it.lo, out: m?.out ?? it.hi, fade: fadeOf(it) }; },
+    loopOf, loopChanged, playLooped,
+    setHold: v => { if (v) el.lhold.value = String(v); },
     clearMarks: it => kept.delete(it.key),
     seek: t => { if (E.W) seek(t); },
     setMarks: (it, m) => { if (m) kept.set(it.key, m); else kept.delete(it.key); if (E.it?.key === it.key && E.W) { readouts(); draw(); onMarks(E.it); } },

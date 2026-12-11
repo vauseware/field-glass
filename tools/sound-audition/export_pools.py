@@ -230,7 +230,9 @@ def loudest_at(path, window=0.4, step=0.1):
     return round(at, 2)
 
 
-def prepare(src, dst, cue, span=None):
+def prepare(src, dst, cue, span=None, fades=None):
+    """Cut, level and encode one take. `fades` is (in, out) seconds; the default is FADE at each end."""
+    fi, fo = fades or (FADE, FADE)
     a, b, cut = (span[0], span[1], False) if span else find_trim(src, cue)
     lufs, tp = measure(src, a, b)
     gain = TARGET_LUFS - lufs
@@ -244,7 +246,7 @@ def prepare(src, dst, cue, span=None):
         # The downmix is the one measure() used, so the take lands where it was measured. The span goes to WAV
         # first, and aac_at encodes the WAV; its true peak is measured on the encoded file.
         af = 'aformat=channel_layouts=mono,volume=%.1fdB,afade=t=in:d=%g,afade=t=out:st=%g:d=%g' % (
-            gain, FADE, max(0, seconds - FADE), FADE)
+            gain, fi, max(0, seconds - fo), fo)
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', src,
              '-af', af, '-ar', '48000', '-c:a', 'pcm_s24le', wav])
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', wav,
@@ -262,7 +264,10 @@ def prepare(src, dst, cue, span=None):
         notes.append('cut to %g s' % seconds)
     if capped:
         notes.append('peak-capped: %.1f LUFS, not %g' % (lufs + gain, TARGET_LUFS))
-    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': AAC}, notes
+    out = {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': AAC}
+    if (fi, fo) != (FADE, FADE):
+        out['fade'] = [fi, fo]
+    return out, notes
 
 
 def plan(pools, cues, wwrows, dropped, renamed, clips):

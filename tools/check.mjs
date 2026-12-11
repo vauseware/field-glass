@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
+import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, fadeCurve } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
@@ -275,6 +275,9 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   cueErr([{ at: 'fired', sound: 'a volley', take: 'volley-4' }], 'event "One" cue "fired": take must be "<era or common>/<file>.m4a"');
   cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: -0.4 }]); // the take sounds 0.4 s before its words (ADR-0039)
   cueErr([{ at: 'fired', sound: 'a volley', shift: 1 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', hold: 20 }]); // a take held round its loop (ADR-0040)
+  cueErr([{ at: 'fired', sound: 'a volley', hold: 20 }], 'event "One" cue "fired": hold is the seconds a take plays round its loop, from 2 to 120, and needs a take');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', hold: 500 }], 'event "One" cue "fired": hold is the seconds a take plays round its loop, from 2 to 120, and needs a take');
   cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: 9 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
@@ -722,6 +725,20 @@ console.log('sim.js: ok');
     }
   } finally { Object.assign(globalThis, was); }
 }
+{ // a held take (ADR-0040): start to the loop's end, the loop again and again, crossfaded, then the loop's start to the end
+  const L = { a: 1, b: 4, x: 0.5 }, plan = loopPlan(5, L, 12);
+  assert.deepEqual(plan, [{ at: 0, from: 0, to: 4, fin: 0, fout: 0.5 }, { at: 3.5, from: 1, to: 4, fin: 0.5, fout: 0.5 }, { at: 6, from: 1, to: 4, fin: 0.5, fout: 0.5 },
+    { at: 8.5, from: 1, to: 5, fin: 0.5, fout: 0 }], 'each pass starts as the one before begins to fade, and the last plays out to the end');
+  const last = plan.at(-1);
+  assert.ok(last.at + last.to - last.from >= 12 && last.at + last.to - last.from < 12 + 3, 'it runs at least the hold, and less than one more loop over it');
+  for (let i = 1; i < plan.length; i++) assert.ok(Math.abs(plan[i].at - (plan[i - 1].at + plan[i - 1].to - plan[i - 1].from - plan[i - 1].fout)) < 1e-9, 'each crossfade starts as the one before fades');
+  assert.deepEqual(loopPlan(5, L, 4), [{ at: 0, from: 0, to: 5, fin: 0, fout: 0 }], 'a hold no longer than the take plays it once');
+  assert.deepEqual(loopPlan(5, null, 30), [{ at: 0, from: 0, to: 5, fin: 0, fout: 0 }], 'a take with no loop plays once');
+  assert.deepEqual(loopPlan(5, { a: 1, b: 1.5, x: 0.4 }, 30), [{ at: 0, from: 0, to: 5, fin: 0, fout: 0 }], 'a loop too short for its crossfade plays once');
+  const up = fadeCurve(true), down = fadeCurve(false);
+  assert.ok(up[0] === 0 && Math.abs(up.at(-1) - 1) < 1e-6 && Math.abs(down[0] - 1) < 1e-6 && Math.abs(down.at(-1)) < 1e-6, 'fades run from silence to full and back');
+  for (let i = 0; i < up.length; i++) assert.ok(Math.abs(up[i] ** 2 + down[i] ** 2 - 1) < 1e-6, 'an equal-power crossfade keeps the level');
+}
 console.log('sound.js: ok');
 
 // narration-check.mjs: one-way grounding against the battle's record, plus ear-leak lint (docs/specs/narration.md, Period scripts).
@@ -801,6 +818,8 @@ let bad = 0;
       if ('parked' in e && !(typeof e.parked === 'string' && e.parked)) problems.push(`${e.file}: a parked take says why`);
       if (e.cue === 'air' && !e.parked && !(e.aircraft && ['pass', 'drone'].includes(e.kind))) problems.push(`${e.file}: an aircraft take names its aircraft and its kind (pass or drone)`);
       if (e.kind === 'pass' && !(e.peak >= 0 && e.peak <= e.seconds)) problems.push(`${e.file}: a pass gives the second it is loudest (peak)`);
+      if (e.fade != null && !(Array.isArray(e.fade) && e.fade.length === 2 && e.fade.every(f => f >= 0.005 && f <= 5) && e.fade[0] + e.fade[1] <= e.seconds + 0.01)) problems.push(`${e.file}: fade is [in, out] seconds, each 0.005 to 5, together no longer than the take`);
+      if (e.loop != null && !(e.loop.a >= 0 && e.loop.b <= e.seconds + 0.01 && e.loop.x >= 0.02 && e.loop.b - e.loop.a >= 2 * e.loop.x)) problems.push(`${e.file}: loop is { a, b, x }: its start and end inside the take, and at least two crossfades (x) long`);
     }
     console.log(`sounds/${era}: ${m.length} takes, ${m.filter(e => e.parked).length} parked${problems.length ? '' : ', ok'}`);
     for (const p of problems) console.log('  ! ' + p);
@@ -811,6 +830,9 @@ let bad = 0;
     if (era === 'great-war' || era === 'ww2') {
       const kit = b.sound?.kit ?? {}, missing = Object.keys(b.sides ?? {}).filter(s => !kit[s]);
       if (missing.length) { console.log(`  ! ${entry.id}: missing sound.kit for side(s): ${missing.join(', ')}`); bad++; }
+    }
+    for (const ev of b.events ?? []) for (const c of ev.cues ?? []) {
+      if (c.hold != null && !lib[c.take?.split('/')[0]]?.find(e => `${c.take.split('/')[0]}/${e.file}` === c.take)?.loop) { console.log(`  ! ${entry.id}: cue "${c.at}" holds ${c.take}, which has no loop`); bad++; }
     }
     for (const m of credits(lib, era, b)) {
       if (!(m.source && m.title && m.author && /^CC-BY/.test(m.licence ?? ''))) {

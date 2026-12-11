@@ -2,7 +2,7 @@
 // with nothing to play), Background (every take in the library, and the clips downloaded but never cut) and Finish.
 // What the page changes it changes through the server beside it (server.mjs). See README.md.
 
-import { ERAS, LAYERS, playable, audit } from '../../sound.js';
+import { ERAS, LAYERS, playable, audit, loopPlan, fadeCurve } from '../../sound.js';
 import { ac, h, fmt, decode, forget, scan, lufs, thumb, createEditor } from './wave.js';
 import { RECIPES, render as renderSynth, wav } from './synth.js';
 
@@ -57,7 +57,7 @@ function derive() {
   for (const era of eras) for (const m of D.lib[era]) {
     if (!m.file) continue;
     const key = `${era}/${m.file}`, clip = D.sources[key] ?? null;
-    const it = { key, era, m, clip, url: `${ROOT}sounds/${key}`, src: clip ? `${ROOT}tools/sound-audition/${clip}` : null, lo: m.trim?.[0] ?? 0, hi: m.trim?.[1] ?? m.seconds,
+    const it = { key, era, m, clip, url: `${ROOT}sounds/${key}`, src: clip ? `${ROOT}tools/sound-audition/${clip}` : null, lo: m.trim?.[0] ?? 0, hi: m.trim?.[1] ?? m.seconds, fade: m.fade ?? null, loop: m.loop ?? null,
       limit: m.cue === 'air' || m.cue === 'transport' ? 30 : 10, peak: m.peak, cues: [], layers: [], flags: old.get(key)?.flags ?? null,
       what: [m.kit?.toUpperCase(), m.aircraft ?? m.equipment ?? m.title].filter(Boolean).join(' · ') };
     it.heard = D.state.takes[key]?.heard ?? null;
@@ -104,7 +104,7 @@ async function refresh({ battles = [], lib = false } = {}) {
 // ---------- state of the page ----------
 
 const S = { tab: 'scripted', battle: null, filter: 'all', q: '', bgRole: 'background', bgStatus: '', bgEra: '', cue: null, take: null, cand: null, clip: null, swap: 'library', rejecting: false, shown: [], search: { q: '', results: [], busy: false }, synth: null };
-const edRoot = h('div'), editor = createEditor(edRoot, { onEdit: markEdit, onSeek: (it, t) => did('the click on the waveform', () => { if (subject()?.key === it.key) editor.seek(t); }) }), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
+const edRoot = h('div'), editor = createEditor(edRoot, { onSaveLoop: (it, loop) => saveLoop(it, loop), toast: m => toast(m), onEdit: markEdit, onSeek: (it, t) => did('the click on the waveform', () => { if (subject()?.key === it.key) editor.seek(t); }) }), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
 let edHost = null;
 
 // The sound on the bench: a clip being cut, else a take being tried, else the cue's own take (or the take picked on Background).
@@ -180,10 +180,18 @@ async function inContext() {
   if (a == null) { buf = await decode(sub.src); off = mk.in; len = mk.out - mk.in; }
   if (buf !== W || !isTake) { const l = await lufs(buf, off, off + len); gain += l != null && Number.isFinite(l) ? Math.min(30, -18 - l) : 0; }
   const at = Math.max(0, row.s + shiftOf(row)), lead = Math.min(Math.min(row.s, at), 3.5), t0 = ac.currentTime + 0.05, from = Math.min(row.s, at) - lead; // the take comes in `shift` seconds from its words
-  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, from, at - from + len + 2.5);
-  const s = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(); s.buffer = buf.buf; g.gain.value = 10 ** (gain / 20);
-  lp.type = 'lowpass'; lp.frequency.value = 5000; s.connect(g); g.connect(lp); lp.connect(ac.destination); s.start(t0 + at - from, off, len);
-  quick = { nodes: [n, s] };
+  // A cue that holds its take plays it round the take's loop (ADR-0040), as the game does; the loop is the one on the bench.
+  const L = isTake && a === 0 ? editor.loopOf(sub) : null, plan = row.c.hold && L ? loopPlan(len, L, row.c.hold) : [{ at: 0, from: 0, to: len, fin: 0, fout: 0 }];
+  const total = plan.at(-1).at + plan.at(-1).to - plan.at(-1).from, G = 10 ** (gain / 20), T = t0 + at - from;
+  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, from, at - from + total + 2.5);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5000; lp.connect(ac.destination);
+  const nodes = [n, ...plan.map(p => {
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf.buf; s.connect(g); g.connect(lp); g.gain.value = p.fin ? 0 : G;
+    if (p.fin) g.gain.setValueCurveAtTime(fadeCurve(true, G), T + p.at, p.fin);
+    if (p.fout) g.gain.setValueCurveAtTime(fadeCurve(false, G), T + p.at + (p.to - p.from) - p.fout, p.fout);
+    s.start(T + p.at, off + p.from, p.to - p.from); return s;
+  })];
+  quick = { nodes };
 }
 function listenSubject() {
   const sub = subject(); if (!sub) return;
@@ -232,6 +240,7 @@ function takeChips(it, forCue = false) {
   else if (!forCue && it.status === 'kept') out.push(chip('good solid', 'kept'));
   if (!forCue) out.push(it.role === 'scripted' ? chip('info', `${it.cues.length} cue${it.cues.length > 1 ? 's' : ''}`, 'named by scripted cues') : it.role === 'layer' ? chip('dim', 'layer', `the ${m.cue} layer plays it in ${it.layers.length} battles`) : chip('dim', 'unused', 'no cue names it and no held layer plays it'));
   if (m.standIn) out.push(chip('dim', 'stand-in', 'not a recording of the exact equipment'));
+  if (m.loop) out.push(chip('info', 'loop', `loops ${m.loop.a} to ${m.loop.b} s with a ${m.loop.x} s crossfade`));
   if (it.heard?.length) out.push(chip('bad', 'voice?', it.heard.map(v => `${v.s.toFixed(1)} s: ${v.text}`).join('\n')));
   else if (it.heard) out.push(chip('good', 'no voice', 'whisper heard no words in it'));
   if (f?.clip) out.push(chip('bad', 'clips', `${f.clip} samples at full scale`));
@@ -246,6 +255,7 @@ function cueChips(r) {
   else if (r.status === 'missing') out.push(chip('bad', 'missing', `${r.c.take} is not in the library`));
   else if (r.status === 'parked') out.push(chip('bad', 'rejected take', r.take.m.parked));
   else if (r.status === 'lapsed') out.push(chip('warn', 'changed', 'the take changed after you marked this final'));
+  if (r.c.hold) out.push(chip('info', `hold ${r.c.hold} s`, 'plays round its take\'s loop for this long'));
   if (r.c.shift) out.push(chip('info', `${r.c.shift > 0 ? '+' : '−'}${Math.abs(r.c.shift).toFixed(2)} s`, r.c.shift > 0 ? 'sounds after its words' : 'sounds before its words'));
   if (D.state.cues[r.id]?.note) out.push(chip('info', 'note', D.state.cues[r.id].note));
   if (r.take) out.push(...takeChips(r.take, true));
@@ -339,6 +349,7 @@ function renderBench() {
 }
 
 function cueHead(r) {
+  if (r.c.hold) editor.setHold(r.c.hold);
   const line = r.ev.narration ?? r.ev.text ?? '', at = line.indexOf(r.c.at), rec = D.state.cues[r.id];
   const sound = h('input', { type: 'text', value: r.c.sound ?? '', title: 'What is heard. Enter saves it to make.py', onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
     onchange: e => { const v = e.target.value.trim(); if (v && v !== r.c.sound) editCues('Sound', [[r, { sound: v }]]); } });
@@ -349,7 +360,8 @@ function cueHead(r) {
     r.take ? h('div', { class: 'row', title: 'Move the sound against the narrator: it plays again under the line after each nudge, and saves itself. The clock still follows the words.' }, h('label', { text: 'Timing' }),
       h('div', { class: 'seg' }, [[-0.5, '◀◀ 0.5'], [-0.1, '◀ 0.1']].map(([d, t]) => h('button', { text: t, title: d === -0.1 ? ', (comma): earlier' : 'Shift + comma', onclick: () => nudge(d) })),
         [[0.1, '0.1 ▶'], [0.5, '0.5 ▶▶']].map(([d, t]) => h('button', { text: t, title: d === 0.1 ? '. (full stop): later' : 'Shift + full stop', onclick: () => nudge(d) }))),
-      h('span', { id: 'shift-val', class: 'val', text: shiftText(shiftOf(r)) }), shiftOf(r) ? h('button', { class: 'small', text: 'Back on its words', onclick: () => nudge(0, true) }) : null) : null),
+      h('span', { id: 'shift-val', class: 'val', text: shiftText(shiftOf(r)) }), shiftOf(r) ? h('button', { class: 'small', text: 'Back on its words', onclick: () => nudge(0, true) }) : null) : null,
+    r.take ? holdRow(r) : null),
     h('div', { class: 'row' },
       h('button', { class: r.status === 'final' ? 'on' : 'primary', text: r.status === 'final' ? '✓ Final' : 'Mark final', title: 'F: final, and on to the next one', disabled: !r.take || !!r.take.m.parked, onclick: () => setFinal(r, r.status !== 'final') }),
       rec?.at ? h('span', { class: 'muted', text: `${r.status === 'final' ? 'since' : 'was final'} ${rec.at.slice(0, 10)}` }) : null));
@@ -442,17 +454,34 @@ async function restore(it) {
   await refresh({ lib: true });
   did(`restore ${it.key}`, async () => { await call('park', { key: it.key, reason }); await refresh({ lib: true }); });
 }
+// A take's loop (ADR-0040), written to its library entry; Undo puts the old one back.
+async function saveLoop(it, loop) {
+  const old = it.loop ?? null;
+  const r = await act(loop ? `Loop ${it.key}` : `No loop on ${it.key}`, () => call('loop', { key: it.key, loop }));
+  if (!r) return;
+  did(`the loop on ${it.key}`, async () => { await call('loop', { key: it.key, loop: old }); await refresh({ lib: true }); });
+  await refresh({ lib: true });
+  if (loop && it.cues.length && !it.cues.some(c => c.c.hold)) toast('Loop saved. A cue plays it round the loop once you give the cue a hold, above.');
+}
+// How long a cue holds its take round the take's loop (ADR-0040): the box under Timing, saved to make.py on Enter.
+function holdRow(r) {
+  const L = r.take?.loop, inp = h('input', { type: 'text', inputmode: 'decimal', class: 'short', value: r.c.hold ?? '', placeholder: 'once', style: 'width: 6em', disabled: !L && !r.c.hold,
+    title: 'Seconds to keep the take going round its loop. Empty: it plays once. Enter saves it to make.py', onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
+    onchange: e => { const v = e.target.value.trim(), n = v === '' ? null : Math.round(parseFloat(v.replace(',', '.')) * 10) / 10; if (n !== null && !(n >= 2 && n <= 120)) { e.target.value = r.c.hold ?? ''; return toast('A hold is from 2 to 120 seconds', true); } if (n !== (r.c.hold ?? null)) { editor.setHold(n); editCues(n ? 'Hold the sound' : 'Play the sound once', [[r, { hold: n }]]); } } });
+  return h('div', { class: 'row' }, h('label', { text: 'Hold' }), inp, h('span', { class: 'muted', text: L ? `s round the take's loop (${L.a.toFixed(2)} to ${L.b.toFixed(2)} s, ${L.x.toFixed(2)} s crossfade). Empty plays it once.` : 'Set and save a loop on the take below first, then hold it here for as long as the words need.' }));
+}
+
 async function recut(it, same = false) {
   const mk = same ? { in: it.lo, out: it.hi } : editor.marks(it);
-  if (!same && !editor.changed(it)) return toast('Move the in or out mark first: T shows the source, where the take can grow as well as shrink');
+  if (!same && !editor.changed(it)) return toast('Move the in or out mark, or change a fade, first: T shows the source, where the take can grow as well as shrink');
   if (mk.out - mk.in > it.limit + 0.005) return toast(`${fmt(mk.out - mk.in, 2)} s is longer than the ${it.limit} s a ${it.m.cue} take may run`, true);
   if (same) { await call('state', { kind: 'takes', key: it.key, value: { ...D.state.takes[it.key] } }).catch(() => {}); }
   // apply_trims.py skips a span that has not moved, so "level again" nudges the end by a millisecond.
-  const r = await act(same ? `Level ${it.key}` : `Cut ${it.key}`, () => call('recut', { key: it.key, in: mk.in, out: same ? mk.out - 0.001 : mk.out }));
+  const r = await act(same ? `Level ${it.key}` : `Cut ${it.key}`, () => call('recut', { key: it.key, in: mk.in, out: same ? mk.out - 0.001 : mk.out, fade: mk.fade }));
   if (!r) return;
   forget(it.url); editor.clearMarks(it); editor.E.it = null;
   await refresh({ lib: true });
-  if (!same) { const [lo, hi] = [it.lo, it.hi]; did(`cut ${it.key}`, async () => { await call('recut', { key: it.key, in: lo, out: hi }); forget(it.url); editor.clearMarks(it); editor.E.it = null; await refresh({ lib: true }); }); }
+  if (!same) { const [lo, hi, fade] = [it.lo, it.hi, it.fade ?? [0.05, 0.05]]; did(`cut ${it.key}`, async () => { await call('recut', { key: it.key, in: lo, out: hi, fade }); forget(it.url); editor.clearMarks(it); editor.E.it = null; await refresh({ lib: true }); }); }
   if (it.cues.length > 1 || it.layers.length) toast(`Cut. ${it.cues.length} cues and ${it.layers.length} layer battles now play the new cut.`);
 }
 async function voices(it, quiet = false) {

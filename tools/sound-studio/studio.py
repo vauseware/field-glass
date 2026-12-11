@@ -206,7 +206,8 @@ def add(req):
 
 # ---------- a cue's take or sound, in make.py ----------
 
-FIELDS = {'sound': 4, 'take': 5, 'shift': 6}  # where cue(at_, t, unit, state, sound, take, shift) takes each one by position
+FIELDS = {'sound': 4, 'take': 5, 'shift': 6, 'hold': 7}  # where cue(at_, t, unit, state, sound, take, shift, hold) takes each one by position
+LEARNED = ('shift', 'hold')  # arguments a battle's cue() helper is taught the first time the battle needs one
 
 
 def cue_calls(src):
@@ -229,7 +230,7 @@ def rewrite(src, call, field, literal):
     off = offsets(src)
     kw = next((k for k in call.keywords if k.arg == field), None)
     node = kw.value if kw else call.args[FIELDS[field]] if len(call.args) > FIELDS[field] else None
-    if kw and field == 'shift' and literal == 'None':  # a sound back on its words loses the argument, so make.py reads as it did
+    if kw and field in LEARNED and literal == 'None':  # a sound back on its words loses the argument, so make.py reads as it did
         before = max((n for n in call.args + [k.value for k in call.keywords] if (n.end_lineno, n.end_col_offset) <= (kw.value.lineno, kw.value.col_offset)),
                      key=lambda n: (n.end_lineno, n.end_col_offset))
         return src[:off(before.end_lineno, before.end_col_offset)] + src[off(kw.value.end_lineno, kw.value.end_col_offset):]
@@ -245,7 +246,7 @@ def forms(field, value):
         return ['None']
     if field == 'sound':
         return [json.dumps(value, ensure_ascii=False)]
-    if field == 'shift':
+    if field in LEARNED:
         return [repr(value)]
     d, stem = value[:-4].split('/')
     return [json.dumps(x) for x in (stem, '%s/%s' % (d, stem), value)]
@@ -278,6 +279,8 @@ def cue(req):
                 die('a cue\'s %s is not the studio\'s to change' % f)
             if f == 'shift' and v is not None and not (isinstance(v, (int, float)) and v != 0 and abs(v) <= 5):
                 die('a shift is seconds, at most 5 either way, and never 0')
+            if f == 'hold' and v is not None and not (isinstance(v, (int, float)) and 2 <= v <= 120):
+                die('a hold is the seconds a take plays round its loop, from 2 to 120')
             if f == 'take' and v is not None and not re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]+\.m4a', v):
                 die('a take is "<era or common>/<file>.m4a", not %r' % v)
         want = copy.deepcopy(old)
@@ -289,8 +292,9 @@ def cue(req):
         if want == old:
             done.append(target['at'])
             continue
-        if 'shift' in set_:
-            src = with_shift(src)  # the helper learns the argument the first time a battle needs it
+        for f in LEARNED:
+            if f in set_:
+                src = with_arg(src, f)  # the helper learns the argument the first time a battle needs it
         all_calls = cue_calls(src)
         idxs = [n for n, c in enumerate(all_calls) if c.args[0].value == e['at']]
         # Which call, and which spelling of the take its helper wants, is settled by trying: the one that changes
@@ -336,22 +340,22 @@ def widen(src, battle):
     return None
 
 
-def with_shift(src):
-    """make.py with a `shift` argument on its cue() helper, passed into the cue; `src` itself when it has one."""
+def with_arg(src, name):
+    """make.py with a `name` argument (shift or hold) on its cue() helper, passed into the cue; `src` itself when it has one."""
     for fn in ast.walk(ast.parse(src)):
         if isinstance(fn, ast.FunctionDef) and fn.name == 'cue':
-            if any(a.arg == 'shift' for a in fn.args.args):
+            if any(a.arg == name for a in fn.args.args):
                 return src
             d = next((n for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'dict'), None)
             last = fn.args.args[-1]
-            if d is None or last.arg != 'take':
-                die('this make.py has a cue() helper the studio does not know: add shift to it by hand')
+            if d is None or last.arg not in ('take',) + LEARNED:
+                die('this make.py has a cue() helper the studio does not know: add %s to it by hand' % name)
             off = offsets(src)
             end = off(d.end_lineno, d.end_col_offset) - 1
-            src = src[:end] + b', shift=shift' + src[end:]  # the later edit first, so the earlier offset holds
+            src = src[:end] + (', %s=%s' % (name, name)).encode() + src[end:]  # the later edit first, so the earlier offset holds
             dflt = fn.args.defaults[-1]
             at = off(dflt.end_lineno, dflt.end_col_offset)
-            return src[:at] + b', shift=None' + src[at:]
+            return src[:at] + (', %s=None' % name).encode() + src[at:]
     die('this make.py has no cue() helper')
 
 

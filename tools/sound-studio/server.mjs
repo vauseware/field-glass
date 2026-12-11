@@ -91,11 +91,24 @@ const api = {
   'POST recut': req => inTurn(async () => {
     takeIn(req.key);
     const tmp = join(tmpdir(), `studio-recut-${process.pid}.json`);
-    writeJSON(tmp, { takes: { [req.key]: { in: Number(req.in), out: Number(req.out), verdict: 'trim' } } });
+    const fade = Array.isArray(req.fade) ? req.fade.map(Number) : undefined; // [in, out] seconds, or the take's own
+    writeJSON(tmp, { takes: { [req.key]: { in: Number(req.in), out: Number(req.out), verdict: 'trim', ...(fade ? { fade } : {}) } } });
     const r = await run('python3', ['-I', join(REPO, 'tools', 'sound-review', 'apply_trims.py'), tmp]);
     rmSync(tmp, { force: true });
     if (r.code) refuse((r.err.trim().split('\n').at(-1) || 'apply_trims.py failed').replace(/^apply_trims: /, ''));
     return { take: takeIn(req.key).m, log: r.out.trim() };
+  }),
+  // { key, loop }: a take's loop, { a, b, x } in seconds of the take (ADR-0040), or null to take it off.
+  'POST loop': req => inTurn(async () => {
+    const { era, man, m } = takeIn(req.key), L = req.loop;
+    if (L == null) delete m.loop;
+    else {
+      const [a, b, x] = [L.a, L.b, L.x].map(v => Math.round(Number(v) * 1000) / 1000);
+      if (!(a >= 0 && b <= m.seconds + 0.01 && x >= 0.02 && b - a >= 2 * x)) refuse(`a loop runs inside the take and is at least two crossfades long: ${a}..${b} s with ${x} s does not`);
+      m.loop = { a, b, x };
+    }
+    writeJSON(manifestOf(era), man);
+    return { take: m };
   }),
   'POST search': req => studio('search', req),
   'POST pull': req => inTurn(() => studio('pull', req)),

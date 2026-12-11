@@ -30,6 +30,14 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
 
 ## The bench
 
+- **Fade in** and **Fade out**, under the wave, set how long the cut swells in and dies away (50 ms when unset, up to
+  5 s). The wave shows them as shaded ramps from the marks. **Play selection** with **Fades** on plays them, and **Cut to
+  the marks** bakes them into the take.
+- The **Loop** row sets where a held take loops, in the Take view: **Loop start** and **Loop end at playhead**, and the
+  **Crossfade** between them. **Play looped** (Shift+Space) plays the take from its start, round the loop for the
+  seconds in **For**, and out through its tail, as the game does. **Save loop** writes it to the take; **No loop** takes
+  it off. A cue then keeps it going with **Hold**, under Timing: the seconds to play, saved to `make.py`. Under the
+  narrator plays the hold too (ADR-0040).
 - **Under the narrator** (Enter) plays the line from a few seconds before the cue's words, with the sound coming in
   on them at the scripted layer's level. This is how a viewer meets it.
 - **Timing** moves a scripted sound against the narrator: `,` and `.` nudge it 0.1 s earlier or later (0.5 s with

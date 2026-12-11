@@ -182,6 +182,31 @@ export function rumblePool(lib, era) {
   return (lib[era] ?? []).filter(m => m.cue === 'field' && m.file && !m.parked);
 }
 
+// A take held for a while (ADR-0040): it plays from its start to the end of its loop, then the loop again and again,
+// each time crossfading (equal power, `x` seconds) from the loop's end back to its start, and at last from the loop's
+// start to the take's own end, so its tail closes it. `loop` is { a, b, x } in seconds of the take, `hold` the seconds it
+// should run, `dur` the take's length. Returns the spans to play, each { at, from, to, fin, fout }: start `at` seconds
+// after the first, play the take `from`..`to`, fading in over `fin` and out over `fout`. With no loop, or a hold no
+// longer than the take, it is the take once.
+export const LOOP = { hold: [2, 120], minX: 0.02 };
+export function loopPlan(dur, loop, hold) {
+  const once = [{ at: 0, from: 0, to: dur, fin: 0, fout: 0 }];
+  if (!loop || !(hold > dur)) return once;
+  const { a, b, x } = loop, period = b - x - a;
+  if (!(a >= 0 && b <= dur + 1e-6 && x >= LOOP.minX && period >= x)) return once;
+  const out = [{ at: 0, from: 0, to: b, fin: 0, fout: x }];
+  let t = b - x;
+  while (t + (dur - a) < hold && out.length < 400) { out.push({ at: t, from: a, to: b, fin: x, fout: x }); t += period; }
+  out.push({ at: t, from: a, to: dur, fin: x, fout: 0 });
+  return out;
+}
+// An equal-power fade, for AudioParam.setValueCurveAtTime: rising when `up`, scaled by `gain`.
+export function fadeCurve(up, gain = 1, n = 32) {
+  const c = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const p = i / (n - 1); c[i] = gain * (up ? Math.sin((p * Math.PI) / 2) : Math.cos((p * Math.PI) / 2)); }
+  return c;
+}
+
 // The take a scripted cue names (ADR-0038): "<dir>/<file>", where dir is the battle's era or common. null unless the
 // library has it with a file and it is not parked.
 export function takeOf(lib, era, take) {
@@ -589,7 +614,15 @@ export function soundFor(b, era, lib) {
       const m = takeOf(lib, era, cue.take);
       if (!m || !bufs.get(m)) { gaps.add(`script ${cue.take}`); return; }
       const P = placeIn(view), p = at ? P.at(at.x, at.y) : { pan: 0, h: 0, on: true }, e = ear(p.h, P.span, false, mixLevels.height);
-      voice('script', m, { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, e.gain * (p.on ? 1 : 0.5), c.currentTime);
+      const s = { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, gain = e.gain * (p.on ? 1 : 0.5), now = c.currentTime;
+      // A cue that holds its take (ADR-0040) plays it round its loop for `hold` seconds; any other plays it once.
+      for (const g of cue.hold && m.loop ? loopPlan(bufs.get(m).duration, m.loop, cue.hold) : [null]) {
+        if (!g) { voice('script', m, s, gain, now); continue; }
+        const v = voice('script', m, s, g.fin ? 0 : gain, now + g.at, { offset: g.from });
+        if (g.fin) v.g.gain.setValueCurveAtTime(fadeCurve(true, gain), now + g.at, g.fin);
+        if (g.fout) v.g.gain.setValueCurveAtTime(fadeCurve(false, gain), now + g.at + (g.to - g.from) - g.fout, g.fout);
+        v.src.stop(now + g.at + (g.to - g.from) + 0.01);
+      }
     },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
     // real seconds of play that fly the drawn aircraft (app.js airClock).

@@ -118,7 +118,7 @@ def apply(args):
     sources = json.load(open(SOURCES, encoding='utf-8'))
     if not args.dry_run:
         sys.path.insert(0, AUDITION)
-        from export_pools import prepare
+        from export_pools import prepare, FADE
     done = 0
     for era, path, manifest in library():
         changed = False
@@ -140,7 +140,11 @@ def apply(args):
             if m.get('in') is None or m.get('out') is None:
                 continue
             a, b = round(float(m['in']), 3), round(float(m['out']), 3)
-            if [a, b] == [round(x, 3) for x in t['trim']]:
+            # A take's own fades (the sound studio sets them); 50 ms at each end when it has none.
+            fades = tuple(round(float(x), 3) for x in m['fade']) if m.get('fade') else tuple(t.get('fade') or (FADE, FADE))
+            if not all(0.005 <= f <= 5 for f in fades) or sum(fades) > b - a:
+                die('%s: fades of %g and %g s do not fit a %g s take' % (key, fades[0], fades[1], b - a))
+            if [a, b] == [round(x, 3) for x in t['trim']] and list(fades) == list(t.get('fade') or (FADE, FADE)):
                 continue
             clip = sources.get(key) or die('%s has no clip in sources.json; run --map' % key)
             src = os.path.join(AUDITION, clip)
@@ -152,10 +156,18 @@ def apply(args):
             if args.dry_run:
                 continue
             old = t['trim'][0]
-            prep, notes = prepare(src, os.path.join(SOUNDS, era, t['file']), t['cue'], (a, b))
+            prep, notes = prepare(src, os.path.join(SOUNDS, era, t['file']), t['cue'], (a, b), fades)
+            t.pop('fade', None)
             t.update(prep)
             if 'peak' in t:
                 t['peak'] = round(max(0.0, t['peak'] + old - a), 2)
+            if 'loop' in t:  # the loop stays on the same sound: it moves with the cut, and goes if the cut leaves it out
+                L = {k: round(t['loop'][k] + (old - a if k != 'x' else 0), 3) for k in ('a', 'b', 'x')}
+                if L['a'] >= 0 and L['b'] <= t['seconds'] + 0.01:
+                    t['loop'] = L
+                else:
+                    del t['loop']
+                    notes.append('loop dropped: the new cut leaves it out')
             for n in notes:
                 print('      ' + n)
             changed = True

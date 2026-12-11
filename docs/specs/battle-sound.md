@@ -219,7 +219,9 @@ era's library with a `battles` list in its manifest entry. Its battle.json names
 `licence` is one of `own`, `CC0-1.0`, `PD`, or a `CC-BY-` or `CC-BY-SA-` licence with its version.
 A World War entry also has `"kit": "de"` and `"equipment": "MG 42"`, and `"standIn": true` when the
 recording is a relative of what the kit names. `trim` and `gainDb` record what
-the tool did, so a reviewer can redo it from the source. An `own` entry has `"source": "own"` and Dave
+the tool did, so a reviewer can redo it from the source. `fade` (`[in, out]` seconds) records fades longer or shorter than
+the 50 ms default, baked into the file. `loop` (`{ a, b, x }`, seconds of the take) is where a cue's `hold` loops it, with
+an `x`-second crossfade (ADR-0040). An `own` entry has `"source": "own"` and Dave
 as `author`. Its WAV master and Logic project stay with Dave, outside the repo.
 
 ## The Sound agent
