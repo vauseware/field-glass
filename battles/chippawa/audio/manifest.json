@@ -284,17 +284,16 @@
    ]
   },
   {
-   "file": "5baf0f3baecae95b.m4a",
-   "seconds": 21.06,
+   "file": "2f887f876d9c8744.m4a",
+   "seconds": 13.7,
    "marks": [
     0,
-    5.11,
-    12.6
+    5.34
    ],
    "cues": [
     {
      "at": "over the creek bridge",
-     "s": 1.27
+     "s": 1.31
     }
    ]
   }

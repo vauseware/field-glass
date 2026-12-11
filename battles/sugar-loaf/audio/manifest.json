@@ -472,19 +472,18 @@
    ]
   },
   {
-   "file": "02254e603d908e4d.m4a",
-   "seconds": 25.45,
+   "file": "850adc07c3c67b4a.m4a",
+   "seconds": 18.41,
    "marks": [
     0,
-    1.6,
-    8.5,
-    14.61,
-    21.59
+    1.56,
+    8.52,
+    14.71
    ],
    "cues": [
     {
      "at": "Mortar fire from the Horseshoe",
-     "s": 8.2
+     "s": 8.48
     }
    ]
   }

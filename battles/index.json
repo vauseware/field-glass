@@ -103,14 +103,14 @@
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",
   "war": "War of 1812",
-  "runtime": 414
+  "runtime": 408
  },
  {
   "id": "lundys-lane",
   "name": "Lundy's Lane, 25 Jul 1814",
   "date": "1814-07-25",
   "war": "War of 1812",
-  "runtime": 784,
+  "runtime": 781,
   "band": true
  },
  {
@@ -232,7 +232,7 @@
   "name": "Cantigny, 28–31 May 1918",
   "date": "1918-05-28",
   "war": "World War I",
-  "runtime": 489
+  "runtime": 484
  },
  {
   "id": "belleau-wood",
@@ -302,7 +302,7 @@
   "name": "Ste-Mère-Église, 6–9 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 981
+  "runtime": 977
  },
  {
   "id": "arnhem",
@@ -331,6 +331,6 @@
   "name": "Sugar Loaf Hill, 12–18 May 1945",
   "date": "1945-05-12",
   "war": "World War II",
-  "runtime": 939
+  "runtime": 933
  }
 ]

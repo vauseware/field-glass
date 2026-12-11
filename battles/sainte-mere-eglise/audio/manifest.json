@@ -563,19 +563,18 @@
    ]
   },
   {
-   "file": "9672191a0def11e2.m4a",
-   "seconds": 23.38,
+   "file": "54a807ba11f4af6e.m4a",
+   "seconds": 19.76,
    "marks": [
     0,
-    6.41,
-    11.62,
-    15.06,
-    19.25
+    6.59,
+    11.61,
+    15.93
    ],
    "cues": [
     {
      "at": "strikes the new bridgehead",
-     "s": 3.84
+     "s": 3.88
     }
    ]
   }
