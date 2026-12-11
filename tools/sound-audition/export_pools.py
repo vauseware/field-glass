@@ -35,6 +35,7 @@ TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
 SILENCE_DB = -50          # trim threshold for the ends
 FADE = 0.05
+AAC = os.environ.get('FIELDGLASS_AAC', 'aac_at')  # macOS's encoder; another machine may name its own to try a cut
 LONG_CUES = {'air', 'transport'}   # spec: these may run to 30 s, the rest to 10 s
 
 # The first pass (refs/) has no era or kit. Dave accepted this mapping on 2026-11-14.
@@ -229,8 +230,10 @@ def loudest_at(path, window=0.4, step=0.1):
     return round(at, 2)
 
 
-def prepare(src, dst, cue, span=None):
+def prepare(src, dst, cue, span=None, fade=None):
+    """`fade` is (in, out) in seconds, for a take that should swell and die away; None gives the 50 ms fades."""
     a, b, cut = (span[0], span[1], False) if span else find_trim(src, cue)
+    fin, fout = (min(float(f), (b - a) / 2) for f in (fade or (FADE, FADE)))
     lufs, tp = measure(src, a, b)
     gain = TARGET_LUFS - lufs
     capped = tp + gain > PEAK_CEILING
@@ -243,11 +246,11 @@ def prepare(src, dst, cue, span=None):
         # The downmix is the one measure() used, so the take lands where it was measured. The span goes to WAV
         # first, and aac_at encodes the WAV; its true peak is measured on the encoded file.
         af = 'aformat=channel_layouts=mono,volume=%.1fdB,afade=t=in:d=%g,afade=t=out:st=%g:d=%g' % (
-            gain, FADE, max(0, seconds - FADE), FADE)
+            gain, fin, max(0, seconds - fout), fout)
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', src,
              '-af', af, '-ar', '48000', '-c:a', 'pcm_s24le', wav])
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', wav,
-             '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', dst])
+             '-c:a', AAC, '-b:a', '96k', '-movflags', '+faststart', dst])
         os.remove(wav)
         over = encoded_peak(dst) - PEAK_CEILING
         if over <= 0:
@@ -261,7 +264,10 @@ def prepare(src, dst, cue, span=None):
         notes.append('cut to %g s' % seconds)
     if capped:
         notes.append('peak-capped: %.1f LUFS, not %g' % (lufs + gain, TARGET_LUFS))
-    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': 'aac_at'}, notes
+    prep = {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': AAC}
+    if fade and (round(fin, 3), round(fout, 3)) != (FADE, FADE):
+        prep['fade'] = [round(fin, 3), round(fout, 3)]  # longer or shorter than the 50 ms every take gets
+    return prep, notes
 
 
 def plan(pools, cues, wwrows, dropped, renamed, clips):

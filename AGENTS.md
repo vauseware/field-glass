@@ -25,6 +25,7 @@ npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per
 npm run cues:narration -- [ids]                # the second each cue is spoken at, into the audio manifest (needs whisper-cli)
 npm run audit:sync -- [--free] [ids]           # the cue sheet: each cue's words against its action, and its scripted sound
 python3 -m http.server 8000                    # then /tools/sound-review/: hear, scan and trim every sound (its README)
+npm run studio                                 # the sound studio at localhost:8017: finish every scripted and background sound (its README)
 bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
 ```
 
