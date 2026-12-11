@@ -104,11 +104,36 @@ async function refresh({ battles = [], lib = false } = {}) {
 // ---------- state of the page ----------
 
 const S = { tab: 'scripted', battle: null, filter: 'all', q: '', bgRole: 'background', bgStatus: '', bgEra: '', cue: null, take: null, cand: null, clip: null, swap: 'library', rejecting: false, shown: [], search: { q: '', results: [], busy: false }, synth: null };
-const edRoot = h('div'), editor = createEditor(edRoot, {}), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
+const edRoot = h('div'), editor = createEditor(edRoot, { onEdit: markEdit, onSeek: (it, t) => did('the click on the waveform', () => { if (subject()?.key === it.key) editor.seek(t); }) }), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
 let edHost = null;
 
 // The sound on the bench: a clip being cut, else a take being tried, else the cue's own take (or the take picked on Background).
 const subject = () => S.clip ?? S.cand ?? (S.tab === 'background' ? S.take : S.cue?.take) ?? null;
+
+// ---------- undo ----------
+
+// Each change the page makes leaves the way back here. Undo takes the last one. Reloading the page empties the list.
+const U = [];
+let undoing = false;
+function did(label, undo, tag = null) { U.push({ label, undo, tag, at: Date.now() }); if (U.length > 60) U.shift(); undoBtn(); }
+function undoBtn() { const b = $('#undo'), last = U.at(-1); b.disabled = !last && N.id == null; b.title = last ? `Z: undo “${last.label}”` : 'Z: nothing to undo'; }
+async function undo() {
+  if (undoing) return;
+  if (N.id != null) { clearTimeout(N.timer); N.id = null; renderBench(); undoBtn(); return toast('Undone: the move against the words'); } // a nudge not saved yet
+  const u = U.pop(); undoBtn();
+  if (!u) return toast('Nothing to undo');
+  undoing = true;
+  try { await u.undo(); toast(`Undone: ${u.label}`); } catch (e) { toast(`Could not undo “${u.label}”: ${e.message}`, true); } finally { undoing = false; }
+}
+// A run of small moves of the same sound's marks, by the arrow keys say, is one step back.
+function markEdit(it, before) {
+  const last = U.at(-1), tag = `marks ${it.key}`;
+  if (last?.tag === tag && Date.now() - last.at < 700) { last.at = Date.now(); return; }
+  did(`the marks on ${it.key ?? 'the clip'}`, () => { editor.setMarks(it, before); if (subject()?.key === it.key) renderBench(); }, tag);
+}
+const rowOf = id => D.cues.find(r => r.id === id);
+const inverse = pairs => pairs.map(([r, set]) => [r.id, Object.fromEntries(Object.keys(set).map(k => [k, r.c[k] ?? null]))]);
+const putBack = (label, inv) => editCues(label, inv.map(([id, set]) => [rowOf(id), set]).filter(([r]) => r), false);
 
 // ---------- a scripted sound's place against its words (ADR-0039) ----------
 
@@ -118,14 +143,14 @@ const shiftOf = r => (N.id === r.id ? N.v : r.c.shift ?? 0);
 function nudge(d, abs = false) {
   const r = S.cue; if (!r?.take) return toast('A sound with no take has nothing to move', true);
   const v = Math.max(-5, Math.min(5, +((abs ? 0 : shiftOf(r)) + d).toFixed(2)));
-  N.id = r.id; N.v = v; clearTimeout(N.timer); N.timer = setTimeout(saveShift, 1500);
+  N.id = r.id; N.v = v; clearTimeout(N.timer); N.timer = setTimeout(saveShift, 1500); undoBtn();
   const el = $('#shift-val'); if (el) { el.textContent = shiftText(v); el.className = 'val pending'; }
   if (r.s != null) inContext();
 }
 const shiftText = v => (v === 0 ? 'on its words' : `${Math.abs(v).toFixed(2)} s ${v > 0 ? 'after' : 'before'} its words`);
 async function saveShift() {
   clearTimeout(N.timer);
-  const r = D.cues.find(x => x.id === N.id), v = N.v; N.id = null;
+  const r = D.cues.find(x => x.id === N.id), v = N.v; N.id = null; undoBtn();
   if (!r || v === (r.c.shift ?? 0)) return;
   await editCues('Move the sound', [[r, { shift: v || null }]]);
 }
@@ -376,25 +401,28 @@ function noteBox(row, sub) {
 
 // ---------- changing things ----------
 
-async function editCues(label, pairs) { // pairs: [[row, { take?, sound? }]]
-  const by = new Map();
+async function editCues(label, pairs, record = true) { // pairs: [[row, { take?, sound?, shift? }]]
+  const by = new Map(), inv = inverse(pairs);
   for (const [r, set] of pairs) (by.get(r.battle.id) ?? by.set(r.battle.id, []).get(r.battle.id)).push({ chapter: r.i, k: r.k, at: r.c.at, set });
   const ok = await act(label, async () => { let n = 0; for (const [battle, edits] of by) { toast(`${label}: ${battle} (${++n} of ${by.size})…`, false, true); await call('cue', { battle, edits }); } return true; });
   await refresh({ battles: [...by.keys()] });
+  if (ok && record) did(label, () => putBack(`Undo: ${label}`, inv));
   return ok;
 }
 async function setFinal(r, on, next = false) {
   if (on && (!r.take || r.take.m.parked)) return toast('A sound with no take, or a rejected one, cannot be final', true);
-  const rec = { ...D.state.cues[r.id] }; if (on) { Object.assign(rec, { final: r.c.take, trim: r.take.m.trim, at: new Date().toISOString() }); if (r.c.shift) rec.shift = r.c.shift; else delete rec.shift; } else { delete rec.final; delete rec.trim; delete rec.shift; }
+  const before = D.state.cues[r.id] ?? null, rec = { ...before }; if (on) { Object.assign(rec, { final: r.c.take, trim: r.take.m.trim, at: new Date().toISOString() }); if (r.c.shift) rec.shift = r.c.shift; else delete rec.shift; } else { delete rec.final; delete rec.trim; delete rec.shift; }
   try { await call('state', { kind: 'cues', key: r.id, value: Object.keys(rec).length ? rec : null }); } catch (e) { return toast(e.message, true); }
   D.state.cues[r.id] = rec; r.status = on ? 'final' : 'open';
+  did(`${on ? 'final' : 'not final'} on ${r.battle.name}, ${r.c.at}`, async () => { await call('state', { kind: 'cues', key: r.id, value: before }); await refresh(); if (rowOf(r.id)) pickCue(rowOf(r.id)); });
   overall(); renderBattles(); r.row?.querySelector('.chips')?.replaceWith(r.row._chips());
   if (next && on) step(1, x => x.status !== 'final'); else renderBench();
 }
 async function setKept(it, on, next = false) {
-  const rec = { ...D.state.takes[it.key] }; if (on) Object.assign(rec, { verdict: 'keep', trim: it.m.trim, at: new Date().toISOString() }); else { delete rec.verdict; delete rec.trim; }
+  const before = D.state.takes[it.key] ?? null, rec = { ...before }; if (on) Object.assign(rec, { verdict: 'keep', trim: it.m.trim, at: new Date().toISOString() }); else { delete rec.verdict; delete rec.trim; }
   try { await call('state', { kind: 'takes', key: it.key, value: Object.keys(rec).length ? rec : null }); } catch (e) { return toast(e.message, true); }
   D.state.takes[it.key] = rec; it.status = on ? 'kept' : 'open';
+  did(`${on ? 'keep' : 'not kept'} on ${it.key}`, async () => { await call('state', { kind: 'takes', key: it.key, value: before }); await refresh(); if (S.tab === 'background' && D.byKey.get(it.key)) pickTake(D.byKey.get(it.key)); });
   overall(); it.row?.querySelector('.chips')?.replaceWith(it.row._chips());
   if (next && on) step(1, x => x.status === 'open'); else renderBench();
 }
@@ -402,11 +430,18 @@ async function reject(it, reason, clearCues) {
   const cues = it.cues.filter(c => c.c.take);
   S.rejecting = false;
   if (!await act(`Reject ${it.key}`, () => call('park', { key: it.key, reason }))) return;
-  if (clearCues) await editCues('Send its cues to the gap list', cues.map(r => [r, { take: null, ...(r.c.shift ? { shift: null } : {}) }]));
+  const pairs = clearCues ? cues.map(r => [r, { take: null, ...(r.c.shift ? { shift: null } : {}) }]) : [], inv = inverse(pairs);
+  const cleared = clearCues && await editCues('Send its cues to the gap list', pairs, false);
   await refresh({ lib: true });
+  did(`reject ${it.key}`, async () => { await call('park', { key: it.key, reason: null }); if (cleared) await putBack('Undo: give its cues the take back', inv); await refresh({ lib: true }); });
   if (S.tab === 'background') step(1, x => x.status === 'open');
 }
-async function restore(it) { if (await act(`Restore ${it.key}`, () => call('park', { key: it.key, reason: null }))) await refresh({ lib: true }); }
+async function restore(it) {
+  const reason = it.m.parked;
+  if (!await act(`Restore ${it.key}`, () => call('park', { key: it.key, reason: null }))) return;
+  await refresh({ lib: true });
+  did(`restore ${it.key}`, async () => { await call('park', { key: it.key, reason }); await refresh({ lib: true }); });
+}
 async function recut(it, same = false) {
   const mk = same ? { in: it.lo, out: it.hi } : editor.marks(it);
   if (!same && !editor.changed(it)) return toast('Move the in or out mark first: T shows the source, where the take can grow as well as shrink');
@@ -417,6 +452,7 @@ async function recut(it, same = false) {
   if (!r) return;
   forget(it.url); editor.clearMarks(it); editor.E.it = null;
   await refresh({ lib: true });
+  if (!same) { const [lo, hi] = [it.lo, it.hi]; did(`cut ${it.key}`, async () => { await call('recut', { key: it.key, in: lo, out: hi }); forget(it.url); editor.clearMarks(it); editor.E.it = null; await refresh({ lib: true }); }); }
   if (it.cues.length > 1 || it.layers.length) toast(`Cut. ${it.cues.length} cues and ${it.layers.length} layer battles now play the new cut.`);
 }
 async function voices(it, quiet = false) {
@@ -624,17 +660,20 @@ const HELP = [
   ['↑ ↓', 'previous or next in the list'], ['N', 'next one that still needs work'], ['Enter', 'play the sound under the narrator’s line (Scripted)'], ['Space', 'play or stop the sound alone'],
   ['F', 'mark the scripted sound final, and go to the next not final'], ['K', 'keep the take, and go to the next not heard (Background)'], ['X', 'reject the take: it leaves play, its file stays'],
   [', .', 'move the scripted sound 0.1 s earlier or later against the narrator (Shift: 0.5 s)'],
+  ['Z', 'undo the last change: a click or drag on the waveform, marks, final, keep, reject, a swapped take, a cut, a move against the words (also Ctrl or ⌘ Z)'],
   ['[ ]', 'step through the takes in the swap list, playing each'], ['U', 'use the take on the bench for this cue'], ['Esc', 'back to the cue’s own take'], ['V', 'listen for voices with whisper'],
   ['H', 'spectrum view: a voice shows as stacked wavy bands'], ['I O', 'in and out marks at the playhead'], ['P', 'play the marked span'], ['T', 'take or its source clip'], ['D', 'far filter'], ['L', 'loop'], ['= - 0 S', 'zoom'], ['?', 'this list'],
 ];
 function help() { const el = $('#help'); el.hidden = !el.hidden; if (!el.hidden) el.replaceChildren(h('div', {}, h('h2', { text: 'Keys' }), h('table', {}, HELP.map(([k, t]) => h('tr', {}, h('td', {}, k.split(' ').map(x => [h('kbd', { text: x }), ' '])), h('td', { text: t })))), h('p', { class: 'muted', text: 'Click anywhere to close.' }))); }
-$('#keys').onclick = help; $('#help').onclick = help;
+$('#keys').onclick = help; $('#help').onclick = help; $('#undo').onclick = undo;
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#help').hidden) return help();
   if (e.target.closest('input, textarea, select')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
   if (e.metaKey || e.ctrlKey || S.tab === 'finish') return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sub = subject();
   if (k === '?') help();
+  else if (k === 'z') undo();
   else if (k === 'ArrowDown' || k === 'ArrowUp') step(k === 'ArrowDown' ? 1 : -1);
   else if (k === 'n') step(1, x => (x.status ?? 'open') !== 'final' && x.status !== 'kept');
   else if (k === 'Enter' && S.tab !== 'background') inContext();

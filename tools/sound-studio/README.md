@@ -43,6 +43,10 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
   that named it go to the gap list, unless you untick that.
 - **Mark final** (F) marks the scripted sound final and moves to the next. A sound stops being final when its take is
   changed or cut again. **Keep** (K) does the same for a background take.
+- **Undo** (Z, or Ctrl or ⌘ Z; the button is at the top right) takes back the last change, one step a press: a click
+  or drag on the waveform, a moved mark, final, keep, reject, restore, a changed take or description, a move against
+  the words, and a cut. Undoing a cut cuts the old span again, so the file is encoded afresh. A downloaded clip, a new
+  take and a note are not undone. The list of steps is the page's own, and a reload empties it.
 
 ## Change a sound for another
 
