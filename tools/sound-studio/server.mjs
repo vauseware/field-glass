@@ -175,6 +175,15 @@ async function keepSynth(url, body) {
   finally { rmSync(tmp, { force: true }); }
 }
 
+// A sound file Dave downloaded himself, from a site the searches do not reach: filed in refs9/ with the page it came
+// from, its author and its licence, which he reads off that page. studio.py refuses a licence the library may not hold.
+async function bringFile(url, body) {
+  const q = k => url.searchParams.get(k) ?? '', tmp = join(tmpdir(), `studio-bring-${process.pid}`);
+  writeFileSync(tmp, body);
+  try { return await inTurn(() => studio('bring', { path: tmp, name: q('name'), page: q('page'), title: q('title'), author: q('author'), licence: q('licence'), note: q('note') })); }
+  finally { rmSync(tmp, { force: true }); }
+}
+
 // ---------- http ----------
 
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
@@ -194,6 +203,7 @@ createServer(async (req, res) => {
       if (!/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '')) return send(res, 403, { error: 'this machine only' });
       const name = url.pathname.slice(5);
       if (req.method === 'POST' && name === 'keep') return send(res, 200, await keepSynth(url, await bodyOf(req)));
+      if (req.method === 'POST' && name === 'bring') return send(res, 200, await bringFile(url, await bodyOf(req)));
       const fn = api[`${req.method} ${name}`];
       if (!fn) return send(res, 404, { error: `no such call: ${req.method} ${name}` });
       const body = req.method === 'POST' ? JSON.parse((await bodyOf(req)).toString('utf8') || '{}') : {};

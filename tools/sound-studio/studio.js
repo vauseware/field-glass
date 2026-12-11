@@ -505,8 +505,8 @@ function back() { hush(); S.cand = S.clip = null; renderBench(); }
 // ---------- swapping: the library, the downloads, a search, a synth ----------
 
 function swapBox(row) {
-  const tabs = [['library', 'Library'], ['clips', 'Downloaded clips'], ['search', 'Search online'], ['synth', 'Synthesize']];
-  const body = S.swap === 'library' ? libraryPane(row) : S.swap === 'clips' ? clipsPane() : S.swap === 'search' ? searchPane() : synthPane();
+  const tabs = [['library', 'Library'], ['clips', 'Downloaded clips'], ['search', 'Search online'], ['bring', 'Add a file'], ['synth', 'Synthesize']];
+  const body = S.swap === 'library' ? libraryPane(row) : S.swap === 'clips' ? clipsPane() : S.swap === 'search' ? searchPane() : S.swap === 'bring' ? bringPane() : synthPane();
   return h('div', { id: 'swap', class: 'box' }, h('div', { class: 'row tabs' }, h('b', { text: row?.take ? 'Change it for' : 'Find a sound' }),
     h('div', { class: 'seg' }, tabs.map(([v, t]) => h('button', { class: S.swap === v ? 'on' : '', text: t, onclick: () => { S.swap = v; renderBench(); } }))),
     row?.take ? h('button', { class: 'small', text: 'No take: send to the gap list', onclick: () => editCues('Clear the take', [[row, { take: null, ...(row.c.shift ? { shift: null } : {}) }]]) }) : null), body);
@@ -573,6 +573,31 @@ function searchPane() {
     Object.keys(on).map(s => h('label', {}, h('input', { type: 'checkbox', checked: on[s], onchange: e => { on[s] = e.target.checked; } }), ` ${s}`)),
     h('button', { class: 'primary', text: X.busy ? 'Searching…' : 'Search', disabled: X.busy, onclick: go })),
     X.notes?.length ? h('span', { class: 'muted', text: X.notes.join(' · ') }) : null, list];
+}
+// A sound file downloaded by hand from a site the searches do not reach. It needs the page it came from, its author and
+// its licence, read off that page: the library holds only CC0, public domain, CC BY and CC BY-SA sound.
+const BRING = ['CC0 1.0', 'Public domain', 'CC BY 4.0', 'CC BY 3.0', 'CC BY-SA 4.0', 'CC BY-SA 3.0'];
+function bringPane() {
+  const Y = (S.bring ??= { page: '', title: '', author: '', licence: '' });
+  const file = h('input', { type: 'file', accept: 'audio/*,video/*,.wav,.mp3,.flac,.ogg,.oga,.m4a,.aiff,.aif,.opus' });
+  const field = (k, label, ph) => h('div', { class: 'row' }, h('label', { text: label }), h('input', { type: 'text', placeholder: ph, value: Y[k], oninput: e => { Y[k] = e.target.value; } }));
+  const go = async () => {
+    const f = file.files[0];
+    if (!f) return toast('Choose the sound file first', true);
+    if (!Y.licence) return toast('Choose its licence, as the page it came from states it', true);
+    const res = await act(`Add “${Y.title || f.name}”`, async () => {
+      const q = new URLSearchParams({ name: f.name, page: Y.page.trim(), title: Y.title.trim() || f.name.replace(/\.[^.]+$/, ''), author: Y.author.trim(), licence: Y.licence, note: S.cue ? `For ${S.cue.battle.id}: ${S.cue.c.sound}` : '' });
+      const x = await fetch(`/api/bring?${q}`, { method: 'POST', body: f }), j = await x.json().catch(() => ({ error: `${x.status}` }));
+      if (!x.ok) throw new Error(j.error); return j;
+    });
+    if (!res) return;
+    S.bring = null; D.clips = (await call('clips')).clips; derive(); openClip(D.clips.find(x => x.clip === res.clip));
+  };
+  return [h('span', { class: 'muted', text: 'For a sound you downloaded yourself from a site the searches do not reach. Read its licence on the page it came from. A licence that is not in the list, such as Pixabay’s own, a non-commercial one or “royalty-free”, cannot go in the library.' }),
+    h('div', { class: 'row' }, h('label', { text: 'File' }), file),
+    field('page', 'Page', 'https://… the page the sound came from'), field('title', 'Title', 'its title on that page'), field('author', 'Author', 'who made or uploaded it'),
+    h('div', { class: 'row' }, h('label', { text: 'Licence' }), h('select', { onchange: e => { Y.licence = e.target.value; } }, h('option', { value: '', text: 'Choose…' }), BRING.map(l => h('option', { value: l, text: l, selected: Y.licence === l }))),
+      h('button', { class: 'primary', text: 'Add it to the downloaded clips', onclick: go }))];
 }
 async function pull(c) {
   let clip = c.clip;

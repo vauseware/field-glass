@@ -65,6 +65,10 @@ Under the bench, four ways to find a sound:
 - **Downloaded clips**: the audition passes' clips that no take was cut from.
 - **Search online**: freesound, Wikimedia Commons and archive.org, by `fetch_refs8.py`'s own searches and licence
   rule (CC0, public domain, CC BY, CC BY-SA). Download puts the clip in `tools/sound-audition/refs9/` with its credit.
+- **Add a file**: a sound file you downloaded yourself, from a site the searches do not reach. Give the page it came
+  from, its title, its author and its licence as that page states it. Only CC0, public domain, CC BY and CC BY-SA are
+  offered, so a site's own licence (Pixabay's, "royalty-free") or a non-commercial one cannot go in. The file lands in
+  `refs9/` like a download, and a take is cut from it the same way.
 - **Synthesize**: recipes made in the page from noise and oscillators. Render until one sounds right, then keep it.
   The spec keeps synths out of the World Wars, so there a synth is a labelled stand-in.
 

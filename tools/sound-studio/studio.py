@@ -144,6 +144,30 @@ def keep(req):
         'author': 'Field Glass', 'licence': 'own', 'licence_url': '', 'note': req.get('note') or 'rendered by the sound studio'})
 
 
+# The licences the library may hold (the sound spec), by the names the fetch scripts write, with their deeds.
+BRING = {
+    'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/',
+    'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
+    'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+}
+
+
+def bring(req):
+    """A file Dave downloaded by hand: into refs9/ with where it came from, who made it and its licence, as he gives them."""
+    page, title, author, licence = (req.get(k, '').strip() for k in ('page', 'title', 'author', 'licence'))
+    if licence not in BRING:
+        die('the library holds only CC0, public domain, CC BY and CC BY-SA sound, not "%s"' % licence)
+    if not re.match(r'https?://[^\s/]+\.[^\s/]+', page):
+        die('give the page the sound came from, so its licence can be checked again')
+    if not title or (not author and licence not in ('CC0 1.0', 'Public domain')):
+        die('give its title, and its author: a CC BY or CC BY-SA sound must be credited')
+    host = re.sub(r'^www\.', '', page.split('/')[2].lower())
+    stem = re.sub(r'[^a-z0-9]+', '-', (host.split('.')[0] + '-' + title).lower()).strip('-')[:48]
+    return file_clip(req['path'], stem, {
+        'row': 'S', 'from': host, 'id': page, 'page': page, 'title': title, 'author': author or 'unknown', 'licence': licence,
+        'licence_url': BRING[licence], 'note': ' '.join(x for x in ('Brought in by hand; the licence is as Dave read it on the page.', req.get('note', '').strip()) if x)})
+
+
 # ---------- a new take ----------
 
 def add(req):
@@ -377,7 +401,7 @@ def product(*lists):
 
 
 if __name__ == '__main__':
-    cmds = {'search': search, 'pull': pull, 'keep': keep, 'add': add, 'cue': cue}
+    cmds = {'search': search, 'pull': pull, 'keep': keep, 'bring': bring, 'add': add, 'cue': cue}
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit(__doc__)
     json.dump(cmds[sys.argv[1]](json.load(sys.stdin)), sys.stdout, ensure_ascii=False)
