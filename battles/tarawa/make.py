@@ -353,9 +353,9 @@ def edge_west(y, inside=25): return (min(q[0] for q in REEF_EDGE if abs(q[1] - y
 WET = {"hawkins", "shoup", "rixc", "sh1", "sh3", "light"}  # may stand on the reef flat and the pier: the tanks crossing it from their LCMs, and the pier
 
 # Hawkins's platoon from two boats at the pier's end, just before H-Hour [ATR]
-landing("Scout-snipers at the pier", "boat", "pier", 2, D(20, "08:53"), D(20, "08:55"), ["hawkins"])
-ashore("hawkins", D(20, "08:58"), off(P['pier_end'], 0, -15), state="firing")
-go("hawkins", D(20, "09:00"), D(20, "09:30"), [off(P['pier_root'], 0, 60)], state="firing", moving="skirmish")
+landing("Scout-snipers at the pier", "boat", "pier", 2, D(20, "08:58"), D(20, "09:00"), ["hawkins"])
+ashore("hawkins", D(20, "09:01"), off(P['pier_end'], 0, -15), state="firing")
+go("hawkins", D(20, "09:02"), D(20, "09:30"), [off(P['pier_root'], 0, 60)], state="firing", moving="skirmish")
 go("hawkins", D(20, "09:31"), D(20, "09:40"), [inland(off(P['pier_root'], -40, 0), 40)], h=180)
 # 20 November: the amtracs, Red 1 at 09:10, Red 3 at 09:17, Red 2 at 09:22 [ATR]
 landing("Amtracs, Red 1", "lvt", "red1", 29, D(20, "09:10"), D(20, "09:15"), ["ik32"])
@@ -372,7 +372,7 @@ landing("L Company's boats, the beak", "boat", "beak", 6, D(20, "09:35"), D(20, 
 ashore("hq28", D(20, "09:26"), inland(off(P['pier_root'], 100, 0), 25), h=180, men=290)
 ashore("hq22", D(20, "10:00"), inland(off(P['r1r2'], 330, 0), 25), h=180, state="firing", men=220)
 RYAN0 = inland(off(P['beak'], -170, -150), 60)
-ashore("ryan", D(20, "10:00"), RYAN0, h=160, state="firing", men=130)  # 35 percent casualties [ATR]
+ashore("ryan", D(20, "09:58"), RYAN0, h=160, state="firing", men=130)  # 35 percent casualties [ATR]
 lose("ryan", D(20, "10:00"), D(20, "11:00"), -150)  # two rifle and two machine-gun platoons of 2/2 join [ATR; 150 INF]
 # E Company 2/8 across the barricade and the near taxiway: "modest penetration to the airfield" by 09:45 [ATR]
 go("efg28", D(20, "09:30"), D(20, "09:45"), [off(RED3_IN, 30, -120)], h=180, state="firing", moving="line")
@@ -387,14 +387,14 @@ CP = inland(off(P['pier_root'], 30, 0), 28)  # "about 30 yards inland on RED 2" 
 go("shoup", D(20, "11:51"), D(20, "12:00"), [CP], h=180)
 # the Shermans unload at the reef's edge: four for Red 3, six for Red 1 [ATR]
 appear("sh3", D(20, "10:40"), edge_north(P['pier_end'][0] + 110), 180, state="column")
-go("sh3", D(20, "10:41"), D(20, "11:25"), [off(RED3_IN, 20, 60)], h=180, state="line")
-go("sh3", D(20, "11:26"), D(20, "11:45"), [off(RED3_IN, 40, -150)], h=180, state="firing")
-lose("sh3", D(20, "11:45"), D(20, "12:30"), 3)  # lost piecemeal; 'Colorado' left [ATR]
+go("sh3", D(20, "10:41"), D(20, "11:20"), [off(RED3_IN, 20, 60)], h=180, state="line")
+go("sh3", D(20, "11:21"), D(20, "11:25:30"), [off(RED3_IN, 40, -150)], h=180, state="firing")
+lose("sh3", D(20, "11:25:30"), D(20, "12:30"), 3)  # lost piecemeal; 'Colorado' left [ATR]
 at("sh3", D(20, "12:31"), state="line")
 appear("sh1", D(20, "10:40"), edge_north(P['cove'][0] - 40), 180, state="column")
-go("sh1", D(20, "10:41"), D(20, "11:30"), [off(P['cove'], -40, 80)], h=180, state="line")
-go("sh1", D(20, "11:40"), D(20, "12:45"), [off(P['beak'], 120, 160), off(P['beak'], -150, 130), off(P['beak'], -300, -60), inland(off(P['beak'], -230, -180), 40)], h=150, state="line")
-lose("sh1", D(20, "11:50"), D(20, "12:45"), 4)  # four founder in shell holes in the detour [ATR]
+go("sh1", D(20, "10:41"), D(20, "12:10"), [off(P['cove'], -40, 80)], h=180, state="line")
+go("sh1", D(20, "12:11"), D(20, "12:45"), [off(P['beak'], 120, 160), off(P['beak'], -150, 130), off(P['beak'], -300, -60), inland(off(P['beak'], -230, -180), 40)], h=150, state="line")
+lose("sh1", D(20, "12:16"), D(20, "12:45"), 4)  # four founder in shell holes in the detour [ATR]
 # Kyle's A and B Companies of 1/2, in what amtracs Shoup could find, "hit while landing at about 1130"; five carry about
 # 100 men west to Ryan (113 in Central Pacific Drive). Kyle has about 300 men at dawn on 21 November [STK pp. 18, 30; CPD p. 64]
 landing("1/2's amtracs, Red 2", "lvt", "red2", 12, D(20, "11:20"), D(20, "11:35"), ["kyle"])
@@ -423,8 +423,8 @@ RYAN_FAR = inland(off(P['sw'], 0, 220), 140)
 go("ryan", D(20, "13:15"), D(20, "14:15"), [RYAN_FAR], h=180, state="firing", moving="line")
 go("sh1", D(20, "13:15"), D(20, "14:15"), [off(RYAN_FAR, 60, 40)], h=180, state="firing")
 at("ryan", D(20, "14:45"), state="line"); at("sh1", D(20, "14:45"), state="line")
-go("ryan", D(20, "16:00"), D(20, "16:45"), [inland(off(P['beak'], -230, -230), 110)], h=150, state="line", moving="retreat")
-go("sh1", D(20, "16:00"), D(20, "16:45"), [inland(off(P['beak'], -230, -300), 120)], h=150, state="line")
+go("ryan", D(20, "15:40"), D(20, "16:25"), [inland(off(P['beak'], -230, -230), 110)], h=150, state="line", moving="retreat")
+go("sh1", D(20, "15:40"), D(20, "16:25"), [inland(off(P['beak'], -230, -300), 120)], h=150, state="line")
 # 1/10's pack howitzers: one section each of A and B Batteries in amtracs, "ordered in at dusk"; C Battery's three sections
 # by boat to the pier's end, the men carrying the guns along it. "None of the guns reached the beach until after dark": five
 # guns ashore by the close of the day [STK p. 28; CPD p. 65]. The minutes are inferred.
@@ -442,7 +442,7 @@ ashore("hq32", D(20, "18:20"), inland(off(P['r1r2'], 120, 0), 30), h=230)
 # Hays's 1/8 lands on Red 2 at 06:15, its boats on the reef; half his team reaches Shoup by 08:00 [ATR]
 landing("1/8's boats, Red 2", "boat", "red2", 24, D(21, "06:10"), D(21, "06:25"), ["hays"])
 HAYS0 = inland(off(P['r1r2'], 180, 0), 30)
-ashore("hays", D(21, "06:50"), HAYS0, h=270, state="firing", men=560)
+ashore("hays", D(21, "07:12"), HAYS0, h=270, state="firing", men=560)
 fire("rixab", D(21, "06:15"), D(21, "08:00"))
 go("hawkins", D(21, "06:15"), D(21, "07:00"), [inland(off(P['r1r2'], 120, 0), 35)], h=270, state="firing", moving="charge")
 lose("hawkins", D(21, "06:30"), D(21, "07:00"), 10)
@@ -460,9 +460,11 @@ go("sh1", D(21, "11:10"), D(21, "12:10"), [off(SW_IN, 60, 40)], h=180, state="fi
 at("sh1", D(21, "12:30"), state="line")
 # Kyle and Jordan across the airstrip to the south shore in the early afternoon [STK p. 41], drawn by 13:00
 SOUTH = inland(off(P['contact'], 0, 0), 60)
-go("kyle", D(21, "11:45"), D(21, "13:00"), [off(SOUTH, 40, 0)], h=180, state="firing", moving="line")
-go("hq22", D(21, "12:00"), D(21, "13:00"), [off(SOUTH, -70, 60)], h=180, state="line")
-go("efg22", D(21, "12:00"), D(21, "13:00"), [off(SOUTH, 120, 70)], h=180, state="line")
+go("kyle", D(21, "12:45"), D(21, "13:15"), [off(SOUTH, 40, 0)], h=180, state="firing", moving="line")
+go("hq22", D(21, "12:45"), D(21, "13:15"), [off(SOUTH, -70, 60)], h=180, state="line")
+go("efg22", D(21, "12:45"), D(21, "13:15"), [off(SOUTH, 120, 70)], h=180, state="line")
+# the 8th Marines on the three big bunkers on their left in the afternoon [ATR; minutes INF]
+fire("efg28", D(21, "13:28"), D(21, "15:00"))
 at("kyle", D(21, "13:30"), state="line")
 lose("kyle", D(21, "11:45"), D(21, "15:00"), 80); lose("efg22", D(21, "06:00"), D(21, "13:00"), 110)  # "Only 50 men could be accounted for" [ATR]
 lose("ik32", D(21, "06:00"), D(21, "18:00"), 20); lose("lt38", D(21, "06:00"), D(21, "18:00"), 60); lose("efg28", D(21, "06:00"), D(21, "18:00"), 40)
@@ -476,17 +478,17 @@ appear("light", D(21, "17:50"), edge_west(P['sw'][1] + 380), 90, state="column")
 go("light", D(21, "17:51"), D(21, "18:30"), [inland(off(P['sw'], 0, 380), 50)], h=90, state="line")
 
 # ---- 22 November ----
-go("hays", D(22, "07:00"), D(22, "09:00"), [off(last("hays"), -60, -180)], h=300, state="firing", moving="line")
+go("hays", D(22, "07:00"), D(22, "07:49"), [off(last("hays"), -60, -180)], h=300, state="firing", moving="line")
 at("hays", D(22, "09:30"), state="line")
 lose("hays", D(22, "07:00"), D(22, "18:00"), 50)
 # 1/6 along the south shore from 08:00, a platoon's front, with Ryan's two Shermans; 1/2 met at 11:00 [ATR]
 go("jones", D(22, "08:00"), D(22, "11:00"), [off(SOUTH, -150, 30)], h=90, state="line", moving="charge")
-go("sh1", D(22, "07:30"), D(22, "11:00"), [off(SOUTH, -100, 90)], h=90, state="line")
+go("sh1", D(22, "08:00"), D(22, "11:00"), [off(SOUTH, -100, 90)], h=90, state="line")
 lose("jones", D(22, "08:00"), D(22, "11:00"), 40)
 # the 8th Marines: the coconut-log emplacement and the steel pillbox at 09:30, then the bombproof [ATR]
 go("efg28", D(22, "08:30"), D(22, "09:30"), [off(P['coconut'], -40, -10)], h=90, state="firing", moving="charge")
 go("sh3", D(22, "08:30"), D(22, "09:30"), [off(P['pillbox'], -50, 0)], h=90, state="firing")
-go("lt38", D(22, "09:30"), D(22, "10:30"), [off(P['bombproof'], -70, -20)], h=90, state="firing", moving="charge")
+go("lt38", D(22, "09:55"), D(22, "10:15"), [off(P['bombproof'], -70, -20)], h=90, state="firing", moving="charge")
 for id in ("efg28", "sh3", "lt38"): at(id, D(22, "11:30"), state="line")
 lose("efg28", D(22, "08:30"), D(22, "12:00"), 60); lose("lt38", D(22, "09:30"), D(22, "12:00"), 70)
 # 3/6 streams ashore on Green Beach, established by 11:00 [ATR]
@@ -496,9 +498,10 @@ go("light", D(22, "11:00"), D(22, "11:30"), [inland(off(P['sw'], 0, 300), 170)],
 # 13:30: 1/6 through Kyle's lines along the south shore, the 8th Marines along the north; night lines [ATR]
 LINE_D2 = inland(P['line_d2'], 90)
 go("jones", D(22, "13:30"), D(22, "16:30"), [off(LINE_D2, -350, 0), LINE_D2], h=90, state="line", moving="line")
-go("sh1", D(22, "13:30"), D(22, "16:30"), [off(LINE_D2, -90, 60)], h=90, state="line")
+go("sh1", D(22, "13:30"), D(22, "15:00"), [((last("sh1")[0] + off(LINE_D2, -90, 60)[0]) / 2, (last("sh1")[1] + off(LINE_D2, -90, 60)[1]) / 2)], h=90, state="firing")  # the turret emplacement [ATR]
+go("sh1", D(22, "15:10"), D(22, "16:30"), [off(LINE_D2, -90, 60)], h=90, state="line")
 lose("jones", D(22, "13:30"), D(22, "16:30"), 60)
-go("efg28", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], 0, 0), 60)], h=110, state="line", moving="line")
+go("efg28", D(22, "13:30"), D(22, "15:55"), [inland(off(P['r3_end'], 0, 0), 60)], h=110, state="line", moving="line")
 go("sh3", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -110, 0), 120)], h=110, state="line")
 go("lt38", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -200, 0), 170)], h=110, state="line", moving="line")
 go("hq28", D(22, "13:30"), D(22, "16:00"), [inland(off(P['r3_end'], -330, 0), 90)], h=110, state="line")
@@ -517,8 +520,8 @@ go("j_ca1", D(22, "21:30"), D(22, "21:50"), [CA_FROM], h=90, state="line", movin
 go("j_ca1", D(22, "22:50"), D(22, "23:00"), [off(CA_TO, 0, -70)], h=270, state="charge", moving="charge")
 lose("j_ca1", D(22, "23:00"), D(22, "23:45"), 50)
 at("j_ca1", D(22, "23:46"), state="hidden")
-appear("j_ca2", D(23, "03:40"), off(CA_FROM, 60, -30), 270, state="column")
-go("j_ca2", D(23, "03:41"), D(23, "04:00"), [off(CA_TO, 0, -30)], h=270, state="charge", moving="charge")
+appear("j_ca2", D(23, "04:00"), off(CA_FROM, 60, -30), 270, state="column")
+go("j_ca2", D(23, "04:01"), D(23, "04:06"), [off(CA_TO, 0, -30)], h=270, state="charge", moving="charge")
 lose("j_ca2", D(23, "04:00"), D(23, "05:00"), 325)  # 200 dead within 50 yards, 125 beyond [ATR]
 at("j_ca2", D(23, "05:01"), state="hidden")
 
@@ -526,17 +529,17 @@ at("j_ca2", D(23, "05:01"), state="hidden")
 # 3/6 passes through 1/6 and reaches the eastern tip at 13:10, with the tanks [CPD p. 90; STK map 7]; 9 killed and 25
 # wounded [STK p. 57; CPD p. 90]
 TAIL_PATH = [inland(off(P['rw_loop'], 300, -150), 120), inland(P['se_guns'], 40), inland(off(P['se_guns'], 230, -130), 35), inland(off(P['tail_end'], -40, 40), 25)]
-go("mcleod", D(23, "07:00"), D(23, "07:50"), [off(LINE_D2, -60, 40)], h=110, state="line")
-go("mcleod", D(23, "08:00"), D(23, "13:10"), TAIL_PATH, h=120, state="column", moving="column")
-lose("mcleod", D(23, "08:00"), D(23, "13:10"), 34)
+go("mcleod", D(23, "07:10"), D(23, "08:00"), [off(LINE_D2, -60, 40)], h=110, state="line")
+go("mcleod", D(23, "08:05"), D(23, "13:10"), TAIL_PATH, h=120, state="column", moving="column")
+lose("mcleod", D(23, "08:05"), D(23, "13:10"), 34)
 for id, dx in (("sh1", -40), ("sh3", 40), ("light", -80)):
-    go(id, D(23, "07:00"), D(23, "07:50"), [off(LINE_D2, dx, 20 if id != "light" else -40)], h=110, state="line")
-    go(id, D(23, "08:00"), D(23, "13:10"), TAIL_PATH[:-1] + [inland(off(P['tail_end'], -160, 90), 30)], h=120, state="column")
+    go(id, D(23, "07:10"), D(23, "08:00"), [off(LINE_D2, dx, 20 if id != "light" else -40)], h=110, state="line")
+    go(id, D(23, "08:05"), D(23, "13:10"), TAIL_PATH[:-1] + [inland(off(P['tail_end'], -160, 90), 30)], h=120, state="column")
 # 1/8 from the east, 3/2 from the west and south, on the re-entrant: "By 1300 the entire area had been overrun" [STK p. 59]
-go("hays", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], 70, -20)], h=270, state="firing", moving="line")
-go("ik32", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -90, 30)], h=110, state="firing", moving="line")
-go("hq32", D(23, "10:00"), D(23, "13:00"), [off(GARRISON['j_reent'], -30, -110)], h=20, state="firing", moving="line")
-lose("hays", D(23, "10:00"), D(23, "13:00"), 30); lose("ik32", D(23, "10:00"), D(23, "13:00"), 20)
+go("hays", D(23, "11:16"), D(23, "13:00"), [off(GARRISON['j_reent'], 70, -20)], h=270, state="firing", moving="line")
+go("ik32", D(23, "11:37"), D(23, "13:00"), [off(GARRISON['j_reent'], -90, 30)], h=110, state="firing", moving="line")
+go("hq32", D(23, "11:37"), D(23, "13:00"), [off(GARRISON['j_reent'], -30, -110)], h=20, state="firing", moving="line")
+lose("hays", D(23, "11:16"), D(23, "13:00"), 30); lose("ik32", D(23, "11:37"), D(23, "13:00"), 20)
 for id in ("hays", "ik32", "hq32"): at(id, D(23, "13:05"), state="line")
 
 # ---- the Japanese: each sector fires while the Marines fight it, and falls as they reach it [the note §2.2; INF] ----
@@ -544,8 +547,8 @@ def fights(id, *spans):
     for t0, t1 in spans: at(id, t0, state="firing"); at(id, t1, state="line")
 fights("j_reent", (D(20, "09:05"), D(20, "10:30")), (D(21, "06:15"), D(21, "07:30")), (D(22, "07:00"), D(22, "09:00")))
 fights("j_beak", (D(20, "09:05"), D(20, "10:30")), (D(20, "13:15"), D(20, "14:15")))
-fights("j_red2", (D(20, "09:15"), D(20, "10:00")), (D(20, "13:00"), D(20, "13:40")), (D(21, "11:45"), D(21, "13:00")))
-fights("j_red3", (D(20, "09:15"), D(20, "10:00")), (D(20, "12:10"), D(20, "12:45")), (D(22, "08:30"), D(22, "10:30")))
+fights("j_red2", (D(20, "09:15"), D(20, "10:00")), (D(20, "13:00"), D(20, "13:40")), (D(21, "12:45"), D(21, "13:15")))
+fights("j_red3", (D(20, "09:15"), D(20, "10:00")), (D(20, "12:10"), D(20, "12:45")), (D(21, "13:28"), D(21, "15:00")), (D(22, "08:30"), D(22, "10:14")))
 fights("j_green", (D(20, "09:55"), D(20, "10:30")), (D(20, "13:15"), D(20, "14:15")))
 lose("j_beak", D(20, "09:10"), D(20, "14:15"), 80)
 at("j_beak", D(21, "11:10"), state="firing"); lose("j_beak", D(21, "11:10"), D(21, "12:10"), 120); at("j_beak", D(21, "12:11"), state="hidden")
@@ -553,11 +556,11 @@ lose("j_green", D(20, "13:15"), D(20, "14:15"), 70)
 at("j_green", D(21, "11:00"), state="firing"); lose("j_green", D(21, "11:00"), D(21, "12:10"), 230); at("j_green", D(21, "12:11"), state="hidden")
 lose("j_reent", D(20, "09:10"), D(20, "18:00"), 20); lose("j_reent", D(21, "06:15"), D(21, "18:00"), 50); lose("j_reent", D(22, "07:00"), D(22, "18:00"), 60)
 at("j_reent", D(23, "10:00"), state="firing"); lose("j_reent", D(23, "10:00"), D(23, "13:00"), 120); at("j_reent", D(23, "13:01"), state="hidden")
-lose("j_red2", D(20, "09:30"), D(20, "18:00"), 80); lose("j_red2", D(21, "11:45"), D(21, "13:00"), 110)
+lose("j_red2", D(20, "09:30"), D(20, "18:00"), 80); lose("j_red2", D(21, "12:45"), D(21, "13:15"), 110)
 at("j_red2", D(22, "08:00"), state="firing"); lose("j_red2", D(22, "08:00"), D(22, "11:00"), 60); at("j_red2", D(22, "11:01"), state="hidden")
-lose("j_red3", D(20, "09:30"), D(20, "18:00"), 30); lose("j_red3", D(21, "08:00"), D(21, "18:00"), 30); lose("j_red3", D(22, "08:30"), D(22, "10:30"), 70)
-go("j_red3", D(22, "10:30"), D(22, "11:00"), [off(P['r3_end'], -150, -140)], h=110, state="rout", moving="rout")  # out of the bombproof, fleeing east [ATR]
-lose("j_red3", D(22, "10:30"), D(22, "11:30"), 200); at("j_red3", D(22, "11:31"), state="hidden")
+lose("j_red3", D(20, "09:30"), D(20, "18:00"), 30); lose("j_red3", D(21, "08:00"), D(21, "18:00"), 30); lose("j_red3", D(22, "08:30"), D(22, "10:14"), 70)
+go("j_red3", D(22, "10:15"), D(22, "10:45"), [off(P['r3_end'], -150, -140)], h=110, state="rout", moving="rout")  # out of the bombproof, fleeing east [ATR]
+lose("j_red3", D(22, "10:15"), D(22, "11:15"), 200); at("j_red3", D(22, "11:16"), state="hidden")
 fights("j_black1", (D(21, "12:30"), D(21, "13:30"))); lose("j_black1", D(21, "12:30"), D(21, "15:00"), 100)
 at("j_black1", D(22, "08:00"), state="firing"); lose("j_black1", D(22, "08:00"), D(22, "11:00"), 250); at("j_black1", D(22, "11:01"), state="hidden")
 at("j_black2", D(22, "13:30"), state="firing"); lose("j_black2", D(22, "13:30"), D(22, "16:30"), 250); at("j_black2", D(22, "16:31"), state="hidden")
@@ -578,14 +581,14 @@ LAGOON_W = (-3150, 1350)
 sail("ringgold", D(20, "07:40"), D(20, "08:00"), LAGOON_W, (300, 1250), 90)
 sail("dashiell", D(20, "07:42"), D(20, "08:05"), off(LAGOON_W, 0, -250), (1000, 800), 110)
 for id in ("ringgold", "dashiell"):
-    fire(id, D(20, "08:20"), D(20, "08:55")); fire(id, D(20, "09:25"), D(20, "09:45"))  # "until at least 0925" [ATR]; spans INF
+    fire(id, D(20, "08:25"), D(20, "08:55")); fire(id, D(20, "09:25"), D(20, "09:45"))  # "until at least 0925" [ATR]; spans INF
     fire(id, D(21, "10:50"), D(21, "11:10")); fire(id, D(22, "07:00"), D(22, "07:20")); fire(id, D(22, "08:00"), D(22, "08:20"))
     go(id, D(22, "16:00"), D(22, "16:30"), [off(LAGOON_W, 0, 300 if id == "ringgold" else 0)], state="line", moving="retreat")
     at(id, D(22, "16:31"), state="hidden")
 sail("doyen", D(21, "05:40"), D(21, "06:10"), off(LAGOON_W, 0, 450), (-1500, 1900), 90)
 sail("schroeder", D(22, "16:30"), D(22, "17:00"), off(LAGOON_W, 0, 150), (250, 400), 100)
 sail("sigsbee", D(22, "16:32"), D(22, "17:05"), off(LAGOON_W, 0, -150), (650, 250), 110)
-for id in ("schroeder", "sigsbee"): fire(id, D(23, "03:00"), D(23, "05:00"))
+for id in ("schroeder", "sigsbee"): fire(id, D(23, "04:03"), D(23, "05:00"))
 
 # ---- naval gunfire, air strikes, smoke and wrecks [ATR; aim points and spreads INF] ----
 def gunfire(name, at_, spread, t0, t1, salvo=4): features.append(dict(type="gunfire", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, salvo=salvo, **{"from": t0, "until": t1}))
@@ -599,15 +602,15 @@ gunfire("Counterbattery on the 8-inch guns", P['se_guns'], 150, D(20, "05:07"), 
 for name, p, s in (("The bombardment", off(P['rw_west'], -200, 50), 380), ("The bombardment", off(P['rw_loop'], -700, 20), 420),
                    ("The bombardment", off(P['rw_loop'], 300, -200), 400), ("The bombardment", off(P['se_guns'], 200, -100), 350)):
     gunfire(name, p, s, D(20, "06:05"), D(20, "08:54"), 6)
-gunfire("The destroyers in the lagoon", off(P['r3_end'], 100, -300), 300, D(20, "08:20"), D(20, "08:55"))
+gunfire("The destroyers in the lagoon", off(P['r3_end'], 100, -300), 300, D(20, "08:25"), D(20, "08:55"))
 gunfire("The destroyers for 2/8", off(P['r3_end'], -100, -200), 200, D(20, "09:25"), D(20, "12:00"))
 gunfire("The destroyers on the south-west", off(P['sw'], 120, 80), 150, D(21, "10:50"), D(21, "11:10"))
-gunfire("A destroyer on the Red 3 bunkers", P['bombproof'], 100, D(21, "09:00"), D(21, "11:00"), 3)
+gunfire("A destroyer on the Red 3 bunkers", P['bombproof'], 100, D(21, "13:38"), D(21, "14:30"), 3)
 for h_ in ("07:00", "08:00", "09:00", "10:00"):
     gunfire("Naval gunfire on the east end", off(P['se_guns'], -400, 200), 400, D(22, h_), plus(D(22, h_), 20))
 gunfire("Before the afternoon attack", off(P['rw_loop'], 150, -100), 300, D(22, "12:30"), D(22, "13:30"))
-gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, 150), 150, D(23, "04:00"), D(23, "05:00"), 3)
-gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, -120), 150, D(23, "04:00"), D(23, "05:00"), 3)
+gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, 150), 150, D(23, "04:03"), D(23, "05:00"), 3)
+gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, -120), 150, D(23, "04:03"), D(23, "05:00"), 3)
 gunfire("Before 3/6's attack", off(P['se_guns'], -300, 150), 400, D(23, "07:00"), D(23, "08:00"))
 # The carrier strikes' types are not named in the sources read; the F6F Hellcat, the carriers' fighter that strafed, is
 # inferred for the sound only.
@@ -789,7 +792,84 @@ NARRATION = {
     "Betio taken": "Half past one. General Smith announces the end of organised resistance on Betio, about seventy-six hours after \"My Deloris\" hit the seawall. Of the four thousand eight hundred and thirty-six Japanese on the island, a hundred and forty-six are taken alive. Shoup, who came in wounded under the pier, is there to hear it. The issue is no longer in doubt.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=[round(at_[0]), round(at_[1])], view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above (or, with no unit, the moment a landing's first craft comes in): while the line is read, the clock follows
+# the voice to it. `sound` says what is heard, and `take` is the library take that stands in for it until Dave auditions it.
+# Moved to the narrator's order, all reconstructed minutes (the record gives the hours, see sources): on 20 November
+# Hawkins's boats 08:58, the destroyers' first fire 08:25, Ryan ashore 09:58, the Red 3 Shermans 11:20 to 11:27, the Red 1
+# Shermans 12:10 and 12:16, Ryan's pullback 15:40; on 21 November Hays ashore 07:12, the crossing to the south shore
+# 12:45 to 13:15, the 8th Marines and a destroyer on the bunkers 13:28 and 13:38; on 22 November Hays's curve 07:49, the
+# bombproof 09:55 to 10:15, the turret 15:00, the 8th Marines halted 15:55; on 23 November the last attack 04:00 to 04:06
+# and the destroyers 04:03, 3/6's attack 08:05, the re-entrant 11:16 to 13:00.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The Singapore guns": [cue("open fire", sound="the garrison's 8-inch coast guns firing, far off", take="field-2"),
+                           cue("answer almost at once", sound="the battleships' 16-inch broadsides", take="heavy-12")],
+    "The bombardment": [cue("open fire again", sound="the naval bombardment bursting on Betio", take="heavy-9")],
+    "The line of departure": [cue("The destroyers Ringgold", D(20, "08:25"), "ringgold", "firing", sound="the destroyers' 5-inch guns", take="heavy-11")],
+    "The pier and the reef": [cue("Aircraft strafe the beaches", sound="Hellcats strafing the beaches", take="air-46"),
+                              cue("Two boats dart", D(20, "08:58")),
+                              cue("clear its machine guns", D(20, "09:01"), "hawkins", "firing", sound="explosive charges on the pier's machine-gun nests", take="common/blast-6.m4a"),
+                              cue("The amtracs reach the reef", D(20, "09:01:40"), sound="amtracs' engines grinding over the reef")],
+    "Touchdown": [cue("Red Three follows", D(20, "09:17")),
+                  cue("Machine guns and antiboat guns rake", sound="Japanese machine guns raking the beaches", take="mg-9"),
+                  cue("within ten minutes", D(20, "09:29"), "efg22", "firing")],
+    "On the reef": [cue("is shot dead in the water", sound="Japanese machine guns on the men wading", take="mg-10"),
+                    cue("Major Ryan's L Company wades in", D(20, "09:58"), "ryan", "firing")],
+    "Issue in doubt": [cue("the strongpoints in the re-entrant", sound="the re-entrant's machine guns", take="mg-12")],
+    "LT 3/8 wades in": [cue("Antiboat guns hit the boats", sound="antiboat shells bursting among the boats", take="heavy-5"),
+                        cue("Four Shermans reach Red Three", D(20, "11:20"), "sh3", "line", sound="Shermans coming in over the reef", take="engine-1"),
+                        cue("waves them forward", D(20, "11:21"), "sh3", "column"),
+                        cue("they are lost one by one", D(20, "11:25:30"), "sh3", "firing")],
+    "Shoup ashore": [cue("Shoup reaches Betio", D(20, "12:00"), "shoup", "line"),
+                     cue("Six Shermans try Red One", D(20, "12:10"), "sh1", "line"),
+                     cue("Four founder in shell holes", D(20, "12:16"), "sh1", "column")],
+    "Ryan on the western end": [cue("he pulls back", D(20, "15:40"), "ryan", "retreat")],
+    "Guns after dark": [cue("leads what is left", D(20, "17:30"), "lt38b", "line")],
+    "LT 1/8 on the reef": [cue("the men wade", D(21, "07:12"), "hays", "firing"),
+                           cue("into the guns of the re-entrant", sound="Japanese machine guns in the re-entrant", take="mg-13"),
+                           cue("Snipers fire", sound="Japanese snipers' rifles", take="volley-12"),
+                           cue("At eight Hays reports", D(21, "08:00"), "hays", "line")],
+    "Green Beach": [cue("Two destroyers in the lagoon shell", sound="the destroyers' 5-inch guns", take="heavy-11"),
+                    cue("launches tanks and infantry together", sound="the Sherman 'Cecilia' moving off", take="engine-3"),
+                    cue("holds all of Green Beach", D(21, "12:10"), "ryan", "line")],
+    "Across the airfield": [cue("to the south shore", D(21, "13:15"), "kyle", "firing"),
+                            cue("fight the three big bunkers", D(21, "13:28"), "efg28", "firing", sound="Marine rifles and machine guns at the bunkers", take="volley-23"),
+                            cue("a destroyer in the lagoon fires", D(21, "13:38"), sound="a destroyer's 5-inch guns at close range", take="heavy-3")],
+    "LT 1/6 on Green Beach": [cue("At six forty it lands", D(21, "18:40"), "jones", "line"),
+                              cue("After dark it takes up positions", D(21, "18:45"), "jones", "column")],
+    "The third day": [cue("ships and aircraft strike", sound="naval salvos on the eastern end", take="heavy-7"),
+                      cue("curve round behind", D(22, "07:49"), "hays", "firing"),
+                      cue("Jones goes east", D(22, "08:00"), "jones", "charge")],
+    "The bombproof": [cue("hits the top", sound="the emplacement's ammunition going up", take="common/blast-7.m4a"),
+                      cue("puts its seventy-five through", sound="a Sherman's 75 mm gun", take="gun-2"),
+                      cue("engineers climb it", D(22, "09:55"), "lt38", "charge"),
+                      cue("Several hundred break out", D(22, "10:15"), "j_red3", "rout"),
+                      cue("shot down by the dozens", sound="Marine rifles and machine guns", take="volley-22")],
+    "East along the south shore": [cue("a Sherman's seventy-five", D(22, "15:00"), "sh1", "firing", sound="a Sherman's 75 mm gun", take="gun-2"),
+                                   cue("run out of steam", D(22, "15:55"), "efg28", "line")],
+    "Counterattacks": [cue("kills them in two hours", sound="rifles and machine guns at close quarters in the dark", take="volley-24"),
+                       cue("a noisy feint", sound="Japanese rifle fire in the feint", take="volley-25"),
+                       cue("a silent rush on B", D(22, "23:00"), "j_ca1", "charge")],
+    "The last attack": [cue("charge A and B Companies", D(23, "04:01"), "j_ca2", "charge"),
+                        cue("Howitzers on Red Two", sound="the pack howitzers firing", take="gun-23"),
+                        cue("the destroyers Schroeder and Sigsbee", D(23, "04:03"), "schroeder", "firing", sound="the destroyers' 5-inch guns", take="heavy-11"),
+                        cue("Men fight hand to hand", D(23, "04:06"), "j_ca2", "charge", sound="machine guns and rifles hand to hand", take="mg-18")],
+    "To the tail": [cue("After a systematic bombardment", sound="the bombardment of the eastern end", take="heavy-8"),
+                    cue("attacks east", D(23, "08:05"), "mcleod", "column"),
+                    cue("with tanks and flamethrowers", sound="Shermans moving off east", take="engine-2"),
+                    cue("holds out", sound="a Japanese machine gun in the bunker", take="mg-11")],
+    "The re-entrant": [cue("the re-entrant still holds", sound="the re-entrant's machine guns", take="mg-9"),
+                       cue("Shoup sends Hays's men", D(23, "11:16"), "hays", "line"),
+                       cue("Schoettel's from the west", D(23, "11:37"), "ik32", "line"),
+                       cue("Flamethrowers take the largest pillbox", sound="flamethrowers on the pillbox"),
+                       cue("By one o'clock", D(23, "13:00"), "hays", "firing")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=[round(at_[0]), round(at_[1])], view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

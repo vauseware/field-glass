@@ -24,6 +24,12 @@
     9.32,
     10.73,
     13.74
+   ],
+   "cues": [
+    {
+     "at": "tries to take the pass",
+     "s": 2.84
+    }
    ]
   },
   {
@@ -36,6 +42,24 @@
     16.42,
     18.94,
     23.2
+   ],
+   "cues": [
+    {
+     "at": "infantry unload",
+     "s": 3.69
+    },
+    {
+     "at": "they are climbing both sides",
+     "s": 11.14
+    },
+    {
+     "at": "Stark reports",
+     "s": 13.6
+    },
+    {
+     "at": "sends Company L up",
+     "s": 24.44
+    }
    ]
   },
   {
@@ -51,6 +75,28 @@
     22.33,
     28.87,
     32.17
+   ],
+   "cues": [
+    {
+     "at": "The attack comes again",
+     "s": 1.49
+    },
+    {
+     "at": "Five German tanks are lost",
+     "s": 7.4
+    },
+    {
+     "at": "A mountain company",
+     "s": 10
+    },
+    {
+     "at": "and fails",
+     "s": 14.84
+    },
+    {
+     "at": "the attack breaks off",
+     "s": 16.4
+    }
    ]
   },
   {
@@ -64,6 +110,28 @@
     15.54,
     22.37,
     28.86
+   ],
+   "cues": [
+    {
+     "at": "the top of Hill",
+     "s": 5.61
+    },
+    {
+     "at": "Company A is cut off",
+     "s": 8
+    },
+    {
+     "at": "At eight thirty-five Stark asks",
+     "s": 15.58
+    },
+    {
+     "at": "Italian tanks",
+     "s": 25.29
+    },
+    {
+     "at": "Fifth Bersaglieri",
+     "s": 26.51
+    }
    ]
   },
   {
@@ -75,6 +143,20 @@
     9.71,
     13.1,
     21.87
+   ],
+   "cues": [
+    {
+     "at": "Gore Force comes into",
+     "s": 3.04
+    },
+    {
+     "at": "climbs toward Hill",
+     "s": 17.19
+    },
+    {
+     "at": "tank destroyers move up",
+     "s": 19.31
+    }
    ]
   },
   {
@@ -86,6 +168,32 @@
     11.07,
     14.55,
     17.58
+   ],
+   "cues": [
+    {
+     "at": "attack, behind all",
+     "s": 4.56
+    },
+    {
+     "at": "the eighty-eights",
+     "s": 7.35
+    },
+    {
+     "at": "first barrage",
+     "s": 12.62
+    },
+    {
+     "at": "Gore forward",
+     "s": 16.44
+    },
+    {
+     "at": "raises Menton's infantry",
+     "s": 19.14
+    },
+    {
+     "at": "motorcycle battalion",
+     "s": 23.99
+    }
    ]
   },
   {
@@ -98,6 +206,40 @@
     16.1,
     20.81,
     24.91
+   ],
+   "cues": [
+    {
+     "at": "slips between",
+     "s": 1.85
+    },
+    {
+     "at": "overruns his command post",
+     "s": 4.74
+    },
+    {
+     "at": "Engineers hold this part",
+     "s": 7.32
+    },
+    {
+     "at": "German tanks come through the minefield",
+     "s": 17.6
+    },
+    {
+     "at": "fire their last rounds",
+     "s": 21.54
+    },
+    {
+     "at": "disable their seventy-fives",
+     "s": 23.25
+    },
+    {
+     "at": "tank destroyers give way",
+     "s": 26.28
+    },
+    {
+     "at": "then the tanks of the Thirteenth Armored",
+     "s": 27.7
+    }
    ]
   },
   {
@@ -114,6 +256,40 @@
     36.48,
     42.51,
     44.12
+   ],
+   "cues": [
+    {
+     "at": "armoured infantry",
+     "s": 4.83
+    },
+    {
+     "at": "valley floor",
+     "s": 8.21
+    },
+    {
+     "at": "along the Tébessa road onto Djebel Zebbeus",
+     "s": 10.16
+    },
+    {
+     "at": "chase five miles",
+     "s": 17
+    },
+    {
+     "at": "its last tank is destroyed",
+     "s": 23.3
+    },
+    {
+     "at": "pulls back past Hill",
+     "s": 26.73
+    },
+    {
+     "at": "are cut off",
+     "s": 35.43
+    },
+    {
+     "at": "slip away",
+     "s": 37.96
+    }
    ]
   },
   {
@@ -126,6 +302,16 @@
     13.63,
     20.89,
     25.4
+   ],
+   "cues": [
+    {
+     "at": "German armoured cars",
+     "s": 1.83
+    },
+    {
+     "at": "struggles south",
+     "s": 15.37
+    }
    ]
   },
   {
@@ -140,6 +326,28 @@
     22.21,
     27.16,
     28.79
+   ],
+   "cues": [
+    {
+     "at": "feel their way",
+     "s": 4.72
+    },
+    {
+     "at": "meet American reconnaissance",
+     "s": 9.89
+    },
+    {
+     "at": "draw back",
+     "s": 11.6
+    },
+    {
+     "at": "hull defilade astride",
+     "s": 15.91
+    },
+    {
+     "at": "a British force under Brigadier Nicholson",
+     "s": 23.84
+    }
    ]
   },
   {
@@ -151,6 +359,16 @@
     13.71,
     18.61,
     20.32
+   ],
+   "cues": [
+    {
+     "at": "starts north",
+     "s": 4.36
+    },
+    {
+     "at": "give ground slowly",
+     "s": 18.91
+    }
    ]
   },
   {
@@ -164,6 +382,28 @@
     14.41,
     19.64,
     22.73
+   ],
+   "cues": [
+    {
+     "at": "main force leaves the pass",
+     "s": 2.54
+    },
+    {
+     "at": "Combat Command",
+     "s": 10.55
+    },
+    {
+     "at": "Stukas strike the ridge",
+     "s": 12.43
+    },
+    {
+     "at": "stop the attack",
+     "s": 16.77
+    },
+    {
+     "at": "pull back south-east",
+     "s": 21.62
+    }
    ]
   },
   {
@@ -178,6 +418,28 @@
     22.22,
     29.11,
     33.87
+   ],
+   "cues": [
+    {
+     "at": "pass back through",
+     "s": 4.5
+    },
+    {
+     "at": "come directly after them",
+     "s": 7.75
+    },
+    {
+     "at": "fight the Tenth Panzer",
+     "s": 17.96
+    },
+    {
+     "at": "the attack stops",
+     "s": 20.83
+    },
+    {
+     "at": "draw back twelve hundred yards",
+     "s": 22.99
+    }
    ]
   },
   {
@@ -190,6 +452,24 @@
     13.95,
     16.92,
     20.4
+   ],
+   "cues": [
+    {
+     "at": "go in along the road",
+     "s": 2.41
+    },
+    {
+     "at": "forty-eight guns",
+     "s": 4.74
+    },
+    {
+     "at": "answer the German shelling",
+     "s": 22.12
+    },
+    {
+     "at": "flies a hundred and fourteen sorties",
+     "s": 25.26
+    }
    ]
   },
   {
@@ -200,6 +480,20 @@
     2.5,
     10.78,
     12.58
+   ],
+   "cues": [
+    {
+     "at": "strikes the Americans",
+     "s": 4.24
+    },
+    {
+     "at": "Field Artillery",
+     "s": 9.58
+    },
+    {
+     "at": "is cut off",
+     "s": 11.59
+    }
    ]
   },
   {
@@ -212,6 +506,20 @@
     12.37,
     15.66,
     22.79
+   ],
+   "cues": [
+    {
+     "at": "Combat Command B counterattacks",
+     "s": 9.75
+    },
+    {
+     "at": "American tanks overtake",
+     "s": 17.63
+    },
+    {
+     "at": "lose many vehicles",
+     "s": 20.6
+    }
    ]
   },
   {

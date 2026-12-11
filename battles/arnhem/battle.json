@@ -3242,24 +3242,16 @@
      "strength": 100
     },
     {
-     "t": "1944-09-19 03:29",
+     "t": "1944-09-19 03:59",
      "x": 4276,
      "y": -1163,
-     "strength": 100
-    },
-    {
-     "t": "1944-09-19 03:30",
-     "x": 4276,
-     "y": -1163,
-     "h": 89,
-     "state": "column",
      "strength": 100
     },
     {
      "t": "1944-09-19 04:00",
-     "x": 4636,
-     "y": -1155,
-     "h": 80,
+     "x": 4276,
+     "y": -1163,
+     "h": 89,
      "state": "firing",
      "strength": 100
     },
@@ -3267,6 +3259,8 @@
      "t": "1944-09-19 04:30",
      "x": 4636,
      "y": -1155,
+     "h": 80,
+     "state": "firing",
      "strength": 100
     },
     {
@@ -8109,39 +8103,45 @@
      "strength": 270
     },
     {
-     "t": "1944-09-21 16:29",
+     "t": "1944-09-21 16:33",
      "x": 1112,
      "y": -156,
      "strength": 270
     },
     {
-     "t": "1944-09-21 16:30",
+     "t": "1944-09-21 16:34",
      "x": 1112,
      "y": -156,
      "state": "firing",
      "strength": 270
     },
     {
-     "t": "1944-09-21 16:59",
+     "t": "1944-09-21 16:36",
      "x": 1112,
      "y": -156,
      "strength": 270
     },
     {
-     "t": "1944-09-21 17:00",
+     "t": "1944-09-21 16:37",
      "x": 1112,
      "y": -156,
      "state": "charge",
      "strength": 270
     },
     {
-     "t": "1944-09-21 17:14",
+     "t": "1944-09-21 16:49",
      "x": 1112,
      "y": -156,
      "strength": 270
     },
     {
-     "t": "1944-09-21 17:15",
+     "t": "1944-09-21 17:04",
+     "x": 1112,
+     "y": -156,
+     "strength": 270
+    },
+    {
+     "t": "1944-09-21 17:05",
      "x": 1112,
      "y": -156,
      "state": "line",
@@ -9899,38 +9899,38 @@
      "strength": 281
     },
     {
-     "t": "1944-09-20 11:59",
+     "t": "1944-09-20 13:03",
      "x": -1,
      "y": -520,
-     "strength": 104
+     "strength": 64
     },
     {
-     "t": "1944-09-20 12:00",
+     "t": "1944-09-20 13:04",
      "x": -1,
      "y": -520,
      "h": 103,
-     "state": "column",
-     "strength": 104
+     "state": "charge",
+     "strength": 64
     },
     {
-     "t": "1944-09-20 12:09:33",
+     "t": "1944-09-20 13:10",
+     "x": 572,
+     "y": -651,
+     "strength": 60
+    },
+    {
+     "t": "1944-09-20 13:10:30",
      "x": 620,
      "y": -662,
      "h": 103,
-     "strength": 98
+     "strength": 60
     },
     {
-     "t": "1944-09-20 12:19:06",
+     "t": "1944-09-20 13:17",
      "x": 1240,
      "y": -803,
      "h": 90,
      "state": "line",
-     "strength": 92
-    },
-    {
-     "t": "1944-09-20 13:10",
-     "x": 1240,
-     "y": -803,
      "strength": 60
     },
     {
@@ -10685,7 +10685,7 @@
      "strength": 350
     },
     {
-     "t": "1944-09-21 17:50",
+     "t": "1944-09-21 17:30",
      "x": 717,
      "y": -4740,
      "h": 330,
@@ -10693,13 +10693,13 @@
      "strength": 340
     },
     {
-     "t": "1944-09-21 17:59",
+     "t": "1944-09-21 17:34",
      "x": 717,
      "y": -4740,
      "strength": 340
     },
     {
-     "t": "1944-09-21 18:00",
+     "t": "1944-09-21 17:35",
      "x": 717,
      "y": -4740,
      "h": 309,
@@ -10707,14 +10707,14 @@
      "strength": 340
     },
     {
-     "t": "1944-09-21 18:15:09",
+     "t": "1944-09-21 17:50:09",
      "x": 229,
      "y": -4340,
      "h": 309,
      "strength": 340
     },
     {
-     "t": "1944-09-21 18:30:17",
+     "t": "1944-09-21 18:05:17",
      "x": -259,
      "y": -3940,
      "h": 0,
@@ -10856,7 +10856,7 @@
      "strength": 351
     },
     {
-     "t": "1944-09-21 17:50",
+     "t": "1944-09-21 17:30",
      "x": 517,
      "y": -4340,
      "h": 330,
@@ -10864,13 +10864,13 @@
      "strength": 341
     },
     {
-     "t": "1944-09-21 17:59",
+     "t": "1944-09-21 17:34",
      "x": 517,
      "y": -4340,
      "strength": 341
     },
     {
-     "t": "1944-09-21 18:00",
+     "t": "1944-09-21 17:35",
      "x": 517,
      "y": -4340,
      "h": 330,
@@ -10878,7 +10878,7 @@
      "strength": 341
     },
     {
-     "t": "1944-09-21 18:18:01",
+     "t": "1944-09-21 17:53:01",
      "x": 141,
      "y": -3690,
      "h": 0,
@@ -10994,7 +10994,7 @@
      "strength": 300
     },
     {
-     "t": "1944-09-21 17:50",
+     "t": "1944-09-21 17:30",
      "x": 1117,
      "y": -4940,
      "h": 330,
@@ -11002,13 +11002,13 @@
      "strength": 290
     },
     {
-     "t": "1944-09-21 17:59",
+     "t": "1944-09-21 17:34",
      "x": 1117,
      "y": -4940,
      "strength": 290
     },
     {
-     "t": "1944-09-21 18:00",
+     "t": "1944-09-21 17:35",
      "x": 1117,
      "y": -4940,
      "h": 310,
@@ -11016,7 +11016,7 @@
      "strength": 290
     },
     {
-     "t": "1944-09-21 18:24:18",
+     "t": "1944-09-21 17:59:18",
      "x": 341,
      "y": -4290,
      "h": 0,
@@ -11085,7 +11085,7 @@
      "strength": 275
     },
     {
-     "t": "1944-09-23 04:00",
+     "t": "1944-09-23 00:30",
      "x": 900,
      "y": -2780,
      "strength": 223
@@ -11302,7 +11302,7 @@
      "strength": 35
     },
     {
-     "t": "1944-09-23 02:00",
+     "t": "1944-09-23 00:30",
      "x": 900,
      "y": -2244,
      "h": 0,
@@ -11310,13 +11310,13 @@
      "strength": 35
     },
     {
-     "t": "1944-09-23 03:59",
+     "t": "1944-09-23 00:39",
      "x": 900,
      "y": -2244,
      "strength": 35
     },
     {
-     "t": "1944-09-23 04:00",
+     "t": "1944-09-23 00:40",
      "x": 900,
      "y": -2244,
      "h": 1,
@@ -11324,14 +11324,14 @@
      "strength": 35
     },
     {
-     "t": "1944-09-23 04:05:09",
+     "t": "1944-09-23 00:45:09",
      "x": 903,
      "y": -1901,
      "h": 33,
      "strength": 35
     },
     {
-     "t": "1944-09-23 04:09:44",
+     "t": "1944-09-23 00:49:44",
      "x": 1071,
      "y": -1646,
      "h": 0,
@@ -11373,13 +11373,13 @@
      "strength": 188
     },
     {
-     "t": "1944-09-24 09:59",
+     "t": "1944-09-24 05:09",
      "x": 903,
      "y": -1861,
      "strength": 188
     },
     {
-     "t": "1944-09-24 10:00",
+     "t": "1944-09-24 05:10",
      "x": 903,
      "y": -1861,
      "h": 26,
@@ -11387,14 +11387,14 @@
      "strength": 188
     },
     {
-     "t": "1944-09-24 10:10:04",
+     "t": "1944-09-24 05:20:04",
      "x": 1196,
      "y": -1257,
      "h": 26,
      "strength": 188
     },
     {
-     "t": "1944-09-24 10:20:09",
+     "t": "1944-09-24 05:30:09",
      "x": 1490,
      "y": -653,
      "h": 90,
@@ -11463,39 +11463,39 @@
      "state": "hidden"
     },
     {
-     "t": "1944-09-22 08:15",
+     "t": "1944-09-22 08:34",
      "x": 900,
      "y": -7900,
      "h": 340,
      "state": "column"
     },
     {
-     "t": "1944-09-22 08:16",
+     "t": "1944-09-22 08:35",
      "x": 900,
      "y": -7900,
      "h": 347,
      "state": "column"
     },
     {
-     "t": "1944-09-22 08:18:14",
+     "t": "1944-09-22 08:37:45",
      "x": 685,
      "y": -6998,
      "h": 347
     },
     {
-     "t": "1944-09-22 08:20:27",
+     "t": "1944-09-22 08:40:30",
      "x": 470,
      "y": -6095,
      "h": 347
     },
     {
-     "t": "1944-09-22 08:22:41",
+     "t": "1944-09-22 08:43:15",
      "x": 256,
      "y": -5192,
      "h": 347
     },
     {
-     "t": "1944-09-22 08:24:54",
+     "t": "1944-09-22 08:46",
      "x": 41,
      "y": -4290,
      "h": 0,
@@ -11701,13 +11701,13 @@
      "strength": 315
     },
     {
-     "t": "1944-09-25 07:59",
+     "t": "1944-09-25 02:59",
      "x": -209,
      "y": -2528,
-     "strength": 76
+     "strength": 79
     },
     {
-     "t": "1944-09-25 08:00",
+     "t": "1944-09-25 03:00",
      "x": -209,
      "y": -2528,
      "h": 41,
@@ -11715,14 +11715,14 @@
      "strength": 75
     },
     {
-     "t": "1944-09-25 08:16:22",
+     "t": "1944-09-25 03:16:22",
      "x": 501,
      "y": -1699,
      "h": 105,
      "strength": 75
     },
     {
-     "t": "1944-09-25 08:21:04",
+     "t": "1944-09-25 03:21:04",
      "x": 803,
      "y": -1779,
      "h": 270,
@@ -12187,7 +12187,7 @@
      "strength": 700
     },
     {
-     "t": "1944-09-17 20:00",
+     "t": "1944-09-17 21:30",
      "x": 1895,
      "y": 847,
      "h": 270,
@@ -12317,21 +12317,21 @@
      "strength": 700
     },
     {
-     "t": "1944-09-21 15:59",
+     "t": "1944-09-21 16:29",
      "x": 1500,
      "y": 600,
-     "strength": 700
-    },
-    {
-     "t": "1944-09-21 16:00",
-     "x": 1500,
-     "y": 600,
-     "h": 196,
-     "state": "column",
      "strength": 700
     },
     {
      "t": "1944-09-21 16:30",
+     "x": 1500,
+     "y": 600,
+     "h": 196,
+     "state": "charge",
+     "strength": 700
+    },
+    {
+     "t": "1944-09-21 16:34",
      "x": 1412,
      "y": 294,
      "h": 230,
@@ -12339,13 +12339,13 @@
      "strength": 700
     },
     {
-     "t": "1944-09-21 16:59",
+     "t": "1944-09-21 16:49",
      "x": 1412,
      "y": 294,
-     "strength": 603
+     "strength": 606
     },
     {
-     "t": "1944-09-21 17:00",
+     "t": "1944-09-21 16:50",
      "x": 1412,
      "y": 294,
      "h": 16,
@@ -12353,7 +12353,7 @@
      "strength": 600
     },
     {
-     "t": "1944-09-21 17:30",
+     "t": "1944-09-21 17:20",
      "x": 1500,
      "y": 600,
      "h": 200,
@@ -12411,7 +12411,7 @@
      "strength": 700
     },
     {
-     "t": "1944-09-17 20:00",
+     "t": "1944-09-17 21:30",
      "x": 3500,
      "y": -1100,
      "h": 270,
@@ -12670,59 +12670,59 @@
      "strength": 700
     },
     {
-     "t": "1944-09-25 09:39",
+     "t": "1944-09-25 10:00",
      "x": 2600,
      "y": -1650,
      "strength": 700
     },
     {
-     "t": "1944-09-25 09:40",
+     "t": "1944-09-25 10:01",
+     "x": 2600,
+     "y": -1650,
+     "strength": 698
+    },
+    {
+     "t": "1944-09-25 10:02",
      "x": 2600,
      "y": -1650,
      "h": 270,
-     "state": "column",
-     "strength": 700
+     "state": "charge",
+     "strength": 696
     },
     {
-     "t": "1944-09-25 10:00",
-     "x": 2081,
-     "y": -1647,
-     "strength": 700
-    },
-    {
-     "t": "1944-09-25 10:10",
+     "t": "1944-09-25 10:12",
      "x": 1821,
      "y": -1646,
      "h": 250,
      "state": "charge",
-     "strength": 680
+     "strength": 676
     },
     {
-     "t": "1944-09-25 10:39",
+     "t": "1944-09-25 10:15",
      "x": 1821,
      "y": -1646,
-     "strength": 622
+     "strength": 670
     },
     {
-     "t": "1944-09-25 10:40",
+     "t": "1944-09-25 10:16",
      "x": 1821,
      "y": -1646,
      "h": 90,
      "state": "retreat",
-     "strength": 620
+     "strength": 668
     },
     {
-     "t": "1944-09-25 11:00",
-     "x": 2209,
-     "y": -1648,
-     "strength": 580
-    },
-    {
-     "t": "1944-09-25 11:15",
+     "t": "1944-09-25 10:50",
      "x": 2500,
      "y": -1650,
      "h": 260,
      "state": "line",
+     "strength": 600
+    },
+    {
+     "t": "1944-09-25 11:00",
+     "x": 2500,
+     "y": -1650,
      "strength": 580
     },
     {
@@ -12877,7 +12877,7 @@
      "x": 6250,
      "y": -2296,
      "h": 357,
-     "state": "column",
+     "state": "charge",
      "strength": 22
     },
     {
@@ -13209,86 +13209,86 @@
      "state": "line"
     },
     {
-     "t": "1944-09-21 10:59",
+     "t": "1944-09-21 06:14",
      "x": 6387,
      "y": -1771
     },
     {
-     "t": "1944-09-21 11:00",
+     "t": "1944-09-21 06:15",
      "x": 6387,
      "y": -1771,
      "h": 207,
      "state": "column"
     },
     {
-     "t": "1944-09-21 11:05:02",
+     "t": "1944-09-21 06:20:02",
      "x": 6237,
      "y": -2071,
      "h": 177
     },
     {
-     "t": "1944-09-21 11:08:25",
+     "t": "1944-09-21 06:23:25",
      "x": 6250,
      "y": -2296,
      "h": 203
     },
     {
-     "t": "1944-09-21 11:08:32",
+     "t": "1944-09-21 06:23:32",
      "x": 6247,
      "y": -2303,
      "h": 211
     },
     {
-     "t": "1944-09-21 11:14:08",
+     "t": "1944-09-21 06:29:08",
      "x": 6054,
      "y": -2623,
      "h": 229
     },
     {
-     "t": "1944-09-21 11:31:06",
+     "t": "1944-09-21 06:46:06",
      "x": 5196,
      "y": -3360,
      "h": 229
     },
     {
-     "t": "1944-09-21 11:48:03",
+     "t": "1944-09-21 07:03:03",
      "x": 4339,
      "y": -4097,
      "h": 203
     },
     {
-     "t": "1944-09-21 12:03:45",
+     "t": "1944-09-21 07:18:45",
      "x": 3922,
      "y": -5057,
      "h": 203
     },
     {
-     "t": "1944-09-21 12:19:27",
+     "t": "1944-09-21 07:34:27",
      "x": 3506,
      "y": -6017,
      "h": 203
     },
     {
-     "t": "1944-09-21 12:35:09",
+     "t": "1944-09-21 07:50:09",
      "x": 3090,
      "y": -6977,
      "h": 203
     },
     {
-     "t": "1944-09-21 12:50:50",
+     "t": "1944-09-21 08:05:50",
      "x": 2673,
      "y": -7937,
      "h": 81
     },
     {
-     "t": "1944-09-21 12:54:17",
+     "t": "1944-09-21 08:09:17",
      "x": 2900,
      "y": -7900,
      "h": 200,
      "state": "column"
     },
     {
-     "t": "1944-09-21 12:55:17",
+     "t": "1944-09-21 08:10:17",
      "x": 2900,
      "y": -7900,
      "state": "hidden"
@@ -13363,86 +13363,86 @@
      "state": "line"
     },
     {
-     "t": "1944-09-21 10:39",
+     "t": "1944-09-21 05:24",
      "x": 6100,
      "y": -1150
     },
     {
-     "t": "1944-09-21 10:40",
+     "t": "1944-09-21 05:25",
      "x": 6100,
      "y": -1150,
      "h": 172,
      "state": "column"
     },
     {
-     "t": "1944-09-21 10:45:06",
+     "t": "1944-09-21 05:30:06",
      "x": 6237,
      "y": -2071,
      "h": 177
     },
     {
-     "t": "1944-09-21 10:46:20",
+     "t": "1944-09-21 05:31:20",
      "x": 6250,
      "y": -2296,
      "h": 203
     },
     {
-     "t": "1944-09-21 10:46:23",
+     "t": "1944-09-21 05:31:23",
      "x": 6247,
      "y": -2303,
      "h": 211
     },
     {
-     "t": "1944-09-21 10:48:25",
+     "t": "1944-09-21 05:33:25",
      "x": 6054,
      "y": -2623,
      "h": 229
     },
     {
-     "t": "1944-09-21 10:54:37",
+     "t": "1944-09-21 05:39:37",
      "x": 5196,
      "y": -3360,
      "h": 229
     },
     {
-     "t": "1944-09-21 11:00:49",
+     "t": "1944-09-21 05:45:49",
      "x": 4339,
      "y": -4097,
      "h": 203
     },
     {
-     "t": "1944-09-21 11:06:33",
+     "t": "1944-09-21 05:51:33",
      "x": 3922,
      "y": -5057,
      "h": 203
     },
     {
-     "t": "1944-09-21 11:12:17",
+     "t": "1944-09-21 05:57:17",
      "x": 3506,
      "y": -6017,
      "h": 203
     },
     {
-     "t": "1944-09-21 11:18",
+     "t": "1944-09-21 06:03",
      "x": 3090,
      "y": -6977,
      "h": 203
     },
     {
-     "t": "1944-09-21 11:23:44",
+     "t": "1944-09-21 06:08:44",
      "x": 2673,
      "y": -7937,
      "h": 81
     },
     {
-     "t": "1944-09-21 11:25",
+     "t": "1944-09-21 06:10",
      "x": 2900,
      "y": -7900,
      "h": 200,
      "state": "column"
     },
     {
-     "t": "1944-09-21 11:26",
+     "t": "1944-09-21 06:11",
      "x": 2900,
      "y": -7900,
      "state": "hidden"
@@ -13538,14 +13538,19 @@
      "state": "column"
     },
     {
-     "t": "1944-09-25 09:31",
+     "t": "1944-09-25 09:59",
      "x": 2300,
-     "y": -1450,
-     "h": 241,
-     "state": "column"
+     "y": -1450
     },
     {
      "t": "1944-09-25 10:00",
+     "x": 2300,
+     "y": -1450,
+     "h": 241,
+     "state": "charge"
+    },
+    {
+     "t": "1944-09-25 10:06",
      "x": 1671,
      "y": -1796,
      "h": 250,
@@ -14777,33 +14782,33 @@
      "strength": 4
     },
     {
-     "t": "1944-09-21 08:29",
+     "t": "1944-09-21 08:59",
      "x": -1500,
      "y": -2050,
      "strength": 4
     },
     {
-     "t": "1944-09-21 08:30",
+     "t": "1944-09-21 09:00",
      "x": -1500,
      "y": -2050,
      "h": 96,
-     "state": "column",
+     "state": "charge",
      "strength": 4
     },
     {
-     "t": "1944-09-21 08:45",
+     "t": "1944-09-21 09:06",
      "x": -724,
      "y": -2134,
      "h": 96,
      "strength": 4
     },
     {
-     "t": "1944-09-21 09:00",
+     "t": "1944-09-21 09:12",
      "x": 53,
      "y": -2217,
      "h": 80,
      "state": "charge",
-     "strength": 4
+     "strength": 3
     },
     {
      "t": "1944-09-21 09:39",
@@ -15047,7 +15052,14 @@
    ],
    "view": 6500,
    "speed": 60,
-   "when": "12:40 PM"
+   "when": "12:40 PM",
+   "cues": [
+    {
+     "at": "The pathfinders jump",
+     "sound": "the pathfinders' Stirlings overhead",
+     "take": "ww2/transport-9.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-17 13:00",
@@ -15060,7 +15072,24 @@
    ],
    "view": 3600,
    "speed": 60,
-   "when": "1:00 PM"
+   "when": "1:00 PM",
+   "cues": [
+    {
+     "at": "the gliders come down",
+     "t": "1944-09-17 13:01",
+     "sound": "the tugs overhead as the gliders cast off",
+     "take": "ww2/transport-11.m4a"
+    },
+    {
+     "at": "The First Border is down",
+     "t": "1944-09-17 13:15"
+    },
+    {
+     "at": "under light flak and small-arms fire",
+     "sound": "light flak and German small-arms fire over the zone",
+     "take": "ww2/mg-7.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-17 13:50",
@@ -15073,7 +15102,15 @@
    ],
    "view": 2800,
    "speed": 60,
-   "when": "1:50 PM"
+   "when": "1:50 PM",
+   "cues": [
+    {
+     "at": "The First Parachute Brigade jumps",
+     "t": "1944-09-17 13:51",
+     "sound": "C-47s over the drop zone",
+     "take": "ww2/transport-5.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-17 15:00",
@@ -15087,7 +15124,27 @@
    ],
    "view": 11000,
    "speed": 300,
-   "when": "3:00 PM"
+   "when": "3:00 PM",
+   "cues": [
+    {
+     "at": "The battalions march",
+     "t": "1944-09-17 15:02",
+     "unit": "p3",
+     "state": "column"
+    },
+    {
+     "at": "Frost's Second takes the river road",
+     "t": "1944-09-17 15:10",
+     "unit": "p2",
+     "state": "column"
+    },
+    {
+     "at": "Dobie's First",
+     "t": "1944-09-17 15:41",
+     "unit": "p1",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1944-09-17 16:00",
@@ -15100,7 +15157,29 @@
    ],
    "view": 4000,
    "speed": 120,
-   "when": "4:00 PM"
+   "when": "4:00 PM",
+   "cues": [
+    {
+     "at": "holds a blocking line",
+     "t": "1944-09-17 16:01",
+     "unit": "krafft",
+     "state": "firing"
+    },
+    {
+     "at": "outposts stop the reconnaissance jeeps",
+     "t": "1944-09-17 16:05",
+     "unit": "recce",
+     "state": "firing"
+    },
+    {
+     "at": "meets infantry along the railway",
+     "t": "1944-09-17 16:10",
+     "unit": "p1",
+     "state": "firing",
+     "sound": "German rifles and machine guns along the railway",
+     "take": "ww2/mg-8.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-17 20:00",
@@ -15113,7 +15192,29 @@
    ],
    "view": 2400,
    "speed": 300,
-   "when": "8:00 PM"
+   "when": "8:00 PM",
+   "cues": [
+    {
+     "at": "A Company takes the north end",
+     "t": "1944-09-17 20:00",
+     "unit": "p2",
+     "state": "line"
+    },
+    {
+     "at": "An attempt on the south end",
+     "t": "1944-09-17 20:46",
+     "unit": "p2",
+     "state": "firing",
+     "sound": "a German machine gun in the pill-box and an armoured car firing",
+     "take": "ww2/mg-14.m4a"
+    },
+    {
+     "at": "a second blocking line is forming",
+     "t": "1944-09-17 21:31",
+     "unit": "sp_t",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1944-09-18 07:00",
@@ -15126,7 +15227,17 @@
    ],
    "view": 3800,
    "speed": 120,
-   "when": "7:00 AM"
+   "when": "7:00 AM",
+   "cues": [
+    {
+     "at": "fights its way into Arnhem",
+     "t": "1944-09-18 07:02",
+     "unit": "p3",
+     "state": "firing",
+     "sound": "Brens and rifles in the streets",
+     "take": "ww2/mg-1.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-18 09:30",
@@ -15139,7 +15250,24 @@
    ],
    "view": 1600,
    "speed": 120,
-   "when": "9:30 AM"
+   "when": "9:30 AM",
+   "cues": [
+    {
+     "at": "charge north over the bridge",
+     "t": "1944-09-18 09:32",
+     "unit": "grabner",
+     "state": "charge",
+     "sound": "armoured cars and half-tracks at speed on the bridge"
+    },
+    {
+     "at": "into Frost's men",
+     "t": "1944-09-18 09:36",
+     "unit": "p2",
+     "state": "firing",
+     "sound": "the 6-pounders and PIATs at the ramp",
+     "take": "ww2/gun-1.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-18 15:09",
@@ -15152,7 +15280,29 @@
    ],
    "view": 3800,
    "speed": 60,
-   "when": "3:09 PM"
+   "when": "3:09 PM",
+   "cues": [
+    {
+     "at": "jumps on Ginkel Heath",
+     "t": "1944-09-18 15:10",
+     "sound": "C-47s over the heath",
+     "take": "ww2/transport-16.m4a"
+    },
+    {
+     "at": "under fire",
+     "t": "1944-09-18 15:11",
+     "unit": "helle",
+     "state": "firing",
+     "sound": "German machine guns firing up at the jump",
+     "take": "ww2/mg-6.m4a"
+    },
+    {
+     "at": "gliders come down",
+     "t": "1944-09-18 15:20",
+     "sound": "the glider tugs overhead",
+     "take": "ww2/transport-10.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-18 20:00",
@@ -15165,7 +15315,15 @@
    ],
    "view": 4800,
    "speed": 300,
-   "when": "8:00 PM"
+   "when": "8:00 PM",
+   "cues": [
+    {
+     "at": "have come up behind the First Battalion",
+     "t": "1944-09-18 20:00",
+     "unit": "st1",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1944-09-19 04:00",
@@ -15178,7 +15336,28 @@
    ],
    "view": 2600,
    "speed": 120,
-   "when": "4:00 AM"
+   "when": "4:00 AM",
+   "cues": [
+    {
+     "at": "goes in along the river road",
+     "t": "1944-09-19 04:20",
+     "unit": "p1",
+     "state": "firing",
+     "sound": "Brens and rifles on the river road",
+     "take": "ww2/mg-2.m4a"
+    },
+    {
+     "at": "attacked by tanks",
+     "sound": "German tank guns firing",
+     "take": "ww2/gun-14.m4a"
+    },
+    {
+     "at": "orders his remnant back",
+     "t": "1944-09-19 07:30",
+     "unit": "p3",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1944-09-19 08:30",
@@ -15191,7 +15370,25 @@
    ],
    "view": 3000,
    "speed": 120,
-   "when": "8:30 AM"
+   "when": "8:30 AM",
+   "cues": [
+    {
+     "at": "attacks Spindler's blocking line",
+     "t": "1944-09-19 08:31",
+     "unit": "p156",
+     "state": "firing",
+     "sound": "the battalion's rifles and Brens",
+     "take": "ww2/volley-20.m4a"
+    },
+    {
+     "at": "Self-propelled guns and armoured cars halt it",
+     "t": "1944-09-19 08:40",
+     "unit": "sp_n",
+     "state": "firing",
+     "sound": "German self-propelled guns firing",
+     "take": "ww2/gun-19.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-19 11:00",
@@ -15204,7 +15401,20 @@
    ],
    "view": 2200,
    "speed": 120,
-   "when": "11:00 AM"
+   "when": "11:00 AM",
+   "cues": [
+    {
+     "at": "Tanks have been against the Staffords",
+     "sound": "German tank guns in the streets",
+     "take": "ww2/gun-18.m4a"
+    },
+    {
+     "at": "the battalion is split",
+     "t": "1944-09-19 11:00",
+     "unit": "st1",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1944-09-19 14:00",
@@ -15217,7 +15427,34 @@
    ],
    "view": 3000,
    "speed": 60,
-   "when": "2:00 PM"
+   "when": "2:00 PM",
+   "cues": [
+    {
+     "at": "thirty land",
+     "t": "1944-09-19 14:02",
+     "sound": "the glider tugs overhead",
+     "take": "ww2/transport-8.m4a"
+    },
+    {
+     "at": "greeted by very heavy flak",
+     "sound": "heavy flak bursting over the zone",
+     "take": "ww2/heavy-5.m4a"
+    },
+    {
+     "at": "land into the fight",
+     "t": "1944-09-19 14:08",
+     "unit": "kosb",
+     "state": "firing",
+     "sound": "rifles round the zone",
+     "take": "ww2/volley-18.m4a"
+    },
+    {
+     "at": "is pulling back",
+     "t": "1944-09-19 14:12",
+     "unit": "p10",
+     "state": "retreat"
+    }
+   ]
   },
   {
    "t": "1944-09-19 15:00",
@@ -15230,7 +15467,26 @@
    ],
    "view": 4400,
    "speed": 300,
-   "when": "3:00 PM"
+   "when": "3:00 PM",
+   "cues": [
+    {
+     "at": "fall on a zone the Germans hold",
+     "t": "1944-09-19 16:30",
+     "sound": "Dakotas and Stirlings low over the zone",
+     "take": "ww2/transport-14.m4a"
+    },
+    {
+     "at": "are shot down",
+     "sound": "flak bursting round the transports",
+     "take": "ww2/heavy-6.m4a"
+    },
+    {
+     "at": "By night",
+     "t": "1944-09-19 19:30",
+     "unit": "p1",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1944-09-20 08:30",
@@ -15243,7 +15499,25 @@
    ],
    "view": 4600,
    "speed": 120,
-   "when": "8:30 AM"
+   "when": "8:30 AM",
+   "cues": [
+    {
+     "at": "Mortar fire over the whole area",
+     "sound": "German mortar bombs bursting",
+     "take": "ww2/heavy-1.m4a"
+    },
+    {
+     "at": "Nebelwerfers every forty-five minutes",
+     "sound": "a Nebelwerfer salvo",
+     "take": "ww2/heavy-10.m4a"
+    },
+    {
+     "at": "The Scottish Borderers hold the north face",
+     "t": "1944-09-20 09:01",
+     "unit": "kosb",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1944-09-20 13:10",
@@ -15256,7 +15530,23 @@
    ],
    "view": 2400,
    "speed": 120,
-   "when": "1:10 PM"
+   "when": "1:10 PM",
+   "cues": [
+    {
+     "at": "rush into the perimeter",
+     "t": "1944-09-20 13:11",
+     "unit": "p10",
+     "state": "charge",
+     "sound": "German machine guns across the crossroads",
+     "take": "ww2/mg-7.m4a"
+    },
+    {
+     "at": "is encircled in a hollow",
+     "t": "1944-09-20 13:20",
+     "unit": "p156",
+     "state": "firing"
+    }
+   ]
   },
   {
    "t": "1944-09-20 15:45",
@@ -15269,7 +15559,17 @@
    ],
    "view": 1800,
    "speed": 300,
-   "when": "3:45 PM"
+   "when": "3:45 PM",
+   "cues": [
+    {
+     "at": "the Germans are levelling the buildings",
+     "t": "1944-09-20 15:46",
+     "unit": "brinkmann",
+     "state": "firing",
+     "sound": "German guns firing into the houses at the bridge",
+     "take": "ww2/gun-13.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-21 05:00",
@@ -15282,7 +15582,22 @@
    ],
    "view": 2400,
    "speed": 120,
-   "when": "by 5:00 AM"
+   "when": "by 5:00 AM",
+   "cues": [
+    {
+     "at": "are rounded up",
+     "t": "1944-09-21 05:00",
+     "unit": "p2",
+     "state": "surrender"
+    },
+    {
+     "at": "German armour crosses the bridge",
+     "t": "1944-09-21 05:32",
+     "unit": "knaust_pz",
+     "state": "column",
+     "sound": "German tanks crossing the bridge"
+    }
+   ]
   },
   {
    "t": "1944-09-21 09:00",
@@ -15295,7 +15610,36 @@
    ],
    "view": 2200,
    "speed": 300,
-   "when": "9:00 AM"
+   "when": "9:00 AM",
+   "cues": [
+    {
+     "at": "attacks the First Border",
+     "t": "1944-09-21 09:02",
+     "unit": "pz224",
+     "state": "charge",
+     "sound": "the captured French tanks' guns",
+     "take": "ww2/gun-18.m4a"
+    },
+    {
+     "at": "Three tanks are destroyed",
+     "t": "1944-09-21 09:20",
+     "unit": "pz224",
+     "state": "charge",
+     "sound": "the Border's 6-pounder and PIATs",
+     "take": "ww2/gun-1.m4a"
+    },
+    {
+     "at": "forced off the heights",
+     "t": "1944-09-21 09:30",
+     "unit": "border_b",
+     "state": "retreat"
+    },
+    {
+     "at": "a medium regiment fires",
+     "sound": "the 64th Medium Regiment's guns firing from across the river",
+     "take": "ww2/gun-26.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-21 16:30",
@@ -15308,7 +15652,24 @@
    ],
    "view": 1500,
    "speed": 60,
-   "when": "4:30 PM"
+   "when": "4:30 PM",
+   "cues": [
+    {
+     "at": "attacks the Scottish Borderers",
+     "t": "1944-09-21 16:31",
+     "unit": "sp_n",
+     "state": "charge",
+     "sound": "SS machine guns at the White House",
+     "take": "ww2/mg-14.m4a"
+    },
+    {
+     "at": "is destroyed by two bayonet charges",
+     "t": "1944-09-21 16:37",
+     "unit": "kosb",
+     "state": "charge",
+     "sound": "two bayonet charges, men shouting"
+    }
+   ]
   },
   {
    "t": "1944-09-21 17:15",
@@ -15321,7 +15682,21 @@
    ],
    "view": 4200,
    "speed": 120,
-   "when": "5:15 PM"
+   "when": "5:15 PM",
+   "cues": [
+    {
+     "at": "drops south of the river",
+     "t": "1944-09-21 17:16",
+     "sound": "C-47s over the drop zone, under fire",
+     "take": "ww2/transport-17.m4a"
+    },
+    {
+     "at": "They make for Driel",
+     "t": "1944-09-21 17:36",
+     "unit": "pol2",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1944-09-22 08:45",
@@ -15334,7 +15709,34 @@
    ],
    "view": 4400,
    "speed": 300,
-   "when": "8:45 AM"
+   "when": "8:45 AM",
+   "cues": [
+    {
+     "at": "reaches the Poles at Driel",
+     "t": "1944-09-22 08:46",
+     "unit": "hcr",
+     "state": "line",
+     "sound": "armoured cars on the road"
+    },
+    {
+     "at": "The Germans attack Driel",
+     "t": "1944-09-22 09:01",
+     "unit": "driel_kg",
+     "state": "firing",
+     "sound": "German machine guns against Driel",
+     "take": "ww2/mg-8.m4a"
+    },
+    {
+     "at": "is shelled from first light",
+     "sound": "shells bursting in the perimeter",
+     "take": "ww2/heavy-2.m4a"
+    },
+    {
+     "at": "with tanks",
+     "sound": "Shermans of the 4th/7th Dragoon Guards on the road",
+     "take": "ww2/engine-2.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-22 23:00",
@@ -15347,7 +15749,21 @@
    ],
    "view": 2000,
    "speed": 300,
-   "when": "11:00 PM"
+   "when": "11:00 PM",
+   "cues": [
+    {
+     "at": "fifty-two are over",
+     "t": "1944-09-23 00:31",
+     "unit": "pol_n",
+     "state": "line"
+    },
+    {
+     "at": "Thirty-five reach the perimeter",
+     "t": "1944-09-23 00:50",
+     "unit": "pol_n",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1944-09-24 03:00",
@@ -15360,7 +15776,26 @@
    ],
    "view": 2000,
    "speed": 120,
-   "when": "3:00 AM"
+   "when": "3:00 AM",
+   "cues": [
+    {
+     "at": "under mortar fire",
+     "sound": "German mortar bombs bursting by the river",
+     "take": "ww2/heavy-8.m4a"
+    },
+    {
+     "at": "reach the north bank",
+     "t": "1944-09-24 05:05",
+     "unit": "pol_n",
+     "state": "line"
+    },
+    {
+     "at": "go into the eastern face",
+     "t": "1944-09-24 05:11",
+     "unit": "pol_n",
+     "state": "column"
+    }
+   ]
   },
   {
    "t": "1944-09-24 15:00",
@@ -15386,7 +15821,26 @@
    ],
    "view": 2400,
    "speed": 300,
-   "when": "1:00 AM"
+   "when": "1:00 AM",
+   "cues": [
+    {
+     "at": "cross in assault boats",
+     "t": "1944-09-25 01:30",
+     "unit": "dorsets",
+     "state": "firing"
+    },
+    {
+     "at": "The Germans hold it",
+     "sound": "German machine guns on the bank",
+     "take": "ww2/mg-6.m4a"
+    },
+    {
+     "at": "reach the perimeter",
+     "t": "1944-09-25 03:22",
+     "unit": "dorsets",
+     "state": "line"
+    }
+   ]
   },
   {
    "t": "1944-09-25 10:00",
@@ -15399,7 +15853,36 @@
    ],
    "view": 1800,
    "speed": 120,
-   "when": "10:00 AM"
+   "when": "10:00 AM",
+   "cues": [
+    {
+     "at": "the worst mortaring yet",
+     "sound": "the worst mortaring yet",
+     "take": "ww2/heavy-9.m4a"
+    },
+    {
+     "at": "Three Tigers overrun",
+     "t": "1944-09-25 10:03",
+     "unit": "tigers",
+     "state": "charge",
+     "sound": "the Tigers' guns firing on the howitzers",
+     "take": "ww2/gun-15.m4a"
+    },
+    {
+     "at": "break into the gun area",
+     "t": "1944-09-25 10:08",
+     "unit": "sp_t",
+     "state": "charge"
+    },
+    {
+     "at": "broken up by the medium guns",
+     "t": "1944-09-25 10:17",
+     "unit": "sp_t",
+     "state": "retreat",
+     "sound": "the medium guns' shells bursting among them",
+     "take": "ww2/heavy-7.m4a"
+    }
+   ]
   },
   {
    "t": "1944-09-25 21:45",
@@ -15412,7 +15895,25 @@
    ],
    "view": 3200,
    "speed": 120,
-   "when": "9:45 PM"
+   "when": "9:45 PM",
+   "cues": [
+    {
+     "at": "the Scottish Borderers first",
+     "t": "1944-09-25 21:46",
+     "unit": "kosb",
+     "state": "column"
+    },
+    {
+     "at": "Thirty Corps's guns fire",
+     "t": "1944-09-25 22:01",
+     "sound": "XXX Corps's guns firing round the perimeter",
+     "take": "ww2/gun-27.m4a"
+    },
+    {
+     "at": "engineers in storm boats",
+     "sound": "the storm boats' outboard motors on the river"
+    }
+   ]
   },
   {
    "t": "1944-09-26 05:30",

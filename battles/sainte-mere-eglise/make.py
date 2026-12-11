@@ -177,7 +177,7 @@ features = [
     label("Timmes's orchard (about here)", P['orchard'], dy=140), label("Grey Castle (perhaps; about here)", P['grey_castle'], dx=-150, dy=130),
     label("Baudienville", P['baudienville'], dy=140), label("Étienville", P['etienville'], dy=-140), label("Azeville", P['azeville'], dy=-150),
     label("the Merderet", off(P['bridge'], 1050, 2500), rot=-60), label("the Douve", (1400, -5900)),
-    label("Falley killed (about here)", P['falley'], dx=-200, dy=-100, **{"from": D(6, "04:00")}),
+    label("Falley killed (about here)", P['falley'], dx=-200, dy=-100, **{"from": D(6, "04:05")}),
     label("DZ O (about here)", P['dz_o'], dy=-480, until=D(7, "23:59")), label("DZ T (about here)", P['dz_t'], dx=150, dy=480, until=D(7, "23:59")),
     label("DZ N (about here)", P['dz_n'], dy=480, until=D(7, "23:59")), label("LZ W (about here)", P['lz_w'], dx=-450, dy=600, until=D(7, "23:59")),
 ]
@@ -371,7 +371,7 @@ appear("carq", START, P['carquebut'], 300, "line")
 move("v3", D(6, "03:58"), [off(SME, -250, 100), off(SME, 0, 60)], h=180, state="firing")
 fire("garrison", D(6, "04:10"), D(6, "04:30"), state="surrender"); lose("garrison", D(6, "04:10"), D(6, "04:29"), 10)
 hide("garrison", D(6, "06:30"))
-at("v3", D(6, "04:30"), state="line")
+at("v3", D(6, "04:29"), state="line")
 
 # ---- 6 June: the 508th, 02:08 to 02:20 ----
 drop("508th, west of the Merderet", "para", ZONES['Z-508W'], D(6, "02:08"), D(6, "02:20"), ["shanley", "warren", "brannen"], H_N, 60)
@@ -379,7 +379,7 @@ drop("508th, in the marsh and east of it", "para", ZONES['Z-MARSH'], D(6, "02:08
 # Brannen's party on the road north of Picauville; Falley, driving back to his headquarters, is killed "shortly after
 # four". The party's later movements are not recorded; it is not drawn after the morning.
 appear("brannen", D(6, "03:50"), off(P['falley'], 60, 60), 210, "skirmish")
-fire("brannen", D(6, "04:00"), D(6, "04:10"), state="line"); hide("brannen", D(6, "07:00"))
+fire("brannen", D(6, "04:05"), D(6, "04:15"), state="line"); hide("brannen", D(6, "07:00"))
 appear("lindquist", D(6, "05:00"), RAILX, 250)  # "arrived at dawn at the intersection" of the D15 and the railway
 appear("shanley", D(6, "05:30"), M(49.38800, -1.39000), 270)  # "only about 35 men with me at dawn", north-east of Picauville
 appear("warren", D(6, "06:00"), M(49.38800, -1.37900), 300)  # the west bank south-west of Gueutteville [INF]
@@ -395,14 +395,14 @@ drop("507th, west of the marsh", "para", ZONES['Z-507W'], D(6, "02:26"), D(6, "0
 appear("maloney", D(6, "04:30"), EMBANK, 180); appear("ostberg", D(6, "04:30"), on_line(RAIL, EMBANK, 120), 180)
 appear("creek", D(6, "04:30"), on_line(RAIL, EMBANK, -120), 180)
 appear("g507", D(6, "05:00"), (-780, -100), 250)  # Schwartzwalder, north of the causeway's east end by the railway
-appear("timmes", D(6, "05:30"), (-1780, 250), 180); appear("levy", D(6, "05:30"), off(CAUQ, -40, 40), 90)
+appear("timmes", D(6, "05:45"), (-1780, 250), 180); appear("levy", D(6, "05:30"), off(CAUQ, -40, 40), 90)
 appear("millett", D(6, "06:00"), M(49.41400, -1.40000), 90)  # north-west of Amfreville, toward Les Landes
 
 # The German strongpoint in the houses at the bridge's east end and Cauquigny (its unit and strength are not recorded;
 # drawn as 30 [INF]). The first rushes are repulsed; 1/505 "by 0830 held the eastern end of the bridge".
 appear("lafiere", START, off(P['manor'], 40, 60), 90, "line")
 appear("cdp_g", START, on_line(D70, CDPB, 60), 60, "line")
-move("a505", D(6, "04:00"), d15(on_line(D15, RAILX, -500), EAST_BANK), h=250, state="firing")
+move("a505", D(6, "05:08"), d15(on_line(D15, RAILX, -500), EAST_BANK), h=250, state="firing")
 for id in ("maloney", "ostberg", "creek"):
     move(id, D(6, "05:00"), rail(last(id), RAILX) + d15(RAILX, off(EAST_BANK, 150, 40))[1:], h=250, state="firing")
 move("lindquist", D(6, "05:10"), d15(RAILX, off(EAST_BANK, 200, -20)), h=250, state="firing")
@@ -424,15 +424,15 @@ move("turnbull", D(6, "08:50"), [P['turnbull']], h=10, state="line")
 go("v2", D(6, "09:30"), D(6, "10:00"), n13(P['neuville'], off(SME, 100, 600)), h=0, state="line")
 lose("v3", D(6, "09:30"), D(6, "09:35"), -180)  # "about 360 men under his control" at 09:30: men who came in
 # "At 0930 the enemy counterattacked Ste. Mère-Eglise from the south", from the Fauville-Turqueville salient.
-move("ost795e", D(6, "09:00"), n13(P['fauville'], off(SME, 150, -550)), h=340, state="firing")
-move("v3", D(6, "09:25"), [off(SME, 0, -300)], h=170, state="firing")
+move("ost795e", D(6, "09:28"), n13(P['fauville'], off(SME, 150, -550)), h=340, state="firing")
+move("v3", D(6, "09:35"), [off(SME, 0, -300)], h=170, state="firing")
 fire("battery", D(6, "09:30"), D(6, "11:00"))
 move("ost795e", D(6, "10:45"), n13(off(SME, 150, -550), P['fauville']) + [off(P['fauville'], 300, 150)], h=330, state="line", moving="retreat")
 at("v3", D(6, "11:00"), state="line")
 # Neuville: "at 1030 the men engaged an enemy column which outnumbered them five to one"; they held "to a draw for eight
 # hours" and pulled out "late in the afternoon with sixteen of his forty-two men".
-appear("i1058", D(6, "08:40"), N13_NORTH, 150, "column")
-move("i1058", D(6, "08:40"), n13(N13_NORTH, off(P['neuville'], -350, 700)), h=150, state="firing")
+appear("i1058", D(6, "09:20:26"), N13_NORTH, 150, "column")
+move("i1058", D(6, "09:20:26"), n13(N13_NORTH, off(P['neuville'], -350, 700)), h=150, state="firing")
 fire("turnbull", D(6, "10:30"), D(6, "18:30")); lose("turnbull", D(6, "10:30"), D(6, "18:30"), 26)
 move("turnbull", D(6, "18:30"), n13(P['turnbull'], off(SME, 300, 650)), h=0, state="line", moving="retreat")
 hide("turnbull", plus(KEYS["turnbull"][-1]["t"], 10)); lose("v2", KEYS["turnbull"][-1]["t"], plus(KEYS["turnbull"][-1]["t"], 5), -16)  # the sixteen rejoin
@@ -443,8 +443,8 @@ appear("ii1058", D(6, "17:00"), N13_NORTH, 150, "column"); move("ii1058", D(6, "
 lose("g507", D(6, "12:00"), D(6, "12:05"), -35)  # "about 80 men" at the crossing [MAR44]: 35 who came in [CALC]
 fire("lindquist", D(6, "12:00"), D(6, "14:00")); fire("a505", D(6, "12:00"), D(6, "14:00")); fire("v1", D(6, "12:00"), D(6, "14:00"))
 # B/508, "sent, belatedly, across the causeway"; its survivors swam back [UTC]. Its losses are not recorded.
-go("b508", D(6, "11:50"), D(6, "12:15"), [cw(0.1), cw(0.7)], h=270, state="firing", moving="charge")
-go("b508", D(6, "12:30"), D(6, "12:50"), [cw(0.1), off(EAST_BANK, 60, 120)], h=250, state="line", moving="retreat")
+go("b508", D(6, "12:44"), D(6, "12:56"), [cw(0.1), cw(0.7)], h=270, state="firing", moving="charge")
+go("b508", D(6, "13:02"), D(6, "13:22"), [cw(0.1), off(EAST_BANK, 60, 120)], h=250, state="line", moving="retreat")
 # Schwartzwalder's crossing from 13:45, "about 80 men"; he goes on to Timmes, leaving Levy and eleven men at Cauquigny.
 go("g507", D(6, "13:45"), D(6, "14:15"), [off(EAST_BANK, -100, 0), cw(0.2), cw(0.8), off(CAUQ, -60, -30)], h=280, state="firing", moving="charge")
 move("g507", D(6, "14:30"), NECK + [off(P['orchard'], 80, -80)], h=200, state="line")
@@ -452,17 +452,17 @@ move("g507", D(6, "14:30"), NECK + [off(P['orchard'], 80, -80)], h=200, state="l
 # two more cross the causeway and A/505's bazookas destroy both; "within the next hour" the west end is lost.
 appear("g1057a", D(6, "11:30"), (-HALF_EXTENT + 40, 420), 90, "column")
 move("g1057a", D(6, "11:30"), [(-5500, 300), on_line(AMF_RD, P['amfreville'], 0)] + along(AMF_RD, P['amfreville'], P['motey']) + [off(P['motey'], 150, -100)], h=110, state="line")
-appear("pz100", D(6, "13:20"), P['picauville'], 40, "column")
-move("pz100", D(6, "13:20"), d15(P['picauville'], P['deglopper']), h=70, state="firing", kmh=15)
-move("g1057a", D(6, "13:50"), [off(P['deglopper'], 100, 100)], h=90, state="firing")
-fire("levy", D(6, "13:55"), D(6, "15:00")); lose("pz100", D(6, "14:00"), D(6, "14:20"), 2)
-go("pz100", D(6, "14:40"), D(6, "14:55"), [off(CAUQ, 0, -60), cw(0.75), cw(0.4)], h=90, state="charge", moving="charge")
-lose("pz100", D(6, "14:55"), D(6, "15:05"), 2); fire("a505", D(6, "14:45"), D(6, "15:30"))
-go("pz100", D(6, "15:10"), D(6, "15:30"), [cw(0.75), off(CWW, -60, 40), off(P['deglopper'], -100, 50)], h=90, state="line", moving="retreat")
-smoke(cw(0.42), D(6, "15:00"), D(6, "19:00"), rate=6, spread=60)
-move("levy", D(6, "15:00"), NECK + [off(P['orchard'], -60, -60)], h=180, state="line", moving="retreat")
+appear("pz100", D(6, "13:52"), P['picauville'], 40, "column")
+move("pz100", D(6, "13:52"), d15(P['picauville'], P['deglopper']), h=70, state="firing", kmh=15)
+move("g1057a", D(6, "13:58"), [off(P['deglopper'], 100, 100)], h=90, state="firing")
+fire("levy", D(6, "14:08"), D(6, "14:45")); lose("pz100", D(6, "14:09"), D(6, "14:12"), 2)
+go("pz100", D(6, "14:13"), D(6, "14:24"), [off(CAUQ, 0, -60), cw(0.75), cw(0.4)], h=90, state="charge", moving="charge")
+lose("pz100", D(6, "14:24"), D(6, "14:28"), 2); fire("a505", D(6, "14:22"), D(6, "15:00"))
+go("pz100", D(6, "14:35"), D(6, "14:55"), [cw(0.75), off(CWW, -60, 40), off(P['deglopper'], -100, 50)], h=90, state="line", moving="retreat")
+smoke(cw(0.42), D(6, "14:25"), D(6, "19:00"), rate=6, spread=60)
+move("levy", D(6, "14:45"), NECK + [off(P['orchard'], -60, -60)], h=180, state="line", moving="retreat")
 hide("levy", plus(KEYS["levy"][-1]["t"], 5)); lose("timmes", D(6, "15:50"), D(6, "15:55"), -30)
-move("g1057a", D(6, "15:10"), [off(CAUQ, -60, 20)], h=90, state="line")
+move("g1057a", D(6, "14:42"), [off(CAUQ, -60, 20)], h=90, state="line")
 move("timmes", D(6, "08:30"), [off(P['orchard'], -40, 40)], h=180)  # in the orchard by 09:30 [MAR44]
 lose("timmes", D(6, "18:00"), D(6, "18:05"), -72)  # 142 by evening with Levy's men [MAR44]
 # Gavin and Ostberg take 75 men to Chef-du-Pont, attacked "at 1130"; Maloney follows with 75 more. At 17:00 the force is
@@ -470,10 +470,10 @@ lose("timmes", D(6, "18:00"), D(6, "18:05"), -72)  # 142 by evening with Levy's 
 for id, t in (("ostberg", "10:20"), ("creek", "10:20"), ("maloney", "11:20")):
     move(id, D(6, t), d15(last(id), RAILX)[1:] + rail(RAILX, P['cdp_rail']) + [off(CDPB, 140 if id != "maloney" else 260, 110 if id != "maloney" else 180)], h=225, state="firing")
 fire("cdp_g", D(6, "11:30"), D(6, "16:00")); at("maloney", D(6, "13:30"), state="line")
-for id in ("ostberg", "maloney"): move(id, D(6, "17:00"), rail(P['cdp_rail'], RAILX) + d15(RAILX, off(EAST_BANK, 150 if id == "ostberg" else 250, 60)), h=250)
+for id in ("ostberg", "maloney"): move(id, D(6, "17:07"), rail(P['cdp_rail'], RAILX) + d15(RAILX, off(EAST_BANK, 150 if id == "ostberg" else 250, 60)), h=250)
 lose("creek", D(6, "17:15"), D(6, "19:00"), 14); at("creek", D(6, "17:05"), state="line")
-move("cdp_g", D(6, "19:30"), [on_line(D70, CDPB, 800)], h=240, state="retreat"); hide("cdp_g", plus(KEYS["cdp_g"][-1]["t"], 5))
-move("creek", D(6, "21:00"), [on_line(D70, CDPB, 60)], h=240)  # "a platoon crossed the bridge and dug in on the other side"
+move("cdp_g", D(6, "18:10"), [on_line(D70, CDPB, 800)], h=240, state="retreat"); hide("cdp_g", plus(KEYS["cdp_g"][-1]["t"], 5))
+move("creek", D(6, "18:30"), [on_line(D70, CDPB, 60)], h=240)  # "a platoon crossed the bridge and dug in on the other side"
 lose("ostberg", D(6, "20:00"), D(6, "20:05"), -84)  # later arrivals: 200 at La Fière [UTC] less Maloney's 75 and Ostberg's 41 [CALC]
 
 # ---- 6 June: west of the Merderet ----
@@ -496,7 +496,7 @@ drop("Detroit: 80th AA Battalion", "glider", ZONES['LZ-O'], D(6, "04:01"), D(6, 
 appear("aa_ab", D(6, "05:00"), off(P['dz_o'], 100, -100), 90)
 drop("Elmira, first echelon: C Battery, 80th AA", "glider", ZONES['LZ-W'], D(6, "21:04"), D(6, "21:20"), ["aa_c"], 270, 30)
 appear("aa_c", D(6, "22:00"), off(P['lz_w'], 0, 950), 300)
-fire("battery", D(6, "21:00"), D(6, "22:00")); fire("ost795e", D(6, "21:00"), D(6, "22:00"))
+fire("battery", D(6, "21:10"), D(6, "22:00")); fire("ost795e", D(6, "21:10"), D(6, "22:00"))
 drop("Elmira, second echelon: 319th and 320th Glider Field Artillery", "glider", ZONES['LZ-O-NE'], D(6, "22:55"), D(6, "23:10"), ["fa319", "fa320"], 270, 90)
 appear("fa319", D(6, "23:45"), off(P['dz_o'], 1700, 1300), 210); appear("fa320", D(6, "23:45"), off(P['dz_o'], 300, 100), 210)
 # Howell Force: Raff's 90 riflemen and a tank company come up from Utah to Les Forges; three tanks are lost to "enemy
@@ -542,13 +542,13 @@ move("gir_hq", D(7, "11:00"), [off(SME, -500, -700)], h=180)  # [INF]
 # tanks led a German infantry advance across the bridge". A/505 loses "almost half of its combat effectives"; the fight
 # "was halted at last by a German request for a half-hour's truce to remove the wounded". The leading tank is hit.
 at("g1057a", D(7, "08:00"), state="firing"); at("pz100", D(7, "08:00"), state="line")
-go("pz100", D(7, "08:50"), D(7, "09:10"), [off(CWW, -40, 10), cw(0.6), cw(0.2)], h=95, state="firing", moving="charge")
-go("g1057a", D(7, "09:00"), D(7, "09:20"), [cw(0.9), cw(0.5)], h=95, state="firing", moving="charge")
-lose("pz100", D(7, "09:15"), D(7, "09:25"), 1); smoke(cw(0.22), D(7, "09:20"), D(7, "12:00"), rate=6, spread=60)
-fire("a505", D(7, "08:55"), D(7, "10:30")); lose("a505", D(7, "09:00"), D(7, "10:30"), 60)
-fire("v1", D(7, "08:55"), D(7, "10:30")); fire("maloney", D(7, "09:00"), D(7, "10:30")); fire("ostberg", D(7, "09:00"), D(7, "10:30"))
-go("pz100", D(7, "10:30"), D(7, "10:50"), [cw(0.6), off(CWW, -40, 10), off(P['deglopper'], -100, 50)], h=90, state="line", moving="retreat")
-go("g1057a", D(7, "10:35"), D(7, "11:00"), [cw(0.9), off(CAUQ, -60, 20)], h=90, state="line", moving="retreat")
+go("pz100", D(7, "08:47"), D(7, "09:05"), [off(CWW, -40, 10), cw(0.6), cw(0.2)], h=95, state="firing", moving="charge")
+go("g1057a", D(7, "08:50"), D(7, "09:10"), [cw(0.9), cw(0.5)], h=95, state="firing", moving="charge")
+lose("pz100", D(7, "09:10"), D(7, "09:13"), 1); smoke(cw(0.22), D(7, "09:12"), D(7, "12:00"), rate=6, spread=60)
+fire("a505", D(7, "08:55"), D(7, "10:00")); lose("a505", D(7, "09:00"), D(7, "10:00"), 60)
+fire("v1", D(7, "08:55"), D(7, "10:00")); fire("maloney", D(7, "09:00"), D(7, "10:00")); fire("ostberg", D(7, "09:00"), D(7, "10:00"))
+go("pz100", D(7, "10:00"), D(7, "10:20"), [cw(0.6), off(CWW, -40, 10), off(P['deglopper'], -100, 50)], h=90, state="line", moving="retreat")
+go("g1057a", D(7, "10:05"), D(7, "10:30"), [cw(0.9), off(CAUQ, -60, 20)], h=90, state="line", moving="retreat")
 
 # ---- 7 June: Turqueville, and the tanks from the beach ----
 # The 8th Infantry comes in from Utah. The 1st Battalion hits Turqueville "from the east"; the 795th Georgian battalion is
@@ -557,7 +557,7 @@ go("g1057a", D(7, "10:35"), D(7, "11:00"), [cw(0.9), off(CAUQ, -60, 20)], h=90, 
 appear("i8", D(7, "08:30"), (HALF_EXTENT - 40, 800), 270, "column"); appear("iii8", D(7, "08:30"), (HALF_EXTENT - 40, 300), 270, "column")
 appear("ii8", D(7, "10:30"), (HALF_EXTENT - 40, 1500), 270, "column")
 move("i8", D(7, "08:30"), [off(P['turqueville'], 700, 0)], h=270, state="firing")
-fire("ost795", D(7, "09:30"), D(7, "11:15"), state="surrender"); hide("ost795", D(7, "13:00"))
+fire("ost795", D(7, "09:30"), D(7, "11:20"), state="surrender"); hide("ost795", D(7, "13:00"))
 move("i8", D(7, "11:30"), [off(P['turqueville'], 100, -50)], h=270)
 move("iii8", D(7, "08:30"), [off(P['ecoq'], 500, -350)], h=260, state="firing"); fire("ost795e", D(7, "10:00"), D(7, "20:00"))
 at("iii8", D(7, "20:00"), state="line")
@@ -568,11 +568,11 @@ for id in ("raff", "raff_tk"): go(id, D(7, "09:30"), D(7, "12:00"), d70(P['forge
 # enemy tank afire at Neuville; with 2/505 and 2/8 they "destroyed 2 enemy tanks, took 60 prisoners", losing 2. In the
 # envelopment "300 of the enemy were captured or killed" (drawn as 150 of I./1058, 60 of II./1058 and 90 of the
 # Sturm-Bataillon [INF]). The tanks withdraw at 21:00 "for lack of infantry support".
-appear("hupfer", D(7, "12:20"), (HALF_EXTENT - 40, 1100), 270, "column")
-move("hupfer", D(7, "12:20"), [along(SME_TURQ, P['turqueville'], SME)[0]] + along(SME_TURQ, P['turqueville'], SME)[1:] + n13(off(SME, -100, -200), off(SME, 100, 600)), h=0, kmh=12)
-move("hupfer", D(7, "13:40"), n13(off(SME, 100, 600), off(P['neuville'], 50, -150)), h=340, state="firing", kmh=10)
+appear("hupfer", D(7, "13:48"), (HALF_EXTENT - 40, 1100), 270, "column")
+move("hupfer", D(7, "13:48"), [along(SME_TURQ, P['turqueville'], SME)[0]] + along(SME_TURQ, P['turqueville'], SME)[1:] + n13(off(SME, -100, -200), off(SME, 100, 600)), h=0, kmh=12)
+move("hupfer", D(7, "14:24"), n13(off(SME, 100, 600), off(P['neuville'], 50, -150)), h=340, state="firing", kmh=10)
 lose("hupfer", D(7, "14:30"), D(7, "16:00"), 2); lose("pzj709", D(7, "14:30"), D(7, "15:30"), 2)
-move("v2", D(7, "14:00"), n13(off(SME, -100, 900), off(P['neuville'], -150, -450)), h=0, state="firing")
+move("v2", D(7, "14:25"), n13(off(SME, -100, 900), off(P['neuville'], -150, -450)), h=0, state="firing", moving="line")
 move("ii8", D(7, "14:00"), [off(P['neuville'], 600, -500)], h=340, state="firing")
 for id, n in (("i1058", 150), ("ii1058", 60), ("sturm", 90)): lose(id, D(7, "14:30"), D(7, "17:00"), n)
 move("i1058", D(7, "15:00"), [off(P['neuville'], 600, 1300)], h=180, state="line", moving="rout")  # "broke and pulled out in disorder"
@@ -599,7 +599,7 @@ move("g1057b", D(8, "11:30"), [M(49.38400, -1.38400)], h=60, state="line", movin
 # Carquebut: two companies of the 508th under Taylor take it, "135 prisoners" [UTC]; the 508th's report has about 15 killed.
 # Lindquist's force then shifts to Chef-du-Pont.
 move("lindquist", D(8, "06:00"), d15(off(EAST_BANK, 200, -20), RAILX)[1:] + rail(RAILX, P['cdp_rail']) + [off(P['carquebut'], -350, 200)], h=120, state="firing")
-fire("carq", D(8, "08:30"), D(8, "09:30"), state="surrender"); lose("carq", D(8, "08:30"), D(8, "09:30"), 15); hide("carq", D(8, "11:00"))
+fire("carq", D(8, "08:30"), D(8, "09:05"), state="surrender"); lose("carq", D(8, "08:30"), D(8, "09:05"), 15); hide("carq", D(8, "11:00"))
 move("lindquist", D(8, "11:00"), [P['cdp_rail'], off(CDP, -150, -250)], h=240, state="line")
 move("g3_325", D(8, "17:00"), [off(CDP, 300, 50)], h=270); move("g325g", D(8, "17:00"), [off(CDP, 350, 250)], h=270)
 # Night of 8 June: 1/325 goes "north along the railway" and crosses "on the railway bridge" about 23:00, then over "a
@@ -608,16 +608,16 @@ move("g3_325", D(8, "17:00"), [off(CDP, 300, 50)], h=270); move("g325g", D(8, "1
 RAILBRIDGE = M(49.42340, -1.36970)
 move("g1_325", D(8, "22:50"), d15(last("g1_325"), RAILX)[1:] + rail(RAILX, RAILBRIDGE) + [(-2100, 1950), off(P['orchard'], 150, 200)], h=180)
 move("millett", D(8, "23:00"), along(AMF_LANDES, last("millett"), P['grey_castle'])[1:] + [off(P['grey_castle'], -250, 0)], h=90, state="firing")
-lose("millett", D(9, "00:00"), D(9, "01:30"), 145)
-move("millett", D(9, "01:00"), [off(P["grey_castle"], 170, -200), off(P["orchard"], -150, 100)], h=90, state="line", moving="rout")
-fire("g1057c", D(8, "23:50"), D(9, "01:30"))
+lose("millett", D(9, "01:25"), D(9, "02:30"), 145)
+move("millett", D(9, "01:50"), [off(P["grey_castle"], 170, -200), off(P["orchard"], -150, 100)], h=90, state="line", moving="rout")
+fire("g1057c", D(9, "01:25"), D(9, "02:30"))
 
 # ---- 9 June ----
 # About 03:30 1/325 attacks south from the orchard toward Cauquigny and "was thrown back with heavy losses to Timmes'
 # lines": 80 men that day, 29 killed [ABN]. Pfc. C. N. DeGlopper is killed covering the withdrawal.
-go("g1_325", D(9, "03:30"), D(9, "04:10"), [off(P['orchard'], 0, -150)] + NECK[::-1] + [M(49.40800, -1.37600)], h=180, state="firing", moving="line")
-lose("g1_325", D(9, "03:40"), D(9, "05:30"), 80); fire("g1057a", D(9, "03:40"), D(9, "05:30"))
-go("g1_325", D(9, "05:00"), D(9, "05:50"), NECK + [off(P['orchard'], 0, -150)], h=180, state="line", moving="retreat")
+go("g1_325", D(9, "03:25"), D(9, "03:50"), [off(P['orchard'], 0, -150)] + NECK[::-1] + [M(49.40800, -1.37600)], h=180, state="firing", moving="line")
+lose("g1_325", D(9, "03:35"), D(9, "04:30"), 80); fire("g1057a", D(9, "03:30"), D(9, "04:30"))
+go("g1_325", D(9, "03:55"), D(9, "04:45"), NECK + [off(P['orchard'], 0, -150)], h=180, state="line", moving="retreat")
 # The causeway. "The artillery was to begin firing at 1030"; "At 1045 a round of smoke signaled the lifting of the
 # artillery fire and the attack jumped off". G Company's dash; a tank on the American mines; Rae's company; E Company
 # clears Cauquigny; F follows to mop up. The losses in the attack, 185 with Rae's 32 and five engineers [ABN], are drawn as
@@ -629,10 +629,10 @@ fire("hupfer", D(9, "10:30"), D(9, "12:00")); lose("hupfer", D(9, "11:00"), D(9,
 smoke(off(EAST_BANK, 150, 100), D(9, "10:30"), D(9, "11:15"), rate=25, spread=250)
 for id in ("a505", "v1", "maloney", "lindquist", "b508"): fire(id, D(9, "10:30"), D(9, "11:30"))
 fire("g1057a", D(9, "10:30"), D(9, "11:45")); fire("pz100", D(9, "10:30"), D(9, "11:45"))
-go("g325g", D(9, "10:45"), D(9, "11:05"), [off(EAST_BANK, -50, -40), cw(0.15), cw(0.85), off(CAUQ, -30, 0)], h=280, state="firing", moving="charge")
+go("g325g", D(9, "10:45"), D(9, "11:00"), [off(EAST_BANK, -50, -40), cw(0.15), cw(0.85), off(CAUQ, -30, 0)], h=280, state="firing", moving="charge")
 lose("g325g", D(9, "10:45"), D(9, "11:30"), 70)
-go("g3_325", D(9, "10:55"), D(9, "11:25"), [off(EAST_BANK, -50, -40), cw(0.15), cw(0.85), off(CAUQ, -80, 60)], h=280, state="firing", moving="column")
-lose("g3_325", D(9, "10:55"), D(9, "12:00"), 78)
+go("g3_325", D(9, "11:04"), D(9, "11:20"), [off(EAST_BANK, -50, -40), cw(0.15), cw(0.85), off(CAUQ, -80, 60)], h=280, state="firing", moving="column")
+lose("g3_325", D(9, "11:04"), D(9, "12:00"), 78)
 go("ostberg", D(9, "11:10"), D(9, "11:40"), [off(EAST_BANK, -50, -40), cw(0.15), cw(0.85), off(CWW, -100, -40)], h=260, state="firing", moving="column")
 lose("ostberg", D(9, "11:10"), D(9, "12:00"), 32)
 smoke(cw(0.12), D(9, "11:00"), D(9, "14:00"), rate=6, spread=60)
@@ -691,7 +691,7 @@ CHECKS = [("turnbull", D(6, "18:30"), 16, "sixteen of his forty-two"), ("v3", D(
           ("garrison", D(6, "04:30"), 30, "about thirty prisoners"), ("g507", D(6, "13:45"), 80, "Schwartzwalder's 80"),
           ("timmes", D(6, "18:05"), 142, "Timmes's 142"), ("creek", D(6, "19:00"), 20, "Creek's twenty effectives"),
           ("shanley", D(6, "15:05"), 200, "Shanley's about 200"), ("warren", D(6, "14:05"), 100, "Warren's 100"),
-          ("millett", D(7, "20:05"), 300, "Millett's about 300"), ("millett", D(9, "01:30"), 155, "155 reach the lines"),
+          ("millett", D(7, "20:05"), 300, "Millett's about 300"), ("millett", D(9, "02:30"), 155, "155 reach the lines"),
           ("ost795", D(7, "11:15"), 174, "the 795th's 174 prisoners"), ("carq", D(8, "09:30"), 135, "135 prisoners at Carquebut"),
           ("pz100", D(6, "16:00"), 4, "two tanks disabled at Cauquigny, two destroyed on the causeway"), ("g1_325", D(9, "05:30"), 520, "1/325's 80 on 9 June"),
           ("g1_325", D(7, "16:15"), 600, "600 ready at 2 PM"), ("ostberg", D(9, "12:00"), 93, "Rae's 32")]
@@ -737,22 +737,22 @@ CHAPTERS = [
     (D(6, "02:08"), "The 508th west of the Merderet", "The 508th's serials 'had run headlong into the cloudbank a moment after crossing the coast'. From 2:08 they drop round DZ N and across the river: 2,183 men, of whom about 20 sticks were never accounted for. Of the 34 sticks dropped east of the Merderet, nine fall near Ste-Mère-Église and ten far off near St-Martin-de-Varreville. Many men come down in the flood.", (-2600, -1200), 10000, 30, "2:08 AM"),
     (D(6, "02:26"), "The 507th into the marsh", "From 2:26 the 507th comes down on DZ T. Many pilots overshoot by 1,000 to 1,500 yards into 'the swampy backwaters of the Merderet', and men find themselves 'in water several feet deep'; the water is shallow at most points and few are drowned. Ten planes drop about 160 men at Graignes, 18 miles south-east. About 6,400 men of the 82nd jumped between 1:45 and 2:45. About 4,700 came down on this map; the rest fell as far away as Valognes and Graignes. By midnight the division had about 2,100 of them in the groups shown here. The others hid, fought alone, were taken or killed, or found their units over the next three days.", (-1700, 900), 8000, 60, "2:26 AM"),
     (D(6, "04:00"), "Falley, and the gliders before dawn", "Shortly after four Lt. M. Brannen's party of the 508th kills General Falley, commander of the German 91st Luftlande-Division, and his adjutant on the road north of Picauville. Falley was driving back to his headquarters at the Château de Bernaville from a war game at Rennes. From 4:01 to 4:10 the Detroit mission's gliders come in for LZ O with the 80th Airborne Anti-Aircraft Battalion's 57-mm guns: about 37 of 52 reach the zone's vicinity, 17 to 23 land on or near it, and some 22 are destroyed.", (-1500, 0), 9000, 60, "shortly after 4 AM"),
-    (D(6, "04:30"), "Ste-Mère-Église", "Lt. Col. Krause moved on the town 'just before four': 'We had 180 men and groups of 40 and 60 came in rapidly.' By 4:30 the 3rd Battalion 505th has occupied Ste-Mère-Église, and its garrison yields 'only about thirty prisoners and ten enemy dead'. Before daylight the main Cherbourg communication cable is cut. Vandervoort's 2nd Battalion formed on DZ O's north side at 4:10.", SME, 2500, 30, "4:30 AM"),
+    (D(6, "04:25"), "Ste-Mère-Église", "Lt. Col. Krause moved on the town 'just before four': 'We had 180 men and groups of 40 and 60 came in rapidly.' By 4:30 the 3rd Battalion 505th has occupied Ste-Mère-Église, and its garrison yields 'only about thirty prisoners and ten enemy dead'. Before daylight the main Cherbourg communication cable is cut. Vandervoort's 2nd Battalion formed on DZ O's north side at 4:10.", SME, 2500, 30, "4:30 AM"),
     (D(6, "05:00"), "Dawn at La Fière", "At about 4:30 Lt. Cols. Maloney and Ostberg reported to Brig. Gen. Gavin with about 150 men of the 507th on the railway embankment north of La Fière. They come south down the railway, and Col. Lindquist reaches the D15 crossing 'at dawn' with about 100 of the 508th. A/505, which assembled within an hour of the drop, goes straight for the bridge. Germans hold the manor and houses east of it and the chapel at Cauquigny; the first rushes are 'repulsed by machine gun fire'. Across the flood Lt. Col. Timmes has about 40 men of the 507th at daylight, and meets Lt. Levy's 30.", (-1000, 100), 3500, 120, None),
     (D(6, "09:30"), "From the south", "By 9:30 Krause has cleaned out the town and holds it with about 360 men. 'At 0930 the enemy counterattacked Ste. Mère-Eglise from the south', from the salient that runs from Fauville to Turqueville: 'two companies of infantry supported by self-propelled guns and tanks'. Krause sends Company I, eighty men, at their western flank; it hits a convoy and destroys it with Gammon grenades. The 2nd Battalion comes back into the town at ten and takes positions north and east of it. At La Fière the 1st Battalion has held the bridge's east end since 8:30.", (2300, -100), 3500, 60, "9:30 AM"),
-    (D(6, "10:30"), "Neuville-au-Plain", "Vandervoort left Lt. Turnbull's platoon of D Company, 42 men, at Neuville-au-Plain. At 10:30 it meets a German column of the 1058th Grenadiers 'which outnumbered them five to one', and holds it 'to a draw for eight hours'. Turnbull pulls out late in the afternoon with sixteen of his forty-two men. By evening the 1058th's advance elements are still north of Neuville.", (1200, 2900), 2500, 120, "10:30 AM"),
-    (D(6, "12:00"), "Across the causeway", "At noon Lindquist orders an attack 'by all forces' at La Fière. B Company of the 508th is sent, belatedly, across the causeway; its survivors swim back. From 1:45 Capt. Schwartzwalder's G Company of the 507th, about 80 men, carries the attack across and goes on to Timmes, leaving the bridgehead at Cauquigny to four officers, Levy among them, and eight men. Gavin and Ostberg have taken 75 men south to the bridge at Chef-du-Pont, attacked at 11:30, and Maloney has followed with 75 more.", LAFIERE_VIEW, 2000, 60, "noon"),
+    (D(6, "10:25"), "Neuville-au-Plain", "Vandervoort left Lt. Turnbull's platoon of D Company, 42 men, at Neuville-au-Plain. At 10:30 it meets a German column of the 1058th Grenadiers 'which outnumbered them five to one', and holds it 'to a draw for eight hours'. Turnbull pulls out late in the afternoon with sixteen of his forty-two men. By evening the 1058th's advance elements are still north of Neuville.", (1200, 2900), 2500, 120, "10:30 AM"),
+    (D(6, "12:00"), "Across the causeway", "At noon Lindquist orders an attack 'by all forces' at La Fière. B Company of the 508th is sent, belatedly, across the causeway; its survivors swim back. From 1:45 Capt. Schwartzwalder's G Company of the 507th, about 80 men, carries the attack across and goes on to Timmes, leaving the bridgehead at Cauquigny to four officers, Levy among them, and eight men. Gavin and Ostberg have taken 75 men south to the bridge at Chef-du-Pont, attacked at 11:30, and Maloney has followed with 75 more.", LAFIERE_VIEW, 2000, 120, "noon"),
     (D(6, "14:00"), "Tanks at Cauquigny", "In the early afternoon the 1057th Grenadiers counterattack from the west with the light tanks of Panzer-Abteilung 100, captured French Renaults. Levy's men disable two tanks with Gammon grenades at Cauquigny; two more try the causeway, and A/505's bazookas destroy both. 'Within the next hour' the west end is lost, and Levy's men fall back to Timmes. Maj. Kellam of the 1st Battalion 505th is killed at the bridge this day.", LAFIERE_VIEW, 2000, 60, None),
     (D(6, "17:00"), "Chef-du-Pont", "At Chef-du-Pont Capt. Creek counted 175 men once Maloney came up. 'At about 1700 the Chef-du-Pont force was stripped to a platoon': Creek is left with about 34, and shelling cuts them to twenty. In the evening a glider brings a 57-mm anti-tank gun, nearly a hundred men come down from La Fière, and a platoon crosses the bridge and digs in on the far side without opposition. At about eight Maloney brings 200 men to La Fière.", (-200, -2900), 3000, 120, "5:00 PM"),
     (D(6, "21:00"), "Gliders at dusk", "'The enemy had not been budged at 2100 when, on schedule, sixty C-47's appeared over the area with gliders in tow': the Elmira mission's first echelon, for LZ W, with C Battery of the 80th AA. Only two of the first serial's gliders land on the zone and twelve within a mile, under 'observed fire from mortars and an 88-mm. gun on high ground near Fauville'. Col. Raff's force from Utah, 90 glider riflemen and a tank company, has not cleared the way: it loses three tanks 'to enemy high-velocity fire' and spends the night near Les Forges. At 10:55 the second echelon brings the 319th and 320th Glider Field Artillery; Ridgway had LZ O marked, and their gliders come down north-east of it. Of 84 Horsas only 13 are left intact.", (2700, -1100), 6500, 60, "9:00 PM"),
     (D(6, "23:00"), "Hill 30", "West of the river Lt. Col. Shanley had only about 35 men of the 2nd Battalion 508th at dawn near Picauville. A German force of 'the strength of a battalion' of the 1057th held them till mid-afternoon, and by then about 200 had gathered. Maj. Warren's group of the 1st Battalion has grown from 45 to 100 south-west of Gueutteville. At 11:00 Shanley's whole force, organized into two companies, moves onto Hill 30, above the Chef-du-Pont causeway. By nightfall the division has about 30 percent of its men under control and 10 percent of its artillery.", (-2500, -1900), 3500, 300, "11:00 PM"),
     (D(7, "07:00"), "The 325th lands", "Wednesday 7 June. At 7:01 the Galveston mission's 434th Group releases 50 Wacos with the 325th Glider Infantry's headquarters over LZ W; the 1st Battalion's gliders, at 6:55, come down off this map near Ste-Marie-du-Mont. The Hackensack mission follows from 8:51 with the 2nd and 3rd Battalions, and there are 160 landing casualties in all. North of the town the Germans have resumed their attack at dawn.", (3000, -1700), 6000, 60, "7:00 AM"),
-    (D(7, "08:00"), "La Fière, the second morning", "'At about 0800 the attack of elements of the enemy 1057th Regiment began to form' at Cauquigny. 'An hour or so later four Renault tanks led a German infantry advance across the bridge.' The leading tank is knocked out, and A/505 loses 'almost half of its combat effectives'. The fight 'was halted at last by a German request for a half-hour's truce to remove the wounded'.", LAFIERE_VIEW, 2000, 60, "8:00 AM"),
+    (D(7, "08:00"), "La Fière, the second morning", "'At about 0800 the attack of elements of the enemy 1057th Regiment began to form' at Cauquigny. 'An hour or so later four Renault tanks led a German infantry advance across the bridge.' The leading tank is knocked out, and A/505 loses 'almost half of its combat effectives'. The fight 'was halted at last by a German request for a half-hour's truce to remove the wounded'.", LAFIERE_VIEW, 2000, 120, "8:00 AM"),
     (D(7, "11:00"), "Turqueville", "The 4th Division's 8th Infantry comes up from Utah. Its 1st Battalion hits Turqueville from the east, and Ost-Bataillon 795, Georgians, is 'talked into surrender by a Russian-speaking American captive': 174 prisoners. The 3rd Battalion is 'stopped hard at the Fauville-Ecoqueneauville ridge'. Until nine the division had been out of touch with higher headquarters; at ten Col. Lewis of the 325th reached it by radio. At noon Raff's force arrives at the division command post.", (4000, -300), 4500, 60, None),
     (D(7, "14:00"), "Tanks from the beach", "North of the town Sturm-Bataillon AOK 7 has carried the attack to the outskirts west of the highway, with the 1058th east of it and ten self-propelled guns of Panzerjäger 709. Ridgway, 'thinking that a German armored thrust was building up, called for assistance'. In the early afternoon Lt. Col. Hupfer's 746th Tank Battalion drives into the town and turns north, and Lt. Payne's lead tank sets the first enemy tank afire at Neuville. The 2nd Battalion 505th attacks astride the road with the tanks, and the 8th Infantry's 2nd Battalion makes contact in the town. The 1058th 'broke and pulled out in disorder'; 300 Germans are killed or taken. The tanks withdraw at nine 'for lack of infantry support'. The 1st Battalion 325th, '600 ready to operate at 2 PM', marches in to Chef-du-Pont by 4:15 and on to La Fière.", (1500, 1700), 5000, 300, None),
     (D(8, "08:00"), "North again, and Hill 30", "Thursday 8 June. The 505th 'began its advance northward at 0800' with the 8th Infantry. At two part of the Sturm-Bataillon counterattacks at Émondeville, and at Neuville 'The Germans yielded the town again after a sharp skirmish in mid-afternoon.' On Hill 30 Shanley's men are attacked in the morning. Two companies of the 508th under Taylor clear Carquebut, 'taking 135 prisoners', and Lindquist's force shifts to Chef-du-Pont, where Lt. Millsaps's 23-man patrol clears the west end of the causeway. At noon the division reports 'still only 2,100 effectives'.", (0, 0), 11000, 300, "8:00 AM"),
     (D(8, "23:00"), "The submerged road", "Late on the 8th two men from Timmes's force find 'a submerged but passable road' across the swamp. After dark the 1st Battalion 325th, under Maj. Sanford, goes north along the railway and crosses the river on the railway bridge to join Timmes. Col. Millett's column of the 507th moves east from Les Landes for the same place; fired on in the dark from the 'Grey Castle', it falls apart. Millett is captured, and 155 of the 400 he had assembled reach the lines. About 3:30 the glider battalion attacks south toward Cauquigny and is thrown back with heavy losses. Pfc. C. N. DeGlopper of C Company is killed covering the withdrawal; he is awarded the Medal of Honor.", (-1900, 1000), 4000, 300, "about 11 PM"),
-    (D(9, "10:30"), "The causeway", "Friday 9 June. Gavin decides to force the crossing at La Fière from the east, with the 3rd Battalion 325th, brought up from Chef-du-Pont, to spearhead it. At 10:30 six 155-mm howitzers of the 345th Field Artillery and twelve Sherman tanks open fire; the barrage lasts fifteen minutes. 'At 1045 a round of smoke signaled the lifting of the artillery fire and the attack jumped off.' The smoke is 'not concentrated enough', and 'Only a handful of Company G led by Capt. John B. Sauls made the initial dash'; about 30 reach Cauquigny. An American tank hits an uncleared American minefield, and its hulk, with a wrecked German tank, chokes the causeway. Gavin commits Capt. Rae's company of the 507th. E Company follows G across and clears Cauquigny 'with comparative ease', and F follows to mop up.", LAFIERE_VIEW, 1500, 20, "10:30 AM"),
+    (D(9, "10:25"), "The causeway", "Friday 9 June. Gavin decides to force the crossing at La Fière from the east, with the 3rd Battalion 325th, brought up from Chef-du-Pont, to spearhead it. At 10:30 six 155-mm howitzers of the 345th Field Artillery and twelve Sherman tanks open fire; the barrage lasts fifteen minutes. 'At 1045 a round of smoke signaled the lifting of the artillery fire and the attack jumped off.' The smoke is 'not concentrated enough', and 'Only a handful of Company G led by Capt. John B. Sauls made the initial dash'; about 30 reach Cauquigny. An American tank hits an uncleared American minefield, and its hulk, with a wrecked German tank, chokes the causeway. Gavin commits Capt. Rae's company of the 507th. E Company follows G across and clears Cauquigny 'with comparative ease', and F follows to mop up.", LAFIERE_VIEW, 1500, 30, "10:30 AM"),
     (D(9, "12:00"), "Le Motey", "The gravest threat to the new bridgehead comes at Le Motey, where 'a German last-effort counterattack in the evening' is held; outposts are set up in Le Motey 'just before dark'. Late in the afternoon a group of the 508th crossed and mopped up south from Gueutteville, and the line now runs from Timmes in the north to Shanley on Hill 30. The causeway attack cost 185 men. From 6 June to 1 July the 82nd lost 4,480, 457 of them killed. At about four on 10 June the 90th Division's 357th Infantry crosses the causeway to drive west.", (-1900, -500), 6000, 300, None),
 ]
 # Each chapter as the narrator speaks it (docs/specs/narration.md, Period scripts): the same facts in 1940s newsreel and
@@ -788,7 +788,114 @@ NARRATION = {
     "Le Motey": "That evening, at Le Motey, a German last-effort counterattack strikes the new bridgehead, and is held. By dark the line runs from Timmes in the north to Shanley on Hill Thirty. The causeway has cost a hundred and eighty-five men. Sainte-Mère-Église is held, and the way over the Merderet is open. The next afternoon the Ninetieth Division crosses, to drive west.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to a moment of the battle, a sound, or both, in the order they are
+# spoken. `at` is the words; the cue's moment is the first of them. `t` is the time of the action they name, with the
+# `unit` that acts and the `state` it is in: while the line is read, the clock follows the voice to it. A drop has no
+# unit on the map until its men form (ADR-0011), so a drop's cue has a time and no unit. `sound` says what is heard, and
+# `take` is the ww2 library take that stands in for it until Dave auditions it; a sound with no take is on the search list.
+# To keep the map to the narrator, reconstructed hours were moved (sources, "Placed by inference"): Brannen fires at 4.05,
+# A/505 sets off for the bridge at 5.08, Timmes forms at 5.45, the southern counterattack sets off at 9.28 and Krause's
+# company at 9.35, the 1058th's column reaches Neuville at 10.30, B/508 crosses at 12.44, the tanks and Levy's fight at
+# Cauquigny run 13.52 to 14.45, Chef-du-Pont is stripped at 17.07 and Creek crosses at 18.30, the Fauville guns open at
+# 21.10, the tanks cross at 8.47 on the 7th and the truce comes at 10.00, the Georgians surrender at 11.20, Hupfer's tanks
+# come in from 13.48, Carquebut falls at 9.05 on the 8th, Millett is fired on at 1.25 on the 9th, the 1/325 attack runs
+# 3.25 to 4.45, and E Company crosses at 11.04. Ste-Mère-Église, Neuville-au-Plain and the causeway start five minutes
+# early, and the two causeway chapters play faster, so each action falls on the words that tell it.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+def arrives(id, after, state):  # the time a unit next comes into `state` after `after`
+    return next(k["t"] for k in KEYS[id] if sec(k["t"]) > sec(after) and k.get("state") == state)
+def passes(id, after, p):  # the time a unit's key nearest point p, after `after`
+    return min((k for k in KEYS[id] if sec(k["t"]) > sec(after)), key=lambda k: math.dist((k["x"], k["y"]), p))["t"]
+BLAST = "common/blast-{}.m4a".format
+CUES = {
+    "Pathfinders": [cue("is coming down astride the Merderet", sound="C-47s overhead in the dark", take="transport-5")],
+    "The 505th on DZ O": [cue("jumps on Drop Zone O", D(6, "01:46"), sound="the 505th's C-47s low over the zone", take="transport-16")],
+    "The 508th west of the Merderet": [cue("run headlong into the cloud bank", sound="C-47s in cloud, engines straining", take="transport-17"),
+                                       cue("come down scattered", D(6, "02:10"))],
+    "The 507th into the marsh": [cue("comes down on Drop Zone T", D(6, "02:27"), sound="the 507th's C-47s over the marsh", take="transport-18")],
+    "Falley, and the gliders before dawn": [
+        cue("kills General Falley", D(6, "04:05"), "brannen", "firing", sound="a burst of American rifle and pistol fire into Falley's car", take="volley-23"),
+        cue("gliders come in", D(6, "04:09"), sound="C-47 tugs low over the zone with Waco gliders", take="transport-19")],
+    "Ste-Mère-Église": [cue("his battalion holds", D(6, "04:29"), "v3", "line"), cue("The garrison yields", D(6, "04:30"), "garrison", "surrender")],
+    "Dawn at La Fière": [
+        cue("come south down the railway embankment", D(6, "05:05"), "maloney", "column"),
+        cue("goes straight for the bridge", D(6, "05:10"), "a505", "column"),
+        cue("repulsed by machine gun fire", D(6, "05:40:30"), "lafiere", "firing", sound="German machine guns at the manor", take="mg-6"),
+        cue("Timmes has gathered", D(6, "05:45"), "timmes", "line")],
+    "From the south": [
+        cue("comes a counterattack", D(6, "09:33"), "ost795e", "column"),
+        cue("self-propelled guns", sound="German self-propelled guns firing on the town", take="gun-18"),
+        cue("sends a company", D(6, "09:36"), "v3", "column"),
+        cue("hits a convoy", D(6, "09:41"), "v3", "firing", sound="Gammon grenades bursting on the convoy", take=BLAST(6)),
+        cue("comes back into the town", D(6, "09:57"), "v2", "column"),
+        cue("takes the north and east", D(6, "10:00"), "v2", "line")],
+    "Neuville-au-Plain": [
+        cue("comes on", D(6, "10:30:30"), "i1058", "firing", sound="German machine guns opening on Turnbull's platoon", take="mg-7"),
+        cue("holds it to a draw", D(6, "10:40"), "turnbull", "firing")],
+    "Across the causeway": [
+        cue("goes across the causeway", D(6, "12:46"), "b508", "charge"),
+        cue("swim back", D(6, "13:03"), "b508", "retreat"),
+        cue("carries the attack across", D(6, "13:45"), "g507", "charge")],
+    "Tanks at Cauquigny": [
+        cue("counterattack from the west", D(6, "14:02"), "pz100", "column"),
+        cue("captured French Renault tanks", sound="light tanks clattering up the road behind the infantry"),
+        cue("disable two with Gammon grenades", D(6, "14:10"), "levy", "firing", sound="Gammon grenades bursting on two tanks", take=BLAST(7)),
+        cue("try the causeway", D(6, "14:16"), "pz100", "charge"),
+        cue("bazookas destroy both", D(6, "14:25"), "a505", "firing", sound="bazooka rockets striking the two tanks", take=BLAST(8)),
+        cue("fall back to Timmes", D(6, "14:45"), "levy", "retreat")],
+    "Chef-du-Pont": [
+        cue("stripped to a platoon", D(6, "17:08"), "ostberg", "column"),
+        cue("shelling cuts them", D(6, "17:40"), "creek", "line", sound="German shells bursting round the bridge", take="heavy-2"),
+        cue("crosses the bridge", D(6, "18:31"), "creek", "column")],
+    "Gliders at dusk": [
+        cue("come over on schedule", D(6, "21:04"), sound="sixty C-47s towing gliders over the landing zone", take="transport-1"),
+        cue("Mortars", D(6, "21:10"), "ost795e", "firing", sound="mortar bombs bursting on the landing zone", take="heavy-5"),
+        cue("an eighty-eight", D(6, "21:10:30"), sound="an 88-mm gun firing from the Fauville ridge", take="gun-15"),
+        cue("lost three tanks", D(6, "21:20"), "raff_tk", "firing", sound="German high-velocity guns hitting the tanks", take="gun-14"),
+        cue("the glider artillery comes in", sound="C-47s towing Horsas in the dark", take="transport-20")],
+    "Hill 30": [cue("moves them onto Hill Thirty", arrives("shanley", D(6, "23:00"), "line"), "shanley", "line")],
+    "The 325th lands": [
+        cue("Gliders bring in", D(7, "07:02"), sound="C-47s towing Wacos over the landing zone", take="transport-16"),
+        cue("resumed their attack", sound="German machine guns north of the town, far off", take="mg-14")],
+    "La Fière, the second morning": [
+        cue("four Renault tanks lead", D(7, "08:48"), "pz100", "charge", sound="light tanks clattering onto the causeway"),
+        cue("leading tank is knocked out", D(7, "09:10:30"), "pz100", "firing", sound="the leading tank hit on the causeway", take=BLAST(9)),
+        cue("The fight stops", D(7, "10:00:30"), "pz100", "retreat")],
+    "Turqueville": [
+        cue("talked into surrender", D(7, "11:20"), "ost795", "surrender"),
+        cue("stopped hard", sound="German machine guns on the Fauville ridge", take="mg-8"),
+        cue("reaches the division command post", D(7, "12:00"), "raff", "line")],
+    "Tanks from the beach": [
+        cue("drives into the town", D(7, "14:18"), "hupfer", "column", sound="the 746th's Shermans coming up the road into the town", take="engine-2"),
+        cue("turns north", D(7, "14:25"), "hupfer", "column"),
+        cue("attack beside the tanks", D(7, "14:30"), "v2", "line", sound="paratroopers' rifles and machine guns beside the tanks", take="volley-22"),
+        cue("breaks and pulls out in disorder", D(7, "15:00"), "i1058", "rout")],
+    "North again, and Hill 30": [
+        cue("goes north with the Eighth Infantry", D(8, "08:05"), "v3", "column"),
+        cue("Shanley's men are attacked", sound="German machine guns on Hill 30", take="mg-6"),
+        cue("clear Carquebut", D(8, "08:50"), "carq", "firing", sound="the 508th's rifles in Carquebut", take="volley-24"),
+        cue("take a hundred and thirty-five prisoners", D(8, "09:05"), "carq", "surrender")],
+    "The submerged road": [
+        cue("crosses the river on the railway bridge", passes("g1_325", D(8, "22:50"), RAILBRIDGE), "g1_325", "column"),
+        cue("fired on in the dark", D(9, "01:30"), "g1057c", "firing", sound="German machine guns from the Grey Castle", take="mg-7"),
+        cue("falls apart", D(9, "01:50"), "millett", "rout"),
+        cue("attacks south toward Cauquigny", D(9, "03:25"), "g1_325", "line", sound="the glider battalion's rifles and machine guns", take="mg-18"),
+        cue("thrown back with heavy losses", D(9, "03:56"), "g1_325", "retreat")],
+    "The causeway": [
+        cue("Howitzers", D(9, "10:30:15"), sound="six 155-mm howitzers firing on Cauquigny", take="gun-6"),
+        cue("twelve Shermans fire", sound="the Shermans' 75-mm guns", take="gun-2"),
+        cue("the attack goes", D(9, "10:45"), "g325g", "charge", sound="German machine guns sweeping the causeway", take="mg-8"),
+        cue("about thirty reach Cauquigny", D(9, "11:00"), "g325g", "firing"),
+        cue("hits an uncleared American minefield", D(9, "11:01"), "hupfer", "firing", sound="a mine going off under a tank", take=BLAST(10)),
+        cue("commits Captain Rae's company", D(9, "11:10:30"), "ostberg", "column"),
+        cue("E Company follows G across", D(9, "11:16"), "g3_325", "column"),
+        cue("clears Cauquigny", D(9, "11:20"), "g3_325", "firing", sound="American rifles and machine guns clearing the hamlet", take="volley-23")],
+    "Le Motey": [cue("strikes the new bridgehead", sound="German machine guns and mortars at Le Motey", take="mg-14")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (chapterWhen in the page), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

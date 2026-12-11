@@ -21,6 +21,24 @@
     5.58,
     13.67,
     17.24
+   ],
+   "cues": [
+    {
+     "at": "swings round",
+     "s": 6.97
+    },
+    {
+     "at": "comes straight down",
+     "s": 11.44
+    },
+    {
+     "at": "hit at once",
+     "s": 16.11
+    },
+    {
+     "at": "the first knocked out",
+     "s": 18.89
+    }
    ]
   },
   {
@@ -31,6 +49,16 @@
     1.57,
     5.98,
     9.9
+   ],
+   "cues": [
+    {
+     "at": "He goes forward",
+     "s": 5.96
+    },
+    {
+     "at": "the tank destroyers",
+     "s": 8.51
+    }
    ]
   },
   {
@@ -43,6 +71,24 @@
     10.86,
     14.86,
     20.13
+   ],
+   "cues": [
+    {
+     "at": "German guns shell",
+     "s": 1.19
+    },
+    {
+     "at": "begin to leave",
+     "s": 8.93
+    },
+    {
+     "at": "and stops it",
+     "s": 19.08
+    },
+    {
+     "at": "the guns stay",
+     "s": 20.77
+    }
    ]
   },
   {
@@ -52,6 +98,16 @@
     0,
     1.4,
     4.78
+   ],
+   "cues": [
+    {
+     "at": "ring Djebel Lessouda",
+     "s": 3.16
+    },
+    {
+     "at": "are cut off",
+     "s": 6.39
+    }
    ]
   },
   {
@@ -63,6 +119,16 @@
     3.54,
     8.12,
     15.9
+   ],
+   "cues": [
+    {
+     "at": "Dive bombers over",
+     "s": 1.33
+    },
+    {
+     "at": "Hightower pulls his tanks back",
+     "s": 5.2
+    }
    ]
   },
   {
@@ -73,6 +139,20 @@
     1.21,
     6.32,
     9.26
+   ],
+   "cues": [
+    {
+     "at": "does leave",
+     "s": 3.9
+    },
+    {
+     "at": "orders his men back",
+     "s": 7.67
+    },
+    {
+     "at": "start south-west",
+     "s": 11
+    }
    ]
   },
   {
@@ -83,6 +163,20 @@
     2.38,
     12.96,
     17.32
+   ],
+   "cues": [
+    {
+     "at": "Schuette into the gap",
+     "s": 6.15
+    },
+    {
+     "at": "twelve oh eight",
+     "s": 13.03
+    },
+    {
+     "at": "Drake's headquarters starts",
+     "s": 17.77
+    }
    ]
   },
   {
@@ -94,6 +188,24 @@
     11.14,
     13.56,
     16.3
+   ],
+   "cues": [
+    {
+     "at": "is on the road",
+     "s": 1.98
+    },
+    {
+     "at": "dive-bombed again and again",
+     "s": 5.43
+    },
+    {
+     "at": "Every one of its howitzers",
+     "s": 11.16
+    },
+    {
+     "at": "reach Drake",
+     "s": 14.52
+    }
    ]
   },
   {
@@ -107,6 +219,16 @@
     11.51,
     17.14,
     18.66
+   ],
+   "cues": [
+    {
+     "at": "meets the Tenth Panzer",
+     "s": 5.72
+    },
+    {
+     "at": "rallies at dusk",
+     "s": 14.84
+    }
    ]
   },
   {
@@ -118,6 +240,16 @@
     5.98,
     8.2,
     11.76
+   ],
+   "cues": [
+    {
+     "at": "pulled back",
+     "s": 9.2
+    },
+    {
+     "at": "Drake on Garet Hadid",
+     "s": 11.68
+    }
    ]
   },
   {
@@ -126,6 +258,12 @@
    "marks": [
     0,
     2.34
+   ],
+   "cues": [
+    {
+     "at": "attacks across",
+     "s": 5.28
+    }
    ]
   },
   {
@@ -141,6 +279,20 @@
     19.65,
     23.4,
     25.18
+   ],
+   "cues": [
+    {
+     "at": "Dive bombers strike",
+     "s": 3.56
+    },
+    {
+     "at": "tanks are fighting",
+     "s": 7.75
+    },
+    {
+     "at": "withdrawal is ordered",
+     "s": 17.96
+    }
    ]
   },
   {
@@ -153,6 +305,12 @@
     9.01,
     12.44,
     14.24
+   ],
+   "cues": [
+    {
+     "at": "breaks out",
+     "s": 3.77
+    }
    ]
   },
   {
@@ -165,6 +323,16 @@
     9.25,
     10.98,
     12.85
+   ],
+   "cues": [
+    {
+     "at": "are under attack",
+     "s": 3.6
+    },
+    {
+     "at": "withdrawal message is dropped",
+     "s": 14.43
+    }
    ]
   },
   {
@@ -173,6 +341,16 @@
    "marks": [
     0,
     8.2
+   ],
+   "cues": [
+    {
+     "at": "Drake's column",
+     "s": 1.72
+    },
+    {
+     "at": "follows from Ksaïra",
+     "s": 6.73
+    }
    ]
   },
   {
@@ -186,6 +364,20 @@
     10.18,
     15.71,
     19.16
+   ],
+   "cues": [
+    {
+     "at": "close in",
+     "s": 6.22
+    },
+    {
+     "at": "fights for about",
+     "s": 7.95
+    },
+    {
+     "at": "Van Vliet is taken too",
+     "s": 19.11
+    }
    ]
   },
   {

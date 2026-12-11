@@ -90,7 +90,7 @@ al("i26_1", "1/26 Inf", "1st Battalion, 26th Infantry (less Company A), astride 
 H1191 = P['hill1191']
 def on_1191(id, short, name, n, t_up, p):  # Company A, 26th and Company L, 39th on the hill: cut off the first night, lost in the second
     keys = ([K(T0, p, h=140, state="line")] if t_up == T0 else march(fmt(sec(t_up) - 2 * 3600), t_up, [M(35.3415, 8.7156), M(35.272, 8.750), p]) + [K(fmt(sec(t_up) + 300), p, state="line", h=140)])
-    keys += [K(D(19, "19:00"), p, state="firing"), K(D(19, "21:30"), off(p, -500, 400), state="line", h=120, strength=round(n * 0.7)), K(D(20, "08:30"), off(p, -500, 400), state="firing")]
+    keys += [K(D(19, "19:00"), p, state="firing"), K(D(19, "20:15"), off(p, -500, 400), state="line", h=120, strength=round(n * 0.7)), K(D(20, "08:30"), off(p, -500, 400), state="firing")]
     keys += cut_off(off(p, -500, 400), round(n * 0.5), round(n * 0.35), dest=M(35.46, 8.705), via=M(35.35, 8.74), t_in=D(21, "06:00"))
     al(id, short, name, "", "infantry", n, keys, loose=True)
 on_1191("a26", "A/26", "Company A, 26th Infantry, on Hill 1191, the key to the Semmama side; its commander was briefly captured in the night of 19–20 February", 150, T0, H1191)
@@ -109,18 +109,19 @@ GUNS33 = M(35.270, 8.733)
 al("fa33", "33d FA", "Two batteries of the 33d Field Artillery Battalion, 105 mm howitzers, behind the line; pulled back early on the afternoon of the 20th and found on the ridge north of Bou Chebka pass on the 22nd, where Battery C lost five howitzers", "", "artillery", 200,
    [K(T0, GUNS33, h=140, state="line"), K(D(19, "12:30"), GUNS33, state="firing", fire=0.5), K(D(19, "18:15"), GUNS33, state="line"), K(D(20, "08:30"), GUNS33, state="firing", fire=0.5), K(D(20, "13:00"), GUNS33, state="line")] +
    march(D(20, "13:10"), D(20, "16:30"), [GUNS33, M(35.2639, 8.7059), M(35.2946, 8.6566), M(35.3060, 8.6371), M(35.28, 8.58), BC_RIDGE])[1:] +
-   [K(D(20, "16:35"), BC_RIDGE, state="line", h=120), K(D(22, "07:10"), BC_RIDGE, state="firing", h=90), K(D(22, "08:30"), BC_RIDGE, state="line", strength=140), K(D(22, "16:00"), BC_RIDGE, state="firing"), K(D(22, "18:00"), BC_RIDGE, state="line")], guns=8)
+   [K(D(20, "16:35"), BC_RIDGE, state="line", h=120), K(D(22, "07:10"), BC_RIDGE, state="firing", h=90), K(D(22, "07:20"), BC_RIDGE, state="line", strength=140), K(D(22, "16:00"), BC_RIDGE, state="firing"), K(D(22, "18:00"), BC_RIDGE, state="line")], guns=8)
 FR75 = M(35.259, 8.736)
 al("fr75", "French 75s", "A battery of towed French 75s of the 67th African Artillery, with Stark Force; it fired until its ammunition ran out on the 20th and the crews disabled the guns", "", "artillery", 80,
-   [K(T0, FR75, h=140, state="line"), K(D(19, "12:30"), FR75, state="firing", fire=0.5), K(D(19, "18:15"), FR75, state="line"), K(D(20, "08:30"), FR75, state="firing", fire=0.5), K(D(20, "13:30"), FR75, state="line"), K(D(20, "13:40"), FR75, state="hidden")], guns=4)
+   [K(T0, FR75, h=140, state="line"), K(D(19, "12:30"), FR75, state="firing", fire=0.5), K(D(19, "18:15"), FR75, state="line"), K(D(20, "08:30"), FR75, state="firing", fire=0.5), K(D(20, "14:40"), FR75, state="line"), K(D(20, "14:50"), FR75, state="hidden")], guns=4)
 TD805 = M(35.279, 8.736)
 al("td805", "805th TD", "805th Tank Destroyer Battalion, 75 mm guns on half-tracks, Stark's reserve 'to protect the rear'; five of its destroyers came out with Gore Force at dusk on the 20th. Its strength is not recorded", "", "armor", 12,
    [K(T0, TD805, h=150, state="line"), K(D(20, "13:00"), M(35.262, 8.742), state="firing", h=150), K(D(20, "16:30"), M(35.262, 8.742), strength=8), K(D(20, "17:30"), M(35.262, 8.742), strength=5, state="retreat", h=330)] +
    march(D(20, "18:00"), D(21, "01:00"), [M(35.262, 8.742), P['hill704'], P['bend'], M(35.44, 8.714)])[1:] + [K(D(21, "01:05"), M(35.44, 8.714), state="line", h=180)])
 I13 = M(35.259, 8.714)
 al("i13", "I/13 AR", "Company I, 13th Armored Regiment, eight medium tanks in reserve near the Tébessa road; astride it at the inner defile by midday on the 20th, where a platoon was overrun at dusk", "", "armor", 8,
-   [K(T0, I13, h=150, state="line"), K(D(20, "11:30"), I13, state="column", h=hd(I13, INNER)), K(D(20, "12:00"), off(INNER, 200, 300), state="firing", h=140), K(D(20, "17:30"), off(INNER, 200, 300), strength=3),
-    K(D(20, "18:15"), off(INNER, 200, 300), state="retreat", h=300)] + march(D(20, "18:30"), D(21, "00:00"), [off(INNER, 200, 300), M(35.2639, 8.7059), M(35.2946, 8.6566), M(35.3210, 8.6035), off(HAMRA_FOOT, -400, 1600)])[1:] + [K(D(21, "00:05"), off(HAMRA_FOOT, -400, 1600), state="line", h=100)])
+   [K(T0, I13, h=150, state="line"), K(D(20, "11:30"), I13, state="column", h=hd(I13, INNER)), K(D(20, "12:00"), off(INNER, 200, 300), state="firing", h=140), K(D(20, "15:25"), off(INNER, 200, 300), state="retreat", h=300),
+    K(D(20, "16:00"), M(35.2639, 8.7059), state="line", h=120), K(D(20, "17:30"), M(35.2639, 8.7059), strength=3),
+    K(D(20, "18:15"), M(35.2639, 8.7059), state="retreat", h=300)] + march(D(20, "18:30"), D(21, "00:00"), [M(35.2639, 8.7059), M(35.2946, 8.6566), M(35.3210, 8.6035), off(HAMRA_FOOT, -400, 1600)])[1:] + [K(D(21, "00:05"), off(HAMRA_FOOT, -400, 1600), state="line", h=100)])
 CENTRE = M(35.262, 8.757)
 al("i39_3", "3/39 Inf", "3rd Battalion, 39th Infantry (Companies I and K): Company I to the heights in the centre, Company K split between the flanks, on the afternoon of the 19th", "", "infantry", 450,
    march(D(19, "12:30"), D(19, "15:00"), [P['bend'], M(35.3059, 8.7302), M(35.272, 8.750), CENTRE]) + [K(D(19, "15:05"), CENTRE, state="line", h=140), K(D(19, "16:00"), CENTRE, state="firing"), K(D(19, "18:15"), CENTRE, state="line", strength=430),
@@ -132,8 +133,8 @@ al("ai6_3", "3/6 AI", "3rd Battalion, 6th Armored Infantry, put under Stark earl
 TD894 = M(35.2814, 8.6795)
 al("td894", "894th TD", "894th Tank Destroyer Battalion, brought up early on the 20th for a counterattack; it fell back along the Tébessa road at dusk and was with Combat Command B on Djebel el Hamra from the 21st. Its strength is not recorded", "Lt. Col. Charley P. Eastburn", "armor", 12,
    march(D(20, "05:00"), D(20, "08:00"), [WEST_EDGE, M(35.372, 8.4625), M(35.3499, 8.5151), M(35.3210, 8.6035), TD894]) + [K(D(20, "08:05"), TD894, state="line", h=120), K(D(20, "14:00"), M(35.263, 8.705), state="firing", h=130),
-    K(D(20, "16:30"), M(35.263, 8.705), strength=10), K(D(20, "17:00"), M(35.263, 8.705), state="retreat", h=300)] +
-   march(D(20, "17:15"), D(21, "06:00"), [M(35.263, 8.705), M(35.2946, 8.6566), M(35.3210, 8.6035), M(35.3499, 8.5151), M(35.338, 8.462)])[1:] + [K(D(21, "06:05"), M(35.338, 8.462), state="line", h=100)])
+    K(D(20, "15:00"), M(35.263, 8.705), strength=10), K(D(20, "15:15"), M(35.263, 8.705), state="retreat", h=300)] +
+   march(D(20, "15:30"), D(21, "06:00"), [M(35.263, 8.705), M(35.2946, 8.6566), M(35.3210, 8.6035), M(35.3499, 8.5151), M(35.338, 8.462)])[1:] + [K(D(21, "06:05"), M(35.338, 8.462), state="line", h=100)])
 
 # ---- Gore Force, 20 February: eleven tanks, a motor company and a battery, from the 26th Armoured Brigade ----
 GORE = M(35.287, 8.737)
@@ -197,7 +198,7 @@ CCB_IN = [P['haidra'], M(35.47, 8.452), P['hamra_north']]
 def counter(p, q, t0=D(22, "16:00")):  # the 1600 counterattack on the 22nd: forward to q, fire, and stand there
     return [K(t0, p, state="column", h=hd(p, q)), K(fmt(sec(t0) + 5400), q, state="firing", h=100), K(D(22, "18:30"), q, state="line")]
 al("ar13_2", "2/13 AR", "2nd Battalion, 13th Armored Regiment (less Company G), Combat Command B's tanks, 'in hull defilade astride the enemy's path' on Djebel el Hamra. Howe gives no count; II Corps had 99 medium tanks running on the evening of the 20th", "Brig. Gen. Paul McD. Robinett (CCB)", "armor", 30,
-   march(D(21, "00:00"), D(21, "05:00"), CCB_IN + [HAMRA_E]) + [K(D(21, "07:05"), HAMRA_E, state="line", h=110), K(D(21, "16:30"), HAMRA_E, state="firing"), K(D(21, "18:30"), HAMRA_E, state="line", strength=28),
+   march(D(21, "00:00"), D(21, "04:45"), CCB_IN + [HAMRA_E]) + [K(D(21, "04:50"), HAMRA_E, state="line", h=110), K(D(21, "16:30"), HAMRA_E, state="firing"), K(D(21, "18:30"), HAMRA_E, state="line", strength=28),
     K(D(23, "06:00"), HAMRA_E, state="column", h=hd(HAMRA_E, M(35.318, 8.565))), K(D(23, "07:30"), M(35.318, 8.565))])
 G13 = off(HAMRA_E, 400, -900)
 NEAR732 = off(P['point732'], -900, -200)
@@ -239,10 +240,12 @@ def to_hamra(p, fight, back, t_out=D(21, "14:00"), t_fight=D(21, "16:30"), n_fig
                  K(D(22, "16:30"), bc, state="retreat", h=100), K(D(22, "18:00"), back2 or back, state="line", h=280, **({"strength": n_back2} if n_back2 else {}))]
     keys += march(D(22, "23:00"), D(23, "05:00"), [back2 or back, M(35.2946, 8.6566), M(35.2639, 8.7059), off(INNER, 400, -200)]) + [K(D(23, "05:05"), off(INNER, 400, -200), state="line", h=300, **({"strength": n_end} if n_end else {}))]
     return keys
+MEET33 = M(35.323, 8.592)                               # on the Tébessa road, where the 33d Recon met the Reconnaissance Company, 13th Armored, and drew back east
 ax("recon33", "33d Recon", "33d Reconnaissance Battalion, Kampfgruppe DAK: 'too small' to take the pass by surprise at daybreak on the 19th; it led the move on Djebel el Hamra at 0200 on the 21st with a few Italian tanks", "Generalmajor Karl Buelowius (Kampfgruppe DAK)", "light_infantry", 400,
    march(D(19, "06:00"), D(19, "07:00"), [SE, M(35.238, 8.760)]) + [K(D(19, "07:05"), M(35.238, 8.760), state="skirmish", h=320), K(D(19, "08:30"), M(35.232, 8.768), state="line", h=320, strength=385),
     K(D(20, "16:30"), M(35.232, 8.768), state="column", h=hd(M(35.232, 8.768), M(35.262, 8.712))), K(D(20, "19:00"), M(35.262, 8.712), state="line", h=300)] +
-   march(D(21, "02:00"), D(21, "04:30"), [M(35.262, 8.712), M(35.2946, 8.6566), M(35.3060, 8.6371), off(P['point732'], 0, 400)]) + [K(D(21, "04:35"), off(P['point732'], 0, 400), state="skirmish", h=280), K(D(21, "05:30"), off(P['point732'], 0, 400), state="line", h=280),
+   march(D(21, "02:00"), D(21, "03:45"), [M(35.262, 8.712), M(35.2946, 8.6566), M(35.3060, 8.6371), M(35.3210, 8.6035), MEET33]) + [K(D(21, "03:47"), MEET33, state="skirmish", h=280), K(D(21, "04:05"), MEET33, state="retreat", h=100),
+    K(D(21, "04:50"), off(P['point732'], 0, 400), state="line", h=280),
     K(D(21, "16:30"), off(P['point732'], 0, 400), state="firing"), K(D(21, "18:00"), off(P['point732'], 0, 400), state="retreat", h=120, strength=370), K(D(21, "19:30"), M(35.29, 8.655), state="line", h=280),
     K(D(22, "22:30"), M(35.29, 8.655), state="column", h=140)] + march(D(22, "22:30"), D(23, "03:30"), [M(35.29, 8.655), M(35.2639, 8.7059), M(35.245, 8.738)])[1:] + [K(D(23, "03:35"), M(35.245, 8.738), state="line", h=300)], loose=True)
 def menton(id, short, name, n, p_unload, climb, night, n_night, day2, t_day2, fight, back, bc, n_bc, back2, n_end, **x):
@@ -258,33 +261,33 @@ menton("menton2", "II/PzGren Afrika", "2nd Battalion, Panzer Grenadier Regiment 
        off(SE, 300, 900), SPUR2, off(SPUR2, -300, 300), 410, M(35.272, 8.752), D(20, "17:00"), M(35.305, 8.556), M(35.312, 8.640), M(35.250, 8.548), 320, M(35.296, 8.652), 300)
 DET1191 = off(H1191, 300, -200)
 ax("menton2_det", "II/PzGren det", "The detachment of Menton's 2nd Battalion that reached Hill 1191 after dark on the 19th, 'a hard climb of more than a mile'; it held the hill through the 20th. Its size is not recorded", "Oberst Menton (Panzer Grenadier Regiment Afrika)", "infantry", 150,
-   march(D(19, "18:45"), D(19, "20:30"), [SPUR2, DET1191]) + [K(D(19, "20:35"), DET1191, state="firing", h=270), K(D(19, "21:30"), DET1191, state="line", strength=140), K(D(20, "08:30"), DET1191, state="firing"),
+   march(D(19, "18:45"), D(19, "19:50"), [SPUR2, DET1191]) + [K(D(19, "19:55"), DET1191, state="firing", h=270), K(D(19, "21:30"), DET1191, state="line", strength=140), K(D(20, "08:30"), DET1191, state="firing"),
     K(D(20, "18:30"), DET1191, state="line"), K(D(20, "19:00"), DET1191, state="hidden")], loose=True)
 GAP = M(35.253, 8.731)                                  # between the two engineer companies, where the column overran Moore's command post
 ax("menton3", "Rommel's battalions", "The 'nearly two battalions' of infantry Rommel added to Group Menton on the morning of the 20th. The map has them as the column that went between two of the engineer companies and over Moore's command post before noon; at 1630 they went along the Tébessa road onto Djebel Zebbeus, and a battalion of them reached Point 732 at 1530 on the 21st", "Generalmajor Karl Buelowius (Kampfgruppe DAK)", "infantry", 1000,
-   march(D(20, "10:00"), D(20, "11:45"), [SE, P['fork'], GAP]) + [K(D(20, "11:50"), GAP, state="firing", h=300), K(D(20, "16:00"), GAP, state="charge", h=hd(GAP, off(P['zebbeus'], 200, 300))), K(D(20, "16:30"), off(P['zebbeus'], 200, 300), state="firing", h=300),
+   march(D(20, "10:00"), D(20, "11:50"), [SE, P['fork'], GAP]) + [K(D(20, "11:55"), GAP, state="firing", h=300), K(D(20, "16:30"), GAP, state="charge", h=hd(GAP, off(P['zebbeus'], 200, 300))), K(D(20, "17:05"), off(P['zebbeus'], 200, 300), state="firing", h=300),
     K(D(20, "18:30"), off(P['zebbeus'], 200, 300), state="line", strength=940)] + to_hamra(off(P['zebbeus'], 200, 300), M(35.293, 8.575), M(35.288, 8.618), t_fight=D(21, "15:30"), n_fight=910, bc=M(35.278, 8.565), n_bc=860, back2=M(35.272, 8.660), n_end=850), loose=True)
 STOTTEN_IN = M(35.243, 8.741)
 ax("stotten", "I/8 Pz Regt", "Group Stotten: 1st Battalion, 8th Panzer Regiment, the DAK's tanks. Five were lost in the minefield on the Tébessa road on the 19th; on the 20th they finished Gore Force. Its count is not recorded", "Major Stotten", "armor", 25,
-   march(D(19, "14:30"), D(19, "15:30"), [SE, STOTTEN_IN]) + [K(D(19, "15:35"), STOTTEN_IN, state="firing", h=300), K(D(19, "17:30"), STOTTEN_IN, strength=20), K(D(19, "18:15"), STOTTEN_IN, state="retreat", h=140)] +
+   march(D(19, "14:30"), D(19, "15:30"), [SE, STOTTEN_IN]) + [K(D(19, "15:35"), STOTTEN_IN, state="firing", h=300), K(D(19, "16:45"), STOTTEN_IN, strength=20), K(D(19, "18:15"), STOTTEN_IN, state="retreat", h=140)] +
    march(D(19, "18:30"), D(19, "20:30"), [STOTTEN_IN, SE, P['dak_bivouac']])[1:] + [K(D(19, "20:35"), P['dak_bivouac'], state="line", h=300)] +
-   march(D(20, "13:00"), D(20, "14:30"), [P['dak_bivouac'], SE, P['fork'], off(INNER, 600, -500)]) + [K(D(20, "14:35"), off(INNER, 600, -500), state="firing", h=300), K(D(20, "16:30"), off(INNER, 600, -500), state="column", h=hd(INNER, M(35.278, 8.742))),
+   march(D(20, "12:30"), D(20, "14:00"), [P['dak_bivouac'], SE, P['fork'], off(INNER, 600, -500)]) + [K(D(20, "14:05"), off(INNER, 600, -500), state="firing", h=300), K(D(20, "16:30"), off(INNER, 600, -500), state="column", h=hd(INNER, M(35.278, 8.742))),
     K(D(20, "17:00"), M(35.276, 8.743), state="firing", h=340), K(D(20, "18:30"), off(P['hill704'], 300, -400), state="line", h=330, strength=18)] +
    to_hamra(off(P['hill704'], 300, -400), M(35.335, 8.535), M(35.318, 8.615), n_fight=17, bc=M(35.290, 8.556), n_bc=16, back2=M(35.305, 8.638), n_back2=15))
 CENTAURO = M(35.185, 8.78)
 ax("centauro", "Centauro tanks", "The Centauro Division's tank battalion, Italian M14s, which joined the DAK in the night of 19–20 February and pursued five miles down the Tébessa road on the 20th and 'found no one'. Its count is not recorded", "", "armor", 20,
-   march(D(19, "23:30"), D(20, "02:00"), [SOUTH_EDGE, P['kasserine'], CENTAURO]) + [K(D(20, "02:05"), CENTAURO, state="line", h=310)] +
-   march(D(20, "14:00"), D(20, "15:30"), [CENTAURO, SE, P['fork'], off(INNER, 300, -700)]) + [K(D(20, "15:35"), off(INNER, 300, -700), state="firing", h=300), K(D(20, "16:30"), off(INNER, 300, -700), state="column", h=300)] +
-   march(D(20, "16:30"), D(20, "17:30"), [off(INNER, 300, -700), M(35.2639, 8.7059), M(35.2946, 8.6566)])[1:] + [K(D(20, "19:00"), M(35.267, 8.703), state="line", h=300, strength=19)] +
+   march(D(19, "23:00"), D(20, "02:00"), [SOUTH_EDGE, P['kasserine'], CENTAURO]) + [K(D(20, "02:05"), CENTAURO, state="line", h=310)] +
+   march(D(20, "14:00"), D(20, "15:30"), [CENTAURO, SE, P['fork'], off(INNER, 300, -700)]) + [K(D(20, "15:35"), off(INNER, 300, -700), state="firing", h=300), K(D(20, "17:10"), off(INNER, 300, -700), state="column", h=300)] +
+   march(D(20, "17:10"), D(20, "18:10"), [off(INNER, 300, -700), M(35.2639, 8.7059), M(35.2946, 8.6566)])[1:] + [K(D(20, "19:00"), M(35.267, 8.703), state="line", h=300, strength=19)] +
    march(D(21, "02:00"), D(21, "04:30"), [M(35.267, 8.703), M(35.2946, 8.6566), M(35.3060, 8.6371), off(P['point732'], 600, -300)]) + [K(D(21, "04:35"), off(P['point732'], 600, -300), state="firing", h=280), K(D(21, "05:30"), off(P['point732'], 600, -300), state="line", h=280)] +
    to_hamra(off(P['point732'], 600, -300), M(35.325, 8.545), M(35.308, 8.605), n_fight=18, bc=M(35.300, 8.548), n_bc=17, back2=M(35.315, 8.655)))
 BERSAG = M(35.19, 8.80)
 ax("bersag", "5th Bersaglieri", "5th Bersaglieri Battalion, up from Fériana in the night of 19–20 February; overtaken near Hill 732 by Combat Command B's tanks on the 22nd with the loss of 'many vehicles and supplies'", "", "infantry", 600,
-   march(D(19, "23:00"), D(20, "02:00"), [SOUTH_EDGE, P['kasserine'], BERSAG]) + [K(D(20, "02:05"), BERSAG, state="line", h=310)] +
+   march(D(19, "23:15"), D(20, "02:00"), [SOUTH_EDGE, P['kasserine'], BERSAG]) + [K(D(20, "02:05"), BERSAG, state="line", h=310)] +
    march(D(20, "16:30"), D(20, "18:30"), [BERSAG, SE, P['fork'], M(35.252, 8.716)]) + [K(D(20, "18:35"), M(35.252, 8.716), state="line", h=300)] +
    march(D(21, "14:30"), D(21, "17:00"), [M(35.252, 8.716), M(35.2639, 8.7059), M(35.2946, 8.6566), M(35.300, 8.590)]) + [K(D(21, "17:05"), M(35.300, 8.590), state="firing", h=280), K(D(21, "18:00"), M(35.300, 8.590), state="retreat", h=120), K(D(21, "19:30"), M(35.292, 8.668), state="line", h=280)] +
    march(D(22, "01:30"), D(22, "07:00"), [M(35.292, 8.668), M(35.275, 8.61), M(35.268, 8.584)]) + [K(D(22, "07:05"), M(35.268, 8.584), state="firing", h=290), K(D(22, "16:00"), M(35.268, 8.584), state="retreat", h=hd(M(35.268, 8.584), off(P['point732'], 0, -700))),
-    K(D(22, "17:00"), off(P['point732'], 0, -700), state="rout", h=hd(off(P['point732'], 0, -700), M(35.283, 8.672)), strength=470), K(D(22, "19:00"), M(35.283, 8.672), state="line", h=280)] +
+    K(D(22, "17:20"), off(P['point732'], 0, -700), state="rout", h=hd(off(P['point732'], 0, -700), M(35.283, 8.672)), strength=470), K(D(22, "19:00"), M(35.283, 8.672), state="line", h=280)] +
    march(D(22, "23:00"), D(23, "04:30"), [M(35.283, 8.672), M(35.2639, 8.7059), M(35.240, 8.748)]) + [K(D(23, "04:35"), M(35.240, 8.748), state="line", h=300)], loose=True)
 DAK_GUNS = M(35.226, 8.777)
 ax("dak_arty", "DAK guns", "Kampfgruppe DAK's artillery: the corps guns, dual-purpose 88s and 'a battery of new German rocket projectors', the Nebelwerfer, whose first barrage on American troops opened the 0830 assault on the 20th", "Generalmajor Karl Buelowius (Kampfgruppe DAK)", "artillery", 500,
@@ -321,14 +324,14 @@ KRAD = M(35.262, 8.748)
 ax("krad10", "Krad Bn 10", "10th Panzer Division's motorcycle battalion, committed along the Thala road late on the morning of the 20th; in the night its armoured cars and self-propelled guns pushed the British rear guards north and, in the morning fog, knocked out six Crusaders", "Generalleutnant Fritz Freiherr von Broich (10th Panzer)", "light_infantry", 500,
    march(D(20, "11:00"), D(20, "13:00"), [SE, P['fork'], P['thala_rd_hatab'], KRAD]) + [K(D(20, "13:05"), KRAD, state="firing", h=330), K(D(20, "16:30"), KRAD, state="charge", h=330), K(D(20, "17:30"), M(35.278, 8.752), state="firing", h=340),
     K(D(20, "18:30"), off(P['hill704'], 400, 400), state="line", h=340, strength=470)] +
-   march(D(21, "03:00"), D(21, "07:00"), [off(P['hill704'], 400, 400), P['bend'], off(START_LINE, -600, 500)]) + [K(D(21, "07:05"), off(START_LINE, -600, 500), state="skirmish", h=0), K(D(21, "09:30"), off(START_LINE, -600, 500), state="column", h=0)] +
+   march(D(20, "22:00"), D(21, "02:00"), [off(P['hill704'], 400, 400), P['bend'], off(START_LINE, -600, 500)]) + [K(D(21, "02:05"), off(START_LINE, -600, 500), state="skirmish", h=0), K(D(21, "09:30"), off(START_LINE, -600, 500), state="column", h=0)] +
    ridges(n_r1=450, n_night=420, melee=M(35.537, 8.684), dx=-700, dy=-400), loose=True)
 PZ7 = M(35.195, 8.790)
 ax("pz7", "7th Pz Regt", "7th Panzer Regiment, 10th Panzer Division: 'thirty tanks' for Thala, the division being at half strength and its Tigers left with von Arnim. A captured Valentine led its column through the Leicesters on the night of the 21st (Atkinson); nine panzers were lost at Thala", "Generalleutnant Fritz Freiherr von Broich (10th Panzer)", "armor", 30,
    march(D(20, "15:00"), D(20, "18:00"), [EAST_EDGE, P['kasserine'], PZ7]) + [K(D(20, "18:05"), PZ7, state="line", h=310)] + march(D(21, "06:00"), D(21, "09:30"), [PZ7, P['fork'], P['thala_rd_hatab'], P['bend'], START_LINE]) + ridges(n_r1=28, n_r2=26, n_night=21))
 PZGREN10 = M(35.318, 8.747)
 ax("pzgren10", "10th Pz PzGren", "10th Panzer Division's armoured infantry, in thirty-five half-track carriers: over Hill 974 to the valley floor at 1630 on the 20th, then up the Thala road behind the tanks", "Generalleutnant Fritz Freiherr von Broich (10th Panzer)", "infantry", 900,
-   march(D(20, "12:00"), D(20, "14:30"), [SE, M(35.26, 8.80), M(35.30, 8.77), PZGREN10]) + [K(D(20, "14:35"), PZGREN10, state="line", h=270), K(D(20, "16:30"), PZGREN10, state="charge", h=265), K(D(20, "18:00"), M(35.318, 8.721), state="firing", h=270),
+   march(D(20, "12:00"), D(20, "14:30"), [SE, M(35.26, 8.80), M(35.30, 8.77), PZGREN10]) + [K(D(20, "14:35"), PZGREN10, state="line", h=270), K(D(20, "16:30"), PZGREN10, state="charge", h=265), K(D(20, "16:55"), M(35.318, 8.721), state="firing", h=270),
     K(D(20, "19:00"), M(35.318, 8.721), state="line", strength=870)] + march(D(21, "07:00"), D(21, "09:30"), [M(35.318, 8.721), P['bend'], off(START_LINE, 500, -400)]) + ridges(n_r1=850, n_night=800, melee=M(35.536, 8.690), dx=700, dy=-1000), loose=True)
 SP10 = M(35.42, 8.718)
 ax("sp10", "10th Pz SP guns", "10th Panzer Division's twenty self-propelled guns, whose shelling of Thala on the morning of the 22nd Irwin's 48 guns answered", "Generalleutnant Fritz Freiherr von Broich (10th Panzer)", "artillery", 300,
@@ -371,7 +374,7 @@ features = air + [
     dict(name="to Le Kef", at=list(off(M(35.606, 8.655), -1800, -500))),
     dict(name="Rommel's CP (about here)", at=list(off(P['rommel_cp'], 1800, -900)), **{"from": D(20, "11:00"), "until": D(22, "20:00")}),
 ]
-PACE = {"The Tébessa road": 120, "The breakout": 120, "The Leicesters' ridge": 60, "Bou Chebka": 120}
+PACE = {"The Tébessa road": 120, "The breakout": 120, "Bou Chebka": 120}
 events = [
     (D(19, "06:00"), "Pull a Stonewall Jackson", "Sidi Bou Zid and Sbeïtla have fallen. Kasserine Pass, 'shaped like a crude capital X', is a mile wide at its narrowest between Djebel Semmama and Djebel Chambi, with the Oued el Hatab cut through its floor; beyond it the road forks for Tébessa and for Thala. At eight the evening before, Fredendall telephoned Col. Alexander Stark of the 26th Infantry: 'go to Kasserine right away and pull a Stonewall Jackson.' About 2,000 men hold a line almost three miles long: the 1st Battalion, 26th Infantry astride the Thala road and Company A on Hill 1191, Col. Moore's 19th Combat Engineers from the Hatab across the Tébessa road to Djebel Zebbeus, two batteries of the 33d Field Artillery, a French battery of 75s, the 805th Tank Destroyers and eight tanks of Company I, 13th Armored. Mines lie unburied across the roads. Rommel, who proposed Tébessa, has Comando Supremo's order for Le Kef instead. Both roads lie beyond the pass. Whether he can force it, and get up either road before the Allies close them, is what the next four days decide.", P['narrows'], 30000),
     (D(19, "07:30"), "The probe", "At daybreak the 33d Reconnaissance Battalion tries to take the pass by surprise and is 'too small' to do it; Generalmajor Buelowius' Kampfgruppe DAK takes over. At 7:30 Stark reaches the pass and assumes command from Moore. The British 26th Armoured Brigade under Brig. Dunphie, at Thala, passed to II Corps at six.", P['narrows'], 10000),
@@ -380,7 +383,7 @@ events = [
     (D(19, "19:30"), "Hill 1191", "After dark a detachment of Menton's 2nd Battalion reaches Hill 1191, 'a hard climb of more than a mile' above the Thala road. Company A, 26th Infantry is cut off on Semmama and its commander briefly captured. At 8:35 Stark asks Fredendall for armour, tank destroyers, infantry, artillery and air. In the night the Centauro tank battalion and the 5th Bersaglieri come up from Fériana, Rommel orders the 10th Panzer Division from Pichon to Kasserine, and Germans who reach Hill 704 at the north-west exit are driven back. Howe says the night 'cannot be clearly reconstructed from the record'; the map's movements in it are inferred.", P['hill1191'], 8000),
     (D(20, "04:00"), "Gore Force", "About four Gore Force, eleven tanks, a motor company and a battery from the 26th Armoured Brigade, reaches the north-west corner of the pass. Early in the morning Stark's line on Semmama is enveloped or pierced; the 3rd Battalion, 6th Armored Infantry comes under his command and climbs toward Hill 1191, and the 894th Tank Destroyers move up for a counterattack. At six Rommel's command of the attack group takes effect. Fog and rain lie over the field.", P['hill704'], 9000),
     (D(20, "08:30"), "The barrage", "At 8:30 both battalions of the Panzer Grenadier Regiment Afrika attack with all the DAK's artillery, the dual-purpose 88s and 'a battery of new German rocket projectors': the Nebelwerfer's first barrage on American troops. Late in the morning Rommel, with Buelowius and von Broich, raises Menton's infantry to nearly four battalions and commits the 10th Panzer's motorcycle battalion along the Thala road. Dunphie orders Gore forward about ten.", P['narrows'], 10000),
-    (D(20, "12:00"), "Moore's command post", "Before noon a German column penetrates between two of Moore's engineer companies and 'Colonel Moore's command post had been overrun'. At noon Kesselring meets Rommel at his advanced post north-west of Kasserine and they agree to break out that day. Early in the afternoon German tanks come through the minefield on the Tébessa road, the 33d Field Artillery is pulled back, the French fire off their last rounds and disable their 75s, and the tank destroyers and then Company I's tanks give way at the inner defile.", INNER, 8000),
+    (D(20, "11:45"), "Moore's command post", "Before noon a German column penetrates between two of Moore's engineer companies and 'Colonel Moore's command post had been overrun'. At noon Kesselring meets Rommel at his advanced post north-west of Kasserine and they agree to break out that day. Early in the afternoon German tanks come through the minefield on the Tébessa road, the 33d Field Artillery is pulled back, the French fire off their last rounds and disable their 75s, and the tank destroyers and then Company I's tanks give way at the inner defile.", INNER, 8000),
     (D(20, "16:30"), "The breakout", "At 4:30 Buelowius' and von Broich's elements attack side by side: the 10th Panzer's armoured infantry on the right over Hill 974 to the valley floor, the DAK along the Tébessa road onto Djebel Zebbeus. The Tébessa road opens first; the Centauro's tanks pursue five miles down it and find no one. Gore Force fights until its last tank is destroyed and its remnant withdraws past Hill 704 at dusk with five of the 805th's destroyers. A platoon of Company I is overrun. The 3rd Battalion, 6th Armored Infantry and parts of the 26th and 39th are cut off on Semmama; through the night their survivors infiltrate west across the Foussana valley or north toward Thala. At seven II Corps counts 99 medium and 47 light tanks running.", off(P['hill704'], 300, -300), 12000),  # Hill 974 to Zebbeus, both attacks in frame
     (D(20, "22:00"), "Night on the Thala road", "German armoured cars and self-propelled guns push the British rear guards north along the Thala road in the night. At midnight Robinett and Dunphie confer at Thala: await the attack, counterattack on the outer flanks, conserve tanks. Combat Command B struggles south down the dirt road from Haïdra toward Djebel el Hamra, and the 580th Reconnaissance Battalion comes from the 21st Panzer to hold the pass. Only 'somewhat more than one half' of the 10th Panzer reached Kasserine by nightfall; its heavy battalion with the Tigers stayed with von Arnim.", P['bend'], 26000),
     (D(21, "02:00"), "Toward Djebel el Hamra", "At two the 33d Reconnaissance Battalion, with a few Italian tanks, leaves the pass north-west along the Tébessa road; about eight miles short of Djebel el Hamra it meets the Reconnaissance Company, 13th Armored, and draws back east. By morning the bulk of Combat Command B is 'along the eastern face of that ridge and in the passes at its center and northern end', the 2nd Battalion, 13th Armored in hull defilade astride the enemy's path, and the pass's stragglers are formed into provisional companies at its foot. Nickforce opens at Thala at six under Brig. Nicholson. At 11:25, told that only small American forces stand east of Hamra, Rommel resumes the offensive on both roads without waiting for air reconnaissance.", off(P['point732'], -2000, 1500), 24000),
@@ -425,6 +428,81 @@ NARRATION = {
     "Back in the pass": "The twenty-third of February. By the forenoon the Axis forces are back in the pass. In the afternoon Buelowius's Kampfgruppe leaves for Fériana, under no significant Allied pressure. Rommel forced Kasserine Pass, and was stopped on both roads beyond it. Now he turns against Montgomery at Mareth.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
+# `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
+# library take that stands in for it until Dave auditions it (a short name is a ww2 take).
+# Hours moved to the narrator's order, all reconstructed (see "What is reconstructed" in sources): Stotten's five tanks
+# lost at 16:45, not 17:30, on the 19th; the Hill 1191 detachment on top at 19:55 and Companies A and L cut off at 20:15,
+# not 20:35 and 21:30; the Centauro and the Bersaglieri leaving Fériana at 23:00 and 23:15; on the 20th the column at
+# Moore's command post at 11:55 (the chapter from 12:00 to 11:45, "before noon"), Stotten's tanks through the minefield
+# by 14:00, the French 75s silent at 14:40, the 894th giving way at 15:15 and Company I at 15:25, not at dusk; the 10th
+# Panzer's armoured infantry on the valley floor at 16:55, the DAK infantry's charge at 16:30 onto Zebbeus at 17:05, the
+# Centauro's chase at 17:10; the motorcycle battalion's night move from 22:00; on the 21st the 33d Recon's meeting at
+# 03:47 and its draw-back, CCB's tanks on the ridge at 04:50; on the 22nd Battery C cut off at 07:20 and the
+# Bersaglieri overtaken at 17:20. The Leicesters' ridge keeps the battle's pace, not 60, so the clock can cross the
+# three hours of the night fight as the narrator does.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The probe": [cue("tries to take the pass", D(19, "07:31"), "recon33", "skirmish")],
+    "Trucks unloading": [cue("infantry unload", D(19, "10:17"), "menton1", "column"), cue("they are climbing both sides", D(19, "12:20"), "menton1", "column"),
+                         cue("Stark reports", D(19, "12:30"), "i26_1", "firing"), cue("sends Company L up", D(19, "14:05"), "l39", "column")],
+    "The Tébessa road": [cue("The attack comes again", D(19, "15:44"), "stotten", "firing", sound="German tank guns opening down the Tébessa road", take="gun-18"),
+                         cue("Five German tanks are lost", D(19, "16:45"), "stotten", "firing", sound="a tank going up on a mine", take="common/blast-5.m4a"),
+                         cue("A mountain company", D(19, "17:11"), "mtnco", "skirmish"), cue("and fails", D(19, "18:00"), "mtnco", "retreat"),
+                         cue("the attack breaks off", D(19, "18:15"), "stotten", "retreat")],
+    "Hill 1191": [cue("the top of Hill", D(19, "19:55"), "menton2_det", "firing", sound="German machine guns on the hilltop in the dark", take="mg-7"),
+                  cue("Company A is cut off", D(19, "20:15"), "a26", "line"), cue("At eight thirty-five Stark asks", D(19, "20:35"), "i26_1", "line"),
+                  cue("Italian tanks", D(19, "23:05"), "centauro", "column"), cue("Fifth Bersaglieri", D(19, "23:20"), "bersag", "column")],
+    "Gore Force": [cue("Gore Force comes into", D(20, "04:05"), "gore", "line", sound="British tanks grinding up in the rain"),
+                   cue("climbs toward Hill", D(20, "05:30"), "ai6_3", "column"), cue("tank destroyers move up", D(20, "05:45"), "td894", "column")],
+    "The barrage": [cue("attack, behind all", D(20, "08:31"), "menton1", "firing", sound="German machine guns opening the assault", take="mg-8"),
+                    cue("the eighty-eights", D(20, "08:33"), "dak_arty", "firing", sound="88 mm guns firing", take="gun-15"),
+                    cue("first barrage", D(20, "09:00"), "dak_arty", "firing", sound="a Nebelwerfer salvo, rockets howling in", take="heavy-10"),
+                    cue("Gore forward", D(20, "10:00"), "gore", "column"), cue("raises Menton's infantry", D(20, "10:15"), "menton3", "column"),
+                    cue("motorcycle battalion", D(20, "11:05"), "krad10", "column", sound="a motorcycle battalion on the road")],
+    "Moore's command post": [cue("slips between", D(20, "11:47"), "menton3", "column"),
+                             cue("overruns his command post", D(20, "11:55"), "menton3", "firing", sound="MG 42 bursts at close range", take="mg-14"),
+                             cue("Engineers hold this part", D(20, "12:00"), "eng19e", "firing"),
+                             cue("German tanks come through the minefield", D(20, "13:55"), "stotten", "column"),
+                             cue("fire their last rounds", D(20, "14:20"), "fr75", "firing", sound="French 75s firing their last rounds", take="gun-2"),
+                             cue("disable their seventy-fives", D(20, "14:40"), "fr75", "line"),
+                             cue("tank destroyers give way", D(20, "15:15"), "td894", "retreat"),
+                             cue("then the tanks of the Thirteenth Armored", D(20, "15:30"), "i13", "retreat")],
+    "The breakout": [cue("armoured infantry", D(20, "16:35"), "pzgren10", "charge"), cue("valley floor", D(20, "16:55"), "pzgren10", "firing"),
+                     cue("along the Tébessa road onto Djebel Zebbeus", D(20, "17:05"), "menton3", "firing"),
+                     cue("chase five miles", D(20, "17:15"), "centauro", "column", sound="Italian tanks running down the road"),
+                     cue("its last tank is destroyed", D(20, "17:40"), "gore", "firing", sound="a tank gun firing, then a hit", take="gun-20"),
+                     cue("pulls back past Hill", D(20, "18:00"), "gore_inf", "retreat"),
+                     cue("are cut off", D(20, "18:25"), "ai6_3", "firing"), cue("slip away", D(20, "18:32"), "ai6_3", "column")],
+    "Night on the Thala road": [cue("German armoured cars", D(20, "22:05"), "krad10", "column", sound="armoured cars on the road at night"),
+                                cue("struggles south", D(21, "00:05"), "ar13_2", "column", sound="a tank column on a dirt road at night")],
+    "Toward Djebel el Hamra": [cue("feel their way", D(21, "02:50"), "recon33", "column"), cue("meet American reconnaissance", D(21, "03:47"), "recon33", "skirmish"),
+                               cue("draw back", D(21, "04:05"), "recon33", "retreat"), cue("hull defilade astride", D(21, "04:55"), "ar13_2", "line"),
+                               cue("a British force under Brigadier Nicholson", D(21, "06:00"), "leic", "line")],
+    "The Thala road": [cue("starts north", D(21, "09:35"), "pz7", "column", sound="a panzer regiment moving off"),
+                       cue("give ground slowly", D(21, "11:00"), "pz7", "firing", sound="German tank guns on the ridge", take="gun-14")],
+    "Buelowius turns west": [cue("main force leaves the pass", D(21, "14:01"), "menton1", "column"),
+                             cue("Combat Command", D(21, "16:30"), "afa27", "firing", sound="American 105 mm self-propelled howitzers", take="gun-4"),
+                             cue("Stukas strike the ridge", D(21, "16:32"), "ar13_2", "firing", sound="Ju 87s diving on the ridge", take="air-42"),
+                             cue("stop the attack", D(21, "16:45"), "ar13_2", "firing", sound="American tank guns from hull defilade", take="gun-5"),
+                             cue("pull back south-east", D(21, "18:00"), "menton1", "retreat")],
+    "The Leicesters' ridge": [cue("pass back through", D(21, "19:05"), "lancers", "column"), cue("come directly after them", D(21, "19:10"), "pz7", "charge"),
+                              cue("fight the Tenth Panzer", sound="tank and anti-tank guns at close range in the dark", take="gun-21"),
+                              cue("the attack stops", D(21, "22:00"), "pz7", "retreat"), cue("draw back twelve hundred yards", D(21, "22:05"), "pz7", "retreat")],
+    "Irwin's guns": [cue("go in along the road", D(22, "03:15"), "irwin105", "column"), cue("forty-eight guns", D(22, "03:30"), "irwin105", "line"),
+                     cue("answer the German shelling", sound="the 9th Division's 155s and 105s firing", take="gun-6"),
+                     cue("flies a hundred and fourteen sorties", sound="P-40s overhead in low cloud", take="air-34")],
+    "Bou Chebka": [cue("strikes the Americans", D(22, "07:05"), "menton1", "firing", sound="MG 42s opening on the American line", take="mg-6"),
+                   cue("Field Artillery", D(22, "07:12"), "fa33", "firing", sound="105 mm howitzers firing", take="gun-24"),
+                   cue("is cut off", D(22, "07:20"), "fa33", "line")],
+    "Rommel decides": [cue("Combat Command B counterattacks", D(22, "16:05"), "g13", "column"),
+                       cue("American tanks overtake", D(22, "17:20"), "g13", "firing", sound="tank machine guns on a column of vehicles", take="mg-17"),
+                       cue("lose many vehicles", D(22, "17:25"), "bersag", "rout")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 
 # Hold in place through long gaps: without this a unit creeps toward a key hours away and the time-lapse never engages.
 # A turn in place takes its last two minutes; a move of more than three hours takes its last fifteen. A unit already on the
@@ -453,7 +531,7 @@ battle = dict(
     tints=[dict(color="rgba(200,206,214,0.35)", **{"from": D(20, "06:30"), "until": D(21, "17:00")}),  # fog and rain over the battle area, 20-21 Feb
            dict(color="rgba(205,210,218,0.25)", **{"from": D(22, "07:00"), "until": D(22, "17:30")})],  # low cloud and showers, 22 Feb
     features=features, units=units,
-    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at), view=v,**({"speed": PACE[a]} if a in PACE else {}), **({"when": WHEN[a]} if a in WHEN else {})) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at), view=v,**({"speed": PACE[a]} if a in PACE else {}), **({"when": WHEN[a]} if a in WHEN else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v in events],
     outcome={"result": "Axis withdrawal",
              "losses": [["allied", "In the pass, 19–20 Feb (Howe): 1st Bn 26th Infantry 6 killed, 35 wounded, 119 missing; 19th Engineers 11, 28, 89; 3rd Bn 39th Infantry 11, 30, 136. Gore Force all eleven tanks. The 26th Armoured Brigade 29 of 50 tanks by midnight on the 21st and five or more at dawn on the 22nd (Atkinson, Howe). The Leicesters about 300 prisoners of some 700 taken at Thala. Battery C, 33d FA five howitzers, three 40 mm guns and thirty vehicles, the guns recovered on the 22nd. The 9th Division Artillery 45 casualties. II Corps for the whole 14–24 Feb: about 300 killed, 3,000 wounded and 3,000 missing, 183 tanks (secondary totals)."],
                         ["axis", "16–24 Feb, the German table: 989 men (201 killed, 536 wounded, 252 missing), 20 tanks, 6 armoured vehicles, 61 motor vehicles, 5 anti-tank guns. The 10th Panzer lost nine tanks at Thala (Atkinson); the 5th Bersaglieri 'many vehicles and supplies' near Hill 732. No count for the pass alone."]],

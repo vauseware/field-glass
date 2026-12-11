@@ -13,6 +13,12 @@
     18.31,
     22.65,
     25.93
+   ],
+   "cues": [
+    {
+     "at": "is coming down astride the Merderet",
+     "s": 5.85
+    }
    ]
   },
   {
@@ -24,6 +30,12 @@
     6.79,
     13.42,
     16.75
+   ],
+   "cues": [
+    {
+     "at": "jumps on Drop Zone O",
+     "s": 2.7
+    }
    ]
   },
   {
@@ -34,6 +46,16 @@
     1.88,
     5.3,
     11.02
+   ],
+   "cues": [
+    {
+     "at": "run headlong into the cloud bank",
+     "s": 3.28
+    },
+    {
+     "at": "come down scattered",
+     "s": 5.86
+    }
    ]
   },
   {
@@ -46,6 +68,12 @@
     15.11,
     19.01,
     27
+   ],
+   "cues": [
+    {
+     "at": "comes down on Drop Zone T",
+     "s": 3.39
+    }
    ]
   },
   {
@@ -56,6 +84,16 @@
     2.87,
     11.57,
     15.62
+   ],
+   "cues": [
+    {
+     "at": "kills General Falley",
+     "s": 5.32
+    },
+    {
+     "at": "gliders come in",
+     "s": 13.22
+    }
    ]
   },
   {
@@ -67,6 +105,16 @@
     8.84,
     12.7,
     16.68
+   ],
+   "cues": [
+    {
+     "at": "his battalion holds",
+     "s": 10.3
+    },
+    {
+     "at": "The garrison yields",
+     "s": 12.74
+    }
    ]
   },
   {
@@ -79,6 +127,24 @@
     14.59,
     19.79,
     22.75
+   ],
+   "cues": [
+    {
+     "at": "come south down the railway embankment",
+     "s": 5.4
+    },
+    {
+     "at": "goes straight for the bridge",
+     "s": 12.85
+    },
+    {
+     "at": "repulsed by machine gun fire",
+     "s": 20.94
+    },
+    {
+     "at": "Timmes has gathered",
+     "s": 24.62
+    }
    ]
   },
   {
@@ -91,6 +157,32 @@
     10.71,
     14.11,
     17.66
+   ],
+   "cues": [
+    {
+     "at": "comes a counterattack",
+     "s": 5.72
+    },
+    {
+     "at": "self-propelled guns",
+     "s": 8.57
+    },
+    {
+     "at": "sends a company",
+     "s": 11.16
+    },
+    {
+     "at": "hits a convoy",
+     "s": 14.23
+    },
+    {
+     "at": "comes back into the town",
+     "s": 19.44
+    },
+    {
+     "at": "takes the north and east",
+     "s": 21
+    }
    ]
   },
   {
@@ -102,6 +194,16 @@
     7.83,
     13.64,
     19.83
+   ],
+   "cues": [
+    {
+     "at": "comes on",
+     "s": 10.44
+    },
+    {
+     "at": "holds it to a draw",
+     "s": 14.24
+    }
    ]
   },
   {
@@ -113,6 +215,20 @@
     4.87,
     9.96,
     17.03
+   ],
+   "cues": [
+    {
+     "at": "goes across the causeway",
+     "s": 6.74
+    },
+    {
+     "at": "swim back",
+     "s": 9.17
+    },
+    {
+     "at": "carries the attack across",
+     "s": 15.28
+    }
    ]
   },
   {
@@ -125,6 +241,32 @@
     11.91,
     16.41,
     21.64
+   ],
+   "cues": [
+    {
+     "at": "counterattack from the west",
+     "s": 3.19
+    },
+    {
+     "at": "captured French Renault tanks",
+     "s": 5.04
+    },
+    {
+     "at": "disable two with Gammon grenades",
+     "s": 9.11
+    },
+    {
+     "at": "try the causeway",
+     "s": 12.1
+    },
+    {
+     "at": "bazookas destroy both",
+     "s": 14.41
+    },
+    {
+     "at": "fall back to Timmes",
+     "s": 19.89
+    }
    ]
   },
   {
@@ -136,6 +278,20 @@
     6.82,
     9.35,
     14.2
+   ],
+   "cues": [
+    {
+     "at": "stripped to a platoon",
+     "s": 7.81
+    },
+    {
+     "at": "shelling cuts them",
+     "s": 12.28
+    },
+    {
+     "at": "crosses the bridge",
+     "s": 19.62
+    }
    ]
   },
   {
@@ -150,6 +306,28 @@
     19.16,
     23,
     26.08
+   ],
+   "cues": [
+    {
+     "at": "come over on schedule",
+     "s": 2.58
+    },
+    {
+     "at": "Mortars",
+     "s": 11.46
+    },
+    {
+     "at": "an eighty-eight",
+     "s": 12.14
+    },
+    {
+     "at": "lost three tanks",
+     "s": 19.55
+    },
+    {
+     "at": "the glider artillery comes in",
+     "s": 23.98
+    }
    ]
   },
   {
@@ -161,6 +339,12 @@
     8.34,
     11.06,
     15.44
+   ],
+   "cues": [
+    {
+     "at": "moves them onto Hill Thirty",
+     "s": 11.42
+    }
    ]
   },
   {
@@ -170,6 +354,16 @@
     0,
     2.94,
     9.27
+   ],
+   "cues": [
+    {
+     "at": "Gliders bring in",
+     "s": 3
+    },
+    {
+     "at": "resumed their attack",
+     "s": 10.95
+    }
    ]
   },
   {
@@ -182,6 +376,20 @@
     9.95,
     11.89,
     17.53
+   ],
+   "cues": [
+    {
+     "at": "four Renault tanks lead",
+     "s": 5.98
+    },
+    {
+     "at": "leading tank is knocked out",
+     "s": 10.21
+    },
+    {
+     "at": "The fight stops",
+     "s": 17.54
+    }
    ]
   },
   {
@@ -192,6 +400,20 @@
     3.29,
     12.74,
     15.96
+   ],
+   "cues": [
+    {
+     "at": "talked into surrender",
+     "s": 6.8
+    },
+    {
+     "at": "stopped hard",
+     "s": 15.16
+    },
+    {
+     "at": "reaches the division command post",
+     "s": 17.2
+    }
    ]
   },
   {
@@ -204,6 +426,24 @@
     21.86,
     25.01,
     28.19
+   ],
+   "cues": [
+    {
+     "at": "drives into the town",
+     "s": 19.4
+    },
+    {
+     "at": "turns north",
+     "s": 20.71
+    },
+    {
+     "at": "attack beside the tanks",
+     "s": 23.46
+    },
+    {
+     "at": "breaks and pulls out in disorder",
+     "s": 26.13
+    }
    ]
   },
   {
@@ -216,6 +456,24 @@
     10.65,
     15.9,
     19.91
+   ],
+   "cues": [
+    {
+     "at": "goes north with the Eighth Infantry",
+     "s": 2.62
+    },
+    {
+     "at": "Shanley's men are attacked",
+     "s": 8.93
+    },
+    {
+     "at": "clear Carquebut",
+     "s": 12.52
+    },
+    {
+     "at": "take a hundred and thirty-five prisoners",
+     "s": 13.4
+    }
    ]
   },
   {
@@ -229,6 +487,28 @@
     18.43,
     25.2,
     28.86
+   ],
+   "cues": [
+    {
+     "at": "crosses the river on the railway bridge",
+     "s": 7.54
+    },
+    {
+     "at": "fired on in the dark",
+     "s": 14.31
+    },
+    {
+     "at": "falls apart",
+     "s": 15.88
+    },
+    {
+     "at": "attacks south toward Cauquigny",
+     "s": 20.78
+    },
+    {
+     "at": "thrown back with heavy losses",
+     "s": 23.08
+    }
    ]
   },
   {
@@ -246,6 +526,40 @@
     26.08,
     33.3,
     36.66
+   ],
+   "cues": [
+    {
+     "at": "Howitzers",
+     "s": 8.42
+    },
+    {
+     "at": "twelve Shermans fire",
+     "s": 9.22
+    },
+    {
+     "at": "the attack goes",
+     "s": 15.81
+    },
+    {
+     "at": "about thirty reach Cauquigny",
+     "s": 23.98
+    },
+    {
+     "at": "hits an uncleared American minefield",
+     "s": 26.82
+    },
+    {
+     "at": "commits Captain Rae's company",
+     "s": 33.33
+    },
+    {
+     "at": "E Company follows G across",
+     "s": 36.64
+    },
+    {
+     "at": "clears Cauquigny",
+     "s": 38.73
+    }
    ]
   },
   {
@@ -257,6 +571,12 @@
     11.62,
     15.06,
     19.25
+   ],
+   "cues": [
+    {
+     "at": "strikes the new bridgehead",
+     "s": 3.84
+    }
    ]
   }
  ]

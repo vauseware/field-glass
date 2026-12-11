@@ -274,49 +274,49 @@
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
   "war": "World War II",
-  "runtime": 631
+  "runtime": 612
  },
  {
   "id": "kasserine",
   "name": "Kasserine Pass, 19–23 Feb 1943",
   "date": "1943-02-19",
   "war": "World War II",
-  "runtime": 958
+  "runtime": 810
  },
  {
   "id": "tarawa",
   "name": "Tarawa, 20–23 Nov 1943",
   "date": "1943-11-20",
   "war": "World War II",
-  "runtime": 1202
+  "runtime": 1093
  },
  {
   "id": "omaha-beach",
   "name": "Omaha Beach, 6 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 738
+  "runtime": 693
  },
  {
   "id": "sainte-mere-eglise",
   "name": "Ste-Mère-Église, 6–9 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 1081
+  "runtime": 981
  },
  {
   "id": "arnhem",
   "name": "Arnhem, 17–26 Sep 1944",
   "date": "1944-09-17",
   "war": "World War II",
-  "runtime": 1221
+  "runtime": 1223
  },
  {
   "id": "bastogne",
   "name": "Bastogne, 18–26 Dec 1944",
   "date": "1944-12-18",
   "war": "World War II",
-  "runtime": 1161,
+  "runtime": 1087,
   "band": true
  },
  {
@@ -324,13 +324,13 @@
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
   "war": "World War II",
-  "runtime": 812
+  "runtime": 730
  },
  {
   "id": "sugar-loaf",
   "name": "Sugar Loaf Hill, 12–18 May 1945",
   "date": "1945-05-12",
   "war": "World War II",
-  "runtime": 991
+  "runtime": 939
  }
 ]

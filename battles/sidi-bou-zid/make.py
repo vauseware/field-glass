@@ -69,26 +69,26 @@ lessouda("recon1ar", "Recon/1 AR", "Reconnaissance Company, 1st Armored Regiment
 lessouda("b91", "B/91 AFA", "Battery B, 91st Armored Field Artillery Battalion (105 mm, self-propelled), with Lessouda Force; what became of its guns is not recorded", "", "artillery", 100, (2000, 8100), 110,
          [K(D(14, "06:40"), (2000, 8100), state="firing", fire=0.5), K(D(14, "09:00"), (2000, 8100), state="line", strength=90), K(D(15, "22:30"), (2000, 8100), state="hidden")], guns=6)
 lessouda("g1ar", "G/1 AR", "Company G, 1st Armored Regiment, ten tanks east of Lessouda; Maj. Norman Parsons's tank is knocked out first", "Maj. Norman Parsons", "armor", 10, (5300, 8100), 100,
-         [K(D(14, "06:30"), (5300, 8100), state="firing"), K(D(14, "06:40"), (5300, 8100), strength=9), K(D(14, "07:40"), (5300, 8100), state="retreat", h=290, strength=5), K(D(14, "08:10"), (3700, 8700), state="line", h=120, strength=3),
+         [K(D(14, "06:35"), (5300, 8100), state="firing"), K(D(14, "06:40"), (5300, 8100), strength=9), K(D(14, "07:40"), (5300, 8100), state="retreat", h=290, strength=5), K(D(14, "08:10"), (3700, 8700), state="line", h=120, strength=3),
           K(D(14, "10:00"), (3700, 8700), strength=2), K(D(15, "22:30"), (3700, 8700), state="hidden")])
 
 # ---- Hightower's tank battalion, the tank destroyers and the 91st's guns ----
-def hightower(id, short, name, n, end, dx, **x):
+def hightower(id, short, name, n, end, dx, go="07:36", **x):
     p0 = (-2700 + dx, -3000)
-    keys = [K(T0, p0, h=30, state="line"), K(D(14, "07:30"), p0, state="column")] + march(D(14, "07:30"), D(14, "08:45"), [p0, off(SBZ, dx, 0), (600 + dx, 2400)])[1:] + [
-        K(D(14, "08:50"), (600 + dx, 2400), state="firing", h=45), K(D(14, "10:50"), (600 + dx, 2400), state="line", strength=round(n * 0.6)),
-        K(D(14, "11:00"), (600 + dx, 2400), state="retreat", h=225), K(D(14, "12:00"), (-3000 + dx, -2400), state="line", h=40),
+    keys = [K(T0, p0, h=30, state="line"), K(D(14, go), p0, state="column")] + march(D(14, go), D(14, "08:45"), [p0, off(SBZ, dx, 0), (600 + dx, 2400)])[1:] + [
+        K(D(14, "08:50"), (600 + dx, 2400), state="firing", h=45), K(D(14, "10:20"), (600 + dx, 2400), state="line", strength=round(n * 0.6)),
+        K(D(14, "10:30"), (600 + dx, 2400), state="retreat", h=225), K(D(14, "11:45"), (-3000 + dx, -2400), state="line", h=40),
         K(D(14, "14:00"), (-3600 + dx, -1400), state="firing", h=60), K(D(14, "16:20"), (-3600 + dx, -1400), state="line", strength=end + 1),
-        K(D(14, "16:30"), (-3600 + dx, -1400), state="retreat", h=290), K(D(14, "17:20"), (-9000 + dx, -600)), K(D(14, "18:30"), off(RALLY, dx, 0), state="line", h=120, strength=end),
+        K(D(14, "16:30"), (-3600 + dx, -1400), state="retreat", h=290), K(D(14, "17:20"), (-9000 + dx, -600)), K(D(14, "18:15"), off(RALLY, dx, 0), state="line", h=120, strength=end),
         K(D(16, "06:00"), off(RALLY, dx, 0)), K(D(16, "06:01"), off(RALLY, dx, 0), state="hidden")]
     us(id, short, name, "Lt. Col. Louis V. Hightower (3rd Bn)", x.pop("type", "armor"), n, keys, **x)
 hightower("h1ar", "H/1 AR", "Company H, 3rd Battalion, 1st Armored Regiment, the mobile reserve south-west of the village (Howe gives the battalion about forty tanks)", 20, 2, 0)
 hightower("i1ar", "I/1 AR", "Company I, 3rd Battalion, 1st Armored Regiment, with Hightower", 20, 2, 700)
-hightower("a701", "A/701 TD", "Company A (less a platoon), 701st Tank Destroyer Battalion (75 mm, self-propelled); it lost all but two of its guns", 8, 2, -700)
+hightower("a701", "A/701 TD", "Company A (less a platoon), 701st Tank Destroyer Battalion (75 mm, self-propelled); it lost all but two of its guns", 8, 2, -700, go="07:38")
 
 def gunline_91(id, short, name, p, h, leave):  # Drake stops the 8 AM withdrawal; the guns go around noon with the CCA command post
-    keys = [K(T0, p, h=h, state="line"), K(D(14, "07:00"), p, state="firing", fire=0.4), K(D(14, "07:55"), p, state="line"), K(D(14, "08:00"), p, state="column", h=250),
-            K(D(14, "08:12"), off(p, -500, -150)), K(D(14, "08:25"), p, state="line", h=h), K(D(14, "08:30"), p, state="firing", fire=0.4), K(fmt(sec(leave) - 900), p, state="line")]
+    keys = [K(T0, p, h=h, state="line"), K(D(14, "07:00"), p, state="firing", fire=0.4), K(D(14, "07:55"), p, state="line"), K(D(14, "08:03"), p, state="column", h=250),
+            K(D(14, "08:08"), off(p, -500, -150)), K(D(14, "08:15"), p, state="line", h=h), K(D(14, "08:18"), p, state="firing", fire=0.4), K(fmt(sec(leave) - 900), p, state="line")]
     path = ([p] + [q for q in [R1, SBZ] if q[0] < p[0]]) + [SW(3), (-6500, -5200), (-10500, 1000), off(RALLY, 0, -700)]
     keys += march(leave, fmt(sec(leave) + 5.5 * 3600), path)[1:]
     keys[-1].update(state="line", h=120, strength=60)
@@ -104,8 +104,8 @@ gunline_91("c91", "91st AFA", "The 91st Armored Field Artillery's other battery 
 FA17 = "Probably the 2nd Battalion, 17th Field Artillery Regiment (Howe; the 1st Armored Division's report says 1st), 155 mm howitzers, towed. One of its batteries: the letter and the place within the battalion are not recorded"
 def battery(id, p, leave, legs):  # legs: (time, place, state, strength) after leaving; the last is where the battery is lost sight of
     keys = [K(T0, p, h=50, state="line"), K(D(14, "07:00"), p, state="firing", fire=0.4), K(D(14, "07:55"), p, state="line", strength=106),
-            K(D(14, "08:00"), p, state="column", h=275), K(D(14, "08:12"), off(p, -500, 80)), K(D(14, "08:25"), p, state="line", h=50),
-            K(D(14, "08:30"), p, state="firing", fire=0.4), K(fmt(sec(leave) - 900), p, state="line"), K(leave, p, state="column", h=hd(p, R1))]
+            K(D(14, "08:04"), p, state="column", h=275), K(D(14, "08:09"), off(p, -500, 80)), K(D(14, "08:16"), p, state="line", h=50),
+            K(D(14, "08:19"), p, state="firing", fire=0.4), K(fmt(sec(leave) - 900), p, state="line"), K(leave, p, state="column", h=hd(p, R1))]
     prev = p
     for t, q, st, n in legs:
         keys.append(K(t, q, state=st, **({"h": hd(prev, q)} if q != prev else {}), **({"strength": n} if n else {}))); prev = q
@@ -115,12 +115,12 @@ battery("fa17a", (8400, -4250), D(14, "11:00"), [(D(14, "11:25"), R1, "column", 
                                                   (D(14, "12:30"), SW(2.5), "rout", 60), (D(14, "13:30"), SW(4), "rout", 45)])  # bombed at the road bend, again south-west of the village
 battery("fa17b", (9100, -4430), D(14, "13:00"), [(D(14, "13:25"), R1, "column", 0), (D(14, "13:50"), (1900, -2500), "column", 0), (D(14, "14:10"), (1900, -2500), "rout", 70),
                                                   (D(14, "15:30"), SW(3.5), "rout", 40)])
-battery("fa17c", (9800, -4570), D(14, "15:00"), [(D(14, "15:30"), R1, "column", 0), (D(14, "16:00"), (2400, -2700), "column", 0), (D(14, "16:20"), (2400, -2700), "rout", 60),
+battery("fa17c", (9800, -4570), D(14, "15:00"), [(D(14, "15:25"), R1, "column", 0), (D(14, "15:45"), (2400, -2700), "column", 0), (D(14, "16:00"), (2400, -2700), "rout", 60),
                                                   (D(14, "17:30"), (2000, -4300), "rout", 45)])
 
 # ---- The 168th Infantry ----
 def ksaira(id, short, name, n, p, h, back, cap, cap_n, **x):  # 3rd Bn on Ksaira: into the hills at 19:00, attacked on the 16th, off the hill at 23:40, caught on the plain
-    keys = [K(T0, p, h=h, state="line"), K(D(14, "19:00"), back, state="line", h=h), K(D(16, "08:00"), back, state="firing"), K(D(16, "16:30"), back, state="line", strength=n - 15)]
+    keys = [K(T0, p, h=h, state="line"), K(D(14, "19:00"), p), K(D(14, "19:30"), back, state="line", h=h), K(D(16, "08:00"), back, state="firing"), K(D(16, "16:30"), back, state="line", strength=n - 15)]
     keys += march(D(16, "23:40"), D(17, "07:00"), [back, (6000, -7700), (500, -7000), cap])
     keys += [K(D(17, "07:05"), cap, state="firing", h=30), K(D(17, "08:30"), cap, state="surrender", strength=cap_n)]
     us(id, short, name, "Lt. Col. John H. Van Vliet Jr. (3rd Bn, captured 17 Feb)", "infantry", n, keys, loose=True, **x)
@@ -128,12 +128,12 @@ ksaira("i168", "I/168", "Company I, 3rd Battalion, 168th Infantry, on the summit
 ksaira("l168", "L/168", "Company L, 3rd Battalion, 168th Infantry, the centre of the Ksaira horseshoe", 210, (10300, -6600), 10, (10400, -6800), off(KS_CAP, -300, 0), 195)
 ksaira("k168", "K/168", "Company K, 3rd Battalion, 168th Infantry, in the foothills; its 1st Platoon on the left by the guns", 210, (9300, -5300), 30, (10200, -6300), off(KS_CAP, 300, 0), 190)
 ksaira("at168", "AT/168", "Antitank Company, 168th Infantry, with the 3rd Battalion on Ksaira", 170, (10000, -5900), 20, (10700, -6900), off(KS_CAP, 0, -300), 160)
-units[-2]["keys"][1:1] = [K(D(14, "11:00"), (9300, -5300), state="retreat", h=270), K(D(14, "11:30"), (8600, -4900), state="line", h=40, strength=195), K(D(14, "12:00"), (9300, -5300), h=40)]
+units[-2]["keys"][1:1] = [K(D(14, "11:05"), (9300, -5300), state="retreat", h=270), K(D(14, "11:30"), (8600, -4900), state="line", h=40, strength=195), K(D(14, "12:00"), (9300, -5300), h=40)]
 
 def garet(id, short, name, cmd, n, keys, cap, cap_n, **x):  # Drake's group: Garet Hadid, the march of 16-17 February and the fight on the plain
     gp = (keys[-1]["x"], keys[-1]["y"])
     keys += [K(D(16, "08:00"), gp, state="firing"), K(D(16, "16:00"), gp, state="line")]
-    keys += march(D(16, "21:50"), D(17, "06:45"), [gp, (-1500, -7600), cap])
+    keys += march(D(16, "21:58"), D(17, "06:45"), [gp, (-1500, -7600), cap])
     keys += [K(D(17, "07:20"), cap, state="firing", h=60), K(D(17, "11:00"), cap, state="surrender", strength=cap_n)]
     us(id, short, name, cmd, "infantry", n, keys, loose=True, **x)
 garet("hq168", "168th HQ", "The 168th Infantry's headquarters company, band and the Cannon Company of the 39th Infantry, from the command post in the olive grove to Garet Hadid", "Col. Thomas D. Drake (captured 17 Feb)", 300,
@@ -143,7 +143,7 @@ garet("e168", "E/168", "Company E, 168th Infantry, guarding the artillery 'on th
 garet("eng16", "C/16 Engr", "Company C, 16th Armored Engineer Battalion, covering the minefield between Ksaira and Garet Hadid", "Capt. William R. A. Kleysteuber", 150,
       [K(T0, DEFILE, h=180, state="line"), K(D(14, "12:00"), DEFILE, state="firing"), K(D(14, "17:00"), DEFILE, state="line", strength=120)] + march(D(14, "18:00"), D(14, "19:30"), [DEFILE, off(GH, 700, -500)])[1:] + [K(D(14, "19:35"), off(GH, 700, -500), state="line", h=120)], off(GH_CAP, -300, 0), 100)
 garet("strag", "Stragglers", "About 300 unarmed men from the tanks, reconnaissance units, tank destroyers and artillery, who joined Drake on Garet Hadid", "", 300,
-      march(D(14, "16:30"), D(14, "18:30"), [(1800, -3300), (2000, -6000), off(GH, -600, 200)]) + [K(D(14, "18:35"), off(GH, -600, 200), state="line", h=60)], off(GH_CAP, 0, -400), 170)
+      march(D(14, "16:20"), D(14, "18:30"), [(1800, -3300), (2000, -6000), off(GH, -600, 200)]) + [K(D(14, "18:35"), off(GH, -600, 200), state="line", h=60)], off(GH_CAP, 0, -400), 170)
 
 us("kern", "Kern", "Kern's force: the 1st Battalion, 6th Armored Infantry, with a light tank company, sent forward from division reserve to Kern's Crossroads", "Col. Kern", "infantry", 700,
    march(D(14, "15:00"), D(14, "17:00"), [WEST_EDGE, KERN]) + [K(D(14, "17:05"), KERN, state="line", h=120), K(D(16, "20:00"), KERN), K(D(16, "20:01"), KERN, state="hidden")], loose=True)
@@ -152,8 +152,8 @@ us("kern", "Kern", "Kern's force: the 1st Battalion, 6th Armored Infantry, with 
 def ccc(id, short, name, cmd, type, n, dx, dy, fight, end, **x):
     a, f = off(ASM, dx, dy), off(fight, dx, dy)
     keys = march(D(15, "07:00"), D(15, "09:45"), [off(WEST_EDGE, 0, -1500 + dy), a]) + [K(D(15, "09:50"), a, state="line", h=120)]
-    keys += [K(D(15, "12:40"), a, state="line", h=hd(a, f)), K(D(15, "15:50"), f, state="firing"), K(D(15, "17:30"), f, state="line", strength=end)]
-    keys += [K(D(15, "17:40"), f, state="retreat", h=hd(f, a)), K(D(15, "21:00"), off(a, 0, -600), state="line", h=120), K(D(16, "06:00"), off(a, 0, -600)), K(D(16, "06:01"), off(a, 0, -600), state="hidden")]
+    keys += [K(D(15, "12:40"), a, state="line", h=hd(a, f)), K(D(15, "15:50"), f, state="firing"), K(D(15, "17:50"), f, state="line", strength=end)]
+    keys += [K(D(15, "18:00"), f, state="retreat", h=hd(f, a)), K(D(15, "21:00"), off(a, 0, -600), state="line", h=120), K(D(16, "06:00"), off(a, 0, -600)), K(D(16, "06:01"), off(a, 0, -600), state="hidden")]
     us(id, short, name, cmd, type, n, keys, **x)
 ALGER = "Lt. Col. James D. Alger (2nd Bn, captured)"
 ccc("d21", "2/1 AR", "A tank company of the 2nd Battalion, 1st Armored Regiment, Combat Command C (52 tanks went in)", ALGER, "armor", 17, -500, 700, (-3800, 5100), 1)
@@ -180,7 +180,7 @@ de("pg69", "69th PzGr", "A battalion of the 69th Panzergrenadier Regiment with G
    [K(D(14, "09:20"), (1200, 11800), state="firing", h=150), K(D(14, "10:30"), (1200, 11800), state="line", strength=585), K(D(14, "12:00"), (0, 8600), h=90),
     K(D(15, "23:00"), (0, 8600), state="firing", h=90), K(D(16, "01:00"), (0, 8600), state="line", strength=575), K(D(16, "08:00"), (2500, 9300), h=270)], loose=True)
 de("pg86", "86th PzGr", "Kampfgruppe Reimann: the 86th Panzergrenadier Regiment less a battalion, with infantry, engineers, artillery and a platoon of 88 mm guns, down the Faid road and south-west on Sidi Bou Zid", "Reimann", "infantry", 800,
-   [K(T0, (17200, 1400), h=270, state="column")] + march(D(14, "06:40"), D(14, "08:30"), [FAID_P, FAID_V, (5600, 6400)])[1:] +
+   [K(T0, (17200, 1400), h=270, state="column")] + march(D(14, "06:33"), D(14, "08:30"), [FAID_P, FAID_V, (5600, 6400)])[1:] +
    [K(D(14, "08:35"), (5600, 6400), state="line", h=250), K(D(14, "09:15"), (5600, 6400), state="column", h=225), K(D(14, "10:30"), (2400, 3000), state="firing", h=225), K(D(14, "11:15"), (2400, 3000), state="line", strength=780),
     K(D(14, "13:00"), (300, 500), state="line", h=225), K(D(14, "16:10"), (300, 500), state="column"), K(D(14, "16:40"), off(SBZ, 1000, 0), state="line", h=270),
     K(D(15, "15:30"), off(SBZ, 1000, 0), state="column", h=320), K(D(15, "16:10"), (-1000, 2600), state="firing", h=300), K(D(15, "17:45"), (-1000, 2600), state="line", strength=760)], loose=True)
@@ -201,7 +201,7 @@ de("lang", "Lang", "Kampfgruppe Lang, the reserve: the 10th Motorcycle Battalion
 
 # ---- The 21st Panzer Division from the south ----
 de("sch_pz", "Schuette", "Kampfgruppe Schuette's tank battalion, through Maizila Pass from 6 AM and north between Garet Hadid and Ksaira", "Schuette (HQ 104th Panzergrenadier Regt)", "armor", 30,
-   march(D(14, "10:15"), D(14, "12:00"), [MAIZ_EDGE, off(DEFILE, 0, -1500)]) + [K(D(14, "12:00"), off(DEFILE, 0, -1500), state="firing", h=0), K(D(14, "17:00"), off(DEFILE, 0, -1500), state="line", strength=28),
+   march(D(14, "10:15"), D(14, "12:00"), [MAIZ_EDGE, off(DEFILE, 0, -1500)]) + [K(D(14, "12:02"), off(DEFILE, 0, -1500), state="firing", h=0), K(D(14, "17:00"), off(DEFILE, 0, -1500), state="line", strength=28),
     K(D(16, "07:00"), off(DEFILE, 0, -1500), state="column", h=330), K(D(16, "08:00"), (4300, -8400), state="firing", h=280), K(D(16, "16:00"), (4300, -8400), state="line", strength=27),
     K(D(17, "05:30"), (4300, -8400), state="column", h=280), K(D(17, "07:00"), off(CAPTURE, 2600, -400), state="firing", h=270), K(D(17, "11:00"), off(CAPTURE, 2600, -400), state="line")])
 de("sch_pg", "Schuette PzGr", "Kampfgruppe Schuette's armoured infantry, artillery and flak", "", "infantry", 600,
@@ -209,7 +209,7 @@ de("sch_pg", "Schuette PzGr", "Kampfgruppe Schuette's armoured infantry, artille
     K(D(16, "07:00"), off(DEFILE, -400, -2800), state="column", h=300), K(D(16, "08:30"), (3700, -9600), state="firing", h=300), K(D(16, "16:00"), (3700, -9600), state="line", strength=570),
     K(D(17, "05:30"), (3700, -9600), state="column", h=290), K(D(17, "07:10"), off(CAPTURE, 0, -2400), state="firing", h=0), K(D(17, "11:00"), off(CAPTURE, 0, -2400), state="line")], loose=True)
 def stenk(id, short, name, cmd, type, n, t_in, lag_km, meet, **x):
-    keys = march(t_in, D(14, "17:05"), [BIR_EDGE, meet]) + [K(fmt(sec(D(14, "17:05")) + 300), meet, state="line", h=45)]
+    keys = march(t_in, D(14, "17:05"), [BIR_EDGE, meet]) + [K(fmt(sec(D(14, "17:05")) + 120), meet, state="line", h=45)]
     keys += [K(D(15, "15:00"), meet, state="column", h=0), K(D(15, "16:00"), off(meet, -800, 4200 - lag_km * 300), state="firing", h=20), K(D(15, "17:45"), off(meet, -800, 4200 - lag_km * 300), state="line", strength=n - 3)]
     keys += march(D(16, "13:00"), D(16, "18:00"), [off(meet, -800, 4200 - lag_km * 300), SADAGUIA, off(KERN, 0, -400 * lag_km), WEST_EDGE]) + [K(D(16, "18:01"), WEST_EDGE, state="hidden")]
     de(id, short, name, cmd, type, n, keys, **x)
@@ -231,7 +231,8 @@ features = [
     stuka("Stukas on the 17th FA", R1, D(14, "11:25"), D(14, "11:45")),
     stuka("Stukas on the guns and the CCA command post", SW(2.5), D(14, "12:15"), D(14, "12:40"), 900),
     stuka("Stukas on the 17th FA", (1900, -2500), D(14, "13:50"), D(14, "14:10")),
-    stuka("Stukas on the 17th FA", (2400, -2700), D(14, "16:00"), D(14, "16:20")),
+    stuka("Stukas on the 17th FA", (-3300, -2750), D(14, "15:12"), D(14, "15:28")),
+    stuka("Stukas on the 17th FA", (2400, -2700), D(14, "15:45"), D(14, "16:02")),
     stuka("Stukas on Combat Command C", (-8000, 8000), D(15, "13:40"), D(15, "14:00"), 900),
     stuka("Stukas on Sidi Bou Zid", SBZ, D(15, "14:40"), D(15, "15:00"), 900),
     stuka("Stukas on Combat Command C", (-4400, 5300), D(15, "16:30"), D(15, "16:50"), 900),
@@ -266,7 +267,7 @@ events = [
     (D(15, "16:00"), "Still pretty busy", "From about four the tanks are fighting near Sidi Salem and the village. Just after 4:45 comes Alger's last message: 'Still pretty busy. Situation in hand.' The armored infantry is clear by 5:40 and withdrawal is ordered at six. Of 52 tanks that went in, 46 are lost; Howe says only four came out. The 2nd Battalion reports 15 officers and 298 men missing, Alger among them. The Germans claim 39 tanks.", [-3500, 4300], 9000),
     (D(15, "22:30"), "Out of Lessouda", "About 10:30 the infantry on Lessouda breaks out across the plain. About a third of its 900 men get out: 231 reach Djebel Hamra before dawn and others reach Kern's Crossroads at five. Waters had been captured on the 14th.", [-4500, 8500], 24000),
     (D(16, "14:30"), "The decision is yours", "All day on the 16th Ksaïra and Garet Hadid are under attack. At 2:30 a radio message from Ward reaches Drake: 'We can do no more for you. The decision is yours.' Drake's report gives only the name; it was probably Maj. Gen. Orlando Ward, commanding the 1st Armored Division. Late in the afternoon a withdrawal message is dropped on Ksaïra, about five by Drake's account and 4:30 by Line's.", [7000, -7500], 16000),
-    (D(16, "22:00"), "Off the hills", "The Garet Hadid column moves off between 9:50 and ten. The 3rd Battalion follows from Ksaïra about 11:40, once the code word comes through. Both march for Djebel Hamra, 22 to 26 miles by Drake's reckoning, under a moon Hoffman calls full, breaking through cloud.", [3000, -7000], 22000),
+    (D(16, "21:50"), "Off the hills", "The Garet Hadid column moves off between 9:50 and ten. The 3rd Battalion follows from Ksaïra about 11:40, once the code word comes through. Both march for Djebel Hamra, 22 to 26 miles by Drake's reckoning, under a moon Hoffman calls full, breaking through cloud.", [3000, -7000], 22000),
     (D(17, "07:00"), "Caught on the plain", "About seven both columns are caught in the open by German motorised troops and tanks. Drake's group fights for about three and a half hours; Lt. William Rogers of the 91st and twelve volunteers are killed holding a knoll. Howe counts about 800 prisoners in the first group and 600, Drake among them, in the second; Van Vliet is taken too. The accounts put the place a few miles short of Djebel Hamra, but a grid reference in Line's report puts it about 6 km south-west of Sidi Bou Zid, which is where the map shows it. Which German units made the capture is not recorded here; the map's are a guess.", list(off(CAPTURE, 0, -300)), 7000),
     (D(17, "11:00"), "After", "The 14th and 15th cost the 1st Armored Division 98 tanks, 57 half-tracks and 29 guns, and the 168th Infantry lost about 2,200 men of its 2nd and 3rd Battalions. The 21st Panzer Division claimed 2,546 Allied prisoners for 14–17 February: a German count of men taken, not of the dead. That day the 21st Panzer takes Sbeïtla and the 1st Armored falls back through Kasserine. Drake's men are marched back toward Lessouda, then trucked to Sfax and sent on by Tunis to Italy and the camps in Germany and Poland.", [1000, 0], 34000),
 ]
@@ -299,6 +300,55 @@ NARRATION = {
     "After": "The battle has cost the Hundred and Sixty-eighth Infantry about two thousand two hundred men, and the First Armored Division ninety-eight tanks in two days. That day the Twenty-first Panzer takes Sbeïtla, and the First Armored falls back through Kasserine. Drake's men are marched back toward Lessouda, then on, by Sfax and Tunis, to Italy and the camps in Germany and Poland.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
+# Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
+# they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action ("DD HH:MM[:SS]",
+# February 1943), a key of `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard,
+# and `take` is the library take that stands in for it until Dave auditions it.
+# To keep the map to the narrator, these reconstructed hours were moved (see sources, "What is reconstructed"): Reimann off at
+# 6.33 and G/1 AR hit at 6.35, when Hains hears the guns; Hightower off at 7.36 and back at 10.30 to 11.45, rallied by 18.15;
+# the guns leave at 8.03 and 8.04 and are back by 8.15 and 8.16; K Company back at 11.05; Schuette's tanks open fire at 12.02;
+# the third battery on the road from 15.25 and bombed at 15.45, a strike on the second at 15.12; the stragglers off at 16.20;
+# Stenkhoff formed at 17.07; the 3rd Battalion's move into the Ksaira hills from 19.00 to 19.30; Combat Command C's tanks turn
+# back at six; and Drake's column off at 21.58, with its chapter at 21.50, the start of the recorded 9.50 to ten.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=f"1943-02-{t}" if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "Out of Faïd Pass": [cue("swings round", "14 06:31", "g7pz", "column"), cue("comes straight down", "14 06:33", "pg86", "column"),
+                         cue("hit at once", "14 06:35", "g1ar", "firing", sound="German tank guns firing on the tanks east of the hill", take="gun-18"),
+                         cue("the first knocked out", "14 06:40", "g1ar", "firing", sound="a tank hit and burning", take="common/blast-5.m4a")],
+    "Hightower goes forward": [cue("He goes forward", "14 07:36", "h1ar", "column", sound="a company of Shermans moving off", take="engine-2"),
+                               cue("the tank destroyers", "14 07:38", "a701", "column")],
+    "The guns are shelled": [cue("German guns shell", "14 08:00:30", "garty", "firing", sound="German heavy guns shelling the howitzers", take="gun-7"),
+                             cue("begin to leave", "14 08:04", "fa17a", "column"), cue("and stops it", "14 08:16", "fa17a", "line"),
+                             cue("the guns stay", "14 08:19", "fa17a", "firing", sound="the 155 mm howitzers firing again", take="gun-6")],
+    "Lessouda cut off": [cue("ring Djebel Lessouda", "14 08:55", "g7pz", "line"),
+                         cue("are cut off", "14 09:20", "pg69", "firing", sound="German machine guns round the hill", take="mg-6")],
+    "Dive bombers": [cue("Dive bombers over", sound="Stukas rolling into their dive over the village", take="air-37"),
+                     cue("Hightower pulls his tanks back", "14 10:30", "h1ar", "retreat")],
+    "The guns pull out": [cue("does leave", "14 11:00", "fa17a", "column"), cue("orders his men back", "14 11:05", "k168", "retreat"),
+                          cue("start south-west", sound="the howitzers' tractors on the road", take="wheels-2")],
+    "The southern pincer": [cue("Schuette into the gap", "14 12:02", "sch_pz", "firing", sound="German tank guns in the gap", take="gun-19"),
+                            cue("twelve oh eight", "14 12:08", "hudel", "column"), cue("Drake's headquarters starts", "14 13:00", "hq168", "column")],
+    "Caught on the road": [cue("is on the road", "14 15:00", "fa17c", "column"),
+                           cue("dive-bombed again and again", "14 15:20", "fa17b", "rout", sound="Stukas diving on the gun column", take="air-39"),
+                           cue("Every one of its howitzers", "14 16:00", "fa17c", "rout", sound="bombs bursting among the guns", take="common/blast-6.m4a"),
+                           cue("reach Drake", "14 16:20", "strag", "column")],
+    "The pincers meet": [cue("meets the Tenth Panzer", "14 17:07", "stk1", "line"), cue("rallies at dusk", "14 18:15", "h1ar", "line")],
+    "Night on the hills": [cue("pulled back", "14 19:15", "k168", "line"), cue("Drake on Garet Hadid", "14 19:35", "eng16", "line")],
+    "The counterattack": [cue("attacks across", "15 12:41", "e21", "line", sound="Alger's Shermans moving off across the plain", take="engine-3")],
+    "Still pretty busy": [cue("Dive bombers strike", sound="Stukas diving on the column", take="air-42"),
+                          cue("tanks are fighting", "15 16:45", "e21", "firing", sound="American 75 mm tank guns", take="gun-2"),
+                          cue("withdrawal is ordered", "15 18:00", "e21", "retreat")],
+    "Out of Lessouda": [cue("breaks out", "15 22:30", "f168", "column")],
+    "The decision is yours": [cue("are under attack", sound="German guns shelling the hills", take="gun-13"),
+                              cue("withdrawal message is dropped", "16 16:30", "i168", "line")],
+    "Off the hills": [cue("Drake's column", "16 21:58", "hq168", "column"), cue("follows from Ksaïra", "16 23:40", "i168", "column")],
+    "Caught on the plain": [cue("close in", "17 07:10", "sch_pg", "firing", sound="German machine guns closing on the columns", take="mg-7"),
+                            cue("fights for about", "17 07:20", "hq168", "firing", sound="American rifles and machine guns", take="volley-24"),
+                            cue("Van Vliet is taken too", "17 08:30", "i168", "surrender")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 # Hold in place through long gaps: without this a unit creeps toward a key hours away and the time-lapse never engages.
 # A turn in place takes its last two minutes; a move of more than three hours takes its last fifteen. A unit already on the
 # move (column, charge, retreat, rout) is marching, and each leg of a march takes its real hours.
@@ -325,7 +375,7 @@ battle = dict(
     sides=dict(american=dict(name="Americans (1st Armored Division, 168th Infantry)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                german=dict(name="Germans (10th and 21st Panzer Divisions)", color="#b8322a", light="#de5d50", dark="#5c1712")),
     features=features, units=units,
-    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v, **({"speed": PACE[a]} if a in PACE else {})) for t, a, b, at, v in events],
+    events=[dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=at, view=v, **({"speed": PACE[a]} if a in PACE else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at, v in events],
     outcome={"result": "German victory",
              "losses": [["american", "14 Feb, Combat Command A (Howe's final count): 6 killed, 22 wounded, 134 missing (Blumenson: 32 wounded); 44 tanks, all but two tank destroyers, nine of the 91st's 105s and all the 155s of the 17th FA; Blumenson adds 59 half-tracks and 26 guns. The first estimate on the 16th was 62 officers and 1,536 men killed, wounded or missing. 15 Feb, Combat Command C: 46 of 52 tanks; 15 officers and 298 men of the 2nd Battalion, 1st Armored Regiment missing. 168th Infantry: about 2,200 men of its 2nd and 3rd Battalions; some 1,400 taken on 17 Feb (Anderson; Howe counts about 800 and 600)."],
                         ["german", "No German count found. The US estimate for 15 Feb alone was 13 Mark IVs, five 88 mm and ten other guns, and about 50 killed."]],

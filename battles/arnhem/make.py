@@ -413,7 +413,7 @@ at("p2b", D(17, "19:30"), state="line"); go("p2b", D(17, "21:00"), D(17, "23:30"
 lose("p2b", D(17, "17:30"), D(17, "19:30"), 50)
 # The rest of the airlanding brigade digs in round the zones; the Germans gather west of Arnhem.
 move("gp1", D(17, "19:00"), [off(P['lz_z_hq'], 300, 200)], h=90)
-appear("sp_n", D(17, "20:00"), off(DREIJENSEWEG[2], 200, 0), 270); appear("sp_t", D(17, "20:00"), (3500, -1100), 270)
+appear("sp_n", D(17, "21:30"), off(DREIJENSEWEG[2], 200, 0), 270); appear("sp_t", D(17, "21:30"), (3500, -1100), 270)
 appear("grabner", D(17, "18:00"), (6400, -1400), 180, "column")
 go("grabner", D(17, "18:10"), D(17, "18:40"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column")
 hide("grabner", D(17, "18:41"))
@@ -443,7 +443,7 @@ fire("sp_t", D(18, "07:00"), D(18, "17:00")); fire("sp_t", D(18, "20:30"), D(18,
 # Gräbner's charge over the bridge at 09:30: twelve of 22 vehicles lost in two hours
 appear("grabner", D(18, "09:20"), (6100, -3000), 20, "column")
 go("grabner", D(18, "09:21"), D(18, "09:30"), [BRIDGE_S], h=0, state="column", moving="column")
-go("grabner", D(18, "09:30"), D(18, "09:40"), [RAMP, off(RAMP, -100, 300)], h=0, state="column", moving="column")
+go("grabner", D(18, "09:30"), D(18, "09:40"), [RAMP, off(RAMP, -100, 300)], h=0, state="column", moving="charge")
 at("grabner", D(18, "09:41"), state="firing")
 fire("p2", D(18, "00:30"), D(18, "02:00")); fire("p2", D(18, "09:30"), D(18, "11:30"))
 lose("grabner", D(18, "09:35"), D(18, "11:30"), 12)
@@ -525,7 +525,7 @@ hide("weber", D(18, "06:00"))
 
 # ---- 19 September ----
 # The last attempt on the bridge: 1 Para on the river road at four, the Staffords on the Utrechtseweg at 04:45, 11 Para behind
-go("p1", D(19, "03:30"), D(19, "04:00"), [G('730779')], h=80, state="firing")
+go("p1", D(19, "04:00"), D(19, "04:30"), [G('730779')], h=80, state="firing", moving="firing")
 fire("sp_t", D(19, "04:00"), D(19, "13:59"))
 lose("p1", D(19, "04:30"), D(19, "06:00"), 61); lose("p1", D(19, "09:00"), D(19, "11:00"), -161)
 move("st1", D(19, "04:45"), tiger((3997, -1291), P['museum']), h=80, state="firing")
@@ -611,7 +611,7 @@ move("p156", D(20, "07:00"), [G('681786')], h=90, state="firing")
 move("p156", D(20, "09:30"), [G('682786')], h=90, state="line")
 lose("p156", D(20, "07:00"), D(20, "10:00"), 109)
 move("p10", D(20, "07:00"), [off(G('682786'), 200, 200)], h=90, state="firing")
-move("p10", D(20, "12:00"), [SCHOON], h=90, state="line"); lose("p10", D(20, "07:00"), D(20, "13:10"), 230)
+go("p10", D(20, "13:04"), D(20, "13:17"), [SCHOON], h=90, state="line", moving="charge"); lose("p10", D(20, "07:00"), D(20, "13:10"), 230)
 move("p156", D(20, "12:30"), [G('684793')], h=90, state="firing")
 lose("p156", D(20, "13:00"), D(20, "17:00"), 38)
 move("p156", D(20, "17:00"), [G('697787')], h=90, state="line", moving="charge")
@@ -650,14 +650,14 @@ move("pf_z", D(20, "12:00"), [off(SCHOON, 100, 400)], h=90, state="line")
 at("p2", D(21, "03:00"), state="surrender"); at("p2", D(21, "05:00"), state="surrender"); hide("p2", D(21, "06:00"))
 lose("p2", D(21, "00:00"), D(21, "05:00"), 0)
 for id in ("brinkmann", "knaust"): move(id, D(21, "05:00"), [off(RAMP, 150 if id == "knaust" else 450, 300)], h=200)
-go("knaust_pz", D(21, "10:40"), D(21, "11:25"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column"); hide("knaust_pz", D(21, "11:26"))
-hide("knaust", plus(move("knaust", D(21, "11:00"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column"), 1))
+go("knaust_pz", D(21, "05:25"), D(21, "06:10"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column"); hide("knaust_pz", D(21, "06:11"))
+hide("knaust", plus(move("knaust", D(21, "06:15"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column"), 1))
 hide("tigers", D(21, "06:00")); move("lippert1", D(21, "06:00"), [off(G('6778'), -800, -200)], h=80)
 # The Westerbouwing at nine: Worrowski with four French tanks; B Company 1 Border off the high ground, Breeseforce formed
 appear("worrowski", D(21, "08:00"), (-1700, -2050), 80, "column")
 move("pz224", D(21, "07:00"), [(-1500, -2050)], h=80)
 go("worrowski", D(21, "08:01"), D(21, "09:00"), [off(P['westerbouwing'], -300, 0)], h=80, state="firing")
-go("pz224", D(21, "08:30"), D(21, "09:00"), [off(P['westerbouwing'], -150, -50)], h=80, state="charge", moving="column")
+go("pz224", D(21, "09:00"), D(21, "09:12"), [off(P['westerbouwing'], -150, -50)], h=80, state="charge", moving="charge")
 fire("border_b", D(21, "09:00"), D(21, "09:30"), state="retreat"); lose("border_b", D(21, "09:00"), D(21, "09:30"), 60)
 lose("pz224", D(21, "09:00"), D(21, "09:40"), 3)
 move("border_b", D(21, "09:31"), [P['hemelsche'], G('693774')], h=250)
@@ -669,10 +669,10 @@ for id in ("border_a", "border_c", "border_d", "kosb", "st1", "st2", "p1", "p3",
 fire("sp_t", D(21, "14:00"), D(21, "16:00")); fire("st1", D(21, "14:00"), D(21, "15:30")); fire("st2", D(21, "14:00"), D(21, "15:30")); fire("bty1", D(21, "15:00"), D(21, "16:00"))
 lose("bty1", D(21, "15:00"), D(21, "16:00"), 25)
 # The White House at 16:30: an SS company destroyed by two bayonet charges
-go("sp_n", D(21, "16:00"), D(21, "16:30"), [off(P['dreyeroord'], 300, 350)], h=230, state="charge")
-fire("kosb", D(21, "16:30"), D(21, "17:00"), state="charge"); lose("sp_n", D(21, "16:30"), D(21, "17:00"), 100)
-go("kosb", D(21, "17:00"), D(21, "17:15"), [off(P['dreyeroord'], 0, -100)], h=0, state="line", moving="charge")
-go("sp_n", D(21, "17:00"), D(21, "17:30"), [(1500, 600)], h=200, state="line", moving="retreat")
+go("sp_n", D(21, "16:30"), D(21, "16:34"), [off(P['dreyeroord'], 300, 350)], h=230, state="charge", moving="charge")
+fire("kosb", D(21, "16:34"), D(21, "16:37"), state="charge"); lose("sp_n", D(21, "16:34"), D(21, "16:50"), 100)
+go("kosb", D(21, "16:50"), D(21, "17:05"), [off(P['dreyeroord'], 0, -100)], h=0, state="line", moving="charge")
+go("sp_n", D(21, "16:50"), D(21, "17:20"), [(1500, 600)], h=200, state="line", moving="retreat")
 move("kosb", D(21, "21:30"), [G('694787')], h=0); move("p10", D(21, "21:30"), [G('695788')], h=60)
 for id in ("border_a", "border_c"): fire(id, D(21, "19:00"), D(21, "19:45"))
 # The Poles drop on DZ-K from 17:15 under fire from the north bank; they find the ferry sunk. 72 aircraft dropped (the
@@ -681,7 +681,7 @@ for id in ("border_a", "border_c"): fire(id, D(21, "19:00"), D(21, "19:45"))
 # south over Elst after the drop (Warren; the 315th Group) [INF: the heading]. Formed by 17:50 [INF].
 drop("1st Polish Independent Parachute Brigade on DZ-K", "para", DZK, D(21, "17:15"), D(21, "17:25"), ["pol2", "pol3", "pol_hq"], 60, 72)
 for id, p, dst in (("pol2", off(DZKC, -200, 300), off(P['driel'], 400, 300)), ("pol3", off(DZKC, 400, -300), off(P['driel'], 600, -300)), ("pol_hq", off(DZKC, 0, -100), off(P['driel'], 0, 50))):
-    appear(id, D(21, "17:50"), p, 330, "column"); lose(id, D(21, "17:50"), D(21, "17:50"), 10); move(id, D(21, "18:00"), [dst], h=0, kmh=2.5)
+    appear(id, D(21, "17:30"), p, 330, "column"); lose(id, D(21, "17:30"), D(21, "17:30"), 10); move(id, D(21, "17:35"), [dst], h=0, kmh=2.5)
 move("pol2", D(21, "23:30"), [off(P['ferry_s'], 0, -250)], h=0)
 appear("ss10", D(21, "19:30"), (6250, -500), 180, "column")
 go("ss10", D(21, "19:31"), D(21, "20:15"), [RAMP, BRIDGE_S] + NIJMEGEN_RD[1:] + [SOUTH_EDGE_N], h=200, state="column"); hide("ss10", D(21, "20:16"))
@@ -689,8 +689,8 @@ go("brinkmann", D(21, "20:20"), D(21, "21:00"), [RAMP, BRIDGE_S, (6100, -3000)],
 
 # ---- 22 September: XXX Corps reaches Driel ----
 move("pol2", D(22, "04:00"), [off(P['driel'], 400, 300)], h=0)
-appear("hcr", D(22, "08:15"), (900, -7900), 340, "column")
-move("hcr", D(22, "08:16"), [off(P['driel'], 300, -300)], h=0, kmh=25)
+appear("hcr", D(22, "08:34"), (900, -7900), 340, "column")
+go("hcr", D(22, "08:35"), D(22, "08:46"), [off(P['driel'], 300, -300)], h=0)
 appear("driel_kg", D(22, "08:30"), (2400, -5000), 290, "column")
 move("driel_kg", D(22, "08:31"), [(1300, -4500)], h=290, state="firing")
 for id in ("pol2", "pol3", "pol_hq"): fire(id, D(22, "09:00"), D(22, "11:30"))
@@ -705,9 +705,9 @@ move("rdg", D(22, "19:31"), [off(P['driel'], -300, -400)], h=0, kmh=10)
 move("dcli", D(22, "19:31"), [off(P['driel'], 200, 600)], h=0)
 # The first crossing: 8 Para Company on six rubber boats and a cable from 23:00; 35 reach the perimeter
 move("pol3", D(22, "22:00"), [off(SBANK(900), 0, -300)], h=0)
-lose("pol3", D(22, "23:00"), D(23, "04:00"), 52)
-appear("pol_n", D(23, "02:00"), off(NBANK(900), 0, 60), 0)
-move("pol_n", D(23, "04:00"), [off(FLATS, 0, 80), off(CHURCH, -150, 250)], h=0)
+lose("pol3", D(22, "23:00"), D(23, "00:30"), 52)
+appear("pol_n", D(23, "00:30"), off(NBANK(900), 0, 60), 0)
+move("pol_n", D(23, "00:40"), [off(FLATS, 0, 80), off(CHURCH, -150, 250)], h=0)
 move("pol3", D(23, "04:30"), [off(P['driel'], 600, -300)], h=0)
 
 # ---- 23 and 24 September: the siege ----
@@ -723,7 +723,7 @@ appear("pol1", D(24, "17:30"), (-100, -7900), 0, "column"); move("pol1", D(24, "
 move("pol3", D(23, "23:00"), [off(SBANK(900), 0, -250)], h=0); move("pol_hq", D(23, "23:00"), [off(SBANK(900), 300, -250)], h=0)
 lose("pol3", D(24, "03:00"), D(24, "05:05"), 95); lose("pol_hq", D(24, "03:00"), D(24, "05:05"), 58); lose("pol_n", D(24, "03:00"), D(24, "05:05"), -153)
 move("pol_n", D(24, "02:30"), [off(FLATS, 0, 120)], h=0)
-move("pol_n", D(24, "10:00"), [off(SCHOON, 250, 150)], h=90)
+move("pol_n", D(24, "05:10"), [off(SCHOON, 250, 150)], h=90)
 move("pol3", D(24, "06:00"), [off(P['driel'], 600, -300)], h=0); move("pol_hq", D(24, "06:00"), [off(P['driel'], 0, 50)], h=0)
 move("pf_z", D(24, "11:00"), [off(HART, 150, 150)], h=60)
 strike("Typhoons over the woods west of the perimeter", (-700, -1300), D(24, "14:15"), D(24, "14:35"), 700, 90, "Typhoon")
@@ -736,18 +736,18 @@ move("dorsets", D(24, "19:31"), [off(SBANK(-150), 0, -100)], h=0)
 # ---- 25 September: the Dorsets, the Tigers, Berlin ----
 hide("dorsets", D(25, "01:00"))
 appear("dorsets", D(25, "01:30"), LANDING_D, 0, "firing")
-lose("dorsets", D(25, "02:00"), D(25, "08:00"), 240)
+lose("dorsets", D(25, "02:00"), D(25, "03:00"), 240)
 fire("worrowski", D(25, "02:00"), D(25, "08:00"))
-move("dorsets", D(25, "08:00"), [P['hemelsche'], off(G('693774'), -100, 100)], h=270)
+move("dorsets", D(25, "03:00"), [P['hemelsche'], off(G('693774'), -100, 100)], h=270)
 strike("Typhoons", (-900, -900), D(25, "09:45"), D(25, "10:05"), 700, 90, "Typhoon")
 appear("tigers", D(25, "09:30"), (2300, -1450), 250, "column")
-go("tigers", D(25, "09:31"), D(25, "10:00"), [off(CHURCH, 450, 100)], h=250, state="charge")
-go("sp_t", D(25, "09:40"), D(25, "10:10"), [off(CHURCH, 600, 250)], h=250, state="charge")
+go("tigers", D(25, "10:00"), D(25, "10:06"), [off(CHURCH, 450, 100)], h=250, state="charge", moving="charge")
+go("sp_t", D(25, "10:02"), D(25, "10:12"), [off(CHURCH, 600, 250)], h=250, state="charge", moving="charge")
 fire("bty1", D(25, "10:00"), D(25, "10:30"), state="line"); fire("bty2", D(25, "10:00"), D(25, "10:30"), state="line")
 lose("bty1", D(25, "10:00"), D(25, "10:30"), 35); lose("bty2", D(25, "10:00"), D(25, "10:30"), 40)
 lose("sp_t", D(25, "10:00"), D(25, "11:00"), 120)
 go("tigers", D(25, "10:30"), D(25, "11:00"), [(2000, -1500)], h=80, state="line", moving="retreat")
-go("sp_t", D(25, "10:40"), D(25, "11:15"), [(2500, -1650)], h=260, state="line", moving="retreat")
+go("sp_t", D(25, "10:16"), D(25, "10:50"), [(2500, -1650)], h=260, state="line", moving="retreat")
 fire("st1", D(25, "12:15"), D(25, "13:00")); fire("st2", D(25, "12:15"), D(25, "13:00"))
 strike("Typhoons", (-600, -1500), D(25, "12:00"), D(25, "12:20"), 700, 90, "Typhoon"); strike("Typhoons", (2300, -1300), D(25, "14:15"), D(25, "14:35"), 700, 270, "Typhoon")
 strike("Typhoons", (1500, 500), D(25, "17:30"), D(25, "17:50"), 700, 180, "Typhoon"); strike("Typhoons", (-800, -500), D(25, "18:50"), D(25, "19:10"), 700, 90, "Typhoon")
@@ -925,7 +925,92 @@ NARRATION = {
     "The last boats": "Half past five, before first light. The ferrying ends. About three hundred men are left on the north bank, and the last swim for it. Of about ten thousand six hundred who fought north of the river, two thousand three hundred and ninety-eight came out. The division came for the road bridge over the Rhine. It has gone back across the river without it.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
-events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {})) for t, a, b, at_, v, s, w in CHAPTERS]
+# Cues (ADR-0038): words of a chapter's line tied to a moment of the battle, a sound, or both, in the order they are
+# spoken. `at` is the words; the cue's moment is the first of them. `t` ("DD HH:MM[:SS]", September) is the time of the
+# action they name, a key of `unit` above: while the line is read, the clock follows the voice to it. `sound` says what
+# is heard, and `take` is the library take that stands in for it until Dave auditions it; a sound with no take is on the
+# search list. The first chapter's line is read while the clock waits at 12:30, so its cue has a sound and no time.
+# To keep the map to the narrator, reconstructed hours were moved (sources, "Placed by inference"): Spindler's two halves
+# appear at 21:30 on the 17th; the 1st Battalion goes in on the 19th from 4:00 to 4:30; 10 Para rushes in from 1:04 to
+# 1:17 on the 20th; on the 21st Knaust's tanks cross southward at 5:25 and his infantry at 6:15, the French tanks charge
+# from 9:00 to 9:12, the SS company charges the White House from 4:30 to 4:34 and the KOSB's charges come at 4:37, and
+# the Poles form at 5:30 and march at 5:35; the Household Cavalry's cars arrive at 8:46 on the 22nd; the first Poles are
+# over at 0:30 on the 23rd and go into the perimeter at 5:10 on the 24th; on the 25th the Dorsets' losses fall by 3:00
+# and their 75 reach the perimeter about 3:20, and the Tigers and the battle groups attack from 10:00 and are broken up
+# at 10:16. Gräbner's column crosses the bridge as a charge.
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(D(int(t[:2]), t[3:]))) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take else None)
+    return {k: v for k, v in c.items() if v is not None}
+CUES = {
+    "The pathfinders": [cue("The pathfinders jump", sound="the pathfinders' Stirlings overhead", take="transport-9")],
+    "The gliders": [cue("the gliders come down", "17 13:01", sound="the tugs overhead as the gliders cast off", take="transport-11"),
+                    cue("The First Border is down", "17 13:15"),
+                    cue("under light flak and small-arms fire", sound="light flak and German small-arms fire over the zone", take="mg-7")],
+    "1st Parachute Brigade": [cue("The First Parachute Brigade jumps", "17 13:51", sound="C-47s over the drop zone", take="transport-5")],
+    "Three roads to Arnhem": [cue("The battalions march", "17 15:02", "p3", "column"), cue("Frost's Second takes the river road", "17 15:10", "p2", "column"),
+                              cue("Dobie's First", "17 15:41", "p1", "column")],
+    "Krafft's line": [cue("holds a blocking line", "17 16:01", "krafft", "firing"), cue("outposts stop the reconnaissance jeeps", "17 16:05", "recce", "firing"),
+                      cue("meets infantry along the railway", "17 16:10", "p1", "firing", sound="German rifles and machine guns along the railway", take="mg-8")],
+    "Frost at the bridge": [cue("A Company takes the north end", "17 20:00", "p2", "line"),
+                            cue("An attempt on the south end", "17 20:46", "p2", "firing", sound="a German machine gun in the pill-box and an armoured car firing", take="mg-14"),
+                            cue("a second blocking line is forming", "17 21:31", "sp_t", "line")],
+    "Toward the town": [cue("fights its way into Arnhem", "18 07:02", "p3", "firing", sound="Brens and rifles in the streets", take="mg-1")],
+    "Gräbner's charge": [cue("charge north over the bridge", "18 09:32", "grabner", "charge", sound="armoured cars and half-tracks at speed on the bridge"),
+                         cue("into Frost's men", "18 09:36", "p2", "firing", sound="the 6-pounders and PIATs at the ramp", take="gun-1")],
+    "Ginkel Heath": [cue("jumps on Ginkel Heath", "18 15:10", sound="C-47s over the heath", take="transport-16"),
+                     cue("under fire", "18 15:11", "helle", "firing", sound="German machine guns firing up at the jump", take="mg-6"),
+                     cue("gliders come down", "18 15:20", sound="the glider tugs overhead", take="transport-10")],
+    "The Staffords and 11 Para": [cue("have come up behind the First Battalion", "18 20:00", "st1", "line")],
+    "The last attempt": [cue("goes in along the river road", "19 04:20", "p1", "firing", sound="Brens and rifles on the river road", take="mg-2"),
+                         cue("attacked by tanks", sound="German tank guns firing", take="gun-14"),
+                         cue("orders his remnant back", "19 07:30", "p3", "retreat")],
+    "The Dreijenseweg": [cue("attacks Spindler's blocking line", "19 08:31", "p156", "firing", sound="the battalion's rifles and Brens", take="volley-20"),
+                         cue("Self-propelled guns and armoured cars halt it", "19 08:40", "sp_n", "firing", sound="German self-propelled guns firing", take="gun-19")],
+    "The Museum": [cue("Tanks have been against the Staffords", sound="German tank guns in the streets", take="gun-18"),
+                   cue("the battalion is split", "19 11:00", "st1", "retreat")],
+    "The Polish gliders": [cue("thirty land", "19 14:02", sound="the glider tugs overhead", take="transport-8"),
+                           cue("greeted by very heavy flak", sound="heavy flak bursting over the zone", take="heavy-5"),
+                           cue("land into the fight", "19 14:08", "kosb", "firing", sound="rifles round the zone", take="volley-18"),
+                           cue("is pulling back", "19 14:12", "p10", "retreat")],
+    "Back over the railway": [cue("fall on a zone the Germans hold", "19 16:30", sound="Dakotas and Stirlings low over the zone", take="transport-14"),
+                              cue("are shot down", sound="flak bursting round the transports", take="heavy-6"),
+                              cue("By night", "19 19:30", "p1", "line")],
+    "The perimeter forms": [cue("Mortar fire over the whole area", sound="German mortar bombs bursting", take="heavy-1"),
+                            cue("Nebelwerfers every forty-five minutes", sound="a Nebelwerfer salvo", take="heavy-10"),
+                            cue("The Scottish Borderers hold the north face", "20 09:01", "kosb", "firing")],
+    "Hackett's hollow": [cue("rush into the perimeter", "20 13:11", "p10", "charge", sound="German machine guns across the crossroads", take="mg-7"),
+                         cue("is encircled in a hollow", "20 13:20", "p156", "firing")],
+    "Frost wounded": [cue("the Germans are levelling the buildings", "20 15:46", "brinkmann", "firing", sound="German guns firing into the houses at the bridge", take="gun-13")],
+    "The bridge falls": [cue("are rounded up", "21 05:00", "p2", "surrender"),
+                         cue("German armour crosses the bridge", "21 05:32", "knaust_pz", "column", sound="German tanks crossing the bridge")],
+    "The Westerbouwing": [cue("attacks the First Border", "21 09:02", "pz224", "charge", sound="the captured French tanks' guns", take="gun-18"),
+                          cue("Three tanks are destroyed", "21 09:20", "pz224", "charge", sound="the Border's 6-pounder and PIATs", take="gun-1"),
+                          cue("forced off the heights", "21 09:30", "border_b", "retreat"),
+                          cue("a medium regiment fires", sound="the 64th Medium Regiment's guns firing from across the river", take="gun-26")],
+    "The White House": [cue("attacks the Scottish Borderers", "21 16:31", "sp_n", "charge", sound="SS machine guns at the White House", take="mg-14"),
+                        cue("is destroyed by two bayonet charges", "21 16:37", "kosb", "charge", sound="two bayonet charges, men shouting")],
+    "The Poles at Driel": [cue("drops south of the river", "21 17:16", sound="C-47s over the drop zone, under fire", take="transport-17"),
+                           cue("They make for Driel", "21 17:36", "pol2", "column")],
+    "XXX Corps at Driel": [cue("reaches the Poles at Driel", "22 08:46", "hcr", "line", sound="armoured cars on the road"),
+                           cue("The Germans attack Driel", "22 09:01", "driel_kg", "firing", sound="German machine guns against Driel", take="mg-8"),
+                           cue("is shelled from first light", sound="shells bursting in the perimeter", take="heavy-2"),
+                           cue("with tanks", sound="Shermans of the 4th/7th Dragoon Guards on the road", take="engine-2")],
+    "Six rubber boats": [cue("fifty-two are over", "23 00:31", "pol_n", "line"), cue("Thirty-five reach the perimeter", "23 00:50", "pol_n", "line")],
+    "153 men": [cue("under mortar fire", sound="German mortar bombs bursting by the river", take="heavy-8"),
+                cue("reach the north bank", "24 05:05", "pol_n", "line"), cue("go into the eastern face", "24 05:11", "pol_n", "column")],
+    "The Dorsets": [cue("cross in assault boats", "25 01:30", "dorsets", "firing"),
+                    cue("The Germans hold it", sound="German machine guns on the bank", take="mg-6"),
+                    cue("reach the perimeter", "25 03:22", "dorsets", "line")],
+    "Tigers at the church": [cue("the worst mortaring yet", sound="the worst mortaring yet", take="heavy-9"),
+                             cue("Three Tigers overrun", "25 10:03", "tigers", "charge", sound="the Tigers' guns firing on the howitzers", take="gun-15"),
+                             cue("break into the gun area", "25 10:08", "sp_t", "charge"),
+                             cue("broken up by the medium guns", "25 10:17", "sp_t", "retreat", sound="the medium guns' shells bursting among them", take="heavy-7")],
+    "Operation Berlin": [cue("the Scottish Borderers first", "25 21:46", "kosb", "column"),
+                         cue("Thirty Corps's guns fire", "25 22:01", sound="XXX Corps's guns firing round the perimeter", take="gun-27"),
+                         cue("engineers in storm boats", sound="the storm boats' outboard motors on the river")],
+}
+assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
+events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]
 for e in events:  # without `when` the card speaks the nearest hour (app.js chapterWhen), so it must be near the frame's clock
     s = sec(e["t"]) % 86400; hh = [n % 12 or 12 for n in (int(s // 3600), int(s // 3600) + 1)]; num = re.search(r"\d+", e.get("when", ""))
     assert not num or int(num[0]) in hh, (e["t"], e["when"], "the card's hour is not the frame's")

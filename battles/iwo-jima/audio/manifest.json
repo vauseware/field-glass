@@ -13,6 +13,12 @@
     14.95,
     19.15,
     22.34
+   ],
+   "cues": [
+    {
+     "at": "the ships open the heaviest bombardment",
+     "s": 4.57
+    }
    ]
   },
   {
@@ -24,6 +30,20 @@
     7.7,
     12.44,
     14.35
+   ],
+   "cues": [
+    {
+     "at": "Bombers",
+     "s": 1.3
+    },
+    {
+     "at": "Marine Corsairs strafing low",
+     "s": 4.4
+    },
+    {
+     "at": "under a rolling barrage",
+     "s": 10.56
+    }
    ]
   },
   {
@@ -35,6 +55,16 @@
     5.05,
     9.38,
     12.75
+   ],
+   "cues": [
+    {
+     "at": "the Twenty-eighth Marines",
+     "s": 8
+    },
+    {
+     "at": "six thousand Marines are ashore",
+     "s": 13.87
+    }
    ]
   },
   {
@@ -45,6 +75,16 @@
     5.09,
     8.94,
     13.23
+   ],
+   "cues": [
+    {
+     "at": "the guns on the heights open together",
+     "s": 2.96
+    },
+    {
+     "at": "The garrisons fire from their caves",
+     "s": 13.2
+    }
    ]
   },
   {
@@ -55,6 +95,16 @@
     1.94,
     9.44,
     13.75
+   ],
+   "cues": [
+    {
+     "at": "reach the western shore",
+     "s": 5.22
+    },
+    {
+     "at": "spring to life",
+     "s": 12.26
+    }
    ]
   },
   {
@@ -65,6 +115,20 @@
     1.38,
     5.98,
     12.19
+   ],
+   "cues": [
+    {
+     "at": "reach the edges of the first airfield",
+     "s": 3.63
+    },
+    {
+     "at": "claws several hundred yards",
+     "s": 6.84
+    },
+    {
+     "at": "fighting up the cliffs",
+     "s": 14.43
+    }
    ]
   },
   {
@@ -74,6 +138,16 @@
     0,
     1.61,
     5.41
+   ],
+   "cues": [
+    {
+     "at": "all ashore",
+     "s": 7.24
+    },
+    {
+     "at": "goes into the line",
+     "s": 8.34
+    }
    ]
   },
   {
@@ -84,6 +158,24 @@
     1.1,
     9,
     10.56
+   ],
+   "cues": [
+    {
+     "at": "Twenty-sixth Marines",
+     "s": 3.91
+    },
+    {
+     "at": "two battalions of the Twenty-fourth",
+     "s": 6.71
+    },
+    {
+     "at": "artillery follows",
+     "s": 9.29
+    },
+    {
+     "at": "Batteries are in place",
+     "s": 10.55
+    }
    ]
   },
   {
@@ -95,6 +187,20 @@
     6.55,
     12.77,
     17.51
+   ],
+   "cues": [
+    {
+     "at": "gains about a hundred",
+     "s": 8.52
+    },
+    {
+     "at": "pulls back to tie in",
+     "s": 10.56
+    },
+    {
+     "at": "reaches the top of the Quarry",
+     "s": 14.26
+    }
    ]
   },
   {
@@ -107,6 +213,16 @@
     7.46,
     10.75,
     18.75
+   ],
+   "cues": [
+    {
+     "at": "the shells and mortars fall",
+     "s": 8.05
+    },
+    {
+     "at": "riflemen of the Twenty-eighth kill them all",
+     "s": 16.32
+    }
    ]
   },
   {
@@ -121,6 +237,16 @@
     19.6,
     22.6,
     24.91
+   ],
+   "cues": [
+    {
+     "at": "attacks Suribachi",
+     "s": 4.9
+    },
+    {
+     "at": "forward at eleven",
+     "s": 10.37
+    }
    ]
   },
   {
@@ -131,6 +257,28 @@
     6.95,
     9.38,
     14.49
+   ],
+   "cues": [
+    {
+     "at": "advances eight hundred yards",
+     "s": 1.9
+    },
+    {
+     "at": "crosses the airfield",
+     "s": 7.87
+    },
+    {
+     "at": "breaks through along the cliffs",
+     "s": 11.63
+    },
+    {
+     "at": "American air strike",
+     "s": 16.43
+    },
+    {
+     "at": "ship's salvos",
+     "s": 19.32
+    }
    ]
   },
   {
@@ -142,6 +290,24 @@
     3.39,
     9.43,
     18.13
+   ],
+   "cues": [
+    {
+     "at": "air strikes",
+     "s": 3.62
+    },
+    {
+     "at": "artillery",
+     "s": 4.89
+    },
+    {
+     "at": "attacks three battalions abreast",
+     "s": 6.12
+    },
+    {
+     "at": "with seven tanks",
+     "s": 7.94
+    }
    ]
   },
   {
@@ -151,6 +317,12 @@
     0,
     1.52,
     7.39
+   ],
+   "cues": [
+    {
+     "at": "lands through the afternoon",
+     "s": 7.62
+    }
    ]
   },
   {
@@ -161,6 +333,20 @@
     4.55,
     7.9,
     12.26
+   ],
+   "cues": [
+    {
+     "at": "try to slip through",
+     "s": 2.07
+    },
+    {
+     "at": "Mortar men kill",
+     "s": 4.48
+    },
+    {
+     "at": "rifle company kills",
+     "s": 7.91
+    }
    ]
   },
   {
@@ -171,6 +357,16 @@
     3.35,
     7.21,
     12.6
+   ],
+   "cues": [
+    {
+     "at": "reaches the shoulder of Suribachi",
+     "s": 4
+    },
+    {
+     "at": "the mountain is surrounded",
+     "s": 14.12
+    }
    ]
   },
   {
@@ -182,6 +378,16 @@
     2.44,
     7,
     11.01
+   ],
+   "cues": [
+    {
+     "at": "assembles forty men",
+     "s": 3.7
+    },
+    {
+     "at": "They climb warily",
+     "s": 10.58
+    }
    ]
   },
   {
@@ -192,6 +398,24 @@
     1.55,
     3.96,
     7.77
+   ],
+   "cues": [
+    {
+     "at": "go up on the summit",
+     "s": 2.65
+    },
+    {
+     "at": "Cheers carry across the island",
+     "s": 4.15
+    },
+    {
+     "at": "ships sound their whistles",
+     "s": 6.01
+    },
+    {
+     "at": "in a firefight",
+     "s": 10.63
+    }
    ]
   },
   {
