@@ -206,7 +206,7 @@ def add(req):
 
 # ---------- a cue's take or sound, in make.py ----------
 
-FIELDS = {'sound': 4, 'take': 5}  # where cue(at_, t, unit, state, sound, take) takes each one by position
+FIELDS = {'sound': 4, 'take': 5, 'shift': 6}  # where cue(at_, t, unit, state, sound, take, shift) takes each one by position
 
 
 def cue_calls(src):
@@ -241,6 +241,8 @@ def forms(field, value):
         return ['None']
     if field == 'sound':
         return [json.dumps(value, ensure_ascii=False)]
+    if field == 'shift':
+        return [repr(value)]
     d, stem = value[:-4].split('/')
     return [json.dumps(x) for x in (stem, '%s/%s' % (d, stem), value)]
 
@@ -257,7 +259,7 @@ def cue(req):
         die('no such battle: ' + battle)
     done = []
     for e in req['edits']:
-        src = open(mk, 'rb').read()
+        src = src0 = open(mk, 'rb').read()
         was = open(bj, 'rb').read()
         old = json.loads(was)
         i, k, set_ = e['chapter'], e['k'], e['set']
@@ -270,6 +272,8 @@ def cue(req):
         for f, v in set_.items():
             if f not in FIELDS:
                 die('a cue\'s %s is not the studio\'s to change' % f)
+            if f == 'shift' and v is not None and not (isinstance(v, (int, float)) and v != 0 and abs(v) <= 5):
+                die('a shift is seconds, at most 5 either way, and never 0')
             if f == 'take' and v is not None and not re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]+\.m4a', v):
                 die('a take is "<era or common>/<file>.m4a", not %r' % v)
         want = copy.deepcopy(old)
@@ -281,6 +285,8 @@ def cue(req):
         if want == old:
             done.append(target['at'])
             continue
+        if 'shift' in set_:
+            src = with_shift(src)  # the helper learns the argument the first time a battle needs it
         all_calls = cue_calls(src)
         idxs = [n for n, c in enumerate(all_calls) if c.args[0].value == e['at']]
         # Which call, and which spelling of the take its helper wants, is settled by trying: the one that changes
@@ -299,7 +305,7 @@ def cue(req):
             if ok and json.load(open(bj, encoding='utf-8')) == want:
                 break
             why = err.strip().split('\n')[-1] if not ok else 'no spelling of the change gave the battle.json asked for'
-            open(mk, 'wb').write(src)
+            open(mk, 'wb').write(src0)
             open(bj, 'wb').write(was)
         else:
             die('%s "%s": %s. Change it in make.py by hand.' % (battle, e['at'], why))
@@ -324,6 +330,25 @@ def widen(src, battle):
                         lit = 'None if not take else take if take.endswith(".m4a") else (take if "/" in take else "%s/" + take) + ".m4a"' % era
                         return src[:a] + lit.encode() + src[b:]
     return None
+
+
+def with_shift(src):
+    """make.py with a `shift` argument on its cue() helper, passed into the cue; `src` itself when it has one."""
+    for fn in ast.walk(ast.parse(src)):
+        if isinstance(fn, ast.FunctionDef) and fn.name == 'cue':
+            if any(a.arg == 'shift' for a in fn.args.args):
+                return src
+            d = next((n for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'dict'), None)
+            last = fn.args.args[-1]
+            if d is None or last.arg != 'take':
+                die('this make.py has a cue() helper the studio does not know: add shift to it by hand')
+            off = offsets(src)
+            end = off(d.end_lineno, d.end_col_offset) - 1
+            src = src[:end] + b', shift=shift' + src[end:]  # the later edit first, so the earlier offset holds
+            dflt = fn.args.defaults[-1]
+            at = off(dflt.end_lineno, dflt.end_col_offset)
+            return src[:at] + b', shift=None' + src[at:]
+    die('this make.py has no cue() helper')
 
 
 def product(*lists):

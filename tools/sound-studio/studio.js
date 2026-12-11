@@ -70,7 +70,7 @@ function derive() {
     const row = { id: `${e.id}|${i}|${c.at}`, bi, battle: e, era: ERAS[e.war], i, k, c, ev, take: c.take ? D.byKey.get(c.take) ?? null : null };
     row.s = D.spoken[bi]?.chapters?.[i]?.cues?.[k]?.at === c.at ? D.spoken[bi].chapters[i].cues[k].s : null;
     const rec = D.state.cues[row.id];
-    row.status = !c.take ? 'gap' : !row.take ? 'missing' : row.take.m.parked ? 'parked' : rec?.final === c.take && sameTrim(rec.trim, row.take.m.trim) ? 'final' : rec?.final ? 'lapsed' : 'open';
+    row.status = !c.take ? 'gap' : !row.take ? 'missing' : row.take.m.parked ? 'parked' : rec?.final === c.take && sameTrim(rec.trim, row.take.m.trim) && (rec.shift ?? 0) === (c.shift ?? 0) ? 'final' : rec?.final ? 'lapsed' : 'open';
     row.text = [e.name, ev.title, c.at, c.sound, c.take, row.take?.what].join(' ').toLowerCase();
     if (row.take) row.take.cues.push(row);
     D.cues.push(row);
@@ -110,6 +110,26 @@ let edHost = null;
 // The sound on the bench: a clip being cut, else a take being tried, else the cue's own take (or the take picked on Background).
 const subject = () => S.clip ?? S.cand ?? (S.tab === 'background' ? S.take : S.cue?.take) ?? null;
 
+// ---------- a scripted sound's place against its words (ADR-0039) ----------
+
+// The shift on the bench: the cue's own until a nudge, then the nudged one, saved a moment after the last nudge.
+const N = { id: null, v: 0, timer: null };
+const shiftOf = r => (N.id === r.id ? N.v : r.c.shift ?? 0);
+function nudge(d, abs = false) {
+  const r = S.cue; if (!r?.take) return toast('A sound with no take has nothing to move', true);
+  const v = Math.max(-5, Math.min(5, +((abs ? 0 : shiftOf(r)) + d).toFixed(2)));
+  N.id = r.id; N.v = v; clearTimeout(N.timer); N.timer = setTimeout(saveShift, 1500);
+  const el = $('#shift-val'); if (el) { el.textContent = shiftText(v); el.className = 'val pending'; }
+  if (r.s != null) inContext();
+}
+const shiftText = v => (v === 0 ? 'on its words' : `${Math.abs(v).toFixed(2)} s ${v > 0 ? 'after' : 'before'} its words`);
+async function saveShift() {
+  clearTimeout(N.timer);
+  const r = D.cues.find(x => x.id === N.id), v = N.v; N.id = null;
+  if (!r || v === (r.c.shift ?? 0)) return;
+  await editCues('Move the sound', [[r, { shift: v || null }]]);
+}
+
 // ---------- quick listening ----------
 
 let quick = null;
@@ -134,10 +154,10 @@ async function inContext() {
   let buf = W, off = a ?? 0, len = isTake ? W.dur : mk.out - mk.in, gain = LAYERS.script;
   if (a == null) { buf = await decode(sub.src); off = mk.in; len = mk.out - mk.in; }
   if (buf !== W || !isTake) { const l = await lufs(buf, off, off + len); gain += l != null && Number.isFinite(l) ? Math.min(30, -18 - l) : 0; }
-  const lead = Math.min(row.s, 3.5), t0 = ac.currentTime + 0.05;
-  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, row.s - lead, lead + len + 2.5);
+  const at = Math.max(0, row.s + shiftOf(row)), lead = Math.min(Math.min(row.s, at), 3.5), t0 = ac.currentTime + 0.05, from = Math.min(row.s, at) - lead; // the take comes in `shift` seconds from its words
+  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, from, at - from + len + 2.5);
   const s = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(); s.buffer = buf.buf; g.gain.value = 10 ** (gain / 20);
-  lp.type = 'lowpass'; lp.frequency.value = 5000; s.connect(g); g.connect(lp); lp.connect(ac.destination); s.start(t0 + lead, off, len);
+  lp.type = 'lowpass'; lp.frequency.value = 5000; s.connect(g); g.connect(lp); lp.connect(ac.destination); s.start(t0 + at - from, off, len);
   quick = { nodes: [n, s] };
 }
 function listenSubject() {
@@ -201,6 +221,7 @@ function cueChips(r) {
   else if (r.status === 'missing') out.push(chip('bad', 'missing', `${r.c.take} is not in the library`));
   else if (r.status === 'parked') out.push(chip('bad', 'rejected take', r.take.m.parked));
   else if (r.status === 'lapsed') out.push(chip('warn', 'changed', 'the take changed after you marked this final'));
+  if (r.c.shift) out.push(chip('info', `${r.c.shift > 0 ? '+' : '−'}${Math.abs(r.c.shift).toFixed(2)} s`, r.c.shift > 0 ? 'sounds after its words' : 'sounds before its words'));
   if (D.state.cues[r.id]?.note) out.push(chip('info', 'note', D.state.cues[r.id].note));
   if (r.take) out.push(...takeChips(r.take, true));
   return out;
@@ -265,7 +286,7 @@ function renderList() {
   if (!n) listEl.append(h('p', { class: 'muted', style: 'padding: 12px', text: S.tab === 'gaps' || S.filter === 'gaps' ? 'No gaps here.' : 'Nothing matches.' }));
 }
 const mark = (el, on) => { el?.classList.toggle('cur', on); if (on) el?.scrollIntoView({ block: 'nearest' }); };
-function pickCue(r) { hush(); mark(S.cue?.row, false); S.cue = r; S.cand = S.clip = null; S.rejecting = false; mark(r.row, true); S.search.q = ''; S.search.results = []; if (!r.take && S.swap === 'library') S.swap = 'library'; renderBench(); }
+function pickCue(r) { if (N.id && N.id !== r.id) saveShift(); hush(); mark(S.cue?.row, false); S.cue = r; S.cand = S.clip = null; S.rejecting = false; mark(r.row, true); S.search.q = ''; S.search.results = []; if (!r.take && S.swap === 'library') S.swap = 'library'; renderBench(); }
 function pickTake(it) { hush(); mark(S.take?.row, false); S.take = it; S.cand = S.clip = null; S.rejecting = false; mark(it.row, true); renderBench(); }
 
 // ---------- the bench ----------
@@ -299,7 +320,11 @@ function cueHead(r) {
   return h('div', { class: 'head' }, h('div', {},
     h('div', { class: 'path', text: `${r.battle.name} · chapter ${r.i + 1}, ${r.ev.title} · cue ${r.k + 1}${r.s != null ? ` · ${r.s.toFixed(1)} s into the line` : ''}` }),
     h('p', { class: 'line' }, at < 0 ? line : [line.slice(0, at), h('mark', { text: r.c.at }), line.slice(at + r.c.at.length)]),
-    h('div', { class: 'row' }, h('label', { text: 'Heard' }), sound, h('span', { class: 'chips' }, cueChips(r).slice(0, 2)))),
+    h('div', { class: 'row' }, h('label', { text: 'Heard' }), sound, h('span', { class: 'chips' }, cueChips(r).slice(0, 2))),
+    r.take ? h('div', { class: 'row', title: 'Move the sound against the narrator: it plays again under the line after each nudge, and saves itself. The clock still follows the words.' }, h('label', { text: 'Timing' }),
+      h('div', { class: 'seg' }, [[-0.5, '◀◀ 0.5'], [-0.1, '◀ 0.1']].map(([d, t]) => h('button', { text: t, title: d === -0.1 ? ', (comma): earlier' : 'Shift + comma', onclick: () => nudge(d) })),
+        [[0.1, '0.1 ▶'], [0.5, '0.5 ▶▶']].map(([d, t]) => h('button', { text: t, title: d === 0.1 ? '. (full stop): later' : 'Shift + full stop', onclick: () => nudge(d) }))),
+      h('span', { id: 'shift-val', class: 'val', text: shiftText(shiftOf(r)) }), shiftOf(r) ? h('button', { class: 'small', text: 'Back on its words', onclick: () => nudge(0, true) }) : null) : null),
     h('div', { class: 'row' },
       h('button', { class: r.status === 'final' ? 'on' : 'primary', text: r.status === 'final' ? '✓ Final' : 'Mark final', title: 'F: final, and on to the next one', disabled: !r.take || !!r.take.m.parked, onclick: () => setFinal(r, r.status !== 'final') }),
       rec?.at ? h('span', { class: 'muted', text: `${r.status === 'final' ? 'since' : 'was final'} ${rec.at.slice(0, 10)}` }) : null));
@@ -360,7 +385,7 @@ async function editCues(label, pairs) { // pairs: [[row, { take?, sound? }]]
 }
 async function setFinal(r, on, next = false) {
   if (on && (!r.take || r.take.m.parked)) return toast('A sound with no take, or a rejected one, cannot be final', true);
-  const rec = { ...D.state.cues[r.id] }; if (on) Object.assign(rec, { final: r.c.take, trim: r.take.m.trim, at: new Date().toISOString() }); else { delete rec.final; delete rec.trim; }
+  const rec = { ...D.state.cues[r.id] }; if (on) { Object.assign(rec, { final: r.c.take, trim: r.take.m.trim, at: new Date().toISOString() }); if (r.c.shift) rec.shift = r.c.shift; else delete rec.shift; } else { delete rec.final; delete rec.trim; delete rec.shift; }
   try { await call('state', { kind: 'cues', key: r.id, value: Object.keys(rec).length ? rec : null }); } catch (e) { return toast(e.message, true); }
   D.state.cues[r.id] = rec; r.status = on ? 'final' : 'open';
   overall(); renderBattles(); r.row?.querySelector('.chips')?.replaceWith(r.row._chips());
@@ -377,7 +402,7 @@ async function reject(it, reason, clearCues) {
   const cues = it.cues.filter(c => c.c.take);
   S.rejecting = false;
   if (!await act(`Reject ${it.key}`, () => call('park', { key: it.key, reason }))) return;
-  if (clearCues) await editCues('Send its cues to the gap list', cues.map(r => [r, { take: null }]));
+  if (clearCues) await editCues('Send its cues to the gap list', cues.map(r => [r, { take: null, ...(r.c.shift ? { shift: null } : {}) }]));
   await refresh({ lib: true });
   if (S.tab === 'background') step(1, x => x.status === 'open');
 }
@@ -429,7 +454,7 @@ function swapBox(row) {
   const body = S.swap === 'library' ? libraryPane(row) : S.swap === 'clips' ? clipsPane() : S.swap === 'search' ? searchPane() : synthPane();
   return h('div', { id: 'swap', class: 'box' }, h('div', { class: 'row tabs' }, h('b', { text: row?.take ? 'Change it for' : 'Find a sound' }),
     h('div', { class: 'seg' }, tabs.map(([v, t]) => h('button', { class: S.swap === v ? 'on' : '', text: t, onclick: () => { S.swap = v; renderBench(); } }))),
-    row?.take ? h('button', { class: 'small', text: 'No take: send to the gap list', onclick: () => editCues('Clear the take', [[row, { take: null }]]) }) : null), body);
+    row?.take ? h('button', { class: 'small', text: 'No take: send to the gap list', onclick: () => editCues('Clear the take', [[row, { take: null, ...(row.c.shift ? { shift: null } : {}) }]]) }) : null), body);
 }
 const P = { libQ: '', libCue: null, clipQ: '', clipAll: false };
 function libraryPane(row) {
@@ -598,6 +623,7 @@ function step(d, want = () => true) {
 const HELP = [
   ['↑ ↓', 'previous or next in the list'], ['N', 'next one that still needs work'], ['Enter', 'play the sound under the narrator’s line (Scripted)'], ['Space', 'play or stop the sound alone'],
   ['F', 'mark the scripted sound final, and go to the next not final'], ['K', 'keep the take, and go to the next not heard (Background)'], ['X', 'reject the take: it leaves play, its file stays'],
+  [', .', 'move the scripted sound 0.1 s earlier or later against the narrator (Shift: 0.5 s)'],
   ['[ ]', 'step through the takes in the swap list, playing each'], ['U', 'use the take on the bench for this cue'], ['Esc', 'back to the cue’s own take'], ['V', 'listen for voices with whisper'],
   ['H', 'spectrum view: a voice shows as stacked wavy bands'], ['I O', 'in and out marks at the playhead'], ['P', 'play the marked span'], ['T', 'take or its source clip'], ['D', 'far filter'], ['L', 'loop'], ['= - 0 S', 'zoom'], ['?', 'this list'],
 ];
@@ -617,6 +643,7 @@ addEventListener('keydown', e => {
   else if (k === 'x' && sub?.m && !sub.m.parked) { S.rejecting = true; renderBench(); }
   else if (k === 'u' && S.cand && S.cue) useCand();
   else if (k === 'v' && sub?.m) voices(sub);
+  else if ((k === ',' || k === '.' || k === '<' || k === '>') && S.cue && S.tab !== 'background') nudge((k === ',' || k === '<' ? -1 : 1) * (e.shiftKey ? 0.5 : 0.1));
   else if (k === '[' || k === ']') { if (S.swap === 'library' && S.tab !== 'background') stepCand(k === ']' ? 1 : -1); }
   else if (k === 'Escape') { if (S.rejecting) { S.rejecting = false; renderBench(); } else back(); }
   else { if (k === ' ' && quick) { hush(); e.preventDefault(); return; } if (k === ' ') hush(); editor.key(e); return; }

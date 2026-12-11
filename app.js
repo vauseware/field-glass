@@ -435,7 +435,7 @@ function soundCue(c) {
 function hearCues(prev) {
   const ev = voice.ev, a = voice.audio;
   if (ev && !a.paused && level() > 0) ev.cues?.forEach((c, k) => {
-    const s = ev.line?.cues?.[k]?.at === c.at ? ev.line.cues[k].s : null;
+    const said = ev.line?.cues?.[k]?.at === c.at ? ev.line.cues[k].s : null, s = said == null ? null : Math.max(0, said + (c.shift ?? 0)); // the take sounds `shift` seconds from its words (ADR-0039)
     if (c.take && s != null && !heard.has(c) && a.currentTime >= s && a.currentTime - s < 1) { heard.add(c); soundCue(c); } // within a second of its words, or not at all
   });
   if (prev == null || !(t > prev)) return; // the clock did not run on: a jump or a pause

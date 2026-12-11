@@ -273,6 +273,9 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   cueErr([{ at: 'fired' }], 'event "One" cue "fired": needs a time (t), a sound, or both');
   cueErr([{ at: 'fired', take: 'flintlock/volley-4.m4a' }], 'event "One" cue "fired": needs a time (t), a sound, or both', 'event "One" cue "fired": a take needs the sound it stands for');
   cueErr([{ at: 'fired', sound: 'a volley', take: 'volley-4' }], 'event "One" cue "fired": take must be "<era or common>/<file>.m4a"');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: -0.4 }]); // the take sounds 0.4 s before its words (ADR-0039)
+  cueErr([{ at: 'fired', sound: 'a volley', shift: 1 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
+  cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: 9 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
   cueErr([{ at: 'fired', t: '07:10', unit: 'x' }], 'event "One" cue "fired": unknown unit x');
