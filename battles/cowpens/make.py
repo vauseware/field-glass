@@ -156,7 +156,7 @@ NARRATION = {
     "Double envelopment": "Washington's dragoons swept into the British right and rear; and Pickens' militia, re-formed, came back upon the Seventy-first from behind, whilst the Virginians went at it from the front.",
     "Collapse": "The Seventy-first, cut off upon three sides, laid down its arms; the Seventh lost its colours. Tarleton ordered his two hundred reserve dragoons to charge; and they rode off instead.",
     "Tarleton's last charge": "With fourteen officers and forty dragoons, Tarleton rode for the guns, too late. Upon the road he met Washington's troopers. Washington's sword broke at the hilt, and Tarleton's pistols wounded Washington's horse; and the British rode off to the south-east.",
-    "After the battle": "In about an hour, some six hundred of Tarleton's men were made prisoners, with both his guns and the colours of the Seventh. Before noon Morgan was marching for the Broad River fords; and the river that had stood at his back now lay across his road.",
+    "After the battle": "In about an hour, Tarleton had lost both his guns and the colours of the Seventh. Before noon Morgan was marching for the Broad River fords; and the river that had stood at his back now lay across his road.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order

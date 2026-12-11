@@ -384,7 +384,7 @@ NARRATION = {
     "The break": "Then the whole British line fell back; and where the ground sloped down toward the Chippawa, it broke and ran for its works. The Eighth and the six-pounders covered the retreat, and the Nineteenth Light Dragoons saved a twenty-four-pounder. The Americans pursued to within half gunshot of the batteries.",
     "The thunder-gust": "Over the river the British took up the planks of the bridge. A thunder-gust swept up the river, filling the air with blinding dust. Ripley's Twenty-first came out of the woods too late; and Brown, considering the lateness of the hour, did not force the works.",
     "Ordered back": "Around half past six the troops were ordered back to camp. Every house was filled with the wounded; and out of fourteen officers, the Hundredth had only three unhurt.",
-    "Back behind the creek": "The army marched back over the creek bridge, and reached its camp at sunset. The British had lost five hundred and fifteen men by their own return; the Americans three hundred and twenty-eight. Upon the eighth Riall withdrew to Fort George; and upon the twenty-fifth of July the two armies met again, at Lundy's Lane.",
+    "Back behind the creek": "The army marched back over the creek bridge, and reached its camp at sunset. Upon the eighth Riall withdrew to Fort George; and upon the twenty-fifth of July the two armies met again, at Lundy's Lane.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order

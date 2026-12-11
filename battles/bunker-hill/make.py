@@ -204,7 +204,7 @@ NARRATION = {
     "The redoubt stormed": "The last cartridges were fired, and then stones. Pigot climbed in at a corner; Pitcairn was shot at the parapet. In dust so thick that the sally port could scarcely be seen, Prescott ordered the retreat, and went out the last, parrying bayonets with his sword. Warren, among the last to leave, was shot in the head.",
     "The fence holds": "Stark, Reed and Knowlton kept the rail fence until the men from the redoubt were past, and then withdrew in order over Bunker Hill. Burgoyne, watching from Boston, saw \"no flight; it was even covered with bravery and military skill.\"",
     "Over the Neck": "The retreat crossed the Neck under the fire of the ships, and Major McClary was cut in two by a cannon ball. About five the British took Bunker Hill, and halted. Clinton urged a march upon Cambridge. Howe, with a third of his force down, declined it.",
-    "The cost": "The British had the hill. It had cost them more than a thousand killed and wounded, a hundred of them officers. In Gage's words, \"the rebels are not the despicable rabble too many have supposed.\"",
+    "The cost": "The British had the hill. In Gage's words, \"the rebels are not the despicable rabble too many have supposed.\"",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
