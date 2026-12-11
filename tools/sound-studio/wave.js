@@ -224,7 +224,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
   const tx = t => ((t - E.t0) / (E.t1 - E.t0)) * wave.clientWidth;
   const xt = x => E.t0 + (x / wave.clientWidth) * (E.t1 - E.t0);
 
-  const RULER = 20;
+  const RULER = 22;
   function draw() {
     const dpr = devicePixelRatio, Wd = wave.clientWidth, Ht = wave.clientHeight;
     if (!Wd) return;
@@ -241,7 +241,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     if (spec) {
       if (!E.spec) E.spec = spectrogram(W, E.t0, E.t1, Math.min(1400, Math.round(Wd)), 160);
       g.fillStyle = '#0b0d0a'; g.fillRect(0, top, Wd, H); g.imageSmoothingEnabled = true; g.drawImage(E.spec, 0, top, Wd, H);
-      g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '10px ui-monospace, Menlo, monospace';
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '12px ui-monospace, Menlo, monospace';
       for (const f of [1000, 2000, 4000, 6000]) { const yy = top + H * (1 - f / 8000); g.fillRect(0, yy, 6, 1); g.fillText(`${f / 1000} kHz`, 9, yy + 3); }
       g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, top, Math.max(0, xi), H); g.fillRect(xo, top, Math.max(0, Wd - xo), H);
     } else {
@@ -250,7 +250,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
       g.strokeStyle = css('--line'); g.lineWidth = 1; g.setLineDash([2, 3]);
       for (const d of [-6, -12, -24]) for (const s of [1, -1]) { const yy = Math.round(y(s * 10 ** (d / 20))) + 0.5; g.beginPath(); g.moveTo(0, yy); g.lineTo(Wd, yy); g.stroke(); }
       g.setLineDash([]); g.beginPath(); g.moveTo(0, Math.round(mid) + 0.5); g.lineTo(Wd, Math.round(mid) + 0.5); g.stroke();
-      g.fillStyle = css('--muted'); g.font = '10px ui-monospace, Menlo, monospace';
+      g.fillStyle = css('--muted'); g.font = '12px ui-monospace, Menlo, monospace';
       for (const d of [-6, -12, -24]) g.fillText(`${d}`, 3, y(10 ** (d / 20)) - 2);
       const spp = ((E.t1 - E.t0) * W.sr) / Wd, wc = css('--wave'), dc = css('--dim');
       if (spp > 1) {
@@ -273,7 +273,7 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
       }
     }
     // words whisper heard, as bars along the foot
-    g.font = '11px system-ui';
+    g.font = '12px system-ui';
     for (const v of (E.view === 'take' && E.it.heard) || []) {
       const a = tx(v.s), b = tx(v.e);
       g.fillStyle = css('--bad'); g.globalAlpha = 0.25; g.fillRect(a, top, Math.max(2, b - a), H); g.globalAlpha = 1;
@@ -284,10 +284,10 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     g.strokeStyle = css('--line'); g.beginPath(); g.moveTo(0, top - 0.5); g.lineTo(Wd, top - 0.5); g.stroke();
     const steps = [1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60, 120, 300];
     const step = steps.find(s => (s / (E.t1 - E.t0)) * Wd >= 80) ?? 300, dig = Math.max(0, Math.ceil(-Math.log10(step) - 1e-9));
-    g.fillStyle = css('--muted'); g.strokeStyle = css('--muted'); g.font = '10px ui-monospace, Menlo, monospace';
+    g.fillStyle = css('--muted'); g.strokeStyle = css('--muted'); g.font = '12px ui-monospace, Menlo, monospace';
     for (let t = Math.ceil(E.t0 / step) * step; t <= E.t1; t += step) {
       const X = Math.round(tx(t)) + 0.5; g.beginPath(); g.moveTo(X, top - 6); g.lineTo(X, top); g.stroke();
-      g.fillText(`${t.toFixed(dig)} s`, X + 3, 12);
+      g.fillText(`${t.toFixed(dig)} s`, X + 4, 15);
     }
     if (E.view === 'source') { // the shipped span, seen from the source
       g.strokeStyle = css('--brass'); g.setLineDash([4, 4]);
@@ -301,9 +301,9 @@ export function createEditor(root, { onMarks = () => {} } = {}) {
     }
     for (const [which, X, col] of [['in', xi, css('--in')], ['out', xo, css('--out')]]) {
       g.strokeStyle = col; g.lineWidth = E.last === which ? 2 : 1.5; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, Ht); g.stroke();
-      g.fillStyle = col; const fw = 30;
-      g.fillRect(which === 'in' ? X : X - fw, 0, fw, 15);
-      g.fillStyle = css('--panel'); g.font = '600 10px system-ui'; g.fillText(which.toUpperCase(), (which === 'in' ? X : X - fw) + 6, 11);
+      g.fillStyle = col; const fw = 36;
+      g.fillRect(which === 'in' ? X : X - fw, 0, fw, 18);
+      g.fillStyle = css('--panel'); g.font = '600 12px system-ui'; g.fillText(which.toUpperCase(), (which === 'in' ? X : X - fw) + 6, 13);
     }
     g.lineWidth = 1;
     const P = Math.round(tx(E.ph)) + 0.5;
