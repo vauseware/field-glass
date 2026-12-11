@@ -519,8 +519,8 @@ assert set(NARRATION) == {e[1] for e in CHAPTERS}, "every chapter has a narratio
 # the wagon's explosion (19:23), Jesup's circuit (19:57), Hercules Scott's column (from 20:52), Miller's charge and the
 # lines round it (21:31 to 21:59), the two counterattacks' halves (22:00 to 22:24, 22:45 to 23:07), the guns retaken
 # (23:53), and Ripley's going and the mills' smoke on the 26th (10:24, 10:50).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=(B(t[3:]) if t.startswith("26 ") else A(t)) if t else None, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=(B(t[3:]) if t.startswith("26 ") else A(t)) if t else None, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 F, C = "flintlock/", "common/"
 CUES = {

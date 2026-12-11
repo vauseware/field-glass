@@ -917,8 +917,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Sedgwick engaged at 09:14; French at the lane 09:35; the 11th Connecticut back at 10:25; Meagher in at 10:50; Rodes out
 # at 12:03, Caldwell firing 12:06, the lane carried 12:09; Ferrero in at 12:33; Toombs back at 13:15; Hill's chapter from
 # 14:30 to 14:10; Gregg in at 15:43, Harland broken at 15:53; the IX Corps back at 17:01; the 7th Maine at 17:05 to 17:20.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The East Woods at dusk": [cue("firing died out", "16 18:30", "seymour", "line")],

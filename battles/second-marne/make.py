@@ -680,8 +680,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # D at 5.17 to 5.26, one French battalion slower, the 47th over at 8.46, the 398th stopped at 8.59 (by nine) and its
 # chapter at 8.58, Wooldridge at 10.31 to 10.35, the 398th back at 11.01, Gay at 11.05, the 175th's afternoon attack
 # 15.01 to 15.30, the 7th broken up at 3.55, the river companies at 4.31, the 73rd Division at 7.32 and 7.45.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Midnight on the Marne": [cue("the American guns fired first", unit="bat_a", sound="the American seventy-fives on the river and the roads", take="great-war/gun-1.m4a")],

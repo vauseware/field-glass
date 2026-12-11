@@ -398,8 +398,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # at 3:14, the gate broken at 3:40 and its 400 taken at 3:41, Whiting's counterattack stopped at 4:04, Abbott through
 # the gate from 6:00, the last traverses at 8:02 with Abbott on the face by 8:18 and the bastion given up at 8:30,
 # Reilly off to Buchanan at nine, and the surrender at 10:01.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 P, C = "percussion/", "common/"
 CUES = {

@@ -883,8 +883,8 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # the reliefs of the 30th from 12.10 and 1.30, not noon. Eleven chapter starts moved up to 50 minutes so the hour a line
 # opens with falls on its words; their `when` stays, but Exermont's, now 6.25, the 140th's recorded advance. Montfaucon
 # plays at 300, not 120: four recorded hours, seven to eleven, pass in ten seconds of speech.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 ARRIVED = lambda id, after: next(k["t"] for k in KEYS[id] if k.get("state") == "line" and sec(k["t"]) >= sec(after))  # the reinforcements' arrival
 CUES = {

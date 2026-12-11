@@ -167,8 +167,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # charge, Tarleton's deployment (and its chapter, from 07:03 to 07:10), the advance, the militia's volley, the dragoon
 # fight, the main line's fire, the British rush, the about-face, the envelopment, the collapse and Tarleton's last
 # charge are set to the order and the moment the narrator tells them.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "First contact": [cue("sent Ogilvie's", "06:53:30", "ogilvie", "charge"),

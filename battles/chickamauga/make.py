@@ -1237,8 +1237,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Dyer field 12:16, Harker 12:28, Kershaw 13:08, Anderson 15:09, Gracie 16:32, Turchin off 17:02, Grose off 17:18,
 # Steedman off 18:17, Trigg 18:28, the 21st Ohio 18:55; "Steedman on the ridge" opens at 13:55 for the attack "a few
 # minutes before two".
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Jay's Mill": [cue("sent Brannan's division east", A("07:31"), "vanderveer", "column"),

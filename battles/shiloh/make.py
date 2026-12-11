@@ -1083,8 +1083,8 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # percussion or common library take that stands in for it until Dave auditions it.
 # Moved to the narrator's order, all reconstructed moves between recorded times (see sources): on the 6th 07:35-08:43, 10:03-10:05, 10:33-10:55, 11:16-11:22, 12:16, 12:30-12:41, 14:04-14:56, 15:31-16:05, 16:34-16:40, 17:15-17:37, 18:06-18:14, 21:00; on the 7th 05:03-05:10, 06:45, 08:03, 11:21-11:44, 13:33-13:44.
 P_ = "percussion/"
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=take + ".m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=take + ".m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "First shots in Fraley Field": [cue("ran into", A("04:55"), "powell", "skirmish"),

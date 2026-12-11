@@ -793,8 +793,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Colleville at 12.32, II./915's attack runs from 13.06 to 13.14, and the 741st's tanks go up E-1 from 17.02 and fire on
 # St-Laurent from 17.25. "About" times were kept within minutes: WN 60 falls at 9.03, WN 65 at 11.32, and the 1st
 # Battalion, 16th, is at the crest by 9.28.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 W2 = "ww2/"
 CUES = {

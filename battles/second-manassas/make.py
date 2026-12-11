@@ -795,8 +795,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Chinn Ridge (13:10), S. D. Lee's guns (13:20), Porter's start (13:02, 15:01), Lawton's and Field's advance (15:16, 15:17),
 # Hood's charge (16:02), Corse's and McLean's fire (16:33), the 5th Maine's fight (17:15 to 17:45), Jackson's advance
 # (18:01), the Union right's retreat (18:08), Henry Hill (18:31 to 18:50), Lewis Ford (19:05 to 19:17) and the retreat (20:01).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "McDowell on the turnpike": [cue("pushed east on the turnpike", A("14:05"), "hardin", "column")],

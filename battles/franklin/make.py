@@ -638,8 +638,8 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # and Fort Granger at 16:02; "The outpost" from 16:09, the outpost's break at 16:16:40 and the chase from 16:18; the break
 # at the Carter house and the counter-charge from 16:30 to 16:44; Adams's ride at 16:47; Bate's strike at 17:02 and his
 # left at 17:04; Johnson's assault at 18:46 to 18:52:30; the firing dies at 21:01; the army leaves its works at 00:02.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"percussion/{take}") + ".m4a", shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if take is None else (take if "/" in take else f"percussion/{take}") + ".m4a")
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Hold as long as possible": [cue("drove in the pickets", A("15:36"), "croxton", "retreat")],

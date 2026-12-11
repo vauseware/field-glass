@@ -1465,8 +1465,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # Steuart's climbs; McCandless; Hays, Hoke and Carroll on East Cemetery Hill; the XII Corps guns at daylight (and quiet
 # until then), Johnson's and Colgrove's attacks at ten; the Union guns' reply at one, Dearing's guns quiet until then;
 # Armistead, Fry, Brockenbrough and Stannard at the Angle; Farnsworth's step-off and Merritt's ride away.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "McPherson's Ridge": [cue("vedettes fired", sound="carbine shots, scattered, far off", take="scatter-3"),

@@ -938,8 +938,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # over at 0:30 on the 23rd and go into the perimeter at 5:10 on the 24th; on the 25th the Dorsets' losses fall by 3:00
 # and their 75 reach the perimeter about 3:20, and the Tigers and the battle groups attack from 10:00 and are broken up
 # at 10:16. Gräbner's column crosses the bridge as a charge.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(D(int(t[:2]), t[3:]))) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(D(int(t[:2]), t[3:]))) if t else None, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The pathfinders": [cue("The pathfinders jump", sound="the pathfinders' Stirlings overhead", take="transport-9")],

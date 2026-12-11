@@ -535,8 +535,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # guns opening at 14:31 and holding; the 51st's fire (14:51), Sadtler leaving the log house (14:54:30) and its fire;
 # the left brigade's road march (15:14 on) and the right brigade's charge (15:25); the march of the 13th (05:32, the
 # guard at 05:35). The rockets go from 14:30 to 14:30:20, inside Stricker's half past two.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 F = "flintlock/"
 CUES = {

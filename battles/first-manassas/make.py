@@ -796,8 +796,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # ravine (15:45 to 16:01), Howard's arrival on Chinn Ridge (15:50 to 16:14), the rear guard's opening, and the hour the
 # guns were lost at Cub Run (18:30 to 18:15). Six chapter starts moved by three minutes or less, and their `when` stays;
 # no recorded hour moved outside its "about".
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 HAINS_LOST = next(k["t"] for k in KEYS["hains"] if k.get("state") == "surrender")  # where the 30-pounder is left at Cub Run
 CUES = {

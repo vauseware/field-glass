@@ -959,8 +959,8 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # 06:10 and 06:11), Thomas's and Pender's rout (07:45 to 07:43) and Sickles leaving Fairview (10:00 to 09:58); and the
 # chapters "Dusk" (19:30 to 19:15, the recorded halt), "Jackson shot" (21:15 to 21:00, Jackson to Lane and Hill), the
 # midnight attack (00:00 to 23:45, the record's start) and "The second and third lines" (08:30 to 08:00, the second line).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The last meeting": [cue("watched the column go by", A("07:25"), "doles", "column")],

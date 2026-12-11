@@ -786,9 +786,9 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # Patton's five from Essey at 2.03 to Beney at 2.52; the cavalry's ambush, 5.31 to 5.45; the supplies burning at
 # Buxerulles from 11.15; the counter-attack on the 5th at 4.15 on the 13th; the 2nd's on the 15th at 12.50; the 82nd out of
 # Vandières at 6.10 on the 16th. Five chapters start two or three minutes before the recorded hour they tell.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound,
-             take=(take if "/" in take else f"great-war/{take}.m4a") if take else None, shift=shift)
+             take=(take if "/" in take else f"great-war/{take}.m4a") if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The guns": [cue("guns opened together", sound="about three thousand guns opening together", take="gun-3")],

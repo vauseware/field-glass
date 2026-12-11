@@ -292,8 +292,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # "Skirmishing" (29th 22:20), "Gabions and fascines" (3 Oct 08:00), "Batteries" (8th 05:40) and "To the river" (15th
 # 16:30); the riflemen at the pickets, Touraine's camp and false attack, the Gloucester action of the 3rd, the second
 # parallel's guards, the howitzers brought into the redoubts, the storming columns of the 14th, the sortie's last minutes, the boats, and the lines of the 19th.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The march from Williamsburg": [cue("the van came upon", D(28, "13:00"), "riflemen", "skirmish"),

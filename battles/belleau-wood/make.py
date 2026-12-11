@@ -803,8 +803,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # the 2/40th taken by 5.10, the ravine battalion's attack to 5.57, Hartlieb's attack to 11.40 and the 1/40th's to 11.45
 # on the 11th; the 7th Infantry's failure at 4.05 on the 20th; 3/5's gain
 # by 7.30 on the 23rd; and the 347th's remnants on the Torcy road by 8.15 on the 25th.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Into the line": [cue("went into line", D(1, "14:36:09"), "m6_1", "line")],

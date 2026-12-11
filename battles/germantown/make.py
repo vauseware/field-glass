@@ -399,8 +399,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # they are spoken. `at` is the words, and the cue's moment is the first of them. `t` is the time of the action, a key of
 # `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard, and `take` is the
 # library take that stands in for it until Dave auditions it.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 # Moved to the narrator's order, all reconstructed (see sources): Chestnut Hill's chapter 05:30 to 05:27; Conway off at
 # 05:33; the picket attacked 06:02 and the light infantry's break 06:17; the 40th up at 06:25; Greene in at 06:44;

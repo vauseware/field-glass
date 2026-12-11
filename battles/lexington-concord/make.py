@@ -593,8 +593,8 @@ NARRATION = {
 # `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard and `take` is the
 # library take that stands in for it until Dave auditions it; a sound with no take is on the search list. The volleys
 # are the library's black-powder musketry; volley-6 and volley-7 are Civil War rifle-muskets standing in for flintlocks.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The bottom of the Common": [cue("crossed the Back Bay", "18 22:05", "laurie")],

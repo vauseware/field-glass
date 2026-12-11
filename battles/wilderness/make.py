@@ -1003,8 +1003,8 @@ assert JOINED <= set(NARRATION) and BRIEF <= set(NARRATION), "a joined or brief 
 # Cooke's colour at the gun; Seymour's attack. On the 6th: Scales giving way at dawn; Gregg going in from the march;
 # Kershaw's drive, the 15th Alabama and Wadsworth's rout; the flanking column's march and the flank attack; Jenkins's march;
 # Burnside's charges; Lee's assault and Carroll's counter-charge; Seymour's rout.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take and "/" not in take else take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Rebel infantry on the turnpike": [cue("forming a line of battle", A("07:18"), "stafford", "column"), cue("began breastworks", A("07:30"), "sweitzer", "line")],

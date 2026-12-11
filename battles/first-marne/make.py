@@ -779,8 +779,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # 6th Division's last leg (16:05), Silly-le-Long and the 61st's falling back (18:05, 18:15); on the 9th Quast's start
 # (05:10), Lepel at Baron (06:10), Lévignen (13:00 to 13:28), Nanteuil (13:40), the crossings at La Ferté (14:30 to 15:00);
 # on the 10th the pursuit (05:35). Six chapters start a few minutes off their hour, so a cue is not on their first frame.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Exactly at noon": [cue("came under fire", D(5, "12:00:30"), "g7r", "firing", sound="German field guns opening from Monthyon hill", take="gun-1"),

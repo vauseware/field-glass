@@ -447,8 +447,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # (11:42 to 12:17), Grayson leaving the hedgerow (13:22), du Plessis's guns opening (15:36) and the British guns' withdrawal
 # (15:40), the 3rd Pennsylvania's attack (16:46 to 17:08) and the grenadiers' fire (16:54:30), the 42nd giving way (17:35 to 17:38), Cilley's charge (17:38),
 # and the grenadiers and guns drawing back (17:41 to 17:43).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Lee's advance": [cue("left Englishtown", "06:01", "grayson", "column"), cue("filed after it", "06:16", "durkee", "column")],

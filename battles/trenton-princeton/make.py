@@ -328,8 +328,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # Knyphausen, the Hessian guns, Stirling, St Clair, the picket), Stephen's first boat, the second crossing's start, Hand's
 # stands and the van's march on 2 January, the bridge attacks, and the hours at Princeton; and the chapter times of
 # Birmingham, Back to the river, Cornwallis marches, Hand's delaying action, The night march, Mawhood turns back and To Kingston.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 F, C = "flintlock/", "common/"
 CUES = {

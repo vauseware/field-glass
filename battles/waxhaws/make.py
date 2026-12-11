@@ -109,8 +109,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # library take that stands in for it until Dave auditions it. The cavalry's charges need no take: the held hooves layer
 # plays them. The hours of the summons, the forming and the break are reconstructed (see sources), so they are set to
 # the order the narrator tells them in.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The road to Salisbury": [cue("he came up", "14:51", "tarleton", "column", sound="horsemen coming up at a trot, far off", take="common/hooves-5.m4a")],

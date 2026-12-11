@@ -774,8 +774,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # counter-attack; Owen's, Ferrero's and Kershaw's legs; Ward's, Robinson's and Meade's retreat to the ravine by 14:24;
 # Deep Run's legs; Barnes's and Hazard's legs and Alexander's relief at four; Allabach's and Tyler's charges; Hawkins's
 # legs; and the end of Jackson's cannonade at 17:25.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Meade moves out": [cue("At half past eight", "08:30", "sinclair", "column"), cue("crossed the Bowling Green road", "08:52", "sinclair", "column"),

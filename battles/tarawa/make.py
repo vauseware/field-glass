@@ -802,8 +802,8 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # 12:45 to 13:15, the 8th Marines and a destroyer on the bunkers 13:28 and 13:38; on 22 November Hays's curve 07:49, the
 # bombproof 09:55 to 10:15, the turret 15:00, the 8th Marines halted 15:55; on 23 November the last attack 04:00 to 04:06
 # and the destroyers 04:03, 3/6's attack 08:05, the re-entrant 11:16 to 13:00.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=f"ww2/{take}.m4a" if take and "/" not in take else take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The Singapore guns": [cue("open fire", sound="the garrison's 8-inch coast guns firing, far off", take="field-2"),

@@ -166,8 +166,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # (13:31-13:38), the first-line volleys and charge (14:01-14:04), the second line's firing (14:13-14:15), Stuart's flank
 # attack and von Bose (14:29-14:33), the third-line volleys against Webster (14:43-14:50), the Guards' charge, the guns
 # lost and retaken and the grape (15:00-15:12), the clearing and the retreat (15:22-15:40); chapters at 13:51:30 and 14:12.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The head of the column": [cue("opened upon the road", "13:30", "singleton", "firing", sound="two six-pounders opening", take="flintlock/gun-4.m4a"),
