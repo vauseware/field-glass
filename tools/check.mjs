@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG } from '../sound.js';
+import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
@@ -276,6 +276,20 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: -0.4 }]); // the take sounds 0.4 s before its words (ADR-0039)
   cueErr([{ at: 'fired', sound: 'a volley', shift: 1 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
   cueErr([{ at: 'fired', sound: 'a volley', take: 'flintlock/volley-4.m4a', shift: 9 }], 'event "One" cue "fired": shift is the seconds a take sounds after its words (before them when negative), at most 5 either way');
+  cueErr([{ at: 'fired', sound: 'drums', take: 'flintlock/volley-4.m4a', hold: 20 }]); // the take goes round for 20 s (ADR-0040)
+  cueErr([{ at: 'fired', sound: 'drums', hold: 20 }], 'event "One" cue "fired": hold is the seconds its take goes on sounding, repeating as it must, at most 120, and needs a take');
+  cueErr([{ at: 'fired', sound: 'drums', take: 'flintlock/volley-4.m4a', hold: 500 }], 'event "One" cue "fired": hold is the seconds its take goes on sounding, repeating as it must, at most 120, and needs a take');
+  {
+    // A held sound's voices: the take once from its start, then repeats from inside its fade, each rising as the last falls.
+    const plan = loopPlan(5, { loop: 1 }, 20);
+    assert.deepEqual(plan.map(v => +v.at.toFixed(2)), [0, 3.95, 7.85, 11.75, 15.65], 'a repeat comes in an overlap before the body ends');
+    assert.deepEqual([plan[0].offset, plan[1].offset, plan[0].rise, plan[1].rise], [0, 0.05, 0, 1], 'the first plays its own fade in; a repeat skips it and rises over the overlap');
+    assert.deepEqual(plan[0].fall.map(x => +x.toFixed(2)), [3.95, 4.95], 'a voice falls as the next rises');
+    assert.deepEqual(plan.at(-1).fall.map(x => +x.toFixed(2)), [19.7, 20], 'the last fades out at the hold');
+    assert.deepEqual(loopPlan(5, {}, 3), [{ at: 0, offset: 0, rise: 0, fall: [2.7, 3] }], 'a hold shorter than the take cuts it short with a fade');
+    assert.deepEqual(loopPlan(5, {}, 5), [{ at: 0, offset: 0, rise: 0, fall: null }], 'a hold of the take\'s own length plays it once');
+    assert.ok(loopPlan(6, { fade: [1.5, 2], loop: 0.8 }, 30).slice(1).every(v => v.offset === 1.5), 'a repeat starts after a long fade in');
+  }
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
   cueErr([{ at: 'fired', t: '07:10', unit: 'x' }], 'event "One" cue "fired": unknown unit x');
@@ -798,6 +812,8 @@ let bad = 0;
       const long = LONG.has(e.cue), kb = statSync(`sounds/${era}/${e.file}`).size / 1024;
       if (e.seconds > (long ? 30 : 10) + 0.05) problems.push(`${e.file}: ${e.seconds} s, over ${long ? 30 : 10} s`);
       if (kb > (long ? 500 : 200)) problems.push(`${e.file}: ${kb.toFixed(0)} KB, over ${long ? 500 : 200} KB`);
+      if ('fade' in e && !(Array.isArray(e.fade) && e.fade.length === 2 && e.fade.every(x => x > 0 && x <= e.seconds / 2 + 0.01))) problems.push(`${e.file}: fade is [in, out] in seconds, each at most half the take`);
+      if ('loop' in e && !(e.loop > 0 && e.loop <= e.seconds / 2 + 0.01)) problems.push(`${e.file}: loop is the seconds a repeat overlaps the last, at most half the take`);
       if ('parked' in e && !(typeof e.parked === 'string' && e.parked)) problems.push(`${e.file}: a parked take says why`);
       if (e.cue === 'air' && !e.parked && !(e.aircraft && ['pass', 'drone'].includes(e.kind))) problems.push(`${e.file}: an aircraft take names its aircraft and its kind (pass or drone)`);
       if (e.kind === 'pass' && !(e.peak >= 0 && e.peak <= e.seconds)) problems.push(`${e.file}: a pass gives the second it is loudest (peak)`);

@@ -2,7 +2,7 @@
 // with nothing to play), Background (every take in the library, and the clips downloaded but never cut) and Finish.
 // What the page changes it changes through the server beside it (server.mjs). See README.md.
 
-import { ERAS, LAYERS, playable, audit } from '../../sound.js';
+import { ERAS, LAYERS, LOOP, loopPlan, playable, audit } from '../../sound.js';
 import { ac, h, fmt, decode, forget, scan, lufs, thumb, createEditor } from './wave.js';
 import { RECIPES, render as renderSynth, wav } from './synth.js';
 
@@ -58,7 +58,7 @@ function derive() {
     if (!m.file) continue;
     const key = `${era}/${m.file}`, clip = D.sources[key] ?? null;
     const it = { key, era, m, clip, url: `${ROOT}sounds/${key}`, src: clip ? `${ROOT}tools/sound-audition/${clip}` : null, lo: m.trim?.[0] ?? 0, hi: m.trim?.[1] ?? m.seconds,
-      limit: m.cue === 'air' || m.cue === 'transport' ? 30 : 10, peak: m.peak, cues: [], layers: [], flags: old.get(key)?.flags ?? null,
+      limit: m.cue === 'air' || m.cue === 'transport' ? 30 : 10, peak: m.peak, fade: m.fade ?? null, loop: m.loop ?? null, cues: [], layers: [], flags: old.get(key)?.flags ?? null,
       what: [m.kit?.toUpperCase(), m.aircraft ?? m.equipment ?? m.title].filter(Boolean).join(' · ') };
     it.heard = D.state.takes[key]?.heard ?? null;
     D.takes.push(it); D.byKey.set(key, it);
@@ -104,7 +104,7 @@ async function refresh({ battles = [], lib = false } = {}) {
 // ---------- state of the page ----------
 
 const S = { tab: 'scripted', battle: null, filter: 'all', q: '', bgRole: 'background', bgStatus: '', bgEra: '', cue: null, take: null, cand: null, clip: null, swap: 'library', rejecting: false, shown: [], search: { q: '', results: [], busy: false }, synth: null };
-const edRoot = h('div'), editor = createEditor(edRoot, { onEdit: markEdit, onSeek: (it, t) => did('the click on the waveform', () => { if (subject()?.key === it.key) editor.seek(t); }) }), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
+const edRoot = h('div'), editor = createEditor(edRoot, { onEdit: markEdit, onSeek: (it, t) => did('the click on the waveform', () => { if (subject()?.key === it.key) editor.seek(t); }), onLoop: saveLoop }), editorNodes = [...edRoot.childNodes]; // one editor, whose nodes move with the bench
 let edHost = null;
 
 // The sound on the bench: a clip being cut, else a take being tried, else the cue's own take (or the take picked on Background).
@@ -130,6 +130,13 @@ function markEdit(it, before) {
   const last = U.at(-1), tag = `marks ${it.key}`;
   if (last?.tag === tag && Date.now() - last.at < 700) { last.at = Date.now(); return; }
   did(`the marks on ${it.key ?? 'the clip'}`, () => { editor.setMarks(it, before); if (subject()?.key === it.key) renderBench(); }, tag);
+}
+// The loop overlap is the take's own, kept in its manifest as soon as it is set. A clip has to be cut into a take first.
+async function saveLoop(it, x) {
+  if (!it.m) return toast('The overlap is kept once the clip is a take: cut it first, then set it');
+  const before = it.m.loop ?? null; if ((x ?? null) === before) return;
+  const put = async v => { await call('loop', { key: it.key, loop: v }); editor.setMarks(it, (({ x, ...m }) => (Object.keys(m).length ? m : null))(editor.kept(it) ?? {})); await refresh({ lib: true }); return true; };
+  if (await act(x == null ? `No loop overlap on ${it.key}` : `Loop overlap ${x} s on ${it.key}`, () => put(x))) did(`the loop overlap on ${it.key}`, () => put(before));
 }
 const rowOf = id => D.cues.find(r => r.id === id);
 const inverse = pairs => pairs.map(([r, set]) => [r.id, Object.fromEntries(Object.keys(set).map(k => [k, r.c[k] ?? null]))]);
@@ -180,10 +187,18 @@ async function inContext() {
   if (a == null) { buf = await decode(sub.src); off = mk.in; len = mk.out - mk.in; }
   if (buf !== W || !isTake) { const l = await lufs(buf, off, off + len); gain += l != null && Number.isFinite(l) ? Math.min(30, -18 - l) : 0; }
   const at = Math.max(0, row.s + shiftOf(row)), lead = Math.min(Math.min(row.s, at), 3.5), t0 = ac.currentTime + 0.05, from = Math.min(row.s, at) - lead; // the take comes in `shift` seconds from its words
-  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, from, at - from + len + 2.5);
-  const s = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(); s.buffer = buf.buf; g.gain.value = 10 ** (gain / 20);
-  lp.type = 'lowpass'; lp.frequency.value = 5000; s.connect(g); g.connect(lp); lp.connect(ac.destination); s.start(t0 + at - from, off, len);
-  quick = { nodes: [n, s] };
+  const hold = row.c.hold ?? null, f = editor.fx(sub), plan = hold ? loopPlan(len, { fade: [f.fi, f.fo], loop: f.x ?? LOOP }, hold) : [{ at: 0, offset: 0, rise: 0, fall: null }];
+  const n = ac.createBufferSource(); n.buffer = N.buf; n.connect(ac.destination); n.start(t0, from, at - from + (hold ?? len) + 2.5);
+  const lp = ac.createBiquadFilter(), G = 10 ** (gain / 20), T = t0 + at - from; lp.type = 'lowpass'; lp.frequency.value = 5000; lp.connect(ac.destination);
+  const K = 24, up = Float32Array.from({ length: K }, (_, i) => G * Math.sin((i / (K - 1)) * Math.PI / 2)), down = up.slice().reverse();
+  const voices = plan.map(v => { // a held sound goes round as the game plays it (ADR-0040)
+    const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf.buf; g.gain.value = v.rise ? 0 : G; s.connect(g); g.connect(lp);
+    if (v.rise) g.gain.setValueCurveAtTime(up, T + v.at, v.rise);
+    if (v.fall) { g.gain.setValueAtTime(G, T + v.fall[0]); g.gain.setValueCurveAtTime(down, T + v.fall[0], v.fall[1] - v.fall[0]); }
+    s.start(T + v.at, off + v.offset, v.fall ? v.fall[1] - v.at + 0.05 : len - v.offset);
+    return s;
+  });
+  quick = { nodes: [n, ...voices] };
 }
 function listenSubject() {
   const sub = subject(); if (!sub) return;
@@ -349,7 +364,11 @@ function cueHead(r) {
     r.take ? h('div', { class: 'row', title: 'Move the sound against the narrator: it plays again under the line after each nudge, and saves itself. The clock still follows the words.' }, h('label', { text: 'Timing' }),
       h('div', { class: 'seg' }, [[-0.5, '◀◀ 0.5'], [-0.1, '◀ 0.1']].map(([d, t]) => h('button', { text: t, title: d === -0.1 ? ', (comma): earlier' : 'Shift + comma', onclick: () => nudge(d) })),
         [[0.1, '0.1 ▶'], [0.5, '0.5 ▶▶']].map(([d, t]) => h('button', { text: t, title: d === 0.1 ? '. (full stop): later' : 'Shift + full stop', onclick: () => nudge(d) }))),
-      h('span', { id: 'shift-val', class: 'val', text: shiftText(shiftOf(r)) }), shiftOf(r) ? h('button', { class: 'small', text: 'Back on its words', onclick: () => nudge(0, true) }) : null) : null),
+      h('span', { id: 'shift-val', class: 'val', text: shiftText(shiftOf(r)) }), shiftOf(r) ? h('button', { class: 'small', text: 'Back on its words', onclick: () => nudge(0, true) }) : null) : null,
+    r.take ? h('div', { class: 'row', title: 'How long the sound goes on. Empty: the take plays once. With seconds, the take goes round, each repeat fading into the next over its loop overlap, and fades out at the end (ADR-0040).' }, h('label', { text: 'Lasts' }),
+      h('input', { type: 'text', inputmode: 'decimal', class: 'short', placeholder: 'once', value: r.c.hold ?? '', onkeydown: e => { if (e.key === 'Enter') e.target.blur(); },
+        onchange: e => { const v = parseFloat(e.target.value.replace(',', '.')), hold = v > 0 ? Math.min(120, +v.toFixed(1)) : null; if (hold !== (r.c.hold ?? null)) editCues(hold ? `Hold the sound ${hold} s` : 'Play the sound once', [[r, { hold }]]); } }),
+      h('span', { class: 'muted', text: r.c.hold ? `s · the take is ${fmt(r.take.m.seconds, 1)} s, so it goes round` : `s · the take is ${fmt(r.take.m.seconds, 1)} s` })) : null),
     h('div', { class: 'row' },
       h('button', { class: r.status === 'final' ? 'on' : 'primary', text: r.status === 'final' ? '✓ Final' : 'Mark final', title: 'F: final, and on to the next one', disabled: !r.take || !!r.take.m.parked, onclick: () => setFinal(r, r.status !== 'final') }),
       rec?.at ? h('span', { class: 'muted', text: `${r.status === 'final' ? 'since' : 'was final'} ${rec.at.slice(0, 10)}` }) : null));
@@ -443,16 +462,16 @@ async function restore(it) {
   did(`restore ${it.key}`, async () => { await call('park', { key: it.key, reason }); await refresh({ lib: true }); });
 }
 async function recut(it, same = false) {
-  const mk = same ? { in: it.lo, out: it.hi } : editor.marks(it);
-  if (!same && !editor.changed(it)) return toast('Move the in or out mark first: T shows the source, where the take can grow as well as shrink');
+  const mk = same ? { in: it.lo, out: it.hi } : editor.marks(it), newFade = !same && editor.fadeChanged(it), f = editor.fx(it), fade = newFade ? [f.fi, f.fo] : null;
+  if (!same && !editor.changed(it) && !newFade) return toast('Move a mark or a fade handle first: T shows the source, where the take can grow as well as shrink');
   if (mk.out - mk.in > it.limit + 0.005) return toast(`${fmt(mk.out - mk.in, 2)} s is longer than the ${it.limit} s a ${it.m.cue} take may run`, true);
   if (same) { await call('state', { kind: 'takes', key: it.key, value: { ...D.state.takes[it.key] } }).catch(() => {}); }
   // apply_trims.py skips a span that has not moved, so "level again" nudges the end by a millisecond.
-  const r = await act(same ? `Level ${it.key}` : `Cut ${it.key}`, () => call('recut', { key: it.key, in: mk.in, out: same ? mk.out - 0.001 : mk.out }));
+  const r = await act(same ? `Level ${it.key}` : `Cut ${it.key}`, () => call('recut', { key: it.key, in: mk.in, out: same ? mk.out - 0.001 : mk.out, ...(fade ? { fade } : {}) }));
   if (!r) return;
   forget(it.url); editor.clearMarks(it); editor.E.it = null;
   await refresh({ lib: true });
-  if (!same) { const [lo, hi] = [it.lo, it.hi]; did(`cut ${it.key}`, async () => { await call('recut', { key: it.key, in: lo, out: hi }); forget(it.url); editor.clearMarks(it); editor.E.it = null; await refresh({ lib: true }); }); }
+  if (!same) { const [lo, hi] = [it.lo, it.hi], was = it.fade ?? [0.05, 0.05]; did(`cut ${it.key}`, async () => { await call('recut', { key: it.key, in: lo, out: hi, fade: was }); forget(it.url); editor.clearMarks(it); editor.E.it = null; await refresh({ lib: true }); }); }
   if (it.cues.length > 1 || it.layers.length) toast(`Cut. ${it.cues.length} cues and ${it.layers.length} layer battles now play the new cut.`);
 }
 async function voices(it, quiet = false) {
@@ -659,6 +678,7 @@ function step(d, want = () => true) {
 const HELP = [
   ['↑ ↓', 'previous or next in the list'], ['N', 'next one that still needs work'], ['Enter', 'play the sound under the narrator’s line (Scripted)'], ['Space', 'play or stop the sound alone'],
   ['F', 'mark the scripted sound final, and go to the next not final'], ['K', 'keep the take, and go to the next not heard (Background)'], ['X', 'reject the take: it leaves play, its file stays'],
+  ['R', 'play the sound round and round, as a held sound repeats'],
   [', .', 'move the scripted sound 0.1 s earlier or later against the narrator (Shift: 0.5 s)'],
   ['Z', 'undo the last change: a click or drag on the waveform, marks, final, keep, reject, a swapped take, a cut, a move against the words (also Ctrl or ⌘ Z)'],
   ['[ ]', 'step through the takes in the swap list, playing each'], ['U', 'use the take on the bench for this cue'], ['Esc', 'back to the cue’s own take'], ['V', 'listen for voices with whisper'],

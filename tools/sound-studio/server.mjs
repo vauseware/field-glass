@@ -43,6 +43,25 @@ async function studio(cmd, req) {
   if (r.code) refuse((r.err.trim().split('\n').at(-1) || `studio.py ${cmd} failed`).replace(/^studio: /, ''));
   return JSON.parse(r.out);
 }
+// Write one take back to its manifest. Python writes it, as it writes every other change to the library, so the
+// file's numbers keep their spelling (0.0, not 0) and a change shows in git as the one take it touched.
+const PUT_TAKE = `import json, sys
+path, take = sys.argv[1], json.load(sys.stdin)
+man = json.load(open(path, encoding='utf-8'))
+old = next(t for t in man if t.get('file') == take['file'])
+for k in [k for k in old if k not in take]:
+    del old[k]
+for k, v in take.items():
+    if k not in old or old[k] != v:
+        old[k] = v
+with open(path, 'w', encoding='utf-8') as fh:
+    json.dump(man, fh, indent=1, ensure_ascii=False)
+    fh.write('\\n')
+`;
+async function putTake(era, m) {
+  const r = await run('python3', ['-I', '-c', PUT_TAKE, manifestOf(era)], { input: JSON.stringify(m) });
+  if (r.code) refuse(r.err.trim().split('\n').at(-1) || 'the manifest could not be written');
+}
 // Changes to the repo run one at a time, in the order asked.
 let last = Promise.resolve();
 const inTurn = fn => { const next = last.then(fn, fn); last = next.catch(() => {}); return next; };
@@ -74,7 +93,7 @@ const api = {
   'POST park': req => inTurn(async () => {
     const { era, man, m } = takeIn(req.key);
     if (req.reason == null) delete m.parked; else m.parked = String(req.reason).trim() || 'rejected on review';
-    writeJSON(manifestOf(era), man);
+    await putTake(era, m);
     return { take: m };
   }),
   // { key, set }: the words on a take. What plays it (cue, file, trim, licence) is not set here.
@@ -84,14 +103,22 @@ const api = {
       if (!['kit', 'equipment', 'standIn', 'note', 'match', 'units', 'aircraft', 'kind'].includes(k)) refuse(`a take's ${k} is not set here`);
       if (v == null || v === '' || v === false) delete m[k]; else m[k] = v;
     }
-    writeJSON(manifestOf(era), man);
+    await putTake(era, m);
     return { take: m };
   }),
-  // { key, in, out }: cut the take again from its source clip, in source seconds (apply_trims.py, levelled as ever).
+  // { key, loop }: the seconds a repeat of the take overlaps the one before, for a cue that holds it (ADR-0040). null: none.
+  'POST loop': req => inTurn(async () => {
+    const { era, man, m } = takeIn(req.key);
+    if (req.loop == null) delete m.loop;
+    else { const x = Number(req.loop); if (!(x > 0 && x <= m.seconds / 2)) refuse(`a loop's overlap is seconds, over 0 and at most half the take (${(m.seconds / 2).toFixed(2)} s)`); m.loop = +x.toFixed(3); }
+    await putTake(era, m);
+    return { take: m };
+  }),
+  // { key, in, out, fade? }: cut the take again from its source clip, in source seconds (apply_trims.py, levelled as ever).
   'POST recut': req => inTurn(async () => {
     takeIn(req.key);
     const tmp = join(tmpdir(), `studio-recut-${process.pid}.json`);
-    writeJSON(tmp, { takes: { [req.key]: { in: Number(req.in), out: Number(req.out), verdict: 'trim' } } });
+    writeJSON(tmp, { takes: { [req.key]: { in: Number(req.in), out: Number(req.out), verdict: 'trim', ...(req.fade ? { fade: req.fade.map(Number) } : {}) } } });
     const r = await run('python3', ['-I', join(REPO, 'tools', 'sound-review', 'apply_trims.py'), tmp]);
     rmSync(tmp, { force: true });
     if (r.code) refuse((r.err.trim().split('\n').at(-1) || 'apply_trims.py failed').replace(/^apply_trims: /, ''));

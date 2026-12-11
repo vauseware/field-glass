@@ -188,6 +188,23 @@ export function takeOf(lib, era, take) {
   const [dir, file] = String(take ?? '').split('/');
   return (dir === era || dir === 'common') ? (lib[dir] ?? []).find(m => m.file === file && !m.parked) ?? null : null;
 }
+// A held scripted sound (ADR-0040): the voices that make a take last `hold` seconds. The take plays once from its
+// start, then again and again from inside its opening fade, each repeat rising over `x` seconds as the one before
+// falls, on equal-power curves. `dur` is the take's length, `m.fade` its baked fades and `m.loop` the overlap.
+// Each voice is { at, offset, rise, fall: [from, to] | null }, in seconds from the first; the last fades out at `hold`.
+export const LOOP = 0.5; // the overlap of a take that names none
+export function loopPlan(dur, m, hold) {
+  const [fi, fo] = m.fade ?? [0.05, 0.05], a = fi, b = dur - fo, x = Math.max(0.02, Math.min(m.loop ?? LOOP, (b - a) / 2)), step = b - a - x;
+  const out = Math.min(Math.max(fo, 0.3), hold / 2), plan = [];
+  if (!(hold > dur) || !(step > 0.05)) return [{ at: 0, offset: 0, rise: 0, fall: hold < dur ? [hold - out, hold] : null }];
+  for (let at = 0, offset = 0, i = 0; at < hold - out && i < 500; i++) {
+    const over = at + (b - x - offset), last = over >= hold - out - x; // where the next repeat would come in
+    plan.push({ at, offset, rise: i ? x : 0, fall: last ? (at + dur - offset > hold ? [hold - out, hold] : null) : [over, over + x] });
+    if (last) break;
+    at = over; offset = a;
+  }
+  return plan;
+}
 // The scripted takes of a battle: [{ dir, m }] for each cue that names one the library has.
 export function scripted(lib, era, b) {
   const out = [];
@@ -327,6 +344,7 @@ try { Object.assign(mixLevels, JSON.parse(localStorage.getItem('fieldglass.mix')
 
 // One battle's sound. `lib` is { common: [...], <era>: [...] }; the takes load on start(), which a Play click calls.
 export function soundFor(b, era, lib) {
+  const holding = new Set(); // the voices of held scripted sounds (ADR-0040), stopped when play stops
   let c = null, master, duck, battle, told, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
   const bus = {}, bufs = new Map(), bags = new Map(), sounding = new Map(), pools = new Map(), strikes = new Map(), held = new Map(), log = [], gaps = new Set();
   const active = { guns: 0, naval: 0, blasts: 0, arms: 0 }; // one-shot events sounding, per layer
@@ -589,7 +607,16 @@ export function soundFor(b, era, lib) {
       const m = takeOf(lib, era, cue.take);
       if (!m || !bufs.get(m)) { gaps.add(`script ${cue.take}`); return; }
       const P = placeIn(view), p = at ? P.at(at.x, at.y) : { pan: 0, h: 0, on: true }, e = ear(p.h, P.span, false, mixLevels.height);
-      voice('script', m, { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, e.gain * (p.on ? 1 : 0.5), c.currentTime);
+      const s = { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, g = e.gain * (p.on ? 1 : 0.5), now = c.currentTime;
+      if (!(cue.hold > 0)) { voice('script', m, s, g, now); return; }
+      // A held sound (ADR-0040): the take goes round, each repeat fading into the next, until `hold` seconds are up.
+      const N = 24, up = Float32Array.from({ length: N }, (_, i) => g * Math.sin((i / (N - 1)) * Math.PI / 2)), down = up.slice().reverse();
+      for (const v of loopPlan(bufs.get(m).duration, m, cue.hold)) {
+        const o = voice('script', m, s, v.rise ? 0 : g, now + v.at, { offset: v.offset });
+        if (v.rise) o.g.gain.setValueCurveAtTime(up, now + v.at, v.rise);
+        if (v.fall) { o.g.gain.setValueAtTime(g, now + v.fall[0]); o.g.gain.setValueCurveAtTime(down, now + v.fall[0], v.fall[1] - v.fall[0]); o.src.stop(now + v.fall[1] + 0.05); }
+        holding.add(o.src); o.src.addEventListener('ended', () => holding.delete(o.src));
+      }
     },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
     // real seconds of play that fly the drawn aircraft (app.js airClock).
@@ -597,7 +624,7 @@ export function soundFor(b, era, lib) {
       if (!c || c.state !== 'running') return;
       liveMode = mode === 'play';
       battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15); told.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
-      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); return; }
+      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); for (const src of holding) try { src.stop(c.currentTime + 0.4); } catch {} holding.clear(); return; }
       const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
       prevT = t;
       // The held layers and aircraft claim their place in the budget first; the events fill what is left.

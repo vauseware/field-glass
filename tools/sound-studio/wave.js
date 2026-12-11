@@ -2,6 +2,7 @@
 // One editor serves a library take (with the clip it was cut from, and marks in that clip's seconds) or a bare clip.
 
 export const ac = new AudioContext();
+import { loopPlan, LOOP } from '../../sound.js';
 export const FADE = 0.05; // the fades export_pools.prepare() puts on a cut
 const dbfs = a => (a > 0 ? 20 * Math.log10(a) : -Infinity);
 export const dbtxt = a => (a > 0 ? `${dbfs(a).toFixed(1)} dBFS` : '-inf');
@@ -137,9 +138,9 @@ export function spectrogram(W, t0, t1, cols, rows, top = 8000) {
 // ---------- the editor ----------
 
 const KEYS = [
-  ['Space', 'play or stop from the playhead'], ['P', 'play the selection'], ['I O', 'in or out at the playhead'], ['L', 'loop the selection'],
+  ['Space', 'play or stop from the playhead'], ['P', 'play the selection, with its fades'], ['R', 'play it round and round, each repeat fading into the next'], ['I O', 'in or out at the playhead'], ['L', 'loop the selection, with no overlap'],
   ['D', 'far filter'], ['T', 'take or source'], ['H', 'spectrum, to see a voice'], ['= - 0 S', 'zoom in, out, fit, to the selection'],
-  ['← →', 'nudge the last mark 1 ms (Shift 10 ms, Alt one sample)'], ['Drag', 'a flag moves a mark; the wave selects; a click moves the playhead'],
+  ['← →', 'nudge the last mark 1 ms (Shift 10 ms, Alt one sample)'], ['Drag', 'a flag moves a mark; the wave selects; a click moves the playhead; the round handles set the fades, the square one the loop overlap'],
   ['⌘/Ctrl + wheel', 'zoom at the pointer; the wheel alone scrolls'],
 ];
 
@@ -147,15 +148,15 @@ const KEYS = [
 //   { key, url, src?, lo, hi, limit, peak?, heard? }
 // `url` is the sound as it plays; `src` the clip it was cut from, in whose seconds `lo`, `hi` and the marks are counted.
 // With no `src` the marks are seconds of `url` itself. `heard` is [{ s, e, text }] in `url`'s seconds: words whisper heard.
-export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSeek = () => {} } = {}) {
+export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSeek = () => {}, onLoop = () => {} } = {}) {
   const el = {};
   const seg = (id, items) => (el[id] = h('div', { class: 'seg' }, items.map(([v, text, title, on]) => h('button', { 'data-v': v, text, title, class: on ? 'on' : null }))));
   const chk = (id, text, title, on) => h('label', { title }, (el[id] = h('input', { type: 'checkbox', checked: on })), ` ${text}`);
   root.replaceChildren(
     h('div', { class: 'toolbar' },
       seg('view', [['take', 'Take', 'The shipped file, as the game plays it (T)', true], ['source', 'Source', 'The whole clip the take was cut from, before levelling (T)']]),
-      (el.play = h('button', { text: '▶ Play', title: 'Space' })), (el.playSel = h('button', { text: 'Play selection', title: 'P' })),
-      chk('loop', 'Loop', 'L'), chk('fades', 'Fades', 'Preview the 50 ms fades a cut adds', true), chk('far', 'Far', 'D: a 1.4 kHz low-pass, roughly the far observer'),
+      (el.play = h('button', { text: '▶ Play', title: 'Space' })), (el.playSel = h('button', { text: 'Play selection', title: 'P' })), (el.playLoop = h('button', { text: '↻ Play looped', title: 'R: the selection round and round, each repeat fading into the next over the loop overlap' })),
+      chk('loop', 'Loop', 'L'), chk('fades', 'Fades', 'Preview the fades a cut adds', true), chk('far', 'Far', 'D: a 1.4 kHz low-pass, roughly the far observer'),
       h('span', { class: 'sep' }), chk('spec', 'Spectrum', 'H: frequency against time, 0 to 8 kHz. A voice shows as stacked wavy bands'),
       seg('scale', [['lin', 'Linear', '', true], ['db', 'dB', 'Log amplitude, -60 to 0 dBFS']]), chk('snap', 'Snap to zero', 'Dropped marks move to the nearest zero crossing within 5 ms'),
       h('span', { class: 'sep' }),
@@ -166,19 +167,36 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     h('div', { class: 'readouts' },
       h('label', {}, 'In ', (el.in = h('input', { inputmode: 'decimal' }))), h('label', {}, 'Out ', (el.out = h('input', { inputmode: 'decimal' }))),
       h('label', {}, 'Length ', (el.len = h('span', { class: 'val' }))), h('label', {}, 'Playhead ', (el.ph = h('span', { class: 'val' }))),
-      (el.setIn = h('button', { text: 'In at playhead', title: 'I' })), (el.setOut = h('button', { text: 'Out at playhead', title: 'O' })), (el.reset = h('button', { text: 'Reset marks', title: 'Back to the shipped span' }))),
+      (el.setIn = h('button', { text: 'In at playhead', title: 'I' })), (el.setOut = h('button', { text: 'Out at playhead', title: 'O' })), (el.reset = h('button', { text: 'Reset marks', title: 'Back to the shipped span and fades' }))),
+    h('div', { class: 'readouts' },
+      h('label', { title: 'Seconds the sound takes to come up from silence. Drag the round handle at the in mark. A cut bakes it in.' }, 'Fade in ', (el.fi = h('input', { inputmode: 'decimal' })), ' s'),
+      h('label', { title: 'Seconds the sound takes to die away. Drag the round handle at the out mark. A cut bakes it in.' }, 'Fade out ', (el.fo = h('input', { inputmode: 'decimal' })), ' s'),
+      h('label', { title: 'For a sound that goes on a while: the seconds each repeat overlaps the one before, fading across. Drag the square handle. Empty: half a second.' }, 'Loop overlap ', (el.lx = h('input', { inputmode: 'decimal', placeholder: String(LOOP) })), ' s'),
+      (el.fxNote = h('span', { class: 'muted' }))),
     (el.stats = h('div', { class: 'stats' })),
     h('details', { class: 'keys' }, h('summary', { text: 'Editor keys and mouse' }), h('table', {}, KEYS.map(([k, t]) => h('tr', {}, h('td', {}, k.split(' ').map(x => [h('kbd', { text: x }), ' '])), h('td', { text: t }))))));
   const { wave, over } = el;
   const E = { it: null, view: 'take', W: null, off: 0, t0: 0, t1: 1, ph: 0, last: 'in', scale: 'lin', play: null, spec: null, loud: null };
   const kept = new Map(); // marks by subject key, so a sound keeps its marks while you look at another
   const mk = () => { const m = kept.get(E.it.key); return { in: (m?.in ?? E.it.lo) - E.off, out: (m?.out ?? E.it.hi) - E.off }; };
+  // The fades and the loop overlap on the bench: the take's own until they are moved. `x` is null for a take that names no overlap.
+  const fxOf = (it = E.it) => { const m = kept.get(it.key), k = { in: m?.in ?? it.lo, out: m?.out ?? it.hi }, half = Math.max(0.005, (k.out - k.in) / 2);
+    const fi = Math.min(half, m?.fi ?? it.fade?.[0] ?? FADE), fo = Math.min(half, m?.fo ?? it.fade?.[1] ?? FADE), x = m && 'x' in m ? m.x : it.loop ?? null;
+    return { fi, fo, x: x == null ? null : Math.max(0.02, Math.min(x, (k.out - k.in - fi - fo) / 2)) }; };
+  function setFx(part, v, quiet) {
+    const k = mk(), f = fxOf(), span = k.out - k.in;
+    const val = part === 'x' ? (v == null ? null : +Math.max(0.02, Math.min(v, (span - f.fi - f.fo) / 2)).toFixed(3)) : +Math.max(0.005, Math.min(v, span / 2)).toFixed(3);
+    kept.set(E.it.key, { ...kept.get(E.it.key), [part]: val });
+    if (!quiet) { readouts(); if (part === 'x') onLoop(E.it, val); else onMarks(E.it); }
+    draw();
+  }
+  const fadeChanged = (it = E.it) => { const m = it && kept.get(it.key); return !!m && ((m.fi != null && Math.abs(m.fi - (it.fade?.[0] ?? FADE)) > 1e-3) || (m.fo != null && Math.abs(m.fo - (it.fade?.[1] ?? FADE)) > 1e-3)); };
   const changed = (it = E.it) => { const m = it && kept.get(it.key); return !!m && (Math.abs(m.in - it.lo) > 5e-4 || Math.abs(m.out - it.hi) > 5e-4); };
   function setMk(which, t, quiet) {
     const k = mk();
     k[which] = Math.max(0, Math.min(E.W.dur, t));
     if (k.in > k.out) [k.in, k.out] = which === 'in' ? [k.out, k.out] : [k.in, k.in];
-    kept.set(E.it.key, { in: +(k.in + E.off).toFixed(5), out: +(k.out + E.off).toFixed(5) });
+    kept.set(E.it.key, { ...kept.get(E.it.key), in: +(k.in + E.off).toFixed(5), out: +(k.out + E.off).toFixed(5) });
     E.last = which;
     if (!quiet) { readouts(); onMarks(E.it); }
     draw();
@@ -233,7 +251,7 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     if (!Wd) return;
     wave.width = Wd * dpr; wave.height = Ht * dpr;
     const g = wave.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
-    const W = E.W;
+    const W = E.it ? E.W : null;
     if (!W) { g.fillStyle = css('--muted'); g.font = '13px system-ui'; g.fillText(E.it ? 'Decoding…' : '', 12, 40); drawOver(); return; }
     const top = RULER, H = Ht - top, mid = top + H / 2, k = mk(), spec = el.spec.checked;
     const y = v => {
@@ -302,6 +320,24 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
       g.strokeStyle = css('--warn'); g.setLineDash([1, 3]); g.beginPath(); g.moveTo(X, top); g.lineTo(X, Ht); g.stroke(); g.setLineDash([]);
       g.fillStyle = css('--warn'); g.fillText('peak', X + 3, top + 12);
     }
+    { // the fades a cut will bake in, and the overlap of a repeat
+      const f = fxOf(), a = tx(k.in + f.fi), b = tx(k.out - f.fo), hy = top + 9;
+      g.fillStyle = spec ? 'rgba(0,0,0,.45)' : css('--shade');
+      g.beginPath(); g.moveTo(xi, top); g.lineTo(a, top); g.lineTo(xi, Ht); g.fill();
+      g.beginPath(); g.moveTo(xo, top); g.lineTo(b, top); g.lineTo(xo, Ht); g.fill();
+      g.lineWidth = 1.5;
+      g.strokeStyle = css('--in'); g.beginPath(); g.moveTo(xi, Ht); g.lineTo(a, top + 1); g.stroke();
+      g.strokeStyle = css('--out'); g.beginPath(); g.moveTo(b, top + 1); g.lineTo(xo, Ht); g.stroke();
+      for (const [X, col] of [[a, '--in'], [b, '--out']]) { g.fillStyle = css(col); g.beginPath(); g.arc(X, hy, 6, 0, 7); g.fill(); g.strokeStyle = css('--panel'); g.stroke(); }
+      const x = f.x ?? LOOP, lx = tx(k.out - f.fo - x), ly = Ht - 12;
+      if (lx > xi && k.out - k.in > 0.3) {
+        g.globalAlpha = f.x == null ? 0.45 : 1; g.strokeStyle = g.fillStyle = css('--brass'); g.lineWidth = 2;
+        g.beginPath(); g.moveTo(lx, ly); g.lineTo(b, ly); g.stroke(); g.beginPath(); g.moveTo(a, ly); g.lineTo(tx(k.in + f.fi + x), ly); g.stroke();
+        g.fillRect(lx - 5, ly - 5, 10, 10); g.font = '12px system-ui'; if (b - lx > 70) g.fillText('loop overlap', lx + 9, ly - 6);
+        g.globalAlpha = 1;
+      }
+      g.lineWidth = 1;
+    }
     for (const [which, X, col] of [['in', xi, css('--in')], ['out', xo, css('--out')]]) {
       g.strokeStyle = col; g.lineWidth = E.last === which ? 2 : 1.5; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, Ht); g.stroke();
       g.fillStyle = col; const fw = 36;
@@ -314,7 +350,7 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     drawOver();
   }
   function drawOver() {
-    const dpr = devicePixelRatio, Wd = over.clientWidth, Ht = over.clientHeight, W = E.W;
+    const dpr = devicePixelRatio, Wd = over.clientWidth, Ht = over.clientHeight, W = E.it ? E.W : null;
     if (!Wd) return;
     over.width = Wd * dpr; over.height = Ht * dpr;
     const g = over.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wd, Ht);
@@ -333,11 +369,16 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
 
   let loudJob = 0;
   function readouts() {
-    if (!E.W) return;
+    if (!E.W || !E.it) return;
     const k = mk(), W = E.W;
     if (document.activeElement !== el.in) el.in.value = fmt(k.in, 4);
     if (document.activeElement !== el.out) el.out.value = fmt(k.out, 4);
     el.len.textContent = `${fmt(k.out - k.in)} s`; el.ph.textContent = `${fmt(E.ph)} s`;
+    const f = fxOf();
+    if (document.activeElement !== el.fi) el.fi.value = fmt(f.fi, 2);
+    if (document.activeElement !== el.fo) el.fo.value = fmt(f.fo, 2);
+    if (document.activeElement !== el.lx) el.lx.value = f.x == null ? '' : fmt(f.x, 2);
+    el.fxNote.textContent = fadeChanged() ? 'New fades: “Cut to the marks” bakes them into the take.' : '';
     const s = scan(W, k.in, k.out), stat = (l, v, cls) => h('span', {}, `${l} `, h('b', { text: v, class: cls }));
     const loud = (el.loudEl = h('b', { text: '…' }));
     el.stats.replaceChildren(h('span', {}, 'Selection loudness ', loud), stat('peak', dbtxt(s.peak)), stat('RMS', dbtxt(s.rms)), stat('clipped', String(s.clip), s.clip ? 'bad' : null),
@@ -354,6 +395,12 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   }
   const parseT = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
   for (const which of ['in', 'out']) el[which].addEventListener('change', e => { const t = parseT(e.target.value); if (t != null) { edit(); setMk(which, t); } e.target.blur(); });
+  for (const [id, part] of [['fi', 'fi'], ['fo', 'fo'], ['lx', 'x']]) el[id].addEventListener('change', e => {
+    if (!E.W) return;
+    const t = parseT(e.target.value);
+    if (t != null && t > 0) { if (part !== 'x') edit(); setFx(part, t); } else if (part === 'x') setFx('x', null); else readouts();
+    e.target.blur();
+  });
   el.setIn.onclick = () => { edit(); setMk('in', snap(E.ph)); };
   el.setOut.onclick = () => { edit(); setMk('out', snap(E.ph)); };
   el.reset.onclick = () => { if (!E.it) return; if (was()) edit(); kept.delete(E.it.key); readouts(); draw(); onMarks(E.it); };
@@ -367,6 +414,9 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
   wave.addEventListener('pointerdown', e => {
     if (!E.W) return;
     const x = e.offsetX, k = mk(), near = w => Math.abs(tx(k[w]) - x) <= 7 || (e.offsetY < 16 && (w === 'in' ? x >= tx(k.in) && x <= tx(k.in) + 30 : x <= tx(k.out) && x >= tx(k.out) - 30));
+    const f = fxOf(), hit = (X, Y) => Math.abs(x - X) <= 8 && Math.abs(e.offsetY - Y) <= 8;
+    const fx = hit(tx(k.in + f.fi), RULER + 9) ? 'fi' : hit(tx(k.out - f.fo), RULER + 9) ? 'fo' : hit(tx(k.out - f.fo - (f.x ?? LOOP)), wave.clientHeight - 12) ? 'x' : null;
+    if (fx) { drag = { fx, before: was() }; wave.setPointerCapture(e.pointerId); return; }
     const which = near('in') && near('out') ? (x < tx(k.in) ? 'in' : 'out') : near('in') ? 'in' : near('out') ? 'out' : null;
     drag = which ? { mark: which, before: was() } : { x0: x, t0: xt(x), sel: false, before: was() };
     wave.setPointerCapture(e.pointerId);
@@ -376,17 +426,19 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     const x = e.offsetX, k = mk();
     wave.style.cursor = drag?.mark || [k.in, k.out].some(t => Math.abs(tx(t) - x) <= 7) ? 'ew-resize' : 'crosshair';
     if (!drag) return;
+    if (drag.fx) { const f = fxOf(), t = xt(x); setFx(drag.fx, drag.fx === 'fi' ? t - k.in : drag.fx === 'fo' ? k.out - t : k.out - f.fo - t, true); readouts(); return; }
     if (drag.mark) { setMk(drag.mark, xt(x), true); return; }
     if (Math.abs(x - drag.x0) > 6) drag.sel = true;
     if (drag.sel) {
       const a = Math.min(drag.t0, xt(x)), b = Math.max(drag.t0, xt(x));
-      kept.set(E.it.key, { in: +(Math.max(0, a) + E.off).toFixed(5), out: +(Math.min(E.W.dur, b) + E.off).toFixed(5) }); E.last = x < drag.x0 ? 'in' : 'out';
+      kept.set(E.it.key, { ...kept.get(E.it.key), in: +(Math.max(0, a) + E.off).toFixed(5), out: +(Math.min(E.W.dur, b) + E.off).toFixed(5) }); E.last = x < drag.x0 ? 'in' : 'out';
       draw();
     }
   });
   wave.addEventListener('pointerup', e => {
     if (!drag) return;
-    if (drag.mark || drag.sel) edit(drag.before);
+    if (drag.mark || drag.sel || (drag.fx && drag.fx !== 'x')) edit(drag.before); // the page keeps the overlap itself, with its own way back
+    if (drag.fx) { const part = drag.fx; drag = null; readouts(); if (part === 'x') onLoop(E.it, kept.get(E.it.key)?.x ?? null); else onMarks(E.it); return; }
     if (drag.mark) setMk(drag.mark, snap(xt(e.offsetX)));
     else if (drag.sel) { const k = mk(); setMk('in', snap(k.in), true); setMk('out', snap(k.out)); }
     else { onSeek(E.it, E.ph); seek(xt(e.offsetX)); }
@@ -420,11 +472,12 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     const src = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(), now = ac.currentTime + 0.02;
     src.buffer = E.W.buf; lp.type = 'lowpass'; lp.frequency.value = el.far.checked ? 1400 : 22000; lp.Q.value = 0.5;
     src.connect(g); g.connect(lp); lp.connect(ac.destination);
-    if (sel && el.fades.checked && b - a > 2 * FADE) {
+    const f = fxOf();
+    if (sel && el.fades.checked && b - a >= f.fi + f.fo) {
       if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
       const len = b - a, reps = loop ? 200 : 1;
       g.gain.setValueAtTime(0, now);
-      for (let r = 0; r < reps; r++) { const s = now + r * len; g.gain.linearRampToValueAtTime(1, s + FADE); g.gain.setValueAtTime(1, s + len - FADE); g.gain.linearRampToValueAtTime(0, s + len); }
+      for (let r = 0; r < reps; r++) { const s = now + r * len; g.gain.linearRampToValueAtTime(1, s + f.fi); g.gain.setValueAtTime(1, s + len - f.fo); g.gain.linearRampToValueAtTime(0, s + len); }
     } else if (loop) { src.loop = true; src.loopStart = a; src.loopEnd = b; }
     src.start(now, a, loop ? undefined : b - a);
     E.play = { src, at: now, a, b, sel, loop };
@@ -432,22 +485,48 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     el.play.textContent = '■ Stop';
     requestAnimationFrame(tick);
   }
+  // The selection as the game would hold it (ADR-0040): round and round for about four turns, each repeat coming in
+  // over the loop overlap as the one before goes out, by the same plan the game follows (sound.js loopPlan).
+  function playLoop() {
+    if (!E.W) return;
+    stop(); ac.resume();
+    const k = mk(), f = fxOf(), dur = k.out - k.in, x = f.x ?? LOOP, now = ac.currentTime + 0.03;
+    const hold = Math.min(120, dur + 3.4 * Math.max(0.1, dur - f.fi - f.fo - x)), plan = loopPlan(dur, { fade: [f.fi, f.fo], loop: x }, hold);
+    const N = 24, up = Float32Array.from({ length: N }, (_, i) => Math.sin((i / (N - 1)) * Math.PI / 2)), down = up.slice().reverse();
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = el.far.checked ? 1400 : 22000; lp.Q.value = 0.5; lp.connect(ac.destination);
+    const srcs = plan.map((v, i) => {
+      const src = ac.createBufferSource(), g = ac.createGain(), at = now + v.at;
+      src.buffer = E.W.buf; src.connect(g); g.connect(lp);
+      if (v.rise) { g.gain.setValueAtTime(0, at - 0.001); g.gain.setValueCurveAtTime(up, at, v.rise); }
+      else if (el.fades.checked) { g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + f.fi); }
+      if (v.fall) { g.gain.setValueAtTime(1, now + v.fall[0]); g.gain.setValueCurveAtTime(down, now + v.fall[0], v.fall[1] - v.fall[0]); }
+      else if (el.fades.checked) { const end = at + dur - v.offset; g.gain.setValueAtTime(1, end - f.fo); g.gain.linearRampToValueAtTime(0, end); }
+      src.start(at, k.in + v.offset, v.fall ? v.fall[1] - v.at + 0.05 : dur - v.offset);
+      return src;
+    });
+    E.play = { src: srcs.at(-1), srcs, at: now, a: k.in, b: k.out, sel: true, plan };
+    srcs.at(-1).onended = () => { if (E.play?.srcs === srcs) { E.play = null; el.play.textContent = '▶ Play'; draw(); } };
+    el.play.textContent = '■ Stop';
+    requestAnimationFrame(tick);
+  }
   function stop() {
     if (!E.play) return;
     const p = E.play; E.play = null;
-    try { p.src.stop(); } catch {}
+    for (const src of p.srcs ?? [p.src]) try { src.stop(); } catch {}
     el.play.textContent = '▶ Play';
   }
   function tick() {
     const p = E.play; if (!p) return;
     const t = Math.max(0, ac.currentTime - p.at), len = p.b - p.a;
-    E.ph = p.loop ? p.a + (t % len) : Math.min(p.b, p.a + t);
+    const v = p.plan?.findLast(v => v.at <= t);
+    E.ph = v ? Math.min(p.b, p.a + v.offset + t - v.at) : p.loop ? p.a + (t % len) : Math.min(p.b, p.a + t);
     if (E.ph > E.t1 || E.ph < E.t0) { const span = E.t1 - E.t0; zoomTo(E.ph - span * 0.1, E.ph + span * 0.9); } else draw();
     el.ph.textContent = `${fmt(E.ph)} s`;
     requestAnimationFrame(tick);
   }
   el.play.onclick = () => (E.play ? stop() : play());
   el.playSel.onclick = () => play(true);
+  el.playLoop.onclick = () => playLoop();
   el.far.addEventListener('change', () => { if (E.play) play(E.play.sel); });
 
   // A key press the page did not use itself. True when the editor took it.
@@ -456,6 +535,7 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (k === ' ') E.play ? stop() : play();
     else if (k === 'p') play(true);
+    else if (k === 'r') playLoop();
     else if (k === 'i') { edit(); setMk('in', snap(E.ph)); }
     else if (k === 'o') { edit(); setMk('out', snap(E.ph)); }
     else if (k === 'l') el.loop.checked = !el.loop.checked;
@@ -472,7 +552,9 @@ export function createEditor(root, { onMarks = () => {}, onEdit = () => {}, onSe
     return true;
   }
   return {
-    load, show, play, stop, key, changed, draw, E,
+    load, show, play, playLoop, stop, key, changed, fadeChanged, draw, E,
+    fx: (it = E.it) => fxOf(it),
+    kept: it => kept.get(it.key) ?? null,
     marks: (it = E.it) => { const m = kept.get(it.key); return { in: m?.in ?? it.lo, out: m?.out ?? it.hi }; },
     clearMarks: it => kept.delete(it.key),
     seek: t => { if (E.W) seek(t); },

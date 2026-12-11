@@ -140,8 +140,13 @@ def apply(args):
             if m.get('in') is None or m.get('out') is None:
                 continue
             a, b = round(float(m['in']), 3), round(float(m['out']), 3)
-            if [a, b] == [round(x, 3) for x in t['trim']]:
+            # A take keeps the fades it was given (the sound studio sets them) unless the marks bring new ones.
+            fade = [round(float(x), 3) for x in m['fade']] if m.get('fade') else t.get('fade')
+            fade = None if fade == [0.05, 0.05] else fade
+            if [a, b] == [round(x, 3) for x in t['trim']] and fade == t.get('fade'):
                 continue
+            if fade and not all(0 < x <= 10 for x in fade):
+                die('%s: a fade is seconds, over 0 and at most 10' % key)
             clip = sources.get(key) or die('%s has no clip in sources.json; run --map' % key)
             src = os.path.join(AUDITION, clip)
             limit = 30.0 if t['cue'] in ('air', 'transport') else 10.0
@@ -152,8 +157,11 @@ def apply(args):
             if args.dry_run:
                 continue
             old = t['trim'][0]
-            prep, notes = prepare(src, os.path.join(SOUNDS, era, t['file']), t['cue'], (a, b))
+            prep, notes = prepare(src, os.path.join(SOUNDS, era, t['file']), t['cue'], (a, b), fade)
+            t.pop('fade', None)
             t.update(prep)
+            if t.get('loop'):  # the overlap of a repeat fits the new length
+                t['loop'] = round(min(t['loop'], (b - a) / 2), 3)
             if 'peak' in t:
                 t['peak'] = round(max(0.0, t['peak'] + old - a), 2)
             for n in notes:
