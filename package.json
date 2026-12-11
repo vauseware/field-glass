@@ -10,6 +10,7 @@
     "marks:narration": "node tools/narration-marks.mjs",
     "cues:narration": "node tools/narration-cues.mjs",
     "audit:sync": "node tools/sync-audit.mjs",
+    "studio": "node tools/sound-studio/server.mjs",
     "deploy": "bash tools/build.sh && npx -y wrangler@4 deploy"
   }
 }

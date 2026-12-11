@@ -35,6 +35,7 @@ TARGET_LUFS = -18.0
 PEAK_CEILING = -1.0       # dBTP after gain; the gain is lowered rather than limiting the take
 SILENCE_DB = -50          # trim threshold for the ends
 FADE = 0.05
+AAC = os.environ.get('FIELDGLASS_AAC', 'aac_at')  # macOS's encoder; another machine may name its own to try a cut
 LONG_CUES = {'air', 'transport'}   # spec: these may run to 30 s, the rest to 10 s
 
 # The first pass (refs/) has no era or kit. Dave accepted this mapping on 2026-11-14.
@@ -247,7 +248,7 @@ def prepare(src, dst, cue, span=None):
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', src,
              '-af', af, '-ar', '48000', '-c:a', 'pcm_s24le', wav])
         run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', wav,
-             '-c:a', 'aac_at', '-b:a', '96k', '-movflags', '+faststart', dst])
+             '-c:a', AAC, '-b:a', '96k', '-movflags', '+faststart', dst])
         os.remove(wav)
         over = encoded_peak(dst) - PEAK_CEILING
         if over <= 0:
@@ -261,7 +262,7 @@ def prepare(src, dst, cue, span=None):
         notes.append('cut to %g s' % seconds)
     if capped:
         notes.append('peak-capped: %.1f LUFS, not %g' % (lufs + gain, TARGET_LUFS))
-    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': 'aac_at'}, notes
+    return {'seconds': seconds, 'trim': [a, b], 'gainDb': gain, 'encoder': AAC}, notes
 
 
 def plan(pools, cues, wwrows, dropped, renamed, clips):

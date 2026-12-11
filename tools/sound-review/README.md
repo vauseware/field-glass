@@ -5,6 +5,9 @@ lists every take in `sounds/` by the way the game plays it, and every narration 
 waveform you can zoom down to single samples, with an in and an out mark to drag. A third tab lists what the battles
 show that has no sound, or too few takes.
 
+To change sounds and not only mark them, use the sound studio in `tools/sound-studio/` (`npm run studio`). It has this
+page's waveform and adds the scripted sounds, the gaps, search, synths and the cuts themselves.
+
 This folder is a research tool. `tools/build.sh` does not copy it into `dist/`, so it never deploys.
 
 ## Run it
