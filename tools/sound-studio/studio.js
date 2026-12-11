@@ -265,7 +265,7 @@ function renderList() {
   if (!n) listEl.append(h('p', { class: 'muted', style: 'padding: 12px', text: S.tab === 'gaps' || S.filter === 'gaps' ? 'No gaps here.' : 'Nothing matches.' }));
 }
 const mark = (el, on) => { el?.classList.toggle('cur', on); if (on) el?.scrollIntoView({ block: 'nearest' }); };
-function pickCue(r) { hush(); mark(S.cue?.row, false); S.cue = r; S.cand = S.clip = null; S.rejecting = false; mark(r.row, true); S.search.q = r.c.sound ?? ''; if (!r.take && S.swap === 'library') S.swap = 'library'; renderBench(); }
+function pickCue(r) { hush(); mark(S.cue?.row, false); S.cue = r; S.cand = S.clip = null; S.rejecting = false; mark(r.row, true); S.search.q = ''; S.search.results = []; if (!r.take && S.swap === 'library') S.swap = 'library'; renderBench(); }
 function pickTake(it) { hush(); mark(S.take?.row, false); S.take = it; S.cand = S.clip = null; S.rejecting = false; mark(it.row, true); renderBench(); }
 
 // ---------- the bench ----------
@@ -489,7 +489,7 @@ function searchPane() {
     h('span', { class: 's' }, c.duration ? `${(+c.duration).toFixed(1)} s` : '', h('br'), c.licence),
     h('button', { class: 'small', text: c.clip ? 'Open' : 'Download', onclick: () => pull(c) }))),
     X.results.length ? '' : h('p', { class: 'muted', style: 'padding:8px', text: X.busy ? 'Searching… freesound answers in a few seconds, Commons in about ten.' : 'Only CC0, public domain, CC BY and CC BY-SA recordings are listed: the fetch scripts’ own licence rule.' }));
-  return [h('div', { class: 'row' }, h('input', { type: 'search', placeholder: 'What to look for, in the source’s words: "musket volley distant"', value: X.q, oninput: e => { X.q = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') go(); } }),
+  return [h('div', { class: 'row' }, h('input', { type: 'search', placeholder: 'One or two words work best, every word must match: "musket volley"', value: X.q, oninput: e => { X.q = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') go(); } }),
     Object.keys(on).map(s => h('label', {}, h('input', { type: 'checkbox', checked: on[s], onchange: e => { on[s] = e.target.checked; } }), ` ${s}`)),
     h('button', { class: 'primary', text: X.busy ? 'Searching…' : 'Search', disabled: X.busy, onclick: go })),
     X.notes?.length ? h('span', { class: 'muted', text: X.notes.join(' · ') }) : null, list];

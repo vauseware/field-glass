@@ -22,6 +22,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 const readJSON = p => JSON.parse(readFileSync(p, 'utf8'));
 const writeJSON = (p, v) => writeFileSync(p, JSON.stringify(v, null, 1) + '\n');
+const VOICE_TAG = /[\[(][^\])]*\b(speak|talk|laugh|chatter|voice|shout|yell|cheer|murmur|whisper|sing|crowd|announc|narrat|convers)\w*[^\])]*[\])]/i;
 class Refused extends Error {}
 const refuse = msg => { throw new Refused(msg); };
 
@@ -119,7 +120,7 @@ const api = {
     if (!path.startsWith(REPO + sep) || !existsSync(path)) refuse('no such file');
     const model = process.env.WHISPER_MODEL || join(homedir(), 'models/whisper/ggml-small.en.bin');
     if (!existsSync(model)) refuse(`no whisper model at ${model}: set WHISPER_MODEL`);
-    const dir = join(REPO, '.cache', 'sound-voices'), id = `${(req.key ?? req.clip).replace(/[^\w.-]+/g, '_')}-${Math.round(statSync(path).mtimeMs)}`;
+    const dir = join(REPO, '.cache', 'sound-voices'), id = `v2-${(req.key ?? req.clip).replace(/[^\w.-]+/g, '_')}-${Math.round(statSync(path).mtimeMs)}`;
     const cached = join(dir, `${id}.json`);
     if (existsSync(cached)) return readJSON(cached);
     mkdirSync(dir, { recursive: true });
@@ -128,9 +129,10 @@ const api = {
     if (r.code) refuse(`ffmpeg: ${r.err.trim().split('\n').at(-1)}`);
     r = await run('whisper-cli', ['-m', model, '-f', wav, '-oj', '-of', of, '-np']);
     if (r.code) { rmSync(wav, { force: true }); refuse(`whisper-cli: ${r.err.trim().split('\n').at(-1) || 'not found on the path'}`); }
-    // Whisper names a noise in brackets ("[gunshot]", "(wind blowing)"); what is left is speech it thinks it heard.
+    // Whisper names a noise in brackets ("[gunshot]", "(wind blowing)"), and so a voice it cannot write down
+    // ("(speaking in foreign language)", "(laughing)"). Words, and a bracket that names a voice, are kept.
     const heard = readJSON(`${of}.json`).transcription.map(t => ({ s: t.offsets.from / 1000, e: t.offsets.to / 1000, text: t.text.trim() }))
-      .filter(t => t.text.replace(/[\[(][^\])]*[\])]/g, '').replace(/[^\p{L}\p{N}]+/gu, '').length > 1);
+      .filter(t => VOICE_TAG.test(t.text) || t.text.replace(/[\[(][^\])]*[\])]/g, '').replace(/[^\p{L}\p{N}]+/gu, '').length > 1);
     rmSync(wav, { force: true }); rmSync(`${of}.json`, { force: true });
     const out = { heard, at: new Date().toISOString() };
     writeJSON(cached, out);

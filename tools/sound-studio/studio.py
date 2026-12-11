@@ -163,6 +163,7 @@ def add(req):
         die('%s is not in its folder\'s manifest, so it has no credit' % clip)
     lic = 'own' if entry.get('licence') == 'own' else X.licence(entry['licence'])
     a, b = round(float(req['span'][0]), 3), round(float(req['span'][1]), 3)
+    b = min(b, probe(src))  # a span past the clip's end stops at the end
     limit = 30.0 if cue in LONG else 10.0
     if not 0 <= a < b or b - a > limit + 0.005:
         die('%g to %g s is not a span of at most %g s' % (a, b, limit))

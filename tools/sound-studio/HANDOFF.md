@@ -11,13 +11,11 @@ Dave's deadline: every scripted and background sound final before Saturday 2026-
 - Reject a take named by 12 cues in 12 battles: parked, and each cue sent to the gap list.
 - The check and the git status on the Finish tab.
 
-## Written, not run yet (no network key or whisper in the cloud container)
+## Run on the Mac mini, 2026-12-11
 
-- Search online and Download (`studio.py search`, `pull`): they call `fetch_refs8.py`'s functions.
-- Scan for voices (`server.mjs` `POST voices`): whisper-cli, as `tools/narration-cues.mjs` runs it.
-- Cuts with `aac_at` on the Mac: same code path as `apply_trims.py`.
-
-Try these three first on the Mac mini and fix what breaks.
+Search (freesound and Commons), download, a new take and a recut with `aac_at`, and the voice scan all pass. The run
+found two bugs, both fixed: the voice scan dropped "(speaking in foreign language)" and "(laughing)", and a span past
+a clip's end was written to the manifest as asked. Freesound matches every word, so short queries find more.
 
 ## Known
 
@@ -27,7 +25,6 @@ Try these three first on the Mac mini and fix what breaks.
 
 ## Next, in order
 
-1. Fix whatever the three unrun paths show on the Mac.
 2. Edit a take's words (kit, equipment, stand-in) from the bench: the server has `POST describe`, the page has no form yet.
 3. Loudness chip in the lists for takes far from -18 LUFS.
 4. A journey for `verify-field-glass` that drives the studio.
