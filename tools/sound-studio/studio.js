@@ -625,13 +625,14 @@ const HELP = [
   ['F', 'mark the scripted sound final, and go to the next not final'], ['K', 'keep the take, and go to the next not heard (Background)'], ['X', 'reject the take: it leaves play, its file stays'],
   [', .', 'move the scripted sound 0.1 s earlier or later against the narrator (Shift: 0.5 s)'],
   ['[ ]', 'step through the takes in the swap list, playing each'], ['U', 'use the take on the bench for this cue'], ['Esc', 'back to the cue’s own take'], ['V', 'listen for voices with whisper'],
-  ['H', 'spectrum view: a voice shows as stacked wavy bands'], ['I O', 'in and out marks at the playhead'], ['P', 'play the marked span'], ['T', 'take or its source clip'], ['D', 'far filter'], ['L', 'loop'], ['= - 0 S', 'zoom'], ['?', 'this list'],
+  ['Z', 'undo the last change to the marks or the playhead (also ⌘Z)'], ['H', 'spectrum view: a voice shows as stacked wavy bands'], ['I O', 'in and out marks at the playhead'], ['P', 'play the marked span'], ['T', 'take or its source clip'], ['D', 'far filter'], ['L', 'loop'], ['= - 0 S', 'zoom'], ['?', 'this list'],
 ];
 function help() { const el = $('#help'); el.hidden = !el.hidden; if (!el.hidden) el.replaceChildren(h('div', {}, h('h2', { text: 'Keys' }), h('table', {}, HELP.map(([k, t]) => h('tr', {}, h('td', {}, k.split(' ').map(x => [h('kbd', { text: x }), ' '])), h('td', { text: t })))), h('p', { class: 'muted', text: 'Click anywhere to close.' }))); }
 $('#keys').onclick = help; $('#help').onclick = help;
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#help').hidden) return help();
   if (e.target.closest('input, textarea, select')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && S.tab !== 'finish') { if (editor.undo()) e.preventDefault(); return; } // undo a slip on the wave
   if (e.metaKey || e.ctrlKey || S.tab === 'finish') return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sub = subject();
   if (k === '?') help();
