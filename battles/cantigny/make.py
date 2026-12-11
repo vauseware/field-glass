@@ -464,7 +464,7 @@ NARRATION = {
     "The left gives a little": "At a quarter to six in the evening a strong and determined assault was made against the left of the line. On the extreme left the advanced elements of the Twenty-eighth drew back to the old line, near Saint Aignan.",
     "Driven out by the shells": "At eleven minutes past eight the Second Battalion was reported falling back. An aeroplane saw no counter-attack. Colonel Holbrook, of the artillery, thought the shellfire had driven the infantry out of the line. Bullard ordered Ely to send the battalion back in, and by ten past nine things were quieter.",
     "The last attack": "At half past five on the thirtieth the Germans made their final effort. Behind a rolling barrage, two well-formed waves came on determinedly from the Bois de Lalval. They were swept back before they reached the line.",
-    "The relief": "Pershing had written that the attack marked a distinct step forward in American participation in the war. It had cost the division one thousand and sixty-seven men in three days. In the night of the thirtieth the Sixteenth Infantry came up to relieve the Twenty-eighth, in Cantigny.",
+    "The relief": "Pershing had written that the attack marked a distinct step forward in American participation in the war. In the night of the thirtieth the Sixteenth Infantry came up to relieve the Twenty-eighth, in Cantigny.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order

@@ -522,7 +522,7 @@ NARRATION = {
     "The naval battalion": "Noon. By a Japanese account, the navy's Yamaguchi Battalion counterattacks, and its commander and nearly all of its men are killed.",
     "Easy Company": "Five o'clock. E Company starts up Sugar Loaf's north-east slope. Three times it reaches the crest, and three times it is thrown off. At half past six it goes up a fourth time. At six forty Lieutenant Colonel Robb orders it off, out of ammunition. It has lost a hundred and sixty men today.",
     "Tanks on both flanks": "Friday, the eighteenth. Through mines and accurate antitank fire, at a cost of six tanks, a company of Shermans reaches positions on each flank of Sugar Loaf. From there they can fire into the reverse slopes.",
-    "Dog Company": "Nine forty-six. Captain Howard Mabie's D Company works round both sides of the hill with the tanks, reaches the top, and holds it. Mortar fire from the Horseshoe falls on Sugar Loaf, and by about one the company is dug in. Since the eleventh of May, the Sixth Marine Division has had two thousand six hundred and sixty-two battle casualties. This time the Marines on top of Sugar Loaf are not thrown off.",
+    "Dog Company": "Nine forty-six. Captain Howard Mabie's D Company works round both sides of the hill with the tanks, reaches the top, and holds it. Mortar fire from the Horseshoe falls on Sugar Loaf, and by about one the company is dug in. This time the Marines on top of Sugar Loaf are not thrown off.",
 }
 # Cues (ADR-0038): words of a chapter's line tied to a moment of the battle, a sound, or both, in the order they are
 # spoken. `at` is the words; the cue's moment is the first of them. `t` is the time of the action they name (day, then

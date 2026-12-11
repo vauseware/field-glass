@@ -317,7 +317,7 @@ NARRATION = {
     "Washington's rally": "Then Washington rode out between the lines with Hitchcock's New Englanders, Hand's riflemen and the Virginians. He halted them thirty yards from the British, and gave the word. Their volley and charge broke Mawhood's line; and the Seventeenth cut their way out with the bayonet, down the Post Road and over the bridge, with the Philadelphia Light Horse behind them. \"It is a fine fox chase, my boys.\"",
     "Frog Hollow and Nassau Hall": "Sullivan's division drove the Fifty-fifth and the Fortieth back through Donop's earthwork into the town. Hamilton's battery put a shot into Nassau Hall; and the hundred and ninety-four men within surrendered.",
     "To Kingston": "Washington had no fresh troops to go on to Brunswick. As Leslie's advance guard came up at Stony Brook, the army marched off north-east; and the British entered Princeton about noon, as the last Americans were leaving.",
-    "After": "In ten days, two posts had been taken and some twelve hundred prisoners made; and the British gave up all New Jersey but Brunswick and Amboy. Washington went into winter quarters at Morristown.",
+    "After": "In ten days, two posts had been taken; and the British gave up all New Jersey but Brunswick and Amboy. Washington went into winter quarters at Morristown.",
 }
 assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order

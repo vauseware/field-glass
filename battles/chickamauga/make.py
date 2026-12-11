@@ -1221,7 +1221,7 @@ NARRATION = {
     "Thomas withdraws": "About five, Thomas began to bring his part of the army off. Reynolds went first, north up the LaFayette Road. Thomas pointed at Liddell's men across it: \"There, they are; clear them out.\" Turchin charged and took over two hundred prisoners. The other divisions followed across the Kelly field under fire, and west through the woods toward McFarland's Gap. The right of the army was gone. Thomas had held his part of the line all day, and now he brought it off.",
     "Trigg in the dusk": "The sun set at six. Steedman, out of ammunition, drew off, and three regiments were left on the hill. In the dusk, Trigg came up a ravine to the top and took them. The Twenty-first Ohio, left to hold with \"cold steel,\" gave up about seven. \"It was moonlight when the last fire ceased.\"",
     "The road to Rossville": "Thomas's divisions marched north-west by McFarland's Gap to Rossville, the last of them about midnight. The Army of Tennessee slept where it fought, and at ten its scouts found the Union army gone.",
-    "The field is Bragg's": "The field was Bragg's. It had cost him more than eighteen thousand men, and the Union army sixteen thousand. The siege of Chattanooga followed.",
+    "The field is Bragg's": "The field was Bragg's. The siege of Chattanooga followed.",
 }
 assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narration script, and no script lacks a chapter"
 # Cues (ADR-0038): words of a chapter's line tied to the moment of the action they name, a sound, or both, in the order
