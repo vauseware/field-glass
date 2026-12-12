@@ -9013,7 +9013,7 @@
      "unit": "royals",
      "state": "firing",
      "sound": "the British line's volleys",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Brown ordered Scott forward",
@@ -9096,7 +9096,7 @@
      "unit": "royals",
      "state": "firing",
      "sound": "two lines of muskets firing",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "closed to within",

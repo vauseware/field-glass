@@ -8133,7 +8133,7 @@
      "unit": "aisquith",
      "state": "skirmish",
      "sound": "a sharp fire of muskets and rifles",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "shot by a rifleman",
@@ -8265,7 +8265,7 @@
      "unit": "lightcos",
      "state": "firing",
      "sound": "the British light troops firing as they come on",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "delivered one random fire",
@@ -8351,7 +8351,7 @@
      "unit": "r4",
      "state": "firing",
      "sound": "the King's Own's volley on the left",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },

@@ -400,7 +400,7 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # the Canadians, the storm of Breymann's works, and the night march; on 8 October Riedesel's start and Fraser's burial
 # party. "Back to the works" moves from 16:00 to 15:50, 52 minutes after the guns opened.
 def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None)
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=None if not take else take if take.endswith(".m4a") else (take if "/" in take else "flintlock/" + take) + ".m4a")
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Three columns": [cue("marched south", "19 09:05", "prov", "column"), cue("Burgoyne with the centre", "19 10:00", "picquets", "column"),
@@ -414,15 +414,15 @@ CUES = {
                          cue("the firing died down", "19 13:30", "li", "line")],
     "Hamilton's line": [cue("came out opposite", "19 14:05", "r62", "firing"), cue("Jones's four guns", "19 14:06", "jones", "firing", sound="a six-pounder firing", take="gun-5"),
                         cue("came up one after another", "19 14:16", "hale", "firing"), cue("toward Fraser", "19 14:28", "ct", "firing")],
-    "The action becomes general": [cue("firing from the edge of the woods", unit="cilley", sound="musketry from the edge of the woods, at close range", take="volley-7"),
+    "The action becomes general": [cue("firing from the edge of the woods", unit="cilley", sound="musketry from the edge of the woods, at close range", take="common/volley-7.m4a"),
                                    cue("partly engaged", "19 15:30", "gren", "firing")],
     "The clearing": [cue("Sixty-second charged", "19 16:04", "r62", "charge"),
-                     cue("shot back each time", "19 16:18", "r62", "retreat", sound="American musketry driving the 62nd back", take="volley-5"),
+                     cue("shot back each time", "19 16:18", "r62", "retreat", sound="American musketry driving the 62nd back", take="common/volley-5"),
                      cue("guns were taken", "19 16:20", "jones", "line"), cue("retaken", "19 16:25", "jones", "firing"), cue("Jones was killed", "19 16:40", "jones", "line")],
     "Riedesel marches": [cue("He took his own regiment", "19 17:06", "riedesel", "column"), cue("two guns back", "19 17:08", "pausch", "column")],
     "Riedesel strikes": [cue("came out upon the American right", "19 18:02", "riedesel", "line"), cue("drums beating", unit="riedesel", sound="Brunswick drums beating the advance"),
                          cue("Pausch's guns fired grape", "19 18:06", "pausch", "firing", sound="two six-pounders firing grape", take="gun-7"),
-                         cue("They fired into the flank", "19 18:10", "riedesel", "firing", sound="a German volley into the flank", take="volley-4"),
+                         cue("They fired into the flank", "19 18:10", "riedesel", "firing", sound="a German volley into the flank", take="common/volley-4"),
                          cue("went in with the bayonet", "19 18:13", "riedesel", "charge"), cue("Americans gave way", "19 18:15", "morgan", "retreat")],
     "Digging in": [cue("sniping every night", sound="scattered picket shots in the dark", take="scatter-3")],
     "Barber's wheatfield": [cue("They deployed across", "7 13:00", "li", "column"), cue("there they stood", "7 13:45", "gren", "line"),
@@ -441,7 +441,7 @@ CUES = {
                                         cue("beat them off", "7 17:08", "cilley", "retreat")],
     "The Canadian cabins": [cue("rode north between the lines", "7 17:31", "arnold", "column"), cue("to Learned's men", "7 17:36", "arnold", "line"),
                             cue("drove the Canadians out", "7 17:40", "canadians", "rout")],
-    "Breymann's redoubt": [cue("stormed into the front", "7 17:52", "putnam", "charge", sound="musketry as the works are stormed", take="volley-5"),
+    "Breymann's redoubt": [cue("stormed into the front", "7 17:52", "putnam", "charge", sound="musketry as the works are stormed", take="common/volley-5"),
                            cue("Learned's came in", "7 17:54", "learned", "charge"), cue("Arnold rode in", "7 17:55", "arnold", "charge"),
                            cue("Germans were overturned", "7 17:57", "breymann", "rout"),
                            cue("Arnold's horse was killed", "7 17:59", "arnold", "line", sound="a musket shot", take="scatter-2")],

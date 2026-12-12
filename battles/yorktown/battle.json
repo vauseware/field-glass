@@ -5578,7 +5578,7 @@
      "at": "under fire",
      "unit": "r9",
      "sound": "musketry from the redoubt at close range",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "then charged",
@@ -5645,7 +5645,7 @@
      "unit": "frtrench",
      "state": "charge",
      "sound": "a volley from French grenadiers at close quarters",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "drove them out",

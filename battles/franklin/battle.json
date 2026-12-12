@@ -6236,7 +6236,7 @@
      "unit": "granbury",
      "state": "firing",
      "sound": "rifle-musket volleys at the outpost line",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "both broke",
@@ -6349,7 +6349,7 @@
      "unit": "hrjackson",
      "state": "firing",
      "sound": "a division's volleys at the works",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "His left stopped",
@@ -6384,8 +6384,7 @@
      "t": "1864-11-30 17:20",
      "unit": "govan",
      "state": "firing",
-     "sound": "volleys at the works, over and over",
-     "take": "percussion/volley-6.m4a"
+     "sound": "volleys at the works, over and over"
     },
     {
      "at": "fired some five hundred",
@@ -6425,7 +6424,7 @@
      "at": "went in west",
      "unit": "deas",
      "sound": "a brigade's volley in the dark",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "thrown back",

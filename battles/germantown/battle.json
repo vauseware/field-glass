@@ -4308,7 +4308,7 @@
      "unit": "greene",
      "state": "firing",
      "sound": "Greene's column opening fire",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -4394,7 +4394,7 @@
      "unit": "scott",
      "state": "firing",
      "sound": "muskets firing into friends in the fog",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "fell back",

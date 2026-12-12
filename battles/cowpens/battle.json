@@ -2186,7 +2186,7 @@
      "unit": "brandon",
      "state": "firing",
      "sound": "the militia's volley at fifty yards",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "militia withdrew",
@@ -2256,7 +2256,7 @@
      "unit": "howard",
      "state": "firing",
      "sound": "both lines firing",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "The British fired high",

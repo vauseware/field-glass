@@ -63879,7 +63879,7 @@
      "unit": "glengarry",
      "state": "firing",
      "sound": "the first volleys on the hill",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "which blew up",
@@ -64032,7 +64032,7 @@
      "unit": "r21",
      "state": "firing",
      "sound": "one volley at twenty yards",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "rushed the battery",
@@ -64137,7 +64137,7 @@
      "unit": "r21",
      "state": "firing",
      "sound": "a volley into the column's rear",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "it broke",

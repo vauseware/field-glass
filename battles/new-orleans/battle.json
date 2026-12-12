@@ -10848,7 +10848,7 @@
      "unit": "marines",
      "state": "firing",
      "sound": "the marines' musketry along the levee",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Seventh and Forty-fourth",
@@ -11215,7 +11215,7 @@
      "unit": "us7",
      "state": "firing",
      "sound": "the right of the line firing into the redoubt",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -11250,7 +11250,7 @@
      "unit": "carroll",
      "state": "firing",
      "sound": "the Tennesseans' and Kentuckians' musketry",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "slanted across the open field",
@@ -11331,7 +11331,7 @@
      "unit": "r85",
      "state": "firing",
      "sound": "the 85th's musketry against Morgan's line",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "turned Arnaud's picket",

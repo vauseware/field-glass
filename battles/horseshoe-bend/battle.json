@@ -3741,7 +3741,7 @@
      "unit": "us39",
      "state": "firing",
      "sound": "muskets and rifles joining the guns",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -3859,7 +3859,7 @@
      "unit": "us39",
      "state": "firing",
      "sound": "musketry muzzle to muzzle at the port-holes",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Then the troops were over",
@@ -3945,7 +3945,7 @@
      "unit": "hammond",
      "state": "firing",
      "sound": "the rangers' rifles from the far shore",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },

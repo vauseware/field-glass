@@ -24772,7 +24772,7 @@
      "unit": "vongilsa",
      "state": "firing",
      "sound": "von Gilsa's two regiments firing",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "and broke",
@@ -24807,7 +24807,7 @@
      "unit": "mclean",
      "state": "firing",
      "sound": "a regiment's musketry, holding",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Jackson wrecked Devens's division",
@@ -24924,8 +24924,7 @@
      "t": "1863-05-02 21:16",
      "unit": "lane",
      "state": "firing",
-     "sound": "a regiment's volley at twenty paces",
-     "take": "percussion/volley-6.m4a"
+     "sound": "a regiment's volley at twenty paces"
     },
     {
      "at": "Union canister swept down the road",
@@ -24962,7 +24961,7 @@
      "unit": "knipe",
      "state": "firing",
      "sound": "musketry in the dark woods",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "the attack fell back",
@@ -25033,7 +25032,7 @@
     {
      "at": "half an hour's musketry",
      "sound": "a musketry duel",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "fell back in disorder",
@@ -25081,7 +25080,7 @@
      "unit": "thomas",
      "state": "rout",
      "sound": "musketry as French's men drive them",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "first line was shattered",
@@ -25112,8 +25111,7 @@
     },
     {
      "at": "within seventy yards",
-     "sound": "Ruger's volley at seventy yards",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Ruger's volley at seventy yards"
     },
     {
      "at": "and broke",
@@ -25145,7 +25143,7 @@
      "unit": "oneal",
      "state": "retreat",
      "sound": "the volleys that drive them out",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },

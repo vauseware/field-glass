@@ -2807,7 +2807,7 @@
      "unit": "eaton",
      "state": "firing",
      "sound": "a militia volley at forty yards",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "returned a volley",
@@ -2815,7 +2815,7 @@
      "unit": "r23",
      "state": "firing",
      "sound": "a British volley",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "went in with the bayonet",
@@ -2924,7 +2924,7 @@
      "unit": "md1",
      "state": "firing",
      "sound": "Continental volleys",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "shattered it",
@@ -2963,7 +2963,7 @@
      "unit": "guards2",
      "state": "firing",
      "sound": "one volley from the Guards",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "broke the Marylanders",
@@ -3002,7 +3002,7 @@
      "unit": "md1",
      "state": "firing",
      "sound": "a volley at point-blank range",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Washington's dragoons came in",

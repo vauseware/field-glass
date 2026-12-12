@@ -8094,7 +8094,7 @@
      "unit": "dragoons16",
      "state": "retreat",
      "sound": "the volley that shot the dragoons back",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "was turning",
@@ -8206,7 +8206,7 @@
      "unit": "wayne",
      "state": "firing",
      "sound": "Wayne's men firing from the wood",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "grenadiers carried",

@@ -324,19 +324,23 @@
   "cue": "volley",
   "equipment": "Muskets firing in battle",
   "standIn": true,
-  "seconds": 10,
+  "seconds": 9.11,
   "source": "https://freesound.org/s/675624/",
   "title": "S21-05 Muskets firing in battle.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0,
-   10
+   0.0,
+   9.11
   ],
   "gainDb": 0.1,
   "battles": null,
   "encoder": "aac_at",
-  "loop": 0.083
+  "loop": 0.083,
+  "fade": [
+   0.05,
+   0.134
+  ]
  },
  {
   "file": "volley-6.m4a",

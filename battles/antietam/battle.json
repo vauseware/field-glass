@@ -32282,8 +32282,7 @@
      "t": "1862-09-17 07:12",
      "unit": "wofford",
      "state": "firing",
-     "sound": "Union volleys at the edge of the Cornfield",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Union volleys at the edge of the Cornfield"
     },
     {
      "at": "turned Gibbon's flank",
@@ -32396,7 +32395,7 @@
      "unit": "gorman",
      "state": "firing",
      "sound": "volleys into a packed flank",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "struck down",
@@ -32465,7 +32464,7 @@
      "at": "were shot to pieces",
      "unit": "kimball",
      "sound": "massed rifle-musket fire from the lane",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "shore up D. H. Hill",
@@ -32527,7 +32526,7 @@
      "unit": "caldwell",
      "state": "firing",
      "sound": "volleys fired down the length of the lane",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "French and Richardson carried",
@@ -32670,7 +32669,7 @@
      "unit": "gregg",
      "state": "firing",
      "sound": "a volley into the flank from the cornfield",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "left gave way",

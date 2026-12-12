@@ -33065,7 +33065,7 @@
      "unit": "wheat",
      "state": "retreat",
      "sound": "the Rhode Islanders' volley",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -33318,7 +33318,7 @@
      "unit": "va33",
      "state": "firing",
      "sound": "the 33rd Virginia's volley at seventy yards",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "killed most of the gunners",

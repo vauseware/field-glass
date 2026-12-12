@@ -9,6 +9,7 @@
  "common/blast-7.m4a": "refs7/X2-4-freesound675609.mp3",
  "common/blast-8.m4a": "refs7/X2-6-freesound584594.mp3",
  "common/blast-9.m4a": "refs7/X2-9-freesound162261.mp3",
+ "common/cheer-1.m4a": "refs9/S-10-freesound165491.mp3",
  "common/field-1.m4a": "refs/wind-1-593817.mp3",
  "common/field-2.m4a": "refs/wind-2-482254.mp3",
  "common/hooves-1.m4a": "refs/hooves-1b-479738.mp3",
@@ -109,6 +110,8 @@
  "great-war/volley-7.m4a": "refs3/W6-1-freesound399067.mp3",
  "great-war/volley-8.m4a": "refs7/DE1-1-freesound802672.mp3",
  "great-war/volley-9.m4a": "refs7/DE1-3-freesound854203.mp3",
+ "percussion/drum-1.m4a": "refs9/S-21-freesound125933.mp3",
+ "percussion/drum-2.m4a": "refs9/S-20-commonsdrum-cadence-a.mp3",
  "percussion/gun-1.m4a": "refs/cannon-1-162626.mp3",
  "percussion/gun-2.m4a": "refs/cannon-2-351963.mp3",
  "percussion/gun-3.m4a": "refs/cannon-3-125348.mp3",
@@ -261,6 +264,7 @@
  "ww2/transport-19.m4a": "refs8/A1-4-archiveg05-16-2-engine-prop-flies-by.mp3",
  "ww2/transport-2.m4a": "refs/transport-3-110737.mp3",
  "ww2/transport-20.m4a": "refs8/A1-5-archiveg06-10-2-engine-prop-fly-away.mp3",
+ "ww2/transport-21.m4a": "refs9/S-15-freesound480672.mp3",
  "ww2/transport-3.m4a": "refs2/A4-1-freesound325563.mp3",
  "ww2/transport-4.m4a": "refs2/A4-3-freesound195412.mp3",
  "ww2/transport-5.m4a": "refs2/A1-1-freesound437839-t.mp3",
@@ -294,5 +298,9 @@
  "ww2/volley-8.m4a": "refs3/US1-4-freesound385785.mp3",
  "ww2/volley-9.m4a": "refs7/DE1-1-freesound802672.mp3",
  "ww2/wheels-1.m4a": "refs2/US6-1-freesound438109.mp3",
- "ww2/wheels-2.m4a": "refs2/US6-3-freesound438098.mp3"
+ "ww2/wheels-2.m4a": "refs2/US6-3-freesound438098.mp3",
+ "common/volley-1.m4a": "refs/volley-3-162625.mp3",
+ "common/volley-4.m4a": "refs7/BP2-1-freesound675621.mp3",
+ "common/volley-5.m4a": "refs7/BP2-2-freesound675624.mp3",
+ "common/volley-7.m4a": "refs7/BP2-4-commonscivil-war-reenactment-battle-4.mp3"
 }

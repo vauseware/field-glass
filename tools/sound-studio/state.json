@@ -1,7 +1,7 @@
 {
  "cues": {
   "lexington-concord|12|fired a heavy volley": {
-   "final": "flintlock/volley-5.m4a",
+   "final": "common/volley-5.m4a",
    "trim": [
     0,
     10
@@ -11,7 +11,7 @@
   },
   "lexington-concord|3|In less than three minutes": {
    "at": "2026-12-11T15:14:27.941Z",
-   "final": "flintlock/volley-5.m4a",
+   "final": "common/volley-5.m4a",
    "trim": [
     0,
     10
@@ -27,8 +27,28 @@
    "at": "2026-12-11T14:32:03.352Z",
    "shift": 0.4
   },
+  "lexington-concord|4|fired a volley": {
+   "final": "common/volley-7.m4a",
+   "trim": [
+    0,
+    10
+   ],
+   "at": "2026-12-12T01:17:19.929Z",
+   "shift": 0.3
+  },
+  "lexington-concord|5|the fifes and drums": {
+   "note": "some subtle crowd voices. some processing would help"
+  },
+  "lexington-concord|7|fired": {
+   "final": "common/volley-5.m4a",
+   "trim": [
+    0,
+    10
+   ],
+   "at": "2026-12-12T01:23:33.390Z"
+  },
   "trenton-princeton|12|ambushed the van": {
-   "final": "flintlock/volley-7.m4a",
+   "final": "common/volley-7.m4a",
    "trim": [
     0,
     10
@@ -36,5 +56,46 @@
    "at": "2026-12-11T23:14:52.855Z"
   }
  },
- "takes": {}
+ "takes": {
+  "flintlock/volley-5.m4a": {
+   "verdict": "keep",
+   "trim": [
+    0,
+    9.11
+   ],
+   "at": "2026-12-12T01:50:48.323Z"
+  },
+  "percussion/volley-1.m4a": {
+   "verdict": "keep",
+   "trim": [
+    1.417,
+    10
+   ],
+   "at": "2026-12-12T01:50:03.236Z"
+  },
+  "percussion/volley-4.m4a": {
+   "verdict": "keep",
+   "trim": [
+    0,
+    9.908
+   ],
+   "at": "2026-12-12T01:49:48.561Z"
+  },
+  "percussion/volley-5.m4a": {
+   "verdict": "keep",
+   "trim": [
+    0,
+    9.107
+   ],
+   "at": "2026-12-12T01:49:46.378Z"
+  },
+  "percussion/volley-7.m4a": {
+   "verdict": "keep",
+   "trim": [
+    0,
+    7.996
+   ],
+   "at": "2026-12-12T01:49:50.950Z"
+  }
+ }
 }

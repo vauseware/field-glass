@@ -1756,7 +1756,7 @@
      "unit": "campbell",
      "state": "firing",
      "sound": "rifles opening on the south-west end",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "wings ran to circle",
@@ -1922,7 +1922,7 @@
      "unit": "volunteers",
      "state": "firing",
      "sound": "a volley fired high from the crest",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Mills' North Carolinians",
@@ -1992,7 +1992,7 @@
      "unit": "ferguson",
      "state": "rout",
      "sound": "six rifles or more at once",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },

@@ -8552,7 +8552,7 @@
      "at": "firing from the edge of the woods",
      "unit": "cilley",
      "sound": "musketry from the edge of the woods, at close range",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "partly engaged",
@@ -8587,7 +8587,7 @@
      "unit": "r62",
      "state": "retreat",
      "sound": "American musketry driving the 62nd back",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "guns were taken",
@@ -8672,7 +8672,7 @@
      "unit": "riedesel",
      "state": "firing",
      "sound": "a German volley into the flank",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "went in with the bayonet",
@@ -9022,7 +9022,7 @@
      "unit": "putnam",
      "state": "charge",
      "sound": "musketry as the works are stormed",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Learned's came in",

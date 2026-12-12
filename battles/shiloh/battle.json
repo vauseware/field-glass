@@ -27571,7 +27571,7 @@
      "unit": "shaver",
      "state": "firing",
      "sound": "a brigade's musketry from the edge of the field",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -27634,8 +27634,7 @@
      "t": "1862-04-06 08:39",
      "unit": "cleburne",
      "state": "retreat",
-     "sound": "the 53rd Ohio's volleys",
-     "take": "percussion/volley-6.m4a"
+     "sound": "the 53rd Ohio's volleys"
     }
    ]
   },
@@ -27703,7 +27702,7 @@
      "unit": "raith",
      "state": "firing",
      "sound": "three brigades' musketry at the church",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "began to break",
@@ -27744,7 +27743,7 @@
      "unit": "stephens",
      "state": "retreat",
      "sound": "volleys from behind the fence",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -27773,7 +27772,7 @@
      "unit": "wood",
      "state": "charge",
      "sound": "musketry along the Hamburg and Purdy road",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -27796,7 +27795,7 @@
      "unit": "chalmers",
      "state": "charge",
      "sound": "musketry on the far left, off by Lick Creek",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "fell back",
@@ -27824,8 +27823,7 @@
      "t": "1862-04-06 12:16",
      "unit": "gibson_r",
      "state": "retreat",
-     "sound": "volleys at close range",
-     "take": "percussion/volley-6.m4a"
+     "sound": "volleys at close range"
     }
    ]
   },
@@ -27854,7 +27852,7 @@
      "unit": "buckland",
      "state": "firing",
      "sound": "two divisions' musketry",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -27883,7 +27881,7 @@
      "unit": "stuart",
      "state": "retreat",
      "sound": "musketry as the line breaks",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -27906,7 +27904,7 @@
      "unit": "stephens",
      "state": "charge",
      "sound": "three regiments' volleys in the orchard",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "went back",
@@ -27969,8 +27967,7 @@
      "t": "1862-04-06 16:34",
      "unit": "shaver",
      "state": "charge",
-     "sound": "a general attack's musketry",
-     "take": "percussion/volley-6.m4a"
+     "sound": "a general attack's musketry"
     },
     {
      "at": "ordered his division out",
@@ -28007,7 +28004,7 @@
      "unit": "shaver",
      "state": "firing",
      "sound": "musketry closing in on the hollow",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "gave up",
@@ -28186,7 +28183,7 @@
      "unit": "bruce",
      "state": "firing",
      "sound": "musketry and guns at long range",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "McCook's division came up",
@@ -28221,7 +28218,7 @@
      "unit": "hazen",
      "state": "firing",
      "sound": "musketry at the battery",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "driven back",
@@ -28240,8 +28237,7 @@
      "t": "1862-04-07 11:28",
      "unit": "jackson",
      "state": "rout",
-     "sound": "Ammen's volleys",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Ammen's volleys"
     },
     {
      "at": "out of the field",
@@ -28276,7 +28272,7 @@
      "unit": "wood",
      "state": "charge",
      "sound": "musketry at the pond",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "pushed back",

@@ -7980,7 +7980,7 @@
      "at": "In less than three minutes",
      "unit": "laurie",
      "sound": "the light infantry's volleys on the Green",
-     "take": "flintlock/volley-5.m4a",
+     "take": "common/volley-5.m4a",
      "shift": 0.3
     },
     {
@@ -8007,12 +8007,14 @@
      "at": "fired a volley",
      "unit": "grenadiers",
      "sound": "a victory volley by the whole column",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a",
+     "shift": 0.3
     },
     {
      "at": "gave a huzza",
      "unit": "grenadiers",
-     "sound": "three cheers from several hundred men, far off"
+     "sound": "three cheers from several hundred men, far off",
+     "take": "common/cheer-1.m4a"
     },
     {
      "at": "marched on toward Concord",
@@ -8104,7 +8106,7 @@
      "unit": "laurie",
      "state": "firing",
      "sound": "the regulars' volley at the bridge",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Fire, for God's sake",
@@ -8116,7 +8118,7 @@
      "at": "Three regulars were killed",
      "unit": "acton",
      "sound": "the militia's volley from the causeway",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "broke back toward the town",
@@ -8178,7 +8180,7 @@
      "unit": "grenadiers",
      "state": "firing",
      "sound": "a volley from the regulars' flank guard",
-     "take": "flintlock/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "the militia's answer",
@@ -8186,7 +8188,7 @@
      "unit": "reading",
      "state": "firing",
      "sound": "the militia's volley from behind walls and houses",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "a running fight",
@@ -8215,7 +8217,7 @@
      "unit": "sudbury",
      "state": "firing",
      "sound": "militia musketry from a hillside",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -8238,7 +8240,7 @@
      "unit": "woburn",
      "state": "firing",
      "sound": "a volley out of the woods",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "between two fires",
@@ -8246,7 +8248,7 @@
      "unit": "grenadiers",
      "state": "firing",
      "sound": "the column firing back from the road",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "killed upon the spot",
@@ -8274,7 +8276,7 @@
      "unit": "lexington",
      "state": "firing",
      "sound": "a heavy volley from one company",
-     "take": "flintlock/volley-5.m4a",
+     "take": "common/volley-5.m4a",
      "shift": 0.2
     },
     {
@@ -8304,7 +8306,7 @@
      "unit": "grenadiers",
      "state": "firing",
      "sound": "heavy, ragged musketry on both sides of a road",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "shot through the leg",
@@ -8391,7 +8393,7 @@
      "unit": "essex",
      "state": "firing",
      "sound": "close musketry round a house",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "died within",

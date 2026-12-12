@@ -613,7 +613,7 @@ CUES = {
     "Veitch's Hill": [cue("pushed up Veitch's Hill", "13:45:10", "lightcos", "line"), cue("who retired", "13:46:40", "beall", "rout"),
                       cue("a shot or two", unit="beall", sound="a shot or two from the militia", take="flintlock/scatter-2.m4a"),
                       cue("Kramer's men went with them", "13:47:30", "kramer", "rout")],
-    "Barney taken": [cue("came on twice more", "13:55:20", "r85", "charge", sound="musketry as the light brigade comes on", take="flintlock/volley-5.m4a"),
+    "Barney taken": [cue("came on twice more", "13:55:20", "r85", "charge", sound="musketry as the light brigade comes on", take="common/volley-5.m4a"),
                      cue("turned the open right flank", "13:57", "lightcos", "charge"), cue("ordered the retreat", "13:59:30", "flotilla", "retreat"),
                      cue("was left upon the field", "14:00", "barney", "surrender")],
     "On to Washington": [cue("moved upon Washington", "16:00:30", "r21", "column")],
