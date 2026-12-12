@@ -62,7 +62,9 @@ Under the bench, four ways to find a sound:
 
 - **Library**: the era's takes and the shared ones. `[` and `]` step through them and play each; U uses the one on
   the bench.
-- **Downloaded clips**: the audition passes' clips that no take was cut from.
+- **Downloaded clips**: the audition passes' clips that no take was cut from. A clip filed while the page is open,
+  by another session or by `studio.py pull` or `bring`, shows up within 5 s, with no reload, and the Undo list stays.
+  A notice names it; click the notice to open the clip on the bench.
 - **Search online**: freesound, Wikimedia Commons and archive.org, by `fetch_refs8.py`'s own searches and licence
   rule (CC0, public domain, CC BY, CC BY-SA). Download puts the clip in `tools/sound-audition/refs9/` with its credit.
 - **Add a file**: a sound file you downloaded yourself, from a site the searches do not reach. Give the page it came
