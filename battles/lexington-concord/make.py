@@ -593,8 +593,8 @@ NARRATION = {
 # `unit` above: while the line is read, the clock follows the voice to it. `sound` says what is heard and `take` is the
 # library take that stands in for it until Dave auditions it; a sound with no take is on the search list. The volleys
 # are the library's black-powder musketry; volley-6 and volley-7 are Civil War rifle-muskets standing in for flintlocks.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"flintlock/{take}.m4a" if take else None, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The bottom of the Common": [cue("crossed the Back Bay", "18 22:05", "laurie")],
@@ -602,11 +602,11 @@ CUES = {
     "Pitcairn goes ahead": [cue("sent Major Pitcairn ahead", "03:12:39", "laurie", "column")],
     "Lexington Green": [
         cue("and came on", "04:58", "laurie", "column"),
-        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-1"),
-        cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="volley-4"),
+        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-2", shift=0.4),
+        cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="volley-5", shift=0.3),
         cue("eight Lexington men", "05:01", "lexington", "rout")],
     "On to Concord": [
-        cue("fired a volley", unit="grenadiers", sound="a victory volley by the whole column", take="volley-5"),
+        cue("fired a volley", unit="grenadiers", sound="a victory volley by the whole column", take="volley-7"),
         cue("gave a huzza", unit="grenadiers", sound="three cheers from several hundred men, far off"),
         cue("marched on toward Concord", "05:20", "laurie", "column")],
     "Concord": [
@@ -627,7 +627,7 @@ CUES = {
         cue("came back from the Barrett farm", "10:05", "parsons", "column"),
         cue("unmolested", "10:37:02", "parsons")],
     "Meriam's Corner": [
-        cue("fired a volley that went high", "12:28", "grenadiers", "firing", sound="a volley from the regulars' flank guard", take="volley-6"),
+        cue("fired a volley that went high", "12:28", "grenadiers", "firing", sound="a volley from the regulars' flank guard", take="volley-1"),
         cue("the militia's answer", "12:29", "reading", "firing", sound="the militia's volley from behind walls and houses", take="volley-7"),
         cue("a running fight", unit="reading", sound="scattered musket shots along a road", take="scatter-3")],
     "Brooks Hill": [cue("met the column", "12:56", "sudbury", "firing", sound="militia musketry from a hillside", take="volley-5")],
@@ -636,7 +636,7 @@ CUES = {
         cue("between two fires", "13:25", "grenadiers", "firing", sound="the column firing back from the road", take="volley-4"),
         cue("killed upon the spot", "13:29", "grenadiers")],
     "Parker's Revenge": [
-        cue("fired a heavy volley", "13:49", "lexington", "firing", sound="a heavy volley from one company", take="volley-6"),
+        cue("fired a heavy volley", "13:49", "lexington", "firing", sound="a heavy volley from one company", take="volley-5", shift=0.2),
         cue("to a wooded rise", "13:55", "lexington", "retreat")],
     "The Bluff and Fiske Hill": [
         cue("the fire grew furious", "14:03", "grenadiers", "firing", sound="heavy, ragged musketry on both sides of a road", take="volley-5"),

@@ -353,7 +353,7 @@ CUES = {
     "The second crossing": [cue("crossed again", "29 10:10", "stephen", "column")],
     "Cornwallis marches": [cue("Cornwallis left Princeton", "2 07:30", "van", "column")],
     "Hand's delaying action": [cue("skirmished", "2 11:02", "hand", "skirmish", sound="scattered rifle shots at Five Mile Run", take=F + "scatter-3.m4a"),
-                               cue("ambushed the van", "2 11:50", "hand", "skirmish", sound="rifle fire from the wooded bank at close range", take=None),
+                               cue("ambushed the van", "2 11:50", "hand", "skirmish", sound="rifle fire from the wooded bank at close range", take="flintlock/volley-7.m4a"),
                                cue("Stockton Hollow", "2 14:30", "hand", "skirmish")],
     "Into Trenton": [cue("firing from the houses", "2 16:05", "hand", "skirmish", sound="musket shots from the houses", take=F + "scatter-2.m4a"),
                      cue("rear guard filed", "2 16:20", "hand", "retreat"), cue("British reached", "2 16:30", "van", "firing")],

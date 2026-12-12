@@ -9680,7 +9680,8 @@
      "t": "1777-01-02 11:50",
      "unit": "hand",
      "state": "skirmish",
-     "sound": "rifle fire from the wooded bank at close range"
+     "sound": "rifle fire from the wooded bank at close range",
+     "take": "flintlock/volley-7.m4a"
     },
     {
      "at": "Stockton Hollow",

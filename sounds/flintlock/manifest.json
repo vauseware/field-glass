@@ -335,7 +335,8 @@
   ],
   "gainDb": 0.1,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "loop": 0.083
  },
  {
   "file": "volley-6.m4a",
@@ -370,6 +371,7 @@
   ],
   "gainDb": 0.3,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "loop": 0.178
  }
 ]
