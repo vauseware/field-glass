@@ -84,6 +84,9 @@ function derive() {
   clipText(D.clips);
   overall();
 }
+// The server lists clips oldest first (refs, refs2 … refs9, each in the order it was filed); the lists show the newest
+// first, so a clip just filed is at the top.
+const newestFirst = clips => [...clips].reverse();
 function clipText(clips) {
   const used = new Set(Object.values(D.sources));
   for (const c of clips) { c.used = used.has(c.clip); c.text = [c.clip, c.title, c.name, c.author, c.username, c.equipment, c.family, c.note, c.row].join(' ').toLowerCase(); }
@@ -312,7 +315,7 @@ function renderList() {
   let n = 0;
   const group = (name, sub) => listEl.append(h('div', { class: 'group' }, h('span', { text: name }), h('small', { text: sub })));
   if (S.tab === 'background' && S.bgRole === 'clips') {
-    const rows = D.clips.filter(c => !c.used && match(c.text)); S.shown = rows;
+    const rows = newestFirst(D.clips).filter(c => !c.used && match(c.text)); S.shown = rows;
     group('Downloaded, never cut', `${rows.length} clips in tools/sound-audition/refs*`);
     for (const c of rows.slice(0, 400)) {
       const row = h('div', { class: `item${S.clip?.clip === c.clip ? ' cur' : ''}`, onclick: () => openClip(c) }, h('canvas'), h('span', { class: 'name mono', text: c.clip }), h('span', { class: 'secs', text: c.duration_s ? `${(+c.duration_s).toFixed(1)} s` : '' }),
@@ -567,7 +570,7 @@ function stepCand(d) {
 function clipsPane() {
   const list = h('div', { class: 'cands' });
   const fill = () => {
-    const qs = words(P.clipQ), rows = D.clips.filter(c => (P.clipAll || !c.used) && qs.every(w => c.text.includes(w)));
+    const qs = words(P.clipQ), rows = newestFirst(D.clips).filter(c => (P.clipAll || !c.used) && qs.every(w => c.text.includes(w)));
     list.replaceChildren(...rows.slice(0, 300).map(c => h('div', { class: `cand${S.clip?.clip === c.clip ? ' cur' : ''}`, onclick: () => openClip(c) },
       h('button', { class: 'small', text: '▶', onclick: e => { e.stopPropagation(); listen(`${ROOT}tools/sound-audition/${c.clip}`); } }),
       h('span', { class: 't' }, h('b', { text: c.clip }), ' ', h('small', { text: [c.equipment ?? c.family, c.title ?? c.name].filter(Boolean).join(' · ') }), c.used ? [' ', chip('dim', 'in the library')] : null),
