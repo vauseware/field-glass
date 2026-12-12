@@ -3817,8 +3817,7 @@
      "t": "12:11",
      "unit": "cherokee_x",
      "state": "firing",
-     "sound": "rifles and muskets at the back of the wall",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "rifles and muskets at the back of the wall"
     },
     {
      "at": "had fighting behind them",

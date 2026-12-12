@@ -7973,13 +7973,15 @@
      "at": "shot went off",
      "t": "1775-04-19 05:00",
      "sound": "a single musket shot, from no one knows where",
-     "take": "flintlock/scatter-1.m4a"
+     "take": "flintlock/scatter-2.m4a",
+     "shift": 0.4
     },
     {
      "at": "In less than three minutes",
      "unit": "laurie",
      "sound": "the light infantry's volleys on the Green",
-     "take": "flintlock/volley-4.m4a"
+     "take": "flintlock/volley-5.m4a",
+     "shift": 0.3
     },
     {
      "at": "eight Lexington men",
@@ -8005,7 +8007,7 @@
      "at": "fired a volley",
      "unit": "grenadiers",
      "sound": "a victory volley by the whole column",
-     "take": "flintlock/volley-5.m4a"
+     "take": "flintlock/volley-7.m4a"
     },
     {
      "at": "gave a huzza",
@@ -8176,7 +8178,7 @@
      "unit": "grenadiers",
      "state": "firing",
      "sound": "a volley from the regulars' flank guard",
-     "take": "flintlock/volley-6.m4a"
+     "take": "flintlock/volley-1.m4a"
     },
     {
      "at": "the militia's answer",
@@ -8272,7 +8274,8 @@
      "unit": "lexington",
      "state": "firing",
      "sound": "a heavy volley from one company",
-     "take": "flintlock/volley-6.m4a"
+     "take": "flintlock/volley-5.m4a",
+     "shift": 0.2
     },
     {
      "at": "to a wooded rise",

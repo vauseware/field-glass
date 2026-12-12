@@ -2465,8 +2465,7 @@
      "t": "16:04:20",
      "unit": "umr1",
      "state": "firing",
-     "sound": "the horsemen firing into the rear of the British lines",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the horsemen firing into the rear of the British lines"
     },
     {
      "at": "laid down its arms",

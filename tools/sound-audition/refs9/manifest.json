@@ -1,0 +1,67 @@
+[
+ {
+  "row": "S",
+  "from": "freesound",
+  "id": "640215",
+  "page": "https://freesound.org/s/640215/",
+  "title": "Lambeg drums and fifes.mp3",
+  "author": "snapcam",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "For lexington-concord: fifes and drums on the march, two bands some way apart",
+  "file": "S-1-freesound640215.mp3",
+  "duration_s": 45.4
+ },
+ {
+  "row": "S",
+  "from": "freesound",
+  "id": "675618",
+  "page": "https://freesound.org/s/675618/",
+  "title": "S20-04 Flintlock rifle fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "For trenton-princeton: Mercer's volley from the orchard fence",
+  "file": "S-2-freesound675618.mp3",
+  "duration_s": 2.73
+ },
+ {
+  "row": "S",
+  "from": "freesound",
+  "id": "125932",
+  "page": "https://freesound.org/s/125932/",
+  "title": "reenactment2.aif",
+  "author": "alienistcog",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "Flintlock audition: Revolutionary War re-enactment, musket and cannon fire across a field, strong echo",
+  "file": "S-3-freesound125932.mp3",
+  "duration_s": 345.93
+ },
+ {
+  "row": "S",
+  "from": "nps.gov",
+  "id": "https://www.nps.gov/subjects/sound/sounds-musket.htm",
+  "page": "https://www.nps.gov/subjects/sound/sounds-musket.htm",
+  "title": "Musket Fire",
+  "author": "National Park Service",
+  "licence": "Public domain",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "Brought in by hand; the licence is as Dave read it on the page. Minute Man NHP, Massachusetts: a voice calls make ready, present, fire, then the volley. Sound recording courtesy of the National Park Service.",
+  "file": "S-4-nps-musket-fire.mp3",
+  "duration_s": 5.77
+ },
+ {
+  "row": "S",
+  "from": "home.nps.gov",
+  "id": "https://home.nps.gov/subjects/sound/sounds-battle.htm",
+  "page": "https://home.nps.gov/subjects/sound/sounds-battle.htm",
+  "title": "Battle Sounds",
+  "author": "National Park Service",
+  "licence": "Public domain",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "Brought in by hand; the licence is as Dave read it on the page. Battle re-enactment recorded by the NPS Natural Sounds and Night Skies Division: yelling, gunfire, explosions. Sound recording courtesy of the National Park Service.",
+  "file": "S-5-home-battle-sounds.mp3",
+  "duration_s": 5.33
+ }
+]

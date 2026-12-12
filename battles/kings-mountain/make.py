@@ -146,7 +146,7 @@ CUES = {
                       cue("bayonets turned about", "15:20", "volunteers", "retreat")],
     "The noose closes": [cue("came up at the north-east", "15:24", "cleveland", "firing"),
                          cue("Chronicle fell", "15:25", "hambright", "firing", sound="a shot that killed Chronicle", take="flintlock/scatter-1.m4a"),
-                         cue("fire was now general", "15:26", "ninetysix", "firing", sound="fire all round the mountain", take="flintlock/volley-6.m4a")],
+                         cue("fire was now general", "15:26", "ninetysix", "firing", sound="fire all round the mountain", take=None)],
     "The third charge": [cue("last charge drove", "15:28", "volunteers", "charge"), cue("something close to a rout", "15:29:40", "campbell", "rout"),
                          cue("Campbell rallied them", "15:31:20", "campbell", "skirmish"), cue("drew the Provincials back", "15:32", "volunteers", "retreat")],
     "Downhill fire": [cue("the Loyalists overshot", "15:40:05", "volunteers", "firing", sound="a volley fired high from the crest", take="flintlock/volley-4.m4a"),

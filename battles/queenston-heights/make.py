@@ -592,7 +592,7 @@ CUES = {
     "Round by the Portage road": [cue("Portage road", "14:25", "mcintyre", "column"), cue("reverse it", "14:42", "mcintyre", "line"),
                                   cue("came down the road from Chippawa", "14:45", "bullock", "line")],
     "The volley and the charge": [cue("ordered the advance", "15:01", "martin", "line"),
-                                  cue("and fired", "15:06", "martin", "firing", sound="the regulars' fire at a hundred yards", take="flintlock/volley-6.m4a"),
+                                  cue("and fired", "15:06", "martin", "firing", sound="the regulars' fire at a hundred yards", take=None),
                                   cue("fired a single volley", "15:08", "mcintyre", "firing", sound="one volley from the light company", take="flintlock/volley-4.m4a"),
                                   cue("charged with the bayonet", "15:09", "mcintyre", "charge"), cue("came in along the brow", "15:11", "gren49", "charge"),
                                   cue("car brigade's two guns", "15:12", "crowther", "column"), cue("ordered a retreat", "15:16", "chrystie", "retreat")],

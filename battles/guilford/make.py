@@ -183,7 +183,7 @@ CUES = {
     "The second line": [cue("Virginia militia fought", "14:13", "lawson", "firing", sound="scattered musket shots in the woods", take="flintlock/scatter-3.m4a"),
                         cue("the Twenty-third", "14:14", "r23", "firing"), cue("Seventy-first", "14:15", "r71", "firing"),
                         cue("horse shot under him", sound="a musket shot", take="flintlock/scatter-2.m4a")],
-    "The separate fight": [cue("struck in the flank", "14:29", "stevenss", "charge", sound="a volley into the Guards' flank", take="flintlock/volley-6.m4a"),
+    "The separate fight": [cue("struck in the flank", "14:29", "stevenss", "charge", sound="a volley into the Guards' flank", take=None),
                            cue("von Bose came up", "14:30", "bose", "charge")],
     "Webster goes in alone": [cue("climbed against the American right", "14:43", "r33", "firing"),
                               cue("First Maryland and Hawes's", "14:44:30", "md1", "firing", sound="Continental volleys", take="flintlock/volley-5.m4a"),
@@ -198,7 +198,7 @@ CUES = {
                                        cue("grape from their own three-pounders", "15:12", "ra", "firing", sound="grapeshot from three light guns", take="flintlock/gun-6.m4a")],
     "Greene decides": [cue("came up into the clearing", "15:22", "r23", "firing", sound="muskets in the clearing", take="flintlock/scatter-3.m4a"),
                        cue("Webster drove at Hawes", "15:23", "r33", "charge"), cue("ordered a retreat", "15:30", "md2", "column"),
-                       cue("Virginia regiment covered", "15:31", "green", "firing", sound="a covering volley", take="flintlock/volley-6.m4a"),
+                       cue("Virginia regiment covered", "15:31", "green", "firing", sound="a covering volley", take=None),
                        cue("the four guns", "15:32", "singleton", "surrender"), cue("were left behind", "15:34", "finley", "surrender")],
     "Another such victory": [cue("went north", "15:40:30", "green", "column")],
 }

@@ -1,0 +1,40 @@
+{
+ "cues": {
+  "lexington-concord|12|fired a heavy volley": {
+   "final": "flintlock/volley-5.m4a",
+   "trim": [
+    0,
+    10
+   ],
+   "at": "2026-12-11T23:13:27.242Z",
+   "shift": 0.2
+  },
+  "lexington-concord|3|In less than three minutes": {
+   "at": "2026-12-11T15:14:27.941Z",
+   "final": "flintlock/volley-5.m4a",
+   "trim": [
+    0,
+    10
+   ],
+   "shift": 0.3
+  },
+  "lexington-concord|3|shot went off": {
+   "final": "flintlock/scatter-2.m4a",
+   "trim": [
+    0,
+    2.04
+   ],
+   "at": "2026-12-11T14:32:03.352Z",
+   "shift": 0.4
+  },
+  "trenton-princeton|12|ambushed the van": {
+   "final": "flintlock/volley-7.m4a",
+   "trim": [
+    0,
+    10
+   ],
+   "at": "2026-12-11T23:14:52.855Z"
+  }
+ },
+ "takes": {}
+}

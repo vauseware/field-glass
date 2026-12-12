@@ -49,7 +49,7 @@ Old Standard TT, Oswald, Playfair Display SC, Stardos Stencil.
 [docs/specs/battle-sound.md](docs/specs/battle-sound.md) allows only CC0, public domain, CC BY and CC BY-SA clips,
 from freesound, Wikimedia Commons and the USC collection on archive.org.
 
-The audition tool in `tools/sound-audition/` holds 378 third-party recordings, as MP3 previews or trims. It is a
+The audition tool in `tools/sound-audition/` holds 383 third-party recordings, as MP3 previews or trims. It is a
 research tool and does not deploy with the app. Each folder's `manifest.json` is the credit for each clip: file,
 title, author, source page, licence, and any trim or cut in its `note`. Keep the manifest with the clips when you
 copy them.
@@ -63,6 +63,7 @@ copy them.
 | `tools/sound-audition/refs6/` | 18 | public domain (7), CC0 1.0 (6), CC BY 4.0 (2), CC BY 3.0 (2), CC BY 2.0 (1) |
 | `tools/sound-audition/refs7/` | 147 | CC0 1.0 (86), CC BY 4.0 (22), CC BY 3.0 (21), public domain (8), CC BY-SA 3.0 (7), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (3) |
 | `tools/sound-audition/refs8/` | 81 | CC0 1.0 (45), CC BY 4.0 (15), public domain (11), CC BY 3.0 (5), CC BY-SA 4.0 (5) |
+| `tools/sound-audition/refs9/` | 5 | CC0 1.0 (3), public domain (2) |
 
 The CC BY-SA 3.0 clips are by Beeld en Geluid and LouiseBrown1981. The public-domain clips are a United States Army recording and, in `refs4/`, two
 salutes their Commons uploaders released to the public domain. In `refs6/` they are United States military videos
@@ -76,6 +77,8 @@ In `refs8/` the CC BY-SA clips are by Adrian Valentine, Xiengyod, Chris Light, A
 Wikimedia Commons. The public-domain clips are US and Brazilian military and NATO videos and Commons uploads their
 authors released to the public domain. Most `refs8/` clips are labelled stand-ins, marked `standIn` in the manifest;
 its `sources.json` gives each clip's source page, author and licence.
+`refs9/` holds the sound studio's downloads. Its public-domain clips are the US National Park Service's "Musket Fire"
+and "Battle Sounds" ("Sound recording courtesy of the National Park Service.").
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
 author, licence), and the app's Sources dialog lists the CC BY takes a battle can play.

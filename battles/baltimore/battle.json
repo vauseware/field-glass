@@ -8323,8 +8323,7 @@
     {
      "at": "The fire became general",
      "unit": "md27",
-     "sound": "musketry along both lines",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "musketry along both lines"
     },
     {
      "at": "poured canister",

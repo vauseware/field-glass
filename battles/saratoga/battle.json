@@ -8838,8 +8838,7 @@
      "t": "1777-10-07 15:03",
      "unit": "gren",
      "state": "firing",
-     "sound": "the grenadiers' volley",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the grenadiers' volley"
     },
     {
      "at": "charged",

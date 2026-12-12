@@ -188,7 +188,7 @@ CUES = {
                       cue("The British fired high", "07:31:45", "legioninf", "firing")],
     "The Highlanders": [cue("sent the Seventy-first", "07:40:10", "highlanders", "charge"), cue("whole line marched", "07:41", "howard", "retreat")],
     "Retreat to Washington's horse": [cue("broke their ranks", "07:44:15", "legioninf", "charge")],
-    "About face": [cue("fired at thirty yards", "07:46:20", "howard", "firing", sound="the Continentals' volley at thirty yards", take="flintlock/volley-6.m4a"),
+    "About face": [cue("fired at thirty yards", "07:46:20", "howard", "firing", sound="the Continentals' volley at thirty yards", take=None),
                    cue("Howard called for the bayonet", "07:47", "howard", "charge"), cue("guns were taken", "07:47:30", "gun1", "surrender"),
                    cue("men surrendered", "07:47:50", "legioninf", "surrender")],
     "Double envelopment": [cue("swept into the British right", "07:50:15", "washington", "charge"), cue("Pickens' militia", "07:50:40", "brandon", "charge"),

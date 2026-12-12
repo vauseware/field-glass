@@ -558,7 +558,7 @@ CUES = {
                           cue("retreated precipitately", "12 14:52", "md51", "rout"), cue("part of the Thirty-ninth", "12 14:52:01", "md39", "line"),
                           cue("The rest of the Thirty-ninth", "12 14:53", "md39", "firing"), cue("Sadtler's riflemen left", "12 14:54:30", "sadtler", "retreat"),
                           cue("set on fire", "12 14:55:30", "sadtler", "retreat", sound="a log house catching fire")],
-    "Canister at the log house": [cue("The fire became general", unit="md27", sound="musketry along both lines", take=F + "volley-6.m4a"),
+    "Canister at the log house": [cue("The fire became general", unit="md27", sound="musketry along both lines", take=None),
                                   cue("poured canister", "12 15:16", "montgomery", "firing", sound="four-pounders firing canister", take=F + "gun-6.m4a"),
                                   cue("line closed", "12 15:25", "r44", "charge"), cue("pressed the Fifth", "12 15:26:18", "r21", "firing"),
                                   cue("came in upon the American left", "12 15:28:03", "r4", "firing", sound="the King's Own's volley on the left", take=F + "volley-7.m4a")],

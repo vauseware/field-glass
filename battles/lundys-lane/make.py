@@ -539,7 +539,7 @@ CUES = {
                                cue("which blew up", "19:23", "towson", sound="an ammunition wagon blowing up", take=C + "blast-5.m4a")],
     "Riall taken": [cue("made a wide circuit", "20:00:30", "r25", "column"), cue("came into a gap", "20:04", "r25", "firing"),
                     cue("struck the Incorporated Militia", "20:06", "incmil", "retreat"), cue("held the Queenston road", "20:08", "r25", "line")],
-    "To pieces": [cue("musketry went on", "20:30:40", "glengarry", "firing", sound="musketry, line against line", take=F + "volley-6.m4a"),
+    "To pieces": [cue("musketry went on", "20:30:40", "glengarry", "firing", sound="musketry, line against line", take=None),
                   cue("went entirely to pieces", "20:31:30", "r11", "rout"), cue("kept its formation", "20:35", "r9", "line")],
     "Nine o'clock": [cue("came up the road", "21:03", "r21", "column"), cue("came in upon the British right", "21:05", "r103", "column"),
                      cue("formed a second line", "21:08:30", "r103", "line")],

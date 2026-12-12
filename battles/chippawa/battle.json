@@ -9166,8 +9166,7 @@
      "t": "17:32:30",
      "unit": "r9",
      "state": "firing",
-     "sound": "American volleys into the charge",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "American volleys into the charge"
     },
     {
      "at": "he withdrew them",

@@ -2326,8 +2326,7 @@
      "t": "07:46:20",
      "unit": "howard",
      "state": "firing",
-     "sound": "the Continentals' volley at thirty yards",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the Continentals' volley at thirty yards"
     },
     {
      "at": "Howard called for the bayonet",

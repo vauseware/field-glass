@@ -428,7 +428,7 @@ CUES = {
     "Barber's wheatfield": [cue("They deployed across", "7 13:00", "li", "column"), cue("there they stood", "7 13:45", "gren", "line"),
                             cue("Morgan circled west", "7 14:00", "morgan", "column"), cue("Poor went for their left", "7 14:05", "cilley", "column")],
     "Poor and the grenadiers": [cue("Poor's brigade came up", "7 15:01", "cilley", "line"),
-                                cue("took their fire", "7 15:03", "gren", "firing", sound="the grenadiers' volley", take="volley-6"),
+                                cue("took their fire", "7 15:03", "gren", "firing", sound="the grenadiers' volley", take=None),
                                 cue("charged", "7 15:07", "cilley", "charge"), cue("grenadiers broke", "7 15:10", "gren", "rout"),
                                 cue("rallied", "7 15:12", "gren", "line"), cue("overrun", "7 15:16", "gren", "rout"),
                                 cue("Morgan's riflemen came in", "7 15:20", "morgan", "charge")],
