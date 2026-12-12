@@ -269,12 +269,13 @@ async function drawThumb(row) {
   if (!it.flags) { it.flags = scan(W); row.querySelector('.chips')?.replaceWith(row._chips()); }
   thumb(row.querySelector('canvas'), W);
 }
+const battlesOf = it => new Set(it.cues.map(r => r.battle.id)).size;
 const chip = (cls, text, title) => h('span', { class: `chip ${cls}`, text, title });
 function takeChips(it, forCue = false) {
   const out = [], m = it.m, f = it.flags;
   if (m.parked) out.push(chip('bad', 'rejected', m.parked));
   else if (!forCue && it.status === 'kept') out.push(chip('good solid', 'kept'));
-  if (!forCue) out.push(it.role === 'scripted' ? chip('info', `${it.cues.length} cue${it.cues.length > 1 ? 's' : ''}`, 'named by scripted cues') : it.role === 'layer' ? chip('dim', 'layer', `the ${m.cue} layer plays it in ${it.layers.length} battles`) : chip('dim', 'unused', 'no cue names it and no held layer plays it'));
+  if (!forCue) out.push(it.role === 'scripted' ? chip('info', `${it.cues.length} cue${it.cues.length > 1 ? 's' : ''} · ${battlesOf(it)} battle${battlesOf(it) > 1 ? 's' : ''}`, 'named by scripted cues') : it.role === 'layer' ? chip('dim', 'layer', `the ${m.cue} layer plays it in ${it.layers.length} battles`) : chip('dim', 'unused', 'no cue names it and no held layer plays it'));
   if (m.standIn) out.push(chip('dim', 'stand-in', 'not a recording of the exact equipment'));
   if (it.heard?.length) out.push(chip('bad', 'voice?', it.heard.map(v => `${v.s.toFixed(1)} s: ${v.text}`).join('\n')));
   else if (it.heard) out.push(chip('good', 'no voice', 'whisper heard no words in it'));
@@ -302,7 +303,7 @@ function renderFilters() {
   const f = $('#filters'), sel = (val, opts, on) => h('select', { onchange: e => { on(e.target.value); renderList(); } }, opts.map(([v, t]) => h('option', { value: v, text: t, selected: v === val })));
   const q = h('input', { type: 'search', placeholder: S.tab === 'background' ? 'Filter by file, gun, aircraft, author' : 'Filter by words, sound, take', value: S.q, oninput: e => { S.q = e.target.value; renderList(); } });
   if (S.tab === 'background') f.replaceChildren(q,
-    sel(S.bgRole, [['background', 'Not scripted'], ['all', 'Every take'], ['scripted', 'Named by a cue'], ['layer', 'Played by a held layer'], ['idle', 'Unused'], ['clips', 'Downloaded, never cut']], v => { S.bgRole = v; }),
+    sel(S.bgRole, [['background', 'Not scripted'], ['types', 'By type, most cues first'], ['all', 'Every take'], ['scripted', 'Named by a cue'], ['layer', 'Played by a held layer'], ['idle', 'Unused'], ['clips', 'Downloaded, never cut']], v => { S.bgRole = v; }),
     sel(S.bgStatus, [['', 'Any standing'], ['open', 'Not heard yet'], ['kept', 'Kept'], ['parked', 'Rejected'], ['flagged', 'Flagged by the scan'], ['voice', 'Voice heard'], ['unscanned', 'Not scanned for voices']], v => { S.bgStatus = v; }),
     sel(S.bgEra, [['', 'Every era'], ...eras.map(e => [e, ERA_NAMES[e]])], v => { S.bgEra = v; }),
     h('button', { class: 'small', text: 'Scan these for voices', title: 'whisper listens to each take in this list for words', onclick: scanShown }));
@@ -313,7 +314,8 @@ function renderList() {
   const qs = words(S.q), match = t => qs.every(w => t.includes(w));
   listEl.replaceChildren();
   let n = 0;
-  const group = (name, sub) => listEl.append(h('div', { class: 'group' }, h('span', { text: name }), h('small', { text: sub })));
+  const group = (name, sub) => { const small = h('small', { text: sub }); listEl.append(h('div', { class: 'group' }, h('span', { text: name }), small)); return small; };
+  S.typeHeads = null;
   if (S.tab === 'background' && S.bgRole === 'clips') {
     const rows = newestFirst(D.clips).filter(c => !c.used && match(c.text)); S.shown = rows;
     group('Downloaded, never cut', `${rows.length} clips in tools/sound-audition/refs*`);
@@ -324,12 +326,22 @@ function renderList() {
     }
     n = rows.length;
   } else if (S.tab === 'background') {
-    const ok = it => (S.bgRole === 'all' || (S.bgRole === 'background' ? it.role !== 'scripted' : it.role === S.bgRole)) && (!S.bgEra || it.era === S.bgEra) && match(it.text)
+    const ok = it => (S.bgRole === 'all' || (S.bgRole === 'background' ? it.role !== 'scripted' : S.bgRole === 'types' ? it.role === 'scripted' : it.role === S.bgRole)) && (!S.bgEra || it.era === S.bgEra) && match(it.text)
       && (!S.bgStatus || (S.bgStatus === 'flagged' ? it.flags && (it.flags.clip || it.flags.lead > 0.25 || it.flags.tail > 0.5) : S.bgStatus === 'voice' ? it.heard?.length : S.bgStatus === 'unscanned' ? !it.heard : it.status === S.bgStatus));
     const rows = D.takes.filter(ok); S.shown = [];
-    for (const cue of [...new Set(rows.map(it => it.m.cue))].sort()) {
-      const list = rows.filter(it => it.m.cue === cue);
-      group(cue, `${list.length} takes${HELD.has(cue) ? ' · a held layer plays these by itself' : ''}`);
+    // By type: the files the scripted cues name, grouped by era and kind, the type with the most cues first and, in a
+    // type, the file with the most cues first. Keeping or rejecting a file here judges it for every cue that names it.
+    const types = S.bgRole === 'types';
+    const groups = types
+      ? Object.values(Object.groupBy(rows, it => `${it.era}/${it.m.cue}`)).map(list => ({ list: list.sort((a, b) => b.cues.length - a.cues.length), n: list.reduce((a, it) => a + it.cues.length, 0) })).sort((a, b) => b.n - a.n)
+      : [...new Set(rows.map(it => it.m.cue))].sort().map(cue => ({ cue, list: rows.filter(it => it.m.cue === cue) }));
+    // The counts are drawn again after each keep or reject (S.typeHeads), so the progress moves as Dave works.
+    const heads = [], cues = n => n.reduce((a, it) => a + it.cues.length, 0), decided = n => n.filter(it => it.status !== 'open');
+    if (types) heads.push([group('Every type', ''), () => `${decided(rows).length} of ${rows.length} files decided · ${cues(decided(rows))} of ${cues(rows)} cues covered`]);
+    for (const g of groups) {
+      const list = g.list;
+      if (types) heads.push([group(`${ERA_NAMES[list[0].era]} ${list[0].m.cue}`, ''), () => `${g.n} cues · ${decided(list).length} of ${list.length} files decided`]);
+      else group(g.cue, `${list.length} takes${HELD.has(g.cue) ? ' · a held layer plays these by itself' : ''}`);
       for (const it of list) {
         const row = h('div', { class: `item${it.m.parked ? ' off' : ''}${S.take === it ? ' cur' : ''}`, title: it.key, onclick: () => pickTake(it) }, h('canvas'), h('span', { class: 'name mono', text: it.key }), h('span', { class: 'secs', text: `${(it.m.seconds ?? 0).toFixed(1)} s` }));
         row._take = it; row._chips = () => h('span', { class: 'chips' }, takeChips(it));
@@ -337,6 +349,7 @@ function renderList() {
         it.row = row; listEl.append(row); thumbs.observe(row); S.shown.push(it);
       }
     }
+    if (types) (S.typeHeads = () => heads.forEach(([el, text]) => { el.textContent = text(); }))();
     n = rows.length;
   } else {
     const rows = D.cues.filter(r => (S.battle == null || r.battle.id === S.battle) && CUE_FILTERS[S.filter](r) && match(r.text));
@@ -471,7 +484,7 @@ async function setKept(it, on, next = false) {
   try { await call('state', { kind: 'takes', key: it.key, value: Object.keys(rec).length ? rec : null }); } catch (e) { return toast(e.message, true); }
   D.state.takes[it.key] = rec; it.status = on ? 'kept' : 'open';
   did(`${on ? 'keep' : 'not kept'} on ${it.key}`, async () => { await call('state', { kind: 'takes', key: it.key, value: before }); await refresh(); if (S.tab === 'background' && D.byKey.get(it.key)) pickTake(D.byKey.get(it.key)); });
-  overall(); it.row?.querySelector('.chips')?.replaceWith(it.row._chips());
+  overall(); S.typeHeads?.(); it.row?.querySelector('.chips')?.replaceWith(it.row._chips());
   if (next && on) step(1, x => x.status === 'open'); else renderBench();
 }
 async function reject(it, reason, clearCues) {
@@ -769,7 +782,8 @@ addEventListener('keydown', e => {
 try {
   await loadAll();
   const start = location.hash.slice(1);
-  setTab(['scripted', 'gaps', 'background', 'finish'].includes(start) ? start : 'scripted');
+  if (start === 'types') S.bgRole = 'types'; // #types opens the files by type
+  setTab(['scripted', 'gaps', 'background', 'finish'].includes(start) ? start : start === 'types' ? 'background' : 'scripted');
   $('#empty') && S.tab !== 'finish' && renderBench();
   setInterval(newClips, 5000);
   window.addEventListener('focus', newClips);

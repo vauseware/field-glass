@@ -25,6 +25,10 @@ this machine only. Cuts need `ffmpeg` with `aac_at` (macOS) and `ffprobe`. A sea
   in the library, or a rejected take.
 - **Background**: every take in the library, by kind. "Not scripted" is the default list: the takes no cue names.
   "Downloaded, never cut" lists the clips in `tools/sound-audition/refs*/` that no take was cut from.
+  "By type, most cues first" (or open `/#types`) lists the takes the scripted cues name, grouped by era and kind,
+  the type with the most cues first and, within a type, the take with the most cues first. Each row says how many
+  cues and battles use the take. Keep (K) or reject (X) judges the take for every cue that names it, and the headings
+  count the takes decided and the cues they cover. Shifts and final marks stay per cue.
 - **Finish**: where every battle stands, the held layers that are silent or thin, `npm run check`, and what has
   changed on disk.
 
