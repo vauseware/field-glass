@@ -1741,7 +1741,7 @@
      "unit": "hord",
      "state": "firing",
      "sound": "one volley from three hundred muskets",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Tarleton's horse went down",

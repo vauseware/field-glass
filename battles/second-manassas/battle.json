@@ -29722,8 +29722,7 @@
      "t": "1862-08-28 18:58",
      "unit": "stonewall",
      "state": "firing",
-     "sound": "two lines trading volleys at seventy-five yards",
-     "take": "percussion/volley-6.m4a"
+     "sound": "two lines trading volleys at seventy-five yards"
     },
     {
      "at": "Trimble's and Lawton's brigades went in",
@@ -29751,7 +29750,7 @@
      "unit": "doubleday",
      "state": "firing",
      "sound": "volleys in the dark",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -29865,7 +29864,7 @@
      "unit": "milroy",
      "state": "firing",
      "sound": "musketry at the Dump",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -29948,7 +29947,7 @@
      "unit": "gregg",
      "state": "firing",
      "sound": "Gregg's South Carolinians firing into the flank",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Pender its front",
@@ -29989,7 +29988,7 @@
      "unit": "robinson",
      "state": "charge",
      "sound": "musketry at the railroad",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Branch's North Carolinians and Early's brigade stopped the attack",
@@ -30036,7 +30035,7 @@
      "unit": "hatch",
      "state": "firing",
      "sound": "volleys in the dusk near Groveton",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "the Union troops fell back",
@@ -30203,8 +30202,7 @@
      "t": "1862-08-30 15:13",
      "unit": "stafford",
      "state": "firing",
-     "sound": "Starke's men firing from the railroad",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Starke's men firing from the railroad"
     },
     {
      "at": "S. D. Lee's guns fired",
@@ -30241,7 +30239,7 @@
      "unit": "hood",
      "state": "charge",
      "sound": "Hood's Texans firing as they charge",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "were overrun",
@@ -30276,7 +30274,7 @@
      "unit": "mclean",
      "state": "firing",
      "sound": "musketry at the fence line",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -30338,7 +30336,7 @@
      "unit": "dogan_guns",
      "state": "retreat",
      "sound": "rifles and cannon as the guns are overrun",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "the Union right fell back east",
@@ -30367,7 +30365,7 @@
      "unit": "milroy",
      "state": "firing",
      "sound": "Milroy's men firing from the road bed",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "charged again and again",

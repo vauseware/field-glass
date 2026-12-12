@@ -17641,7 +17641,7 @@
      "unit": "wilson",
      "state": "firing",
      "sound": "Wilson's brigade firing into Croxton's flank",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Croxton gave ground",
@@ -17693,8 +17693,7 @@
      "t": "1863-09-19 11:52",
      "unit": "vanderveer",
      "state": "firing",
-     "sound": "two brigades firing into Walthall's line",
-     "take": "percussion/volley-6.m4a"
+     "sound": "two brigades firing into Walthall's line"
     },
     {
      "at": "Croxton came back on his flank",
@@ -17729,7 +17728,7 @@
      "unit": "jackson",
      "state": "charge",
      "sound": "Cheatham's brigades opening fire as they go in",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "went in beside Baird",
@@ -17746,7 +17745,7 @@
     {
      "at": "where the firing was",
      "sound": "firing near and far through the woods",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     }
    ]
   },
@@ -17781,7 +17780,7 @@
      "unit": "heg",
      "state": "firing",
      "sound": "Heg's and Gregg's brigades firing at close range",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -17810,7 +17809,7 @@
      "unit": "heg",
      "state": "retreat",
      "sound": "Gregg's brigade firing as it drives Heg",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "pushed into the Glenn field",
@@ -17851,8 +17850,7 @@
      "t": "1863-09-19 15:33",
      "unit": "sbeatty",
      "state": "rout",
-     "sound": "Bate's volley into Van Cleve's line",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Bate's volley into Van Cleve's line"
     },
     {
      "at": "into the Dyer field",
@@ -17920,7 +17918,7 @@
      "unit": "carlin",
      "state": "charge",
      "sound": "musketry as the counter-attacks go in",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -17949,7 +17947,7 @@
      "unit": "lpolk",
      "state": "firing",
      "sound": "Cleburne's line firing in the dusk",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "fired into each other",
@@ -17957,7 +17955,7 @@
      "unit": "starkweather",
      "state": "firing",
      "sound": "two brigades firing into each other in the dark",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "was shot",
@@ -18039,8 +18037,7 @@
      "t": "1863-09-20 09:38",
      "unit": "king",
      "state": "firing",
-     "sound": "the regulars' volleys from behind the breastworks",
-     "take": "percussion/volley-6.m4a"
+     "sound": "the regulars' volleys from behind the breastworks"
     },
     {
      "at": "broke the thin line",
@@ -18048,7 +18045,7 @@
      "unit": "jbeatty",
      "state": "rout",
      "sound": "musketry at the McDonald house",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "reached the LaFayette Road",
@@ -18095,7 +18092,7 @@
      "unit": "stovall",
      "state": "retreat",
      "sound": "Van Derveer's volleys in the woods",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Cleburne attacked the works",
@@ -18103,7 +18100,7 @@
      "unit": "swood",
      "state": "firing",
      "sound": "rifles and cannon along the works",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "attacks on Thomas failed",
@@ -18177,7 +18174,7 @@
      "unit": "buell",
      "state": "rout",
      "sound": "volleys into Buell's column as it files out",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -18199,8 +18196,7 @@
      "t": "1863-09-20 11:32",
      "unit": "carlin",
      "state": "firing",
-     "sound": "Hindman's brigades firing as they strike",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Hindman's brigades firing as they strike"
     },
     {
      "at": "broke them",
@@ -18268,7 +18264,7 @@
      "unit": "harker",
      "state": "firing",
      "sound": "Harker's volley into Law's and Johnson's men",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "was shot",
@@ -18303,7 +18299,7 @@
      "unit": "kershaw",
      "state": "charge",
      "sound": "volleys from the crest down the slope",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "pinned below the crest",
@@ -18343,15 +18339,14 @@
      "unit": "fulton",
      "state": "firing",
      "sound": "musketry on the crest",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "came over the top",
      "t": "1863-09-20 14:05",
      "unit": "whitaker",
      "state": "charge",
-     "sound": "Steedman's brigades firing as they come over the top",
-     "take": "percussion/volley-6.m4a"
+     "sound": "Steedman's brigades firing as they come over the top"
     }
    ]
   },
@@ -18374,7 +18369,7 @@
      "unit": "anderson",
      "state": "charge",
      "sound": "rifles and cannon on the ridge",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "and failed",
@@ -18409,7 +18404,7 @@
      "unit": "gracie",
      "state": "firing",
      "sound": "Gracie's brigade firing on the crest",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -18438,7 +18433,7 @@
      "unit": "turchin",
      "state": "charge",
      "sound": "Turchin's brigade firing as it charges",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "followed across the Kelly field",
@@ -18485,7 +18480,7 @@
      "unit": "trigg",
      "state": "firing",
      "sound": "Trigg's volley on the hilltop",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "gave up about seven",

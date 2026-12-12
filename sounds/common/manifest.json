@@ -315,5 +315,101 @@
   "gainDb": 0.8,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "cheer-1.m4a",
+  "cue": "cheer",
+  "equipment": "VICTORY CRY REVERB 2.wav",
+  "seconds": 3.04,
+  "source": "https://freesound.org/s/165491/",
+  "title": "VICTORY CRY REVERB 2.wav",
+  "author": "chripei",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   3.038
+  ],
+  "gainDb": 1.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-1.m4a",
+  "cue": "volley",
+  "seconds": 8.57,
+  "source": "https://freesound.org/s/162625/",
+  "title": "Rifles and Cannons, Farther Off",
+  "author": "richardemoore",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   1.434,
+   10
+  ],
+  "gainDb": 15.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
+ },
+ {
+  "file": "volley-4.m4a",
+  "cue": "volley",
+  "equipment": "Many muskets firing",
+  "standIn": true,
+  "seconds": 10,
+  "source": "https://freesound.org/s/675621/",
+  "title": "S21-04 Many muskets firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0,
+   10
+  ],
+  "gainDb": 0,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
+ },
+ {
+  "file": "volley-5.m4a",
+  "cue": "volley",
+  "equipment": "Muskets firing in battle",
+  "standIn": true,
+  "seconds": 9.11,
+  "source": "https://freesound.org/s/675624/",
+  "title": "S21-05 Muskets firing in battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.11
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "loop": 0.083,
+  "fade": [
+   0.05,
+   0.134
+  ],
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
+ },
+ {
+  "file": "volley-7.m4a",
+  "cue": "volley",
+  "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
+  "seconds": 10,
+  "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
+  "title": "File:Civil War reenactment - battle 4.ogv",
+  "author": "Ixfd64",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   0,
+   10
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "loop": 0.178,
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
  }
 ]

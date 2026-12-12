@@ -620,7 +620,7 @@ CUES = {
         cue("schooner Carolina", D(23, "17:50"), "carolina", "column")],
     "The Carolina": [cue("opened upon the British camp", D(23, "19:30"), "carolina", "firing", sound="the Carolina's broadside from the river", take="heavy-1")],
     "The night attack": [
-        cue("marines went in", arr("marines", D(23, "19:55"), "firing"), "marines", "firing", sound="the marines' musketry along the levee", take="volley-4"),
+        cue("marines went in", arr("marines", D(23, "19:55"), "firing"), "marines", "firing", sound="the marines' musketry along the levee", take="common/volley-4"),
         cue("Seventh and Forty-fourth", arr("us7", D(23, "19:50"), "firing"), "us7", "firing"),
         cue("against the British right", arr("coffee", D(23, "20:10"), "firing"), "coffee", "firing"),
         cue("confused clashes", sound="scattered musketry in the dark", take="scatter-3"),
@@ -651,11 +651,11 @@ CUES = {
         cue("column was already moving", D(8, "06:22:30"), "r21", "charge")],
     "The redoubt": [
         cue("took the unfinished redoubt", D(8, "06:30:40"), "ross", "retreat"),
-        cue("shot down", D(8, "06:31:30"), "us7", "firing", sound="the right of the line firing into the redoubt", take="volley-5")],
+        cue("shot down", D(8, "06:31:30"), "us7", "firing", sound="the right of the line firing into the redoubt", take="common/volley-5")],
     "Gibbs's column": [
         cue("came on", D(8, "06:35:30"), "r21", "charge"),
         cue("neared the line", arr("r21", D(8, "06:30"), "charge"), "r21", "charge"),
-        cue("fired over the mud wall", D(8, "06:37"), "carroll", "firing", sound="the Tennesseans' and Kentuckians' musketry", take="volley-4"),
+        cue("fired over the mud wall", D(8, "06:37"), "carroll", "firing", sound="the Tennesseans' and Kentuckians' musketry", take="common/volley-4"),
         cue("slanted across the open field", D(8, "06:38"), "r93", "charge")],
     "Pakenham": [cue("columns fell back", D(8, "06:50"), "r21", "retreat")],
     "Lambert": [
@@ -663,7 +663,7 @@ CUES = {
         cue("halted it", arr("r7", D(8, "07:03"), "line"), "r7", "line"),
         cue("lay down in the stubble", arr("r43", D(8, "07:04"), "line"), "r43", "line")],
     "The west bank": [
-        cue("come up the bank", t_hit, "r85", "firing", sound="the 85th's musketry against Morgan's line", take="volley-7"),
+        cue("come up the bank", t_hit, "r85", "firing", sound="the 85th's musketry against Morgan's line", take="common/volley-7"),
         cue("turned Arnaud's picket", plus(t_hit, BREAK["arnaud"]), "arnaud", "rout"),
         cue("then Davis's Kentuckians", plus(t_hit, BREAK["davis"]), "davis", "rout"),
         cue("Morgan's line broke", plus(t_hit, BREAK["morgan"]), "morgan", "rout", sound="scattered shots as the militia break", take="scatter-2"),

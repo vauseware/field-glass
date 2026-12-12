@@ -7058,7 +7058,7 @@
      "unit": "cushman",
      "state": "firing",
      "sound": "musketry from the bastion's parapet",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -7212,8 +7212,7 @@
     {
      "at": "the fight went on",
      "unit": "ny142",
-     "sound": "rifle-muskets among the traverses in the dark",
-     "take": "percussion/volley-6.m4a"
+     "sound": "rifle-muskets among the traverses in the dark"
     }
    ]
   },

@@ -918,7 +918,7 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # at 12:03, Caldwell firing 12:06, the lane carried 12:09; Ferrero in at 12:33; Toombs back at 13:15; Hill's chapter from
 # 14:30 to 14:10; Gregg in at 15:43, Harland broken at 15:53; the IX Corps back at 17:01; the 7th Maine at 17:05 to 17:20.
 def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=f"percussion/{take}.m4a" if take else None)
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=None if not take else take if take.endswith(".m4a") else (take if "/" in take else "percussion/" + take) + ".m4a")
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The East Woods at dusk": [cue("firing died out", "16 18:30", "seymour", "line")],
@@ -930,28 +930,28 @@ CUES = {
     "Starke at the Pike fence": [cue("caught from the flank", "17 06:36", "jsecond", "firing"), cue("fell back into the West Woods", "17 06:44", "jsecond", "retreat"),
                                  cue("set fire to the Mumma farm", "17 06:49", "ripley", "column"), cue("crossed the Smoketown Road", "17 06:53", "ripley", "column")],
     "Hood's counterattack": [cue("came back across the Pike", "17 07:04", "wofford", "charge"),
-                             cue("Union fire stopped them", "17 07:12", "wofford", "firing", sound="Union volleys at the edge of the Cornfield", take="volley-6"),
+                             cue("Union fire stopped them", "17 07:12", "wofford", "firing", sound="Union volleys at the edge of the Cornfield", take=None),
                              cue("turned Gibbon's flank", "17 07:20", "early", "firing"), cue("pressed the Union right back", "17 07:24", "gibbon", "retreat")],
     "Mansfield's corps": [cue("came up to take his ground", "17 07:42", "crawford", "firing"), cue("Sedgwick's Union division began crossing", "17 07:46", "gorman", "column")],
     "Greene to the Dunker Church": [cue("turned the Confederate right", "17 08:04", "ripley", "retreat"), cue("pressed on to the ridge", "17 08:10", "tyndale", "column"),
                                     cue("batteries pulled off the ridge", "17 08:15", "sdlee", "column"), cue("Walker's division left", "17 08:20", "ransom", "column")],
     "Sedgwick in the West Woods": [cue("across the Pike into the West Woods", "17 09:02", "gorman", "column"), cue("came in with Walker's brigades", "17 09:10", "kershaw", "charge"),
-                                   cue("took them squarely on the open flank", "17 09:14", "gorman", "firing", sound="volleys into a packed flank", take="volley-4"),
+                                   cue("took them squarely on the open flank", "17 09:14", "gorman", "firing", sound="volleys into a packed flank", take="common/volley-4.m4a"),
                                    cue("struck down", "17 09:22", "howard", "rout")],
     "French at the Sunken Road": [cue("came upon D. H. Hill's brigades", "17 09:35", "weber", "firing")],
     "The first try at the bridge": [cue("could not get across", "17 10:25", "harland", "retreat")],
-    "Anderson's division and the Irish Brigade": [cue("were shot to pieces", unit="kimball", sound="massed rifle-musket fire from the lane", take="volley-7"),
+    "Anderson's division and the Irish Brigade": [cue("were shot to pieces", unit="kimball", sound="massed rifle-musket fire from the lane", take="common/volley-7"),
                                                   cue("shore up D. H. Hill", "17 10:40", "pryor", "firing"), cue("up on French's left", "17 10:50", "meagher", "firing")],
     "Downstream to Snavely's Ford": [cue("sent Rodman's division", "17 11:05", "harland", "column")],
     "Bloody Lane": [cue("pulled Rodes's brigade out", "17 12:03", "rodes", "retreat"),
-                    cue("fired straight down its length", "17 12:06", "caldwell", "firing", sound="volleys fired down the length of the lane", take="volley-5"),
+                    cue("fired straight down its length", "17 12:06", "caldwell", "firing", sound="volleys fired down the length of the lane", take="common/volley-5"),
                     cue("French and Richardson carried", "17 12:09", "gb_anderson", "retreat"), cue("went forward toward the church", "17 12:15", "irwin", "charge")],
     "Ferrero's charge": [cue("Ferrero sent the Fifty-first", "17 12:33", "ferrero", "firing")],
     "Over the bridge": [cue("carried the bridge", "17 13:03", "ferrero", "charge"), cue("got over Snavely's Ford", "17 13:07", "fairchild", "column"),
                         cue("back to the edge of Sharpsburg", "17 13:15", "toombs", "retreat")],
     "A. P. Hill comes up": [cue("took nearly two hours", "17 14:12", "christ", "column"), cue("leading brigades came up", "17 14:30", "archer", "column")],
     "The advance on Sharpsburg": [cue("Burnside's three divisions", "17 15:00", "christ", "column"), cue("batteries left Cemetery Hill", "17 15:20", "cemetery_guns", "column")],
-    "Hill strikes the flank": [cue("struck Burnside's open left flank", "17 15:43", "gregg", "firing", sound="a volley into the flank from the cornfield", take="volley-1"),
+    "Hill strikes the flank": [cue("struck Burnside's open left flank", "17 15:43", "gregg", "firing", sound="a volley into the flank from the cornfield", take="common/volley-1"),
                                cue("left gave way", "17 15:53", "harland", "rout")],
     "Back to the creek": [cue("drew back to the high ground", "17 17:01", "christ", "retreat"), cue("alone across the Bloody Lane", "17 17:08", "maine7", "charge"),
                           cue("was driven back", "17 17:20", "maine7", "retreat")],

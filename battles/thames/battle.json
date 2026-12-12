@@ -2384,7 +2384,7 @@
      "unit": "b41",
      "state": "firing",
      "sound": "a distant volley from the 41st's front line",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "and a second",
@@ -2392,7 +2392,7 @@
      "unit": "b41",
      "state": "firing",
      "sound": "a second volley",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "columns got in motion",
@@ -2438,7 +2438,7 @@
      "unit": "ufh",
      "state": "rout",
      "sound": "the warriors' fire at a few paces",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "ordered his men to dismount",
@@ -2505,7 +2505,7 @@
      "unit": "itec",
      "state": "firing",
      "sound": "a fierce fight on the neck, muskets and rifles",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "came forward against the angle",

@@ -5918,7 +5918,7 @@
      "unit": "gren49",
      "state": "firing",
      "sound": "the grenadiers' musketry",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "was hit six times",
@@ -6282,7 +6282,7 @@
      "unit": "mcintyre",
      "state": "firing",
      "sound": "one volley from the light company",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "charged with the bayonet",

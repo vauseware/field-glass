@@ -8416,8 +8416,7 @@
      "t": "12:12",
      "unit": "cobb",
      "state": "firing",
-     "sound": "the Georgians' volleys from the Sunken Road",
-     "take": "percussion/volley-6.m4a"
+     "sound": "the Georgians' volleys from the Sunken Road"
     },
     {
      "at": "It stopped at a swale",
@@ -8456,7 +8455,7 @@
      "at": "waited under fire",
      "unit": "meagher",
      "sound": "rifle-musket fire from the wall",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "crossed a single bridge",
@@ -8509,7 +8508,7 @@
      "unit": "lane",
      "state": "firing",
      "sound": "the North Carolinians' fire at a hundred and fifty yards",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -8554,7 +8553,7 @@
      "at": "stayed under fire",
      "unit": "ferrero",
      "sound": "rifle and cannon fire, farther off",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Kershaw brought his South Carolinians",
@@ -8672,7 +8671,7 @@
      "unit": "torbert_nj",
      "state": "firing",
      "sound": "two regiments firing at the cut",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "The Fifty-seventh North Carolina came out",
@@ -8787,8 +8786,7 @@
      "t": "16:39",
      "unit": "allabach",
      "state": "firing",
-     "sound": "the wall's volley at fifty yards",
-     "take": "percussion/volley-6.m4a"
+     "sound": "the wall's volley at fifty yards"
     },
     {
      "at": "Tyler's brigade charged",
@@ -8839,7 +8837,7 @@
      "at": "fire from the front and left",
      "unit": "hawkins",
      "sound": "fire from the wall and the left, in the dark",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "broke it in about seven minutes",

@@ -3339,5 +3339,23 @@
   "kind": "pass",
   "peak": 4.4,
   "encoder": "aac_at"
+ },
+ {
+  "file": "transport-21.m4a",
+  "cue": "transport",
+  "kit": "us, uk, de",
+  "equipment": "R24-02-Men Moving Forward with Equipment.wav",
+  "seconds": 9.74,
+  "source": "https://freesound.org/s/480672/",
+  "title": "R24-02-Men Moving Forward with Equipment.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   9.342,
+   19.081
+  ],
+  "gainDb": 7.5,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

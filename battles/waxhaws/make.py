@@ -119,7 +119,7 @@ CUES = {
     "Buford forms": [cue("formed a single line", "15:07:45", "wallace", "line"), cue("a small reserve", "15:08:30", "reserve")],
     "Tarleton forms": [cue("Cochrane upon the right", "15:17:30", "cochrane", "line"), cue("the Seventeenth and the Legion", "15:18:30", "ld17", "line"),
                        cue("Tarleton himself upon the left", "15:19", "tarleton", "line")],
-    "The charge": [cue("delivered one volley", "15:31:45", "hord", "firing", sound="one volley from three hundred muskets", take="flintlock/volley-4.m4a"),
+    "The charge": [cue("delivered one volley", "15:31:45", "hord", "firing", sound="one volley from three hundred muskets", take="common/volley-4.m4a"),
                    cue("Tarleton's horse went down", "15:32:10", "tarleton", "line")],
     "Three minutes": [cue("the line was ridden through", "15:32:30", "woodson", "rout"), cue("rallied fifty yards back", "15:33:30", "hord", "line"),
                       cue("was overrun", "15:34", "hord", "rout"), cue("broke away to the north", "15:34:45", "cav", "retreat")],

@@ -308,36 +308,44 @@
   "cue": "volley",
   "equipment": "Many muskets firing",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.91,
   "source": "https://freesound.org/s/675621/",
   "title": "S21-04 Many muskets firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   9.908
   ],
   "gainDb": -0.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.715
+  ]
  },
  {
   "file": "volley-5.m4a",
   "cue": "volley",
   "equipment": "Muskets firing in battle",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.11,
   "source": "https://freesound.org/s/675624/",
   "title": "S21-05 Muskets firing in battle.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   9.107
   ],
   "gainDb": 0.1,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.231
+  ]
  },
  {
   "file": "volley-6.m4a",
@@ -354,22 +362,63 @@
   ],
   "gainDb": 0.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "background noise"
  },
  {
   "file": "volley-7.m4a",
   "cue": "volley",
   "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
-  "seconds": 10.0,
+  "seconds": 8.0,
   "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
   "title": "File:Civil War reenactment - battle 4.ogv",
   "author": "Ixfd64",
   "licence": "CC-BY-SA-3.0",
   "trim": [
    0.0,
-   10.0
+   7.996
   ],
   "gainDb": 0.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.319
+  ]
+ },
+ {
+  "file": "drum-1.m4a",
+  "cue": "drum",
+  "kit": "us",
+  "equipment": "drum-fife.aif",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/125933/",
+  "title": "reenactment3.aif",
+  "author": "alienistcog",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   10.0
+  ],
+  "gainDb": 11.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "drum-2.m4a",
+  "cue": "drum",
+  "kit": "us",
+  "equipment": "File:Drum - Cadence A.ogg",
+  "seconds": 9.09,
+  "source": "https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg",
+  "title": "File:Drum - Cadence A.ogg",
+  "author": "Unknown author Unknown author",
+  "licence": "PD",
+  "trim": [
+   0.0,
+   9.093
+  ],
+  "gainDb": -1.2,
   "battles": null,
   "encoder": "aac_at"
  }

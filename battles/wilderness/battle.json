@@ -19481,8 +19481,7 @@
      "t": "1864-05-05 11:37",
      "unit": "wheaton",
      "state": "firing",
-     "sound": "one brigade's volley, rifle-muskets",
-     "take": "percussion/volley-6.m4a"
+     "sound": "one brigade's volley, rifle-muskets"
     }
    ]
   },
@@ -19645,7 +19644,7 @@
      "unit": "wheaton",
      "state": "firing",
      "sound": "heavy musketry in the woods",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -19885,12 +19884,12 @@
      "unit": "humphreys",
      "state": "firing",
      "sound": "two lines of battle firing in the woods",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Firing toward Todd's Tavern",
      "sound": "firing far off to the south-east",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "a report of infantry",
@@ -19995,7 +19994,7 @@
      "unit": "jenkins",
      "state": "firing",
      "sound": "a volley at close range in the woods",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "The attack stopped",
@@ -20057,7 +20056,7 @@
      "unit": "mahone",
      "state": "firing",
      "sound": "a line of battle firing at the works",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "part of the line gave way",

@@ -9552,7 +9552,7 @@
      "at": "fire from the houses",
      "unit": "stirling",
      "sound": "musketry from the houses",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "broke it",
@@ -9681,7 +9681,7 @@
      "unit": "hand",
      "state": "skirmish",
      "sound": "rifle fire from the wooded bank at close range",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Stockton Hollow",
@@ -9761,7 +9761,7 @@
      "at": "a volley",
      "unit": "stclair",
      "sound": "a volley from the line behind the creek",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Cornwallis called it off",
@@ -9871,7 +9871,7 @@
      "unit": "r17",
      "state": "firing",
      "sound": "the British volley, fired high",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "ordered the bayonet",
@@ -9897,7 +9897,7 @@
      "unit": "cadwalader",
      "state": "rout",
      "sound": "a British volley into the militia",
-     "take": "flintlock/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Moulder's two four-pounders",
@@ -9933,7 +9933,7 @@
      "unit": "hitchcock",
      "state": "firing",
      "sound": "Hitchcock's volley at thirty yards",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "charge",

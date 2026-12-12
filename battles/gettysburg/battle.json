@@ -49004,8 +49004,7 @@
      "t": "1863-07-01 10:08",
      "unit": "meredith",
      "state": "charge",
-     "sound": "rifle-musket volleys in the woods",
-     "take": "percussion/volley-6.m4a"
+     "sound": "rifle-musket volleys in the woods"
     },
     {
      "at": "drove it back",
@@ -49043,7 +49042,7 @@
     {
      "at": "the Sixth Wisconsin",
      "sound": "a volley into the cut",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "took many prisoners",
@@ -49125,7 +49124,7 @@
      "unit": "iverson",
      "state": "firing",
      "sound": "musketry from front and flank",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Iverson lost",
@@ -49166,7 +49165,7 @@
      "unit": "gordon",
      "state": "firing",
      "sound": "volleys on the knoll",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Hays and Hoke came in",
@@ -49201,7 +49200,7 @@
      "unit": "lane",
      "state": "charge",
      "sound": "rifles and cannon along the ridge",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Scales's brigade lost",
@@ -49409,8 +49408,7 @@
      "t": "1863-07-02 16:33",
      "unit": "robertson",
      "state": "firing",
-     "sound": "musketry among the rocks",
-     "take": "percussion/volley-6.m4a"
+     "sound": "musketry among the rocks"
     },
     {
      "at": "climbed against Little Round Top",
@@ -49424,7 +49422,7 @@
      "unit": "vincent",
      "state": "firing",
      "sound": "volleys on the hillside",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -49447,7 +49445,7 @@
      "unit": "kershaw",
      "state": "charge",
      "sound": "massed musketry in the woods",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "drew back across",
@@ -49508,7 +49506,7 @@
      "unit": "brooke",
      "state": "charge",
      "sound": "volleys in the wheat",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Wofford came along",
@@ -49543,7 +49541,7 @@
      "unit": "graham",
      "state": "rout",
      "sound": "rifles and cannon at the orchard",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Wright broke through",
@@ -49556,8 +49554,7 @@
      "t": "1863-07-02 18:50",
      "unit": "harrow",
      "state": "charge",
-     "sound": "a volley at close range",
-     "take": "percussion/volley-6.m4a"
+     "sound": "a volley at close range"
     }
    ]
   },
@@ -49589,7 +49586,7 @@
     {
      "at": "held off four distinct charges",
      "sound": "volleys on the wooded hill",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -49612,7 +49609,7 @@
      "unit": "mccandless",
      "state": "charge",
      "sound": "volleys across the marsh",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "into the Wheatfield",
@@ -49655,7 +49652,7 @@
      "unit": "carroll",
      "state": "firing",
      "sound": "a volley in the dark",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "was repulsed",
@@ -49708,7 +49705,7 @@
     {
      "at": "fierce engagement",
      "sound": "musketry in the woods, farther off",
-     "take": "percussion/volley-1.m4a"
+     "take": "common/volley-1.m4a"
     }
    ]
   },
@@ -49731,15 +49728,14 @@
      "unit": "walker",
      "state": "charge",
      "sound": "massed musketry on the hill",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "charged across the swale",
      "t": "1863-07-03 10:07",
      "unit": "colgrove",
      "state": "charge",
-     "sound": "a volley from behind the wall",
-     "take": "percussion/volley-6.m4a"
+     "sound": "a volley from behind the wall"
     },
     {
      "at": "thrown back",
@@ -49811,7 +49807,7 @@
      "unit": "garnett",
      "state": "line",
      "sound": "musketry and canister at the road fences",
-     "take": "percussion/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "went on to the wall",
@@ -49840,7 +49836,7 @@
      "unit": "armistead",
      "state": "firing",
      "sound": "musketry at the wall",
-     "take": "percussion/volley-7.m4a"
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "reached the wall",
@@ -49859,8 +49855,7 @@
      "t": "1863-07-03 15:43",
      "unit": "stannard",
      "state": "firing",
-     "sound": "volleys into the flank",
-     "take": "percussion/volley-6.m4a"
+     "sound": "volleys into the flank"
     },
     {
      "at": "The charge cost",
@@ -49901,7 +49896,7 @@
      "unit": "farnsworth",
      "state": "retreat",
      "sound": "volleys from the rocks",
-     "take": "percussion/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Heavy rain ended",

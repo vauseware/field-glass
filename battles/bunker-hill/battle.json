@@ -4325,7 +4325,7 @@
      "unit": "beach",
      "state": "firing",
      "sound": "a volley from behind the stone wall",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "Prescott's twenty yards",
@@ -4333,7 +4333,7 @@
      "unit": "prescott",
      "state": "firing",
      "sound": "the redoubt's volley at twenty yards",
-     "take": "flintlock/volley-4.m4a"
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "shattered the lines",
