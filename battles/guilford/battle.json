@@ -2891,8 +2891,7 @@
      "t": "14:29",
      "unit": "stevenss",
      "state": "charge",
-     "sound": "a volley into the Guards' flank",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "a volley into the Guards' flank"
     },
     {
      "at": "von Bose came up",
@@ -3075,8 +3074,7 @@
      "t": "15:31",
      "unit": "green",
      "state": "firing",
-     "sound": "a covering volley",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "a covering volley"
     },
     {
      "at": "the four guns",

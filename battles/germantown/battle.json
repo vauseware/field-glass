@@ -4454,8 +4454,7 @@
      "t": "08:41",
      "unit": "chew",
      "state": "firing",
-     "sound": "musketry at the Chew house, behind them",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "musketry at the Chew house, behind them"
     },
     {
      "at": "Sullivan's men fell back",

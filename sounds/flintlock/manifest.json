@@ -12,10 +12,10 @@
   "author": "richardemoore",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   0,
    2.253
   ],
-  "gainDb": 2.0,
+  "gainDb": 2,
   "battles": null,
   "encoder": "aac_at"
  },
@@ -44,7 +44,7 @@
   "author": "adeluc4",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    2.5
   ],
   "gainDb": -1.3,
@@ -67,7 +67,7 @@
   "author": "bruno.auzet",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    1.461
   ],
   "gainDb": 1.2,
@@ -83,7 +83,7 @@
   "author": "fennelliott",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    2.04
   ],
   "gainDb": -10.2,
@@ -98,7 +98,7 @@
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    3.41
   ],
   "gainDb": 0.7,
@@ -118,7 +118,7 @@
   "licence": "CC-BY-4.0",
   "trim": [
    1.434,
-   10.0
+   10
   ],
   "gainDb": 15.8,
   "battles": null,
@@ -127,14 +127,14 @@
  {
   "file": "volley-2.m4a",
   "cue": "volley",
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/675623/",
   "title": "S21-03 Musket volley.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": -0.4,
   "battles": null,
@@ -143,14 +143,14 @@
  {
   "file": "volley-3.m4a",
   "cue": "volley",
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/125346/",
   "title": "civil war battle noise.wav",
   "author": "adeluc4",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": -1.5,
   "battles": null,
@@ -166,7 +166,7 @@
   "author": "daveincamas",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   0,
    2.58
   ],
   "gainDb": 0.2,
@@ -186,7 +186,7 @@
   "author": "daveincamas",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   0,
    1.07
   ],
   "gainDb": 0.3,
@@ -207,7 +207,7 @@
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    4.82
   ],
   "gainDb": 1.2,
@@ -222,14 +222,14 @@
   "cue": "gun",
   "equipment": "Cannon shot from a US government video",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/187767/",
   "title": "Cannon Shot",
   "author": "qubodup",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": -0.5,
   "battles": null,
@@ -243,14 +243,14 @@
   "cue": "heavy",
   "equipment": "Saluting cannon fired from Kronborg Castle, Helsingør",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/28645/",
   "title": "cannons from Kronborg castle.wav",
   "author": "gim-audio",
   "licence": "CC-BY-3.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": 5.5,
   "battles": null,
@@ -270,7 +270,7 @@
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0,
    4.76
   ],
   "gainDb": 0.5,
@@ -285,14 +285,14 @@
   "cue": "heavy",
   "equipment": "Distant cannon fire",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/675613/",
   "title": "S20-12 Distant cannon fire.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": 0.5,
   "battles": null,
@@ -306,16 +306,16 @@
   "cue": "volley",
   "equipment": "Many muskets firing",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/675621/",
   "title": "S21-04 Many muskets firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
-  "gainDb": -0.0,
+  "gainDb": 0,
   "battles": null,
   "encoder": "aac_at"
  },
@@ -324,14 +324,14 @@
   "cue": "volley",
   "equipment": "Muskets firing in battle",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://freesound.org/s/675624/",
   "title": "S21-05 Muskets firing in battle.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": 0.1,
   "battles": null,
@@ -341,31 +341,32 @@
   "file": "volley-6.m4a",
   "cue": "volley",
   "equipment": "Civil War re-enactment battle, rifle-musket fire",
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_battle_-_clip_3.ogv",
   "title": "File:Civil War reenactment battle - clip 3.ogv",
   "author": "Ixfd64",
   "licence": "CC-BY-SA-3.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": 0.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "crowd voices throughout"
  },
  {
   "file": "volley-7.m4a",
   "cue": "volley",
   "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
-  "seconds": 10.0,
+  "seconds": 10,
   "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
   "title": "File:Civil War reenactment - battle 4.ogv",
   "author": "Ixfd64",
   "licence": "CC-BY-SA-3.0",
   "trim": [
-   0.0,
-   10.0
+   0,
+   10
   ],
   "gainDb": 0.3,
   "battles": null,

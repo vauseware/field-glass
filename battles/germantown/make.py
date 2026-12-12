@@ -422,7 +422,7 @@ CUES = {
                    cue("came upon Wayne's flank", "07:50", "scott", "firing", sound="muskets firing into friends in the fog", take="flintlock/volley-7.m4a"),
                    cue("fell back", "07:53", "pa1", "rout")],
     "Market Square": [cue("got as far as", "08:17", "va9", "firing"), cue("Grey and Agnew", "08:18", "bde3", "column"), cue("came in upon", "08:22", "bde2", "firing")],
-    "The retreat": [cue("firing at the Chew house", "08:41", "chew", "firing", sound="musketry at the Chew house, behind them", take="flintlock/volley-6.m4a"),
+    "The retreat": [cue("firing at the Chew house", "08:41", "chew", "firing", sound="musketry at the Chew house, behind them", take=None),
                     cue("Sullivan's men fell back", "08:45", "md1", "retreat"), cue("surrendered", "08:50", "va9", "surrender")],
     "Cornwallis comes up": [cue("relieved the Fortieth", "09:02", "chew", "line"), cue("following him up the street", "09:04", "bde4", "column"),
                             cue("was shot", "09:05", "bde4", sound="a single musket shot", take="flintlock/scatter-1.m4a"),

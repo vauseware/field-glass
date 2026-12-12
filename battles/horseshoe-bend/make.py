@@ -387,7 +387,7 @@ CUES = {
     "The Cherokee cross": [cue("The cannon fire stirred", sound="the guns firing on the wall", take="flintlock/gun-6.m4a"),
                            cue("crossed in them", "12:04", "cherokee_x", "column"), cue("went into the village", "12:07:15", "cherokee_x", "charge"),
                            cue("set fire to some", "12:08:30", "cherokee_x", "charge"),
-                           cue("opened a spirited fire", "12:11", "cherokee_x", "firing", sound="rifles and muskets at the back of the wall", take="flintlock/volley-6.m4a"),
+                           cue("opened a spirited fire", "12:11", "cherokee_x", "firing", sound="rifles and muskets at the back of the wall", take=None),
                            cue("had fighting behind them", "12:14", "hillabee", "firing")],
     "The storm": [cue("drum roll sent his men forward", "12:30:30", "us39", "charge", sound="a drum roll"),
                   cue("went at the centre", "12:32", "us39", "charge"),

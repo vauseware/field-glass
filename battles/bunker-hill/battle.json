@@ -4379,8 +4379,7 @@
      "t": "1775-06-17 16:10",
      "unit": "r38",
      "state": "firing",
-     "sound": "the regulars' volleys against the works",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the regulars' volleys against the works"
     }
    ]
   },

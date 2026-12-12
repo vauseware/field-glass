@@ -420,7 +420,7 @@ CUES = {
     "The charge": [cue("blowing up an ammunition wagon", "17:30:30", "ra24", "line", sound="an ammunition wagon blowing up", take="common/blast-5.m4a"),
                    cue("turned canister", "17:31", "towson", "firing", sound="canister from three guns", take="flintlock/gun-7.m4a"),
                    cue("Riall ordered the Royal Scots", "17:31:30", "royals", "charge"),
-                   cue("most destructive fire", "17:32:30", "r9", "firing", sound="American volleys into the charge", take="flintlock/volley-6.m4a"),
+                   cue("most destructive fire", "17:32:30", "r9", "firing", sound="American volleys into the charge", take=None),
                    cue("he withdrew them", "17:33:15", "royals", "retreat")],
     "The break": [cue("fell back", "17:35:30", "r8", "retreat"), cue("broke and ran", "17:39:30", "royals", "rout"),
                   cue("The Eighth and the six-pounders", "17:41", "ra6", "firing", sound="six-pounders covering the retreat", take="flintlock/gun-5.m4a"),

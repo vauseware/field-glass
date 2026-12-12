@@ -9680,8 +9680,7 @@
      "t": "1777-01-02 11:50",
      "unit": "hand",
      "state": "skirmish",
-     "sound": "rifle fire from the wooded bank at close range",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "rifle fire from the wooded bank at close range"
     },
     {
      "at": "Stockton Hollow",
@@ -9863,8 +9862,7 @@
      "t": "1777-01-03 08:11",
      "unit": "mercer",
      "state": "firing",
-     "sound": "Mercer's volley from the orchard fence",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "Mercer's volley from the orchard fence"
     },
     {
      "at": "British volley went high",

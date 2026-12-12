@@ -236,7 +236,7 @@ CUES = {
                           cue("Prescott's twenty yards", D("15:46"), "prescott", "firing", sound="the redoubt's volley at twenty yards", take="flintlock/volley-4.m4a"),
                           cue("shattered the lines", D("15:48"), "gren", "retreat"), cue("melted away", D("15:49"), "li", "rout")],
     "The second assault": [cue("came on a second time", D("16:01"), "gren", "line"), cue("Pigot marched upon the redoubt", D("16:05"), "r38", "line"),
-                           cue("delivered their volleys", D("16:10"), "r38", "firing", sound="the regulars' volleys against the works", take="flintlock/volley-6.m4a")],
+                           cue("delivered their volleys", D("16:10"), "r38", "firing", sound="the regulars' volleys against the works", take=None)],
     "Clinton crosses": [cue("crossed upon his own authority", D("16:16"), "clinton", "column"), cue("rallied about two hundred", D("16:21"), "clinton", "line")],
     "Bayonets": [cue("dragged up to enfilade", D("16:34"), "ra", "firing", sound="six-pounders firing along the breastwork", take="flintlock/gun-4.m4a"),
                  cue("came at the redoubt", D("16:35"), "r52", "column")],

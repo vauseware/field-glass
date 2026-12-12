@@ -624,7 +624,7 @@ CUES = {
         cue("Seventh and Forty-fourth", arr("us7", D(23, "19:50"), "firing"), "us7", "firing"),
         cue("against the British right", arr("coffee", D(23, "20:10"), "firing"), "coffee", "firing"),
         cue("confused clashes", sound="scattered musketry in the dark", take="scatter-3"),
-        cue("Twenty-first, newly arrived", arr("r21", D(23, "20:15"), "firing"), "r21", "firing", sound="the 21st's volleys", take="volley-6"),
+        cue("Twenty-first, newly arrived", arr("r21", D(23, "20:15"), "firing"), "r21", "firing", sound="the 21st's volleys", take=None),
         cue("drove Coffee's men back", D(23, "20:36"), "coffee", "retreat")],
     "The British fall back": [cue("fell back", D(23, "21:31"), "r85", "retreat"), cue("came up in the night", D(23, "22:00"), "r93", "column")],
     "Back to the Rodriguez Canal": [cue("drew back about two miles", D(24, "04:00"), "marines", "column")],

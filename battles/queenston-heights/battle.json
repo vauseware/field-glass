@@ -6274,8 +6274,7 @@
      "t": "15:06",
      "unit": "martin",
      "state": "firing",
-     "sound": "the regulars' fire at a hundred yards",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the regulars' fire at a hundred yards"
     },
     {
      "at": "fired a single volley",

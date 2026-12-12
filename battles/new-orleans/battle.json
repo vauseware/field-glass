@@ -10872,8 +10872,7 @@
      "t": "1814-12-23 20:30:55",
      "unit": "r21",
      "state": "firing",
-     "sound": "the 21st's volleys",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "the 21st's volleys"
     },
     {
      "at": "drove Coffee's men back",

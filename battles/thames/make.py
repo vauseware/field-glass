@@ -361,7 +361,7 @@ CUES = {
     "The Forlorn Hope": [cue("rode ahead", "16:02:12", "ufh", "charge"),
                          cue("nearly all cut down", "16:03:12", "ufh", "rout", sound="the warriors' fire at a few paces", take="flintlock/volley-7.m4a"),
                          cue("ordered his men to dismount", "16:03:40", "umr2", "firing")],
-    "The 41st lays down its arms": [cue("fired into the rear", "16:04:20", "umr1", "firing", sound="the horsemen firing into the rear of the British lines", take="flintlock/volley-6.m4a"),
+    "The 41st lays down its arms": [cue("fired into the rear", "16:04:20", "umr1", "firing", sound="the horsemen firing into the rear of the British lines", take=None),
                                     cue("laid down its arms", "16:04:50", "b41", "surrender"), cue("The gun upon the road", "16:05:05", "bgun", "surrender"),
                                     cue("got away through the wood", "16:06", "bbull", "retreat")],
     "Tecumseh falls": [cue("a fierce fight", "16:12:05", "itec", "firing", sound="a fierce fight on the neck, muskets and rifles", take="flintlock/volley-5.m4a"),

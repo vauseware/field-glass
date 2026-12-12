@@ -1864,8 +1864,7 @@
      "t": "15:26",
      "unit": "ninetysix",
      "state": "firing",
-     "sound": "fire all round the mountain",
-     "take": "flintlock/volley-6.m4a"
+     "sound": "fire all round the mountain"
     }
    ]
   },
