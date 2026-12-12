@@ -24,7 +24,7 @@ async function call(name, body) {
 const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
 let toastTimer;
 function toast(text, err = false, hold = false) {
-  const t = $('#toast'); t.textContent = text; t.className = err ? 'err' : ''; t.hidden = false;
+  const t = $('#toast'); t.textContent = text; t.className = err ? 'err' : ''; t.hidden = false; t.onclick = null;
   clearTimeout(toastTimer); if (!hold) toastTimer = setTimeout(() => { t.hidden = true; }, err ? 9000 : 2600);
 }
 // Run a change, say what happened, and never leave a failure unseen.
@@ -81,9 +81,15 @@ function derive() {
     it.status = it.m.parked ? 'parked' : rec?.verdict === 'keep' && sameTrim(rec.trim, it.m.trim) ? 'kept' : 'open';
     it.text = [it.key, it.m.equipment, it.m.title, it.m.author, it.m.aircraft, it.m.kit, it.m.cue, it.m.note, it.m.parked, it.clip].join(' ').toLowerCase();
   }
-  const used = new Set(Object.values(D.sources));
-  for (const c of D.clips) { c.used = used.has(c.clip); c.text = [c.clip, c.title, c.name, c.author, c.username, c.equipment, c.family, c.note, c.row].join(' ').toLowerCase(); }
+  clipText(D.clips);
   overall();
+}
+// The server lists clips oldest first (refs, refs2 … refs9, each in the order it was filed); the lists show the newest
+// first, so a clip just filed is at the top.
+const newestFirst = clips => [...clips].reverse();
+function clipText(clips) {
+  const used = new Set(Object.values(D.sources));
+  for (const c of clips) { c.used = used.has(c.clip); c.text = [c.clip, c.title, c.name, c.author, c.username, c.equipment, c.family, c.note, c.row].join(' ').toLowerCase(); }
 }
 function overall() {
   const n = D.cues.length, f = D.cues.filter(r => r.status === 'final').length, g = D.cues.filter(r => ['gap', 'missing', 'parked'].includes(r.status)).length;
@@ -99,6 +105,29 @@ async function refresh({ battles = [], lib = false } = {}) {
   S.cue = D.cues.find(r => r.id === cueId) ?? null;
   S.take = D.byKey.get(takeKey) ?? null;
   renderBattles(); renderList(); renderBench();
+}
+// A clip filed while the page is open, by another session or by studio.py, shows up without a reload: a reload would
+// empty the list of steps Undo takes back. The page asks again every few seconds while it is seen, and when it is
+// looked at again, and draws only the clip lists, so a span being marked on the bench is not disturbed.
+let askingClips = false;
+async function newClips() {
+  if (askingClips || document.hidden) return;
+  askingClips = true;
+  try {
+    const had = new Map(D.clips.map(c => [c.clip, c])), clips = (await call('clips')).clips, fresh = clips.filter(c => !had.has(c.clip));
+    if (!fresh.length) return;
+    clipText(fresh);
+    D.clips = clips.map(c => had.get(c.clip) ?? c); // the clips already shown keep their objects, and the bench its open clip
+    if (S.tab === 'background' && S.bgRole === 'clips') renderList();
+    P.refill?.();
+    // The notice stays a while and opens the newest clip on the bench, as a click on its row would: new clips sit at
+    // the end of a long list.
+    const name = c => c.title ?? c.name ?? c.clip, last = D.clips.find(c => c.clip === fresh.at(-1).clip);
+    toast(`${fresh.length === 1 ? `New clip: ${name(fresh[0])}` : `${fresh.length} new clips: ${fresh.map(name).join(' · ')}`} · click to open${fresh.length > 1 ? ' the last' : ''}`);
+    const t = $('#toast');
+    t.classList.add('link'); t.onclick = () => { t.hidden = true; openClip(last); };
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 15000);
+  } catch { /* the server is away for a moment: the next ask tries again */ } finally { askingClips = false; }
 }
 
 // ---------- state of the page ----------
@@ -286,7 +315,7 @@ function renderList() {
   let n = 0;
   const group = (name, sub) => listEl.append(h('div', { class: 'group' }, h('span', { text: name }), h('small', { text: sub })));
   if (S.tab === 'background' && S.bgRole === 'clips') {
-    const rows = D.clips.filter(c => !c.used && match(c.text)); S.shown = rows;
+    const rows = newestFirst(D.clips).filter(c => !c.used && match(c.text)); S.shown = rows;
     group('Downloaded, never cut', `${rows.length} clips in tools/sound-audition/refs*`);
     for (const c of rows.slice(0, 400)) {
       const row = h('div', { class: `item${S.clip?.clip === c.clip ? ' cur' : ''}`, onclick: () => openClip(c) }, h('canvas'), h('span', { class: 'name mono', text: c.clip }), h('span', { class: 'secs', text: c.duration_s ? `${(+c.duration_s).toFixed(1)} s` : '' }),
@@ -541,13 +570,14 @@ function stepCand(d) {
 function clipsPane() {
   const list = h('div', { class: 'cands' });
   const fill = () => {
-    const qs = words(P.clipQ), rows = D.clips.filter(c => (P.clipAll || !c.used) && qs.every(w => c.text.includes(w)));
+    const qs = words(P.clipQ), rows = newestFirst(D.clips).filter(c => (P.clipAll || !c.used) && qs.every(w => c.text.includes(w)));
     list.replaceChildren(...rows.slice(0, 300).map(c => h('div', { class: `cand${S.clip?.clip === c.clip ? ' cur' : ''}`, onclick: () => openClip(c) },
       h('button', { class: 'small', text: '▶', onclick: e => { e.stopPropagation(); listen(`${ROOT}tools/sound-audition/${c.clip}`); } }),
       h('span', { class: 't' }, h('b', { text: c.clip }), ' ', h('small', { text: [c.equipment ?? c.family, c.title ?? c.name].filter(Boolean).join(' · ') }), c.used ? [' ', chip('dim', 'in the library')] : null),
       h('span', { class: 's', text: c.duration_s ? `${(+c.duration_s).toFixed(1)} s` : '' }), h('span', { class: 's', text: c.licence ?? '' }))), rows.length ? '' : h('p', { class: 'muted', style: 'padding:8px', text: 'No clip matches.' }));
   };
   fill();
+  P.refill = () => { if (list.isConnected) fill(); };
   return [h('div', { class: 'row' }, h('input', { type: 'search', placeholder: 'Filter the clips the audition passes downloaded', value: P.clipQ, oninput: e => { P.clipQ = e.target.value; fill(); } }),
     h('label', {}, h('input', { type: 'checkbox', checked: P.clipAll, onchange: e => { P.clipAll = e.target.checked; fill(); } }), ' also the ones already cut into takes')), list];
 }
@@ -741,6 +771,9 @@ try {
   const start = location.hash.slice(1);
   setTab(['scripted', 'gaps', 'background', 'finish'].includes(start) ? start : 'scripted');
   $('#empty') && S.tab !== 'finish' && renderBench();
+  setInterval(newClips, 5000);
+  window.addEventListener('focus', newClips);
+  document.addEventListener('visibilitychange', newClips);
 } catch (e) {
   bench.replaceChildren(h('div', { id: 'empty' }, h('p', { class: 'bad', text: `Could not load: ${e.message}` }), h('p', { text: 'The studio needs its own server. From the repo root: npm run studio' })));
 }
