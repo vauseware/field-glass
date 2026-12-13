@@ -23,12 +23,12 @@ section wins.
 - **In, in this order:** aircraft, artillery, naval guns, the biggest explosions (the Somme mines, bombs),
   and small arms. Small arms are massed or distant fire only. Single rifle shots recorded close are out.
   Then, from 2026-12-06 (ADR-0027), three held layers: cavalry charging at the gallop, airborne transports and
-  glider tugs while they fly, and a far rumble of guns under fighting on screen (World Wars only).
+  glider tugs while they fly, and a far rumble under fighting on screen (every era from 2026-12-13, ADR-0044).
 - **Out:** horses (except a charge at the gallop), feet, marching, vehicles and their engines, voices of any kind (cheers, shouts, the
   rebel yell), drums, fifes, bugles and whistles. That removes the `engine`, `wheels`, `march`,
   `drum`, `advance`, `fallback`, `cheer` and `bugle` cues for now.
-- **One bed only.** The far rumble of recorded distant guns (`field`) plays under fighting on screen in the
-  World Wars. There is no wind or birds, and no synth plays in any era.
+- **One bed only.** The far rumble (`field`) plays under fighting on screen: recorded distant guns in the World
+  Wars, recorded distant musketry and cannon in the black-powder eras (ADR-0044). There is no wind or birds, and no synth plays in any era.
 - **Only when the action matches.** A layer sounds only while the map shows that action. Nothing fills
   the gaps between: a quiet stretch is quiet.
 - **Sparse and representative (Dave, 2026-12-07; ADR-0029).** A few telling sounds set the scene. The mix

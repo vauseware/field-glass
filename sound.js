@@ -1,7 +1,7 @@
 // Battle sound (docs/specs/battle-sound.md, "The overhead mix"): the battle as an observer above the field hears it.
 // The mix is built up a layer at a time, and each layer sounds only while the map shows that action in view. Nothing
 // fills the gaps: a quiet stretch is quiet. Eight layers: aircraft, artillery, naval guns, big explosions, small arms,
-// cavalry at the gallop, airborne transports and glider tugs, and the far rumble of guns under fighting (ADR-0027).
+// cavalry at the gallop, airborne transports and glider tugs, and the far rumble of fire under fighting (ADR-0027, ADR-0044).
 // The mix is sparse (ADR-0029): a few telling sounds at a time stand for the fighting, never one sound per shot.
 
 import { caveAt } from './sim.js';
@@ -176,9 +176,9 @@ export function hoovesPool(lib) {
 export function transportPool(lib, era, kit) {
   return byKit((lib[era] ?? []).filter(m => m.cue === 'transport' && m.file && !m.parked), kit);
 }
-// The far rumble of guns: recordings of distant guns, World Wars only. The audition page's synth rumble never plays.
+// The far rumble: recordings of distant fire, the World Wars' guns and the black-powder eras' massed musketry and
+// cannon (ADR-0044). The audition page's synth rumble never plays.
 export function rumblePool(lib, era) {
-  if (era !== 'great-war' && era !== 'ww2') return [];
   return (lib[era] ?? []).filter(m => m.cue === 'field' && m.file && !m.parked);
 }
 
@@ -261,7 +261,7 @@ export function needs(lib, era, b) {
     else if (u.type !== 'armor') want('arms', k, armsPool(lib, era, kit).length);
     if (charges(u)) want('hooves', 'charge', hoovesPool(lib).length);
   }
-  if (ww && (b.units ?? []).length) want('rumble', 'far guns', rumblePool(lib, era).length);
+  if ((b.units ?? []).length) want('rumble', ww ? 'far guns' : 'far fire', rumblePool(lib, era).length);
   for (const f of b.features ?? []) {
     if (f.type === 'airstrike') { want('air', f.aircraft ?? 'unnamed', airPool(lib, era, f.aircraft).length); want('blasts', 'bombs', blastPool(lib).length); }
     else if (f.type === 'gunfire') want('naval', 'salvo', salvoPool(lib, era).length);
