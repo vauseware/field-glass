@@ -3618,7 +3618,8 @@
      "t": "1945-05-12 08:08",
      "unit": "tk12",
      "state": "column",
-     "sound": "Shermans moving off"
+     "sound": "Shermans moving off",
+     "take": "ww2/engine-4.m4a"
     },
     {
      "at": "slowed by fire",
@@ -3850,7 +3851,8 @@
     {
      "at": "Throwing grenades",
      "unit": "courtney",
-     "sound": "hand grenades bursting close"
+     "sound": "hand grenades bursting close",
+     "take": "ww2/grenade-1.m4a"
     },
     {
      "at": "storm up the hill",
@@ -3908,7 +3910,8 @@
      "t": "1945-05-15 08:12",
      "unit": "jyama",
      "state": "charge",
-     "sound": "Japanese light and heavy machine guns"
+     "sound": "Japanese light and heavy machine guns",
+     "take": "ww2/mg-12.m4a"
     }
    ]
   },
@@ -3969,7 +3972,8 @@
     {
      "at": "Five companies attack",
      "unit": "b129",
-     "sound": "Marine rifles and machine guns along a wide front"
+     "sound": "Marine rifles and machine guns along a wide front",
+     "take": "ww2/volley-26.m4a"
     },
     {
      "at": "Fire stops",
@@ -3988,7 +3992,8 @@
     {
      "at": "Grenades from caves",
      "unit": "b329",
-     "sound": "hand grenades bursting close"
+     "sound": "hand grenades bursting close",
+     "take": "ww2/grenade-2.m4a"
     },
     {
      "at": "fire crossing",
@@ -4020,7 +4025,8 @@
     {
      "at": "with its tanks",
      "unit": "tke",
-     "sound": "Shermans moving out"
+     "sound": "Shermans moving out",
+     "take": "ww2/engine-5.m4a"
     },
     {
      "at": "reaches the hill",
@@ -4047,7 +4053,8 @@
      "t": "1945-05-16 15:38",
      "unit": "tkw",
      "state": "firing",
-     "sound": "a Japanese 47 mm antitank gun firing"
+     "sound": "a Japanese 47 mm antitank gun firing",
+     "take": "ww2/gun-1.m4a"
     }
    ]
   },

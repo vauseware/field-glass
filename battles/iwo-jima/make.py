@@ -704,12 +704,12 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The bombardment": [cue("the ships open the heaviest bombardment", sound="battleships, cruisers and destroyers firing, the shells bursting ashore", take="heavy-9")],
-    "The run-in": [cue("Bombers", sound="heavy bombers overhead"),
+    "The run-in": [cue("Bombers", sound="heavy bombers overhead", take="transport-9"),
                    cue("Marine Corsairs strafing low", sound="Corsairs strafing low along the beaches", take="air-30"),
-                   cue("under a rolling barrage", sound="the ships' guns firing the rolling barrage", take=None)],
+                   cue("under a rolling barrage", sound="the ships' guns firing the rolling barrage", take="heavy-11")],
     "H-hour": [cue("the Twenty-eighth Marines", "19 09:15", "b128", "column"), cue("six thousand Marines are ashore", "19 09:16", "b127", "column")],
     "Kuribayashi's guns": [cue("the guns on the heights open together", "19 10:03", sound="Japanese artillery, mortars and rockets bursting on the beaches", take="heavy-8"),
-                           cue("The garrisons fire from their caves", "19 10:13", sound="Japanese machine guns firing from the caves", take=None)],
+                           cue("The garrisons fire from their caves", "19 10:13", sound="Japanese machine guns firing from the caves", take="mg-10")],
     "Across the neck": [cue("reach the western shore", "19 10:35", "b128", "firing"),
                         cue("spring to life", "19 10:47", sound="Japanese machine guns opening behind them", take="mg-12")],
     "The airfield's edge": [cue("reach the edges of the first airfield", "19 11:52", "b127", "line"), cue("claws several hundred yards", "19 11:54", "b123", "firing"),
@@ -720,7 +720,7 @@ CUES = {
     "Toward Suribachi": [cue("gains about a hundred", "19 17:10", "b228", "firing"), cue("pulls back to tie in", "19 17:26", "b228", "column"),
                          cue("reaches the top of the Quarry", "19 18:30", "b325", "firing")],
     "The first night": [cue("the shells and mortars fall", "19 20:15", sound="Japanese shells and mortar bombs bursting on the beaches", take="heavy-6"),
-                        cue("riflemen of the Twenty-eighth kill them all", "19 23:16", "b128", "firing", sound="Marine rifles and a machine gun at the water's edge", take=None)],
+                        cue("riflemen of the Twenty-eighth kill them all", "19 23:16", "b128", "firing", sound="Marine rifles and a machine gun at the water's edge", take="volley-26")],
     "The foot of the mountain": [cue("attacks Suribachi", "20 09:15", "b228", "firing"),
                                  cue("forward at eleven", "20 11:01", "c5tk", "column", sound="Shermans moving up", take="engine-3")],
     "Across the airfield": [cue("advances eight hundred yards", "20 13:05", "b327", "firing"), cue("crosses the airfield", "20 14:30", "b224", "firing"),
@@ -738,8 +738,8 @@ CUES = {
     "The shoulder of the mountain": [cue("reaches the shoulder of Suribachi", "22 11:00", "b328", "line"), cue("the mountain is surrounded", "22 16:30", "b128", "line")],
     "Schrier's patrol": [cue("assembles forty men", "23 08:00", "schrier", "column"), cue("They climb warily", "23 08:10", "schrier", "skirmish")],
     "The flag": [cue("go up on the summit", "23 10:20", "schrier", "skirmish"),
-                 cue("Cheers carry across the island", sound="cheers carrying across the island"),
-                 cue("ships sound their whistles", sound="ships' whistles offshore"),
+                 cue("Cheers carry across the island", sound="cheers carrying across the island", take="cheer-2"),
+                 cue("ships sound their whistles", sound="ships' whistles offshore", take="whistle-1"),
                  cue("in a firefight", "23 10:23", "schrier", "firing", sound="a short firefight on the rim, rifles", take="volley-24")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)

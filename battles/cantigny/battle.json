@@ -10670,7 +10670,8 @@
     },
     {
      "at": "French flame-throwers",
-     "sound": "flame-throwers in the cellars"
+     "sound": "flame-throwers in the cellars",
+     "take": "great-war/fire-1.m4a"
     },
     {
      "at": "The garrison was killed",
@@ -10811,7 +10812,8 @@
      "t": "1918-05-28 18:48",
      "unit": "g271_4",
      "state": "rout",
-     "sound": "rifles and machine guns from the line"
+     "sound": "rifles and machine guns from the line",
+     "take": "great-war/mg-16.m4a"
     },
     {
      "at": "the succeeding ones were crushed",

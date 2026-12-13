@@ -2376,7 +2376,8 @@
    "cues": [
     {
      "at": "the bugles sounded",
-     "sound": "bugles sounding the advance"
+     "sound": "bugles sounding the advance",
+     "take": "flintlock/bugle-1.m4a"
     },
     {
      "at": "took a volley",
@@ -2465,7 +2466,8 @@
      "t": "16:04:20",
      "unit": "umr1",
      "state": "firing",
-     "sound": "the horsemen firing into the rear of the British lines"
+     "sound": "the horsemen firing into the rear of the British lines",
+     "take": "flintlock/scatter-3.m4a"
     },
     {
      "at": "laid down its arms",

@@ -8369,7 +8369,8 @@
     },
     {
      "at": "the guns fought it out",
-     "sound": "an artillery duel, far off"
+     "sound": "an artillery duel, far off",
+     "take": "percussion/heavy-3.m4a"
     },
     {
      "at": "By noon the Confederate guns were silent",
@@ -8415,7 +8416,8 @@
      "t": "12:12",
      "unit": "cobb",
      "state": "firing",
-     "sound": "the Georgians' volleys from the Sunken Road"
+     "sound": "the Georgians' volleys from the Sunken Road",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "It stopped at a swale",
@@ -8785,7 +8787,8 @@
      "t": "16:39",
      "unit": "allabach",
      "state": "firing",
-     "sound": "the wall's volley at fifty yards"
+     "sound": "the wall's volley at fifty yards",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Tyler's brigade charged",

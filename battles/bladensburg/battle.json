@@ -6526,7 +6526,8 @@
      "t": "12:24:10",
      "unit": "rockets",
      "state": "firing",
-     "sound": "Congreve rockets launching from the town"
+     "sound": "Congreve rockets launching from the town",
+     "take": "flintlock/rocket-1.m4a"
     },
     {
      "at": "first rush over the bridge",
@@ -6635,7 +6636,8 @@
      "t": "12:47:15",
      "unit": "rockets",
      "state": "firing",
-     "sound": "rockets screaming low over the militia's heads"
+     "sound": "rockets screaming low over the militia's heads",
+     "take": "flintlock/rocket-2.m4a"
     },
     {
      "at": "a universal flight",
@@ -6746,7 +6748,8 @@
      "t": "13:18:30",
      "unit": "barney",
      "state": "firing",
-     "sound": "one eighteen-pounder firing down the road"
+     "sound": "one eighteen-pounder firing down the road",
+     "take": "flintlock/gun-7.m4a"
     },
     {
      "at": "cleared the road",
@@ -6830,7 +6833,8 @@
     {
      "at": "a shot or two",
      "unit": "beall",
-     "sound": "a shot or two from the militia"
+     "sound": "a shot or two from the militia",
+     "take": "flintlock/scatter-1.m4a"
     },
     {
      "at": "Kramer's men went with them",

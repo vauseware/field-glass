@@ -6190,7 +6190,8 @@
      "t": "1943-02-20 04:05",
      "unit": "gore",
      "state": "line",
-     "sound": "British tanks grinding up in the rain"
+     "sound": "British tanks grinding up in the rain",
+     "take": "ww2/engine-5.m4a"
     },
     {
      "at": "climbs toward Hill",
@@ -6259,7 +6260,8 @@
      "t": "1943-02-20 11:05",
      "unit": "krad10",
      "state": "column",
-     "sound": "a motorcycle battalion on the road"
+     "sound": "a motorcycle battalion on the road",
+     "take": "ww2/wheels-4.m4a"
     }
    ]
   },
@@ -6365,7 +6367,8 @@
      "t": "1943-02-20 17:15",
      "unit": "centauro",
      "state": "column",
-     "sound": "Italian tanks running down the road"
+     "sound": "Italian tanks running down the road",
+     "take": "ww2/engine-8.m4a"
     },
     {
      "at": "its last tank is destroyed",
@@ -6412,14 +6415,16 @@
      "t": "1943-02-20 22:05",
      "unit": "krad10",
      "state": "column",
-     "sound": "armoured cars on the road at night"
+     "sound": "armoured cars on the road at night",
+     "take": "ww2/engine-11.m4a"
     },
     {
      "at": "struggles south",
      "t": "1943-02-21 00:05",
      "unit": "ar13_2",
      "state": "column",
-     "sound": "a tank column on a dirt road at night"
+     "sound": "a tank column on a dirt road at night",
+     "take": "ww2/engine-3.m4a"
     }
    ]
   },
@@ -6484,7 +6489,8 @@
      "t": "1943-02-21 09:35",
      "unit": "pz7",
      "state": "column",
-     "sound": "a panzer regiment moving off"
+     "sound": "a panzer regiment moving off",
+     "take": "ww2/engine-6.m4a"
     },
     {
      "at": "give ground slowly",
@@ -6620,7 +6626,8 @@
     },
     {
      "at": "flies a hundred and fourteen sorties",
-     "sound": "P-40s overhead in low cloud"
+     "sound": "P-40s overhead in low cloud",
+     "take": "ww2/air-36.m4a"
     }
    ]
   },

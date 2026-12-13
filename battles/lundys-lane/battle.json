@@ -63946,7 +63946,8 @@
      "t": "1814-07-25 20:30:40",
      "unit": "glengarry",
      "state": "firing",
-     "sound": "musketry, line against line"
+     "sound": "musketry, line against line",
+     "take": "flintlock/volley-5.m4a"
     },
     {
      "at": "went entirely to pieces",
@@ -64149,7 +64150,8 @@
      "at": "wounded by a musket ball",
      "t": "1814-07-25 22:54:30",
      "unit": "r9",
-     "sound": "a single musket shot"
+     "sound": "a single musket shot",
+     "take": "flintlock/scatter-1.m4a"
     }
    ]
   },

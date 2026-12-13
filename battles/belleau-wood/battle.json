@@ -20623,7 +20623,8 @@
    "cues": [
     {
      "at": "mustard gas fell",
-     "sound": "gas shells bursting with a soft pop"
+     "sound": "gas shells bursting with a soft pop",
+     "take": "common/blast-6.m4a"
     }
    ]
   },

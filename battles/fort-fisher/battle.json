@@ -6848,7 +6848,8 @@
      "t": "1865-01-13 07:40",
      "unit": "ironsides",
      "state": "firing",
-     "sound": "the fleet's heavy guns opening on the fort"
+     "sound": "the fleet's heavy guns opening on the fort",
+     "take": "percussion/heavy-3.m4a"
     }
    ]
   },
@@ -7076,7 +7077,8 @@
    "cues": [
     {
      "at": "Axemen cut the palisade",
-     "sound": "axes on the palisade timbers"
+     "sound": "axes on the palisade timbers",
+     "take": "percussion/axe-1.m4a"
     },
     {
      "at": "went over the parapet",
@@ -7178,7 +7180,8 @@
     {
      "at": "The ironclads shelled the face",
      "unit": "ironsides",
-     "sound": "the ironclads' shells on the land face"
+     "sound": "the ironclads' shells on the land face",
+     "take": "common/blast-7.m4a"
     },
     {
      "at": "fell back toward the bastion",
@@ -7210,7 +7213,8 @@
     {
      "at": "the fight went on",
      "unit": "ny142",
-     "sound": "rifle-muskets among the traverses in the dark"
+     "sound": "rifle-muskets among the traverses in the dark",
+     "take": "common/volley-7.m4a"
     }
    ]
   },

@@ -541,7 +541,7 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "George Company": [
-        cue("jumps off", (12, "08:08"), "tk12", "column", sound="Shermans moving off", take=None),
+        cue("jumps off", (12, "08:08"), "tk12", "column", sound="Shermans moving off", take="engine-4"),
         cue("slowed by fire", unit="ef22", sound="Japanese machine guns at a distance", take="mg-11"),
         cue("quickly knocked out", (12, "08:40"), "tk12", "firing", sound="a Sherman hit and blowing up", take="common/blast-5.m4a")],
     "Sugar Loaf": [
@@ -568,28 +568,28 @@ CUES = {
         cue("line of tanks", (14, "17:28"), "tk12", "column", sound="a line of Shermans moving up", take="engine-2"),
         cue("artillery smoke screen", sound="105 mm howitzers firing smoke shell", take="gun-23")],
     "Courtney": [
-        cue("Throwing grenades", unit="courtney", sound="hand grenades bursting close"),
+        cue("Throwing grenades", unit="courtney", sound="hand grenades bursting close", take="grenade-1"),
         cue("storm up the hill", (14, "23:04"), "courtney", "charge"),
         cue("dig in at the top", (14, "23:06"), "courtney", "firing")],
     "Called off": [
         cue("ordered off", (15, "08:02"), "courtney", "retreat"),
         cue("goes up", (15, "08:10"), "dplt", "line"),
-        cue("new Japanese attack", (15, "08:12"), "jyama", "charge", sound="Japanese light and heavy machine guns", take=None)],
+        cue("new Japanese attack", (15, "08:12"), "jyama", "charge", sound="Japanese light and heavy machine guns", take="mg-12")],
     "Eleven of sixty": [cue("draws back", (15, "11:40"), "dplt", "retreat")],
     "Reinforcements in the dark": [cue("picked battalion", (15, "23:04"), "jpick", "column")],
     "Five companies": [
-        cue("Five companies attack", unit="b129", sound="Marine rifles and machine guns along a wide front", take=None),
+        cue("Five companies attack", unit="b129", sound="Marine rifles and machine guns along a wide front", take="volley-26"),
         cue("Fire stops", (16, "08:30"), "b322", "firing", sound="Japanese machine guns", take="mg-13"),
         cue("race to", (16, "08:38"), "b329", "line"),
-        cue("Grenades from caves", unit="b329", sound="hand grenades bursting close"),
+        cue("Grenades from caves", unit="b329", sound="hand grenades bursting close", take="grenade-2"),
         cue("fire crossing", unit="b329", sound="Japanese machine guns firing from both flanks", take="mg-11"),
         cue("sweep them", (16, "08:50"), "b329", "firing")],
     "Item Company": [
-        cue("with its tanks", unit="tke", sound="Shermans moving out", take=None),
+        cue("with its tanks", unit="tke", sound="Shermans moving out", take="engine-5"),
         cue("reaches the hill", (16, "15:18"), "i322", "line"),
         cue("try to go round", (16, "15:26"), "tkw", "column"),
         cue("minefield stops them", (16, "15:32"), "tke", "firing", sound="a mine exploding under a Sherman", take="common/blast-6.m4a"),
-        cue("antitank fire keeps them off", (16, "15:38"), "tkw", "firing", sound="a Japanese 47 mm antitank gun firing")],
+        cue("antitank fire keeps them off", (16, "15:38"), "tkw", "firing", sound="a Japanese 47 mm antitank gun firing", take="gun-1")],
     "The bitterest day": [
         cue("boundary moves west", (16, "19:42"), "b122", "column"),
         cue("passes to the Twenty-ninth", (16, "19:50"), "e229", "column")],

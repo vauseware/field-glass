@@ -930,7 +930,7 @@ CUES = {
     "Starke at the Pike fence": [cue("caught from the flank", "17 06:36", "jsecond", "firing"), cue("fell back into the West Woods", "17 06:44", "jsecond", "retreat"),
                                  cue("set fire to the Mumma farm", "17 06:49", "ripley", "column"), cue("crossed the Smoketown Road", "17 06:53", "ripley", "column")],
     "Hood's counterattack": [cue("came back across the Pike", "17 07:04", "wofford", "charge"),
-                             cue("Union fire stopped them", "17 07:12", "wofford", "firing", sound="Union volleys at the edge of the Cornfield", take=None),
+                             cue("Union fire stopped them", "17 07:12", "wofford", "firing", sound="Union volleys at the edge of the Cornfield", take="common/volley-7"),
                              cue("turned Gibbon's flank", "17 07:20", "early", "firing"), cue("pressed the Union right back", "17 07:24", "gibbon", "retreat")],
     "Mansfield's corps": [cue("came up to take his ground", "17 07:42", "crawford", "firing"), cue("Sedgwick's Union division began crossing", "17 07:46", "gorman", "column")],
     "Greene to the Dunker Church": [cue("turned the Confederate right", "17 08:04", "ripley", "retreat"), cue("pressed on to the ridge", "17 08:10", "tyndale", "column"),

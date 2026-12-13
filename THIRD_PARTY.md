@@ -49,7 +49,7 @@ Old Standard TT, Oswald, Playfair Display SC, Stardos Stencil.
 [docs/specs/battle-sound.md](docs/specs/battle-sound.md) allows only CC0, public domain, CC BY and CC BY-SA clips,
 from freesound, Wikimedia Commons and the USC collection on archive.org.
 
-The audition tool in `tools/sound-audition/` holds 401 third-party recordings, as MP3 previews or trims. It is a
+The audition tool in `tools/sound-audition/` holds 454 third-party recordings, as MP3 previews or trims. It is a
 research tool and does not deploy with the app. Each folder's `manifest.json` is the credit for each clip: file,
 title, author, source page, licence, and any trim or cut in its `note`. Keep the manifest with the clips when you
 copy them.
@@ -63,7 +63,7 @@ copy them.
 | `tools/sound-audition/refs6/` | 18 | public domain (7), CC0 1.0 (6), CC BY 4.0 (2), CC BY 3.0 (2), CC BY 2.0 (1) |
 | `tools/sound-audition/refs7/` | 147 | CC0 1.0 (86), CC BY 4.0 (22), CC BY 3.0 (21), public domain (8), CC BY-SA 3.0 (7), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (3) |
 | `tools/sound-audition/refs8/` | 81 | CC0 1.0 (45), CC BY 4.0 (15), public domain (11), CC BY 3.0 (5), CC BY-SA 4.0 (5) |
-| `tools/sound-audition/refs9/` | 23 | CC0 1.0 (18), public domain (3), CC BY 4.0 (2) |
+| `tools/sound-audition/refs9/` | 76 | CC0 1.0 (57), public domain (10), CC BY 4.0 (7), CC BY 3.0 (1), CC BY-SA 3.0 (1) |
 
 The CC BY-SA 3.0 clips are by Beeld en Geluid and LouiseBrown1981. The public-domain clips are a United States Army recording and, in `refs4/`, two
 salutes their Commons uploaders released to the public domain. In `refs6/` they are United States military videos
@@ -78,15 +78,48 @@ Wikimedia Commons. The public-domain clips are US and Brazilian military and NAT
 authors released to the public domain. Most `refs8/` clips are labelled stand-ins, marked `standIn` in the manifest;
 its `sources.json` gives each clip's source page, author and licence.
 `refs9/` holds the sound studio's downloads. Its public-domain clips are the US National Park Service's "Musket Fire"
-and "Battle Sounds" ("Sound recording courtesy of the National Park Service."), and a drum cadence from Wikimedia
-Commons released to the public domain. Its CC BY 4.0 clips are by chripei and richardemoore, from Freesound.
+and "Battle Sounds" ("Sound recording courtesy of the National Park Service."), National Park Service musket
+demonstrations filmed at Manassas, Kennesaw Mountain, Valley Forge, Fort Stanwix and Palo Alto, a drum cadence,
+Andrew Krizhanovsky's Poltava reenactment, and the United States Air Force Concert Band playing Claudio S. Grafulla's
+"Washington Grays", from Wikimedia Commons. Its CC BY 4.0 clips are by chripei, richardemoore, nofeedbak, J8054,
+ztitchez, skowix and YleArkisto, from Freesound. Its CC BY 3.0 clip is rafowell's M3 half-track at Fort MacArthur, and
+its CC BY-SA 3.0 clip is Corpse Reviver's matchlock demonstration, both from Wikimedia Commons. "6 shots" is Dave Vause's edit of julujanus's CC0 chimney demolition, cut, repeated and given an echo by hand in Logic.
+One more `refs9/` clip, the parley drum beat, is by Dave Vause, made by hand in Logic with no AI. It is not
+third-party and is not counted above.
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
-author, licence), and the app's Sources dialog lists the CC BY takes a battle can play.
+author, licence), and the app's Sources dialog lists the CC BY takes a battle can play. It also names the maker of each
+take a person made for Field Glass (licence `own`, with an author), such as Dave Vause's own recordings.
 
 A new clip needs a manifest entry with the same fields before it merges. A clip under CC BY-SA stays CC BY-SA after
 editing, and so does any mix built from it. Keep such mixes in their own files, not inside MIT code. Sound that
 ships in the app gets the same credit in the app.
+
+## Music
+
+The music the app plays, `music/`, is recorded music only, never AI-generated ([ADR-0042](docs/adr/0042-period-music.md)).
+Each recording's performance is free, not only its tune. The start screen's period marches are US military bands' own
+work, which is public domain in the US, and the Old Guard Fife and Drum Corps also released its album as CC0. The
+battles' orchestral pieces are Musopen's 2012 recordings, which Musopen released into the public domain, of
+compositions long out of copyright. `music/manifest.json` gives each piece's source page, download, licence, the span
+cut from it and the gain; `tools/make_music.py` remakes the files from the originals.
+
+| File | Recording (source page) | Tune | Performer | Licence |
+| --- | --- | --- | --- | --- |
+| `music/revolution-march.m4a` | [Camp duty: Reveille, Drum Call, Slow Scotch, Quick Scotch, Yankee Doodle](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_09_-_Reveille_VariationDrum_CallSlow_ScotchQuick_ScotchYankee_DoodleMont.ogg) | Fife and drum camp duty of the Continental Army, 18th century, traditional | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): US Army work (public domain), released CC0 on the Free Music Archive |
+| `music/war-of-1812-march.m4a` | [The President's March](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_03_-_The_Presidents_March.ogg) | Philip Phile, 1789: the tune of Hail, Columbia (1798) | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): US Army work (public domain), released CC0 on the Free Music Archive |
+| `music/civil-war-march.m4a` | [When Johnny Comes Marching Home](https://commons.wikimedia.org/wiki/File:When_Johnny_Comes_Marching_Home,_U.S._Military_Academy_Band.flac) | Patrick Gilmore, 1863 | U.S. Military Academy Band, 1990 | Public domain: US Army work (PD-USGov-Military-Army) |
+| `music/ww1-march.m4a` | [The U.S. Field Artillery](https://commons.wikimedia.org/wiki/File:The_United_States_Field_Artillery_-_U.S._Marine_Band.ogg) | John Philip Sousa, 1917, on Edmund Gruber's The Caissons Go Rolling Along | U.S. Marine Band, 18 January 2004, live, George Mason University | Public domain: US Marine Corps work (PD-USGov-Military-Marines) |
+| `music/ww2-march.m4a` | [Colonel Bogey](https://commons.wikimedia.org/wiki/File:ColonelBogey.ogg) | Kenneth Alford (F. J. Ricketts), 1914 | U.S. Coast Guard Band, album The Coast Guard Remembers World War II | Public domain: US Coast Guard work (PD-USGov-Military) |
+| `music/approach-dvorak-lento.m4a` | [String Quartet No. 12 in F major, Op. 96 'American': II. Lento](https://commons.wikimedia.org/wiki/File%3ADvo%C5%99%C3%A1k_-_String_Quartet_No._12_in_F_major%2C_Op._96_%27American%27_-_II._Lento_%28Musopen_String_Quartet%29.flac) | Antonín Dvořák, 1893 | Musopen String Quartet (Musopen's 2012 recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+| `music/approach-brahms-3.m4a` | [Symphony No. 3 in F major, Op. 90: III. Poco allegretto](https://commons.wikimedia.org/wiki/File%3ABrahms_-_Symphony_No._3_in_F_major%2C_Op._90_-_III._Poco_allegretto_%28Musopen_Symphony%29.flac) | Johannes Brahms, 1883 | Musopen Symphony (Musopen's 2012 orchestral recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+| `music/battle-brahms-1.m4a` | [Symphony No. 1 in C minor, Op. 68: I. Un poco sostenuto (opening)](https://commons.wikimedia.org/wiki/File%3ABrahms_-_Symphony_No._1_in_C_minor%2C_Op._68_-_I._Un_poco_sostenuto_-_Allegro_-_Meno_allegro_%28Musopen_Symphony%29.flac) | Johannes Brahms, 1876 | Musopen Symphony (Musopen's 2012 orchestral recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+| `music/battle-coriolan.m4a` | [Coriolan Overture, Op. 62 (first part)](https://commons.wikimedia.org/wiki/File%3ABeethoven_-_Coriolan_Overture%2C_Op._62_%28Musopen_Symphony%29.flac) | Ludwig van Beethoven, 1807 | Musopen Symphony (Musopen's 2012 orchestral recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+| `music/aftermath-aase.m4a` | [Peer Gynt Suite No. 1, Op. 46: II. The Death of Åse](https://commons.wikimedia.org/wiki/File%3AGrieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_II._The_Death_of_Aase_%28Musopen_Symphony%29.flac) | Edvard Grieg, 1875 | Musopen Symphony (Musopen's 2012 orchestral recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+| `music/aftermath-eroica.m4a` | [Symphony No. 3 in E flat major, Op. 55 'Eroica': II. Marcia funebre (first part)](https://commons.wikimedia.org/wiki/File%3ABeethoven_-_Symphony_No._3_in_E_flat_major%2C_Op._55_%27Eroica%27_-_II._Marcia_funebre._Adagio_assai_%28Musopen_Symphony%29.flac) | Ludwig van Beethoven, 1804 | Musopen Symphony (Musopen's 2012 orchestral recordings) | Public domain: Musopen released its recordings into the public domain (Commons: PD-author); the composition is out of copyright |
+
+A new piece needs a manifest entry with the same fields, and a performance (not only a tune) that is public domain,
+CC0, CC BY or CC BY-SA, before it merges.
 
 ## Code
 

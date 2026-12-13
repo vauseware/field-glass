@@ -9166,7 +9166,8 @@
      "t": "17:32:30",
      "unit": "r9",
      "state": "firing",
-     "sound": "American volleys into the charge"
+     "sound": "American volleys into the charge",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "he withdrew them",
@@ -9239,7 +9240,8 @@
    "cues": [
     {
      "at": "A thunder-gust",
-     "sound": "a thunder-gust: thunder and a gust of wind"
+     "sound": "a thunder-gust: thunder and a gust of wind",
+     "take": "flintlock/rain-3.m4a"
     },
     {
      "at": "Ripley's Twenty-first came out",

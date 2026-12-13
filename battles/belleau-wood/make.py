@@ -804,7 +804,7 @@ assert set(NARRATION) == {c[1] for c in CHAPTERS}, "every chapter has a narratio
 # on the 11th; the 7th Infantry's failure at 4.05 on the 20th; 3/5's gain
 # by 7.30 on the 23rd; and the 347th's remnants on the Torcy road by 8.15 on the 25th.
 def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=f"great-war/{take}.m4a" if take else None)
+    c = dict(at=at_, t=fmt(sec(t)) if t else None, unit=unit, state=state, sound=sound, take=None if not take else take if take.endswith(".m4a") else (take if "/" in take else "great-war/" + take) + ".m4a")
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Into the line": [cue("went into line", D(1, "14:36:09"), "m6_1", "line")],
@@ -845,7 +845,7 @@ CUES = {
                                       cue("driven out", D(12, "16:51"), "g110_2", "rout"), cue("held on", D(12, "17:00"), "g461_2", "line")],
     "The Baden division": [cue("intense barrage", sound="an intense German barrage with gas shells", take="heavy-4"),
                            cue("attacked Bouresches", D(13, "02:40"), "g109", "charge")],
-    "Mustard gas": [cue("mustard gas fell", sound="gas shells bursting with a soft pop")],
+    "Mustard gas": [cue("mustard gas fell", sound="gas shells bursting with a soft pop", take="common/blast-6.m4a")],
     "The 7th Infantry": [cue("came up to relieve", D(15, "21:10"), "inf7_1", "column")],
     "The 7th Infantry attacks": [cue("attacked the north end", D(20, "03:52"), "inf7_1", "charge"), cue("failed", D(20, "04:05"), "inf7_1", "retreat"),
                                  cue("German counter-barrage", sound="a German counter-barrage and machine guns", take="gun-10")],

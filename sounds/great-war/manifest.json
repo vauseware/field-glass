@@ -617,22 +617,25 @@
   "cue": "air",
   "equipment": "Fokker biplane zooms by, circles, dives: stand-in for the WW1 day bombers",
   "standIn": true,
-  "seconds": 23.15,
+  "seconds": 13.9,
   "source": "https://freesound.org/s/437719/",
   "title": "G01-12-Fokker Biplane Zooms and Dives.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   23.15
+   6.601,
+   20.501
   ],
-  "gainDb": 0.3,
+  "gainDb": 0.8,
   "battles": null,
   "aircraft": "DH-9",
   "kind": "pass",
-  "peak": 0.6,
+  "peak": 0.0,
   "encoder": "aac_at",
-  "parked": "voice audible: a man says \"Number 12\" over the pass, at 0 to 2 s, where its peak is."
+  "fade": [
+   0.463,
+   2.521
+  ]
  },
  {
   "file": "air-5.m4a",
@@ -1472,5 +1475,167 @@
   "gainDb": 0.0,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "bugle-4.m4a",
+  "cue": "bugle",
+  "equipment": "Bugle playing the cavalry charge (USC film library): stand-in for the British advance",
+  "standIn": true,
+  "seconds": 6.5,
+  "source": "https://freesound.org/s/438633/",
+  "title": "G39-16-Bugle Call.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   8.7,
+   15.2
+  ],
+  "gainDb": 8.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. The second call of the clip only: a spoken slate precedes the first."
+ },
+ {
+  "file": "fire-1.m4a",
+  "cue": "fire",
+  "kit": "fr",
+  "equipment": "Flame-thrower, two bursts, modern: stand-in for the French Schilt flame-thrower",
+  "standIn": true,
+  "seconds": 6.6,
+  "source": "https://freesound.org/s/395038/",
+  "title": "Flamethrower_Weapon_Short_Medium_Bursts.wav",
+  "author": "AslakHostaker",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.8,
+   8.4
+  ],
+  "gainDb": 5.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Cantigny: French flame-throwers in the cellars."
+ },
+ {
+  "file": "field-5.m4a",
+  "cue": "field",
+  "equipment": "Deep rolling distant thunder, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/581122/",
+  "title": "Distant Thunder 1",
+  "author": "Fission9",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.5,
+   13.5
+  ],
+  "gainDb": 15.0,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool (4 of 6). Deep rolling distant thunder held for the whole 10 s, a stand-in for far guns like field-2 and field-4; the same recordist and series as field-2 (Distant Thunder 2, which Dave picked). Fission9, freesound 581122, CC0 (new download)."
+ },
+ {
+  "file": "gun-12.m4a",
+  "cue": "gun",
+  "equipment": "76 mm field gun, two single shots, Finland 1958",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/332935/",
+  "title": "Tykki, laukaus / Big gun, cannon, 76 mm, single shots, gunshots",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   11.7,
+   21.7
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us and guns field de pools (both draw the era's kitless field guns, 3 of 6). The third and fourth shots of the Yle 76 mm recording gun-1 is cut from (gun-1 has the first two). Dave picked this clip. YleArkisto, freesound 332935, CC BY 4.0."
+ },
+ {
+  "file": "gun-13.m4a",
+  "cue": "gun",
+  "equipment": "ZiS-3 76 mm divisional guns firing a salute, 1.2 km away",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/634629/",
+  "title": "Gun salute (ZiS-3, distance - 1.2 km)",
+  "author": "Walking.With.Microphones",
+  "licence": "CC0-1.0",
+  "trim": [
+   19.2,
+   29.2
+  ],
+  "gainDb": -2.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us and de pools (kitless field guns). Two later rounds of the ZiS-3 salute gun-2 is cut from (gun-2 is 2-10 s, this 19-29 s). Dave picked this clip. freesound 634629, CC0."
+ },
+ {
+  "file": "gun-14.m4a",
+  "cue": "gun",
+  "equipment": "Artillery firing at the front, continuous gunfire with echo",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/258205/",
+  "title": "Tykit, tykistö ampuu, tykistöammunta / Artillery firing, cannons shooting at the front, echoing gunshots, mix",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   39.8,
+   49.8
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us and de pools (kitless field guns). A later 10 s of the Yle front-line artillery recording gun-3 is cut from (gun-3 is 0-7 s, this 40-50 s): four guns firing with echo. Dave picked this clip. YleArkisto, freesound 258205, CC BY 4.0."
+ },
+ {
+  "file": "field-6.m4a",
+  "cue": "field",
+  "equipment": "Distant explosions, muffled booms and rumbles with echo, for far guns",
+  "standIn": true,
+  "seconds": 9.6,
+  "source": "https://freesound.org/s/438693/",
+  "title": "G43-14-25 Distant Explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.0,
+   19.6
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool. A later span of the distant-explosions recording field-3 is cut from (field-3 is 0-10 s, this 10-19.6 s): a run of muffled booms that dies away. Dave picked this clip. USC film library via craigsmith, freesound 438693, CC0."
+ },
+ {
+  "file": "field-7.m4a",
+  "cue": "field",
+  "equipment": "Distant rolling thunder, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/572443/",
+  "title": "180806 Thunder, distant rolling boomy, rain drops TORONTO.flac",
+  "author": "TRP",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.0,
+   20.0
+  ],
+  "gainDb": -0.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool. The later 10 s of the thunder recording field-4 is cut from (field-4 is 0-10 s, this 10-20 s): a low roll, one bigger boom, dying away. Dave picked this clip. TRP, freesound 572443, CC0."
  }
 ]

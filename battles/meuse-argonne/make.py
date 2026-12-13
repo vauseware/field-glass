@@ -902,7 +902,7 @@ CUES = {
     "The 313th and the tanks": [cue("made its last attack", d26("18:00"), "u313_1", "charge"), cue("with French light tanks", d26("18:02"), "tfr79_1", "line"),
                                 cue("under heavy machine-gun fire", d26("18:03"), "rir11", "firing", sound="heavy German machine-gun fire", take="mg-3")],
     "Night": [cue("arrived opposite the Seventy-ninth", ARRIVED("ir150", d26("20:00")), "ir150", "line")],
-    "Montfaucon": [cue("fired on from both flanks", sound="machine guns firing into a column from both flanks, in the dark", take=None),
+    "Montfaucon": [cue("fired on from both flanks", sound="machine guns firing into a column from both flanks, in the dark", take="mg-1"),
                    cue("from the west", d27("11:00"), "u313_2", "charge"), cue("and from the east", d27("11:04"), "u313_1", "charge"),
                    cue("the conquest was completed", d27("11:45"), "u313_2", "firing")],
     "The Bois de Beuge": [cue("halted in the open fields", d27("15:36"), "u313_2", "firing")],

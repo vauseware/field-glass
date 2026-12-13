@@ -6177,7 +6177,8 @@
     },
     {
      "at": "Bands were playing",
-     "sound": "regimental brass bands playing across the plain, far off"
+     "sound": "regimental brass bands playing across the plain, far off",
+     "take": "percussion/band-1.m4a"
     }
    ]
   },
@@ -6292,7 +6293,8 @@
     {
      "at": "hand to hand",
      "unit": "opdycke",
-     "sound": "hand-to-hand fighting at the works: shots, shouts and clubbed muskets"
+     "sound": "hand-to-hand fighting at the works: shots, shouts and clubbed muskets",
+     "take": "percussion/melee-1.m4a"
     },
     {
      "at": "Every Confederate inside",
@@ -6319,7 +6321,8 @@
      "t": "1864-11-30 16:46",
      "unit": "canby",
      "state": "firing",
-     "sound": "guns on two sides crossing their fire"
+     "sound": "guns on two sides crossing their fire",
+     "take": "percussion/gun-7.m4a"
     },
     {
      "at": "John Adams rode at the works",
@@ -6383,7 +6386,8 @@
      "t": "1864-11-30 17:20",
      "unit": "govan",
      "state": "firing",
-     "sound": "volleys at the works, over and over"
+     "sound": "volleys at the works, over and over",
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "fired some five hundred",

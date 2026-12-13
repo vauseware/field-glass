@@ -20761,7 +20761,8 @@
     },
     {
      "at": "drives up from Mourmelon",
-     "sound": "the 101st's trucks on the road from Mourmelon"
+     "sound": "the 101st's trucks on the road from Mourmelon",
+     "take": "ww2/wheels-3.m4a"
     },
     {
      "at": "By midnight",
@@ -21215,7 +21216,8 @@
      "t": "1944-12-21 11:00",
      "unit": "p506_2",
      "state": "line",
-     "sound": "the 506th's rifles in the Halt woods"
+     "sound": "the 506th's rifles in the Halt woods",
+     "take": "ww2/volley-24.m4a"
     },
     {
      "at": "is leaving for the west",
@@ -21518,7 +21520,8 @@
      "t": "1944-12-26 16:50",
      "unit": "dwight",
      "state": "line",
-     "sound": "Boggess's Sherman"
+     "sound": "Boggess's Sherman",
+     "take": "ww2/engine-5.m4a"
     }
    ]
   }
