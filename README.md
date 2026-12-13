@@ -143,11 +143,21 @@ no audio, and every chapter with Narration at zero, keeps its strip until the ne
 its first chapter shows that chapter's strip and title, and reads its line, as the opening shot ends: the time before
 the chapter counts as the chapter's.
 
+A click on a unit opens its card: its name, commander, side and type, and its strength and state as the battle runs.
+The unit wears a ring, a circle round its whole body in the skin's colours, like the marker under the player a sports
+game hands you: it breathes once in 3 s and three arcs turn round it once in 8 s. Under reduced motion it holds still.
+The card stands off the unit, joined to its ring by a leader line, on whichever side covers least of the unit, the
+units round it, their names and the chapter's spot, and it keeps off the panels. It steps farther out to clear a crowd,
+and keeps its side while the battle plays unless another side is clearly better. The card is frosted glass: the skin's
+paper, partly clear, over the map blurred behind it. A click anywhere but the card, a unit or a name in the story closes
+it, as do its [×] and Esc; a drag or a pinch of the map does not, and nor do immersive mode's buttons, Settings or full
+screen, which change only how the moment is seen. A click on another unit hands the card on. See
+[ADR-0041](docs/adr/0041-the-card-stands-off-its-unit.md).
+
 A unit's name in the story, in the caption or in the drawer's open chapter, is a link with a dotted underline. A click,
 or Tab and Enter, opens the unit's card and rings the unit where it stands. The camera does not move, and Follow action
-stays on or off as it was. The ring glows and pulses slowly in the skin's colours, and holds steady under reduced
-motion. It holds until the chapter changes, another name is clicked or the map is clicked; a chapter change also
-closes the card. While the unit is off the window or under a panel, a small arrow at the window's edge points to it. A name whose unit
+stays on or off as it was. The ring holds until the chapter changes, another name is clicked or the map is clicked; a
+chapter change also closes the card. While the unit is off the window or under a panel, a small arrow at the window's edge points to it. A name whose unit
 is not on the field is plain text. See [ADR-0019](docs/adr/0019-story-unit-links.md) and
 [ADR-0032](docs/adr/0032-story-links-ring-the-unit.md).
 

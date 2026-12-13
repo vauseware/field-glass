@@ -155,8 +155,15 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #hover { z-index: 3; padding: 12px 16px; font-size: 17px; line-height: 1.45; width: 340px; pointer-events: none; }
   #hover b { font: 400 21px/1.2 var(--fell); }
-  /* The unit card rides beside its unit; app.js sets the transform. Handing it to another unit fades the details out and in. */
-  #card { left: 0; top: 0; z-index: 2; width: 320px; background: var(--paper-solid); padding: 12px 16px 14px; font-size: 17px; line-height: 1.45; opacity: 0; pointer-events: none; transition: opacity 0.2s, filter 1.2s; will-change: transform; }
+  /* The unit card stands off its unit on a leader line; app.js sets the transform. Handing it to another unit fades the
+     details out and in. It is frosted glass: the skin's paper, partly clear, over the map blurred behind it, so the map
+     shows through as colour and the type stays easy to read on a busy map (ADR-0041). */
+  #card { left: 0; top: 0; z-index: 2; width: 320px; padding: 12px 16px 14px; font-size: 17px; line-height: 1.45; opacity: 0; pointer-events: none; transition: opacity 0.2s, filter 1.2s; will-change: transform;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--paper-solid) 80%, transparent), color-mix(in srgb, var(--paper-solid) 60%, transparent));
+    -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25); border-radius: 6px;
+    box-shadow: var(--frame, none), 0 14px 36px rgba(0,0,0,0.32), inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent); }
+  #card::before { border-radius: 3px; }
+  @supports not (backdrop-filter: blur(1px)) { #card { background: var(--paper-solid); } }
   #card.show { opacity: 1; pointer-events: auto; }
   .nofade #card, .nofade .card-body { transition: none; }
   .card-body { transition: opacity 0.11s, transform 0.11s; padding-right: 36px; }

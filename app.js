@@ -1,4 +1,4 @@
-import { SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
 import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
@@ -127,7 +127,7 @@ async function loadBattle(id) {
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
     step(0); updateHud();
     for (let i = 0; i < 300; i++) step(1 / 60);
-    draw(); updateHud();
+    draw(); updateHud(); draw(); pointOut(); // twice, so the arrow and the card's leader line stand where the card does
     if (shotTitle) { showTitle(curEvent); ui.chTitle.classList.add('held'); }
   }
   if (shotOpening) { // screenshots: the opening held at its title
@@ -161,7 +161,7 @@ const w2sy = y => (cam.y - y) * cam.zoom + H / 2;
 // Screen rects {l,t,r,b} the panels leave clear: each panel is cut away by trimming one side, every combination of trims
 // giving one candidate. Measured only when a panel or the window changes. `clear` is the candidate in use; the camera moves it to whichever shows the action
 // biggest, and a re-measure keeps the nearest new one, so a panel growing a few pixels never swings the view across.
-let rects = null, clear = null, cardClear = null; // cardClear: in immersive mode, the card's room clear of the overlays
+let rects = null, clear = null;
 const area = r => (r.r - r.l) * (r.b - r.t), gap = (r, c) => Math.abs(r.l - c.l) + Math.abs(r.t - c.t) + Math.abs(r.r - c.r) + Math.abs(r.b - c.b);
 function safeRect() {
   if (!rects) {
@@ -187,8 +187,7 @@ function measureSafe() {
   trim(0, whole);
   if (!out.length) out.push(whole);
   if (!immersive()) return out;
-  cardClear = out.reduce((a, r) => (area(r) > area(a) ? r : a)); // the card keeps off the clock, the caption and the way out,
-  return [whole]; // which float over the map: Follow frames the whole window under them (ADR-0033)
+  return [whole]; // the clock, the caption and the way out float over the map: Follow frames the whole window under them (ADR-0033)
 }
 // A panel that changes size moves the clear rect and the chapter title; a caption strip that changes width re-pages.
 let capWidth = 0;
@@ -276,7 +275,7 @@ canvas.addEventListener('pointermove', e => {
 const up = e => {
   const q = ptrs.get(e.pointerId);
   ptrs.delete(e.pointerId); pinch = 0;
-  if (e.type === 'pointerup' && q && !q.drag) { const u = pick(e.clientX, e.clientY); if (u) select(u); else if (linked) select(null); }
+  if (e.type === 'pointerup' && q && !q.drag) select(pick(e.clientX, e.clientY)); // a unit takes the card; the bare map closes it (ADR-0041)
 };
 canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
@@ -623,22 +622,51 @@ const drawer = type => (type === 'ship' ? skin.ship ?? skin.unit : skin.unit);
 // A unit's body on screen: the middle of its front edge, its width and depth, never below a few pixels, and its heading.
 const body = (p, { F, ranks, rankD }) => ({ x: w2sx(p.x), y: w2sy(p.y), w: Math.max(16, F * cam.zoom), h: Math.max(7, ranks * rankD * cam.zoom), a: (p.h * Math.PI) / 180 });
 
-// The ring round the unit on the card, so it is easy to find: the skin's halo and line, glowing and slowly pulsing, once
-// in 3 s, or steady under reduced motion (ADR-0032). The flat map draws it over the units, so a crowd does not hide it;
-// the tilted view draws it on the ground, under the unit.
-const PULSE = 3000; // ms
-const ringPulse = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.5 + 0.5 * Math.cos((2 * Math.PI * performance.now()) / PULSE));
+// The ring round the unit on the card, so it is easy to find, like the marker under the player a sports game hands
+// you: a circle round the whole body in the skin's halo and line, a soft glow inside it, and three arcs just outside
+// that turn slowly, once in 8 s, while the whole ring breathes once in 3 s. Under reduced motion it holds still at the
+// top of the breath (ADR-0041). The flat map draws it over the units, so a crowd does not hide it; the tilted view
+// draws it on the ground, under the unit, where it lies flat like a marker on the pitch.
+const PULSE = 3000, TURN = 8000; // ms
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ringPulse = () => (still() ? 1 : 0.5 + 0.5 * Math.cos((2 * Math.PI * performance.now()) / PULSE));
 function drawRing() {
   const u = selected, p = u?.pose;
   if (!p) return;
-  const s = body(p, shape(u, p, B.menPerDot)), [halo, line, glow] = skin.ring, k = ringPulse();
-  ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a);
-  const box = () => ctx.strokeRect(-s.w / 2 - 7, -9, s.w + 14, s.h + 17);
-  ctx.shadowColor = line; ctx.shadowBlur = glow; ctx.globalAlpha = 0.2 + 0.6 * k; // the glow, breathing
-  ctx.lineWidth = 10; ctx.strokeStyle = line; box();
-  ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-  ctx.lineWidth = 6; ctx.strokeStyle = halo; box();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = line; box();
+  const { x, y, r } = ringOf(body(p, shape(u, p, B.menPerDot))), [halo, line, glow] = skin.ring, k = ringPulse();
+  const R = r * (still() ? 1.04 : 1 + 0.04 * k), spin = still() ? 0 : (2 * Math.PI * performance.now()) / TURN, TAU = 2 * Math.PI;
+  ctx.save(); ctx.translate(x, y);
+  const fill = ctx.createRadialGradient(0, 0, R * 0.55, 0, 0, R); // a soft glow inside the ring, clear over the unit's middle
+  fill.addColorStop(0, 'rgba(0,0,0,0)'); fill.addColorStop(1, line);
+  ctx.globalAlpha = 0.12 + 0.14 * k; ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+  const circle = (rad, a0 = 0, a1 = TAU) => { ctx.beginPath(); ctx.arc(0, 0, rad, a0, a1); ctx.stroke(); };
+  ctx.globalAlpha = 1; ctx.lineCap = 'round';
+  ctx.shadowColor = line; ctx.shadowBlur = glow * (0.5 + 0.5 * k); // the glow, breathing
+  ctx.lineWidth = 6; ctx.strokeStyle = halo; circle(R);
+  ctx.lineWidth = 2.5; ctx.strokeStyle = line; circle(R);
+  ctx.shadowBlur = 0;
+  for (let i = 0; i < 3; i++) { // the three turning arcs, a little outside the ring
+    const a0 = spin + (i * TAU) / 3, a1 = a0 + TAU / 5;
+    ctx.lineWidth = 7; ctx.strokeStyle = halo; circle(R + 6, a0, a1);
+    ctx.lineWidth = 3.5; ctx.strokeStyle = line; circle(R + 6, a0, a1);
+  }
+  ctx.restore();
+}
+// The leader from the ring to the card, while both show: a line in the ring's halo and colour from the ring's edge to
+// the card's nearest point, with a dot where it leaves the ring. It is a mark on the window, drawn on the map's own
+// canvas, from where the ring stands on the window (the tilted view's place for it there).
+function drawLeader() {
+  const c = cardRing && !arrowAt && ui.card.classList.contains('show') && ui.card.checkVisibility({ visibilityProperty: true }) && ui.card.getBoundingClientRect();
+  if (!c) return;
+  const ring = { ...cardRing, r: cardRing.r * 1.04 + (v3 && tilt3 ? 0 : 2) }, { from, to, len } = leader(ring, c.left, c.top, c.width, c.height);
+  if (len < 6) return;
+  const [halo, line] = skin.ring;
+  ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = parseFloat(getComputedStyle(ui.card).opacity) || 0; ctx.lineCap = 'round';
+  const path = () => { ctx.beginPath(); ctx.moveTo(...from); ctx.lineTo(...to); ctx.stroke(); };
+  ctx.lineWidth = 5; ctx.strokeStyle = halo; path();
+  ctx.lineWidth = 2; ctx.strokeStyle = line; path();
+  ctx.beginPath(); ctx.arc(...from, 4.5, 0, 2 * Math.PI); ctx.fillStyle = halo; ctx.fill();
+  ctx.beginPath(); ctx.arc(...from, 3, 0, 2 * Math.PI); ctx.fillStyle = line; ctx.fill();
   ctx.restore();
 }
 // While the unit on the card is off the window or under a panel, a small arrow points to it, in the ring's colours. It
@@ -676,6 +704,7 @@ let arrowAt = null; // where the arrow is, for journeys
 function pointOut() {
   const p = selected?.pose, flatAt = p && [w2sx(p.x), w2sy(p.y)];
   arrowAt = p ? drawArrow(v3 && tilt3 ? v3.project(p.x, p.y) : flatAt, flatAt) : null;
+  drawLeader();
 }
 
 // Bigger units get their label first; a label that would overlap one already placed is dropped this frame.
@@ -1095,8 +1124,8 @@ function fillCard(u) {
   cardSize = [ui.card.offsetWidth, ui.card.offsetHeight];
 }
 // Click a unit to open its card, or hand the card on to another unit: the old details fade and slide out, the new ones in,
-// while the card glides across to its new unit. A card a name in the story opened (`linked`) closes when the chapter
-// changes or the map is clicked (ADR-0032).
+// while the card glides across to its new unit. A card a name in the story opened (`linked`) also closes when the
+// chapter changes (ADR-0032); every card closes on a click anywhere but the card, a unit or a name (ADR-0041).
 let linked = false;
 function select(u, link = false) {
   linked = !!u && link;
@@ -1110,34 +1139,61 @@ function select(u, link = false) {
   cardSwap = setTimeout(() => { if (selected) fillCard(selected); ui.card.classList.remove('swap'); }, 110);
 }
 ui.cardClose.onclick = () => select(null);
+// A click anywhere else closes the card, whichever way it was opened (ADR-0041): on the drawer, the bar, the clock, the
+// caption or their buttons. A click on the card keeps it, a unit's name in the story hands it on, and the map has its
+// own rule above: a unit takes the card, the bare map closes it, and a drag or a pinch leaves it. The controls that
+// change only how the same moment is seen keep it too: immersive mode's way in and out (ADR-0033 keeps the card across
+// it), Settings and its gear, and full screen.
+const keepsCard = () => [ui.card, ui.settings, ui.settingsBtn, ui.immersiveGear, ui.immersiveBtn, ui.immersiveExit, ui.fullscreenBtn];
+addEventListener('pointerdown', e => {
+  if (selected && e.isPrimary && e.target !== canvas && !keepsCard().some(el => el.contains(e.target)) && !e.target.closest?.('.unit-link')) select(null);
+}, { capture: true });
 
-// The card rides beside its unit on whichever side covers the unit least, inside the clear rect, easing after it. In the
-// tilted view it rides beside the unit where the view shows it.
+// The card stands off its unit on a leader line, on whichever of eight sides covers least of the unit, the units near
+// it, their names and the action, inside the clear rect, and eases after it (sim.js cardSpot, ADR-0041). In the tilted
+// view it stands off the unit where the view shows it.
+const seenBody = u => { // a unit's body where the window shows it, flat or tilted
+  const s = u.screen;
+  if (!s || !(v3 && tilt3)) return s;
+  const at = v3.project(u.pose.x, u.pose.y), k = (v3.cam?.zoom ?? cam.zoom) / cam.zoom;
+  return at && { ...s, x: at[0], y: at[1], w: s.w * k, h: s.h * k };
+};
+const BUSY = new Set(['firing', 'skirmish', 'charge', 'rout', 'retreat']);
+function keepOff(u) { // what the card should not cover, beside its own unit: every other unit and its name, and the chapter's spot
+  const out = [], ev = curEvent;
+  for (const o of B.units) {
+    if (o === u || !o.pose) continue;
+    const s = seenBody(o);
+    if (!s) continue;
+    const r = ringOf(s), w = (o.pose.moving || BUSY.has(o.pose.state) ? 14 : 7); // the action costs twice what a quiet unit does
+    out.push({ l: r.x - r.r, t: r.y - r.r, r: r.x + r.r, b: r.y + r.r, w });
+    if (o.tag && !(v3 && tilt3)) out.push({ l: o.tag[0], t: o.tag[1], r: o.tag[2], b: o.tag[3], w: 4 });
+  }
+  if (ev?.at) {
+    const at = v3 && tilt3 ? v3.project(ev.at[0], ev.at[1]) : [w2sx(ev.at[0]), w2sy(ev.at[1])];
+    if (at) out.push({ l: at[0] - 50, t: at[1] - 50, r: at[0] + 50, b: at[1] + 50, w: 3 });
+  }
+  if (u.tag && !(v3 && tilt3)) out.push({ l: u.tag[0], t: u.tag[1], r: u.tag[2], b: u.tag[3], w: 20 }); // its own name too
+  return out;
+}
+let cardRing = null; // the ring the card stands off, on the window, for the leader line
 function placeCard(dt) {
   const u = selected;
+  cardRing = null;
   if (!u) return;
   if (!u.pose) return select(null); // gone from the field
-  let s = u.screen;
-  if (s && v3 && tilt3) { const at = v3.project(u.pose.x, u.pose.y), k = (v3.cam?.zoom ?? cam.zoom) / cam.zoom; s = at && { ...s, x: at[0], y: at[1], w: s.w * k, h: s.h * k }; }
+  const s = seenBody(u);
   if (!s) return;
   if (!ui.card.classList.contains('swap')) { const live = liveText(u); if (live !== cardLive) ui.cardLive.textContent = cardLive = live; }
-  const [cw, ch] = cardSize, S = immersive() ? (safeRect(), cardClear) : safeRect(), g = 14, c = Math.cos(s.a), n = Math.sin(s.a), mid = s.h / 2;
-  let target;
-  const cx = s.x - n * mid, cy = s.y + c * mid; // centre of the body, whose ranks run back from the front edge
-  const ex = Math.abs((s.w / 2) * c) + Math.abs(mid * n) + 10, ey = Math.abs((s.w / 2) * n) + Math.abs(mid * c) + 10;
-  const fit = (v, lo, hi) => Math.max(Math.min(lo, hi), Math.min(Math.max(lo, hi), v));
-  const xl = [S.l, S.r - cw], yl = [S.t, S.b - ch];
-  if (xl[1] < xl[0]) xl.splice(0, 2, 8, W - cw - 8);
-  if (yl[1] < yl[0]) yl.splice(0, 2, 8, H - ch - 8);
-  let best = Infinity, side = cardSide;
-  [[cx + ex + g, cy - ch / 2], [cx - ex - g - cw, cy - ch / 2], [cx - cw / 2, cy - ey - g - ch], [cx - cw / 2, cy + ey + g]].forEach(([x, y], i) => {
-    const px = fit(x, ...xl), py = fit(y, ...yl);
-    const cover = Math.max(0, Math.min(px + cw, cx + ex) - Math.max(px, cx - ex)) * Math.max(0, Math.min(py + ch, cy + ey) - Math.max(py, cy - ey));
-    const score = cover + Math.hypot(px - x, py - y) + i * 5 - (i === cardSide ? 60 : 0); // stick to the current side unless another is clearly better
-    if (score < best) { best = score; target = [px, py]; side = i; }
-  });
-  cardSide = side;
-  const k = cardAt && dt ? 1 - Math.exp(-dt * 8) : 1;
+  cardSize = [ui.card.offsetWidth, ui.card.offsetHeight]; // as laid out now: the faces load late, and a long name wraps
+  // Its room is the window above the bar; the panels in it (the drawer, the clock, the caption, immersive mode's way
+  // out) are kept off as the dearest thing to cover, dearer than the unit, so the card may sit anywhere the map shows,
+  // such as under the clock, and not only in the one rect the camera frames into.
+  const S = safeRect(), room = { l: 8, t: 8, r: W - 8, b: Math.min(H, S.bar ?? H) - 8 }; // safeRect first: it measures V.avoid
+  const off = keepOff(u).concat(V.avoid.filter(q => q.t < room.b).map(q => ({ l: q.l - 10, t: q.t - 10, r: q.r + 10, b: q.b + 10, w: 100 })));
+  const ring = (cardRing = ringOf(s)), spot = cardSpot(ring, cardSize, room, off, cardAt ? cardSide : null);
+  cardSide = spot.side;
+  const target = [spot.x, spot.y], k = cardAt && dt ? 1 - Math.exp(-dt * 8) : 1;
   cardAt = cardAt ? [cardAt[0] + (target[0] - cardAt[0]) * k, cardAt[1] + (target[1] - cardAt[1]) * k] : target;
   ui.card.style.translate = `${cardAt[0].toFixed(1)}px ${cardAt[1].toFixed(1)}px`; // immersive mode adds its tilt as a transform (index.html)
 }
@@ -1374,8 +1430,9 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
+  rings: () => B.units.filter(u => u.pose && u.screen).map(u => { const s = seenBody(u); return s && { id: u.id, ...ringOf(s), tag: u.tag }; }).filter(Boolean), // every unit's ring on the window, for the card's journey (ADR-0041)
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null, keep: v3 ? v3.keep : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030), its tilt in degrees (ADR-0036) and the side of the square it keeps to, the map or its band (ADR-0037)
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
