@@ -88,7 +88,8 @@ One more `refs9/` clip, the parley drum beat, is by Dave Vause, made by hand in 
 third-party and is not counted above.
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
-author, licence), and the app's Sources dialog lists the CC BY takes a battle can play.
+author, licence), and the app's Sources dialog lists the CC BY takes a battle can play. It also names the maker of each
+take a person made for Field Glass (licence `own`, with an author), such as Dave Vause's own recordings.
 
 A new clip needs a manifest entry with the same fields before it merges. A clip under CC BY-SA stays CC BY-SA after
 editing, and so does any mix built from it. Keep such mixes in their own files, not inside MIT code. Sound that

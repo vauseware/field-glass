@@ -622,6 +622,10 @@ console.log('sim.js: ok');
   assert.deepEqual(credits(lib, 'ww2', sb).map(m => m.file).sort(), ['155.m4a', 'blast-1.m4a', 'burst.m4a', 'v-de.m4a'], 'credits lists every playable CC BY take across all layers and leaves unplayed takes (Bf 109) out');
   const quietB = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [{ id: 't', side: 'a', type: 'armor', strength: 5, keys: [{ t: '07:00', x: 0, y: 0 }] }] });
   assert.deepEqual(credits(lib, 'ww2', quietB), [], 'a battle with only CC0 playable takes shows no CC BY credits');
+  const made = { ...lib, common: [...lib.common, { cue: 'blast', file: 'blast-own.m4a', licence: 'own', source: '', title: 'Mine', author: 'Dave Vause' },
+    { cue: 'blast', file: 'blast-synth.m4a', licence: 'own', source: '', title: 'Rendered', author: 'Field Glass' }] };
+  assert.deepEqual(credits(made, 'ww2', sb).map(m => m.file).sort(), ['155.m4a', 'blast-1.m4a', 'blast-own.m4a', 'burst.m4a', 'v-de.m4a'],
+    "credits also names a take a person made for Field Glass, and leaves out the sound studio's own renders");
   const want = Object.fromEntries(needs(lib, 'ww2', sb).map(w => [`${w.layer} ${w.key}`, [w.takes, w.live]]));
   assert.deepEqual([want['guns field us'], want['guns field de'], want['guns tank us']], [[1, true], [0, true], [1, true]], 'needs counts the takes each gun resolves to, the fewest for its pool, and a German gun with none is silent');
   assert.deepEqual([want['naval us'], want['naval salvo'], want['air Ju 87'], want['blasts mines']], [[1, true], [1, true], [1, true], [1, true]], 'needs covers ships, salvos, aircraft and mines');
@@ -829,8 +833,8 @@ let bad = 0;
       const kit = b.sound?.kit ?? {}, missing = Object.keys(b.sides ?? {}).filter(s => !kit[s]);
       if (missing.length) { console.log(`  ! ${entry.id}: missing sound.kit for side(s): ${missing.join(', ')}`); bad++; }
     }
-    for (const m of credits(lib, era, b)) {
-      if (!(m.source && m.title && m.author && /^CC-BY/.test(m.licence ?? ''))) {
+    for (const m of credits(lib, era, b)) { // a take made for Field Glass has no page to link to
+      if (!(m.title && m.author && (m.licence === 'own' || (m.source && /^CC-BY/.test(m.licence ?? ''))))) {
         console.log(`  ! ${entry.id}: sound credit ${m.file} missing source, title, author or licence`); bad++;
       }
     }
