@@ -4,6 +4,7 @@ import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
+import { musicFor, musicLibrary, piecesFor, mood as musicMood, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#map');
@@ -19,7 +20,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveGear: $('#immersive-gear'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
-  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'),
+  keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'), volMusic: $('#vol-music'),
   soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
@@ -41,11 +42,15 @@ let snd = null; // the battle's sound (sound.js), silent until the first Play
 // Battle sound is held off for every visitor until the soundscape is settled: no sound is built, and its controls are
 // greyed out. Add ?sound (or ?mixer) to the address to hear it while working on the mix.
 const soundReady = /[?&](sound|mixer)\b/.test(location.search);
+// Music (music.js, ADR-0042) is held off the same way until Dave has heard it: ?music (or ?sound) plays it.
+const musicReady = /[?&](sound|mixer|music)\b/.test(location.search);
+let mus = null, over = Infinity; // the battle's music, and the battle time the aftermath begins (music.js aftermathAt)
+const musicLib = musicReady ? musicLibrary() : null; // the manifest only; the pieces load on the first Play
 
 // ---------- loading ----------
 
 async function loadBattle(id) {
-  const era = ERAS[list.find(e => e.id === id)?.war];
+  const war = list.find(e => e.id === id)?.war, era = ERAS[war];
   const [raw, terrain, spoken, lib] = await Promise.all([
     fetch(`battles/${id}/battle.json`).then(r => r.json()),
     fetch(`battles/${id}/terrain.json`).then(r => r.json()),
@@ -97,6 +102,7 @@ async function loadBattle(id) {
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
   snd = soundReady ? soundFor(b, era, lib) : null; hearPrefs();
+  mus?.close(); mus = musicReady ? musicFor(piecesFor(await musicLib, war)) : null; over = aftermathAt(b);
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b);
   ui.srcSounds.hidden = !credit.length;
@@ -1312,7 +1318,7 @@ function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sou
 ui.soundBtn.onclick = () => setSound(!soundOn);
 ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
-for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => snd?.resume(), { capture: true });
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); }, { capture: true });
 addEventListener('fieldglass:cue', e => { if (!opening && playing && !quiet) snd?.cue(e.detail, { sx: w2sx, sy: w2sy, W, H }); });
 if (!soundReady) for (const el of [ui.soundBtn, ui.soundOn, ui.volSound]) { el.disabled = true; el.title = 'Battle sound is off for now'; }
 hearPrefs();
@@ -1334,7 +1340,7 @@ function setPlaying(v) {
   else if (voice.ev && !voice.audio.ended) voice.audio.play().catch(() => {}); // a seek stops the voice, so a line left is this chapter's, or one a joined chapter waits for
   else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
 }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null; } // a jump sounds no cue it passes over
+function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null; if (t < over) mus?.rewind(); } // a jump sounds no cue it passes over; one back before the aftermath begins lets it play again
 
 ui.play.onclick = () => {
   snd?.start(); // browsers allow sound only after a gesture
@@ -1413,6 +1419,10 @@ function frame(now) {
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: airClock }, dt);
     if (snd && !opening && playing && !scrubbed) hearCues(cuesAt);
     cuesAt = !opening && playing && !scrubbed ? t : null;
+    if (mus) { // the march in, low under the fighting, the aftermath once it is over; always under the narrator (music.js)
+      const m = voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over });
+      mus.frame(m, gainOf(m, +ui.volMusic.value / 100, speaking()), dt);
+    }
   }
   requestAnimationFrame(frame);
 }
@@ -1437,6 +1447,7 @@ if (navigator.webdriver) window.fg = { // journeys only: read the camera, the cl
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
+  music: () => mus && { ...mus.debug(), mood: voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), over },
   air: s => { airClock = s; }, // put the aircraft of an air strike or a drop at a moment of their pass, for a still
   record: secs => new Promise(done => { // the mix for `secs` seconds, as base64 webm
     const rec = new MediaRecorder(snd.stream(), { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 }), parts = [];

@@ -370,20 +370,10 @@ Dave chose on 2026-11-28, after the first listen to Sidi Bou Zid:
     flight: its pitch falls through the crossing as for an aircraft at 110 m/s, its level swells to the
     crossing, and it pans along the strike's heading. A fly-by take keeps the Doppler it was recorded with.
 
-## Open: music
+## Music
 
-Not decided. No AI-generated music. If music comes in, it plays in the opening shot and in quiet
-time-lapse stretches and fades out when fighting starts, because it would clash in tempo and key with
-the `drum` loop. It shares the control and `AudioContext`, and loads on the first Play.
-
-| Option | Fits | Catch |
-|---|---|---|
-| Dave arranges period tunes in Logic, one theme per war | Every era | His time. WW2 popular songs are still in copyright, so that era uses marches published before 1931 or an original score. |
-| US military band recordings (Old Guard Fife and Drum Corps, the Marine Band's Sousa set) | `flintlock`, `percussion`, `great-war` | Check each recording's terms. |
-| Commercial recordings published before 1926 (Library of Congress National Jukebox, archive.org 78s) | `great-war` | Nothing for WW2. |
-| CC BY composers (Kevin MacLeod, Scott Buckley) | Any era, as plain underscore | Not period. Credit in Sources. |
-
-Dave decides: whether music is in, and which option.
+Built, and held off until Dave has heard it (`?music`): recorded period pieces from US military bands, a march and an
+aftermath per war, never AI-generated. See [ADR-0042](../adr/0042-period-music.md) and the README.
 
 ## Out of scope
 

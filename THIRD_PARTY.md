@@ -88,6 +88,30 @@ A new clip needs a manifest entry with the same fields before it merges. A clip 
 editing, and so does any mix built from it. Keep such mixes in their own files, not inside MIT code. Sound that
 ships in the app gets the same credit in the app.
 
+## Music
+
+The music the app plays, `music/`, is recorded period music only, never AI-generated ([ADR-0042](docs/adr/0042-period-music.md)).
+Each recording's performance is free, not only its tune: all ten are US military bands' own work, which is public
+domain in the US, and the Old Guard Fife and Drum Corps also released its album as CC0. `music/manifest.json` gives each
+piece's source page, download, licence, the span cut from it and the gain; `tools/make_music.py` remakes the files
+from the originals.
+
+| File | Recording (source page) | Tune | Performer | Licence |
+| --- | --- | --- | --- | --- |
+| `music/revolution-march.m4a` | [Camp duty: Reveille, Drum Call, Slow Scotch, Quick Scotch, Yankee Doodle](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_09_-_Reveille_VariationDrum_CallSlow_ScotchQuick_ScotchYankee_DoodleMont.ogg) | Fife and drum camp duty of the Continental Army, 18th century, traditional | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): US Army work (public domain), released CC0 on the Free Music Archive |
+| `music/revolution-aftermath.m4a` | [Lowlands Away (fife feature)](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_04_-_Fife_Feature_Lowlands_AwayTrenton_from_the_George_Washington_Show.ogg) | Lowlands Away, traditional air | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): US Army work (public domain), released CC0 on the Free Music Archive |
+| `music/war-of-1812-march.m4a` | [The President's March](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_03_-_The_Presidents_March.ogg) | Philip Phile, 1789: the tune of Hail, Columbia (1798) | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): US Army work (public domain), released CC0 on the Free Music Archive |
+| `music/war-of-1812-aftermath.m4a` | [The Star-Spangled Banner (fife and drum)](https://commons.wikimedia.org/wiki/File:The_United_States_Army_Old_Guard_Fife_and_Drum_Corps_-_02_-_United_States_National_Anthem_The_Star_Spangled_Banner.ogg) | Francis Scott Key's words of 1814, written at the bombardment of Baltimore, to John Stafford Smith's tune | U.S. Army Old Guard Fife and Drum Corps, album Celebrating 50 Years (2010) | Public domain: US Army work (PD-USGov-Military-Army) |
+| `music/civil-war-march.m4a` | [When Johnny Comes Marching Home](https://commons.wikimedia.org/wiki/File:When_Johnny_Comes_Marching_Home,_U.S._Military_Academy_Band.flac) | Patrick Gilmore, 1863 | U.S. Military Academy Band, 1990 | Public domain: US Army work (PD-USGov-Military-Army) |
+| `music/civil-war-aftermath.m4a` | [Taps](https://commons.wikimedia.org/wiki/File:Taps_on_bugle.ogg) | Daniel Butterfield, 1862, first sounded at Harrison's Landing, Virginia | U.S. Army Band, bugle, date not given | Public domain: US Army work (PD-USGov-Military-Army) |
+| `music/ww1-march.m4a` | [The U.S. Field Artillery](https://commons.wikimedia.org/wiki/File:The_United_States_Field_Artillery_-_U.S._Marine_Band.ogg) | John Philip Sousa, 1917, on Edmund Gruber's The Caissons Go Rolling Along | U.S. Marine Band, 18 January 2004, live, George Mason University | Public domain: US Marine Corps work (PD-USGov-Military-Marines) |
+| `music/ww1-aftermath.m4a` | [Last Post](https://commons.wikimedia.org/wiki/File:Last_Post_bugle_call.ogg) | British Army bugle call, 18th century | Sgt. Codie Lynn Williams, U.S. Marine Corps, bugle, 2012 | Public domain: US Marine Corps work (PD-USGov-Military-Marines) |
+| `music/ww2-march.m4a` | [Colonel Bogey](https://commons.wikimedia.org/wiki/File:ColonelBogey.ogg) | Kenneth Alford (F. J. Ricketts), 1914 | U.S. Coast Guard Band, album The Coast Guard Remembers World War II | Public domain: US Coast Guard work (PD-USGov-Military) |
+| `music/ww2-aftermath.m4a` | [Eternal Father, Strong to Save (the Navy Hymn)](https://commons.wikimedia.org/wiki/File:Eternal_Father,_Strong_to_Save_-_U.S._Marine_Band.ogg) | John Bacchus Dykes, 1861 | U.S. Marine Band, 2005 | Public domain: US Marine Corps work (PD-USGov-Military-Marines) |
+
+A new piece needs a manifest entry with the same fields, and a performance (not only a tune) that is public domain,
+CC0, CC BY or CC BY-SA, before it merges.
+
 ## Code
 
 | Library | Used in | Licence | Credit |
