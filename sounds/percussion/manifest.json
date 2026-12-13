@@ -644,5 +644,189 @@
   "battles": null,
   "encoder": "aac_at",
   "note": "Claude proposal 2026-12-13: arms any pool. A later 10 s of the recording volley-5 is cut from (0-9 s there, 10.5-20.5 s here), ragged massed volleys. Dave picked this clip on 2026-12-07. USC film library via craigsmith, freesound 675624, CC0."
+ },
+ {
+  "file": "field-1.m4a",
+  "cue": "field",
+  "equipment": "Rifle-musket fire and cannon, Civil War reenactment, some way off",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/162627/",
+  "title": "CW_Battle_endsinVictory.wav",
+  "author": "richardemoore",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   55.0,
+   65.0
+  ],
+  "gainDb": -1.6,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. richardemoore's Civil War reenactment recording, from its middle, where fire is steady and the cries before and cheers after are out. Doubt: the shots are spaced, so a few stand above the rest.",
+  "parked": "too peaky for a held bed: peak-capped at about -32.5 LUFS, 14 dB under the other beds, so single cracks pop out of near silence (Claude, 2026-12-13)"
+ },
+ {
+  "file": "field-2.m4a",
+  "cue": "field",
+  "equipment": "Rifle-musket fire and cannon, Civil War reenactment, some way off",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/162627/",
+  "title": "CW_Battle_endsinVictory.wav",
+  "author": "richardemoore",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   66.0,
+   76.0
+  ],
+  "gainDb": -0.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. The next 10 s of the same reenactment recording, steady fire with a cannon in it.",
+  "parked": "too peaky for a held bed: peak-capped at about -32.5 LUFS, 14 dB under the other beds, so single cracks pop out of near silence (Claude, 2026-12-13)"
+ },
+ {
+  "file": "field-3.m4a",
+  "cue": "field",
+  "equipment": "Rifle-musket fire and cannon, Civil War reenactment, some way off",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/162627/",
+  "title": "CW_Battle_endsinVictory.wav",
+  "author": "richardemoore",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   77.0,
+   87.0
+  ],
+  "gainDb": -0.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. A later 10 s of the same recording, before the cheering near its end. Doubt: whisper hears nothing, but faint cries may sit under the fire; listen near the end.",
+  "parked": "too peaky for a held bed: peak-capped at about -32.5 LUFS, 14 dB under the other beds, so single cracks pop out of near silence (Claude, 2026-12-13)"
+ },
+ {
+  "file": "field-4.m4a",
+  "cue": "field",
+  "equipment": "Rifles and cannon, Civil War reenactment, farther off",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/162625/",
+  "title": "Rifles and Cannons, Farther Off",
+  "author": "richardemoore",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   22.0,
+   32.0
+  ],
+  "gainDb": 3.2,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. richardemoore's 'Rifles and Cannons, Farther Off', a span apart from volley-1's (1.4 to 10 s), chosen to miss the faint voices elsewhere in the clip. Doubt: sparser than the film-library takes, with short lulls.",
+  "parked": "too peaky for a held bed: peak-capped at -27.7 LUFS, 10 dB under the other beds, so single shots pop out between lulls (Claude, 2026-12-13)"
+ },
+ {
+  "file": "field-5.m4a",
+  "cue": "field",
+  "equipment": "Many rifles firing in battle, dense and steady, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675666/",
+  "title": "S18-25 Rifle shots battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   6.5,
+   16.5
+  ],
+  "gainDb": 7.0,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Rifle shots battle' (USC film library): irregular shots close together, no voices, a fair stand-in for rifle-musket fire far off. Flintlock has two other spans of it."
+ },
+ {
+  "file": "field-6.m4a",
+  "cue": "field",
+  "equipment": "Many rifles firing in battle, dense and steady, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675666/",
+  "title": "S18-25 Rifle shots battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   18.0,
+   28.0
+  ],
+  "gainDb": 6.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. The next 10 s of 'Rifle shots battle', the same steady fire."
+ },
+ {
+  "file": "field-7.m4a",
+  "cue": "field",
+  "equipment": "Battle background: massed small-arms fire over a low rumble of guns, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675127/",
+  "title": "S18-09 Battle background.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   30.0,
+   40.0
+  ],
+  "gainDb": 4.2,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Battle background' (USC film library, optical): a steady roar of massed fire with gun rumble under it, no voices. Doubt: the library does not say which war; I heard no machine-gun rhythm in the spectrum, but listen for anything modern."
+ },
+ {
+  "file": "field-8.m4a",
+  "cue": "field",
+  "equipment": "Battle background: massed small-arms fire over a low rumble of guns, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675127/",
+  "title": "S18-09 Battle background.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   45.0,
+   55.0
+  ],
+  "gainDb": 3.5,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. A later 10 s of 'Battle background', the steadiest part of the clip. Doubt: as for the take before, the war is not named in the library."
+ },
+ {
+  "file": "field-9.m4a",
+  "cue": "field",
+  "equipment": "Distant cannon fire, booms and rolling rumble, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675613/",
+  "title": "S20-12 Distant cannon fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   13.0,
+   23.0
+  ],
+  "gainDb": 9.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Distant cannon fire' (USC film library), a span apart from heavy-3's: far booms with rolling decays, for the cannon under the musketry. Doubt: guns only, no small arms; flintlock has another span of it."
+ },
+ {
+  "file": "field-10.m4a",
+  "cue": "field",
+  "equipment": "Distant gunfight, scattered shots far off, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675137/",
+  "title": "S19-18 Distant pistol gun battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   17.0,
+   27.0
+  ],
+  "gainDb": 6.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Distant pistol gun battle' (USC film library): scattered shots at a distance, steady, no voices. Doubt: these are pistol shots, thinner than rifle-musket volleys; a skirmish rather than a battle."
  }
 ]
