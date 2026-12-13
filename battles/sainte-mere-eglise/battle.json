@@ -10532,7 +10532,8 @@
     {
      "at": "jumps on Drop Zone O",
      "t": "1944-06-06 01:46",
-     "sound": "the 505th's C-47s low over the zone"
+     "sound": "the 505th's C-47s low over the zone",
+     "take": "ww2/transport-14.m4a"
     }
    ]
   },
@@ -10811,7 +10812,8 @@
     },
     {
      "at": "captured French Renault tanks",
-     "sound": "light tanks clattering up the road behind the infantry"
+     "sound": "light tanks clattering up the road behind the infantry",
+     "take": "ww2/engine-7.m4a"
     },
     {
      "at": "disable two with Gammon grenades",
@@ -10963,7 +10965,8 @@
     {
      "at": "Gliders bring in",
      "t": "1944-06-07 07:02",
-     "sound": "C-47s towing Wacos over the landing zone"
+     "sound": "C-47s towing Wacos over the landing zone",
+     "take": "ww2/transport-19.m4a"
     },
     {
      "at": "resumed their attack",
@@ -10990,14 +10993,16 @@
      "t": "1944-06-07 08:48",
      "unit": "pz100",
      "state": "charge",
-     "sound": "light tanks clattering onto the causeway"
+     "sound": "light tanks clattering onto the causeway",
+     "take": "ww2/engine-8.m4a"
     },
     {
      "at": "leading tank is knocked out",
      "t": "1944-06-07 09:10:30",
      "unit": "pz100",
      "state": "firing",
-     "sound": "the leading tank hit on the causeway"
+     "sound": "the leading tank hit on the causeway",
+     "take": "ww2/gun-1.m4a"
     },
     {
      "at": "The fight stops",
@@ -11069,7 +11074,8 @@
      "t": "1944-06-07 14:30",
      "unit": "v2",
      "state": "line",
-     "sound": "paratroopers' rifles and machine guns beside the tanks"
+     "sound": "paratroopers' rifles and machine guns beside the tanks",
+     "take": "ww2/volley-26.m4a"
     },
     {
      "at": "breaks and pulls out in disorder",

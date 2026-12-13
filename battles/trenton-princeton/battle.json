@@ -9708,7 +9708,8 @@
      "t": "1777-01-02 16:05",
      "unit": "hand",
      "state": "skirmish",
-     "sound": "musket shots from the houses"
+     "sound": "musket shots from the houses",
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "rear guard filed",
@@ -9862,7 +9863,8 @@
      "t": "1777-01-03 08:11",
      "unit": "mercer",
      "state": "firing",
-     "sound": "Mercer's volley from the orchard fence"
+     "sound": "Mercer's volley from the orchard fence",
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "British volley went high",

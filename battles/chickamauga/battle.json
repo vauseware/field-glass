@@ -17693,7 +17693,8 @@
      "t": "1863-09-19 11:52",
      "unit": "vanderveer",
      "state": "firing",
-     "sound": "two brigades firing into Walthall's line"
+     "sound": "two brigades firing into Walthall's line",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Croxton came back on his flank",
@@ -17828,7 +17829,8 @@
      "t": "1863-09-19 15:20:30",
      "unit": "wilder",
      "state": "firing",
-     "sound": "Spencer repeating rifles in rapid fire"
+     "sound": "Spencer repeating rifles in rapid fire",
+     "take": "percussion/scatter-4.m4a"
     }
    ]
   },
@@ -17850,7 +17852,8 @@
      "t": "1863-09-19 15:33",
      "unit": "sbeatty",
      "state": "rout",
-     "sound": "Bate's volley into Van Cleve's line"
+     "sound": "Bate's volley into Van Cleve's line",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "into the Dyer field",
@@ -17869,7 +17872,8 @@
      "t": "1863-09-19 15:56",
      "unit": "wilder",
      "state": "firing",
-     "sound": "Spencer repeating rifles in rapid fire"
+     "sound": "Spencer repeating rifles in rapid fire",
+     "take": "percussion/scatter-3.m4a"
     },
     {
      "at": "Lilly's canister",
@@ -18037,7 +18041,8 @@
      "t": "1863-09-20 09:38",
      "unit": "king",
      "state": "firing",
-     "sound": "the regulars' volleys from behind the breastworks"
+     "sound": "the regulars' volleys from behind the breastworks",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "broke the thin line",
@@ -18196,7 +18201,8 @@
      "t": "1863-09-20 11:32",
      "unit": "carlin",
      "state": "firing",
-     "sound": "Hindman's brigades firing as they strike"
+     "sound": "Hindman's brigades firing as they strike",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "broke them",
@@ -18215,7 +18221,8 @@
      "t": "1863-09-20 11:43",
      "unit": "wilder",
      "state": "firing",
-     "sound": "Spencer repeating rifles in rapid fire"
+     "sound": "Spencer repeating rifles in rapid fire",
+     "take": "percussion/scatter-4.m4a"
     },
     {
      "at": "drove part of Hindman's line back",
@@ -18324,7 +18331,8 @@
    "cues": [
     {
      "at": "heard the guns",
-     "sound": "the battle's guns heard from miles off"
+     "sound": "the battle's guns heard from miles off",
+     "take": "percussion/heavy-3.m4a"
     },
     {
      "at": "attacked the west end",
@@ -18345,7 +18353,8 @@
      "t": "1863-09-20 14:05",
      "unit": "whitaker",
      "state": "charge",
-     "sound": "Steedman's brigades firing as they come over the top"
+     "sound": "Steedman's brigades firing as they come over the top",
+     "take": "common/volley-4.m4a"
     }
    ]
   },

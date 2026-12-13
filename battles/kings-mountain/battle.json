@@ -1864,7 +1864,9 @@
      "t": "15:26",
      "unit": "ninetysix",
      "state": "firing",
-     "sound": "fire all round the mountain"
+     "sound": "fire all round the mountain",
+     "take": "flintlock/volley-8.m4a",
+     "shift": 0.2
     }
    ]
   },
@@ -2039,7 +2041,9 @@
     },
     {
      "at": "Williams fell mortally",
-     "sound": "the shot that hit Williams"
+     "sound": "the shot that hit Williams",
+     "take": "flintlock/gun-8.m4a",
+     "shift": -0.3
     },
     {
      "at": "a second flag",

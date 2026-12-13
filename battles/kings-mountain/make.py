@@ -131,8 +131,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # Cleveland's, Winston's and Hambright's arrival (15:24), the Ninety Six men's fire (15:26), Mills' break (15:43), the
 # Provincials' retreat (15:45), Sevier's and Cleveland's charges (15:47, 15:49:45), Ferguson's ride (15:51-15:55) and
 # DePeyster's flag (15:59).
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The Overmountain men arrive": [cue("Nine hundred picked horsemen", sound="nine hundred horsemen riding in", take="common/hooves-3.m4a"),
@@ -146,7 +146,7 @@ CUES = {
                       cue("bayonets turned about", "15:20", "volunteers", "retreat")],
     "The noose closes": [cue("came up at the north-east", "15:24", "cleveland", "firing"),
                          cue("Chronicle fell", "15:25", "hambright", "firing", sound="a shot that killed Chronicle", take="flintlock/scatter-1.m4a"),
-                         cue("fire was now general", "15:26", "ninetysix", "firing", sound="fire all round the mountain", take=None)],
+                         cue("fire was now general", "15:26", "ninetysix", "firing", sound="fire all round the mountain", take="flintlock/volley-8.m4a", shift=0.2)],
     "The third charge": [cue("last charge drove", "15:28", "volunteers", "charge"), cue("something close to a rout", "15:29:40", "campbell", "rout"),
                          cue("Campbell rallied them", "15:31:20", "campbell", "skirmish"), cue("drew the Provincials back", "15:32", "volunteers", "retreat")],
     "Downhill fire": [cue("the Loyalists overshot", "15:40:05", "volunteers", "firing", sound="a volley fired high from the crest", take="common/volley-4.m4a"),
@@ -157,7 +157,7 @@ CUES = {
                        cue("struck by six balls", "15:53", "ferguson", "rout", sound="six rifles or more at once", take="common/volley-7.m4a")],
     "Sixty yards by forty": [cue("crowded among their wagons", "15:56", "plummer", "line"), cue("DePeyster raised a white handkerchief", "15:59", "volunteers", "surrender")],
     "Buford's play": [cue("the firing did not cease", sound="firing that goes on after the flag", take="flintlock/scatter-3.m4a"),
-                      cue("Williams fell mortally", sound="the shot that hit Williams", take=None),
+                      cue("Williams fell mortally", sound="the shot that hit Williams", take="flintlock/gun-8.m4a", shift=-0.3),
                       cue("a second flag", "16:06", "campbell", "line")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)

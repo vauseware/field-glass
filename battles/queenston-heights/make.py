@@ -566,8 +566,8 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The crossing": [cue("pushed off", "04:00", "vrm", "column"),
-                     cue("fired upon the village", "04:02", "gray", "firing", sound="Fort Gray's two eighteen-pounders", take=None),
-                     cue("fired upon the boats", "04:04", "redan_gun", "firing", sound="the redan's eighteen-pounder and Vrooman's guns", take=None),
+                     cue("fired upon the village", "04:02", "gray", "firing", sound="Fort Gray's two eighteen-pounders", take="flintlock/gun-6.m4a"),
+                     cue("fired upon the boats", "04:04", "redan_gun", "firing", sound="the redan's eighteen-pounder and Vrooman's guns", take="flintlock/gun-4.m4a"),
                      cue("went back", "04:10", "chrystie", "column")],
     "The landing": [cue("opened upon it", "05:00", "gren49", "firing", sound="the grenadiers' musketry", take="common/volley-5.m4a"),
                     cue("was hit six times", "05:02", "vrm", "firing")],
@@ -575,7 +575,7 @@ CUES = {
     "The point of the rock": [cue("came in behind the redan", "07:02", "wool", "charge"), cue("which they took", "07:05", "wool", "line"),
                               cue("Brock and the gunners went down", "07:07", "redan_gun", "retreat")],
     "Take breath, boys": [cue("he gathered part of the light company", "07:32", "brock49", "column"), cue("led fewer than fifty men", "07:37", "brock49", "charge"),
-                          cue("He was hit in the wrist", "07:40", "brock49", "charge", sound="a rifle shot", take=None),
+                          cue("He was hit in the wrist", "07:40", "brock49", "charge", sound="a rifle shot", take="flintlock/gun-9.m4a"),
                           cue("he fell at the foot of the heights", "07:42", "brock49", "retreat"), cue("were beaten and taken", "07:46", "fenwick", "surrender")],
     "Macdonell's charge": [cue("tried the slope a second time", "08:35", "brock49", "charge"),
                            cue("was shot", "08:40", "york3", "charge", sound="a shot", take="flintlock/scatter-1.m4a"),
@@ -592,13 +592,13 @@ CUES = {
     "Round by the Portage road": [cue("Portage road", "14:25", "mcintyre", "column"), cue("reverse it", "14:42", "mcintyre", "line"),
                                   cue("came down the road from Chippawa", "14:45", "bullock", "line")],
     "The volley and the charge": [cue("ordered the advance", "15:01", "martin", "line"),
-                                  cue("and fired", "15:06", "martin", "firing", sound="the regulars' fire at a hundred yards", take=None),
+                                  cue("and fired", "15:06", "martin", "firing", sound="the regulars' fire at a hundred yards", take="common/volley-7.m4a"),
                                   cue("fired a single volley", "15:08", "mcintyre", "firing", sound="one volley from the light company", take="common/volley-4.m4a"),
                                   cue("charged with the bayonet", "15:09", "mcintyre", "charge"), cue("came in along the brow", "15:11", "gren49", "charge"),
                                   cue("car brigade's two guns", "15:12", "crowther", "column"), cue("ordered a retreat", "15:16", "chrystie", "retreat")],
     "The verge of the cliff": [cue("broke for the edge", "15:22", "chrystie", "rout"), cue("surrendered on the verge", "15:28", "chrystie", "surrender"),
                                cue("went down to the water's edge", "15:30", "wool", "rout"), cue("he surrendered", "15:38", "wool", "surrender")],
-    "After": [cue("a bugle", sound="a bugle, sounded again and again"), cue("stopped the musketry", "16:00", "crowther", "line")],
+    "After": [cue("a bugle", sound="a bugle, sounded again and again", take="flintlock/bugle-1.m4a"), cue("stopped the musketry", "16:00", "crowther", "line")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),

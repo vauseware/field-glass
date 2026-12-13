@@ -1109,7 +1109,7 @@ CUES = {
                             cue("took twenty-nine guns", "10:03", "gmorc", "surrender"), cue("Red Line", "10:19", "a12", "line")],
     "Across the Luce": [cue("crossed the Luce", "10:32", "kcdn", "column"), cue("reached the second objective", "10:35", "c7", "line"),
                         cue("could not keep up", "10:40", "w3c", "column")],
-    "Framerville": [cue("shot up a transport column", "10:47", "acs", "firing", sound="an armoured car's machine guns", take=None),
+    "Framerville": [cue("shot up a transport column", "10:47", "acs", "firing", sound="an armoured car's machine guns", take="great-war/mg-6.m4a"),
                     cue("in Proyart", "10:48", "acn", "firing", sound="an armoured car's machine guns in the street", take=GW + "mg-12.m4a"),
                     cue("took the crew", "10:55", "grgun", "surrender"),
                     cue("actually shooting", sound="a railway gun firing", take=GW + "gun-9.m4a")],

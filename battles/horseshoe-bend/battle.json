@@ -3817,7 +3817,8 @@
      "t": "12:11",
      "unit": "cherokee_x",
      "state": "firing",
-     "sound": "rifles and muskets at the back of the wall"
+     "sound": "rifles and muskets at the back of the wall",
+     "take": "flintlock/volley-5.m4a"
     },
     {
      "at": "had fighting behind them",
@@ -3845,7 +3846,8 @@
      "t": "12:30:30",
      "unit": "us39",
      "state": "charge",
-     "sound": "a drum roll"
+     "sound": "a drum roll",
+     "take": "common/drum-1.m4a"
     },
     {
      "at": "went at the centre",
@@ -3936,7 +3938,8 @@
      "t": "14:12",
      "unit": "bean",
      "state": "firing",
-     "sound": "rifle shots at men in the water"
+     "sound": "rifle shots at men in the water",
+     "take": "flintlock/scatter-3.m4a"
     },
     {
      "at": "Hammond's rangers fired",

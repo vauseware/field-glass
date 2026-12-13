@@ -24852,7 +24852,8 @@
     },
     {
      "at": "Hooker heard the guns",
-     "sound": "guns far off to the west"
+     "sound": "guns far off to the west",
+     "take": "percussion/heavy-3.m4a"
     },
     {
      "at": "the Buschbeck line, the last",
@@ -24923,7 +24924,8 @@
      "t": "1863-05-02 21:16",
      "unit": "lane",
      "state": "firing",
-     "sound": "a regiment's volley at twenty paces"
+     "sound": "a regiment's volley at twenty paces",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "Union canister swept down the road",
@@ -25110,7 +25112,8 @@
     },
     {
      "at": "within seventy yards",
-     "sound": "Ruger's volley at seventy yards"
+     "sound": "Ruger's volley at seventy yards",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "and broke",
@@ -25167,7 +25170,8 @@
     },
     {
      "at": "a solid shot split",
-     "sound": "a solid shot striking the porch pillar"
+     "sound": "a solid shot striking the porch pillar",
+     "take": "percussion/crack-1.m4a"
     },
     {
      "at": "Fairview was taken",
@@ -25221,7 +25225,8 @@
     },
     {
      "at": "unbroken cheer",
-     "sound": "one long cheer from the army"
+     "sound": "one long cheer from the army",
+     "take": "common/cheer-3.m4a"
     }
    ]
   }

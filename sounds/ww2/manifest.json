@@ -3602,6 +3602,700 @@
   ],
   "gainDb": 7.5,
   "battles": null,
+  "encoder": "aac_at",
+  "parked": "men running on foot, not aircraft: cut from refs9 S-15 (freesound 480672) but filed as transport, so it played during airborne drops"
+ },
+ {
+  "file": "gun-28.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "M777 155 mm howitzer, one shot: stand-in for the US 155 mm howitzer",
+  "standIn": true,
+  "seconds": 3.7,
+  "source": "https://freesound.org/s/757938/",
+  "title": "Canon shot of m777",
+  "author": "tadaizm",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.1,
+   5.8
+  ],
+  "gainDb": 8.2,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "155 mm",
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us pool, the 155 mm units (the pool was 1 take for them). One shot of a modern M777 155 mm howitzer and its echo, stand-in for the M1/M114 155 mm; the Spanish speech before 2.1 s is left out. tadaizm, freesound 757938, CC0. This clip (refs6 DE4-7) was offered in the 2026-12-06 audition pass and not picked then."
+ },
+ {
+  "file": "gun-29.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "M777 155 mm howitzer, one close shot: stand-in for the US 155 mm howitzer",
+  "standIn": true,
+  "seconds": 6.5,
+  "source": "https://freesound.org/s/685279/",
+  "title": "M777 Howitzer 1.wav",
+  "author": "Logicogonist",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.5,
+   8.0
+  ],
+  "gainDb": -8.5,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "155 mm",
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us pool, the 155 mm units. One close shot of an M777 155 mm howitzer and its long decay, stand-in for the M1/M114 155 mm; some wind before the shot. Logicogonist, freesound 685279, CC0."
+ },
+ {
+  "file": "gun-30.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "155 mm field gun, one shot with a long echo, Finland 1957: stand-in for the US 155 mm howitzer",
+  "standIn": true,
+  "seconds": 6.4,
+  "source": "https://freesound.org/s/332934/",
+  "title": "Tykki, laukaus ja kaiku / Big gun, cannon, 155 mm, shot, gunshot 2 x, a long, hefty echo ",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   8.6,
+   15.0
+  ],
+  "gainDb": -2.8,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "match": "155 mm",
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field us pool, the 155 mm units. The second shot of the Yle 155 mm recording (gun-6 is the first), with its long echo, Finland 1957, stand-in for the US 155 mm. YleArkisto, freesound 332934, CC BY 4.0."
+ },
+ {
+  "file": "engine-4.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "M4 Sherman medium tank passing at medium-slow speed, squeaky treads (USC film library)",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438118/",
+  "title": "G15-22-M-4 Tank.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.0,
+   11.0
+  ],
+  "gainDb": 6.7,
+  "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "engine-5.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "M4 Sherman slow approach and pass-by, squeaky clacking treads (USC film library)",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438120/",
+  "title": "G15-24-M-4 Squeaky Pass By.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   40.5,
+   50.5
+  ],
+  "gainDb": 6.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-6.m4a",
+  "cue": "engine",
+  "kit": "de",
+  "equipment": "US M4 Sherman slow drive-by with sputtering engine (USC film library), for a Panzer III or IV",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+  "title": "GOLD TAPE: 15 Tanks Bulldozers / G15-25-M-4 Tank Slow Drive By.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   30.5,
+   40.5
+  ],
+  "gainDb": 5.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-7.m4a",
+  "cue": "engine",
+  "kit": "de",
+  "equipment": "US light tank driving by slowly, sputtering, squeaky treads (USC film library), for the captured French Renault light tanks",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+  "title": "GOLD TAPE: 15 Tanks Bulldozers / G15-21-Light Tank.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   20.5,
+   30.5
+  ],
+  "gainDb": 6.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-8.m4a",
+  "cue": "engine",
+  "kit": "de",
+  "equipment": "US light tank driving away (USC film library), for an Axis light or medium tank (Renault, M13/40)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+  "title": "GOLD TAPE: 15 Tanks Bulldozers / G15-21-Light Tank.wav",
+  "author": "USC sound library (archive.org)",
+  "licence": "CC0-1.0",
+  "trim": [
+   38.0,
+   48.0
+  ],
+  "gainDb": 12.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-9.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "Caterpillar tracked tractor working (USC film library), for the M5 high-speed tractor and the LVT amtrac",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438115/",
+  "title": "G15-20-Caterpillar Working.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   14.0,
+   24.0
+  ],
+  "gainDb": 4.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-10.m4a",
+  "cue": "engine",
+  "kit": "us",
+  "equipment": "Bulldozer working (USC film library), for the engineers' D7 armoured dozer",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/438111/",
+  "title": "G15-16-Bulldozer Working.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   22.0,
+   32.0
+  ],
+  "gainDb": 6.0,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "wheels-3.m4a",
+  "cue": "wheels",
+  "kit": "us",
+  "equipment": "Army truck convoy passing (USC film library)",
+  "seconds": 10.0,
+  "source": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+  "title": "GOLD TAPE: 15 Tanks Bulldozers / G15-04-Army Convoy.wav",
+  "author": "None",
+  "licence": "CC0-1.0",
+  "trim": [
+   86.0,
+   96.0
+  ],
+  "gainDb": 3.9,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "wheels-4.m4a",
+  "cue": "wheels",
+  "kit": "de",
+  "equipment": "Motorcycle starting and riding by, very loud (USC film library), for the BMW and Zundapp motorcycles of a Kradschutzen battalion",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675221/",
+  "title": "S22-13 Motorcycle start and ride by; very loud.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   5.0,
+   15.0
+  ],
+  "gainDb": 4.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-11.m4a",
+  "cue": "engine",
+  "kit": "de",
+  "equipment": "US M3 half-track (M16 MGMC) driving, Fort MacArthur, for German armoured cars and half-tracks",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:M3_Halftrack_at_Ft_MacArthur,_CA_(M16A2_MGMC).ogv",
+  "title": "File:M3 Halftrack at Ft MacArthur, CA (M16A2 MGMC).ogv",
+  "author": "rafowell",
+  "licence": "CC-BY-3.0",
+  "trim": [
+   29.0,
+   39.0
+  ],
+  "gainDb": 5.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "engine-12.m4a",
+  "cue": "engine",
+  "kit": "uk",
+  "equipment": "Speedboat outboard motor at medium-high speed with waves (modern), for the engineers' storm boats",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/454199/",
+  "title": "speed boat outboard motor medium high gear +waves splash.flac",
+  "author": "kyles",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.5,
+   10.5
+  ],
+  "gainDb": -1.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "fire-1.m4a",
+  "cue": "fire",
+  "kit": "us",
+  "equipment": "Flame thrower bursts (USC film library)",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675762/",
+  "title": "S31-10 Flame thrower.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   11.0,
+   21.0
+  ],
+  "gainDb": 2.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "grenade-1.m4a",
+  "cue": "grenade",
+  "kit": "us",
+  "equipment": "Hand grenade, three explosions (USC film library)",
+  "seconds": 3.54,
+  "source": "https://freesound.org/s/674893/",
+  "title": "S16-24 Hand grenade; 3 explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.54
+  ],
+  "gainDb": -5.9,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "grenade-2.m4a",
+  "cue": "grenade",
+  "kit": "us",
+  "equipment": "Hand grenade, an echoing explosion (Finnish Broadcasting Company archive)",
+  "standIn": true,
+  "seconds": 7.81,
+  "source": "https://freesound.org/s/256300/",
+  "title": "Räjähdys, käsikranaatti / Explosion, hand grenade, an echoing explosion, exterior",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.5,
+   8.31
+  ],
+  "gainDb": -6.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "whistle-1.m4a",
+  "cue": "whistle",
+  "kit": "us",
+  "equipment": "Distant boat steam whistle, several blasts (USC film library), for ships' whistles offshore",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/480005/",
+  "title": "R20-36-Boat Steam Whistle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   14.0,
+   24.0
+  ],
+  "gainDb": 7.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "cheer-1.m4a",
+  "cue": "cheer",
+  "kit": "uk",
+  "equipment": "Angry crowd yelling (USC film library), for men shouting in a bayonet charge",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675077/",
+  "title": "S13-19 Angry crowd yells.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.0,
+   20.0
+  ],
+  "gainDb": 5.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "cheer-2.m4a",
+  "cue": "cheer",
+  "kit": "us",
+  "equipment": "Crowd cheering in the distance, binaural field recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/102108/",
+  "title": "072510_distant_cheer.wav",
+  "author": "moxobna",
+  "licence": "CC0-1.0",
+  "trim": [
+   5.0,
+   15.0
+  ],
+  "gainDb": 20.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-26.m4a",
+  "cue": "volley",
+  "kit": "us",
+  "equipment": "WW2 re-enactment battle heard from inside a wood, rifles and machine guns, second span, for a US firefight",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/170478/",
+  "title": "Distant WW2 Gunfire Kent.wav",
+  "author": "Cheeseheadburger",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   10.0,
+   20.0
+  ],
+  "gainDb": 6.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "field-5.m4a",
+  "cue": "field",
+  "equipment": "Deep rolling distant thunder, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/581122/",
+  "title": "Distant Thunder 1",
+  "author": "Fission9",
+  "licence": "CC0-1.0",
+  "trim": [
+   13.0,
+   23.0
+  ],
+  "gainDb": 11.4,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool (4 of 6). Deep rolling distant thunder held for the whole 10 s, a stand-in for far guns like field-2 and field-4; the same recordist and series as field-2 (Distant Thunder 2, which Dave picked). Fission9, freesound 581122, CC0 (new download)."
+ },
+ {
+  "file": "air-55.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-51 Mustang, close pass overhead: stand-in for the P-40 (both V-12 fighters)",
+  "standIn": true,
+  "seconds": 30.0,
+  "source": "https://freesound.org/s/437785/",
+  "title": "G04-19_P-51 Mustang Passes 3 Times.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   5.0,
+   35.0
+  ],
+  "gainDb": 6.9,
+  "battles": null,
+  "aircraft": "P-40",
+  "kind": "pass",
+  "peak": 14.7,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: air P-40 pool (1 of 6). The first and closest of three P-51 passes overhead, peak near 15 s of the take, a V-12 stand-in like air-36. USC film library via craigsmith, freesound 437785, CC0 (new download)."
+ },
+ {
+  "file": "air-56.m4a",
+  "cue": "air",
+  "kit": "us",
+  "equipment": "P-51 Mustang, a farther pass coming in and going away: stand-in for the P-40 (both V-12 fighters)",
+  "standIn": true,
+  "seconds": 29.4,
+  "source": "https://freesound.org/s/437770/",
+  "title": "G04-06_P-51 Mustang By Multiple Times.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   36.0,
+   65.4
+  ],
+  "gainDb": 17.2,
+  "battles": null,
+  "aircraft": "P-40",
+  "kind": "pass",
+  "peak": 17.7,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: air P-40 pool. A P-51 pass heard from farther off, rising from quiet to its peak and away, a V-12 stand-in like air-36. USC film library via craigsmith, freesound 437770, CC0 (new download)."
+ },
+ {
+  "file": "field-6.m4a",
+  "cue": "field",
+  "equipment": "Distant explosions, muffled booms and rumbles with echo, for far guns",
+  "standIn": true,
+  "seconds": 9.6,
+  "source": "https://freesound.org/s/438693/",
+  "title": "G43-14-25 Distant Explosions.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.0,
+   19.6
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool. A later span of the distant-explosions recording field-3 is cut from (field-3 is 0-10 s, this 10-19.6 s): a run of muffled booms that dies away. Dave picked this clip. USC film library via craigsmith, freesound 438693, CC0."
+ },
+ {
+  "file": "field-7.m4a",
+  "cue": "field",
+  "equipment": "Distant rolling thunder, for far guns",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/572443/",
+  "title": "180806 Thunder, distant rolling boomy, rain drops TORONTO.flac",
+  "author": "TRP",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.0,
+   20.0
+  ],
+  "gainDb": -0.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: rumble far guns pool. The later 10 s of the thunder recording field-4 is cut from (field-4 is 0-10 s, this 10-20 s): a low roll, one bigger boom, dying away. Dave picked this clip. TRP, freesound 572443, CC0."
+ },
+ {
+  "file": "gun-31.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "Royal Thai Army 1st Artillery Battalion firing a 21-gun salute, for a field gun",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:The_1st_Artillery_Battalion_fired_a_21-gun_salute_for_Princess_Bejaratana_Rajasuda%27s_royal_cremation_ceremony.webm",
+  "title": "File:The 1st Artillery Battalion fired a 21-gun salute for Princess Bejaratana Rajasuda's royal cremation ceremony.webm",
+  "author": "Xiengyod~commonswiki",
+  "licence": "CC-BY-SA-4.0",
+  "trim": [
+   13.3,
+   23.3
+  ],
+  "gainDb": -0.0,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field uk pool (3 of 6). Three later rounds of the salute gun-26 is cut from (gun-26 is 1.4-10 s, this 13.3-23.3 s). Dave picked this clip. Wikimedia Commons, CC BY-SA 4.0."
+ },
+ {
+  "file": "gun-32.m4a",
+  "cue": "gun",
+  "kit": "uk",
+  "equipment": "Intense artillery fire, many guns: stand-in for a 25-pounder barrage",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/486024/",
+  "title": "R12-19-Intense Artillery Fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   15.0,
+   25.0
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field uk pool. A later 10 s of the barrage recording gun-27 is cut from (gun-27 is 0-10 s, this 15-25 s). Dave picked this clip. USC film library via craigsmith, freesound 486024, CC0."
+ },
+ {
+  "file": "heavy-13.m4a",
+  "cue": "heavy",
+  "kit": "us",
+  "equipment": "Large artillery gun firing, for a ship's 5-inch gun",
+  "standIn": true,
+  "seconds": 6.6,
+  "source": "https://freesound.org/s/486037/",
+  "title": "R30-04-Large Guns Fire Shells Explode.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   6.8,
+   13.4
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: naval us pool (2 of 6). The second burst of firing in the recording heavy-11 is cut from (heavy-11 is 0-7 s, this 6.8-13.4 s). Dave picked this clip. USC film library via craigsmith, freesound 486037, CC0."
+ },
+ {
+  "file": "gun-33.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm battery barrage, US M777A2 and ROK KH179 howitzers, for the sFH 18",
+  "standIn": true,
+  "seconds": 4.8,
+  "source": "https://commons.wikimedia.org/wiki/File:Artillery_Battery_Barrage_%E2%80%A2_U.S.-ROK_Marines_Live-Fire.webm",
+  "title": "File:Artillery Battery Barrage • U.S.-ROK Marines Live-Fire.webm",
+  "author": "Film Credits: SGT Mark Brejcha",
+  "licence": "PD",
+  "trim": [
+   7.2,
+   12.0
+  ],
+  "gainDb": -6.6,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field de pool (4 of 6). The next shot after the one gun-7 is cut from (gun-7 is 2.7-5.8 s, this 7.2-12 s). Dave picked this clip. Wikimedia Commons (US government video), public domain."
+ },
+ {
+  "file": "gun-34.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "155 mm CAESAR howitzers, French battery, for the sFH 18",
+  "standIn": true,
+  "seconds": 6.8,
+  "source": "https://commons.wikimedia.org/wiki/File:French_soldiers_conduct_a_live_fire_mission_with_CAESAR_howitzers_(2018-03-05).webm",
+  "title": "File:French soldiers conduct a live fire mission with CAESAR howitzers (2018-03-05).webm",
+  "author": "Christoph Koppers",
+  "licence": "PD",
+  "trim": [
+   10.2,
+   17.0
+  ],
+  "gainDb": -5.7,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns field de pool. The second shot of the recording gun-8 is cut from (gun-8 is 2.3-10 s, this 10.2-17 s). Dave picked this clip. Wikimedia Commons (US government video), public domain."
+ },
+ {
+  "file": "gun-35.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "75 mm gun firing, the third shot",
+  "standIn": true,
+  "seconds": 4.32,
+  "source": "https://freesound.org/s/486031/",
+  "title": "R12-37-75mm Gun Firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   8.3,
+   12.62
+  ],
+  "gainDb": 9.3,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns tank us pool (3 of 6). The third shot of the 75 mm recording gun-2 is cut from (gun-2 has the first two, 1.1-7.5 s; this is 8.3 s to the end). Dave picked this clip. USC film library via craigsmith, freesound 486031, CC0."
+ },
+ {
+  "file": "gun-36.m4a",
+  "cue": "gun",
+  "kit": "us",
+  "equipment": "Modern tank gun, one shot with its long boom, from a US government video: stand-in for the Sherman 75 mm",
+  "standIn": true,
+  "seconds": 5.3,
+  "source": "https://freesound.org/s/239135/",
+  "title": "Tank Shots",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.15,
+   8.45
+  ],
+  "gainDb": -8.9,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns tank us pool. The middle of three tank-gun shots (the first starts cut off and the last is cut short, so they are left out), with a 3 s boom. qubodup, extracted from a US government video, freesound 239135, CC0 (new download)."
+ },
+ {
+  "file": "gun-37.m4a",
+  "cue": "gun",
+  "kit": "de",
+  "equipment": "76 mm field gun, two single shots, Finland 1958, for the 7.5 cm KwK 40",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/332935/",
+  "title": "Tykki, laukaus / Big gun, cannon, 76 mm, single shots, gunshots",
+  "author": "YleArkisto",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   11.7,
+   21.7
+  ],
+  "gainDb": 1.4,
+  "battles": null,
+  "units": [
+   "armor"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: guns tank de pool (4 of 6). The third and fourth shots of the Yle 76 mm recording gun-19 is cut from (gun-19 has the first two). Dave picked this clip. YleArkisto, freesound 332935, CC BY 4.0."
  }
 ]

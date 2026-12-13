@@ -17656,7 +17656,8 @@
      "t": "02:20",
      "unit": "h38",
      "state": "firing",
-     "sound": "rifles and machine guns on the boats"
+     "sound": "rifles and machine guns on the boats",
+     "take": "great-war/mg-16.m4a"
     }
    ]
   },

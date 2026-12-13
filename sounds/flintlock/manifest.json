@@ -418,5 +418,352 @@
   "gainDb": -5.8,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "volley-8.m4a",
+  "cue": "volley",
+  "equipment": "Volley Rifle Fire 3",
+  "seconds": 4.55,
+  "source": "https://freesound.org/s/854204/",
+  "title": "Volley Rifle Fire 3",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.55
+  ],
+  "gainDb": -6.1,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-9.m4a",
+  "cue": "volley",
+  "equipment": "Volley Rifle Fire 1",
+  "seconds": 4.0,
+  "source": "https://freesound.org/s/854202/",
+  "title": "Volley Rifle Fire 1",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   4.0
+  ],
+  "gainDb": -6.9,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-8.m4a",
+  "cue": "gun",
+  "equipment": "musket blast",
+  "seconds": 2.04,
+  "source": "https://freesound.org/s/347647/",
+  "title": "musket.wav",
+  "author": "fennelliott",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   2.04
+  ],
+  "gainDb": -9.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-9.m4a",
+  "cue": "gun",
+  "equipment": "musket_fire_7",
+  "seconds": 1.92,
+  "source": "https://freesound.org/s/648752/",
+  "title": "musket_fire_7.wav",
+  "author": "J8054",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.0,
+   1.92
+  ],
+  "gainDb": -7.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-10.m4a",
+  "cue": "gun",
+  "equipment": "old musket bang.wav",
+  "seconds": 3.56,
+  "source": "https://freesound.org/s/538795/",
+  "title": "old musket bang.wav",
+  "author": "bruno.auzet",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.56
+  ],
+  "gainDb": 1.3,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "gun-11.m4a",
+  "cue": "gun",
+  "equipment": "S21-01 Musket shot",
+  "seconds": 3.41,
+  "source": "https://freesound.org/s/675622/",
+  "title": "S21-01 Musket shots.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.41
+  ],
+  "gainDb": 0.7,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "drum-1.m4a",
+  "cue": "drum",
+  "equipment": "drums",
+  "seconds": 9.93,
+  "source": "https://archive.org/details/nps-video-mana-musket-firing-demonstration",
+  "title": "Musket Firing Demonstration (Manassas National Battlefield Park, NPS video) / mana-musketfiring2_1280x720.mp4",
+  "author": "NPS",
+  "licence": "PD",
+  "trim": [
+   0.326,
+   10.256
+  ],
+  "gainDb": -1.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "rain-1.m4a",
+  "cue": "rain",
+  "equipment": "Heavy rain",
+  "seconds": 9.96,
+  "source": "https://freesound.org/s/380153/",
+  "title": "Heavy rain.wav",
+  "author": "BonnyOrbit",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   9.956
+  ],
+  "gainDb": 13.0,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.863,
+   1.967
+  ]
+ },
+ {
+  "file": "drum-2.m4a",
+  "cue": "drum",
+  "equipment": "Drums: parley beat",
+  "seconds": 7.5,
+  "source": "",
+  "title": "Drums: parley beat",
+  "author": "Dave Vause",
+  "licence": "own",
+  "trim": [
+   0.0,
+   7.499
+  ],
+  "gainDb": -4.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "rain-2.m4a",
+  "cue": "rain",
+  "equipment": "Heavy rain, thunder and gusty wind",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/370286/",
+  "title": "heavy Rain, thunder and Gusty winds_02.wav",
+  "author": "ztitchez",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   26.0,
+   36.0
+  ],
+  "gainDb": 13.2,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Yorktown: a violent storm of wind and rain."
+ },
+ {
+  "file": "rain-3.m4a",
+  "cue": "rain",
+  "equipment": "Thunder and rain",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/76683/",
+  "title": "ThunderAndRain4.wav",
+  "author": "GaryBran",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.0,
+   13.0
+  ],
+  "gainDb": -3.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Chippawa: a thunder-gust."
+ },
+ {
+  "file": "drum-3.m4a",
+  "cue": "drum",
+  "equipment": "British military drums in a London street, 2022",
+  "seconds": 8.3,
+  "source": "https://freesound.org/s/787614/",
+  "title": "AMB 2022 Sep 19 Drums on Queen Elizabeth funeral London UK",
+  "author": "Elmer_Tom",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   8.3
+  ],
+  "gainDb": -3.7,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Yorktown: drums beating a British march."
+ },
+ {
+  "file": "march-1.m4a",
+  "cue": "march",
+  "equipment": "Twelve people jogging past on a dirt track: stand-in for men running back along a road",
+  "standIn": true,
+  "seconds": 8.5,
+  "source": "https://freesound.org/s/508410/",
+  "title": "Group running on dirt.mp3",
+  "author": "dlanders",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.3,
+   8.8
+  ],
+  "gainDb": -3.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Lexington and Concord: men running back toward the town."
+ },
+ {
+  "file": "bugle-1.m4a",
+  "cue": "bugle",
+  "equipment": "Bugle playing the cavalry charge (USC film library): stand-in for an 1812 bugle horn",
+  "standIn": true,
+  "seconds": 6.5,
+  "source": "https://freesound.org/s/438633/",
+  "title": "G39-16-Bugle Call.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   8.7,
+   15.2
+  ],
+  "gainDb": 8.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. The second call of the clip only: a spoken slate precedes the first."
+ },
+ {
+  "file": "heavy-4.m4a",
+  "cue": "heavy",
+  "equipment": "Cape Town Noon Gun, an 18-pounder naval gun of 1794, one shot",
+  "seconds": 4.8,
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_Noon_Gun.ogv",
+  "title": "File:Cape Town Noon Gun.ogv",
+  "author": "Discott",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   11.5,
+   16.3
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: naval any pool (1 of 6), a ship's gun. Cape Town Noon Gun, one of the two 1794 18-pounder naval guns on Signal Hill, one shot and its echo across the city; wind under the tail. Discott, Wikimedia Commons, CC BY-SA 3.0. This clip (refs7 BP1-2) was offered in the 2026-12-06 audition pass and not picked then."
+ },
+ {
+  "file": "rocket-1.m4a",
+  "cue": "rocket",
+  "equipment": "Firework rocket launching: stand-in for a Congreve rocket",
+  "standIn": true,
+  "seconds": 3.8,
+  "source": "https://freesound.org/s/840511/",
+  "title": "Rocket Launch",
+  "author": "qubodup",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   3.8
+  ],
+  "gainDb": -2.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review."
+ },
+ {
+  "file": "heavy-5.m4a",
+  "cue": "heavy",
+  "equipment": "Cape Town Noon Gun, an 18-pounder naval gun of 1794, one shot",
+  "seconds": 3.15,
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_Noon_Gun_Firing.webm",
+  "title": "File:Cape Town Noon Gun Firing.webm",
+  "author": "Graham Richter",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   4.6,
+   7.75
+  ],
+  "gainDb": -2.5,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: naval any pool, a ship's gun. Cape Town Noon Gun firing, an 18-pounder naval gun of 1794, one shot with a long boom; the clip ends 2 s after the shot. Graham Richter, Wikimedia Commons, CC BY-SA 3.0. This clip (refs7 BP1-3) was offered in the 2026-12-06 audition pass and not picked then."
+ },
+ {
+  "file": "rocket-2.m4a",
+  "cue": "rocket",
+  "equipment": "Firework rockets whistling overhead: stand-in for Congreve rockets in flight",
+  "standIn": true,
+  "seconds": 6.5,
+  "source": "https://freesound.org/s/456316/",
+  "title": "fireworks whistle.WAV",
+  "author": "cupido-1",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.0,
+   9.5
+  ],
+  "gainDb": 1.8,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review."
+ },
+ {
+  "file": "fire-1.m4a",
+  "cue": "fire",
+  "equipment": "A wooden building burning, set alight for a film",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/871765/",
+  "title": "house on fire",
+  "author": "skowix",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   31.0,
+   41.0
+  ],
+  "gainDb": 17.5,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Baltimore: a log house catching fire."
  }
 ]

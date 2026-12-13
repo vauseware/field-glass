@@ -5369,7 +5369,8 @@
     },
     {
      "at": "was shot",
-     "sound": "a single musket shot"
+     "sound": "a single musket shot",
+     "take": "flintlock/gun-9.m4a"
     }
    ]
   },
@@ -5387,7 +5388,8 @@
     {
      "at": "The British fired",
      "unit": "bat4",
-     "sound": "British guns firing from the works, far off"
+     "sound": "British guns firing from the works, far off",
+     "take": "flintlock/heavy-3.m4a"
     },
     {
      "at": "unhorsed Tarleton",
@@ -5431,7 +5433,8 @@
     {
      "at": "drew the British fire",
      "unit": "fusiliers",
-     "sound": "British guns answering, far off"
+     "sound": "British guns answering, far off",
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -5550,7 +5553,8 @@
    "cues": [
     {
      "at": "six shells rose",
-     "sound": "six shells fired together from the batteries: the signal"
+     "sound": "six shells fired together from the batteries: the signal",
+     "take": "flintlock/gun-7.m4a"
     },
     {
      "at": "Hamilton's men went through",
@@ -5670,7 +5674,8 @@
     },
     {
      "at": "a violent storm",
-     "sound": "a violent storm of wind and rain"
+     "sound": "a violent storm of wind and rain",
+     "take": "flintlock/rain-2.m4a"
     }
    ]
   },
@@ -5700,12 +5705,14 @@
     {
      "at": "A hundred allied pieces",
      "unit": "gfb",
-     "sound": "a heavy cannonade, a hundred guns"
+     "sound": "a heavy cannonade, a hundred guns",
+     "take": "common/blast-7.m4a"
     },
     {
      "at": "beat a parley",
      "unit": "horn",
-     "sound": "a single drum beating a parley"
+     "sound": "a single drum beating a parley",
+     "take": "flintlock/drum-2.m4a"
     }
    ],
    "when": "10:00 AM"
@@ -5767,7 +5774,8 @@
     {
      "at": "the drums beating",
      "unit": "guards",
-     "sound": "drums beating a British march"
+     "sound": "drums beating a British march",
+     "take": "flintlock/drum-3.m4a"
     },
     {
      "at": "his sword",

@@ -127465,7 +127465,8 @@
      "t": "05:50:15",
      "unit": "dd_frankford",
      "state": "firing",
-     "sound": "the fleet's heavy guns firing"
+     "sound": "the fleet's heavy guns firing",
+     "take": "ww2/heavy-11.m4a"
     },
     {
      "at": "Liberators come over",
@@ -127788,7 +127789,8 @@
      "t": "10:10",
      "unit": "eng149",
      "state": "line",
-     "sound": "a bulldozer cutting a gap through the dunes"
+     "sound": "a bulldozer cutting a gap through the dunes",
+     "take": "ww2/engine-10.m4a"
     }
    ]
   },
@@ -127930,7 +127932,8 @@
      "t": "12:40",
      "unit": "g16",
      "state": "firing",
-     "sound": "G Company's rifles and machine guns in the village"
+     "sound": "G Company's rifles and machine guns in the village",
+     "take": "ww2/volley-26.m4a"
     },
     {
      "at": "come up in the early afternoon",

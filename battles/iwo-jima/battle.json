@@ -4982,7 +4982,8 @@
    "cues": [
     {
      "at": "Bombers",
-     "sound": "heavy bombers overhead"
+     "sound": "heavy bombers overhead",
+     "take": "ww2/transport-9.m4a"
     },
     {
      "at": "Marine Corsairs strafing low",
@@ -4991,7 +4992,8 @@
     },
     {
      "at": "under a rolling barrage",
-     "sound": "the ships' guns firing the rolling barrage"
+     "sound": "the ships' guns firing the rolling barrage",
+     "take": "ww2/heavy-11.m4a"
     }
    ]
   },
@@ -5044,7 +5046,8 @@
     {
      "at": "The garrisons fire from their caves",
      "t": "1945-02-19 10:13",
-     "sound": "Japanese machine guns firing from the caves"
+     "sound": "Japanese machine guns firing from the caves",
+     "take": "ww2/mg-10.m4a"
     }
    ]
   },
@@ -5227,7 +5230,8 @@
      "t": "1945-02-19 23:16",
      "unit": "b128",
      "state": "firing",
-     "sound": "Marine rifles and a machine gun at the water's edge"
+     "sound": "Marine rifles and a machine gun at the water's edge",
+     "take": "ww2/volley-26.m4a"
     }
    ]
   },
@@ -5476,11 +5480,13 @@
     },
     {
      "at": "Cheers carry across the island",
-     "sound": "cheers carrying across the island"
+     "sound": "cheers carrying across the island",
+     "take": "ww2/cheer-2.m4a"
     },
     {
      "at": "ships sound their whistles",
-     "sound": "ships' whistles offshore"
+     "sound": "ships' whistles offshore",
+     "take": "ww2/whistle-1.m4a"
     },
     {
      "at": "in a firefight",

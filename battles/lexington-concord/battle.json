@@ -7973,8 +7973,8 @@
      "at": "shot went off",
      "t": "1775-04-19 05:00",
      "sound": "a single musket shot, from no one knows where",
-     "take": "flintlock/scatter-1.m4a",
-     "shift": 0.4
+     "take": "flintlock/scatter-3.m4a",
+     "shift": 0.5
     },
     {
      "at": "In less than three minutes",
@@ -8127,7 +8127,8 @@
      "t": "1775-04-19 09:33",
      "unit": "laurie",
      "state": "retreat",
-     "sound": "about a hundred men running back along a road, on foot"
+     "sound": "about a hundred men running back along a road, on foot",
+     "take": "flintlock/march-1.m4a"
     }
    ]
   },

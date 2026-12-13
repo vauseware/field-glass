@@ -811,7 +811,7 @@ def passes(id, after, p):  # the time a unit's key nearest point p, after `after
 BLAST = "common/blast-{}.m4a".format
 CUES = {
     "Pathfinders": [cue("is coming down astride the Merderet", sound="C-47s overhead in the dark", take="transport-5")],
-    "The 505th on DZ O": [cue("jumps on Drop Zone O", D(6, "01:46"), sound="the 505th's C-47s low over the zone", take=None)],
+    "The 505th on DZ O": [cue("jumps on Drop Zone O", D(6, "01:46"), sound="the 505th's C-47s low over the zone", take="transport-14")],
     "The 508th west of the Merderet": [cue("run headlong into the cloud bank", sound="C-47s in cloud, engines straining", take="transport-17"),
                                        cue("come down scattered", D(6, "02:10"))],
     "The 507th into the marsh": [cue("comes down on Drop Zone T", D(6, "02:27"), sound="the 507th's C-47s over the marsh", take="transport-18")],
@@ -840,7 +840,7 @@ CUES = {
         cue("carries the attack across", D(6, "13:45"), "g507", "charge")],
     "Tanks at Cauquigny": [
         cue("counterattack from the west", D(6, "14:02"), "pz100", "column"),
-        cue("captured French Renault tanks", sound="light tanks clattering up the road behind the infantry"),
+        cue("captured French Renault tanks", sound="light tanks clattering up the road behind the infantry", take="engine-7"),
         cue("disable two with Gammon grenades", D(6, "14:10"), "levy", "firing", sound="Gammon grenades bursting on two tanks", take=BLAST(7)),
         cue("try the causeway", D(6, "14:16"), "pz100", "charge"),
         cue("bazookas destroy both", D(6, "14:25"), "a505", "firing", sound="bazooka rockets striking the two tanks", take=BLAST(8)),
@@ -857,11 +857,11 @@ CUES = {
         cue("the glider artillery comes in", sound="C-47s towing Horsas in the dark", take="transport-20")],
     "Hill 30": [cue("moves them onto Hill Thirty", arrives("shanley", D(6, "23:00"), "line"), "shanley", "line")],
     "The 325th lands": [
-        cue("Gliders bring in", D(7, "07:02"), sound="C-47s towing Wacos over the landing zone", take=None),
+        cue("Gliders bring in", D(7, "07:02"), sound="C-47s towing Wacos over the landing zone", take="transport-19"),
         cue("resumed their attack", sound="German machine guns north of the town, far off", take="mg-14")],
     "La Fière, the second morning": [
-        cue("four Renault tanks lead", D(7, "08:48"), "pz100", "charge", sound="light tanks clattering onto the causeway"),
-        cue("leading tank is knocked out", D(7, "09:10:30"), "pz100", "firing", sound="the leading tank hit on the causeway", take=None),
+        cue("four Renault tanks lead", D(7, "08:48"), "pz100", "charge", sound="light tanks clattering onto the causeway", take="engine-8"),
+        cue("leading tank is knocked out", D(7, "09:10:30"), "pz100", "firing", sound="the leading tank hit on the causeway", take="gun-1"),
         cue("The fight stops", D(7, "10:00:30"), "pz100", "retreat")],
     "Turqueville": [
         cue("talked into surrender", D(7, "11:20"), "ost795", "surrender"),
@@ -870,7 +870,7 @@ CUES = {
     "Tanks from the beach": [
         cue("drives into the town", D(7, "14:18"), "hupfer", "column", sound="the 746th's Shermans coming up the road into the town", take="engine-2"),
         cue("turns north", D(7, "14:25"), "hupfer", "column"),
-        cue("attack beside the tanks", D(7, "14:30"), "v2", "line", sound="paratroopers' rifles and machine guns beside the tanks", take=None),
+        cue("attack beside the tanks", D(7, "14:30"), "v2", "line", sound="paratroopers' rifles and machine guns beside the tanks", take="volley-26"),
         cue("breaks and pulls out in disorder", D(7, "15:00"), "i1058", "rout")],
     "North again, and Hill 30": [
         cue("goes north with the Eighth Infantry", D(8, "08:05"), "v3", "column"),

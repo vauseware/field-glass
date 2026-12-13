@@ -392,7 +392,7 @@
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   9.86
+   9.859
   ],
   "gainDb": 0.0,
   "battles": null,
@@ -483,5 +483,109 @@
   "gainDb": -4.1,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-7.m4a",
+  "cue": "hooves",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/479738/",
+  "title": "R14-01-Horses Galloping.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.0,
+   13.0
+  ],
+  "gainDb": 8.4,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: hooves charge pool. Group of horses galloping on hard ground at medium distance, steady throughout; the slate at 0-2 s is left out. freesound 479738, CC0. Caution: hooves-1 (parked on review) was cut from this same recording, so this may be a no for the same reason.",
+  "parked": "cut from the same recording as hooves-1, which Dave parked"
+ },
+ {
+  "file": "hooves-8.m4a",
+  "cue": "hooves",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/479802/",
+  "title": "R23-59-Horses Running Past.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   9.0,
+   19.0
+  ],
+  "gainDb": -1.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: hooves charge pool. Horses running past, a steady gallop at full level for the whole span; the slate at 0-3 s is left out. USC film library via freesound 479802, CC0. Offered in the 2026-12-07 audition pass and not picked then."
+ },
+ {
+  "file": "hooves-9.m4a",
+  "cue": "hooves",
+  "seconds": 9.28,
+  "source": "https://freesound.org/s/479736/",
+  "title": "R13-65-Small Herd of Horses Running.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   4.5,
+   13.78
+  ],
+  "gainDb": 9.6,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: hooves charge pool. A small herd galloping in at an even level, no voices. freesound 479736, CC0. Caution: hooves-2 (parked on review) was cut from this same recording, so this may be a no for the same reason.",
+  "parked": "cut from the same recording as hooves-2, which Dave parked"
+ },
+ {
+  "file": "cheer-2.m4a",
+  "cue": "cheer",
+  "equipment": "A small group of men cheering",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675103/",
+  "title": "S12-03 Small group men cheering; encouraging.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.0,
+   11.0
+  ],
+  "gainDb": 6.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "cheer-3.m4a",
+  "cue": "cheer",
+  "equipment": "About twenty people cheering wildly",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/264377/",
+  "title": "small crowd cheering",
+  "author": "HowardV",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.0,
+   12.0
+  ],
+  "gainDb": -10.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "hooves-10.m4a",
+  "cue": "hooves",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/619070/",
+  "title": "Horses Running by.mp3",
+  "author": "mrrap4food",
+  "licence": "CC0-1.0",
+  "trim": [
+   17.5,
+   27.5
+  ],
+  "gainDb": -0.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: hooves charge pool. Several horses running by on open ground, the steadiest 10 s of a 30 s clip of passes; no voices. mrrap4food, freesound 619070, CC0 (new download). Weak: sharp close hoof clicks cap its level, so it comes out at about -31 LUFS, well under the other takes."
  }
 ]

@@ -5880,14 +5880,16 @@
      "t": "04:02",
      "unit": "gray",
      "state": "firing",
-     "sound": "Fort Gray's two eighteen-pounders"
+     "sound": "Fort Gray's two eighteen-pounders",
+     "take": "flintlock/gun-6.m4a"
     },
     {
      "at": "fired upon the boats",
      "t": "04:04",
      "unit": "redan_gun",
      "state": "firing",
-     "sound": "the redan's eighteen-pounder and Vrooman's guns"
+     "sound": "the redan's eighteen-pounder and Vrooman's guns",
+     "take": "flintlock/gun-4.m4a"
     },
     {
      "at": "went back",
@@ -6016,7 +6018,8 @@
      "t": "07:40",
      "unit": "brock49",
      "state": "charge",
-     "sound": "a rifle shot"
+     "sound": "a rifle shot",
+     "take": "flintlock/gun-9.m4a"
     },
     {
      "at": "he fell at the foot of the heights",
@@ -6271,7 +6274,8 @@
      "t": "15:06",
      "unit": "martin",
      "state": "firing",
-     "sound": "the regulars' fire at a hundred yards"
+     "sound": "the regulars' fire at a hundred yards",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "fired a single volley",
@@ -6361,7 +6365,8 @@
    "cues": [
     {
      "at": "a bugle",
-     "sound": "a bugle, sounded again and again"
+     "sound": "a bugle, sounded again and again",
+     "take": "flintlock/bugle-1.m4a"
     },
     {
      "at": "stopped the musketry",

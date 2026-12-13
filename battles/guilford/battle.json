@@ -2748,7 +2748,8 @@
     },
     {
      "at": "guns dueled",
-     "sound": "the guns dueling, far off"
+     "sound": "the guns dueling, far off",
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Leslie upon the right",
@@ -2869,7 +2870,8 @@
     },
     {
      "at": "horse shot under him",
-     "sound": "a musket shot"
+     "sound": "a musket shot",
+     "take": "common/blast-3.m4a"
     }
    ]
   },
@@ -2889,7 +2891,9 @@
      "t": "14:29",
      "unit": "stevenss",
      "state": "charge",
-     "sound": "a volley into the Guards' flank"
+     "sound": "a volley into the Guards' flank",
+     "take": "flintlock/volley-8.m4a",
+     "shift": 0.2
     },
     {
      "at": "von Bose came up",
@@ -3072,7 +3076,9 @@
      "t": "15:31",
      "unit": "green",
      "state": "firing",
-     "sound": "a covering volley"
+     "sound": "a covering volley",
+     "take": "common/volley-4.m4a",
+     "shift": -0.1
     },
     {
      "at": "the four guns",
