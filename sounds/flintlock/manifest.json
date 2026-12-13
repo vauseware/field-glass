@@ -325,18 +325,22 @@
   "cue": "volley",
   "equipment": "Many muskets firing",
   "standIn": true,
-  "seconds": 10,
+  "seconds": 9.4,
   "source": "https://freesound.org/s/675621/",
   "title": "S21-04 Many muskets firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0,
-   10
+   0.0,
+   9.403
   ],
-  "gainDb": 0,
+  "gainDb": 0.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.082,
+   1.033
+  ]
  },
  {
   "file": "volley-5.m4a",
@@ -396,5 +400,23 @@
   "battles": null,
   "encoder": "aac_at",
   "loop": 0.178
+ },
+ {
+  "file": "blast-1.m4a",
+  "cue": "blast",
+  "kit": "us",
+  "equipment": "Musket Fire",
+  "seconds": 2.17,
+  "source": "https://www.nps.gov/subjects/sound/sounds-musket.htm",
+  "title": "Musket Fire",
+  "author": "National Park Service",
+  "licence": "PD",
+  "trim": [
+   3.203,
+   5.373
+  ],
+  "gainDb": -5.8,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]

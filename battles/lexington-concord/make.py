@@ -602,15 +602,15 @@ CUES = {
     "Pitcairn goes ahead": [cue("sent Major Pitcairn ahead", "03:12:39", "laurie", "column")],
     "Lexington Green": [
         cue("and came on", "04:58", "laurie", "column"),
-        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take=None),
+        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-1", shift=0.4),
         cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="common/volley-5", shift=0.3),
         cue("eight Lexington men", "05:01", "lexington", "rout")],
     "On to Concord": [
-        cue("fired a volley", unit="grenadiers", sound="a victory volley by the whole column", take="common/volley-7", shift=0.3),
+        cue("fired a volley", unit="grenadiers", sound="a victory volley by the whole column", take="common/volley-7", shift=0.4),
         cue("gave a huzza", unit="grenadiers", sound="three cheers from several hundred men, far off", take="common/cheer-1.m4a"),
         cue("marched on toward Concord", "05:20", "laurie", "column")],
     "Concord": [
-        cue("the fifes and drums", sound="fifes and drums on the march, two bands some way apart"),
+        cue("the fifes and drums", sound="fifes and drums on the march, two bands some way apart", take="common/drum-2"),
         cue("over the North Bridge", "07:24:30", "concord")],
     "The bridges and the Barrett farm": [
         cue("where they burned", "08:08:58", "parsons", "line"),
@@ -620,7 +620,7 @@ CUES = {
         cue("formed a column", "09:21", "acton", "column"),
         cue("fired", "09:29", "laurie", "firing", sound="the regulars' volley at the bridge", take="common/volley-5"),
         cue("Fire, for God's sake", "09:30", "acton", "firing"),
-        cue("Three regulars were killed", unit="acton", sound="the militia's volley from the causeway", take="common/volley-5"),
+        cue("Three regulars were killed", unit="acton", sound="the militia's volley from the causeway", take="volley-4", shift=-0.8),
         cue("broke back toward the town", "09:33", "laurie", "retreat", sound="about a hundred men running back along a road, on foot")],
     "Parsons comes back": [
         cue("took post behind a wall", "09:44", "acton", "line"),
@@ -629,7 +629,7 @@ CUES = {
     "Meriam's Corner": [
         cue("fired a volley that went high", "12:28", "grenadiers", "firing", sound="a volley from the regulars' flank guard", take="common/volley-1"),
         cue("the militia's answer", "12:29", "reading", "firing", sound="the militia's volley from behind walls and houses", take="common/volley-7"),
-        cue("a running fight", unit="reading", sound="scattered musket shots along a road", take="scatter-3")],
+        cue("a running fight", unit="reading", sound="scattered musket shots along a road", take="common/volley-7")],
     "Brooks Hill": [cue("met the column", "12:56", "sudbury", "firing", sound="militia musketry from a hillside", take="common/volley-5")],
     "Elm Brook Hill": [
         cue("caught", "13:23", "woburn", "firing", sound="a volley out of the woods", take="common/volley-7"),
@@ -640,18 +640,18 @@ CUES = {
         cue("to a wooded rise", "13:55", "lexington", "retreat")],
     "The Bluff and Fiske Hill": [
         cue("the fire grew furious", "14:03", "grenadiers", "firing", sound="heavy, ragged musketry on both sides of a road", take="common/volley-5"),
-        cue("shot through the leg", unit="grenadiers", sound="a single musket shot", take=None)],
+        cue("shot through the leg", unit="grenadiers", sound="a single musket shot", take="scatter-3", shift=0.9)],
     "Percy at Lexington": [
         cue("opened his guns", "14:22", "guns", "firing", sound="a six-pounder field gun firing", take="gun-6"),
         cue("came in behind the line", "14:30", "grenadiers", "column")],
     "The road to Menotomy": [
         cue("sent the grenadiers", "15:15", "grenadiers", "column"),
-        cue("followed them out of Lexington", "15:20:52", "woburn", "firing", sound="scattered musket shots behind a column", take="scatter-3")],
+        cue("followed them out of Lexington", "15:20:52", "woburn", "firing", sound="scattered musket shots behind a column", take="common/volley-7")],
     "Menotomy": [
-        cue("caught men of Danvers", "16:40", "essex", "firing", sound="close musketry round a house", take="common/volley-7"),
+        cue("caught men of Danvers", "16:40", "essex", "firing", sound="close musketry round a house", take="common/volley-5"),
         cue("died within", "16:52", "essex", "rout")],
     "Charlestown Neck": [
-        cue("turned his guns", "18:47", "guns", "firing", sound="a six-pounder field gun firing", take="gun-4"),
+        cue("turned his guns", "18:47", "guns", "firing", sound="a six-pounder field gun firing", take="gun-6"),
         cue("crossed Charlestown Neck", "18:57", "grenadiers"),
         cue("drew up upon the heights", "19:07", "grenadiers")],
 }

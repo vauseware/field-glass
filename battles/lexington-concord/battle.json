@@ -7972,7 +7972,9 @@
     {
      "at": "shot went off",
      "t": "1775-04-19 05:00",
-     "sound": "a single musket shot, from no one knows where"
+     "sound": "a single musket shot, from no one knows where",
+     "take": "flintlock/scatter-1.m4a",
+     "shift": 0.4
     },
     {
      "at": "In less than three minutes",
@@ -8006,7 +8008,7 @@
      "unit": "grenadiers",
      "sound": "a victory volley by the whole column",
      "take": "common/volley-7.m4a",
-     "shift": 0.3
+     "shift": 0.4
     },
     {
      "at": "gave a huzza",
@@ -8037,7 +8039,8 @@
    "cues": [
     {
      "at": "the fifes and drums",
-     "sound": "fifes and drums on the march, two bands some way apart"
+     "sound": "fifes and drums on the march, two bands some way apart",
+     "take": "common/drum-2.m4a"
     },
     {
      "at": "over the North Bridge",
@@ -8116,7 +8119,8 @@
      "at": "Three regulars were killed",
      "unit": "acton",
      "sound": "the militia's volley from the causeway",
-     "take": "common/volley-5.m4a"
+     "take": "flintlock/volley-4.m4a",
+     "shift": -0.8
     },
     {
      "at": "broke back toward the town",
@@ -8192,7 +8196,7 @@
      "at": "a running fight",
      "unit": "reading",
      "sound": "scattered musket shots along a road",
-     "take": "flintlock/scatter-3.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -8309,7 +8313,9 @@
     {
      "at": "shot through the leg",
      "unit": "grenadiers",
-     "sound": "a single musket shot"
+     "sound": "a single musket shot",
+     "take": "flintlock/scatter-3.m4a",
+     "shift": 0.9
     }
    ]
   },
@@ -8367,7 +8373,7 @@
      "unit": "woburn",
      "state": "firing",
      "sound": "scattered musket shots behind a column",
-     "take": "flintlock/scatter-3.m4a"
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -8390,7 +8396,7 @@
      "unit": "essex",
      "state": "firing",
      "sound": "close musketry round a house",
-     "take": "common/volley-7.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "died within",
@@ -8432,7 +8438,7 @@
      "unit": "guns",
      "state": "firing",
      "sound": "a six-pounder field gun firing",
-     "take": "flintlock/gun-4.m4a"
+     "take": "flintlock/gun-6.m4a"
     },
     {
      "at": "crossed Charlestown Neck",
