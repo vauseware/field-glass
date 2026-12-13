@@ -1,22 +1,27 @@
-// Music (ADR-0042): one or two recorded period pieces per war, from music/manifest.json. Every recording is public
-// domain or CC0 in its performance as well as its tune; most are US military bands, whose work is the government's.
-// No music is AI-generated (docs/specs/battle-sound.md).
+// Music (ADR-0042): recorded music from music/manifest.json. Every recording is public domain or CC0 in its
+// performance as well as its tune. No music is AI-generated (docs/specs/battle-sound.md).
 //
-// Each war has a `march` piece and may have an `aftermath` piece. The march plays through the opening shot and the
-// quiet stretches, and drops well under the battle while anything fights. Once the last fighting is over and the story
-// has reached its last chapter, the aftermath plays once, and then the music is done. The music always sits under the narrator: it ducks while a line is
-// read. The Music slider in Settings sets the level. Paused, it fades out and waits where it stopped.
+// The start screen plays a period march for the war on show: fifes and drums, a field band, a bugle march. A battle
+// plays orchestral music, shared by every war and chosen per battle, in the manner of a documentary score. Its
+// `approach` piece plays through the opening shot and the quiet stretches. Its `battle` piece takes over, lower, while
+// anything fights, and holds a little after the fighting stops so a lull does not swap the pieces back and forth. Once
+// the last fighting is over and the story has reached its last chapter, the `aftermath` piece plays once, and then the
+// music is done. A piece that fades out waits where it stopped and goes on from there when it comes back. The music
+// always sits under the narrator: it ducks while a line is read. The Music slider in Settings sets the level.
 //
 // Plain <audio> elements, not Web Audio: music needs no ear, no pan and no filter, and an element streams a long file
-// rather than decoding it whole. The files load on the first Play, as the battle sound's do.
+// rather than decoding it whole. Nothing loads until a frame wants it, which is after the first click.
+import { hash, mulberry32 } from './sim.js';
 
-// The mood's level, as a share of the slider's. The battle level keeps the march under the guns and the volleys; the
+// The mood's level, as a share of the slider's. The battle level keeps the score under the guns and the volleys; the
 // duck keeps it under the narrator's words.
-export const LEVEL = { march: 1, battle: 0.2, aftermath: 1 };
+export const LEVEL = { start: 1, approach: 1, battle: 0.5, aftermath: 1 };
+export const MOODS = ['approach', 'battle', 'aftermath'];
 export const DUCK = 0.25; // under a line being read: about 12 dB down, as the battle sound ducks
+export const CALM = 12; // real seconds without fighting before the battle piece gives way to the approach again
 const FIGHT = new Set(['firing', 'skirmish', 'charge']);
 const RISE = 1.5, FALL = 0.6; // seconds for a level to move about two thirds of the way: slow up, quicker down
-const GAP = 3; // real seconds of quiet before the march goes round again
+const GAP = 3; // real seconds of quiet before a piece goes round again
 
 // The last moment anything fights: a unit firing, skirmishing or charging, a gun or ship firing, an air strike or a
 // naval bombardment. From then on the battle is over, and the aftermath plays.
@@ -44,19 +49,32 @@ export function fightingNow(b, t) {
   return (b.features ?? []).some(f => (f.type === 'airstrike' || f.type === 'gunfire') && t >= f.from && t < f.until);
 }
 
-// What the music is doing this frame: 'march', 'battle', 'aftermath', or null for silence. `fighting` is whether any
-// unit in the battle is fighting now (its pose's state, or fire). The cover is silent; the opening shot marches in.
-// Paused, the music stops, except over the battle's last frame, where the aftermath plays on to its end.
+// What a battle's music is doing this frame: 'approach', 'battle', 'aftermath', or null for silence. `fighting` is
+// whether any unit in the battle is fighting now. The cover is silent; the opening shot plays the approach. Paused, the
+// music stops, except over the battle's last frame, where the aftermath plays on to its end.
 export function mood(b, t, { opening = false, cover = false, playing = false, fighting = false, over = aftermathAt(b) } = {}) {
   if (cover) return null;
-  if (opening) return 'march';
+  if (opening) return 'approach';
   if (!playing) return t >= b.endT ? 'aftermath' : null;
   if (t >= over) return 'aftermath';
-  return fighting ? 'battle' : 'march';
+  return fighting ? 'battle' : 'approach';
+}
+
+// Holds the battle piece CALM real seconds after the fighting stops, so a lull between volleys does not swap the
+// pieces. The returned function takes the mood from mood() and the real seconds since the last frame, and gives the
+// mood to play.
+export function calmer(secs = CALM) {
+  let left = 0;
+  return (m, dt) => {
+    if (m === 'battle') { left = secs; return m; }
+    if (m === 'approach' && (left -= dt) > 0) return 'battle';
+    left = 0;
+    return m;
+  };
 }
 
 // The element's volume for a mood: the slider (0 to 1), the mood's level, and the duck while the narrator speaks.
-export const gainOf = (m, slider, speaking) => (m ? slider * LEVEL[m] * (speaking ? DUCK : 1) : 0);
+export const gainOf = (m, slider, speaking) => (m ? slider * (LEVEL[m] ?? 1) * (speaking ? DUCK : 1) : 0);
 
 // One step of the eased level: toward `to` from `from` over `dt` real seconds, rising slower than it falls.
 export function ease(from, to, dt) {
@@ -65,20 +83,32 @@ export function ease(from, to, dt) {
   return Math.abs(to - v) < 0.002 ? to : v;
 }
 
-// The manifest's pieces for a war: { march, aftermath }, either of which may be missing.
-export function piecesFor(lib, war) {
-  const of = mood => lib?.find(m => m.war === war && m.mood === mood) ?? null;
-  return { march: of('march'), aftermath: of('aftermath') };
+// A battle's pieces: { approach, battle, aftermath }, each picked from its mood's pool by the battle's id, so a battle
+// always has the same music and neighbouring battles mostly differ. Any may be missing.
+export function piecesFor(lib, id) {
+  const out = {};
+  for (const m of MOODS) {
+    const pool = (lib ?? []).filter(e => e.mood === m);
+    out[m] = pool.length ? pool[Math.floor(mulberry32(hash(`${id} ${m}`))() * pool.length)] : null; // the hash's low bits follow the id's letters too closely to pick from
+  }
+  return out;
+}
+
+// The start screen's pieces: { <war id>: its march }. `wars` is splash.js WARS.
+export function startPieces(lib, wars) {
+  return Object.fromEntries(wars.map(w => [w.id, (lib ?? []).find(e => e.mood === 'start' && e.war === w.war) ?? null]));
 }
 
 export async function musicLibrary() {
   try { const r = await fetch('music/manifest.json'); return r.ok ? await r.json() : []; } catch { return []; }
 }
 
-// One battle's music. `pieces` from piecesFor. frame() is called once a frame with the mood and the target level;
-// nothing loads until the first frame that wants music, which is after the first click.
+// A set of pieces, one element each, at most one heard at a time. `pieces` maps a key (a mood, or a war on the start
+// screen) to its manifest entry. frame(key, target, dt) is called once a frame: the key's piece eases to `target`
+// (gainOf), and every other piece fades out and waits where it stopped. The aftermath plays once; every other piece
+// goes round again after a short gap.
 export function musicFor(pieces, make = () => new Audio()) {
-  const els = {}; // mood => { a: the element, v: its eased volume, done: an aftermath that has played out, wait: seconds to the march's next round }
+  const els = {}; // key => { a: the element, v: its eased volume, done: an aftermath that has played out, wait: seconds to the next round }
   const el = key => {
     const p = pieces[key];
     if (!p) return null;
@@ -93,12 +123,10 @@ export function musicFor(pieces, make = () => new Audio()) {
   // A browser that refuses to play before a click refuses each try: wait for the next click or key (unblock).
   const play = e => { if (e.a.paused && !e.blocked) e.a.play().catch(() => { e.blocked = true; }); };
   return {
-    // `m` the mood, `target` the level for it (gainOf), `dt` real seconds since the last frame.
-    frame(m, target, dt) {
-      const key = m === 'battle' ? 'march' : m; // the battle plays the march, lower
-      for (const k of ['march', 'aftermath']) {
-        const e = k === key ? el(k) : els[k];
-        if (!e) continue;
+    // `key` the piece to hear, or null for none; `target` its level; `dt` real seconds since the last frame.
+    frame(key, target, dt) {
+      if (key) el(key);
+      for (const [k, e] of Object.entries(els)) {
         const want = k === key && !e.done ? target : 0;
         e.v = ease(e.v, want, dt);
         e.a.volume = Math.min(1, Math.max(0, e.v));
@@ -109,7 +137,7 @@ export function musicFor(pieces, make = () => new Audio()) {
       }
     },
     unblock() { for (const e of Object.values(els)) e.blocked = false; },
-    // The clock jumped back before the battle's end: the aftermath may play again, from its start.
+    // The clock jumped back before the aftermath: it may play again, from its start.
     rewind() { const e = els.aftermath; if (e) { e.done = false; e.a.pause(); e.a.currentTime = 0; e.v = 0; e.a.volume = 0; } },
     close() { for (const e of Object.values(els)) { e.a.pause(); e.a.removeAttribute('src'); e.a.load?.(); } },
     debug: () => Object.fromEntries(Object.entries(els).map(([k, e]) => [k, { volume: e.a.volume, paused: e.a.paused, time: e.a.currentTime, done: e.done, src: e.a.src }])),

@@ -6,7 +6,7 @@ import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime,
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan } from '../sound.js';
 import { themeFor } from '../themes.js';
-import { mood as musicMood, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, musicFor } from '../music.js';
+import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
@@ -838,8 +838,8 @@ let bad = 0;
   }
   if (gaps.length) console.log(`air strikes with no recording of their aircraft, silent until one is found: ${gaps.join(', ')}`);
 }
-// Music (ADR-0042): recorded period pieces only, public domain or CC0 in the performance as well as the tune, each with
-// its source and licence; a march for every war; and when each plays.
+// Music (ADR-0042): recorded pieces only, public domain or CC0 in the performance as well as the tune, each with its
+// source and licence; a march for every war's start screen; a pool for each battle mood; and when each plays.
 {
   const path = 'music/manifest.json', m = JSON.parse(readFileSync(path, 'utf8')), problems = [], seen = new Set();
   const LICENCE = /^(CC0-1\.0|PD|CC-BY-\d\.\d|CC-BY-SA-\d\.\d)$/;
@@ -848,23 +848,29 @@ let bad = 0;
     if (!existsSync(at)) { problems.push(`${e.file}: missing`); continue; }
     if (!LICENCE.test(e.licence ?? '')) problems.push(`${e.file}: licence ${e.licence} not allowed`);
     for (const k of ['title', 'tune', 'performer', 'recorded', 'source', 'download', 'why']) if (!e[k]) problems.push(`${e.file}: no ${k}`);
-    if (!WARS.some(w => w.war === e.war)) problems.push(`${e.file}: war "${e.war}" is not in WARS (splash.js)`);
-    if (!['march', 'aftermath'].includes(e.mood)) problems.push(`${e.file}: mood is march or aftermath`);
-    if (seen.has(`${e.war} ${e.mood}`)) problems.push(`${e.file}: a second ${e.mood} for ${e.war}`);
-    seen.add(`${e.war} ${e.mood}`);
-    if (!(e.seconds > 0 && e.seconds <= 300)) problems.push(`${e.file}: ${e.seconds} s, over 300 s`);
-    if (statSync(at).size > 4 * 1024 * 1024) problems.push(`${e.file}: over 4 MB`);
+    if (e.mood === 'start') {
+      if (!WARS.some(w => w.war === e.war)) problems.push(`${e.file}: war "${e.war}" is not in WARS (splash.js)`);
+      if (seen.has(e.war)) problems.push(`${e.file}: a second start-screen march for ${e.war}`);
+      seen.add(e.war);
+    } else if (!MOODS.includes(e.mood)) problems.push(`${e.file}: mood is start, ${MOODS.join(', ')}`);
+    else if (e.war) problems.push(`${e.file}: a battle piece serves every war, so has no war`);
+    if (seen.has(e.file)) problems.push(`${e.file}: listed twice`);
+    seen.add(e.file);
+    if (!(e.seconds > 0 && e.seconds <= 480)) problems.push(`${e.file}: ${e.seconds} s, over 480 s`);
+    if (statSync(at).size > 6 * 1024 * 1024) problems.push(`${e.file}: over 6 MB`);
     if (!(Array.isArray(e.trim) && e.trim.length === 2 && e.trim[0] >= 0 && e.trim[1] > e.trim[0])) problems.push(`${e.file}: trim is [from, to] in seconds of the source`);
     if (!(Array.isArray(e.fade) && e.fade.length === 2 && e.fade.every(x => x > 0 && x <= e.seconds / 2))) problems.push(`${e.file}: fade is [in, out] in seconds, each at most half the piece`);
     if (!(e.truePeak <= -1)) problems.push(`${e.file}: true peak ${e.truePeak} dBTP, over -1 (tools/make_music.py)`);
   }
-  for (const w of WARS) if (!seen.has(`${w.war} march`)) problems.push(`${w.war}: no march`);
-  console.log(`music: ${m.length} pieces for ${new Set(m.map(e => e.war)).size} wars${problems.length ? '' : ', ok'}`);
+  for (const w of WARS) if (!seen.has(w.war)) problems.push(`${w.war}: no start-screen march`);
+  for (const mo of MOODS) if (!m.some(e => e.mood === mo)) problems.push(`no ${mo} piece for the battles`);
+  console.log(`music: ${m.filter(e => e.mood === 'start').length} start-screen marches, ${m.filter(e => e.mood !== 'start').length} battle pieces${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
 
-  // When each plays. The march comes in with the opening shot and drops under the fighting; the aftermath begins once
-  // the fighting is over and the story is in its last chapter; paused, nothing plays, except over the battle's end.
+  // When each plays. The approach comes in with the opening shot and the battle piece takes over while anything fights;
+  // the aftermath begins once the fighting is over and the story is in its last chapter; paused, nothing plays, except
+  // over the battle's end.
   const mb = normalizeBattle({ start: '07:00', end: '09:00', units: [{ id: 'a', side: 'a', type: 'infantry', strength: 100, keys: [
     { t: '07:00', x: 0, y: 0 }, { t: '07:30', state: 'firing' }, { t: '08:00', state: 'line' }] }],
     events: [{ t: '07:00', title: 'One', text: '.' }, { t: '08:30', title: 'After', text: '.' }] });
@@ -873,9 +879,9 @@ let bad = 0;
   assert.equal(aftermathAt({ ...mb, events: [mb.events[0]] }), parseTime('08:00'), 'or for the fighting to end, when that is later');
   const at = (t, o) => musicMood(mb, parseTime(t), o);
   assert.equal(at('07:00', { cover: true, opening: true }), null, 'the cover is silent');
-  assert.equal(at('07:00', { opening: true }), 'march', 'the opening shot marches in');
-  assert.equal(at('07:10', { playing: true }), 'march', 'a quiet stretch has the march');
-  assert.equal(at('07:40', { playing: true, fighting: true }), 'battle', 'fighting puts it under the battle');
+  assert.equal(at('07:00', { opening: true }), 'approach', 'the opening shot has the approach');
+  assert.equal(at('07:10', { playing: true }), 'approach', 'so does a quiet stretch');
+  assert.equal(at('07:40', { playing: true, fighting: true }), 'battle', 'fighting has the battle piece');
   assert.equal(at('07:40', { playing: false, fighting: true }), null, 'paused, it stops');
   assert.equal(at('08:40', { playing: true }), 'aftermath', 'the last chapter after the fighting has the aftermath');
   assert.equal(at('09:00', { playing: false }), 'aftermath', 'which plays on over the battle\'s last frame');
@@ -883,38 +889,59 @@ let bad = 0;
   assert.ok(fightingNow(mb, parseTime('07:40')), 'a unit firing is fighting');
   for (const u of mb.units) u.pose = unitAt(u, parseTime('08:10'));
   assert.ok(!fightingNow(mb, parseTime('08:10')), 'a unit in line is not');
-  assert.ok(gainOf('battle', 0.4, false) < gainOf('march', 0.4, false) && gainOf('march', 0.4, true) === 0.4 * LEVEL.march * DUCK && gainOf(null, 1, false) === 0, 'under the battle, under the narrator, and silent with no mood');
+  const calm = calmer(CALM);
+  assert.equal(calm('battle', 0.1), 'battle');
+  assert.equal(calm('approach', CALM - 1), 'battle', 'a lull shorter than CALM keeps the battle piece');
+  assert.equal(calm('approach', 0.1), 'battle');
+  assert.equal(calm('approach', 2), 'approach', 'a longer one gives way to the approach');
+  assert.equal(calm('battle', 0.1), 'battle'); assert.equal(calm('aftermath', 0.1), 'aftermath', 'the aftermath is never held off');
+  assert.ok(gainOf('battle', 0.4, false) < gainOf('approach', 0.4, false) && gainOf('approach', 0.4, true) === 0.4 * LEVEL.approach * DUCK && gainOf(null, 1, false) === 0, 'under the battle, under the narrator, and silent with no mood');
   let v = 0; for (let i = 0; i < 600; i++) v = ease(v, 0.4, 1 / 60);
   assert.equal(v, 0.4, 'the level eases all the way to its target');
+  const ids = JSON.parse(readFileSync('battles/index.json', 'utf8')).map(e => e.id), picks = ids.map(id => piecesFor(m, id));
+  assert.ok(picks.every(p => MOODS.every(mo => p[mo]?.mood === mo)), 'every battle has a piece for every mood');
+  assert.deepEqual(piecesFor(m, ids[0]), piecesFor(m, ids[0]), 'a battle always has the same pieces');
+  for (const mo of MOODS) {
+    const pool = m.filter(e => e.mood === mo), used = new Set(picks.map(p => p[mo].file));
+    if (pool.length > 1) assert.ok(used.size > 1, `the battles do not all share one ${mo} piece`);
+  }
+  const sp = startPieces(m, WARS);
+  assert.ok(WARS.every(w => sp[w.id]?.mood === 'start' && sp[w.id].war === w.war), 'every war has its start-screen march');
 
-  // The player, with a stand-in for <audio>: the march plays, the aftermath takes over once and is done, a rewind lets
-  // it play again, and a refused play waits for a click.
+  // The player, with a stand-in for <audio>: the approach plays, the battle piece takes over and the approach waits
+  // where it stopped, the aftermath plays once, a rewind lets it play again, and a refused play waits for a click.
   const made = [];
   const fake = () => { const a = { paused: true, volume: 1, currentTime: 0, src: '', on: {}, refuse: false,
     play() { if (a.refuse) return Promise.reject(new Error('no gesture')); a.paused = false; return Promise.resolve(); }, pause() { a.paused = true; },
     addEventListener(k, f) { a.on[k] = f; }, removeAttribute() {}, load() {} }; made.push(a); return a; };
-  const pieces = piecesFor(m, 'Civil War'), mu = musicFor(pieces, fake);
-  assert.ok(pieces.march && pieces.aftermath, 'the Civil War has a march and an aftermath');
-  for (let i = 0; i < 120; i++) mu.frame('march', 0.4, 1 / 60);
+  const pieces = piecesFor(m, 'cowpens'), mu = musicFor(pieces, fake);
+  for (let i = 0; i < 120; i++) mu.frame('approach', 0.4, 1 / 60);
   let d = mu.debug();
-  assert.ok(!d.march.paused && d.march.volume > 0.2 && !d.aftermath, `the march plays and rises (${d.march.volume.toFixed(2)}); the aftermath has not loaded`);
-  for (let i = 0; i < 60; i++) mu.frame('battle', gainOf('battle', 0.4, false), 1 / 60);
-  assert.ok(mu.debug().march.volume < d.march.volume && !mu.debug().march.paused, 'under the fighting the march goes on, lower');
+  assert.ok(!d.approach.paused && d.approach.volume > 0.2 && !d.battle && !d.aftermath, `the approach plays and rises (${d.approach.volume.toFixed(2)}); nothing else has loaded`);
+  made[0].currentTime = 42;
+  for (let i = 0; i < 300; i++) mu.frame('battle', gainOf('battle', 0.4, false), 1 / 60);
+  d = mu.debug();
+  assert.ok(d.approach.paused && d.approach.volume === 0 && d.approach.time === 42 && !d.battle.paused && d.battle.volume > 0.1, 'the battle piece takes over; the approach fades out and waits where it stopped');
   for (let i = 0; i < 600; i++) mu.frame('aftermath', 0.4, 1 / 60);
   d = mu.debug();
-  assert.ok(d.march.paused && d.march.volume === 0 && !d.aftermath.paused && d.aftermath.volume > 0.3, 'the aftermath takes over, and the march fades out and waits');
-  made[1].on.ended(); made[1].paused = true;
+  assert.ok(d.battle.paused && !d.aftermath.paused && d.aftermath.volume > 0.3, 'the aftermath takes over');
+  made[2].on.ended(); made[2].paused = true;
   for (let i = 0; i < 300; i++) mu.frame('aftermath', 0.4, 1 / 60);
   assert.ok(mu.debug().aftermath.paused && mu.debug().aftermath.done, 'the aftermath plays once');
   mu.rewind();
   for (let i = 0; i < 30; i++) mu.frame('aftermath', 0.4, 1 / 60);
   assert.ok(!mu.debug().aftermath.paused, 'after a jump back it may play again');
+  made[0].on.ended(); made[0].paused = true;
+  for (let i = 0; i < 60; i++) mu.frame('approach', 0.4, 1 / 60);
+  assert.ok(made[0].paused, 'a piece that ends waits a moment');
+  for (let i = 0; i < 200; i++) mu.frame('approach', 0.4, 1 / 60);
+  assert.ok(!made[0].paused && made[0].currentTime === 0, 'then goes round again from its start');
   const shy = musicFor(pieces, () => { const a = fake(); a.refuse = true; return a; });
-  shy.frame('march', 0.4, 1 / 60); await Promise.resolve(); await Promise.resolve();
+  shy.frame('approach', 0.4, 1 / 60); await Promise.resolve(); await Promise.resolve();
   const tries = made.at(-1); let calls = 0; const real = tries.play; tries.play = () => { calls++; return real(); };
-  for (let i = 0; i < 30; i++) shy.frame('march', 0.4, 1 / 60);
+  for (let i = 0; i < 30; i++) shy.frame('approach', 0.4, 1 / 60);
   assert.equal(calls, 0, 'a refused play is not tried again every frame');
-  tries.refuse = false; shy.unblock(); shy.frame('march', 0.4, 1 / 60);
+  tries.refuse = false; shy.unblock(); shy.frame('approach', 0.4, 1 / 60);
   assert.ok(calls === 1 && !tries.paused, 'a click lets it play');
   console.log('music.js: ok');
 }

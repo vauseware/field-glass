@@ -4,7 +4,7 @@ import { themeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
-import { musicFor, musicLibrary, piecesFor, mood as musicMood, gainOf, aftermathAt, fightingNow } from './music.js';
+import { musicFor, musicLibrary, piecesFor, startPieces, mood as musicMood, calmer, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#map');
@@ -44,7 +44,8 @@ let snd = null; // the battle's sound (sound.js), silent until the first Play
 const soundReady = /[?&](sound|mixer)\b/.test(location.search);
 // Music (music.js, ADR-0042) is held off the same way until Dave has heard it: ?music (or ?sound) plays it.
 const musicReady = /[?&](sound|mixer|music)\b/.test(location.search);
-let mus = null, over = Infinity; // the battle's music, and the battle time the aftermath begins (music.js aftermathAt)
+let mus = null, over = Infinity, calm = calmer(); // the battle's music, the battle time the aftermath begins (music.js aftermathAt), and the hold on its battle piece
+let startMus = null, splashWar = null; // the start screen's marches, and the war it shows
 const musicLib = musicReady ? musicLibrary() : null; // the manifest only; the pieces load on the first Play
 
 // ---------- loading ----------
@@ -102,7 +103,7 @@ async function loadBattle(id) {
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
   snd = soundReady ? soundFor(b, era, lib) : null; hearPrefs();
-  mus?.close(); mus = musicReady ? musicFor(piecesFor(await musicLib, war)) : null; over = aftermathAt(b);
+  mus?.close(); mus = musicReady ? musicFor(piecesFor(await musicLib, b.id)) : null; over = aftermathAt(b); calm = calmer();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b);
   ui.srcSounds.hidden = !credit.length;
@@ -1318,7 +1319,7 @@ function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sou
 ui.soundBtn.onclick = () => setSound(!soundOn);
 ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
-for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); }, { capture: true });
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
 addEventListener('fieldglass:cue', e => { if (!opening && playing && !quiet) snd?.cue(e.detail, { sx: w2sx, sy: w2sy, W, H }); });
 if (!soundReady) for (const el of [ui.soundBtn, ui.soundOn, ui.volSound]) { el.disabled = true; el.title = 'Battle sound is off for now'; }
 hearPrefs();
@@ -1419,10 +1420,14 @@ function frame(now) {
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: airClock }, dt);
     if (snd && !opening && playing && !scrubbed) hearCues(cuesAt);
     cuesAt = !opening && playing && !scrubbed ? t : null;
-    if (mus) { // the march in, low under the fighting, the aftermath once it is over; always under the narrator (music.js)
-      const m = voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over });
+    if (mus) { // the approach, the battle piece under the fighting, the aftermath once it is over; always under the narrator (music.js)
+      const m = calm(voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), dt);
       mus.frame(m, gainOf(m, +ui.volMusic.value / 100, speaking()), dt);
     }
+  }
+  if (startMus) { // the start screen's march for the war on show, faded out once a battle opens
+    const on = !ui.splash.hidden && !voice.off;
+    startMus.frame(on ? splashWar : null, gainOf(on ? 'start' : null, +ui.volMusic.value / 100, false), dt);
   }
   requestAnimationFrame(frame);
 }
@@ -1431,10 +1436,13 @@ for (const s of SPEEDS) ui.speed.add(new Option(`${s}×`, s));
 const list = (await (await fetch('battles/index.json')).json()).sort((a, b) => a.date.localeCompare(b.date));
 const named = () => location.hash.slice(1).split(/[@,]/)[0]; // a battle, a war (#ww2) or nothing (the Revolution)
 if (list.some(b => b.id === named())) await loadBattle(named());
-else showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
-  ui.splash.hidden = true;
-  await loadBattle(id); startOpening(); // loadBattle puts the battle in the hash
-});
+else {
+  musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
+  showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
+    ui.splash.hidden = true;
+    await loadBattle(id); startOpening(); // loadBattle puts the battle in the hash
+  }, war => { splashWar = war; });
+}
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
@@ -1448,6 +1456,7 @@ if (navigator.webdriver) window.fg = { // journeys only: read the camera, the cl
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
   music: () => mus && { ...mus.debug(), mood: voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), over },
+  startMusic: () => startMus && { ...startMus.debug(), war: splashWar },
   air: s => { airClock = s; }, // put the aircraft of an air strike or a drop at a moment of their pass, for a still
   record: secs => new Promise(done => { // the mix for `secs` seconds, as base64 webm
     const rec = new MediaRecorder(snd.stream(), { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 }), parts = [];

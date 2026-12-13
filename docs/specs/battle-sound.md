@@ -372,8 +372,8 @@ Dave chose on 2026-11-28, after the first listen to Sidi Bou Zid:
 
 ## Music
 
-Built, and held off until Dave has heard it (`?music`): recorded period pieces from US military bands, a march and an
-aftermath per war, never AI-generated. See [ADR-0042](../adr/0042-period-music.md) and the README.
+Built, and held off until Dave has heard it (`?music`): period marches from US military bands on the start screen, and a
+public domain orchestral score in the battles, never AI-generated. See [ADR-0042](../adr/0042-period-music.md) and the README.
 
 ## Out of scope
 

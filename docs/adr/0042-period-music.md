@@ -1,4 +1,4 @@
-# ADR-0042: Period music, a march and an aftermath per war
+# ADR-0042: Music: period marches on the start screen, a documentary score in the battles
 
 **Status:** proposed, 2026-12-13. Settles "Open: music" in `docs/specs/battle-sound.md`.
 
@@ -10,41 +10,56 @@ stretches and fade out when fighting starts, so that it would not clash with the
 left the overhead mix, and the narrator reads every battle.
 
 Dave asked on 2026-12-13 for music matched to three moods: the march in, the battle and the aftermath. He asked for
-one or two pieces per war, recorded period music only, with the performance itself (not only the tune) in the public
-domain or under CC0 or CC BY. He named the Old Guard Fife and Drum Corps as one option. He asked for music to stay
-under the narration and the battle sound.
+recorded music only, with the performance itself (not only the tune) in the public domain or under CC0 or CC BY, and
+for music to stay under the narration and the battle sound. A first version played a period march and a period
+aftermath per war in the battles. Dave heard it and asked for the period marches on the start screen instead, and for
+something more generic in the battles: public domain orchestral music, in the manner of a Ken Burns documentary.
 
 ## Decision
 
-- **The recordings are US military bands' own work, from Wikimedia Commons.** A recording that a soldier, sailor or
-  Marine made as part of their duties is a work of the US government, and so it is public domain in the US. The Old
-  Guard's album *Celebrating 50 Years* is also released as CC0. Every tune is far older than 1931. Every arrangement is
-  the band's own, or the composer's. `music/manifest.json` holds each piece's source page, its download, its licence,
-  the reason it is free, the span cut from it and the gain. `THIRD_PARTY.md` lists them.
+- **The start screen plays the march of the war on show.** Choosing another war on the timeline crossfades to its
+  march. Opening a battle fades it out. The marches are US military bands' own recordings, from Wikimedia Commons. A
+  recording that a soldier, sailor or Marine made as part of their duties is a work of the US government, and so it is
+  public domain in the US. The Old Guard's album *Celebrating 50 Years* is also released as CC0. Every tune is far
+  older than 1931, and every arrangement is the band's own or the composer's.
 
-  | War | March in | Aftermath |
-  |---|---|---|
-  | Revolution | Old Guard, camp duty with Yankee Doodle | Old Guard, Lowlands Away (fife) |
-  | War of 1812 | Old Guard, The President's March (1789) | Old Guard, The Star-Spangled Banner (1814) |
-  | Civil War | USMA Band, When Johnny Comes Marching Home (1863) | US Army Band, Taps (1862) |
-  | World War I | Marine Band, The U.S. Field Artillery (Sousa, 1917) | Marine bugler, Last Post |
-  | World War II | Coast Guard Band, Colonel Bogey (1914) | Marine Band, Eternal Father, Strong to Save |
+  | War | Start-screen march |
+  |---|---|
+  | Revolution | Old Guard Fife and Drum Corps, camp duty with Yankee Doodle |
+  | War of 1812 | Old Guard Fife and Drum Corps, The President's March (1789) |
+  | Civil War | USMA Band, When Johnny Comes Marching Home (1863) |
+  | World War I | Marine Band, The U.S. Field Artillery (Sousa, 1917) |
+  | World War II | Coast Guard Band, Colonel Bogey (1914) |
 
-- **Three moods, two pieces.** The march plays through the opening shot and through quiet stretches. While anything
-  fights (a unit firing, skirmishing or charging, or an air strike or bombardment), the march goes on at a fifth of its
-  level, about 14 dB down, so that it sits under the guns and volleys. The aftermath begins when the last fighting is
-  over and the story is in its last chapter, whichever comes later. It plays once, and then the music is done. Where
-  the fighting runs to the battle's end, the aftermath plays over the last frame, after the clock stops.
+- **The battles play an orchestral score shared by every war.** The recordings are Musopen's of 2012, which Musopen
+  released into the public domain. Each composition is long out of copyright. There are three moods, with a pool of
+  two pieces each:
+
+  | Mood | Pieces |
+  |---|---|
+  | Approach | Dvořák, "American" Quartet, Lento (whole). Brahms, Symphony No. 3, Poco allegretto (whole) |
+  | Battle | Brahms, Symphony No. 1, opening (266 s). Beethoven, Coriolan Overture (376 s) |
+  | Aftermath | Grieg, The Death of Åse (whole). Beethoven, "Eroica", Marcia funebre, first part (268 s) |
+
+  Each battle takes one piece from each pool, chosen from its id, so a battle always has the same music and the
+  battles do not all sound alike. A second piece in a pool needs no code.
+- **When each plays.** The approach plays through the opening shot and the quiet stretches. While anything fights (a
+  unit firing, skirmishing or charging, or an air strike or bombardment), the battle piece plays at half the level.
+  It holds 12 real seconds after the fighting stops, so a lull between volleys does not swap the pieces. A piece that
+  fades out waits where it stopped and goes on from there when it comes back. The aftermath begins when the last
+  fighting is over and the story is in its last chapter, whichever comes later. It plays once, and then the music is
+  done. Where the fighting runs to the battle's end, the aftermath plays over the last frame, after the clock stops.
 - **Always under the narrator.** While a line is read, the music ducks by about 12 dB, as the battle sound does. Each
-  piece is levelled to -20 LUFS with one fixed gain and a true peak under -1.5 dBTP (`tools/make_music.py`). The
-  narration is at -18 LUFS. With the slider at its default of 40, the march is about 8 dB under the narration's level
-  before the duck, and about 20 dB under it while a line is read.
-- **Silent when nothing plays.** The cover is silent. A pause fades the music out, and it waits where it stopped. The
-  `,warp` screenshots play none.
+  piece is levelled to -20 LUFS with one fixed gain and a true peak under -1.5 dBTP (`tools/make_music.py`). An
+  orchestral piece with wide dynamics stops at the peak ceiling and so is a little quieter than the target. The
+  narration is at -18 LUFS. With the slider at its default of 40, the approach is about 8 dB under the narration's
+  level before the duck, and about 20 dB under it while a line is read.
+- **Silent when nothing plays.** The battle's cover is silent. A pause fades the music out. The `,warp` screenshots
+  play none.
 - **Plain `<audio>` elements, not the battle sound's `AudioContext`.** Music needs no ear, pan or filter. An element
   streams a long file instead of decoding all of it, and music then does not depend on battle sound being built. The
-  levels ease each frame in `music.js`. The pieces load on the first frame that wants music, which is after the first
-  click.
+  levels ease each frame in `music.js`. A piece loads on the first frame that wants it, and browsers play nothing
+  before the first click.
 - **Held off until Dave has heard it**, as battle sound is: `?music` (or `?sound`, or `?mixer`) plays it. Without one of
   these, the slider only stores its value, as before.
 - **The files live in `music/`, not `sounds/`.** `sounds/` is the sound library, sorted by era and cue, and its
@@ -52,22 +67,27 @@ under the narration and the battle sound.
 
 ## Considered and left out
 
+- Period music in the battles: a march and an aftermath per war (Lowlands Away, the Star-Spangled Banner, Taps, Last
+  Post, the Navy Hymn). It was built first. Dave preferred the period marches on the start screen and a more generic
+  score in the battles, and the aftermath pieces were dropped.
+- Musopen's older uploads, such as its Dvořák "New World" Largo. Their performers are not named, and the recordings
+  rest only on the uploader's word that they are public domain. Every battle piece is from Musopen's own 2012
+  recordings.
+- European Archive recordings on Commons. They are public domain in Europe after 50 years, but a US recording of the
+  1950s is protected in the US for 110 years.
 - Glenn Miller's "American Patrol" (Commons marks it public domain from Miller's death). It is a commercial recording
   from 1942. A US recording of that year is protected until 2043, and Jerry Gray's arrangement may be too.
-- The Marine Band's live "American Patrol" of 2018. It recreates a wartime broadcast, so the arrangement may be Gray's.
 - The Marine Band's "Chester". It is William Schuman's overture of 1956, not Billings's hymn, and Commons marks it free
   only because the copyright was not renewed. That is not certain enough.
-- Period 78s with singers ("Keep the Home Fires Burning", "It's a Long Way to Tipperary", "Over There"). A voice under the
-  narrator's voice is hard to hear past. The West Point Hellcats' instrumental "Over There" is only 34 s.
-- The Odeon orchestra's "Sambre et Meuse" of about 1910. It is a good period disc for a French side, and it stays the
-  first choice if Dave wants a recording made in the war years.
-- CC BY underscore by living composers. It is not period music.
+- "Ashokan Farewell", the tune most people hear as the Ken Burns sound. Jay Ungar wrote it in 1982, so it is under
+  copyright.
+- CC BY underscore by living composers. Public domain recordings of the classical repertoire were enough.
 
 ## Consequences
 
-- A new war needs a march in `music/manifest.json`, or `npm run check` fails. The aftermath is optional.
-- The music is not about one side. The War of 1812's aftermath is the American anthem, which may not suit the British
-  victories (Queenston Heights, Bladensburg, Lundy's Lane). Last Post is the neutral alternative.
-- The mood follows the whole battle, not the view. A fight off screen still puts the march under it.
-- `journeys/music.cjs` checks each war's pieces, moods and duck in the real page. The sound of each piece is for Dave
-  to hear.
+- A new war needs a start-screen march in `music/manifest.json`, and each battle mood needs at least one piece, or
+  `npm run check` fails.
+- The score is not about one side or one war, so it suits a British or a German victory as well as an American one.
+- The mood follows the whole battle, not the view. A fight off screen still brings in the battle piece.
+- `journeys/music.cjs` checks the start screen and each mood and duck in the real page, on one battle per war. The
+  sound of each piece is for Dave to hear.
