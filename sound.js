@@ -205,6 +205,15 @@ export function loopPlan(dur, m, hold) {
   }
   return plan;
 }
+// Each play of a scripted take varies a little (ADR-0043), as the layers' events do, so a take that many cues name does
+// not sound the same each time: { rate, gain }, rate 1 ± VARY.rate (pitch and length move together) and gain ± VARY.dB
+// as a factor. A take always plays from its start, since a cue times its first shot to a word. A held sound varies its
+// gain only: its rate stays 1, the rate loopPlan's timing is worked out for.
+export const VARY = { rate: 0.03, dB: 1.5 };
+export function vary(rng = Math.random, held = false) {
+  const r = 1 + VARY.rate * (2 * rng() - 1), d = VARY.dB * (2 * rng() - 1);
+  return { rate: held ? 1 : r, gain: 10 ** (d / 20) };
+}
 // The scripted takes of a battle: [{ dir, m }] for each cue that names one the library has.
 export function scripted(lib, era, b) {
   const out = [];
@@ -372,7 +381,7 @@ export function soundFor(b, era, lib) {
     return bag(ready, m => (sounding.get(m) ?? 0) > 0 && !own?.has(m));
   }
   // A voice: source, gain, the distance filter and the pan, into its layer's bus, with a send to the reverb.
-  function voice(layer, m, s, gain, at = c.currentTime, { rate = 1, offset = 0 } = {}) {
+  function voice(layer, m, s, gain, at = c.currentTime, { rate = 1, offset = 0, vary } = {}) {
     const src = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter(), p = c.createStereoPanner(), w = c.createGain();
     src.buffer = bufs.get(m); src.playbackRate.value = rate; g.gain.value = gain;
     lp.type = 'lowpass'; lp.frequency.value = s.cutoff; lp.Q.value = 0.5; p.pan.value = s.pan * 0.8; w.gain.value = s.wet;
@@ -380,7 +389,7 @@ export function soundFor(b, era, lib) {
     src.start(at, offset);
     sounding.set(m, (sounding.get(m) ?? 0) + 1);
     src.addEventListener('ended', () => sounding.set(m, sounding.get(m) - 1));
-    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), at: c.currentTime, streams: streams() });
+    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), ...(vary && { vary: +(20 * Math.log10(vary)).toFixed(2) }), at: c.currentTime, streams: streams() });
     if (log.length > 400) log.splice(0, 200);
     return { m, src, g, lp, p, w };
   }
@@ -601,18 +610,19 @@ export function soundFor(b, era, lib) {
       dir.fired('naval', now);
     },
     // A scripted sound (ADR-0038): the take the cue names, once, heard from `at` ({ x, y } on the map) or from the middle
-    // of the view. It is a moment of the story, so it skips the director's gap and budget, as a mine does.
+    // of the view. It is a moment of the story, so it skips the director's gap and budget, as a mine does. Each play
+    // varies its rate and gain a little; a held one, its gain only (vary, ADR-0043).
     script(cue, at, view) {
       if (!c || c.state !== 'running' || !liveMode) return;
       const m = takeOf(lib, era, cue.take);
       if (!m || !bufs.get(m)) { gaps.add(`script ${cue.take}`); return; }
       const P = placeIn(view), p = at ? P.at(at.x, at.y) : { pan: 0, h: 0, on: true }, e = ear(p.h, P.span, false, mixLevels.height);
-      const s = { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, g = e.gain * (p.on ? 1 : 0.5), now = c.currentTime;
-      if (!(cue.hold > 0)) { voice('script', m, s, g, now); return; }
+      const x = vary(Math.random, cue.hold > 0), s = { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, g = e.gain * (p.on ? 1 : 0.5) * x.gain, now = c.currentTime;
+      if (!(cue.hold > 0)) { voice('script', m, s, g, now, { rate: x.rate, vary: x.gain }); return; }
       // A held sound (ADR-0040): the take goes round, each repeat fading into the next, until `hold` seconds are up.
       const N = 24, up = Float32Array.from({ length: N }, (_, i) => g * Math.sin((i / (N - 1)) * Math.PI / 2)), down = up.slice().reverse();
       for (const v of loopPlan(bufs.get(m).duration, m, cue.hold)) {
-        const o = voice('script', m, s, v.rise ? 0 : g, now + v.at, { offset: v.offset });
+        const o = voice('script', m, s, v.rise ? 0 : g, now + v.at, { offset: v.offset, vary: x.gain });
         if (v.rise) o.g.gain.setValueCurveAtTime(up, now + v.at, v.rise);
         if (v.fall) { o.g.gain.setValueAtTime(g, now + v.fall[0]); o.g.gain.setValueCurveAtTime(down, now + v.fall[0], v.fall[1] - v.fall[0]); o.src.stop(now + v.fall[1] + 0.05); }
         holding.add(o.src); o.src.addEventListener('ended', () => holding.delete(o.src));
@@ -657,7 +667,7 @@ export function soundFor(b, era, lib) {
     // Journeys only: the master's output as a stream, to record the mix and measure it.
     stream() { const d = c.createMediaStreamDestination(); master.connect(d); return d.stream; },
     // Journeys only (navigator.webdriver): what played, the gains, and what had no take.
-    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, ...active, streams: c ? streams() : 0, budget: mixLevels.budget, strikes: strikes.size, held: [...held.keys()], gaps: [...gaps] }),
+    debug: () => ({ log: log.slice(), master: master?.gain.value ?? null, battle: battle?.gain.value ?? null, duck: duck?.gain.value ?? null, state: c?.state ?? 'none', loaded: bufs.size, ...active, streams: c ? streams() : 0, budget: mixLevels.budget, strikes: strikes.size, held: [...held.keys()], holding: holding.size, gaps: [...gaps] }),
   };
 }
 

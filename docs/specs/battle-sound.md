@@ -11,7 +11,8 @@ section wins.
 
 - **Scripted sounds are the base layer (2026-12-10, ADR-0038; accepted on the Lexington and Concord pilot, and added one war at a time).**
   A battle's `cues` may each name a sound and the library take that plays for it. The take plays once, as the narrator
-  speaks the cue's words, heard from the cue's unit through the same ear as every other sound. In a battle with such
+  speaks the cue's words, heard from the cue's unit through the same ear as every other sound. Each play varies a
+  little, rate 1 ± 3 % and gain ± 1.5 dB, from the take's start; a held take varies its gain only (ADR-0043). In a battle with such
   cues the chance events of guns, ships and small arms do not play. The held layers, aircraft and mines still follow
   the map. For a scripted cue, four rules below do not hold: a single shot recorded close may play; a cue skips the
   gap and the budget of three; it does not duck under the narrator, whose words call it; and it may name a sound
