@@ -765,5 +765,131 @@
   "battles": null,
   "encoder": "aac_at",
   "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. Baltimore: a log house catching fire."
+ },
+ {
+  "file": "field-1.m4a",
+  "cue": "field",
+  "equipment": "Massed musketry, a dense rolling crackle, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675621/",
+  "title": "S21-04 Many muskets firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   29.5,
+   39.5
+  ],
+  "gainDb": 2.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. Ten seconds of craigsmith's 'Many muskets firing' (USC film library, optical), steady and dense, no single shot stands out. Doubt: the clip's later half partly repeats its first half (a layered loop), so this span faintly echoes the audio in volley-4."
+ },
+ {
+  "file": "field-2.m4a",
+  "cue": "field",
+  "equipment": "Massed musketry, a dense rolling crackle, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675621/",
+  "title": "S21-04 Many muskets firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   39.9,
+   49.9
+  ],
+  "gainDb": 2.4,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. A later 10 s of 'Many muskets firing', the same steady crackle as the take before it, from a span no take used. Doubt: as for the take before, the clip partly repeats itself, so this faintly echoes volley-4."
+ },
+ {
+  "file": "field-3.m4a",
+  "cue": "field",
+  "equipment": "Rolling musket volleys, one after another, film-library recording",
+  "seconds": 9.7,
+  "source": "https://freesound.org/s/675624/",
+  "title": "S21-05 Muskets firing in battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   20.7,
+   30.4
+  ],
+  "gainDb": 3.0,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Muskets firing in battle' (USC film library), from a span no take used: volleys roll in every second or two with their decays overlapping. Doubt: the film editor reused volley recordings, so some volleys match ones in volley-5 and percussion volley-9."
+ },
+ {
+  "file": "field-4.m4a",
+  "cue": "field",
+  "equipment": "Rolling musket volleys, thinner, film-library recording",
+  "seconds": 8.1,
+  "source": "https://freesound.org/s/675624/",
+  "title": "S21-05 Muskets firing in battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   30.4,
+   38.5
+  ],
+  "gainDb": 7.7,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. The last 8 s of 'Muskets firing in battle', a little quieter and sparser than the take before. Doubt: short gaps between volleys; may sound thin as a bed."
+ },
+ {
+  "file": "field-5.m4a",
+  "cue": "field",
+  "equipment": "Many rifles firing in battle, dense and steady, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675666/",
+  "title": "S18-25 Rifle shots battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   43.0,
+   53.0
+  ],
+  "gainDb": 6.6,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Rifle shots battle' (USC film library): irregular shots close together, no voices. Doubt: the source is rifle fire, not smoothbore, and percussion takes come from other spans of it; nothing better was found for flintlock."
+ },
+ {
+  "file": "field-6.m4a",
+  "cue": "field",
+  "equipment": "Many rifles firing in battle, dense and steady, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675666/",
+  "title": "S18-25 Rifle shots battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   65.0,
+   75.0
+  ],
+  "gainDb": 7.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. A later 10 s of 'Rifle shots battle', the same steady fire. Doubt: as for the take before, rifle fire shared with percussion (different spans)."
+ },
+ {
+  "file": "field-7.m4a",
+  "cue": "field",
+  "equipment": "Distant cannon fire, booms and rolling rumble, film-library recording",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675613/",
+  "title": "S20-12 Distant cannon fire.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   23.6,
+   33.6
+  ],
+  "gainDb": 10.4,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: far fire bed. craigsmith's 'Distant cannon fire' (USC film library), a span apart from heavy-3's and from percussion field-9's: far booms with a rolling rumble. Doubt: guns only, no musketry; shares its source with percussion (different span)."
  }
 ]
