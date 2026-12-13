@@ -566,7 +566,7 @@ CUES = {
     "Cook's Tavern": [cue("to Cook's Tavern", "12 16:18:43", "md27", "line"), cue("in good order", "12 16:22:53", "md5", "line"),
                       cue("and stopped", "12 16:31:06", "ra", "line"), cue("Stricker went on", "12 16:45", "cavalry", "column")],
     "Toward Baltimore": [cue("army advanced again", "13 05:32", "lightcos", "column"), cue("leaving a small guard", "13 05:35:01", "guard", "line"),
-                         cue("five bomb vessels opened", sound="five bomb vessels' mortars opening on Fort McHenry, five miles off", take=F + "heavy-1.m4a")],
+                         cue("five bomb vessels opened", sound="five bomb vessels' mortars opening on Fort McHenry, five miles off", take=None)],
     "Back past the meeting house": [cue("The troops fell back", "14 08:00", "lightcos", "column"),
                                     cue("the shelling of Fort McHenry", sound="the last shells over Fort McHenry, far off", take=F + "heavy-3.m4a"),
                                     cue("retired leisurely", "14 08:46:45", "lightcos", "column")],

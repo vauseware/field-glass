@@ -957,7 +957,7 @@ CUES = {
     "Toward the town": [cue("fights its way into Arnhem", "18 07:02", "p3", "firing", sound="Brens and rifles in the streets", take="mg-1")],
     "Gräbner's charge": [cue("charge north over the bridge", "18 09:32", "grabner", "charge", sound="armoured cars and half-tracks at speed on the bridge"),
                          cue("into Frost's men", "18 09:36", "p2", "firing", sound="the 6-pounders and PIATs at the ramp", take="gun-1")],
-    "Ginkel Heath": [cue("jumps on Ginkel Heath", "18 15:10", sound="C-47s over the heath", take="transport-16"),
+    "Ginkel Heath": [cue("jumps on Ginkel Heath", "18 15:10", sound="C-47s over the heath", take=None),
                      cue("under fire", "18 15:11", "helle", "firing", sound="German machine guns firing up at the jump", take="mg-6"),
                      cue("gliders come down", "18 15:20", sound="the glider tugs overhead", take="transport-10")],
     "The Staffords and 11 Para": [cue("have come up behind the First Battalion", "18 20:00", "st1", "line")],

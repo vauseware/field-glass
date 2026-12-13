@@ -1063,7 +1063,7 @@ CUES = {
     "Longvilly": [cue("halts just short", D(18, "19:20"), "hyduke", "line"),
                   cue("German armour overruns", D(18, "20:00"), "harper_t", "retreat", sound="German tank guns at Allerborn", take="gun-14")],
     "Noville": [cue("reaches Noville", D(18, "23:00"), "desobry_t", "line"),
-                cue("drives up from Mourmelon", sound="the 101st's trucks on the road from Mourmelon", take="wheels-2"),
+                cue("drives up from Mourmelon", sound="the 101st's trucks on the road from Mourmelon", take=None),
                 cue("By midnight", D(18, "23:54:07"), "p501_1", "line")],
     "Bayerlein at Mageret": [cue("is in Mageret", D(19, "02:00"), "kg902_t", "column"),
                              cue("half past five", D(19, "05:30"), "kg902_t", "column")],
@@ -1100,7 +1100,7 @@ CUES = {
                         cue("are destroyed at the last houses", D(20, "19:15"), "kg902_t", "firing"),
                         cue("dies on the barbed-wire fences", D(20, "19:35"), "kg902_i", "firing", sound="American machine guns along the wire", take="mg-16")],
     "Sibret": [cue("Sibret is captured", D(20, "20:10"), "kunkel", "line", sound="German rifle fire in Sibret", take="volley-15")],
-    "The Halt woods": [cue("has them enveloped", D(21, "11:00"), "p506_2", "line", sound="the 506th's rifles in the Halt woods", take="volley-22"),
+    "The Halt woods": [cue("has them enveloped", D(21, "11:00"), "p506_2", "line", sound="the 506th's rifles in the Halt woods", take=None),
                        cue("is leaving for the west", D(21, "11:10"), "kg902_t", "column")],
     "The surrender demand": [cue("Two small attacks", D(22, "15:55"), "gr39_1", "firing", sound="the glider infantry's machine guns", take="mg-17"),
                              cue("Luftwaffe begins bombing", sound="German bombers over the town at night", take="air-15")],
@@ -1126,7 +1126,7 @@ CUES = {
                        cue("fire over open sights", sound="the 463d's pack howitzers over open sights", take="gun-4"),
                        cue("it is over", D(25, "09:00"), "m115_1", "retreat")],
     "The ring is broken": [cue("ten volleys", D(26, "16:34"), "r94fa", "firing", sound="ten volleys from thirteen batteries", take="gun-23"),
-                           cue("drives the first vehicle", D(26, "16:50"), "dwight", "line", sound="Boggess's Sherman", take="engine-1")],
+                           cue("drives the first vehicle", D(26, "16:50"), "dwight", "line", sound="Boggess's Sherman", take=None)],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}), at=list(at_), view=v, speed=s, **({"when": w} if w else {}), **({"cues": CUES[a]} if a in CUES else {})) for t, a, b, at_, v, s, w in CHAPTERS]

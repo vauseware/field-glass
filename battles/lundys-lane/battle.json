@@ -64149,8 +64149,7 @@
      "at": "wounded by a musket ball",
      "t": "1814-07-25 22:54:30",
      "unit": "r9",
-     "sound": "a single musket shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a single musket shot"
     }
    ]
   },

@@ -9047,8 +9047,7 @@
      "t": "1777-10-07 17:59",
      "unit": "arnold",
      "state": "line",
-     "sound": "a musket shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a musket shot"
     }
    ],
    "when": "a few minutes after sunset"
@@ -9121,8 +9120,7 @@
     {
      "at": "American cannon fire",
      "unit": "amguns",
-     "sound": "American cannon, some way off",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "American cannon, some way off"
     }
    ],
    "when": "sunset"

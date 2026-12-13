@@ -602,7 +602,7 @@ CUES = {
     "Pitcairn goes ahead": [cue("sent Major Pitcairn ahead", "03:12:39", "laurie", "column")],
     "Lexington Green": [
         cue("and came on", "04:58", "laurie", "column"),
-        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-2", shift=0.4),
+        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take=None),
         cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="common/volley-5", shift=0.3),
         cue("eight Lexington men", "05:01", "lexington", "rout")],
     "On to Concord": [
@@ -640,7 +640,7 @@ CUES = {
         cue("to a wooded rise", "13:55", "lexington", "retreat")],
     "The Bluff and Fiske Hill": [
         cue("the fire grew furious", "14:03", "grenadiers", "firing", sound="heavy, ragged musketry on both sides of a road", take="common/volley-5"),
-        cue("shot through the leg", unit="grenadiers", sound="a single musket shot", take="scatter-2")],
+        cue("shot through the leg", unit="grenadiers", sound="a single musket shot", take=None)],
     "Percy at Lexington": [
         cue("opened his guns", "14:22", "guns", "firing", sound="a six-pounder field gun firing", take="gun-6"),
         cue("came in behind the line", "14:30", "grenadiers", "column")],

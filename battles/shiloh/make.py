@@ -1121,7 +1121,7 @@ CUES = {
                                  cue("shot through the head", A("16:40"), "a_whlw", "retreat", sound="a shot", take=P_ + "scatter-2")],
     "Hell's Hollow": [cue("closed behind", A("17:33"), "shaver", "firing", sound="musketry closing in on the hollow", take="common/volley-4"),
                       cue("gave up", A("17:35"), "tuttle", "surrender"), cue("handed his sword", A("17:37"), "prentiss", "surrender")],
-    "The last line and Dill Branch": [cue("the big siege guns", A("18:01"), "a_siege", "firing", sound="20-pounder Parrotts firing", take=P_ + "heavy-1"),
+    "The last line and Dill Branch": [cue("the big siege guns", A("18:01"), "a_siege", "firing", sound="20-pounder Parrotts firing", take=None),
                                       cue("both gunboats opened", A("18:04"), "tyler", "firing", sound="the gunboats' heavy guns", take=P_ + "heavy-2"),
                                       cue("went down into Dill Branch", A("18:06"), "chalmers", "charge"),
                                       cue("into the guns", A("18:10"), "a_siege", "firing", sound="the guns on the rim firing into the ravine", take=P_ + "gun-6"),

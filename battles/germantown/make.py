@@ -413,7 +413,7 @@ CUES = {
                    cue("came up from the Chew house", "06:25", "r40", "column")],
     "Luken's Mill": [cue("struck about three quarters", "06:47", "greene", "firing", sound="Greene's column opening fire", take="common/volley-5.m4a")],
     "The Chew house": [cue("came up with the reserve", "07:03", "maxwell", "line"),
-                       cue("its bearer shot", "07:05", "chew", "firing", sound="a musket shot from the house", take="flintlock/scatter-2.m4a"),
+                       cue("its bearer shot", "07:05", "chew", "firing", sound="a musket shot from the house", take=None),
                        cue("within musket shot", "07:08", "knox", "firing", sound="four six-pounders firing on the house", take="flintlock/gun-4.m4a"),
                        cue("the attempts to fire the house", "07:10", "maxwell", "charge"),
                        cue("struck down", "07:11", "nash", "column", sound="a shot from the British guns", take="flintlock/gun-5.m4a")],

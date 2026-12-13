@@ -983,7 +983,7 @@ CUES = {
                                 cue("Schurz's line by the church stood", A("18:14"), "schimmelfennig", "firing"),
                                 cue("planted their colours", A("18:30"), "schimmelfennig", "rout")],
     "The Buschbeck line": [cue("Dilger's guns", A("18:46"), "dilger", "firing", sound="Dilger's guns firing down the road", take="gun-4"),
-                           cue("Hooker heard the guns", sound="guns far off to the west", take="heavy-1"),
+                           cue("Hooker heard the guns", sound="guns far off to the west", take=None),
                            cue("the Buschbeck line, the last", A("19:10"), "buschbeck", "retreat")],
     "Dusk: the halt, the cavalry, the guns at Hazel Grove": [cue("the advance halted", A("19:22"), "oneal", "line"),
                                                              cue("twenty-two guns firing canister", A("19:33"), "huntington", "firing", sound="twenty-two guns firing canister", take="gun-5")],

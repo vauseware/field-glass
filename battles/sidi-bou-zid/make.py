@@ -327,7 +327,7 @@ CUES = {
     "Dive bombers": [cue("Dive bombers over", sound="Stukas rolling into their dive over the village", take="air-37"),
                      cue("Hightower pulls his tanks back", "14 10:30", "h1ar", "retreat")],
     "The guns pull out": [cue("does leave", "14 11:00", "fa17a", "column"), cue("orders his men back", "14 11:05", "k168", "retreat"),
-                          cue("start south-west", sound="the howitzers' tractors on the road", take="wheels-2")],
+                          cue("start south-west", sound="the howitzers' tractors on the road", take=None)],
     "The southern pincer": [cue("Schuette into the gap", "14 12:02", "sch_pz", "firing", sound="German tank guns in the gap", take="gun-19"),
                             cue("twelve oh eight", "14 12:08", "hudel", "column"), cue("Drake's headquarters starts", "14 13:00", "hq168", "column")],
     "Caught on the road": [cue("is on the road", "14 15:00", "fa17c", "column"),

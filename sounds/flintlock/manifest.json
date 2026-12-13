@@ -61,18 +61,22 @@
  {
   "file": "scatter-1.m4a",
   "cue": "scatter",
-  "seconds": 1.46,
+  "seconds": 1.23,
   "source": "https://freesound.org/s/538795/",
   "title": "old musket bang.wav",
   "author": "bruno.auzet",
   "licence": "CC0-1.0",
   "trim": [
-   0,
+   0.231,
    1.461
   ],
   "gainDb": 1.2,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.037,
+   0.087
+  ]
  },
  {
   "file": "scatter-2.m4a",
@@ -87,7 +91,8 @@
    2.04
   ],
   "gainDb": -10.2,
-  "battles": null
+  "battles": null,
+  "parked": "poor quality"
  },
  {
   "file": "scatter-3.m4a",
@@ -160,41 +165,49 @@
   "file": "gun-4.m4a",
   "cue": "gun",
   "equipment": "1860s cannon fired at a parade",
-  "seconds": 2.58,
+  "seconds": 1.44,
   "source": "https://freesound.org/s/368270/",
   "title": "CivilWarCannonFire_01.WAV",
   "author": "daveincamas",
   "licence": "CC-BY-4.0",
   "trim": [
-   0,
-   2.58
-  ],
-  "gainDb": 0.2,
-  "battles": null,
-  "units": [
-   "artillery"
-  ],
-  "encoder": "aac_at"
- },
- {
-  "file": "gun-5.m4a",
-  "cue": "gun",
-  "equipment": "1860s cannon fired at a parade, short",
-  "seconds": 1.07,
-  "source": "https://freesound.org/s/368269/",
-  "title": "CivilWarCannonFire_02.WAV",
-  "author": "daveincamas",
-  "licence": "CC-BY-4.0",
-  "trim": [
-   0,
-   1.07
+   0.522,
+   1.966
   ],
   "gainDb": 0.3,
   "battles": null,
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.037,
+   0.118
+  ]
+ },
+ {
+  "file": "gun-5.m4a",
+  "cue": "gun",
+  "equipment": "1860s cannon fired at a parade, short",
+  "seconds": 0.83,
+  "source": "https://freesound.org/s/368269/",
+  "title": "CivilWarCannonFire_02.WAV",
+  "author": "daveincamas",
+  "licence": "CC-BY-4.0",
+  "trim": [
+   0.105,
+   0.94
+  ],
+  "gainDb": 0.3,
+  "battles": null,
+  "units": [
+   "artillery"
+  ],
+  "encoder": "aac_at",
+  "fade": [
+   0.028,
+   0.05
+  ]
  },
  {
   "file": "gun-6.m4a",
@@ -222,21 +235,25 @@
   "cue": "gun",
   "equipment": "Cannon shot from a US government video",
   "standIn": true,
-  "seconds": 10,
+  "seconds": 9.77,
   "source": "https://freesound.org/s/187767/",
   "title": "Cannon Shot",
   "author": "qubodup",
   "licence": "CC0-1.0",
   "trim": [
-   0,
-   10
+   0.0,
+   9.773
   ],
   "gainDb": -0.5,
   "battles": null,
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.683
+  ]
  },
  {
   "file": "heavy-1.m4a",
@@ -257,7 +274,8 @@
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "rejected on review"
  },
  {
   "file": "heavy-2.m4a",
@@ -278,23 +296,24 @@
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "heavy-3.m4a",
   "cue": "heavy",
   "equipment": "Distant cannon fire",
   "standIn": true,
-  "seconds": 10,
+  "seconds": 9.19,
   "source": "https://freesound.org/s/675613/",
   "title": "S20-12 Distant cannon fire.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0,
-   10
+   0.0,
+   9.191
   ],
-  "gainDb": 0.5,
+  "gainDb": 0.3,
   "battles": null,
   "units": [
    "ship"

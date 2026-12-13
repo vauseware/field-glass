@@ -3,18 +3,22 @@
   "file": "bugle-1.m4a",
   "cue": "bugle",
   "equipment": "Army whistle, old",
-  "seconds": 1.66,
+  "seconds": 1.58,
   "source": "https://freesound.org/s/324539/",
   "title": "Whistle army old, one blast",
   "author": "deleted_user_2104797",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0.08,
    1.66
   ],
-  "gainDb": -5.8,
+  "gainDb": -6.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.02,
+   0.05
+  ]
  },
  {
   "file": "bugle-2.m4a",
@@ -55,34 +59,44 @@
   "cue": "field",
   "equipment": "Tank guns on a range, distant",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 8.95,
   "source": "https://freesound.org/s/184275/",
   "title": "Distant Tank Shots.flac",
   "author": "qubodup",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   8.945
   ],
-  "gainDb": -0.6,
-  "battles": null
+  "gainDb": -3.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.531
+  ]
  },
  {
   "file": "field-2.m4a",
   "cue": "field",
   "equipment": "Distant thunder, for far guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 5.78,
   "source": "https://freesound.org/s/581123/",
   "title": "Distant Thunder 2",
   "author": "Fission9",
   "licence": "CC0-1.0",
   "trim": [
-   0.58,
+   4.798,
    10.58
   ],
-  "gainDb": 8.6,
-  "battles": null
+  "gainDb": 11.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.312
+  ]
  },
  {
   "file": "gun-1.m4a",
@@ -98,8 +112,13 @@
    0.64,
    10.63
   ],
-  "gainDb": -0.3,
-  "battles": null
+  "gainDb": -3.2,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.791
+  ]
  },
  {
   "file": "gun-2.m4a",
@@ -117,25 +136,33 @@
   ],
   "gainDb": -2.8,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.624
+  ]
  },
  {
   "file": "gun-3.m4a",
   "cue": "gun",
   "equipment": "Artillery firing at the front, continuous gunfire with echo",
   "standIn": true,
-  "seconds": 7.99,
+  "seconds": 7.0,
   "source": "https://freesound.org/s/258205/",
   "title": "Tykit, tykistö ampuu, tykistöammunta / Artillery firing, cannons shooting at the front, echoing gunshots, mix",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.31,
-   8.296
+   7.311
   ],
   "gainDb": 11.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.549
+  ]
  },
  {
   "file": "gun-4.m4a",
@@ -154,7 +181,11 @@
   ],
   "gainDb": 8.9,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.4
+  ]
  },
  {
   "file": "gun-5.m4a",
@@ -173,7 +204,11 @@
   ],
   "gainDb": 9.3,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.486
+  ]
  },
  {
   "file": "heavy-1.m4a",
@@ -197,17 +232,22 @@
   "cue": "heavy",
   "equipment": "Distant explosion, source not named",
   "standIn": true,
-  "seconds": 4.01,
+  "seconds": 2.8,
   "source": "https://freesound.org/s/108640/",
   "title": "Distant explosion.wav",
   "author": "juskiddink",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   4.01
+   2.798
   ],
-  "gainDb": -0.6,
-  "battles": null
+  "gainDb": -2.9,
+  "battles": null,
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   1.202
+  ]
  },
  {
   "file": "heavy-3.m4a",
@@ -241,7 +281,11 @@
   ],
   "gainDb": 8.9,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   1.024
+  ]
  },
  {
   "file": "heavy-5.m4a",
@@ -258,25 +302,33 @@
   ],
   "gainDb": 4.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   1.198
+  ]
  },
  {
   "file": "mg-1.m4a",
   "cue": "mg",
   "equipment": "Russian Maxim M1910, for the Vickers and MG 08 family",
   "standIn": true,
-  "seconds": 6.86,
+  "seconds": 6.31,
   "source": "https://freesound.org/s/160773/",
   "title": "Maxim Russian machinegun",
   "author": "poissonmort",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   0.549,
    6.856
   ],
-  "gainDb": -3.4,
+  "gainDb": -3.6,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.395
+  ]
  },
  {
   "file": "mg-2.m4a",
@@ -284,18 +336,22 @@
   "kit": "de",
   "equipment": "Russian Maxim machine gun at about 200 m",
   "standIn": true,
-  "seconds": 8.0,
+  "seconds": 6.61,
   "source": "https://freesound.org/s/160771/",
   "title": "Maxim Russian machinegun distant",
   "author": "poissonmort",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   7.995
+   6.612
   ],
   "gainDb": -1.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.547
+  ]
  },
  {
   "file": "mg-3.m4a",
@@ -303,18 +359,22 @@
   "kit": "de",
   "equipment": "Russian Maxim, sustained fire with echo; last bursts further away",
   "standIn": true,
-  "seconds": 4.0,
+  "seconds": 2.86,
   "source": "https://freesound.org/s/255269/",
   "title": "Konekivääri, sarjatuli, ampuminen / A machine gun with an accelerator, Russian Maxim, shooting, sustained fire, variable distances",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.49,
-   4.488
+   3.352
   ],
-  "gainDb": -3.2,
+  "gainDb": -4.2,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.401
+  ]
  },
  {
   "file": "mg-4.m4a",
@@ -501,7 +561,11 @@
   "battles": null,
   "aircraft": "Breguet 14",
   "kind": "drone",
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.738,
+   1.999
+  ]
  },
  {
   "file": "air-2.m4a",
@@ -521,7 +585,11 @@
   "battles": null,
   "aircraft": "DH-9",
   "kind": "drone",
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.521,
+   2.288
+  ]
  },
  {
   "file": "air-3.m4a",
@@ -585,7 +653,11 @@
   "aircraft": "Breguet 14",
   "kind": "pass",
   "peak": 25.5,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.765,
+   2.03
+  ]
  },
  {
   "file": "air-6.m4a",
@@ -614,18 +686,22 @@
   "kit": "uk",
   "equipment": "Russian Maxim machine gun firing bursts, with echo: stand-in for the Vickers (a Maxim derivative)",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 3.31,
   "source": "https://freesound.org/s/255268/",
   "title": "Konekivääri, sarjatuli, ampuminen / A machine gun with an accelerator, Russian Maxim, shooting, sustained fire",
   "author": "YleArkisto",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   10.0
+   3.307
   ],
-  "gainDb": 2.2,
+  "gainDb": 2.1,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.457
+  ]
  },
  {
   "file": "mg-7.m4a",
@@ -644,7 +720,8 @@
   ],
   "gainDb": 1.7,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "mg-8.m4a",
@@ -663,7 +740,8 @@
   ],
   "gainDb": 1.1,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "volley-8.m4a",
@@ -671,16 +749,16 @@
   "kit": "de",
   "equipment": "Re-enactors' gun salute with blanks from early-20th-century rifles, revolvers and machine guns",
   "standIn": true,
-  "seconds": 6.5,
+  "seconds": 2.9,
   "source": "https://freesound.org/s/802672/",
   "title": "A gun salute with blank cartridges from rifles, revolvers and machine guns from the early 20th century during a historical reenactment.",
   "author": "Walking.With.Microphones",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   6.5
+   2.897
   ],
-  "gainDb": 0.8,
+  "gainDb": -1.8,
   "battles": null,
   "encoder": "aac_at"
  },
@@ -728,18 +806,22 @@
   "kit": "fr",
   "equipment": "Tikka M65 bolt-action rifle shot at 100 m: stand-in for the Lebel",
   "standIn": true,
-  "seconds": 7.71,
+  "seconds": 1.86,
   "source": "https://freesound.org/s/399066/",
   "title": "Tikka M65_1.wav",
   "author": "fastson",
   "licence": "CC-BY-3.0",
   "trim": [
-   0.0,
-   7.71
+   0.821,
+   2.684
   ],
   "gainDb": -1.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.271
+  ]
  },
  {
   "file": "volley-12.m4a",
@@ -747,18 +829,22 @@
   "kit": "fr",
   "equipment": "Tikka M65 bolt-action rifle shot, second: stand-in for the Lebel",
   "standIn": true,
-  "seconds": 4.04,
+  "seconds": 1.68,
   "source": "https://freesound.org/s/399065/",
   "title": "Tikka M65_2.wav",
   "author": "fastson",
   "licence": "CC-BY-3.0",
   "trim": [
    0.2,
-   4.24
+   1.877
   ],
   "gainDb": 0.6,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.182
+  ]
  },
  {
   "file": "volley-13.m4a",
@@ -784,18 +870,22 @@
   "cue": "field",
   "equipment": "Twenty-six distant explosions, muffled booms and rumbles with echo, for far guns",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.57,
   "source": "https://freesound.org/s/438693/",
   "title": "G43-14-25 Distant Explosions.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   9.571
   ],
-  "gainDb": 0.7,
+  "gainDb": 0.9,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.437
+  ]
  },
  {
   "file": "field-4.m4a",
@@ -884,21 +974,25 @@
   "kit": "fr",
   "equipment": "Very large gun fires twice: stand-in for the French 75",
   "standIn": true,
-  "seconds": 9.64,
+  "seconds": 7.23,
   "source": "https://freesound.org/s/486032/",
   "title": "R12-38-Large Artillery Gun.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   9.64
+   1.175,
+   8.404
   ],
-  "gainDb": 0.7,
+  "gainDb": -0.7,
   "battles": null,
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.669
+  ]
  },
  {
   "file": "gun-10.m4a",
@@ -950,18 +1044,22 @@
   "kit": "fr",
   "equipment": "Thai army exercise on a range: machine guns and rifles at a distance, for WW1 machine-gun fire",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 5.77,
   "source": "https://freesound.org/s/345169/",
   "title": "20140130 - Thai military excercise.wav",
   "author": "LG",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
-   10.0
+   0.822,
+   6.592
   ],
   "gainDb": -1.7,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.117
+  ]
  },
  {
   "file": "mg-10.m4a",
@@ -980,7 +1078,8 @@
   ],
   "gainDb": 0.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "mg-11.m4a",
@@ -1235,18 +1334,22 @@
   "kit": "fr",
   "equipment": "WW2 re-enactment battle heard from inside a wood, rifles and machine guns, for massed WW1 rifle fire",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.31,
   "source": "https://freesound.org/s/170478/",
   "title": "Distant WW2 Gunfire Kent.wav",
   "author": "Cheeseheadburger",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   10.0
+   9.307
   ],
   "gainDb": 0.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.197
+  ]
  },
  {
   "file": "volley-17.m4a",
@@ -1273,18 +1376,22 @@
   "kit": "fr",
   "equipment": "Rifles and machine guns at a training camp, heard from a distance, for distant WW1 fire",
   "standIn": true,
-  "seconds": 2.95,
+  "seconds": 1.62,
   "source": "https://freesound.org/s/855242/",
   "title": "Distant Gunfire 1",
   "author": "qubodup",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   2.95
+   0.977,
+   2.602
   ],
   "gainDb": 0.6,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.143
+  ]
  },
  {
   "file": "volley-19.m4a",
@@ -1311,18 +1418,22 @@
   "kit": "uk",
   "equipment": "High-powered rifle shot in the woods from long range: stand-in for the Lee-Enfield",
   "standIn": true,
-  "seconds": 2.84,
+  "seconds": 1.81,
   "source": "https://freesound.org/s/52284/",
   "title": "gun shot.aif",
   "author": "trip2000",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   2.84
+   1.815
   ],
   "gainDb": 0.1,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.219
+  ]
  },
  {
   "file": "volley-21.m4a",

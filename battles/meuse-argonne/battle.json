@@ -44867,8 +44867,7 @@
    "cues": [
     {
      "at": "fired on from both flanks",
-     "sound": "machine guns firing into a column from both flanks, in the dark",
-     "take": "great-war/mg-8.m4a"
+     "sound": "machine guns firing into a column from both flanks, in the dark"
     },
     {
      "at": "from the west",

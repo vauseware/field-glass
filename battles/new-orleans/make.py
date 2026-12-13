@@ -618,7 +618,7 @@ CUES = {
         cue("marched at five", D(23, "17:15"), "marines", "column"),
         cue("reached de la Ronde's", arr("coffee", D(23, "17:00"), "line"), "coffee", "line", sound="Coffee's mounted gunmen riding in", take="common/hooves-4"),
         cue("schooner Carolina", D(23, "17:50"), "carolina", "column")],
-    "The Carolina": [cue("opened upon the British camp", D(23, "19:30"), "carolina", "firing", sound="the Carolina's broadside from the river", take="heavy-1")],
+    "The Carolina": [cue("opened upon the British camp", D(23, "19:30"), "carolina", "firing", sound="the Carolina's broadside from the river", take=None)],
     "The night attack": [
         cue("marines went in", arr("marines", D(23, "19:55"), "firing"), "marines", "firing", sound="the marines' musketry along the levee", take="common/volley-4"),
         cue("Seventh and Forty-fourth", arr("us7", D(23, "19:50"), "firing"), "us7", "firing"),
@@ -632,7 +632,7 @@ CUES = {
     "The Carolina burned": [cue("opened upon the Carolina", D(27, "07:00"), "carolina", "retreat", sound="a shore battery firing hot shot", take="gun-4")],
     "The reconnaissance in force": [
         cue("came on in two columns", D(28, "08:30"), "r93", "column"),
-        cue("Louisiana fired upwards", D(28, "08:50"), "louisiana", "firing", sound="the Louisiana's guns from the river", take="heavy-2"),
+        cue("Louisiana fired upwards", D(28, "08:50"), "louisiana", "firing", sound="the Louisiana's guns from the river", take=None),
         cue("batteries upon the line", sound="the guns of the line", take="gun-5"),
         cue("broke the river column", D(28, "09:13"), "r93", "retreat"),
         cue("called the attack off", D(28, "09:34"), "r95", "column")],
@@ -646,7 +646,7 @@ CUES = {
     "Over the river": [cue("were over", D(8, "05:30"), "r85", "column")],
     "The rocket": [
         cue("signal rocket", sound="a Congreve rocket going up"),
-        cue("British guns opened", D(8, "06:20"), "brC", "firing", sound="the British guns opening", take="heavy-1"),
+        cue("British guns opened", D(8, "06:20"), "brC", "firing", sound="the British guns opening", take=None),
         cue("were fetched", D(8, "06:22"), "r44", "column"),
         cue("column was already moving", D(8, "06:22:30"), "r21", "charge")],
     "The redoubt": [
@@ -666,7 +666,7 @@ CUES = {
         cue("come up the bank", t_hit, "r85", "firing", sound="the 85th's musketry against Morgan's line", take="common/volley-7"),
         cue("turned Arnaud's picket", plus(t_hit, BREAK["arnaud"]), "arnaud", "rout"),
         cue("then Davis's Kentuckians", plus(t_hit, BREAK["davis"]), "davis", "rout"),
-        cue("Morgan's line broke", plus(t_hit, BREAK["morgan"]), "morgan", "rout", sound="scattered shots as the militia break", take="scatter-2"),
+        cue("Morgan's line broke", plus(t_hit, BREAK["morgan"]), "morgan", "rout", sound="scattered shots as the militia break", take=None),
         cue("and withdrew", plus(t_hit, 12), "patterson", "retreat")],
     "Half past eight": [cue("had stopped", D(8, "08:30"), "carroll", "line")],
     "Gubbins recalled": [cue("rocket from Gubbins", sound="a signal rocket across the river, far off"), cue("ordered Gubbins back", D(8, "10:30"), "r85", "column")],

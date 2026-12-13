@@ -4137,8 +4137,7 @@
      "t": "1775-06-17 04:05",
      "unit": "lively",
      "state": "firing",
-     "sound": "a ship's broadside across the water",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "a ship's broadside across the water"
     }
    ]
   },
@@ -4232,8 +4231,7 @@
     {
      "at": "under the fire of the ships",
      "unit": "glasgow",
-     "sound": "ships' guns and floating batteries raking the Neck",
-     "take": "flintlock/heavy-2.m4a"
+     "sound": "ships' guns and floating batteries raking the Neck"
     },
     {
      "at": "placed his left",
@@ -4466,8 +4464,7 @@
      "t": "1775-06-17 16:43",
      "unit": "marines1",
      "state": "charge",
-     "sound": "a musket shot at the parapet",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a musket shot at the parapet"
     },
     {
      "at": "Prescott ordered the retreat",
@@ -4517,8 +4514,7 @@
     {
      "at": "under the fire of the ships",
      "unit": "glasgow",
-     "sound": "the ships' guns firing on the Neck",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "the ships' guns firing on the Neck"
     },
     {
      "at": "took Bunker Hill",

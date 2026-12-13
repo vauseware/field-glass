@@ -221,12 +221,12 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The march from Cambridge": [cue("over Charlestown Neck", D("21:12", 16), "prescott", "column"), cue("disputed for an hour", D("21:20", 16), "prescott", "column")],
-    "The Lively opens fire": [cue("opened fire", D("04:05"), "lively", "firing", sound="a ship's broadside across the water", take="flintlock/heavy-1.m4a")],
+    "The Lively opens fire": [cue("opened fire", D("04:05"), "lively", "firing", sound="a ship's broadside across the water", take=None)],
     "The breastwork": [cue("ran a breastwork", D("09:07"), "bridge", "line")],
     "The landing": [cue("landed unopposed", D("12:52"), "gren", "column")],
     "The rail fence": [cue("took post", D("13:10"), "knowlton", "line")],
     "The Neck under fire": [cue("crossed the Neck", D("14:24"), "stark", "column"),
-                            cue("under the fire of the ships", unit="glasgow", sound="ships' guns and floating batteries raking the Neck", take="flintlock/heavy-2.m4a"),
+                            cue("under the fire of the ships", unit="glasgow", sound="ships' guns and floating batteries raking the Neck", take=None),
                             cue("placed his left", D("14:47"), "beach", "line")],
     "The second wave": [cue("returned with the Forty-seventh", D("15:00"), "r47", "column"), cue("the First Marines", D("15:03"), "marines1", "column")],
     "Charlestown burns": [cue("had the town fired", D("15:27"), "copps", "firing", sound="carcasses and shells from Copp's Hill, far off", take="flintlock/heavy-3.m4a")],
@@ -242,11 +242,11 @@ CUES = {
                  cue("came at the redoubt", D("16:35"), "r52", "column")],
     "The redoubt stormed": [cue("last cartridges were fired", unit="prescott", sound="the last scattered shots from the redoubt", take="flintlock/scatter-3.m4a"),
                             cue("Pigot climbed in", D("16:42"), "r38", "line"),
-                            cue("Pitcairn was shot", D("16:43"), "marines1", "charge", sound="a musket shot at the parapet", take="flintlock/scatter-2.m4a"),
+                            cue("Pitcairn was shot", D("16:43"), "marines1", "charge", sound="a musket shot at the parapet", take=None),
                             cue("Prescott ordered the retreat", D("16:46"), "prescott", "retreat")],
     "The fence holds": [cue("withdrew in order", D("16:52"), "knowlton", "retreat")],
     "Over the Neck": [cue("crossed the Neck", D("17:15"), "prescott", "column"),
-                      cue("under the fire of the ships", unit="glasgow", sound="the ships' guns firing on the Neck", take="flintlock/heavy-1.m4a"),
+                      cue("under the fire of the ships", unit="glasgow", sound="the ships' guns firing on the Neck", take=None),
                       cue("took Bunker Hill", D("17:18"), "gren", "line")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)

@@ -404,7 +404,7 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
 P, C = "percussion/", "common/"
 CUES = {
     "Christmas 1864": [cue("A powder ship blown up", sound="a powder ship blowing up off the fort, far out at sea", take=C + "blast-5.m4a")],
-    "The fleet returns": [cue("opened fire again", "13 07:40", "ironsides", "firing", sound="the fleet's heavy guns opening on the fort", take=P + "heavy-1.m4a")],
+    "The fleet returns": [cue("opened fire again", "13 07:40", "ironsides", "firing", sound="the fleet's heavy guns opening on the fort", take=None)],
     "The landing": [cue("The fleet fired all day", unit="brooklyn", sound="the fleet's guns, steady and distant", take=P + "heavy-2.m4a"),
                     cue("seven hundred more came in", "13 10:12", "reinf", "column")],
     "South toward the fort": [cue("Terry moved south", "13 17:01", "paine2", "column"), cue("held it, facing Hoke", "13 18:07", "paine3", "line")],
@@ -422,7 +422,7 @@ CUES = {
     "Bell": [cue("Bell was shot crossing it", "15 15:55", "in13", "charge", sound="a shot at the causeway", take=P + "scatter-1.m4a"),
              cue("Whiting led a counterattack", "15 16:00", "salient", "charge"), cue("fell wounded", "15 16:04", "salient", "firing"),
              cue("More than four thousand", "15 16:08", "ny169", "firing")],
-    "Traverse by traverse": [cue("The ironclads shelled the face", unit="ironsides", sound="the ironclads' shells on the land face", take=P + "heavy-1.m4a"),
+    "Traverse by traverse": [cue("The ironclads shelled the face", unit="ironsides", sound="the ironclads' shells on the land face", take=None),
                              cue("fell back toward the bastion", "15 16:44", "reilly", "retreat"), cue("seven traverses were held", "15 16:45", "ny117", "firing")],
     "Sunset": [cue("the fight went on", unit="ny142", sound="rifle-muskets among the traverses in the dark", take=None)],
     "Abbott": [cue("came in through the river gate", "15 18:05", "ct7", "column")],

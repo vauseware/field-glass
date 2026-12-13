@@ -4991,8 +4991,7 @@
     },
     {
      "at": "under a rolling barrage",
-     "sound": "the ships' guns firing the rolling barrage",
-     "take": "ww2/heavy-12.m4a"
+     "sound": "the ships' guns firing the rolling barrage"
     }
    ]
   },
@@ -5045,8 +5044,7 @@
     {
      "at": "The garrisons fire from their caves",
      "t": "1945-02-19 10:13",
-     "sound": "Japanese machine guns firing from the caves",
-     "take": "ww2/mg-9.m4a"
+     "sound": "Japanese machine guns firing from the caves"
     }
    ]
   },
@@ -5229,8 +5227,7 @@
      "t": "1945-02-19 23:16",
      "unit": "b128",
      "state": "firing",
-     "sound": "Marine rifles and a machine gun at the water's edge",
-     "take": "ww2/volley-22.m4a"
+     "sound": "Marine rifles and a machine gun at the water's edge"
     }
    ]
   },

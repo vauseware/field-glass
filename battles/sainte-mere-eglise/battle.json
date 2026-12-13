@@ -10532,8 +10532,7 @@
     {
      "at": "jumps on Drop Zone O",
      "t": "1944-06-06 01:46",
-     "sound": "the 505th's C-47s low over the zone",
-     "take": "ww2/transport-16.m4a"
+     "sound": "the 505th's C-47s low over the zone"
     }
    ]
   },
@@ -10964,8 +10963,7 @@
     {
      "at": "Gliders bring in",
      "t": "1944-06-07 07:02",
-     "sound": "C-47s towing Wacos over the landing zone",
-     "take": "ww2/transport-16.m4a"
+     "sound": "C-47s towing Wacos over the landing zone"
     },
     {
      "at": "resumed their attack",
@@ -10999,8 +10997,7 @@
      "t": "1944-06-07 09:10:30",
      "unit": "pz100",
      "state": "firing",
-     "sound": "the leading tank hit on the causeway",
-     "take": "common/blast-9.m4a"
+     "sound": "the leading tank hit on the causeway"
     },
     {
      "at": "The fight stops",
@@ -11072,8 +11069,7 @@
      "t": "1944-06-07 14:30",
      "unit": "v2",
      "state": "line",
-     "sound": "paratroopers' rifles and machine guns beside the tanks",
-     "take": "ww2/volley-22.m4a"
+     "sound": "paratroopers' rifles and machine guns beside the tanks"
     },
     {
      "at": "breaks and pulls out in disorder",

@@ -5369,8 +5369,7 @@
     },
     {
      "at": "was shot",
-     "sound": "a single musket shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a single musket shot"
     }
    ]
   },
@@ -5388,8 +5387,7 @@
     {
      "at": "The British fired",
      "unit": "bat4",
-     "sound": "British guns firing from the works, far off",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "British guns firing from the works, far off"
     },
     {
      "at": "unhorsed Tarleton",
@@ -5433,8 +5431,7 @@
     {
      "at": "drew the British fire",
      "unit": "fusiliers",
-     "sound": "British guns answering, far off",
-     "take": "flintlock/heavy-2.m4a"
+     "sound": "British guns answering, far off"
     }
    ]
   },
@@ -5553,8 +5550,7 @@
    "cues": [
     {
      "at": "six shells rose",
-     "sound": "six shells fired together from the batteries: the signal",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "six shells fired together from the batteries: the signal"
     },
     {
      "at": "Hamilton's men went through",
@@ -5704,8 +5700,7 @@
     {
      "at": "A hundred allied pieces",
      "unit": "gfb",
-     "sound": "a heavy cannonade, a hundred guns",
-     "take": "flintlock/heavy-2.m4a"
+     "sound": "a heavy cannonade, a hundred guns"
     },
     {
      "at": "beat a parley",

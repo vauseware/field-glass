@@ -355,7 +355,7 @@ CUES = {
     "Hand's delaying action": [cue("skirmished", "2 11:02", "hand", "skirmish", sound="scattered rifle shots at Five Mile Run", take=F + "scatter-3.m4a"),
                                cue("ambushed the van", "2 11:50", "hand", "skirmish", sound="rifle fire from the wooded bank at close range", take="common/volley-7.m4a"),
                                cue("Stockton Hollow", "2 14:30", "hand", "skirmish")],
-    "Into Trenton": [cue("firing from the houses", "2 16:05", "hand", "skirmish", sound="musket shots from the houses", take=F + "scatter-2.m4a"),
+    "Into Trenton": [cue("firing from the houses", "2 16:05", "hand", "skirmish", sound="musket shots from the houses", take=None),
                      cue("rear guard filed", "2 16:20", "hand", "retreat"), cue("British reached", "2 16:30", "van", "firing")],
     "The bridge": [cue("Hessian grenadiers in column", "2 17:10", "hessgren", "charge"), cue("solid British column", "2 17:24", "britgren", "charge"),
                    cue("met with canister", "2 17:28", "greeneguns", "firing", sound="canister from the guns on Mill Hill", take=F + "gun-6.m4a"),

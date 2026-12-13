@@ -6,50 +6,62 @@
  {
   "file": "gun-1.m4a",
   "cue": "gun",
-  "seconds": 2.82,
+  "seconds": 2.31,
   "source": "https://freesound.org/s/162626/",
   "title": "CW_Cannon_Single1.wav",
   "author": "richardemoore",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
-   2.822
+   0.078,
+   2.39
   ],
   "gainDb": 2.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.17
+  ]
  },
  {
   "file": "gun-2.m4a",
   "cue": "gun",
-  "seconds": 4.15,
+  "seconds": 3.91,
   "source": "https://freesound.org/s/351963/",
   "title": "CannonFireFromAlamance.wav",
   "author": "CLaforet",
   "licence": "CC-BY-4.0",
   "trim": [
-   1.928,
-   6.076
+   1.932,
+   5.844
   ],
   "gainDb": -5.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.384
+  ]
  },
  {
   "file": "gun-3.m4a",
   "cue": "gun",
-  "seconds": 1.51,
+  "seconds": 1.28,
   "source": "https://freesound.org/s/125348/",
   "title": "civl war canon fire.wav",
   "author": "adeluc4",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0.229,
    1.507
   ],
-  "gainDb": -4.0,
+  "gainDb": -4.2,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.024,
+   0.208
+  ]
  },
  {
   "cue": "gun",
@@ -62,18 +74,22 @@
  {
   "file": "scatter-1.m4a",
   "cue": "scatter",
-  "seconds": 1.49,
+  "seconds": 0.92,
   "source": "https://freesound.org/s/538795/",
   "title": "old musket bang.wav",
   "author": "bruno.auzet",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
-   1.487
+   0.266,
+   1.186
   ],
-  "gainDb": 1.2,
+  "gainDb": 0.9,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.025,
+   0.228
+  ]
  },
  {
   "file": "scatter-2.m4a",
@@ -104,7 +120,11 @@
   ],
   "gainDb": -0.7,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.329
+  ]
  },
  {
   "cue": "scatter",
@@ -162,16 +182,16 @@
   "file": "gun-4.m4a",
   "cue": "gun",
   "equipment": "1860s cannon fired at a parade",
-  "seconds": 2.58,
+  "seconds": 2.09,
   "source": "https://freesound.org/s/368270/",
   "title": "CivilWarCannonFire_01.WAV",
   "author": "daveincamas",
   "licence": "CC-BY-4.0",
   "trim": [
-   0.0,
+   0.492,
    2.58
   ],
-  "gainDb": 0.2,
+  "gainDb": 0.3,
   "battles": null,
   "units": [
    "artillery"
@@ -217,7 +237,11 @@
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.6
+  ]
  },
  {
   "file": "gun-7.m4a",
@@ -238,7 +262,11 @@
   "units": [
    "artillery"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.692
+  ]
  },
  {
   "file": "heavy-1.m4a",
@@ -259,20 +287,21 @@
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "background noise"
  },
  {
   "file": "heavy-2.m4a",
   "cue": "heavy",
   "equipment": "Big cannon with reverb",
   "standIn": true,
-  "seconds": 4.76,
+  "seconds": 4.56,
   "source": "https://freesound.org/s/675608/",
   "title": "S20-06 Big cannon with reverb.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   0.196,
    4.76
   ],
   "gainDb": 0.5,
@@ -280,28 +309,36 @@
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.536
+  ]
  },
  {
   "file": "heavy-3.m4a",
   "cue": "heavy",
   "equipment": "Distant cannon fire",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 9.19,
   "source": "https://freesound.org/s/675613/",
   "title": "S20-12 Distant cannon fire.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    0.0,
-   10.0
+   9.193
   ],
-  "gainDb": 0.5,
+  "gainDb": 0.3,
   "battles": null,
   "units": [
    "ship"
   ],
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.527
+  ]
  },
  {
   "file": "volley-4.m4a",

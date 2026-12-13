@@ -17656,8 +17656,7 @@
      "t": "02:20",
      "unit": "h38",
      "state": "firing",
-     "sound": "rifles and machine guns on the boats",
-     "take": "great-war/mg-7.m4a"
+     "sound": "rifles and machine guns on the boats"
     }
    ]
   },

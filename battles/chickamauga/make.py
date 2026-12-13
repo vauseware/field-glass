@@ -1295,7 +1295,7 @@ CUES = {
     "Kershaw against Snodgrass Hill": [cue("Kershaw charged across", B("13:08"), "kershaw", "charge"),
                                        cue("went three times up the slope", B("13:16"), "kershaw", "charge", sound="volleys from the crest down the slope", take="common/volley-7"),
                                        cue("pinned below the crest", B("13:30"), "kershaw", "firing")],
-    "Steedman on the ridge": [cue("heard the guns", sound="the battle's guns heard from miles off", take="heavy-1"),
+    "Steedman on the ridge": [cue("heard the guns", sound="the battle's guns heard from miles off", take=None),
                               cue("attacked the west end", B("13:57"), "fulton", "charge"),
                               cue("Fulton gained the crest", B("14:00"), "fulton", "firing", sound="musketry on the crest", take="common/volley-5"),
                               cue("came over the top", B("14:05"), "whitaker", "charge", sound="Steedman's brigades firing as they come over the top", take=None)],

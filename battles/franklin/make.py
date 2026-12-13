@@ -657,7 +657,7 @@ CUES = {
                                       cue("Reilly's second line", A("16:33:40"), "reilly2", "charge"),
                                       cue("hand to hand", unit="opdycke", sound="hand-to-hand fighting at the works: shots, shouts and clubbed muskets"),
                                       cue("Every Confederate inside", A("16:36"), "gordon", "retreat")],
-    "The hedge and the railroad cut": [cue("the guns on the knoll", A("16:46"), "canby", "firing", sound="guns on two sides crossing their fire", take="heavy-1"),
+    "The hedge and the railroad cut": [cue("the guns on the knoll", A("16:46"), "canby", "firing", sound="guns on two sides crossing their fire", take=None),
                                        cue("John Adams rode at the works", A("16:47"), "adams", "charge")],
     "Bate on the Carter's Creek pike": [cue("struck about five", A("17:02"), "hrjackson", "firing", sound="a division's volleys at the works", take="common/volley-5"),
                                         cue("His left stopped", A("17:04"), "bullock", "firing"),

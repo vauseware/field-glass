@@ -566,8 +566,8 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The crossing": [cue("pushed off", "04:00", "vrm", "column"),
-                     cue("fired upon the village", "04:02", "gray", "firing", sound="Fort Gray's two eighteen-pounders", take="flintlock/heavy-1.m4a"),
-                     cue("fired upon the boats", "04:04", "redan_gun", "firing", sound="the redan's eighteen-pounder and Vrooman's guns", take="flintlock/heavy-2.m4a"),
+                     cue("fired upon the village", "04:02", "gray", "firing", sound="Fort Gray's two eighteen-pounders", take=None),
+                     cue("fired upon the boats", "04:04", "redan_gun", "firing", sound="the redan's eighteen-pounder and Vrooman's guns", take=None),
                      cue("went back", "04:10", "chrystie", "column")],
     "The landing": [cue("opened upon it", "05:00", "gren49", "firing", sound="the grenadiers' musketry", take="common/volley-5.m4a"),
                     cue("was hit six times", "05:02", "vrm", "firing")],
@@ -575,7 +575,7 @@ CUES = {
     "The point of the rock": [cue("came in behind the redan", "07:02", "wool", "charge"), cue("which they took", "07:05", "wool", "line"),
                               cue("Brock and the gunners went down", "07:07", "redan_gun", "retreat")],
     "Take breath, boys": [cue("he gathered part of the light company", "07:32", "brock49", "column"), cue("led fewer than fifty men", "07:37", "brock49", "charge"),
-                          cue("He was hit in the wrist", "07:40", "brock49", "charge", sound="a rifle shot", take="flintlock/scatter-2.m4a"),
+                          cue("He was hit in the wrist", "07:40", "brock49", "charge", sound="a rifle shot", take=None),
                           cue("he fell at the foot of the heights", "07:42", "brock49", "retreat"), cue("were beaten and taken", "07:46", "fenwick", "surrender")],
     "Macdonell's charge": [cue("tried the slope a second time", "08:35", "brock49", "charge"),
                            cue("was shot", "08:40", "york3", "charge", sound="a shot", take="flintlock/scatter-1.m4a"),

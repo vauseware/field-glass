@@ -3936,8 +3936,7 @@
      "t": "14:12",
      "unit": "bean",
      "state": "firing",
-     "sound": "rifle shots at men in the water",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "rifle shots at men in the water"
     },
     {
      "at": "Hammond's rangers fired",

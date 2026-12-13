@@ -5880,16 +5880,14 @@
      "t": "04:02",
      "unit": "gray",
      "state": "firing",
-     "sound": "Fort Gray's two eighteen-pounders",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "Fort Gray's two eighteen-pounders"
     },
     {
      "at": "fired upon the boats",
      "t": "04:04",
      "unit": "redan_gun",
      "state": "firing",
-     "sound": "the redan's eighteen-pounder and Vrooman's guns",
-     "take": "flintlock/heavy-2.m4a"
+     "sound": "the redan's eighteen-pounder and Vrooman's guns"
     },
     {
      "at": "went back",
@@ -6018,8 +6016,7 @@
      "t": "07:40",
      "unit": "brock49",
      "state": "charge",
-     "sound": "a rifle shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a rifle shot"
     },
     {
      "at": "he fell at the foot of the heights",

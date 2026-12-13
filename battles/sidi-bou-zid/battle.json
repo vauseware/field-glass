@@ -4422,8 +4422,7 @@
     },
     {
      "at": "start south-west",
-     "sound": "the howitzers' tractors on the road",
-     "take": "ww2/wheels-2.m4a"
+     "sound": "the howitzers' tractors on the road"
     }
    ],
    "when": "11:00 AM"

@@ -494,7 +494,7 @@ CUES = {
                               cue("the attack stops", D(21, "22:00"), "pz7", "retreat"), cue("draw back twelve hundred yards", D(21, "22:05"), "pz7", "retreat")],
     "Irwin's guns": [cue("go in along the road", D(22, "03:15"), "irwin105", "column"), cue("forty-eight guns", D(22, "03:30"), "irwin105", "line"),
                      cue("answer the German shelling", sound="the 9th Division's 155s and 105s firing", take="gun-6"),
-                     cue("flies a hundred and fourteen sorties", sound="P-40s overhead in low cloud", take="air-34")],
+                     cue("flies a hundred and fourteen sorties", sound="P-40s overhead in low cloud", take=None)],
     "Bou Chebka": [cue("strikes the Americans", D(22, "07:05"), "menton1", "firing", sound="MG 42s opening on the American line", take="mg-6"),
                    cue("Field Artillery", D(22, "07:12"), "fa33", "firing", sound="105 mm howitzers firing", take="gun-24"),
                    cue("is cut off", D(22, "07:20"), "fa33", "line")],

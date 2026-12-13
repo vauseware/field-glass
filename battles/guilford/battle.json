@@ -2748,8 +2748,7 @@
     },
     {
      "at": "guns dueled",
-     "sound": "the guns dueling, far off",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "the guns dueling, far off"
     },
     {
      "at": "Leslie upon the right",
@@ -2870,8 +2869,7 @@
     },
     {
      "at": "horse shot under him",
-     "sound": "a musket shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a musket shot"
     }
    ]
   },

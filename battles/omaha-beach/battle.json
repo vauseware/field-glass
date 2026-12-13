@@ -127465,8 +127465,7 @@
      "t": "05:50:15",
      "unit": "dd_frankford",
      "state": "firing",
-     "sound": "the fleet's heavy guns firing",
-     "take": "ww2/heavy-12.m4a"
+     "sound": "the fleet's heavy guns firing"
     },
     {
      "at": "Liberators come over",
@@ -127931,8 +127930,7 @@
      "t": "12:40",
      "unit": "g16",
      "state": "firing",
-     "sound": "G Company's rifles and machine guns in the village",
-     "take": "ww2/volley-22.m4a"
+     "sound": "G Company's rifles and machine guns in the village"
     },
     {
      "at": "come up in the early afternoon",
