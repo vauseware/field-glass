@@ -1250,3 +1250,53 @@ export function validate(b, terrain, band = null) {
   }
   return p;
 }
+
+// ---------- the unit card's place (ADR-0041) ----------
+
+// The ring round a unit's body on screen: a circle on the body's middle, wide enough to take in its corners. `s` is the
+// body as app.js draws it: the middle of its front edge (x, y), its width w and depth h, and its heading a; its front
+// edge is at y = -2 in its own frame and its ranks run back to y = h + 1.
+export function ringOf(s) {
+  const mid = (s.h - 1) / 2, c = Math.cos(s.a), n = Math.sin(s.a);
+  return { x: s.x - n * mid, y: s.y + c * mid, r: Math.max(18, Math.hypot(s.w / 2, (s.h + 3) / 2) + 8) };
+}
+
+// The eight places the card may stand round its unit, east first and on round the compass.
+export const CARD_SIDES = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]].map(([x, y]) => { const d = Math.hypot(x, y); return [x / d, y / d]; });
+export const CARD_LEAD = [44, 120, 220, 340];
+export const CARD_SLIDE = [0, -0.25, 0.25, -0.4, 0.4]; // how far, in card widths or heights, a card beside or above its unit may slide along that side to clear something // px of leader line between the ring and the card, before the card is pushed to fit: near first, farther out to clear a crowd
+
+// Where the card stands beside its unit. `ring` is the unit's ring on screen ({x, y, r}), `size` the card's [w, h],
+// `room` the rect it must keep inside ({l, t, r, b}), `avoid` the rects it should keep off, each {l, t, r, b, w} with
+// w what a pixel of cover costs, and `prev` the side it stood on last frame, or null. Each of the eight sides, at each
+// of the CARD_LEAD distances, puts the card's near corner or edge that far past the ring, slid along that side by each
+// of the CARD_SLIDE amounts when the side is straight, then pushes it inside the room. A side scores what it covers
+// (the ring, its arcs and glow at 40 a pixel, so the unit is never covered while another side is free), how far it was pushed or slid and how long
+// its leader runs (dearer the longer it runs, so a far spot wins only to clear a crowd); a slight lean to the east and the south keeps the choice steady between equal sides, and the side
+// already in use wins unless another is clearly better, so the card does not hop as units move. Returns the card's top
+// left corner, its side, and the leader: from the ring's edge to the nearest point of the card.
+export function cardSpot(ring, size, room, avoid = [], prev = null) {
+  const [w, h] = size, fit = (v, lo, hi) => (hi < lo ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
+  const cover = (x, y, q) => Math.max(0, Math.min(x + w, q.r) - Math.max(x, q.l)) * Math.max(0, Math.min(y + h, q.b) - Math.max(y, q.t));
+  const out = ring.r + 16, me = { l: ring.x - out, t: ring.y - out, r: ring.x + out, b: ring.y + out, w: 40 }; // the ring with its turning arcs and glow
+  let best = null;
+  CARD_SIDES.forEach(([dx, dy], i) => CARD_LEAD.forEach(far => (i % 2 ? [0] : CARD_SLIDE).forEach(slide => {
+    const d = ring.r + far, ax = ring.x + dx * d, ay = ring.y + dy * d; // the near corner or edge's middle
+    const x0 = ax - w / 2 + (Math.sign(Math.round(dx * 2)) * w) / 2 + (dx ? 0 : slide * w), y0 = ay - h / 2 + (Math.sign(Math.round(dy * 2)) * h) / 2 + (dy ? 0 : slide * h);
+    const x = fit(x0, room.l, room.r - w), y = fit(y0, room.t, room.b - h);
+    const lead = leader(ring, x, y, w, h);
+    let score = cover(x, y, me) * me.w + Math.hypot(x - x0, y - y0) * 30 + lead.len * 20 + Math.max(0, lead.len - 60) ** 2 / 10 + Math.abs(slide) * (dx ? h : w) * 8 + (i % 2 ? 300 : 0) + (dx < 0 ? 200 : 0) + (dy < 0 ? 150 : 0);
+    for (const q of avoid) score += cover(x, y, q) * q.w;
+    if (i === prev) score = score * 0.8 - 1500;
+    if (!best || score < best.score) best = { x, y, side: i, score, lead };
+  })));
+  return best;
+}
+
+// The leader from the ring's edge to the card's nearest point, and its length past the ring (0 when the card covers the
+// ring's middle).
+export function leader(ring, x, y, w, h) {
+  const nx = Math.max(x, Math.min(x + w, ring.x)), ny = Math.max(y, Math.min(y + h, ring.y)), dx = nx - ring.x, dy = ny - ring.y, d = Math.hypot(dx, dy);
+  if (d <= ring.r) return { from: [ring.x, ring.y], to: [nx, ny], len: 0 };
+  return { from: [ring.x + (dx / d) * ring.r, ring.y + (dy / d) * ring.r], to: [nx, ny], len: d - ring.r };
+}

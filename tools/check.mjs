@@ -10,7 +10,7 @@ import { checkNarration, lintNarration, marksProblems } from './narration-check.
 import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
-import { airGround, inZone } from '../sim.js';
+import { airGround, inZone, ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
@@ -837,6 +837,39 @@ let bad = 0;
   }
   if (gaps.length) console.log(`air strikes with no recording of their aircraft, silent until one is found: ${gaps.join(', ')}`);
 }
+// The unit card's place (ADR-0041): a circle round the whole body, and the card off it on a leader line, never on it.
+{
+  const s = { x: 500, y: 300, w: 60, h: 20, a: Math.PI / 4 }, g = ringOf(s), mid = (s.h - 1) / 2;
+  for (const [lx, ly] of [[-30, -2], [30, -2], [-30, 21], [30, 21]]) { // the body's corners, in its own frame
+    const X = s.x + lx * Math.cos(s.a) - ly * Math.sin(s.a), Y = s.y + lx * Math.sin(s.a) + ly * Math.cos(s.a);
+    assert.ok(Math.hypot(X - g.x, Y - g.y) < g.r, `the ring takes in the body's corner ${lx}, ${ly}`);
+  }
+  assert.ok(Math.abs(g.x - (s.x - Math.sin(s.a) * mid)) < 1e-9 && Math.abs(g.y - (s.y + Math.cos(s.a) * mid)) < 1e-9, 'the ring sits on the body\'s middle');
+  assert.equal(ringOf({ x: 0, y: 0, w: 4, h: 3, a: 0 }).r, 18, 'a small unit still gets a ring big enough to see');
+  const room = { l: 0, t: 0, r: 1200, b: 800 }, size = [320, 160], ring = { x: 600, y: 400, r: 30 };
+  const coverOf = (c, q) => Math.max(0, Math.min(c.x + 320, q.r) - Math.max(c.x, q.l)) * Math.max(0, Math.min(c.y + 160, q.b) - Math.max(c.y, q.t));
+  const box = r => ({ l: r.x - r.r, t: r.y - r.r, r: r.x + r.r, b: r.y + r.r });
+  const free = cardSpot(ring, size, room);
+  assert.equal(free.side, 0, 'with nothing in the way the card stands east of its unit');
+  assert.equal(coverOf(free, box(ring)), 0, 'and covers none of the ring');
+  assert.ok(Math.abs(free.lead.len - CARD_LEAD[0]) < 1e-9, 'with the nearest leader');
+  const crowd = [{ l: 640, t: 250, r: 1100, b: 560, w: 7 }]; // units east of it
+  const off = cardSpot(ring, size, room, crowd);
+  assert.notEqual(off.side, 0, 'units to the east send the card to another side');
+  assert.equal(coverOf(off, crowd[0]) + coverOf(off, box(ring)), 0, 'where it covers neither them nor its own unit');
+  const edge = cardSpot({ x: 1180, y: 400, r: 30 }, size, room);
+  assert.ok(edge.x >= room.l && edge.x + 320 <= room.r && edge.y >= room.t && edge.y + 160 <= room.b, 'the card stays inside the room');
+  assert.equal(coverOf(edge, box({ x: 1180, y: 400, r: 30 })), 0, 'at the room\'s edge it turns to a side with space, off its unit');
+  const tied = { l: 0, t: 0, r: 1200, b: 800 }, west = cardSpot(ring, size, tied, [], 4);
+  assert.equal(west.side, 4, 'the side in use keeps the card while no other side is clearly better');
+  assert.equal(cardSpot(ring, size, tied, [{ l: 0, t: 300, r: 560, b: 520, w: 7 }], 4).side === 4, false, 'but units arriving there move it');
+  const hemmed = [{ l: 0, t: 0, r: 560, b: 800, w: 7 }, { l: 640, t: 0, r: 860, b: 800, w: 7 }]; // units all along its west, and a line just east of it
+  const far = cardSpot(ring, size, room, hemmed);
+  assert.ok(far.lead.len > CARD_LEAD[0], 'hemmed in by units close by, the card steps farther out on a longer leader');
+  const l = leader({ x: 0, y: 0, r: 10 }, 30, -5, 50, 10);
+  assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
+}
+
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
 for (const entry of index) {
   const { id } = entry;
