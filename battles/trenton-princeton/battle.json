@@ -9708,8 +9708,7 @@
      "t": "1777-01-02 16:05",
      "unit": "hand",
      "state": "skirmish",
-     "sound": "musket shots from the houses",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "musket shots from the houses"
     },
     {
      "at": "rear guard filed",

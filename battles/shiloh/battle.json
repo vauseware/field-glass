@@ -28038,8 +28038,7 @@
      "t": "1862-04-06 18:01",
      "unit": "a_siege",
      "state": "firing",
-     "sound": "20-pounder Parrotts firing",
-     "take": "percussion/heavy-1.m4a"
+     "sound": "20-pounder Parrotts firing"
     },
     {
      "at": "both gunboats opened",

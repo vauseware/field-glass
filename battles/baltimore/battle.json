@@ -8460,8 +8460,7 @@
     },
     {
      "at": "five bomb vessels opened",
-     "sound": "five bomb vessels' mortars opening on Fort McHenry, five miles off",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "five bomb vessels' mortars opening on Fort McHenry, five miles off"
     }
    ]
   },

@@ -397,7 +397,7 @@ CUES = {
                       cue("others leapt down the banks", "12:53", "oakfuskee", "rout"), cue("The heaviest fighting moved", "12:58", "us39", "line"),
                       cue("Cherokee came up", "13:04", "cherokee_x", "line")],
     "The river": [cue("tried to cross", "14:03", "hillabee", "line"),
-                  cue("sunk by Bean's men", "14:12", "bean", "firing", sound="rifle shots at men in the water", take="flintlock/scatter-2.m4a"),
+                  cue("sunk by Bean's men", "14:12", "bean", "firing", sound="rifle shots at men in the water", take=None),
                   cue("Hammond's rangers fired", "14:16", "hammond", "firing", sound="the rangers' rifles from the far shore", take="common/volley-7.m4a")],
     "Under the bluff": [cue("a good number had taken refuge", "15:35", "newyaucau", "firing"),
                         cue("the firing went on", "15:45", "us39", "firing", sound="scattered musketry at the bluff", take="flintlock/scatter-3.m4a"),

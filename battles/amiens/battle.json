@@ -53810,8 +53810,7 @@
      "t": "10:47",
      "unit": "acs",
      "state": "firing",
-     "sound": "an armoured car's machine guns",
-     "take": "great-war/mg-10.m4a"
+     "sound": "an armoured car's machine guns"
     },
     {
      "at": "in Proyart",

@@ -3618,8 +3618,7 @@
      "t": "1945-05-12 08:08",
      "unit": "tk12",
      "state": "column",
-     "sound": "Shermans moving off",
-     "take": "ww2/engine-1.m4a"
+     "sound": "Shermans moving off"
     },
     {
      "at": "slowed by fire",
@@ -3909,8 +3908,7 @@
      "t": "1945-05-15 08:12",
      "unit": "jyama",
      "state": "charge",
-     "sound": "Japanese light and heavy machine guns",
-     "take": "ww2/mg-9.m4a"
+     "sound": "Japanese light and heavy machine guns"
     }
    ]
   },
@@ -3971,8 +3969,7 @@
     {
      "at": "Five companies attack",
      "unit": "b129",
-     "sound": "Marine rifles and machine guns along a wide front",
-     "take": "ww2/volley-22.m4a"
+     "sound": "Marine rifles and machine guns along a wide front"
     },
     {
      "at": "Fire stops",
@@ -4023,8 +4020,7 @@
     {
      "at": "with its tanks",
      "unit": "tke",
-     "sound": "Shermans moving out",
-     "take": "ww2/engine-1.m4a"
+     "sound": "Shermans moving out"
     },
     {
      "at": "reaches the hill",

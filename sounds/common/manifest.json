@@ -145,14 +145,14 @@
   "cue": "blast",
   "equipment": "Unexploded ordnance destroyed on the beach, Cape Hatteras, 2020",
   "standIn": true,
-  "seconds": 7.43,
+  "seconds": 1.13,
   "source": "https://commons.wikimedia.org/wiki/File:UXO_Detonation_Video_10-23-2020.webm",
   "title": "File:UXO Detonation Video 10-23-2020.webm",
   "author": "Cape Hatteras National Seashore",
   "licence": "PD",
   "trim": [
-   0.0,
-   7.43
+   1.855,
+   2.984
   ],
   "gainDb": -2.6,
   "battles": null,
@@ -163,54 +163,66 @@
   "cue": "blast",
   "equipment": "Explosion heard through thick fog, Vale of Belvoir, about 1988",
   "standIn": true,
-  "seconds": 5.64,
+  "seconds": 3.11,
   "source": "https://freesound.org/s/35643/",
   "title": "USAT BOMB.wav",
   "author": "sandyrb",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   5.64
+   3.113
   ],
   "gainDb": -1.4,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.901
+  ]
  },
  {
   "file": "blast-7.m4a",
   "cue": "blast",
   "equipment": "Bombardment with distant explosions",
   "standIn": true,
-  "seconds": 10.0,
+  "seconds": 8.6,
   "source": "https://freesound.org/s/675609/",
   "title": "S16-31 Bombardment with distant explosions; Good.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0.0,
+   1.401,
    10.0
   ],
-  "gainDb": 0.2,
+  "gainDb": 0.4,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.988
+  ]
  },
  {
   "file": "blast-8.m4a",
   "cue": "blast",
   "equipment": "Quarry blast",
   "standIn": true,
-  "seconds": 9.52,
+  "seconds": 3.38,
   "source": "https://freesound.org/s/584594/",
   "title": "Explosive works.wav",
   "author": "tosha73",
   "licence": "CC-BY-4.0",
   "trim": [
-   2.6,
-   12.12
+   3.096,
+   6.476
   ],
-  "gainDb": 0.1,
+  "gainDb": -0.5,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   1.332
+  ]
  },
  {
   "file": "blast-9.m4a",
@@ -228,42 +240,51 @@
   ],
   "gainDb": 0.0,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "blast-10.m4a",
   "cue": "blast",
   "equipment": "Controlled explosion in a railway cutting",
   "standIn": true,
-  "seconds": 3.8,
+  "seconds": 2.71,
   "source": "https://freesound.org/s/73005/",
   "title": "Blast.wav",
   "author": "Benboncan",
   "licence": "CC-BY-4.0",
   "trim": [
    0.0,
-   3.8
+   2.705
   ],
   "gainDb": -1.8,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.592
+  ]
  },
  {
   "file": "hooves-3.m4a",
   "cue": "hooves",
   "equipment": "Several horses galloping at a distance",
-  "seconds": 10.0,
+  "seconds": 9.83,
   "source": "https://freesound.org/s/437104/",
   "title": "G38-09-Several Horses Galloping.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
    1.5,
-   11.5
+   11.331
   ],
   "gainDb": 11.3,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.172,
+   0.72
+  ]
  },
  {
   "file": "hooves-4.m4a",
@@ -280,7 +301,11 @@
   ],
   "gainDb": -1.4,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.05,
+   0.295
+  ]
  },
  {
   "file": "hooves-5.m4a",
@@ -297,7 +322,11 @@
   ],
   "gainDb": 0.7,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "fade": [
+   0.088,
+   0.096
+  ]
  },
  {
   "file": "hooves-6.m4a",
@@ -314,7 +343,8 @@
   ],
   "gainDb": 0.8,
   "battles": null,
-  "encoder": "aac_at"
+  "encoder": "aac_at",
+  "parked": "poor quality"
  },
  {
   "file": "cheer-1.m4a",
@@ -355,19 +385,23 @@
   "cue": "volley",
   "equipment": "Many muskets firing",
   "standIn": true,
-  "seconds": 10,
+  "seconds": 9.86,
   "source": "https://freesound.org/s/675621/",
   "title": "S21-04 Many muskets firing.wav",
   "author": "craigsmith",
   "licence": "CC0-1.0",
   "trim": [
-   0,
-   10
+   0.0,
+   9.86
   ],
-  "gainDb": 0,
+  "gainDb": 0.0,
   "battles": null,
   "encoder": "aac_at",
-  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12).",
+  "fade": [
+   0.093,
+   0.859
+  ]
  },
  {
   "file": "volley-5.m4a",
@@ -397,14 +431,14 @@
   "file": "volley-7.m4a",
   "cue": "volley",
   "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
-  "seconds": 10,
+  "seconds": 8.49,
   "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
   "title": "File:Civil War reenactment - battle 4.ogv",
   "author": "Ixfd64",
   "licence": "CC-BY-SA-3.0",
   "trim": [
-   0,
-   10
+   0.0,
+   8.492
   ],
   "gainDb": 0.3,
   "battles": null,

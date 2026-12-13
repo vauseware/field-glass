@@ -6848,8 +6848,7 @@
      "t": "1865-01-13 07:40",
      "unit": "ironsides",
      "state": "firing",
-     "sound": "the fleet's heavy guns opening on the fort",
-     "take": "percussion/heavy-1.m4a"
+     "sound": "the fleet's heavy guns opening on the fort"
     }
    ]
   },
@@ -7179,8 +7178,7 @@
     {
      "at": "The ironclads shelled the face",
      "unit": "ironsides",
-     "sound": "the ironclads' shells on the land face",
-     "take": "percussion/heavy-1.m4a"
+     "sound": "the ironclads' shells on the land face"
     },
     {
      "at": "fell back toward the bastion",

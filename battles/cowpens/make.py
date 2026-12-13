@@ -197,7 +197,7 @@ CUES = {
                  cue("rode off instead", "07:56", "legioncav", "retreat", sound="two hundred horsemen riding away", take="common/hooves-4.m4a")],
     "Tarleton's last charge": [cue("rode for the guns", "07:58:30", "tarleton", "charge"), cue("met Washington's troopers", "07:59:45", "tarleton", "charge"),
                                cue("pistols wounded", unit="tarleton", sound="pistol shots", take="flintlock/scatter-1.m4a"),
-                               cue("British rode off", "08:02", "tarleton", "retreat", sound="horsemen galloping off down the road", take="common/hooves-6.m4a")],
+                               cue("British rode off", "08:02", "tarleton", "retreat", sound="horsemen galloping off down the road", take=None)],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 battle = dict(

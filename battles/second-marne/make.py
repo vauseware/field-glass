@@ -687,7 +687,7 @@ CUES = {
     "Midnight on the Marne": [cue("the American guns fired first", unit="bat_a", sound="the American seventy-fives on the river and the roads", take="great-war/gun-1.m4a")],
     "Ten past midnight": [cue("the German guns opened", sound="the German bombardment opening on the valley", take="great-war/gun-3.m4a")],
     "Boats and footbridges": [cue("bank", "02:10", "g175_1", "column"), cue("caught on the narrow path", "02:15", "g5_1", "firing"),
-                              cue("Company H alone destroyed", "02:20", "h38", "firing", sound="rifles and machine guns on the boats", take="great-war/mg-7.m4a")],
+                              cue("Company H alone destroyed", "02:20", "h38", "firing", sound="rifles and machine guns on the boats", take=None)],
     "The grenadiers at Mézy": [cue("river platoon was killed", "02:48", "g38", "firing", sound="German machine guns on the bank", take="great-war/mg-1.m4a"),
                                cue("second platoon was fought out", "02:58", "g38", "firing", sound="a close fire fight", take="great-war/volley-5.m4a")],
     "The barrage moves": [cue("rolling barrage", sound="the German rolling barrage", take="great-war/heavy-4.m4a"),

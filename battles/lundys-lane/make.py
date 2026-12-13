@@ -554,7 +554,7 @@ CUES = {
                             cue("Scott led a column", "22:47", "r9", "charge"), cue("was repulsed", "22:51", "r89", "retreat"),
                             cue("fired into the column's rear", "22:53", "r21", "firing", sound="a volley into the column's rear", take="common/volley-7.m4a"),
                             cue("it broke", "22:54", "r9", "rout"),
-                            cue("wounded by a musket ball", "22:54:30", "r9", sound="a single musket shot", take=F + "scatter-2.m4a")],
+                            cue("wounded by a musket ball", "22:54:30", "r9", sound="a single musket shot", take=None)],
     "Almost midnight": [cue("headed by the light company", "23:47", "lc41", "charge"), cue("reached the summit", "23:52", "lc41", "firing"),
                         cue("recovered the guns", "23:53", "tomkins", "line")],
     "Back to camp": [cue("fell back to their camp", "26 00:18", "ritchie", "retreat"),

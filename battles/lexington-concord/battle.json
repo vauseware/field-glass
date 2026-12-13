@@ -7972,9 +7972,7 @@
     {
      "at": "shot went off",
      "t": "1775-04-19 05:00",
-     "sound": "a single musket shot, from no one knows where",
-     "take": "flintlock/scatter-2.m4a",
-     "shift": 0.4
+     "sound": "a single musket shot, from no one knows where"
     },
     {
      "at": "In less than three minutes",
@@ -8311,8 +8309,7 @@
     {
      "at": "shot through the leg",
      "unit": "grenadiers",
-     "sound": "a single musket shot",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a single musket shot"
     }
    ]
   },

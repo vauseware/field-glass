@@ -4335,8 +4335,7 @@
      "t": "07:05",
      "unit": "chew",
      "state": "firing",
-     "sound": "a musket shot from the house",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a musket shot from the house"
     },
     {
      "at": "within musket shot",

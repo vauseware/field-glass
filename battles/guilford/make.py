@@ -172,7 +172,7 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
 CUES = {
     "The head of the column": [cue("opened upon the road", "13:30", "singleton", "firing", sound="two six-pounders opening", take="flintlock/gun-4.m4a"),
                                cue("answered", "13:32:30", "ra", "firing", sound="three light guns answering", take="flintlock/gun-5.m4a"),
-                               cue("guns dueled", sound="the guns dueling, far off", take="flintlock/heavy-1.m4a"),
+                               cue("guns dueled", sound="the guns dueling, far off", take=None),
                                cue("Leslie upon the right", "13:35", "r71", "line"), cue("Webster upon the left", "13:37", "r33", "line"),
                                cue("the Guards in reserve", "13:38", "guards2", "line")],
     "Across the fields": [cue("climbed the fence", "13:52", "r23", "line")],
@@ -182,7 +182,7 @@ CUES = {
                        cue("began to split in three", "14:08", "r33", "firing")],
     "The second line": [cue("Virginia militia fought", "14:13", "lawson", "firing", sound="scattered musket shots in the woods", take="flintlock/scatter-3.m4a"),
                         cue("the Twenty-third", "14:14", "r23", "firing"), cue("Seventy-first", "14:15", "r71", "firing"),
-                        cue("horse shot under him", sound="a musket shot", take="flintlock/scatter-2.m4a")],
+                        cue("horse shot under him", sound="a musket shot", take=None)],
     "The separate fight": [cue("struck in the flank", "14:29", "stevenss", "charge", sound="a volley into the Guards' flank", take=None),
                            cue("von Bose came up", "14:30", "bose", "charge")],
     "Webster goes in alone": [cue("climbed against the American right", "14:43", "r33", "firing"),

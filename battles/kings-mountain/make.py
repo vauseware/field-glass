@@ -157,7 +157,7 @@ CUES = {
                        cue("struck by six balls", "15:53", "ferguson", "rout", sound="six rifles or more at once", take="common/volley-7.m4a")],
     "Sixty yards by forty": [cue("crowded among their wagons", "15:56", "plummer", "line"), cue("DePeyster raised a white handkerchief", "15:59", "volunteers", "surrender")],
     "Buford's play": [cue("the firing did not cease", sound="firing that goes on after the flag", take="flintlock/scatter-3.m4a"),
-                      cue("Williams fell mortally", sound="the shot that hit Williams", take="flintlock/scatter-2.m4a"),
+                      cue("Williams fell mortally", sound="the shot that hit Williams", take=None),
                       cue("a second flag", "16:06", "campbell", "line")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)

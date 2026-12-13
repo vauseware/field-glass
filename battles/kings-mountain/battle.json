@@ -2039,8 +2039,7 @@
     },
     {
      "at": "Williams fell mortally",
-     "sound": "the shot that hit Williams",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "the shot that hit Williams"
     },
     {
      "at": "a second flag",

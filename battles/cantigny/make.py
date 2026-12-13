@@ -494,7 +494,7 @@ CUES = {
                                  cue("went to pieces", D(28, "17:10"), "g271_r", "rout")],
     "From the Bois de Framicourt": [cue("several waves more came on", D(28, "18:41"), "g271_4", "charge"),
                                     cue("rolling barrage", sound="the German rolling barrage", take="gun-2"),
-                                    cue("The first wave broke", D(28, "18:48"), "g271_4", "rout", sound="rifles and machine guns from the line", take="mg-7"),
+                                    cue("The first wave broke", D(28, "18:48"), "g271_4", "rout", sound="rifles and machine guns from the line", take=None),
                                     cue("the succeeding ones were crushed", D(28, "18:50"), "g271_r", "rout", sound="shells bursting among the waves", take="heavy-5"),
                                     cue("Much of the German fire fell", D(28, "18:51"), "r26_1", "firing", sound="German shells falling on the right", take="heavy-1")],
     "At all costs": [cue("the air was in German hands", sound="German aeroplanes overhead", take="air-1")],

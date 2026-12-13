@@ -10825,8 +10825,7 @@
      "t": "1814-12-23 19:30",
      "unit": "carolina",
      "state": "firing",
-     "sound": "the Carolina's broadside from the river",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "the Carolina's broadside from the river"
     }
    ]
   },
@@ -10998,8 +10997,7 @@
      "t": "1814-12-28 08:50",
      "unit": "louisiana",
      "state": "firing",
-     "sound": "the Louisiana's guns from the river",
-     "take": "flintlock/heavy-2.m4a"
+     "sound": "the Louisiana's guns from the river"
     },
     {
      "at": "batteries upon the line",
@@ -11173,8 +11171,7 @@
      "t": "1815-01-08 06:20",
      "unit": "brC",
      "state": "firing",
-     "sound": "the British guns opening",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "the British guns opening"
     },
     {
      "at": "were fetched",
@@ -11350,8 +11347,7 @@
      "t": "1815-01-08 08:11:30",
      "unit": "morgan",
      "state": "rout",
-     "sound": "scattered shots as the militia break",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "scattered shots as the militia break"
     },
     {
      "at": "and withdrew",

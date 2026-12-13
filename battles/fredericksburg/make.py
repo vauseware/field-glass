@@ -785,7 +785,7 @@ CUES = {
     "The guns on Prospect Hill": [cue("Meade's line moved", "11:00", "sinclair", "line"),
                                   cue("opened on it", "11:03", "walker_guns", "firing", sound="fourteen guns opening at eight hundred yards", take="percussion/gun-6.m4a"),
                                   cue("The men lay down", "11:14", "sinclair", "line"),
-                                  cue("the guns fought it out", sound="an artillery duel, far off", take="percussion/heavy-1.m4a"),
+                                  cue("the guns fought it out", sound="an artillery duel, far off", take=None),
                                   cue("By noon the Confederate guns were silent", "11:34", "walker_guns", "line")],
     "French leaves the town": [cue("over a canal ditch", "12:03", "kimball", "column"), cue("formed under a low bluff", "12:06", "kimball", "line"),
                                cue("went up over mud and fences", "12:07", "kimball", "line"),

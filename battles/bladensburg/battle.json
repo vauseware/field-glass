@@ -6746,8 +6746,7 @@
      "t": "13:18:30",
      "unit": "barney",
      "state": "firing",
-     "sound": "one eighteen-pounder firing down the road",
-     "take": "flintlock/heavy-1.m4a"
+     "sound": "one eighteen-pounder firing down the road"
     },
     {
      "at": "cleared the road",
@@ -6831,8 +6830,7 @@
     {
      "at": "a shot or two",
      "unit": "beall",
-     "sound": "a shot or two from the militia",
-     "take": "flintlock/scatter-2.m4a"
+     "sound": "a shot or two from the militia"
     },
     {
      "at": "Kramer's men went with them",

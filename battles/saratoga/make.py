@@ -444,10 +444,10 @@ CUES = {
     "Breymann's redoubt": [cue("stormed into the front", "7 17:52", "putnam", "charge", sound="musketry as the works are stormed", take="common/volley-5"),
                            cue("Learned's came in", "7 17:54", "learned", "charge"), cue("Arnold rode in", "7 17:55", "arnold", "charge"),
                            cue("Germans were overturned", "7 17:57", "breymann", "rout"),
-                           cue("Arnold's horse was killed", "7 17:59", "arnold", "line", sound="a musket shot", take="scatter-2")],
+                           cue("Arnold's horse was killed", "7 17:59", "arnold", "line", sound="a musket shot", take=None)],
     "Night": [cue("gave up the camp", "7 20:20", "riedesel", "column"), cue("round the Great Redoubt", "7 23:30", "gren", "line")],
     "The abandoned camp": [cue("vanguard of the retreat", "8 12:00", "r9", "column")],
-    "Fraser's burial": [cue("was buried", "8 17:41", "funeral", "line"), cue("American cannon fire", unit="amguns", sound="American cannon, some way off", take="heavy-1")],
+    "Fraser's burial": [cue("was buried", "8 17:41", "funeral", "line"), cue("American cannon fire", unit="amguns", sound="American cannon, some way off", take=None)],
     "The retreat": [cue("heavy rain", sound="heavy rain"), cue("the army moved off north", "8 21:10", "riedesel", "column")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
