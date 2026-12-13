@@ -30,14 +30,16 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const takes = (era, keep) => lib[era].filter(m => m.file && !m.parked && keep(m)).map(m => m.file);
   const srcText = () => p.evaluate(() => [...document.querySelectorAll('#src-sound-list li')].map(li => li.textContent));
 
-  // 0. Without ?sound, battle sound is held off for everyone: no audio is built, and its controls are greyed out.
+  // 0. Battle sound is on by default, with no flag in the address: its controls work, and m turns it off and on.
   await open('?x#sidi-bou-zid@1943-02-14T09:50');
   await p.click('#play'); await wait(1500);
-  const off = await p.evaluate(() => ({ s: fg.sound(), dis: ['#sound-btn', '#sound-on', '#vol-sound'].map(q => document.querySelector(q).disabled), on: document.querySelector('#sound-on').checked, label: document.querySelector('#sound-btn').getAttribute('aria-label') }));
-  ok(off.s === null && off.dis.every(Boolean) && !off.on && off.label === 'Battle sound is off for now', `held off: no sound after Play (${off.s}), speaker, switch and slider disabled (${off.dis.join(', ')}), switch off, speaker "${off.label}"`);
-  await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await p.click('#settings-btn'); await p.click('label:has(#sound-on)'); await wait(300);
-  ok((await p.evaluate(() => fg.sound())) === null && !(await p.$eval('#sound-on', e => e.checked)), 'm and a click on the switch cannot turn it on');
-  await p.screenshot({ path: `${dir}/sound-held-off.png` });
+  const on = await p.evaluate(() => ({ s: !!fg.sound(), dis: ['#sound-btn', '#sound-on', '#vol-sound'].map(q => document.querySelector(q).disabled), on: document.querySelector('#sound-on').checked, label: document.querySelector('#sound-btn').getAttribute('aria-label') }));
+  ok(on.s && !on.dis.some(Boolean) && on.on && on.label === 'Mute', `on by default: sound after Play (${on.s}), speaker, switch and slider enabled (disabled: ${on.dis.join(', ')}), switch on, speaker "${on.label}"`);
+  await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await wait(200);
+  const offByM = await p.evaluate(() => [document.querySelector('#sound-on').checked, document.querySelector('#sound-btn').getAttribute('aria-label')]);
+  await p.keyboard.press('m'); await wait(200);
+  const onByM = await p.evaluate(() => [document.querySelector('#sound-on').checked, document.querySelector('#sound-btn').getAttribute('aria-label')]);
+  ok(!offByM[0] && offByM[1] === 'Unmute' && onByM[0] && onByM[1] === 'Mute', `m turns it off and on again (${offByM.join(' ')} / ${onByM.join(' ')})`);
   await p.evaluate(m => localStorage.setItem('fieldglass.mix', JSON.stringify(m)), DENSE); // read as each page loads
 
   // 1. Sidi Bou Zid: aircraft (Ju 87), artillery by calibre (US) and the German field and tank guns, bombs under strikes, Sources credits, pause & mute

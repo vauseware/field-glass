@@ -39,14 +39,9 @@ let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are 
 let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
 let opening = null; // the opening shot while it runs, { e, wide, target, beats, hold, cover }
 let snd = null; // the battle's sound (sound.js), silent until the first Play
-// Battle sound is held off for every visitor until the soundscape is settled: no sound is built, and its controls are
-// greyed out. Add ?sound (or ?mixer) to the address to hear it while working on the mix.
-const soundReady = /[?&](sound|mixer)\b/.test(location.search);
-// Music (music.js, ADR-0042) is held off the same way until Dave has heard it: ?music (or ?sound) plays it.
-const musicReady = /[?&](sound|mixer|music)\b/.test(location.search);
 let mus = null, over = Infinity, calm = calmer(); // the battle's music, the battle time the aftermath begins (music.js aftermathAt), and the hold on its battle piece
 let startMus = null, splashWar = null; // the start screen's marches, and the war it shows
-const musicLib = musicReady ? musicLibrary() : null; // the manifest only; the pieces load on the first Play
+const musicLib = musicLibrary(); // the manifest only; the pieces load on the first frame that wants them
 
 // ---------- loading ----------
 
@@ -102,8 +97,8 @@ async function loadBattle(id) {
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
-  snd = soundReady ? soundFor(b, era, lib) : null; hearPrefs();
-  mus?.close(); mus = musicReady ? musicFor(piecesFor(await musicLib, b.id)) : null; over = aftermathAt(b); calm = calmer();
+  snd = soundFor(b, era, lib); hearPrefs();
+  mus?.close(); mus = musicFor(piecesFor(await musicLib, b.id)); over = aftermathAt(b); calm = calmer();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b);
   ui.srcSounds.hidden = !credit.length;
@@ -1305,13 +1300,14 @@ function bindPrefs() {
 }
 bindPrefs();
 
-// Sound: the speaker on the bar, `m` and the Battle sound switch in Settings turn battle sound off and on for every
-// battle; the Sound slider in Settings sets the level. On is stored as fieldglass.sound, the level with the other
-// volumes in fieldglass.volume.
-let soundOn = soundReady;
-try { soundOn &&= localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
+// Sound: the speaker on the bar, `m` and the Battle sound switch in Settings turn battle sound and music off and on
+// for every battle; the Sound and Music sliders in Settings set their levels. On is stored as fieldglass.sound, the
+// levels with the other volumes in fieldglass.volume.
+let soundOn = true;
+try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
+const musicLevel = () => (soundOn ? +ui.volMusic.value / 100 : 0);
 function hearPrefs() {
-  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', !soundReady ? 'Battle sound is off for now' : soundOn ? 'Mute' : 'Unmute');
+  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', soundOn ? 'Mute' : 'Unmute');
   ui.soundOn.checked = soundOn;
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
@@ -1321,7 +1317,6 @@ ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
 addEventListener('fieldglass:cue', e => { if (!opening && playing && !quiet) snd?.cue(e.detail, { sx: w2sx, sy: w2sy, W, H }); });
-if (!soundReady) for (const el of [ui.soundBtn, ui.soundOn, ui.volSound]) { el.disabled = true; el.title = 'Battle sound is off for now'; }
 hearPrefs();
 
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
@@ -1374,7 +1369,7 @@ const SHORTCUTS = [
   { key: 'f', label: 'F', does: 'Follow action on or off', run: () => ui.follow.click() },
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
-  { key: 'm', label: 'M', does: 'Battle sound on or off', run: () => ui.soundBtn.click() },
+  { key: 'm', label: 'M', does: 'Sound and music on or off', run: () => setSound(!soundOn) },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'i', label: 'I', does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
@@ -1422,12 +1417,12 @@ function frame(now) {
     cuesAt = !opening && playing && !scrubbed ? t : null;
     if (mus) { // the approach, the battle piece under the fighting, the aftermath once it is over; always under the narrator (music.js)
       const m = calm(voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), dt);
-      mus.frame(m, gainOf(m, +ui.volMusic.value / 100, speaking()), dt);
+      mus.frame(m, gainOf(m, musicLevel(), speaking()), dt);
     }
   }
   if (startMus) { // the start screen's march for the war on show, faded out once a battle opens
     const on = !ui.splash.hidden && !voice.off;
-    startMus.frame(on ? splashWar : null, gainOf(on ? 'start' : null, +ui.volMusic.value / 100, false), dt);
+    startMus.frame(on ? splashWar : null, gainOf(on ? 'start' : null, musicLevel(), false), dt);
   }
   requestAnimationFrame(frame);
 }

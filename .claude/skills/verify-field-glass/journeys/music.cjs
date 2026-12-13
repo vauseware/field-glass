@@ -1,7 +1,7 @@
-// Music (ADR-0042, music.js). The start screen plays the march of the war on show and swaps it when the war changes,
-// and fades it out when a battle opens. On one battle per war: held off without ?music; the cover silent; the battle's
+// Music (ADR-0042, music.js), all of it low. The start screen plays the march of the war on show and swaps it when the war changes,
+// and fades it out when a battle opens. On one battle per war: on by default; the cover silent; the battle's
 // approach piece comes in with the opening shot and ducks under the narrator's first line; its battle piece takes over,
-// lower, under the fighting, and the approach waits; pause fades it out and stops it; once the fighting is over and the
+// all but silent, under the fighting, and the approach waits; m mutes it and brings it back; pause fades it out and stops it; once the fighting is over and the
 // story is in its last chapter, the aftermath takes over. Reads the players through fg.music() and fg.startMusic(),
 // webdriver only. The pieces' sound itself is for Dave's ears.
 // Run: bash fg.sh drive <dir> journeys/music.cjs [ids]
@@ -29,11 +29,11 @@ const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam'
   await p.waitForFunction(() => window.fg && !document.querySelector('#splash').hidden, { timeout: 60000 });
   await p.keyboard.press('Escape'); await p.mouse.click(5, 5); // close the dedication if it opened, and give the page its first click
   const sm = () => p.evaluate(() => fg.startMusic());
-  let st = await until(() => { const m = fg.startMusic(); return m?.war === 'revolution' && m.revolution && !m.revolution.paused && m.revolution.volume > 0.25; }, null, 15000);
+  let st = await until(() => { const m = fg.startMusic(); return m?.war === 'revolution' && m.revolution && !m.revolution.paused && m.revolution.volume > 0.2; }, null, 15000);
   let s0 = await sm();
   ok(st && s0.revolution.src.endsWith('music/revolution-march.m4a'), `start screen: the Revolution's march plays (volume ${s0?.revolution?.volume.toFixed(2)})`);
   await p.click('.tl-war[data-war="ww2"]');
-  st = await until(() => { const m = fg.startMusic(); return m.war === 'ww2' && m.ww2 && !m.ww2.paused && m.ww2.volume > 0.25 && m.revolution.paused && m.revolution.volume === 0; }, null, 15000);
+  st = await until(() => { const m = fg.startMusic(); return m.war === 'ww2' && m.ww2 && !m.ww2.paused && m.ww2.volume > 0.2 && m.revolution.paused && m.revolution.volume === 0; }, null, 15000);
   s0 = await sm();
   ok(st && s0.ww2.src.endsWith('music/ww2-march.m4a'), `start screen: the Second World War swaps in its march, and the Revolution's stops at ${s0.revolution.time.toFixed(1)} s`);
   await p.screenshot({ path: `${dir}/music-start-ww2.png` });
@@ -41,9 +41,9 @@ const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam'
   st = await until(() => { const m = fg.startMusic(); return document.querySelector('#splash').hidden && m.ww2.paused && m.ww2.volume === 0; }, null, 15000);
   ok(st, 'start screen: opening a battle fades the march out');
 
-  // Without ?music the music is held off, as the battle sound is without ?sound.
+  // Music is on by default: a battle has its player with no flag in the address.
   await open('', '#cowpens@07:00,play'); await wait(1500);
-  ok((await mus()) === null, 'held off: no music without ?music');
+  ok((await mus()) !== null, 'on by default: a battle has music with no flag');
 
   for (const id of BATTLES) {
     await open('?music', `#${id}`);
@@ -61,20 +61,28 @@ const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam'
     ok(m && m.mood === null && !m.approach, `${id}: on the cover, nothing plays and nothing has loaded (${m?.mood})`);
 
     await p.mouse.click(760, 400); // the cover takes the click and runs the opening
-    const came = await until(f => { const m = fg.music(); return m.mood === 'approach' && m.approach && !m.approach.paused && m.approach.volume > 0.25 && m.approach.src.endsWith(`music/${f}`); }, F.approach, 9000);
+    const came = await until(f => { const m = fg.music(); return m.mood === 'approach' && m.approach && !m.approach.paused && m.approach.volume > 0.005 && m.approach.volume <= 0.121 && m.approach.src.endsWith(`music/${f}`); }, F.approach, 9000);
     m = await mus();
-    ok(came, `${id}: the opening shot has the approach, ${F.approach} (volume ${m.approach?.volume.toFixed(2)})`);
+    ok(came, `${id}: the opening shot has the approach, ${F.approach}, low (volume ${m.approach?.volume.toFixed(3)})`);
     await p.screenshot({ path: `${dir}/music-${id}-opening.png` });
     // The first line is read as the opening ends: the approach ducks under it.
-    const ducked = await until(() => { const s = fg.state(), m = fg.music(); return !s.opening && s.speaking && m.approach.volume < 0.12 && !m.approach.paused; }, null, 20000);
+    const ducked = await until(() => { const s = fg.state(), m = fg.music(); return !s.opening && s.speaking && m.approach.volume <= 0.031 && !m.approach.paused; }, null, 20000);
     m = await mus();
     ok(ducked, `${id}: under the narrator the approach ducks to ${m.approach?.volume.toFixed(3)}, and plays on`);
 
     // The fighting: the battle piece takes over, lower, and the approach waits where it stopped.
     await scrub(T.fight);
-    const low = await until(f => { const m = fg.music(); return m.mood === 'battle' && m.battle && !m.battle.paused && m.battle.volume > 0 && m.battle.volume <= 0.201 && m.battle.src.endsWith(`music/${f}`) && m.approach.paused && m.approach.volume === 0; }, F.battle, 15000);
+    const low = await until(f => { const m = fg.music(); return m.mood === 'battle' && m.battle && !m.battle.paused && m.battle.volume > 0 && m.battle.volume <= 0.021 && m.battle.src.endsWith(`music/${f}`) && m.approach.paused && m.approach.volume === 0; }, F.battle, 15000);
     m = await mus();
-    ok(low, `${id}: under the fighting ${F.battle} plays at ${m.battle?.volume.toFixed(3)}, and the approach waits at ${m.approach?.time.toFixed(1)} s`);
+    ok(low, `${id}: under the fighting ${F.battle} is all but silent (${m.battle?.volume.toFixed(3)}), and the approach waits at ${m.approach?.time.toFixed(1)} s`);
+    if (id === BATTLES[0]) { // m mutes the music with the battle sound, and brings it back
+      await p.keyboard.press('m');
+      const muted = await until(() => { const m = fg.music(); return m.mood === 'battle' && m.battle.volume === 0; }, null, 8000);
+      ok(muted, `${id}: m mutes the music (${(await mus()).battle.volume.toFixed(3)})`);
+      await p.keyboard.press('m');
+      const back = await until(() => fg.music().battle.volume > 0, null, 8000);
+      ok(back && (await p.evaluate(() => localStorage.getItem('fieldglass.sound'))) === 'on', `${id}: m again brings it back`);
+    }
 
     // Pause: it fades out and stops where it was.
     await p.click('#play');

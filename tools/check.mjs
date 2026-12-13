@@ -921,7 +921,7 @@ let bad = 0;
   made[0].currentTime = 42;
   for (let i = 0; i < 300; i++) mu.frame('battle', gainOf('battle', 0.4, false), 1 / 60);
   d = mu.debug();
-  assert.ok(d.approach.paused && d.approach.volume === 0 && d.approach.time === 42 && !d.battle.paused && d.battle.volume > 0.1, 'the battle piece takes over; the approach fades out and waits where it stopped');
+  assert.ok(d.approach.paused && d.approach.volume === 0 && d.approach.time === 42 && !d.battle.paused && d.battle.volume > 0.015, 'the battle piece takes over, all but silent; the approach fades out and waits where it stopped');
   for (let i = 0; i < 600; i++) mu.frame('aftermath', 0.4, 1 / 60);
   d = mu.debug();
   assert.ok(d.battle.paused && !d.aftermath.paused && d.aftermath.volume > 0.3, 'the aftermath takes over');

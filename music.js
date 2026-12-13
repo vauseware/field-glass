@@ -3,19 +3,20 @@
 //
 // The start screen plays a period march for the war on show: fifes and drums, a field band, a bugle march. A battle
 // plays orchestral music, shared by every war and chosen per battle, in the manner of a documentary score. Its
-// `approach` piece plays through the opening shot and the quiet stretches. Its `battle` piece takes over, lower, while
-// anything fights, and holds a little after the fighting stops so a lull does not swap the pieces back and forth. Once
-// the last fighting is over and the story has reached its last chapter, the `aftermath` piece plays once, and then the
-// music is done. A piece that fades out waits where it stopped and goes on from there when it comes back. The music
+// `approach` piece plays low through the opening shot and the quiet stretches. Its `battle` piece takes over, all but
+// silent, while anything fights, and holds a little after the fighting stops so a lull does not swap the pieces back
+// and forth. Once the last fighting is over and the story has reached its last chapter, the `aftermath` piece plays
+// once, and then the music is done. A piece that fades out waits where it stopped and goes on from there when it comes back. The music
 // always sits under the narrator: it ducks while a line is read. The Music slider in Settings sets the level.
 //
 // Plain <audio> elements, not Web Audio: music needs no ear, no pan and no filter, and an element streams a long file
 // rather than decoding it whole. Nothing loads until a frame wants it, which is after the first click.
 import { hash, mulberry32 } from './sim.js';
 
-// The mood's level, as a share of the slider's. The battle level keeps the score under the guns and the volleys; the
-// duck keeps it under the narrator's words.
-export const LEVEL = { start: 1, approach: 1, battle: 0.5, aftermath: 1 };
+// The mood's level, as a share of the slider's. The score is a quiet bed, never a feature: low in the calm stretches,
+// all but gone while anything fights, so it never clashes with the battle sound. The start screen has nothing to clash
+// with, so its march is fuller. The duck keeps the music under the narrator's words.
+export const LEVEL = { start: 0.6, approach: 0.3, battle: 0.05, aftermath: 0.4 };
 export const MOODS = ['approach', 'battle', 'aftermath'];
 export const DUCK = 0.25; // under a line being read: about 12 dB down, as the battle sound ducks
 export const CALM = 12; // real seconds without fighting before the battle piece gives way to the approach again
