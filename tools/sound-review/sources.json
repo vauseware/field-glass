@@ -10,6 +10,8 @@
  "common/blast-8.m4a": "refs7/X2-6-freesound584594.mp3",
  "common/blast-9.m4a": "refs7/X2-9-freesound162261.mp3",
  "common/cheer-1.m4a": "refs9/S-10-freesound165491.mp3",
+ "common/drum-1.m4a": "refs9/S-23-freesound111653.mp3",
+ "common/drum-2.m4a": "refs9/S-1-freesound640215.mp3",
  "common/field-1.m4a": "refs/wind-1-593817.mp3",
  "common/field-2.m4a": "refs/wind-2-482254.mp3",
  "common/hooves-1.m4a": "refs/hooves-1b-479738.mp3",
@@ -18,6 +20,11 @@
  "common/hooves-4.m4a": "refs7/HV-3-commonssix-horses-galloping-by.mp3",
  "common/hooves-5.m4a": "refs8/HV-2-freesound479791.mp3",
  "common/hooves-6.m4a": "refs8/HV-4-freesound479746.mp3",
+ "common/volley-1.m4a": "refs/volley-3-162625.mp3",
+ "common/volley-4.m4a": "refs7/BP2-1-freesound675621.mp3",
+ "common/volley-5.m4a": "refs7/BP2-2-freesound675624.mp3",
+ "common/volley-7.m4a": "refs7/BP2-4-commonscivil-war-reenactment-battle-4.mp3",
+ "flintlock/blast-1.m4a": "refs9/S-4-nps-musket-fire.mp3",
  "flintlock/gun-1.m4a": "refs/cannon-1-162626.mp3",
  "flintlock/gun-2.m4a": "refs/cannon-2-351963.mp3",
  "flintlock/gun-3.m4a": "refs/cannon-3-125348.mp3",
@@ -298,9 +305,5 @@
  "ww2/volley-8.m4a": "refs3/US1-4-freesound385785.mp3",
  "ww2/volley-9.m4a": "refs7/DE1-1-freesound802672.mp3",
  "ww2/wheels-1.m4a": "refs2/US6-1-freesound438109.mp3",
- "ww2/wheels-2.m4a": "refs2/US6-3-freesound438098.mp3",
- "common/volley-1.m4a": "refs/volley-3-162625.mp3",
- "common/volley-4.m4a": "refs7/BP2-1-freesound675621.mp3",
- "common/volley-5.m4a": "refs7/BP2-2-freesound675624.mp3",
- "common/volley-7.m4a": "refs7/BP2-4-commonscivil-war-reenactment-battle-4.mp3"
+ "ww2/wheels-2.m4a": "refs2/US6-3-freesound438098.mp3"
 }

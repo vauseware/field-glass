@@ -1,51 +1,171 @@
 {
  "cues": {
+  "lexington-concord|10|met the column": {
+   "final": "common/volley-5.m4a",
+   "trim": [
+    0,
+    9.11
+   ],
+   "at": "2026-12-13T00:27:52.732Z"
+  },
+  "lexington-concord|11|between two fires": {
+   "final": "common/volley-4.m4a",
+   "trim": [
+    0,
+    9.86
+   ],
+   "at": "2026-12-13T00:28:14.465Z"
+  },
+  "lexington-concord|11|caught": {
+   "final": "common/volley-7.m4a",
+   "trim": [
+    0,
+    7.908
+   ],
+   "at": "2026-12-13T00:28:06.419Z"
+  },
   "lexington-concord|12|fired a heavy volley": {
    "final": "common/volley-5.m4a",
    "trim": [
     0,
-    10
+    9.11
    ],
-   "at": "2026-12-11T23:13:27.242Z",
+   "at": "2026-12-13T00:28:26.103Z",
    "shift": 0.2
   },
-  "lexington-concord|3|In less than three minutes": {
-   "at": "2026-12-11T15:14:27.941Z",
+  "lexington-concord|13|shot through the leg": {
+   "final": "flintlock/scatter-3.m4a",
+   "trim": [
+    0,
+    3.41
+   ],
+   "at": "2026-12-13T00:30:13.646Z",
+   "shift": 0.9
+  },
+  "lexington-concord|13|the fire grew furious": {
    "final": "common/volley-5.m4a",
    "trim": [
     0,
-    10
+    9.11
+   ],
+   "at": "2026-12-13T00:28:39.666Z"
+  },
+  "lexington-concord|14|opened his guns": {
+   "final": "flintlock/gun-6.m4a",
+   "trim": [
+    0,
+    4.82
+   ],
+   "at": "2026-12-13T00:30:27.304Z"
+  },
+  "lexington-concord|15|followed them out of Lexington": {
+   "final": "common/volley-7.m4a",
+   "trim": [
+    0,
+    7.908
+   ],
+   "at": "2026-12-13T00:31:00.754Z"
+  },
+  "lexington-concord|16|caught men of Danvers": {
+   "final": "common/volley-5.m4a",
+   "trim": [
+    0,
+    9.11
+   ],
+   "at": "2026-12-13T00:31:24.282Z"
+  },
+  "lexington-concord|18|turned his guns": {
+   "final": "flintlock/gun-6.m4a",
+   "trim": [
+    0,
+    4.82
+   ],
+   "at": "2026-12-13T00:32:01.121Z"
+  },
+  "lexington-concord|3|In less than three minutes": {
+   "at": "2026-12-13T00:15:56.983Z",
+   "final": "common/volley-5.m4a",
+   "trim": [
+    0,
+    9.11
    ],
    "shift": 0.3
   },
   "lexington-concord|3|shot went off": {
-   "final": "flintlock/scatter-2.m4a",
+   "final": "flintlock/scatter-1.m4a",
    "trim": [
-    0,
-    2.04
+    0.231,
+    1.461
    ],
-   "at": "2026-12-11T14:32:03.352Z",
+   "at": "2026-12-13T00:15:40.909Z",
    "shift": 0.4
   },
   "lexington-concord|4|fired a volley": {
    "final": "common/volley-7.m4a",
    "trim": [
     0,
-    10
+    7.908
    ],
-   "at": "2026-12-12T01:17:19.929Z",
-   "shift": 0.3
+   "at": "2026-12-13T00:16:47.339Z",
+   "shift": 0.4
+  },
+  "lexington-concord|4|gave a huzza": {
+   "final": "common/cheer-1.m4a",
+   "trim": [
+    0,
+    3.038
+   ],
+   "at": "2026-12-13T00:16:58.621Z"
   },
   "lexington-concord|5|the fifes and drums": {
-   "note": "some subtle crowd voices. some processing would help"
+   "note": "some subtle crowd voices. some processing would help",
+   "final": "common/drum-2.m4a",
+   "trim": [
+    2.033,
+    7.885
+   ],
+   "at": "2026-12-13T00:23:22.923Z"
+  },
+  "lexington-concord|7|Three regulars were killed": {
+   "final": "flintlock/volley-4.m4a",
+   "trim": [
+    0,
+    9.403
+   ],
+   "at": "2026-12-13T00:25:34.731Z",
+   "shift": -0.8
   },
   "lexington-concord|7|fired": {
    "final": "common/volley-5.m4a",
    "trim": [
     0,
+    9.11
+   ],
+   "at": "2026-12-13T00:23:47.517Z"
+  },
+  "lexington-concord|9|a running fight": {
+   "final": "common/volley-7.m4a",
+   "trim": [
+    0,
+    7.908
+   ],
+   "at": "2026-12-13T00:27:41.419Z"
+  },
+  "lexington-concord|9|fired a volley that went high": {
+   "final": "common/volley-1.m4a",
+   "trim": [
+    1.434,
     10
    ],
-   "at": "2026-12-12T01:23:33.390Z"
+   "at": "2026-12-13T00:26:26.658Z"
+  },
+  "lexington-concord|9|the militia's answer": {
+   "final": "common/volley-7.m4a",
+   "trim": [
+    0,
+    7.908
+   ],
+   "at": "2026-12-13T00:27:02.342Z"
   },
   "trenton-princeton|12|ambushed the van": {
    "final": "common/volley-7.m4a",

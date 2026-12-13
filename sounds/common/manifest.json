@@ -431,19 +431,57 @@
   "file": "volley-7.m4a",
   "cue": "volley",
   "equipment": "Civil War re-enactment battle, rifle-musket fire, second clip",
-  "seconds": 8.49,
+  "seconds": 7.91,
   "source": "https://commons.wikimedia.org/wiki/File:Civil_War_reenactment_-_battle_4.ogv",
   "title": "File:Civil War reenactment - battle 4.ogv",
   "author": "Ixfd64",
   "licence": "CC-BY-SA-3.0",
   "trim": [
    0.0,
-   8.492
+   7.908
   ],
   "gainDb": 0.3,
   "battles": null,
   "encoder": "aac_at",
   "loop": 0.178,
-  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12)."
+  "note": "Shared by the flintlock and percussion wars (moved from flintlock/ on 2026-12-12).",
+  "fade": [
+   0.05,
+   0.507
+  ]
+ },
+ {
+  "file": "drum-1.m4a",
+  "cue": "drum",
+  "equipment": "snare -buzz roll",
+  "seconds": 4.49,
+  "source": "https://freesound.org/s/111653/",
+  "title": "snare - Premier Artist Maple - loose - buzz roll x3.wav",
+  "author": "bigjoedrummer",
+  "licence": "CC0-1.0",
+  "trim": [
+   4.951,
+   9.439
+  ],
+  "gainDb": -0.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "drum-2.m4a",
+  "cue": "drum",
+  "equipment": "Lambeg drums and fifes.mp3",
+  "seconds": 5.85,
+  "source": "https://freesound.org/s/640215/",
+  "title": "Lambeg drums and fifes.mp3",
+  "author": "snapcam",
+  "licence": "CC0-1.0",
+  "trim": [
+   2.033,
+   7.885
+  ],
+  "gainDb": -4.1,
+  "battles": null,
+  "encoder": "aac_at"
  }
 ]
