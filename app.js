@@ -101,9 +101,11 @@ async function loadBattle(id) {
   const credit = credits(lib, era, b);
   ui.srcSounds.hidden = !credit.length;
   ui.srcSoundList.replaceChildren(...credit.map(m => { // manifest text, so as text, never markup
-    const li = document.createElement('li'), a = document.createElement('a');
-    a.href = m.source; a.textContent = m.title; a.target = '_blank'; a.rel = 'noopener';
-    li.append(a, ` by ${m.author}, ${m.licence.replace(/^CC-BY-SA-/, 'CC BY-SA ').replace(/^CC-BY-/, 'CC BY ')}${m.equipment ? `: ${m.equipment}${m.standIn ? ' (stand-in)' : ''}` : ''}.`);
+    const li = document.createElement('li'), a = document.createElement(m.source ? 'a' : 'span');
+    a.textContent = m.title;
+    if (m.source) { a.href = m.source; a.target = '_blank'; a.rel = 'noopener'; }
+    const terms = m.licence === 'own' ? 'made for Field Glass' : m.licence.replace(/^CC-BY-SA-/, 'CC BY-SA ').replace(/^CC-BY-/, 'CC BY ');
+    li.append(a, ` by ${m.author}, ${terms}${m.equipment ? `: ${m.equipment}${m.standIn ? ' (stand-in)' : ''}` : ''}.`);
     return li;
   }));
   const v = b.view ?? { x: 0, y: 0, width: b.extent };

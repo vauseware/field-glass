@@ -82,7 +82,8 @@ and "Battle Sounds" ("Sound recording courtesy of the National Park Service."), 
 Commons released to the public domain. Its CC BY 4.0 clips are by chripei and richardemoore, from Freesound.
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
-author, licence), and the app's Sources dialog lists the CC BY takes a battle can play.
+author, licence), and the app's Sources dialog lists the CC BY takes a battle can play. It also names the maker of each
+take a person made for Field Glass (licence `own`, with an author), such as Dave Vause's own recordings.
 
 A new clip needs a manifest entry with the same fields before it merges. A clip under CC BY-SA stays CC BY-SA after
 editing, and so does any mix built from it. Keep such mixes in their own files, not inside MIT code. Sound that
