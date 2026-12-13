@@ -322,8 +322,9 @@ const DEDICATION = [
     ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
 ];
 
-// list: battles/index.json, in date order. war: the id to open on. open(id): play that battle.
-export function showSplash(list, war, open) {
+// list: battles/index.json, in date order. war: the id to open on. open(id): play that battle. onWar(id): the war on
+// show, each time it changes (app.js plays its march).
+export function showSplash(list, war, open, onWar) {
   const el = document.querySelector('#splash'), cv = el.querySelector('#plan'), card = el.querySelector('.card'), axis = el.querySelector('.tl-axis');
   const battles = w => list.filter(e => e.war === w.war), plan = new URLSearchParams(location.search).get('plan');
   const pick = new Map(WARS.map(w => { const bs = battles(w); return [w, (bs.find(e => e.id === plan) ?? bs[Math.floor(Math.random() * bs.length)])?.id]; })); // ?plan=<id> for screenshots
@@ -356,7 +357,7 @@ export function showSplash(list, war, open) {
       : `<div class="rule2"></div><div class="empty"><p class="lead">The first battles are in preparation.</p><p>They will be listed here, each with its running time, when they are ready.</p>
         <div class="go">${WARS.filter(o => battles(o).length).map(o => `<button data-war="${o.id}">See the battles of ${the(o)}</button>`).join('')}</div></div><p class="foot">${w.note ?? ''}</p>`);
     for (const b of axis.querySelectorAll('.tl-war')) b.setAttribute('aria-pressed', b.dataset.war === war);
-    backdrop(); more();
+    backdrop(); more(); onWar?.(war);
   }
   // A list too long for the card scrolls inside it (index.html); fade the edge that has rows beyond it.
   function more() { const l = card.querySelector('.list'); if (!l) return; l.classList.toggle('less', l.scrollTop > 1); l.classList.toggle('more', l.scrollTop + l.clientHeight < l.scrollHeight - 1); }
