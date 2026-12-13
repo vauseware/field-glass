@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan } from '../sound.js';
+import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -290,6 +290,16 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
     assert.deepEqual(loopPlan(5, {}, 3), [{ at: 0, offset: 0, rise: 0, fall: [2.7, 3] }], 'a hold shorter than the take cuts it short with a fade');
     assert.deepEqual(loopPlan(5, {}, 5), [{ at: 0, offset: 0, rise: 0, fall: null }], 'a hold of the take\'s own length plays it once');
     assert.ok(loopPlan(6, { fade: [1.5, 2], loop: 0.8 }, 30).slice(1).every(v => v.offset === 1.5), 'a repeat starts after a long fade in');
+  }
+  {
+    // Each play of a scripted take varies (ADR-0043): rate 1 ± 3 %, gain ± 1.5 dB; a held one keeps rate 1 for loopPlan.
+    const dB = g => 20 * Math.log10(g), lo = vary(() => 0), hi = vary(() => 1 - 1e-12);
+    assert.deepEqual([+lo.rate.toFixed(6), +dB(lo.gain).toFixed(6), +hi.rate.toFixed(6), +dB(hi.gain).toFixed(6)], [1 - VARY.rate, -VARY.dB, 1 + VARY.rate, VARY.dB], 'the variation reaches its bounds and no further');
+    assert.deepEqual([VARY.rate, VARY.dB], [0.03, 1.5], 'a scripted take varies by 3 % in rate and 1.5 dB in gain');
+    const plays = Array.from({ length: 2000 }, () => vary()), held = Array.from({ length: 200 }, () => vary(Math.random, true));
+    assert.ok(plays.every(v => Math.abs(v.rate - 1) <= VARY.rate && Math.abs(dB(v.gain)) <= VARY.dB), 'every play stays inside the bounds');
+    assert.ok(new Set(plays.map(v => v.rate)).size > 1000 && new Set(plays.map(v => v.gain)).size > 1000, 'plays differ from one another');
+    assert.ok(held.every(v => v.rate === 1 && Math.abs(dB(v.gain)) <= VARY.dB) && new Set(held.map(v => v.gain)).size > 100, 'a held sound varies its gain only, so its repeats keep the timing loopPlan works out');
   }
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');
