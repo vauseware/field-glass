@@ -458,5 +458,191 @@
   "gainDb": -1.2,
   "battles": null,
   "encoder": "aac_at"
+ },
+ {
+  "file": "scatter-4.m4a",
+  "cue": "scatter",
+  "equipment": "Lever-action carbine, rounds fired as fast as it cycles (stand-in for Spencer repeating rifles)",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/76885/",
+  "title": "Marlin.wav",
+  "author": "Jon285",
+  "licence": "CC0-1.0",
+  "trim": [
+   1.2,
+   11.2
+  ],
+  "gainDb": -6.9,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "melee-1.m4a",
+  "cue": "melee",
+  "equipment": "Civil War re-enactment heard from a distance: rifle-musket fire and yelling",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/442293/",
+  "title": "civil war gun fire.wav",
+  "author": "electra",
+  "licence": "CC0-1.0",
+  "trim": [
+   53.0,
+   63.0
+  ],
+  "gainDb": 4.8,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "band-1.m4a",
+  "cue": "band",
+  "equipment": "Brass band: Grafulla's \"Washington Grays\" (1861), US Air Force Band",
+  "seconds": 10.0,
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Air_Force_Band_-_Claudio_S._Grafulla_-_Washington_Grays.ogg",
+  "title": "File:U.S. Air Force Band - Claudio S. Grafulla - Washington Grays.ogg",
+  "author": "Claudio S. Grafulla (Composer, 1810–1880) Scan of credits THE UNITED STATES AIR FORCE CONCERT BAND Commander/Conductor: Colonel Lowell E. Graham - Greeley, CO Manager: Chief Master Sergeant James H. Moseley II - Beaumont, TX PICCOLO MSgt Ardyth Scott - Shreveport, LA FLUTE MSgt Lawrence Ink* - Rockville, MD MSgt Lucille Johnston Snell - Albuquerque, NM TSgt Sharon Weinberg - Philadelphia, PA OBOE MSgt Ronald Erler* - Falls Church, VA CMSgt Robin Forrester-Meadows - Evansville, IN ENGLISH HORN CMSgt James Moseley II - Beaumont, TX E-FLAT CLARINET MSgt Jan Siegfried - Valparaiso, IN B-FLAT CLARINET CMSgt Steven Lawson* - Simi Valley, CA TSgt George Stoffan - Norwalk, CT MSgt Carl Long - Hanover, NH MSgt Elizabeth Campeau - Pinckney, MI MSgt Sandra Haton* - Columbia, SC TSgt Richard Drew - Joliet, IL TSgt Brian Jones - Panama City, FL MSgt Kay Schultz - Skaneateles, NY MSgt Lorraine Haddad* - Poughkeepsie, NY TSgt Shawn Buck - Brookside, PA SMSgt Robert Little - Houston, TX BASS CLARINET TSgt David Aspinwall - Atlanta, GA CONTRA ALTO CLARINET TSgt Brian McCurdy - Virginia Beach, VA BASSOON CMSgt Danny Phipps* - Annapolis, MD TSgt Lawrence Burke - Redondo Beach, CA ALTO SAXOPHONE SMSgt John Thomas* - Ellisville, MS MSgt William Marr - Alexandria, VA TENOR SAXOPHONE TSgt Jeffrey Snavely - Milwaukee, WI BARITONE SAXOPHONE MSgt Mary Beth George - Buffalo, NY FRENCH HORN TSgt Deborah Stephenson* - Dallas, TX TSgt Leslie Mincer - Charlottesville, VA TSgt Kent Wyatt - Arlington, TX TSgt Philip Krzywicki - Philadelphia, PA CORNET TSgt Andrew Wilson* - Gambier, OH SMSgt David Golden - Bethlehem, PA TSgt Michael Bosch - Bethlehem, PA MSgt William Adcock - San Jose, CA TSgt Curt Christensen - Mt. Clemens, MI MSgt Clarence Mitchell - Portsmouth, VA TRUMPET TSgt Robert McConnell - Wadsworth, OH MSgt James Bittner - Harrisburg, PA TROMBONE SMSgt Mark Williams* - Okemos, MI MSgt Jeffrey Gaylord - Western Springs, IL MSgt Lindsey Smith - Williamston, MI TSgt James VanZandt - Austin, TX EUPHONIUM MSgt Ann Baldwin* - Canton, OH TSgt Lance LaDuke - Niles, MI TUBA MSgt Jan Duga* - Columbus, OH SMSgt Edward McKee - Roselle, NJ MSgt David Porter - Alcoa, TN TIMPANI MSgt Patrick Shrieves - Freehold, NJ PERCUSSION MSgt Aubrey Adams* - Medford, OK SMSgt Mark Carson - East Fultonham, OH TSgt Thomas Maloy Jr.- Clinton, NY TSgt Erica Kadison - Louisville, KY * Principal CREDITS Colonel Lowell E. Graham - Commander/Conductor/Producer Major Frank J. Grzych II - Deputy Commander/Producer Captain Scott A. Guidry - Staff Officer/Co-Producer Mr. Bruce Leek - Engineer/Digital Editing Master Sergeant Kendall S. Thomsen - Assistant Engineer Chief Master Sergeant Dana L. Steinhauser - Director of Public Affairs Master Sergeant William D. Porter II - Recording Production Technical Sergeant Robert K. McConnell - Graphic Layout Master Sergeant Elizabeth K. Campeau - Liner Notes Technical Sergeant Sharon B. Weinberg - Booklet Editor Crabtree + Company (Arlington, VA) - Cover Design Mark Custom Recording Service (Clarence, NY) - Disc Replication Lion Recording Services, Inc. (Springield, VA) - Disc Packaging Master tapes were recorded at The Center for the Performing Arts, George Mason University, Fairfax, Virginia, June 6-8, 1998 Catalog number: BOL-9807",
+  "licence": "PD",
+  "trim": [
+   3.0,
+   13.0
+  ],
+  "gainDb": 1.2,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-4.m4a",
+  "cue": "heavy",
+  "equipment": "Cape Town Noon Gun, an 18-pounder naval gun of 1794, one shot: stand-in for a Civil War navy gun",
+  "standIn": true,
+  "seconds": 4.8,
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_Noon_Gun.ogv",
+  "title": "File:Cape Town Noon Gun.ogv",
+  "author": "Discott",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   11.5,
+   16.3
+  ],
+  "gainDb": 0.1,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: naval any pool (2 of 6), stand-in for a Civil War navy gun (older smoothbore). Cape Town Noon Gun, one of the two 1794 18-pounder naval guns on Signal Hill, one shot and its echo across the city; wind under the tail. Discott, Wikimedia Commons, CC BY-SA 3.0. This clip (refs7 BP1-2) was offered in the 2026-12-06 audition pass and not picked then."
+ },
+ {
+  "file": "axe-1.m4a",
+  "cue": "axe",
+  "equipment": "Axe chopping into a tree trunk",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/706978/",
+  "title": "Chopping a tree trunk with an Axe. OWI.wav",
+  "author": "JesterWhoo",
+  "licence": "CC0-1.0",
+  "trim": [
+   3.7,
+   13.7
+  ],
+  "gainDb": 2.6,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "crack-1.m4a",
+  "cue": "crack",
+  "equipment": "Wood cracking (stand-in for a solid shot splitting a timber pillar)",
+  "standIn": true,
+  "seconds": 1.67,
+  "source": "https://freesound.org/s/567053/",
+  "title": "Woodcrack (1)",
+  "author": "Sheyvan",
+  "licence": "CC0-1.0",
+  "trim": [
+   0.0,
+   1.67
+  ],
+  "gainDb": -1.4,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "heavy-5.m4a",
+  "cue": "heavy",
+  "equipment": "Cape Town Noon Gun, an 18-pounder naval gun of 1794, one shot: stand-in for a Civil War navy gun",
+  "standIn": true,
+  "seconds": 3.15,
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_Noon_Gun_Firing.webm",
+  "title": "File:Cape Town Noon Gun Firing.webm",
+  "author": "Graham Richter",
+  "licence": "CC-BY-SA-3.0",
+  "trim": [
+   4.6,
+   7.75
+  ],
+  "gainDb": -2.5,
+  "battles": null,
+  "units": [
+   "ship"
+  ],
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: naval any pool, stand-in for a Civil War navy gun (older smoothbore). Cape Town Noon Gun firing, an 18-pounder naval gun of 1794, one shot with a long boom; the clip ends 2 s after the shot. Graham Richter, Wikimedia Commons, CC BY-SA 3.0. This clip (refs7 BP1-3) was offered in the 2026-12-06 audition pass and not picked then."
+ },
+ {
+  "file": "rain-1.m4a",
+  "cue": "rain",
+  "equipment": "Heavy rain",
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/380153/",
+  "title": "Heavy rain.wav",
+  "author": "BonnyOrbit",
+  "licence": "CC0-1.0",
+  "trim": [
+   12.0,
+   22.0
+  ],
+  "gainDb": 16.5,
+  "battles": null,
+  "encoder": "aac_at"
+ },
+ {
+  "file": "volley-8.m4a",
+  "cue": "volley",
+  "equipment": "Many muskets firing, massed fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675621/",
+  "title": "S21-04 Many muskets firing.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   15.0,
+   25.0
+  ],
+  "gainDb": -0.1,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: arms any pool (4 of 6). A later 10 s of the massed-musket recording volley-4 is cut from (0-10 s there, 15-25 s here), steady massed fire throughout. Dave picked this clip on 2026-12-07. USC film library via craigsmith, freesound 675621, CC0."
+ },
+ {
+  "file": "volley-9.m4a",
+  "cue": "volley",
+  "equipment": "Muskets firing in battle, massed fire",
+  "standIn": true,
+  "seconds": 10.0,
+  "source": "https://freesound.org/s/675624/",
+  "title": "S21-05 Muskets firing in battle.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   10.5,
+   20.5
+  ],
+  "gainDb": 0.6,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Claude proposal 2026-12-13: arms any pool. A later 10 s of the recording volley-5 is cut from (0-9 s there, 10.5-20.5 s here), ragged massed volleys. Dave picked this clip on 2026-12-07. USC film library via craigsmith, freesound 675624, CC0."
  }
 ]

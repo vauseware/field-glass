@@ -8195,7 +8195,8 @@
      "t": "1814-09-12 14:30:20",
      "unit": "ra",
      "state": "firing",
-     "sound": "Congreve rockets going over"
+     "sound": "Congreve rockets going over",
+     "take": "flintlock/rocket-2.m4a"
     },
     {
      "at": "guns opened",
@@ -8304,7 +8305,8 @@
      "t": "1814-09-12 14:55:30",
      "unit": "sadtler",
      "state": "retreat",
-     "sound": "a log house catching fire"
+     "sound": "a log house catching fire",
+     "take": "flintlock/fire-1.m4a"
     }
    ]
   },
@@ -8323,7 +8325,8 @@
     {
      "at": "The fire became general",
      "unit": "md27",
-     "sound": "musketry along both lines"
+     "sound": "musketry along both lines",
+     "take": "flintlock/volley-5.m4a"
     },
     {
      "at": "poured canister",
@@ -8460,7 +8463,8 @@
     },
     {
      "at": "five bomb vessels opened",
-     "sound": "five bomb vessels' mortars opening on Fort McHenry, five miles off"
+     "sound": "five bomb vessels' mortars opening on Fort McHenry, five miles off",
+     "take": "flintlock/heavy-3.m4a"
     }
    ]
   },

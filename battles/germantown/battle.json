@@ -4335,7 +4335,8 @@
      "t": "07:05",
      "unit": "chew",
      "state": "firing",
-     "sound": "a musket shot from the house"
+     "sound": "a musket shot from the house",
+     "take": "flintlock/gun-9.m4a"
     },
     {
      "at": "within musket shot",
@@ -4453,7 +4454,8 @@
      "t": "08:41",
      "unit": "chew",
      "state": "firing",
-     "sound": "musketry at the Chew house, behind them"
+     "sound": "musketry at the Chew house, behind them",
+     "take": "common/volley-1.m4a"
     },
     {
      "at": "Sullivan's men fell back",

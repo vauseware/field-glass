@@ -1,5 +1,377 @@
 {
  "cues": {
+  "amiens|11|shot up a transport column": {
+   "note": "Claude proposal 2026-12-13: great-war/mg-6.m4a. UK-kit kept take: a Maxim firing bursts, stand-in for an armoured car's Vickers; mg-12 plays the other armoured-car cue in this chapter. Confidence med."
+  },
+  "antietam|6|Union fire stopped them": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: re-enactment rifle-musket volleys"
+  },
+  "arnhem|18|German armour crosses the bridge": {
+   "note": "Claude proposal 2026-12-13: US M4 Sherman slow drive-by, labelled stand-in for Knaust's Panzer IIIs and IVs. New take from refs3/US3-4 (archive.org USC G15-25, CC0)."
+  },
+  "arnhem|20|is destroyed by two bayonet charges": {
+   "note": "Claude proposal 2026-12-13: Angry crowd yelling (USC film library) as a stand-in for men shouting in a charge. Voices are the point; hear whether it reads as soldiers. New take from refs9/S-67 (freesound 675077, CC0)."
+  },
+  "arnhem|22|reaches the Poles at Driel": {
+   "note": "Claude proposal 2026-12-13: Army truck convoy passing (USC film library) as a stand-in for the Household Cavalry's Daimler armoured cars. New take from refs9/S-60 (archive.org USC G15-04, CC0)."
+  },
+  "arnhem|28|engineers in storm boats": {
+   "note": "Claude proposal 2026-12-13: Modern speedboat outboard at medium-high speed with waves, stand-in for the storm boats' outboards. New take from refs9/S-70 (freesound 454199, CC0)."
+  },
+  "arnhem|7|charge north over the bridge": {
+   "note": "Claude proposal 2026-12-13: US M3 half-track driving, labelled stand-in for Grabner's armoured cars and half-tracks. New take from refs9/S-68 (Commons, CC BY 3.0). Not at speed."
+  },
+  "arnhem|8|jumps on Ginkel Heath": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): twin-engine propeller plane flying by, for a C-47. Not otherwise used in arnhem."
+  },
+  "baltimore|12|five bomb vessels opened": {
+   "note": "Claude proposal 2026-12-13: flintlock/heavy-3.m4a. Kept take: distant cannon fire, for mortars five miles off. Confidence high."
+  },
+  "baltimore|5|throw rockets": {
+   "note": "Claude proposal 2026-12-13: flintlock/rocket-2.m4a. New take: firework rockets whistling overhead (freesound 456316, CC0); stand-in for Congreve rockets going over. Confidence low."
+  },
+  "baltimore|7|set on fire": {
+   "note": "Claude proposal 2026-12-13: flintlock/fire-1.m4a. New take: a wooden building set alight for a film (freesound 871765, CC BY 4.0), 31-41 s; quiet even after levelling (-28 LUFS, peak-capped). Confidence med."
+  },
+  "baltimore|8|The fire became general": {
+   "note": "Claude proposal 2026-12-13: flintlock/volley-5.m4a. Kept take: muskets firing in battle, not yet used in this battle. Confidence high."
+  },
+  "bastogne|16|has them enveloped": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): WW2 re-enactment battle heard from inside a wood, for the Halt woods. Last used in bastogne in chapter 4."
+  },
+  "bastogne|25|drives the first vehicle": {
+   "note": "Claude proposal 2026-12-13: M4 Sherman slow approach and pass-by (USC film library), for Boggess's Sherman. New take from refs9/S-57 (freesound 438120, CC0). engine-3 plays in chapter 20."
+  },
+  "bastogne|2|drives up from Mourmelon": {
+   "note": "Claude proposal 2026-12-13: Army truck convoy passing (USC film library, vintage). New take from refs9/S-60 (archive.org USC G15-04 Army Convoy, CC0)."
+  },
+  "belleau-wood|24|mustard gas fell": {
+   "note": "Claude proposal 2026-12-13: common/blast-6.m4a. Kept take: an explosion heard through thick fog, the softest burst in the library; stand-in, still a bang rather than a gas shell's pop. Confidence low."
+  },
+  "bladensburg|10|A single eighteen-pounder": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-7.m4a. Kept take: a cannon shot with its echo; stand-in for an eighteen-pounder. Confidence med."
+  },
+  "bladensburg|12|a shot or two": {
+   "note": "Claude proposal 2026-12-13: flintlock/scatter-1.m4a. Kept take: one old musket bang. Confidence high."
+  },
+  "bladensburg|5|opened from the town": {
+   "note": "Claude proposal 2026-12-13: flintlock/rocket-1.m4a. New take: a firework rocket launching (freesound 840511, CC0); stand-in for a Congreve rocket. Confidence med."
+  },
+  "bladensburg|7|the rockets came lower": {
+   "note": "Claude proposal 2026-12-13: flintlock/rocket-2.m4a. New take: firework rockets whistling overhead (freesound 456316, CC0); stand-in, a firework whistle is higher and thinner than a Congreve rocket. Confidence low."
+  },
+  "bunker-hill|10|Prescott's twenty yards": {
+   "final": "common/volley-4.m4a",
+   "trim": [
+    0,
+    9.86
+   ],
+   "at": "2026-12-13T00:59:11.027Z",
+   "shift": 2
+  },
+  "bunker-hill|10|reached Stark's stake": {
+   "final": "flintlock/volley-8.m4a",
+   "trim": [
+    0,
+    4.55
+   ],
+   "at": "2026-12-13T00:58:44.218Z",
+   "shift": 4
+  },
+  "bunker-hill|11|delivered their volleys": {
+   "final": "flintlock/volley-8.m4a",
+   "trim": [
+    0,
+    4.55
+   ],
+   "at": "2026-12-13T01:01:35.111Z"
+  },
+  "bunker-hill|14|Pitcairn was shot": {
+   "final": "flintlock/blast-1.m4a",
+   "trim": [
+    3.203,
+    5.373
+   ],
+   "at": "2026-12-13T01:03:23.178Z",
+   "shift": 0.1
+  },
+  "bunker-hill|14|last cartridges were fired": {
+   "final": "flintlock/scatter-3.m4a",
+   "trim": [
+    0,
+    3.41
+   ],
+   "at": "2026-12-13T01:02:30.749Z"
+  },
+  "bunker-hill|16|under the fire of the ships": {
+   "final": "flintlock/heavy-3.m4a",
+   "trim": [
+    0,
+    9.191
+   ],
+   "at": "2026-12-13T01:04:09.015Z",
+   "shift": 0.2
+  },
+  "bunker-hill|2|opened fire": {
+   "final": "flintlock/heavy-3.m4a",
+   "trim": [
+    0,
+    9.191
+   ],
+   "at": "2026-12-13T00:54:57.531Z"
+  },
+  "bunker-hill|7|under the fire of the ships": {
+   "final": "common/blast-7.m4a",
+   "trim": [
+    1.401,
+    10
+   ],
+   "at": "2026-12-13T00:55:20.159Z"
+  },
+  "bunker-hill|9|had the town fired": {
+   "final": "flintlock/heavy-3.m4a",
+   "trim": [
+    0,
+    9.191
+   ],
+   "at": "2026-12-13T00:55:55.579Z"
+  },
+  "cantigny|3|French flame-throwers": {
+   "note": "Claude proposal 2026-12-13: great-war/fire-1.m4a. New take: two bursts from a modern flame-thrower (freesound 395038, CC0), kit fr; stand-in for the Schilt. Confidence med."
+  },
+  "cantigny|8|The first wave broke": {
+   "note": "Claude proposal 2026-12-13: great-war/mg-16.m4a. US-kit take: machine guns and rifles on a Thai army range (same recording as the kept mg-9); stand-in for the American line. Confidence med."
+  },
+  "chancellorsville|11|Hooker heard the guns": {
+   "note": "Claude proposal 2026-12-13: percussion/heavy-3.m4a: distant cannon fire: guns heard far off"
+  },
+  "chancellorsville|13|fired at the horsemen": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: a close volley"
+  },
+  "chancellorsville|18|within seventy yards": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: a regiment's volley"
+  },
+  "chancellorsville|19|a solid shot split": {
+   "note": "Claude proposal 2026-12-13: percussion/crack-1.m4a: a wood crack for the shot splitting the pillar; stand-in; new take from refs9/S-55-freesound567053.mp3 (freesound 567053, CC0)"
+  },
+  "chancellorsville|20|unbroken cheer": {
+   "note": "Claude proposal 2026-12-13: common/cheer-3.m4a: about twenty people cheering wildly, for the army's long cheer; new take from refs9/S-9-freesound264377.mp3 (freesound 264377, CC0)"
+  },
+  "chickamauga|12|was raked": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: rifle-musket volleys from the breastworks"
+  },
+  "chickamauga|16|striking from the south": {
+   "note": "Claude proposal 2026-12-13: percussion/scatter-4.m4a: a lever-action carbine fired fast; stand-in for Spencer repeaters; new take from refs9/S-51-freesound76885.mp3 (freesound 76885, CC0)"
+  },
+  "chickamauga|16|struck the Union brigades": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "chickamauga|19|came over the top": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: brigades firing as they come on"
+  },
+  "chickamauga|19|heard the guns": {
+   "note": "Claude proposal 2026-12-13: percussion/heavy-3.m4a: distant cannon fire: the battle's guns heard from miles off"
+  },
+  "chickamauga|3|stopped Liddell": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: Civil War re-enactment rifle-musket fire; spread so the same take does not play twice in a row"
+  },
+  "chickamauga|6|Wilder's fire from the flank": {
+   "note": "Claude proposal 2026-12-13: percussion/scatter-4.m4a: a lever-action carbine fired fast; stand-in for Spencer repeaters; new take from refs9/S-51-freesound76885.mp3 (freesound 76885, CC0)"
+  },
+  "chickamauga|7|Bate broke Van Cleve's line": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: a brigade's volley"
+  },
+  "chickamauga|7|Wilder's Spencers": {
+   "note": "Claude proposal 2026-12-13: percussion/scatter-3.m4a: musket shots in quick succession, the take the Spencer carbine cue uses; stand-in"
+  },
+  "chippawa|10|A thunder-gust": {
+   "note": "Claude proposal 2026-12-13: flintlock/rain-3.m4a. New take: thunder and rain (freesound 76683, CC0), 3-13 s; stand-in: rain, not a gust of wind. Confidence med."
+  },
+  "chippawa|8|most destructive fire": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a. Kept take: re-enactors' musket volleys, not yet used in this battle. Confidence high."
+  },
+  "cowpens|12|British rode off": {
+   "final": "common/hooves-3.m4a",
+   "trim": [
+    1.5,
+    11.331
+   ],
+   "at": "2026-12-13T16:17:15.926Z",
+   "shift": 0.4
+  },
+  "cowpens|9|fired at thirty yards": {
+   "final": "common/volley-5.m4a",
+   "trim": [
+    0,
+    9.11
+   ],
+   "at": "2026-12-13T16:16:00.897Z",
+   "shift": 0.4
+  },
+  "fort-fisher|11|Axemen cut the palisade": {
+   "note": "Claude proposal 2026-12-13: percussion/axe-1.m4a: an axe chopping a tree trunk, four strokes; new take from refs9/S-54-freesound706978.mp3 (freesound 706978, CC0)"
+  },
+  "fort-fisher|14|The ironclads shelled the face": {
+   "note": "Claude proposal 2026-12-13: common/blast-7.m4a: bombardment with distant explosions: shells landing on the face"
+  },
+  "fort-fisher|15|the fight went on": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: rifle-musket fire, as on 'a volley in the dark'"
+  },
+  "fort-fisher|2|opened fire again": {
+   "note": "Claude proposal 2026-12-13: percussion/heavy-3.m4a: distant cannon fire, as on 'ironclads' heavy guns on the land face'"
+  },
+  "franklin|2|Bands were playing": {
+   "note": "Claude proposal 2026-12-13: percussion/band-1.m4a: a brass band playing an 1861 march (Grafulla's Washington Grays); a modern studio band, the distance filter must push it far off; new take from refs9/S-53 (Commons, U.S. Air Force Band, public domain)"
+  },
+  "franklin|5|hand to hand": {
+   "note": "Claude proposal 2026-12-13: percussion/melee-1.m4a: a Civil War re-enactment heard from a distance, rifle-muskets and yelling; no clubbed muskets heard; stand-in; new take from refs9/S-52-freesound442293.mp3 (freesound 442293, CC0)"
+  },
+  "franklin|6|the guns on the knoll": {
+   "note": "Claude proposal 2026-12-13: percussion/gun-7.m4a: cannon shot for guns crossing their fire"
+  },
+  "franklin|8|came at the works": {
+   "note": "Claude proposal 2026-12-13: common/volley-5.m4a: muskets firing in battle, as on 'a division's volleys at the works'"
+  },
+  "fredericksburg|12|It got within about fifty yards": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "fredericksburg|3|the guns fought it out": {
+   "note": "Claude proposal 2026-12-13: percussion/heavy-3.m4a: distant cannon fire: an artillery duel far off"
+  },
+  "fredericksburg|4|A fourth of the brigade fell": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "germantown|4|its bearer shot": {
+   "final": "flintlock/gun-9.m4a",
+   "trim": [
+    0,
+    1.92
+   ],
+   "at": "2026-12-13T16:12:29.693Z"
+  },
+  "germantown|7|firing at the Chew house": {
+   "final": "common/volley-1.m4a",
+   "trim": [
+    1.434,
+    10
+   ],
+   "at": "2026-12-13T16:13:23.293Z"
+  },
+  "gettysburg|14|took three Union guns": {
+   "note": "Claude proposal 2026-12-13: common/volley-5.m4a: muskets firing in battle, as on 'volleys from the rocks'"
+  },
+  "gettysburg|18|charged Wilcox's brigade": {
+   "note": "Claude proposal 2026-12-13: common/volley-5.m4a: muskets firing in battle (USC library S21-05); spread so the same take does not play twice in a row"
+  },
+  "gettysburg|24|charged across the swale": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: rifle-musket volley from behind the wall"
+  },
+  "gettysburg|27|struck Pickett's flank": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets, as on 'volleys into a packed flank'"
+  },
+  "gettysburg|2|the Iron Brigade charged": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "guilford|1|guns dueled": {
+   "final": "common/volley-1.m4a",
+   "trim": [
+    1.434,
+    10
+   ],
+   "at": "2026-12-13T16:20:24.130Z"
+  },
+  "guilford|4|horse shot under him": {
+   "final": "common/blast-3.m4a",
+   "trim": [
+    4.8,
+    8.061
+   ],
+   "at": "2026-12-13T16:20:49.160Z"
+  },
+  "guilford|5|struck in the flank": {
+   "final": "flintlock/volley-8.m4a",
+   "trim": [
+    0,
+    4.55
+   ],
+   "at": "2026-12-13T16:21:29.683Z",
+   "shift": 0.2
+  },
+  "guilford|9|Virginia regiment covered": {
+   "final": "common/volley-4.m4a",
+   "trim": [
+    0,
+    9.859
+   ],
+   "at": "2026-12-13T16:22:38.506Z",
+   "shift": -0.1
+  },
+  "horseshoe-bend|4|opened a spirited fire": {
+   "note": "Claude proposal 2026-12-13: flintlock/volley-5.m4a. Kept take: muskets firing in battle, not yet used in this battle. Confidence high."
+  },
+  "horseshoe-bend|5|drum roll sent his men forward": {
+   "note": "Claude proposal 2026-12-13: common/drum-1.m4a. The snare buzz roll cut from the clip downloaded for this cue (freesound 111653, CC0). Confidence high."
+  },
+  "horseshoe-bend|7|sunk by Bean's men": {
+   "note": "Claude proposal 2026-12-13: flintlock/scatter-3.m4a. Kept take: scattered musket shots. Confidence high."
+  },
+  "iwo-jima|17|Cheers carry across the island": {
+   "note": "Claude proposal 2026-12-13: Crowd cheering in the distance (binaural field recording, modern crowd). New take from refs9/S-7 (freesound 102108, CC0)."
+  },
+  "iwo-jima|17|ships sound their whistles": {
+   "note": "Claude proposal 2026-12-13: Distant boat steam whistle, several blasts (USC film library). New take from refs9/S-66 (freesound 480005, CC0)."
+  },
+  "iwo-jima|1|Bombers": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): B-24 Liberator flying overhead. The Seventh Air Force's B-24s bombed Iwo Jima."
+  },
+  "iwo-jima|1|under a rolling barrage": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): large guns firing, labelled for a ship's 5-inch gun."
+  },
+  "iwo-jima|3|The garrisons fire from their caves": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): machine gun fire, not close, dull, jp kit stand-in; the dullness suits fire from caves."
+  },
+  "iwo-jima|9|riflemen of the Twenty-eighth kill them all": {
+   "note": "Claude proposal 2026-12-13: Re-enactment firefight, rifles and machine guns (new second span of the Kent recording, refs8/W13-1, freesound 170478, CC BY 4.0). Not at a shoreline."
+  },
+  "kasserine|11|starts north": {
+   "note": "Claude proposal 2026-12-13: US M4 Sherman slow drive-by, labelled stand-in for the 7th Panzer Regiment's Panzer IIIs and IVs. New take from refs3/US3-4 (archive.org USC G15-25, CC0)."
+  },
+  "kasserine|14|flies a hundred and fourteen sorties": {
+   "note": "Claude proposal 2026-12-13: Library take: P-51 Mustang zooming by, the library's labelled stand-in for the P-40 (air-34 and air-35 are parked). No low-cloud muffling."
+  },
+  "kasserine|5|Gore Force comes into": {
+   "note": "Claude proposal 2026-12-13: US M4 Sherman slow pass-by as a stand-in for the British Valentines and Crusaders of 26th Armoured Brigade. No rain in it. New take from refs9/S-57 (freesound 438120, CC0)."
+  },
+  "kasserine|6|motorcycle battalion": {
+   "note": "Claude proposal 2026-12-13: Motorcycle start and ride-by (USC film library, probably a Harley) as a stand-in for the Kradschutzen BMWs and Zundapps; one machine, not a battalion. New take from refs9/S-61 (freesound 675221, CC0)."
+  },
+  "kasserine|8|chase five miles": {
+   "note": "Claude proposal 2026-12-13: US light tank driving away as a stand-in for the Centauro M13/40s. New take from refs3/US3-5 (archive.org USC G15-21 Light Tank, CC0)."
+  },
+  "kasserine|9|German armoured cars": {
+   "note": "Claude proposal 2026-12-13: US M3 half-track driving as a stand-in for German armoured cars (tracked sound for wheeled cars). New take from refs9/S-68 (Commons M3 Halftrack at Ft MacArthur, CC BY 3.0)."
+  },
+  "kasserine|9|struggles south": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): M4 Sherman approaching and driving past, for 2/13th Armored's tank column. Not night-specific."
+  },
+  "kings-mountain|10|Williams fell mortally": {
+   "final": "flintlock/gun-8.m4a",
+   "trim": [
+    0,
+    2.04
+   ],
+   "at": "2026-12-13T16:15:07.268Z",
+   "shift": -0.3
+  },
+  "kings-mountain|4|fire was now general": {
+   "final": "flintlock/volley-8.m4a",
+   "trim": [
+    0,
+    4.55
+   ],
+   "at": "2026-12-13T16:14:24.414Z",
+   "shift": 0.2
+  },
   "lexington-concord|10|met the column": {
    "final": "common/volley-5.m4a",
    "trim": [
@@ -92,13 +464,13 @@
    "shift": 0.3
   },
   "lexington-concord|3|shot went off": {
-   "final": "flintlock/scatter-1.m4a",
+   "final": "flintlock/scatter-3.m4a",
    "trim": [
-    0.231,
-    1.461
+    0,
+    3.41
    ],
-   "at": "2026-12-13T00:15:40.909Z",
-   "shift": 0.4
+   "at": "2026-12-13T15:56:20.057Z",
+   "shift": 0.5
   },
   "lexington-concord|4|fired a volley": {
    "final": "common/volley-7.m4a",
@@ -135,6 +507,9 @@
    "at": "2026-12-13T00:25:34.731Z",
    "shift": -0.8
   },
+  "lexington-concord|7|broke back toward the town": {
+   "note": "Claude proposal 2026-12-13: flintlock/march-1.m4a. New take: twelve people jogging past on a dirt track (freesound 508410, CC0, clip downloaded for this cue); stand-in, joggers not soldiers. Confidence low."
+  },
   "lexington-concord|7|fired": {
    "final": "common/volley-5.m4a",
    "trim": [
@@ -167,6 +542,200 @@
    ],
    "at": "2026-12-13T00:27:02.342Z"
   },
+  "lundys-lane|10|musketry went on": {
+   "note": "Claude proposal 2026-12-13: flintlock/volley-5.m4a. Kept take: muskets firing in battle, not yet used in this battle. Confidence high."
+  },
+  "lundys-lane|14|wounded by a musket ball": {
+   "note": "Claude proposal 2026-12-13: flintlock/scatter-1.m4a. Kept take: one old musket bang. Confidence high."
+  },
+  "meuse-argonne|13|fired on from both flanks": {
+   "note": "Claude proposal 2026-12-13: great-war/mg-1.m4a. Kept take: a Maxim M1910, for the MG 08 family; mg-2 and mg-3 play chapters 10 and 11. Confidence high."
+  },
+  "new-orleans|10|Louisiana fired upwards": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-7.m4a. Kept take: a cannon shot with its echo, for a ship's guns from the river. Confidence med."
+  },
+  "new-orleans|17|British guns opened": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-4.m4a. Kept take: an 1860s cannon fired. Confidence high."
+  },
+  "new-orleans|17|signal rocket": {
+   "note": "Claude proposal 2026-12-13: flintlock/rocket-1.m4a. New take: a firework rocket launching (freesound 840511, CC0); stand-in for a Congreve rocket. Confidence med."
+  },
+  "new-orleans|22|Morgan's line broke": {
+   "note": "Claude proposal 2026-12-13: flintlock/scatter-3.m4a. Kept take: scattered musket shots. Confidence high."
+  },
+  "new-orleans|24|rocket from Gubbins": {
+   "note": "Claude proposal 2026-12-13: flintlock/rocket-1.m4a. New take: a firework rocket launching (freesound 840511, CC0); stand-in for a Congreve signal rocket, far off. Confidence med."
+  },
+  "new-orleans|4|opened upon the British camp": {
+   "note": "Claude proposal 2026-12-13: flintlock/heavy-3.m4a. Kept take: distant cannon fire, final for a ship's broadside at Bunker Hill. Confidence high."
+  },
+  "new-orleans|5|Twenty-first, newly arrived": {
+   "note": "Claude proposal 2026-12-13: common/volley-5.m4a. Kept take: muskets firing in battle. Confidence high."
+  },
+  "omaha-beach|12|engineers bulldoze": {
+   "note": "Claude proposal 2026-12-13: Bulldozer working (USC film library, vintage). New take from refs9/S-59 (freesound 438111, CC0)."
+  },
+  "omaha-beach|16|fights on the defensive": {
+   "note": "Claude proposal 2026-12-13: WW2 re-enactment firefight heard from a wood, rifles and machine guns: a second span of volley-24's Kent recording. New take from refs8/W13-1 (freesound 170478, CC BY 4.0). Peak-capped at -23.9 LUFS, so quieter."
+  },
+  "omaha-beach|2|fires about six hundred heavy rounds": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): large gun firing, labelled for a ship's 5-inch gun, which is Frankford's armament."
+  },
+  "queenston-heights|13|and fired": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a. Kept take: re-enactors' musket volleys; volley-4 plays the light company in the same chapter. Confidence high."
+  },
+  "queenston-heights|15|a bugle": {
+   "note": "Claude proposal 2026-12-13: flintlock/bugle-1.m4a. New take: a bugle playing the cavalry charge (freesound 438633, CC0, USC film library), the clip's second call only; stand-in, sounded once, not again and again (a hold would repeat it). Confidence med."
+  },
+  "queenston-heights|1|fired upon the boats": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-4.m4a. Kept take: an 1860s cannon; stand-in for the redan gun and Vrooman's guns. Confidence med."
+  },
+  "queenston-heights|1|fired upon the village": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-6.m4a. Kept take: a single cannon shot; stand-in for an eighteen-pounder. Confidence med."
+  },
+  "queenston-heights|5|He was hit in the wrist": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-9.m4a. A single shot from a 1777 Charleville musket, final for the same sound elsewhere. Confidence high."
+  },
+  "sainte-mere-eglise|10|captured French Renault tanks": {
+   "note": "Claude proposal 2026-12-13: US light tank driving by slowly, labelled stand-in for the captured Renaults. New take from refs3/US3-5 (archive.org USC G15-21, CC0)."
+  },
+  "sainte-mere-eglise|14|Gliders bring in": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): twin-engine propeller plane flying by, for a C-47 towing a Waco. No glider sound."
+  },
+  "sainte-mere-eglise|15|four Renault tanks lead": {
+   "note": "Claude proposal 2026-12-13: US light tank driving away, labelled stand-in for the Renaults. New take from refs3/US3-5 (a second span, archive.org USC G15-21, CC0)."
+  },
+  "sainte-mere-eglise|15|leading tank is knocked out": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): the British 6-pounder anti-tank gun. The US 57 mm M1 at La Fiere was a licence-built 6-pounder. A gun shot only, no hit."
+  },
+  "sainte-mere-eglise|17|attack beside the tanks": {
+   "note": "Claude proposal 2026-12-13: Re-enactment firefight from a wood, rifles and machine guns (new second span of the Kent recording, refs8/W13-1, freesound 170478, CC BY 4.0). volley-24 itself plays in chapter 18."
+  },
+  "sainte-mere-eglise|1|jumps on Drop Zone O": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): prop plane with big engines passing directly overhead, stand-in for the C-47s. transport-5, 17, 18 and 19 are already used in chapters 0 to 4."
+  },
+  "saratoga|21|Arnold's horse was killed": {
+   "final": "common/blast-3.m4a",
+   "trim": [
+    4.8,
+    8.061
+   ],
+   "at": "2026-12-13T16:07:15.466Z",
+   "shift": 0.2
+  },
+  "saratoga|24|American cannon fire": {
+   "final": "flintlock/heavy-3.m4a",
+   "trim": [
+    0,
+    9.191
+   ],
+   "at": "2026-12-13T16:11:54.078Z",
+   "shift": -0.1
+  },
+  "saratoga|25|heavy rain": {
+   "final": "flintlock/rain-1.m4a",
+   "trim": [
+    0,
+    9.956
+   ],
+   "at": "2026-12-13T16:10:24.547Z",
+   "shift": -1.3
+  },
+  "saratoga|8|drums beating": {
+   "final": "flintlock/drum-1.m4a",
+   "trim": [
+    0.326,
+    10.256
+   ],
+   "at": "2026-12-13T16:06:19.273Z"
+  },
+  "second-manassas|18|held the Dump and the Deep Cut": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "second-manassas|3|traded volleys": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets: two lines trading volleys"
+  },
+  "second-marne|2|Company H alone destroyed": {
+   "note": "Claude proposal 2026-12-13: great-war/mg-16.m4a. US-kit take: machine guns and rifles on a Thai army range (same recording as the kept mg-9); stand-in for Company H. Confidence med."
+  },
+  "shiloh|10|blasted at close range": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: re-enactment rifle-musket fire, the take used for close-range volleys"
+  },
+  "shiloh|15|struck the Sunken Road": {
+   "note": "Claude proposal 2026-12-13: common/volley-5.m4a: muskets firing in battle: a general attack's musketry"
+  },
+  "shiloh|17|the big siege guns": {
+   "note": "Claude proposal 2026-12-13: percussion/gun-6.m4a: a heavy cannon shot for the 20-pounder siege Parrotts; stand-in"
+  },
+  "shiloh|18|the rain came down in torrents": {
+   "note": "Claude proposal 2026-12-13: percussion/rain-1.m4a: heavy rain; new take from refs9/S-40-freesound380153.mp3 (freesound 380153, CC0)"
+  },
+  "shiloh|22|walked straight into": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: many muskets firing (USC library S21-04); spread so the same take does not play twice in a row"
+  },
+  "shiloh|4|thrown back": {
+   "note": "Claude proposal 2026-12-13: common/volley-4.m4a: massed musketry, as on Shiloh's other volley cues"
+  },
+  "shiloh|5|a shell nearly took off": {
+   "note": "Claude proposal 2026-12-13: percussion/heavy-2.m4a: big cannon with reverb, the take Civil War cues use for shells bursting; stand-in for an air burst"
+  },
+  "sidi-bou-zid|6|start south-west": {
+   "note": "Claude proposal 2026-12-13: Caterpillar tracked tractor (USC film library) as a stand-in for the M5 high-speed tractors towing the howitzers. New take from refs9/S-58 (freesound 438115, CC0)."
+  },
+  "somme|7|buglers sounded the advance": {
+   "note": "Claude proposal 2026-12-13: great-war/bugle-4.m4a. New take: a bugle playing the cavalry charge (freesound 438633, CC0, USC film library); stand-in for the British advance call. Confidence med."
+  },
+  "sugar-loaf|10|new Japanese attack": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): Bren with canyon echo, the jp kit's stand-in for the Type 96/99. Plays again in chapter 18."
+  },
+  "sugar-loaf|13|Five companies attack": {
+   "note": "Claude proposal 2026-12-13: Re-enactment firefight, rifles and machine guns (new second span of the Kent recording, refs8/W13-1, freesound 170478, CC BY 4.0)."
+  },
+  "sugar-loaf|13|Grenades from caves": {
+   "note": "Claude proposal 2026-12-13: Hand grenade, an echoing explosion (Finnish Broadcasting Company archive). Labelled stand-in, a later grenade than WWII. New take from refs9/S-65 (freesound 256300, CC BY 4.0)."
+  },
+  "sugar-loaf|14|antitank fire keeps them off": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): British 6-pounder (57 mm) anti-tank gun, stand-in for the Japanese Type 1 47 mm. No Japanese gun is in the library."
+  },
+  "sugar-loaf|14|with its tanks": {
+   "note": "Claude proposal 2026-12-13: M4 Sherman slow approach and pass-by (USC film library). New take from refs9/S-57 (freesound 438120, CC0)."
+  },
+  "sugar-loaf|1|jumps off": {
+   "note": "Claude proposal 2026-12-13: M4 Sherman passing at medium-slow speed (USC film library). New take from refs9/S-56 (freesound 438118, CC0). engine-3 and engine-2 follow in chapters 2 and 7."
+  },
+  "sugar-loaf|8|Throwing grenades": {
+   "note": "Claude proposal 2026-12-13: Hand grenade, three explosions (USC film library). New take from refs9/S-64 (freesound 674893, CC0)."
+  },
+  "tarawa|19|shot down by the dozens": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): six rifles on a range (stand-in). Rifles only, no machine gun; volley-24 is next door in chapter 22."
+  },
+  "tarawa|1|answer almost at once": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): 155 mm gun, two shots with a long heavy echo, as a stand-in for the 16-inch broadsides. heavy-11 is used three times in tarawa already."
+  },
+  "tarawa|22|a noisy feint": {
+   "note": "Claude proposal 2026-12-13: Library take: low, muffled rifle shots in the distance, jp kit stand-in, for the night feint."
+  },
+  "tarawa|25|Flamethrowers take the largest pillbox": {
+   "note": "Claude proposal 2026-12-13: Flame thrower bursts (USC film library). New take from refs9/S-63 (freesound 675762, CC0). Peak-capped at -19.2 LUFS."
+  },
+  "tarawa|25|the re-entrant still holds": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): distant Bren, the jp kit's stand-in for the Type 96/99."
+  },
+  "tarawa|4|The amtracs reach the reef": {
+   "note": "Claude proposal 2026-12-13: Caterpillar tracked tractor as a stand-in for the LVT amtracs grinding over the reef (no surf in it). New take from refs9/S-58 (freesound 438115, CC0)."
+  },
+  "tarawa|5|Machine guns and antiboat guns rake": {
+   "note": "Claude proposal 2026-12-13: Library take (keep): distant machine gun, the jp kit's stand-in for Type 92/96. mg-10 and mg-12 follow in chapters 6 and 7."
+  },
+  "tarawa|8|Four Shermans reach Red Three": {
+   "note": "Claude proposal 2026-12-13: M4 Sherman passing at medium-slow speed, squeaky treads (USC film library). New take from refs9/S-56 (freesound 438118, CC0). No surf."
+  },
+  "thames|5|the bugles sounded": {
+   "note": "Claude proposal 2026-12-13: flintlock/bugle-1.m4a. New take: a bugle playing the cavalry charge (freesound 438633, CC0); stand-in, one bugle for several. Confidence med."
+  },
+  "thames|7|fired into the rear": {
+   "note": "Claude proposal 2026-12-13: flintlock/scatter-3.m4a. Kept take: scattered musket shots, for horsemen firing. Confidence med."
+  },
   "trenton-princeton|12|ambushed the van": {
    "final": "common/volley-7.m4a",
    "trim": [
@@ -174,6 +743,56 @@
     10
    ],
    "at": "2026-12-11T23:14:52.855Z"
+  },
+  "trenton-princeton|19|fired from its upper fence": {
+   "final": "common/volley-1.m4a",
+   "trim": [
+    1.434,
+    10
+   ],
+   "at": "2026-12-13T15:57:25.599Z"
+  },
+  "wilderness|23|its men cheered": {
+   "note": "Claude proposal 2026-12-13: common/cheer-2.m4a: a small group of men cheering; new take from refs9/S-8-freesound675103.mp3 (freesound 675103, CC0)"
+  },
+  "wilderness|3|fired a volley": {
+   "note": "Claude proposal 2026-12-13: common/volley-7.m4a: one brigade's volley, rifle-muskets"
+  },
+  "yorktown|11|six shells rose": {
+   "note": "Claude proposal 2026-12-13: flintlock/gun-7.m4a. A cannon shot with its echo, kept take; stand-in: one gun, not six shells together. Confidence med."
+  },
+  "yorktown|14|a violent storm": {
+   "note": "Claude proposal 2026-12-13: flintlock/rain-2.m4a. New take: heavy rain, thunder and gusty wind (freesound 370286, CC BY 4.0, clip downloaded for this cue), 26-36 s. Confidence high."
+  },
+  "yorktown|16|A hundred allied pieces": {
+   "note": "Claude proposal 2026-12-13: common/blast-7.m4a. Kept take: a bombardment with distant explosions; heavy-3 already plays the siege guns in chapter 8. Confidence med."
+  },
+  "yorktown|16|beat a parley": {
+   "final": "flintlock/drum-2.m4a",
+   "trim": [
+    0,
+    7.499
+   ],
+   "at": "2026-12-13T18:37:42.153Z"
+  },
+  "yorktown|19|the drums beating": {
+   "note": "Claude proposal 2026-12-13: flintlock/drum-3.m4a. New take: British military drums in a London street (freesound 787614, CC0, clip downloaded for this cue); a funeral beat, not a march tune. Confidence med."
+  },
+  "yorktown|3|was shot": {
+   "final": "flintlock/gun-9.m4a",
+   "trim": [
+    0,
+    1.92
+   ],
+   "at": "2026-12-13T16:23:05.964Z"
+  },
+  "yorktown|4|The British fired": {
+   "final": "flintlock/heavy-3.m4a",
+   "trim": [
+    0,
+    9.191
+   ],
+   "at": "2026-12-13T16:23:34.860Z"
   }
  },
  "takes": {
@@ -281,6 +900,7 @@
    ],
    "at": "2026-12-12T22:24:21.241Z"
   },
+  "flintlock/drum-2.m4a": {},
   "flintlock/gun-4.m4a": {
    "verdict": "keep",
    "trim": [
@@ -360,6 +980,14 @@
     30
    ],
    "at": "2026-12-13T00:01:21.113Z"
+  },
+  "great-war/air-4.m4a": {
+   "verdict": "keep",
+   "trim": [
+    6.601,
+    20.501
+   ],
+   "at": "2026-12-13T18:35:30.647Z"
   },
   "great-war/air-5.m4a": {
    "verdict": "keep",

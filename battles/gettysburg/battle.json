@@ -49004,7 +49004,8 @@
      "t": "1863-07-01 10:08",
      "unit": "meredith",
      "state": "charge",
-     "sound": "rifle-musket volleys in the woods"
+     "sound": "rifle-musket volleys in the woods",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "drove it back",
@@ -49408,7 +49409,8 @@
      "t": "1863-07-02 16:33",
      "unit": "robertson",
      "state": "firing",
-     "sound": "musketry among the rocks"
+     "sound": "musketry among the rocks",
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "climbed against Little Round Top",
@@ -49554,7 +49556,8 @@
      "t": "1863-07-02 18:50",
      "unit": "harrow",
      "state": "charge",
-     "sound": "a volley at close range"
+     "sound": "a volley at close range",
+     "take": "common/volley-5.m4a"
     }
    ]
   },
@@ -49735,7 +49738,8 @@
      "t": "1863-07-03 10:07",
      "unit": "colgrove",
      "state": "charge",
-     "sound": "a volley from behind the wall"
+     "sound": "a volley from behind the wall",
+     "take": "common/volley-7.m4a"
     },
     {
      "at": "thrown back",
@@ -49855,7 +49859,8 @@
      "t": "1863-07-03 15:43",
      "unit": "stannard",
      "state": "firing",
-     "sound": "volleys into the flank"
+     "sound": "volleys into the flank",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "The charge cost",

@@ -39631,7 +39631,8 @@
    "cues": [
     {
      "at": "buglers sounded the advance",
-     "sound": "the Ulster buglers sounding the advance"
+     "sound": "the Ulster buglers sounding the advance",
+     "take": "great-war/bugle-4.m4a"
     }
    ]
   },

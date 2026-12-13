@@ -399,8 +399,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # light infantry, the 24th, Learned's repulse, the Germans' break, the attack on the Balcarres Redoubt, Arnold's ride,
 # the Canadians, the storm of Breymann's works, and the night march; on 8 October Riedesel's start and Fraser's burial
 # party. "Back to the works" moves from 16:00 to 15:50, 52 minutes after the guns opened.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=None if not take else take if take.endswith(".m4a") else (take if "/" in take else "flintlock/" + take) + ".m4a")
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=D(int(t.split()[0]), t.split()[1]) if t else None, unit=unit, state=state, sound=sound, take=None if not take else take if take.endswith(".m4a") else (take if "/" in take else "flintlock/" + take) + ".m4a", shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "Three columns": [cue("marched south", "19 09:05", "prov", "column"), cue("Burgoyne with the centre", "19 10:00", "picquets", "column"),
@@ -420,7 +420,7 @@ CUES = {
                      cue("shot back each time", "19 16:18", "r62", "retreat", sound="American musketry driving the 62nd back", take="common/volley-5"),
                      cue("guns were taken", "19 16:20", "jones", "line"), cue("retaken", "19 16:25", "jones", "firing"), cue("Jones was killed", "19 16:40", "jones", "line")],
     "Riedesel marches": [cue("He took his own regiment", "19 17:06", "riedesel", "column"), cue("two guns back", "19 17:08", "pausch", "column")],
-    "Riedesel strikes": [cue("came out upon the American right", "19 18:02", "riedesel", "line"), cue("drums beating", unit="riedesel", sound="Brunswick drums beating the advance"),
+    "Riedesel strikes": [cue("came out upon the American right", "19 18:02", "riedesel", "line"), cue("drums beating", unit="riedesel", sound="Brunswick drums beating the advance", take="drum-1"),
                          cue("Pausch's guns fired grape", "19 18:06", "pausch", "firing", sound="two six-pounders firing grape", take="gun-7"),
                          cue("They fired into the flank", "19 18:10", "riedesel", "firing", sound="a German volley into the flank", take="common/volley-4"),
                          cue("went in with the bayonet", "19 18:13", "riedesel", "charge"), cue("Americans gave way", "19 18:15", "morgan", "retreat")],
@@ -428,7 +428,7 @@ CUES = {
     "Barber's wheatfield": [cue("They deployed across", "7 13:00", "li", "column"), cue("there they stood", "7 13:45", "gren", "line"),
                             cue("Morgan circled west", "7 14:00", "morgan", "column"), cue("Poor went for their left", "7 14:05", "cilley", "column")],
     "Poor and the grenadiers": [cue("Poor's brigade came up", "7 15:01", "cilley", "line"),
-                                cue("took their fire", "7 15:03", "gren", "firing", sound="the grenadiers' volley", take=None),
+                                cue("took their fire", "7 15:03", "gren", "firing", sound="the grenadiers' volley", take="gun-10"),
                                 cue("charged", "7 15:07", "cilley", "charge"), cue("grenadiers broke", "7 15:10", "gren", "rout"),
                                 cue("rallied", "7 15:12", "gren", "line"), cue("overrun", "7 15:16", "gren", "rout"),
                                 cue("Morgan's riflemen came in", "7 15:20", "morgan", "charge")],
@@ -444,11 +444,11 @@ CUES = {
     "Breymann's redoubt": [cue("stormed into the front", "7 17:52", "putnam", "charge", sound="musketry as the works are stormed", take="common/volley-5"),
                            cue("Learned's came in", "7 17:54", "learned", "charge"), cue("Arnold rode in", "7 17:55", "arnold", "charge"),
                            cue("Germans were overturned", "7 17:57", "breymann", "rout"),
-                           cue("Arnold's horse was killed", "7 17:59", "arnold", "line", sound="a musket shot", take=None)],
+                           cue("Arnold's horse was killed", "7 17:59", "arnold", "line", sound="a musket shot", take="common/blast-3", shift=0.2)],
     "Night": [cue("gave up the camp", "7 20:20", "riedesel", "column"), cue("round the Great Redoubt", "7 23:30", "gren", "line")],
     "The abandoned camp": [cue("vanguard of the retreat", "8 12:00", "r9", "column")],
-    "Fraser's burial": [cue("was buried", "8 17:41", "funeral", "line"), cue("American cannon fire", unit="amguns", sound="American cannon, some way off", take=None)],
-    "The retreat": [cue("heavy rain", sound="heavy rain"), cue("the army moved off north", "8 21:10", "riedesel", "column")],
+    "Fraser's burial": [cue("was buried", "8 17:41", "funeral", "line"), cue("American cannon fire", unit="amguns", sound="American cannon, some way off", take="heavy-3", shift=-0.1)],
+    "The retreat": [cue("heavy rain", sound="heavy rain", take="rain-1", shift=-1.3), cue("the army moved off north", "8 21:10", "riedesel", "column")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 # Hold in place through long gaps: without this a unit creeps toward a key hours away and the time-lapse never engages.

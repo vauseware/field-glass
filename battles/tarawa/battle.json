@@ -12943,7 +12943,8 @@
     },
     {
      "at": "answer almost at once",
-     "sound": "the battleships' 16-inch broadsides"
+     "sound": "the battleships' 16-inch broadsides",
+     "take": "ww2/gun-6.m4a"
     }
    ]
   },
@@ -13023,7 +13024,8 @@
     {
      "at": "The amtracs reach the reef",
      "t": "1943-11-20 09:01:40",
-     "sound": "amtracs' engines grinding over the reef"
+     "sound": "amtracs' engines grinding over the reef",
+     "take": "ww2/engine-9.m4a"
     }
    ]
   },
@@ -13046,7 +13048,8 @@
     },
     {
      "at": "Machine guns and antiboat guns rake",
-     "sound": "Japanese machine guns raking the beaches"
+     "sound": "Japanese machine guns raking the beaches",
+     "take": "ww2/mg-11.m4a"
     },
     {
      "at": "within ten minutes",
@@ -13125,7 +13128,8 @@
      "t": "1943-11-20 11:20",
      "unit": "sh3",
      "state": "line",
-     "sound": "Shermans coming in over the reef"
+     "sound": "Shermans coming in over the reef",
+     "take": "ww2/engine-4.m4a"
     },
     {
      "at": "waves them forward",
@@ -13439,7 +13443,8 @@
     },
     {
      "at": "shot down by the dozens",
-     "sound": "Marine rifles and machine guns"
+     "sound": "Marine rifles and machine guns",
+     "take": "ww2/volley-23.m4a"
     }
    ]
   },
@@ -13505,7 +13510,8 @@
     },
     {
      "at": "a noisy feint",
-     "sound": "Japanese rifle fire in the feint"
+     "sound": "Japanese rifle fire in the feint",
+     "take": "ww2/volley-17.m4a"
     },
     {
      "at": "a silent rush on B",
@@ -13606,7 +13612,8 @@
    "cues": [
     {
      "at": "the re-entrant still holds",
-     "sound": "the re-entrant's machine guns"
+     "sound": "the re-entrant's machine guns",
+     "take": "ww2/mg-13.m4a"
     },
     {
      "at": "Shoup sends Hays's men",
@@ -13622,7 +13629,8 @@
     },
     {
      "at": "Flamethrowers take the largest pillbox",
-     "sound": "flamethrowers on the pillbox"
+     "sound": "flamethrowers on the pillbox",
+     "take": "ww2/fire-1.m4a"
     },
     {
      "at": "By one o'clock",

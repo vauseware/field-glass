@@ -799,7 +799,7 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
 W2 = "ww2/"
 CUES = {
     "The DD tanks": [cue("swimming tanks are launched", "05:41", "t741dd", "line"), cue("Twenty-seven founder", "05:45", "t741dd", "line")],
-    "The bombardment": [cue("fires about six hundred heavy rounds", "05:50:15", "dd_frankford", "firing", sound="the fleet's heavy guns firing", take=None),
+    "The bombardment": [cue("fires about six hundred heavy rounds", "05:50:15", "dd_frankford", "firing", sound="the fleet's heavy guns firing", take="ww2/heavy-11.m4a"),
                         cue("Liberators come over", sound="Liberators passing high overhead", take=W2 + "transport-9.m4a"),
                         cue("bomb about three miles inland", sound="bombs bursting three miles inland", take=W2 + "field-3.m4a")],
     "H-Hour": [cue("The tanks come in", "06:30:40", "t743a", "line", sound="Shermans coming ashore", take=W2 + "engine-3.m4a"),
@@ -820,7 +820,7 @@ CUES = {
     "F-1 falls": [cue("subdues strongpoint sixty", "09:03", "wn60", "surrender", sound="L Company's rifles and machine guns on the strongpoint", take=W2 + "volley-24.m4a"),
                   cue("reported lost", "09:05", "wn61", "surrender"), cue("is at the crest", "09:28", "b16", "line")],
     "Spalding": [cue("comes on strongpoint sixty-four", "10:01", "spalding", "line"), cue("takes twenty-one prisoners", "10:06", "wn64", "surrender"),
-                 cue("engineers bulldoze", "10:10", "eng149", "line", sound="a bulldozer cutting a gap through the dunes")],
+                 cue("engineers bulldoze", "10:10", "eng149", "line", sound="a bulldozer cutting a gap through the dunes", take="ww2/engine-10.m4a")],
     "The destroyers close in": [cue("close to within", "10:32", "dd_carmick", "firing"),
                                 cue("fire on the strongpoints", "10:36", "dd_doyle", "firing", sound="two destroyers' guns at a thousand yards", take=W2 + "heavy-3.m4a"),
                                 cue("starts the units moving inland", "10:38", "c116", "column"), cue("enters Vierville", "10:50", "rgr2a", "line")],
@@ -830,7 +830,7 @@ CUES = {
     "E-1 opens": [cue("pillbox surrenders", "11:32", "wn65", "surrender"), cue("is off the beach", "11:45", "r18_2", "line"),
                   cue("land together", "11:50", "r115_2", "line"), cue("set off along the coast road", "11:57", "c116", "column")],
     "Colleville": [cue("gets into the west edge", "12:32", "g16", "line"),
-                   cue("fights on the defensive", "12:40", "g16", "firing", sound="G Company's rifles and machine guns in the village", take=None),
+                   cue("fights on the defensive", "12:40", "g16", "firing", sound="G Company's rifles and machine guns in the village", take="ww2/volley-26.m4a"),
                    cue("come up in the early afternoon", "13:06", "ii915", "charge"),
                    cue("stopped", "13:14", "ii915", "firing", sound="the German battalion's machine guns", take=W2 + "mg-14.m4a")],
     "The 18th at Colleville": [cue("reaches Colleville", "15:00", "r18_2", "line"),

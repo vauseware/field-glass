@@ -29722,7 +29722,8 @@
      "t": "1862-08-28 18:58",
      "unit": "stonewall",
      "state": "firing",
-     "sound": "two lines trading volleys at seventy-five yards"
+     "sound": "two lines trading volleys at seventy-five yards",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "Trimble's and Lawton's brigades went in",
@@ -30202,7 +30203,8 @@
      "t": "1862-08-30 15:13",
      "unit": "stafford",
      "state": "firing",
-     "sound": "Starke's men firing from the railroad"
+     "sound": "Starke's men firing from the railroad",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "S. D. Lee's guns fired",

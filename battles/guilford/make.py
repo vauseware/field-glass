@@ -166,13 +166,13 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # (13:31-13:38), the first-line volleys and charge (14:01-14:04), the second line's firing (14:13-14:15), Stuart's flank
 # attack and von Bose (14:29-14:33), the third-line volleys against Webster (14:43-14:50), the Guards' charge, the guns
 # lost and retaken and the grape (15:00-15:12), the clearing and the retreat (15:22-15:40); chapters at 13:51:30 and 14:12.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "The head of the column": [cue("opened upon the road", "13:30", "singleton", "firing", sound="two six-pounders opening", take="flintlock/gun-4.m4a"),
                                cue("answered", "13:32:30", "ra", "firing", sound="three light guns answering", take="flintlock/gun-5.m4a"),
-                               cue("guns dueled", sound="the guns dueling, far off", take=None),
+                               cue("guns dueled", sound="the guns dueling, far off", take="common/volley-1.m4a"),
                                cue("Leslie upon the right", "13:35", "r71", "line"), cue("Webster upon the left", "13:37", "r33", "line"),
                                cue("the Guards in reserve", "13:38", "guards2", "line")],
     "Across the fields": [cue("climbed the fence", "13:52", "r23", "line")],
@@ -182,8 +182,8 @@ CUES = {
                        cue("began to split in three", "14:08", "r33", "firing")],
     "The second line": [cue("Virginia militia fought", "14:13", "lawson", "firing", sound="scattered musket shots in the woods", take="flintlock/scatter-3.m4a"),
                         cue("the Twenty-third", "14:14", "r23", "firing"), cue("Seventy-first", "14:15", "r71", "firing"),
-                        cue("horse shot under him", sound="a musket shot", take=None)],
-    "The separate fight": [cue("struck in the flank", "14:29", "stevenss", "charge", sound="a volley into the Guards' flank", take=None),
+                        cue("horse shot under him", sound="a musket shot", take="common/blast-3.m4a")],
+    "The separate fight": [cue("struck in the flank", "14:29", "stevenss", "charge", sound="a volley into the Guards' flank", take="flintlock/volley-8.m4a", shift=0.2),
                            cue("von Bose came up", "14:30", "bose", "charge")],
     "Webster goes in alone": [cue("climbed against the American right", "14:43", "r33", "firing"),
                               cue("First Maryland and Hawes's", "14:44:30", "md1", "firing", sound="Continental volleys", take="common/volley-5.m4a"),
@@ -198,7 +198,7 @@ CUES = {
                                        cue("grape from their own three-pounders", "15:12", "ra", "firing", sound="grapeshot from three light guns", take="flintlock/gun-6.m4a")],
     "Greene decides": [cue("came up into the clearing", "15:22", "r23", "firing", sound="muskets in the clearing", take="flintlock/scatter-3.m4a"),
                        cue("Webster drove at Hawes", "15:23", "r33", "charge"), cue("ordered a retreat", "15:30", "md2", "column"),
-                       cue("Virginia regiment covered", "15:31", "green", "firing", sound="a covering volley", take=None),
+                       cue("Virginia regiment covered", "15:31", "green", "firing", sound="a covering volley", take="common/volley-4.m4a", shift=-0.1),
                        cue("the four guns", "15:32", "singleton", "surrender"), cue("were left behind", "15:34", "finley", "surrender")],
     "Another such victory": [cue("went north", "15:40:30", "green", "column")],
 }

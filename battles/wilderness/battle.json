@@ -19481,7 +19481,8 @@
      "t": "1864-05-05 11:37",
      "unit": "wheaton",
      "state": "firing",
-     "sound": "one brigade's volley, rifle-muskets"
+     "sound": "one brigade's volley, rifle-muskets",
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -20172,7 +20173,8 @@
     },
     {
      "at": "its men cheered",
-     "sound": "the men of the Second Corps cheering the column"
+     "sound": "the men of the Second Corps cheering the column",
+     "take": "common/cheer-2.m4a"
     }
    ]
   }

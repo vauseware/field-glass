@@ -10825,7 +10825,8 @@
      "t": "1814-12-23 19:30",
      "unit": "carolina",
      "state": "firing",
-     "sound": "the Carolina's broadside from the river"
+     "sound": "the Carolina's broadside from the river",
+     "take": "flintlock/heavy-3.m4a"
     }
    ]
   },
@@ -10871,7 +10872,8 @@
      "t": "1814-12-23 20:30:55",
      "unit": "r21",
      "state": "firing",
-     "sound": "the 21st's volleys"
+     "sound": "the 21st's volleys",
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "drove Coffee's men back",
@@ -10997,7 +10999,8 @@
      "t": "1814-12-28 08:50",
      "unit": "louisiana",
      "state": "firing",
-     "sound": "the Louisiana's guns from the river"
+     "sound": "the Louisiana's guns from the river",
+     "take": "flintlock/gun-7.m4a"
     },
     {
      "at": "batteries upon the line",
@@ -11164,14 +11167,16 @@
    "cues": [
     {
      "at": "signal rocket",
-     "sound": "a Congreve rocket going up"
+     "sound": "a Congreve rocket going up",
+     "take": "flintlock/rocket-1.m4a"
     },
     {
      "at": "British guns opened",
      "t": "1815-01-08 06:20",
      "unit": "brC",
      "state": "firing",
-     "sound": "the British guns opening"
+     "sound": "the British guns opening",
+     "take": "flintlock/gun-4.m4a"
     },
     {
      "at": "were fetched",
@@ -11347,7 +11352,8 @@
      "t": "1815-01-08 08:11:30",
      "unit": "morgan",
      "state": "rout",
-     "sound": "scattered shots as the militia break"
+     "sound": "scattered shots as the militia break",
+     "take": "flintlock/scatter-3.m4a"
     },
     {
      "at": "and withdrew",
@@ -11393,7 +11399,8 @@
    "cues": [
     {
      "at": "rocket from Gubbins",
-     "sound": "a signal rocket across the river, far off"
+     "sound": "a signal rocket across the river, far off",
+     "take": "flintlock/rocket-1.m4a"
     },
     {
      "at": "ordered Gubbins back",

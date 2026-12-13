@@ -4137,7 +4137,8 @@
      "t": "1775-06-17 04:05",
      "unit": "lively",
      "state": "firing",
-     "sound": "a ship's broadside across the water"
+     "sound": "a ship's broadside across the water",
+     "take": "flintlock/heavy-3.m4a"
     }
    ]
   },
@@ -4231,7 +4232,8 @@
     {
      "at": "under the fire of the ships",
      "unit": "glasgow",
-     "sound": "ships' guns and floating batteries raking the Neck"
+     "sound": "ships' guns and floating batteries raking the Neck",
+     "take": "common/blast-7.m4a"
     },
     {
      "at": "placed his left",
@@ -4323,7 +4325,8 @@
      "unit": "beach",
      "state": "firing",
      "sound": "a volley from behind the stone wall",
-     "take": "common/volley-5.m4a"
+     "take": "flintlock/volley-8.m4a",
+     "shift": 4
     },
     {
      "at": "Prescott's twenty yards",
@@ -4331,7 +4334,8 @@
      "unit": "prescott",
      "state": "firing",
      "sound": "the redoubt's volley at twenty yards",
-     "take": "common/volley-4.m4a"
+     "take": "common/volley-4.m4a",
+     "shift": 2
     },
     {
      "at": "shattered the lines",
@@ -4377,7 +4381,8 @@
      "t": "1775-06-17 16:10",
      "unit": "r38",
      "state": "firing",
-     "sound": "the regulars' volleys against the works"
+     "sound": "the regulars' volleys against the works",
+     "take": "flintlock/volley-8.m4a"
     }
    ]
   },
@@ -4464,7 +4469,9 @@
      "t": "1775-06-17 16:43",
      "unit": "marines1",
      "state": "charge",
-     "sound": "a musket shot at the parapet"
+     "sound": "a musket shot at the parapet",
+     "take": "flintlock/blast-1.m4a",
+     "shift": 0.1
     },
     {
      "at": "Prescott ordered the retreat",
@@ -4514,7 +4521,9 @@
     {
      "at": "under the fire of the ships",
      "unit": "glasgow",
-     "sound": "the ships' guns firing on the Neck"
+     "sound": "the ships' guns firing on the Neck",
+     "take": "flintlock/heavy-3.m4a",
+     "shift": 0.2
     },
     {
      "at": "took Bunker Hill",

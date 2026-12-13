@@ -2326,7 +2326,9 @@
      "t": "07:46:20",
      "unit": "howard",
      "state": "firing",
-     "sound": "the Continentals' volley at thirty yards"
+     "sound": "the Continentals' volley at thirty yards",
+     "take": "common/volley-5.m4a",
+     "shift": 0.4
     },
     {
      "at": "Howard called for the bayonet",
@@ -2452,7 +2454,9 @@
      "t": "08:02",
      "unit": "tarleton",
      "state": "retreat",
-     "sound": "horsemen galloping off down the road"
+     "sound": "horsemen galloping off down the road",
+     "take": "common/hooves-3.m4a",
+     "shift": 0.4
     }
    ]
   },

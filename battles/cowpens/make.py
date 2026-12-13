@@ -167,8 +167,8 @@ assert set(NARRATION) == {e[1] for e in events}, "every chapter has a narration 
 # charge, Tarleton's deployment (and its chapter, from 07:03 to 07:10), the advance, the militia's volley, the dragoon
 # fight, the main line's fire, the British rush, the about-face, the envelopment, the collapse and Tarleton's last
 # charge are set to the order and the moment the narrator tells them.
-def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
-    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take)
+def cue(at_, t=None, unit=None, state=None, sound=None, take=None, shift=None):
+    c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=take, shift=shift)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
     "First contact": [cue("sent Ogilvie's", "06:53:30", "ogilvie", "charge"),
@@ -188,7 +188,7 @@ CUES = {
                       cue("The British fired high", "07:31:45", "legioninf", "firing")],
     "The Highlanders": [cue("sent the Seventy-first", "07:40:10", "highlanders", "charge"), cue("whole line marched", "07:41", "howard", "retreat")],
     "Retreat to Washington's horse": [cue("broke their ranks", "07:44:15", "legioninf", "charge")],
-    "About face": [cue("fired at thirty yards", "07:46:20", "howard", "firing", sound="the Continentals' volley at thirty yards", take=None),
+    "About face": [cue("fired at thirty yards", "07:46:20", "howard", "firing", sound="the Continentals' volley at thirty yards", take="common/volley-5.m4a", shift=0.4),
                    cue("Howard called for the bayonet", "07:47", "howard", "charge"), cue("guns were taken", "07:47:30", "gun1", "surrender"),
                    cue("men surrendered", "07:47:50", "legioninf", "surrender")],
     "Double envelopment": [cue("swept into the British right", "07:50:15", "washington", "charge"), cue("Pickens' militia", "07:50:40", "brandon", "charge"),
@@ -197,7 +197,7 @@ CUES = {
                  cue("rode off instead", "07:56", "legioncav", "retreat", sound="two hundred horsemen riding away", take="common/hooves-4.m4a")],
     "Tarleton's last charge": [cue("rode for the guns", "07:58:30", "tarleton", "charge"), cue("met Washington's troopers", "07:59:45", "tarleton", "charge"),
                                cue("pistols wounded", unit="tarleton", sound="pistol shots", take="flintlock/scatter-1.m4a"),
-                               cue("British rode off", "08:02", "tarleton", "retreat", sound="horsemen galloping off down the road", take=None)],
+                               cue("British rode off", "08:02", "tarleton", "retreat", sound="horsemen galloping off down the road", take="common/hooves-3.m4a", shift=0.4)],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 battle = dict(

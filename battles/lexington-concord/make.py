@@ -602,7 +602,7 @@ CUES = {
     "Pitcairn goes ahead": [cue("sent Major Pitcairn ahead", "03:12:39", "laurie", "column")],
     "Lexington Green": [
         cue("and came on", "04:58", "laurie", "column"),
-        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-1", shift=0.4),
+        cue("shot went off", "05:00", sound="a single musket shot, from no one knows where", take="scatter-3", shift=0.5),
         cue("In less than three minutes", unit="laurie", sound="the light infantry's volleys on the Green", take="common/volley-5", shift=0.3),
         cue("eight Lexington men", "05:01", "lexington", "rout")],
     "On to Concord": [
@@ -621,7 +621,7 @@ CUES = {
         cue("fired", "09:29", "laurie", "firing", sound="the regulars' volley at the bridge", take="common/volley-5"),
         cue("Fire, for God's sake", "09:30", "acton", "firing"),
         cue("Three regulars were killed", unit="acton", sound="the militia's volley from the causeway", take="volley-4", shift=-0.8),
-        cue("broke back toward the town", "09:33", "laurie", "retreat", sound="about a hundred men running back along a road, on foot")],
+        cue("broke back toward the town", "09:33", "laurie", "retreat", sound="about a hundred men running back along a road, on foot", take="march-1")],
     "Parsons comes back": [
         cue("took post behind a wall", "09:44", "acton", "line"),
         cue("came back from the Barrett farm", "10:05", "parsons", "column"),

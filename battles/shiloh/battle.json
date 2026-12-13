@@ -27634,7 +27634,8 @@
      "t": "1862-04-06 08:39",
      "unit": "cleburne",
      "state": "retreat",
-     "sound": "the 53rd Ohio's volleys"
+     "sound": "the 53rd Ohio's volleys",
+     "take": "common/volley-4.m4a"
     }
    ]
   },
@@ -27653,7 +27654,8 @@
    "cues": [
     {
      "at": "a shell nearly took off",
-     "sound": "a shell bursting over the brigade"
+     "sound": "a shell bursting over the brigade",
+     "take": "percussion/heavy-2.m4a"
     },
     {
      "at": "ordered a charge",
@@ -27823,7 +27825,8 @@
      "t": "1862-04-06 12:16",
      "unit": "gibson_r",
      "state": "retreat",
-     "sound": "volleys at close range"
+     "sound": "volleys at close range",
+     "take": "common/volley-7.m4a"
     }
    ]
   },
@@ -27967,7 +27970,8 @@
      "t": "1862-04-06 16:34",
      "unit": "shaver",
      "state": "charge",
-     "sound": "a general attack's musketry"
+     "sound": "a general attack's musketry",
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "ordered his division out",
@@ -28038,7 +28042,8 @@
      "t": "1862-04-06 18:01",
      "unit": "a_siege",
      "state": "firing",
-     "sound": "20-pounder Parrotts firing"
+     "sound": "20-pounder Parrotts firing",
+     "take": "percussion/gun-6.m4a"
     },
     {
      "at": "both gunboats opened",
@@ -28097,7 +28102,8 @@
     },
     {
      "at": "the rain came down in torrents",
-     "sound": "rain coming down in torrents"
+     "sound": "rain coming down in torrents",
+     "take": "percussion/rain-1.m4a"
     }
    ]
   },
@@ -28236,7 +28242,8 @@
      "t": "1862-04-07 11:28",
      "unit": "jackson",
      "state": "rout",
-     "sound": "Ammen's volleys"
+     "sound": "Ammen's volleys",
+     "take": "common/volley-4.m4a"
     },
     {
      "at": "out of the field",

@@ -1012,7 +1012,7 @@ CUES = {
                                cue("fell back before it", A("09:29"), "ny5cav", "skirmish", sound="Spencer carbines fired on foot, scattered", take="scatter-3")],
     "Getty and his staff hold the crossroads": [cue("Confederate skirmishers appeared", A("11:33"), "kirkland", "skirmish"),
                                                 cue("Wheaton's brigade came up", A("11:35"), "wheaton", "column"),
-                                                cue("fired a volley", A("11:37"), "wheaton", "firing", sound="one brigade's volley, rifle-muskets", take=None)],
+                                                cue("fired a volley", A("11:37"), "wheaton", "firing", sound="one brigade's volley, rifle-muskets", take="common/volley-7.m4a")],
     "Saunders Field": [cue("Griffin's division attacked across", A("13:02"), "ayres", "charge"), cue("Bartlett broke the Confederate centre", A("13:05"), "bartlett", "charge"),
                        cue("Jones was killed", A("13:07:30"), "jones", "rout"), cue("a counter-attack", A("13:09"), "stafford", "charge"),
                        cue("threw Ayres back", A("13:10:30"), "ayres", "retreat")],
@@ -1055,7 +1055,7 @@ CUES = {
     "Gordon's flank attack": [cue("Gordon's brigade went in", B("18:34"), "gordon", "charge"), cue("Two Union brigades", B("18:40"), "shaler", "rout"),
                               cue("both their generals taken", B("18:44"), "seymour", "rout")],
     "Darkness and new lines": [cue("fell back about a mile", B("20:03"), "upton", "retreat")],
-    "Grant turns south": [cue("left its works", C("20:32"), "cutler", "column"), cue("its men cheered", sound="the men of the Second Corps cheering the column")],
+    "Grant turns south": [cue("left its works", C("20:32"), "cutler", "column"), cue("its men cheered", sound="the men of the Second Corps cheering the column", take="common/cheer-2.m4a")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),
