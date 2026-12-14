@@ -8,8 +8,8 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). He served with the 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment and 10th Mountain Division.',
-  'And to my grandfather, James Edward Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
+  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment, 10th Mountain Division.',
+  'And to my grandfather, James E. Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -19,7 +19,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]); // the host's own setting may ask for reduced motion
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const shot = n => p.screenshot({ path: `${dir}/dedication-${n}.png` });
-  const open = async hash => { await p.goto('about:blank'); await p.goto(`${base}${hash}`, { waitUntil: 'networkidle0' }); };
+  // Waiting for external fonts can miss the whole dedication. Start timing
+  // when the page has put up the splash or loaded the linked battle.
+  const open = async hash => {
+    await p.goto('about:blank'); await p.goto(`${base}${hash}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => window.fg && (!document.querySelector('#splash').hidden || document.querySelector('#title').textContent !== 'Loading…'));
+  };
   const forget = () => p.evaluate(() => localStorage.clear());
   const state = () => p.evaluate(() => {
     const d = document.querySelector('#dedication'), f = document.activeElement;
@@ -75,7 +80,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const up = await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…' && document.querySelector('#chapter-list .ch.on'), { timeout: 60000 }).then(() => true, () => false);
   const ch = await p.evaluate(() => ({ hash: location.hash, on: document.querySelector('#chapter-list .ch.on')?.textContent, drawer: document.querySelector('#top').classList.contains('open'), dlg: document.querySelector('#dedication').open }));
   await shot('5-sidi-bou-zid');
-  ok(up && ch.hash === '#sidi-bou-zid' && /Caught on the road/.test(ch.on) && ch.drawer && !ch.dlg, `Sidi Bou Zid opens the battle on "${ch.on}" with the drawer open (${ch.hash})`);
+  ok(up && await p.$('body.theme-situation') && ch.hash === '#sidi-bou-zid' && /Caught on the road/.test(ch.on) && ch.drawer && !ch.dlg, `Sidi Bou Zid opens the battle on "${ch.on}" with the drawer open (${ch.hash})`);
 
   await forget(); await open('#sidi-bou-zid');
   await p.waitForFunction(() => document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });

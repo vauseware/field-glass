@@ -17,6 +17,31 @@ bare URL opens the Revolution. A link with a battle in it (`#cowpens`) skips the
 returns to that battle's war. `?plan=yorktown` picks the Revolution's backdrop. See
 [ADR-0005](docs/adr/0005-start-screen-per-war-timeline.md).
 
+## Sidi Bou Zid
+
+Open `#sidi-bou-zid` and click or press Space. This battle has its own presentation. The rest of
+this guide describes the standard player where the two differ.
+
+![Sidi Bou Zid, the morning of 14 February](docs/screenshots/sidi-bou-zid/final-pass.jpg)
+
+The officer giving the account has a north-up map. One square is 2 km. Contours are 20 m apart.
+Unit signs stay upright. The point shows facing when moving, the broken trail up to one hour of
+reconstructed movement. A dot marks a crowded position. Zoom in for the sign or click for details.
+A pencil oval follows a spoken reference. L opens the key. The crescent beside the date means night.
+
+The left margin holds the clock and the account, up to six lines at a time. Chapters opens the
+full text, sources and outcome. The last page stays in view after the voice stops. Settings holds
+speed, time-lapse and Keep map in view. Drag or zoom to leave that fit and press F to restore it.
+I gives the flat sheet the window and keeps a short caption while the narrator speaks. The 3D
+preference still applies to other battles. Music opens and closes the replay. During the account
+you hear the scripted sounds and a distant field while fighting lasts. The stereo position stays
+put when you pan or zoom.
+
+`?theme=ww2#sidi-bou-zid` previews the standard Second World War player. See the
+[period map and comparison](docs/sidi-bou-zid.md) and [ADR-0045](docs/adr/0045-sidi-bou-zid-situation-map.md).
+
+## Other battle views
+
 ![Cowpens, the main line engaged](docs/screenshots/cowpens-main-line.jpg)
 ![Kings Mountain, the columns close round the ridge](docs/screenshots/kings-mountain-noose.jpg)
 ![Guilford Courthouse, the first line](docs/screenshots/guilford-first-line.jpg)

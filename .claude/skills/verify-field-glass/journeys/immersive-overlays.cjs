@@ -10,7 +10,7 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1366, height: 768, deviceScaleFactor: 1 };
-const SKINS = ['cowpens@07:31', 'new-orleans@1815-01-08T07:31', 'first-manassas@10:16', 'somme@1916-07-01T07:31', 'sidi-bou-zid@1943-02-14T07:31'];
+const SKINS = ['cowpens@07:31', 'new-orleans@1815-01-08T07:31', 'first-manassas@10:16', 'somme@1916-07-01T07:31', 'kasserine@1943-02-19T07:31'];
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });

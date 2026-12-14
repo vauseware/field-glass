@@ -611,6 +611,117 @@
   .theme-ww2 #loading p::after { content: "_"; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
+  /* Sidi Bou Zid. The running account occupies the left margin of one north-up sheet. */
+  body.theme-situation {
+    --rail: clamp(380px, 32vw, 540px); --pad: clamp(26px, 2.8vw, 54px);
+    --navy: #142d36; --gold: #e2bb78; --white: #fcf5e4;
+    --paper: #f5ead2; --paper-solid: var(--paper); --ink: #1d343a; --rule: #757662; --muted: #516264;
+    --accent: #91321e; --hair: #1d343a40; --sw-on: #235567; --sw-off: #c7bca1; --knob: #fffaed;
+    --text: Georgia, serif; --fell: Georgia, serif; --sc: Arial, sans-serif;
+    --frame: 0 5px 18px #16282c33; background: var(--navy);
+  }
+  .theme-situation .panel { transition-duration: .4s; }
+  .theme-situation button { background: transparent; box-shadow: none; border-radius: 0; }
+  .theme-situation button:hover { background: var(--tint); }
+  .theme-situation :is(#opening, #top:not(.open), #clock-box, #caption, .sides, #bar) {
+    border: none; border-radius: 0; box-shadow: none; color: var(--white); background: var(--navy);
+    --muted: #c7cfcb; --accent: var(--gold); --hair: #f4e6c44a; --tint: #ffffff10;
+  }
+  .theme-situation :is(#opening, #top:not(.open)) {
+    top: 0; left: 0; bottom: 0; margin: 0; width: var(--rail); padding: 0 var(--pad); text-align: left;
+    background: linear-gradient(115deg, #22414b, var(--navy) 55%, #102630);
+  }
+  .theme-situation #opening { transform: none !important; cursor: pointer; }
+  .theme-situation #opening:not([hidden]) { display: flex; flex-direction: column; justify-content: center; }
+  .theme-situation #opening::before, .theme-situation #kicker, .theme-situation #cap-when,
+  .theme-situation #op-date, .theme-situation #op-begin, .theme-situation .sides, .theme-situation #info-btn {
+    font: 600 14px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: .14em;
+  }
+  .theme-situation #opening::before {
+    content: 'Field Glass'; position: absolute; top: 6vh; left: var(--pad); right: var(--pad);
+    border-bottom: 1px solid var(--hair); padding-bottom: 20px; color: var(--gold); letter-spacing: .32em;
+  }
+  .theme-situation #opening::after {
+    content: 'Situation  ·  0400 hrs   /   14 February 1943'; color: var(--ink); position: fixed;
+    bottom: 20px; left: var(--rail); right: 0; text-align: center; font: 600 14px Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: .2em;
+  }
+  .theme-situation #op-name { font: 400 clamp(53px, 4.45vw, 80px)/1.1 Georgia, serif; color: inherit; letter-spacing: -.045em; }
+  .theme-situation #op-name::before { content: 'Tunisia'; display: block; margin-bottom: 16px; font: italic 24px Georgia, serif; letter-spacing: 0; color: var(--gold); }
+  .theme-situation #op-date { font-size: 16px; color: var(--muted); margin: 16px 0 0; }
+  .theme-situation #opening p { font: italic clamp(22px, 1.75vw, 32px)/1.5 Georgia, serif; margin: 6vh 0; max-width: 20em; text-wrap: pretty; }
+  .theme-situation #op-begin { color: var(--gold); margin: 0; }
+  .theme-situation #op-begin::before { content: '▶'; display: inline-grid; place-items: center; width: 52px; height: 52px; border: 1px solid; border-radius: 50%; vertical-align: middle; margin-right: 18px; }
+  .theme-situation #top:not(.open) { z-index: 0; padding-top: 5vh; bottom: 58px; }
+  .theme-situation #top:not(.open) #kicker { display: block; color: var(--gold); margin-bottom: 8px; }
+  .theme-situation #top h1 { font-size: clamp(28px, 2.4vw, 42px); letter-spacing: -.035em; }
+  .theme-situation #info-btn { display: flex; align-items: center; gap: 7px; width: auto; color: var(--white); border: none; font-size: 12px; letter-spacing: .08em; }
+  .theme-situation #info-btn::before { width: 16px; height: 12px; mask: none; background: linear-gradient(currentColor 0 2px, transparent 2px 5px, currentColor 5px 7px, transparent 7px 10px, currentColor 10px); }
+  .theme-situation #top.open .top-head { position: sticky; z-index: 1; top: -20px; margin: -20px -24px 0; padding: 20px 24px 8px; background: var(--paper); }
+  .theme-situation #top.open { width: var(--rail); z-index: 4; padding: 20px 24px; }
+  body.theme-situation:not(.immersive) :is(#clock-box, #caption, .sides) {
+    left: var(--pad); right: auto; width: calc(var(--rail) - 2 * var(--pad)); background: none; padding: 0; margin: 0;
+  }
+  body.theme-situation:not(.immersive) #clock-box { top: 18vh; padding: 2.3vh 0; border-block: 1px solid var(--hair); }
+  .theme-situation #clock { display: flex; width: 100% !important; justify-content: space-between; align-items: baseline; font: bold 30px 'Courier New', monospace; }
+  .theme-situation #clock-box .when { width: 100%; }
+  .theme-situation #clock em, .theme-situation #clock small { font: 600 14px Arial, sans-serif; letter-spacing: .12em; color: var(--muted); }
+  .theme-situation #clock em { margin-right: auto; }
+  .theme-situation #clock .night::before { content: '☾'; display: inline-block; margin-right: 6px; font: 23px/0 Georgia; color: var(--gold); }
+  .theme-situation .result { display: none; }
+  .theme-situation.complete:not(.immersive) .result { display: block; bottom: calc(13vh + 49px); left: var(--pad); padding: 0; min-height: 44px; border: 0; background: transparent; color: var(--gold); font: 17px Arial, sans-serif; }
+  .theme-situation.complete:not(.immersive) #caption { bottom: calc(13vh + 95px); }
+  .theme-situation.complete:not(.immersive) .result:hover { text-decoration: underline; }
+  .theme-situation #settings .speed, .theme-situation #bar .keys { font-family: Arial, sans-serif; }
+  .theme-situation #settings .switch span { order: -1; }
+  .theme-situation #settings .switch input { z-index: 1; }
+  .theme-situation #bar .keys button:hover { color: var(--gold); }
+  .theme-situation #bar :focus-visible, .theme-situation #info-btn:focus-visible { outline-color: var(--gold); }
+  .theme-situation #clock { gap: 7px; }
+  @media (max-height: 760px) {
+    .theme-situation #cap-title { margin-block: 8px 12px; }
+    body.theme-situation:not(.immersive) #cap-text > p { line-height: 1.35; }
+  }
+  .theme-situation #chapter-title { display: none; }
+  body.theme-situation:not(.immersive) #caption { top: 32vh; bottom: calc(14vh + 52px); overflow: auto; text-align: left; scrollbar-width: thin; }
+  .theme-situation:not(.immersive) #caption.show.done { opacity: 1; }
+  .theme-situation .cap-head { white-space: normal; }
+  .theme-situation #cap-when { display: block; color: var(--gold); }
+  .theme-situation #cap-title { display: block; font: 400 clamp(28px, 2.55vw, 46px)/1.14 Georgia, serif; letter-spacing: -.025em; margin: 1.4vh 0 2.4vh; color: var(--white); }
+  .theme-situation:has(#titles:not(:checked)) #cap-title { display: none; }
+  body.theme-situation:not(.immersive):has(#captions:not(:checked)) #caption { visibility: visible; }
+  .theme-situation:has(#captions:not(:checked)) :is(#cap-text, #cap-pips) { display: none; }
+  .theme-situation #cap-text > p { font: 400 clamp(19px, min(1.52vw, 2.65vh), 26px)/1.48 Georgia, serif; text-wrap: pretty; }
+  .theme-situation #cap-pips { justify-content: start; margin-top: 2.8vh; gap: 6px; }
+  .theme-situation #cap-pips i { width: 20px; height: 3px; border: none; background: var(--hair); border-radius: 0; }
+  .theme-situation #cap-pips i.on { background: var(--gold); }
+  body.theme-situation:not(.immersive) .sides { bottom: calc(58px + 4vh); display: flex; gap: 22px; border-top: 1px solid var(--hair); padding-top: 2.6vh; font-size: 12px; }
+  .theme-situation .sides span::before { content: ''; display: inline-block; width: 17px; height: 11px; margin-right: 8px; background: #8cc6e6; vertical-align: -1px; }
+  .theme-situation .sides span + span::before { background: repeating-linear-gradient(135deg,#fc9c7f 0 2px,transparent 2px 4px); outline: 1px solid #fc9c7f; }
+  .theme-situation #bar { background: #10242b; border-top: 1px solid #ffffff33; }
+  .theme-situation #bar button { color: var(--white); border: 0; }
+  .theme-situation #bar button:hover { background: #ffffff21; }
+  .theme-situation #bar button#play { color: var(--navy); background: var(--gold); border-radius: 50%; width: 44px; height: 44px; }
+  .theme-situation #bar button#play:hover { background: var(--white); }
+  .theme-situation #bar #immersive-btn { font: 16px Arial, sans-serif; }
+  .theme-situation #track { --thumb: 16px; }
+  .theme-situation #scrub::-webkit-slider-runnable-track { height: 3px; border: none; background: linear-gradient(var(--gold),var(--gold)) 0 / var(--p) 100% no-repeat, #90a6a8; }
+  .theme-situation #scrub::-webkit-slider-thumb { background: var(--gold); width: 16px; height: 16px; border: 0; box-shadow: none; margin-top: -6px; }
+  .theme-situation #hours { position: absolute; top: 28px; left: 8px; font: 13px/1.2 'Courier New', monospace; color: var(--muted); white-space: nowrap; }
+  .theme-situation #hours span { position: absolute; transform: translateX(-50%); }
+  .theme-situation #settings { bottom: 70px; z-index: 4; }
+  .theme-situation #settings .speed { --in: 0px; justify-content: space-between; }
+  .theme-situation #settings .speed::after { content: 'Speed'; order: -1; }
+  .theme-situation #settings .switch:has(#three-d) { display: none; }
+  .theme-situation #card { background: var(--paper); border-radius: 0; transform: none; filter: none; }
+  .theme-situation.immersive #clock-box { margin: 0; left: auto; right: 24px; top: 24px; background: var(--navy); width: 270px; padding: 8px 16px; }
+  .theme-situation.immersive #caption { padding: 12px 24px; }
+  .theme-situation.immersive #cap-title { display: inline; font: 16px Arial, sans-serif; color: var(--gold); }
+  .theme-situation.immersive :is(#cap-when, #cap-pips) { display: none; }
+  .theme-situation.immersive #cap-text > p { font-size: 18px; }
+  .theme-situation.immersive #immersive-ctl button { color: var(--white); background: var(--navy); box-shadow: none; border: none; }
+  .theme-situation.complete #cap-when { font-size: 0; }
+  .theme-situation.complete #cap-when::before { content: 'End of replay'; font-size: 14px; }
 </style>
 </head>
 <body>

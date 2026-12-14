@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
+import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor } from '../themes.js';
+import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
@@ -999,6 +1000,33 @@ let bad = 0;
   assert.ok(far.lead.len > CARD_LEAD[0], 'hemmed in by units close by, the card steps farther out on a longer leader');
   const l = leader({ x: 0, y: 0, r: 10 }, 30, -5, 50, 10);
   assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
+}
+
+// The briefing (ADR-0045) is confined to this sheet. Each recorded point
+// fits at the target laptop sizes, including the southern entrance.
+{
+  const b = normalizeBattle(JSON.parse(readFileSync('battles/sidi-bou-zid/battle.json', 'utf8')));
+  const line = JSON.parse(readFileSync('battles/sidi-bou-zid/audio/manifest.json', 'utf8')).chapters[8];
+  const account = { ...b.events[8], line };
+  assert.equal(pointer(account, 15)?.id, 'strag');
+  assert.equal(pointer(account, line.marks.at(-1)), null, 'the capture record gives no battery or position');
+  const sheet = themeFor(b);
+  assert.equal(sheet.id, 'situation');
+  assert.equal(themeFor(b, 'ww2').id, 'ww2');
+  assert.equal(themeFor({ ...b, id: 'kasserine' }).id, 'ww2');
+  for (const [W, H, l] of [[1280, 700, 410], [1536, 830, 492], [1440, 900, 0]]) {
+    const bottom = l ? H - 58 : H;
+    const cam = sheet.fit(b, { l, t: 0, r: W, b: bottom }, W, H);
+    for (const u of b.units) for (const k of u.keys) if (k.state !== 'hidden') {
+      const x = (k.x - cam.x) * cam.zoom + W / 2, y = (cam.y - k.y) * cam.zoom + H / 2;
+      assert.ok(x >= l + 12 && x <= W - 12 && y >= 12 && y <= bottom - 12, u.id);
+    }
+  }
+  const air = { file: 'air-39.m4a', cue: 'air' };
+  const west = briefingCue(-5000, b.extent, air), east = briefingCue(5000, b.extent, air);
+  assert.ok(west.pan < 0 && east.pan === -west.pan);
+  assert.equal(east.limit, 8);
+  assert.equal(briefingCue(0, b.extent, { cue: 'engine' }).limit, Infinity);
 }
 
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));

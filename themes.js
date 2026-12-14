@@ -1,8 +1,11 @@
-// The skins, one per war. A skin owns everything that differs between wars: the terrain recipe baked into the layer,
+// The skins, one per war except for the Sidi Bou Zid sheet (ADR-0045). A skin owns everything that differs between wars: the terrain recipe baked into the layer,
 // how units, fire, the fallen and the night are drawn, what lies beyond the map edge, the ambient layers over the map,
 // the clock, the legend's swatches, and the chrome (index.html styles `body.theme-<id>`). app.js calls these hooks and
 // never asks which skin it has. See docs/adr/0002-per-war-skins.md.
 //
+// A flat sheet substitutes fit(b, safe, W, H) for Follow and plot(ctx, V, rect, selected, event, seconds)
+// for the moving scene. prepare(ui, b) sets up its controls, key(b) supplies [draw, text] legend rows
+// and briefing requests the scripted mix. A sheet has no tilted view.
 // A skin: { id, fonts (stylesheet URL), faces (canvas fonts to load first), kicker, paper (legend ground), night ([r, g, b]
 // multiplied over the map at full dark), ring ([halo, line, glow] round the unit on the card and in its off-screen arrow: two
 // colours, and the blur in px of the line colour's glow at the top of its slow pulse; docs/adr/0032-story-links-ring-the-unit.md),
@@ -27,6 +30,7 @@
 // the same share, the water's colour, and the scale the skin bakes its features at, if not 1; docs/adr/0037-a-band-of-real-ground-round-the-map.md) }.
 import revolution from './themes/revolution.js';
 import civilWar from './themes/civil-war.js';
+import situation from './themes/situation.js';
 import ww2 from './themes/ww2.js';
 import ww1 from './themes/ww1.js';
 import warOf1812 from './themes/war-of-1812.js';
@@ -39,5 +43,6 @@ const YEARS = [[1812, 1815, warOf1812], [1861, 1865, civilWar], [1914, 1918, ww1
 // The skin asked for (the `?theme=` preview), else the battle's `theme`, else its war's by the year.
 export function themeFor(b, want = null) {
   const year = +String(b.date ?? '').slice(0, 4);
+  if (b.id === 'sidi-bou-zid' && !THEMES[want]) return situation;
   return THEMES[want] ?? THEMES[b.theme] ?? YEARS.find(([from, to]) => year >= from && year <= to)?.[2] ?? revolution;
 }

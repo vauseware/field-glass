@@ -11,7 +11,7 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const p = await br.newPage(); await p.setViewport({ width: 1440, height: 900 });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(`${base}?sound#sidi-bou-zid@1943-02-14T09:56`, { waitUntil: 'networkidle0', timeout: 60000 });
+  await p.goto(`${base}?sound&theme=ww2#sidi-bou-zid@1943-02-14T09:56`, { waitUntil: 'networkidle0', timeout: 60000 });
   await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
   await p.click('#play');
   await p.waitForFunction(() => fg.sound()?.loaded > 0, { timeout: 30000 });

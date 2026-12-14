@@ -9,7 +9,7 @@ const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 const vt = v => `${v.width}x${v.height}`;
-const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
+const TICKS = ['kasserine', 'new-orleans', 'antietam', 'somme'];
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
