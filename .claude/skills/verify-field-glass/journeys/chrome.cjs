@@ -9,7 +9,7 @@ const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 const vt = v => `${v.width}x${v.height}`;
-const TICKS = ['kasserine', 'new-orleans', 'antietam', 'somme'];
+const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
@@ -20,7 +20,10 @@ const TICKS = ['kasserine', 'new-orleans', 'antietam', 'somme'];
   const shot = n => p.screenshot({ path: `${dir}/chrome-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    // Keep the original chapters for the three-line player. The six-line
+    // situation sheet has its own all-chapter journey.
+    const theme = hash.startsWith('sidi-bou-zid@') ? '?theme=ww2' : '';
+    await p.goto('about:blank'); await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(3);
   };
