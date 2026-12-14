@@ -1,6 +1,6 @@
-// Optional, paired treatments of the same recorded action. The ordinary
-// replay never loads this module. All geometry comes from the battle.
-import sheet, { prepareSheet } from './situation.js';
+// The chosen sheets and the alternatives linked from the comparison gallery.
+// Both use the same recorded positions and clock.
+import { prepareSheet, plot, chapterNumber } from './situation.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath, dial } from './paint.js';
@@ -241,6 +241,69 @@ function profile(container, a) {
   };
 }
 
+// Keep the clock and playback controls in place. The account and the
+// reference material share the same margin, with one scroll area at a time.
+function chapterPanel(ui, showRow) {
+  const menu = document.createElement('div'), notes = document.createElement('section');
+  menu.className = 'chapter-menu';
+  notes.id = 'battle-notes';
+  const list = document.createElement('button'), details = document.createElement('button');
+  list.textContent = 'Chapters';
+  list.setAttribute('aria-controls', 'chapter-list');
+  details.textContent = 'Details';
+  details.setAttribute('aria-controls', notes.id);
+  ui.srcBtn.setAttribute('aria-haspopup', 'dialog');
+  const footer = ui.srcBtn.parentElement;
+  menu.append(list, details, ui.srcBtn);
+  footer.remove();
+  const progress = document.createElement('div'), mode = document.createElement('button');
+  progress.className = 'chapter-progress';
+  mode.textContent = 'List only';
+  mode.setAttribute('aria-controls', 'chapter-list');
+  mode.onclick = () => {
+    const compact = ui.chList.classList.toggle('compact');
+    mode.textContent = compact ? 'Show text' : 'List only';
+    showRow();
+  };
+  ui.chCount.before(menu, progress);
+  progress.append(ui.chCount, mode);
+  const heading = text => Object.assign(document.createElement('h2'), { textContent: text });
+  notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, document.getElementById('hint'));
+  ui.chList.after(notes);
+  function view(isList) {
+    list.setAttribute('aria-pressed', isList);
+    details.setAttribute('aria-pressed', !isList);
+    ui.chList.hidden = progress.hidden = !isList;
+    notes.hidden = isList;
+    if (isList) showRow();
+  }
+  list.onclick = () => view(true);
+  details.onclick = () => view(false);
+  ui.outcome.addEventListener('toggle', () => {
+    if (!ui.outcome.open) return;
+    view(false);
+    notes.scrollTop = ui.outcome.offsetTop;
+  });
+  document.querySelector('.result').onclick = () => {
+    ui.infoBtn.click();
+    view(false);
+    ui.outcome.open = true;
+    ui.outcome.querySelector('summary').focus();
+    notes.scrollTop = ui.outcome.offsetTop;
+  };
+  view(true);
+  return () => view(true);
+}
+
+function overprint(b,a) {
+  const sides=Object.values(b.sides);
+  const palette = a.reverse ? ['#72f2ff','#ff977b','#ffef70','#d9bfff','#8bffac'] :
+    ['#06497e','#a52016','#00614f','#693375','#663600'];
+  const colors = sides.map((s,i)=>palette[i===0 ? 0 : i===sides.length-1 ? 1 : i+1]);
+  a.mark = painter(a.mark,a,colors);
+  sides.forEach((side,i) => { side.color=side.light=colors[i]; });
+}
+
 function setup(ui,b,a,variant) {
   const body = document.body;
   body.dataset.study = a.id;
@@ -277,12 +340,7 @@ function setup(ui,b,a,variant) {
   group.className='army-key';
   const sides=Object.entries(b.sides);
   if (sides.length>3) body.classList.add('many-sides');
-  const palette = a.reverse ? ['#72f2ff','#ff977b','#ffef70','#d9bfff','#8bffac'] :
-    ['#06497e','#a52016','#00614f','#693375','#663600'];
-  const colors = sides.map((s,i)=>palette[i===0 ? 0 : i===sides.length-1 ? 1 : i+1]);
-  a.mark = painter(a.mark,a,colors);
-  sides.forEach(([id,side],i) => {
-    side.color=side.light=colors[i];
+  sides.forEach(([id,side]) => {
     const item = document.createElement('div'), sign=canvas(68,52);
     const g=sign.getContext('2d'); g.scale(2,2);
     g.fillStyle=a.halo; g.fillRect(0,0,34,26);
@@ -337,9 +395,17 @@ function key(b,a) {
   return rows;
 }
 
-export function studyFor(base, variant) {
-  const war=base.id==='situation' ? 'ww2' : base.id;
-  const id=pairs[war][variant==='a' ? 0 : 1];
+export const chosen = {
+  revolution: 'folio', 'war-of-1812': 'admiralty', 'civil-war': 'atlas', ww1: 'trench', ww2: 'situation',
+};
+
+export function sheetPalette(war) {
+  return designs[chosen[war]];
+}
+
+export function sheetFor(war, study) {
+  const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
+  const variant = pairs[war][0] === id ? 'a' : 'b';
   const a={id,...designs[id]};
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
   a.white=a.pale ? '#2b211b' : '#fff7e7';
@@ -359,8 +425,13 @@ export function studyFor(base, variant) {
     return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
   };
   return {
-    ...sheet, briefing:base.briefing, paper:a.paper, ring:[a.halo,a.ink,0], kicker:a.name,
-    prepare(ui,b) { output=setup(ui,b,a,variant); },
+    id:'situation', design:id, plot, when:chapterNumber, faces:[], ambient() {}, paper:a.paper, ring:[a.halo,a.ink,0], kicker:a.name,
+    overprint:b=>overprint(b,a),
+    prepare(ui,b,showRow) {
+      this.overprint(b);
+      output=setup(ui,b,a,variant);
+      this.chapters=chapterPanel(ui,showRow);
+    },
     build:(b,T,dpr)=>ground(b,T,dpr,a),
     fit(b,s,W,H) {
       const zoom=Math.min(s.r-s.l-56,s.b-s.t-44)/b.extent;

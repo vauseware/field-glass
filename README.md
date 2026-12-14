@@ -6,54 +6,53 @@ that would change the outcome. Built for a laptop with integrated graphics.
 
 ![The start screen](docs/screenshots/start-screen.png)
 
-The start screen shows one war at a time, chosen on a timeline of the years along its foot. Each war's card
-lists its battles with their running times over a backdrop in the dress of its maps: a Revolution battle, picked
-at random, as a sepia plan; Sidi Bou Zid's recon mosaic under the operations-room lamp; New Orleans as a coastal
-chart; and First Manassas's ground as an engineer's survey.
-`npm run check` measures each running time by playing the battle through at the default settings (Follow and
-Time-lapse on, chapter speeds honoured), writes it to `battles/index.json`, and fails if a battle's `war` has
+Choose a war on the timeline along the foot of the start screen. The list gives the running time
+of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
+you'll see when you play. The dedication appears on your first visit. Click Dedication to read it again.
+
+`npm run check` measures each running time by playing the battle through with the replay timing defaults (Time-lapse on, chapter speeds honoured), writes it to `battles/index.json`, and fails if a battle's `war` has
 no entry in `WARS` (`splash.js`). `#ww2` opens the start screen on a war (`revolution`, `war-of-1812`, `civil-war`, `ww1`, `ww2`); a
 bare URL opens the Revolution. A link with a battle in it (`#cowpens`) skips the start screen, and All battles
-returns to that battle's war. `?plan=yorktown` picks the Revolution's backdrop. See
+returns to that battle's war. `?plan=yorktown` picks Yorktown for the Revolution's preview. See
 [ADR-0005](docs/adr/0005-start-screen-per-war-timeline.md).
 
-## Sidi Bou Zid
+## Reading the map
 
-Open `#sidi-bou-zid` and click or press Space. This battle has its own presentation. The rest of
-this guide describes the standard player where the two differ.
+Open a battle and click or press Space to start. Each war has a north-up map.
+The links below show the five designs in play.
 
-![Sidi Bou Zid, the morning of 14 February](docs/screenshots/sidi-bou-zid/final-pass.jpg)
+| War | Map | What to look for |
+| --- | --- | --- |
+| Revolution | [The engraved folio](docs/map-studies/guilford-a.webp) | Short strokes run downhill. Close rows mark steeper slopes. |
+| War of 1812 | [The navigator’s chart](docs/map-studies/queenston-heights-a.webp) | Compass lines give bearings. Dashed trails show past movement. |
+| Civil War | [The relief atlas](docs/map-studies/gettysburg-b.webp) | Move the pointer to see a west–east section through the ground. The height is exaggerated. |
+| First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
+| Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
-The officer giving the account has a north-up map. One square is 2 km. Contours are 20 m apart.
-Unit signs stay upright. The point shows facing when moving, the broken trail up to one hour of
-reconstructed movement. A dot marks a crowded position. Zoom in for the sign or click for details.
-A pencil oval follows a spoken reference. L opens the key. The crescent beside the date means night.
+Change speed beside the clock. Drag or zoom to explore. Press F to fit the map again.
+Settings includes time-lapse. Press I to expand the flat map. The clock and speed stay visible.
 
-The left margin holds the clock and the account, up to six lines at a time. Chapters opens the
-full text, sources and outcome. The last page stays in view after the voice stops. Settings holds
-speed, time-lapse and Keep map in view. Drag or zoom to leave that fit and press F to restore it.
-I gives the flat sheet the window and keeps a short caption while the narrator speaks. The 3D
-preference still applies to other battles. Music opens and closes the replay. During the account
-you hear the scripted sounds and a distant field while fighting lasts. The stereo position stays
-put when you pan or zoom.
+![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
-`?theme=ww2#sidi-bou-zid` previews the standard Second World War player. See the
-[period map and comparison](docs/sidi-bou-zid.md) and [ADR-0045](docs/adr/0045-sidi-bou-zid-situation-map.md).
+Open Chapters to read the current passage beside the map. The highlight and count follow the
+replay. Pick a title to jump to it. [List only](docs/screenshots/chapter-list.jpg) hides the passage
+so more titles fit. Show text brings it back. Details gives the forces and outcome. Sources opens
+the records behind the account.
 
-## Two map studies for each war
+At Sidi Bou Zid the music opens and closes the replay. During the account you hear the scripted
+sounds and a distant field while fighting lasts. Their stereo position stays put when you move
+the map. See the [period map and comparison](docs/sidi-bou-zid.md).
 
-Open the [comparison gallery](docs/map-studies/index.html) at `/docs/map-studies/` on a local
-source server. Each war has three battles. Enlarge a view and use the left and right arrows
-to alternate between the same moments. Start a replay from its cover or at the time shown.
+The [comparison gallery](docs/map-studies/index.html) at `/docs/map-studies/` pairs two designs
+for each war at the same moments. Enlarge a view and use the arrow keys to compare them.
+Put `?study=a` or `?study=b` before the hash to play either one, for example
+`?study=b#sidi-bou-zid`. See [the sources](docs/adr/0046-paired-map-studies.md) and
+[the selection](docs/adr/0047-selected-war-maps.md).
 
-For any battle, put `?study=a` or `?study=b` before the hash, for example
-`?study=b#sidi-bou-zid`. An explicit `?theme=` takes precedence. Ordinary links stay as they are.
-Both studies use one north-up sheet. Change speed beside the clock. A has a short illustrated
-key. In B, move the pointer over the map to see a west–east section through that point.
-It spans the full terrain grid, with height exaggerated. Press L for the signs and F to refit
-the map. See [ADR-0046](docs/adr/0046-paired-map-studies.md) for the sources and conventions.
+## Earlier animated views
 
-## Other battle views
+An explicit `?theme=` takes precedence over the map selection. For example,
+`?theme=revolution#cowpens` opens the animated player shown below, including its tilted view.
 
 ![Cowpens, the main line engaged](docs/screenshots/cowpens-main-line.jpg)
 ![Kings Mountain, the columns close round the ridge](docs/screenshots/kings-mountain-noose.jpg)
@@ -86,6 +85,10 @@ Static files only. `index.html` is the shell, `app.js` runs the camera, the cloc
 (`#yorktown@1781-10-14T20:00` for a dated one); `#cowpens@07:45,play` starts it playing. A bare `#cowpens` opens on
 the cover, below. `,warp` pre-runs five seconds of frames, which is how headless screenshots see smoke and the camera;
 `,warp,title` also holds the chapter title on screen; `,select=howard` opens a unit's card; `,legend` opens the legend.
+
+## Animated player
+
+The following describes the earlier player available through `?theme=`.
 
 A battle started from its beginning opens like a television programme: the whole map with every unit in place and
 no panels, the battle's name over its date fading in and out, then a four-second ease in to the frame Follow
@@ -224,7 +227,7 @@ which turned ADR-0010's Chapters checkbox for the labels into the Chapter titles
 Every unit carries its name when there is
 room; labels that would overlap are dropped, biggest unit first.
 
-## Skins
+## Animated skins
 
 Each war gets its own look, a skin (`themes.js`, with the drawing in `themes/`). A skin owns the terrain baked into
 the map layer, how units, fire, the fallen and the night are drawn, what shows beyond the map edge, the ambient layers

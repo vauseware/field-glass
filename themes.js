@@ -1,4 +1,4 @@
-// The skins, one per war except for the Sidi Bou Zid sheet (ADR-0045). A skin owns everything that differs between wars: the terrain recipe baked into the layer,
+// The north-up sheets are the defaults. Explicit theme links use the earlier renderers. A skin owns everything that differs between wars: the terrain recipe baked into the layer,
 // how units, fire, the fallen and the night are drawn, what lies beyond the map edge, the ambient layers over the map,
 // the clock, the legend's swatches, and the chrome (index.html styles `body.theme-<id>`). app.js calls these hooks and
 // never asks which skin it has. See docs/adr/0002-per-war-skins.md.
@@ -30,7 +30,7 @@
 // the same share, the water's colour, and the scale the skin bakes its features at, if not 1; docs/adr/0037-a-band-of-real-ground-round-the-map.md) }.
 import revolution from './themes/revolution.js';
 import civilWar from './themes/civil-war.js';
-import situation from './themes/situation.js';
+import { sheetFor } from './themes/sheets.js';
 import ww2 from './themes/ww2.js';
 import ww1 from './themes/ww1.js';
 import warOf1812 from './themes/war-of-1812.js';
@@ -40,9 +40,15 @@ export const THEMES = { revolution, 'civil-war': civilWar, 'war-of-1812': warOf1
 // The years each war's skin covers. A battle dated outside every war wears the Revolution's.
 const YEARS = [[1812, 1815, warOf1812], [1861, 1865, civilWar], [1914, 1918, ww1], [1939, 1945, ww2]];
 
-// The skin asked for (the `?theme=` preview), else the battle's `theme`, else its war's by the year.
-export function themeFor(b, want = null) {
+// Preserve the original animated maps and their tilted views for explicit theme links.
+export function classicThemeFor(b) {
   const year = +String(b.date ?? '').slice(0, 4);
-  if (b.id === 'sidi-bou-zid' && !THEMES[want]) return situation;
-  return THEMES[want] ?? THEMES[b.theme] ?? YEARS.find(([from, to]) => year >= from && year <= to)?.[2] ?? revolution;
+  return THEMES[b.theme] ?? YEARS.find(([from, to]) => year >= from && year <= to)?.[2] ?? revolution;
+}
+
+export function themeFor(b, want = null, study = null) {
+  if (Object.hasOwn(THEMES, want)) return THEMES[want];
+  const sheet = sheetFor(classicThemeFor(b).id, study);
+  sheet.briefing = b.id === 'sidi-bou-zid';
+  return sheet;
 }

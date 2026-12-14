@@ -1,6 +1,6 @@
 import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
-import { themeFor } from './themes.js';
+import { themeFor, classicThemeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
@@ -55,14 +55,11 @@ async function loadBattle(id) {
   ]);
   raw.events?.forEach((e, i) => { e.line = spoken?.chapters[i]; }); // the manifest lists chapters in battle.json's order
   const b = normalizeBattle(raw), args = new URLSearchParams(location.search);
-  let theme = themeFor(b, args.get('theme'));
-  if (/^[ab]$/.test(args.get('study')) && !args.has('theme')) {
-    theme = (await import('./themes/studies.js')).studyFor(theme, args.get('study'));
-  }
-  if (theme !== themeFor(b)) theme.preview?.(b); // ?theme= tries a skin on another war's battle: the skin may recolour the sides
+  const theme = themeFor(b, args.get('theme'), args.get('study'));
+  if (theme !== classicThemeFor(b)) theme.preview?.(b);
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
   await wearSkin(theme);
-  theme.prepare?.(ui, b);
+  theme.prepare?.(ui, b, showRow);
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;
@@ -904,13 +901,28 @@ function linkStates(list) {
 function markOn(ev = curEvent) {
   const i = B.events.indexOf(ev), n = B.events.length;
   [...ui.marks.children].forEach((m, j) => m.classList.toggle('on', j === i));
-  ui.chList.querySelectorAll('.ch').forEach((r, j) => r.classList.toggle('on', j === i));
+  ui.chList.querySelectorAll('.ch').forEach((r, j) => {
+    r.classList.toggle('on', j === i);
+    if (j === i) r.firstChild.setAttribute('aria-current', 'step');
+    else r.firstChild.removeAttribute('aria-current');
+  });
   ui.chCount.innerHTML = i < 0 ? `${n} chapters` : `Chapters <em>${i + 1} of ${n}</em>`;
+  if (skin.chapters && i >= 0) {
+    ui.chCount.firstChild.textContent = 'Chapter ';
+    ui.chCount.style.setProperty('--read-pct', ((i + 1) / n * 100) + '%');
+  }
   if (ui.top.classList.contains('open')) showRow();
 }
 function showRow() {
   const r = ui.chList.querySelector('.ch.on'), L = ui.chList, head = L.querySelector('.day')?.offsetHeight ?? 0;
-  if (!r) return;
+  if (!r || L.hidden) return;
+  if (skin.chapters) {
+    const prev = r.previousElementSibling;
+    const room = L.clientHeight - head - r.offsetHeight;
+    const top = prev?.classList.contains('ch') && room > prev.offsetHeight + 32 ? prev.offsetTop : r.offsetTop;
+    L.scrollTop = Math.max(0, top - head);
+    return;
+  }
   if (r.offsetTop - head < L.scrollTop) L.scrollTop = r.offsetTop - head;
   else if (r.offsetTop + r.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = Math.min(r.offsetTop - head, r.offsetTop + r.offsetHeight - L.clientHeight);
 }
@@ -1278,7 +1290,7 @@ function setDrawer(v) {
   rects = null; capWeights = null;
   if (!B) return;
   placeTitle();
-  if (v) showRow(); else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
+  if (v) { if (skin.chapters) skin.chapters(); else showRow(); } else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
 }
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
