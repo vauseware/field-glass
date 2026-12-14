@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY } from '../sound.js';
+import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor } from '../themes.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -300,6 +300,10 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
     assert.ok(plays.every(v => Math.abs(v.rate - 1) <= VARY.rate && Math.abs(dB(v.gain)) <= VARY.dB), 'every play stays inside the bounds');
     assert.ok(new Set(plays.map(v => v.rate)).size > 1000 && new Set(plays.map(v => v.gain)).size > 1000, 'plays differ from one another');
     assert.ok(held.every(v => v.rate === 1 && Math.abs(dB(v.gain)) <= VARY.dB) && new Set(held.map(v => v.gain)).size > 100, 'a held sound varies its gain only, so its repeats keep the timing loopPlan works out');
+    // Every take that plays to its end fades out (Dave, 2026-12-14): the last quarter of what is heard, at most 1.5 s.
+    assert.deepEqual([tailFade(0), tailFade(0.4), tailFade(3), tailFade(6), tailFade(30)], [0, 0.1, 0.75, 1.5, 1.5], 'the end fade is a quarter of the take, at most 1.5 s');
+    // Aircraft sit near the scripted sounds every battle plays, not 14 dB over them (Dave, 2026-12-14).
+    assert.ok(LAYERS.air - LAYERS.script <= 6, `the aircraft fader is ${LAYERS.air - LAYERS.script} dB over the scripted sounds; at most 6`);
   }
   cueErr([{ at: 'fired', t: '07:08', unit: 'm', state: 'firing' }], 'event "One" cue "fired": m is line then, not firing');
   cueErr([{ at: 'fired', t: '07:02', unit: 'm' }], 'event "One" cue "fired": m is not on the map then');

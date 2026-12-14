@@ -11,7 +11,10 @@ export const ERAS = { 'American Revolutionary War': 'flintlock', 'War of 1812': 
 // Each layer is a bus with its own fader, in dB. Set by ear and measured on bounces (?mixer shows the faders).
 // The held beds (hooves, transport, rumble) sit low, so the events stand out from them.
 // `script` is the scripted sounds of ADR-0038: it does not duck under the narrator, so it sits lower than the events.
-export const LAYERS = { air: 8, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: -2, transport: 0, rumble: -9, script: -6 };
+// Every battle has scripted sounds, so they are the level the rest is set against. Aircraft sat at +8 dB, set against
+// the chance gunfire on the guns fader, 14 dB over the scripted sounds; Dave, 2026-12-14: "very loud relative to
+// everything else". Aircraft are heard at half the distance (ear), which adds about 3 dB more.
+export const LAYERS = { air: -4, guns: 4, naval: 5, blasts: 6, arms: -2, hooves: -2, transport: 0, rumble: -9, script: -6 };
 // The sparse mix's tunables (ADR-0029), all in one place; ?mixer shows each one and keeps changes in this browser.
 // budget: the most sounds at once, held layers and aircraft included. gap<Layer>: the fewest seconds from one event of
 // a layer to its next. rate<Layer>: once the gap is up, the chance per second of the next event, which does not grow
@@ -24,7 +27,15 @@ const NAVAL = /^(USS|HMS)\b|gunboat|schooner|sloop|floating batter|^the louisian
 const MAX_MINES = 2; // mines that fire together stagger; they are scripted moments, so they skip the gap and budget
 const XF = 2; // seconds of crossfade from one take to the next in a held layer (hooves, transports, rumble)
 const RUMBLE_FIGHT = 1.5; // the weight of fighting on screen at which the far rumble is at its full level
+const TAIL = 1.5; // the longest fade at the end of a take that plays out (tailFade)
 const PASS = 7; // real seconds per pass of a drawn air strike: themes/ww2.js air() flies the flight across the target every 7 s
+// Every take that plays to its end fades out over the last quarter of what is heard, at most TAIL seconds (Dave,
+// 2026-12-14: "too many audio clips end abruptly. Everything needs a fade"). Many takes are cut out of longer recordings
+// with only the 50 ms fade the cut bakes in, and a volley or an engine still at full level then stops dead. A held layer,
+// a held scripted sound and a drone sweep set their own fades and do not take this one. `seconds`: real seconds heard.
+export function tailFade(seconds) { return Math.max(0, Math.min(TAIL, 0.25 * seconds)); }
+const FALL = Float32Array.from({ length: 24 }, (_, i) => Math.cos((i / 23) * Math.PI / 2)); // equal-power, 1 to 0
+
 // The Doppler shift of a drone take: each aircraft of the flight passes at SPEED m/s, CLOSEST m from the listener at
 // the most, so its pitch falls as it goes by. Pass takes were recorded going by and keep their own shift.
 const SOUND = 343, SPEED = 110;
@@ -382,18 +393,21 @@ export function soundFor(b, era, lib) {
     const bag = bags.get(key) ?? bags.set(key, shuffleBag()).get(key);
     return bag(ready, m => (sounding.get(m) ?? 0) > 0 && !own?.has(m));
   }
-  // A voice: source, gain, the distance filter and the pan, into its layer's bus, with a send to the reverb.
-  function voice(layer, m, s, gain, at = c.currentTime, { rate = 1, offset = 0, vary } = {}) {
-    const src = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter(), p = c.createStereoPanner(), w = c.createGain();
+  // A voice: source, gain, the end fade, the distance filter and the pan, into its layer's bus, with a send to the
+  // reverb. `t` carries only the fade at the end of the take (tailFade) or a stop, so it never meets the curves on `g`.
+  function voice(layer, m, s, gain, at = c.currentTime, { rate = 1, offset = 0, vary, tail = true } = {}) {
+    const src = c.createBufferSource(), g = c.createGain(), t = c.createGain(), lp = c.createBiquadFilter(), p = c.createStereoPanner(), w = c.createGain();
     src.buffer = bufs.get(m); src.playbackRate.value = rate; g.gain.value = gain;
     lp.type = 'lowpass'; lp.frequency.value = s.cutoff; lp.Q.value = 0.5; p.pan.value = s.pan * 0.8; w.gain.value = s.wet;
-    src.connect(g); g.connect(lp); lp.connect(p); p.connect(bus[layer].dry); p.connect(w); w.connect(bus[layer].wet);
+    const heard = Math.max(0, src.buffer.duration - offset) / rate, f = tail ? tailFade(heard) : 0;
+    if (f > 0.02) t.gain.setValueCurveAtTime(FALL, at + heard - f, f);
+    src.connect(g); g.connect(t); t.connect(lp); lp.connect(p); p.connect(bus[layer].dry); p.connect(w); w.connect(bus[layer].wet);
     src.start(at, offset);
     sounding.set(m, (sounding.get(m) ?? 0) + 1);
     src.addEventListener('ended', () => sounding.set(m, sounding.get(m) - 1));
-    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), ...(vary && { vary: +(20 * Math.log10(vary)).toFixed(2) }), at: c.currentTime, streams: streams() });
+    if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), ...(vary && { vary: +(20 * Math.log10(vary)).toFixed(2) }), tail: +f.toFixed(3), at: c.currentTime, streams: streams() });
     if (log.length > 400) log.splice(0, 200);
-    return { m, src, g, lp, p, w };
+    return { m, src, g, t, lp, p, w };
   }
   function oneShot(layer, v) { active[layer]++; v.src.addEventListener('ended', () => { active[layer]--; }); }
 
@@ -445,7 +459,7 @@ export function soundFor(b, era, lib) {
       pan[i] = Math.max(-0.9, Math.min(0.9, (a.sx + Math.sin(h) * (2 * (t - tk) / PASS) * R - a.W2) / a.W2));
     }
     const dur = bufs.get(m).duration, need = (T1 - T0) * Math.max(...rate) + 0.5;
-    const v = voice('air', m, a, 0, T0, { rate: rate[0], offset: Math.random() * Math.max(0, dur - need) });
+    const v = voice('air', m, a, 0, T0, { rate: rate[0], offset: Math.random() * Math.max(0, dur - need), tail: false });
     v.src.playbackRate.setValueCurveAtTime(rate, T0, T1 - T0);
     v.g.gain.setValueCurveAtTime(gain, T0, T1 - T0);
     v.p.pan.setValueCurveAtTime(pan, T0, T1 - T0);
@@ -502,7 +516,7 @@ export function soundFor(b, era, lib) {
     for (const x of S.sweeps) {
       if (x.at >= now) { x.v.src.stop(now); continue; }
       const g = x.v.g.gain;
-      if (!g.cancelAndHoldAtTime) { x.v.src.stop(now + 0.05); continue; } // no way to break into a running curve: cut it
+      if (!g.cancelAndHoldAtTime) { x.v.t.gain.setTargetAtTime(0, now, 0.05); x.v.src.stop(now + 0.3); continue; } // no way to break into a running curve: fade on `t`
       g.cancelAndHoldAtTime(now); g.setTargetAtTime(0, now, hard ? 0.15 : 0.6); x.v.src.stop(now + 3);
     }
     strikes.delete(f);
@@ -526,7 +540,7 @@ export function soundFor(b, era, lib) {
       if (!m) return;
       const dur = bufs.get(m).duration, offset = H.v ? 0 : Math.random() * Math.max(0, dur - 5 * XF);
       if (H.v) { H.v.g.gain.setTargetAtTime(0, now, XF / 4); H.v.src.stop(now + XF + 0.2); }
-      H.v = voice(layer, m, s, 0, now, { rate: 1 + rnd(-0.03, 0.03), offset });
+      H.v = voice(layer, m, s, 0, now, { rate: 1 + rnd(-0.03, 0.03), offset, tail: false });
       H.v.g.gain.setTargetAtTime(level, now, XF / 4);
       H.end = now + dur - offset;
       return;
@@ -624,10 +638,10 @@ export function soundFor(b, era, lib) {
       // A held sound (ADR-0040): the take goes round, each repeat fading into the next, until `hold` seconds are up.
       const N = 24, up = Float32Array.from({ length: N }, (_, i) => g * Math.sin((i / (N - 1)) * Math.PI / 2)), down = up.slice().reverse();
       for (const v of loopPlan(bufs.get(m).duration, m, cue.hold)) {
-        const o = voice('script', m, s, v.rise ? 0 : g, now + v.at, { offset: v.offset, vary: x.gain });
+        const o = voice('script', m, s, v.rise ? 0 : g, now + v.at, { offset: v.offset, vary: x.gain, tail: false });
         if (v.rise) o.g.gain.setValueCurveAtTime(up, now + v.at, v.rise);
         if (v.fall) { o.g.gain.setValueAtTime(g, now + v.fall[0]); o.g.gain.setValueCurveAtTime(down, now + v.fall[0], v.fall[1] - v.fall[0]); o.src.stop(now + v.fall[1] + 0.05); }
-        holding.add(o.src); o.src.addEventListener('ended', () => holding.delete(o.src));
+        holding.add(o); o.src.addEventListener('ended', () => holding.delete(o));
       }
     },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
@@ -636,7 +650,7 @@ export function soundFor(b, era, lib) {
       if (!c || c.state !== 'running') return;
       liveMode = mode === 'play';
       battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15); told.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
-      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); for (const src of holding) try { src.stop(c.currentTime + 0.4); } catch {} holding.clear(); return; }
+      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); for (const o of holding) try { o.t.gain.setTargetAtTime(0, c.currentTime, 0.08); o.src.stop(c.currentTime + 0.5); } catch {} holding.clear(); return; }
       const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
       prevT = t;
       // The held layers and aircraft claim their place in the budget first; the events fill what is left.
