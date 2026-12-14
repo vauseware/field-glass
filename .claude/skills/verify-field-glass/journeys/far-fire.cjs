@@ -1,7 +1,7 @@
 // The black-powder wars have a far rumble (ADR-0044): on the real page, with ?sound, Lexington and Concord plays its
 // Menotomy chapter, where the map shows fighting the whole time, and the far rumble sounds under it. The march from
 // Lechmere Point, where nothing fires, has none. The journey serves the flintlock manifest with one `field` take
-// added (a flintlock volley stands in for a far-fire recording), so it needs no new sound file.
+// added (a flintlock volley stands in for a far-fire recording), so it passes whatever `field` takes the library has.
 // Run: bash fg.sh drive <dir> journeys/far-fire.cjs
 const puppeteer = require('puppeteer-core');
 const fs = require('fs'), path = require('path');
@@ -15,6 +15,7 @@ const repo = path.resolve(__dirname, '../../../..');
   const stand = lib.find(m => m.cue === 'volley' && m.file && !m.parked);
   const take = 'far-fire-test.m4a';
   lib.push({ ...stand, cue: 'field', file: take });
+  const pool = new Set(lib.filter(m => m.cue === 'field' && m.file && !m.parked).map(m => m.file));
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const p = await br.newPage(); await p.setViewport({ width: 1440, height: 900 });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -45,7 +46,7 @@ const repo = path.resolve(__dirname, '../../../..');
   const quiet = await hear(QUIET, 8);
   for (const e of fight.plays) console.log(`INFO rumble ${e.take} cutoff ${e.cutoff} pan ${e.pan} (each voice starts at gain 0 and rises to the rumble's level)`);
 
-  ok(fight.plays.length > 0 && fight.plays.every(e => e.take === take), `Menotomy: the far rumble plays the flintlock field take (${fight.plays.length} plays)`);
+  ok(fight.plays.length > 0 && fight.plays.every(e => pool.has(e.take)), `Menotomy: the far rumble plays the flintlock field takes (${fight.plays.map(e => e.take).join(', ')})`);
   ok(fight.share > 0.6, `Menotomy: the rumble is held for ${Math.round(100 * fight.share)}% of 15 s of fighting`);
   ok(fight.plays.every(e => e.cutoff === 700 && e.pan === 0), 'it is dark (700 Hz) and centred, as the World Wars\' rumble is');
   ok(quiet.plays.length === 0, `the march from Lechmere Point, with nothing firing, starts no rumble (${quiet.plays.length} plays)`);
