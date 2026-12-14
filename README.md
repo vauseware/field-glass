@@ -40,6 +40,19 @@ put when you pan or zoom.
 `?theme=ww2#sidi-bou-zid` previews the standard Second World War player. See the
 [period map and comparison](docs/sidi-bou-zid.md) and [ADR-0045](docs/adr/0045-sidi-bou-zid-situation-map.md).
 
+## Two map studies for each war
+
+Open the [comparison gallery](docs/map-studies/index.html) at `/docs/map-studies/` on a local
+source server. Each war has three battles. Enlarge a view and use the left and right arrows
+to alternate between the same moments. Start a replay from its cover or at the time shown.
+
+For any battle, put `?study=a` or `?study=b` before the hash, for example
+`?study=b#sidi-bou-zid`. An explicit `?theme=` takes precedence. Ordinary links stay as they are.
+Both studies use one north-up sheet. Change speed beside the clock. A has a short illustrated
+key. In B, move the pointer over the map to see a west–east section through that point.
+It spans the full terrain grid, with height exaggerated. Press L for the signs and F to refit
+the map. See [ADR-0046](docs/adr/0046-paired-map-studies.md) for the sources and conventions.
+
 ## Other battle views
 
 ![Cowpens, the main line engaged](docs/screenshots/cowpens-main-line.jpg)

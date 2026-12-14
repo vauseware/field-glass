@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Field Glass · Five wars, ten maps</title>
+<link rel="icon" href="../../favicon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#f5edda;--ink:#152f36;--brass:#e6bc78;--rust:#913b23}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px Georgia,serif}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #d96c27;outline-offset:3px}
+.wrap{max-width:1820px;padding:0 clamp(32px,4vw,80px);margin:auto}
+header{background:var(--ink);color:var(--cream)}
+header .wrap,nav,.row,.links,footer,dialog div{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .wrap{min-height:74px}
+header a{display:flex;align-items:center;font:600 16px Arial;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;gap:14px}
+header img{width:36px}
+nav a{font:600 15px Arial;letter-spacing:.02em;text-transform:none;padding:26px 4px;border-bottom:3px solid transparent}
+nav a[aria-current],nav a:hover{color:var(--brass);border-color:currentColor}
+.row{padding:clamp(18px,3.5vh,44px) 0 22px;border-bottom:1px solid #142f3680}
+small,button,.links a,footer{font:600 13px/1.35 Arial,sans-serif;letter-spacing:.055em}
+small{color:var(--rust);text-transform:uppercase;letter-spacing:.19em}
+h1,h2,p{margin:0;font-weight:normal}
+h1{font-size:clamp(32px,3.1vw,60px);letter-spacing:-.04em;margin-top:6px}
+#moments{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+#moments button,.links a,dialog button{padding:12px 16px;border:1px solid #152f3652;text-decoration:none;border-radius:3px;font-size:14px;letter-spacing:.01em}
+#moments button[aria-pressed=true],.links a:first-child{background:var(--ink);color:var(--cream)}
+#moments button:hover,.links a:hover{background:var(--rust);color:white}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.7vw,50px)}
+article{display:flex;flex-direction:column}
+h2{display:flex;align-items:center;gap:14px;font-size:clamp(25px,2vw,38px);letter-spacing:-.02em;margin:19px 0 14px}
+h2 b{font:600 16px Georgia;color:var(--rust);border:1px solid;border-radius:50%;height:31px;width:31px;display:grid;place-items:center}
+h2 button{margin-left:auto;color:#4d5c5b;letter-spacing:0;padding:6px}
+h2 button:hover{text-decoration:underline}
+.picture{display:block;cursor:zoom-in;box-shadow:0 4px 12px #10283024;background:#c8bda4}
+.picture img{display:block;width:100%;aspect-ratio:1.6}
+p{margin:16px 0;font-size:clamp(17px,1.3vw,22px);line-height:1.42;text-wrap:pretty;max-width:65ch}
+.links{margin-top:auto;justify-content:flex-start;gap:12px}
+footer{margin:28px 0 36px;padding:18px 0;border-top:1px solid #142f3666;color:#4a514b;font-size:14px;letter-spacing:0}
+footer a{margin-left:16px;text-underline-offset:4px}
+dialog{max-width:100vw;width:100vw;height:100vh;max-height:100vh;background:#0e2025;color:var(--cream);border:none;padding:0}
+dialog div{height:60px;padding:0 22px;justify-content:center}
+dialog button{border-color:#fcf3e486;padding:8px 16px}
+dialog button[aria-pressed=true]{color:var(--ink);background:var(--brass)}
+dialog img{display:block;height:calc(100vh - 60px);width:100vw;object-fit:contain;cursor:zoom-out}
+@media(max-width:1150px){nav{gap:10px} nav a{font-size:14px} #moments button{padding:11px 9px} .row{gap:8px}}
+</style>
+<header><div class="wrap">
+  <a href="../../"><img alt="" src="../../favicon.svg">Field Glass</a>
+  <nav aria-label="War"></nav>
+</div></header>
+<main class="wrap">
+  <div class="row">
+    <div><small id="number"></small><h1></h1></div>
+    <div id="moments" role="group" aria-label="Battle"></div>
+  </div>
+  <div id="pair"></div>
+  <footer><div>Library of Congress originals <span id="sources"></span></div>
+    <div>Enlarge either view, then use ← and → to compare.</div>
+  </footer>
+</main>
+<dialog aria-label="Compare enlarged maps">
+  <div><button id="a"></button><button id="b"></button><button id="close">Close &nbsp; ×</button></div>
+  <img alt="">
+</dialog>
+<script>
+const wars=[
+  [
+    "Revolution",
+    "American Revolution",
+    "1775–83",
+    "g3902g.ar151600",
+    "Guilford Courthouse",
+    "g3884y.ar146600",
+    "Yorktown",
+    "The engraved folio",
+    "Read the slopes the way an engraver draws them. Short downhill cuts shape each hill. Tiny crowns of ink pick out the woods, leaving the ranks in the clearings easy to follow.",
+    "The engineer’s wash",
+    "Look for the pale high ground rising out of the green. Slide the pointer over a ridge and the section below the account shows how it falls away on either side."
+  ],
+  [
+    "War of 1812",
+    "War of 1812",
+    "1812–15",
+    "g4014n.ct007413",
+    "The American lines",
+    "g4014n.ct011149",
+    "New Orleans",
+    "The navigator’s chart",
+    "Start with the water. Lines parallel to the bank trace its bends. A web of compass bearings and bright pennants helps the eye cross the river and find the other side.",
+    "The illustrated dispatch",
+    "A war report in heavy type, with a woodcut to read alongside it. Dark blocks of woodland and round, inked seals make it easy to follow the line at a glance."
+  ],
+  [
+    "Civil War",
+    "American Civil War",
+    "1861–65",
+    "g3824g.cwh00159",
+    "Hotchkiss sketch",
+    "g3824g.cw0325000a",
+    "Bachelder map",
+    "The field sketch",
+    "Follow a road to its next crossing. The rust lines stand out against a pale pencil ground. Small flags leave enough room to read the place names between them.",
+    "The relief atlas",
+    "Read the land from the valley floor to the crest. Deep greens give way to gold as the ground rises. Move across the map to compare two ridges in profile."
+  ],
+  [
+    "World War I",
+    "First World War",
+    "1914–18",
+    "g5831s.ct011982",
+    "French trench sheets",
+    null,
+    null,
+    "The trench sheet",
+    "Read across the front one square at a time. Scarlet teeth distinguish works from roads. The interval printed in the margin turns a gap between two marks into a distance.",
+    "The engineer’s blue",
+    "Put the ground on a blue drafting table. Pale lines trace the terrain, and bright discs separate formations along a crowded front. Sample a section to see a slope between trenches."
+  ],
+  [
+    "World War II",
+    "Second World War",
+    "1939–45",
+    "g5701s.ict21068",
+    "Twelfth Army Group",
+    null,
+    null,
+    "The situation map",
+    "Brief the battle from one north-up sheet. The grid and brown contours stay quiet beneath the blue and red signs. Dashed trails let you retrace the last hour of movement.",
+    "The contact print",
+    "Look down as an aerial observer. Low light brings out the folds of the ground. The marks sit on a separate layer in cyan and coral. This is shaded terrain drawn from elevation data, not an archival photograph."
+  ]
+];
+const names=[["Guilford Courthouse","Bunker Hill","Yorktown"],["Queenston Heights","New Orleans","Lundy’s Lane"],["Gettysburg","Antietam","Fort Fisher"],["The Somme","Cantigny","Saint-Mihiel"],["Sidi Bou Zid","Omaha Beach","Arnhem"]];
+const moments=[["guilford@14:02","bunker-hill@1775-06-17T15:30","yorktown@1781-10-14T20:00"],["queenston-heights@07:30","new-orleans@1815-01-08T07:31","lundys-lane@1814-07-25T20:30"],["gettysburg@1863-07-03T15:00","antietam@1862-09-17T06:00","fort-fisher@1865-01-15T15:00"],["somme@1916-07-01T07:33","cantigny@1918-05-28T06:56","saint-mihiel@1918-09-12T07:30"],["sidi-bou-zid@1943-02-14T07:35","omaha-beach@06:45","arnhem@1944-09-17T14:00"]];
+const $=s=>document.querySelector(s), dialog=$('dialog');
+function show(v) {
+  const image=$('#'+v+'-image');
+  $('dialog img').src=image.src;
+  $('dialog img').alt=image.alt;
+  for(const key of 'ab') $('#'+key).setAttribute('aria-pressed',key===v);
+  if(!dialog.open) dialog.showModal();
+}
+$('#a').onclick=()=>show('a');
+$('#b').onclick=()=>show('b');
+$('#close').onclick=$('dialog img').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{
+  if(['ArrowLeft','a','A'].includes(e.key)) show('a');
+  if(['ArrowRight','b','B'].includes(e.key)) show('b');
+};
+function render(){
+  dialog.close();
+  const index=moments.flat().findIndex(s=>s.split('@')[0]===location.hash.slice(1));
+  const i=Math.floor(Math.max(0,index)/3), j=Math.max(0,index)%3, w=wars[i];
+  const [id,at]=moments[i][j].split('@'), battle=names[i][j];
+  document.title=battle+' · Field Glass studies';
+  $('nav').innerHTML=wars.map((item,k)=>'<a '+(i===k?'aria-current="page"':'')+' href="#'+moments[k][0].split('@')[0]+'">'+item[0]+'</a>').join('');
+  $('#number').textContent='Map studies   /   0'+(i+1)+' of 05   ·   '+w[2];
+  $('h1').textContent=w[1];
+  $('#moments').replaceChildren(...names[i].map((name,k)=>{
+    const button=document.createElement('button');
+    button.textContent=name;
+    button.setAttribute('aria-pressed',j===k);
+    button.onclick=()=>location.hash=moments[i][k].split('@')[0];
+    return button;
+  }));
+  $('#pair').replaceChildren(...['a','b'].map((v,k)=>{
+    const title=w[7+2*k], article=document.createElement('article'), url='../../?study='+v+'#'+id;
+    $('#'+v).textContent=v.toUpperCase()+'   ·   '+title;
+    article.innerHTML='<h2><b>'+v.toUpperCase()+'</b>'+title+'<button>Enlarge ↗</button></h2>'+
+      '<button class="picture"><img id="'+v+'-image" alt="'+title+' at '+battle+'" src="'+id+'-'+v+'.webp"></button>'+
+      '<p>'+w[8+2*k]+'</p><div class="links"><a href="'+url+'">▶ &nbsp; From the cover</a>'+
+      '<a href="'+url+'@'+at+',play">Play at '+at.slice(-5)+' →</a></div>';
+    for(const button of article.querySelectorAll('button')){
+      button.setAttribute('aria-label','Enlarge '+title);
+      button.onclick=()=>show(v);
+    }
+    return article;
+  }));
+  $('#sources').innerHTML=[3,5].filter(k=>w[k]).map(k=>'<a target="_blank" rel="noopener" href="https://www.loc.gov/resource/'+w[k]+'/">'+w[k+1]+' ↗</a>').join('');
+}
+window.onhashchange=render;
+render();
+</script>
+</html>

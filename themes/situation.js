@@ -16,6 +16,11 @@ const date = t => {
 function prepare(ui, b) {
   b.sides.american.color = BLUE;
   b.sides.german.color = RED;
+  prepareSheet(ui, b.events[0].narration.split('. ').at(-1));
+  ui.caption.insertAdjacentHTML('afterend', '<div class="panel sides"><span>American</span><span>German</span></div>');
+}
+
+export function prepareSheet(ui, lead) {
   ui.settings.querySelector('h2').after(ui.speedBox, ui.clockBox.querySelector('.switches'));
   ui.threeD.disabled = true;
   for (const key of ui.keysList.querySelectorAll('kbd')) {
@@ -24,10 +29,9 @@ function prepare(ui, b) {
 
   ui.infoBtn.textContent = 'Chapters';
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
-  ui.opDate.after(Object.assign(document.createElement('p'), { textContent: b.events[0].narration.split('. ').at(-1) }));
+  ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));
   ui.follow.closest('label').querySelector('span').textContent = 'Keep map in view';
   ui.follow.closest('label').title = 'Fit the situation map to the window (F)';
-  ui.caption.insertAdjacentHTML('afterend', '<div class="panel sides"><span>American</span><span>German</span></div>');
   ui.caption.insertAdjacentHTML('afterend', '<button class="panel result">Outcome and losses →</button>');
   document.querySelector('.result').onclick = () => { ui.infoBtn.click(); ui.outcome.open = true; ui.outcome.scrollIntoView({ block: 'nearest' }); };
   ui.bar.querySelector('#play').title = 'Play or pause (Space)';
@@ -119,13 +123,13 @@ function lettering(sheet, text, font, color) {
     g.font = font;
     return [Math.ceil(g.measureText(text).width) + 7, 30, ctx => {
       ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round'; ctx.strokeStyle = '#f5e9cfea'; ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round'; ctx.strokeStyle = sheet.art?.halo ?? '#f5e9cfea'; ctx.lineWidth = sheet.art ? 4.5 : 3.5;
       ctx.strokeText(text, 0, 1); ctx.fillStyle = color; ctx.fillText(text, 0, 1);
     }];
   });
 }
-function raid(g, x, y, r) {
-  g.strokeStyle = RED; g.lineWidth = 2; g.setLineDash([5, 4]);
+function raid(g, x, y, r, ink = RED) {
+  g.strokeStyle = ink; g.lineWidth = 2; g.setLineDash([5, 4]);
   g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
 }
 
@@ -163,14 +167,17 @@ function pencil(g, x, y, alpha) {
 function plot(g, V, r, selected, event, seconds) {
   const { B, sheet, t, sx, sy, z, safe: s } = V;
   const left = s.l, right = s.r, bottom = s.b;
-  g.fillStyle = PAPER; g.fillRect(left, 0, right - left, V.H);
+  const art = sheet.art;
+  g.fillStyle = art?.paper ?? PAPER; g.fillRect(left, 0, right - left, V.H);
   const l = Math.max(left + 12, r.l - 10), edge = Math.min(right - 12, r.r + 10);
   g.save(); g.beginPath(); g.rect(l, 12, edge - l, bottom - 24); g.clip();
   g.drawImage(sheet.layer, r.l, r.t, r.r - r.l, r.b - r.t);
+  art?.details(g, V);
   const boxes = [], signs = [], names = [];
   const fits = (x, y, w, h) => x - w / 2 > l + 2 && x + w / 2 < edge - 2 && y - h / 2 > 13 && y + h / 2 < bottom - 13 &&
     !boxes.some(q => Math.abs(x - q.x) * 2 < w + q.w && Math.abs(y - q.y) * 2 < h + q.h);
   const reserve = (x, y, w, h) => boxes.push({ x, y, w, h });
+  art?.reserve(reserve, l, edge, bottom);
   const ev = eventAt(B, t), point = selected ? null : pointer(event, seconds);
   // A pencil trace as far back as the last hour. Follow the actual bends
   // between keys. Stop at a hidden section and never project a route ahead.
@@ -207,7 +214,7 @@ function plot(g, V, r, selected, event, seconds) {
     }
     reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
     names.push(m);
-    const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => mark(ctx, 0, 0, color, u.type, p.state)]);
+    const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => (art?.mark ?? mark)(ctx, 0, 0, color, u.type, p.state)]);
     print(g, sign, x, y);
     if (p.moving) {
       const a = p.h * Math.PI / 180;
@@ -226,24 +233,24 @@ function plot(g, V, r, selected, event, seconds) {
     g.strokeStyle = PAPER; g.lineWidth = 5; g.stroke(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
   }
   for (const f of B.features) {
-    if (f.type !== 'airstrike' || t < f.from || t >= f.until) continue;
+    if ((f.type !== 'airstrike' && !(art && f.type === 'gunfire')) || t < f.from || t >= f.until) continue;
     const x = sx(f.at[0]), y = sy(f.at[1]), radius = f.spread * z;
-    raid(g, x, y, radius);
-    const label = lettering(sheet, 'AIR ATTACK', 'bold 13px Arial', RED), dx = radius + label.w / 2 + 5;
+    raid(g, x, y, radius, art?.alert);
+    const label = lettering(sheet, f.type === 'gunfire' ? 'GUNFIRE' : 'AIR ATTACK', 'bold 13px Arial', art?.alert ?? RED), dx = radius + label.w / 2 + 5;
     for (const [X, Y] of [[x - dx, y], [x + dx, y], [x, y - radius - 13], [x, y + radius + 13]]) {
       if (!fits(X, Y, label.w, 18)) continue;
       print(g, label, X, Y); reserve(X, Y, label.w, 18); break;
     }
   }
   for (const f of B.features) {
-    if (!f.name || !f.at || t < f.from || t >= f.until || f.type === 'airstrike') continue;
+    if (!f.name || !f.at || t < f.from || t >= f.until || f.type === 'airstrike' || (art && f.type === 'gunfire')) continue;
     const x = sx(f.at[0]), y = sy(f.at[1]);
     const hill = /^(Djebel|Eastern|Faïd Pass)/.test(f.name), town = f.name === B.name;
     const font = town ? 'bold 21px Georgia' : hill ? 'italic bold 17px Georgia' : f.rot || f.type ? 'italic 14px Georgia' : '16px Georgia';
-    const label = lettering(sheet, town ? f.name.toUpperCase() : f.name, font, hill ? '#714c2f' : INK);
+    const label = art ? lettering(sheet, ...art.place(f, town)) : lettering(sheet, town ? f.name.toUpperCase() : f.name, font, hill ? '#714c2f' : INK);
     const w = label.w;
     if (f.rot) {
-      const a = f.rot * Math.PI / 180, width = Math.abs(Math.cos(a)) * w + 16, h = Math.abs(Math.sin(a)) * w + 15;
+      const a = f.rot * Math.PI / (art ? -180 : 180), width = Math.abs(Math.cos(a)) * w + 16, h = Math.abs(Math.sin(a)) * w + 15;
       if (!fits(x, y, width, h)) continue;
       reserve(x, y, width, h);
       g.save(); g.translate(x, y); g.rotate(a); print(g, label, 0, 0); g.restore();
@@ -257,7 +264,7 @@ function plot(g, V, r, selected, event, seconds) {
     }
   }
   for (const { u, x, y, color, rank } of names) {
-    const label = lettering(sheet, u.short, 'bold 14px Arial', u.pose.state === 'surrender' ? '#645e54' : color);
+    const label = lettering(sheet, u.short, art?.type ?? 'bold 14px Arial', u.pose.state === 'surrender' ? art?.ink ?? '#645e54' : color);
     const w = label.w, d = w / 2 + (rank === 4 ? 26 : u.pose.moving ? 21 : 16), dyName = rank === 4 ? 32 : 28;
     for (const [dx, dy] of [[d, 0], [-d, 0], [0, -dyName], [0, dyName]]) {
       const X = x + dx, Y = y + dy;
@@ -268,6 +275,7 @@ function plot(g, V, r, selected, event, seconds) {
   }
   // Marginal rules and a scale that stays true through a manual zoom.
   g.restore();
+  if (art) return art.margin(g, V, l, edge, bottom);
   g.strokeStyle = INK; g.lineWidth = 1;
   g.strokeRect(l + .5, 12.5, edge - l - 1, bottom - 25);
   g.strokeStyle = '#53646a99';

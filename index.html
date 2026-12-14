@@ -722,6 +722,134 @@
   .theme-situation.immersive #immersive-ctl button { color: var(--white); background: var(--navy); box-shadow: none; border: none; }
   .theme-situation.complete #cap-when { font-size: 0; }
   .theme-situation.complete #cap-when::before { content: 'End of replay'; font-size: 14px; }
+  /* The paired studies share the sheet's reading order. Time stays above
+     the drawer, the title page and the running account. */
+  body[data-study] {
+    --pad:clamp(25px,2.5vw,48px); --rail:clamp(397px,32vw,535px);
+    --band:clamp(72px,10vh,100px); --start:calc(var(--band) + clamp(119px,16vh,172px));
+    --foot:226px; --display:Georgia,serif; --edge:color-mix(in srgb,var(--gold) 44%,transparent);
+  }
+  body[data-study] :is(#opening,#top:not(.open)) {
+    background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--navy),var(--gold) 10%),transparent 72%),var(--navy);
+    box-shadow:inset -5px 0 var(--edge);
+  }
+  body[data-study] #opening::before { top:calc(var(--band) + 3vh); content:attr(data-edition); letter-spacing:.19em; }
+  body[data-study] #opening::after, body[data-study] #op-name::before { content:none; }
+  body[data-study] #opening { padding-top:var(--band); }
+  body[data-study] #op-name { font:clamp(40px,3.8vw,61px)/1.1 var(--display); text-wrap:balance; }
+  body[data-study] #opening p { margin:3vh 0 5vh; }
+  body[data-study] #top.open { top:var(--band); }
+  body[data-study] #top:not(.open) { padding-top:calc(var(--band) + 2.6vh); }
+  body[data-study] #top:not(.open) .top-head { position:relative; align-items:start; }
+  body[data-study] .mast { width:100%; }
+  body[data-study] #top:not(.open) #title { white-space:normal; text-wrap:balance; font:clamp(25px,2.15vw,38px)/1.08 var(--display); letter-spacing:-.025em; }
+  body[data-study] #top:not(.open) #kicker { font-size:12px; margin:0 0 12px; letter-spacing:.12em; }
+  body[data-study] #info-btn { position:absolute; right:0; top:-14px; font-size:11px; letter-spacing:.05em; }
+  body[data-study]:not(.immersive) #clock-box {
+    filter:none; z-index:5; top:0; left:0; width:var(--rail); padding:0 var(--pad);
+    background:var(--navy); height:var(--band); border:0; border-bottom:1px solid var(--edge); gap:12px;
+  }
+  body[data-study] #clock { font:bold clamp(24px,1.9vw,32px)/1.1 Georgia,serif; align-items:center; font-variant-numeric:tabular-nums; }
+  body[data-study] #clock small { margin-left:auto; letter-spacing:.045em; text-transform:uppercase; font-size:14px; color:inherit; }
+  body[data-study] #clock-box .speed { padding:0 21px 0 10px; color:var(--navy); background:var(--gold); min-width:76px; justify-content:center; height:38px; border-radius:3px; font:bold 18px/1 Arial,sans-serif; }
+  body[data-study] #clock-box .speed::before { display:block; right:7px; border-top-color:var(--navy); }
+  body[data-study] #clock-box .speed::after { display:none; }
+  body[data-study] #speed { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+  body[data-study] .speed:focus-within { outline:2px solid var(--white); outline-offset:3px; }
+  body[data-study]:not(.immersive) #caption { top:var(--start); bottom:var(--foot); }
+  body[data-study].complete:not(.immersive) #caption { bottom:calc(var(--foot) + 46px); }
+  body[data-study].complete:not(.immersive) .result { bottom:var(--foot); }
+  body[data-study]:not(.immersive) #cap-title { font:clamp(27px,min(2.44vw,4.2vh),42px)/1.09 var(--display); text-wrap:balance; margin:1.4vh 0 2vh; }
+  body[data-study] #cap-when { font-size:13px; display:flex; align-items:center; gap:14px; }
+  body[data-study] #cap-when::after { content:''; flex:1; border-top:1px solid var(--edge); }
+  body[data-study]:not(.immersive) #cap-pips { margin-top:1.6vh; }
+  body[data-study]:not(.immersive) .sides { display:block; padding:0; bottom:80px; border:0; }
+  body[data-study] .guide { min-height:98px; font:17px/1.35 Georgia,serif; letter-spacing:0; text-transform:none; border-top:1px solid var(--edge); padding:14px 0 17px; }
+  body[data-study] .guide :is(b,div) { display:block; margin-bottom:7px; font:bold 12px/1.2 Arial,sans-serif; color:var(--gold); letter-spacing:.14em; text-transform:uppercase; }
+  body[data-study] .guide canvas { width:100%; height:44px; display:block; }
+  body[data-study] .army-key { display:flex; flex-wrap:wrap; gap:8px 16px; letter-spacing:.04em; font-size:13px; }
+  body[data-study] .army-key div { display:flex; gap:7px; align-items:center; }
+  body[data-study] .army-key canvas { width:30px; height:23px; }
+  body[data-study].many-sides { --foot:260px; }
+  body[data-study] #bar { background:var(--navy); border-color:var(--edge); }
+  body[data-study].light-sheet :is(#bar,#top:not(.open),#opening,#caption,.sides) { --muted:#624830; --hair:#523c2180; --tint:#542d1418; }
+  body[data-study].light-sheet #bar button:hover { background:#542d1426; }
+  body[data-study].light-sheet #scrub::-webkit-slider-runnable-track { background:linear-gradient(var(--gold),var(--gold)) 0/var(--p) 100% no-repeat,#8d7a5c; }
+  body[data-study].modern-sheet #clock { font-family:'Courier New',monospace; }
+  body[data-study="folio"] #cap-when::after, body[data-study="atlas"] #cap-when::after { border-top:3px double var(--edge); }
+  body[data-study="broadside"] #top:not(.open) #title, body[data-study="broadside"] #cap-title { text-transform:uppercase; font-weight:900; letter-spacing:-.05em; }
+  body[data-study="broadside"] .mast { padding-bottom:10px; border-bottom:5px double; }
+  body[data-study="sketch"] #top:not(.open) { background:linear-gradient(90deg,#a76f3833,transparent 6%),repeating-linear-gradient(transparent 0 30px,#a06b4812 30px 31px),var(--navy); }
+  body[data-study="atlas"] #top:not(.open) #title { letter-spacing:.05em; text-transform:uppercase; }
+  body[data-study="trench"] :is(#title,#kicker,#cap-when), body[data-study="blueprint"] :is(#title,#cap-when,#kicker), body[data-study="contact"] :is(#cap-when,#kicker) { font-family:'Courier New',monospace; }
+  body[data-study="blueprint"] { --display:'Courier New',monospace; }
+  body[data-study="blueprint"] :is(#top:not(.open),#opening) { background:linear-gradient(#4061a32b 1px,transparent 1px),linear-gradient(90deg,#4061a32b 1px,transparent 1px),var(--navy); background-size:26px 26px; }
+  body[data-study="contact"] { --display:Arial,sans-serif; }
+  body[data-study="contact"] #top:not(.open) #title, body[data-study="contact"]:not(.immersive) #cap-title { font-weight:800; letter-spacing:-.04em; }
+  body[data-study="contact"] #kicker::before { content:''; display:inline-block; margin-right:8px; width:23px; height:10px; background:repeating-linear-gradient(120deg,var(--gold) 0 3px,transparent 3px 5px); }
+  @media (max-height:820px) {
+    body[data-study] .guide { padding:9px 0 12px; font-size:16px; }
+    body[data-study]:not(.immersive) .sides { bottom:73px; }
+    body[data-study] { --foot:199px; }
+    body[data-study]:not(.immersive) #cap-text > p { line-height:1.34; }
+  }
+  body[data-study] #clock-box { --dial-face:var(--navy); --dial-mark:var(--gold); --dial-hand:var(--white); --dial-rim:var(--gold); --dial-edge:var(--navy); }
+  body[data-study] #clock .dial { width:41px; height:41px; flex-shrink:0; }
+  body[data-study] #clock .rim { stroke-width:3; }
+  body[data-study] #clock-box .when { min-width:0; }
+  body[data-study] #clock .night::before { margin-right:3px; }
+  body[data-study] #clock-box .speed { font-variant-numeric:tabular-nums; }
+  body[data-study] .mast .ornament { max-height:3.2vh; }
+  body[data-study] #clock-box.lapsing .speed { outline:1px solid var(--gold); outline-offset:3px; }
+  body[data-study] #clock { gap:8px; }
+  body[data-study] #clock small { font-size:13px; }
+  body[data-study] :is(#op-name,#op-date) { max-width:100%; }
+  body[data-study] #opening p { font-size:clamp(19px,2.6vh,30px); line-height:1.35; }
+  body[data-study] .guide .detail { float:right; width:64px; height:64px; margin-left:14px; }
+  body[data-study] .guide b { font-size:13px; }
+  body[data-study] .guide div { display:flex; justify-content:space-between; letter-spacing:.09em; }
+  body[data-study] .guide em { font-style:normal; color:var(--white); }
+  body[data-study="folio"]:not(.immersive) #cap-title, body[data-study="survey"] #top:not(.open) #title, body[data-study="sketch"]:not(.immersive) #cap-title { font-style:italic; }
+  body[data-study="broadside"]:not(.immersive) #cap-title { font-weight:bold; font-size:clamp(25px,2vw,38px); }
+  body[data-study="broadside"] #top:not(.open) #title { font-size:clamp(21px,1.82vw,32px); font-weight:bold; }
+  body[data-study="trench"] #top:not(.open) #title { font-family:'Courier New',monospace; font-size:clamp(23px,1.92vw,34px); font-weight:bold; }
+  body[data-study="atlas"] #top:not(.open) #title { font-size:clamp(23px,2vw,35px); }
+  body[data-study] .ornament { display:block; width:100%; height:30px; margin-top:1.2vh; color:var(--gold); }
+  body[data-study] #opening .ornament { margin:0 0 3vh; }
+  body[data-study] #top.open .ornament { display:none; }
+  body[data-study] #cap-when:has(+ #cap-title) { letter-spacing:.13em; }
+  body[data-study]:has(.mast .ornament) #cap-when::after { display:none; }
+  body[data-study] .mast.long .ornament { display:none; }
+  body[data-study].modern-sheet .mast #title { max-width:100%; }
+  body[data-study]:not(.immersive) #cap-text p { color:var(--white); }
+  body[data-study]:not(.immersive) #cap-text .unit-link { text-decoration-color:var(--edge); }
+  body[data-study].immersive #clock-box { width:390px; }
+  @media (max-width:1350px) {
+    body[data-study] #clock { font-size:23px; }
+    body[data-study] #clock .dial { width:34px; height:34px; }
+    body[data-study] #clock small { font-size:12px; }
+    body[data-study] .army-key { gap:6px 10px; font-size:12px; letter-spacing:0; }
+    body[data-study] #top:not(.open) .mast #kicker { font-size:11px; }
+  }
+  @media (max-height:810px) {
+    body[data-study] { --start:calc(var(--band) + 111px); --foot:182px; }
+    body[data-study].many-sides { --foot:210px; }
+    body[data-study]:not(.immersive) .guide { min-height:76px; font-size:15px; padding-block:7px 9px; }
+    body[data-study] .guide canvas { height:33px; }
+    body[data-study] .guide .detail { width:55px; height:55px; }
+    body[data-study] #top:not(.open) { padding-top:calc(var(--band) + 15px); }
+    body[data-study] #top:not(.open) #kicker { margin-bottom:7px; }
+    body[data-study] .mast .ornament { height:22px; margin-top:7px; }
+    body[data-study]:not(.immersive) #cap-title { font-size:26px; margin:8px 0 12px; }
+    body[data-study]:not(.immersive) #cap-pips { margin-top:9px; }
+    body[data-study] #top:not(.open) .mast #title { font-size:24px; }
+    body[data-study="broadside"] #top:not(.open) .mast #title { font-size:21px; }
+  }
+  @media (max-height:650px) {
+    body[data-study] .guide { display:none; }
+    body[data-study] { --foot:114px; }
+    body[data-study].many-sides { --foot:146px; }
+  }
 </style>
 </head>
 <body>

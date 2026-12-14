@@ -54,7 +54,11 @@ async function loadBattle(id) {
     library(era), // the sound manifests only; the takes load on the first Play
   ]);
   raw.events?.forEach((e, i) => { e.line = spoken?.chapters[i]; }); // the manifest lists chapters in battle.json's order
-  const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('theme'));
+  const b = normalizeBattle(raw), args = new URLSearchParams(location.search);
+  let theme = themeFor(b, args.get('theme'));
+  if (/^[ab]$/.test(args.get('study')) && !args.has('theme')) {
+    theme = (await import('./themes/studies.js')).studyFor(theme, args.get('study'));
+  }
   if (theme !== themeFor(b)) theme.preview?.(b); // ?theme= tries a skin on another war's battle: the skin may recolour the sides
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
   await wearSkin(theme);
@@ -1099,6 +1103,7 @@ function showClock(at) {
 function updateHud(dt) {
   const fast = led ? led[0] : pace, hurried = playing && !lapsing && fast > speed * 1.05, lapseText = `» ${hurried ? Math.round(led ? led[0] : speed * hurry.rate) : B.lapse}×`; // the hurry, and a clock running to keep up with the voice, read like the time-lapse
   if (ui.speedBox.dataset.lapse !== lapseText) ui.speedBox.dataset.lapse = lapseText;
+  skin.rate?.(playing ? (lapsing ? B.lapse : fast) : speed);
   showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
   // The caption and title follow the voice: a joined chapter is announced when its line starts. The map does not wait.
@@ -1130,7 +1135,9 @@ function updateHud(dt) {
   ui.hover.hidden = !best;
   if (best) { // tooltip beside the cursor, flipped to the left near the right edge
     ui.hover.style.left = mouse[0] + 360 > W ? `${mouse[0] - 360}px` : `${mouse[0] + 20}px`;
-    ui.hover.style.top = `${Math.min(mouse[1] + 20, H - 160)}px`;
+    const above = skin.plot && mouse[1] > H * .52;
+    ui.hover.style.top = `${above ? mouse[1] - 16 : Math.min(mouse[1] + 20, H - 160)}px`;
+    ui.hover.style.translate = above ? '0 -100%' : '';
   }
   if (best) ui.hover.innerHTML = `<b>${best.name}</b><br>${best.commander ? best.commander + '<br>' : ''}${B.sides[best.side].name} · ${best.type.replace('_', ' ')}<br>${liveText(best)}`;
   placeCard(dt);
