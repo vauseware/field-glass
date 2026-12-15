@@ -17,6 +17,7 @@ const SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas': [250, 150], somme: [240, 90] };
 
 (async () => {
+  const animated = await require('./animated.cjs')(base);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }); // the GPU: immersive mode is 3D (ADR-0028), and software WebGL is too slow to time a fade against
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
@@ -25,7 +26,7 @@ const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas'
   const shot = n => p.screenshot({ path: `${dir}/immersive-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    await p.goto('about:blank'); await p.goto(animated(hash), { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(3);
   };

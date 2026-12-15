@@ -18,6 +18,7 @@ const STILLS = [
 ];
 
 (async () => {
+  const animated = await require('./animated.cjs')(base);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} });
@@ -28,7 +29,7 @@ const STILLS = [
 
   for (const [at, mid, notches, clocks] of STILLS) {
     const name = at.split('@')[0] + '-' + at.slice(-5).replace(':', '');
-    await p.goto('about:blank'); await p.goto(`${base}#${at},play,warp`, { waitUntil: 'domcontentloaded' });
+    await p.goto('about:blank'); await p.goto(animated(at+',play,warp'), { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => document.querySelector('#play').click()); // pause: the aircraft hold where fg.air puts them

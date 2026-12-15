@@ -21,13 +21,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, FULL = 50;
 
 (async () => {
+  const animated = await require('./animated.cjs')(base);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   for (const m of MOMENTS) {
     const id = m.split('@')[0];
-    await p.goto('about:blank'); await p.goto(`${base}#${m},play`, { waitUntil: 'domcontentloaded' });
+    await p.goto('about:blank'); await p.goto(animated(m+',play'), { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready);
     await wait(1500); // Follow settles on the moment

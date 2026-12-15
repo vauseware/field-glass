@@ -1,9 +1,11 @@
 # Chrome
 
-The pieces round the map: a bar docked to the foot with All battles, a line naming the K and L keys, Play, the scrubber, Settings, Sound, Full screen and Immersive; a tick a chapter above the groove with a tip naming the chapter under the pointer; the story as a caption strip above the bar, a page at a time; the clock, speed, Time-lapse and Follow action switches in the top right corner with each skin's dial; a shortcuts panel; a [×] on the drawer, each dialog and the unit card; three volume sliders in Settings, which all act live. With the drawer closed they cover at most 22% of a 1536 x 830 window. Immersive mode hides them all and leaves only the map and the way out at the top right.
+Ordinary links show a flat sheet with the account beside the map. Full screen keeps both in view. Only the earlier animated player on an explicit `?theme=` link has Immersive mode and a floating caption strip.
 
 ## Sub-features
 
+- On sheets, close Chapters and move across the map. The elevation profile under the account tracks the pointer in metres. Leaving the map restores the centre reading. The legend holds the map tips. The bar ends at Full screen. Neither I nor `,immersive` hides the margin.
+- The following controls describe the animated player.
 - `cr-bar` is 58 px high and full width: `#home` (a house, named All battles), the `cr-keys` line, a hairline rule, `#play`, the scrubber, `#settings-btn` (a gear, icon only, named Settings, with `aria-expanded` and `aria-controls`), `#sound-btn` (a speaker, icon only, Mute/Unmute, `m`; disabled and named "Battle sound is off for now" while battle sound is held off, that is without `?sound`), `#fullscreen-btn` and `#immersive-btn`. The scrubber is at least 800 px wide at 1536 x 830 and 545 px at 1280 x 700.
 - `cr-fullscreen` is `#fullscreen-btn`, icon only: a click asks for full screen or leaves it; its `aria-label` ("Full screen" or "Exit full screen") and `aria-pressed` follow `document.fullscreenElement`. Hidden when `document.fullscreenEnabled` is false.
 - `cr-immersive` is `body.immersive`, from `#immersive-btn` or `i`: the drawer, the bar, the hover tip and the tick tip hidden with `visibility`, so leaving restores the layout as it was. The clock, the unit card (tilted, on a thicker edge), Settings, a quieter caption strip and the chapter title stay over the map, and Follow still frames the whole window (ADR-0033). `#immersive-exit` (Leave immersive) and `#immersive-gear` (Settings) sit in `#immersive-ctl` at the top left, clear of the clock; `i` or Esc leaves, and `s` opens Settings. The way out and its gear fade to 0.2 after 3 s idle. `#immersive-say` is the polite live region.
@@ -18,7 +20,7 @@ The pieces round the map: a bar docked to the foot with All battles, a line nami
 
 ## How to get to it (user POV)
 
-- Open any battle and press Play.
+- Open `#cowpens` for the sheet or `?theme=revolution#cowpens` for the animated player. Start playback.
 - Run the pointer along the scrubber.
 - Click Settings and move a slider.
 - Click Full screen, or Immersive (or press `i`), and Leave immersive (or `i`, or Esc).
@@ -31,6 +33,7 @@ Preconditions:
 - The baseline from `README.md` holds.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/chrome.cjs`. Every line is `PASS`. It measures the scrubber, the bar and the coverage on Antietam at 8 AM, the clock's place at both laptop sizes, hovers ticks on Sidi Bou Zid, New Orleans, Antietam and every tick of the Somme's dense run, pages every chapter of those four at both sizes with the drawer open and closed, checks the chip and the 460 px drawer, toggles Full screen, opens the shortcuts and every dialog and closes each by [×] and Esc, reads the gear, and drives the sliders. `<dir>/chrome-4-somme-tip.png` shows the tip where the Somme's chapters bunch.
+- **Sheets.** Run `fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/map-chapters.cjs`. Check the five `map-*.jpg` stills and `legend.jpg`.
 - **Immersive mode.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/immersive.cjs`. Every line is `PASS`. `<dir>/immersive-<battle>-closed.png`, `-open.png` and `-immersive.png` show each skin's chip and bar, drawer and immersive mode. It also checks, per skin at 1536 x 830 and 1280 x 700, awake and idle, that Leave immersive never meets either corner `freeCorner` may give the scale; `-scale-1280.png` shows each.
 - **The tilt near the edge.** Run `fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/immersive-edge.cjs`. Every line is `PASS`; `INFO` lines give the tilt and the slide where the tilt is at the floor or the full tilt. `<dir>/immersive-edge-<battle>-after.png` shows each moment settled. For the before stills, serve an older build (`git archive` it into a scratch folder and run that folder's `fg.sh up`) and drive this journey with the tag `before`. `node tools/motion-audit.mjs --tilted` measures the same over every battle (ADR-0036).
 - **Immersive overlays.** Run `fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/immersive-overlays.cjs`. Every line is `PASS`. `<dir>/overlays-<battle>.png` shows each skin in the tilted view with the card, clock, caption and chapter title, `overlays-settings.png` Settings open, and `overlays-3d-off.png` the same overhead. Each check prints `fg.state().clear`, which must be the whole window.

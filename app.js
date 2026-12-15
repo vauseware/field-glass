@@ -59,6 +59,7 @@ async function loadBattle(id) {
   if (theme !== classicThemeFor(b)) theme.preview?.(b);
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
   await wearSkin(theme);
+  setShortcuts(theme);
   theme.prepare?.(ui, b, showRow);
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
@@ -125,9 +126,9 @@ async function loadBattle(id) {
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
   voice.off = !!warp; // and never speak
-  if (immersed) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
+  if (immersed && !skin.plot) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
     setImmersive(true);
-    if (!skin.plot && ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
+    if (ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
   }
   if (warp) { // five seconds of frames for screenshots, framed around the caption, with the card beside its unit
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
@@ -190,8 +191,8 @@ function measureSafe() {
     trim(i + 1, { ...s, l: p.right + m }); trim(i + 1, { ...s, r: p.left - m });
   };
   if (skin?.plot) {
-    const l = immersive() ? 0 : ui.top.offsetWidth;
-    if (!immersive()) V.avoid = [{ l: 0, t: 0, r: l, b: bar }];
+    const l = ui.top.offsetWidth;
+    V.avoid = [{ l: 0, t: 0, r: l, b: bar }];
     return [{ l, t: 0, r: W, b: bar, bar }];
   }
   const whole = { l: 0, t: 0, r: W, b: H, bar };
@@ -1133,7 +1134,7 @@ function updateHud(dt) {
   // keeps `show`, so the clear rect, the chapter title and Follow's framing stay where they are.
   const done = !!ev && voice.ev === ev && voice.audio.ended && level() > 0;
   if (done !== ui.caption.classList.contains('done')) ui.caption.classList.toggle('done', done);
-  const inert = done && (!skin.plot || immersive());
+  const inert = done && !skin.plot;
   if (ui.caption.inert !== inert) ui.caption.inert = inert;
   if (skin.plot && document.body.classList.contains('complete') !== (t >= B.endT)) {
     document.body.classList.toggle('complete', t >= B.endT);
@@ -1264,7 +1265,7 @@ const captionShows = () => ui.caption.classList.contains('show') && ui.captions.
 function pageCaption(ev) {
   const probe = document.createElement('p'), was = [...ui.capText.children];
   ui.capText.style.minHeight = ''; ui.capText.append(probe); // the probe is the last child, as the last page is
-  const max = (skin.plot && !immersive() ? 6 : 3) * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
+  const max = (skin.plot ? 6 : 3) * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
   const pages = ev ? paginate(ev.narration || ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
   probe.remove();
   if (pages.length !== was.length || pages.some((s, i) => s !== was[i].textContent)) { // the same pages keep their nodes, so a focused name keeps the focus
@@ -1308,6 +1309,7 @@ let idleTimer = 0;
 const idle = v => { for (const b of [ui.immersiveExit, ui.immersiveGear]) b.classList.toggle('idle', v); };
 function wake() { idle(false); clearTimeout(idleTimer); idleTimer = setTimeout(() => idle(true), 3000); }
 function setImmersive(v) {
+  if (skin?.plot) return;
   document.body.classList.toggle('immersive', v);
   rects = null; capWeights = null; placeTitle(); // the caption's type changes size, so it re-pages
   ui.immersiveSay.textContent = v ? 'Immersive mode. Press I or Esc to leave.' : 'Immersive mode off.';
@@ -1410,28 +1412,34 @@ function closeLayer() { // one layer a press, innermost first; a dialog closes i
 }
 // Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
 // loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
+// A sheet can replace the description or drop the key from both the panel and the keyboard handler.
 const SHORTCUTS = [
   { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
-  { key: 'f', label: 'F', does: 'Follow action on or off', run: () => ui.follow.click() },
+  { key: 'f', label: 'F', sheet: 'Fit the map or keep a manual view', does: 'Follow action on or off', run: () => ui.follow.click() },
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Sound and music on or off', run: () => setSound(!soundOn) },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
-  { key: 'i', label: 'I', does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 'i', label: 'I', sheet: false, does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
-  { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
+  { key: 'Escape', label: 'Esc', sheet: 'Close the top panel', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
 ];
-ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
+let shortcuts = SHORTCUTS;
+function setShortcuts(theme) {
+  shortcuts = theme.plot ? SHORTCUTS.filter(s => s.sheet !== false) : SHORTCUTS;
+  ui.keysList.innerHTML = shortcuts.map(s =>
+    `<dt><kbd>${s.label}</kbd></dt><dd>${theme.plot ? (s.sheet ?? s.does) : s.does}</dd>`).join('');
+}
 ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
-  const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
+  const s = shortcuts.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (skin?.plot && e.key === 'Escape' && ui.settings.contains(e.target)) {
     setSettings(false);
-    (immersive() ? ui.immersiveGear : ui.settingsBtn).focus();
+    ui.settingsBtn.focus();
     return;
   }
   if (!s || !s.anywhere && (!B || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
