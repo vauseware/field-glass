@@ -45,11 +45,13 @@ async function drawPlate(g, width, height, war, id, dpr) {
 const Y0 = 1770, Y1 = 1950; // the timeline's span, ruled every ten years
 const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Choose a battle to begin the replay.';
-// The dedication, one paragraph a line. A [text, href] pair is a link. No-break spaces keep each name and rank on one line.
+// Each array is a paragraph. A newline starts a line within it. A [text, href] pair is a link.
 const DEDICATION = [
-  ['Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment, 10th Mountain Division.'],
-  ['And to my grandfather, James E. Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid@1943-02-14T15:00'],
-    ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
+  ['Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).'],
+  ['173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division'],
+  ['And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.'],
+  ['Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid@1943-02-14T15:00'],
+    ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
 ];
 
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle. onWar(id): the war on
@@ -120,10 +122,10 @@ export function showSplash(list, war, open, onWar) {
   dedicate(el.querySelector('#dedication'), el.querySelector('#ded-open'));
 }
 
-// A first visit opens the dedication by itself: it fades in, holds 5 s, then fades out. The browser keeps that it was seen. The top-right button reopens it, to stay until closed.
+// Only the first visit closes the dedication automatically. Reopen it to read at your own pace.
 // Under ,warp (screenshots) it never opens by itself.
 function dedicate(dlg, opener) {
-  const KEY = 'fieldglass.dedication', IN = 1500, HOLD = 5000, OUT = 2500;
+  const KEY = 'fieldglass.dedication', IN = 1500, HOLD = 30000, OUT = 2500;
   const text = dlg.querySelector('.text');
   text.replaceChildren(...DEDICATION.map(line => {
     const p = document.createElement('p');
