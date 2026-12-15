@@ -94,7 +94,7 @@ export function showSplash(list, war, open, onWar) {
     const w = WARS.find(x => x.id === war), bs = battles(w);
     el.className = `war-${war}`;
     const a = sheetPalette(war);
-    for (const k of ['rail','paper','accent','ink']) el.style.setProperty('--plate-'+k, a[k]);
+    for (const k of ['rail','paper','accent','ink']) document.body.style.setProperty('--plate-'+k, a[k]);
     card.innerHTML = `<div class="label"><img src="favicon.svg" alt=""><h1>Field Glass</h1></div><p class="tag">${w.name}</p><p class="years">${w.years} &nbsp; · &nbsp; ${count(w)}</p>` + (bs.length
       ? `<nav class="list" aria-label="Battles">${bs.map(b => `<button class="row" data-id="${b.id}"><span>${b.name}</span><i></i><span class="rt">${b.runtime ? fmt(b.runtime) : ''}</span></button>`).join('')}</nav><p class="foot">${FOOT}</p>`
       : `<div class="rule2"></div><div class="empty"><p class="lead">The first battles are in preparation.</p><p>They will be listed here, each with its running time, when they are ready.</p>

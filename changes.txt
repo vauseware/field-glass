@@ -1,0 +1,4 @@
+Each war has its own map, from the engraved folio to the situation map.
+A ring marks the unit the narrator describes.
+Move the pointer over the map to see the elevation profile.
+Reload an update without losing your chapter.

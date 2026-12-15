@@ -16,6 +16,16 @@ bare URL opens the Revolution. A link with a battle in it (`#cowpens`) skips the
 returns to that battle's war. `?plan=yorktown` picks Yorktown for the Revolution's preview. See
 [ADR-0005](docs/adr/0005-start-screen-per-war-timeline.md).
 
+## What Changed
+
+When an update is ready, **What Changed** lists the changes and offers **Reload**. The battle keeps
+playing until you choose. Reload starts the chapter on screen again and keeps a paused battle paused.
+Close the notice with × or Esc to keep watching. The same update stays dismissed in that tab.
+
+On your next visit after an update, the panel shows the changes since your last visit, newest first.
+It skips first visits and the update you just accepted. The browser keeps the last build and note count
+in `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
+
 ## Reading the map
 
 Open a battle and click or press Space to start. Each war has a north-up map.
@@ -91,6 +101,14 @@ npm run check      # validates every battle and self-checks sim.js
 `npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
 `band.json` where it has one and narration audio into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
+
+For each change viewers will notice, append a short line to [changes.txt](changes.txt). Name the
+battle or war where it helps. Keep old lines in place so readers who missed several updates see all
+the new ones. A build without new notes still offers Reload.
+
+The build hashes the files it ships and the notes. It writes the same ID and notes to the page and
+`version.json`. Visible tabs check that file every three minutes and on return to the tab or window.
+The unbuilt page skips these checks. See [ADR-0049](docs/adr/0049-deploy-notices.md).
 
 Static files only. `index.html` is the shell, `app.js` runs the camera, the clock and the panels, the skins in
 `themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle paused at a time of day
