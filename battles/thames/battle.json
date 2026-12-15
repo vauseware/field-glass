@@ -2377,7 +2377,7 @@
     {
      "at": "the bugles sounded",
      "sound": "bugles sounding the advance",
-     "take": "flintlock/bugle-1.m4a"
+     "take": "common/bugle-1.m4a"
     },
     {
      "at": "took a volley",

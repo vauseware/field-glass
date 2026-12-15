@@ -1109,7 +1109,7 @@ CUES = {
     "Serre and the copses": [cue("were wiped out", A("07:38:50"), "wy15", "line", sound="German machine guns from Serre", take="mg-2"),
                              cue("got into the German line", A("07:39:45"), "el11", "firing")],
     "Beaumont-Hamel": [cue("were mown down", A("07:43"), "lf1", "line", sound="German machine guns on the Sunken Lane", take="mg-3")],
-    "Out of Thiepval Wood": [cue("buglers sounded the advance", sound="the Ulster buglers sounding the advance", take="bugle-4")],
+    "Out of Thiepval Wood": [cue("buglers sounded the advance", sound="the Ulster buglers sounding the advance", take="common/bugle-1.m4a")],
     "The Leipzig Salient": [cue("stopped the next battalions", A("07:51"), "hli16", "line"),
                             cue("were cut down", A("07:52"), "lf15", "line", sound="German machine guns before Thiepval", take="mg-6")],
     "Mash Valley: Ovillers": [cue("reached the German second trench", A("07:54:30"), "mx2", "firing", sound="rifle fire in the German trenches", take="volley-7"),

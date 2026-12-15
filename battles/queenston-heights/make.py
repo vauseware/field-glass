@@ -598,7 +598,7 @@ CUES = {
                                   cue("car brigade's two guns", "15:12", "crowther", "column"), cue("ordered a retreat", "15:16", "chrystie", "retreat")],
     "The verge of the cliff": [cue("broke for the edge", "15:22", "chrystie", "rout"), cue("surrendered on the verge", "15:28", "chrystie", "surrender"),
                                cue("went down to the water's edge", "15:30", "wool", "rout"), cue("he surrendered", "15:38", "wool", "surrender")],
-    "After": [cue("a bugle", sound="a bugle, sounded again and again", take="flintlock/bugle-1.m4a"), cue("stopped the musketry", "16:00", "crowther", "line")],
+    "After": [cue("a bugle", sound="a bugle, sounded again and again", take="common/bugle-1.m4a"), cue("stopped the musketry", "16:00", "crowther", "line")],
 }
 assert set(CUES) <= set(NARRATION), set(CUES) - set(NARRATION)
 events = [dict(t=t, title=a, text=b, narration=NARRATION[a], **({"joined": True} if a in JOINED else {}), **({"brief": True} if a in BRIEF else {}),

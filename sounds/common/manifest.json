@@ -587,5 +587,24 @@
   "battles": null,
   "encoder": "aac_at",
   "note": "Claude proposal 2026-12-13: hooves charge pool. Several horses running by on open ground, the steadiest 10 s of a 30 s clip of passes; no voices. mrrap4food, freesound 619070, CC0 (new download). Weak: sharp close hoof clicks cap its level, so it comes out at about -31 LUFS, well under the other takes."
+ },
+ {
+  "file": "bugle-1.m4a",
+  "cue": "bugle",
+  "equipment": "Bugle playing the cavalry charge (USC film library): stand-in for an 1812 bugle horn and for the British advance of 1916",
+  "standIn": true,
+  "seconds": 6.5,
+  "source": "https://freesound.org/s/438633/",
+  "title": "G39-16-Bugle Call.wav",
+  "author": "craigsmith",
+  "licence": "CC0-1.0",
+  "trim": [
+   8.7,
+   15.2
+  ],
+  "gainDb": 8.3,
+  "battles": null,
+  "encoder": "aac_at",
+  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. The second call of the clip only: a spoken slate precedes the first. Shared by the flintlock wars and the Great War (moved from flintlock/bugle-1.m4a and great-war/bugle-4.m4a on 2026-12-15)."
  }
 ]
