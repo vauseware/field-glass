@@ -7,6 +7,7 @@ A unit's short name in a chapter's story is a link, in the caption strip and in 
 - `ul-match` links a unit's `short` name of four characters or more, as a whole word, case-sensitive, the longest name first; a possessive's "'s" stays outside the link (`storyLinks` in `sim.js`, checked by `npm run check`).
 - `ul-caption` is `#cap-text > p:not([hidden]) .unit-link`, the names on the caption page that shows; `ul-drawer` is `#chapter-list .ch.on .unit-link`, the names in the open row's story.
 - `ul-click` opens `#card` on the unit and rings it, Follow on or off, playing or paused; the camera stays where it was. `fg.state()` gives `linked` (the card came from a story link), `arrow`, `clear` (the clear rect) and `selected` (the unit's id).
+- On the sheets, `#card-head` pairs the map sign and short name with the unit type. `#card-details` holds the full name, commander when recorded and side. `#card-live` keeps strength and state in view when the details scroll.
 - `ul-keys` reaches a name with Tab, shows the page's focus ring, and points the unit out on Enter or Space; Space on a name does not start play.
 - `ul-hold` keeps the ring through play until the chapter changes, another name is clicked, or the bare map is clicked. A chapter change and a click on the bare map also close the card the link opened.
 - `ul-arrow` puts a small arrow 26 px inside the window's edge (the clear rect's edge where a panel covers that spot), pointing to the ringed unit, while the unit is off the window or under a panel (`[data-clear]`). A unit in sight beside a panel, outside the clear rect, gets none. `fg.state().arrow` is where it is, or null. In the tilted view it is placed from `fg.at(id)`.
@@ -27,6 +28,8 @@ A unit's short name in a chapter's story is a link, in the caption strip and in 
 Preconditions:
 
 - The baseline from `README.md` holds.
+
+- **Sheet cards.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/sheet-cards.cjs`. Check Graham’s brigade in `atlas-graham.png` and compare `situation-g1ar.png` with `withdrawing.png` after a step forward. The older animated player’s glass and tilt checks live in `unit-card.cjs`.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/unit-links.cjs`. Every line is `PASS`. `<dir>/unit-links-1-caption-click.png` shows Howard's light infantry ringed with its card, `-3-focus.png` the focus ring, `-4-drawer-click.png` a click in the drawer, `-5-off-field.png` and `-5-on-field.png` Tarleton's name as text and then as a link, `-7-map-click.png` the card closed by a click on the map, `-8-arrow.png` the arrow to a unit off screen, `-11-<skin>-ring.png` each skin's ring, `-11-<skin>-caption.png` and `-11-<skin>-drawer.png` each skin's names, and `-12-tilted.png` and `-12-tilted-arrow.png` the ring and the arrow in the tilted view. It launches Chrome with the GPU for the tilted view.
 - **A caption that names units, for each skin.** `cowpens@07:03`, `chippawa@17:30`, `antietam@1862-09-17T06:30`, `somme@1916-07-01T09:08` and `bastogne@1944-12-18T23:00`. The caption shows the narration script, so a name in the drawer's reference text may not be in the caption.

@@ -71,6 +71,12 @@ A fine ring in the map’s colours briefly marks the unit the narrator describes
 or turns slowly with the voice and holds still on pause or under reduced motion.
 Selecting a unit takes priority until you close its card.
 
+Click a unit or its underlined name in the account to open its card. The heading
+matches the sign and short name on the map. Below it are the full description,
+the commander when known and the side. The bottom line tracks the unit’s strength
+and state as the replay runs. Scroll a long description to read the rest.
+Each card uses its map’s colours and type. Click × or press Esc to close it.
+
 ![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
 Open Chapters to read the current passage beside the map. The highlight and count follow the
