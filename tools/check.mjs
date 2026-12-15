@@ -1,6 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
@@ -848,9 +849,12 @@ console.log('narration-check.mjs: ok');
 
 // The sound library (docs/specs/battle-sound.md): every take is there, allowed, short and small; a parked take says why;
 // an aircraft take names its type and how it plays. Gaps are listed, not failed: the mix is built up as recordings are found.
+// No battle may play two takes that are one recording, byte for byte: it would fetch and credit the recording twice, and
+// a cue could name the copy as if it were another take. Copies no battle plays together are counted, not failed.
 let bad = 0;
 {
   const LICENCE = /^(own|CC0-1\.0|PD|CC-BY-\d\.\d|CC-BY-SA-\d\.\d)$/, eras = ['common', ...new Set(Object.values(ERAS))], gaps = [], lib = {};
+  const sum = new Map(), name = new Map(), heard = new Set(); // per take: its file's hash, its "<dir>/<file>", and whether any battle plays it
   for (const era of eras) {
     const path = `sounds/${era}/manifest.json`, problems = [];
     if (!existsSync(path)) { console.log(`sounds/${era}: no manifest`); continue; }
@@ -860,6 +864,7 @@ let bad = 0;
       if (!existsSync(`sounds/${era}/${e.file}`)) { problems.push(`${e.file}: missing`); continue; }
       if (!LICENCE.test(e.licence ?? '')) problems.push(`${e.file}: licence ${e.licence} not allowed`);
       const long = LONG.has(e.cue), kb = statSync(`sounds/${era}/${e.file}`).size / 1024;
+      sum.set(e, createHash('sha256').update(readFileSync(`sounds/${era}/${e.file}`)).digest('hex')); name.set(e, `${era}/${e.file}`);
       if (e.seconds > (long ? 30 : 10) + 0.05) problems.push(`${e.file}: ${e.seconds} s, over ${long ? 30 : 10} s`);
       if (kb > (long ? 500 : 200)) problems.push(`${e.file}: ${kb.toFixed(0)} KB, over ${long ? 500 : 200} KB`);
       if ('fade' in e && !(Array.isArray(e.fade) && e.fade.length === 2 && e.fade.every(x => x > 0 && x <= e.seconds / 2 + 0.01))) problems.push(`${e.file}: fade is [in, out] in seconds, each at most half the take`);
@@ -883,9 +888,18 @@ let bad = 0;
         console.log(`  ! ${entry.id}: sound credit ${m.file} missing source, title, author or licence`); bad++;
       }
     }
+    const first = new Map();
+    for (const { m } of playable(lib, era, b)) {
+      heard.add(m);
+      const twin = first.get(sum.get(m));
+      if (twin) { console.log(`  ! ${entry.id}: ${name.get(twin)} and ${name.get(m)} are one recording; cue one of them and park the other`); bad++; } else first.set(sum.get(m), m);
+    }
     for (const f of b.features ?? []) if (f.type === 'airstrike' && !airPool(lib, era, f.aircraft).length) gaps.push(`${entry.id} "${f.name}"${f.aircraft ? ` (${f.aircraft})` : ''}`);
   }
   if (gaps.length) console.log(`air strikes with no recording of their aircraft, silent until one is found: ${gaps.join(', ')}`);
+  const bySum = new Map(); for (const [m, h] of sum) bySum.set(h, [...(bySum.get(h) ?? []), m]);
+  const copies = [...bySum.values()].filter(g => g.length > 1), both = copies.filter(g => g.filter(m => heard.has(m)).length > 1);
+  console.log(`sounds: ${copies.length} recordings are filed more than once (${copies.flat().length} files); ${both.length} play from more than one copy, in different battles${both.length ? `: ${both.map(g => g.filter(m => heard.has(m)).map(m => name.get(m)).join(' = ')).join(', ')}` : ''}`);
 }
 // Music (ADR-0042): recorded pieces only, public domain or CC0 in the performance as well as the tune, each with its
 // source and licence; a march for every war's start screen; a pool for each battle mood; and when each plays.
