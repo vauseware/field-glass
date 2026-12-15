@@ -11,6 +11,14 @@ of each battle. Beside it is a chapter from a battle picked at random, drawn on 
 you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before
 it fades out. Press Esc or click × to close it early. Click Dedication to read it at your own pace.
 
+Click the speaker beside **Credits** or press **M** to mute the march. The speaker also appears
+on the dedication. The browser remembers this setting for music and battle sound across wars and
+reloads. Narration has its own volume in Settings.
+
+**Credits** opens [the full credits page](credits/index.html). It lists the people, recordings,
+maps, terrain, type and software behind Field Glass. Expand a battle under **Battle sources** to
+read its references. **All battles** returns to the war you were browsing.
+
 `npm run check` measures each running time by playing the battle through with the replay timing defaults (Time-lapse on, chapter speeds honoured), writes it to `battles/index.json`, and fails if a battle's `war` has
 no entry in `WARS` (`splash.js`). `#ww2` opens the start screen on a war (`revolution`, `war-of-1812`, `civil-war`, `ww1`, `ww2`); a
 bare URL opens the Revolution. A link with a battle in it (`#cowpens`) skips the start screen, and All battles
@@ -99,7 +107,7 @@ npm run check      # validates every battle and self-checks sim.js
 
 ## Deploy
 
-`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
+`npm run deploy` copies the page, `credits/`, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
 `band.json` where it has one and narration audio into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
 

@@ -97,7 +97,8 @@ export function showSplash(list, war, open, onWar) {
     el.className = `war-${war}`;
     const a = sheetPalette(war);
     for (const k of ['rail','paper','accent','ink']) document.body.style.setProperty('--plate-'+k, a[k]);
-    card.innerHTML = `<div class="label"><img src="favicon.svg" alt=""><h1>Field Glass</h1></div><p class="tag">${w.name}</p><p class="years">${w.years} &nbsp; · &nbsp; ${count(w)}</p>` + (bs.length
+    el.querySelector('#credits-link').href = `credits/?war=${war}`;
+    card.innerHTML = `<p class="tag">${w.name}</p><p class="years">${w.years} &nbsp; · &nbsp; ${count(w)}</p>` + (bs.length
       ? `<nav class="list" aria-label="Battles">${bs.map(b => `<button class="row" data-id="${b.id}"><span>${b.name}</span><i></i><span class="rt">${b.runtime ? fmt(b.runtime) : ''}</span></button>`).join('')}</nav><p class="foot">${FOOT}</p>`
       : `<div class="rule2"></div><div class="empty"><p class="lead">The first battles are in preparation.</p><p>They will be listed here, each with its running time, when they are ready.</p>
         <div class="go">${WARS.filter(o => battles(o).length).map(o => `<button data-war="${o.id}">See the battles of ${the(o)}</button>`).join('')}</div></div><p class="foot">${w.note ?? ''}</p>`);

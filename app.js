@@ -22,7 +22,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveGear: $('#immersive-gear'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'), volMusic: $('#vol-music'),
-  soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
+  speakers: document.querySelectorAll('.speaker'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -1355,19 +1355,25 @@ function bindPrefs() {
 }
 bindPrefs();
 
-// Sound: the speaker on the bar, `m` and the Battle sound switch in Settings turn battle sound and music off and on
+// Sound: the speakers, `m` and the Battle sound switch in Settings turn battle sound and music off and on
 // for every battle; the Sound and Music sliders in Settings set their levels. On is stored as fieldglass.sound, the
 // levels with the other volumes in fieldglass.volume.
 let soundOn = true;
 try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
 const musicLevel = () => (soundOn ? +ui.volMusic.value / 100 : 0);
 function hearPrefs() {
-  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', soundOn ? 'Mute' : 'Unmute');
+  const label = soundOn ? 'Mute' : 'Unmute';
+  for (const button of ui.speakers) {
+    button.setAttribute('aria-pressed', !soundOn);
+    button.setAttribute('aria-label', label);
+    button.title = label + ' music and battle sound (M)';
+  }
+  if (!soundOn) { startMus?.silence(); mus?.silence(); }
   ui.soundOn.checked = soundOn;
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
 function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sound', on ? 'on' : 'off'); } catch {} if (on) snd?.start(); hearPrefs(); }
-ui.soundBtn.onclick = () => setSound(!soundOn);
+for (const button of ui.speakers) button.onclick = () => setSound(!soundOn);
 ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
@@ -1426,7 +1432,7 @@ const SHORTCUTS = [
   { key: 'f', label: 'F', sheet: 'Fit the map or keep a manual view', does: 'Follow action on or off', run: () => ui.follow.click() },
   { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
-  { key: 'm', label: 'M', does: 'Sound and music on or off', run: () => setSound(!soundOn) },
+  { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'i', label: 'I', sheet: false, does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
@@ -1448,7 +1454,7 @@ addEventListener('keydown', e => {
     ui.settingsBtn.focus();
     return;
   }
-  if (!s || !s.anywhere && (!B || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
 
