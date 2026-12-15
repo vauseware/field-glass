@@ -8,10 +8,10 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired).',
+  'Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).',
   '173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division',
-  'And to my grandfather, James E. Vause Sr., Master Sergeant, U.S. Army (1919–2000).',
-  'Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
+  'And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.',
+  'Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
 ];
 const HOLD = 30000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -32,7 +32,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const state = () => p.evaluate(() => {
     const d = document.querySelector('#dedication'), f = document.activeElement;
     return { open: d.open, op: +getComputedStyle(d).opacity, anims: d.getAnimations({ subtree: true }).length, name: d.getAttribute('aria-label'),
-      focus: f?.getAttribute('aria-label') || f?.id || f?.tagName, text: [...d.querySelectorAll('.text p')].map(q => q.textContent.replace(/ /g, ' ')),
+      focus: f?.getAttribute('aria-label') || f?.id || f?.tagName, text: [...d.querySelectorAll('.text p')].map(q => q.innerText.replace(/ /g, ' ')),
       stored: (() => { try { return localStorage.getItem('fieldglass.dedication'); } catch { return 'blocked'; } })() };
   });
   // Opacity, open and focus every frame, timed from the page's start, to read the fade in, the hold and the fade out.

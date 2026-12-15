@@ -1,6 +1,6 @@
 # Dedication
 
-Field Glass is dedicated to James E. Vause Jr. and James E. Vause Sr. Each name and rank has its own paragraph, followed by the father's six units or the grandfather's service record. A wider gap separates the two tributes. On the first visit the dedication opens over the start screen. Close and Esc dismiss it at once. **Dedication** reopens it until closed. "Sidi Bou Zid" opens that battle on "Caught on the road".
+Field Glass is dedicated to James E. Vause Jr. and James E. Vause Sr. Each rank appears below the name. The grandfather’s dates follow his name, and “Later served with” starts a new line. A wider gap separates the two tributes. On the first visit the dedication opens over the start screen. Close and Esc dismiss it at once. **Dedication** reopens it until closed. "Sidi Bou Zid" opens that battle on "Caught on the road".
 
 ## Sub-features
 
