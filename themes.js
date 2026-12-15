@@ -3,7 +3,8 @@
 // the clock, the legend's swatches, and the chrome (index.html styles `body.theme-<id>`). app.js calls these hooks and
 // never asks which skin it has. See docs/adr/0002-per-war-skins.md.
 //
-// A flat sheet substitutes fit(b, safe, W, H) for Follow and plot(ctx, V, rect, selected, event, seconds)
+// A flat sheet fits a chapter box or the whole map with fit(b, safe, W, H, box?), bounds the scale with
+// zoom(b, safe, requested) and substitutes plot(ctx, V, rect, selected, event, seconds)
 // for the moving scene. prepare(ui, b) sets up its controls, rate(n) shows the current speed,
 // key(b) supplies [draw, text] legend rows and briefing requests the scripted mix. A sheet has no tilted view.
 // A skin: { id, fonts (stylesheet URL), faces (canvas fonts to load first), kicker, paper (legend ground), night ([r, g, b]

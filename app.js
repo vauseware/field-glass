@@ -1,5 +1,5 @@
 import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterClock, shipLength, caveAt } from './sim.js';
+  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterBox, chapterClock, shipLength, caveAt } from './sim.js';
 import { themeFor, classicThemeFor } from './themes.js';
 import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
@@ -84,8 +84,9 @@ async function loadBattle(id) {
   ui.title.textContent = b.name; ui.kicker.textContent = skin.kicker;
   ui.sub.textContent = `${b.place} · ${b.dateText ?? b.date}`;
   ui.legend.innerHTML = Object.values(b.sides).map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
-  const o = b.outcome; // result in the summary; losses side by side once opened
-  ui.outcome.hidden = !o; ui.outcome.open = false;
+  const o = b.outcome;
+  ui.outcome.hidden = !o;
+  if (!skin.plot) ui.outcome.open = false;
   if (o) {
     ui.outResult.textContent = o.result;
     ui.outBody.innerHTML = o.losses.map(([s, text]) => {
@@ -118,10 +119,9 @@ async function loadBattle(id) {
   const run = saved ? saved.playing : !!play;
   seek(saved ? resumeTime(b, saved) : at ? parseTime(at) : b.startT, !!saved || !!at);
   if (saved?.playing) snd?.start();
-  setPlaying(run); setDrawer(!run || !!outcome);
+  setPlaying(run); setDrawer(!run || !!outcome, !!outcome);
   if (!saved && link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
-  if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
   if (immersed && !skin.plot) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
@@ -209,12 +209,17 @@ const panelSizes = new ResizeObserver(es => {
 for (const el of document.querySelectorAll('[data-clear]')) panelSizes.observe(el);
 document.fonts.addEventListener('loadingdone', () => { rects = null; capWeights = null; }); // a face that arrives late rewraps the story
 
-const minZoom = () => { const s = safeRect(); return Math.min(s.r - s.l, s.b - s.t) / B.extent; }; // out to the whole map in the clear rect
+function boundedZoom(requested) {
+  const s = safeRect();
+  if (skin.zoom) return skin.zoom(B, s, requested);
+  const whole = Math.min(s.r - s.l, s.b - s.t) / B.extent;
+  return Math.min(12, Math.max(whole, requested));
+}
 
 // The map edge may come in as far as the clear rect's edge, so anything under a panel can be dragged out from under it.
 // Zoomed out past that, the map sits centred in the clear rect.
 function clampCam(c = cam) {
-  c.zoom = Math.min(12, Math.max(minZoom(), c.zoom));
+  c.zoom = boundedZoom(c.zoom);
   const h = B.extent / 2, z = c.zoom, s = safeRect();
   const fit = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
   c.x = fit(c.x, -h + (W / 2 - s.l) / z, h - (s.r - W / 2) / z);
@@ -222,18 +227,31 @@ function clampCam(c = cam) {
   return c;
 }
 function zoomAt(sx, sy, f) {
-  const nz = Math.min(12, Math.max(minZoom(), cam.zoom * f));
+  const nz = boundedZoom(cam.zoom * f);
   const wx = cam.x + (sx - W / 2) / cam.zoom, wy = cam.y - (sy - H / 2) / cam.zoom;
   cam.zoom = nz; cam.x = wx - (sx - W / 2) / nz; cam.y = wy + (sy - H / 2) / nz;
   clampCam();
 }
 function userMoved() { ui.follow.checked = false; }
 
-// Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
+// The sheet holds the chapter steady, easing between chapters during play.
+// A seek or a return from manual framing goes straight to the chosen passage.
 function updateCamera(dt) {
   if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
   if (skin.plot) {
-    cam = skin.fit(B, safeRect(), W, H);
+    const ev = story(), jump = !framing.ev || still();
+    if (framing.ev !== ev) {
+      framing.ev = ev;
+      framing.box = chapterBox(B, ev);
+    }
+    const aim = clampCam(skin.fit(B, safeRect(), W, H, framing.box));
+    if (jump) {
+      cam = aim;
+      framing.v = null;
+    } else {
+      easeCam(framing, cam, aim, dt, 4);
+      clampCam();
+    }
     return;
   }
   const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
@@ -294,7 +312,13 @@ const up = e => {
 canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('pointerleave', () => { mouse = null; });
-canvas.addEventListener('wheel', e => { e.preventDefault(); asSeen(); zoomAt(...flat(e.clientX, e.clientY), Math.exp(-e.deltaY * 0.0012)); userMoved(); }, { passive: false });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  asSeen();
+  const delta = skin.plot ? Math.max(-250, Math.min(250, e.deltaY)) : e.deltaY;
+  zoomAt(...flat(e.clientX, e.clientY), Math.exp(-delta * 0.0012));
+  userMoved();
+}, { passive: false });
 
 // ---------- drawing ----------
 
@@ -407,7 +431,7 @@ function startOpening(cover = false) {
   step(0); updateHud(0);
   for (let i = 0; i < (skin.plot ? 1 : 400); i++) updateCamera(0.1);
   const beats = BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : skin.plot ? 'sheet' : 'motion'];
-  opening = { e: from, wide: skin.plot ? { ...cam } : { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
+  opening = { e: from, wide: skin.plot ? skin.fit(B, safeRect(), W, H) : { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
   ui.opening.hidden = false; document.body.classList.add('opening'); document.body.classList.toggle('cover', cover); showTitle(null);
   if (cover) opening.e = opening.hold = beats.titleIn + beats.titleInFor;
@@ -1306,12 +1330,18 @@ function turnPage(i) {
 
 // The drawer: the chip's info button opens it, Close and Esc close it, and so does Play when play starts. Instant, so a
 // measure straight after sees the final layout.
-function setDrawer(v) {
+function setDrawer(v, outcome = false) {
   ui.top.classList.toggle('open', v); ui.infoBtn.setAttribute('aria-expanded', v);
   rects = null; capWeights = null;
   if (!B) return;
   placeTitle();
-  if (v) { if (skin.chapters) skin.chapters(); else showRow(); } else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
+  if (!v) {
+    if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
+  } else if (skin.chapters) skin.chapters(outcome);
+  else {
+    if (outcome) ui.outcome.open = true;
+    showRow();
+  }
 }
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
@@ -1414,6 +1444,7 @@ function setPlaying(v) {
 }
 function seek(v, chapter = false) {
   t = Math.max(B.startT, Math.min(B.endT, v));
+  if (skin.plot) framing = {};
   smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null;
   if (t < over) mus?.rewind();
   enterChapter(eventAt(B, t));
@@ -1453,7 +1484,7 @@ const SHORTCUTS = [
   { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
-  { key: 'f', label: 'F', sheet: 'Fit the map or keep a manual view', does: 'Follow action on or off', run: () => ui.follow.click() },
+  { key: 'f', label: 'F', sheet: 'Follow the action on or off', does: 'Follow action on or off', run: () => ui.follow.click() },
   { key: 't', label: 'T', sheet: false, does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
@@ -1483,6 +1514,7 @@ addEventListener('keydown', e => {
 });
 
 function resize() {
+  if (skin?.plot) framing = {};
   DPR = Math.min(2, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   canvas.width = W * DPR; canvas.height = H * DPR; rects = null;

@@ -37,14 +37,14 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       }
       return { n: chapters.length, issues, views: views.size };
     });
-    ok(results.n === 18 && !results.issues.length && results.views === 1, width + ' × ' + height + ' chapters ' + JSON.stringify(results));
+    ok(results.n === 18 && !results.issues.length && results.views > 1, width + ' × ' + height + ' chapters ' + JSON.stringify(results));
   }
   await p.click('#info-btn'); await frame(); await shot('chapters');
   await p.click('#top-close'); await p.keyboard.press('i'); await frame();
   ok((await state()).clear.l > 0 && !await p.$('body.immersive'), 'I keeps the account beside the map');
   await p.evaluate(() => { const s = document.querySelector('#scrub'); s.value = s.max; s.dispatchEvent(new Event('input')); });
   await frame(); await p.click('.result'); await frame(); await shot('result');
-  ok(await p.$('#top.open #outcome[open]'), 'outcome opens at the close');
+  ok(await p.$eval('#top.open #outcome', el=>el===document.activeElement && el.offsetHeight>0), 'outcome opens at the close');
   await p.click('#top-close'); await p.click('#play'); await frame();
   ok((await state()).playing && !await p.$('body.complete'), 'replay restarts');
   await p.goto('about:blank');

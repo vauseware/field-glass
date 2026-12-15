@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor, classicThemeFor } from '../themes.js';
@@ -1026,6 +1026,10 @@ let bad = 0;
   assert.equal(pointer(account, line.marks.at(-1)), null, 'the capture record gives no battery or position');
   const sheet = themeFor(b);
   assert.equal(sheet.id, 'situation');
+  const shelled = chapterBox(b, b.events[3]);
+  const distant = unitAt(b.units.find(u => u.id === 'garty'), b.events[3].cues[0].t);
+  assert.ok(shelled.x0 < distant.x && distant.x < shelled.x1 && shelled.y0 < distant.y && distant.y < shelled.y1,
+    'the chapter keeps the named unit in view beyond the local action');
   assert.equal(themeFor(b, 'ww2').id, 'ww2');
   assert.equal(themeFor({ ...b, id: 'kasserine' }).design, 'situation');
   assert.ok(sheet.briefing && !themeFor({ ...b, id: 'kasserine' }).briefing);

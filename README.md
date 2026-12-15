@@ -51,9 +51,14 @@ The links below show the five designs in play.
 The number beside the clock shows how fast battle time passes. The replay sets the pace.
 It follows the narrator through each timed action and lets every line finish, including the
 closing note. Between lines it speeds through quiet stretches and gives moving units more time.
-Panning, zooming and muting the narrator keep the same timing. Press F to fit the map again.
-Full screen keeps the account and controls beside the map.
-See [ADR-0050](docs/adr/0050-automatic-replay-pace.md).
+Panning, zooming and muting the narrator keep the same timing.
+Full screen keeps the account and controls beside the map. See [ADR-0050](docs/adr/0050-automatic-replay-pace.md).
+
+**Follow the action** starts on. The cover shows the whole field. As each chapter begins,
+the map moves to its action and holds steady while you read. Drag to pan or scroll or pinch
+to zoom. The closest view is 10 times the scale of the whole map. Moving the map turns
+Follow off. Press F or use Settings to toggle it. Picking a chapter turns it back on.
+See [ADR-0051](docs/adr/0051-follow-the-chapter.md).
 
 Move the pointer over any map to see the **elevation profile** below the account.
 It follows a line from the west edge to the east edge through the pointer, even when
@@ -69,8 +74,9 @@ Selecting a unit takes priority until you close its card.
 
 Open Chapters to read the current passage beside the map. The highlight and count follow the
 replay. Pick a title to jump to it. [List only](docs/screenshots/chapter-list.jpg) hides the passage
-so more titles fit. Show text brings it back. Details gives the forces and outcome. Sources opens
-the records behind the account.
+so more titles fit. Show text brings it back. Details shows the forces, outcome and losses
+together. The link at the end of the replay jumps straight to Outcome. Sources opens the
+records behind the account.
 
 At Sidi Bou Zid the music opens and closes the replay. During the account you hear the scripted
 sounds and a distant field while fighting lasts. Their stereo position stays put when you move

@@ -37,8 +37,11 @@ function vegetation(g, b, dem, L, a, k) {
     g.drawImage(P.woodsSheet(b, L, { ...s, color: P.hex(a.wood), alpha: a.trees ? .31 : .46 }), 0, 0);
     if (a.trees) {
       const scale = Math.min(1, 15000 / (b.trees.density * b.extent ** 2));
-      const stamps = [4, 5, 6, 7].map(r => P.sprite(16*k, ctx => {
-        ctx.scale(k, k); ctx.translate(8, 8);
+      // On a large field the replay can zoom in to one village. Keep a tree
+      // roughly within 100 m there, down to a legible stamp on the baked layer.
+      const treeScale = Math.min(k, Math.max(1, 10 * L.pxm));
+      const stamps = [4, 5, 6, 7].map(r => P.sprite(16*treeScale, ctx => {
+        ctx.scale(treeScale, treeScale); ctx.translate(8, 8);
         if (a.trees === 'cut') {
           for (let x = -r; x < r; x += 2.5) stroke(ctx, [[x,-r*.7],[x-2,r*.7]], a.ink, 1, .65);
           return;

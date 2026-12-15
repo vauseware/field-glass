@@ -276,7 +276,13 @@ function chapterPanel(ui, showRow) {
   progress.append(ui.chCount, mode);
   const heading = text => Object.assign(document.createElement('h2'), { textContent: text });
   const hint = document.getElementById('hint');
-  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to fit the map and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
+  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to follow the action and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
+  // Details has its own scroll area. Give the result and losses a permanent heading.
+  ui.outcome.remove();
+  ui.outcome = document.createElement('section');
+  ui.outcome.id = 'outcome';
+  ui.outcome.tabIndex = -1;
+  ui.outcome.append(heading('Outcome'), ui.outResult, ui.outBody);
   notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, hint);
   ui.chList.after(notes);
   function view(isList) {
@@ -288,20 +294,17 @@ function chapterPanel(ui, showRow) {
   }
   list.onclick = () => view(true);
   details.onclick = () => view(false);
-  ui.outcome.addEventListener('toggle', () => {
-    if (!ui.outcome.open) return;
+  function showOutcome() {
     view(false);
+    ui.outcome.focus({ preventScroll: true });
     notes.scrollTop = ui.outcome.offsetTop;
-  });
+  }
   document.querySelector('.result').onclick = () => {
     ui.infoBtn.click();
-    view(false);
-    ui.outcome.open = true;
-    ui.outcome.querySelector('summary').focus();
-    notes.scrollTop = ui.outcome.offsetTop;
+    showOutcome();
   };
   view(true);
-  return () => view(true);
+  return outcome => outcome ? showOutcome() : view(true);
 }
 
 function overprint(b,a) {
@@ -438,9 +441,15 @@ export function sheetFor(war, study) {
       this.chapters=chapterPanel(ui,showRow);
     },
     build:(b,T,dpr)=>ground(b,T,dpr,a),
-    fit(b,s,W,H) {
-      const zoom=Math.min(s.r-s.l-56,s.b-s.t-44)/b.extent;
-      return {x:(W-s.r-s.l)/(2*zoom),y:(s.t+s.b-H)/(2*zoom),zoom};
+    zoom(b, s, requested) {
+      const whole = Math.max(1, Math.min(s.r - s.l - 56, s.b - s.t - 44)) / b.extent;
+      return Math.max(whole, Math.min(10 * whole, requested));
+    },
+    fit(b, s, W, H, box) {
+      const scale = box ? Math.min((s.r - s.l - 56) / (box.x1 - box.x0), (s.b - s.t - 44) / (box.y1 - box.y0)) : 0;
+      const zoom = this.zoom(b, s, scale);
+      const x = box ? (box.x0 + box.x1) / 2 : 0, y = box ? (box.y0 + box.y1) / 2 : 0;
+      return { x: x + (W - s.r - s.l) / (2 * zoom), y: y + (s.t + s.b - H) / (2 * zoom), zoom };
     },
     key:b=>key(b,a), time,
     hours(t) {

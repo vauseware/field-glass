@@ -32,6 +32,7 @@ Preconditions:
 - **Space.** Blur the focused element, then press Space. Play toggles, and the value grows while playing.
 - **Scrub.** Set `#scrub` halfway and fire `input`. `#clock` and `#cap-title` change to the chapter at that time.
 - **Arrow keys.** Pause with `#play`, so focus stays on it, then press ArrowRight. `#scrub` moves forward by at least 30 s.
+- **Follow the action.** Run `journeys/map-chapters.cjs` for the flat maps. Check the result and losses in Details, wheel limit, F and chapter jumps, and playback from Worth's Mill into the orchard.
 - **Rate.** On a flat map check `.speed output`. F changes framing. T has no effect.
   The Settings and shortcuts panels should have no Time-lapse entry.
 - **Animated view.** With `?theme=revolution#cowpens`, choose the last option in `#speed`.
