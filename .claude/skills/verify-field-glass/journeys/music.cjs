@@ -46,7 +46,7 @@ const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam'
   ok((await mus()) !== null, 'on by default: a battle has music with no flag');
 
   for (const id of BATTLES) {
-    await open('?music', `#${id}`);
+    await open(id === 'sidi-bou-zid' ? '?music&theme=ww2' : '?music', `#${id}`);
     // The battle's pieces and times, worked out as the page works them out: the first fighting, the aftermath's start, the end.
     const T = await p.evaluate(async id => {
       const sim = await import('/sim.js'), m = await import('/music.js');

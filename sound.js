@@ -234,7 +234,8 @@ export function scripted(lib, era, b) {
 
 // Every take this battle can actually play, with its sounds/<dir> folder. Shared by the loader and by credits(), so
 // Sources always matches the library takes the battle loads and plays.
-export function playable(lib, era, b) {
+export function playable(lib, era, b, briefing = false) {
+  if (briefing) return [...scripted(lib, era, b), ...rumblePool(lib, era).map(m => ({ dir: era, m }))];
   const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {}, seen = new Set(), out = [];
   const add = (dir, list) => { for (const m of list) if (!seen.has(m)) { seen.add(m); out.push({ dir, m }); } };
   for (const u of b.units ?? []) {
@@ -303,8 +304,8 @@ export function audit(lib, battles) {
 // Every take the battle can play that names its maker, for the Sources dialog: each CC BY or CC BY-SA take, and each
 // take a person made for Field Glass (`own`, with an author). The sound studio's own renders, by "Field Glass", need none.
 export const ownMade = m => m.licence === 'own' && !!m.author && m.author !== 'Field Glass';
-export function credits(lib, era, b) {
-  return playable(lib, era, b).map(x => x.m).filter(m => /^CC-BY/.test(m.licence) || ownMade(m));
+export function credits(lib, era, b, briefing = false) {
+  return playable(lib, era, b, briefing).map(x => x.m).filter(m => /^CC-BY/.test(m.licence) || ownMade(m));
 }
 
 // ---------- the sparse mix (ADR-0029): pure, so tools/check.mjs can test it ----------
@@ -364,14 +365,25 @@ function impulse(c) { // a short, dark tail: open ground heard from high up, abo
 let mixLevels = { ...LAYERS, height: HEIGHT, ...SPARSE };
 try { Object.assign(mixLevels, JSON.parse(localStorage.getItem('fieldglass.mix') ?? '{}')); } catch {}
 
-// One battle's sound. `lib` is { common: [...], <era>: [...] }; the takes load on start(), which a Play click calls.
-export function soundFor(b, era, lib) {
+// A briefing has one fixed stereo image, independent of pan, zoom and window
+// size. The reader hears one illustration per cue. Leave room for the next
+// sentence after a sustained pass. A recorded flyby keeps its natural peak.
+export function briefingCue(x, extent, m) {
+  const air = m.cue === 'air', sustained = air || m.cue === 'engine';
+  // At 1500 the long take would run through the report of Vause's capture.
+  const limit = m.file === 'air-39.m4a' ? 8 : Math.max(8, (m.peak ?? 0) + 3);
+  return { pan: 0.46 * x / (extent / 2), cutoff: sustained ? 1800 : 3200, wet: 0.08,
+    gain: air ? 0.35 : sustained ? 0.49 : 0.72, limit: air ? limit : Infinity };
+}
+
+// One battle's sound. The takes load on start(), which a Play click calls.
+export function soundFor(b, era, lib, briefing = false) {
   const holding = new Set(); // the voices of held scripted sounds (ADR-0040), stopped when play stops
   let c = null, master, duck, battle, told, verb, loaded = null, level = { on: true, volume: 0.6 }, prevT = null, liveMode = false;
   const bus = {}, bufs = new Map(), bags = new Map(), sounding = new Map(), pools = new Map(), strikes = new Map(), held = new Map(), log = [], gaps = new Set();
   const active = { guns: 0, naval: 0, blasts: 0, arms: 0 }; // one-shot events sounding, per layer
   const dir = director(() => mixLevels);
-  const members = playable(lib, era, b);
+  const members = playable(lib, era, b, briefing);
   // A battle with scripted sounds (ADR-0038) takes them as its base layer: the chance events of guns, ships and small
   // arms stay silent in it. The held layers, aircraft and mines still follow the map.
   const byScript = scripted(lib, era, b).length > 0;
@@ -399,10 +411,12 @@ export function soundFor(b, era, lib) {
     const src = c.createBufferSource(), g = c.createGain(), t = c.createGain(), lp = c.createBiquadFilter(), p = c.createStereoPanner(), w = c.createGain();
     src.buffer = bufs.get(m); src.playbackRate.value = rate; g.gain.value = gain;
     lp.type = 'lowpass'; lp.frequency.value = s.cutoff; lp.Q.value = 0.5; p.pan.value = s.pan * 0.8; w.gain.value = s.wet;
-    const heard = Math.max(0, src.buffer.duration - offset) / rate, f = tail ? tailFade(heard) : 0;
+    const length = Math.max(0, src.buffer.duration - offset) / rate;
+    const heard = Math.min(length, s.limit ?? Infinity), f = tail ? tailFade(heard) : 0;
     if (f > 0.02) t.gain.setValueCurveAtTime(FALL, at + heard - f, f);
     src.connect(g); g.connect(t); t.connect(lp); lp.connect(p); p.connect(bus[layer].dry); p.connect(w); w.connect(bus[layer].wet);
     src.start(at, offset);
+    if (heard < length) src.stop(at + heard);
     sounding.set(m, (sounding.get(m) ?? 0) + 1);
     src.addEventListener('ended', () => sounding.set(m, sounding.get(m) - 1));
     if (navigator.webdriver || mixer) log.push({ layer, cue: m.cue, take: m.file, pan: +p.pan.value.toFixed(3), cutoff: Math.round(s.cutoff), gain: +gain.toFixed(3), rate: +rate.toFixed(4), ...(vary && { vary: +(20 * Math.log10(vary)).toFixed(2) }), tail: +f.toFixed(3), at: c.currentTime, streams: streams() });
@@ -607,8 +621,8 @@ export function soundFor(b, era, lib) {
     resume() { c?.resume?.(); },
     close() { c?.close?.(); c = null; },
     set(on, volume) { level = { on, volume }; apply(); },
-    // While narration speaks, the whole battle drops about 12 dB over 150 ms and comes back over 600 ms.
-    duck(on) { if (c) duck.gain.setTargetAtTime(on ? 0.25 : 1, c.currentTime, on ? 0.05 : 0.2); },
+    // While narration speaks the battle drops 12 dB. The quieter briefing drops 6 dB and returns more slowly.
+    duck(on) { if (c) duck.gain.setTargetAtTime(on ? (briefing ? 0.5 : 0.25) : 1, c.currentTime, on ? 0.05 : briefing ? 0.8 : 0.2); },
     // One-off events from the map (`fieldglass:cue`, ADR-0025): naval gunfire salvos landing at (x, y). They are the
     // ships' chance events, so a battle with scripted sounds keeps them silent too (ADR-0038).
     cue(detail, view) {
@@ -633,8 +647,17 @@ export function soundFor(b, era, lib) {
       const m = takeOf(lib, era, cue.take);
       if (!m || !bufs.get(m)) { gaps.add(`script ${cue.take}`); return; }
       const P = placeIn(view), p = at ? P.at(at.x, at.y) : { pan: 0, h: 0, on: true }, e = ear(p.h, P.span, false, mixLevels.height);
-      const x = vary(Math.random, cue.hold > 0), s = { pan: p.pan, cutoff: e.cutoff, wet: e.wet }, g = e.gain * (p.on ? 1 : 0.5) * x.gain, now = c.currentTime;
-      if (!(cue.hold > 0)) { voice('script', m, s, g, now, { rate: x.rate, vary: x.gain }); return; }
+      const x = vary(Math.random, cue.hold > 0), now = c.currentTime;
+      const s = briefing ? briefingCue(at?.x ?? 0, b.extent, m) : { ...e, pan: p.pan, gain: e.gain * (p.on ? 1 : 0.5) };
+      const g = s.gain * x.gain;
+      if (!(cue.hold > 0)) {
+        const v = voice('script', m, s, g, now, { rate: x.rate, vary: x.gain });
+        if (briefing) {
+          v.once = true; holding.add(v);
+          v.src.addEventListener('ended', () => holding.delete(v));
+        }
+        return;
+      }
       // A held sound (ADR-0040): the take goes round, each repeat fading into the next, until `hold` seconds are up.
       const N = 24, up = Float32Array.from({ length: N }, (_, i) => g * Math.sin((i / (N - 1)) * Math.PI / 2)), down = up.slice().reverse();
       for (const v of loopPlan(bufs.get(m).duration, m, cue.hold)) {
@@ -650,7 +673,24 @@ export function soundFor(b, era, lib) {
       if (!c || c.state !== 'running') return;
       liveMode = mode === 'play';
       battle.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15); told.gain.setTargetAtTime(liveMode ? 1 : 0, c.currentTime, 0.15);
-      if (!liveMode) { prevT = null; for (const [f, S] of strikes) endStrike(f, S, true); stopHeld(); for (const o of holding) try { o.t.gain.setTargetAtTime(0, c.currentTime, 0.08); o.src.stop(c.currentTime + 0.5); } catch {} holding.clear(); return; }
+      if (!liveMode) {
+        prevT = null;
+        for (const [f, S] of strikes) endStrike(f, S, true);
+        stopHeld();
+        for (const o of holding) {
+          // Avoid scheduling over a crossfade on g or a one-shot's tail on t.
+          (o.once ? o.g : o.t).gain.setTargetAtTime(0, c.currentTime, 0.08);
+          o.src.stop(c.currentTime + 0.5);
+        }
+        holding.clear(); return;
+      }
+      // On the sheet the reader can look away from the fighting without
+      // moving the ear. No automatic flyovers or blasts double the script.
+      if (briefing) {
+        const fight = units.reduce((sum, u) => sum + (u.pose?.state !== 'surrender' ? u.pose?.fire || 0 : 0), 0);
+        hearHeld({ fight, hooves: [], transports: [] });
+        return void mixer?.show();
+      }
       const heard = listen(b, era, t, units, { ...view, height: mixLevels.height, prevT });
       prevT = t;
       // The held layers and aircraft claim their place in the budget first; the events fill what is left.

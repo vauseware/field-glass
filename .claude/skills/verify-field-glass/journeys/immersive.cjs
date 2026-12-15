@@ -11,7 +11,7 @@ const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
-const SKINS = ['cowpens', 'new-orleans', 'first-manassas', 'somme', 'sidi-bou-zid'];
+const SKINS = ['cowpens', 'new-orleans', 'first-manassas', 'somme', 'kasserine'];
 const SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
 // The w x h each skin asks freeCorner (themes/paint.js) for its scale; the Second World War sheet draws none.
 const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas': [250, 150], somme: [240, 90] };

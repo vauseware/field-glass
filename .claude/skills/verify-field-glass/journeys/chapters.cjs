@@ -9,7 +9,7 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { width: 1280, height: 700, deviceScaleFactor: 1.5 };
-const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
+const KASSERINE = 'kasserine@1943-02-19T10:00';
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
@@ -142,7 +142,7 @@ const SBZ = 'sidi-bou-zid@1943-02-14T10:00';
   });
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v); const vt = `${v.width}x${v.height}`;
-    for (const h of ['cowpens@07:47', SBZ]) { // mid-chapter: a playing page that turns a chapter while measured shows the title fading in
+    for (const h of ['cowpens@07:47', KASSERINE]) { // mid-chapter: a playing page that turns a chapter while measured shows the title fading in
       const id = h.split('@')[0];
       for (const play of [true, false]) {
         await p.evaluate(() => localStorage.clear()); await open(`${h}${play ? ',play' : ''},warp,title`);

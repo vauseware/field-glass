@@ -1,6 +1,6 @@
 import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
-import { themeFor } from './themes.js';
+import { themeFor, classicThemeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
@@ -54,10 +54,12 @@ async function loadBattle(id) {
     library(era), // the sound manifests only; the takes load on the first Play
   ]);
   raw.events?.forEach((e, i) => { e.line = spoken?.chapters[i]; }); // the manifest lists chapters in battle.json's order
-  const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('theme'));
-  if (theme !== themeFor(b)) theme.preview?.(b); // ?theme= tries a skin on another war's battle: the skin may recolour the sides
+  const b = normalizeBattle(raw), args = new URLSearchParams(location.search);
+  const theme = themeFor(b, args.get('theme'), args.get('study'));
+  if (theme !== classicThemeFor(b)) theme.preview?.(b);
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
   await wearSkin(theme);
+  theme.prepare?.(ui, b, showRow);
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;
@@ -97,10 +99,10 @@ async function loadBattle(id) {
   }
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
-  snd = soundFor(b, era, lib); hearPrefs();
+  snd = soundFor(b, era, lib, skin.briefing); hearPrefs();
   mus?.close(); mus = musicFor(piecesFor(await musicLib, b.id)); over = aftermathAt(b); calm = calmer();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
-  const credit = credits(lib, era, b);
+  const credit = credits(lib, era, b, skin.briefing);
   ui.srcSounds.hidden = !credit.length;
   ui.srcSoundList.replaceChildren(...credit.map(m => { // manifest text, so as text, never markup
     const li = document.createElement('li'), a = document.createElement(m.source ? 'a' : 'span');
@@ -125,7 +127,7 @@ async function loadBattle(id) {
   voice.off = !!warp; // and never speak
   if (immersed) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
     setImmersive(true);
-    if (ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
+    if (!skin.plot && ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
   }
   if (warp) { // five seconds of frames for screenshots, framed around the caption, with the card beside its unit
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
@@ -136,7 +138,7 @@ async function loadBattle(id) {
   }
   if (shotOpening) { // screenshots: the opening held at its title
     await document.fonts.ready; rects = null; capWeights = null;
-    startOpening(); opening.e = opening.hold = 3.2; step(0); draw();
+    startOpening(); opening.e = opening.hold = skin.plot ? opening.beats.titleIn + opening.beats.titleInFor : 3.2; step(0); draw();
   }
   if (bench) { // per-frame draw cost; tools/bench.sh. In the tilted view a frame is draw3d's, and it waits on WebGL too
     const gl = v3 && tilt3 ? ui.map3d.getContext('webgl2') ?? ui.map3d.getContext('webgl') : null;
@@ -149,7 +151,7 @@ async function loadBattle(id) {
 async function wearSkin(theme) {
   document.body.className = document.body.className.replace(/\btheme-\S+/g, '').trim();
   document.body.classList.add(`theme-${theme.id}`);
-  if (ui.fonts.getAttribute('href') !== theme.fonts) {
+  if (theme.fonts && ui.fonts.getAttribute('href') !== theme.fonts) {
     const loaded = new Promise(r => { ui.fonts.onload = ui.fonts.onerror = r; });
     ui.fonts.href = theme.fonts;
     await loaded;
@@ -187,6 +189,11 @@ function measureSafe() {
     trim(i + 1, { ...s, t: p.bottom + m }); trim(i + 1, { ...s, b: p.top - m });
     trim(i + 1, { ...s, l: p.right + m }); trim(i + 1, { ...s, r: p.left - m });
   };
+  if (skin?.plot) {
+    const l = immersive() ? 0 : ui.top.offsetWidth;
+    if (!immersive()) V.avoid = [{ l: 0, t: 0, r: l, b: bar }];
+    return [{ l, t: 0, r: W, b: bar, bar }];
+  }
   const whole = { l: 0, t: 0, r: W, b: H, bar };
   trim(0, whole);
   if (!out.length) out.push(whole);
@@ -226,6 +233,10 @@ function userMoved() { ui.follow.checked = false; }
 // Ease toward the framed action fitted into the clear rect, looking four real seconds of play ahead.
 function updateCamera(dt) {
   if (!ui.follow.checked) { framing = {}; return; } // Follow frames afresh when it comes back on
+  if (skin.plot) {
+    cam = skin.fit(B, safeRect(), W, H);
+    return;
+  }
   const bx = followBox(framing, B, t, lookAhead(B, t, pace, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
@@ -325,8 +336,9 @@ function step(dt) {
   updateCamera(dt);
   for (const u of B.units) {
     const p = (u.pose = unitAt(u, t));
-    if (playing && p && p.fire > 0 && p.state !== 'surrender') emit(u, p, shape(u, p, B.menPerDot), dt);
+    if (!skin.plot && playing && p && p.fire > 0 && p.state !== 'surrender') emit(u, p, shape(u, p, B.menPerDot), dt);
   }
+  if (skin.plot) return; // The plot shows recorded states directly, with no particle effects.
   if (playing) airClock += dt;
   if (playing) for (const f of B.features ?? []) if ((f.type === 'airstrike' || f.type === 'gunfire') && t >= f.from && t < f.until) (f.type === 'gunfire' ? salvos : bombs)(f, dt);
   if (playing) for (const f of B.features ?? []) if (f.type === 'cave' && caveAt(f, t) === 'firing') caveFire(f, dt);
@@ -355,6 +367,7 @@ function step(dt) {
 // `titleOut`, the camera eases from `ease` for `easeFor`, the panels fade back from `pageIn` and the clock starts at `end`.
 // Under reduced motion the title holds still and the camera cuts.
 const BEATS = {
+  sheet: { titleIn: 0, titleInFor: 1, titleOut: 2.5, titleOutFor: 0.8, drift: 0, ease: 3.3, easeFor: 0, pageIn: 3.3, end: 3.8 },
   motion: { titleIn: 1, titleInFor: 1.2, titleOut: 4.2, titleOutFor: 1, drift: 0.03, ease: 5.2, easeFor: 4, pageIn: 8, end: 9.2 },
   still: { titleIn: 1, titleInFor: 0.4, titleOut: 3.6, titleOutFor: 0.4, drift: 0, ease: 4, easeFor: 0, pageIn: 4, end: 4 },
 };
@@ -368,9 +381,9 @@ function startOpening(cover = false) {
   const from = opening?.e ?? 0; opening = null; // from the cover, on from where it holds
   setDrawer(false); // first, so the landing is worked out against the closed drawer and the strip as play shows it
   step(0); updateHud(0);
-  for (let i = 0; i < 400; i++) updateCamera(0.1);
-  const beats = BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'motion'];
-  opening = { e: from, wide: { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
+  for (let i = 0; i < (skin.plot ? 1 : 400); i++) updateCamera(0.1);
+  const beats = BEATS[matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : skin.plot ? 'sheet' : 'motion'];
+  opening = { e: from, wide: skin.plot ? { ...cam } : { x: 0, y: 0, zoom: Math.min(W, H) / B.extent }, target: { ...cam }, beats, cover };
   ui.opName.textContent = B.name; ui.opDate.textContent = B.dateText ?? B.date;
   ui.opening.hidden = false; document.body.classList.add('opening'); document.body.classList.toggle('cover', cover); showTitle(null);
   if (cover) opening.e = opening.hold = beats.titleIn + beats.titleInFor;
@@ -481,6 +494,7 @@ function draw(part = 0) {
   if (part) ctx.clearRect(0, 0, W, H);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
   Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect() });
+  if (skin.plot) return skin.plot(ctx, V, r, selected, voice.ev, voice.audio.currentTime);
   if (part < 2) drawGround(r);
   if (part === 1) { drawRing(); drawAir(1); }
   if (part === 0 || part === 2) unitLabels = drawUnits();
@@ -523,7 +537,7 @@ async function build3d() {
   catch { ui.threeD.checked = false; ui.threeD.disabled = true; } // no WebGL here: immersive mode stays overhead
 }
 function draw3d(dt) {
-  const want = immersive() && ui.threeD.checked ? 1 : 0;
+  const want = !skin.plot && immersive() && ui.threeD.checked ? 1 : 0;
   if (want && v3 === null) build3d();
   if (!v3) return false;
   tilt3 = matchMedia('(prefers-reduced-motion: reduce)').matches ? want : Math.max(0, Math.min(1, tilt3 + (want ? dt : -dt) / 1.6));
@@ -887,13 +901,28 @@ function linkStates(list) {
 function markOn(ev = curEvent) {
   const i = B.events.indexOf(ev), n = B.events.length;
   [...ui.marks.children].forEach((m, j) => m.classList.toggle('on', j === i));
-  ui.chList.querySelectorAll('.ch').forEach((r, j) => r.classList.toggle('on', j === i));
+  ui.chList.querySelectorAll('.ch').forEach((r, j) => {
+    r.classList.toggle('on', j === i);
+    if (j === i) r.firstChild.setAttribute('aria-current', 'step');
+    else r.firstChild.removeAttribute('aria-current');
+  });
   ui.chCount.innerHTML = i < 0 ? `${n} chapters` : `Chapters <em>${i + 1} of ${n}</em>`;
+  if (skin.chapters && i >= 0) {
+    ui.chCount.firstChild.textContent = 'Chapter ';
+    ui.chCount.style.setProperty('--read-pct', ((i + 1) / n * 100) + '%');
+  }
   if (ui.top.classList.contains('open')) showRow();
 }
 function showRow() {
   const r = ui.chList.querySelector('.ch.on'), L = ui.chList, head = L.querySelector('.day')?.offsetHeight ?? 0;
-  if (!r) return;
+  if (!r || L.hidden) return;
+  if (skin.chapters) {
+    const prev = r.previousElementSibling;
+    const room = L.clientHeight - head - r.offsetHeight;
+    const top = prev?.classList.contains('ch') && room > prev.offsetHeight + 32 ? prev.offsetTop : r.offsetTop;
+    L.scrollTop = Math.max(0, top - head);
+    return;
+  }
   if (r.offsetTop - head < L.scrollTop) L.scrollTop = r.offsetTop - head;
   else if (r.offsetTop + r.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = Math.min(r.offsetTop - head, r.offsetTop + r.offsetHeight - L.clientHeight);
 }
@@ -1018,6 +1047,14 @@ function unitSwatch(side, { w = 50, h = 9, x = 32, y = 12, files = 9, ranks = 2,
 
 // Only the symbols this battle uses, each drawn by the skin.
 function buildLegend(b) {
+  if (skin.key) {
+    ui.legendList.replaceChildren(...skin.key(b).flatMap(([draw, text]) => {
+      const mark = document.createElement('div'), words = document.createElement('div');
+      mark.append(swatch(draw)); words.textContent = text;
+      return [mark, words];
+    }));
+    return;
+  }
   const sides = Object.values(b.sides), s0 = sides[0], L = skin.legend, say = (k, ...a) => (L.text?.[k] ?? LEGEND_TEXT[k])(b, sheet, ...a);
   const types = new Set(b.units.map(u => u.type)), states = new Set(b.units.flatMap(u => u.keys.map(k => k.state)));
   const feats = new Set((b.features ?? []).map(f => (f.type === 'battery' ? 'redoubt' : f.type)));
@@ -1072,12 +1109,13 @@ function buildLegend(b) {
 
 let clockShown = '';
 function showClock(at) {
-  const [main, small] = skin.clock(at), s = small ? `${main}<small>${small}</small>` : main;
+  const [main, small] = skin.clock(at, B), s = small ? `${main}<small>${small}</small>` : main;
   if (s !== clockShown) ui.clock.innerHTML = clockShown = s;
 }
 function updateHud(dt) {
   const fast = led ? led[0] : pace, hurried = playing && !lapsing && fast > speed * 1.05, lapseText = `» ${hurried ? Math.round(led ? led[0] : speed * hurry.rate) : B.lapse}×`; // the hurry, and a clock running to keep up with the voice, read like the time-lapse
   if (ui.speedBox.dataset.lapse !== lapseText) ui.speedBox.dataset.lapse = lapseText;
+  skin.rate?.(playing ? (lapsing ? B.lapse : fast) : speed);
   showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
   // The caption and title follow the voice: a joined chapter is announced when its line starts. The map does not wait.
@@ -1094,7 +1132,13 @@ function updateHud(dt) {
   // A line read to its end, with no joined line waiting, fades the strip out (#292) until the next line or chapter. It
   // keeps `show`, so the clear rect, the chapter title and Follow's framing stay where they are.
   const done = !!ev && voice.ev === ev && voice.audio.ended && level() > 0;
-  if (done !== ui.caption.classList.contains('done')) { ui.caption.classList.toggle('done', done); ui.caption.inert = done; }
+  if (done !== ui.caption.classList.contains('done')) ui.caption.classList.toggle('done', done);
+  const inert = done && (!skin.plot || immersive());
+  if (ui.caption.inert !== inert) ui.caption.inert = inert;
+  if (skin.plot && document.body.classList.contains('complete') !== (t >= B.endT)) {
+    document.body.classList.toggle('complete', t >= B.endT);
+    ui.play.setAttribute('aria-label', t >= B.endT ? 'Replay' : playing ? 'Pause' : 'Play');
+  }
   linkStates(capLinks); linkStates(rowLinks);
   if (turned && !quiet && !opening) showTitle(ev);
   quiet = false;
@@ -1103,7 +1147,9 @@ function updateHud(dt) {
   ui.hover.hidden = !best;
   if (best) { // tooltip beside the cursor, flipped to the left near the right edge
     ui.hover.style.left = mouse[0] + 360 > W ? `${mouse[0] - 360}px` : `${mouse[0] + 20}px`;
-    ui.hover.style.top = `${Math.min(mouse[1] + 20, H - 160)}px`;
+    const above = skin.plot && mouse[1] > H * .52;
+    ui.hover.style.top = `${above ? mouse[1] - 16 : Math.min(mouse[1] + 20, H - 160)}px`;
+    ui.hover.style.translate = above ? '0 -100%' : '';
   }
   if (best) ui.hover.innerHTML = `<b>${best.name}</b><br>${best.commander ? best.commander + '<br>' : ''}${B.sides[best.side].name} · ${best.type.replace('_', ' ')}<br>${liveText(best)}`;
   placeCard(dt);
@@ -1218,7 +1264,7 @@ const captionShows = () => ui.caption.classList.contains('show') && ui.captions.
 function pageCaption(ev) {
   const probe = document.createElement('p'), was = [...ui.capText.children];
   ui.capText.style.minHeight = ''; ui.capText.append(probe); // the probe is the last child, as the last page is
-  const max = 3 * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
+  const max = (skin.plot && !immersive() ? 6 : 3) * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
   const pages = ev ? paginate(ev.narration || ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
   probe.remove();
   if (pages.length !== was.length || pages.some((s, i) => s !== was[i].textContent)) { // the same pages keep their nodes, so a focused name keeps the focus
@@ -1244,7 +1290,7 @@ function setDrawer(v) {
   rects = null; capWeights = null;
   if (!B) return;
   placeTitle();
-  if (v) showRow(); else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
+  if (v) { if (skin.chapters) skin.chapters(); else showRow(); } else if (ui.top.contains(document.activeElement)) ui.infoBtn.focus();
 }
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
@@ -1253,7 +1299,7 @@ ui.settingsBtn.onclick = ui.immersiveGear.onclick = () => setSettings(ui.setting
 addEventListener('pointerdown', e => { // a click elsewhere closes Settings, but not one that enters or leaves immersive mode, which keeps them open
   if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn, ui.immersiveGear, ui.immersiveBtn, ui.immersiveExit].some(el => el.contains(e.target))) setSettings(false);
 }, { capture: true });
-ui.captions.addEventListener('change', () => { rects = null; placeTitle(); });
+ui.captions.addEventListener('change', () => { rects = null; capWeights = null; placeTitle(); });
 // Immersive mode (#124, ADR-0033): body.immersive hides the drawer and the bar in CSS and nothing else changes, so leaving
 // restores the layout exactly and play runs on. The camera frames the action over the whole window while it lasts, under
 // the clock, the card, Settings and the caption, which float over the map. The way out and its gear fade when idle.
@@ -1383,6 +1429,11 @@ ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
   const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
+  if (skin?.plot && e.key === 'Escape' && ui.settings.contains(e.target)) {
+    setSettings(false);
+    (immersive() ? ui.immersiveGear : ui.settingsBtn).focus();
+    return;
+  }
   if (!s || !s.anywhere && (!B || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
@@ -1406,6 +1457,11 @@ addEventListener('resize', () => { resize(); if (opening?.cover) startOpening(tr
 new ResizeObserver(() => B && layoutTrack()).observe(ui.track);
 resize();
 
+function currentMood() {
+  if (voice.off) return null;
+  const mood = musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over });
+  return skin.briefing && !opening && mood !== 'aftermath' ? null : mood;
+}
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
@@ -1418,8 +1474,8 @@ function frame(now) {
     if (snd && !opening && playing && !scrubbed) hearCues(cuesAt);
     cuesAt = !opening && playing && !scrubbed ? t : null;
     if (mus) { // the approach, the battle piece under the fighting, the aftermath once it is over; always under the narrator (music.js)
-      const m = calm(voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), dt);
-      mus.frame(m, gainOf(m, musicLevel(), speaking()), dt);
+      const score = calm(currentMood(), dt);
+      mus.frame(score, gainOf(score, musicLevel(), speaking()), dt);
     }
   }
   if (startMus) { // the start screen's march for the war on show, faded out once a battle opens
@@ -1452,7 +1508,7 @@ if (navigator.webdriver) window.fg = { // journeys only: read the camera, the cl
   ground: (mx, my) => (v3 ? v3.ground(mx, my) : null), // the map under a point of the window in the tilted view, in metres
   at: id => { const u = B.units.find(u => u.id === id); return u?.pose && v3 ? v3.project(u.pose.x, u.pose.y) : null; }, // where a unit stands in the tilted view
   sound: () => snd?.debug() ?? null,
-  music: () => mus && { ...mus.debug(), mood: voice.off ? null : musicMood(B, t, { opening: !!opening && !opening.cover, cover: !!opening?.cover, playing, fighting: fightingNow(B, t), over }), over },
+  music: () => mus && { ...mus.debug(), mood: currentMood(), over },
   startMusic: () => startMus && { ...startMus.debug(), war: splashWar },
   air: s => { airClock = s; }, // put the aircraft of an air strike or a drop at a moment of their pass, for a still
   record: secs => new Promise(done => { // the mix for `secs` seconds, as base64 webm

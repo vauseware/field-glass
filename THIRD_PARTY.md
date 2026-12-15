@@ -17,6 +17,14 @@ Each battle's `sources` in `battles/<id>/battle.json` gives the full credit line
 `tools/fetch_terrain.py` writes the credit into `terrain.json`. A battle that uses Copernicus terrain must repeat
 it in its `sources`.
 
+## Period map in the documentation
+
+[HQ Twelfth Army Group situation map, 12 August 1944](https://www.loc.gov/item/2004629106/).
+Allied Forces, Army Group, 12th, Engineer Section. Library of Congress, Geography and Map Division,
+World War II Military Situation Maps, image `g5701s.ict21068`. US government publication.
+The Library lists no known US copyright protection or other restrictions. The unaltered scan in
+`docs/screenshots/sidi-bou-zid/1944-08-12.jpg` appears only in the design comparison.
+
 ## Map data
 
 | Data | Used in | Licence | Credit |

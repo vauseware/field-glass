@@ -43,7 +43,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(m => localStorage.setItem('fieldglass.mix', JSON.stringify(m)), DENSE); // read as each page loads
 
   // 1. Sidi Bou Zid: aircraft (Ju 87), artillery by calibre (US) and the German field and tank guns, bombs under strikes, Sources credits, pause & mute
-  await open('#sidi-bou-zid@1943-02-14T09:50');
+  await open('?sound&theme=ww2#sidi-bou-zid@1943-02-14T09:50');
   lib = await p.evaluate(async () => Object.fromEntries(await Promise.all(['common', 'flintlock', 'ww2'].map(async d => [d, await (await fetch(`sounds/${d}/manifest.json`)).json()]))));
   let s = await snd();
   ok(s && s.state === 'none' && !s.log.length, `before Play there is no audio context (${s?.state})`);
@@ -84,7 +84,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await wait(600);
   const muted = await snd(), pressed = await p.$eval('#sound-btn', b => b.getAttribute('aria-pressed'));
   ok(before > 0.1 && muted.master < 0.01 && pressed === 'true', `m mutes: master ${before.toFixed(2)} to ${muted.master.toFixed(3)}, speaker pressed`);
-  await open('#sidi-bou-zid@1943-02-14T09:50');
+  await open('?sound&theme=ww2#sidi-bou-zid@1943-02-14T09:50');
   ok(await p.$eval('#sound-btn', b => b.getAttribute('aria-pressed')) === 'true', 'the mute survives a reload');
   // The Battle sound switch in Settings is the same setting as the speaker and m.
   const sw = () => p.evaluate(() => ({ on: document.querySelector('#sound-on').checked, pressed: document.querySelector('#sound-btn').getAttribute('aria-pressed') }));

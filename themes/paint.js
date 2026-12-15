@@ -186,9 +186,10 @@ export function woodsSheet(b, L, { lo, hi, seed = 5, color, alpha = 0.3, res = 5
 
 // Water from the DEM (at or below `b.water`) and `water` polygons: a fill, a shore line and water-lining inside it.
 // The DEM mask carries alpha 0.5 exactly where the shore contour runs, so the fill and the line agree.
-export function water(g, b, dem, L, { fill, line, lw = 1.4, lining = [], liningColor = line, liningWidth = 0.6 }) {
+export function water(g, b, dem, L, { fill, line, lw = 1.4, lining = [], liningColor = line, liningWidth = 0.6, mergeShores = false }) {
   const polys = (b.features ?? []).filter(f => f.type === 'water' && f.poly && f.from == null && f.until == null).map(f => L.pts(f.poly));
   if (dem.water == null && !polys.length) return;
+  const merge = mergeShores && polys.length && dem.water != null;
   const mask = canvas(L.size, L.size), m = mask.getContext('2d'), shores = [];
   if (dem.water != null) {
     const { cols, rows, Z } = dem, small = canvas(cols, rows), s = small.getContext('2d'), img = s.createImageData(cols, rows);
@@ -199,10 +200,21 @@ export function water(g, b, dem, L, { fill, line, lw = 1.4, lining = [], liningC
     }
     s.putImageData(img, 0, 0);
     m.imageSmoothingEnabled = true; m.imageSmoothingQuality = 'high'; m.drawImage(small, 0, 0, L.size, L.size);
-    for (const { pts } of contourLines(dem, 0, [dem.water])) shores.push(densify(pts.map(([c, r]) => [L.gx(c), L.gy(r)]), 4));
+    if (!merge) for (const { pts } of contourLines(dem, 0, [dem.water])) shores.push(densify(pts.map(([c, r]) => [L.gx(c), L.gy(r)]), 4));
   }
   m.fillStyle = '#000';
-  for (const p of polys) { polyPath(m, p); m.fill(); shores.push(densify([...p, p[0]], 4)); }
+  for (const p of polys) { polyPath(m, p); m.fill(); if (!merge) shores.push(densify([...p, p[0]], 4)); }
+  // Where a recorded shoreline covers modern piers or fill, trace the union.
+  // Drawing both edges would leave today's waterfront in the middle of a river.
+  if (merge) {
+    const n = Math.min(L.size, 1200), q = canvas(n, n).getContext('2d');
+    q.drawImage(mask, 0, 0, n, n);
+    const rgba = q.getImageData(0, 0, n, n).data, Z = new Uint8Array(n * n);
+    for (let i = 0; i < Z.length; i++) Z[i] = rgba[i * 4 + 3];
+    for (const { pts } of contourLines({ Z, cols: n, rows: n }, 0, [127.5])) {
+      shores.push(pts.map(p => p.map(c => (c + .5) * L.size / n)));
+    }
+  }
   const lines = canvas(L.size, L.size), q = lines.getContext('2d');
   q.fillStyle = fill; q.fillRect(0, 0, L.size, L.size);
   for (const s of shores) { const n = normals(s); for (const [d, a] of lining) for (const k of [-1, 1]) stroke(q, offset(s, k * d, n), liningColor, liningWidth, a); }

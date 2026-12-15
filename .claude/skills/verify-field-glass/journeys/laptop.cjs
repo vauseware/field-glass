@@ -4,7 +4,7 @@
 // drawer open (its start time), closed, and with Settings open; the title chip and the clock never meet.
 // Run: bash fg.sh drive <dir> journeys/laptop.cjs [battle ids, comma separated]
 const puppeteer = require('puppeteer-core');
-const [exe, base, dir, ids = 'cowpens,new-orleans,first-manassas,somme,sidi-bou-zid'] = process.argv.slice(2);
+const [exe, base, dir, ids = 'cowpens,new-orleans,first-manassas,somme,kasserine'] = process.argv.slice(2);
 const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles/${id}/battle.json`)).json()).start.replace(' ', 'T')}`; // a bare link opens on the cover; its start time opens paused with the drawer open
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const VIEWS = [{ width: 1536, height: 830, deviceScaleFactor: 1.25 }, { width: 1280, height: 700, deviceScaleFactor: 1.5 }];

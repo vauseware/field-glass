@@ -30,7 +30,7 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   await p.click('.tl-war[data-war="ww2"]'); await p.click('.row[data-id="sidi-bou-zid"]');
   ok(await battleUp('sidi-bou-zid'), 'clicking a battle row opens the battle');
   s = await state(); await shot('4-battle');
-  ok(/theme-ww2/.test(s.body) && /Sidi Bou Zid/i.test(s.title), `the battle wears its skin (${s.body}; ${s.title})`);
+  ok(/theme-situation/.test(s.body) && /Sidi Bou Zid/i.test(s.title), `the battle wears its skin (${s.body}; ${s.title})`);
   ok(await p.$eval('#play', b => b.getAttribute('aria-label')) === 'Pause', 'a battle opened from the list plays, so the page did not reload');
   await p.goBack(); await p.waitForFunction(() => !document.querySelector('#splash').hidden, { timeout: 30000 }).catch(() => {}); await p.waitForNetworkIdle();
   s = await state(); ok(s.hash === '#ww2' && !s.hidden && s.war === 'war-ww2', `Back from a battle opened on the list returns to its war (${s.hash})`);

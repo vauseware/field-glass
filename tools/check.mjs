@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
-import { SPARSE, soundFor, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
-import { themeFor } from '../themes.js';
+import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
+import { themeFor, classicThemeFor } from '../themes.js';
+import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
@@ -164,7 +165,7 @@ for (const rate of [10, 60]) {
   const strike = { type: 'airstrike', at: [0, 0], spread: 150, h: 60 }, cases = [['an air strike', strike, null, 0]];
   for (const [name, f, at] of [['a parachute drop', df, '13:35'], ['a parachute drop on the ground', df, '13:50'], ['a glider landing', gf, '13:35'], ['gliders on the ground', gf, '13:50']])
     for (const dark of [0, 1]) cases.push([`${name}${dark ? ' by night' : ''}`, f, T(at), dark]);
-  for (const skin of [themeFor({ date: '1944-09-17' }), themeFor({ date: '1918-09-12' })]) for (const [name, f, at, dark] of cases) {
+  for (const skin of [classicThemeFor({ date: '1944-09-17' }), classicThemeFor({ date: '1918-09-12' })]) for (const [name, f, at, dark] of cases) {
     const layer = n => inked(skin, f, at == null ? null : dropAt(f, at, 3, 60), n, dark), [all, down, up] = [0, 1, 2].map(layer);
     assert.deepEqual([...down, ...up].sort(), [...all].sort(), `${skin.id}: ${name} in two layers is what it is in one`);
     if (!all.length) continue; // this skin does not draw it
@@ -172,7 +173,7 @@ for (const rate of [10, 60]) {
     if (f === strike) assert.ok(styles(down).size === 1 && up.length > down.length && !styles(up).has([...styles(down)][0]), `${skin.id}: an air strike's shadows lie on the ground in their one shade, and nothing that flies wears it`);
     else if (at === T('13:50')) assert.ok(down.filter(s => s.startsWith('["fillRect"')).length === 8 && !up.some(s => s.startsWith('["fillRect"')), `${skin.id}: the men of ${name} walk on the ground`);
   }
-  const ww2 = themeFor({ date: '1944-09-17' }), parts = n => inked(ww2, gf, dropAt(gf, T('13:59'), 3, 60), n).length;
+  const ww2 = classicThemeFor({ date: '1944-09-17' }), parts = n => inked(ww2, gf, dropAt(gf, T('13:59'), 3, 60), n).length;
   assert.ok(dropAt(gf, T('13:59'), 3, 60).nCraft === 0 && parts(1) > 0 && parts(1) === parts(0) && parts(2) === 0, 'ww2: gliders that have landed, and their shadows, lie on the ground once the tugs have gone');
 }
 const problems = (drop, units, more) => validate(dropBattle(drop, units, more));
@@ -484,7 +485,7 @@ const shoreY = x => -150 - 0.00025 * x * x, REEF_EDGE = 650; // the fixture's no
 const craftAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nCraft; i++) out.push({ x: D.craft[4 * i], y: D.craft[4 * i + 1], st: D.craft[4 * i + 3] }); return out; };
 const menAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nMen; i++) out.push({ x: D.men[3 * i], y: D.men[3 * i + 1], wet: D.men[3 * i + 2] }); return out; };
 assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
-assert.ok(themeFor(fixRaw).landing, 'the skin the fixture wears draws landings');
+assert.ok(classicThemeFor(fixRaw).landing, 'the skin the fixture wears draws landings');
 assert.ok(craftAt(lvtWave, '09:01').length > 10 && craftAt(lvtWave, '09:01').every(c => c.st === 0 && c.y > shoreY(c.x) + REEF_EDGE), 'LVTs on the run-in, still outside the reef');
 assert.ok(craftAt(lvtWave, '09:20').every(c => c.st === 1 && Math.abs(c.y - shoreY(c.x)) < 30) && craftAt(lvtWave, '09:20').length === 30, 'every LVT crawls over the reef and stands on the beach');
 assert.ok(menAt(lvtWave, '09:20').length > 0 && menAt(lvtWave, '09:20').every(m => !m.wet), 'the LVTs\' men get out dry on the beach');
@@ -525,7 +526,7 @@ const CAV = 'tools/fixtures/caves', cavRaw = JSON.parse(readFileSync(`${CAV}/bat
 const ridgeFix = (edit = r => r) => normalizeBattle(edit(structuredClone(cavRaw))), rf = ridgeFix(), [, ridgeCaves, knollTunnels, reverseSlope] = rf.features;
 const garrison = id => rf.units.find(x => x.id === id);
 assert.deepEqual(validate(rf, cavDem), [], 'the caves fixture is valid');
-assert.ok(themeFor(cavRaw).cave, 'the skin the fixture wears draws caves');
+assert.ok(classicThemeFor(cavRaw).cave, 'the skin the fixture wears draws caves');
 assert.deepEqual(['07:10', '07:20', '08:50', '09:30', '09:50', '10:59'].map(t => caveAt(ridgeCaves, T(t))), ['quiet', 'firing', 'quiet', 'firing', 'sealed', 'sealed'],
   'a cave is quiet, fires while a span of its fire runs, and is sealed from then on');
 assert.deepEqual([caveAt(reverseSlope, T('10:20')), caveAt({ ...reverseSlope, from: T('08:00'), until: T('10:30') }, T('07:59')), caveAt({ ...reverseSlope, until: T('10:30') }, T('10:30'))],
@@ -1001,6 +1002,39 @@ let bad = 0;
   assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
 }
 
+// The briefing (ADR-0045) is confined to this sheet. Each recorded point
+// fits at the target laptop sizes, including the southern entrance.
+{
+  const b = normalizeBattle(JSON.parse(readFileSync('battles/sidi-bou-zid/battle.json', 'utf8')));
+  const line = JSON.parse(readFileSync('battles/sidi-bou-zid/audio/manifest.json', 'utf8')).chapters[8];
+  const account = { ...b.events[8], line };
+  assert.equal(pointer(account, 15)?.id, 'strag');
+  assert.equal(pointer(account, line.marks.at(-1)), null, 'the capture record gives no battery or position');
+  const sheet = themeFor(b);
+  assert.equal(sheet.id, 'situation');
+  assert.equal(themeFor(b, 'ww2').id, 'ww2');
+  assert.equal(themeFor({ ...b, id: 'kasserine' }).design, 'situation');
+  assert.ok(sheet.briefing && !themeFor({ ...b, id: 'kasserine' }).briefing);
+  for (const [date, design, pick] of [['1775','folio','a'], ['1812','admiralty','a'], ['1861','atlas','b'], ['1914','trench','a'], ['1943','situation','a']]) {
+    assert.equal(themeFor({date}).design, design);
+    assert.equal(themeFor({date}, null, pick).design, design);
+    assert.notEqual(themeFor({date}, null, pick === 'a' ? 'b' : 'a').design, design);
+  }
+  for (const [W, H, l] of [[1280, 700, 410], [1536, 830, 492], [1440, 900, 0]]) {
+    const bottom = l ? H - 58 : H;
+    const cam = sheet.fit(b, { l, t: 0, r: W, b: bottom }, W, H);
+    for (const u of b.units) for (const k of u.keys) if (k.state !== 'hidden') {
+      const x = (k.x - cam.x) * cam.zoom + W / 2, y = (cam.y - k.y) * cam.zoom + H / 2;
+      assert.ok(x >= l + 12 && x <= W - 12 && y >= 12 && y <= bottom - 12, u.id);
+    }
+  }
+  const air = { file: 'air-39.m4a', cue: 'air' };
+  const west = briefingCue(-5000, b.extent, air), east = briefingCue(5000, b.extent, air);
+  assert.ok(west.pan < 0 && east.pan === -west.pan);
+  assert.equal(east.limit, 8);
+  assert.equal(briefingCue(0, b.extent, { cue: 'engine' }).limit, Infinity);
+}
+
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
 for (const entry of index) {
   const { id } = entry;
@@ -1015,7 +1049,8 @@ for (const entry of index) {
   if (band) entry.band = true; else delete entry.band; // the page loads band.json only for a battle that has one
   problems.push(...checkNarration(dir, raw, entry.war));
   if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)
-  const skin = themeFor(raw);
+  const skin = classicThemeFor(raw); // the animated view still draws individual craft and cave mouths
+  assert.ok(themeFor(raw).plot && themeFor(raw).design, id + ' has a map sheet');
   if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
   if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
   if (battle.features?.some(f => f.type === 'cave') && !skin.cave) problems.push(`a cave, but the ${skin.id} skin draws no cave mouths (its cave hook in themes/${skin.id}.js)`);
