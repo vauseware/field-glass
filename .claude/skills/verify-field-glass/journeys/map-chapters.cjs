@@ -27,8 +27,10 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       const layout = () => p.evaluate(() => {
         const $ = s=>document.querySelector(s), box=s=>$(s).getBoundingClientRect();
         const top = $('#top'), active = box('.ch.on > button'), list = box('#chapter-list');
+        const header = ['#clock small', '#clock .sky', '#clock .time', '#clock-box output'].map(box);
         return top.clientWidth >= top.scrollWidth && top.clientHeight >= top.scrollHeight &&
-          box('#clock-box').bottom <= top.getBoundingClientRect().top && box('#clock small').right < box('.speed').left &&
+          box('#clock-box').bottom <= top.getBoundingClientRect().top &&
+          header.every((r,i) => r.width>0 && (!i || header[i-1].right<r.left) && r.right<=box('#clock-box').right) &&
           active.top >= list.top-1 && active.bottom <= list.bottom+1 && box('.chapter-menu').bottom <= list.top &&
           $('#chapter-list').clientWidth >= $('#chapter-list').scrollWidth;
       });
@@ -109,6 +111,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await p.click('.chapter-menu button:first-child'); await frame();
     const state = () => p.evaluate(()=>fg.state());
     const trenton = await state();
+    ok(await p.$('#clock .sky .cloud'), 'Trenton weather interval shows a cloud');
     const inFrame = ({cam,clear}, x,y) => {
       const px=640+(x-cam.x)*cam.zoom, py=350+(cam.y-y)*cam.zoom;
       return px>clear.l+15 && px<clear.r-15 && py>15 && py<clear.b-15;
@@ -132,6 +135,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await shot('worths-mill');
     await chapters[19].click(); await frame();
     const orchard = await state();
+    ok(await p.$eval('#clock .sky', el=>el.getAttribute('aria-label')==='Day' && !el.querySelector('.cloud')), 'daylight at the orchard');
     ok(orchard.cam.zoom>mill.cam.zoom && inFrame(orchard,7250,5300) && inFrame(orchard,6150,5550), 'closer on the orchard with the mill in view');
     await shot('princeton-orchard');
     await p.goto('about:blank');
@@ -146,6 +150,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await shot('orchard-replay');
     await p.goto(base+'?study=a#cowpens@07:30,warp,immersive');
     await p.waitForFunction(()=>window.fg && document.querySelector('.guide em')?.textContent);
+    ok(await p.$eval('#clock .sky', el=>el.getAttribute('aria-label')==='Night'), 'moon before sunrise at Cowpens');
     ok(await p.evaluate(()=>fg.state().t===7.5*3600 && fg.state().clear.l>0 && !fg.three().built && !document.body.classList.contains('immersive')),
       'old immersive link leaves the study flat with its margin');
   } finally { await browser.close(); }

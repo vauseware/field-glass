@@ -8,3 +8,4 @@ Replays follow the narrator and give moving units more time between lines.
 Maps follow the action in each chapter. Press F to resume after panning or zooming.
 Zoom stops at 10 times the full map scale, and a fast wheel spin takes smaller steps.
 Details shows the outcome and losses together.
+The sidebar puts the date and a day or night icon before the clock and replay speed.

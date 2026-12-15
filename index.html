@@ -609,7 +609,6 @@
   .theme-situation #clock-box .when { width: 100%; }
   .theme-situation #clock em, .theme-situation #clock small { font: 600 14px Arial, sans-serif; letter-spacing: .12em; color: var(--muted); }
   .theme-situation #clock em { margin-right: auto; }
-  .theme-situation #clock .night::before { content: '☾'; display: inline-block; margin-right: 6px; font: 23px/0 Georgia; color: var(--gold); }
   .theme-situation .result { display: none; }
   .theme-situation.complete .result { display: block; bottom: calc(13vh + 49px); left: var(--pad); padding: 0; min-height: 44px; border: 0; background: transparent; color: var(--gold); font: 17px Arial, sans-serif; }
   .theme-situation.complete #caption { bottom: calc(13vh + 95px); }
@@ -684,7 +683,11 @@
     background:var(--navy); height:var(--band); border:0; border-bottom:1px solid var(--edge); gap:12px;
   }
   body[data-study] #clock { font:bold clamp(24px,1.9vw,32px)/1.1 Georgia,serif; align-items:center; font-variant-numeric:tabular-nums; }
-  body[data-study] #clock small { margin-left:auto; letter-spacing:.045em; text-transform:uppercase; font-size:14px; color:inherit; }
+  body[data-study] #clock small { margin:0 auto 0 0; letter-spacing:.045em; text-transform:uppercase; font-size:13px; color:inherit; }
+  body[data-study] #clock .sky {
+    width:29px; height:29px; flex:none; fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round;
+  }
+  body[data-study] #clock .cloud { fill:var(--navy); stroke:var(--white); }
   body[data-study] #clock-box .speed { padding:0; color:var(--gold); min-width:76px; justify-content:end; font:bold 18px/1 Arial,sans-serif; }
   body[data-study] #clock-box .speed::before, body[data-study] #clock-box .speed::after { display:none; }
   body[data-study] #caption { top:var(--start); bottom:var(--foot); }
@@ -724,15 +727,10 @@
     body[data-study] { --foot:199px; }
     body[data-study] #cap-text > p { line-height:1.34; }
   }
-  body[data-study] #clock-box { --dial-face:var(--navy); --dial-mark:var(--gold); --dial-hand:var(--white); --dial-rim:var(--gold); --dial-edge:var(--navy); }
-  body[data-study] #clock .dial { width:41px; height:41px; flex-shrink:0; }
-  body[data-study] #clock .rim { stroke-width:3; }
   body[data-study] #clock-box .when { min-width:0; }
-  body[data-study] #clock .night::before { margin-right:3px; }
   body[data-study] #clock-box .speed { font-variant-numeric:tabular-nums; }
   body[data-study] .mast .ornament { max-height:3.2vh; }
   body[data-study] #clock { gap:8px; }
-  body[data-study] #clock small { font-size:13px; }
   body[data-study] :is(#op-name,#op-date) { max-width:100%; }
   body[data-study] #opening p { font-size:clamp(19px,2.6vh,30px); line-height:1.35; }
   body[data-study] .guide em { font-style:normal; color:var(--white); }
@@ -752,7 +750,6 @@
   body[data-study] #cap-text .unit-link { text-decoration-color:var(--edge); }
   @media (max-width:1350px) {
     body[data-study] #clock { font-size:23px; }
-    body[data-study] #clock .dial { width:34px; height:34px; }
     body[data-study] #clock small { font-size:12px; }
     body[data-study] .army-key { gap:6px 10px; font-size:12px; letter-spacing:0; }
     body[data-study] #top:not(.open) .mast #kicker { font-size:11px; }

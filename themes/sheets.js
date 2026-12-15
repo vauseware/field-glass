@@ -3,7 +3,7 @@
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
-import { canvas, stroke, polyPath, dial } from './paint.js';
+import { canvas, stroke, polyPath } from './paint.js';
 
 const pairs = {
   revolution: ['folio','survey'],
@@ -412,6 +412,21 @@ export function sheetPalette(war) {
   return designs[chosen[war]];
 }
 
+// Timed weather washes record an interval and a colour, with no condition name.
+function skyIcon(t, b) {
+  const tod = mod(t, 86400);
+  const night = (b.sunriseT != null && tod < b.sunriseT) || (b.sunsetT != null && tod >= b.sunsetT);
+  const weather = b.tints?.some(f => f.from <= t && t < f.until);
+  const label = (night ? 'Night' : 'Day') + (weather ? ', weather overlay active' : '');
+  const light = night
+    ? '<path d="M18 3a13 13 0 1 0 11 17A13 13 0 0 1 18 3Z"/>'
+    : '<circle cx="16" cy="16" r="7"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>';
+  const cloud = '<path class="cloud" d="M11 29a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 1 9Z"/>';
+  return `<svg class="sky" viewBox="0 0 32 32" role="img" aria-label="${label}">
+    <g transform="${weather ? 'scale(.75)' : ''}">${light}</g>${weather ? cloud : ''}
+  </svg>`;
+}
+
 export function sheetFor(war, study) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
   const a={id,...designs[id]};
@@ -456,11 +471,8 @@ export function sheetFor(war, study) {
       const {h,day,month}=clockParts(t);
       return !h && day ? day+' '+MONTHS[month] : time(t);
     },
-    clock(t,b) {
-      const h=mod(t,86400);
-      const night=b.sunriseT!=null && b.sunsetT!=null && (h<b.sunriseT || h>=b.sunsetT);
-      const watch=a.modern ? '' : dial(clockParts(t).h,clockParts(t).m);
-      return [watch+time(t),'<span class="'+(night ? 'night' : '')+'">'+date(t,b)+'</span>'];
+    clock(t, b) {
+      return [`<small>${date(t, b)}</small>${skyIcon(t, b)}<span class="time">${time(t)}</span>`];
     },
     rate(n, playing) {
       // Let the reader catch a changing number during an acceleration.

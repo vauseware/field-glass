@@ -48,7 +48,8 @@ The links below show the five designs in play.
 | First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
 | Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
-The number beside the clock shows how fast battle time passes. The replay sets the pace.
+The sidebar starts with the date, a sun or moon, the time and the replay speed.
+A cloud marks a recorded weather interval. The replay sets the pace.
 It follows the narrator through each timed action and lets every line finish, including the
 closing note. Between lines it speeds through quiet stretches and gives moving units more time.
 Panning, zooming and muting the narrator keep the same timing.
