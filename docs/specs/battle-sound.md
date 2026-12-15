@@ -46,6 +46,11 @@ section wins.
   names the most likely type.
 - **Parked, not deleted.** A take that does not fit the mix keeps its file and credit, and its manifest
   entry gets `"parked": "<why>"`. No layer plays a parked take.
+- **One recording, one take in a battle.** No battle may play two takes whose files are the same, byte
+  for byte. It would fetch and credit the recording twice, and a cue could name the copy as if it were
+  another take. `npm run check` fails on such a pair. When an era's take is also in `sounds/common/`,
+  cue the common one and park the era's. The check counts the copies that no battle plays together and
+  names the ones that play in different battles; whether those become one shared take is open (#331).
 
 Built so far: all eight layers of the overhead mix (aircraft, artillery, naval guns and salvos, big explosions for mines and air-strike bombs, massed small arms, and the held layers of ADR-0027: cavalry charges, airborne transports and the far rumble), with `sound.kit` mapped on every World War battle and named aircraft set on the strikes whose record names them. See `sound.js` for the ear model (listener height, distance, filter, reverb), the layer faders, and the `?mixer` page that sets them by ear. The journeys `sound.cjs` and `bounce.cjs` check the mix and record it to a file. `npm run audit:sound` lists, per war, every pool a battle needs, how many takes it has against a target (6 by default), which are silent, and which actions the map shows that no layer plays yet. `tools/sound-studio/` (`npm run studio`) is the page to finish the sound in: every scripted sound per battle, the gaps, every other take, with swaps, cuts, searches and synths done from the page. `tools/sound-review/` is a page to hear every take and narration line, zoom into its waveform, and mark new trims; `apply_trims.py` there cuts the marked takes again from their source clips. German field and tank guns play stand-ins by calibre from the sixth audition pass (no recording of a German gun was found). The seventh pass (Dave's picks of 2026-12-06) added every named aircraft type, many as labelled stand-ins, black-powder field and ship guns, Japanese rifles and machine guns, more big explosions in `sounds/common/blast`, and galloping horses. No Japanese gun has a take yet; no battle draws a Japanese gun today. The eighth pass (Dave's picks and trims of 2026-12-07) filled the thin pools: the gallop, French and US small arms and tank guns, the far rumble (`field`), US and British field guns, the Ju 87, US naval guns, the shell bursts of a naval salvo, the Wildcat and Hellcat, the transports and tugs, and the first `engine` (Sherman) and `wheels` (jeep, truck) takes. `npm run audit:sound` lists the pools still under six takes.
 
@@ -293,8 +298,10 @@ builds that era's library. Later battles add only the cues and extras they lack.
   the bar at 1280x700 gains one icon and no fixed width. Sound starts on at 60% volume. The state is
   stored as `{ on, volume }` in `localStorage` key `fieldglass.sound` inside `try`. Dragging the slider
   to zero mutes; raising it unmutes.
-- **Loading.** The `common` files and the battle's era files load on the first Play, so the start
-  screen and first frame cost nothing new. About 5 MB for the two together.
+- **Loading.** The takes the battle can play load on the first Play, so the start screen and first
+  frame cost nothing new. A battle with scripted sounds loads the takes its cues name and the pools of
+  the layers that still follow the map: 19 takes and 1.8 MB for the median battle on 2026-12-15. It
+  loads no pool of the guns, ships or small arms, which are silent in it.
 - **Credits.** The Sources dialog lists every CC BY sound the battle can play, with title, author and
   link.
 

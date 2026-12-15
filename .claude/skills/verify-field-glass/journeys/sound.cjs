@@ -142,7 +142,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // ww2 skin draws the salvos and sends the cue; the situation sheet, Tarawa's default, draws none.
   await open('?sound&theme=ww2#tarawa@1943-11-20T06:10');
   const tarawaCredits = await srcText();
-  ok(tarawaCredits.some(t => t.includes('juskiddink') && t.includes('CC BY 4.0')), `Tarawa Sources credits shell-burst CC BY takes (${tarawaCredits.length} lines)`);
+  ok(!tarawaCredits.some(t => t.includes('juskiddink')), `Tarawa Sources credits no shell-burst take: its salvos are silent while its sounds are scripted (${tarawaCredits.length} lines)`);
   // Count the salvos sent once the takes are in and the context runs: from then a salvo that was not silent would play.
   await p.evaluate(() => { window.fgSalvos = 0; addEventListener('fieldglass:cue', e => { const d = fg.sound(); if (e.detail?.kind === 'salvo' && d.state === 'running' && d.loaded > 0) window.fgSalvos++; }); });
   await p.click('#play');

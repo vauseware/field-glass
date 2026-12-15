@@ -233,27 +233,30 @@ export function scripted(lib, era, b) {
 }
 
 // Every take this battle can actually play, with its sounds/<dir> folder. Shared by the loader and by credits(), so
-// Sources always matches the library takes the battle loads and plays.
+// Sources always matches the library takes the battle loads and plays. A battle with scripted sounds plays no chance
+// event of guns, ships or small arms (ADR-0038), so their pools stay out of it.
 export function playable(lib, era, b, briefing = false) {
-  if (briefing) return [...scripted(lib, era, b), ...rumblePool(lib, era).map(m => ({ dir: era, m }))];
+  const script = scripted(lib, era, b);
+  if (briefing) return [...script, ...rumblePool(lib, era).map(m => ({ dir: era, m }))];
   const ww = era === 'great-war' || era === 'ww2', kits = b.sound?.kit ?? {}, seen = new Set(), out = [];
   const add = (dir, list) => { for (const m of list) if (!seen.has(m)) { seen.add(m); out.push({ dir, m }); } };
+  const chance = list => { if (!script.length) add(era, list); };
   for (const u of b.units ?? []) {
     const kit = kits[u.side] ?? null;
-    if (isShip(u)) add(era, navalPool(lib, era, kit));
-    else if (u.type === 'artillery' || (u.type === 'armor' && ww)) add(era, gunPool(lib, era, u, kit));
-    else if (u.type !== 'armor') add(era, armsPool(lib, era, kit));
+    if (isShip(u)) chance(navalPool(lib, era, kit));
+    else if (u.type === 'artillery' || (u.type === 'armor' && ww)) chance(gunPool(lib, era, u, kit));
+    else if (u.type !== 'armor') chance(armsPool(lib, era, kit));
     if (charges(u)) add('common', hoovesPool(lib));
   }
   for (const f of b.features ?? []) {
     if (f.type === 'airstrike') { add(era, airPool(lib, era, f.aircraft)); add('common', blastPool(lib)); }
-    else if (f.type === 'gunfire') add(era, salvoPool(lib, era));
+    else if (f.type === 'gunfire') chance(salvoPool(lib, era));
     else if (isMine(f)) add('common', blastPool(lib));
-    else if (f.type === 'cave') add(era, armsPool(lib, era, kits[f.side] ?? null));
+    else if (f.type === 'cave') chance(armsPool(lib, era, kits[f.side] ?? null));
     else if (f.type === 'drop') add(era, transportPool(lib, era, kits[dropSide(b, f)] ?? null));
   }
   if ((b.units ?? []).length) add(era, rumblePool(lib, era));
-  for (const { dir, m } of scripted(lib, era, b)) add(dir, [m]);
+  for (const { dir, m } of script) add(dir, [m]);
   return out;
 }
 
@@ -304,8 +307,10 @@ export function audit(lib, battles) {
 // Every take the battle can play that names its maker, for the Sources dialog: each CC BY or CC BY-SA take, and each
 // take a person made for Field Glass (`own`, with an author). The sound studio's own renders, by "Field Glass", need none.
 export const ownMade = m => m.licence === 'own' && !!m.author && m.author !== 'Field Glass';
+// Two takes cut from one recording for one use read the same in Sources, so the second is left out.
 export function credits(lib, era, b, briefing = false) {
-  return playable(lib, era, b, briefing).map(x => x.m).filter(m => /^CC-BY/.test(m.licence) || ownMade(m));
+  const listed = new Set(), line = m => JSON.stringify([m.source, m.title, m.author, m.licence, m.equipment, !!m.standIn]);
+  return playable(lib, era, b, briefing).map(x => x.m).filter(m => (/^CC-BY/.test(m.licence) || ownMade(m)) && !listed.has(line(m)) && listed.add(line(m)));
 }
 
 // ---------- the sparse mix (ADR-0029): pure, so tools/check.mjs can test it ----------

@@ -16,7 +16,7 @@ A change is done when it is seen working on the real page, and not before. `npm 
 | `themes.js`, `themes/` | `laptop.cjs`, and a `shot` of one battle in each changed skin |
 | `view3d.js` | the immersive journeys |
 | a battle's `make.py`, `battle.json` or `terrain.json` | `playback.cjs <id>`, `laptop.cjs <id>`, a `shot` of each changed chapter, and `npm run check` |
-| `sound.js`, a sound manifest | `sound.cjs`, and the journey for the behaviour changed: `scripted-variety.cjs`, `far-fire.cjs` or `fades.cjs` |
+| `sound.js`, a sound manifest | `sound.cjs`, and the journey for the behaviour changed: `scripted-variety.cjs`, `far-fire.cjs`, `fades.cjs` or `sound-loads.cjs` |
 | `music.js`, a music manifest | `music.cjs` |
 | narration scripts, audio or cues | `narration.cjs`, `caption-timing.cjs`, `sync.cjs` |
 | the opening shot, a battle's start time or chapter times | `opening.cjs`, and **formal-verify-opening-landing** (`node tools/formal/opening-landing.mjs`): it is a property check on every battle, and no journey replaces it |
@@ -88,6 +88,7 @@ bash $F/fg.sh drive <dir> $F/journeys/sound.cjs                  # battle sound 
 bash $F/fg.sh drive <dir> $F/journeys/sync.cjs [id] [chapters] [before]   # the map keeps to the narrator (ADR-0038): each cue's action starts within a second of its words, its unit is in its state then, each scripted take plays at its words and no chance event of guns, ships or small arms plays; reads the cue sheet from the working tree, so with tag `before` on an older build it prints the gaps and fails nothing
 bash $F/fg.sh drive <dir> $F/journeys/scripted-variety.cjs [hold] # each scripted play varies (ADR-0043): Lexington and Concord's chapters 10 to 14 with ?sound; one take plays at its own rate (1 ± 3 %) and gain (± 1.5 dB, the log's `vary`) each time; a cue served with `hold` (15 s) plays at rate 1, as many voices as loopPlan works out, and sounds until the hold is up. About 2 minutes
 bash $F/fg.sh drive <dir> $F/journeys/far-fire.cjs # the black-powder far rumble (ADR-0044): Lexington and Concord with ?sound and a flintlock `field` take served in; the rumble is held under Menotomy's fighting, dark and centred, and the march from Lechmere Point, where nothing fires, has none. About 1 minute
+bash $F/fg.sh drive <dir> $F/journeys/sound-loads.cjs [ids] [tag] # what a battle fetches and credits: on Lexington and Concord, Belleau Wood and Omaha Beach, Play fetches each take once and none for the silent chance layers of a scripted battle (ADR-0038); Sources lists no sound line twice and none for a take the battle cannot play; a still of Sources per battle, named with the tag. Under a minute
 bash $F/fg.sh drive <dir> $F/journeys/situation.cjs # Sidi Bou Zid (ADR-0045), all 18 chapters at five desktop sizes, fit, fixed margin, outcome, replay and scripted sound
 bash $F/fg.sh drive <dir> $F/journeys/fades.cjs # end fades: Sidi Bou Zid with ?sound&theme=ww2; each aircraft pass and each scripted take played once fades out at its end (at most 1.5 s), the held layers and drone sweeps take none, and pausing stops the held sounds. About 1 minute
 bash $F/fg.sh drive <dir> $F/journeys/motion.cjs <id> <time> [secs] [tag]   # a steady camera: plays a stretch with Follow on, records the camera every frame, counts zoom reversals and jolts; a frame every half second and the path as JSON

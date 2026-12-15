@@ -1477,25 +1477,6 @@
   "encoder": "aac_at"
  },
  {
-  "file": "bugle-4.m4a",
-  "cue": "bugle",
-  "equipment": "Bugle playing the cavalry charge (USC film library): stand-in for the British advance",
-  "standIn": true,
-  "seconds": 6.5,
-  "source": "https://freesound.org/s/438633/",
-  "title": "G39-16-Bugle Call.wav",
-  "author": "craigsmith",
-  "licence": "CC0-1.0",
-  "trim": [
-   8.7,
-   15.2
-  ],
-  "gainDb": 8.3,
-  "battles": null,
-  "encoder": "aac_at",
-  "note": "Cut by Claude 2026-12-13 for scripted-sound gaps; for Dave to review. The second call of the clip only: a spoken slate precedes the first."
- },
- {
   "file": "fire-1.m4a",
   "cue": "fire",
   "kit": "fr",
