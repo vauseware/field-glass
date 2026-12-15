@@ -11,10 +11,14 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 - `ss-home` takes All battles back to the war the battle belongs to, and Back returns to the battle.
 - `ss-link` opens a war directly from `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1` or `#ww2`.
 - `ss-dedication` puts a Dedication button at the top right, in the timeline's dress, that reopens the dedication (see `dedication.md`).
+- The speakers on the title and dedication share the player's mute setting for music and battle sound.
+- Credits opens a page with the recording credits and each battle's sources. All battles returns to the selected war.
 
 ## How to get to it (user POV)
 
 - Open the site with no hash.
+- Click the speaker or press M to mute or resume the march.
+- Click Credits, choose a section and expand a recording group or a battle.
 - Open a war link: `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1`, `#ww2`.
 - Press All battles (`#home`, the house at the left of the bar) in a battle.
 - Press the browser's Back button from a battle opened from the list.
@@ -24,6 +28,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 Preconditions:
 
 - The baseline from `README.md` holds.
+- Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/title-controls.cjs` for mute, reload, Credits and return. The journey reads the march's volume and paused state from `fg.startMusic()`.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/start-screen.cjs`. Every line is `PASS`, and `<dir>/start-screen-1-bare.png` through `-5-all-battles.png` show each step.
 - **Default war.** Load the bare URL. `#splash` is visible with class `war-revolution`, `.tl-war[data-war="revolution"]` has `aria-pressed="true"`, and the `.row` count equals the Revolution battles in `battles/index.json`.

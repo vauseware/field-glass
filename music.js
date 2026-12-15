@@ -138,6 +138,8 @@ export function musicFor(pieces, make = () => new Audio()) {
       }
     },
     unblock() { for (const e of Object.values(els)) e.blocked = false; },
+    // A mute cuts even a march still fading out from the previous war.
+    silence() { for (const e of Object.values(els)) { e.v = e.a.volume = 0; e.a.pause(); } },
     // The clock jumped back before the aftermath: it may play again, from its start.
     rewind() { const e = els.aftermath; if (e) { e.done = false; e.a.pause(); e.a.currentTime = 0; e.v = 0; e.a.volume = 0; } },
     close() { for (const e of Object.values(els)) { e.a.pause(); e.a.removeAttribute('src'); e.a.load?.(); } },
