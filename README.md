@@ -38,6 +38,10 @@ you zoom in. The dot marks the height in metres. Leave the map to return to its 
 The profile exaggerates height and uses the modern terrain grid. Close Chapters to see it
 in windows taller than 650 pixels. Press L for the map key and reading tips. See [ADR-0048](docs/adr/0048-elevation-on-the-sheets.md).
 
+A fine ring in the map’s colours briefly marks the unit the narrator describes. It pulses
+or turns slowly with the voice and holds still on pause or under reduced motion.
+Selecting a unit takes priority until you close its card.
+
 ![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
 Open Chapters to read the current passage beside the map. The highlight and count follow the

@@ -1,6 +1,6 @@
 // The chosen sheets and the alternatives linked from the comparison gallery.
 // Both use the same recorded positions and clock.
-import { prepareSheet, plot, chapterNumber } from './situation.js';
+import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath, dial } from './paint.js';
@@ -14,6 +14,7 @@ const pairs = {
 };
 const designs = {
   folio: {
+    cue:{color:'#8b4826', double:true},
     name:'The engraved folio', mark:'rank', trees:'etch', hatch:true, light:65, lining:6,
     rail:'#46201f', accent:'#f5c879', paper:'#e7d5ae', ink:'#372417', halo:'#fff2d6',
     low:'#dbc49b', mid:'#f3e3bc', high:'#ffefc9', wood:'#555630', line:'#573617',
@@ -21,12 +22,14 @@ const designs = {
     lesson:'Short strokes run downhill. Close rows mark steeper ground.',
   },
   survey: {
+    cue:{color:'#09605a', arcs:2},
     name:'The engineer’s wash', mark:'lozenge', trees:'wash', bands:true, light:118, contour:.5,
     rail:'#093e43', accent:'#96edd5', paper:'#cee3ce', ink:'#143d3d', halo:'#f8f5d8',
     low:'#76b5a8', mid:'#c2d7ac', high:'#fff4c9', wood:'#11625b', line:'#47736b',
     sea:'#6cb5c9', shore:'#175576', road:'#be5529', works:'#933511',
   },
   admiralty: {
+    cue:{color:'#145571', arcs:4},
     name:'The navigator’s chart', mark:'pennant', hatch:true, light:56, lining:12,
     rail:'#102d50', accent:'#ffd37a', paper:'#efe8ce', ink:'#132f4a', halo:'#fff6db',
     low:'#f3e2bb', mid:'#f6eccc', high:'#dbc694', wood:'#919146', line:'#705332',
@@ -34,12 +37,14 @@ const designs = {
     lesson:'The compass lines mark bearings. Dashed trails show past movement.',
   },
   broadside: {
+    cue:{color:'#933c24', double:true},
     name:'The illustrated dispatch', mark:'seal', trees:'cut', bands:true, light:40,
     rail:'#f8e7bd', accent:'#a1250d', pale:true, paper:'#ead19c', ink:'#251a11', halo:'#ffefc9',
     low:'#c3a063', mid:'#efcf92', high:'#fff4cd', wood:'#513718', line:'#42220e',
     sea:'#9eafae', shore:'#1d303a', road:'#2d211b', works:'#a33113',
   },
   sketch: {
+    cue:{color:'#82532b', arcs:3},
     name:'The field sketch', mark:'guidon', hatch:true, trees:'wash', light:82, lining:2,
     rail:'#ede2c6', accent:'#934021', pale:true, paper:'#d3bd96', ink:'#352b20', halo:'#fff2cf',
     low:'#d1b184', mid:'#ecd3a8', high:'#faebc7', wood:'#737343', line:'#493722',
@@ -47,12 +52,14 @@ const designs = {
     lesson:'Follow the rust roads. Their crossings show where routes meet.',
   },
   atlas: {
+    cue:{color:'#16513f'},
     name:'The relief atlas', mark:'brigade', contour:.33, light:209, lining:7,
     rail:'#122f28', accent:'#f1cf7c', paper:'#dacca4', ink:'#242c1d', halo:'#fff5d8',
     low:'#54786a', mid:'#b7b978', high:'#ffe9b7', wood:'#314e2c', line:'#694513',
     sea:'#78b1bd', shore:'#1f485a', road:'#994226', works:'#603421',
   },
   trench: {
+    cue:{color:'#474765', arcs:2},
     name:'The trench sheet', mark:'bar', contour:.84, light:90, gridInk:'#274b65', modern:true,
     rail:'#393e2c', accent:'#ffdb88', paper:'#dbd1af', ink:'#302e24', halo:'#fff6e3',
     low:'#c7c9a0', mid:'#e8ddbf', high:'#f9edd1', wood:'#667a43', line:'#946340',
@@ -60,12 +67,14 @@ const designs = {
     lesson:'The heavy toothed lines mark works. Use the grid to judge distance.',
   },
   blueprint: {
+    cue:{color:'#a6e4ef', double:true},
     name:'The engineer’s blue', mark:'disc', contour:1, light:58, gridInk:'#9ccfef', modern:true,
     rail:'#092343', accent:'#ffbd62', paper:'#102f56', ink:'#e2f5ff', halo:'#0b2f55', reverse:true,
     low:'#0a2748', mid:'#164879', high:'#2e6895', wood:'#67aace', line:'#89c2de',
     sea:'#092138', shore:'#c1e3ea', road:'#a2cce7', works:'#fff5c5',
   },
   situation: {
+    cue:{color:'#116064', arcs:3},
     name:'The situation map', mark:'box', contour:.82, light:144, gridInk:'#314e60', modern:true,
     rail:'#142d36', accent:'#e2bb78', paper:'#efe3c6', ink:'#253b45', halo:'#f6ead1',
     low:'#f3e8ca', mid:'#d8c9bd', high:'#b9b3a9', wood:'#6e8059', line:'#76482a',
@@ -73,6 +82,7 @@ const designs = {
     lesson:'Read the contour lines together. Tight spacing means a steep slope.',
   },
   contact: {
+    cue:{color:'#f0d4a6'},
     name:'The contact print', mark:'bracket', light:273, reverse:true, modern:true,
     rail:'#17191c', accent:'#f6dc55', paper:'#191a1e', ink:'#f9f8eb', halo:'#17191e',
     low:'#353639', mid:'#707375', high:'#d7d4c9', wood:'#121514', line:'#fbfaf3',
@@ -363,7 +373,7 @@ function key(b,a) {
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
     [g => stroke(g,[[6,20],[58,8]],side,2,.8,[6,5]),'Track · up to an hour of reconstructed movement'],
     [g => {g.beginPath();g.arc(32,14,3,0,7);g.fillStyle=side;g.fill();},'Crowded units · zoom for signs'],
-    [g => {g.beginPath();g.ellipse(32,14,18,12,-.3,0,7);g.strokeStyle=a.ink;g.stroke();},'Unit named by the narrator'],
+    [g => {g.translate(32,14);g.scale(.48,.48);narrationRing(g,a,0,0);a.mark(g,0,0,side,'infantry','line');},'Unit named by the narrator'],
     [g => {stroke(g,[[7,19],[57,8]],a.road,4); stroke(g,[[7,19],[57,8]],a.halo,1.5);},'Road · approximate alignment']);
   const features = new Set(b.features.map(f => f.type));
   if (features.has('trench') || features.has('works')) rows.push([g => {
