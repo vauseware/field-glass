@@ -8,9 +8,12 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr., Chief Warrant Officer 4, U.S. Army (Retired). 173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Cavalry Regiment, 10th Mountain Division.',
-  'And to my grandfather, James E. Vause Sr., Master Sergeant, U.S. Army (1919–2000). Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945. Later served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
+  'Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).',
+  '173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division',
+  'And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.',
+  'Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
 ];
+const HOLD = 30000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
@@ -29,13 +32,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const state = () => p.evaluate(() => {
     const d = document.querySelector('#dedication'), f = document.activeElement;
     return { open: d.open, op: +getComputedStyle(d).opacity, anims: d.getAnimations({ subtree: true }).length, name: d.getAttribute('aria-label'),
-      focus: f?.getAttribute('aria-label') || f?.id || f?.tagName, text: [...d.querySelectorAll('.text p')].map(q => q.textContent.replace(/ /g, ' ')),
+      focus: f?.getAttribute('aria-label') || f?.id || f?.tagName, text: [...d.querySelectorAll('.text p')].map(q => q.innerText.replace(/ /g, ' ')),
       stored: (() => { try { return localStorage.getItem('fieldglass.dedication'); } catch { return 'blocked'; } })() };
   });
   // Opacity, open and focus every frame, timed from the page's start, to read the fade in, the hold and the fade out.
   const record = () => p.evaluate(() => {
     window.drec = []; const d = document.querySelector('#dedication');
-    const tick = () => { drec.push({ t: performance.now(), op: +getComputedStyle(d).opacity, open: d.open }); if (drec.length < 4000) requestAnimationFrame(tick); };
+    const tick = () => { drec.push({ t: performance.now(), op: +getComputedStyle(d).opacity, open: d.open }); if (d.open) requestAnimationFrame(tick); };
     tick();
   });
   const phases = R => {
@@ -52,9 +55,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.text.join('\n') === TEXT.join('\n'), `it reads both dedications in full: "${s.text.join(' / ')}"`);
   ok(s.stored === 'seen', `the browser keeps that it was seen (${s.stored})`);
   await wait(3000); await shot('1-revolution-hold');
-  await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: 30000 }).catch(() => {});
+  await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: HOLD + 6000 });
   let ph = phases(await p.evaluate(() => drec));
-  ok(ph.fadeIn >= 300 && ph.fadeIn <= 2000 && ph.hold >= 4500 && ph.hold <= 5500 && ph.fadeOut >= 2200 && ph.fadeOut <= 3000 && ph.mid > 20,
+  ok(ph.fadeIn >= 300 && ph.fadeIn <= 2000 && Math.abs(ph.hold - HOLD) <= 500 && ph.fadeOut >= 2200 && ph.fadeOut <= 3000 && ph.mid > 20,
     `it fades in (the last ${s1(ph.fadeIn)} s of 1.5 s seen after load), holds ${s1(ph.hold)} s, fades out over ${s1(ph.fadeOut)} s and closes by itself at ${s1(ph.total)} s (${ph.mid} part-faded frames)`);
   s = await state(); ok(!s.open, 'after the fade out the dialog is closed');
 
@@ -70,8 +73,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#ded-open'); await wait(300); s = await state();
   ok(s.open && s.op === 1 && !s.anims && s.focus === 'Close', `the Dedication button reopens it at full opacity, with no fade, focus on ${s.focus}`);
   await shot('4-ww2-reopened');
-  await wait(10000); s = await state();
-  ok(s.open && s.op === 1, `reopened, it stays until closed (open ${s.open} after 10 s, opacity ${s.op})`);
+  await wait(HOLD + 5000); s = await state();
+  ok(s.open && s.op === 1, `reopened, it stays until closed (open ${s.open} after ${s1(HOLD + 5000)} s, opacity ${s.op})`);
   await p.keyboard.press('Escape'); s = await state();
   ok(!s.open && s.focus === 'ded-open', `Esc closes it and focus returns to ${s.focus}`);
 
@@ -95,9 +98,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await forget(); await open('#revolution'); await record(); s = await state();
   ok(s.open && s.op === 1 && !s.anims, `under reduced motion it shows at full opacity with no animation (opacity ${s.op}, ${s.anims} animations)`);
-  await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: 30000 }).catch(() => {});
+  await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: HOLD + 6000 });
   ph = phases(await p.evaluate(() => drec));
-  ok(!ph.mid && ph.hold >= 4000 && ph.hold <= 5500, `and hides by itself after ${s1(ph.total)} s with no fade (${ph.mid} part-faded frames)`);
+  ok(!ph.mid && Math.abs(ph.hold - HOLD) <= 1000, `and hides by itself after ${s1(ph.total)} s with no fade (${ph.mid} part-faded frames)`);
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 
   const wars = await p.evaluate(() => import('./splash.js').then(m => m.WARS.map(w => w.id)));
@@ -118,7 +121,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const d = document.querySelector('#dedication'), q = d.querySelector('.text p'), a = d.querySelector('a'), x = d.querySelector('.close');
     const bg = el => { const cs = getComputedStyle(el), c = rgb(cs.backgroundColor); return c.length === 3 || c[3] > 0.5 ? c : rgb(cs.backgroundImage.match(/rgba?\([^)]+\)/)?.[0] ?? ''); };
     const dbg = bg(d);
-    return { px: parseFloat(getComputedStyle(q).fontSize), text: ratio(rgb(getComputedStyle(q).color), dbg), link: ratio(rgb(getComputedStyle(a).color), dbg), dlg: box(d), close: box(x) };
+    const lines = [...d.querySelectorAll('.text p')].map(p => p.getBoundingClientRect());
+    const gaps = lines.slice(1).map((p, i) => Math.round(p.top - lines[i].bottom));
+    return { gaps, fits: d.scrollHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth,
+      px: parseFloat(getComputedStyle(q).fontSize), text: ratio(rgb(getComputedStyle(q).color), dbg), link: ratio(rgb(getComputedStyle(a).color), dbg), dlg: box(d), close: box(x) };
   });
   for (const v of [LAPTOP, { width: 1280, height: 700, deviceScaleFactor: 1.5 }]) {
     await p.setViewport(v); const vt = `${v.width}x${v.height}`;
@@ -127,6 +133,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       await p.click('#ded-open'); await wait(200);
       const L = await look();
       if (v === LAPTOP) await shot(`6-reopened-${war}`);
+      else if (war === 'ww2') await shot('7-ww2-compact');
+      const [first, between, last] = L.gaps;
+      ok(L.fits && L.dlg.w > 640 && first > 0 && between >= 2 * first && first === last,
+        `${vt} ${war}: ${L.dlg.w} px wide, fits without scrolling ${L.fits}, paragraph gaps ${L.gaps.join('/')} px`);
       ok(L.dlg.on && L.px >= 16 && L.text >= 4.5 && L.link >= 4.5 && L.close.w >= 44 && L.close.h >= 44,
         `${vt} ${war}: the dialog is on screen, ${L.px} px, contrast ${L.text}:1 (link ${L.link}:1), Close ${L.close.w}x${L.close.h}`);
       ok(B.on && B.clear && B.px >= 16 && B.h >= 44 && B.ratio >= 4.5, `${vt} ${war}: the Dedication button is on screen, uncovered, ${B.px} px, ${B.w}x${B.h}, contrast ${B.ratio}:1`);

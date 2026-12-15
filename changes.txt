@@ -1,0 +1,6 @@
+Each war has its own map, from the engraved folio to the situation map.
+A ring marks the unit the narrator describes.
+Move the pointer over the map to see the elevation profile.
+Reload an update without losing your chapter.
+Mute music and battle sound from the title screen or dedication with the speaker or M.
+Open Credits from the title screen to explore the recordings, maps and sources for each battle.

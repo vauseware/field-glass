@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="color-scheme" content="light">
 <title>Field Glass</title>
+<!-- build -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,8 +344,14 @@
   #splash .tl-war small { font:14px Arial,sans-serif; }
   #splash .tl-war:hover, #splash .tl-war[aria-pressed="true"] { color:var(--plate-accent); }
   #splash .tl-war[aria-pressed="true"] { box-shadow:inset 0 3px var(--plate-accent); background:linear-gradient(var(--faint),transparent); }
-  #splash .ded { background:var(--plate-rail); color:inherit; border-color:var(--plate-accent); padding:44px 60px 38px; font:21px/1.5 Georgia,serif; text-align:center; }
-  .ded .text p { margin:0; text-wrap:balance; } .ded .text p + p { margin-top:18px; }
+  #splash .ded {
+    max-width:min(860px, calc(100vw - 42px)); padding:44px 60px;
+    background:var(--plate-rail); color:inherit; border-color:var(--plate-accent);
+    font:21px/1.5 Georgia,serif; text-align:center;
+  }
+  .ded .text p { margin:0; white-space:pre-line; text-wrap:balance; }
+  .ded .text p + p { margin-top:1lh; }
+  .ded .text p:nth-child(3) { margin-top:3lh; }
   .ded a { color:var(--plate-accent); text-decoration:underline; text-underline-offset:3px; }
   #splash .ded .close { position:absolute; top:6px; right:6px; width:44px; height:44px; font-size:30px; line-height:1; }
   @media(max-height:780px) {
@@ -860,6 +867,28 @@
     body[data-study] #ch-count { min-height:38px; }
     body[data-study] #chapter-list .ch > button { min-height:48px; }
   }
+  /* Deploy notices stay above the map without taking focus or stopping play. */
+  #updates {
+    position:fixed; z-index:12; top:18px; right:20px; width:min(404px, 94vw);
+    --back:var(--navy,var(--plate-rail,#172f39)); --mark:var(--gold,var(--plate-accent,#ebcc8c));
+    color:var(--white,#fff7e7); background:var(--back); border:1px solid var(--mark);
+    box-shadow:0 5px 22px #16202755; padding:16px 18px; font:17px/1.38 Georgia,serif;
+  }
+  body:not([data-study]):has(#splash[hidden]) #updates { top:120px; }
+  #updates header { display:flex; align-items:center; gap:12px; }
+  #updates small { display:block; color:var(--mark); font:600 12px/1.4 Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+  #updates h2 { margin:2px 0 0; font:26px/1.1 Georgia,serif; }
+  #updates button { font:600 16px Arial,sans-serif; min-height:44px; border:0; box-shadow:none; }
+  #updates #reload { color:var(--back); background:var(--mark); margin-left:auto; padding:0 16px; border-radius:3px; }
+  #updates #reload:hover { background:var(--white,#fff7e7); }
+  #updates #updates-close { width:44px; padding:0; margin-right:-10px; font:26px/1 Arial,sans-serif; color:inherit; background:none; }
+  #updates #reload[hidden] + button { margin-left:auto; }
+  #updates #updates-close:hover { color:var(--mark); background:#ffffff12; }
+  #updates :focus-visible { outline-color:var(--mark); }
+  #updates ul { margin:12px 0 0; padding:10px 8px 0 22px; border-top:1px solid color-mix(in srgb,var(--mark) 42%,transparent); max-height:40vh; overflow:auto; }
+  #updates:has(#reload:not([hidden])) ul { max-height:min(24vh, 8em); }
+  #updates li + li { margin-top:8px; }
+  #updates li::marker { color:var(--mark); }
 </style>
 </head>
 <body>
@@ -964,6 +993,15 @@
 <div id="tick-tip" class="panel" aria-hidden="true" hidden></div>
 
 <div id="loading" hidden><p>Drawing the map…</p></div>
+
+<aside id="updates" aria-labelledby="updates-title" aria-live="polite" hidden>
+  <header>
+    <div><small></small><h2 id="updates-title">What Changed</h2></div>
+    <button id="reload">Reload</button>
+    <button id="updates-close" aria-label="Close updates">×</button>
+  </header>
+  <ul></ul>
+</aside>
 
 <aside id="phone" class="panel" aria-label="Made for a desktop" hidden>
   <p>Field Glass is made for a desktop or laptop. Open it there for the full view and sound.</p>

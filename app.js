@@ -1,6 +1,7 @@
-import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
 import { themeFor, classicThemeFor } from './themes.js';
+import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
@@ -118,9 +119,12 @@ async function loadBattle(id) {
   ui.follow.checked = ui.lapse.checked = true;
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, immersed, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,immersive)?(,bench)?$/) ?? [];
-  seek(at ? parseTime(at) : b.startT);
-  setPlaying(!!play); setDrawer(!play || !!outcome);
-  if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
+  const saved = resume?.id === id ? resume : null;
+  const run = saved ? saved.playing : !!play;
+  seek(saved ? resumeTime(b, saved) : at ? parseTime(at) : b.startT);
+  if (saved?.playing) snd?.start();
+  setPlaying(run); setDrawer(!run || !!outcome);
+  if (!saved && link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
@@ -472,6 +476,7 @@ function voicePage() {
   return i;
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
+  if (e.target.closest?.('#updates') || (e.key === 'Escape' && !$('#updates').hidden)) return;
   if (!opening?.cover) { if (opening) endOpening(); return; }
   e.stopPropagation(); // the cover takes the input whole, so it opens nothing and pauses nothing
   if (type !== 'wheel' && e.key !== 'Escape') startOpening(); // a scroll or Esc does not let a page start sound
@@ -1411,6 +1416,7 @@ function toggleDialog(d) {
 }
 function closeLayer() { // one layer a press, innermost first; a dialog closes itself
   if (dialogOpen()) return;
+  if (!$('#updates').hidden) return $('#updates-close').click();
   if (immersive()) return setImmersive(false);
   if (!ui.settings.hidden) return setSettings(false);
   if (ui.top.classList.contains('open')) return setDrawer(false);
@@ -1502,6 +1508,12 @@ function frame(now) {
 for (const s of SPEEDS) ui.speed.add(new Option(`${s}×`, s));
 const list = (await (await fetch('battles/index.json')).json()).sort((a, b) => a.date.localeCompare(b.date));
 const named = () => location.hash.slice(1).split(/[@,]/)[0]; // a battle, a war (#ww2) or nothing (the Revolution)
+// Capture the chapter on screen at the click. A joined line may still be speaking while the map moves on.
+const resume = watchUpdates(() => {
+  const ev = shownEvent ?? story();
+  if (!ev || opening?.cover) return null;
+  return { id: B.id, title: ev.title, t: ev.t, playing };
+});
 if (list.some(b => b.id === named())) await loadBattle(named());
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });

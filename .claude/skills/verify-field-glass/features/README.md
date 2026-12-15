@@ -31,6 +31,7 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 ## Features
 
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
+- [What Changed](./updates.md) covers the reload prompt, the chapter after a reload and notes on a return visit.
 - [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, speed, Follow, Time-lapse, Legend and Sources.
 - [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the K and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the caption strip and its pages, the clock cluster, the volume sliders, how much of the map the chrome covers, and the animated player’s immersive mode.
 - [Opening shot](./opening-shot.md) covers the whole field, the title and the ease in that open a battle from its start, what skips it, reduced motion and the dawn cap.
