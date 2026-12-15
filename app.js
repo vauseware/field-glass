@@ -1,6 +1,7 @@
-import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
+import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterClock, shipLength, caveAt } from './sim.js';
 import { themeFor, classicThemeFor } from './themes.js';
+import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
@@ -21,7 +22,7 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   immersiveBtn: $('#immersive-btn'), immersiveExit: $('#immersive-exit'), immersiveGear: $('#immersive-gear'), immersiveSay: $('#immersive-say'), settings: $('#settings'), map3d: $('#map3d'), threeD: $('#three-d'), titles: $('#titles'), captions: $('#captions'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'), volMusic: $('#vol-music'),
-  soundBtn: $('#sound-btn'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
+  speakers: document.querySelectorAll('.speaker'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its skin (themes.js), what the skin built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -58,6 +59,7 @@ async function loadBattle(id) {
   if (theme !== classicThemeFor(b)) theme.preview?.(b);
   ui.loading.hidden = false; // the layer takes a moment on a slow machine: parchment rather than a stale map
   await wearSkin(theme);
+  setShortcuts(theme);
   theme.prepare?.(ui, b, showRow);
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
@@ -112,16 +114,19 @@ async function loadBattle(id) {
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, immersed, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,immersive)?(,bench)?$/) ?? [];
   voice.off = !!warp;
-  seek(at ? parseTime(at) : b.startT, !!at);
-  setPlaying(!!play); setDrawer(!play || !!outcome);
-  if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
+  const saved = resume?.id === id ? resume : null;
+  const run = saved ? saved.playing : !!play;
+  seek(saved ? resumeTime(b, saved) : at ? parseTime(at) : b.startT, !!saved || !!at);
+  if (saved?.playing) snd?.start();
+  setPlaying(run); setDrawer(!run || !!outcome);
+  if (!saved && link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
-  if (immersed) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
+  if (immersed && !skin.plot) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
     setImmersive(true);
-    if (!skin.plot && ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
+    if (ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
   }
   if (warp) { // five seconds of frames for screenshots, framed around the caption, with the card beside its unit
     await document.fonts.ready; rects = null; capWeights = null; // the Fell faces resize the panels
@@ -184,8 +189,8 @@ function measureSafe() {
     trim(i + 1, { ...s, l: p.right + m }); trim(i + 1, { ...s, r: p.left - m });
   };
   if (skin?.plot) {
-    const l = immersive() ? 0 : ui.top.offsetWidth;
-    if (!immersive()) V.avoid = [{ l: 0, t: 0, r: l, b: bar }];
+    const l = ui.top.offsetWidth;
+    V.avoid = [{ l: 0, t: 0, r: l, b: bar }];
     return [{ l, t: 0, r: W, b: bar, bar }];
   }
   const whole = { l: 0, t: 0, r: W, b: H, bar };
@@ -485,6 +490,7 @@ function voicePage() {
   return i;
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
+  if (e.target.closest?.('#updates') || (e.key === 'Escape' && !$('#updates').hidden)) return;
   if (!opening?.cover) { if (opening) endOpening(); return; }
   e.stopPropagation(); // the cover takes the input whole, so it opens nothing and pauses nothing
   if (type !== 'wheel' && e.key !== 'Escape') startOpening(); // a scroll or Esc does not let a page start sound
@@ -1147,7 +1153,7 @@ function updateHud(dt) {
   // keeps `show`, so the clear rect, the chapter title and Follow's framing stay where they are.
   const done = !!ev && voice.ev === ev && voice.audio.ended && level() > 0;
   if (done !== ui.caption.classList.contains('done')) ui.caption.classList.toggle('done', done);
-  const inert = done && (!skin.plot || immersive());
+  const inert = done && !skin.plot;
   if (ui.caption.inert !== inert) ui.caption.inert = inert;
   const complete = !playing && finished();
   if (skin.plot && document.body.classList.contains('complete') !== complete) {
@@ -1279,7 +1285,7 @@ const captionShows = () => ui.caption.classList.contains('show') && ui.captions.
 function pageCaption(ev) {
   const probe = document.createElement('p'), was = [...ui.capText.children];
   ui.capText.style.minHeight = ''; ui.capText.append(probe); // the probe is the last child, as the last page is
-  const max = (skin.plot && !immersive() ? 6 : 3) * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
+  const max = (skin.plot ? 6 : 3) * parseFloat(getComputedStyle(probe).lineHeight) + 1, h = s => { probe.replaceChildren(...storyNodes(s)); return probe.offsetHeight; };
   const pages = ev ? paginate(ev.narration || ev.text, s => h(s) <= max) : [], tall = Math.max(0, ...pages.map(h));
   probe.remove();
   if (pages.length !== was.length || pages.some((s, i) => s !== was[i].textContent)) { // the same pages keep their nodes, so a focused name keeps the focus
@@ -1323,6 +1329,7 @@ let idleTimer = 0;
 const idle = v => { for (const b of [ui.immersiveExit, ui.immersiveGear]) b.classList.toggle('idle', v); };
 function wake() { idle(false); clearTimeout(idleTimer); idleTimer = setTimeout(() => idle(true), 3000); }
 function setImmersive(v) {
+  if (skin?.plot) return;
   document.body.classList.toggle('immersive', v);
   rects = null; capWeights = null; placeTitle(); // the caption's type changes size, so it re-pages
   ui.immersiveSay.textContent = v ? 'Immersive mode. Press I or Esc to leave.' : 'Immersive mode off.';
@@ -1363,19 +1370,25 @@ function bindPrefs() {
 }
 bindPrefs();
 
-// Sound: the speaker on the bar, `m` and the Battle sound switch in Settings turn battle sound and music off and on
+// Sound: the speakers, `m` and the Battle sound switch in Settings turn battle sound and music off and on
 // for every battle; the Sound and Music sliders in Settings set their levels. On is stored as fieldglass.sound, the
 // levels with the other volumes in fieldglass.volume.
 let soundOn = true;
 try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
 const musicLevel = () => (soundOn ? +ui.volMusic.value / 100 : 0);
 function hearPrefs() {
-  ui.soundBtn.setAttribute('aria-pressed', !soundOn); ui.soundBtn.setAttribute('aria-label', soundOn ? 'Mute' : 'Unmute');
+  const label = soundOn ? 'Mute' : 'Unmute';
+  for (const button of ui.speakers) {
+    button.setAttribute('aria-pressed', !soundOn);
+    button.setAttribute('aria-label', label);
+    button.title = label + ' music and battle sound (M)';
+  }
+  if (!soundOn) { startMus?.silence(); mus?.silence(); }
   ui.soundOn.checked = soundOn;
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
 function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sound', on ? 'on' : 'off'); } catch {} if (on) snd?.start(); hearPrefs(); }
-ui.soundBtn.onclick = () => setSound(!soundOn);
+for (const button of ui.speakers) button.onclick = () => setSound(!soundOn);
 ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
@@ -1427,6 +1440,7 @@ function toggleDialog(d) {
 }
 function closeLayer() { // one layer a press, innermost first; a dialog closes itself
   if (dialogOpen()) return;
+  if (!$('#updates').hidden) return $('#updates-close').click();
   if (immersive()) return setImmersive(false);
   if (!ui.settings.hidden) return setSettings(false);
   if (ui.top.classList.contains('open')) return setDrawer(false);
@@ -1434,31 +1448,37 @@ function closeLayer() { // one layer a press, innermost first; a dialog closes i
 }
 // Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
 // loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
+// A sheet can replace the description or drop the key from both the panel and the keyboard handler.
 const SHORTCUTS = [
   { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
-  { key: 'f', label: 'F', does: 'Follow action on or off', run: () => ui.follow.click() },
-  { key: 't', label: 'T', does: 'Time-lapse on or off', run: () => ui.lapse.click() },
+  { key: 'f', label: 'F', sheet: 'Fit the map or keep a manual view', does: 'Follow action on or off', run: () => ui.follow.click() },
+  { key: 't', label: 'T', sheet: false, does: 'Time-lapse on or off', run: () => ui.lapse.click() },
   { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
-  { key: 'm', label: 'M', does: 'Sound and music on or off', run: () => setSound(!soundOn) },
+  { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
-  { key: 'i', label: 'I', does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
+  { key: 'i', label: 'I', sheet: false, does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
-  { key: 'Escape', label: 'Esc', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
+  { key: 'Escape', label: 'Esc', sheet: 'Close the top panel', does: 'Close the top panel, or leave immersive mode', run: closeLayer, anywhere: true },
 ];
-ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
+let shortcuts = SHORTCUTS;
+function setShortcuts(theme) {
+  shortcuts = theme.plot ? SHORTCUTS.filter(s => s.sheet !== false) : SHORTCUTS;
+  ui.keysList.innerHTML = shortcuts.map(s =>
+    `<dt><kbd>${s.label}</kbd></dt><dd>${theme.plot ? (s.sheet ?? s.does) : s.does}</dd>`).join('');
+}
 ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
-  const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
+  const s = shortcuts.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (skin?.plot && e.key === 'Escape' && ui.settings.contains(e.target)) {
     setSettings(false);
-    (immersive() ? ui.immersiveGear : ui.settingsBtn).focus();
+    ui.settingsBtn.focus();
     return;
   }
-  if (!s || !s.anywhere && (!B || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
 
@@ -1512,6 +1532,12 @@ function frame(now) {
 for (const s of SPEEDS) ui.speed.add(new Option(`${s}×`, s));
 const list = (await (await fetch('battles/index.json')).json()).sort((a, b) => a.date.localeCompare(b.date));
 const named = () => location.hash.slice(1).split(/[@,]/)[0]; // a battle, a war (#ww2) or nothing (the Revolution)
+// Capture the chapter on screen at the click. A joined line may still be speaking while the map moves on.
+const resume = watchUpdates(() => {
+  const ev = shownEvent ?? story();
+  if (!ev || opening?.cover) return null;
+  return { id: B.id, title: ev.title, t: ev.t, playing };
+});
 if (list.some(b => b.id === named())) await loadBattle(named());
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });

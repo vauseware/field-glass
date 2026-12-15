@@ -8,13 +8,32 @@ that would change the outcome. Built for a laptop with integrated graphics.
 
 Choose a war on the timeline along the foot of the start screen. The list gives the running time
 of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
-you'll see when you play. The dedication appears on your first visit. Click Dedication to read it again.
+you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before
+it fades out. Press Esc or click × to close it early. Click Dedication to read it at your own pace.
+
+Click the speaker beside **Credits** or press **M** to mute the march. The speaker also appears
+on the dedication. The browser remembers this setting for music and battle sound across wars and
+reloads. Narration has its own volume in Settings.
+
+**Credits** opens [the full credits page](credits/index.html). It lists the people, recordings,
+maps, terrain, type and software behind Field Glass. Expand a battle under **Battle sources** to
+read its references. **All battles** returns to the war you were browsing.
 
 `npm run check` measures each running time with the same chapter clock the player uses, writes it to `battles/index.json`, and fails if a battle's `war` has
 no entry in `WARS` (`splash.js`). `#ww2` opens the start screen on a war (`revolution`, `war-of-1812`, `civil-war`, `ww1`, `ww2`); a
 bare URL opens the Revolution. A link with a battle in it (`#cowpens`) skips the start screen, and All battles
 returns to that battle's war. `?plan=yorktown` picks Yorktown for the Revolution's preview. See
 [ADR-0005](docs/adr/0005-start-screen-per-war-timeline.md).
+
+## What Changed
+
+When an update is ready, **What Changed** lists the changes and offers **Reload**. The battle keeps
+playing until you choose. Reload starts the chapter on screen again and keeps a paused battle paused.
+Close the notice with × or Esc to keep watching. The same update stays dismissed in that tab.
+
+On your next visit after an update, the panel shows the changes since your last visit, newest first.
+It skips first visits and the update you just accepted. The browser keeps the last build and note count
+in `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
 
 ## Reading the map
 
@@ -25,7 +44,7 @@ The links below show the five designs in play.
 | --- | --- | --- |
 | Revolution | [The engraved folio](docs/map-studies/guilford-a.webp) | Short strokes run downhill. Close rows mark steeper slopes. |
 | War of 1812 | [The navigator’s chart](docs/map-studies/queenston-heights-a.webp) | Compass lines give bearings. Dashed trails show past movement. |
-| Civil War | [The relief atlas](docs/map-studies/gettysburg-b.webp) | Move the pointer to see a west–east section through the ground. The height is exaggerated. |
+| Civil War | [The relief atlas](docs/map-studies/gettysburg-b.webp) | Read the ridges in gold and the lower ground in green. |
 | First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
 | Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
@@ -33,8 +52,18 @@ The number beside the clock shows how fast battle time passes. The replay sets t
 It follows the narrator through each timed action and lets every line finish, including the
 closing note. Between lines it speeds through quiet stretches and gives moving units more time.
 Panning, zooming and muting the narrator keep the same timing. Press F to fit the map again.
-Press I to expand the flat map. The clock and rate stay visible.
-See [ADR-0048](docs/adr/0048-automatic-replay-pace.md).
+Full screen keeps the account and controls beside the map.
+See [ADR-0050](docs/adr/0050-automatic-replay-pace.md).
+
+Move the pointer over any map to see the **elevation profile** below the account.
+It follows a line from the west edge to the east edge through the pointer, even when
+you zoom in. The dot marks the height in metres. Leave the map to return to its centre.
+The profile exaggerates height and uses the modern terrain grid. Close Chapters to see it
+in windows taller than 650 pixels. Press L for the map key and reading tips. See [ADR-0048](docs/adr/0048-elevation-on-the-sheets.md).
+
+A fine ring in the map’s colours briefly marks the unit the narrator describes. It pulses
+or turns slowly with the voice and holds still on pause or under reduced motion.
+Selecting a unit takes priority until you close its card.
 
 ![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
@@ -57,6 +86,8 @@ Put `?study=a` or `?study=b` before the hash to play either one, for example
 
 An explicit `?theme=` takes precedence over the map selection. For example,
 `?theme=revolution#cowpens` opens the animated player shown below, including its tilted view.
+Only that player has Immersive mode. The flat maps ignore the `,immersive` flag in older links
+and still open at the requested time.
 
 ![Cowpens, the main line engaged](docs/screenshots/cowpens-main-line.jpg)
 ![Kings Mountain, the columns close round the ridge](docs/screenshots/kings-mountain-noose.jpg)
@@ -80,9 +111,17 @@ npm run check      # validates every battle and self-checks sim.js
 
 ## Deploy
 
-`npm run deploy` copies the page, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
+`npm run deploy` copies the page, `credits/`, `app.js`, `sim.js`, `splash.js`, the skins and each battle's `battle.json`, `terrain.json`,
 `band.json` where it has one and narration audio into `dist/` (`tools/build.sh`) and uploads it as the Worker `fieldglass`, served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
+
+For each change viewers will notice, append a short line to [changes.txt](changes.txt). Name the
+battle or war where it helps. Keep old lines in place so readers who missed several updates see all
+the new ones. A build without new notes still offers Reload.
+
+The build hashes the files it ships and the notes. It writes the same ID and notes to the page and
+`version.json`. Visible tabs check that file every three minutes and on return to the tab or window.
+The unbuilt page skips these checks. See [ADR-0049](docs/adr/0049-deploy-notices.md).
 
 Static files only. `index.html` is the shell, `app.js` runs the camera, the clock and the panels, the skins in
 `themes/` draw, `sim.js` is the DOM-free timeline logic. `#cowpens@07:45` opens a battle paused at a time of day
@@ -310,7 +349,7 @@ blue and the last red. The start screen draws the war's backdrop from the same g
 
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
 Chrome and prints milliseconds per frame and the time the layer took to build. `,immersive` before it
-(`'gettysburg@1863-07-03T15:20,warp,immersive'`) opens the battle in immersive mode, already tilted, and the bench then
+(`'?theme=civil-war#gettysburg@1863-07-03T15:20,warp,immersive'`) opens the battle in immersive mode, already tilted, and the bench then
 measures the tilted view's frame, its WebGL work included.
 
 **Follow action** (on by default, key `f`, on the clock card) frames the chapter's focus and every unit near it that moves or fights

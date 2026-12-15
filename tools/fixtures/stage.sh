@@ -5,7 +5,7 @@
 set -e
 out=${1:?usage: stage.sh <dir>}
 rm -rf "$out"; mkdir -p "$out/battles"
-cp index.html app.js sim.js splash.js themes.js favicon.svg apple-touch-icon.png "$out/"
+cp index.html app.js updates.js sim.js splash.js themes.js favicon.svg apple-touch-icon.png "$out/"
 cp -R themes "$out/"
 for d in battles/*/; do id=$(basename "$d"); mkdir "$out/battles/$id"; cp "$d/battle.json" "$d/terrain.json" "$out/battles/$id/"; done
 for d in tools/fixtures/*/; do

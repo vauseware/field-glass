@@ -1,7 +1,7 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { normalizeBattle, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
+import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
   captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -43,6 +43,10 @@ const cb = normalizeBattle({ start: '07:00', end: '08:00', extent: 2000, menPerD
   { id: 'idle', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: -900, y: 0 }, { t: '08:00', x: -900, y: 0 }] },
   { id: 'stand', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: -900, y: 500, h: 120, state: 'firing' }, { t: '07:13', h: 290, state: 'retreat' }] },
 ], events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '07:10', at: [600, 0], view: 400 }] });
+const edited = { startT: 0, events: [{ t: 10, title: 'First' }, { t: 30, title: 'Next' }] };
+assert.equal(resumeTime(edited, { title: 'Next', t: 20 }), 30, 'follow a chapter whose start moved');
+assert.equal(resumeTime(edited, { title: 'Old title', t: 20 }), 10, 'fall back to the chapter at that time');
+assert.equal(resumeTime(edited, { title: 'Removed', t: 0 }), 0, 'fall back to the start before all chapters');
 const stand = cb.units[2];
 assert.equal(unitAt(stand, parseTime('07:12')).h, 120, 'a standing line keeps facing the enemy until it turns to go');
 assert.equal(unitAt(stand, parseTime('07:12:35')).h, 205, 'and turns in the last 50 s before the key');
@@ -951,6 +955,11 @@ let bad = 0;
   for (let i = 0; i < 300; i++) mu.frame('battle', gainOf('battle', 0.4, false), 1 / 60);
   d = mu.debug();
   assert.ok(d.approach.paused && d.approach.volume === 0 && d.approach.time === 42 && !d.battle.paused && d.battle.volume > 0.015, 'the battle piece takes over, all but silent; the approach fades out and waits where it stopped');
+  mu.frame('approach', 0.4, 1 / 60);
+  mu.silence();
+  assert.ok(made.every(a => a.paused && !a.volume), 'mute stops both sides of a crossfade immediately');
+  mu.frame('approach', 0.4, 1 / 60);
+  assert.ok(!made[0].paused && made[0].currentTime === 42 && made[1].paused, 'only the selected piece resumes from its previous position');
   for (let i = 0; i < 600; i++) mu.frame('aftermath', 0.4, 1 / 60);
   d = mu.debug();
   assert.ok(d.battle.paused && !d.aftermath.paused && d.aftermath.volume > 0.3, 'the aftermath takes over');

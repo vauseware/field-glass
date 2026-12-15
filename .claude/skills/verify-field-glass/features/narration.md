@@ -4,6 +4,7 @@ A narrated battle reads each chapter's story aloud, in one period voice per war.
 
 ## Sub-features
 
+- Each map has its own narration ring. It pulses or turns with the voice, holds still on pause or under reduced motion, and clears on selection.
 - `nr-load` fetches `battles/<id>/audio/manifest.json` on load; each chapter's `file` (m4a), `seconds` and `marks` (the second each sentence starts, from `npm run marks:narration`) follow `battle.json`'s chapter order. No manifest, no voice. `npm run check` checks the counts match and that every line has a rising mark for each sentence.
 - `nr-first` reads the first chapter as the opening shot lands or is skipped. Nothing is read during the opening.
 - `nr-hold` in the animated view holds the clock at a chapter's end while its line plays, when Follow is on. The map keeps its frame. Then the clock goes on and the next chapter is read.
@@ -27,6 +28,8 @@ A narrated battle reads each chapter's story aloud, in one period voice per war.
 Preconditions:
 
 - The baseline from `README.md` holds.
+
+- **Spoken unit.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/situation.cjs`. Compare `named.png`, `still.png` and `selected.png` at the 08:00 chapter of Sidi Bou Zid.
 
 - **Whole journey.** Run `journeys/narration.cjs` through `fg.sh drive`. Check Meuse-Argonne after a zoom and pan, the closing note and replay at Chickamauga, manual controls on animated Antietam, the first line of every battle, joined opening lines and a missing manifest.
 - **Caption timing and the fade.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/caption-timing.cjs` (about 1.5 minutes). On Cowpens it records each frame's caption page against the line's own clock and checks each turn lands within 0.1 s of its sentence's mark; then that the strip fades over 1 s when the line ends, with its box, the clear rect and the chapter title unchanged; that it comes back with the next line, a label click, the slider at zero and a scrub; and that it goes at once under reduced motion. `<dir>/caption-timing-0-paused.png` shows the strip mid-line and `caption-timing-1-faded.png` the same view after the fade.

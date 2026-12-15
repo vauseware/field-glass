@@ -9,6 +9,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
 (async () => {
   const browser = await puppeteer.launch({executablePath:exe,headless:'shell'});
   try {
+    const { terrainGrid } = await import('../../../../sim.js');
     const p = await browser.newPage();
     p.on('pageerror',e => ok(false,e.message));
     const frame = () => p.evaluate(() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -36,6 +37,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await p.setViewport({width:1280,height:700});
       await frame();
       await p.click('.chapter-menu button:nth-child(2)'); await frame();
+      ok(await p.$eval('#hint', el=>el.textContent.includes('elevation') && !el.textContent.includes('I key')),id+' sheet controls in Details');
       if(id==='situation') await shot('details');
       await p.click('#outcome summary'); await frame();
       ok(await p.$('#outcome[open]') && await p.$('#chapter-list[hidden]'),id+' outcome');
@@ -53,9 +55,55 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await p.click('.chapter-progress button');
       ok(await p.$eval('.ch.on p', x => x.getClientRects().length), id+' show text');
       await p.click('#top-close'); await frame();
+      const battle = link.split('@')[0];
+      const data = async file => (await fetch(base+'battles/'+battle+'/'+file+'.json')).json();
+      const grid = terrainGrid(await data('terrain'), (await data('battle')).extent);
+      const read = () => p.$eval('.guide em', el => el.textContent);
+      const height = (x,y) => Math.round(grid.sample(grid.Z,x,y))+' m';
+      const centre = await read();
+      ok(centre.includes('Map centre') && centre.endsWith(' '+height(0,0)), id+' '+centre);
+      const { cam } = await p.evaluate(()=>fg.state());
+      await p.mouse.move(1040,205); await frame();
+      const at = await read(), expected = height(cam.x + (1040-640)/cam.zoom, cam.y - (205-350)/cam.zoom);
+      ok(at.includes('Pointer') && at.endsWith(' '+expected) && await p.$eval('.guide canvas', c=>c.offsetHeight>0),
+        id+' '+at+' against terrain '+expected);
       await shot('map-'+id);
+      await p.mouse.move(40,80); await frame();
+      ok(await read()===centre, id+' returns to centre');
+      await p.keyboard.press('i'); await frame();
+      ok(await p.evaluate(()=>!document.body.classList.contains('immersive') && !fg.three().built &&
+        !document.querySelector('#immersive-btn').offsetWidth && !/immersive/i.test(document.querySelector('#keys-list').textContent) &&
+        !!document.querySelector('#fullscreen-btn').offsetWidth === document.fullscreenEnabled),id+' full screen only');
+      if (id==='situation') {
+        await p.keyboard.press('l'); await frame();
+        ok(await p.$eval('#legend-dlg', el=>el.open && el.textContent.includes('Tight spacing') &&
+          el.textContent.includes('West–east section')), 'legend explains contours and the profile');
+        await shot('legend');
+        await p.keyboard.press('Escape');
+        await p.mouse.move(850,265); await p.mouse.wheel({deltaY:-600});
+        await p.waitForFunction(()=>!fg.state().follow);
+        const zoomed = await p.evaluate(()=>fg.state().cam);
+        await p.mouse.down(); await p.mouse.move(930,300,{steps:6}); await p.mouse.up(); await frame();
+        const moved = await p.evaluate(()=>fg.state().cam);
+        ok(zoomed.zoom>cam.zoom && moved.x!==zoomed.x && (await read()).endsWith(' '+height(
+          moved.x+(930-640)/moved.zoom,moved.y-(300-350)/moved.zoom)), 'profile tracks pan and zoom');
+        await p.keyboard.press('f'); await frame();
+        ok(await p.evaluate(z=>fg.state().follow && fg.state().cam.zoom===z,cam.zoom), 'F restores the fit');
+        if (await p.evaluate(()=>document.fullscreenEnabled)) {
+          for (const full of [true,false]) {
+            await p.click('#fullscreen-btn');
+            await p.waitForFunction(on=>!!document.fullscreenElement===on,{timeout:4000},full);
+            ok(await p.evaluate(()=>fg.state().clear.l>0 && !document.body.classList.contains('immersive')),
+              'account stays visible with fullscreen '+full);
+          }
+        }
+      }
       await p.click('#play'); await p.click('#info-btn'); await frame();
       ok(await p.evaluate(()=>fg.state().playing && !!document.querySelector('#top.open')),id+' drawer while playing');
     }
+    await p.goto(base+'?study=a#cowpens@07:30,warp,immersive');
+    await p.waitForFunction(()=>window.fg && document.querySelector('.guide em')?.textContent);
+    ok(await p.evaluate(()=>fg.state().t===7.5*3600 && fg.state().clear.l>0 && !fg.three().built && !document.body.classList.contains('immersive')),
+      'old immersive link leaves the study flat with its margin');
   } finally { await browser.close(); }
 })().catch(e=>{console.log('FAIL',e);process.exitCode=1;});

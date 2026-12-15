@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits · Field Glass</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing:border-box; }
+  body {
+    --navy:#102d50; --gold:#ffd37a; --ink:#1e2a38; --paper:#f5efdf; --link:#22516b;
+    --rule:color-mix(in srgb,var(--ink) 28%,transparent);
+    margin:0; display:grid; grid-template-columns:clamp(270px,24vw,390px) 1fr;
+    color:var(--ink); background:var(--paper); font:18px/1.55 Georgia,serif;
+  }
+  a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  aside {
+    position:sticky; top:0; height:100vh; overflow:auto; display:flex; flex-direction:column;
+    padding:5vh 3vw; background:var(--navy); color:var(--paper); border-right:5px solid #ffd37a55;
+  }
+  .brand { display:flex; gap:14px; align-items:center; font:600 16px Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em; }
+  nav { margin:8vh 0 32px; }
+  aside a { display:flex; align-items:center; min-height:48px; text-decoration:none; color:inherit; }
+  nav a { border-bottom:1px solid #ffd37a50; padding:8px 0; }
+  aside a:hover, aside a:focus-visible, #back { color:var(--gold); text-decoration:underline; text-underline-offset:5px; }
+  #back { margin-top:auto; }
+  main { width:min(820px,86%); margin:0 auto; padding:5vh 0 10vh; min-width:0; overflow-wrap:anywhere; }
+  header { display:flex; align-items:center; justify-content:space-between; border-block:4px double var(--ink); }
+  header canvas { width:145px; height:145px; margin:6px -14px 0 0; }
+  h1,h2,h3 { font-weight:400; line-height:1.12; margin:0; }
+  h1 { font-size:clamp(60px,6vw,96px); letter-spacing:-.05em; }
+  h2 { font-size:36px; letter-spacing:-.03em; margin-bottom:18px; }
+  h3 { font-size:23px; font-style:italic; margin:28px 0 12px; }
+  p { margin:12px 0; }
+  section { padding:34px 0; border-bottom:1px solid var(--ink); }
+  .byline { font-size:26px; margin:0 0 6px; }
+  .dedication { font-style:italic; margin:0 0 28px; }
+  dl { display:grid; grid-template-columns:28% 1fr; gap:10px 20px; margin:0; }
+  dt { font-weight:bold; }
+  dd { margin:0; }
+  details { border-bottom:1px solid var(--rule); }
+  summary { cursor:pointer; padding:10px 0; color:var(--link); }
+  summary:hover, details[open] > summary { text-decoration:underline; text-underline-offset:4px; }
+  details > ol { margin:0 0 20px; }
+  li + li { margin-top:10px; }
+  .records { list-style:none; padding:0; margin:0 0 20px; }
+  .records li { display:grid; grid-template-columns:1fr auto; gap:3px 20px; padding:12px 0; border-top:1px solid var(--rule); margin:0; }
+  .records small { grid-column:1; font-size:16px; }
+  .records .terms { grid-area:1/2; font:16px/1.65 Arial,sans-serif; }
+  #music .records li > :first-child { font-size:20px; }
+  @media(max-width:900px) {
+    body { display:block; }
+    aside { position:static; height:auto; padding:20px 7%; }
+    nav { display:flex; flex-wrap:wrap; gap:0 20px; margin:12px 0; }
+    dl,.records li { display:block; }
+    dd { margin-bottom:10px; }
+    .records small,.records .terms { display:block; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="../favicon.svg" width="40" height="40" alt="">Field Glass</div>
+  <nav aria-label="Credits">
+    <a href="#project">The project</a>
+    <a href="#music">Music</a>
+    <a href="#sound">Sound recordings</a>
+    <a href="#maps">Maps and terrain</a>
+    <a href="#sources">Battle sources</a>
+    <a href="#licences">Type and software</a>
+  </nav>
+  <a id="back" href="../">← All battles</a>
+</aside>
+<main>
+  <header id="project"><h1>Credits</h1></header>
+  <section>
+    <p class="byline">Created by Dave Vause</p>
+    <p class="dedication">Dedicated to his father, James E. Vause Jr., and his grandfather, James E. Vause Sr.</p>
+    <dl>
+      <dt>Historical accounts</dt>
+      <dd>Each replay follows the written record. The <a href="#sources">sources for each battle</a> include eyewitness accounts, official histories and maps.</dd>
+      <dt>Narration</dt>
+      <dd>ElevenLabs generated the four voices that read the accounts. The Revolution and the War of 1812 share a narrator.</dd>
+      <dt>Original sound</dt>
+      <dd>Dave Vause made the parley drum beat in Logic Pro.</dd>
+      <dt>Development</dt>
+      <dd>Dave Vause with assistance from Claude and Codex. See the <a href="https://github.com/vauseware/field-glass/graphs/contributors">project contributors</a>.</dd>
+    </dl>
+  </section>
+  <section id="music">
+    <h2>Music</h2>
+    <p>Each war opens with its own march. The orchestral recordings come from Musopen’s 2012 sessions.</p>
+    <div id="pieces"></div>
+  </section>
+  <section id="sound">
+    <h2>Sound recordings</h2>
+    <p>The sound library uses excerpts from field recordings and films. Clips are trimmed and adjusted for volume. Some recordings stand in for sounds from an earlier period.</p>
+    <p>“Musket Fire” — Sound recording courtesy of the National Park Service.</p>
+    <div id="recordings"></div>
+  </section>
+  <section id="maps">
+    <h2>Maps and terrain</h2>
+    <h3>Period maps</h3>
+    <p>The Library of Congress holds the maps that informed the five designs. See the plans of
+      <a href="https://www.loc.gov/resource/g3902g.ar151600/">Guilford Courthouse</a>,
+      <a href="https://www.loc.gov/resource/g4014n.ct007413/">New Orleans</a> and
+      <a href="https://www.loc.gov/resource/g3824g.cw0325000a/">Gettysburg</a>, the
+      <a href="https://www.loc.gov/resource/g5831s.ct011982/">trench sheets</a> and the Twelfth Army Group’s
+      <a href="https://www.loc.gov/resource/g5701s.ict21068/">situation map of 12 August 1944</a>.</p>
+    <h3>Elevation</h3>
+    <p>United States terrain comes from the U.S. Geological Survey’s <a href="https://www.usgs.gov/3d-elevation-program">3D Elevation Program</a> (USGS 3DEP, public domain).</p>
+    <p>Other terrain comes from <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a> via AWS Open Data.
+      Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    <h3>Roads, landmarks and front lines</h3>
+    <ul>
+      <li>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence 1.0</a>.</li>
+      <li>National Park Service maps, markers and tour stops.</li>
+      <li>National Library of Scotland, <a href="https://maps.nls.uk/ww1/trenches/">British First World War Trench Maps</a>, sheets 57D.SE and 62D.NE (1916), CC BY.</li>
+      <li>Land Information Ontario, <a href="https://geohub.lio.gov.on.ca/">Lot Fabric Improved</a>. Contains information licensed under the Open Government Licence – Ontario.</li>
+    </ul>
+  </section>
+  <section id="sources">
+    <h2>Battle sources</h2>
+    <p>Choose a battle to read the references behind its map and account.</p>
+    <div id="battles"></div>
+  </section>
+  <section id="licences">
+    <h2>Type and software</h2>
+    <p><a href="https://fonts.google.com/">Google Fonts</a> supplies Archivo Narrow, Cardo, Courier Prime, Crimson Pro, IM Fell DW Pica, IM Fell English, IM Fell English SC, Old Standard TT, Oswald, Playfair Display SC and Stardos Stencil under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+    <p>The tilted view uses <a href="https://threejs.org/">three.js</a> r171, © 2010–2024 three.js authors, under the <a href="https://github.com/vauseware/field-glass/blob/main/vendor/three/LICENSE">MIT licence</a>.</p>
+    <p>Field Glass © 2026 Dave Vause. The code and original text and images carry the <a href="https://github.com/vauseware/field-glass/blob/main/LICENSE">MIT licence</a>. The name and icon are Dave Vause’s trademarks.
+      See the full <a href="https://github.com/vauseware/field-glass/blob/main/THIRD_PARTY.md">third-party notices</a>.</p>
+  </section>
+</main>
+<script type="module" src="credits.js"></script>
+</body>
+</html>

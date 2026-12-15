@@ -30,6 +30,12 @@ export function fmtTime(t) {
   return day == null ? clock : `${day} ${MONTHS[month]}, ${clock}`;
 }
 
+// A deploy can move a chapter or rename it. Prefer the same title, then the chapter at the old time.
+export function resumeTime(b, saved) {
+  const matches = b.events.filter(e => e.title === saved.title);
+  return (matches.length === 1 ? matches[0] : eventAt(b, saved.t))?.t ?? b.startT;
+}
+
 export function hash(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);

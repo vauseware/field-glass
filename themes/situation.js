@@ -7,14 +7,6 @@ export function prepareSheet(ui, lead) {
   ui.lapse.disabled = true;
   ui.lapse.closest('label').remove();
   ui.threeD.disabled = true;
-  for (const key of ui.keysList.querySelectorAll('kbd')) {
-    if (key.textContent === 'T') {
-      key.parentElement.nextElementSibling.remove();
-      key.parentElement.remove();
-    }
-    if (key.textContent === 'F') key.parentElement.nextElementSibling.textContent = 'Fit the map or keep a manual view';
-  }
-
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
   ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));
   ui.follow.closest('label').querySelector('span').textContent = 'Keep map in view';
@@ -65,13 +57,39 @@ export function pointer(event, seconds) {
   const until = line.marks?.find(s => s > mark.s) ?? line.seconds;
   const left = Math.min(4 - age, until - seconds);
   if (!cue?.unit || cue.at !== mark.at || left <= 0) return null;
-  return { id: cue.unit, opacity: Math.min(1, age * 5, left * 2) };
+  return { id: cue.unit, age, opacity: Math.min(1, age * 5, left * 2) };
 }
-function pencil(g, x, y, alpha) {
-  g.save(); g.globalAlpha = alpha;
-  g.beginPath(); g.ellipse(x, y, 21, 16, -.27, 0, 2 * Math.PI);
-  g.strokeStyle = '#fff4ce'; g.lineWidth = 6; g.stroke();
-  g.strokeStyle = '#333429'; g.lineWidth = 2; g.stroke(); g.restore();
+
+// The voice supplies the clock, so pausing holds the ring in place.
+// Leave the centre clear for the sign and its direction of travel.
+export function narrationRing(g, art, x, y, age = 0, opacity = 1) {
+  const { color, arcs, double } = art.cue, turn = Math.PI * 2;
+  const pulse = .5 + .5 * Math.cos(turn * age / 2.4);
+  const r = arcs ? 22 : 21.5 + 2 * pulse;
+  g.save(); g.translate(x, y); g.lineCap = 'round';
+  const glow = g.createRadialGradient(0, 0, r - 7, 0, 0, r + 8);
+  glow.addColorStop(0, color + '00');
+  glow.addColorStop(.5, color);
+  glow.addColorStop(1, color + '00');
+  g.globalAlpha = opacity * (arcs || double ? .28 : .34 + .22 * pulse);
+  g.fillStyle = glow; g.fillRect(-32, -32, 64, 64);
+  function line(radius, width, start = 0, end = turn) {
+    g.beginPath(); g.arc(0, 0, radius, start, end);
+    g.strokeStyle = art.halo; g.lineWidth = width + 2; g.stroke();
+    g.strokeStyle = color; g.lineWidth = width; g.stroke();
+  }
+  g.globalAlpha = opacity * (arcs ? .65 : .78 + .2 * pulse);
+  line(r, arcs ? 1.3 : 2);
+  if (double) line(r + 3.5, .9);
+  if (arcs) {
+    g.globalAlpha = opacity * .95;
+    const step = turn / arcs;
+    for (let i = 0; i < arcs; i++) {
+      const start = turn * age / 9 + step * i;
+      line(r + 3.5, 2.2, start, start + step * .42);
+    }
+  }
+  g.restore();
 }
 
 // Keep each unit at its recorded point. If signs crowd, show a dot there
@@ -117,15 +135,8 @@ export function plot(g, V, r, selected, event, seconds) {
     signs.push({ u, x, y, color, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
   signs.sort((a, b) => b.rank - a.rank);
-  for (const m of signs) {
-    const { u, x, y, color } = m, p = u.pose;
-    if (!fits(x, y, 26, 19) && m.rank < 4) {
-      g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
-      u.screen = { x, y, w: 6, h: 2, a: 0 };
-      continue;
-    }
-    reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
-    names.push(m);
+  function drawSign({ u, x, y, color }) {
+    const p = u.pose;
     const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => art.mark(ctx, 0, 0, color, u.type, p.state)]);
     print(g, sign, x, y);
     if (p.moving) {
@@ -135,14 +146,50 @@ export function plot(g, V, r, selected, event, seconds) {
       g.restore();
     }
   }
-  if (point) {
-    const m = signs.find(m => m.u.id === point.id);
-    if (m) pencil(g, m.x, m.y, point.opacity);
+  let spoken;
+  for (const m of signs) {
+    const { u, x, y, color } = m, p = u.pose;
+    if (point?.id === u.id) {
+      reserve(x, y, 58, 58);
+      spoken = m;
+      continue;
+    }
+    if (!fits(x, y, 26, 19) && m.rank < 4) {
+      g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
+      u.screen = { x, y, w: 6, h: 2, a: 0 };
+      continue;
+    }
+    reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
+    names.push(m);
+    drawSign(m);
   }
   if (selected?.pose) {
     const p = selected.pose;
     g.beginPath(); g.arc(sx(p.x), sy(p.y), 22, 0, Math.PI * 2);
     g.strokeStyle = art.halo; g.lineWidth = 5; g.stroke(); g.strokeStyle = art.ink; g.lineWidth = 2; g.stroke();
+  }
+  function nameUnit(m) {
+    const { u, x, y, color, rank } = m, lit = m === spoken;
+    const label = lettering(sheet, u.short, art.type, u.pose.state === 'surrender' ? art.ink : color);
+    const w = label.w, h = 18;
+    const d = w / 2 + (lit ? 31 : rank === 4 ? 26 : u.pose.moving ? 21 : 16);
+    const dyName = lit ? 40 : rank === 4 ? 32 : 28;
+    const positions = [[d, 0], [-d, 0], [0, -dyName], [0, dyName]];
+    if (lit) positions.push([d, -12], [d, 12], [-d, -12], [-d, 12]);
+    for (const [dx, dy] of positions) {
+      const X = x + dx, Y = y + dy;
+      if (!fits(X, Y, w, h)) continue;
+      print(g, label, X, Y);
+      reserve(X, Y, w, h);
+      u.tag = [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; break;
+    }
+  }
+  // Draw over nearby dots and give the spoken name first choice of space.
+  if (spoken) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    narrationRing(g, art, spoken.x, spoken.y, still ? 0 : point.age, point.opacity);
+    drawSign(spoken);
+    nameUnit(spoken);
   }
   for (const f of B.features) {
     if ((f.type !== 'airstrike' && f.type !== 'gunfire') || t < f.from || t >= f.until) continue;
@@ -174,16 +221,7 @@ export function plot(g, V, r, selected, event, seconds) {
       reserve(X, y + dy, w, 19); print(g, label, X, y + dy); break;
     }
   }
-  for (const { u, x, y, color, rank } of names) {
-    const label = lettering(sheet, u.short, art.type, u.pose.state === 'surrender' ? art.ink : color);
-    const w = label.w, d = w / 2 + (rank === 4 ? 26 : u.pose.moving ? 21 : 16), dyName = rank === 4 ? 32 : 28;
-    for (const [dx, dy] of [[d, 0], [-d, 0], [0, -dyName], [0, dyName]]) {
-      const X = x + dx, Y = y + dy;
-      if (!fits(X, Y, w, 18)) continue;
-      print(g, label, X, Y); reserve(X, Y, w, 18);
-      u.tag = [X - w / 2, Y - 9, X + w / 2, Y + 9]; break;
-    }
-  }
+  for (const m of names) nameUnit(m);
   // Marginal rules and a scale that stays true through a manual zoom.
   g.restore();
   art.margin(g, V, l, edge, bottom);

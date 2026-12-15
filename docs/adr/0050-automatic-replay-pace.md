@@ -1,4 +1,4 @@
-# ADR-0048 — The replay sets the pace
+# ADR-0050 — The replay sets the pace
 
 **Status:** accepted, 2026-12-14.
 
