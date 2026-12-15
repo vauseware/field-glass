@@ -553,6 +553,10 @@ export function followAim(b, bx, s, W, H, core = bx.core) {
 // so a unit that comes and goes at the edge, or a look-ahead that shortens for a moment, never moves the camera.
 // `state` is the camera's own memory between frames, {} to start; `state.core` is the focus to keep clear (followAim).
 const MARGIN = 0.15, LOOSE = 0.55, SETTLE = 4;
+function withMargin(a) {
+  const m = MARGIN * Math.max(a.x1 - a.x0, a.y1 - a.y0);
+  return { x0: a.x0 - m, y0: a.y0 - m, x1: a.x1 + m, y1: a.y1 + m };
+}
 export function followBox(state, b, t, ahead, dt) {
   const a = actionBox(b, t, ahead), h = state.box;
   if (!a) return null;
@@ -560,11 +564,26 @@ export function followBox(state, b, t, ahead, dt) {
   const w = a.x1 - a.x0, d = a.y1 - a.y0, inside = h && a.x0 >= h.x0 && a.y0 >= h.y0 && a.x1 <= h.x1 && a.y1 <= h.y1;
   state.slack = inside && Math.max(w / (h.x1 - h.x0), d / (h.y1 - h.y0)) < LOOSE ? (state.slack ?? 0) + dt : 0;
   if (!inside || state.slack >= SETTLE) {
-    const m = MARGIN * Math.max(w, d);
-    state.box = { x0: a.x0 - m, y0: a.y0 - m, x1: a.x1 + m, y1: a.y1 + m }; state.slack = 0;
+    state.box = withMargin(a); state.slack = 0;
   }
   return state.box;
 }
+// The flat map holds one frame for the passage. Include nearby movement up to the
+// chapter boundary, before actionBox starts sliding towards the next focus.
+export function chapterBox(b, ev) {
+  if (!ev) return null;
+  const end = b.events[b.events.indexOf(ev) + 1]?.t ?? b.endT;
+  let box = actionBox(b, ev.t, end - ev.t);
+  // A named unit can be well outside the local action. Leave room for its ring.
+  for (const cue of ev.cues ?? []) {
+    if (!cue.unit) continue;
+    const unit = b.units.find(u => u.id === cue.unit);
+    const p = unit && unitAt(unit, cue.t ?? ev.t);
+    if (p) box = grow(box, p.x, p.y, p.x, p.y);
+  }
+  return box && withMargin(box);
+}
+
 // Move the camera toward an aim over dt real seconds, as a critically damped spring: it gathers speed and sheds it, so a
 // new aim never jerks the view. The speed lives in `state` beside the held box. `stiff` is how hard the spring pulls:
 // Follow's SPRING, or more for a move the viewer asked for.

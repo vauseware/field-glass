@@ -3,7 +3,7 @@
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
-import { canvas, stroke, polyPath, dial } from './paint.js';
+import { canvas, stroke, polyPath } from './paint.js';
 
 const pairs = {
   revolution: ['folio','survey'],
@@ -276,7 +276,13 @@ function chapterPanel(ui, showRow) {
   progress.append(ui.chCount, mode);
   const heading = text => Object.assign(document.createElement('h2'), { textContent: text });
   const hint = document.getElementById('hint');
-  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to fit the map and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
+  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to follow the action and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
+  // Details has its own scroll area. Give the result and losses a permanent heading.
+  ui.outcome.remove();
+  ui.outcome = document.createElement('section');
+  ui.outcome.id = 'outcome';
+  ui.outcome.tabIndex = -1;
+  ui.outcome.append(heading('Outcome'), ui.outResult, ui.outBody);
   notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, hint);
   ui.chList.after(notes);
   function view(isList) {
@@ -288,20 +294,17 @@ function chapterPanel(ui, showRow) {
   }
   list.onclick = () => view(true);
   details.onclick = () => view(false);
-  ui.outcome.addEventListener('toggle', () => {
-    if (!ui.outcome.open) return;
+  function showOutcome() {
     view(false);
+    ui.outcome.focus({ preventScroll: true });
     notes.scrollTop = ui.outcome.offsetTop;
-  });
+  }
   document.querySelector('.result').onclick = () => {
     ui.infoBtn.click();
-    view(false);
-    ui.outcome.open = true;
-    ui.outcome.querySelector('summary').focus();
-    notes.scrollTop = ui.outcome.offsetTop;
+    showOutcome();
   };
   view(true);
-  return () => view(true);
+  return outcome => outcome ? showOutcome() : view(true);
 }
 
 function overprint(b,a) {
@@ -409,6 +412,21 @@ export function sheetPalette(war) {
   return designs[chosen[war]];
 }
 
+// Timed weather washes record an interval and a colour, with no condition name.
+function skyIcon(t, b) {
+  const tod = mod(t, 86400);
+  const night = (b.sunriseT != null && tod < b.sunriseT) || (b.sunsetT != null && tod >= b.sunsetT);
+  const weather = b.tints?.some(f => f.from <= t && t < f.until);
+  const label = (night ? 'Night' : 'Day') + (weather ? ', weather overlay active' : '');
+  const light = night
+    ? '<path d="M18 3a13 13 0 1 0 11 17A13 13 0 0 1 18 3Z"/>'
+    : '<circle cx="16" cy="16" r="7"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>';
+  const cloud = '<path class="cloud" d="M11 29a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 1 9Z"/>';
+  return `<svg class="sky" viewBox="0 0 32 32" role="img" aria-label="${label}">
+    <g transform="${weather ? 'scale(.75)' : ''}">${light}</g>${weather ? cloud : ''}
+  </svg>`;
+}
+
 export function sheetFor(war, study) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
   const a={id,...designs[id]};
@@ -438,20 +456,23 @@ export function sheetFor(war, study) {
       this.chapters=chapterPanel(ui,showRow);
     },
     build:(b,T,dpr)=>ground(b,T,dpr,a),
-    fit(b,s,W,H) {
-      const zoom=Math.min(s.r-s.l-56,s.b-s.t-44)/b.extent;
-      return {x:(W-s.r-s.l)/(2*zoom),y:(s.t+s.b-H)/(2*zoom),zoom};
+    zoom(b, s, requested) {
+      const whole = Math.max(1, Math.min(s.r - s.l - 56, s.b - s.t - 44)) / b.extent;
+      return Math.max(whole, Math.min(10 * whole, requested));
+    },
+    fit(b, s, W, H, box) {
+      const scale = box ? Math.min((s.r - s.l - 56) / (box.x1 - box.x0), (s.b - s.t - 44) / (box.y1 - box.y0)) : 0;
+      const zoom = this.zoom(b, s, scale);
+      const x = box ? (box.x0 + box.x1) / 2 : 0, y = box ? (box.y0 + box.y1) / 2 : 0;
+      return { x: x + (W - s.r - s.l) / (2 * zoom), y: y + (s.t + s.b - H) / (2 * zoom), zoom };
     },
     key:b=>key(b,a), time,
     hours(t) {
       const {h,day,month}=clockParts(t);
       return !h && day ? day+' '+MONTHS[month] : time(t);
     },
-    clock(t,b) {
-      const h=mod(t,86400);
-      const night=b.sunriseT!=null && b.sunsetT!=null && (h<b.sunriseT || h>=b.sunsetT);
-      const watch=a.modern ? '' : dial(clockParts(t).h,clockParts(t).m);
-      return [watch+time(t),'<span class="'+(night ? 'night' : '')+'">'+date(t,b)+'</span>'];
+    clock(t, b) {
+      return [`<small>${date(t, b)}</small>${skyIcon(t, b)}<span class="time">${time(t)}</span>`];
     },
     rate(n, playing) {
       // Let the reader catch a changing number during an acceleration.

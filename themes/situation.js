@@ -9,8 +9,8 @@ export function prepareSheet(ui, lead) {
   ui.threeD.disabled = true;
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
   ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));
-  ui.follow.closest('label').querySelector('span').textContent = 'Keep map in view';
-  ui.follow.closest('label').title = 'Fit the map to the window (F)';
+  ui.follow.closest('label').querySelector('span').textContent = 'Follow the action';
+  ui.follow.closest('label').title = 'Follow the action (F)';
   ui.caption.insertAdjacentHTML('afterend', '<button class="panel result">Outcome and losses →</button>');
   ui.bar.querySelector('#play').title = 'Play or pause (Space)';
   ui.infoBtn.title = 'Details, chapters and sources';
