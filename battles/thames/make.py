@@ -353,7 +353,7 @@ CUES = {
                                    cue("face the great swamp", "15:25", "uall", "line"), cue("Colonel Paul's regulars", "15:28", "u27", "column"),
                                    cue("Major Wood's two six-pounders", "15:32", "uwood", "line")],
     "A change of plan": [cue("ordered the mounted regiment", "15:49", "umr1", "column")],
-    "The charge": [cue("the bugles sounded", sound="bugles sounding the advance", take="flintlock/bugle-1.m4a"),
+    "The charge": [cue("the bugles sounded", sound="bugles sounding the advance", take="common/bugle-1.m4a"),
                    cue("took a volley", "16:00:36", "b41", "firing", sound="a distant volley from the 41st's front line", take="common/volley-5.m4a"),
                    cue("and a second", "16:00:43", "b41", "firing", sound="a second volley", take="common/volley-4.m4a"),
                    cue("columns got in motion", "16:00:52", "umr1", "charge"), cue("went through the front line", "16:01:04", "b41", "rout"),

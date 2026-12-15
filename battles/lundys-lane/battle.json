@@ -63947,7 +63947,7 @@
      "unit": "glengarry",
      "state": "firing",
      "sound": "musketry, line against line",
-     "take": "flintlock/volley-5.m4a"
+     "take": "common/volley-5.m4a"
     },
     {
      "at": "went entirely to pieces",
