@@ -14,13 +14,14 @@ const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const STILLS = ['cowpens@07:30', 'kings-mountain@15:20', 'new-orleans@1815-01-08T07:30', 'gettysburg@1863-07-03T15:20', 'somme@07:40', 'omaha-beach@07:30', 'bunker-hill@1775-06-17T01:00'];
 
 (async () => {
+  const animated = await require('./animated.cjs')(base);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'domcontentloaded' });
+    await p.goto('about:blank'); await p.goto(animated(hash), { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready);
   };

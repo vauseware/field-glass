@@ -10,7 +10,8 @@ unit the voice is describing. In *Caught on the road*, it lifts before Corporal 
 name. The record gives his regiment and the day of his capture. It gives no battery or point
 on the road. The aircraft sound has already died away by then.
 
-Immersive puts the margin away. The ground, the signs and the listener stay on the same sheet.
+The margin now shows the [elevation profile](adr/0048-elevation-on-the-sheets.md).
+The comparisons below record the original trial, when Immersive hid the margin.
 The script supplies the close sounds, with a low field sound under the fighting. Music opens and
 closes the account.
 

@@ -11,7 +11,7 @@ A battle link can open a battle at a set moment and state, which is how README i
 - `sl-title`, after `,warp`, holds the chapter title at full opacity, to show its place and its skin's dress.
 - `sl-legend` and `sl-outcome` open the Legend dialog, or the drawer with Outcome open; `,outcome` opens the drawer even with `,play`.
 - `sl-opening` runs the opening shot and holds it at the title: the whole map, no panels, the battle's name over its date. It closes the drawer, and needs no `,warp`.
-- `sl-immersive` opens in immersive mode, with the 3D view built and fully tilted from the first frame, unless **3D in immersive mode** is off or there is no WebGL. With `,bench` after it, the bench times the tilted view's frame (ADR-0037's frame-time check). `shot.sh` cannot capture the 3D view (ADR-0028): take tilted stills in a journey.
+- `sl-immersive` applies only to the animated player (for example `?theme=revolution#cowpens@07:30,warp,immersive`). Sheets ignore this flag and keep the requested time and other flags. The animated player opens in immersive mode, with the 3D view built and fully tilted from the first frame, unless **3D in immersive mode** is off or there is no WebGL. With `,bench` after it, the bench times the tilted view's frame (ADR-0037's frame-time check). `shot.sh` cannot capture the 3D view (ADR-0028): take tilted stills in a journey.
 - `sl-war` opens a war's start screen with `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1` or `#ww2`, with an optional `?plan=<battle id>` to fix that war's random backdrop. `?theme=<skin id>` overrides a battle's skin. Add `,warp` (`#ww2,warp`) to keep a fresh profile's first-visit dedication off the frame.
 
 ## How to get to it (user POV)

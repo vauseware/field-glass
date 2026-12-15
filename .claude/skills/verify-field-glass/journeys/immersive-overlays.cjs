@@ -13,6 +13,7 @@ const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 }, SMALL = { 
 const SKINS = ['cowpens@07:31', 'new-orleans@1815-01-08T07:31', 'first-manassas@10:16', 'somme@1916-07-01T07:31', 'kasserine@1943-02-19T07:31'];
 
 (async () => {
+  const animated = await require('./animated.cjs')(base);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} });
@@ -20,7 +21,7 @@ const SKINS = ['cowpens@07:31', 'new-orleans@1815-01-08T07:31', 'first-manassas@
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
   const shot = n => p.screenshot({ path: `${dir}/overlays-${n}.png` });
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'domcontentloaded' });
+    await p.goto('about:blank'); await p.goto(animated(hash), { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready);
   };

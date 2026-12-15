@@ -25,12 +25,18 @@ The links below show the five designs in play.
 | --- | --- | --- |
 | Revolution | [The engraved folio](docs/map-studies/guilford-a.webp) | Short strokes run downhill. Close rows mark steeper slopes. |
 | War of 1812 | [The navigator’s chart](docs/map-studies/queenston-heights-a.webp) | Compass lines give bearings. Dashed trails show past movement. |
-| Civil War | [The relief atlas](docs/map-studies/gettysburg-b.webp) | Move the pointer to see a west–east section through the ground. The height is exaggerated. |
+| Civil War | [The relief atlas](docs/map-studies/gettysburg-b.webp) | Read the ridges in gold and the lower ground in green. |
 | First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
 | Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
 Change speed beside the clock. Drag or zoom to explore. Press F to fit the map again.
-Settings includes time-lapse. Press I to expand the flat map. The clock and speed stay visible.
+Full screen keeps the account and controls beside the map. Settings includes time-lapse.
+
+Move the pointer over any map to see the **elevation profile** below the account.
+It follows a line from the west edge to the east edge through the pointer, even when
+you zoom in. The dot marks the height in metres. Leave the map to return to its centre.
+The profile exaggerates height and uses the modern terrain grid. Close Chapters to see it
+in windows taller than 650 pixels. Press L for the map key and reading tips. See [ADR-0048](docs/adr/0048-elevation-on-the-sheets.md).
 
 ![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
@@ -53,6 +59,8 @@ Put `?study=a` or `?study=b` before the hash to play either one, for example
 
 An explicit `?theme=` takes precedence over the map selection. For example,
 `?theme=revolution#cowpens` opens the animated player shown below, including its tilted view.
+Only that player has Immersive mode. The flat maps ignore the `,immersive` flag in older links
+and still open at the requested time.
 
 ![Cowpens, the main line engaged](docs/screenshots/cowpens-main-line.jpg)
 ![Kings Mountain, the columns close round the ridge](docs/screenshots/kings-mountain-noose.jpg)
@@ -309,7 +317,7 @@ blue and the last red. The start screen draws the war's backdrop from the same g
 
 `,bench` on a link measures the cost of a frame; `bash tools/bench.sh 'guilford@14:02,play,warp'` runs it in headless
 Chrome and prints milliseconds per frame and the time the layer took to build. `,immersive` before it
-(`'gettysburg@1863-07-03T15:20,warp,immersive'`) opens the battle in immersive mode, already tilted, and the bench then
+(`'?theme=civil-war#gettysburg@1863-07-03T15:20,warp,immersive'`) opens the battle in immersive mode, already tilted, and the bench then
 measures the tilted view's frame, its WebGL work included.
 
 **Follow action** (on by default, key `f`, on the clock card) frames the chapter's focus and every unit near it that moves or fights

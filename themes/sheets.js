@@ -174,12 +174,10 @@ function ornament(a) {
     [1,-1].map(n=>'<g transform="scale('+n+' 1)"><path d="'+details[a.id]+'"/><path d="M-60 0H-178M-78 3H-165" opacity=".68"/><path fill="currentColor" d="M-53 0l-4-2-4 2 4 2Z"/></g>').join('')+'</svg>';
 }
 
-function vignette(a) {
-  const c=canvas(160,160), g=c.getContext('2d');
-  c.className='detail'; c.setAttribute('aria-hidden','true');
-  g.scale(2.5,2.5); g.translate(32,32);
-  const line=(pts,w=1)=>stroke(g,pts,a.accent,w);
-  g.strokeStyle=a.accent;
+function vignette(g,a) {
+  g.translate(32,14); g.scale(.42,.42);
+  const line=(pts,w=1)=>stroke(g,pts,a.ink,w);
+  g.strokeStyle=a.ink;
   g.beginPath(); g.arc(0,0,31,0,2*Math.PI); g.stroke(); g.clip();
   if (a.id==='folio') {
     for(let i=0;i<48;i++) {
@@ -197,16 +195,15 @@ function vignette(a) {
     }
   } else if(a.id==='sketch') {
     for(const path of [[[-35,-13],[4,3],[17,5],[32,19]],[[-10,38],[4,3],[19,-34]]]) {
-      line(path,4);stroke(g,path,a.rail,2);
+      line(path,4);stroke(g,path,a.paper,2);
     }
   } else {
     for(let i=-24;i<27;i+=12) {
       line([[i,-32],[i,32]],.6); line([[-32,i],[32,i]],.6);
     }
     const path=[[-27,-20],[-5,-8],[-11,6],[10,12],[18,31]];
-    line(path,3); stroke(g,path,a.accent,7,1,[2,5]);
+    line(path,3); stroke(g,path,a.ink,7,1,[2,5]);
   }
-  return c;
 }
 
 function profile(container, a) {
@@ -268,7 +265,9 @@ function chapterPanel(ui, showRow) {
   ui.chCount.before(menu, progress);
   progress.append(ui.chCount, mode);
   const heading = text => Object.assign(document.createElement('h2'), { textContent: text });
-  notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, document.getElementById('hint'));
+  const hint = document.getElementById('hint');
+  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to fit the map and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
+  notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, hint);
   ui.chList.after(notes);
   function view(isList) {
     list.setAttribute('aria-pressed', isList);
@@ -304,7 +303,7 @@ function overprint(b,a) {
   sides.forEach((side,i) => { side.color=side.light=colors[i]; });
 }
 
-function setup(ui,b,a,variant) {
+function setup(ui,b,a) {
   const body = document.body;
   body.dataset.study = a.id;
   if (a.pale) body.classList.add('light-sheet');
@@ -324,18 +323,10 @@ function setup(ui,b,a,variant) {
   info.className='panel sides';
   const guide = document.createElement('aside');
   guide.className='guide';
-  guide.setAttribute('aria-label','Reading the map');
+  guide.setAttribute('aria-label','West–east elevation profile');
+  guide.title='Move over the map to see the ground from west to east. Heights are exaggerated.';
+  a.profile=profile(guide,a);
   info.append(guide);
-  if (variant==='b') {
-    guide.title='Move over the map to sample a west–east section through the pointer. Elevations from the terrain grid, vertically exaggerated.';
-    a.profile=profile(guide,a);
-  } else {
-    const h = document.createElement('b');
-    h.textContent='Reading the map';
-    const works = b.features.some(f => f.type === 'trench' || f.type === 'works');
-    guide.append(vignette(a), h, a.id === 'trench' && !works ?
-      'Read the local grid from the centre. Each square spans the same distance.' : a.lesson);
-  }
   const group = document.createElement('div');
   group.className='army-key';
   const sides=Object.entries(b.sides);
@@ -391,7 +382,12 @@ function key(b,a) {
   },'Cave mouth · crossed when sealed']);
   if (a.contour) rows.push([g => {for(const y of [5,12,19]) stroke(g,[[6,y],[25,y+5],[58,y]],a.line,1.5);},'Contours every '+a.iv+' m']);
   if (a.grid) rows.push([g => {for(const x of [12,32,52]) stroke(g,[[x,0],[x,28]],a.gridInk,1.5);},'Local grid · '+a.grid+' m squares']);
-  if (a.profile) rows.push([g => stroke(g,[[2,24],[24,5],[35,19],[58,12]],a.ink,2),'West–east section · move over the map to sample the terrain grid. Height exaggerated.']);
+  if (a.lesson) {
+    const gridOnly = a.id === 'trench' && !features.has('trench') && !features.has('works');
+    rows.push([g => vignette(g,a), gridOnly ?
+      'Read the local grid from the centre. Each square spans the same distance.' : a.lesson]);
+  }
+  rows.push([g => stroke(g,[[2,24],[24,5],[35,19],[58,12]],a.ink,2),'West–east section · move over the map to sample the terrain grid. Height exaggerated.']);
   return rows;
 }
 
@@ -405,7 +401,6 @@ export function sheetPalette(war) {
 
 export function sheetFor(war, study) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
-  const variant = pairs[war][0] === id ? 'a' : 'b';
   const a={id,...designs[id]};
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
   a.white=a.pale ? '#2b211b' : '#fff7e7';
@@ -429,7 +424,7 @@ export function sheetFor(war, study) {
     overprint:b=>overprint(b,a),
     prepare(ui,b,showRow) {
       this.overprint(b);
-      output=setup(ui,b,a,variant);
+      output=setup(ui,b,a);
       this.chapters=chapterPanel(ui,showRow);
     },
     build:(b,T,dpr)=>ground(b,T,dpr,a),

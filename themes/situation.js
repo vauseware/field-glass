@@ -5,10 +5,6 @@ import { canvas, stroke, clamp } from './paint.js';
 export function prepareSheet(ui, lead) {
   ui.settings.querySelector('h2').after(ui.speedBox, ui.clockBox.querySelector('.switches'));
   ui.threeD.disabled = true;
-  for (const key of ui.keysList.querySelectorAll('kbd')) {
-    if (key.textContent === 'F') key.parentElement.nextElementSibling.textContent = 'Fit the map or keep a manual view';
-  }
-
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
   ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));
   ui.follow.closest('label').querySelector('span').textContent = 'Keep map in view';
