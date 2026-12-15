@@ -321,7 +321,7 @@ function setup(ui,b,a) {
   body.dataset.study = a.id;
   if (a.pale) body.classList.add('light-sheet');
   if (a.modern) body.classList.add('modern-sheet');
-  for (const [name, color] of Object.entries({navy:a.rail, gold:a.accent, white:a.white})) body.style.setProperty('--'+name,color);
+  for (const [name, color] of Object.entries({navy:a.rail, gold:a.accent, white:a.white, 'map-ink':a.ink, 'map-halo':a.halo})) body.style.setProperty('--'+name,color);
   prepareSheet(ui, b.place);
   ui.opening.dataset.edition = a.name;
   ui.infoBtn.textContent='Chapters';
@@ -467,6 +467,12 @@ export function sheetFor(war, study) {
       return { x: x + (W - s.r - s.l) / (2 * zoom), y: y + (s.t + s.b - H) / (2 * zoom), zoom };
     },
     key:b=>key(b,a), time,
+    cardMark(canvas, color, type, state) {
+      const g = canvas.getContext('2d');
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, 36, 28);
+      a.mark(g, 18, 14, color, type, state);
+    },
     hours(t) {
       const {h,day,month}=clockParts(t);
       return !h && day ? day+' '+MONTHS[month] : time(t);

@@ -6,7 +6,8 @@
 // A flat sheet fits a chapter box or the whole map with fit(b, safe, W, H, box?), bounds the scale with
 // zoom(b, safe, requested) and substitutes plot(ctx, V, rect, selected, event, seconds)
 // for the moving scene. prepare(ui, b) sets up its controls, rate(n) shows the current speed,
-// key(b) supplies [draw, text] legend rows and briefing requests the scripted mix. A sheet has no tilted view.
+// key(b) supplies [draw, text] legend rows, cardMark(canvas, color, type, state) paints the selected unit's sign
+// and briefing requests the scripted mix. A sheet has no tilted view.
 // A skin: { id, fonts (stylesheet URL), faces (canvas fonts to load first), kicker, paper (legend ground), night ([r, g, b]
 // multiplied over the map at full dark), ring ([halo, line, glow] round the unit on the card and in its off-screen arrow: two
 // colours, and the blur in px of the line colour's glow at the top of its slow pulse; docs/adr/0032-story-links-ring-the-unit.md),

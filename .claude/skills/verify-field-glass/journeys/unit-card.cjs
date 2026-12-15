@@ -21,6 +21,7 @@ const BUSY = [ // battle, the unit to open, and a name for the shot
 ];
 
 (async () => {
+  const animated = await require('./animated.cjs')(base); // glass and the tilted view belong to the animated player
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} });
@@ -28,7 +29,7 @@ const BUSY = [ // battle, the unit to open, and a name for the shot
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]); // headless Chrome asks for reduced motion unless told otherwise
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    await p.goto('about:blank'); await p.goto(animated(hash), { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(10); await settle();
   };

@@ -15,7 +15,9 @@ const ui = { play: $('#play'), speed: $('#speed'), scrub: $('#scrub'), clock: $(
   hover: $('#hover'), sources: $('#sources'), srcBtn: $('#src-btn'), srcList: $('#src-list'), lapse: $('#lapse'),
   marks: $('#marks'), splash: $('#splash'), home: $('#home'), legendDlg: $('#legend-dlg'), legendList: $('#legend-list'),
   outcome: $('#outcome'), outResult: $('#out-result'), outBody: $('#out-body'),
-  card: $('#card'), cardSwatch: $('#card-swatch'), cardName: $('#card-name'), cardCmd: $('#card-cmd'), cardKind: $('#card-kind'), cardLive: $('#card-live'), cardClose: $('#card-close'),
+  card: $('#card'), cardSwatch: $('#card-swatch'), cardTitle: $('#card-title'), cardKind: $('#card-kind'), cardClose: $('#card-close'),
+  cardDetails: $('#card-details'), cardName: $('#card-name'), cardCmd: $('#card-cmd'), cardCmdLabel: $('#card-cmd-label'), cardSide: $('#card-side'),
+  cardStrength: $('#card-strength'), cardState: $('#card-state'),
   fx: $('#fx'), fonts: $('#theme-fonts'), kicker: $('#kicker'), hours: $('#hours'), loading: $('#loading'),
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'), chTitle: $('#chapter-title'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
@@ -36,7 +38,7 @@ let W = 0, H = 0, DPR = 1, last = performance.now();
 let airClock = 0; // real seconds of play, which fly the aircraft of an air strike
 const smoke = [], pops = [], placed = []; // placed: label boxes drawn this frame, so labels avoid each other
 let popN = 0; // live muzzle flashes are pops[0..popN); the objects past it are kept for reuse
-let mouse = null, selected = null, cardAt = null, cardLive = '', cardSwap = 0; // cardAt: the card's eased screen position
+let mouse = null, selected = null, cardAt = null, cardSwap = 0; // cardAt: the card's eased screen position
 let opening = null; // the opening shot while it runs, { e, wide, target, beats, hold, cover }
 let snd = null; // the battle's sound (sound.js), silent until the first Play
 let mus = null, over = Infinity, calm = calmer(); // the battle's music, the battle time the aftermath begins (music.js aftermathAt), and the hold on its battle piece
@@ -1196,27 +1198,45 @@ function updateHud(dt) {
     ui.hover.style.top = `${above ? mouse[1] - 16 : Math.min(mouse[1] + 20, H - 160)}px`;
     ui.hover.style.translate = above ? '0 -100%' : '';
   }
-  if (best) ui.hover.innerHTML = `<b>${best.name}</b><br>${best.commander ? best.commander + '<br>' : ''}${B.sides[best.side].name} · ${best.type.replace('_', ' ')}<br>${liveText(best)}`;
+  if (best) ui.hover.innerHTML = `<b>${best.name}</b><br>${best.commander ? best.commander + '<br>' : ''}${B.sides[best.side].name} · ${best.type.replace('_', ' ')}<br>${strengthText(best)} · ${STATE_TEXT[best.pose.state] ?? ''}`;
   placeCard(dt);
 }
 
 // ---------- unit card ----------
 
 const NOUN = { armor: ['vehicle', 'vehicles'], ship: ['ship', 'ships'] }; // what a unit's strength counts, by type: men unless named here
-const liveText = u => {
-  if (!u.pose) return '';
-  const n = Math.round(u.pose.strength), [one, many] = NOUN[u.type] ?? ['man', 'men'];
-  return `${n} ${n === 1 ? one : many} · ${STATE_TEXT[u.pose.state] ?? ''}`;
+const count = new Intl.NumberFormat('en-US');
+const strengthText = (u, n = Math.round(u.pose.strength)) => {
+  const [one, many] = NOUN[u.type] ?? ['man', 'men'];
+  return `${count.format(n)} ${n === 1 ? one : many}`;
 };
-let cardSize = [0, 0], cardSide = 0;
+let cardSide = 0, cardStrength, cardState;
+function updateCard(u) {
+  if (!u.pose) return;
+  const n = Math.round(u.pose.strength);
+  if (cardStrength !== n) {
+    cardStrength = n;
+    ui.cardStrength.textContent = strengthText(u, n);
+  }
+  if (cardState !== u.pose.state) {
+    cardState = u.pose.state;
+    ui.cardState.textContent = STATE_TEXT[cardState] ?? '';
+    skin.cardMark?.(ui.cardSwatch, B.sides[u.side].color, u.type, cardState);
+  }
+}
 function fillCard(u) {
   const side = B.sides[u.side];
-  ui.cardSwatch.style.background = u.type === 'militia' || u.type === 'riflemen' ? side.light ?? side.color : side.color;
+  if (!skin.cardMark) ui.cardSwatch.style.background = u.type === 'militia' || u.type === 'riflemen' ? side.light ?? side.color : side.color;
+  ui.cardTitle.textContent = u.short || u.name;
+  ui.cardKind.textContent = u.type.replace('_', ' ');
   ui.cardName.textContent = u.name;
-  ui.cardCmd.textContent = u.commander ?? ''; ui.cardCmd.hidden = !u.commander;
-  ui.cardKind.textContent = `${side.name} · ${u.type.replace('_', ' ')}`;
-  ui.cardLive.textContent = cardLive = liveText(u);
-  cardSize = [ui.card.offsetWidth, ui.card.offsetHeight];
+  ui.cardName.hidden = ui.cardTitle.textContent === u.name;
+  ui.cardCmd.textContent = u.commander ?? '';
+  ui.cardCmd.hidden = ui.cardCmdLabel.hidden = !u.commander;
+  ui.cardSide.textContent = side.name;
+  ui.cardDetails.scrollTop = 0;
+  cardStrength = cardState = null;
+  updateCard(u);
 }
 // Click a unit to open its card, or hand the card on to another unit: the old details fade and slide out, the new ones in,
 // while the card glides across to its new unit. A card a name in the story opened (`linked`) also closes when the
@@ -1228,6 +1248,7 @@ function select(u, link = false) {
   const was = selected;
   selected = u; clearTimeout(cardSwap);
   ui.card.classList.toggle('show', !!u);
+  ui.card.inert = !u;
   if (!u) return;
   if (!was) { ui.card.classList.remove('swap'); fillCard(u); cardAt = null; return; }
   ui.card.classList.add('swap');
@@ -1279,8 +1300,8 @@ function placeCard(dt) {
   if (!u.pose) return select(null); // gone from the field
   const s = seenBody(u);
   if (!s) return;
-  if (!ui.card.classList.contains('swap')) { const live = liveText(u); if (live !== cardLive) ui.cardLive.textContent = cardLive = live; }
-  cardSize = [ui.card.offsetWidth, ui.card.offsetHeight]; // as laid out now: the faces load late, and a long name wraps
+  if (!ui.card.classList.contains('swap')) updateCard(u);
+  const cardSize = [ui.card.offsetWidth, ui.card.offsetHeight]; // as laid out now: the faces load late, and a long name wraps
   // Its room is the window above the bar; the panels in it (the drawer, the clock, the caption, immersive mode's way
   // out) are kept off as the dearest thing to cover, dearer than the unit, so the card may sit anywhere the map shows,
   // such as under the clock, and not only in the one rect the camera frames into.
