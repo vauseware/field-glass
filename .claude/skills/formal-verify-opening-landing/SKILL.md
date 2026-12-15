@@ -1,13 +1,15 @@
 ---
 name: formal-verify-opening-landing
-description: Formally check that Field Glass's opening shot lands on the frame the first playing Follow step will use (ADR-0009). Under /poteto-mode, run this when Prove It Works or a Feature/Bug-fix touches the opening/Follow/lapse path. Use when a change touches startOpening, updateCamera, step (including its narration hold), advance, eventAt, activity, actionBox, followBox, lookAhead, lapse defaults, battle start times/chapters, or when claiming the opening no longer jumps after the title.
+description: Formally check that Field Glass's opening shot lands on the frame the first playing Follow step will use (ADR-0009). It is part of the verify step of any feature or bug fix on the opening, Follow or time-lapse path, beside the verify-field-glass journeys. Use when a change touches startOpening, updateCamera, step (including its narration hold), advance, eventAt, activity, actionBox, followBox, lookAhead, lapse defaults, battle start times/chapters, or when claiming the opening no longer jumps after the title.
 ---
 
 # Formal verify: opening lands where play Follows
 
-## Under poteto
+## When to run
 
-Poteto does not replace this check with a journey. If the change can move the opening target or first-play `lapsing`, `/poteto-mode` should run `node tools/formal/opening-landing.mjs` as part of verify (alongside **verify-field-glass** journeys when the UI also changed). Findings stay findings until product code is fixed on purpose.
+Run it when a change touches any row of Coverage below, when a battle's start time or first chapters change, or when you are about to claim the opening no longer jumps. Also run it after editing the check itself.
+
+It is part of verifying such a change, and no journey replaces it. `opening.cjs` in **verify-field-glass** shows the opening shot on the battles it is given. This check compares, on every battle, the box the opening settles on with the box the first playing step frames. When the change also alters what the viewer sees, run the verify-field-glass journeys as well. Never change the check to clear a finding: it stands until the product code is fixed.
 
 ## Property
 
@@ -32,10 +34,6 @@ A Node property check over every battle in `battles/index.json`, DOM-free. Both 
 **Out of scope:** panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way, and when audio starts or ends.
 
 **Sync commit:** `ebaa31e` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm `startOpening` and `step` still make the calls the check makes.
-
-## When to run
-
-A change touches any coverage row, or you are about to claim the opening no longer jumps. Also run after editing the check itself.
 
 ## Command
 

@@ -1,4 +1,5 @@
-// The Claude Code path for battle work. It needs no pstack. Cursor drives battle-pipeline by hand instead.
+// The Claude Code path for several battles at once. It uses no skill, plugin or agent from outside this repo.
+// Codex and other agents have no Workflow tool: they work battle-pipeline one issue per session (battle-start).
 // Each role is a plain general-purpose agent that reads only the Contract and its own section of the skill.
 // Research runs on Opus. Review runs on Fable, so a different model checks the PR from the one that wrote the note.
 // If a run stops part way, resume it with the Workflow tool's resumeFromRunId, the same script and the same args.
