@@ -655,6 +655,11 @@ console.log('sim.js: ok');
     assert.deepEqual(loads(cued, m => !chance(m)), loads(sb, m => !chance(m)), 'and every take of the layers that still follow the map');
     assert.deepEqual(credits(lib, 'ww2', cued).map(m => m.file).sort(), ['blast-1.m4a', 'v-de.m4a'], 'Sources credits what a scripted battle can play, not the silent pools');
   }
+  {
+    const by = { licence: 'CC-BY-4.0', source: 'https://x/r', title: 'R', author: 'A' };
+    const cuts = { common: [], ww2: [{ cue: 'field', file: 'r-1.m4a', ...by, equipment: 'far guns' }, { cue: 'field', file: 'r-2.m4a', ...by, equipment: 'far guns' }, { cue: 'field', file: 'r-3.m4a', ...by, equipment: 'far guns, nearer' }] };
+    assert.deepEqual(credits(cuts, 'ww2', sb).map(m => m.file), ['r-1.m4a', 'r-3.m4a'], 'Sources lists a line once when two takes read the same, and keeps a take that says something else');
+  }
   const quietB = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [{ id: 't', side: 'a', type: 'armor', strength: 5, keys: [{ t: '07:00', x: 0, y: 0 }] }] });
   assert.deepEqual(credits(lib, 'ww2', quietB), [], 'a battle with only CC0 playable takes shows no CC BY credits');
   const made = { ...lib, common: [...lib.common, { cue: 'blast', file: 'blast-own.m4a', licence: 'own', source: '', title: 'Mine', author: 'Dave Vause' },

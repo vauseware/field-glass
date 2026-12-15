@@ -307,8 +307,10 @@ export function audit(lib, battles) {
 // Every take the battle can play that names its maker, for the Sources dialog: each CC BY or CC BY-SA take, and each
 // take a person made for Field Glass (`own`, with an author). The sound studio's own renders, by "Field Glass", need none.
 export const ownMade = m => m.licence === 'own' && !!m.author && m.author !== 'Field Glass';
+// Two takes cut from one recording for one use read the same in Sources, so the second is left out.
 export function credits(lib, era, b, briefing = false) {
-  return playable(lib, era, b, briefing).map(x => x.m).filter(m => /^CC-BY/.test(m.licence) || ownMade(m));
+  const listed = new Set(), line = m => JSON.stringify([m.source, m.title, m.author, m.licence, m.equipment, !!m.standIn]);
+  return playable(lib, era, b, briefing).map(x => x.m).filter(m => (/^CC-BY/.test(m.licence) || ownMade(m)) && !listed.has(line(m)) && listed.add(line(m)));
 }
 
 // ---------- the sparse mix (ADR-0029): pure, so tools/check.mjs can test it ----------
