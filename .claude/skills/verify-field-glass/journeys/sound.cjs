@@ -118,7 +118,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // 3. Tarawa: naval gunfire salvos via fieldglass:cue + Sources credits
   await open('#tarawa@1943-11-20T06:10');
   const tarawaCredits = await srcText();
-  ok(tarawaCredits.some(t => t.includes('juskiddink') && t.includes('CC BY 4.0')), `Tarawa Sources credits shell-burst CC BY takes (${tarawaCredits.length} lines)`);
+  ok(!tarawaCredits.some(t => t.includes('juskiddink')), `Tarawa Sources credits no shell-burst take: its salvos are silent while its sounds are scripted (${tarawaCredits.length} lines)`);
   await p.click('#play');
   await p.waitForFunction(() => fg.sound().log.some(e => e.layer === 'naval' && /^heavy-[12]\.m4a$/.test(e.take)), { timeout: 30000 }).catch(() => {});
   s = await snd();

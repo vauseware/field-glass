@@ -293,8 +293,10 @@ builds that era's library. Later battles add only the cues and extras they lack.
   the bar at 1280x700 gains one icon and no fixed width. Sound starts on at 60% volume. The state is
   stored as `{ on, volume }` in `localStorage` key `fieldglass.sound` inside `try`. Dragging the slider
   to zero mutes; raising it unmutes.
-- **Loading.** The `common` files and the battle's era files load on the first Play, so the start
-  screen and first frame cost nothing new. About 5 MB for the two together.
+- **Loading.** The takes the battle can play load on the first Play, so the start screen and first
+  frame cost nothing new. A battle with scripted sounds loads the takes its cues name and the pools of
+  the layers that still follow the map: 19 takes and 1.8 MB for the median battle on 2026-12-15. It
+  loads no pool of the guns, ships or small arms, which are silent in it.
 - **Credits.** The Sources dialog lists every CC BY sound the battle can play, with title, author and
   link.
 

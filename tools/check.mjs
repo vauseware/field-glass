@@ -645,6 +645,16 @@ console.log('sim.js: ok');
   assert.deepEqual(airPool(lib, 'ww2', 'Ju 87').map(m => m.file), ['ju87.m4a'], 'an aircraft plays its own type');
   assert.deepEqual([airPool(lib, 'ww2', 'Typhoon'), airPool(lib, 'ww2', null)], [[], []], 'an aircraft with no recording of its type, or no type, is silent');
   assert.deepEqual(credits(lib, 'ww2', sb).map(m => m.file).sort(), ['155.m4a', 'blast-1.m4a', 'burst.m4a', 'v-de.m4a'], 'credits lists every playable CC BY take across all layers and leaves unplayed takes (Bf 109) out');
+  // A battle with scripted sounds (ADR-0038) plays no chance event of guns, ships or small arms, so of their takes it
+  // loads and credits only the ones its cues name. The held layers, aircraft and big explosions still follow the map.
+  {
+    const cued = { ...sb, events: [{ cues: [{ take: 'ww2/v-us.m4a' }, { take: 'ww2/v-de.m4a' }] }] };
+    const chance = m => ['gun', 'heavy', 'volley', 'mg'].includes(m.cue), loads = (b, keep) => playable(lib, 'ww2', b).map(x => x.m).filter(keep).map(m => m.file);
+    assert.deepEqual(loads(cued, chance), ['v-us.m4a', 'v-de.m4a'], 'a scripted battle loads the gun, ship and small-arms takes its cues name, and no other');
+    assert.ok(loads(sb, m => !chance(m)).length > 0, 'the battle under test has held layers, aircraft or explosions');
+    assert.deepEqual(loads(cued, m => !chance(m)), loads(sb, m => !chance(m)), 'and every take of the layers that still follow the map');
+    assert.deepEqual(credits(lib, 'ww2', cued).map(m => m.file).sort(), ['blast-1.m4a', 'v-de.m4a'], 'Sources credits what a scripted battle can play, not the silent pools');
+  }
   const quietB = normalizeBattle({ start: '07:00', end: '08:00', sides: { a: {} }, sound: { kit: { a: 'us' } }, units: [{ id: 't', side: 'a', type: 'armor', strength: 5, keys: [{ t: '07:00', x: 0, y: 0 }] }] });
   assert.deepEqual(credits(lib, 'ww2', quietB), [], 'a battle with only CC0 playable takes shows no CC BY credits');
   const made = { ...lib, common: [...lib.common, { cue: 'blast', file: 'blast-own.m4a', licence: 'own', source: '', title: 'Mine', author: 'Dave Vause' },
