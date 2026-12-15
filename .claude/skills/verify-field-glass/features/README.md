@@ -1,10 +1,12 @@
 # Field Glass verification map
 
-This folder is the maintained source for verifying what a Field Glass viewer can see and do. Read this index before you drive the page, then use the matching feature file as the recipe. Canonical skill path for Cursor and Claude Code is `.claude/skills/verify-field-glass/` (not `.cursor/skills/`).
+This folder is the maintained source for verifying what a Field Glass viewer can see and do. Read this index before you drive the page, then use the matching feature file as the recipe. The skill's files live at `.claude/skills/verify-field-glass/` for every agent; `.agents/skills/verify-field-glass` is a link to that folder for Codex.
+
+**Last whole pass:** none recorded. A whole pass of this map (the skill's "Keeping the feature map current") writes its commit here.
 
 ## Baseline preconditions
 
-- Run `bash .claude/skills/verify-field-glass/fg.sh up <dir>` with a new `<dir>` in the session scratchpad.
+- Run `bash .claude/skills/verify-field-glass/fg.sh up <dir>` with a new `<dir>` outside the repo.
 - Require `fg.sh doctor <dir>` to print only `ok` lines, and note the commit it reports.
 - Use the battles listed in `battles/index.json` at that commit. The recipes use `cowpens` (Revolution) and `sidi-bou-zid` (Second World War) because both exist today.
 - Never drive a server this run did not start.

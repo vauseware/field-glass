@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { outside } from './skills-check.mjs';
 
 const PATH = fileURLToPath(new URL('../.claude/workflows/battle-loop.js', import.meta.url));
 
@@ -43,7 +44,7 @@ function answer(role, prompt) {
 
 export async function checkBattleLoop({ trace = false } = {}) {
   const src = readFileSync(PATH, 'utf8');
-  assert.ok(!/poteto|pstack:/i.test(src), 'battle-loop.js names no poteto path or pstack agent');
+  assert.ok(!/poteto|pstack/i.test(src), 'battle-loop.js names no poteto path or pstack agent');
   const { out, calls, logs } = await run(src, [1, 2, 3, 4], answer);
   if (trace) for (const c of calls) console.log(`${c.phase.padEnd(8)} ${c.model.padEnd(5)} ${c.agentType} ${c.isolation ?? '-'}  ${c.label}\n         ${c.prompt.split('\n')[0]}`);
 
@@ -54,6 +55,7 @@ export async function checkBattleLoop({ trace = false } = {}) {
     assert.match(c.prompt, new RegExp(`"Contract" section and the "${c.phase}" section`), `${c.label} reads the Contract and its own section`);
     assert.match(c.prompt, /Do not start agents, subagents or workflows/, `${c.label} may not start nested agents or workflows`);
     assert.ok(!/poteto/i.test(c.prompt), `${c.label} prompt names no poteto skill`);
+    assert.deepEqual(outside(c.prompt, { own: new Set() }), [], `${c.label} prompt names no skill, plugin or command from outside the repo`);
   }
   const by = p => calls.filter(c => c.phase === p).map(c => c.label);
   assert.deepEqual(by('Research'), ['research #1', 'research #2', 'research #3', 'research #4'], 'one research per issue');

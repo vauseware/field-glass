@@ -26,7 +26,7 @@ It loads the real script body as the Workflow tool does: an async function with 
 
 It asserts that Research, Build and Fix run on `opus` and Review on `fable`; that every agent is `general-purpose`;
 that each brief names the Contract and its own section and forbids nested agents and workflows; that no prompt or
-line of the script names poteto; and that a run without issues stops at once. `npm run check` runs the same
+line of the script names a skill, plugin or agent from outside this repo; and that a run without issues stops at once. `npm run check` runs the same
 assertions without the trace.
 
 ## Evidence

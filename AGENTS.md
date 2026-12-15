@@ -64,8 +64,16 @@ sound or images go in `THIRD_PARTY.md` with their licence in the same PR.
 
 ## Skills
 
-The repo's procedures are skill files in `.claude/skills/<name>/SKILL.md`. If your agent does not load skills, read
-the file and follow it. The ones you will need most:
+The repo's procedures are skill files in `.claude/skills/<name>/SKILL.md`. Claude Code loads them from there. Codex
+loads them through the links in `.agents/skills/`. If your agent does not load skills, read the file and follow it.
+
+The skills stand on their own. They use no skill, plugin or agent from outside this repo, so an agent with no plugin
+installed can follow each one to its end. `npm run check` fails a skill that names an outside skill, or one that
+Claude Code and Codex cannot both load (`tools/skills-check.mjs`). A new skill has `name` and `description` in its
+frontmatter, each a plain string on one line, and its link for Codex:
+`ln -s ../../.claude/skills/<name> .agents/skills/<name>`.
+
+The ones you will need most:
 
 | Skill | Use it for |
 |---|---|
@@ -92,13 +100,29 @@ Each battle is one GitHub issue, queued in the pinned issue #53 "Battle queue". 
 labels, the research note, the build steps and the review. Research notes go under `docs/plans/research/`, which git
 ignores.
 
+## Writing
+
+Research notes, verdicts, reviews, PR bodies, the README, the ADRs and code comments share one plain style:
+
+- Short sentences, one idea each, in the active voice. Put the conclusion first.
+- Use the same word for the same thing each time, and the README's names for the parts of the page.
+- Give each claim its evidence: a source tag in a research note, the caption or line in a review, the command and
+  its result in a PR.
+- Say what you did not do and what you could not check.
+- Reread before you post. Cut what carries no fact: openers, praise, a summary of what you just said, and a hedge on
+  a claim you have evidence for.
+
 ## Conventions
 
 - Never commit to `main`. Branch `<type>/<short-desc>` from `main` and open a PR. Do not merge, tag or deploy unless
   Dave asks. Use Conventional Commits (`feat(skins): ...`). CONTRIBUTING.md asks for a DCO sign-off (`git commit -s`).
+- Before the PR, `npm run check` passes, and a change the viewer can see is proven on the real page with
+  `verify-field-glass`. The PR body says why, what changed, how it was verified and what is not done. It says
+  `Closes #<issue>` when it finishes one.
+- After the PR is open, answer each review comment on the same branch, with a fix or a reason. Dave merges it.
 - A UI change gets desktop screenshots in its PR.
 - Specs in `docs/specs/` carry `**Status:**`. On ship, move what is still true into the README or an ADR and delete
   the spec in the same commit. Plans and handoffs stay in `docs/plans/`, which git ignores. ADRs are never edited
   after acceptance; write a new one instead.
 - README screenshots live in `docs/screenshots/`; replace them when the UI they show changes.
-- The README, the ADRs and the code comments are written in short, plain sentences. Match that style.
+- The README, the ADRs and the code comments are written in short, plain sentences. Match that style ("Writing").

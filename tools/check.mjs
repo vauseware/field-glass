@@ -11,6 +11,7 @@ import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, last
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
 import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
+import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { airGround, inZone, ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
 
@@ -1096,5 +1097,41 @@ for (const entry of index) {
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');
 console.log('runtimes (s): ' + index.map(e => `${e.id} ${e.runtime}`).join(', '));
+// skills-check.mjs: the skills name no skill, plugin or agent from outside the repo, and Claude Code and Codex both load them (#346).
+{
+  const own = new Set(['battle-start', 'battle-loop']);
+  const names = (text, markdown = true) => outside(text, { own, scripts: new Set(['audit:narration']), markdown }).length;
+  assert.ok(names('/poteto-mode\nFollow battle-pipeline.'), 'an outside mode command is a dependency');
+  assert.equal(names('Write the body with /vstack:issue.'), 2, 'a plugin skill is named twice over: the plugin and its plugin:skill form');
+  assert.equal(names('Then run /engineering:code-review on it.'), 1, 'a plugin skill of a plugin the check has never heard of');
+  assert.equal(names('Then run /some-skill. Or $some-skill in Codex.'), 2, 'a /name or $name that is not a skill in the repo');
+  assert.equal(names('Use `interrogate` on the contested calls.'), 1, 'an outside skill with a plain word for a name, written as a name');
+  assert.equal(names('The bakeoff goes to **arena**. In Codex, $interrogate the result.'), 2, 'the same in bold, and after a $');
+  assert.equal(names('Review the diff with `engineering:code-review`.'), 1, 'a plugin skill with no slash');
+  assert.equal(names('Follow principle-exhaust-the-design-space and the technical-writing skill.'), 1, 'outside names in their hyphenated form');
+  assert.equal(names('Prove It Works on the real page.'), 1, 'an outside principle by its title');
+  assert.equal(names('Start with /battle-start, or $battle-start in Codex. The workflow is /battle-loop.'), 0, "the repo's own skills and workflows");
+  for (const clean of ['Read how the engine works, then interrogate the note.', 'python3 -m http.server 8000  # then /tools/sound-review/: hear every sound',
+    '`npm run audit:narration -- --fit saratoga`', 'bash $F/fg.sh up <dir>   # prints http://127.0.0.1:<port>/', 'bash ~/bin/pr-shot.sh <pr#> <png>...',
+    "`fg.sh shot <dir> '#cowpens@07:30,play,warp' <name>`", 'Research and/or Build (claude.ai/code), PR <url> / issue #N', '`<dir>/<journey>.log`, `about:blank`',
+    'Run the journey again to prove it works on the real page.', 'Make a run folder with `mktemp -d`, or use /tmp.', '`audit:narration` is the npm script.', 'Use `$F` and `$d` in the loop.'])
+    assert.equal(names(clean), 0, 'not an outside skill: ' + clean);
+  assert.equal(names("const page = await get('/battles/index.json'); if (/\\/sound/.test(url)) wait('/play');", false), 0, 'code is not read for /name commands');
+  assert.equal(names('// It needs no pstack.', false), 1, 'code is still read for the outside names');
+  const skill = (head, folder = 'a-skill') => format(`---\n${head}\n---\n\n# A skill\n`, folder).length;
+  assert.equal(skill('name: a-skill\ndescription: Do a thing. Use when the thing needs doing, for "a thing" or b/c.'), 0, 'a skill both agents load');
+  assert.equal(skill('name: other\ndescription: Do a thing.'), 1, "a name that is not the folder's");
+  assert.equal(skill('name: a-skill\ndescription: Do a thing. Note: it is slow.'), 1, 'a colon and a space end a plain YAML string');
+  assert.equal(skill('name: a-skill\ndescription: Do a thing for <id>.'), 1, 'Codex refuses < and > in a description');
+  assert.equal(skill('name: a-skill\ndescription: Do a thing.\nmodel: opus'), 1, 'a key Codex does not take');
+  assert.equal(skill('name: a-skill\ndescription: >\n  Do a thing.'), 3, 'a folded description: not plain, not one line, and it keeps the >');
+  assert.equal(skill('name: a-skill\ndescription: Do a thing:'), 1, 'a colon at the end is not a plain YAML string');
+  assert.equal(skill('name: A_Skill\ndescription: Do a thing.', 'A_Skill'), 1, 'a name that is not lowercase and hyphens');
+  assert.equal(format('# A skill\n', 'a-skill').length, 1, 'no frontmatter');
+  const { skills, problems } = checkSkills();
+  console.log(`skills: ${skills.length} in .claude/skills/${problems.length ? '' : ', ok'}`);
+  for (const p of problems) console.log('  ! ' + p);
+  bad += problems.length;
+}
 console.log(`battle-loop dry run: ${await checkBattleLoop()} agent calls, ok`);
 process.exit(bad ? 1 : 0);

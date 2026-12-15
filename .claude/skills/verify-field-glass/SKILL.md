@@ -1,21 +1,39 @@
 ---
 name: verify-field-glass
-description: Drive the real Field Glass web page in headless Chrome on this Mac mini and capture proof. Poteto Feature/Bug-fix step "verify on the matching surface" means this skill (fg.sh), not IDE browser tools. Use before claiming a UI or battle change works, for PR screenshots, or when a change touches app.js, splash.js, index.html, themes/ or a battle's data.
+description: Drive the real Field Glass web page in headless Chrome on this Mac mini and capture proof. This is the verify step of every feature and bug fix that changes what the viewer sees, and it means fg.sh, not an IDE's browser or an interactive browser tool. Use before claiming a UI or battle change works, for PR screenshots, or when a change touches app.js, sim.js, splash.js, index.html, view3d.js, themes/ or a battle's data.
 ---
 
 # Verify Field Glass
 
-## Under poteto
+## When to run
 
-When `/poteto-mode` reaches "Verify on the matching surface" for Field Glass UI, run **this skill** (`fg.sh` journeys and shots). That is poteto's **Prove It Works** on the real page. Do not substitute Cursor IDE browser, computer-use, or Claude for Chrome. For the ADR-0009 opening-landing property (not a journey), also run **formal-verify-opening-landing** (`node tools/formal/opening-landing.mjs`).
+A change is done when it is seen working on the real page, and not before. `npm run check` proves the data and the timeline logic. It does not show what the viewer sees. So every feature and every bug fix that can change the page ends with this skill, before you say it works and before you open or update its PR.
+
+| The change touches | Run |
+|---|---|
+| `app.js`, `index.html`, `splash.js` | the journey for each feature it touches (the feature map names it), then `laptop.cjs` |
+| `sim.js` | `npm run check`, then the row here for what the change drives: `playback.cjs` for formations and framing, `chrome.cjs` for caption pages, the Follow row below |
+| `themes.js`, `themes/` | `laptop.cjs`, and a `shot` of one battle in each changed skin |
+| `view3d.js` | the immersive journeys |
+| a battle's `make.py`, `battle.json` or `terrain.json` | `playback.cjs <id>`, `laptop.cjs <id>`, a `shot` of each changed chapter, and `npm run check` |
+| `sound.js`, a sound manifest | `sound.cjs`, and the journey for the behaviour changed: `scripted-variety.cjs`, `far-fire.cjs` or `fades.cjs` |
+| `music.js`, a music manifest | `music.cjs` |
+| narration scripts, audio or cues | `narration.cjs`, `caption-timing.cjs`, `sync.cjs` |
+| the opening shot, a battle's start time or chapter times | `opening.cjs`, and **formal-verify-opening-landing** (`node tools/formal/opening-landing.mjs`): it is a property check on every battle, and no journey replaces it |
+| Follow or Time-lapse | `playback.cjs` for the framing, `motion.cjs` for a steady camera, and **formal-verify-opening-landing** |
+| `tools/build.sh`, `updates.js` | `up <dir> dist`, then `updates.cjs` |
+
+For a bug fix, show the bug first. Run the journey or take the shot on the unfixed code, keep that evidence, then fix and run it again. If no journey shows the bug, write the check that does (see Drive).
+
+Nothing else stands in for this proof: not a passing check, not a reading of the diff, not a test of `sim.js`, and not a browser other than the one `fg.sh` drives.
 
 ## Contract
 
 Field Glass is a static web page: `index.html` loads `app.js`, `splash.js` and the skins in `themes/`, and fetches `battles/index.json` plus each battle's `battle.json` and `terrain.json`. There is no backend, database or login. The only surface is the browser page, drawn on a canvas with HTML panels over it.
 
-All commands below run from the repo root. The harness is `.claude/skills/verify-field-glass/fg.sh`; call it with `bash`. Every command takes a run folder `<dir>`: make it a new folder in your session scratchpad, one per run. It holds the server's pid, port and log, and all evidence.
+All commands below run from the repo root. The harness is `.claude/skills/verify-field-glass/fg.sh`; call it with `bash`. Every command takes a run folder `<dir>`. Make a new one outside the repo for each run, for example with `mktemp -d`. It holds the server's pid, port and log, and all evidence.
 
-This machine is headless. Never use `file://` (blocked), interactive browser tools (Claude for Chrome, Cursor IDE browser, computer-use — they need a display or drive the wrong surface), or bare `node` (use `fg.sh drive`, which runs node through `npx`). `fg.sh` is the only allowed driver.
+This machine is headless. Never use `file://` (blocked), interactive browser tools (Claude for Chrome, an IDE's own browser, computer use: they need a display or drive the wrong surface), or bare `node` (use `fg.sh drive`, which runs node through `npx`). `fg.sh` is the only allowed driver.
 
 ## Launch
 
@@ -91,7 +109,7 @@ Everything goes in `<dir>`: the journey logs, `start-screen-*.png`, `playback-<b
 - for a battle data change, show the moment it affects, with a `shot` link at that time, and run `npm run check`, which validates every battle and rewrites the running times in `battles/index.json`.
 - look at the screenshots. A `PASS` from a blank canvas is not proof.
 
-To show the user, put the PNG paths in chat (Cursor: attach or Read the files; Claude Code: SendUserFile). For a PR, use `bash ~/bin/pr-shot.sh <pr#> <png>...` with desktop shots only: phones are out of scope (ADR-0012).
+To show Dave a shot, send the PNG with SendUserFile on Claude Code. On Codex or any other agent, give the PNG's full path in your reply. For a PR, use `bash ~/bin/pr-shot.sh <pr#> <png>...` with desktop shots only: phones are out of scope (ADR-0012).
 
 ## Cleanup
 
@@ -103,4 +121,22 @@ Stops only the server whose pid is in `<dir>`, and only if it is still our `http
 
 ## Feature map
 
-`features/README.md` indexes the user-facing features with their entry points and proof. Read it before driving, and keep it current with `/maintain-verification-skill` (Claude Code: `/pstack:maintain-verification-skill`) when the page changes. This skill lives at `.claude/skills/verify-field-glass/` for both Cursor and Claude Code; pstack's maintain step that looks under `.cursor/skills/verify-*` should accept this path too.
+`features/README.md` indexes the user-facing features with their entry points and proof. Read it before driving. This skill's files live at `.claude/skills/verify-field-glass/` for every agent. `.agents/skills/verify-field-glass` is a link to that folder, which is where Codex looks.
+
+### Keeping the feature map current
+
+A PR that changes what the viewer can see or do updates the map for that feature in the same PR: the feature file, its journey and its line under Drive. That is all such a PR owes the map.
+
+A whole pass is separate work with a PR of its own. Do one when the map has drifted, or when Dave asks:
+
+1. Find what changed since the last whole pass. `features/README.md` gives that commit under "Last whole pass". If it gives none, skip this step: step 2 reads every feature anyway.
+   ```bash
+   git log --oneline <commit>..HEAD -- index.html app.js sim.js splash.js themes.js themes view3d.js sound.js music.js updates.js
+   ```
+2. Read the source each feature file describes: its handles in `index.html`, its handlers and `SHORTCUTS` in `app.js`, the README section for it. Note each claim the source no longer supports, and each thing the viewer can do that no feature file covers.
+3. Run `fg.sh up <dir>` and `fg.sh doctor <dir>`. Then drive every feature file's "Driving it with fg.sh" recipe on the live page, not only the ones you think changed.
+4. When a recipe fails, look at its screenshots and decide whether the recipe or the page is wrong. If the page works and the recipe is stale, correct the recipe. If the page is wrong, that is a bug: report it, and do not rewrite the map to describe the bug as the behaviour.
+5. Correct only what a run in this pass proved. Each corrected line needs a `PASS` line or a screenshot behind it. Leave a claim you could not drive as it is, and list it in the PR as not verified, with the command you ran and what it lacked.
+6. A new feature gets a file that follows the "Feature entry contract" in `features/README.md`, a line in that index, a journey in `journeys/`, and a line under Drive above. Check also that every file in `journeys/` has a line under Drive.
+7. Run `fg.sh down <dir>`.
+8. If the pass corrected nothing, say so and open no PR. Otherwise open one PR that holds the corrections and nothing else. It does not change the app. It sets "Last whole pass" in `features/README.md` to the commit `doctor` reported. Its body names each corrected claim and the log or shot that proves it.
