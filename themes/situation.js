@@ -3,9 +3,15 @@ import { eventAt, unitAt } from '../sim.js';
 import { canvas, stroke, clamp } from './paint.js';
 
 export function prepareSheet(ui, lead) {
-  ui.settings.querySelector('h2').after(ui.speedBox, ui.clockBox.querySelector('.switches'));
+  ui.settings.querySelector('h2').after(ui.clockBox.querySelector('.switches'));
+  ui.lapse.disabled = true;
+  ui.lapse.closest('label').remove();
   ui.threeD.disabled = true;
   for (const key of ui.keysList.querySelectorAll('kbd')) {
+    if (key.textContent === 'T') {
+      key.parentElement.nextElementSibling.remove();
+      key.parentElement.remove();
+    }
     if (key.textContent === 'F') key.parentElement.nextElementSibling.textContent = 'Fit the map or keep a manual view';
   }
 

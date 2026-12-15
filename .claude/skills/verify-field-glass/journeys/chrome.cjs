@@ -19,10 +19,11 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); // page turns and fades land at once
   const shot = n => p.screenshot({ path: `${dir}/chrome-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
+  // This journey exercises the animated player's manual clock controls.
+  const { classicThemeFor } = await import('../../../../themes.js');
+  const battles = require('../../../../battles/index.json');
   const open = async hash => {
-    // Keep the original chapters for the three-line player. The six-line
-    // situation sheet has its own all-chapter journey.
-    const theme = hash.startsWith('sidi-bou-zid@') ? '?theme=ww2' : '';
+    const theme = '?theme=' + classicThemeFor(battles.find(b => b.id === hash.split(/[@,]/)[0])).id;
     await p.goto('about:blank'); await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(3);

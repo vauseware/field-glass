@@ -20,6 +20,9 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await p.waitForFunction(()=>window.fg && document.querySelector('output')?.value,{timeout:6000});
       await frame();
       ok((await p.evaluate(()=>document.body.dataset.study))===id, id+' default');
+      ok(await p.evaluate(() => !document.querySelector('#speed,#lapse') &&
+        ![...document.querySelectorAll('#keys-list kbd')].some(k => k.textContent === 'T') &&
+        document.querySelector('#clock-box output').value.endsWith('×')), id+' read-only rate and automatic time-lapse');
       const layout = () => p.evaluate(() => {
         const $ = s=>document.querySelector(s), box=s=>$(s).getBoundingClientRect();
         const top = $('#top'), active = box('.ch.on > button'), list = box('#chapter-list');

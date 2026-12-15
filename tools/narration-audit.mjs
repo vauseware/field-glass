@@ -12,7 +12,7 @@
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
 // Per seam, as the page plays it (default and chapter speeds, Follow and Time-lapse on, sim.js advance): whether the
-// line fits its chapter, the dead air between one line and the next with the clock's hurry after each line (ADR-0035),
+// line fits its chapter, the dead air between one line and the next with timed cues and unit movement (ADR-0048),
 // and the jump in level across the seam.
 // A line with no current file is predicted from its script and the voice's measured pace, so a script is fitted before
 // it is paid for.
@@ -180,7 +180,7 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   const over = (run, r, len = have) => { let entry = 0, end = 0; for (const k of run) { end = Math.max(entry, end) + len(k); entry += secs[k] / r; } return end + A.beat - entry; };
   const shareOf = run => { if (over(run, 1) <= 0) return 1; let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const r = (lo + hi) / 2; if (over(run, r) <= 0) lo = r; else hi = r; } return lo; };
   // A cut script is a new take, so the cut is reckoned on predicted lengths.
-  const ends = run => run.includes(last) || run[0] === 0; // the page waits on the first frame for the opening run, and the closing one may run over
+  const ends = run => run.includes(last) || run[0] === 0; // the opening and closing may outlast the base pace
   const cutOf = run => ends(run) || shareOf(run) >= A.minPace ? 0
     : Math.min(run.reduce((s, k) => s + bt.lines[k].script.length, 0), Math.ceil(over(run, A.minPace, k => say(bt.lines[k].script.length)) / p.perChar / (1 + A.predictMargin)));
   const late = (run, k) => { const r = Math.max(A.minPace, Math.min(1, shareOf(run))); let entry = 0, end = 0; // seconds k's chapter is on screen before its line can start
@@ -216,8 +216,8 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
     const what = run.length > 1
       ? `with ${run.length - 1} chapter(s) joined to it, to #${j + 1} ${title(j)}, its lines run ${lines.toFixed(1)} s and the chapters last ${span.toFixed(1)} s`
       : `the line ${bt.lines[i].current ? 'runs' : 'is predicted at'} ${have(i).toFixed(1)} s and its chapter lasts ${secs[i].toFixed(1)} s`;
-    if (run.includes(last)) { notes.push(`${id} #${i + 1} ${title(i)} (closing, the battle is over): ${what}; the clock holds ${Math.max(0, over(run, 1)).toFixed(1)} s`); continue; }
-    if (i === 0) { notes.push(`${id} #1 ${title(0)} (opening): ${what}; the clock waits ${over(run, 1).toFixed(1)} s at the chapter's start`); continue; }
+    if (run.includes(last)) { notes.push(`${id} #${i + 1} ${title(i)} (closing, the battle is over): ${what}; needs ${Math.max(0, over(run, 1)).toFixed(1)} s more at the base pace`); continue; }
+    if (i === 0) { notes.push(`${id} #1 ${title(0)} (opening): ${what}; needs ${over(run, 1).toFixed(1)} s more at the base pace`); continue; }
     const fix = run.length > 1
       ? `Cut ${cutOf(run)} characters from their scripts, or give the chapters ${more} s more`
       : `Cut the script from ${bt.lines[i].script.length} to ${Math.max(0, bt.lines[i].script.length - cutOf(run))} characters, or give the chapter ${more} s more`;
@@ -225,11 +225,11 @@ for (const bt of battles.filter(x => ids.includes(x.id))) {
   }
   if (fitOnly || budget) continue;
 
-  const hurried = chapterSeconds(b, 1 / 30, b.endT, ms.map(m => m?.seconds ?? null)); // with the hurry after each line (ADR-0035)
+  const played = chapterSeconds(b, 1 / 30, b.endT, ms.map((m, i) => m && { ...manifest.chapters[i], seconds: m.seconds })); // include timed cues and movement
   ms.forEach((m, i) => {
     const next = ms[i + 1];
     if (!m || !next) return;
-    const air = Math.max(0, hurried[i] - m.seconds) + m.tail + next.lead;
+    const air = Math.max(0, played[i] - m.seconds) + m.tail + next.lead;
     if (air > A.maxAir) flag(i, `${air.toFixed(1)} s of dead air before the next line`, 'dead air', air);
     const jump = Math.abs(m.endS - next.startS);
     if (Number.isFinite(jump) && jump > A.seamJumpLu) flag(i, `level jumps ${jump.toFixed(1)} LU into the next line (${m.endS.toFixed(1)} to ${next.startS.toFixed(1)} LUFS short-term)`, 'seam level jump', jump);

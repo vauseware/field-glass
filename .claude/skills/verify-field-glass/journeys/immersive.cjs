@@ -24,8 +24,12 @@ const SCALE = { cowpens: [190, 230], 'new-orleans': [190, 230], 'first-manassas'
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
   const shot = n => p.screenshot({ path: `${dir}/immersive-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
+  // This journey exercises the animated player's manual clock controls.
+  const { classicThemeFor } = await import('../../../../themes.js');
+  const battles = require('../../../../battles/index.json');
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    const theme = '?theme=' + classicThemeFor(battles.find(b => b.id === hash.split(/[@,]/)[0])).id;
+    await p.goto('about:blank'); await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(3);
   };

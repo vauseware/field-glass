@@ -145,24 +145,6 @@ export function lookAhead(b, t, speed, lapse, secs = 4) {
 }
 export const defaultSpeed = b => (SPEEDS.includes(b.speed) ? b.speed : 10);
 
-// The hurry after a line (ADR-0035). Once a chapter's line and a beat are over, at story pace, the clock runs fast
-// enough that the next chapter, and its line, starts `within` real seconds after the line ended, and never faster than
-// `most` times the chapter's pace. It eases in over `ramp` seconds. The beat is narration.json audit.beat (tools/check.mjs).
-export const HURRY = { within: 20, most: 4, beat: 1, ramp: 1 };
-// The hurry for a chapter whose rest, when the beat ends, is `busy` real seconds at its own pace and `lapsing` seconds
-// under Time-lapse. Time-lapse runs at the battle's own rate, so the hurry shortens only the busy part.
-export const hurryRate = (busy, lapsing = 0) => {
-  const room = HURRY.within - HURRY.beat - lapsing;
-  return room > 0 ? Math.min(HURRY.most, Math.max(1, busy / room)) : HURRY.most;
-};
-// The clock's share of that hurry `quiet` real seconds after the line ended: none during the beat, then easing up.
-export const hurryAt = (quiet, rate) => 1 + (rate - 1) * smooth01(Math.min(1, Math.max(0, (quiet - HURRY.beat) / HURRY.ramp)));
-// Real seconds from battle time t to `until` at this speed, as advance() plays them: [busy, lapsing].
-export function secondsTo(b, t, until, speed, lapse, dt = 1 / 30) {
-  const s = [0, 0];
-  for (let lapsing; t < Math.min(until, b.endT); s[+lapsing] += dt) [t, lapsing] = advance(b, t, dt, speed, lapse);
-  return s;
-}
 export const CUE_HOLD = 120; // the most seconds a cue's `hold` may keep its take sounding (ADR-0040)
 export const CUE_SHIFT = 5; // the most seconds a cue's `shift` may move its take from its words (ADR-0039)
 // The clock follows the voice (ADR-0038). A chapter's `cues` tie words of its line to moments of the battle. A cue's
@@ -171,43 +153,108 @@ export const CUE_SHIFT = 5; // the most seconds a cue's `shift` may move its tak
 export function anchors(ev, line = ev?.line) {
   return (ev?.cues ?? []).map((c, k) => ({ s: line?.cues?.[k]?.at === c.at ? line.cues[k].s : null, t: c.t })).filter(a => a.t != null && a.s != null);
 }
-// The clock's rate while a line is read: `w` seconds into the line, at battle time t, it runs so that it reaches the
-// next anchor's time as that anchor's words are spoken. 0 when the clock is there already: it waits for the words.
-// null when no anchor is ahead: the clock keeps the chapter's pace. Returns [rate, the anchor's time].
-export function followRate(as, w, t) {
-  const a = as.find(x => x.s > w);
-  return a ? [a.t <= t ? 0 : (a.t - t) / (a.s - w), a.t] : null;
+// After the last timed words, allow a beat for the reader, a short gap on still ground and more
+// time for movement. A unit crossing the whole fitted map needs at least 8 seconds on average.
+// The movement limit takes priority over the gap target. Spoken cues keep their recorded times.
+export const PACING = { beat: 1, quiet: 4, busy: 12, crossing: 8, fastest: 86400 };
+
+// Split the remaining ground wherever a unit changes velocity or Time-lapse changes rate.
+// The fastest visible unit sets the minimum duration of each stretch.
+function stretches(b, start, end, speed) {
+  const cuts = new Set([start, end]), moves = [];
+  for (const { keys } of b.units) for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], c = keys[i];
+    if (a.t >= end || c.t <= start || a.state === 'hidden' || c.t <= a.t) continue;
+    const v = Math.hypot(c.x - a.x, c.y - a.y) / (c.t - a.t);
+    if (!v) continue;
+    moves.push({ from: a.t, to: c.t, v });
+    cuts.add(Math.max(start, a.t)).add(Math.min(end, c.t));
+  }
+  for (const span of b.active) for (const t of span) if (start < t && t < end) cuts.add(t);
+  const parts = [];
+  let from = start;
+  for (const t of [...cuts].sort((a, c) => a - c)) {
+    if (t <= from) continue;
+    let fastest = 0;
+    for (const m of moves) if (m.from <= from && m.to > from) fastest = Math.max(fastest, m.v);
+    const busy = activity(b, from)[0], rate = busy ? speed : Math.max(speed, b.lapse);
+    // Even an empty night gets time on screen. Allow at most a day
+    // per second on average through long gaps between movements.
+    const min = (t - from) * Math.max(1 / PACING.fastest, fastest * PACING.crossing / (b.extent ?? Infinity));
+    parts.push({ t, busy, seconds: (t - from) / rate, min });
+    from = t;
+  }
+  return parts;
 }
-const lineSeconds = l => (typeof l === 'number' ? l : l?.seconds ?? null);
-// Plays the battle as it opens (default speed, chapter speeds, Follow and Time-lapse on, no hold for a line) in steps of
-// dt real seconds up to battle time `until`, and calls visit(chapter index or -1, dt, state) for each step. With `lines`,
-// each chapter's line in seconds, the clock hurries after each line as the page does. A line starts with its chapter, or
-// a joined one as the line before it ends. A line may also be its audio manifest entry ({ seconds, cues }): then, with
-// `follow`, the clock follows the voice through the line's anchors while it is read, as the page does.
+
+// Build once per chapter. Each point pairs a second of the recording with a battle time.
+// The player, runtimes and audits sample the same curve. A joined line needs no intervening beat.
+export function chapterClock(b, i, line, start = i ? b.events[i].t : b.startT) {
+  const ev = b.events[i], next = b.events[i + 1], end = next?.t ?? b.endT;
+  const seconds = typeof line === 'number' ? line : line.seconds;
+  const points = [{ s: 0, t: start }];
+  for (const a of anchors(ev, line)) {
+    if (a.s > points.at(-1).s && a.t >= start) points.push(a);
+  }
+  const last = points.at(-1), speech = seconds - last.s;
+  const parts = stretches(b, last.t, end, ev.speed ?? defaultSpeed(b));
+  // Give a short stretch immediately after a cue time to register. A quiet minute
+  // between the words and the next movement could otherwise pass in a single frame.
+  if (points.length > 1 && parts.length) {
+    const first = parts[0];
+    first.min = Math.max(first.min, Math.min(0.5, (first.t - last.t) / (ev.speed ?? defaultSpeed(b))));
+  }
+  const natural = parts.reduce((n, p) => n + p.seconds, 0);
+  const busy = parts.reduce((n, p) => n + (p.busy ? p.seconds : 0), 0);
+  const gap = Math.min(PACING.busy, PACING.quiet + busy / 10);
+  const target = Math.max(speech + (next?.joined ? 0 : PACING.beat), Math.min(natural, speech + gap));
+  // Share the available time in proportion to the original pace. When a unit needs more
+  // time, take it from slower stretches first, down to each one's own movement limit.
+  let lo = 0, hi = natural ? target / natural : 0;
+  for (let n = 0; n < 24; n++) {
+    const scale = (lo + hi) / 2;
+    if (parts.reduce((s, p) => s + Math.max(p.min, p.seconds * scale), 0) > target) hi = scale;
+    else lo = scale;
+  }
+  for (const p of parts) points.push({ t: p.t, s: points.at(-1).s + Math.max(p.min, p.seconds * hi) });
+  // A closing note can begin at the very end of the battle.
+  const duration = Math.max(seconds, points.at(-1).s);
+  if (points.length === 1) points.push({ s: duration, t: end });
+
+  // A monotone cubic through the points. Meet at the slower adjacent rate, so the clock
+  // eases into and out of fast stretches and never reverses or overshoots a cue.
+  const rates = points.slice(1).map(({ s, t }, j) => (t - points[j].t) / (s - points[j].s));
+  const slopes = points.map((_, j) => Math.min(rates[j - 1] ?? rates[0], rates[j] ?? rates.at(-1)));
+  function at(elapsed) {
+    const j = points.findIndex(p => p.s > elapsed);
+    if (j < 0) return [end, 0];
+    const a = points[j - 1], c = points[j], span = c.s - a.s, x = (elapsed - a.s) / span;
+    const v = slopes[j - 1], d = rates[j - 1], k = 3 * d - 2 * v - slopes[j], h = v + slopes[j] - 2 * d;
+    return [a.t + span * x * (v + x * (k + x * h)), v + x * (2 * k + 3 * x * h)];
+  }
+  return { duration, at };
+}
+
+// Walk every chapter, including one that begins at endT. Without a line, measure the
+// unadjusted time available to the script. Never step across the next chapter's start.
 function walk(b, visit, dt, until = b.endT, lines = null, follow = true) {
-  let t = b.startT, cur, read, speed = defaultSpeed(b), now = 0, end = null, rate = 0; // read: the chapter being told; end: when its line ends
-  const said = []; // the lines read so far: { i, start, end, as }
-  while (t < Math.min(until, b.endT)) {
-    const at = eventAt(b, t), ev = at ?? b.events[0], i = ev ? b.events.indexOf(ev) : -1; // before the first chapter, the first
-    if (at !== cur) { cur = at; speed = at?.speed ?? defaultSpeed(b); }
-    if (ev !== read) {
-      read = ev; rate = 0;
-      const secs = lineSeconds(lines?.[i]), start = secs ? (ev.joined ? Math.max(now, end ?? now) : now) : null;
-      end = secs ? start + secs : null;
-      if (secs) said.push({ i, start, end, as: follow && typeof lines[i] === 'object' ? anchors(ev, lines[i]) : [] });
+  let t = b.startT, now = 0;
+  const said = [];
+  for (let i = 0; i < Math.max(1, b.events.length); i++) {
+    const end = Math.min(until, b.events[i + 1]?.t ?? b.endT);
+    const line = lines?.[i], start = now, clock = follow && line && chapterClock(b, i, line, t);
+    if (line) said.push({ i, start });
+    while (clock ? now - start < clock.duration : t < end) {
+      now += dt;
+      if (clock) [t] = clock.at(now - start);
+      else [t] = advance(b, t, dt, eventAt(b, t)?.speed ?? defaultSpeed(b), true);
+      t = Math.min(end, t);
+      visit(b.events.length ? i : -1, dt, { now, t, said });
+      if (t >= until && until < b.endT) return;
     }
-    const quiet = end == null ? -1 : now - end, line = said.findLast(l => now >= l.start && now < l.end);
-    const led = line?.as.length ? followRate(line.as, now - line.start, t) : null;
-    if (led) t = Math.min(t + led[0] * dt, led[1], b.endT);
-    else {
-      if (!rate && quiet >= HURRY.beat) rate = hurryRate(...secondsTo(b, t, b.events[i + 1]?.t ?? b.endT, speed, true, dt));
-      [t] = advance(b, t, dt, rate ? speed * hurryAt(quiet, rate) : speed, true);
-    }
-    now += dt;
-    visit(i, dt, { now, t, said });
   }
 }
-// Real seconds to play the whole battle as it opens, with the hurry after each line when `lines` are given.
+// Real seconds to play the whole battle with recorded lines when supplied.
 export function playTime(b, lines = null, dt = 1 / 30) {
   let secs = 0;
   walk(b, () => { secs += dt; }, dt, b.endT, lines);

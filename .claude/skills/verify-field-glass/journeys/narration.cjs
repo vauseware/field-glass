@@ -1,9 +1,5 @@
-// Narration (docs/specs/narration.md): the first chapter read as the opening ends, the caption turned by the voice,
-// pause and resume, a label click reading its chapter, the clock held at a chapter's end until its line ends and the
-// next chapter read after it, Follow off letting the clock run on, a scrub stopping the line, the Narration slider at
-// zero, the last chapter held at the battle's end, ,warp silent and an unnarrated battle silent. Then, for every battle
-// with an audio manifest: its first line, an opening that waits for its lines, and a joined chapter waiting for the line
-// before it while the clock runs on. A battle that starts before its first chapter reads that chapter as the opening ends.
+// Check the automatic map clock on every opening, across joined lines and at the final word.
+// Use the animated player for its manual speed, Follow and caption controls.
 // Every battle may be narrated, so the silent check withholds Antietam's manifest when no battle lacks one.
 // The main run uses Antietam, the narrated battle that every war's rewrite keeps. The other battles are found by their
 // manifest, so the journey does not go stale when a war's audio is removed or made again.
@@ -21,9 +17,9 @@ const MAIN = 'antietam';
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const st = () => p.evaluate(() => { const pips = [...document.querySelectorAll('#cap-pips i')];
     return { ...fg.state(), cap: document.querySelector('#cap-title').textContent, page: pips.findIndex(i => i.classList.contains('on')), pages: pips.length }; });
-  const open = async hash => {
+  const open = async (hash, theme = '') => {
     await p.goto('about:blank'); // a new hash for the same battle would not reload it
-    await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
   };
   const play = async () => { // a bare link opens on the cover: a click on the map runs the opening
@@ -53,24 +49,41 @@ const MAIN = 'antietam';
   const mainChapters = found.narrated.find(n => n.id === MAIN)?.chapters ?? [];
   const chapter = title => { const i = mainChapters.findIndex(ch => ch.title === title); if (i < 0) throw new Error(`${MAIN} has no chapter "${title}"`); return i; };
 
-  // The hurry after a line (ADR-0035): Antietam's first line is 29 s in a chapter about 107 s on screen, so once the line
-  // and its beat are over the clock runs at up to 4× the chapter's speed, and the next line starts about 20 s after it.
-  await open(MAIN); await play();
-  await wait(5000); const r0 = await st();
-  ok(r0.voice === 0 && r0.speaking && r0.pace === r0.speed, `no hurry while the line is read (pace ${r0.pace}×, speed ${r0.speed}×)`);
-  await p.waitForFunction(() => !fg.state().speaking, { timeout: 60000, polling: 100 }); const ended = Date.now();
-  await wait(3000); const r1 = await st();
-  const cue = await p.evaluate(() => ({ on: document.querySelector('#clock-box').classList.contains('lapsing'), text: document.querySelector('#clock-box .speed').dataset.lapse }));
-  ok(r1.voice === 0 && r1.pace > r1.speed * 1.5 && r1.pace <= r1.speed * 4.01, `after the line the clock hurries (pace ${Math.round(r1.pace)}× on a ${r1.speed}× chapter)`);
-  ok(cue.on && cue.text.startsWith('»'), `the speed under the clock reads the hurry ("${cue.text}")`);
+  // Long quiet stretch after speech, then a new chapter. Moving the map must leave the
+  // pacing alone. This stretch used to run for over a minute after the last word.
+  await open('meuse-argonne@1918-09-29T10:56');
+  await p.click('#play');
+  await p.waitForFunction(() => fg.state().voice === 22 && fg.state().at > 1);
+  await p.mouse.move(870, 460); await p.mouse.wheel({ deltaY: -100 });
+  await p.mouse.down(); await p.mouse.move(960, 480, { steps: 8 }); await p.mouse.up(); await p.mouse.move(10, 10);
+  await p.keyboard.press('t');
+  const zoomed = await st();
+  ok(!zoomed.follow && zoomed.speaking, 'zoom and drag leave the voice playing');
+  await p.waitForFunction(() => !fg.state().speaking);
+  const ended = Date.now(), lastWord = await st();
+  ok(lastWord.voice === 22 && lastWord.at >= 24.3, 'the full line finishes in chapter 23');
   await p.screenshot({ path: `${dir}/narration-0-hurry.png` });
-  await p.waitForFunction(() => fg.state().voice === 1 && fg.state().speaking, { timeout: 60000, polling: 100 }); const gap = (Date.now() - ended) / 1000;
-  ok(gap <= 22, `the next line starts ${gap.toFixed(1)} s after the line before (within 20 s and the beat's slack)`);
-  const r2 = await st();
-  ok(r2.pace === r2.speed, `the next chapter is read at its own pace (pace ${r2.pace}×, speed ${r2.speed}×)`);
+  await p.waitForFunction(() => fg.state().voice === 23 && fg.state().speaking);
+  const gap = (Date.now() - ended) / 1000;
+  ok(gap > 11 && gap < 13, `Meuse-Argonne gap after a manual zoom and pan is ${gap.toFixed(1)} s`);
 
-  // Antietam's first line is 29 s and its first chapter about 107 s on screen.
-  await open(MAIN); await play();
+  // Chickamauga's last chapter has no battle time left.
+  await open('chickamauga@1863-09-20T21:00'); await p.click('#play');
+  await p.waitForFunction(() => fg.state().speaking);
+  ok((await st()).voice === 25, 'a direct link to the closing note reads it');
+  await open('chickamauga@1863-09-20T19:30'); await p.click('#play');
+  await p.waitForFunction(() => fg.state().voice === 25 && fg.state().at > 1, { timeout: 45000 });
+  await p.click('#play');
+  const note = await st();
+  ok(!note.playing && !(await p.$('body.complete')), 'the closing note can pause at the final time');
+  await p.screenshot({ path: `${dir}/closing-note.png` });
+  await p.click('#play'); await p.waitForSelector('body.complete');
+  const done = await st();
+  ok(!done.playing && done.voice === 25 && done.at >= 4.3, 'the note finishes before Replay');
+  await p.click('#play'); await p.waitForFunction(() => fg.state().speaking);
+  ok((await st()).voice === 0, 'Replay begins with the first line');
+
+  await open(MAIN, '?theme=civil-war'); await play();
   await wait(300); const a = await st();
   ok(a.voice === 0 && a.speaking, `the first chapter is read as the opening ends (voice ${a.voice}, "${a.cap}")`);
   ok(a.pages > 1 && a.page === 0, `the caption starts on page 1 of ${a.pages}`);
@@ -117,51 +130,28 @@ const MAIN = 'antietam';
   await open(`${MAIN},play,warp`); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');
 
-  let waited = false, joinedRun = false;
+  let joinedRun = false;
   for (const { id, chapters } of found.narrated) {
-    await open(id); await play();
-    await wait(1500); const v = await st();
+    await open(id);
+    await p.keyboard.press('Space'); await p.keyboard.press('Shift'); // skip the cover and title
+    await p.waitForFunction(() => fg.state().speaking && fg.state().at > 0.25);
+    const v = await st();
     ok(v.voice === 0 && v.speaking, `${id}: the first chapter is read as the opening ends ("${v.cap}")`);
     if (id === MAIN) {
-      const capAndDrawer = await p.evaluate(() => ({
-        cap: [...document.querySelectorAll('#cap-text p')].map(n => n.textContent).join(' '),
-        drawer: document.querySelector('#chapter-list .ch p')?.textContent ?? '',
-      }));
-      ok(capAndDrawer.cap.includes('thirty-seven thousand six hundred') && !capAndDrawer.cap.includes('Longstreet\'s command crossed'),
-        'antietam: the live caption strip displays the spoken narration, not the reference text');
-      ok(capAndDrawer.drawer.includes('Longstreet\'s command crossed'),
-        'antietam: the info drawer keeps the full reference text');
-      await p.screenshot({ path: `${dir}/narration-3-antietam-caption.png` });
+      const [cap, drawer] = await p.evaluate(() => [document.querySelector('#cap-text').textContent, document.querySelector('#chapter-list .ch p').textContent]);
+      ok(cap.includes('thirty-seven thousand six hundred') && !cap.includes("Longstreet's command crossed"), 'Antietam captions show the narration');
+      ok(drawer.includes("Longstreet's command crossed"), 'Antietam keeps the reference text in Chapters');
     }
-    if (v.preroll > 0) {
-      // An opening line longer than its chapter: the clock waits on the first frame, then runs without a stop.
-      waited = true;
-      if (chapters[1]?.joined && chapters[1].line) ok(v.queued[0] === 1, `${id}: the opening waits for the line joined to it too ("${chapters[1].title}" queued)`);
-      await wait(2000); const w = await st();
-      if (w.preroll > 0) ok(w.t === v.t, `${id}: the map stands still while the opening waits (${Math.round(w.preroll)} s still to wait)`);
-      await p.waitForFunction(() => fg.state().preroll <= 0, { timeout: 120000, polling: 200 });
-      const ts = []; for (let n = 0; n < 10; n++) { ts.push((await st()).t); await wait(1000); }
-      const stalls = ts.slice(1).filter((x, n) => x === ts[n]).length;
-      ok(stalls === 0, `${id}: after the wait the map runs on without a stop (${stalls} still seconds in 10)`);
-    }
-    // A joined chapter after the opening: its line waits for the line before it, while the clock runs on.
-    const jn = chapters.findIndex((ch, n) => n > 1 && ch.joined && ch.line && chapters[n - 1].line && !chapters[n - 1].joined);
-    if (jn < 0) continue;
+    if (!chapters[1]?.joined) continue;
     joinedRun = true;
-    const before = chapters[jn - 1].title, after = chapters[jn].title;
-    await label(jn - 1); await wait(500); const q0 = await st();
-    ok(q0.voice === jn - 1 && q0.speaking && q0.cap === before, `${id}: a label click reads "${before}" (voice ${q0.voice})`);
-    await p.waitForFunction(() => fg.state().queued.length > 0, { timeout: 60000 }); await wait(300); const q1 = await st(); await wait(1500); const q2 = await st();
-    ok(q1.voice === jn - 1 && q1.speaking && q1.queued[0] === jn, `${id}: entering the joined chapter does not cut the line before it: it waits (voice ${q1.voice}, queued ${q1.queued})`);
-    ok(q2.t > q1.t && q2.voice === jn - 1, `${id}: the map does not wait: the clock runs on into "${after}" while the line before ends (+${Math.round(q2.t - q1.t)} s of battle time in 1.5 s)`);
-    ok(q1.cap === before && q2.cap === before, `${id}: the caption stays with the voice until the joined line starts ("${q2.cap}")`);
+    await wait(1200);
+    ok((await st()).t > v.t, id + ' opening moves while the first line plays');
+    await p.waitForFunction(() => fg.state().voice === 1 && fg.state().speaking);
+    const joined = await st();
+    ok(joined.cap === chapters[1].title && joined.t > v.t, id + ' the joined title follows the first recording');
     await p.screenshot({ path: `${dir}/narration-2-joined-${id}.png` });
-    await p.waitForFunction(n => fg.state().voice === n, { timeout: 60000 }, jn); await wait(300); const q3 = await st();
-    // A chapter joined to this one may already wait behind it, so only this chapter must have left the queue.
-    ok(q3.speaking && q3.queued.every(n => n > jn) && q3.cap === after, `${id}: when the line before ends, the joined chapter's line starts and its caption comes up ("${q3.cap}", queued ${q3.queued})`);
   }
-  if (!waited) skip('no narrated battle has an opening that waits for its lines');
-  if (!joinedRun) skip('no narrated battle has a joined chapter after its opening');
+  if (!joinedRun) skip('no joined opening');
 
   const quiet = found.silent[0] ?? MAIN;
   if (!found.silent.length) { // a 404 for the manifest is what the page gets for a battle not yet narrated

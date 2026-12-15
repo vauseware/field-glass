@@ -1,5 +1,5 @@
 import { ringOf, cardSpot, leader, SPEEDS, STATE_TEXT, MONTHS, normalizeBattle, unitAt, shape, dots, dropAt, airGround, landingAt, eventAt, followBox, followAim, easeCam, lookAhead, advance, defaultSpeed, fmtTime, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterSeconds, shipLength, caveAt, HURRY, hurryRate, hurryAt, secondsTo, anchors, followRate } from './sim.js';
+  captionPage, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, chapterClock, shipLength, caveAt } from './sim.js';
 import { themeFor, classicThemeFor } from './themes.js';
 import { WARS, showSplash } from './splash.js';
 import { isStatic, canvas as newCanvas } from './themes/paint.js';
@@ -29,8 +29,7 @@ let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
 // read and its caption shown from the end of the opening shot, so the shot lands on the frame Follow keeps.
 const story = () => curEvent ?? B?.events[0] ?? null;
 let cam = { x: 0, y: 0, zoom: 0.5 }, framing = {}, lapsing = false; // framing: what Follow remembers between frames (sim.js followBox)
-let hurry = { ev: null, quiet: 0, rate: 0 }, pace = 10; // the hurry after a line (ADR-0035): its chapter, real seconds since the line ended, its rate; pace: the clock's speed this frame
-let led = null, cuesAt = null; // the clock following the voice this frame (ADR-0038), [rate, the anchor's time] or null; cuesAt: the clock when the cues were last heard
+let timing = null, pace = 10, cuesAt = null; // chapter clock, current rate and the last time checked for sound cues
 let quiet = false; // the scrubber or an arrow key moved the clock since the last frame: a chapter it lands in gets no title
 let W = 0, H = 0, DPR = 1, last = performance.now();
 let airClock = 0; // real seconds of play, which fly the aircraft of an air strike
@@ -69,11 +68,6 @@ async function loadBattle(id) {
   ui.loading.hidden = true;
   B = b;
   stopVoice();
-  { // the wait before the first chapter's clock starts: its lines, and those joined to it, less their time on screen, and a beat (narration.json audit.beat)
-    let n = 1; while (b.events[n]?.joined) n++;
-    const secs = chapterSeconds(b, 1 / 30, b.events[n]?.t ?? b.endT).slice(0, n), lines = b.events.slice(0, n).map(e => e.line?.seconds ?? 0);
-    prerollFor = b.events[0]?.line ? Math.max(0, lines.reduce((x, y) => x + y, 0) + 1 - secs.reduce((x, y) => x + y, 0)) : 0;
-  }
   smoke.length = 0; curEvent = shownEvent = null; select(null);
   speed = SPEEDS.includes(b.speed) ? b.speed : 10;
   const dur = b.endT - b.startT;
@@ -117,14 +111,14 @@ async function loadBattle(id) {
   ui.follow.checked = ui.lapse.checked = true;
   clampCam();
   const [link, , at, play, pickId, warp, shotTitle, legend, outcome, shotOpening, immersed, bench] = location.hash.match(/^#([^@,]*)(?:@([^,]+))?(,play)?(?:,select=([^,]+))?(,warp)?(,title)?(,legend)?(,outcome)?(,opening)?(,immersive)?(,bench)?$/) ?? [];
-  seek(at ? parseTime(at) : b.startT);
+  voice.off = !!warp;
+  seek(at ? parseTime(at) : b.startT, !!at);
   setPlaying(!!play); setDrawer(!play || !!outcome);
   if (link === `#${id}`) startOpening(true); // a bare link waits on the cover; any time or flag goes straight to the battle
   if (legend) ui.legendDlg.showModal(); // screenshots
   if (outcome) ui.outcome.open = true;
   if (pickId) select(b.units.find(u => u.id === pickId) ?? null); // screenshots: the card open on this unit
   document.body.classList.toggle('nofade', !!warp); // screenshots: skip the caption and card fades, and the chapter title unless ,title holds it
-  voice.off = !!warp; // and never speak
   if (immersed) { // screenshots and the bench: in immersive mode, already tilted (ADR-0028)
     setImmersive(true);
     if (!skin.plot && ui.threeD.checked) { await build3d(); if (v3) tilt3 = 1; }
@@ -237,7 +231,7 @@ function updateCamera(dt) {
     cam = skin.fit(B, safeRect(), W, H);
     return;
   }
-  const bx = followBox(framing, B, t, lookAhead(B, t, pace, ui.lapse.checked), dt);
+  const bx = followBox(framing, B, t, lookAhead(B, t, speed, ui.lapse.checked), dt);
   if (!bx) return;
   const fitZ = r => Math.min((r.r - r.l) / (bx.x1 - bx.x0), (r.b - r.t) / (bx.y1 - bx.y0));
   safeRect();
@@ -299,40 +293,65 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); asSeen(); zoomAt(...
 
 // ---------- drawing ----------
 
+function enterChapter(ev) {
+  curEvent = ev;
+  if (linked) select(null);
+  if (skin.plot || ui.follow.checked) {
+    speed = story()?.speed ?? defaultSpeed(B);
+    ui.speed.value = speed;
+  }
+}
+function finished() {
+  return t >= B.endT && !voice.pending && (!voice.ev || voice.audio.ended) && (!timing || timing.elapsed >= timing.duration);
+}
+
 // Advance the clock, camera, unit poses and smoke by dt real seconds. Drawing reads the results.
 function step(dt) {
   if (opening) return stepOpening(dt);
-  pace = speed; led = null;
   if (playing) {
-    // After the chapter's line, at story pace, the clock hurries so the next line starts soon (sim.js HURRY).
-    // The line read last is this chapter's, or one joined to it that the opening read ahead.
-    const told = story(), ci = B.events.indexOf(told), vi = B.events.indexOf(voice.ev), ours = vi >= ci && B.events.slice(ci + 1, vi + 1).every(e => e.joined);
-    const done = ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && !!told?.line && ours && voice.audio.ended && !voice.queue.length && level() > 0;
-    if (!done || hurry.ev !== told) hurry = { ev: done ? told : null, quiet: 0, rate: 0 };
-    if (done && (hurry.quiet += dt) >= HURRY.beat && !hurry.rate) hurry.rate = hurryRate(...secondsTo(B, t, B.events[ci + 1]?.t ?? B.endT, speed, ui.lapse.checked));
-    pace = hurry.rate ? speed * hurryAt(hurry.quiet, hurry.rate) : speed;
-    let [next, lapse] = advance(B, t, dt, pace, ui.lapse.checked);
-    const waiting = preroll > 0 && ui.follow.checked && reading();
-    // While a line is read, at story pace, the clock follows the voice (ADR-0038): it runs so as to reach each anchor's
-    // time as the anchor's words are spoken, and waits for them when it is there first. Follow's look-ahead keeps `pace`.
-    led = !waiting && ui.follow.checked && speed === (curEvent?.speed ?? defaultSpeed(B)) && speaking() ? followRate(voice.ev.anchors ??= anchors(voice.ev), voice.audio.currentTime, t) : null;
-    if (led) [next, lapse] = [Math.min(t + led[0] * dt, led[1], B.endT), false];
-    const into = next < B.endT && eventAt(B, next);
-    if (waiting) preroll -= dt; // the opening lines are read over the still first frame, so the map never stops once it moves
-    const hold = waiting || (ui.follow.checked && reading() && (next >= B.endT || (into && into !== curEvent && into !== voice.ev && !into.joined))); // the lines finish first
-    if (!hold) [t, lapsing] = [next, lapse];
-    if (t >= B.endT) setPlaying(false);
+    const ev = story(), next = B.events[B.events.indexOf(ev) + 1];
+    const guided = skin.plot || ui.follow.checked;
+    const readingHere = voice.ev === ev && !voice.audio.ended;
+    // A scrub, a failed audio request or a missing recording leaves a silent stretch.
+    // Keep it moving under the same limits until the next line.
+    if (!timing && skin.plot && ev && !voice.off && t < B.endT) {
+      timing = { ev, elapsed: 0, silent: true, ...chapterClock(B, B.events.indexOf(ev), 0, t) };
+    }
+    if (timing && timing.ev === ev && guided && ui.lapse.checked && speed === (ev.speed ?? defaultSpeed(B))) {
+      // The recording is the clock, even when a frame is late or the audio is buffering.
+      // Count wall time only in the gap, or when playing the sheet with narration muted.
+      if (readingHere) timing.elapsed = Math.min(voice.audio.currentTime, ev.line.seconds);
+      else {
+        if (voice.ev === ev && voice.audio.ended) timing.elapsed = Math.max(timing.elapsed, ev.line.seconds);
+        timing.elapsed += dt;
+      }
+      const [at, rate] = timing.at(timing.elapsed);
+      // The manifest rounds to hundredths. Wait for the media element to finish even
+      // if its last sample falls just beyond a joined chapter's scheduled boundary.
+      if (!readingHere || at < (next?.t ?? B.endT)) t = at;
+      pace = rate;
+      lapsing = false;
+    } else {
+      timing = null;
+      const [at, lapse] = advance(B, t, dt, speed, ui.lapse.checked);
+      const boundary = next?.t ?? B.endT;
+      const hold = guided && reading() && at >= boundary && !next?.joined;
+      if (!hold) t = Math.min(at, boundary);
+      lapsing = lapse && !hold;
+      pace = hold ? 0 : lapse ? B.lapse : speed;
+    }
     let w = 0; // flashes age in real time; spent ones swap to the back of the pool
     for (let i = 0; i < popN; i++) { const q = pops[i]; q.age += dt; if (q.age < q.life) { pops[i] = pops[w]; pops[w++] = q; } }
     popN = w;
   }
   const ev = eventAt(B, t);
-  if (ev !== curEvent) { // a chapter may set its own pace while the story is being followed
-    curEvent = ev;
-    if (linked) select(null);
-    if (ui.follow.checked) { speed = ev?.speed ?? defaultSpeed(B); ui.speed.value = speed; }
-    if (playing && !quiet && voice.ev !== ev) speak(ev); // a drag or an arrow key reads nothing, as it shows no title
+  if (ev !== curEvent) {
+    const previous = story();
+    enterChapter(ev);
+    if (playing && ev !== previous) speak(ev);
   }
+  // A battle can have a final chapter at endT. Start it before deciding play is over.
+  if (playing && finished()) setPlaying(false);
   updateCamera(dt);
   for (const u of B.units) {
     const p = (u.pose = unitAt(u, t));
@@ -411,18 +430,13 @@ function endOpening() {
 
 // ---------- narration ----------
 
-// Each chapter read aloud as play enters it (docs/specs/narration.md), from the files tools/narrate.py writes. A
-// `joined` chapter's line waits for the line before it to end, and starts then, while the map, title and camera move on
-// to the chapter on time. While a line plays with Follow on, the clock holds at the end of the chapter, or of the run of
-// joined chapters, until every line in it is read. When the line is over, at story pace, the clock hurries on to the
-// next chapter (step, ADR-0035). The Narration slider sets the level; at zero nothing plays, nothing holds and nothing
-// hurries.
-let preroll = 0, prerollFor = 0; // real seconds the clock still waits at the first chapter's start, and how long it waits there
-const voice = { audio: new Audio(), ev: null, queue: [], off: false }; // ev: the chapter being read; queue: joined chapters waiting for it; off: ,warp screenshots
+// One recording per chapter. A faster manual speed in the animated view can still
+// enter a joined chapter early. Its words wait in the queue until the previous line ends.
+const voice = { audio: new Audio(), ev: null, queue: [], pending: false, off: false }; // ev: the chapter being read; queue: joined chapters waiting for it; off: ,warp screenshots
 const level = () => +ui.narrationVol.value / 100;
 const speaking = () => !!voice.ev && !voice.audio.paused && !voice.audio.ended && level() > 0;
 const reading = () => speaking() || (voice.queue.length > 0 && level() > 0);
-function stopVoice() { voice.audio.pause(); voice.ev = null; voice.queue = []; preroll = 0; }
+function stopVoice() { voice.audio.pause(); voice.ev = null; voice.queue = []; voice.pending = false; timing = null; }
 function readLine(ev) {
   voice.ev = ev;
   voice.audio.src = `battles/${B.id}/audio/${ev.line.file}`;
@@ -433,11 +447,11 @@ function speak(ev) {
   if (voice.queue.includes(ev)) return;
   if (ev?.joined && ev.line && voice.ev && !voice.audio.ended) return void voice.queue.push(ev);
   stopVoice();
-  if (!ev?.line || voice.off || opening || !level()) return;
-  readLine(ev);
-  if (ev !== B.events[0] || !prerollFor) return;
-  preroll = prerollFor; // and the lines joined to it follow at once, before the clock moves
-  for (let i = 1; B.events[i]?.joined; i++) if (B.events[i].line) voice.queue.push(B.events[i]);
+  if (!ev?.line || voice.off || opening) return;
+  if (skin.plot || (level() && ui.follow.checked && ui.lapse.checked)) {
+    timing = { ev, elapsed: 0, ...chapterClock(B, B.events.indexOf(ev), ev.line, t) };
+  }
+  if (level()) readLine(ev);
 }
 voice.audio.addEventListener('ended', () => { const next = voice.queue.shift(); if (next && level()) readLine(next); });
 // The scripted sounds (ADR-0038). A cue with a take sounds as its words are spoken. When no line is read (the Narration
@@ -465,9 +479,9 @@ for (const ev of ['playing', 'pause', 'ended', 'emptied']) voice.audio.addEventL
 // The caption page the voice has reached: the last page whose start (capTimes, from the line's sentence marks) the line
 // has passed. The clock holds for the voice, so paging by battle time would show the last page while the first is read.
 function voicePage() {
-  const a = voice.audio;
+  const elapsed = voice.ev ? voice.audio.currentTime : timing.elapsed;
   let i = 0;
-  while (i + 1 < capTimes.length && (a.ended || capTimes[i + 1] <= a.currentTime)) i++;
+  while (i + 1 < capTimes.length && capTimes[i + 1] <= elapsed) i++;
   return i;
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e => {
@@ -486,7 +500,7 @@ let unitLabels = [];
 const flying = []; // the air strikes and drops under way this frame, each followed by its drop's frame (null for a strike)
 function flights() {
   flying.length = 0;
-  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, lapsing ? B.lapse : led ? led[0] : pace) : null);
+  for (const f of B.features ?? []) if (skin.air && f.air && t >= f.air[0] && t < f.air[1]) flying.push(f, f.type === 'drop' ? dropAt(f, t, airClock, pace) : null);
 }
 function drawAir(layer = 0) { for (let i = 0; i < flying.length; i += 2) skin.air(ctx, V, flying[i], airClock, flying[i + 1], layer); } // the skin's layers: themes.js
 function draw(part = 0) {
@@ -872,7 +886,7 @@ function buildChapters(b) {
     if (multi && dayOf(ev.t) !== day) rows.push(Object.assign(document.createElement('h3'), { className: 'day', textContent: (day = dayOf(ev.t)) }));
     const row = document.createElement('div'), go = document.createElement('button'), when = document.createElement('span'), story = document.createElement('p');
     row.className = 'ch'; when.className = 'time'; when.textContent = time(ev.t); story.append(...storyNodes(ev.text, rowLinks));
-    go.append(when, ev.title); go.onclick = () => { ui.follow.checked = true; seek(ev.t); if (playing) speak(ev); };
+    go.append(when, ev.title); go.onclick = () => { ui.follow.checked = true; seek(ev.t, true); if (playing) speak(ev); };
     row.append(go, story); rows.push(row);
   }
   ui.chList.replaceChildren(...rows); ui.chList.scrollTop = 0;
@@ -1113,9 +1127,9 @@ function showClock(at) {
   if (s !== clockShown) ui.clock.innerHTML = clockShown = s;
 }
 function updateHud(dt) {
-  const fast = led ? led[0] : pace, hurried = playing && !lapsing && fast > speed * 1.05, lapseText = `» ${hurried ? Math.round(led ? led[0] : speed * hurry.rate) : B.lapse}×`; // the hurry, and a clock running to keep up with the voice, read like the time-lapse
+  const hurried = playing && pace > speed * 1.05, lapseText = `» ${Math.round(pace)}×`;
   if (ui.speedBox.dataset.lapse !== lapseText) ui.speedBox.dataset.lapse = lapseText;
-  skin.rate?.(playing ? (lapsing ? B.lapse : fast) : speed);
+  skin.rate?.(playing || timing ? pace : speed, playing);
   showClock(t); ui.clockBox.classList.toggle('lapsing', playing && (lapsing || hurried));
   ui.scrub.value = t; ui.scrub.style.setProperty('--p', `${frac(t) * 100}%`);
   // The caption and title follow the voice: a joined chapter is announced when its line starts. The map does not wait.
@@ -1128,16 +1142,17 @@ function updateHud(dt) {
     markOn(ev);
   }
   if (!capWeights) pageCaption(ev);
-  if (ev) turnPage(voice.ev === ev ? voicePage() : captionPage(B, ev, t, capWeights));
+  if (ev) turnPage(voice.ev === ev || (timing?.ev === ev && !timing.silent) ? voicePage() : captionPage(B, ev, t, capWeights));
   // A line read to its end, with no joined line waiting, fades the strip out (#292) until the next line or chapter. It
   // keeps `show`, so the clear rect, the chapter title and Follow's framing stay where they are.
   const done = !!ev && voice.ev === ev && voice.audio.ended && level() > 0;
   if (done !== ui.caption.classList.contains('done')) ui.caption.classList.toggle('done', done);
   const inert = done && (!skin.plot || immersive());
   if (ui.caption.inert !== inert) ui.caption.inert = inert;
-  if (skin.plot && document.body.classList.contains('complete') !== (t >= B.endT)) {
-    document.body.classList.toggle('complete', t >= B.endT);
-    ui.play.setAttribute('aria-label', t >= B.endT ? 'Replay' : playing ? 'Pause' : 'Play');
+  const complete = !playing && finished();
+  if (skin.plot && document.body.classList.contains('complete') !== complete) {
+    document.body.classList.toggle('complete', complete);
+    ui.play.setAttribute('aria-label', complete ? 'Replay' : playing ? 'Pause' : 'Play');
   }
   linkStates(capLinks); linkStates(rowLinks);
   if (turned && !quiet && !opening) showTitle(ev);
@@ -1382,14 +1397,23 @@ function setPlaying(v) {
   playing = v; ui.play.textContent = v ? '❚❚' : '▶'; ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play');
   if (!v) voice.audio.pause(); // the line waits where it stopped
   else if (voice.ev && !voice.audio.ended) voice.audio.play().catch(() => {}); // a seek stops the voice, so a line left is this chapter's, or one a joined chapter waits for
-  else if (curEvent && t === curEvent.t) speak(curEvent); // at a chapter's start, as a label click leaves it
+  else if (!timing && (t === B.startT || t === curEvent?.t)) speak(story()); // at a chapter's start, as a label click leaves it
 }
-function seek(v) { t = Math.max(B.startT, Math.min(B.endT, v)); smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null; if (t < over) mus?.rewind(); } // a jump sounds no cue it passes over; one back before the aftermath begins lets it play again
+function seek(v, chapter = false) {
+  t = Math.max(B.startT, Math.min(B.endT, v));
+  smoke.length = 0; popN = 0; stopVoice(); heard.clear(); cuesAt = null;
+  if (t < over) mus?.rewind();
+  enterChapter(eventAt(B, t));
+  // Choosing a closing note while paused leaves Play ready to read it. A scrub to
+  // the end, on the other hand, still offers Replay.
+  voice.pending = chapter && curEvent?.t === B.endT && !!curEvent.line && !voice.off;
+  pace = speed;
+}
 
 ui.play.onclick = () => {
   snd?.start(); // browsers allow sound only after a gesture
   if (!playing) setDrawer(false);
-  if (!playing && t >= B.endT) seek(B.startT);
+  if (!playing && finished()) seek(B.startT);
   setPlaying(!playing);
 };
 ui.speed.onchange = () => { speed = +ui.speed.value; };
@@ -1501,7 +1525,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), preroll, pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   rings: () => B.units.filter(u => u.pose && u.screen).map(u => { const s = seenBody(u); return s && { id: u.id, ...ringOf(s), tag: u.tag }; }).filter(Boolean), // every unit's ring on the window, for the card's journey (ADR-0041)
   three: () => ({ tilt: tilt3, built: !!v3, level: v3 ? v3.level : null, on: ui.map3d.classList.contains('on'), cam: v3?.cam ? { ...v3.cam } : null, angle: v3 ? v3.angle : null, keep: v3 ? v3.keep : null }), // immersive mode in 3D (ADR-0028), the camera it shows (ADR-0030), its tilt in degrees (ADR-0036) and the side of the square it keeps to, the map or its band (ADR-0037)
