@@ -8,7 +8,8 @@ that would change the outcome. Built for a laptop with integrated graphics.
 
 Choose a war on the timeline along the foot of the start screen. The list gives the running time
 of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
-you'll see when you play. The dedication appears on your first visit. Click Dedication to read it again.
+you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before
+it fades out. Press Esc or click × to close it early. Click Dedication to read it at your own pace.
 
 `npm run check` measures each running time by playing the battle through with the replay timing defaults (Time-lapse on, chapter speeds honoured), writes it to `battles/index.json`, and fails if a battle's `war` has
 no entry in `WARS` (`splash.js`). `#ww2` opens the start screen on a war (`revolution`, `war-of-1812`, `civil-war`, `ww1`, `ww2`); a
