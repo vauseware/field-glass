@@ -32,13 +32,21 @@ function stamp(sheet, key, make) {
   return sheet.stamps.get(key);
 }
 function print(g, a, x, y) { g.drawImage(a.image, Math.round(x - a.w / 2), Math.round(y - a.h / 2), a.w, a.h); }
-function lettering(sheet, text, font, color) {
-  return stamp(sheet, text + font + color, g => {
+function lettering(sheet, text, font, color, spoken = false) {
+  return stamp(sheet, text + font + color + spoken, g => {
     g.font = font;
-    return [Math.ceil(g.measureText(text).width) + 7, 30, ctx => {
+    const w = Math.ceil(g.measureText(text).width) + (spoken ? 15 : 7);
+    return [w, 30, ctx => {
       ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round'; ctx.strokeStyle = sheet.art.halo; ctx.lineWidth = 4.5;
-      ctx.strokeText(text, 0, 1); ctx.fillStyle = color; ctx.fillText(text, 0, 1);
+      if (spoken) {
+        ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+        ctx.fillRect(1 - w / 2, -11, w - 2, 22);
+        ctx.strokeRect(1 - w / 2, -11, w - 2, 22);
+      } else {
+        ctx.lineJoin = 'round'; ctx.strokeStyle = sheet.art.halo; ctx.lineWidth = 4.5;
+        ctx.strokeText(text, 0, 1);
+      }
+      ctx.fillStyle = color; ctx.fillText(text, 0, 1);
     }];
   });
 }
@@ -61,11 +69,15 @@ export function pointer(event, seconds) {
   if (!cue?.unit || cue.at !== mark.at || left <= 0) return null;
   return { id: cue.unit, opacity: Math.min(1, age * 5, left * 2) };
 }
-function pencil(g, x, y, alpha) {
+// Dark edges keep the gold distinct on both paper and the darker prints.
+const GOLD = '#ffda38', INK = '#211d14';
+export function pencil(g, x, y, alpha = 1) {
   g.save(); g.globalAlpha = alpha;
-  g.beginPath(); g.ellipse(x, y, 21, 16, -.27, 0, 2 * Math.PI);
-  g.strokeStyle = '#fff4ce'; g.lineWidth = 6; g.stroke();
-  g.strokeStyle = '#333429'; g.lineWidth = 2; g.stroke(); g.restore();
+  g.beginPath(); g.ellipse(x, y, 27, 24, -.27, 0, 2 * Math.PI);
+  g.fillStyle = '#ffed9980'; g.fill();
+  g.strokeStyle = INK; g.lineWidth = 10; g.stroke();
+  g.strokeStyle = GOLD; g.lineWidth = 6; g.stroke();
+  g.restore();
 }
 
 // Keep each unit at its recorded point. If signs crowd, show a dot there
@@ -111,15 +123,8 @@ export function plot(g, V, r, selected, event, seconds) {
     signs.push({ u, x, y, color, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
   signs.sort((a, b) => b.rank - a.rank);
-  for (const m of signs) {
-    const { u, x, y, color } = m, p = u.pose;
-    if (!fits(x, y, 26, 19) && m.rank < 4) {
-      g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
-      u.screen = { x, y, w: 6, h: 2, a: 0 };
-      continue;
-    }
-    reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
-    names.push(m);
+  function drawSign({ u, x, y, color }) {
+    const p = u.pose;
     const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => art.mark(ctx, 0, 0, color, u.type, p.state)]);
     print(g, sign, x, y);
     if (p.moving) {
@@ -129,14 +134,50 @@ export function plot(g, V, r, selected, event, seconds) {
       g.restore();
     }
   }
-  if (point) {
-    const m = signs.find(m => m.u.id === point.id);
-    if (m) pencil(g, m.x, m.y, point.opacity);
+  let spoken;
+  for (const m of signs) {
+    const { u, x, y, color } = m, p = u.pose;
+    if (point?.id === u.id) {
+      reserve(x, y, 66, 60);
+      spoken = m;
+      continue;
+    }
+    if (!fits(x, y, 26, 19) && m.rank < 4) {
+      g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
+      u.screen = { x, y, w: 6, h: 2, a: 0 };
+      continue;
+    }
+    reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
+    names.push(m);
+    drawSign(m);
   }
   if (selected?.pose) {
     const p = selected.pose;
     g.beginPath(); g.arc(sx(p.x), sy(p.y), 22, 0, Math.PI * 2);
     g.strokeStyle = art.halo; g.lineWidth = 5; g.stroke(); g.strokeStyle = art.ink; g.lineWidth = 2; g.stroke();
+  }
+  function nameUnit(m) {
+    const { u, x, y, color, rank } = m, lit = m === spoken;
+    const ink = u.pose.state === 'surrender' ? art.ink : color;
+    const label = lettering(sheet, u.short, art.type, lit ? INK : ink, lit);
+    const w = label.w, h = lit ? 24 : 18;
+    const d = w / 2 + (lit ? 36 : rank === 4 ? 26 : u.pose.moving ? 21 : 16);
+    const dyName = lit ? 45 : rank === 4 ? 32 : 28;
+    const positions = [[d, 0], [-d, 0], [0, -dyName], [0, dyName]];
+    if (lit) positions.push([d, -12], [d, 12], [-d, -12], [-d, 12]);
+    for (const [dx, dy] of positions) {
+      const X = x + dx, Y = y + dy;
+      if (!fits(X, Y, w, h)) continue;
+      print(g, label, X, Y);
+      reserve(X, Y, w, h);
+      u.tag = [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; break;
+    }
+  }
+  // Draw over nearby dots and give the spoken name first choice of space.
+  if (spoken) {
+    pencil(g, spoken.x, spoken.y, point.opacity);
+    drawSign(spoken);
+    g.save(); g.globalAlpha = point.opacity; nameUnit(spoken); g.restore();
   }
   for (const f of B.features) {
     if ((f.type !== 'airstrike' && f.type !== 'gunfire') || t < f.from || t >= f.until) continue;
@@ -168,16 +209,7 @@ export function plot(g, V, r, selected, event, seconds) {
       reserve(X, y + dy, w, 19); print(g, label, X, y + dy); break;
     }
   }
-  for (const { u, x, y, color, rank } of names) {
-    const label = lettering(sheet, u.short, art.type, u.pose.state === 'surrender' ? art.ink : color);
-    const w = label.w, d = w / 2 + (rank === 4 ? 26 : u.pose.moving ? 21 : 16), dyName = rank === 4 ? 32 : 28;
-    for (const [dx, dy] of [[d, 0], [-d, 0], [0, -dyName], [0, dyName]]) {
-      const X = x + dx, Y = y + dy;
-      if (!fits(X, Y, w, 18)) continue;
-      print(g, label, X, Y); reserve(X, Y, w, 18);
-      u.tag = [X - w / 2, Y - 9, X + w / 2, Y + 9]; break;
-    }
-  }
+  for (const m of names) nameUnit(m);
   // Marginal rules and a scale that stays true through a manual zoom.
   g.restore();
   art.margin(g, V, l, edge, bottom);

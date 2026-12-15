@@ -1,6 +1,6 @@
 // The chosen sheets and the alternatives linked from the comparison gallery.
 // Both use the same recorded positions and clock.
-import { prepareSheet, plot, chapterNumber } from './situation.js';
+import { prepareSheet, plot, chapterNumber, pencil } from './situation.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath, dial } from './paint.js';
@@ -372,7 +372,7 @@ function key(b,a) {
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
     [g => stroke(g,[[6,20],[58,8]],side,2,.8,[6,5]),'Track · up to an hour of reconstructed movement'],
     [g => {g.beginPath();g.arc(32,14,3,0,7);g.fillStyle=side;g.fill();},'Crowded units · zoom for signs'],
-    [g => {g.beginPath();g.ellipse(32,14,18,12,-.3,0,7);g.strokeStyle=a.ink;g.stroke();},'Unit named by the narrator'],
+    [g => {g.translate(32,14);g.scale(.45,.45);pencil(g,0,0);a.mark(g,0,0,side,'infantry','line');},'Unit named by the narrator'],
     [g => {stroke(g,[[7,19],[57,8]],a.road,4); stroke(g,[[7,19],[57,8]],a.halo,1.5);},'Road · approximate alignment']);
   const features = new Set(b.features.map(f => f.type));
   if (features.has('trench') || features.has('works')) rows.push([g => {

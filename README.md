@@ -32,6 +32,9 @@ The links below show the five designs in play.
 Change speed beside the clock. Drag or zoom to explore. Press F to fit the map again.
 Settings includes time-lapse. Press I to expand the flat map. The clock and speed stay visible.
 
+A gold oval briefly marks the unit the narrator describes. Its name appears on gold beside
+it when there’s room. Selecting a unit takes priority until you close its card.
+
 ![The Chapters panel at Sidi Bou Zid](docs/screenshots/chapters.jpg)
 
 Open Chapters to read the current passage beside the map. The highlight and count follow the

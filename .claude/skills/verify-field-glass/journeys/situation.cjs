@@ -49,6 +49,25 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   await p.click('#top-close'); await p.click('#play'); await frame();
   ok((await state()).playing && !await p.$('body.complete'), 'replay restarts');
   await p.goto('about:blank');
+  await p.goto(base + '#sidi-bou-zid@1943-02-14T08:00', { waitUntil: 'networkidle0' });
+  await p.click('#play');
+  await p.waitForFunction(() => fg.state().speaking && fg.state().at >= 2);
+  await p.click('#play'); await frame(); await shot('named');
+  // At this size the German guns are against the right edge of the sheet.
+  const { x, y, tag } = await p.evaluate(() => fg.rings().find(u => u.id === 'garty'));
+  const gold = box => p.evaluate(([l, t, r, b]) => {
+    const c = document.querySelector('#map'), k = c.width / innerWidth;
+    const d = c.getContext('2d').getImageData(l * k, t * k, (r - l) * k, (b - t) * k).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 240 && d[i+1] > 200 && d[i+2] < 90) n++;
+    return Math.round(n / (k * k));
+  }, box);
+  const box = [x - 33, y - 30, x + 33, y + 30], during = await gold(box);
+  ok(during > 500 && tag && await gold(tag) > 500, 'gold oval and name at the spoken cue, oval pixels ' + during);
+  await p.mouse.click(x, y); await frame(); await shot('selected');
+  const after = await gold(box);
+  ok((await state()).selected === 'garty' && after < 50, 'selection replaces the oval, gold pixels ' + after);
+  await p.goto('about:blank');
   await p.goto(base + '#sidi-bou-zid@1943-02-14T15:00', { waitUntil: 'networkidle0' });
   await p.click('#play');
   await p.waitForFunction(() => fg.state().at >= 7);
