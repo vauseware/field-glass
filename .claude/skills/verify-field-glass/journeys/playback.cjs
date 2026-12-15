@@ -33,12 +33,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#play'); await p.click('#play'); const e2 = await hud(); // focus stays on #play, as after a viewer's click
   await p.keyboard.press('ArrowRight'); await wait(300); const f = await hud();
   ok(e2.play === 'Play' && f.scrub > e2.scrub, `ArrowRight steps forward with focus on #play (+${f.scrub - e2.scrub} s)`);
-  const speeds = await p.$$eval('#speed option', o => o.map(x => x.value));
-  await p.select('#speed', speeds.at(-1));
-  ok(await p.$eval('#speed', el => el.value) === speeds.at(-1), `Speed offers ${speeds.join(', ')} and takes ${speeds.at(-1)}`);
-  await p.click('#play'); await p.click('#play'); const fol = await p.evaluate(() => fg.state().follow); await p.keyboard.press('f'); const fol2 = await p.evaluate(() => fg.state().follow);
-  const lap = await p.$eval('#lapse', el => el.checked); await p.keyboard.press('t'); const lap2 = await p.$eval('#lapse', el => el.checked);
-  ok(fol !== fol2 && lap !== lap2, `with focus on #play, f turns Follow ${fol2 ? 'on' : 'off'} (from ${fol ? 'on' : 'off'}); t turns Time-lapse ${lap2 ? 'on' : 'off'} (from ${lap ? 'on' : 'off'})`);
+  const fol = await p.evaluate(() => fg.state().follow);
+  await p.keyboard.press('f');
+  ok((await p.evaluate(() => fg.state().follow)) !== fol, 'F toggles framing');
+  await p.keyboard.press('t');
+  ok(await p.evaluate(() => !document.querySelector('#speed, #lapse') && document.querySelector('.speed output').value.endsWith('×')), 'the sheet shows the rate and sets the pace');
   ok(!(await p.$eval('#top', t => t.classList.contains('open'))), 'Play closed the drawer');
   const shown = await p.evaluate(() => ['#home', '#legend-label'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.checkVisibility() && r.width >= 44 && r.height >= 44 ? (el.closest('#bar') ? 'on the bar' : 'elsewhere') : 'missing'}`; }));
   ok(shown.join() === '#home on the bar,#legend-label on the bar' && !(await p.$('#legend-btn')), `with the drawer shut during play, ${shown.join(', ')}; no Legend button on the bar`);

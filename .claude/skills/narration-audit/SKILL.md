@@ -41,12 +41,12 @@ Per line, against `narration.json` `encoding` and `audit`:
 | manifest | `manifest.json` `seconds` more than 0.05 s off the file |
 | speaking rate | words per second more than `rateSpread` off the median of that voice's lines (5 lines or more): a rushed, dragged or truncated take |
 
-Per seam, as the page plays it with no holds (default and chapter speeds, Follow and Time-lapse on, `sim.js` `advance`, and for dead air the clock's hurry after each line, ADR-0035):
+Per seam, using the base pace for script fit and the replay clock for gaps (ADR-0048):
 
 | Check | Fails when |
 | --- | --- |
-| fit | the line and the `beat` after it need more than the chapter's time on screen divided by `minPace` (a chapter and the `joined` chapters after it are taken as one run, each line starting when its chapter does or the line before ends): the clock would have to run under that share of the chapter's pace to let the line end. A line with no current file is predicted from its script. A closing chapter is printed as a note, not a finding: the battle is over. So is the opening run, with how long the clock waits at its start: the page reads the opening lines before the map moves |
-| dead air | the gap from one line's speech to the next, the rest of the chapter after the hurry plus tail and lead silence, passes `maxAir` s. The hurry brings the next line within 20 s of the line before at up to 4× the chapter's pace, so `maxAir` is 22: those 20 s, each file's edge silence and the hurry's ease-in |
+| fit | the line and the `beat` after it need more than the chapter's time on screen divided by `minPace` (a chapter and the `joined` chapters after it are taken as one run, each line starting when its chapter does or the line before ends): the clock would have to run under that share of the chapter's pace to let the line end. A line with no current file is predicted from its script. A closing chapter is printed as a note, not a finding: the battle is over. So is the opening run. The player stretches the available ground over the recording |
+| dead air | The time between recordings plus tail and lead silence exceeds `maxAir`. The replay follows timed cues and budgets extra time for moving units. |
 | seam level jump | short-term loudness at the end of one line and 3 s into the next differ by more than `seamJumpLu` LU. About 2 LU is ordinary sentence cadence: a line ends a median 1.2 LU under its integrated level and starts 0.8 LU over it |
 | no audio | a narrated battle has a chapter with no file |
 
@@ -54,7 +54,7 @@ Per seam, as the page plays it with no holds (default and chapter speeds, Follow
 
 - Fix a take by regenerating it, not by editing the file: `tools/narrate.py` names files by what made them. A cut start or end, a click, a rate outlier or a quiet peak-capped line usually means a new generation of that line.
 - Fix a line that does not fit in the chapter or the script, cheapest first: lower the chapter's `speed` or move its `t` (no characters), mark the next chapter `joined` in the battle's `make.py` (no characters; `--join` lists the joins that fit and how many seconds each title then waits), or cut the script to the length the finding names and mark the chapter `brief` (docs/specs/narration.md, The line and its chapter).
-- Dead air left over `maxAir` is a chapter too long for the hurry's 4×. Fix it, cheapest first: raise the chapter's `speed` or move the next chapter's `t` (no characters), or add a chapter with its own line in the gap. A quiet stretch Dave accepts stays as it is.
+- For a gap over `maxAir`, check the last cue and the fastest moving unit. Movement can take priority over the target gap.
 - The limits are Dave's calls. Change them in `narration.json` `audit`, never in the script, and never loosen one to turn a run green without saying so.
 
 ## Not covered

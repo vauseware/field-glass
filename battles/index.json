@@ -4,28 +4,28 @@
   "name": "Lexington and Concord, 19 Apr 1775",
   "date": "1775-04-19",
   "war": "American Revolutionary War",
-  "runtime": 772
+  "runtime": 567
  },
  {
   "id": "bunker-hill",
   "name": "Bunker Hill, 17 Jun 1775",
   "date": "1775-06-17",
   "war": "American Revolutionary War",
-  "runtime": 601
+  "runtime": 426
  },
  {
   "id": "trenton-princeton",
   "name": "Trenton and Princeton, 25 Dec 1776 – 3 Jan 1777",
   "date": "1776-12-25",
   "war": "American Revolutionary War",
-  "runtime": 735
+  "runtime": 542
  },
  {
   "id": "saratoga",
   "name": "Saratoga, 19 Sep – 8 Oct 1777",
   "date": "1777-09-19",
   "war": "American Revolutionary War",
-  "runtime": 652,
+  "runtime": 485,
   "band": true
  },
  {
@@ -33,84 +33,84 @@
   "name": "Germantown, 4 Oct 1777",
   "date": "1777-10-04",
   "war": "American Revolutionary War",
-  "runtime": 429
+  "runtime": 324
  },
  {
   "id": "monmouth",
   "name": "Monmouth, 28 Jun 1778",
   "date": "1778-06-28",
   "war": "American Revolutionary War",
-  "runtime": 514
+  "runtime": 406
  },
  {
   "id": "waxhaws",
   "name": "The Waxhaws, 29 May 1780",
   "date": "1780-05-29",
   "war": "American Revolutionary War",
-  "runtime": 368
+  "runtime": 275
  },
  {
   "id": "kings-mountain",
   "name": "Kings Mountain, 7 Oct 1780",
   "date": "1780-10-07",
   "war": "American Revolutionary War",
-  "runtime": 270
+  "runtime": 243
  },
  {
   "id": "cowpens",
   "name": "Cowpens, 17 Jan 1781",
   "date": "1781-01-17",
   "war": "American Revolutionary War",
-  "runtime": 394
+  "runtime": 299
  },
  {
   "id": "guilford",
   "name": "Guilford Courthouse, 15 Mar 1781",
   "date": "1781-03-15",
   "war": "American Revolutionary War",
-  "runtime": 405
+  "runtime": 296
  },
  {
   "id": "yorktown",
   "name": "Yorktown, 28 Sep – 19 Oct 1781",
   "date": "1781-09-28",
   "war": "American Revolutionary War",
-  "runtime": 657
+  "runtime": 448
  },
  {
   "id": "queenston-heights",
   "name": "Queenston Heights, 13 Oct 1812",
   "date": "1812-10-13",
   "war": "War of 1812",
-  "runtime": 662
+  "runtime": 542
  },
  {
   "id": "thames",
   "name": "The Thames, 5 Oct 1813",
   "date": "1813-10-05",
   "war": "War of 1812",
-  "runtime": 414
+  "runtime": 373
  },
  {
   "id": "horseshoe-bend",
   "name": "Horseshoe Bend, 27 Mar 1814",
   "date": "1814-03-27",
   "war": "War of 1812",
-  "runtime": 438
+  "runtime": 350
  },
  {
   "id": "chippawa",
   "name": "Chippawa, 5 Jul 1814",
   "date": "1814-07-05",
   "war": "War of 1812",
-  "runtime": 408
+  "runtime": 313
  },
  {
   "id": "lundys-lane",
   "name": "Lundy's Lane, 25 Jul 1814",
   "date": "1814-07-25",
   "war": "War of 1812",
-  "runtime": 781,
+  "runtime": 575,
   "band": true
  },
  {
@@ -118,70 +118,70 @@
   "name": "Bladensburg, 24 Aug 1814",
   "date": "1814-08-24",
   "war": "War of 1812",
-  "runtime": 513
+  "runtime": 437
  },
  {
   "id": "baltimore",
   "name": "Baltimore: North Point, 12–14 Sep 1814",
   "date": "1814-09-12",
   "war": "War of 1812",
-  "runtime": 537
+  "runtime": 421
  },
  {
   "id": "new-orleans",
   "name": "New Orleans, 23 Dec 1814 – 8 Jan 1815",
   "date": "1814-12-23",
   "war": "War of 1812",
-  "runtime": 948
+  "runtime": 629
  },
  {
   "id": "first-manassas",
   "name": "First Manassas, 21 Jul 1861",
   "date": "1861-07-21",
   "war": "Civil War",
-  "runtime": 742
+  "runtime": 555
  },
  {
   "id": "shiloh",
   "name": "Shiloh, 6–7 Apr 1862",
   "date": "1862-04-06",
   "war": "Civil War",
-  "runtime": 1085
+  "runtime": 802
  },
  {
   "id": "second-manassas",
   "name": "Second Manassas, 28–30 Aug 1862",
   "date": "1862-08-28",
   "war": "Civil War",
-  "runtime": 981
+  "runtime": 722
  },
  {
   "id": "antietam",
   "name": "Antietam, 16–19 Sep 1862",
   "date": "1862-09-16",
   "war": "Civil War",
-  "runtime": 904
+  "runtime": 693
  },
  {
   "id": "fredericksburg",
   "name": "Fredericksburg, 13 Dec 1862",
   "date": "1862-12-13",
   "war": "Civil War",
-  "runtime": 590
+  "runtime": 494
  },
  {
   "id": "chancellorsville",
   "name": "Chancellorsville, 2–3 May 1863",
   "date": "1863-05-02",
   "war": "Civil War",
-  "runtime": 816
+  "runtime": 645
  },
  {
   "id": "gettysburg",
   "name": "Gettysburg, 1–3 Jul 1863",
   "date": "1863-07-01",
   "war": "Civil War",
-  "runtime": 1312,
+  "runtime": 884,
   "band": true
  },
  {
@@ -189,42 +189,42 @@
   "name": "Chickamauga, 19–20 Sep 1863",
   "date": "1863-09-19",
   "war": "Civil War",
-  "runtime": 974
+  "runtime": 711
  },
  {
   "id": "wilderness",
   "name": "The Wilderness, 5–7 May 1864",
   "date": "1864-05-05",
   "war": "Civil War",
-  "runtime": 1101
+  "runtime": 800
  },
  {
   "id": "franklin",
   "name": "Franklin, 30 Nov 1864",
   "date": "1864-11-30",
   "war": "Civil War",
-  "runtime": 506
+  "runtime": 348
  },
  {
   "id": "fort-fisher",
   "name": "Fort Fisher, 13–15 Jan 1865",
   "date": "1865-01-13",
   "war": "Civil War",
-  "runtime": 499
+  "runtime": 376
  },
  {
   "id": "first-marne",
   "name": "The First Marne: the Ourcq, 5–10 Sep 1914",
   "date": "1914-09-05",
   "war": "World War I",
-  "runtime": 915
+  "runtime": 630
  },
  {
   "id": "somme",
   "name": "The Somme, 1 Jul 1916",
   "date": "1916-07-01",
   "war": "World War I",
-  "runtime": 1248,
+  "runtime": 705,
   "band": true
  },
  {
@@ -232,91 +232,91 @@
   "name": "Cantigny, 28–31 May 1918",
   "date": "1918-05-28",
   "war": "World War I",
-  "runtime": 484
+  "runtime": 340
  },
  {
   "id": "belleau-wood",
   "name": "Belleau Wood, 1–26 Jun 1918",
   "date": "1918-06-01",
   "war": "World War I",
-  "runtime": 1071
+  "runtime": 778
  },
  {
   "id": "second-marne",
   "name": "The Second Marne, 15 Jul 1918",
   "date": "1918-07-15",
   "war": "World War I",
-  "runtime": 595
+  "runtime": 459
  },
  {
   "id": "amiens",
   "name": "Amiens, 8 Aug 1918",
   "date": "1918-08-08",
   "war": "World War I",
-  "runtime": 633
+  "runtime": 458
  },
  {
   "id": "saint-mihiel",
   "name": "Saint-Mihiel, 12–16 Sep 1918",
   "date": "1918-09-12",
   "war": "World War I",
-  "runtime": 797
+  "runtime": 561
  },
  {
   "id": "meuse-argonne",
   "name": "Meuse-Argonne, 26 Sep – 1 Oct 1918",
   "date": "1918-09-26",
   "war": "World War I",
-  "runtime": 1058
+  "runtime": 664
  },
  {
   "id": "sidi-bou-zid",
   "name": "Sidi Bou Zid, 14–17 Feb 1943",
   "date": "1943-02-14",
   "war": "World War II",
-  "runtime": 612
+  "runtime": 450
  },
  {
   "id": "kasserine",
   "name": "Kasserine Pass, 19–23 Feb 1943",
   "date": "1943-02-19",
   "war": "World War II",
-  "runtime": 810
+  "runtime": 661
  },
  {
   "id": "tarawa",
   "name": "Tarawa, 20–23 Nov 1943",
   "date": "1943-11-20",
   "war": "World War II",
-  "runtime": 1093
+  "runtime": 845
  },
  {
   "id": "omaha-beach",
   "name": "Omaha Beach, 6 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 693
+  "runtime": 558
  },
  {
   "id": "sainte-mere-eglise",
   "name": "Ste-Mère-Église, 6–9 Jun 1944",
   "date": "1944-06-06",
   "war": "World War II",
-  "runtime": 977
+  "runtime": 728
  },
  {
   "id": "arnhem",
   "name": "Arnhem, 17–26 Sep 1944",
   "date": "1944-09-17",
   "war": "World War II",
-  "runtime": 1223
+  "runtime": 828
  },
  {
   "id": "bastogne",
   "name": "Bastogne, 18–26 Dec 1944",
   "date": "1944-12-18",
   "war": "World War II",
-  "runtime": 1087,
+  "runtime": 761,
   "band": true
  },
  {
@@ -324,13 +324,13 @@
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
   "war": "World War II",
-  "runtime": 730
+  "runtime": 491
  },
  {
   "id": "sugar-loaf",
   "name": "Sugar Loaf Hill, 12–18 May 1945",
   "date": "1945-05-12",
   "war": "World War II",
-  "runtime": 933
+  "runtime": 587
  }
 ]

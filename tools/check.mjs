@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, HURRY, hurryRate, hurryAt, chapterSeconds, cuePlace, anchors, followRate, cueSheet } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor, classicThemeFor } from '../themes.js';
@@ -207,33 +207,41 @@ for (const [ev, end] of [[e0, e1.t], [e1, e2.t]]) {
   const n = per.reduce((a, c) => a + c);
   assert.ok(per.every((c, i) => Math.abs(c - (n * w[i]) / 240) <= 1), `each page's share of the chapter's playing time is its share of the characters (${per} of ${n} steps)`);
 }
-// The hurry after a line (ADR-0035): the next line starts within HURRY.within s of the line before, at no more than HURRY.most.
-assert.equal(hurryRate(10), 1, 'no hurry when the next line is already near');
-assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat)), 2, 'just fast enough to bring the next line within reach');
-assert.equal(hurryRate(1e4), HURRY.most, 'never faster than the cap');
-assert.equal(hurryRate(2 * (HURRY.within - HURRY.beat) - 20, 10), 2, 'Time-lapse is not shortened, so the busy part hurries more');
-assert.equal(hurryRate(10, HURRY.within), HURRY.most, 'all the room lapsing: the cap');
-assert.equal(HURRY.beat, JSON.parse(readFileSync('narration.json', 'utf8')).audit.beat, 'the hurry waits the beat the audit counts');
-assert.equal(hurryAt(HURRY.beat / 2, 3), 1, 'no hurry during the beat');
-assert.equal(hurryAt(HURRY.beat + HURRY.ramp, 3), 3, 'the whole hurry once it has eased in');
+// The chapter clock fits the recording, then spends more time on movement than on still ground.
+assert.equal(PACING.beat, JSON.parse(readFileSync('narration.json', 'utf8')).audit.beat);
 const hb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400, speed: 60 }, { t: '08:40', at: [0, 0], view: 400, speed: 60 }] });
 const hLines = [20, 10, 25], paced = chapterSeconds(hb), hurried = chapterSeconds(hb, 1 / 30, hb.endT, hLines);
 assert.deepEqual(paced.map(Math.round), [360, 40, 20], 'no lines, no hurry: each chapter at its own pace');
-assert.ok(Math.abs(hurried[0] - (hLines[0] + HURRY.beat + (360 - hLines[0] - HURRY.beat) / HURRY.most)) < 1, `a long quiet stretch runs at the cap (${hurried[0].toFixed(1)} s)`);
-assert.ok(hurried[1] - hLines[1] <= HURRY.within + 0.5 && hurried[1] - hLines[1] > HURRY.within - 1, `the next line starts within ${HURRY.within} s of the line before (${(hurried[1] - hLines[1]).toFixed(1)} s)`);
-assert.equal(Math.round(hurried[2]), 20, 'a line longer than its chapter: no hurry');
+assert.deepEqual(hurried.map(Math.round), [32, 18, 26], 'compress long chapters and stretch the last to its line plus the beat');
+const slow = chapterClock(hb, 2, 25);
+assert.ok(slow.at(24)[0] < slow.at(25)[0] && slow.at(25)[0] < hb.endT, 'the map keeps moving through the last word');
 assert.ok(playTime(hb, hLines) < playTime(hb), 'the battle plays shorter with its lines');
-// A quiet stretch at the chapter's end: 10 s under Time-lapse, which the hurry leaves alone, after 60 s of movement.
-const qb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 300, units: [{ id: 'q', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '07:10', x: 500, y: 0 }, { t: '08:40', x: 500, y: 0 }, { t: '09:00', x: 900, y: 0 }] }],
-  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400 }] });
-const qGap = chapterSeconds(qb, 1 / 30, qb.endT, [30, null])[0] - 30;
-assert.ok(qGap <= HURRY.within + 0.5 && qGap > HURRY.within - 1, `with Time-lapse in the rest, the next line still starts within ${HURRY.within} s (${qGap.toFixed(1)} s)`);
-// A joined chapter's line starts as the line before it ends, and its hurry counts from its own end.
+// Equal battle times, but the second half covers the entire map. Make room for it even
+// when the usual gap would be shorter. The cubic can peak at 1.5 times the average rate.
+const crossing = normalizeBattle({ start: 0, end: 7200, extent: 1000, speed: 10, lapse: 600,
+  units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: 0, x: 0, y: 0 }, { t: 3600 }, { t: 7200, x: 1000 }] }],
+  events: [{ t: 0 }, { t: 7200 }] });
+const travel = chapterClock(crossing, 0, 1);
+assert.ok(travel.at(travel.duration / 2)[0] > 3600, 'the quiet half passes faster');
+for (let w = 0; w < travel.duration; w += 0.01) {
+  const [t, rate] = travel.at(w);
+  if (t >= 3600) assert.ok(rate <= 1.5 * 3600 / PACING.crossing + 1e-6, 'the fastest unit limits the clock');
+}
+assert.equal(chapterClock(crossing, 1, 5).duration, 5, 'a chapter starting at the end is read in full');
+assert.equal(Math.round(chapterSeconds(crossing, 0.1, crossing.endT, [1, 5])[1]), 5);
+// The first 90 seconds after the words are quiet, then a unit moves. Even with
+// a high lapse rate, one frame must still show the start of the action.
+const brief = normalizeBattle({ start: 0, end: 7200, extent: 1000, speed: 120, lapse: 7200,
+  units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: 0, x: 0, y: 0 }, { t: 480 }, { t: 7200, x: 500 }] }],
+  events: [{ t: 0, cues: [{ at: 'start', t: 300 }] }] });
+const cueClock = chapterClock(brief, 0, { seconds: 6, cues: [{ at: 'start', s: 2.58 }] });
+assert.equal(cueClock.at(2.58)[0], 300);
+assert.ok(cueClock.at(2.58 + 1 / 60)[0] <= 305, 'a brief lapse never swallows the start of the cue');
 const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
 const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
-assert.ok(Math.abs(jSecs[0] + jSecs[1] - (5 + 10 + HURRY.within)) < 1, `a joined line is heard after the line before, then the hurry (${(jSecs[0] + jSecs[1]).toFixed(1)} s)`);
+assert.deepEqual(jSecs.slice(0, 2).map(Math.round), [5, 20], 'a joined line can start as soon as the previous one finishes');
 assert.deepEqual(sentences('Maj. Gen. S. D. Lee opened fire. Brig. Gen. Hood advanced; he was stopped. The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'),
   ['Maj. Gen. S. D. Lee opened fire.', 'Brig. Gen. Hood advanced; he was stopped.', 'The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'], 'sentences keep names, ranks, initialisms and ellipses whole');
 assert.deepEqual(sentences('“Hold!” he cried. ‘Fire,’ said Col. Smith. 3,000 men fell.'), ['“Hold!” he cried.', '‘Fire,’ said Col. Smith.', '3,000 men fell.'], 'a sentence may end in a quote or open with one or a figure');
@@ -254,18 +262,15 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   assert.deepEqual(anchors(cued, { cues: [{ at: 'a', s: 1 }, { at: 'b', s: 2 }, { at: 'c', s: 3 }] }), [{ s: 1, t: 5 }, { s: 3, t: 9 }], 'the anchors are the cues with a time and a moment');
   assert.deepEqual(anchors(cued, { cues: [{ at: 'a', s: 1 }, { at: 'b', s: 2 }, { at: 'other', s: 3 }] }), [{ s: 1, t: 5 }], 'a moment for other words is not used');
   assert.deepEqual(anchors(cued, { seconds: 9 }), [], 'no moments, no anchors');
-  const as = [{ s: 10, t: 600 }, { s: 20, t: 600 }, { s: 30, t: 900 }];
-  assert.deepEqual(followRate(as, 0, 0), [60, 600], 'the clock runs to reach the anchor as its words are spoken');
-  assert.deepEqual(followRate(as, 10, 600), [0, 600], 'there already: it waits for the words');
-  assert.deepEqual(followRate(as, 20, 600), [30, 900], 'then on to the next anchor');
-  assert.equal(followRate(as, 30, 900), null, 'no anchor ahead: the chapter keeps its own pace');
   const fb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
     events: [{ t: '07:00', at: [0, 0], view: 400, narration: 'One. Two fired. Three ran.', cues: [{ at: 'fired', t: '07:10' }, { at: 'ran', t: '07:12' }] }, { t: '08:00', at: [0, 0], view: 400 }] });
   const fl = [{ seconds: 30, cues: [{ at: 'fired', s: 10 }, { at: 'ran', s: 25 }] }, null], [f1, f2] = cueSheet(fb, fl), [w1] = cueSheet(fb, fl, false);
   assert.ok(Math.abs(f1.late) < 0.1 && Math.abs(f2.late) < 0.1, `each action starts as its words are spoken (${f1.late.toFixed(2)} s, ${f2.late.toFixed(2)} s)`);
   assert.ok(Math.abs(f1.pace - 6) < 0.1 && Math.abs(f2.pace - 0.8) < 0.1, `the clock runs at 6 times the chapter's speed to the first, then at 0.8 (${f1.pace.toFixed(2)}, ${f2.pace.toFixed(2)})`);
   assert.ok(w1.late > 20, `at the chapter's own pace the action comes long after the words (${w1.late.toFixed(1)} s)`);
-  assert.ok(chapterSeconds(fb, 1 / 30, fb.endT, fl)[0] < chapterSeconds(fb, 1 / 30, fb.endT, [30, null])[0], 'the chapter is shorter on screen when the clock has run ahead to keep up');
+  const clock = chapterClock(fb, 0, fl[0]);
+  assert.equal(clock.at(10)[0], T('07:10'));
+  assert.equal(clock.at(25)[0], T('07:12'));
   const cueErr = (cues, ...want) => assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '09:00', sides: { a: {} },
     units: [{ id: 'm', side: 'a', name: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:05', x: 0, y: 0, state: 'line' }, { t: '07:10', x: 0, y: 0, state: 'firing' }, { t: '09:00', x: 0, y: 0, state: 'line' }] }],
     events: [{ t: '07:00', title: 'One', text: 't', narration: 'They came on. The regulars fired. Then they ran.', at: [0, 0], view: 400, cues }, { t: '08:00', title: 'Two', text: 't', at: [0, 0], view: 400 }] })), want, want.join('; ') || 'well-formed cues');
@@ -317,8 +322,8 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
 { // the time before the first chapter is the first chapter's, as its line is read from the end of the opening shot
   const lb = normalizeBattle({ start: '07:00', end: '08:00', speed: 60, lapse: 60, units: [], events: [{ t: '07:10', at: [0, 0], view: 400 }, { t: '07:40', at: [0, 0], view: 400 }] });
   assert.deepEqual(chapterSeconds(lb).map(Math.round), [40, 20], 'the ten minutes before the first chapter are counted in its time on screen');
-  const early = chapterSeconds(lb, 1 / 30, lb.endT, [10, null])[0] - 10; // and the hurry after its line runs there too (ADR-0035)
-  assert.ok(early <= HURRY.within + 0.5 && early > HURRY.within - 1, `the first chapter's line, read before its time, still brings the next within ${HURRY.within} s (${early.toFixed(1)} s)`);
+  const early = chapterSeconds(lb, 1 / 30, lb.endT, [10, null])[0] - 10;
+  assert.ok(Math.abs(early - PACING.quiet) < 0.05, 'the first line counts from the start of playback');
 }
 { // the strip turns with the voice (#293): a page starts at its first sentence's mark
   const script = 'One two three. Four five six; seven eight nine. Ten.', pages = ['One two three.', 'Four five six;', 'seven eight nine. Ten.'];
@@ -1068,7 +1073,21 @@ for (const entry of index) {
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
   const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;
-  entry.runtime = playTime(battle, manifest?.chapters); // shown on the start screen, with the hurry after each line and the clock following the voice; kept here so the page need not load every battle
+  entry.runtime = playTime(battle, manifest?.chapters);
+  manifest?.chapters.forEach((line, i) => {
+    if (!line) return;
+    const clock = chapterClock(battle, i, line), end = battle.events[i + 1]?.t ?? battle.endT;
+    const name = id + ' chapter ' + (i + 1);
+    assert.ok(clock.duration >= line.seconds, name + ' has room for the whole recording');
+    let prev = i ? battle.events[i].t : battle.startT;
+    for (let frame = 0; frame < clock.duration * 30; frame++) {
+      const [t, rate] = clock.at(frame / 30);
+      assert.ok(t >= prev && t <= end && rate >= 0, name + ' clock runs forward inside the chapter');
+      if (frame / 30 < line.seconds && battle.events[i].t !== end) assert.ok(t < end, name + ' never leaves during speech');
+      prev = t;
+    }
+    assert.equal(clock.at(clock.duration)[0], end, name + ' lands on the boundary');
+  });
 }
 index.sort((a, c) => a.date.localeCompare(c.date)); // date order, so battles built in parallel insert at different lines
 writeFileSync('battles/index.json', JSON.stringify(index, null, 1) + '\n');

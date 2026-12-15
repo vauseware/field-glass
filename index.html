@@ -614,7 +614,7 @@
   .theme-situation.complete .result { display: block; bottom: calc(13vh + 49px); left: var(--pad); padding: 0; min-height: 44px; border: 0; background: transparent; color: var(--gold); font: 17px Arial, sans-serif; }
   .theme-situation.complete #caption { bottom: calc(13vh + 95px); }
   .theme-situation.complete .result:hover { text-decoration: underline; }
-  .theme-situation #settings .speed, .theme-situation #bar .keys { font-family: Arial, sans-serif; }
+  .theme-situation #bar .keys { font-family: Arial, sans-serif; }
   .theme-situation #settings .switch span { order: -1; }
   .theme-situation #settings .switch input { z-index: 1; }
   .theme-situation #bar .keys button:hover { color: var(--gold); }
@@ -652,8 +652,6 @@
   .theme-situation #hours { position: absolute; top: 28px; left: 8px; font: 13px/1.2 'Courier New', monospace; color: var(--muted); white-space: nowrap; }
   .theme-situation #hours span { position: absolute; transform: translateX(-50%); }
   .theme-situation #settings { bottom: 70px; z-index: 4; }
-  .theme-situation #settings .speed { --in: 0px; justify-content: space-between; }
-  .theme-situation #settings .speed::after { content: 'Speed'; order: -1; }
   .theme-situation #settings .switch:has(#three-d) { display: none; }
   .theme-situation #card { background: var(--paper); border-radius: 0; transform: none; filter: none; }
   .theme-situation.complete #cap-when { font-size: 0; }
@@ -687,11 +685,8 @@
   }
   body[data-study] #clock { font:bold clamp(24px,1.9vw,32px)/1.1 Georgia,serif; align-items:center; font-variant-numeric:tabular-nums; }
   body[data-study] #clock small { margin-left:auto; letter-spacing:.045em; text-transform:uppercase; font-size:14px; color:inherit; }
-  body[data-study] #clock-box .speed { padding:0 21px 0 10px; color:var(--navy); background:var(--gold); min-width:76px; justify-content:center; height:38px; border-radius:3px; font:bold 18px/1 Arial,sans-serif; }
-  body[data-study] #clock-box .speed::before { display:block; right:7px; border-top-color:var(--navy); }
-  body[data-study] #clock-box .speed::after { display:none; }
-  body[data-study] #speed { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
-  body[data-study] .speed:focus-within { outline:2px solid var(--white); outline-offset:3px; }
+  body[data-study] #clock-box .speed { padding:0; color:var(--gold); min-width:76px; justify-content:end; font:bold 18px/1 Arial,sans-serif; }
+  body[data-study] #clock-box .speed::before, body[data-study] #clock-box .speed::after { display:none; }
   body[data-study] #caption { top:var(--start); bottom:var(--foot); }
   body[data-study].complete #caption { bottom:calc(var(--foot) + 46px); }
   body[data-study].complete .result { bottom:var(--foot); }
@@ -736,7 +731,6 @@
   body[data-study] #clock .night::before { margin-right:3px; }
   body[data-study] #clock-box .speed { font-variant-numeric:tabular-nums; }
   body[data-study] .mast .ornament { max-height:3.2vh; }
-  body[data-study] #clock-box.lapsing .speed { outline:1px solid var(--gold); outline-offset:3px; }
   body[data-study] #clock { gap:8px; }
   body[data-study] #clock small { font-size:13px; }
   body[data-study] :is(#op-name,#op-date) { max-width:100%; }

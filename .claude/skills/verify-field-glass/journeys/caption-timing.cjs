@@ -22,7 +22,7 @@ const ID = 'cowpens';
   });
   const open = async hash => {
     await p.goto('about:blank');
-    await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    await p.goto(`${base}?theme=revolution#${hash}`, { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
   };
   const play = async () => { await p.click('#play'); await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 }); };

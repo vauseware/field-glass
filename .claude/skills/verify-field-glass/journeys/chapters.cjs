@@ -25,8 +25,12 @@ const KASSERINE = 'kasserine@1943-02-19T10:00';
   let p = await page();
   const shot = n => p.screenshot({ path: `${dir}/chapters-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
+  // This journey exercises the animated player's manual clock controls.
+  const { classicThemeFor } = await import('../../../../themes.js');
+  const battles = require('../../../../battles/index.json');
   const open = async hash => {
-    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'networkidle0' });
+    const theme = '?theme=' + classicThemeFor(battles.find(b => b.id === hash.split(/[@,]/)[0])).id;
+    await p.goto('about:blank'); await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'networkidle0' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await frames(3);
   };
@@ -159,7 +163,7 @@ const KASSERINE = 'kasserine@1943-02-19T10:00';
   await p.setViewport(LAPTOP);
 
   // 9: the opening shot
-  await p.goto('about:blank'); await p.goto(base, { waitUntil: 'networkidle0' });
+  await p.goto('about:blank'); await p.goto(base + '?theme=revolution', { waitUntil: 'networkidle0' });
   await p.waitForFunction(() => window.fg && document.querySelector('.row[data-id="cowpens"]'), { timeout: 60000 });
   await record(); await p.click('.row[data-id="cowpens"]');
   await p.waitForFunction(() => trec.some(r => r.opening) && !fg.state().opening, { timeout: 60000, polling: 'raf' });

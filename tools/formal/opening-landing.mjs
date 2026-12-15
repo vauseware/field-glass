@@ -3,8 +3,7 @@
 //
 // Both sides run the code the page runs (sim.js followBox and lookAhead), so there is no mirror to keep in step.
 // Opening side, as app.js startOpening does it: with the clock still, Follow steps until the framed box settles.
-// Play side, as the first step after setPlaying(true) does it: advance moves the clock one frame (or the narration hold
-// keeps it still), then Follow steps.
+// Play side: try one step at base pace, the loading frame and the narrated clock, then step Follow.
 // The property: that first step keeps the box the opening settled on, at a 60 Hz frame and at the 0.1 s frame cap.
 //
 // Scope: the framed box at battle start. Not the fit into the panel clear-rect, not reduced-motion beats, not
@@ -13,8 +12,8 @@
 // Run from repo root: node tools/formal/opening-landing.mjs
 // Exit 0 only when every battle's boxes match within 1 m. Findings are failures, not soft warnings.
 
-import { readFileSync } from 'node:fs';
-import { normalizeBattle, followBox, lookAhead, advance, defaultSpeed, eventAt } from '../../sim.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { normalizeBattle, followBox, lookAhead, advance, chapterClock, defaultSpeed } from '../../sim.js';
 
 const EPS = 1; // metres; actionBox is in world metres
 const index = JSON.parse(readFileSync('battles/index.json', 'utf8'));
@@ -41,7 +40,9 @@ function describe(bx) {
 for (const entry of index) {
   const b = normalizeBattle(JSON.parse(readFileSync(`battles/${entry.id}/battle.json`, 'utf8')));
   const t = b.startT;
-  const speed = defaultSpeed(b);
+  const speed = b.events[0]?.speed ?? defaultSpeed(b);
+  const file = `battles/${entry.id}/audio/manifest.json`;
+  const line = existsSync(file) && JSON.parse(readFileSync(file, 'utf8')).chapters[0];
   const lapseOn = true; // opening and first Play leave Time-lapse on
 
   const state = {};
@@ -50,17 +51,16 @@ for (const entry of index) {
 
   for (const dt of [1 / 60, 0.1]) {
     const [next, lapsing] = advance(b, t, dt, speed, lapseOn);
-    // app.js step: with Follow on and the first chapter's line still playing, the clock holds where it is when the frame
-    // would leave the chapter, or a run of joined chapters, or the battle; in the first chapter it may also wait at the
-    // start for the lines (the pre-roll). Whether the voice is playing is up to the browser, so both clocks are possible.
-    const clocks = [next], into = next < b.endT && eventAt(b, next);
-    if (!into || (into !== eventAt(b, t) && !into.joined) || eventAt(b, t) === b.events[0]) clocks.push(t);
+    // Test silent playback, the still frame while audio loads and the first
+    // step on the recording's own clock.
+    const clocks = [next, t];
+    if (line) clocks.push(chapterClock(b, 0, line).at(dt)[0]);
     for (const [i, t1] of clocks.entries()) {
-      const held = i === 1, play = { box: state.box, slack: state.slack };
+      const play = { box: state.box, slack: state.slack };
       const playBox = boxKey(followBox(play, b, t1, lookAhead(b, t1, speed, lapseOn), dt));
-      const tag = `dt=${dt.toFixed(3)}, lapsing=${lapsing}${held ? ', held for the line' : ''}`;
+      const tag = `dt=${dt.toFixed(3)}, lapsing=${lapsing}${['', ', waiting for audio', ', narrated'][i]}`;
       if (sameBox(openingBox, playBox)) { console.log(`${entry.id}: ok (${tag})`); continue; }
-      findings.push({ id: entry.id, dt, lapsing, held, openingBox, playBox });
+      findings.push({ id: entry.id, dt, lapsing, held: i === 1, openingBox, playBox });
       console.log(`${entry.id}: FAIL (${tag})`);
       console.log(`  first play sets lapsing=${lapsing} and moves the clock ${(t1 - t).toFixed(1)} s`);
       console.log(`  opening settles on ${describe(openingBox)}`);

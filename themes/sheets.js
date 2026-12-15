@@ -352,11 +352,11 @@ function setup(ui,b,a) {
   });
   info.append(group);
   ui.caption.after(info);
-  // Keep the native speed selector operable while showing the actual rate,
-  // including the brief accelerations between spoken lines.
-  ui.clockBox.append(ui.speedBox);
   const rate = document.createElement('output');
-  rate.setAttribute('aria-hidden','true'); ui.speedBox.append(rate);
+  rate.setAttribute('aria-label', 'Replay speed');
+  rate.setAttribute('aria-live', 'off');
+  ui.speedBox.replaceChildren(rate);
+  ui.clockBox.append(ui.speedBox);
   return rate;
 }
 
@@ -423,7 +423,7 @@ export function sheetFor(war, study) {
     return [town || id==='contact' ? f.name.toUpperCase() : f.name,font,hill && !a.reverse ? '#674323' : a.ink];
   };
   furniture(a);
-  let output;
+  let output, updated = -Infinity;
   const time=t=>a.modern ? [clockParts(t).h,clockParts(t).m].map(n=>String(n).padStart(2,'0')).join(':') : fmtTime(mod(t,86400));
   const date=(t,b)=>{
     const d=clockParts(t).day==null ? new Date(b.date+'T00:00:00Z') : new Date(t*1000);
@@ -453,7 +453,11 @@ export function sheetFor(war, study) {
       const watch=a.modern ? '' : dial(clockParts(t).h,clockParts(t).m);
       return [watch+time(t),'<span class="'+(night ? 'night' : '')+'">'+date(t,b)+'</span>'];
     },
-    rate(n) {
+    rate(n, playing) {
+      // Let the reader catch a changing number during an acceleration.
+      const now = performance.now();
+      if (playing && n && now - updated < 200) return;
+      updated = now;
       const value=(n<1 ? +n.toFixed(1) : Math.round(n))+'×';
       if (output.value!==value) output.value=value;
     },

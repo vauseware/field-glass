@@ -3,7 +3,9 @@ import { eventAt, unitAt } from '../sim.js';
 import { canvas, stroke, clamp } from './paint.js';
 
 export function prepareSheet(ui, lead) {
-  ui.settings.querySelector('h2').after(ui.speedBox, ui.clockBox.querySelector('.switches'));
+  ui.settings.querySelector('h2').after(ui.clockBox.querySelector('.switches'));
+  ui.lapse.disabled = true;
+  ui.lapse.closest('label').remove();
   ui.threeD.disabled = true;
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
   ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));

@@ -4,3 +4,4 @@ Move the pointer over the map to see the elevation profile.
 Reload an update without losing your chapter.
 Mute music and battle sound from the title screen or dedication with the speaker or M.
 Open Credits from the title screen to explore the recordings, maps and sources for each battle.
+Replays follow the narrator and give moving units more time between lines.
