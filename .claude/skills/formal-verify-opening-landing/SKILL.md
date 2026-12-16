@@ -1,6 +1,6 @@
 ---
 name: formal-verify-opening-landing
-description: Formally check that Field Glass's opening shot lands on the frame the first playing Follow step will use (ADR-0009). It is part of the verify step of any feature or bug fix on the opening, Follow or time-lapse path, beside the verify-field-glass journeys. Use when a change touches startOpening, updateCamera, step (including its narration hold), advance, eventAt, activity, actionBox, followBox, lookAhead, lapse defaults, battle start times/chapters, or when claiming the opening no longer jumps after the title.
+description: Formally check that the opening shot of Field Glass's animated player lands on the frame the first playing Follow step will use (ADR-0009). It is part of the verify step of any feature or bug fix on the opening, Follow or time-lapse path, beside the verify-field-glass journeys. Use when a change touches startOpening, updateCamera, step (including its narration hold), advance, chapterClock, eventAt, activity, actionBox, followBox, lookAhead, lapse defaults, battle start times/chapters, or when claiming the opening no longer jumps after the title.
 ---
 
 # Formal verify: opening lands where play Follows
@@ -27,11 +27,11 @@ A Node property check over every battle in `battles/index.json`, DOM-free. Both 
 | --- | --- |
 | Opening side: Follow stepped with the clock still until its box settles | `app.js` `startOpening` + `updateCamera` before `setPlaying(true)` |
 | Play side: the clock moves one frame (1/60 s and the 0.1 s cap), then Follow steps | `app.js` `step`; `sim.js` `advance`, `activity` |
-| Narration hold: with Follow on and a line playing, `step` keeps the clock still when the frame would leave the chapter or the battle. The browser decides whether a line is playing, so the check tries both clocks whenever the hold could fire | `app.js` `step` (`hold`, `speaking`); `sim.js` `eventAt` |
+| Narration: the browser decides whether a line is playing, so the check tries each clock the first step can have: silent playback, a still clock while audio loads, and the recording's clock when the first chapter has audio | `app.js` `step` (`timing`, `hold`, `reading`); `sim.js` `chapterClock`, `eventAt` |
 | The framed box and its look-ahead | `sim.js` `followBox`, `lookAhead`, `actionBox` |
 | Promise | `docs/adr/0009-opening-shot.md` ("lands on the frame play uses") |
 
-**Out of scope:** panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way, and when audio starts or ends.
+**Out of scope:** the flat maps that ordinary links open, which frame each chapter with `chapterBox` (ADR-0051), so a pass here says nothing about them; panel clear-rect fit and zoom math (`followAim`, `easeCam`), reduced-motion beats, seek/skip/`endOpening`, dawn wash, battles opened mid-way, and when audio starts or ends.
 
 **Sync commit:** `ebaa31e` — last confirmed that this check describes the covered code. Move this forward only after you re-read those sites and confirm `startOpening` and `step` still make the calls the check makes.
 
@@ -56,14 +56,8 @@ Findings are real. Do not soften the property, shrink the battle set, or widen `
 
 ## Broken-variant proof
 
-The check must be able to fail. In a scratch copy of `tools/formal/opening-landing.mjs`, give the opening side the look-ahead `startOpening` used before #129: replace `lookAhead(b, t, speed, lapseOn)` in the settling loop with `speed * 4`. Run the copy and expect `FAIL` at both frame lengths for `trenton-princeton`, `fort-fisher`, `somme` and `cantigny`, the quiet starts whose first hurried frame leaves the smaller box. Fort Fisher also fails `held for the line` at `dt=0.100`.
+The check must be able to fail. In a scratch copy of `tools/formal/opening-landing.mjs`, give the opening side the look-ahead `startOpening` used before #129: replace `lookAhead(b, t, speed, lapseOn)` in the settling loop with `speed * 4`. Run the copy and expect `FAIL` on every clock at both frame lengths for several battles, `trenton-princeton`, `somme` and `cantigny` among them.
 
-To prove the hold branch can fail, make a second scratch copy that turns Time-lapse off while the line holds: replace `lookAhead(b, t1, speed, lapseOn), dt)` with `lookAhead(b, t1, speed, !held && lapseOn), dt)`. Expect exactly one `FAIL`: `fort-fisher` at `dt=0.100, held for the line`. That is the only battle whose first 0.1 s hurried frame crosses into its second chapter.
+To test the still clock, make a second scratch copy that turns Time-lapse off for that clock: replace `lookAhead(b, t1, speed, lapseOn), dt)` with `lookAhead(b, t1, speed, i !== 1 && lapseOn), dt)`. Expect `FAIL` at both frame lengths for the same three battles, among others, and every `FAIL` tagged `waiting for audio`.
 
 Delete the copies and confirm the real check passes.
-
-## Baseline at sync commit
-
-At `7564b2f` the check failed on quiet starts, where the opening sampled `speed * 4` and the first playing step `lapse * 4`. The bug dates from `c2f5396`, which added the opening shot; #129 fixed it by predicting `lapsing`. At the sync commit Follow looks ahead through `lookAhead`, which walks the quiet and busy stretches as `advance` does, and holds its box (`followBox`); every battle passes.
-
-At `ebaa31e` (narration, #88) `step` gained the hold for a playing line. The check now tries the held clock beside the moved one; every battle passes both, and Fort Fisher is the one battle where the hold can fire on the first frame.

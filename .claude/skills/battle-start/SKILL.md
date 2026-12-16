@@ -1,6 +1,6 @@
 ---
 name: battle-start
-description: Start one Field Glass battle from the Battle queue, on Claude Code, Codex or any other agent. Pick the next queued issue and the right starter for battle-pipeline, one issue per session. It never runs .claude/workflows/battle-loop.js. Use for "start a battle", "next battle", "battle loop", or picking from the Battle queue.
+description: Start one Field Glass battle from the Battle queue, on Claude Code, Codex or any other agent. Pick the next queued issue and the right starter for battle-pipeline, one issue per session. It never runs .claude/workflows/battle-loop.js. Use for "start a battle", "next battle" or picking from the Battle queue. On any agent except Claude Code, use it for "battle loop" too.
 ---
 
 # Battle start

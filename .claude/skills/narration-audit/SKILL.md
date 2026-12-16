@@ -41,7 +41,7 @@ Per line, against `narration.json` `encoding` and `audit`:
 | manifest | `manifest.json` `seconds` more than 0.05 s off the file |
 | speaking rate | words per second more than `rateSpread` off the median of that voice's lines (5 lines or more): a rushed, dragged or truncated take |
 
-Per seam, using the base pace for script fit and the replay clock for gaps (ADR-0048):
+Per seam, using the base pace for script fit and the replay clock for gaps (ADR-0050):
 
 | Check | Fails when |
 | --- | --- |
@@ -78,6 +78,6 @@ Each check was seen to fail on a broken copy of Bunker Hill's first line, swappe
 - Resampling to 48 kHz failed format.
 - `atempo=1.3` failed speaking rate and manifest.
 
-The fit check failed on 15 lines of the four narrated battles from their files before the joins, slower speeds and the opening wait, and passes on them now, and on 9 chapters of Saratoga from its text alone. `ELEVENLABS_API_KEY=invalid python3 tools/narrate.py saratoga` then stops with "nothing sent" before any request.
+`tools/narrate.py` runs the fit check before it sends a script. A line that does not fit stops it with "nothing sent".
 
 After a change to `tools/narration-audit.mjs`, repeat one of these, then restore the file with `git checkout -- battles/<id>/audio/<file>`.
