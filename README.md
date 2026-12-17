@@ -10,6 +10,7 @@ Choose a war on the timeline along the foot of the start screen. The list gives 
 of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
 you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before
 it fades out. Press Esc or click × to close it early. Click Dedication to read it at your own pace.
+Click **Sidi Bou Zid** in the dedication to open the battle at its start.
 
 Click the speaker beside **Credits** or press **M** to mute the march. The speaker also appears
 on the dedication. The browser remembers this setting for music and battle sound across wars and
