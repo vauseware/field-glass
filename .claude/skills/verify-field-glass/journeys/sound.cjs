@@ -1,7 +1,7 @@
 // Battle sound, the overhead mix (docs/specs/battle-sound.md): silent until Play, the layers that follow the map
 // (aircraft, big explosions for mines and air-strike bombs, and the held layers of ADR-0027: cavalry at the gallop,
 // airborne transports and the far rumble), exact aircraft matching (Ju 87, P-47), the scripted takes (ADR-0038), sources
-// panned and muffled for the observer's height, Sources dialog credits every playable CC BY take, nothing while paused,
+// panned and muffled for the observer's height, Sources sidebar credits every playable CC BY take, nothing while paused,
 // the speaker and `m`, a mute that survives a reload, and the battle ducking under narration. Reads what played through
 // fg.sound(), webdriver only.
 // Every battle has scripted sounds, and sound.js keeps the chance events of guns, ships and small arms silent in a

@@ -107,6 +107,12 @@
   #hint { color: var(--muted); font-size: 16px; margin-top: 8px; }
   #top .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
   #top .row button { min-height: 44px; padding: 6px 14px; font-size: 17px; }
+  body:not([data-study]) #top:has(#sources:not([hidden])) > :not(.top-head, .row, #sources) { display: none; }
+  #sources { min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; font: 17px/1.45 var(--read, var(--text)); }
+  #sources :is(ol, ul) { margin: 16px 0; padding-left: 1.5em; }
+  #sources li { padding-left: 5px; margin-bottom: 14px; }
+  #sources li::marker, #sources a, #sources h3 { color: var(--accent); }
+  #sources a { text-underline-offset: 3px; }
   :is(#top, #bar, #clock-box, #tick-tip)::before { display: none; } /* no inner rule on the chip, the bar, the clock or the tip */
   /* The clock in the top right corner: on the left the skin's dial, the time over its date, and the speed under the time;
      on the right the time switches in a column, Follow action over Time-lapse, so Time-lapse sits level with the speed. */
@@ -816,12 +822,10 @@
     body[data-study].many-sides { --foot:146px; }
   }
   /* Chapter index. The sheet, reading margin and clock keep their places. */
-  body[data-study] #top.open, body[data-study] #sources {
+  body[data-study] #top.open {
     color:var(--white); background:var(--navy);
     --ink:var(--white); --accent:var(--gold); --muted:color-mix(in srgb,var(--white) 78%,var(--navy));
     --hair:color-mix(in srgb,var(--white) 21%,transparent); --tint:color-mix(in srgb,var(--gold) 11%,transparent);
-  }
-  body[data-study] #top.open {
     padding:0 var(--pad); border:0; box-shadow:inset -5px 0 var(--edge);
     overflow:hidden; --chip:600 13px/1.3 Arial,sans-serif;
   }
@@ -841,7 +845,6 @@
     min-height:46px; border:0; padding:0 3px; color:var(--muted); font:600 16px/1.2 Arial,sans-serif;
   }
   body[data-study] .chapter-menu button[aria-pressed=true] { color:var(--gold); box-shadow:inset 0 -3px var(--gold); }
-  body[data-study] #src-btn::after { content:' ↗'; font-size:15px; }
   body[data-study] .chapter-progress { display:flex; align-items:center; gap:20px; flex:none; }
   body[data-study] .chapter-progress button {
     color:var(--white); padding:0 2px; font:15px Arial,sans-serif; border:0; min-height:40px;
@@ -857,7 +860,7 @@
     background:linear-gradient(to right,var(--gold) var(--read-pct,0%),var(--hair) var(--read-pct,0%));
   }
   body[data-study] #ch-count em { order:2; }
-  body[data-study] :is(#chapter-list,#battle-notes) {
+  body[data-study] :is(#chapter-list,#battle-notes,#sources) {
     flex:1 1 auto; min-height:0; margin:0 -16px 1.6vh -12px; padding:0 10px 0 12px;
     overflow-y:auto; overscroll-behavior:contain; scrollbar-color:var(--edge) transparent; scrollbar-width:thin;
   }
@@ -878,7 +881,7 @@
   }
   body[data-study] #chapter-list .ch button:focus-visible { outline-offset:-2px; }
   body[data-study] #battle-notes { position:relative; padding-top:4px; }
-  body[data-study] #battle-notes h2 { font:var(--chip); text-transform:uppercase; letter-spacing:.14em; color:var(--gold); margin:20px 0 6px; }
+  body[data-study] #battle-notes h2, body[data-study] #sources h3 { font:var(--chip); text-transform:uppercase; letter-spacing:.14em; color:var(--gold); margin:20px 0 6px; }
   body[data-study] #sub, body[data-study] #legend, body[data-study] #out-body { font:19px/1.4 Georgia,serif; color:var(--white); }
   body[data-study] #legend { border:none; padding:0; gap:10px; display:grid; }
   body[data-study] #legend span { align-items:baseline; }
@@ -888,14 +891,12 @@
   body[data-study] #out-result { display:block; margin-bottom:10px; font:20px/1.3 Georgia,serif; }
   body[data-study] #out-body b { color:var(--gold); font:600 18px/1.4 Georgia,serif; }
   body[data-study] #hint { font:17px/1.45 Georgia,serif; margin-top:20px; }
-  body[data-study] :is(#sources,#keys-dlg,#legend-dlg) {
+  body[data-study] #sources { font:18px/1.45 Georgia,serif; }
+  body[data-study] #sources h2 { display:none; }
+  body[data-study] #sources li::marker { font:var(--chip); }
+  body[data-study] :is(#keys-dlg,#legend-dlg) {
     max-height:calc(100vh - var(--band) - 96px); margin-block:calc(var(--band) + 14px) auto;
   }
-  body[data-study] #sources { border:1px solid var(--edge); padding:26px 34px; font:19px/1.5 Georgia,serif; }
-  body[data-study] #sources h2 { font:32px/1.2 var(--display); border-bottom:1px solid var(--edge); padding-bottom:16px; }
-  body[data-study] #sources :is(h3,.x), body[data-study] #sources li::marker { color:var(--gold); }
-  body[data-study] #sources li { padding-left:8px; overflow-wrap:anywhere; }
-  body[data-study] #sources::backdrop { background:#071011a6; }
   @media (max-height:810px) {
     body[data-study] #top.open .top-head { padding:17px 0 8px; }
     body[data-study] #top.open #title { font-size:24px; }
@@ -964,8 +965,13 @@
   <div id="chapter-list"></div>
   <div id="hint">Drag to look around, scroll or pinch to zoom. Click a unit, or its name in the story, for its details. Space pauses, and the I key gives the map the whole window.</div>
   <div class="row">
-    <button id="src-btn">Sources</button>
+    <button id="src-btn" aria-controls="sources">Sources</button>
   </div>
+  <section id="sources" hidden tabindex="0" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <ol id="src-list"></ol>
+    <section id="src-sounds" hidden><h3>Sounds</h3><ul id="src-sound-list"></ul></section>
+  </section>
 </section>
 
 <div id="clock-box" class="panel" data-clear>
@@ -1063,13 +1069,6 @@
   <form method="dialog"><button class="x" aria-label="Close the shortcuts">×</button></form>
   <h2 id="keys-h">Keyboard shortcuts</h2>
   <dl id="keys-list"></dl>
-</dialog>
-
-<dialog id="sources">
-  <form method="dialog"><button class="x" aria-label="Close the sources">×</button></form>
-  <h2>Sources</h2>
-  <ol id="src-list"></ol>
-  <section id="src-sounds" hidden><h3>Sounds</h3><ul id="src-sound-list"></ul></section>
 </dialog>
 
 <script type="module" src="app.js"></script>

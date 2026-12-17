@@ -82,8 +82,8 @@ Each card uses its map’s colours and type. Click × or press Esc to close it.
 Open Chapters to read the current passage beside the map. The highlight and count follow the
 replay. Pick a title to jump to it. [List only](docs/screenshots/chapter-list.jpg) hides the passage
 so more titles fit. Show text brings it back. Details shows the forces, outcome and losses
-together. The link at the end of the replay jumps straight to Outcome. Sources opens the
-records behind the account.
+together. The link at the end of the replay jumps straight to Outcome. Choose **Sources**
+to scroll through the references and sound credits in the sidebar while the map stays in view.
 
 At Sidi Bou Zid the music opens and closes the replay. During the account you hear the scripted
 sounds and a distant field while fighting lasts. Their stereo position stays put when you move
@@ -168,7 +168,8 @@ and **Immersive**. A tick above the groove marks each chapter, the current one t
 the skin's accent, and the pointer on the scrubber names the nearest chapter and its time in a tip just above the bar;
 a click still seeks. The battle's title sits in a chip at the top left. Its info button opens a 460 px drawer down the
 left edge with the place and date, the sides, **Outcome** (the result and each side's losses, `outcome` in `make.py`),
-the chapter list, the hint line, and **Sources**. The list gives each chapter's time of
+the chapter list, the hint line, and **Sources**. Sources shows references and sound credits
+in the drawer. Choose **Back to chapters** to return to the list. The list gives each chapter's time of
 day and name, under day headings for a battle of more than one day; a click jumps there and turns Follow back on, and
 the current row opens to its whole story. Its **[×]**, Esc and Play close the drawer. An `@time` link opens with it
 open, a bare link and `,play` with it shut, and `,outcome` opens it on the Outcome. Every panel closes with a [×] and with Esc.
@@ -444,7 +445,7 @@ than a day; one battle uses one form throughout.
 | `trees` | `density` in trees per square metre; `clear` is a list of polygons left bare, such as a summit |
 | `fields` | polygons of cleared farmland, tinted lighter and kept free of trees |
 | `sound` | `{ kit: { <side>: <kit> } }`, mapping each side of a World War battle to its sound library kit (`us`, `uk`, `fr`, `de`, `jp`) |
-| `sources[]` | shown in the Sources dialog |
+| `sources[]` | shown under Sources in the sidebar |
 
 Unit types: `infantry`, `light_infantry`, `militia`, `riflemen`, `cavalry`, `artillery`, `armor`, `ship`.
 An `armor` unit's `strength` counts vehicles, not men: one dot per vehicle whatever `menPerDot` is, about

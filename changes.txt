@@ -10,3 +10,4 @@ Zoom stops at 10 times the full map scale, and a fast wheel spin takes smaller s
 Details shows the outcome and losses together.
 The sidebar puts the date and a day or night icon before the clock and replay speed.
 Unit cards match each map and keep strength and state in view below the full description.
+Sources now shows references and sound credits beside the map.

@@ -256,12 +256,14 @@ function chapterPanel(ui, showRow) {
   notes.id = 'battle-notes';
   const list = document.createElement('button'), details = document.createElement('button');
   list.textContent = 'Chapters';
-  list.setAttribute('aria-controls', 'chapter-list');
   details.textContent = 'Details';
-  details.setAttribute('aria-controls', notes.id);
-  ui.srcBtn.setAttribute('aria-haspopup', 'dialog');
+  const views = [[list, ui.chList], [details, notes], [ui.srcBtn, ui.sources]];
   const footer = ui.srcBtn.parentElement;
-  menu.append(list, details, ui.srcBtn);
+  for (const [button, panel] of views) {
+    button.setAttribute('aria-controls', panel.id);
+    button.onclick = () => view(panel);
+    menu.append(button);
+  }
   footer.remove();
   const progress = document.createElement('div'), mode = document.createElement('button');
   progress.className = 'chapter-progress';
@@ -285,17 +287,16 @@ function chapterPanel(ui, showRow) {
   ui.outcome.append(heading('Outcome'), ui.outResult, ui.outBody);
   notes.append(heading('Place and date'), ui.sub, heading('Forces'), ui.legend, ui.outcome, hint);
   ui.chList.after(notes);
-  function view(isList) {
-    list.setAttribute('aria-pressed', isList);
-    details.setAttribute('aria-pressed', !isList);
-    ui.chList.hidden = progress.hidden = !isList;
-    notes.hidden = isList;
-    if (isList) showRow();
+  function view(active) {
+    for (const [button, panel] of views) {
+      button.setAttribute('aria-pressed', panel === active);
+      panel.hidden = panel !== active;
+    }
+    progress.hidden = ui.chList.hidden;
+    if (!ui.chList.hidden) showRow();
   }
-  list.onclick = () => view(true);
-  details.onclick = () => view(false);
   function showOutcome() {
-    view(false);
+    view(notes);
     ui.outcome.focus({ preventScroll: true });
     notes.scrollTop = ui.outcome.offsetTop;
   }
@@ -303,8 +304,8 @@ function chapterPanel(ui, showRow) {
     ui.infoBtn.click();
     showOutcome();
   };
-  view(true);
-  return outcome => outcome ? showOutcome() : view(true);
+  view(ui.chList);
+  return outcome => outcome ? showOutcome() : view(ui.chList);
 }
 
 function overprint(b,a) {

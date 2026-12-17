@@ -45,10 +45,28 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
         !document.querySelector('details#outcome,#outcome summary') &&
         ['#out-result','#out-body p'].every(s => document.querySelector(s)?.offsetHeight > 0)), id+' Details shows outcome and losses');
       await p.click('#src-btn'); await frame();
-      ok(await p.$('#sources[open]'),id+' sources');
-      if(id==='situation') await shot('sources');
-      await p.keyboard.press('Escape');
+      ok(await p.$eval('#top.open #sources', el => {
+        const $ = s => document.querySelector(s), box = el.getBoundingClientRect();
+        return $('#src-btn').getAttribute('aria-pressed') === 'true' && !document.querySelector('dialog[open]') &&
+          $('#battle-notes').hidden && $('#chapter-list').hidden && $('.chapter-progress').hidden &&
+          box.top >= $('.chapter-menu').getBoundingClientRect().bottom && box.bottom <= $('#bar').getBoundingClientRect().top &&
+          el.clientHeight > 0 && el.scrollWidth <= el.clientWidth && el.scrollHeight > el.clientHeight &&
+          document.elementFromPoint(900,320).id === 'map';
+      }),id+' Sources scrolls inside the sidebar and leaves the map accessible');
+      await shot('sources-'+id);
+      await p.hover('#sources'); await p.mouse.wheel({deltaY:400});
+      await p.waitForFunction(()=>document.querySelector('#sources').scrollTop > 0);
+      ok(await p.evaluate(()=>fg.state().follow && !document.querySelector('#top').scrollTop),id+' scrolling Sources leaves Follow on and the menu fixed');
+      await p.keyboard.press('Tab');
+      ok(await p.$eval('#sources', el=>el===document.activeElement),id+' Tab reaches the source list');
+      await p.keyboard.press('End');
+      await p.waitForFunction(()=>{
+        const el = document.querySelector('#sources');
+        return el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+      }, {timeout:3000});
+      ok(await p.$eval('#sources', el=>el.scrollTop > 0),id+' End reaches the last credit');
       await p.click('.chapter-menu button:first-child'); await frame();
+      ok(await p.$eval('#sources', el=>el.hidden),id+' Chapters replaces Sources');
       await p.evaluate(()=>document.querySelectorAll('.ch > button')[1].click()); await frame();
       ok(await layout() && await p.$eval('.ch.on > button',b=>b===document.querySelectorAll('.ch > button')[1]),id+' jump on laptop');
       await shot('small-'+id);

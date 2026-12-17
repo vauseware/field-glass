@@ -12,7 +12,7 @@ and leaves the replay clock alone.
 - `pb-speed` in the animated view sets the speed from the Speed menu. With Follow on, the next chapter puts back its own speed. While time-lapse runs fast, the speed reads `» N×`.
 - `pb-toggles` in the animated view turns Follow action (`f`, or its switch on the clock card), Time-lapse (`t`) and Chapter titles (`c`, see `chapters.md`) on and off.
 - `pb-legend` opens the Legend dialog with the skin's key, from "L legend" on the bar or `l`.
-- `pb-sources` opens the Sources dialog listing the battle's sources.
+- `pb-sources` shows the references and sound credits in the sidebar. The map stays usable.
 
 ## How to get to it (user POV)
 
@@ -41,7 +41,7 @@ Preconditions:
 - **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`. For every battle at once, without a browser, run `node tools/motion-audit.mjs` (ADR-0016).
 - **Modifier keys.** The journey checks that Cmd, Ctrl and Alt presses are left to the browser.
 - **Legend.** With the drawer shut by Play, `#home`, `#keys-label` and `#legend-label` are on the bar, and there is no Legend button. Click `#legend-label`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it. Blur, then press `l`: it opens; `L` closes it.
-- **Sources.** Click `#info-btn` to open the drawer, then `#src-btn`. `#sources` is open and `#src-list` has entries.
+- **Sources.** Click `#info-btn` to open the drawer, then `#src-btn`. `#top #sources` shows `#src-list` with no dialog open. Scroll the list, then choose Chapters. In the animated drawer, choose Back to chapters. Esc closes the drawer from either view.
 
 ## Gotchas
 
