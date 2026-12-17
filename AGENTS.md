@@ -48,9 +48,10 @@ Deploy only when Dave asks. `tools/narrate.py` spends ElevenLabs credits, so run
 - `view3d.js` is immersive mode's tilted view (ADR-0028). It drapes the frame `app.js` draws over the terrain with
   three.js, vendored in `vendor/three/` and loaded only when immersive mode first needs it. It is the page's one library.
   Skins never know which view shows them.
-- `themes.js` maps a battle to its skin, and its header comment is the skin hook contract (`build`, `unit`, `ship?`,
-  `feature`, `air?`, `clock`, `legend` and the rest). `themes/<war>.js` draws each war. `themes/marks.js` holds the
-  unit-state marks every skin shares (ADR-0017), and `themes/paint.js` holds the canvas helpers.
+- `themes.js` picks what draws a battle. An ordinary link gets its war's flat map (`themes/sheets.js`, ADR-0047). A
+  `?theme=<id>` link gets the animated skin in `themes/<war>.js`. The header comment of `themes.js` is the hook
+  contract (`build`, `unit`, `ship?`, `feature`, `air?`, `clock`, `legend` and the rest). `themes/marks.js` holds the
+  unit-state marks the skins share (ADR-0017), and `themes/paint.js` holds the canvas helpers.
 - `splash.js` draws the start screen and exports `WARS`. The check fails a battle whose `war` has no `WARS` entry.
 - `battles/<id>/make.py` generates `battle.json`. Edit `make.py` and rerun it; never hand-edit `battle.json`.
   `terrain.json` is the fetched DEM. `audio/` holds the narration `.m4a` files and `manifest.json`. `audio-src/` holds

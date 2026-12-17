@@ -13,7 +13,7 @@ A change is done when it is seen working on the real page, and not before. `npm 
 |---|---|
 | `app.js`, `index.html`, `splash.js` | the journey for each feature it touches (the feature map names it), then `laptop.cjs` |
 | `sim.js` | `npm run check`, then the row here for what the change drives: `playback.cjs` for formations and framing, `chrome.cjs` for caption pages, the Follow row below |
-| `themes.js`, `themes/` | `laptop.cjs`, and a `shot` of one battle in each changed skin |
+| `themes.js`, `themes/` | `laptop.cjs`, and a `shot` of one battle in each changed flat map or skin. An ordinary link shows the flat map. An animated skin needs its theme before the hash, as in `'?theme=ww2#guilford@14:03,play,warp'` |
 | `view3d.js` | the immersive journeys |
 | a battle's `make.py`, `battle.json` or `terrain.json` | `playback.cjs <id>`, `laptop.cjs <id>`, a `shot` of each changed chapter, and `npm run check` |
 | `sound.js`, a sound manifest | `sound.cjs`, and the journey for the behaviour changed: `scripted-variety.cjs`, `far-fire.cjs`, `fades.cjs` or `sound-loads.cjs` |
@@ -73,6 +73,7 @@ bash $F/fg.sh drive <dir> $F/journeys/unit-card.cjs                # the unit ca
 bash $F/fg.sh drive <dir> $F/journeys/map-chapters.cjs           # all five sheets, elevation at the centre and pointer, legend, pan, zoom, fit, fullscreen and old links
 bash $F/fg.sh drive <dir> $F/journeys/map-studies.cjs            # both designs per war, matched stills for the gallery
 # Immersive journeys open the animated player with explicit ?theme= links.
+# animated.cjs is a helper, not a journey: it builds the ?theme= link that opens a battle in its own animated skin.
 bash $F/fg.sh drive <dir> $F/journeys/immersive.cjs                # immersive mode: in by the button or i, out by Leave immersive, i or Esc; drawer, list scroll, Settings and card restored; i ignored in #speed; play runs on; focus and live region; the way out fades after 3 s idle; each skin's closed chip, open drawer and immersive shot
 bash $F/fg.sh drive <dir> $F/journeys/immersive-overlays.cjs       # immersive mode's overlays (ADR-0033): the card with depth, the clock clear of Leave immersive, Settings by its gear and s, 3D off tilting back at once, the chapter title over the quieter caption, the Captions switch; Follow's clear rect is the whole window throughout; a still per skin; needs the GPU
 bash $F/fg.sh drive <dir> $F/journeys/immersive-3d.cjs             # immersive mode in 3D (ADR-0028): the tilt in and out, a click picks a unit, reduced motion, the Settings switch, a still per skin and one by night; the map reaches every edge of the window in each still, on the opening shot's whole field, zoomed right out and dragged to a corner (ADR-0030); needs the GPU
@@ -92,6 +93,7 @@ bash $F/fg.sh drive <dir> $F/journeys/sound-loads.cjs [ids] [tag] # what a battl
 bash $F/fg.sh drive <dir> $F/journeys/situation.cjs # Sidi Bou Zid (ADR-0045), all 18 chapters at five desktop sizes, fit, fixed margin, outcome, replay and scripted sound
 bash $F/fg.sh drive <dir> $F/journeys/fades.cjs # end fades: Sidi Bou Zid with ?sound&theme=ww2; each aircraft pass and each scripted take played once fades out at its end (at most 1.5 s), the held layers and drone sweeps take none, and pausing stops the held sounds. About 1 minute
 bash $F/fg.sh drive <dir> $F/journeys/motion.cjs <id> <time> [secs] [tag]   # a steady camera: plays a stretch with Follow on, records the camera every frame, counts zoom reversals and jolts; a frame every half second and the path as JSON
+bash $F/fg.sh drive <dir> $F/journeys/bounce.cjs <battle@moment> [secs] [name]   # records the battle sound to <dir>/bounce-<name>.webm (45 s by default), to hear or measure the mix
 ```
 
 `drive` writes the output to `<dir>/<journey>.log` and exits 1 if any line starts with `FAIL`. To prove something new, copy the closest journey, keep its `ok()` and `shot()` helpers, and drive the page the way a user would: click the real buttons and type real keys. Handles worth using are `#splash`, `.tl-war[data-war=<war id>]`, `.row[data-id=<battle id>]`, `#play` (its `aria-label` is `Play` or `Pause`), `#speed`, `#scrub`, `#clock`, `#cap-title`, `#home` (All battles, on the bar), `#legend-label` with `#legend-dlg` and `#keys-label` with `#keys-dlg` (the line on the bar; `l` and `k`), `.x` (each panel's [×]), `#src-btn` with `#sources` (in the drawer: `#info-btn` opens it, `#top-close` closes it), `#chapter-list`, `#settings-btn` with `#settings`, `#fullscreen-btn`, `#immersive-btn` with `#immersive-exit` and `#immersive-say`, `#follow`, `#lapse`, `#titles`, `#captions`, `#tick-tip`, `#chapter-title`, and `.unit-link` (a unit's name in `#cap-text` or in the open row of `#chapter-list`) with `#card` and `#card-name`. The feature files name more.
