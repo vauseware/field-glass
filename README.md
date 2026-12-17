@@ -48,6 +48,16 @@ The links below show the five designs in play.
 | First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
 | Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
+Below, one battle of each of the first four wars plays with Chapters closed: Cowpens, Chippawa,
+Gettysburg and the Somme. The Second World War's map is under the Chapters panel further down.
+
+<p>
+<img src="docs/screenshots/cowpens.jpg" width="49%" alt="Cowpens on the engraved folio at 7:30 AM, the main line">
+<img src="docs/screenshots/chippawa.jpg" width="49%" alt="Chippawa on the navigator's chart at 5:30 PM, the charge">
+<img src="docs/screenshots/gettysburg.jpg" width="49%" alt="Gettysburg on the relief atlas at 5:02 PM on 2 July, Rose Woods and the Wheatfield">
+<img src="docs/screenshots/somme.jpg" width="49%" alt="The Somme on the trench sheet at 07:40 on 1 July, Serre and the copses">
+</p>
+
 The sidebar starts with the date, a sun or moon, the time and the replay speed.
 A cloud marks a recorded weather interval. The replay sets the pace.
 It follows the narrator through each timed action and lets every line finish, including the
@@ -101,6 +111,8 @@ view are removed. A `?theme=` in an older link is ignored. An older link that en
 [ADR-0052](docs/adr/0052-the-flat-sheets-are-the-only-design.md).
 
 ## The cover and the opening
+
+![The cover of Cowpens](docs/screenshots/cowpens-cover.jpg)
 
 A bare link such as `#cowpens` opens on the cover. The cover shows the whole map, with the
 battle's name, date and place and **Begin replay** beside it. The other panels are hidden.
