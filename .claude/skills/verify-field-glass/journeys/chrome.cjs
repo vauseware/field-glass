@@ -122,14 +122,24 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   await blur(); await p.keyboard.press('K'); await frames(2); const k3 = await isOpen('#keys-dlg'); await p.keyboard.press('k'); await frames(2); const k4 = await isOpen('#keys-dlg');
   ok(!kx && k1 && !k2 && k3 && !k4, `[×] closes the shortcuts (open ${kx}); k opens them (${k1}), Esc closes them (open ${k2}); K with Shift opens (${k3}) and k again closes (open ${k4})`);
   const closes = [];
-  for (const [what, sel, opener] of [['the legend', '#legend-dlg', '#legend-label'], ['the sources', '#sources', '#src-btn'], ['the details', '#top', '#info-btn']]) {
+  for (const [what, sel, opener] of [['the legend', '#legend-dlg', '#legend-label'], ['the details', '#top', '#info-btn']]) {
     for (const how of ['[×]', 'Esc']) {
-      if (sel === '#sources') { await p.click('#info-btn'); await frames(2); }
       await p.click(opener); await frames(2); const was = await isOpen(sel);
+      if (sel === '#top') {
+        await p.click('#src-btn');
+        ok(await p.$eval('#top #sources', el => el.offsetHeight && el.scrollHeight > el.clientHeight &&
+          !document.querySelector('dialog[open]') && !document.querySelector('#chapter-list').offsetHeight),
+          'Sources scrolls in the animated drawer');
+        if (how === '[×]') {
+          await shot('sources');
+          await p.click('#src-btn');
+          ok(await p.$eval('#chapter-list', el => el.offsetHeight && document.querySelector('#sources').hidden),
+            'Back to chapters restores the list');
+        }
+      }
       const x = await p.$eval(`${sel} .x`, b => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), label: b.getAttribute('aria-label'), text: b.textContent }; });
       if (how === '[×]') await p.click(`${sel} .x`); else await p.keyboard.press('Escape');
       await frames(2); closes.push({ what, how, was, now: await isOpen(sel), ...x });
-      if (sel === '#sources') { await p.click('#top-close'); await frames(2); }
     }
   }
   ok(closes.every(c => c.was && !c.now && c.w === 44 && c.h === 44 && c.label === `Close ${c.what}` && c.text === '×'),

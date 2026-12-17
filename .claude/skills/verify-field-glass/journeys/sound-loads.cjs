@@ -1,7 +1,7 @@
 // A battle fetches and credits only the takes it can play. In a battle with scripted sounds (ADR-0038) the chance
 // events of guns, ships and small arms are silent, so the only gun, ship and small-arms takes it may fetch are the ones
 // its cues name. The held layers, aircraft and big explosions still follow the map, so their pools load whole.
-// Reads the fetches off the network and the lines off the Sources dialog, and saves a still of the dialog per battle.
+// Reads the fetches off the network and the credits from the Sources sidebar. Saves a still per battle.
 // Run: bash fg.sh drive <dir> journeys/sound-loads.cjs [battle ids] [tag]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, ...rest] = process.argv.slice(2);

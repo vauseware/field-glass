@@ -1361,9 +1361,17 @@ function setDrawer(v, outcome = false) {
   } else if (skin.chapters) skin.chapters(outcome);
   else {
     if (outcome) ui.outcome.open = true;
-    showRow();
+    showSources(false);
   }
 }
+// The animated drawer has one button where the sheets have a menu.
+function showSources(open) {
+  ui.sources.hidden = !open;
+  ui.srcBtn.textContent = open ? 'Back to chapters' : 'Sources';
+  ui.srcBtn.setAttribute('aria-expanded', open);
+  if (!open) showRow();
+}
+ui.srcBtn.onclick = () => showSources(ui.sources.hidden);
 ui.infoBtn.onclick = () => { setDrawer(true); ui.topClose.focus(); };
 ui.topClose.onclick = () => setDrawer(false);
 function setSettings(v) { ui.settings.hidden = !v; for (const b of [ui.settingsBtn, ui.immersiveGear]) b.setAttribute('aria-expanded', v); placeTitle(); }
@@ -1483,7 +1491,6 @@ ui.play.onclick = () => {
 };
 ui.speed.onchange = () => { speed = +ui.speed.value; };
 ui.scrub.oninput = () => { quiet = true; seek(+ui.scrub.value); };
-ui.srcBtn.onclick = () => ui.sources.showModal();
 const dialogOpen = () => !!document.querySelector('dialog[open]');
 function toggleDialog(d) {
   if (d.open) return d.close();

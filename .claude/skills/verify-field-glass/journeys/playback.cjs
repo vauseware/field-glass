@@ -55,7 +55,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   }
   ok(mod.every(s => s.endsWith('false')), `a browser shortcut leaves the Legend shut: ${mod.join(', ')}`);
   await p.keyboard.press('Escape'); await p.click('#info-btn'); await p.click('#src-btn'); await wait(300);
-  ok(await p.$eval('#sources', d => d.open && document.querySelector('#src-list').children.length > 0), 'Sources opens a dialog listing the sources'); await shot('4-sources');
+  ok(await p.$eval('#top.open #src-list', l => l.offsetHeight && l.children.length && !document.querySelector('dialog[open]')),
+    'Sources lists references in the sidebar'); await shot('4-sources');
+  await p.keyboard.press('Escape');
+  ok(await p.$eval('#info-btn', b => b.getAttribute('aria-expanded') === 'false' && b === document.activeElement),
+    'Esc closes the sidebar from Sources and returns focus');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await br.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
