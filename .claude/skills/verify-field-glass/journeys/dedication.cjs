@@ -1,6 +1,6 @@
 // The dedication (issue #106): a first visit fades it in over the start screen, holds it and fades it out by itself;
 // Close and Esc dismiss it at once and focus returns; a reload or a battle link never shows it; cleared storage brings
-// it back; the top-right Dedication button reopens it until closed; Sidi Bou Zid opens "Caught on the road"; reduced
+// it back; the top-right Dedication button reopens it until closed; Sidi Bou Zid opens "Frühlingswind"; reduced
 // motion shows and hides it with no fade; ,warp never shows it; every war dresses it legibly at the target laptop's sizes.
 // Run: bash fg.sh drive <dir> journeys/dedication.cjs   (args from fg.sh: <chrome> <base url> <dir>)
 const puppeteer = require('puppeteer-core');
@@ -79,11 +79,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(!s.open && s.focus === 'ded-open', `Esc closes it and focus returns to ${s.focus}`);
 
   await p.click('#ded-open'); await wait(300);
+  ok(await p.$eval('#dedication a', a => a.getAttribute('href')) === '#sidi-bou-zid', 'the dedication links to the start of Sidi Bou Zid');
   await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {}), p.click('#dedication a')]);
   const up = await p.waitForFunction(() => document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…' && document.querySelector('#chapter-list .ch.on'), { timeout: 60000 }).then(() => true, () => false);
   const ch = await p.evaluate(() => ({ hash: location.hash, on: document.querySelector('#chapter-list .ch.on')?.textContent, drawer: document.querySelector('#top').classList.contains('open'), dlg: document.querySelector('#dedication').open }));
   await shot('5-sidi-bou-zid');
-  ok(up && await p.$('body.theme-situation') && ch.hash === '#sidi-bou-zid' && /Caught on the road/.test(ch.on) && ch.drawer && !ch.dlg, `Sidi Bou Zid opens the battle on "${ch.on}" with the drawer open (${ch.hash})`);
+  ok(up && await p.$('body.theme-situation') && ch.hash === '#sidi-bou-zid' && /Frühlingswind/.test(ch.on) && ch.drawer && !ch.dlg, `Sidi Bou Zid opens the battle on "${ch.on}" with the drawer open (${ch.hash})`);
 
   await forget(); await open('#sidi-bou-zid');
   await p.waitForFunction(() => document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
