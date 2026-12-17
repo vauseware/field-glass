@@ -10,6 +10,7 @@ Choose a war on the timeline along the foot of the start screen. The list gives 
 of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
 you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before
 it fades out. Press Esc or click × to close it early. Click Dedication to read it at your own pace.
+Click **Sidi Bou Zid** in the dedication to open the battle at its start.
 
 Click the speaker beside **Credits** or press **M** to mute the march. The speaker also appears
 on the dedication. The browser remembers this setting for music and battle sound across wars and
@@ -68,7 +69,9 @@ Full screen keeps the account and controls beside the map. See [ADR-0050](docs/a
 **Follow the action** starts on. The cover shows the whole field. As each chapter begins,
 the map moves to its action and holds steady while you read. Drag to pan or scroll or pinch
 to zoom. The closest view is 10 times the scale of the whole map. Moving the map turns
-Follow off. Press F or use Settings to toggle it. Picking a chapter turns it back on.
+Follow off. The **Follow** switch beside the clock shows On or Off. Click it or press F to
+toggle it. Picking a chapter turns it back on. The sidebar always shows the chapter's title
+and account.
 See [ADR-0051](docs/adr/0051-follow-the-chapter.md).
 
 Move the pointer over any map to see the **elevation profile** below the account.
@@ -148,7 +151,6 @@ The keys, as the shortcuts panel lists them from `SHORTCUTS` in `app.js`:
 | Space | Play or pause |
 | ← → | Step back or forward 30 seconds, or a 240th of a long battle |
 | F | Follow the action on or off |
-| C | Chapter titles on or off |
 | M | Sound and music on or off |
 | S | Settings open or closed |
 | L | The Legend |
@@ -200,11 +202,9 @@ pointer.
 
 ## Settings and sound
 
-**Settings** holds four switches: **Follow the action**, **Chapter titles**, **Captions** and
-**Battle sound**. It also holds three volume sliders: Sound, Music and Narration. Chapter titles
-shows or hides the chapter's title in the account. Captions shows or hides the account's text.
-The browser keeps Chapter titles, Captions and the volumes for every battle (`localStorage` keys
-`fieldglass.titles`, `fieldglass.captions` and `fieldglass.volume`).
+**Settings** holds the **Battle sound** switch and three volume sliders: Sound, Music and
+Narration. The browser keeps the volumes for every battle (`localStorage` key `fieldglass.volume`).
+It ignores the `fieldglass.titles` and `fieldglass.captions` keys that earlier versions stored.
 
 Narration sets the level of the voice that reads a battle. At zero nothing is read, and the
 replay keeps the same timing. Sound sets the level of the battle sound. The Battle sound switch,

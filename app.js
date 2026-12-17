@@ -22,7 +22,7 @@ const ui = { play: $('#play'), scrub: $('#scrub'), clock: $('#clock'), follow: $
   opening: $('#opening'), opName: $('#op-name'), opDate: $('#op-date'),
   clockBox: $('#clock-box'), speedBox: $('#clock-box .speed'), infoBtn: $('#info-btn'), topClose: $('#top-close'), chCount: $('#ch-count'), chList: $('#chapter-list'),
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
-  settings: $('#settings'), titles: $('#titles'), captions: $('#captions'),
+  settings: $('#settings'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'), volMusic: $('#vol-music'),
   speakers: document.querySelectorAll('.speaker'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
@@ -756,7 +756,6 @@ ui.settingsBtn.onclick = () => setSettings(ui.settings.hidden);
 addEventListener('pointerdown', e => { // a click elsewhere closes Settings
   if (ui.settings.checkVisibility({ visibilityProperty: true }) && ![ui.settings, ui.settingsBtn].some(el => el.contains(e.target))) setSettings(false);
 }, { capture: true });
-ui.captions.addEventListener('change', () => { capWeights = null; }); // pages measured while the text was hidden are wrong
 // Full screen: the browser holds the state; the button only reads it.
 ui.fullscreenBtn.hidden = !document.fullscreenEnabled;
 ui.fullscreenBtn.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
@@ -869,7 +868,6 @@ const SHORTCUTS = [
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
   { key: 'f', label: 'F', does: 'Follow the action on or off', run: () => ui.follow.click() },
-  { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
@@ -886,7 +884,9 @@ addEventListener('keydown', e => {
     ui.settingsBtn.focus();
     return;
   }
-  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  const field = ['INPUT', 'SELECT'].includes(e.target.tagName);
+  const followKey = e.target === ui.follow && s?.key === 'f'; // F still works with the Follow switch focused
+  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || (field && !followKey) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
 

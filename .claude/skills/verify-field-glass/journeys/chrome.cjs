@@ -1,5 +1,5 @@
 // The battle chrome: the scrubber's width and the bar's height, the clear rect right of the margin and above the bar,
-// the clock at the head of the margin, Follow the action in Settings, the k and l keys as one line on the bar and the
+// the clock at the head of the margin, the Follow switch beside it, the k and l keys as one line on the bar and the
 // shortcuts panel, a [×] and Esc on every panel, Settings as an icon, a tick a chapter with the tip that names it, every
 // caption page fitting the margin, and the volume sliders by pointer, keys and reload.
 // Run: bash fg.sh drive <dir> journeys/chrome.cjs
@@ -36,26 +36,23 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     const need = v.width === 1536 ? 800 : 545; // the speaker (battle sound) costs the scrubber its 44 px and a gap
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0 && clock.t >= 0 && clock.r <= margin.r + 0.5 && clock.b <= cap.t, `${vt(v)}: the clock sits at the head of the margin (${Math.round(clock.l)} to ${Math.round(clock.r)} of ${Math.round(margin.r)} px, down to ${Math.round(clock.b)}), above the caption (from ${Math.round(cap.t)})`);
-    const sw = await p.evaluate(() => { const f = document.querySelector('#follow'); return { inSettings: !!f.closest('#settings'), label: f.closest('label').textContent.trim(), on: f.checked }; });
-    await p.click('#settings-btn'); await frames(2);
-    sw.h = Math.round((await box('label:has(#follow)')).h);
-    await p.click('#settings-btn'); await frames(2);
-    ok(sw.inSettings && sw.label === 'Follow the action' && sw.on && sw.h >= 44, `${vt(v)}: "${sw.label}" is a switch in Settings (${sw.inSettings}), ${sw.h} px high, on by default (${sw.on})`);
+    const sw = await p.evaluate(() => { const f = document.querySelector('#follow'); return { onClock: !!f.closest('#clock-box'), label: f.closest('label').textContent.trim(), on: f.checked, role: f.getAttribute('role'), key: f.getAttribute('aria-keyshortcuts') }; });
+    const swBox = await box('label:has(#follow)'); sw.h = Math.round(swBox.h);
+    ok(sw.onClock && sw.label === 'Follow' && sw.role === 'switch' && sw.key === 'F' && sw.on && sw.h >= 44 && swBox.r <= clock.r + 0.5,
+      `${vt(v)}: "${sw.label}" is a switch on the clock (${sw.onClock}, role ${sw.role}, key ${sw.key}), ${sw.h} px high, inside it (${Math.round(swBox.r)} of ${Math.round(clock.r)} px), on by default (${sw.on})`);
     const clear = await p.evaluate(() => fg.state().clear), pct = 100 * (1 - ((clear.r - clear.l) * (clear.b - clear.t)) / (v.width * v.height));
     await shot(`1-antietam-0800-${vt(v)}`);
     ok(Math.abs(clear.l - margin.r) < 1 && clear.t === 0 && clear.r === v.width && Math.abs(clear.b - bar.t) < 1 && cap.r <= margin.r + 0.5 && cap.b <= bar.t,
       `${vt(v)} Antietam at 8 AM, drawer closed: the clear rect is the window right of the margin (${Math.round(clear.l)} px) and above the bar (${Math.round(clear.b)} px), and the caption lies in the margin; the margin and the bar take ${pct.toFixed(1)}% of the window`);
   }
 
-  // 3a: a click on Follow the action in Settings turns it off and on, as f does
+  // 3a: a click on the Follow switch turns it off and on, as f does, even with the switch focused
   await p.setViewport(LAPTOP);
   await open('antietam@1862-09-17T08:00,play');
   const fol = () => p.evaluate(() => fg.state().follow);
-  await p.click('#settings-btn'); await frames(2);
   const f0 = await fol(); await p.click('label:has(#follow)'); const f1 = await fol(); await shot('3a-follow'); await p.click('label:has(#follow)'); const f2 = await fol();
-  await p.click('#settings-btn'); await frames(2); await p.evaluate(() => document.activeElement?.blur());
   await p.keyboard.press('f'); const f3 = await fol(); await p.keyboard.press('f'); const f4 = await fol();
-  ok(f0 && !f1 && f2 && !f3 && f4, `a click on Follow the action turns Follow off (${!f1}) and on again (${f2}); f does the same (${!f3}, ${f4})`);
+  ok(f0 && !f1 && f2 && !f3 && f4, `a click on the Follow switch turns Follow off (${!f1}) and on again (${f2}); f with the switch focused does the same (${!f3}, ${f4})`);
 
   // 3b: the margin's head is the title and the Chapters button; it opens the drawer over the margin, with Chapters, Details and Sources at its head
   await p.setViewport(LAPTOP);
@@ -104,7 +101,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'C', 'M', 'S', 'L', 'K', 'Esc'];
+  const WANT = ['Space', '←', '→', 'F', 'M', 'S', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
     `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');

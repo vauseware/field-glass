@@ -9,7 +9,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter. A seek reads no line.
 - `pb-step` steps forward and back with the arrow keys: 30 s, or 1/240 of a long battle.
 - `pb-rate` is `.speed output` beside the clock. It reads the rate, ends in `×`, and is not a control.
-- `pb-toggles` turns Follow the action (`f`, or its switch in Settings) and Chapter titles (`c`, see `chapters.md`) on and off.
+- `pb-toggles` turns Follow the action on and off: `f`, or the Follow switch beside the clock.
 - `pb-legend` opens the Legend dialog with the sheet's key, from "L legend" on the bar or `l`.
 - `pb-sources` shows the references and sound credits in the sidebar. The map stays usable.
 
