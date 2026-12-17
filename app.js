@@ -1514,7 +1514,7 @@ const SHORTCUTS = [
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
   { key: 'f', label: 'F', sheet: 'Follow the action on or off', does: 'Follow action on or off', run: () => ui.follow.click() },
   { key: 't', label: 'T', sheet: false, does: 'Time-lapse on or off', run: () => ui.lapse.click() },
-  { key: 'c', label: 'C', does: 'Chapter titles on or off', run: () => ui.titles.click() },
+  { key: 'c', label: 'C', sheet: false, does: 'Chapter titles on or off', run: () => ui.titles.click() },
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'i', label: 'I', sheet: false, does: 'Immersive mode: the map takes the whole window, or back again', run: () => dialogOpen() || setImmersive(!immersive()) },
@@ -1537,7 +1537,9 @@ addEventListener('keydown', e => {
     ui.settingsBtn.focus();
     return;
   }
-  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || ['INPUT', 'SELECT'].includes(e.target.tagName) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  const field = ['INPUT', 'SELECT'].includes(e.target.tagName);
+  const followKey = skin?.plot && e.target === ui.follow && s?.key === 'f';
+  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || (field && !followKey) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
   s.run(e);
 });
 

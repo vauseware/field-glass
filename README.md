@@ -58,7 +58,9 @@ Full screen keeps the account and controls beside the map. See [ADR-0050](docs/a
 **Follow the action** starts on. The cover shows the whole field. As each chapter begins,
 the map moves to its action and holds steady while you read. Drag to pan or scroll or pinch
 to zoom. The closest view is 10 times the scale of the whole map. Moving the map turns
-Follow off. Press F or use Settings to toggle it. Picking a chapter turns it back on.
+Follow off. The **Follow** switch beside the clock shows On or Off. Click it or press F to
+toggle it. Picking a chapter turns it back on. The sidebar always shows the chapter title
+and account during replay, regardless of the animated player’s caption and title settings.
 See [ADR-0051](docs/adr/0051-follow-the-chapter.md).
 
 Move the pointer over any map to see the **elevation profile** below the account.
