@@ -9,7 +9,7 @@ const puppeteer = require('puppeteer-core');
 const [exe, base, dir, ...only] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam', 'cantigny', 'sidi-bou-zid'];
+const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam', 'cantigny', 'kasserine']; // not Sidi Bou Zid: the briefing takes no battle music (ADR-0045)
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
@@ -46,7 +46,7 @@ const BATTLES = only.length ? only : ['cowpens', 'queenston-heights', 'antietam'
   ok((await mus()) !== null, 'on by default: a battle has music with no flag');
 
   for (const id of BATTLES) {
-    await open(id === 'sidi-bou-zid' ? '?music&theme=ww2' : '?music', `#${id}`);
+    await open('?music', `#${id}`);
     // The battle's pieces and times, worked out as the page works them out: the first fighting, the aftermath's start, the end.
     const T = await p.evaluate(async id => {
       const sim = await import('/sim.js'), m = await import('/music.js');

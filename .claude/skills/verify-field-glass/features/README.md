@@ -34,12 +34,12 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
 - [What Changed](./updates.md) covers the reload prompt, the chapter after a reload and notes on a return visit.
-- [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, speed, Follow, Time-lapse, Legend and Sources.
-- [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the K and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the caption strip and its pages, the clock cluster, the volume sliders, how much of the map the chrome covers, and the animated player’s immersive mode.
-- [Opening shot](./opening-shot.md) covers the whole field, the title and the ease in that open a battle from its start, what skips it, reduced motion and the dawn cap.
-- [Chapters](./chapters.md) covers the drawer and its chapter list, the Settings panel with Chapter titles and Captions, and the chapter title that fades in over the map.
-- [Unit links](./unit-links.md) covers the unit names in the story that open a unit's card and ring it where it stands, the arrow to a unit off screen, by pointer and keyboard, a name off the field, a shared name, and each skin's dress.
+- [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow, Legend and Sources.
+- [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the K and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the margin and the clear rect, the caption and its pages, the clock, the Follow switch, the volume sliders, and how much of the map the chrome covers.
+- [Opening shot](./opening-shot.md) covers the cover, the whole map, the title and the cut that open a battle from its start, what skips it, and reduced motion.
+- [Chapters](./chapters.md) covers the drawer and its chapter list, its menu of Chapters, Details and Sources, and the Settings panel with Chapter titles and Captions.
+- [Unit links](./unit-links.md) covers the unit names in the story that open a unit's card and ring it where it stands, the arrow to a unit off screen, by pointer and keyboard, a name off the field, a shared name, and each sheet's dress.
 - [Narration](./narration.md) covers the chapters read aloud on the narrated battles, the clock held until a line ends, the caption turned by the voice, pause, Follow off, a row click, the scrubber, the Narration slider and `,warp`.
 - [Dedication](./dedication.md) covers the dedication a first visit shows over the start screen, its Close and Esc, the Dedication button that reopens it, and its Sidi Bou Zid link.
 - [Phone banner](./phone-banner.md) covers the banner a phone-width window shows, Continue anyway, and where it never shows.
-- [Screenshot links](./screenshot-links.md) covers `#<battle>@<time>,play,select=,warp,title,legend,outcome,opening` links that open a battle at a set moment.
+- [Screenshot links](./screenshot-links.md) covers `#<battle>@<time>,play,select=,warp,legend,outcome,opening` links that open a battle at a set moment.

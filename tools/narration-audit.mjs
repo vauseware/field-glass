@@ -11,7 +11,7 @@
 //
 // Per line: format against narration.json `encoding`; loudness and true peak; silence at each edge; a click at either
 // edge; DC offset; clipped samples; the manifest's length; speaking rate against the voice's other lines.
-// Per seam, as the page plays it (default and chapter speeds, Follow and Time-lapse on, sim.js advance): whether the
+// Per seam, as the page plays it (default and chapter speeds, quiet stretches hurried, sim.js advance): whether the
 // line fits its chapter, the dead air between one line and the next with timed cues and unit movement (ADR-0048),
 // and the jump in level across the seam.
 // A line with no current file is predicted from its script and the voice's measured pace, so a script is fitted before

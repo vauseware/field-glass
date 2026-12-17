@@ -1,7 +1,28 @@
-import { rose } from '../themes/war-of-1812.js';
+import { sprite } from '../themes/paint.js';
 import { ERAS } from '../sound.js';
 
 const $ = s => document.querySelector(s);
+
+// The compass rose in the page's head: a ring of 32 points, the cardinals long, a fleur-de-lis for north.
+const INK = '#1e2a38', PAPER = '#eee9d8';
+function rose(dpr) {
+  return sprite(Math.round(150 * dpr), g => {
+    g.scale(dpr, dpr); const c = 75, R = 58; g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 1;
+    g.beginPath(); g.arc(c, c, R, 0, 7); g.stroke(); g.beginPath(); g.arc(c, c, R - 4, 0, 7); g.stroke();
+    for (let i = 0; i < 32; i++) { const a = (i / 32) * 6.283; g.beginPath(); g.moveTo(c + Math.cos(a) * (R - 4), c + Math.sin(a) * (R - 4)); g.lineTo(c + Math.cos(a) * (R - (i % 4 ? 8 : 12)), c + Math.sin(a) * (R - (i % 4 ? 8 : 12))); g.stroke(); }
+    const point = (a, len, w, solid) => {
+      const tip = [c + Math.cos(a) * len, c + Math.sin(a) * len], l = [c + Math.cos(a - Math.PI / 2) * w, c + Math.sin(a - Math.PI / 2) * w], r = [c + Math.cos(a + Math.PI / 2) * w, c + Math.sin(a + Math.PI / 2) * w];
+      g.beginPath(); g.moveTo(c, c); g.lineTo(...l); g.lineTo(...tip); g.closePath(); if (solid) g.fill(); else g.stroke();
+      g.beginPath(); g.moveTo(c, c); g.lineTo(...r); g.lineTo(...tip); g.closePath(); if (solid) g.stroke(); else g.fill();
+    };
+    for (let i = 0; i < 8; i++) point(Math.PI / 8 + (i * Math.PI) / 4, R * 0.42, 3, i % 2 === 0);
+    for (let i = 0; i < 4; i++) point(Math.PI / 4 + (i * Math.PI) / 2, R * 0.62, 5, true);
+    for (let i = 0; i < 4; i++) point(-Math.PI / 2 + (i * Math.PI) / 2, R - 12, 7, true);
+    g.beginPath(); g.moveTo(c, 2); g.bezierCurveTo(c - 7, 6, c - 7, 13, c, 13); g.bezierCurveTo(c + 7, 13, c + 7, 6, c, 2); g.fill();
+    g.beginPath(); g.arc(c, c, 3, 0, 7); g.fillStyle = PAPER; g.fill(); g.stroke();
+  });
+}
+
 const compass = rose(2);
 compass.setAttribute('aria-hidden', 'true');
 $('header').append(compass);

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Per-frame draw cost of the real page (tools/bench.js), one line per link. Serves the repo, opens each link in headless
 # Chrome with ,bench added, and prints the result the page sends back. Run from the repo root:
-#   bash tools/bench.sh 'guilford@14:02,play,warp' '?theme=ww2#guilford@14:02,play,warp'
+#   bash tools/bench.sh 'guilford@14:02,play,warp' '?study=b#guilford@14:02,play,warp'
 # DPR=2 prices a HiDPI laptop. Uses desktop Chrome, which draws on the GPU; chrome-headless-shell (BROWSER=...) falls
 # back to a software rasteriser and reads several times slower. The gl column says which ran.
 set -u

@@ -18,7 +18,7 @@ export function parseTime(v) {
 
 export const mod = (a, n) => ((a % n) + n) % n;
 export const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-// Hour, minute, and for a dated time its day and month index, for the skins' clocks.
+// Hour, minute, and for a dated time its day and month index, for the sheets' clocks.
 export function clockParts(t) {
   const h = mod(Math.floor(t / 3600), 24), m = mod(Math.floor(t / 60), 60);
   if (Math.abs(t) < 366 * 86400) return { h, m, day: null, month: null };
@@ -61,13 +61,13 @@ const angleGap = (a, b) => Math.abs(mod(b - a + 180, 360) - 180);
 
 const fireLevel = s => (s === 'firing' ? 1 : s === 'skirmish' ? 0.3 : 0);
 
-// Parse times, sort keys, carry missing key fields forward, precompute casualty markers.
+// Parse times, sort keys and carry missing key fields forward.
 export function normalizeBattle(b) {
   b.startT = parseTime(b.start);
   b.endT = parseTime(b.end);
   b.sunriseT = b.sunrise == null ? null : parseTime(b.sunrise);
   b.sunsetT = b.sunset == null ? null : parseTime(b.sunset);
-  b.lapse ??= Math.min(7200, (b.speed ?? 10) * 6); // clock rate for quiet stretches when time-lapse is on
+  b.lapse ??= Math.min(7200, (b.speed ?? 10) * 6); // clock rate for quiet stretches
   b.menPerDot ??= 10;
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) f.from = parseTime(f.from); if (f.until != null) f.until = parseTime(f.until); }
   for (const u of b.units) {
@@ -93,7 +93,6 @@ export function normalizeBattle(b) {
   planAir(b, taken); planSea(b, taken); planCaves(b);
   b.active = activeSpans(b);
   for (const u of b.units) planForms(b, u.keys);
-  b.fallen = fallenMarkers(b);
   return b;
 }
 
@@ -113,7 +112,7 @@ function activeSpans(b, lead = 90) {
     if (k.length && busy(k[k.length - 1].state)) raw.push([k[k.length - 1].t, b.endT]);
   }
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) raw.push([f.from, f.from + 300]); if (f.until != null) raw.push([f.until, f.until + 300]); }
-  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.men) raw.push([P.t0, P.end]); } // a drop or a landing's run-in
+  for (const f of b.features ?? []) { const P = PLANS.get(f); if (P?.end != null) raw.push([P.t0, P.end]); } // a drop or a landing's run-in
   for (const f of b.features ?? []) if (f.type === 'cave') for (const s of [...f.fire.map(q => q.from), f.sealed]) if (s != null) raw.push([s, s + 300]); // a cave opening fire or sealed, as a feature appearing
   raw.sort((p, q) => p[0] - q[0]);
   const out = [];
@@ -130,24 +129,13 @@ export function activity(b, t) {
   return [false, Infinity];
 }
 
-// One playback step: dt real seconds at this speed, hurrying through quiet stretches when time-lapse is on but never
+// One playback step: dt real seconds at this speed, hurrying through quiet stretches when `lapse` is set (the page always sets it) but never
 // past the start of the next action. Returns [new battle time, lapsing].
 export function advance(b, t, dt, speed, lapse) {
   const [busy, until] = activity(b, t), lapsing = lapse && !busy && b.lapse > speed;
   let n = t + dt * (lapsing ? b.lapse : speed);
   if (lapsing && n > until) n = until;
   return [Math.min(n, b.endT), lapsing];
-}
-// How many battle seconds the clock will cover in the next `secs` real seconds of play: Follow looks that far ahead.
-// It walks the same quiet and busy stretches advance() does, so it never jumps when the time-lapse cuts in or out.
-export function lookAhead(b, t, speed, lapse, secs = 4) {
-  let n = t;
-  while (secs > 0 && n < b.endT) {
-    const [busy, until] = activity(b, n), rate = lapse && !busy && b.lapse > speed ? b.lapse : speed, span = Math.min(until, b.endT) - n;
-    if (rate * secs <= span) return n + rate * secs - t;
-    secs -= span / rate; n += span;
-  }
-  return n - t + speed * secs;
 }
 export const defaultSpeed = b => (SPEEDS.includes(b.speed) ? b.speed : 10);
 
@@ -306,7 +294,7 @@ export function cueSheet(b, lines, follow = true, dt = 1 / 30) {
 // ---------- the caption strip ----------
 
 // Which page of a chapter's story shows at battle time t. The chapter's playing time, counted as playTime counts it
-// (1/30 s steps of advance() at the chapter's speed, Time-lapse on), is shared among its pages by `weights`, their
+// (1/30 s steps of advance() at the chapter's speed, quiet stretches hurried), is shared among its pages by `weights`, their
 // character counts. 0 at the chapter's start, the last page just before the next chapter, never falling as t rises.
 // The viewer's own speed and switches do not change it: the page depends on the battle time alone.
 export function captionPage(b, ev, t, weights) {
@@ -437,12 +425,6 @@ export function linkTarget(units, at) {
   return best;
 }
 
-// The time of day for the chapter list and the tick tip when a skin has no `time` hook: "6:30 AM", "8 AM".
-export function timeOfDay(t) {
-  const { h, m } = clockParts(t);
-  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
-}
-
 // The index of the x in xs nearest to x, or -1 when none lies within `within`.
 export function nearest(xs, x, within) {
   let best = -1, d = within;
@@ -492,8 +474,7 @@ const focusBox = (b, ev) => { const r = (ev.view ?? b.extent * 0.6) / 2; return 
 // seconds before it, joined by every nearby unit that moves or fights at any time in the next `ahead` seconds, so marching columns
 // stay in frame and the camera is already looking where they are going. Nearby is within half a focus width of the focus:
 // the fight on another part of the field is another chapter's story. Null when there is nothing to frame. The focus
-// stops at the map's edge (nothing happens off the sheet), and rides on the box as `core`: what Follow keeps clear of
-// the panels when the whole box will not fit (followAim).
+// stops at the map's edge (nothing happens off the sheet).
 export function actionBox(b, t, ahead, pad = 30) {
   const ev = eventAt(b, t), nx = b.events.find(e => e.t > t && e.at);
   let fb = ev?.at ? focusBox(b, ev) : null;
@@ -519,54 +500,14 @@ export function actionBox(b, t, ahead, pad = 30) {
       bx = grow(bx, pose.x - r, pose.y - r, pose.x + r, pose.y + r);
     }
   }
-  return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad, core: fb };
+  return bx && { x0: bx.x0 - pad, y0: bx.y0 - pad, x1: bx.x1 + pad, y1: bx.y1 + pad };
 }
 
-// Where Follow aims, { x, y, zoom }: the action box `bx` fitted into the clear rect `s` ({ l, t, r, b } in window pixels)
-// of a W × H window. Along an axis where the box will not fit, the chapter's focus `core` (actionBox) is kept in the
-// clear rect if it fits there, so a panel never covers it; the box's outskirts are what get cropped.
-export function followAim(b, bx, s, W, H, core = bx.core) {
-  const fit = Math.min((s.r - s.l) / (bx.x1 - bx.x0), (s.b - s.t) / (bx.y1 - bx.y0));
-  // Never wider than the map filling the window: a box too big for that crops its outskirts rather than showing bare edges.
-  const tz = Math.min(12, Math.max(Math.max(W, H) / b.extent, fit)), h = b.extent / 2;
-  // Box centred in the clear rect, then slid, while it still fits there, to where the map fills the whole window.
-  // A box that fits keeps to the clear rect, edge or not. A box too big for it keeps its focus there if that fits, then
-  // gives way to the map filling the window, so the focus never shows bare paper beside it.
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const aim = (c, [lo, hi], [clo, chi], vlo, vhi) => {
-    if (lo > hi) return clamp(clo <= chi ? clamp(c, clo, chi) : c, vlo, vhi);
-    const a = Math.max(lo, vlo), d = Math.min(hi, vhi);
-    return a <= d ? clamp(c, a, d) : clamp((vlo + vhi) / 2, lo, hi);
-  };
-  // The camera positions that hold [x0, x1] or [y0, y1] of a box inside the clear rect: empty (lo > hi) when it is too big.
-  const holdX = q => (q ? [q.x1 - (s.r - W / 2) / tz, q.x0 + (W / 2 - s.l) / tz] : [1, 0]);
-  const holdY = q => (q ? [q.y1 - (H / 2 - s.t) / tz, q.y0 + (s.b - H / 2) / tz] : [1, 0]);
-  return {
-    x: aim((bx.x0 + bx.x1) / 2 - ((s.l + s.r) / 2 - W / 2) / tz, holdX(bx), holdX(core), -h + W / 2 / tz, h - W / 2 / tz),
-    y: aim((bx.y0 + bx.y1) / 2 + ((s.t + s.b) / 2 - H / 2) / tz, holdY(bx), holdY(core), -h + H / 2 / tz, h - H / 2 / tz),
-    zoom: tz,
-  };
-}
-
-// The box Follow frames at t: the action box with a margin round it, held still while the action stays inside. It is
-// framed afresh when the action pokes out, or once the action has filled less than LOOSE of it for SETTLE real seconds,
-// so a unit that comes and goes at the edge, or a look-ahead that shortens for a moment, never moves the camera.
-// `state` is the camera's own memory between frames, {} to start; `state.core` is the focus to keep clear (followAim).
-const MARGIN = 0.15, LOOSE = 0.55, SETTLE = 4;
+// The margin chapterBox leaves round the action.
+const MARGIN = 0.15;
 function withMargin(a) {
   const m = MARGIN * Math.max(a.x1 - a.x0, a.y1 - a.y0);
   return { x0: a.x0 - m, y0: a.y0 - m, x1: a.x1 + m, y1: a.y1 + m };
-}
-export function followBox(state, b, t, ahead, dt) {
-  const a = actionBox(b, t, ahead), h = state.box;
-  if (!a) return null;
-  state.core = a.core; // the focus as it is now, for followAim, while the box itself is held
-  const w = a.x1 - a.x0, d = a.y1 - a.y0, inside = h && a.x0 >= h.x0 && a.y0 >= h.y0 && a.x1 <= h.x1 && a.y1 <= h.y1;
-  state.slack = inside && Math.max(w / (h.x1 - h.x0), d / (h.y1 - h.y0)) < LOOSE ? (state.slack ?? 0) + dt : 0;
-  if (!inside || state.slack >= SETTLE) {
-    state.box = withMargin(a); state.slack = 0;
-  }
-  return state.box;
 }
 // The flat map holds one frame for the passage. Include nearby movement up to the
 // chapter boundary, before actionBox starts sliding towards the next focus.
@@ -586,129 +527,13 @@ export function chapterBox(b, ev) {
 
 // Move the camera toward an aim over dt real seconds, as a critically damped spring: it gathers speed and sheds it, so a
 // new aim never jerks the view. The speed lives in `state` beside the held box. `stiff` is how hard the spring pulls:
-// Follow's SPRING, or more for a move the viewer asked for.
+// SPRING, or more for a move the viewer asked for.
 const SPRING = 2.2;
 export function easeCam(state, cam, aim, dt, stiff = SPRING) {
   const v = (state.v ??= { x: 0, y: 0, zoom: 0 }), e = Math.exp(-stiff * dt);
   const go = (at, to, k) => { const off = at - to, tmp = (v[k] + stiff * off) * dt; v[k] = (v[k] - stiff * tmp) * e; return to + (off + tmp) * e; };
   cam.x = go(cam.x, aim.x, 'x'); cam.y = go(cam.y, aim.y, 'y');
   cam.zoom = Math.exp(go(Math.log(cam.zoom), Math.log(aim.zoom), 'zoom'));
-}
-
-// Immersive mode's tilted view never looks past the map's edge (docs/adr/0030-tilted-view-keeps-to-the-map.md). This is
-// the camera nearest to `cam` whose whole view lands on the map: closer in when the view is wider or deeper than the
-// map, then slid until its four corners are over it. The view looks at (x, y) from the south, `a` radians off overhead
-// (less than a right angle by half of `fov`), with `fov` radians from its top edge to its bottom edge. Heights are in
-// metres as the view draws them: `look` is the height the camera looks at, `lo` and `hi` the lowest and the highest
-// ground on the map's rim. A ray that is over the map at both of those heights meets the ground before it leaves the
-// map, whatever the ground does between. `inset` keeps the view that many metres inside the edge. A camera as close
-// as the app allows (12 px a metre) is never moved closer.
-export function tiltFit(cam, W, H, E, { a, fov, look = 0, lo = 0, hi = 0, inset = 0 }) {
-  const T = Math.tan(fov / 2), ca = Math.cos(a), sa = Math.sin(a), half = E / 2 - inset;
-  // For each metre the camera stands over a level: half the width of the view's far edge there, and how far north of
-  // the camera the far and the near edge land.
-  const wide = ((W / H) * T) / (ca - T * sa), far = (sa + T * ca) / (ca - T * sa), near = (sa - T * ca) / (ca + T * sa);
-  const view = d => { // from `d` metres away: half the widest reach east and west, and the reach north and south of (x, y)
-    const up = [d * ca + look - lo, Math.max(0, d * ca + look - hi)], ns = up.flatMap(h => [far * h, near * h]);
-    return { w: wide * up[0], n: Math.max(...ns) - d * sa, s: Math.min(...ns) - d * sa };
-  };
-  const fits = d => { const v = view(d); return v.w <= half && v.n - v.s <= 2 * half; };
-  let d = H / cam.zoom / (2 * T), zoom = cam.zoom, ok = Math.min(d, H / 12 / (2 * T));
-  if (ok < d && !fits(d)) { // both grow with the distance, so halve the gap down to the furthest distance that fits
-    for (let i = 0; i < 40; i++) { const m = (ok + d) / 2; if (fits(m)) ok = m; else d = m; }
-    d = ok; zoom = H / d / (2 * T);
-  }
-  const v = view(d), mid = (c, min, max) => (min > max ? (min + max) / 2 : Math.max(min, Math.min(max, c)));
-  return { x: mid(cam.x, v.w - half, half - v.w), y: mid(cam.y, -half - v.s, half - v.n), zoom };
-}
-
-// A battle may have a band of real ground round its map, for the tilted view only (docs/adr/0037-a-band-of-real-ground-
-// round-the-map.md). `band` is its band.json: a terrain.json grid centred on the map and wider than it. The outer
-// BAND_FADE of the band's width on each side fades to the skin's paper, and the tilted view keeps to the square inside
-// that fade. tiltKeep is that square's side in metres, to pass to tiltFit, tiltAim and tiltShow as their `E`. Without a
-// band it is the map's.
-export const BAND_FADE = 0.25;
-export const bandSide = band => band.cols * band.spacing;
-export const tiltKeep = (E, band) => (band ? bandSide(band) - (bandSide(band) - E) * BAND_FADE : E);
-// The band's ground as the tilted view draws it, in the units of the view's mesh: metres above the map's lowest ground,
-// times `ex`. It is a grid whose lines are the map mesh's own across the map (`nx` by `ny` cells) and k even steps across
-// the band on each side, so its inner edge is the map's rim, vertex for vertex. `xs` run west to east and `ys` north to
-// south; `H` holds each vertex's height. A vertex on the map takes `onMap`, the map mesh's height. One off it reads
-// band.json bilinearly; within BAND_BLEND band cells of the map's edge it is eased onto `onMap` at the nearest point of
-// the edge, so the two meet without a step. Water, ground at or below the battle's water level, lies flat at that level,
-// as on the map, and is not eased. `height` is the ground at any point as the view's triangles have it: `onMap` on the
-// map, and on the band the triangle of the grid's cell, split from its north-east corner to its south-west as the mesh
-// is. `lo` and `hi` are the lowest and the highest corner of any cell the rim of the square the view keeps to crosses,
-// for tiltFit: the triangles there lie between them.
-export const BAND_BLEND = 3, BAND_STEPS = 64;
-export function bandGround(b, terrain, band, ex, onMap, nx = 256, ny = 256) {
-  const E = b.extent, S = bandSide(band), half = E / 2, w = (S - E) / 2, { zmin } = terrainGrid(terrain, E), g = terrainGrid(band, S), blend = BAND_BLEND * band.spacing;
-  const k = Math.max(2, Math.min(BAND_STEPS, Math.round(w / band.spacing))), step = w / k;
-  const lines = (n, s) => [...Array.from({ length: k }, (_, i) => -S / 2 + step * i), ...Array.from({ length: n + 1 }, (_, j) => -half + (E * j) / n), ...Array.from({ length: k + 1 }, (_, i) => half + step * i).slice(1)].map(v => v * s);
-  const xs = lines(nx, 1), ys = lines(ny, -1), NX = xs.length, NY = ys.length, H = new Float64Array(NX * NY);
-  const raw = (x, y) => { const z = g.sample(g.Z, x, y); return b.water != null && z <= b.water ? null : (z - zmin) * ex; };
-  const wet = b.water == null ? 0 : (b.water - zmin) * ex;
-  const at = (x, y) => {
-    const cx = Math.max(-half, Math.min(half, x)), cy = Math.max(-half, Math.min(half, y));
-    if (cx === x && cy === y) return onMap(x, y);
-    const z = raw(x, y);
-    if (z == null) return wet;
-    const f = Math.min(1, Math.hypot(x - cx, y - cy) / blend), u = 1 - f * f * (3 - 2 * f), z0 = u ? raw(cx, cy) : 0;
-    return z + (u ? (onMap(cx, cy) - (z0 ?? wet)) * u : 0);
-  };
-  for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) H[i * NX + j] = at(xs[j], ys[i]);
-  const find = (a, v, up) => { let l = 0, r = a.length - 2; while (l < r) { const m = (l + r + 1) >> 1; if (up ? a[m] <= v : a[m] >= v) l = m; else r = m - 1; } return l; };
-  const height = (x, y) => {
-    if (Math.abs(x) <= half && Math.abs(y) <= half) return onMap(x, y);
-    const X = Math.max(xs[0], Math.min(xs[NX - 1], x)), Y = Math.min(ys[0], Math.max(ys[NY - 1], y)), j = find(xs, X, true), i = find(ys, Y, false);
-    const u = (X - xs[j]) / (xs[j + 1] - xs[j]), v = (ys[i] - Y) / (ys[i] - ys[i + 1]), a = i * NX + j, c = a + NX; // u east, v south of the cell's north-west corner
-    return u + v <= 1 ? H[a] + u * (H[a + 1] - H[a]) + v * (H[c] - H[a]) : H[c + 1] + (1 - u) * (H[c] - H[c + 1]) + (1 - v) * (H[a + 1] - H[c + 1]);
-  };
-  const K = tiltKeep(E, band) / 2;
-  let lo = Infinity, hi = -Infinity;
-  for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) {
-    if (Math.abs(Math.max(Math.abs(xs[j]), Math.abs(ys[i])) - K) > step) continue;
-    lo = Math.min(lo, H[i * NX + j]); hi = Math.max(hi, H[i * NX + j]);
-  }
-  return { S, keep: 2 * K, k, xs, ys, H, height, lo, hi };
-}
-
-// Near the map's edge the tilted view lowers its tilt before it slides (docs/adr/0036-tilt-lowers-before-it-slides.md).
-// This is the tilt, in radians, at which `cam` keeps to the map without moving: `o.a` where it already does, else the
-// highest tilt down to `o.floor` that does, else the floor, where tiltFit then slides it less than at `o.a`. A view too
-// big for the map at `o.a` keeps `o.a`, so tiltFit brings it closer as before. `o` is tiltFit's, with `floor`. A lower
-// tilt reaches less far on every side, so the highest tilt that fits is found by halving.
-export function tiltAim(cam, W, H, E, o) {
-  const still = a => { const f = tiltFit(cam, W, H, E, { ...o, a }); return f.x === cam.x && f.y === cam.y && f.zoom === cam.zoom; };
-  if (still(o.a) || tiltFit(cam, W, H, E, o).zoom !== cam.zoom) return o.a;
-  if (!still(o.floor)) return o.floor;
-  let lo = o.floor, hi = o.a;
-  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (still(m)) lo = m; else hi = m; }
-  return lo;
-}
-// The camera the view shows for `cam` at the tilt `a`, where `o.a` is the full tilt. A camera too big for the map at the
-// full tilt comes as close as the full tilt brings it, whatever tilt the view has eased to, so it never slides further
-// than it would at the full tilt. Then tiltFit keeps it to the map at `a`.
-export function tiltShow(cam, W, H, E, o, a) {
-  const full = tiltFit(cam, W, H, E, o);
-  return tiltFit(full.zoom === cam.zoom ? cam : { ...cam, zoom: full.zoom }, W, H, E, { ...o, a });
-}
-// The tilt shown for tiltAim's, after dt more seconds, in `state`. The aim follows the 2D camera, which Follow already
-// eases and holds, so the tilt shown moves as the aim moves and closes any gap to it at TILT_CHASE times the gap a
-// second. Its speed is never more than TILT_RATE radians a second, and it changes by no more than TILT_ACC radians a
-// second each second. So where the aim jumps (the view stops or starts being too big for the map, the window changes
-// shape), the tilt shown gathers speed, travels and slows down, and never jumps or jolts. It closes on `lo` and `hi`,
-// the floor and the full tilt, as on its aim, so it never passes them. TILT_CHASE times TILT_RATE is TILT_ACC: it can
-// always slow down as fast as the chase asks.
-export const TILT_RATE = (12 * Math.PI) / 180, TILT_ACC = (48 * Math.PI) / 180, TILT_CHASE = 4;
-export function easeTilt(state, aim, dt, lo = -Infinity, hi = Infinity) {
-  if (state.a == null) return Object.assign(state, { a: aim, v: 0, aim }).a;
-  if (!(dt > 0)) return state.a; // no time has passed: the aim's move is judged against the next frame's time
-  const clamp = (v, m) => Math.max(-m, Math.min(m, v)), room = gap => TILT_CHASE * Math.max(0, gap);
-  const chase = clamp((aim - state.aim) / dt + TILT_CHASE * (aim - state.a), TILT_RATE), want = Math.max(-room(state.a - lo), Math.min(room(hi - state.a), chase));
-  state.v += clamp(want - state.v, TILT_ACC * dt);
-  state.aim = aim; state.a = Math.max(lo, Math.min(hi, state.a + state.v * dt));
-  return state.a;
 }
 
 // An armor unit's strength counts vehicles and a ship unit's ships, not men: a dot for each and a casualty marker for
@@ -768,54 +593,11 @@ export function dots(u, pose, mpd, out = []) {
   return out;
 }
 
-// Casualty markers for the whole battle, sorted by time: one per menPerDot men (or per vehicle) lost between keys.
-export function fallenMarkers(b) {
-  const out = [], mpd = b.menPerDot;
-  for (const u of b.units) {
-    const rnd = mulberry32(hash(u.id) ^ 0x9e3779b9);
-    for (let i = 0; i + 1 < u.keys.length; i++) {
-      const a = u.keys[i], c = u.keys[i + 1];
-      const m = perDot(u, mpd), n = Math.floor(a.strength / m) - Math.floor(c.strength / m);
-      for (let j = 0; j < n; j++) {
-        const t = a.t + rnd() * Math.max(1, c.t - a.t);
-        const p = unitAt(u, t);
-        if (!p) continue;
-        const { F } = shape(u, p, mpd);
-        const rad = (p.h * Math.PI) / 180, dx = Math.sin(rad), dy = Math.cos(rad);
-        const uu = (rnd() - 0.5) * F, vv = 3 - rnd() * 8;
-        out.push({ t, x: p.x + uu * dy + vv * dx, y: p.y - uu * dx + vv * dy, side: u.side });
-      }
-    }
-  }
-  out.push(...dropFallen(b));
-  for (const f of b.features ?? []) if (f.type === 'landing') out.push(...(PLANS.get(f)?.fallen ?? []));
-  return out.sort((p, q) => p.t - q.t);
-}
-
-function dropFallen(b) {
-  const out = [];
-  for (const f of b.features ?? []) {
-    const P = PLANS.get(f), m = P?.men;
-    if (m && f.type === 'drop') for (const g of P.groups) for (let i = g.i0; i < g.i1; i++) {
-      const o = i * MAN.stride;
-      if (m[o + MAN.lost]) out.push({ t: m[o + MAN.downAt], x: m[o + MAN.landX], y: m[o + MAN.landY], side: g.side });
-    }
-  }
-  return out;
-}
-
 // A drop is cosmetic: its units' keys alone say where and when each one has formed (docs/adr/0011-airborne-drops.md).
-const CANOPY_FALL_S = 90;
-const GLIDER_APPROACH_M = 1500, GLIDER_APPROACH_MAX_S = 900;
-const GLIDER_ROLL_M = 80, GLIDER_ROLL_S = 15;
-const GLIDER_STOP_TO_EXIT_S = 30;
-const GATHER_MIN_S = 90, GATHER_MAX_S = 240;
+const CANOPY_FALL_S = 90, GLIDER_APPROACH_MAX_S = 900; // how long before `from` a drop's first canopy or glider is in the air
+const GATHER_MIN_S = 90;
 const WALK_M_PER_S = 1.2;
-const DRIFT_DOWNWIND_M = 150, THROW_ALONG_TRACK_M = 60;
-const STICK_LENGTH_M = 600;
-const STREAM = { mPerRealS: 300, spacingM: 800, pastEdgeM: 600, reachM: 5000 };
-const MAN = Object.freeze({ landX: 0, landY: 1, releaseX: 2, releaseY: 3, placeX: 4, placeY: 5, downAt: 6, setOffAt: 7, arriveAt: 8, formedAt: 9, lost: 10, stride: 11 });
-const GLIDER = Object.freeze({ approachX: 0, approachY: 1, touchX: 2, touchY: 3, stopX: 4, stopY: 5, touchAt: 6, heading: 7, stride: 8 });
+const STREAM = { mPerRealS: 300, pastEdgeM: 600, reachM: 5000 };
 const PLANS = new WeakMap();
 
 export const inZone = (z, x, y) => { // is the point inside the polygon `z`
@@ -840,7 +622,7 @@ function planAir(b, taken) {
     if (!(f.craft >= 1)) bad(' needs craft');
     if (P.problems.length) continue;
 
-    const groups = [];
+    const formedAt = [];
     for (const id of f.units ?? []) {
       const u = byId.get(id);
       if (!u) { bad(`: no unit ${id}`); continue; }
@@ -850,148 +632,19 @@ function planAir(b, taken) {
       if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the drop starts`); continue; }
       if (ri < 0) { bad(`: ${id} never forms up`); continue; }
       if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last of the drop is down at ${fmtTime(f.until)}`); continue; }
-      const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
-      const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
-      groups.push({ side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
+      formedAt.push(k[ri].t);
     }
 
-    const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
+    // The transports' pass: along the drop's heading through the zone's middle, from one edge of the map to the other.
+    const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h);
     const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length;
-    let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const [x, y] of z) {
-      const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY;
-      aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c);
-      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-    }
-    const rnd = mulberry32(hash(`${name}|${f.from}`)), wl = Math.hypot(b.wind?.x ?? 0, b.wind?.y ?? 0), wx = wl && b.wind.x / wl, wy = wl && b.wind.y / wl;
-    const pointInZone = propose => {
-      for (let i = 0; i < 64; i++) { const p = i < 32 ? propose() : [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]; if (inZone(z, p[0], p[1])) return p; }
-      return [ox, oy];
-    };
     const edge = s => { let d = Infinity; for (const [o, u] of [[ox, alongX * s], [oy, alongY * s]]) if (u) d = Math.min(d, ((u > 0 ? half : -half) - o) / u); return Math.min(d + STREAM.pastEdgeM, STREAM.reachM); };
-    const back = edge(-1), track = back + edge(1), vics = Math.ceil(track / STREAM.spacingM);
-    const nl = Math.max(1, Math.min(f.craft, Math.round((cHi - cLo) / 120))), lanes = Float64Array.from({ length: nl }, (_, i) => 0.8 * (cLo + ((cHi - cLo) * (i + 0.5)) / nl));
-    const K = para ? 0 : f.craft, gl = new Float64Array(K * GLIDER.stride);
-    for (let g = 0; g < K; g++) {
-      const tk = f.from + ((g + rnd()) / K) * (f.until - f.from), [lx, ly] = pointInZone(() => [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]);
-      const gh = h + (rnd() - 0.5) * 0.7, gx = Math.sin(gh), gy = Math.cos(gh), side = (rnd() - 0.5) * 200, o = g * GLIDER.stride;
-      gl[o + GLIDER.approachX] = lx - gx * GLIDER_APPROACH_M + acrossX * side; gl[o + GLIDER.approachY] = ly - gy * GLIDER_APPROACH_M + acrossY * side;
-      gl[o + GLIDER.touchX] = lx; gl[o + GLIDER.touchY] = ly;
-      gl[o + GLIDER.stopX] = lx + gx * GLIDER_ROLL_M; gl[o + GLIDER.stopY] = ly + gy * GLIDER_ROLL_M;
-      gl[o + GLIDER.touchAt] = tk; gl[o + GLIDER.heading] = (gh * 180) / Math.PI;
-    }
-    const len = Math.min(STICK_LENGTH_M, aHi - aLo), sticks = Float64Array.from({ length: para ? f.craft : 0 }, () => aLo + rnd() * (aHi - aLo - len));
-    const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * MAN.stride);
-    let s = 0;
-    for (const g of groups) {
-      g.i0 = s;
-      for (let j = 0, d = 0; j < g.n; j++, s++) {
-        const slot = (s + rnd()) / N, lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
-        let lx, ly, rx, ry, tl;
-        if (para) {
-          const k = slot * f.craft, st = Math.floor(k), lane = lanes[st % nl] + (rnd() - 0.5) * 50, a0 = sticks[st] + (k - st) * len + (rnd() - 0.5) * 40;
-          let tries = 0;
-          [lx, ly] = pointInZone(() => { const a = tries++ ? aLo + rnd() * (aHi - aLo) : a0; return [ox + alongX * a + acrossX * lane, oy + alongY * a + acrossY * lane]; });
-          tl = f.from + slot * (f.until - f.from);
-          rx = lx - wx * DRIFT_DOWNWIND_M - alongX * THROW_ALONG_TRACK_M; ry = ly - wy * DRIFT_DOWNWIND_M - alongY * THROW_ALONG_TRACK_M;
-        } else {
-          const o = Math.floor(slot * K) * GLIDER.stride;
-          lx = rx = gl[o + GLIDER.stopX] + (rnd() - 0.5) * 30; ly = ry = gl[o + GLIDER.stopY] + (rnd() - 0.5) * 30;
-          tl = gl[o + GLIDER.touchAt] + GLIDER_ROLL_S + GLIDER_STOP_TO_EXIT_S + rnd() * 60;
-        }
-        const dx = lost ? lx : g.dot[2 * d], dy = lost ? ly : g.dot[2 * d + 1];
-        if (!lost) d++;
-        const tg = Math.max(tl, Math.min(tl + GATHER_MIN_S + rnd() * (GATHER_MAX_S - GATHER_MIN_S), (tl + g.tu) / 2));
-        const ta = arrival(tg, g.tu, Math.hypot(dx - lx, dy - ly), rnd()), o = s * MAN.stride;
-        men[o + MAN.landX] = lx; men[o + MAN.landY] = ly; men[o + MAN.releaseX] = rx; men[o + MAN.releaseY] = ry;
-        men[o + MAN.placeX] = dx; men[o + MAN.placeY] = dy;
-        men[o + MAN.downAt] = tl; men[o + MAN.setOffAt] = tg; men[o + MAN.arriveAt] = ta; men[o + MAN.formedAt] = g.tu; men[o + MAN.lost] = +lost;
-      }
-      g.i1 = s;
-    }
+    const track = edge(-1) + edge(1);
     // Transports still on their pass when the last man is down fly it out, at the speed the chapter then plays.
-    const formed = Math.max(f.until, ...groups.map(g => g.tu)), end = Math.max(formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
-    Object.assign(P, { para, until: f.until, t0: f.from - (para ? CANOPY_FALL_S : GLIDER_APPROACH_MAX_S), formed, end, ox, oy, alongX, alongY, acrossX, acrossY, h: f.h ?? 0,
-      back, track, vics, lanes, nl, gl, k: K, men, groups,
-      out: { kind: f.kind, craft: new Float32Array(vics * 3), nCraft: 0, canopies: new Float32Array(N * 3), nCanopy: 0, chutes: new Float32Array(N * 2), nChute: 0,
-        gliders: new Float32Array(K * 4), nGlider: 0, men: new Float32Array(N * 2), nMen: 0 } });
+    const formed = Math.max(f.until, ...formedAt), end = Math.max(formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
+    Object.assign(P, { t0: f.from - (para ? CANOPY_FALL_S : GLIDER_APPROACH_MAX_S), end });
     f.air = [P.t0, end];
   }
-}
-
-/**
- * Drop `f` at battle time t, in world metres, or null outside f.air. Everything on or over the ground is pure in t; only
- * the transports fly on `clock` (real seconds of play), as an air strike's aircraft do. A glider flies its final approach at
- * the transports' pace on screen, so at `rate` battle seconds a real second it takes that many more battle seconds, up to
- * GLIDER_APPROACH_MAX_S. Writes into the plan's own frame and returns it: read it before the next call for the same drop.
- * @typedef {{ kind: 'para'|'glider',
- *   craft: Float32Array, nCraft: number,       // [x, y, h] the lead aircraft of each vic, until the last are out of sight
- *   canopies: Float32Array, nCanopy: number,   // [x, y, alt] a canopy in the air for each dot's men, alt 1 at release, 0 down
- *   chutes: Float32Array, nChute: number,      // [x, y] a canopy on the ground where its men came down
- *   gliders: Float32Array, nGlider: number,    // [x, y, h, alt] a glider on its final approach (alt > 0), rolling out or standing
- *   men: Float32Array, nMen: number }} DropFrame // [x, y] a dot's men on the ground, from where they came down to their place
- * @returns {DropFrame | null}
- */
-export function dropAt(f, t, clock, rate) {
-  const P = PLANS.get(f);
-  if (!P?.out || t < P.t0 || t >= P.end) return null;
-  const D = P.out, m = P.men, gl = P.gl, pace = STREAM.mPerRealS, since = t > P.until ? (t - P.until) / rate : 0;
-  D.nCraft = D.nCanopy = D.nChute = D.nGlider = D.nMen = 0;
-  for (let v = 0; v < P.vics; v++) {
-    const s = (clock * pace + (v * P.track) / P.vics) % P.track;
-    if (since && s / pace <= since) continue;
-    const d = s - P.back, c = P.lanes[Math.floor(((v + 0.5) / P.vics) * P.nl)], w = D.nCraft++ * 3;
-    D.craft[w] = P.ox + P.alongX * d + P.acrossX * c; D.craft[w + 1] = P.oy + P.alongY * d + P.acrossY * c; D.craft[w + 2] = P.h;
-  }
-  if (t >= P.formed) return D;
-  const glide = Math.min(GLIDER_APPROACH_MAX_S, (GLIDER_APPROACH_M / pace) * rate);
-  for (let g = 0; g < P.k; g++) {
-    const o = g * GLIDER.stride, tk = gl[o + GLIDER.touchAt];
-    if (t < tk - glide) continue;
-    const alt = t < tk ? (tk - t) / glide : 0, e = t < tk ? 0 : Math.min(1, (t - tk) / GLIDER_ROLL_S), w = D.nGlider++ * 4;
-    const tx = gl[o + GLIDER.touchX], ty = gl[o + GLIDER.touchY];
-    D.gliders[w] = alt ? tx + (gl[o + GLIDER.approachX] - tx) * alt : tx + (gl[o + GLIDER.stopX] - tx) * e;
-    D.gliders[w + 1] = alt ? ty + (gl[o + GLIDER.approachY] - ty) * alt : ty + (gl[o + GLIDER.stopY] - ty) * e;
-    D.gliders[w + 2] = gl[o + GLIDER.heading]; D.gliders[w + 3] = alt;
-  }
-  for (let gi = 0; gi < P.groups.length; gi++) {
-    const g = P.groups[gi];
-    if (!P.para && t >= g.tu) continue;
-    for (let i = g.i0; i < g.i1; i++) {
-      const o = i * MAN.stride, tl = m[o + MAN.downAt], lx = m[o + MAN.landX], ly = m[o + MAN.landY];
-      if (P.para) {
-        if (t < tl - CANOPY_FALL_S) continue;
-        if (t < tl) {
-          const alt = (tl - t) / CANOPY_FALL_S, w = D.nCanopy++ * 3;
-          D.canopies[w] = lx + (m[o + MAN.releaseX] - lx) * alt; D.canopies[w + 1] = ly + (m[o + MAN.releaseY] - ly) * alt; D.canopies[w + 2] = alt;
-          continue;
-        }
-        const w = D.nChute++ * 2;
-        D.chutes[w] = lx; D.chutes[w + 1] = ly;
-      } else if (t < tl) continue;
-      if (m[o + MAN.lost] || t >= m[o + MAN.formedAt]) continue;
-      const tg = m[o + MAN.setOffAt], ta = m[o + MAN.arriveAt], e = t <= tg ? 0 : t >= ta ? 1 : smooth01((t - tg) / (ta - tg)), w = D.nMen++ * 2;
-      D.men[w] = lx + (m[o + MAN.placeX] - lx) * e; D.men[w + 1] = ly + (m[o + MAN.placeY] - ly) * e;
-    }
-  }
-  return D;
-}
-
-// The ground an air feature flies over, as points [x, y, x, y, ...] in world metres, about `step` apart: an air strike's
-// run through its target on its heading, as far each way as the skins fly it, and the zone of a drop. Immersive mode
-// flies the aircraft level, clear of the highest of it (docs/adr/0031-what-flies-keeps-its-shape.md).
-const AIR_RUN = 8; // a strike's run each side of its target, in spreads
-export function airGround(f, step = 50) {
-  const pts = [];
-  if (f.zone) {
-    const xs = f.zone.map(p => p[0]), ys = f.zone.map(p => p[1]), x1 = Math.max(...xs), y1 = Math.max(...ys);
-    for (const [x, y] of f.zone) pts.push(x, y);
-    for (let x = Math.min(...xs); x <= x1; x += step) for (let y = Math.min(...ys); y <= y1; y += step) if (inZone(f.zone, x, y)) pts.push(x, y);
-  } else if (f.at) {
-    const h = ((f.h ?? 0) * Math.PI) / 180, r = (f.spread ?? 150) * AIR_RUN, n = Math.ceil(r / step);
-    for (let i = -n; i <= n; i++) pts.push(f.at[0] + (Math.sin(h) * r * i) / n, f.at[1] + (Math.cos(h) * r * i) / n);
-  }
-  return pts;
 }
 
 // An amphibious landing is cosmetic as a drop is: its units' keys alone say where and when each one has formed
@@ -1061,7 +714,7 @@ function planSea(b, taken) {
       lanes[q] = c;
     }
 
-    const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * LAND.stride), fallen = [];
+    const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * LAND.stride);
     let s = 0;
     for (const g of groups) {
       g.i0 = s;
@@ -1076,7 +729,6 @@ function planSea(b, taken) {
         const tg = Math.max(ta, Math.min(ta + GATHER_MIN_S * rnd(), (ta + g.tu) / 2)), tr = arrival(tg, g.tu, Math.hypot(px - shx, py - shy), rnd()), o = s * LAND.stride;
         // A man lost is shot down in the water on his way in, or on the beach just after he lands.
         const tl = lost ? (wade ? te + rnd() * (ta - te) : te + rnd() * 30) : g.tu;
-        if (lost) { const e = ta > te ? Math.min(1, (tl - te) / (ta - te)) : 1; fallen.push({ t: tl, x: ex + (shx - ex) * e, y: ey + (shy - ey) * e, side: g.side }); }
         men[o + LAND.exitX] = ex; men[o + LAND.exitY] = ey; men[o + LAND.shoreX] = shx; men[o + LAND.shoreY] = shy; men[o + LAND.placeX] = px; men[o + LAND.placeY] = py;
         men[o + LAND.exitAt] = te; men[o + LAND.ashoreAt] = ta; men[o + LAND.setOffAt] = tg; men[o + LAND.arriveAt] = tr; men[o + LAND.formedAt] = g.tu; men[o + LAND.goneAt] = tl;
       }
@@ -1090,56 +742,9 @@ function planSea(b, taken) {
       t0 = Math.min(t0, tk - run);
       if (!lvt) end = Math.max(end, tk + UNLOAD_S + BACK_M / BACK_M_PER_S + run);
     }
-    Object.assign(P, { lvt, t0, end, formed, speed, h: f.h, alongX, alongY, k: K, boats, men, groups, fallen,
-      out: { kind: f.kind, side: groups[0].side, craft: new Float32Array(K * 4), nCraft: 0, men: new Float32Array(N * 3), nMen: 0 } });
+    Object.assign(P, { t0, end, men });
     f.sea = [t0, end];
   }
-}
-
-/**
- * Landing `f` at battle time t, in world metres, or null outside f.sea. Pure in t, so scrubbing and screenshot links work.
- * Writes into the plan's own frame and returns it: read it before the next call for the same landing.
- * @typedef {{ kind: 'lvt'|'boat', side: string,
- *   craft: Float32Array, nCraft: number, // [x, y, h, state] each craft: state 0 running in, 1 stopped (beached or on the reef), 2 running out
- *   men: Float32Array, nMen: number }} LandingFrame // [x, y, wet] a dot's men out of their craft: wet 1 wading, 0 on the beach
- * @returns {LandingFrame | null}
- */
-export function landingAt(f, t) {
-  const P = PLANS.get(f);
-  if (!P?.out || t < P.t0 || t >= P.end) return null;
-  const D = P.out, B = P.boats, m = P.men, v = P.speed;
-  D.nCraft = D.nMen = 0;
-  for (let q = 0; q < P.k; q++) {
-    const o = q * BOAT.stride, tk = B[o + BOAT.stopAt], run = B[o + BOAT.run];
-    if (t < tk - run / v) continue;
-    let d = 0, h = P.h, st = 1; // d: metres back out to sea from where it stopped
-    if (t < tk) { d = (tk - t) * v; st = 0; }
-    else if (P.lvt) { if (t >= P.formed) continue; }
-    else if (t >= tk + UNLOAD_S) {
-      const e = t - tk - UNLOAD_S, back = BACK_M / BACK_M_PER_S;
-      st = 2;
-      if (e < back) d = e * BACK_M_PER_S; // stern first, off the reef or the sand
-      else { d = BACK_M + (e - back) * v; h = (P.h + 180) % 360; if (d > run) continue; }
-    }
-    const w = D.nCraft++ * 4;
-    D.craft[w] = B[o + BOAT.stopX] - P.alongX * d; D.craft[w + 1] = B[o + BOAT.stopY] - P.alongY * d; D.craft[w + 2] = h; D.craft[w + 3] = st;
-  }
-  for (const g of P.groups) {
-    if (t >= g.tu) continue;
-    for (let i = g.i0; i < g.i1; i++) {
-      const o = i * LAND.stride, te = m[o + LAND.exitAt], ta = m[o + LAND.ashoreAt];
-      if (t < te || t >= m[o + LAND.goneAt]) continue;
-      const w = D.nMen++ * 3;
-      if (t < ta) {
-        const e = (t - te) / (ta - te);
-        D.men[w] = m[o + LAND.exitX] + (m[o + LAND.shoreX] - m[o + LAND.exitX]) * e; D.men[w + 1] = m[o + LAND.exitY] + (m[o + LAND.shoreY] - m[o + LAND.exitY]) * e; D.men[w + 2] = 1;
-        continue;
-      }
-      const tg = m[o + LAND.setOffAt], tr = m[o + LAND.arriveAt], e = t <= tg ? 0 : t >= tr ? 1 : smooth01((t - tg) / (tr - tg));
-      D.men[w] = m[o + LAND.shoreX] + (m[o + LAND.placeX] - m[o + LAND.shoreX]) * e; D.men[w + 1] = m[o + LAND.shoreY] + (m[o + LAND.placeY] - m[o + LAND.shoreY]) * e; D.men[w + 2] = 0;
-    }
-  }
-  return D;
 }
 
 // A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights
@@ -1190,20 +795,6 @@ function caveProblems(b, f, byId, inMap) {
   return p;
 }
 
-// Where a unit went, as runs of [t, x, y] vertices: positions are straight lines between keys, so the keys are the
-// whole path. A hidden key ends a run where the unit was last seen; the next visible key starts another.
-export function tracks(u) {
-  const runs = [];
-  let run = null;
-  u.keys.forEach((k, i) => {
-    const prev = u.keys[i - 1], seen = k.state !== 'hidden' || (prev && prev.state !== 'hidden');
-    if (!seen) return;
-    (run ??= runs[runs.push([]) - 1]).push(k.t, k.x, k.y);
-    if (k.state === 'hidden') run = null;
-  });
-  return runs;
-}
-
 export function eventAt(b, t) {
   let e = null;
   for (const ev of b.events) { if (ev.t <= t) e = ev; else break; }
@@ -1224,9 +815,8 @@ export function terrainGrid(T, E) {
   return { Z: Float32Array.from(T.z, v => v || zmin), zmin, zmax, sample };
 }
 
-// Data problems as strings; empty means valid. Call after normalizeBattle. `band` is the battle's band.json, if it has
-// one: it must share the map's origin, which centres it on the map, and be wider than the map by two of its cells a side.
-export function validate(b, terrain, band = null) {
+// Data problems as strings; empty means valid. Call after normalizeBattle.
+export function validate(b, terrain) {
   const p = [];
   for (const k of ['id', 'name', 'date', 'place', 'origin', 'extent', 'start', 'end', 'sides', 'units']) if (b[k] == null) p.push(`missing ${k}`);
   if (p.length) return p;
@@ -1310,15 +900,6 @@ export function validate(b, terrain, band = null) {
   if (terrain) {
     if (terrain.z.length !== terrain.cols * terrain.rows) p.push('terrain: z length does not match cols*rows');
     if (Math.abs(terrain.cols * terrain.spacing - b.extent) > 1) p.push(`terrain: covers ${terrain.cols * terrain.spacing} m but battle extent is ${b.extent} m`);
-  }
-  if (band) {
-    const o = band.origin, at = terrain?.origin ?? b.origin, S = bandSide(band);
-    if (![band.cols, band.rows].every(n => Number.isInteger(n) && n >= 2) || !(band.spacing > 0 && Number.isFinite(band.spacing))) p.push(`band: needs whole cols and rows of 2 or more and a spacing over 0 (${band.cols} by ${band.rows} at ${band.spacing} m)`);
-    else if (band.z?.length !== band.cols * band.rows) p.push('band: z length does not match cols*rows');
-    else if (!band.z.every(Number.isFinite)) p.push('band: z holds a value that is not a number');
-    if (band.cols !== band.rows) p.push(`band: ${band.cols} by ${band.rows} cells, not square`);
-    if (!o || !at || ![o.lat, o.lon, at.lat, at.lon].every(Number.isFinite) || Math.abs(o.lat - at.lat) > 1e-6 || Math.abs(o.lon - at.lon) > 1e-6) p.push(`band: origin ${o?.lat}, ${o?.lon} is not the map's ${at?.lat}, ${at?.lon}, so it is not centred on the map`);
-    if (!(S >= b.extent + 4 * band.spacing)) p.push(`band: covers ${S} m, not wider than the map's ${b.extent} m by two of its cells a side`);
   }
   return p;
 }

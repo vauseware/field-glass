@@ -1,17 +1,16 @@
-// The unit panels (hover tip and card), moved over the caption strip and over the tick tip, must be topmost at every
+// The unit panels (hover tip and card), moved over the caption in the margin and over the tick tip, must be topmost at every
 // sampled point. The app moves the card back to its unit on the next frame, so each check samples inside one evaluate,
 // before any frame.
 // Run: bash fg.sh drive <dir> journeys/stacking.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
-const NAME = { caption: 'caption strip', 'tick-tip': 'tick tip' };
+const NAME = { caption: 'caption', 'tick-tip': 'tick tip' };
 (async () => {
-  const animated = await require('./animated.cjs')(base); // the caption strip belongs to the animated player
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage(); await p.setViewport({ width: 1536, height: 830, deviceScaleFactor: 1.25 });
   for (const [id, sel] of [['first-manassas', 'va33'], ['sidi-bou-zid', null], ['cowpens', 'howard']]) {
-    await p.goto(animated(id + (sel ? `@14:32,play,select=${sel},warp` : ',play,warp')));
+    await p.goto(`${base}#${id}${sel ? `@14:32,play,select=${sel},warp` : ',play,warp'}`);
     await p.waitForSelector('#caption.show', { timeout: 60000 });
     await p.click('#play'); await new Promise(r => setTimeout(r, 1500));
     const x = await p.$eval('#marks i', i => { const r = i.getBoundingClientRect(); return (r.left + r.right) / 2; });

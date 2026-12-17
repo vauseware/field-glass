@@ -1,7 +1,7 @@
 // The target laptop: no page scroll, every control on screen, text 16 px or more (the bar's K and L key caps 12 px or more,
 // ADR-0023), hit targets 44 px or more, and a canvas
-// backed at the full device pixel ratio. Runs the start screen and one battle per skin at each viewport, each with the
-// drawer open (its start time), closed, and with Settings open; the title chip and the clock never meet.
+// backed at the full device pixel ratio. Runs the start screen and one battle per sheet at each viewport, each with the
+// drawer open (its start time), closed, and with Settings open; the clock stays inside the margin.
 // Run: bash fg.sh drive <dir> journeys/laptop.cjs [battle ids, comma separated]
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir, ids = 'cowpens,new-orleans,first-manassas,somme,kasserine'] = process.argv.slice(2);
@@ -41,8 +41,7 @@ const audit = (MIN_TEXT, MIN_HIT, MIN_KEYS) => {
       .find(t => t && !el.contains(t) && !t.contains(el));
     return { el: name(el), w: Math.round(r.width), h: Math.round(r.height), inText: el.matches('.unit-link'), off: r.left < 0 || r.top < 0 || r.right > W + 0.5 || r.bottom > H + 0.5, hid: over ? name(over) : null };
   });
-  // #fx holds soft ambient textures, stretched on purpose
-  const cv = [...document.querySelectorAll('canvas')].filter(c => shown(c) && !c.closest('#fx')).map(c => ({ el: name(c), want: Math.round(c.clientWidth * devicePixelRatio), have: c.width }));
+  const cv = [...document.querySelectorAll('canvas')].filter(c => shown(c)).map(c => ({ el: name(c), want: Math.round(c.clientWidth * devicePixelRatio), have: c.width }));
   return { scroll: [de.scrollWidth - W, de.scrollHeight - H], small: [...small].map(([k, t]) => `${k} "${t}"`),
     tiny: hits.filter(h => !h.inText && (h.w < MIN_HIT || h.h < MIN_HIT)).map(h => `${h.el} ${h.w}x${h.h}`), off: hits.filter(h => h.off).map(h => h.el), covered: hits.filter(h => h.hid).map(h => `${h.el} under ${h.hid}`),
     canvases: cv.map(c => `${c.el} ${c.have}/${c.want}`), blurry: cv.filter(c => Math.abs(c.want - c.have) > 1).map(c => `${c.el} ${c.have} for ${c.want}`) };
@@ -98,8 +97,8 @@ const audit = (MIN_TEXT, MIN_HIT, MIN_KEYS) => {
       await p.screenshot({ path: `${dir}/laptop-${vt}-${id}.png` });
       report(`${vt} ${id}, drawer open (opened in ${Date.now() - t0} ms)`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
       await p.click('#top-close'); await new Promise(r => setTimeout(r, 300));
-      const meet = await p.evaluate(() => { const a = document.querySelector('#top').getBoundingClientRect(), b = document.querySelector('#clock-box').getBoundingClientRect(); return { gap: Math.round(b.left - a.right) }; });
-      ok(meet.gap > 0, `${vt} ${id}: the title chip ends ${meet.gap} px before the clock`);
+      const meet = await p.evaluate(() => { const a = document.querySelector('#top').getBoundingClientRect(), b = document.querySelector('#clock-box').getBoundingClientRect(); return { in: b.width > 0 && b.left >= a.left && b.right <= a.right && b.top >= a.top, w: Math.round(a.width) }; });
+      ok(meet.in, `${vt} ${id}: the clock sits inside the ${meet.w} px margin`);
       await p.screenshot({ path: `${dir}/laptop-${vt}-${id}-closed.png` });
       report(`${vt} ${id}, drawer closed`, await p.evaluate(audit, MIN_TEXT, MIN_HIT, MIN_KEYS));
       await p.click('#settings-btn'); await new Promise(r => setTimeout(r, 300));

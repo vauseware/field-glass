@@ -1,3 +1,6 @@
+// The five sheets, one per war: the read-only rate, the chapter list, Details and Sources in the margin, elevation at
+// the centre and the pointer, the legend, pan, zoom, fit, full screen, the outcome link and an old ?theme= link.
+// Run: bash fg.sh drive <dir> journeys/map-chapters.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
 const cases = [
@@ -21,9 +24,8 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await p.waitForFunction(()=>window.fg && document.querySelector('output')?.value,{timeout:6000});
       await frame();
       ok((await p.evaluate(()=>document.body.dataset.study))===id, id+' default');
-      ok(await p.evaluate(() => !document.querySelector('#speed,#lapse') &&
-        ![...document.querySelectorAll('#keys-list kbd')].some(k => k.textContent === 'T') &&
-        document.querySelector('#clock-box output').value.endsWith('×')), id+' read-only rate and automatic time-lapse');
+      ok(await p.evaluate(() => !document.querySelector('#clock-box :is(select,input,button)') &&
+        document.querySelector('#clock-box output').value.endsWith('×')), id+' read-only rate beside the clock');
       const layout = () => p.evaluate(() => {
         const $ = s=>document.querySelector(s), box=s=>$(s).getBoundingClientRect();
         const top = $('#top'), active = box('.ch.on > button'), list = box('#chapter-list');
@@ -91,10 +93,8 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await shot('map-'+id);
       await p.mouse.move(40,80); await frame();
       ok(await read()===centre, id+' returns to centre');
-      await p.keyboard.press('i'); await frame();
-      ok(await p.evaluate(()=>!document.body.classList.contains('immersive') && !fg.three().built &&
-        !document.querySelector('#immersive-btn').offsetWidth && !/immersive/i.test(document.querySelector('#keys-list').textContent) &&
-        !!document.querySelector('#fullscreen-btn').offsetWidth === document.fullscreenEnabled),id+' full screen only');
+      ok(await p.evaluate(()=>document.querySelector('#bar').lastElementChild.id === 'fullscreen-btn' &&
+        !!document.querySelector('#fullscreen-btn').offsetWidth === document.fullscreenEnabled),id+' the bar ends at Full screen');
       if (id==='situation') {
         await p.keyboard.press('l'); await frame();
         ok(await p.$eval('#legend-dlg', el=>el.open && el.textContent.includes('Tight spacing') &&
@@ -114,7 +114,7 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
           for (const full of [true,false]) {
             await p.click('#fullscreen-btn');
             await p.waitForFunction(on=>!!document.fullscreenElement===on,{timeout:4000},full);
-            ok(await p.evaluate(()=>fg.state().clear.l>0 && !document.body.classList.contains('immersive')),
+            ok(await p.evaluate(()=>fg.state().clear.l>0 && document.querySelector('#caption').getClientRects().length>0),
               'account stays visible with fullscreen '+full);
           }
         }
@@ -166,10 +166,13 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     ok(before.cam.zoom<orchard.cam.zoom*.8 && followed.playing && followed.t>=orchard.t &&
       inFrame(followed,7250,5300), 'playback follows the action into the orchard');
     await shot('orchard-replay');
-    await p.goto(base+'?study=a#cowpens@07:30,warp,immersive');
+    await p.goto(base+'?study=a#cowpens@07:00,warp');
     await p.waitForFunction(()=>window.fg && document.querySelector('.guide em')?.textContent);
     ok(await p.$eval('#clock .sky', el=>el.getAttribute('aria-label')==='Night'), 'moon before sunrise at Cowpens');
-    ok(await p.evaluate(()=>fg.state().t===7.5*3600 && fg.state().clear.l>0 && !fg.three().built && !document.body.classList.contains('immersive')),
-      'old immersive link leaves the study flat with its margin');
+    await p.goto('about:blank');
+    await p.goto(base+'?theme=revolution#cowpens@07:30,warp');
+    await p.waitForFunction(()=>window.fg && document.querySelector('.guide em')?.textContent);
+    ok(await p.evaluate(()=>fg.state().t===7.5*3600 && fg.state().clear.l>0 && document.body.dataset.study==='folio'),
+      'an old ?theme= link opens the war\'s sheet at its time');
   } finally { await browser.close(); }
 })().catch(e=>{console.log('FAIL',e);process.exitCode=1;});

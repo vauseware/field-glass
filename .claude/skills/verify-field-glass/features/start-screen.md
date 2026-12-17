@@ -34,7 +34,7 @@ Preconditions:
 - **Default war.** Load the bare URL. `#splash` is visible with class `war-revolution`, `.tl-war[data-war="revolution"]` has `aria-pressed="true"`, and the `.row` count equals the Revolution battles in `battles/index.json`.
 - **Switch war.** Click `.tl-war[data-war="ww2"]`. The hash is `#ww2`, `#splash` has class `war-ww2`, `.tag` names the Second World War, and `history.length` is unchanged.
 - **Empty war.** Every war in `WARS` has battles today, so no timeline button reaches the in-preparation card. When a war with no battles is added, click its `.tl-war`: `.empty` is present with `.go button[data-war]` links and there are no `.row`s.
-- **Open battle.** Click `.row[data-id="sidi-bou-zid"]`. `#splash` hides, the hash starts `#sidi-bou-zid`, `body` has `theme-ww2`, and `#play`'s `aria-label` is `Pause`.
+- **Open battle.** Click `.row[data-id="sidi-bou-zid"]`. `#splash` hides, the hash starts `#sidi-bou-zid`, `body` has `theme-situation`, and `#play`'s `aria-label` is `Pause`.
 - **Back from the list.** After opening Sidi Bou Zid from its row, press Back: the hash is `#ww2` and the WW2 card shows.
 - **All battles.** From `#sidi-bou-zid`, click `#home`. The page reloads on `#ww2` showing the WW2 card. Press Back and the battle returns.
 - **Laptop sizes.** `laptop.cjs` checks every war's start screen at both laptop sizes: no scroll, and a list that scrolls in its card reaches its last row.

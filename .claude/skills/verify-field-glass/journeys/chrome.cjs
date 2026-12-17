@@ -1,7 +1,7 @@
-// The battle chrome (#73, option B): the scrubber's width and the bar's height, how much of the window the chrome covers,
-// the clock in the right of the window, the k and l keys as one line on the bar and the shortcuts panel, a [×] and Esc on every panel,
-// Settings as an icon, a tick a chapter with the tip that names it, every caption page fitting the strip, and the volume
-// sliders by pointer, keys and reload.
+// The battle chrome: the scrubber's width and the bar's height, the clear rect right of the margin and above the bar,
+// the clock at the head of the margin, Follow the action in Settings, the k and l keys as one line on the bar and the
+// shortcuts panel, a [×] and Esc on every panel, Settings as an icon, a tick a chapter with the tip that names it, every
+// caption page fitting the margin, and the volume sliders by pointer, keys and reload.
 // Run: bash fg.sh drive <dir> journeys/chrome.cjs
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
@@ -19,12 +19,8 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); // page turns and fades land at once
   const shot = n => p.screenshot({ path: `${dir}/chrome-${n}.png` });
   const frames = n => p.evaluate(n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); }), n);
-  // This journey exercises the animated player's manual clock controls.
-  const { classicThemeFor } = await import('../../../../themes.js');
-  const battles = require('../../../../battles/index.json');
   const open = async hash => {
-    const theme = '?theme=' + classicThemeFor(battles.find(b => b.id === hash.split(/[@,]/)[0])).id;
-    await p.goto('about:blank'); await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'domcontentloaded' });
+    await p.goto('about:blank'); await p.goto(`${base}#${hash}`, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#splash').hidden && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
     await p.evaluate(() => document.fonts.ready); await frames(3);
   };
@@ -32,55 +28,50 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const row = async i => (await p.$$('#chapter-list .ch > button'))[i].click();
   const box = sel => p.$eval(sel, el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; });
 
-  // 1-3: the scrubber, the bar, the coverage and the clock's place
+  // 1-3: the scrubber, the bar, the clear rect and the clock's place
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
-    const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box');
+    const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box'), margin = await box('#top'), cap = await box('#caption');
     const need = v.width === 1536 ? 800 : 545; // the speaker (battle sound) costs the scrubber its 44 px and a gap
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
-    ok(clock.l >= 0.6 * v.width && clock.r <= v.width, `${vt(v)}: the clock cluster spans ${Math.round(clock.l)} to ${Math.round(clock.r)}, inside the right 40% (from ${0.6 * v.width})`);
-    const sw = await p.evaluate(() => {
-      const r = s => document.querySelector(s).closest('label').getBoundingClientRect(), lap = r('#lapse'), fol = r('#follow'), f = document.querySelector('#follow');
-      const cap = document.querySelector('#caption').getBoundingClientRect(), box = document.querySelector('#clock-box').getBoundingClientRect();
-      return { inBox: !!f.closest('#clock-box'), inSettings: !!f.closest('#settings'), label: f.closest('label').textContent.trim(), on: f.checked,
-        over: lap.top >= fol.bottom - 1 && Math.abs(fol.left - lap.left) < 1, h: Math.round(fol.height), gap: Math.round(cap.top - box.bottom) };
-    });
-    ok(sw.inBox && !sw.inSettings && sw.label === 'Follow action' && sw.on && sw.over && sw.h >= 44 && sw.gap > 0,
-      `${vt(v)}: "${sw.label}" sits in the clock card directly over Time-lapse (${sw.over}), ${sw.h} px high, on by default (${sw.on}), not in Settings (${!sw.inSettings}); the card ends ${sw.gap} px above the caption strip`);
-    const cover = await p.evaluate(() => { // the visible [data-clear] rects, rasterised on a 4 px grid so overlaps count once
-      const rs = [...document.querySelectorAll('[data-clear]')].filter(el => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && +cs.opacity > 0; })
-        .map(el => ({ id: el.id, r: el.getBoundingClientRect() }));
-      let n = 0, all = 0;
-      for (let y = 2; y < innerHeight; y += 4) for (let x = 2; x < innerWidth; x += 4) { all++; if (rs.some(({ r }) => x >= r.left && x < r.right && y >= r.top && y < r.bottom)) n++; }
-      return { pct: (100 * n) / all, parts: rs.map(({ id, r }) => `${id} ${Math.round(r.width)}x${Math.round(r.height)}`) };
-    });
+    ok(clock.l >= 0 && clock.t >= 0 && clock.r <= margin.r + 0.5 && clock.b <= cap.t, `${vt(v)}: the clock sits at the head of the margin (${Math.round(clock.l)} to ${Math.round(clock.r)} of ${Math.round(margin.r)} px, down to ${Math.round(clock.b)}), above the caption (from ${Math.round(cap.t)})`);
+    const sw = await p.evaluate(() => { const f = document.querySelector('#follow'); return { inSettings: !!f.closest('#settings'), label: f.closest('label').textContent.trim(), on: f.checked }; });
+    await p.click('#settings-btn'); await frames(2);
+    sw.h = Math.round((await box('label:has(#follow)')).h);
+    await p.click('#settings-btn'); await frames(2);
+    ok(sw.inSettings && sw.label === 'Follow the action' && sw.on && sw.h >= 44, `${vt(v)}: "${sw.label}" is a switch in Settings (${sw.inSettings}), ${sw.h} px high, on by default (${sw.on})`);
+    const clear = await p.evaluate(() => fg.state().clear), pct = 100 * (1 - ((clear.r - clear.l) * (clear.b - clear.t)) / (v.width * v.height));
     await shot(`1-antietam-0800-${vt(v)}`);
-    if (v.width === 1536) ok(cover.pct <= 22 && cover.parts.some(s => s.startsWith('caption')), `${vt(v)} Antietam at 8 AM, drawer closed, caption showing: the chrome covers ${cover.pct.toFixed(1)}% of the window (at most 22%): ${cover.parts.join(', ')}`);
-    else console.log(`note ${vt(v)} Antietam at 8 AM: the chrome covers ${cover.pct.toFixed(1)}%`);
+    ok(Math.abs(clear.l - margin.r) < 1 && clear.t === 0 && clear.r === v.width && Math.abs(clear.b - bar.t) < 1 && cap.r <= margin.r + 0.5 && cap.b <= bar.t,
+      `${vt(v)} Antietam at 8 AM, drawer closed: the clear rect is the window right of the margin (${Math.round(clear.l)} px) and above the bar (${Math.round(clear.b)} px), and the caption lies in the margin; the margin and the bar take ${pct.toFixed(1)}% of the window`);
   }
 
-  // 3a: a click on Follow action in the clock card turns it off and on, as f does
+  // 3a: a click on Follow the action in Settings turns it off and on, as f does
   await p.setViewport(LAPTOP);
   await open('antietam@1862-09-17T08:00,play');
   const fol = () => p.evaluate(() => fg.state().follow);
-  const f0 = await fol(); await p.click('#follow'); const f1 = await fol(); await p.click('#follow'); const f2 = await fol();
-  await shot('3a-clock');
-  ok(f0 && !f1 && f2, `a click on Follow action turns Follow off (${!f1}) and on again (${f2})`);
+  await p.click('#settings-btn'); await frames(2);
+  const f0 = await fol(); await p.click('label:has(#follow)'); const f1 = await fol(); await shot('3a-follow'); await p.click('label:has(#follow)'); const f2 = await fol();
+  await p.click('#settings-btn'); await frames(2); await p.evaluate(() => document.activeElement?.blur());
+  await p.keyboard.press('f'); const f3 = await fol(); await p.keyboard.press('f'); const f4 = await fol();
+  ok(f0 && !f1 && f2 && !f3 && f4, `a click on Follow the action turns Follow off (${!f1}) and on again (${f2}); f does the same (${!f3}, ${f4})`);
 
-  // 3b: the chip is the title and an info button; it opens a 460 px drawer with Sources alone at its foot
+  // 3b: the margin's head is the title and the Chapters button; it opens the drawer over the margin, with Chapters, Details and Sources at its head
   await p.setViewport(LAPTOP);
   await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(2);
   const chip = await p.evaluate(() => ({ kids: [...document.querySelectorAll('#top .top-head > *')].filter(el => el.checkVisibility()).map(el => el.id || el.tagName.toLowerCase()),
     name: document.querySelector('#info-btn').getAttribute('aria-label'), text: document.querySelector('#info-btn').textContent.trim(), exp: document.querySelector('#info-btn').getAttribute('aria-expanded') }));
   await p.click('#info-btn'); await frames(2);
-  const drawer = await p.evaluate(() => ({ w: document.querySelector('#top').getBoundingClientRect().width, foot: [...document.querySelectorAll('#top .row button')].map(b => b.id),
-    exp: document.querySelector('#info-btn').getAttribute('aria-expanded'), focus: document.activeElement.id, capL: document.querySelector('#caption').getBoundingClientRect().left }));
+  const closedW = (await box('#top')).w;
+  const drawer = await p.evaluate(() => ({ w: document.querySelector('#top').getBoundingClientRect().width, menu: [...document.querySelectorAll('#top .chapter-menu button')].map(b => b.textContent),
+    pressed: [...document.querySelectorAll('#top .chapter-menu button')].map(b => b.getAttribute('aria-pressed')).join(), clear: fg.state().clear.l,
+    exp: document.querySelector('#info-btn').getAttribute('aria-expanded'), focus: document.activeElement.id }));
   await shot('3b-drawer');
-  ok(chip.kids.join() === 'div,info-btn' && chip.name === 'Details and chapters' && !chip.text && chip.exp === 'false',
-    `the closed chip holds the title and the icon-only #info-btn (${chip.kids.join(', ')}; named "${chip.name}", aria-expanded ${chip.exp})`);
-  ok(drawer.w === 460 && drawer.foot.join() === 'src-btn' && drawer.exp === 'true' && drawer.focus === 'top-close' && drawer.capL >= 476,
-    `the info button opens a ${drawer.w} px drawer (aria-expanded ${drawer.exp}, focus on #${drawer.focus}) with ${drawer.foot.join(', ')} alone at its foot; the caption starts at ${Math.round(drawer.capL)} px`);
+  ok(chip.kids.join() === 'div,info-btn' && chip.name === 'Details and chapters' && chip.text === 'Chapters' && chip.exp === 'false',
+    `the margin's head holds the title and #info-btn (${chip.kids.join(', ')}; "${chip.text}", named "${chip.name}", aria-expanded ${chip.exp})`);
+  ok(Math.abs(drawer.w - closedW) < 1 && Math.abs(drawer.clear - drawer.w) < 1 && drawer.menu.join() === 'Chapters,Details,Sources' && drawer.pressed === 'true,false,false' && drawer.exp === 'true' && drawer.focus === 'top-close',
+    `the button opens the drawer over the margin, ${Math.round(drawer.w)} px wide as the margin is (${Math.round(closedW)}), so the map does not move (clear rect from ${Math.round(drawer.clear)} px); aria-expanded ${drawer.exp}, focus on #${drawer.focus}; its menu reads ${drawer.menu.join(', ')} with Chapters chosen (${drawer.pressed})`);
 
   // 3c: Full screen on the bar, after Settings: its name and pressed state follow the browser's full screen
   await p.click('#top-close'); await frames(2);
@@ -113,7 +104,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'T', 'C', 'M', 'S', 'I', 'L', 'K', 'Esc'];
+  const WANT = ['Space', '←', '→', 'F', 'C', 'M', 'S', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
     `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
@@ -129,12 +120,12 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
         await p.click('#src-btn');
         ok(await p.$eval('#top #sources', el => el.offsetHeight && el.scrollHeight > el.clientHeight &&
           !document.querySelector('dialog[open]') && !document.querySelector('#chapter-list').offsetHeight),
-          'Sources scrolls in the animated drawer');
+          'Sources scrolls in the drawer');
         if (how === '[×]') {
           await shot('sources');
-          await p.click('#src-btn');
+          await p.click('.chapter-menu button:first-child');
           ok(await p.$eval('#chapter-list', el => el.offsetHeight && document.querySelector('#sources').hidden),
-            'Back to chapters restores the list');
+            'Chapters restores the list');
         }
       }
       const x = await p.$eval(`${sel} .x`, b => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), label: b.getAttribute('aria-label'), text: b.textContent }; });
@@ -182,32 +173,31 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     ok(await p.$eval('#tick-tip', t => t.hidden), `${id}: the tip goes when the pointer leaves the scrubber`);
   }
 
-  // 5: every page of every chapter fits the strip, unclipped, at both sizes, with the drawer closed and open
+  // 5: every page of every chapter fits the caption in the margin, unclipped, at both sizes. A page is whole sentences
+  // that fit six lines (app.js pageCaption); one sentence too long for that stands alone.
   for (const v of [LAPTOP, SMALL]) {
     await p.setViewport(v);
     for (const id of TICKS) {
       await open(await atStart(base, id));
       const n = (await titles()).length, bad = [];
       let pages = 0, chapters = 0, grown = 0;
-      for (const drawer of [true, false]) {
-        for (let i = 0; i < n; i++) {
-          if (!(await p.$eval('#top', t => t.classList.contains('open')))) await p.click('#info-btn');
-          await row(i); await frames(2);
-          if (!drawer) { await p.click('#top-close'); await frames(2); }
-          const r = await p.evaluate(async () => {
-            const { sentences } = await import('./sim.js');
-            const cap = document.querySelector('#caption'), ps = [...document.querySelectorAll('#cap-text > p')], was = ps.map(q => q.hidden), out = [];
-            const line = ps.length && parseFloat(getComputedStyle(ps[0]).lineHeight);
-            ps.forEach((q, k) => { ps.forEach((o, j) => (o.hidden = j !== k)); const c = cap.getBoundingClientRect(), e = q.getBoundingClientRect();
-              out.push({ len: q.textContent.length, clause: sentences(q.textContent).length === 1 && !/;\s/.test(q.textContent), lines: Math.round(q.offsetHeight / line), clipped: cap.scrollHeight > cap.clientHeight + 1 || e.bottom > c.bottom || e.top < c.top || q.scrollWidth > q.clientWidth + 1 }); });
-            ps.forEach((q, j) => (q.hidden = was[j]));
-            return { title: document.querySelector('#cap-title').textContent, out };
-          });
-          chapters++; pages += r.out.length;
-          r.out.forEach((q, k) => { if (q.lines > 3 && q.clause) grown++; if (q.clipped || (q.lines > 3 && !q.clause) || (r.out.length > 1 && q.len < 25)) bad.push(`"${r.title}" page ${k + 1}/${r.out.length}: ${q.len} chars, ${q.lines} lines${q.clipped ? ', clipped' : ''}`); });
-        }
+      for (let i = 0; i < n; i++) {
+        if (!(await p.$eval('#top', t => t.classList.contains('open')))) await p.click('#info-btn');
+        await row(i); await frames(2);
+        await p.click('#top-close'); await frames(2);
+        const r = await p.evaluate(async () => {
+          const { sentences } = await import('./sim.js');
+          const cap = document.querySelector('#caption'), ps = [...document.querySelectorAll('#cap-text > p')], was = ps.map(q => q.hidden), out = [];
+          const line = ps.length && parseFloat(getComputedStyle(ps[0]).lineHeight);
+          ps.forEach((q, k) => { ps.forEach((o, j) => (o.hidden = j !== k)); const c = cap.getBoundingClientRect(), e = q.getBoundingClientRect();
+            out.push({ len: q.textContent.length, clause: sentences(q.textContent).length === 1 && !/;\s/.test(q.textContent), lines: Math.round(q.offsetHeight / line), clipped: cap.scrollHeight > cap.clientHeight + 1 || e.bottom > c.bottom || e.top < c.top || q.scrollWidth > q.clientWidth + 1 }); });
+          ps.forEach((q, j) => (q.hidden = was[j]));
+          return { title: document.querySelector('#cap-title').textContent, out };
+        });
+        chapters++; pages += r.out.length;
+        r.out.forEach((q, k) => { if (q.lines > 6 && q.clause) grown++; if (q.clipped || (q.lines > 6 && !q.clause) || (r.out.length > 1 && q.len < 25)) bad.push(`"${r.title}" page ${k + 1}/${r.out.length}: ${q.len} chars, ${q.lines} lines${q.clipped ? ', clipped' : ''}`); });
       }
-      ok(!bad.length && chapters === 2 * n, `${vt(v)} ${id}: ${pages} pages over ${chapters} chapter views (drawer open and closed) fit unclipped in three lines (${grown} grow past it, each one clause with no semicolon), none under 25 characters${bad.length ? '; but ' + bad.slice(0, 6).join('; ') : ''}`);
+      ok(!bad.length && chapters === n, `${vt(v)} ${id}: ${pages} pages over ${chapters} chapters fit the margin unclipped in six lines (${grown} grow past it, each one clause with no semicolon), none under 25 characters${bad.length ? '; but ' + bad.slice(0, 6).join('; ') : ''}`);
     }
   }
   await p.setViewport(LAPTOP);

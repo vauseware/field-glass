@@ -41,14 +41,14 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
           const layout = rect('#clock-box').bottom <= rect('#kicker').top &&
             rect('#clock small').right < rect('.speed').left && rect('#title').bottom < rect('#caption').top &&
             cap.scrollHeight <= cap.clientHeight + 1 && rect('#caption').bottom <= rect('.sides').top;
-          return { t: state.t, speed: state.speed, n: fg.rings().length, skin: document.body.dataset.study, layout };
+          return { t: state.t, speed: state.speed, n: fg.rings().length, study: document.body.dataset.study, layout };
         });
-        ok(result.n > 0 && result.layout, id + ' ' + result.skin);
+        ok(result.n > 0 && result.layout, id + ' ' + result.study);
         results.push(result);
         await page.screenshot({ path: dir + '/' + id + '-' + v + '.webp', type: 'webp', quality: 92 });
       }
       const [a, b] = results;
-      ok(a.t === b.t && a.speed === b.speed && a.n === b.n && a.skin !== b.skin, 'same time, rate and visible units');
+      ok(a.t === b.t && a.speed === b.speed && a.n === b.n && a.study !== b.study, 'same time, rate and visible units');
     }
   } finally { await browser.close(); }
 })().catch(e => { console.log('FAIL', e); process.exit(1); });

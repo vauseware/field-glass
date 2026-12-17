@@ -22,13 +22,13 @@ export const LAYERS = { air: -4, guns: 4, naval: 5, blasts: 6, arms: -2, hooves:
 export const SPARSE = { budget: 3, gapGuns: 4, gapNaval: 5, gapArms: 7, gapBlasts: 5, rateGuns: 0.3, rateNaval: 0.25, rateArms: 0.15, rateBlasts: 0.25, smallArms: 1 };
 const HEIGHT = 0.6; // the listener's height, as a share of the view's width
 const LONG = new Set(['air', 'transport']); // an aircraft take may run to 30 s and 500 KB; every other take 10 s and 200 KB
-// Older skins still carry ships as artillery units (ADR-0024); match those by name alongside type === 'ship'.
+// Older battles still carry ships as artillery units (ADR-0024); match those by name alongside type === 'ship'.
 const NAVAL = /^(USS|HMS)\b|gunboat|schooner|sloop|floating batter|^the louisiana|^the transport/i;
 const MAX_MINES = 2; // mines that fire together stagger; they are scripted moments, so they skip the gap and budget
 const XF = 2; // seconds of crossfade from one take to the next in a held layer (hooves, transports, rumble)
 const RUMBLE_FIGHT = 1.5; // the weight of fighting on screen at which the far rumble is at its full level
 const TAIL = 1.5; // the longest fade at the end of a take that plays out (tailFade)
-const PASS = 7; // real seconds per pass of a drawn air strike: themes/ww2.js air() flies the flight across the target every 7 s
+const PASS = 7; // real seconds per pass of an air strike's flight across its target
 // Every take that plays to its end fades out over the last quarter of what is heard, at most TAIL seconds (Dave,
 // 2026-12-14: "too many audio clips end abruptly. Everything needs a fade"). Many takes are cut out of longer recordings
 // with only the 50 ms fade the cut bakes in, and a volley or an engine still at full level then stops dead. A held layer,
@@ -129,7 +129,7 @@ export function listen(b, era, t, units, view) {
       const [mx, my] = mineCenter(f), at = P.at(mx, my);
       mines.push({ f, pan: at.pan, ...ear(at.h, P.span, false, view.height) });
     } else if (f.type === 'drop' && t >= fin(f.air?.[0], f.from) && t < fin(f.air?.[1], f.until)) {
-      // The transports or tugs are in the air while the skin draws them (sim.js dropAt: from the run-in to the fly-out).
+      // The transports or tugs are in the air from the run-in to the fly-out (sim.js planAir, `f.air`).
       const [zx, zy] = mineCenter({ pts: f.zone ?? [] }), at = P.at(zx, zy), side = dropSide(b, f);
       transports.push({ f, kind: f.kind, kit: kits[side] ?? null, w: Math.min(1, 0.4 + (f.craft ?? 10) / 100) * (at.on ? 1 : 0.5), pan: at.pan, ...ear(at.h, P.span, true, view.height) });
     } else if (f.type === 'cave' && caveAt(f, t) === 'firing') {
@@ -673,7 +673,7 @@ export function soundFor(b, era, lib, briefing = false) {
       }
     },
     // Each frame. `mode` is 'play', or 'still' (the opening shot, paused or scrubbing: silent). `view.clock` is the
-    // real seconds of play that fly the drawn aircraft (app.js airClock).
+    // real seconds of play, which time an air strike's passes; without it a strike is heard as one pass.
     frame(mode, t, units, view, dt) {
       if (!c || c.state !== 'running') return;
       liveMode = mode === 'play';

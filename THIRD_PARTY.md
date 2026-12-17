@@ -4,15 +4,15 @@
 captions, the docs and ADRs, and the screenshots. It does not cover the material below. Each item keeps its own
 licence, and you must follow that licence when you copy or change it.
 
-Each battle's `sources` in `battles/<id>/battle.json` gives the full credit line, and the app shows it in the
-**Sources** dialog. Keep those lines when you fork or redistribute a battle.
+Each battle's `sources` in `battles/<id>/battle.json` gives the full credit line, and the app shows it under
+**Sources** in the sidebar. Keep those lines when you fork or redistribute a battle.
 
 ## Terrain
 
 | Data | Used in | Licence | Credit |
 | --- | --- | --- | --- |
-| [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) elevation, 10 m | `terrain.json` and `band.json` for every battle in the United States | Public domain (US federal government work) | "USGS 3DEP" requested, not required |
-| [Copernicus GLO-30 DSM](https://registry.opendata.aws/copernicus-dem/), 30 m, via AWS Open Data | `terrain.json` and `band.json` for every battle outside the United States | Copernicus DEM licence (ESA): free use, credit required | "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved" (the `source` field in each `terrain.json`) |
+| [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) elevation, 10 m | `terrain.json` for every battle in the United States | Public domain (US federal government work) | "USGS 3DEP" requested, not required |
+| [Copernicus GLO-30 DSM](https://registry.opendata.aws/copernicus-dem/), 30 m, via AWS Open Data | `terrain.json` for every battle outside the United States | Copernicus DEM licence (ESA): free use, credit required | "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved" (the `source` field in each `terrain.json`) |
 
 `tools/fetch_terrain.py` writes the credit into `terrain.json`. A battle that uses Copernicus terrain must repeat
 it in its `sources`.
@@ -46,11 +46,9 @@ issue.
 
 ## Fonts
 
-The page loads these fonts from [Google Fonts](https://fonts.google.com) at runtime. None are stored in this
-repo. All are under the [SIL Open Font License 1.1](https://openfontlicense.org).
-
-Archivo Narrow, Cardo, Courier Prime, Crimson Pro, IM Fell DW Pica, IM Fell English, IM Fell English SC,
-Old Standard TT, Oswald, Playfair Display SC, Stardos Stencil.
+The page loads one font, IM Fell English, from [Google Fonts](https://fonts.google.com) at runtime. It is not
+stored in this repo. It is under the [SIL Open Font License 1.1](https://openfontlicense.org). The maps use the
+viewer's own system fonts.
 
 ## Sound
 
@@ -96,7 +94,7 @@ One more `refs9/` clip, the parley drum beat, is by Dave Vause, made by hand in 
 third-party and is not counted above.
 
 The library the app plays, `sounds/<era>/`, credits each take in that folder's `manifest.json` (source, title,
-author, licence), and the app's Sources dialog lists the CC BY takes a battle can play. It also names the maker of each
+author, licence), and Sources in the app's sidebar lists the CC BY takes a battle can play. It also names the maker of each
 take a person made for Field Glass (licence `own`, with an author), such as Dave Vause's own recordings.
 
 A new clip needs a manifest entry with the same fields before it merges. A clip under CC BY-SA stays CC BY-SA after
@@ -128,12 +126,6 @@ cut from it and the gain; `tools/make_music.py` remakes the files from the origi
 
 A new piece needs a manifest entry with the same fields, and a performance (not only a tune) that is public domain,
 CC0, CC BY or CC BY-SA, before it merges.
-
-## Code
-
-| Library | Used in | Licence | Credit |
-| --- | --- | --- | --- |
-| [three.js](https://threejs.org/) r171 | `vendor/three/`, loaded only by immersive mode's 3D view (`view3d.js`) | MIT (`vendor/three/LICENSE`) | "Copyright © 2010-2024 three.js authors" |
 
 ## Trademarks
 

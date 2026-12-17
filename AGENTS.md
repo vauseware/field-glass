@@ -17,9 +17,6 @@ change any of them, and update it in the same PR. The ADRs in `docs/adr/` record
 npm run check                                  # validates every battle, self-checks sim.js, rewrites runtimes in battles/index.json
 python3 battles/<id>/make.py                   # regenerates battles/<id>/battle.json (run from the repo root)
 python3 tools/fetch_terrain.py LAT LON HALF_METRES COLS battles/<id>/terrain.json [--copernicus]
-node tools/motion-audit.mjs [ids] [--worst n]  # camera jolts, zoom pumps, dot hops and formation snaps per battle
-node tools/motion-audit.mjs --tilted [ids]     # immersive mode's tilt near the map's edge, its slide and tilt jolts (ADR-0036)
-node tools/formal/opening-landing.mjs          # ADR-0009: the opening shot lands on the first Follow frame
 npm run audit:narration -- [--fit|--budget|--join|--lint] [ids]
 npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per war, and actions no layer plays yet
 npm run cues:narration -- [ids]                # the second each cue is spoken at, into the audio manifest (needs whisper-cli)
@@ -38,20 +35,22 @@ Deploy only when Dave asks. `tools/narrate.py` spends ElevenLabs credits, so run
 
 ## Architecture
 
-- `index.html` is the shell: every panel's markup, and all CSS, including each skin's chrome under `body.theme-<id>`.
-- `sim.js` holds the timeline logic with no DOM: time parsing, unit interpolation, formations (`shape`, `dots`),
-  Follow framing (`actionBox`, `followBox`), the tilted view's camera (`tiltFit`), time-lapse (`activity`, `advance`),
-  caption paging, airborne drops and `validate`. `app.js` and every tool in `tools/` import it. Put testable logic
-  here, not in `app.js`.
-- `app.js` runs the render loop, the camera, the clock, the opening shot, narration playback, the panels and the
-  keyboard shortcuts (`SHORTCUTS`). It calls skin hooks and never asks which skin it has.
-- `view3d.js` is immersive mode's tilted view (ADR-0028). It drapes the frame `app.js` draws over the terrain with
-  three.js, vendored in `vendor/three/` and loaded only when immersive mode first needs it. It is the page's one library.
-  Skins never know which view shows them.
-- `themes.js` picks what draws a battle. An ordinary link gets its war's flat map (`themes/sheets.js`, ADR-0047). A
-  `?theme=<id>` link gets the animated skin in `themes/<war>.js`. The header comment of `themes.js` is the hook
-  contract (`build`, `unit`, `ship?`, `feature`, `air?`, `clock`, `legend` and the rest). `themes/marks.js` holds the
-  unit-state marks the skins share (ADR-0017), and `themes/paint.js` holds the canvas helpers.
+- `index.html` is the shell: every panel's markup, and all CSS. The sheets' chrome is under `body.theme-situation`,
+  and each sheet's own colours and type are under `body[data-study="<design>"]`.
+- `sim.js` holds the timeline logic with no DOM: time parsing, unit interpolation, unit footprints (`shape`, `dots`),
+  Follow framing (`actionBox`, `chapterBox`), the replay's pace (`activity`, `advance`, `chapterClock`), caption
+  paging, the plans of airborne drops and amphibious landings, and `validate`. `app.js` and every tool in `tools/`
+  import it. Put testable logic here, not in `app.js`.
+- `app.js` runs the render loop, the camera, the clock, the opening, narration playback, the panels and the
+  keyboard shortcuts (`SHORTCUTS`). It calls the sheet's hooks and never asks which sheet it has.
+- `themes.js` picks the sheet that draws a battle: its war's (`warOf`, `themeFor`), or one of the war's two paired
+  studies for a `?study=a` or `?study=b` link (ADR-0046). The header comment of `themes.js` is the hook contract
+  (`prepare`, `build`, `fit`, `zoom`, `plot`, `key`, `clock`, `rate` and the rest). The sheets are the only design
+  (ADR-0052). The page uses no library.
+- `themes/sheets.js` holds the ten designs, the five chosen sheets (`chosen`, ADR-0047), the unit signs, the Legend's
+  rows, the sidebar's panels and the clock. `themes/situation.js` plots each frame: the units, their tracks and names,
+  the narrator's ring and the labels. `themes/study-ground.js` bakes the ground layer and draws the dated features,
+  the compass and the scale. `themes/paint.js` holds the canvas helpers.
 - `splash.js` draws the start screen and exports `WARS`. The check fails a battle whose `war` has no `WARS` entry.
 - `battles/<id>/make.py` generates `battle.json`. Edit `make.py` and rerun it; never hand-edit `battle.json`.
   `terrain.json` is the fetched DEM. `audio/` holds the narration `.m4a` files and `manifest.json`. `audio-src/` holds
@@ -83,8 +82,6 @@ The ones you will need most:
 | `verify-battle-loop` | dry-running `.claude/workflows/battle-loop.js` with fake agents after a change to it |
 | `battle-start` | picking the next battle from the queue |
 | `narration-audit` | checking narration scripts and audio before and after they are made |
-| `formal-verify-opening-landing` | changes to the opening shot, Follow, time-lapse or chapter times |
-| `war-skin` | designing a new war's skin |
 
 ## Verifying in the browser
 
@@ -93,7 +90,7 @@ not open `file://` URLs. `fg.sh up <dir>` serves the working tree on a free port
 a puppeteer journey from `journeys/`, `fg.sh shot <dir> '#cowpens@07:30,play,warp' <name>` takes a still, and
 `fg.sh down <dir>` stops the server. Use a new run folder outside the repo for each run. Look at the screenshots: a
 PASS on a blank canvas proves nothing. Screenshot links take the README's URL flags (`@time`, `,play`, `,warp`,
-`,title`, `,select=<unit>`, `,legend`, `,opening`, `?theme=<skin>`).
+`,select=<unit>`, `,legend`, `,outcome`, `,opening`, `?study=a|b`). The flags go in the order the README gives.
 
 ## Battle work
 
@@ -116,7 +113,7 @@ Research notes, verdicts, reviews, PR bodies, the README, the ADRs and code comm
 ## Conventions
 
 - Never commit to `main`. Branch `<type>/<short-desc>` from `main` and open a PR. Do not merge, tag or deploy unless
-  Dave asks. Use Conventional Commits (`feat(skins): ...`). CONTRIBUTING.md asks for a DCO sign-off (`git commit -s`).
+  Dave asks. Use Conventional Commits (`feat(sheets): ...`). CONTRIBUTING.md asks for a DCO sign-off (`git commit -s`).
 - Before the PR, `npm run check` passes, and a change the viewer can see is proven on the real page with
   `verify-field-glass`. The PR body says why, what changed, how it was verified and what is not done. It says
   `Closes #<issue>` when it finishes one.
