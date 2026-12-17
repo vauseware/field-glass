@@ -360,7 +360,7 @@ function setup(ui,b,a) {
   rate.setAttribute('aria-label', 'Replay speed');
   rate.setAttribute('aria-live', 'off');
   ui.speedBox.replaceChildren(rate);
-  ui.clockBox.append(ui.speedBox);
+  ui.clockBox.querySelector('.switches').before(ui.speedBox);
   return rate;
 }
 

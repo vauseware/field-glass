@@ -3,13 +3,20 @@ import { eventAt, unitAt } from '../sim.js';
 import { canvas, stroke, clamp } from './paint.js';
 
 export function prepareSheet(ui, lead) {
-  ui.settings.querySelector('h2').after(ui.clockBox.querySelector('.switches'));
+  // The account stays visible even if the animated player saved either switch as off.
+  for (const input of [ui.titles, ui.captions]) {
+    input.checked = true;
+    input.closest('label').remove();
+  }
   ui.lapse.disabled = true;
   ui.lapse.closest('label').remove();
   ui.threeD.disabled = true;
   ui.opening.querySelector('#op-begin').textContent = 'Begin replay';
   ui.opDate.after(Object.assign(document.createElement('p'), { textContent: lead }));
-  ui.follow.closest('label').querySelector('span').textContent = 'Follow the action';
+  ui.follow.closest('label').querySelector('span').textContent = 'Follow';
+  ui.follow.setAttribute('role', 'switch');
+  ui.follow.setAttribute('aria-keyshortcuts', 'F');
+  ui.follow.nextElementSibling.setAttribute('aria-hidden', 'true');
   ui.follow.closest('label').title = 'Follow the action (F)';
   ui.caption.insertAdjacentHTML('afterend', '<button class="panel result">Outcome and losses →</button>');
   ui.bar.querySelector('#play').title = 'Play or pause (Space)';

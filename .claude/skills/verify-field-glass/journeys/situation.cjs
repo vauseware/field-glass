@@ -21,7 +21,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   await p.waitForFunction(() => getComputedStyle(document.querySelector('#bar')).filter === 'none');
   await p.click('#settings-btn'); await shot('settings');
   await p.click('#follow');
-  ok(!(await state()).follow, 'manual framing in Settings');
+  ok(!(await state()).follow, 'manual framing from the clock');
   await p.keyboard.press('Escape'); await p.keyboard.press('f'); await frame();
   ok((await state()).follow && await p.$('#settings[hidden]'), 'F returns from manual framing');
   for (const [width, height] of [[1280, 700], [1536, 830], [1440, 900], [1920, 900], [1366, 660]]) {

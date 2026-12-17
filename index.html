@@ -643,9 +643,6 @@
   .theme-situation .cap-head { white-space: normal; }
   .theme-situation #cap-when { display: block; color: var(--gold); }
   .theme-situation #cap-title { display: block; font: 400 clamp(28px, 2.55vw, 46px)/1.14 Georgia, serif; letter-spacing: -.025em; margin: 1.4vh 0 2.4vh; color: var(--white); }
-  .theme-situation:has(#titles:not(:checked)) #cap-title { display: none; }
-  body.theme-situation:has(#captions:not(:checked)) #caption { visibility: visible; }
-  .theme-situation:has(#captions:not(:checked)) :is(#cap-text, #cap-pips) { display: none; }
   .theme-situation #cap-text > p { font: 400 clamp(19px, min(1.52vw, 2.65vh), 26px)/1.48 Georgia, serif; text-wrap: pretty; }
   .theme-situation #cap-pips { justify-content: start; margin-top: 2.8vh; gap: 6px; }
   .theme-situation #cap-pips i { width: 20px; height: 3px; border: none; background: var(--hair); border-radius: 0; }
@@ -737,8 +734,50 @@
     width:29px; height:29px; flex:none; fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round;
   }
   body[data-study] #clock .cloud { fill:var(--navy); stroke:var(--white); }
-  body[data-study] #clock-box .speed { padding:0; color:var(--gold); min-width:76px; justify-content:end; font:bold 18px/1 Arial,sans-serif; }
+  body[data-study] #clock-box .speed { padding:0; color:var(--gold); min-width:58px; justify-content:end; font:bold 18px/1 Arial,sans-serif; }
   body[data-study] #clock-box .speed::before, body[data-study] #clock-box .speed::after { display:none; }
+  /* Keep the switch tied to the camera checkbox, including after a drag or chapter jump. */
+  body[data-study] #clock-box .switches { align-self:center; border-color:var(--edge); }
+  body[data-study] .switches label {
+    flex-direction:column-reverse; gap:5px; color:var(--white); font:bold 16px/1 var(--display);
+  }
+  body[data-study] .switches input { z-index:1; }
+  body[data-study] .switches i {
+    width:62px; height:26px; border:1px solid var(--edge); background:var(--navy);
+    color:var(--white); border-radius:var(--track,14px); box-shadow:none;
+  }
+  body[data-study] .switches i::before {
+    content:'OFF'; position:absolute; right:6px; font:bold 12px/24px Arial,sans-serif; letter-spacing:.04em;
+  }
+  body[data-study] .switches i::after {
+    box-sizing:border-box; left:2px; background:currentColor; border:none; box-shadow:none; border-radius:var(--thumb,50%);
+  }
+  body[data-study] .switches :checked + i { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+  body[data-study] .switches :checked + i::before { content:'ON'; left:9px; right:auto; }
+  body[data-study] .switches :checked + i::after { left:38px; }
+  body[data-study] .switches label:hover i { border-color:var(--white); }
+  body[data-study] .switches input:focus-visible + i { outline-color:var(--white); }
+  body[data-study="folio"] .switches label { font-style:italic; }
+  body[data-study="folio"] .switches i::after { background:radial-gradient(circle, currentColor 45%, transparent 48% 54%, currentColor 57%); }
+  body[data-study="admiralty"] .switches i::after {
+    clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);
+  }
+  body[data-study="atlas"] .switches { --track:3px; }
+  body[data-study="atlas"] .switches label { font-variant:small-caps; letter-spacing:.045em; }
+  body[data-study="atlas"] .switches i::after { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+  body.modern-sheet .switches { --track:3px; }
+  body.modern-sheet .switches label { font:bold 14px/1 'Courier New',monospace; text-transform:uppercase; letter-spacing:.06em; }
+  body[data-study="trench"] .switches i::after {
+    border-radius:1px; background:repeating-linear-gradient(115deg,currentColor 0 4px,transparent 4px 6px);
+  }
+  body[data-study="situation"] .switches :checked + i::after {
+    background:radial-gradient(circle,#fff5c9 12%,#ffbf46 38%,var(--navy) 46%); box-shadow:0 1px 2px #0006;
+  }
+  body[data-study="survey"] .switches i::after { border-radius:50% 0; transform:rotate(45deg) scale(.8); }
+  body[data-study="broadside"] .switches { --track:0; --thumb:0; }
+  body[data-study="sketch"] .switches i::after { clip-path:polygon(5% 12%,100% 12%,72% 50%,100% 88%,5% 88%); }
+  body[data-study="blueprint"] .switches i::after { background:transparent; border:4px double currentColor; }
+  body[data-study="contact"] .switches i::after { border-radius:0; background:transparent; border-inline:5px solid currentColor; }
   body[data-study] #caption { top:var(--start); bottom:var(--foot); }
   body[data-study].complete #caption { bottom:calc(var(--foot) + 46px); }
   body[data-study].complete .result { bottom:var(--foot); }
@@ -797,9 +836,13 @@
   body[data-study].modern-sheet .mast #title { max-width:100%; }
   body[data-study] #cap-text p { color:var(--white); }
   body[data-study] #cap-text .unit-link { text-decoration-color:var(--edge); }
-  @media (max-width:1350px) {
-    body[data-study] #clock { font-size:23px; }
+  @media (max-width:1535px) {
+    body[data-study] #clock-box { gap:8px; padding-inline:clamp(14px,calc(12vw - 135px),var(--pad)); }
+    body[data-study] #clock { gap:6px; font-size:clamp(22px,1.72vw,26px); }
+    body[data-study] #clock .sky { width:24px; height:24px; }
     body[data-study] #clock small { font-size:12px; }
+  }
+  @media (max-width:1350px) {
     body[data-study] .army-key { gap:6px 10px; font-size:12px; letter-spacing:0; }
     body[data-study] #top:not(.open) .mast #kicker { font-size:11px; }
   }

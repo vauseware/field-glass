@@ -11,6 +11,11 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   try {
     const { terrainGrid } = await import('../../../../sim.js');
     const p = await browser.newPage();
+    await p.evaluateOnNewDocument(() => {
+      if (location.protocol !== 'http:') return;
+      localStorage.setItem('fieldglass.titles', 'off');
+      localStorage.setItem('fieldglass.captions', 'off');
+    });
     p.on('pageerror',e => ok(false,e.message));
     const frame = () => p.evaluate(() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const shot = name => p.screenshot({path:dir+'/'+name+'.jpg',type:'jpeg',quality:93});
@@ -22,12 +27,12 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await frame();
       ok((await p.evaluate(()=>document.body.dataset.study))===id, id+' default');
       ok(await p.evaluate(() => !document.querySelector('#speed,#lapse') &&
-        ![...document.querySelectorAll('#keys-list kbd')].some(k => k.textContent === 'T') &&
+        ![...document.querySelectorAll('#keys-list kbd')].some(k => ['T','C'].includes(k.textContent)) &&
         document.querySelector('#clock-box output').value.endsWith('×')), id+' read-only rate and automatic time-lapse');
       const layout = () => p.evaluate(() => {
         const $ = s=>document.querySelector(s), box=s=>$(s).getBoundingClientRect();
         const top = $('#top'), active = box('.ch.on > button'), list = box('#chapter-list');
-        const header = ['#clock small', '#clock .sky', '#clock .time', '#clock-box output'].map(box);
+        const header = ['#clock small', '#clock .sky', '#clock .time', '#clock-box output', '#follow'].map(box);
         return top.clientWidth >= top.scrollWidth && top.clientHeight >= top.scrollHeight &&
           box('#clock-box').bottom <= top.getBoundingClientRect().top &&
           header.every((r,i) => r.width>0 && (!i || header[i-1].right<r.left) && r.right<=box('#clock-box').right) &&
@@ -38,6 +43,13 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       ok(await layout(),id+' current chapter and clock in view');
       await p.setViewport({width:1280,height:700});
       await frame();
+      ok(await p.evaluate(() => document.querySelector('#clock-box #follow:checked') &&
+        !document.querySelector('#settings :is(#follow,#titles,#captions)')), id+' Follow on the clock, no sidebar text switches');
+      await p.click('#follow');
+      ok(await p.evaluate(() => !fg.state().follow), id+' switch turns Follow off');
+      await shot('manual-'+id);
+      await p.keyboard.press('f');
+      ok(await p.evaluate(() => fg.state().follow), id+' F restores Follow with switch focused');
       await p.click('.chapter-menu button:nth-child(2)'); await frame();
       ok(await p.$eval('#hint', el=>el.textContent.includes('elevation') && !el.textContent.includes('I key')),id+' sheet controls in Details');
       if(id==='situation') await shot('details');
@@ -76,6 +88,8 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
       await p.click('.chapter-progress button');
       ok(await p.$eval('.ch.on p', x => x.getClientRects().length), id+' show text');
       await p.click('#top-close'); await frame();
+      ok(await p.evaluate(() => ['#cap-title','#cap-text'].every(sel =>
+        document.querySelector(sel).checkVisibility({visibilityProperty:true}))), id+' sidebar ignores animated text preferences');
       const battle = link.split('@')[0];
       const data = async file => (await fetch(base+'battles/'+battle+'/'+file+'.json')).json();
       const grid = terrainGrid(await data('terrain'), (await data('battle')).extent);
