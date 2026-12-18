@@ -330,7 +330,7 @@ chapter("16:40", "Moore’s road", (866, -1056), 2630, 45,
 chapter("17:00", "Across the moon", (1728, -1162), 1610, 25,
         "At dusk Harker sends Opdycke around the right. On the left, Wagner’s 26th Ohio and 15th Indiana turn the bluff. The Confederates leave two guns and wagons. The siege is broken. Chattanooga will supply the march on Atlanta. Sheridan sees two regiments of the very brigade called back on the first hill cross the face of the moon on the next.",
         "At dusk Harker sent Opdycke round to the right. On the left Wagner’s Twenty-sixth Ohio and Fifteenth Indiana turned the bluff. Two guns and wagons were left behind. The siege was over. Sheridan saw those two regiments, of the very brigade called back on the first hill, pass across the face of the moon on the next.",
-        cue("Opdycke round to the right", "17:05", "harker_r", "charge"),
+        cue("round to the right", "17:05", "harker_r", "charge"),
         cue("turned the bluff", "17:08", "wagner", "charge"),
         cue("face of the moon", "17:14", "wagner", "charge"))
 

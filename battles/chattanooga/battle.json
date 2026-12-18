@@ -2194,7 +2194,7 @@
    "narration": "At dusk Harker sent Opdycke round to the right. On the left Wagner’s Twenty-sixth Ohio and Fifteenth Indiana turned the bluff. Two guns and wagons were left behind. The siege was over. Sheridan saw those two regiments, of the very brigade called back on the first hill, pass across the face of the moon on the next.",
    "cues": [
     {
-     "at": "Opdycke round to the right",
+     "at": "round to the right",
      "t": "17:05",
      "unit": "harker_r",
      "state": "charge"
