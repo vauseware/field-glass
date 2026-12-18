@@ -233,8 +233,9 @@ never one sound per shot ([ADR-0029](docs/adr/0029-sparse-representative-mix.md)
 
 A battle whose `cues` name takes has scripted sounds as its base layer instead. Each take plays
 once as the narrator speaks its cue's words, heard from the cue's unit, and does not duck under
-the voice. In such a battle the chance events of guns, ships and small arms are silent. With no
-line read, a cue that has a time sounds as the clock passes it
+the voice. In such a battle the chance events of guns, ships and small arms are silent. With
+narration at zero, the replay lands on each timed sound cue for one frame. The chapter clock
+keeps running, so the next frame catches up
 ([ADR-0038](docs/adr/0038-the-clock-follows-the-voice.md)). Every battle has cues. Every take that
 plays to its end fades out over the last quarter of what is heard, at most 1.5 s, so no sound
 stops dead. The held layers cross-fade instead. Add `?mixer` to the address for a fader per

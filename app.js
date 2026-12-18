@@ -1,5 +1,5 @@
 import { ringOf, cardSpot, leader, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, eventAt, easeCam, advance, defaultSpeed, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, nearest, storyLinks, linkTarget, chapterBox, chapterClock } from './sim.js';
+  captionPage, paginate, pageTimes, nearest, storyLinks, linkTarget, chapterBox, chapterClock, soundFrame } from './sim.js';
 import { themeFor } from './themes.js';
 import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
@@ -274,7 +274,9 @@ function step(dt) {
       const [at, rate] = timing.at(timing.elapsed);
       // The manifest rounds to hundredths. Wait for the media element to finish even
       // if its last sample falls just beyond a joined chapter's scheduled boundary.
-      if (!readingHere || at < (next?.t ?? B.endT)) t = at;
+      if (!readingHere || at < (next?.t ?? B.endT)) {
+        t = cuesAt != null && !speaking() ? soundFrame(ev, t, at, heard) : at;
+      }
       pace = rate;
     } else { // no line's clock to keep to (a ,warp screenshot): the chapter's speed, hurrying through the quiet stretches
       timing = null;

@@ -2,6 +2,8 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+  captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, soundFrame, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
@@ -186,6 +188,17 @@ const brief = normalizeBattle({ start: 0, end: 7200, extent: 1000, speed: 120, l
 const cueClock = chapterClock(brief, 0, { seconds: 6, cues: [{ at: 'start', s: 2.58 }] });
 assert.equal(cueClock.at(2.58)[0], 300);
 assert.ok(cueClock.at(2.58 + 1 / 60)[0] <= 305, 'a brief lapse never swallows the start of the cue');
+// Celles at zero narration crossed these times by 17 and 11 battle seconds.
+for (const [time, overshoot, take] of [['15:45', 17, 'ww2/gun-20.m4a'], ['22:01', 11, 'ww2/engine-6.m4a']]) {
+  const t = parseTime(time), cue = { t, take };
+  const ev = { cues: [{ t: t - 1 }, { take: 'words only' }, cue, { t: t + 5, take: 'ww2/engine-6.m4a' }] };
+  const heard = new Set();
+  assert.equal(soundFrame(ev, t - 2, t + overshoot, heard), t);
+  assert.equal(soundFrame(ev, t, t + overshoot, heard), t + 5);
+  assert.equal(soundFrame(ev, t + 5, t + overshoot, heard), t + overshoot);
+  heard.add(cue);
+  assert.equal(soundFrame(ev, t - 2, t + 1, heard), t + 1);
+}
 const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
 const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
