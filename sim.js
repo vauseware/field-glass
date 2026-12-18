@@ -773,11 +773,11 @@ export function shadowDistance(dem, x, y, altitude) {
 // short of it, and walk to their places in the formed unit. An LVT crawls over a reef; a boat cannot.
 const KNOT = 0.5144; // m/s
 const CRAFT = { lvt: { knots: 4 }, boat: { knots: 8 } };
-const RUN_M = 3000, RUN_PAST_EDGE_M = 200, SCAN_M = 5; // the longest run-in drawn; how far past the map edge one starts; the scan step
+const RUN_M = 3000, RUN_PAST_EDGE_M = 200, SCAN_M = 5; // the run-in for replay pacing; how far past the map edge one starts; the scan step
 const EXIT_S = 20, EXIT_SPREAD_S = 40; // men start to leave a craft this long after it stops, over this long
 const UNLOAD_S = 90, BACK_M = 60, BACK_M_PER_S = 1; // a boat lies this long, backs off stern first, then turns and runs out
 const WADE_M_PER_S = 0.5, WADE_MAX_M_PER_S = 1; // a man wading in chest-deep water under fire; the fastest the check allows
-const LAND = Object.freeze({ exitX: 0, exitY: 1, shoreX: 2, shoreY: 3, placeX: 4, placeY: 5, exitAt: 6, ashoreAt: 7, setOffAt: 8, arriveAt: 9, formedAt: 10, goneAt: 11, stride: 12 });
+const LAND = Object.freeze({ exitX: 0, exitY: 1, shoreX: 2, shoreY: 3, placeX: 4, placeY: 5, exitAt: 6, ashoreAt: 7, setOffAt: 8, arriveAt: 9, goneAt: 10, stride: 11 });
 const BOAT = Object.freeze({ stopX: 0, stopY: 1, stopAt: 2, run: 3, reef: 4, stride: 5 });
 
 function planSea(b, taken) {
@@ -790,10 +790,18 @@ function planSea(b, taken) {
     PLANS.set(f, P);
     onMap(z, bad, 'beach');
     if (!lvt && f.kind !== 'boat') bad(': kind must be lvt or boat');
-    if (!(f.from < f.until)) bad(' needs from before until');
+    const simultaneous = f.from === f.until && f.from != null;
+    if (!simultaneous && !(f.from < f.until)) bad(' needs from before until');
     if (!(Number.isInteger(f.craft) && f.craft >= 1)) bad(' needs craft, a whole number of one or more');
     if (typeof f.h !== 'number') bad(' needs h, the heading of the run-in');
+    if (f.knots != null && !(Number.isFinite(f.knots) && f.knots > 0)) bad(' needs a positive speed in knots');
     if (P.problems.length) continue;
+
+    // The beach in the run-in's frame: `a` along the heading, `c` across it, from the beach's middle.
+    const h = (f.h * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
+    const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length, at = (a, c) => [ox + alongX * a + acrossX * c, oy + alongY * a + acrossY * c];
+    let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity;
+    for (const [x, y] of z) { const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY; aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c); }
 
     const groups = [];
     for (const id of f.units ?? []) {
@@ -801,23 +809,28 @@ function planSea(b, taken) {
       if (!u) { bad(`: no unit ${id}`); continue; }
       if (taken.has(id)) { bad(`: ${id} is already in ${taken.get(id)}`); continue; }
       taken.set(id, `landing ${name}`);
-      const k = u.keys, at = k.findLastIndex(q => q.t <= f.from), ri = k.findIndex(q => q.t > f.from && q.state !== 'hidden');
+      const k = u.keys, at = k.findLastIndex(q => simultaneous ? q.t < f.from : q.t <= f.from), ri = k.findIndex(q => q.t >= f.from && q.state !== 'hidden');
       if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the first craft lands`); continue; }
       if (ri < 0) { bad(`: ${id} never forms up`); continue; }
       if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last craft is in at ${fmtTime(f.until)}`); continue; }
-      const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot), dot = dots(u, pose, b.menPerDot);
+      const pose = unitAt(u, k[ri].t), m = perDot(u, b.menPerDot);
       const lost = Math.max(0, Math.floor((ri ? k[ri - 1].strength : u.strength) / m) - Math.floor(pose.strength / m));
-      groups.push({ id, side: u.side, tu: k[ri].t, dot, lost, n: dot.length / 2 + lost, i0: 0, i1: 0 });
+      const atRamp = k[ri].t === f.from;
+      // When the sign marks touchdown it can be in the shallows. Move
+      // only the men's rally point to the inland side of the beach.
+      if (atRamp) {
+        const a = (pose.x-ox)*alongX + (pose.y-oy)*alongY;
+        const step = Math.max(0, aHi - (aHi-aLo)*.15 - a);
+        pose.x += step*alongX;
+        pose.y += step*alongY;
+      }
+      const dot = dots(u, pose, b.menPerDot), tu = atRamp ? f.from + 60 : k[ri].t;
+      groups.push({ id, tu, dot, lost, n: dot.length / 2 + lost });
     }
     if (!groups.length) { if (!(f.units ?? []).length) bad(' needs units'); continue; }
 
-    // The beach in the run-in's frame: `a` along the heading, `c` across it, from the beach's middle.
-    const h = (f.h * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h), acrossX = alongY, acrossY = -alongX;
-    const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length, at = (a, c) => [ox + alongX * a + acrossX * c, oy + alongY * a + acrossY * c];
-    let aLo = Infinity, aHi = -Infinity, cLo = Infinity, cHi = -Infinity;
-    for (const [x, y] of z) { const a = (x - ox) * alongX + (y - oy) * alongY, c = (x - ox) * acrossX + (y - oy) * acrossY; aLo = Math.min(aLo, a); aHi = Math.max(aHi, a); cLo = Math.min(cLo, c); cHi = Math.max(cHi, c); }
     const toEdge = (x, y, dx, dy) => { let d = Infinity; for (const [o, v] of [[x, dx], [y, dy]]) if (v) d = Math.min(d, ((v > 0 ? half : -half) - o) / v); return Math.max(0, d); };
-    const rnd = mulberry32(hash(`${name}|${f.from}`)), K = f.craft, speed = (f.knots ?? CRAFT[f.kind].knots) * KNOT, boats = new Float64Array(K * BOAT.stride), lanes = new Float64Array(K);
+    const rnd = mulberry32(hash(`${name}|${f.from}`)), K = f.craft, speed = (f.knots ?? CRAFT[f.kind].knots) * KNOT, boats = new Float64Array(K * BOAT.stride);
     for (let q = 0; q < K; q++) {
       const tk = f.from + rnd() * (f.until - f.from), w = (cHi - cLo) * 0.9, c = cLo + (cHi - cLo) * 0.05 + (w * (q + 0.5 + (rnd() - 0.5) * 0.6)) / K;
       const standing = lvt ? [] : reefs.filter(r => (r.from ?? -Infinity) <= tk && tk < (r.until ?? Infinity) && r.poly?.length >= 3);
@@ -830,41 +843,88 @@ function planSea(b, taken) {
       beach ??= (aLo + aHi) / 2;
       const stop = reef != null && reef < beach ? reef : beach, [sx, sy] = at(stop, c), o = q * BOAT.stride;
       boats[o + BOAT.stopX] = sx; boats[o + BOAT.stopY] = sy; boats[o + BOAT.stopAt] = tk; boats[o + BOAT.reef] = stop < beach ? beach - stop : 0;
-      boats[o + BOAT.run] = Math.min(RUN_M, toEdge(sx, sy, -alongX, -alongY) + RUN_PAST_EDGE_M);
-      lanes[q] = c;
+      boats[o + BOAT.run] = toEdge(sx, sy, -alongX, -alongY) + RUN_PAST_EDGE_M;
     }
 
+    // At a single recorded touchdown leave most of the minute for the rally.
+    const firstExit = simultaneous ? 5 : EXIT_S, spread = simultaneous ? 20 : EXIT_SPREAD_S;
     const N = groups.reduce((s, g) => s + g.n, 0), men = new Float64Array(N * LAND.stride);
     let s = 0;
     for (const g of groups) {
-      g.i0 = s;
       let late = -Infinity;
       for (let j = 0, d = 0; j < g.n; j++, s++) {
         const q = Math.min(K - 1, Math.floor(((s + rnd()) / N) * K)), ob = q * BOAT.stride, wade = boats[ob + BOAT.reef], lost = Math.floor(((j + 1) * g.lost) / g.n) > Math.floor((j * g.lost) / g.n);
         const ja = (rnd() - 0.5) * 6, jc = (rnd() - 0.5) * 8, ex = boats[ob + BOAT.stopX] + alongX * ja + acrossX * jc, ey = boats[ob + BOAT.stopY] + alongY * ja + acrossY * jc;
-        const shx = ex + alongX * wade, shy = ey + alongY * wade, te = boats[ob + BOAT.stopAt] + EXIT_S + rnd() * EXIT_SPREAD_S;
+        const shx = ex + alongX * wade, shy = ey + alongY * wade, te = boats[ob + BOAT.stopAt] + firstExit + rnd() * spread;
         late = Math.max(late, te + wade / WADE_MAX_M_PER_S);
         const ta = te + Math.min(wade / WADE_M_PER_S, Math.max(0, g.tu - te) * 0.7), px = lost ? shx : g.dot[2 * d], py = lost ? shy : g.dot[2 * d + 1];
         if (!lost) d++;
-        const tg = Math.max(ta, Math.min(ta + GATHER_MIN_S * rnd(), (ta + g.tu) / 2)), tr = arrival(tg, g.tu, Math.hypot(px - shx, py - shy), rnd()), o = s * LAND.stride;
+        const tg = Math.max(ta, Math.min(ta + (simultaneous ? 6 : GATHER_MIN_S) * rnd(), (ta + g.tu) / 2)), tr = arrival(tg, g.tu, Math.hypot(px - shx, py - shy), rnd()), o = s * LAND.stride;
         // A man lost is shot down in the water on his way in, or on the beach just after he lands.
         const tl = lost ? (wade ? te + rnd() * (ta - te) : te + rnd() * 30) : g.tu;
         men[o + LAND.exitX] = ex; men[o + LAND.exitY] = ey; men[o + LAND.shoreX] = shx; men[o + LAND.shoreY] = shy; men[o + LAND.placeX] = px; men[o + LAND.placeY] = py;
-        men[o + LAND.exitAt] = te; men[o + LAND.ashoreAt] = ta; men[o + LAND.setOffAt] = tg; men[o + LAND.arriveAt] = tr; men[o + LAND.formedAt] = g.tu; men[o + LAND.goneAt] = tl;
+        men[o + LAND.exitAt] = te; men[o + LAND.ashoreAt] = ta; men[o + LAND.setOffAt] = tg; men[o + LAND.arriveAt] = tr; men[o + LAND.goneAt] = tl;
       }
-      g.i1 = s;
       if (late > g.tu) bad(`: ${g.id} forms up at ${fmtTime(g.tu)}, but its last men cannot be ashore before ${fmtTime(Math.ceil(late / 60) * 60)}`);
     }
     const formed = Math.max(f.until, ...groups.map(g => g.tu));
-    let t0 = Infinity, end = formed;
+    let t0 = Infinity, end = formed, enter = Infinity, leave = formed;
     for (let q = 0; q < K; q++) {
-      const o = q * BOAT.stride, tk = boats[o + BOAT.stopAt], run = boats[o + BOAT.run] / speed;
+      const o = q * BOAT.stride, tk = boats[o + BOAT.stopAt], travel = boats[o + BOAT.run] / speed, run = Math.min(travel, RUN_M / speed);
+      enter = Math.min(enter, tk - travel);
+      if (!lvt) leave = Math.max(leave, tk + UNLOAD_S + BACK_M / BACK_M_PER_S + travel);
       t0 = Math.min(t0, tk - run);
       if (!lvt) end = Math.max(end, tk + UNLOAD_S + BACK_M / BACK_M_PER_S + run);
     }
-    Object.assign(P, { t0, end, men });
-    f.sea = [t0, end];
+    // Extend only the drawing to the edge. Keep the existing replay pace.
+    Object.assign(P, { boats, men, formed, speed, lvt, alongX, alongY, firstExit, spread });
+    if (simultaneous) {
+      P.surf = b.features.filter(q => q.type === 'water' && q.poly && !(f.from < q.from || f.from >= q.until));
+    } else Object.assign(P, { t0, end });
+    f.sea = [enter, leave];
   }
+}
+
+// A bow follows its lane to the sand or reef. Empty boats back off, turn in
+// an arc and run out to sea. The tracked vehicles stay until their unit forms.
+export function landingAt(f, t) {
+  const p = PLANS.get(f);
+  if (!p?.boats || t < f.sea[0] || t >= f.sea[1]) return null;
+  const { boats, men, speed, alongX: dx, alongY: dy } = p;
+  const craft = [], troops = [];
+  for (let i = 0; i < boats.length; i += BOAT.stride) {
+    const age = t - boats[i + BOAT.stopAt], run = boats[i + BOAT.run];
+    if (age < -run / speed || (p.lvt && t >= p.formed)) continue;
+    let distance = Math.max(0, -age * speed), turn = 0, across = 0;
+    const leaving = !p.lvt && age >= UNLOAD_S;
+    if (leaving) {
+      const elapsed = age - UNLOAD_S, back = BACK_M / BACK_M_PER_S;
+      if (elapsed < back) {
+        distance = elapsed * BACK_M_PER_S;
+        turn = smooth01(Math.max(0, elapsed / back * 2 - 1)) * Math.PI;
+        across = 12 * Math.sin(turn);
+      } else {
+        distance = BACK_M + (elapsed - back) * speed;
+        if (distance > run) continue;
+        turn = Math.PI;
+      }
+    }
+    const x = boats[i + BOAT.stopX] - dx * distance + dy * across;
+    const y = boats[i + BOAT.stopY] - dy * distance - dx * across;
+    const load = Math.max(0, Math.min(1, (p.firstExit + p.spread - age) / p.spread));
+    craft.push({ x, y, heading: f.h * Math.PI / 180 + turn, age, load, leaving,
+      reef: boats[i + BOAT.reef] > 0, wake: age < 0 || turn === Math.PI });
+  }
+  for (let i = 0; i < men.length; i += LAND.stride) {
+    const exit = men[i + LAND.exitAt], ashore = men[i + LAND.ashoreAt];
+    if (t < exit || t >= men[i + LAND.goneAt]) continue;
+    const wet = t < ashore, start = men[i + LAND.setOffAt], end = men[i + LAND.arriveAt];
+    const progress = wet ? (t-exit)/(ashore-exit) : t <= start ? 0 : t >= end ? 1 : smooth01((t-start)/(end-start));
+    const a = i + (wet ? LAND.exitX : LAND.shoreX), b = i + (wet ? LAND.shoreX : LAND.placeX);
+    const x = lerp(men[a],men[b],progress), y = lerp(men[a+1],men[b+1],progress);
+    troops.push({ x, y, wet: wet || !!p.surf?.some(q => inZone(q.poly,x,y)) });
+  }
+  return { craft, troops };
 }
 
 // A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights

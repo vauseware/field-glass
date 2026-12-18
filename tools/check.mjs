@@ -2,9 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
-  captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, soundFrame, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
-import { liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -336,10 +334,40 @@ const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/b
 const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll();
 assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
 assert.ok(activity(fx, T('09:36'))[0], 'the boats\' run-in holds the time-lapse');
+const [, tracked, boats] = fx.features;
+const runIn = landingAt(tracked, T('09:01'));
+assert.ok(runIn.craft.length > 10 && runIn.craft.every(c => c.wake && c.load === 1), 'loaded LVTs approach with wakes');
+const landed = landingAt(tracked, T('09:20'));
+assert.equal(landed.craft.length, 30);
+assert.ok(landed.craft.every(c => !c.wake && !c.load && !c.reef) && landed.troops.length && landed.troops.every(m => !m.wet), 'tracked craft cross the reef and unload dry');
+const reef = landingAt(boats, T('09:47'));
+assert.ok(reef.craft.some(c => c.reef && c.age >= 0 && !c.leaving), 'boats stop on the reef');
+const wade = landingAt(boats, T('09:55'));
+assert.ok(wade.troops.filter(m => m.wet).length > 5 && wade.craft.some(c => c.leaving && c.wake), 'boats run out while men wade');
+assert.deepEqual(landingAt(boats,T('09:47')), reef, 'scrubbing back restores the same landing');
+const highTide = atoll(r => { r.features[0].until = '09:00'; return r; });
+assert.ok(landingAt(highTide.features[2], T('09:55')).troops.every(m => !m.wet), 'at high tide the boats reach the beach');
+const rally = T('10:20'), sections = landingAt(boats,rally-.01).troops;
+const places = fx.units.filter(u => boats.units.includes(u.id)).flatMap(u => dots(u,unitAt(u,rally),fx.menPerDot));
+assert.ok(sections.length && sections.every((m,i) => Math.hypot(m.x-places[i*2],m.y-places[i*2+1]) < .1), 'the men reach their places');
+assert.ok(!landingAt(boats,rally)?.troops.length, 'the unit signs take over at the rally');
+const touchdown = atoll(r => {
+  r.features[0].until = '09:00';
+  r.features[2].from = r.features[2].until = '10:20';
+  return r;
+});
+assert.deepEqual(validate(touchdown,fixDem), []);
+const company = touchdown.features[2];
+assert.ok(landingAt(company,rally-1).craft.every(c => c.load === 1 && c.wake), 'the company approaches together');
+assert.ok(landingAt(company,rally+30).troops.length && unitAt(touchdown.units.find(u => u.id === 'b1'),rally), 'sections gather around the company sign');
+assert.equal(landingAt(company,rally+60).troops.length,0);
+assert.ok(landingAt(company,rally+151).craft.every(c => c.leaving && c.wake && !c.load), 'empty boats head back to sea');
+assert.equal(landingAt(company,company.sea[1]),null);
 const landErr = (edit, ...want) => assert.deepEqual(validate(atoll(edit), fixDem), want, want.join('; '));
 const second = r => r.features[2];
 landErr(r => { Object.assign(second(r), { kind: 'raft', craft: 0, h: null, until: '09:30' }); return r; },
   'landing Second wave: kind must be lvt or boat', 'landing Second wave needs from before until', 'landing Second wave needs craft, a whole number of one or more', 'landing Second wave needs h, the heading of the run-in');
+landErr(r => { second(r).knots = 0; return r; }, 'landing Second wave needs a positive speed in knots');
 landErr(r => { second(r).craft = 2.5; return r; }, 'landing Second wave needs craft, a whole number of one or more');
 landErr(r => { delete second(r).craft; return r; }, 'landing Second wave needs craft, a whole number of one or more');
 landErr(r => { second(r).beach = [[0, 0], [100, 0]]; return r; }, 'landing Second wave needs a beach of three or more corners');

@@ -1,6 +1,7 @@
 // The chosen sheets and the alternatives linked from the comparison gallery.
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
+import { fleet, ship, shipKind, landingCraft } from './naval.js';
 import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
@@ -94,7 +95,7 @@ const designs = {
 // Interior strokes help distinguish sides in a monochrome print. Signs stand for
 // units, never head counts, precise fronts or the number of ships.
 function painter(kind, a, colors) {
-  return (g,x,y,color,type,state) => {
+  return (g,x,y,color,type,state,vessel) => {
     g.save(); g.translate(x,y);
     const other = colors.indexOf(color) === 1, third = colors.indexOf(color) === 2;
     const out = state === 'surrender';
@@ -107,8 +108,8 @@ function painter(kind, a, colors) {
     const flag = kind === 'guidon' || kind === 'pennant';
     const round = kind === 'seal' || kind === 'disc';
     if (type === 'ship') {
-      block([[-13,-1],[-3,-1],[-3,-6],[5,-6],[5,-1],[13,-1],[8,6],[-8,6]]);
-      stroke(g,[[-6,2],[6,2]],fg,1.5);
+      g.save(); g.rotate(Math.PI/2); g.scale(.38,.38);
+      ship(g,vessel,c,a.halo); g.restore();
     } else if (flag) {
       stroke(g,[[-11,10],[-11,-10]],a.halo,5);
       stroke(g,[[-11,10],[-11,-10]],c,2.5);
@@ -363,9 +364,14 @@ function key(b,a) {
   const sign=(type,state='line',c=side) => g => a.mark(g,32,13,c,type,state);
   const rows=Object.values(b.sides).map(s=>[sign('infantry','line',s.color),s.name]);
   const types=new Set(b.units.map(u=>u.type));
-  for (const [type,label] of Object.entries({armor:'Armour',artillery:'Artillery',cavalry:'Cavalry',ship:'Ship'})) {
+  for (const [type,label] of Object.entries({armor:'Armour',artillery:'Artillery',cavalry:'Cavalry'})) {
     if (types.has(type)) rows.push([sign(type),label]);
   }
+  const vessel = b.units.find(u => shipKind(u,a.war));
+  if (vessel) rows.push([g => {
+    g.translate(32,14); g.rotate(Math.PI/2); g.scale(.64,.64);
+    ship(g,shipKind(vessel,a.war),b.sides[vessel.side].color,a.halo);
+  },'Ship · bow shows heading']);
   rows.push([sign('infantry'),'Foot unit · one sign per formation, any strength'],
     [sign('infantry','firing'),'Firing or skirmishing'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
@@ -388,6 +394,9 @@ function key(b,a) {
   if (features.has('airstrike')) rows.push([g => {
     g.translate(32,14); g.scale(.78,.78); aircraft(g,a,strikeKind(a.war, b.features.find(f => f.type === 'airstrike')));
   },'Bombing run · bursts mark the target']);
+  for (const kind of ['boat','lvt']) if (b.features.some(f => f.type === 'landing' && f.kind === kind)) rows.push([g => {
+    g.translate(32,14); g.rotate(Math.PI/2); landingCraft(g,kind,8,false);
+  },kind === 'boat' ? 'Landing boat · rings mark men wading' : 'Tracked landing vehicle · can cross a reef']);
   if (features.has('drop')) rows.push([g => {
     g.translate(32,14); g.scale(.78,.78); aircraft(g,a,'transport');
   },'Transports or gliders over the landing area']);
@@ -460,7 +469,7 @@ export function sheetFor(war, study) {
       output=setup(ui,b,a);
       this.chapters=chapterPanel(ui,showRow);
     },
-    build:(b,T,dpr)=>({ ...ground(b,T,dpr,a), routes:routes(b,war) }),
+    build:(b,T,dpr)=>({ ...ground(b,T,dpr,a), ...fleet(b,war), routes:routes(b,war), landings:b.features.filter(f => f.type === 'landing') }),
     zoom(b, s, requested) {
       const whole = Math.max(1, Math.min(s.r - s.l - 56, s.b - s.t - 44)) / b.extent;
       return Math.max(whole, Math.min(10 * whole, requested));
@@ -472,11 +481,12 @@ export function sheetFor(war, study) {
       return { x: x + (W - s.r - s.l) / (2 * zoom), y: y + (s.t + s.b - H) / (2 * zoom), zoom };
     },
     key:b=>key(b,a), time,
-    cardMark(canvas, color, type, state) {
+    cardMark(canvas, color, unit, state) {
       const g = canvas.getContext('2d');
       g.setTransform(2, 0, 0, 2, 0, 0);
       g.clearRect(0, 0, 36, 28);
-      a.mark(g, 18, 14, color, type, state);
+      const vessel = shipKind(unit,war);
+      a.mark(g, 18, 14, color, vessel ? 'ship' : unit.type, state, vessel);
     },
     hours(t) {
       const {h,day,month}=clockParts(t);

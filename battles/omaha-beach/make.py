@@ -428,15 +428,20 @@ def inland(p): return heading(p, to_line(p, -100))
 DW_TOP = to_line(off(TD['c116'], -150, 0), -330)  # the bluff top above Dog White, where the 116th and the Rangers went up
 VIERVILLE, STL, COLLEVILLE_W = P['vierville'], P['stlaurent'], (1600, -2060)
 
-# Each company comes in on its craft at its minute and stands at the water's edge [the note §3.5]: six LCVPs for a
-# rifle company, drawn from three minutes before touchdown to five after [INF].
+# The company sign appears at touchdown [§3.5]. Show the LCVPs on the same frontage as
+# the original hulls, six per rifle company, 32 m apart [INF]. The tide sets the waterline.
 def land(id, t, p, craft=6, h=None):
     q = edge(p, t, 10); h = inland(q) if h is None else h
     appear(id, t, q, h, state="line")
-    run = (math.sin(math.radians(ALONG)), math.cos(math.radians(ALONG)))
-    for i in range(craft):
-        u = (i - (craft - 1) / 2) * 32; c = edge((q[0] + run[0] * u, q[1] + run[1] * u), t, 18)
-        features.append(dict(type="ship", poly=hull(c, inland(c), 11, 3.2), **{"from": plus(t, -3), "until": plus(t, 5)}))
+    if not craft: return
+    # The outer edge grounds the boats. Give the men 60 m across the
+    # shallows and sand to clear the ramps and gather [INF].
+    a = math.radians(h)
+    beach = [[round(q[0] + u * math.cos(a) + v * math.sin(a)),
+              round(q[1] - u * math.sin(a) + v * math.cos(a))]
+             for u, v in [(-16 * craft, -8), (16 * craft, -8), (16 * craft, 52), (-16 * craft, 52)]]
+    features.append(dict(type="landing", name=id, kind="boat", beach=beach, h=h, craft=craft,
+                         units=[id], **{"from": t, "until": t}))
 def cross(id, t0, t1, w=-15, state="line"):  # over the flat to the shingle or the wall, arriving at t1
     go(id, t0, t1, [shore(last(id), w)], h=inland(last(id)), state=state, moving="line")
 def wade(id, t0, state="line"):  # up the beach at the edge of the water as the tide comes in, until the wall [OBH ch. 3]

@@ -636,7 +636,7 @@ function updateCard(u) {
   if (cardState !== u.pose.state) {
     cardState = u.pose.state;
     ui.cardState.textContent = STATE_TEXT[cardState] ?? '';
-    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u.type, cardState);
+    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
   }
 }
 function fillCard(u) {
