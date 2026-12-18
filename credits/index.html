@@ -39,7 +39,9 @@
   p { margin:12px 0; }
   section { padding:34px 0; border-bottom:1px solid var(--ink); }
   .byline { font-size:26px; margin:0 0 6px; }
-  .dedication { font-style:italic; margin:0 0 28px; }
+  .dedication { white-space:pre-line; margin:0 0 28px; }
+  .dedication p:nth-child(odd) { font-style:italic; margin-bottom:0; }
+  .dedication p:nth-child(even) { margin-top:4px; font-size:16px; }
   dl { display:grid; grid-template-columns:28% 1fr; gap:10px 20px; margin:0; }
   dt { font-weight:bold; }
   dd { margin:0; }
@@ -83,7 +85,7 @@
   <header id="project"><h1>Credits</h1></header>
   <section>
     <p class="byline">Created by Dave Vause</p>
-    <p class="dedication">Dedicated to my father, James E. Vause Jr., and my grandfather, James E. Vause Sr.</p>
+    <div class="dedication"></div>
     <dl>
       <dt>Historical accounts</dt>
       <dd>Each replay follows the written record. The <a href="#sources">sources for each battle</a> include eyewitness accounts, official histories and maps.</dd>
