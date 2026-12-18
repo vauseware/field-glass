@@ -25,8 +25,8 @@ function linework(a, g, type, pts, k, closed) {
     case 'fence': P.wormFence(g, pts, 1.8*k, 6*k, ink, k); break;
     case 'trench': case 'works':
       stroke(g, pts, halo, 5*k);
-      stroke(g, pts, works, 2.9*k);
-      stroke(g, pts, works, 5*k, 1, [1.2*k, 5*k]); break;
+      stroke(g, pts, works, 2*k, .84);
+      stroke(g, pts, works, 3.8*k, .86, [1.2*k, 5*k]); break;
     default: stroke(g, pts, ink, 1.5*k);
   }
 }
@@ -34,7 +34,7 @@ function linework(a, g, type, pts, k, closed) {
 function vegetation(g, b, dem, L, a, k) {
   if (b.trees?.density) {
     const s = { lo: .4, hi: .61 };
-    g.drawImage(P.woodsSheet(b, L, { ...s, color: P.hex(a.wood), alpha: a.trees ? .31 : .46 }), 0, 0);
+    g.drawImage(P.woodsSheet(b, L, { ...s, color: P.hex(a.wood), alpha: a.trees ? .27 : .36 }), 0, 0);
     if (a.trees) {
       const scale = Math.min(1, 15000 / (b.trees.density * b.extent ** 2));
       // On a large field the replay can zoom in to one village. Keep a tree
@@ -56,14 +56,14 @@ function vegetation(g, b, dem, L, a, k) {
         stroke(ctx, [[0,0],[0,5],[-2,5],[3,5]], a.wood, 1);
         stroke(ctx, [[2,-3],[1,1],[4,-1]], a.wood, .8);
       }));
-      g.globalAlpha = a.trees==='etch' ? .66 : .72; P.stampTrees(g, stamps, P.treePoints(b, dem, L, { ...s, scale })); g.globalAlpha = 1;
+      g.globalAlpha = a.trees==='etch' ? .48 : .59; P.stampTrees(g, stamps, P.treePoints(b, dem, L, { ...s, scale })); g.globalAlpha = 1;
     }
   }
   for (const p of b.fields ?? []) {
     const poly = L.pts(p);
     polyPath(g, poly); g.fillStyle = a.high + (a.id === 'atlas' || a.id === 'contact' ? '30' : '80'); g.fill();
     g.strokeStyle = a.road + 'a0'; g.lineWidth = k; g.stroke();
-    P.rule(g, poly, P.furrow(poly), 4*k, a.road, .75*k, .45);
+    P.rule(g, poly, P.furrow(poly), 4*k, a.road, .65*k, .28);
   }
 }
 
@@ -72,14 +72,14 @@ function terrain(g, dem, L, a, k) {
   const ramp = P.rampOf([[0, a.low], [.48, a.mid], [1, a.high]]);
   const base = P.reliefCanvas(dem, (f, shade) => {
     const c = ramp(a.bands ? Math.floor(f*9)/9 : f);
-    const v = (shade - .707) * a.light;
+    const v = (shade - .707) * a.light * .74;
     return c.map(ch => ch + v);
   }, { shadeOnly: true });
   g.drawImage(base, 0, 0, size, size);
   if (a.hatch) {
     P.hachures(g, dem, L, P.contourLines(dem, a.iv), a.iv, {
       step: 2.8*k, maxLen: 14*k, color: a.line, minSlope: .007,
-      wMin: .42*k, wMax: 1.2*k, aMin: .27, aMax: .77
+      wMin: .42*k, wMax: 1.2*k, aMin: .18, aMax: .51
     });
   }
   if (a.contour) {
@@ -90,7 +90,7 @@ function terrain(g, dem, L, a, k) {
         g.moveTo(L.gx(x), L.gy(y)); g.lineTo(L.gx(u), L.gy(v));
       });
       g.lineWidth = (i%5 ? .76 : 1.32)*k; g.strokeStyle = a.line;
-      g.globalAlpha = (i%5 ? .64 : 1)*a.contour; g.stroke();
+      g.globalAlpha = (i%5 ? .24 : .57)*a.contour; g.stroke();
     }
     g.globalAlpha = 1;
   }
@@ -113,7 +113,7 @@ function ruleSheet(g, L, a, k) {
     for (let i = -Math.floor(size/(2*d)); i <= size/(2*d); i++) {
       const x = size/2 + i*d;
       for (const pts of [[[x,0],[x,size]],[[0,x],[size,x]]]) {
-        stroke(g, pts, a.gridInk, k*(i%5 ? .75 : 1.3), i%5 ? .33 : .54);
+        stroke(g, pts, a.gridInk, k*(i%5 ? .75 : 1.3), i%5 ? .16 : .30);
       }
     }
   }
@@ -128,6 +128,9 @@ export function ground(b, T, dpr, a) {
   if (a.gridInk) a.grid = [100,200,250,500,1000,2000,5000,10000].find(i => b.extent/i <= 20);
   terrain(g, dem, L, a, k);
   vegetation(g, b, dem, L, a, k);
+  // Soften the terrain before printing roads, water and works.
+  g.fillStyle = a.halo + (a.modern ? '33' : '1a');
+  g.fillRect(0,0,size,size);
   P.water(g, b, dem, L, { mergeShores:true, fill:a.sea, line:a.shore, lw:1.35*k, liningWidth:.75*k,
     lining: Array.from({length:a.lining ?? 3}, (_,i) => [(3+i*3.8)*k, .67/(1+i*.29)]) });
   // On the earlier sheets the fleet draws the hull and its guns together.
@@ -146,9 +149,9 @@ export function ground(b, T, dpr, a) {
     }
   }
   g.globalCompositeOperation = 'overlay';
-  g.globalAlpha = a.id === 'contact' ? .20 : .14;
+  g.globalAlpha = a.id === 'contact' ? .20 : .095;
   g.fillStyle = g.createPattern(P.grainCanvas(512,512,783), 'repeat'); g.fillRect(0,0,size,size);
-  g.globalAlpha = a.modern ? .1 : .24;
+  g.globalAlpha = a.modern ? .065 : .19;
   g.drawImage(P.noiseCanvas(640,640,{cell:60}),0,0,size,size);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   const dated = features.filter(f => !P.isStatic(f) || f.mouths);
@@ -207,8 +210,10 @@ function compass(g, a, x, y, r) {
 }
 
 export function furniture(a) {
+  const note = (l,r,b) => r-l > 470 ? [l+342,b-39] : [l+126,b-73];
   a.reserve = (reserve,l,r,h) => {
     reserve(r-42,59,80,99); reserve(l+109,h-37,216,48);
+    if (a.approx) reserve(...note(l,r,h),244,34);
   };
   a.margin = (g, V, l, r, b) => {
     const { ink, paper, modern, id } = a;
@@ -260,6 +265,12 @@ export function furniture(a) {
     for (let i=0; i<5; i+=2) g.fillRect(x+i*len/5,y,len/5,5);
     g.font=modern ? 'bold 14px Courier New' : 'bold 15px Georgia'; g.textBaseline='middle';
     g.textAlign='left'; g.fillText(m>=1000 ? m/1000+' km' : m+' m',x+len+10,y+2);
+    if (a.approx) {
+      const [cx,cy]=note(l,r,b);
+      g.fillStyle=a.halo; g.fillRect(cx-116,cy-15,232,29);
+      g.fillStyle=ink; g.font='italic 16px Georgia'; g.textAlign='center';
+      g.fillText('Place labels are approximate',cx,cy);
+    }
     g.restore();
   };
 }

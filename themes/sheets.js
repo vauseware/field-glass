@@ -65,7 +65,7 @@ const designs = {
     name:'The trench sheet', mark:'bar', contour:.84, light:90, gridInk:'#274b65', modern:true,
     rail:'#393e2c', accent:'#ffdb88', paper:'#dbd1af', ink:'#302e24', halo:'#fff6e3',
     low:'#c7c9a0', mid:'#e8ddbf', high:'#f9edd1', wood:'#667a43', line:'#946340',
-    sea:'#84b8bb', shore:'#326e85', road:'#71593b', works:'#b32618',
+    sea:'#84b8bb', shore:'#326e85', road:'#71593b', works:'#774235',
     lesson:'The heavy toothed lines mark works. Use the grid to judge distance.',
   },
   blueprint: {
@@ -102,7 +102,7 @@ function painter(kind, a, colors) {
     const c = out ? '#77756a' : color, fg = a.reverse ? '#121c26' : '#fffae7';
     g.lineJoin='round'; g.lineWidth=1.6;
     const block = pts => {
-      polyPath(g,pts); g.strokeStyle=a.halo; g.lineWidth=3.6; g.stroke();
+      polyPath(g,pts); g.strokeStyle=a.halo; g.lineWidth=5; g.stroke();
       g.fillStyle=c; g.fill(); g.strokeStyle=c; g.lineWidth=.8; g.stroke();
     };
     const flag = kind === 'guidon' || kind === 'pennant';
@@ -123,15 +123,21 @@ function painter(kind, a, colors) {
       }
     } else if (kind==='lozenge') {
       block([[-14,0],[0,-10],[14,0],[0,10]]);
-    } else if (kind==='box' || kind==='bracket') {
+    } else if (kind==='box') {
+      g.fillStyle=a.halo; g.fillRect(-15,-10,30,20);
+      g.fillStyle=c; g.fillRect(-13,-8,26,16);
+      if (other) stroke(g,[[-10,-7],[-10,7]],fg,1.5);
+      if (third) {
+        g.fillStyle=a.halo; g.fillRect(-14,-13,28,6);
+        stroke(g,[[-12,-11],[12,-11]],c,2);
+      }
+    } else if (kind==='bracket') {
       g.fillStyle=a.halo; g.strokeStyle=c; g.lineWidth=2;
       g.fillRect(-12,-8,24,16); g.strokeRect(-11,-7,22,14);
       if (other) for (let i=-9; i<9; i+=4) stroke(g,[[i,6],[Math.min(10,i+12),Math.max(-6,i-4)]],c,1,.55);
       if (third) stroke(g,[[-11,-10],[11,-10]],c,2);
-      if (kind==='bracket') {
-        g.fillStyle=a.halo; g.fillRect(-5,-9,10,18);
-        for (const i of [-1,1]) stroke(g,[[15*i,0],[9*i,0]],c,1.7);
-      }
+      g.fillStyle=a.halo; g.fillRect(-5,-9,10,18);
+      for (const i of [-1,1]) stroke(g,[[15*i,0],[9*i,0]],c,1.7);
     } else {
       const h=kind==='rank' ? 5 : 7;
       block([[-13,-h],[13,-h],[13,h],[-13,h]]);
@@ -142,11 +148,13 @@ function painter(kind, a, colors) {
       }
     }
     if (!out && type !== 'ship') {
-      const open=kind==='box'||kind==='bracket', pen=open ? c : fg;
-      const w=open ? 9 : 4, h=open ? 5 : 3.5;
+      const open=kind==='box'||kind==='bracket', pen=kind==='bracket' ? c : fg;
+      const stripe=kind==='box' && other;
+      const w=stripe ? 7 : open ? 9 : 4, h=open ? 5 : 3.5;
+      if (stripe) g.translate(2,0);
       g.fillStyle=g.strokeStyle=pen; g.lineWidth=2;
       if (type==='artillery' || type==='armor') {
-        g.beginPath(); g.ellipse(0,0,type==='armor' ? w : 3,3,0,0,Math.PI*2);
+        g.beginPath(); g.ellipse(0,0,type==='armor' ? w : 3,type==='armor' && kind==='box' ? 4 : 3,0,0,Math.PI*2);
         if (type==='armor') g.stroke(); else g.fill();
       } else if (type==='cavalry') {
         stroke(g,[[-w,h],[w,-h]],pen,2.3);
@@ -159,6 +167,7 @@ function painter(kind, a, colors) {
       } else {
         for (const i of [-2,2]) stroke(g,[[i,-h],[i,h]],pen,2);
       }
+      if (stripe) g.translate(-2,0);
     }
     if (out) {
       stroke(g,[[-12,9],[12,-9]],a.halo,4);
@@ -310,6 +319,8 @@ function chapterPanel(ui, showRow) {
 }
 
 function overprint(b,a) {
+  const places=b.features.filter(f=>f.name && f.at && f.type!=='airstrike' && f.type!=='gunfire');
+  a.approx=places.length>0 && places.every(f=>f.name.endsWith(' (about here)'));
   const sides=Object.values(b.sides);
   const palette = a.reverse ? ['#72f2ff','#ff977b','#ffef70','#d9bfff','#8bffac'] :
     ['#06497e','#a52016','#00614f','#693375','#663600'];
@@ -376,7 +387,11 @@ function key(b,a) {
     [sign('infantry','firing'),'Firing or skirmishing'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
     [g => stroke(g,[[6,20],[58,8]],side,2,.8,[6,5]),'Track · up to an hour of reconstructed movement'],
-    [g => {g.beginPath();g.arc(32,14,3,0,7);g.fillStyle=side;g.fill();},'Crowded units · zoom for signs'],
+    [g => {
+      stroke(g,[[9,13],[41,13]],side,1.5);
+      g.beginPath(); g.arc(9,13,4,0,7); g.fillStyle=side; g.fill();
+      a.mark(g,41,13,side,'infantry','line');
+    },'Crowded units · the dot marks the position. Pause, point or zoom for signs.'],
     [g => {g.translate(32,14);g.scale(.48,.48);narrationRing(g,a,0,0);a.mark(g,0,0,side,'infantry','line');},'Unit named by the narrator'],
     [g => {stroke(g,[[7,19],[57,8]],a.road,4); stroke(g,[[7,19],[57,8]],a.halo,1.5);},'Road · approximate alignment']);
   const features = new Set(b.features.map(f => f.type));
@@ -453,12 +468,14 @@ export function sheetFor(war, study) {
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
   a.white=a.pale ? '#2b211b' : '#fff7e7';
   a.alert=a.reverse ? '#ffbc74' : '#972711';
-  a.type= a.modern ? 'bold 14px Arial' : id==='broadside' ? 'bold 15px Georgia' : 'bold 14px Arial';
+  a.type=id==='broadside' ? 'bold 16px Georgia' : 'bold 16px Arial';
   a.place=(f,town)=>{
     const hill=/^(Djebel|Eastern|Faïd Pass)/.test(f.name);
     const font = id==='contact' || id==='blueprint' ? 'bold 15px Courier New' :
       town || hill ? 'bold 18px Georgia' : f.rot || f.type || id==='survey' || id==='sketch' ? 'italic 16px Georgia' : '16px Georgia';
-    return [town || id==='contact' ? f.name.toUpperCase() : f.name,font,hill && !a.reverse ? '#674323' : a.ink];
+    const name=a.approx ? f.name.replace(/ \(about here\)$/, '') : f.name;
+    const ink=a.reverse || town ? a.ink : hill ? '#674323' : a.modern ? '#495455' : '#514b3b';
+    return [town || id==='contact' ? name.toUpperCase() : name,font,ink];
   };
   furniture(a);
   let output, updated = -Infinity;

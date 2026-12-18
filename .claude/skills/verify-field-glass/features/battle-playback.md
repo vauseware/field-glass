@@ -6,6 +6,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 ## Sub-features
 
 - `pb-salvo` shows ships firing and the shells bursting ashore. The bursts alone show fire from ships off the map.
+- `pb-signs` fits compact signs and short leaders in a crowd. Pause or point at a group to see more signs. Click a sign or its dot to open the card at the recorded point.
 - `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.
 - `pb-air` shows the flight over an air attack or drop. The aircraft fly out past the edge. Shadows follow the ground. Gliders land and parachutes drift down. The men gather into their units. Pause holds the picture.
 - `pb-play` starts and pauses the clock with the Play button or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
@@ -36,6 +37,7 @@ Preconditions:
 - **Arrow keys.** Pause with `#play`, so focus stays on it, then press ArrowRight. `#scrub` moves forward by at least 30 s.
 - **Follow the action.** Run `journeys/map-chapters.cjs`. Check the result and losses in Details, wheel limit, F and chapter jumps, and playback from Worth's Mill into the orchard.
 - **Rate.** Check `.speed output`: it ends in `×`, and `.speed` holds no select, input or button. F flips `fg.state().follow`.
+- **Crowded signs.** Run `journeys/formations.cjs`. Check the 13 names in `celles-1280.png` and `celles-1536.png`. The card rings the recorded position when the sign stands off it. Compare the paused and hover shots at Gettysburg and the Somme. In `fg.rings()`, `x,y` give the position and `callout` gives the displaced sign, if any.
 
 - **Naval gunfire.** Run `journeys/gunfire.cjs`. Follow the first broadside from Lively to the redoubt, pause on the smoke and seek back before dawn. Compare the destroyers at Omaha Beach and Tarawa, the fleet at Fort Fisher and the bombardment from off the sheet at Iwo Jima.
 - **Landings and ships.** Run `journeys/landings.cjs`. At Omaha Beach select McCook, watch the boats close the shore and seek across the first landing. At Tarawa check the white rings on the reef, the Legend and the men gathering on Red 1. Compare the tracked vehicles at Iwo Jima, ironclads at Fort Fisher and sailing ships at Bunker Hill.

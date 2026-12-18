@@ -14,7 +14,17 @@ import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
-import { ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
+import { ringOf, cardSpot, leader, CARD_LEAD, signOffset } from '../sim.js';
+
+{
+  const clear = () => true, west = [-35, 0];
+  assert.deepEqual(signOffset(0, 0, clear, null, false), [35, 0]);
+  assert.equal(signOffset(0, 0, clear, west, false), west, 'keep a free side while the unit moves');
+  const distant = (x, y, w) => w < 4 || x > 140;
+  assert.equal(signOffset(100, 10, distant, west, false), null, 'no long leaders in a passing crowd');
+  assert.deepEqual(signOffset(100, 10, distant, west, true), [50, 0], 'expand on pause or hover');
+  assert.equal(signOffset(0, 0, (x, y, w) => w > 4, null, true), null, 'no leader through a blocked midpoint');
+}
 
 // Flybys take the same time at any zoom. At the crossing the drawn lead and the pan are centred.
 assert.equal(airPhase(.28), .5);

@@ -1,4 +1,4 @@
-# ADR-0056 — Naval salvos on the sheets
+# ADR-0057 — Naval salvos on the sheets
 
 **Status:** accepted, 2026-12-18.
 
