@@ -1,5 +1,5 @@
 import { ringOf, cardSpot, leader, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, eventAt, easeCam, advance, defaultSpeed, parseTime, mod, clockParts,
-  captionPage, paginate, pageTimes, nearest, storyLinks, linkTarget, chapterBox, chapterClock } from './sim.js';
+  captionPage, paginate, pageTimes, nearest, storyLinks, linkTarget, chapterBox, chapterClock, soundFrame } from './sim.js';
 import { themeFor } from './themes.js';
 import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
@@ -276,7 +276,9 @@ function step(dt) {
       const [at, rate] = timing.at(timing.elapsed);
       // The manifest rounds to hundredths. Wait for the media element to finish even
       // if its last sample falls just beyond a joined chapter's scheduled boundary.
-      if (!readingHere || at < (next?.t ?? B.endT)) t = at;
+      if (!readingHere || at < (next?.t ?? B.endT)) {
+        t = cuesAt != null && !speaking() ? soundFrame(ev, t, at, heard) : at;
+      }
       pace = rate;
     } else { // no line's clock to keep to (a ,warp screenshot): the chapter's speed, hurrying through the quiet stretches
       timing = null;
@@ -403,7 +405,7 @@ for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e
 
 // The frame: the sheet draws all of it (themes/situation.js plot). V is what it draws from: the battle, what the sheet
 // built, the clock, the window, the scale and the screen place of a world point, the clear rect and the margin.
-const V = { clock: 0, B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [] };
+const V = { clock: 0, seek: 0, B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [] };
 function draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
@@ -638,7 +640,7 @@ function updateCard(u) {
   if (cardState !== u.pose.state) {
     cardState = u.pose.state;
     ui.cardState.textContent = STATE_TEXT[cardState] ?? '';
-    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u.type, cardState);
+    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
   }
 }
 function fillCard(u) {
@@ -839,7 +841,7 @@ function setPlaying(v) {
 }
 function seek(v, chapter = false) {
   t = Math.max(B.startT, Math.min(B.endT, v));
-  V.clock = 0;
+  V.clock = 0; V.seek++;
   framing = {};
   stopVoice(); heard.clear(); cuesAt = null;
   if (t < over) mus?.rewind();
@@ -963,7 +965,7 @@ if (navigator.webdriver) window.fg = { // journeys only: read the camera, the cl
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   rings: () => B.units.filter(u => u.pose && u.screen).map(u => ({ id: u.id, ...ringOf(u.screen),
-    tag: u.tag, callout: u.callout, width: u.screen.w })), // the recorded point and the printed sign (ADR-0054)
+    tag: u.tag, callout: u.callout, width: u.screen.w })), // the recorded point and the printed sign (ADR-0056)
   sound: () => snd?.debug() ?? null,
   music: () => mus && { ...mus.debug(), mood: currentMood(), over },
   startMusic: () => startMus && { ...startMus.debug(), war: splashWar },

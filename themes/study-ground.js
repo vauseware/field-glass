@@ -133,7 +133,10 @@ export function ground(b, T, dpr, a) {
   g.fillRect(0,0,size,size);
   P.water(g, b, dem, L, { mergeShores:true, fill:a.sea, line:a.shore, lw:1.35*k, liningWidth:.75*k,
     lining: Array.from({length:a.lining ?? 3}, (_,i) => [(3+i*3.8)*k, .67/(1+i*.29)]) });
-  P.bakeFeatures(g,b,L,(...args) => linework(a,...args),
+  // On the earlier sheets the fleet draws the hull and its guns together.
+  const fleet = a.war !== 'ww2' && a.war !== 'ww1';
+  const features = fleet ? b.features.filter(f => f.type !== 'ship' || f.poly.length !== 5) : b.features;
+  P.bakeFeatures(g,{ features },L,(...args) => linework(a,...args),
     ['creek','road','fence','works','redoubt','battery','trench','camp','ship','reef'], k);
   ruleSheet(g, L, a, k);
   // A fixed texture, downsampled with the ink. The grain never crawls.
@@ -151,7 +154,7 @@ export function ground(b, T, dpr, a) {
   g.globalAlpha = a.modern ? .065 : .19;
   g.drawImage(P.noiseCanvas(640,640,{cell:60}),0,0,size,size);
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  const dated = b.features.filter(f => !P.isStatic(f) || f.mouths);
+  const dated = features.filter(f => !P.isStatic(f) || f.mouths);
   a.details = (ctx, V) => {
     const { t, sx, sy } = V;
     for (const f of dated) {
@@ -176,7 +179,7 @@ export function ground(b, T, dpr, a) {
     }
     a.profile?.(dem, V);
   };
-  return { layer, stamps:new Map(), dpr:Math.max(1.5,dpr), art:a };
+  return { layer, dem, stamps:new Map(), dpr:Math.max(1.5,dpr), art:a };
 }
 
 // Each rose is a north indicator. No bearings or routes are inferred.

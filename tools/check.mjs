@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -106,6 +106,38 @@ assert.deepEqual(validate(db), [], 'a well-formed drop');
 assert.deepEqual(df.air, [T('13:30') - 90, T('14:00')], 'a drop is in the air from the first canopy until the unit has formed and the transports have flown out');
 assert.equal(activity(db, T('13:50'))[0], true, 'the rally is active: time-lapse waits for it');
 assert.equal(dropBattle({ kind: 'glider', craft: 4 }).features[0].air[0], T('13:30') - 900, 'a glider landing is in the air from the first glider on its approach');
+{
+  const lift = liftFor(df), places = dots(db.units[0], unitAt(db.units[0], T('14:00')), 10);
+  assert.deepEqual(lift, liftFor(dropBattle().features[0]), 'the same drop reproduces the same tracks');
+  assert.equal(lift.men.length, 10);
+  const survivors = lift.men.filter(m => !m.lost);
+  assert.equal(survivors.length, 8, 'only the recorded strength rallies');
+  for (const m of lift.men) {
+    const release = m.down - 90, aircraft = flightAt(m.run, release);
+    assert.equal(trooperAt(m, release - 1), null);
+    const canopy = trooperAt(m, release);
+    assert.ok(canopy.height === 1 && Math.hypot(canopy.x-aircraft.x,canopy.y-aircraft.y) < .001, 'canopy leaves its own transport');
+    assert.ok(Math.abs(m.x) + Math.abs(m.y) <= ZONE_RADIUS, 'land inside the diamond');
+    assert.equal(trooperAt(m,T('14:00')), null, 'unit sign takes over');
+  }
+  for (const [i,m] of survivors.entries()) {
+    const at = trooperAt(m,T('14:00') - .01);
+    assert.ok(Math.hypot(at.x-places[i*2],at.y-places[i*2+1]) < .01, 'each group reaches its place');
+  }
+  const gliders = liftFor(dropBattle({kind:'glider',craft:4}).features[0]);
+  for (const run of gliders.runs) {
+    const approach = flightAt(run,run.release-1), free = flightAt(run,run.release+1);
+    assert.ok(approach.attached && !free.attached && free.height < 1 && free.height > 0);
+    const touch = flightAt(run,run.down), stop = flightAt(run,run.down+15), later = flightAt(run,run.down+60);
+    assert.equal(touch.height,0);
+    assert.ok(Math.abs(Math.hypot(stop.gx-touch.gx,stop.gy-touch.gy)-80) < .01);
+    assert.ok(stop.gx === later.gx && stop.gy === later.gy && later.x > stop.x, 'tug flies on after roll-out');
+  }
+  const ground = { spacing: 10, zmax: 80, zmin: 0, sample: (_,x) => x >= 30 && x <= 50 ? 80 : 0 };
+  assert.ok(Math.abs(shadowDistance(ground,0,0,100)-30/.7071) < .05, 'the first ridge catches the shadow');
+  assert.ok(Math.abs(shadowDistance(ground,60,0,100)-100) < .05, 'the shadow falls farther in the valley');
+  assert.equal(shadowDistance(ground,35,0,80),0, 'the shadow meets the glider on landing');
+}
 const problems = (drop, units, more) => validate(dropBattle(drop, units, more));
 assert.deepEqual(problems({ units: ['para', 'nobody'] }), ['drop test: no unit nobody'], 'a drop names units that exist');
 assert.deepEqual(problems({}, [para()], [{ type: 'drop', kind: 'para', name: 'again', zone: [[0, 0], [100, 0], [0, 100]], h: 0, from: '13:30', until: '13:40', craft: 1, units: ['para'] }]),
@@ -164,6 +196,17 @@ const brief = normalizeBattle({ start: 0, end: 7200, extent: 1000, speed: 120, l
 const cueClock = chapterClock(brief, 0, { seconds: 6, cues: [{ at: 'start', s: 2.58 }] });
 assert.equal(cueClock.at(2.58)[0], 300);
 assert.ok(cueClock.at(2.58 + 1 / 60)[0] <= 305, 'a brief lapse never swallows the start of the cue');
+// Celles at zero narration crossed these times by 17 and 11 battle seconds.
+for (const [time, overshoot, take] of [['15:45', 17, 'ww2/gun-20.m4a'], ['22:01', 11, 'ww2/engine-6.m4a']]) {
+  const t = parseTime(time), cue = { t, take };
+  const ev = { cues: [{ t: t - 1 }, { take: 'words only' }, cue, { t: t + 5, take: 'ww2/engine-6.m4a' }] };
+  const heard = new Set();
+  assert.equal(soundFrame(ev, t - 2, t + overshoot, heard), t);
+  assert.equal(soundFrame(ev, t, t + overshoot, heard), t + 5);
+  assert.equal(soundFrame(ev, t + 5, t + overshoot, heard), t + overshoot);
+  heard.add(cue);
+  assert.equal(soundFrame(ev, t - 2, t + 1, heard), t + 1);
+}
 const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
 const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
@@ -301,10 +344,40 @@ const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/b
 const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll();
 assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
 assert.ok(activity(fx, T('09:36'))[0], 'the boats\' run-in holds the time-lapse');
+const [, tracked, boats] = fx.features;
+const runIn = landingAt(tracked, T('09:01'));
+assert.ok(runIn.craft.length > 10 && runIn.craft.every(c => c.wake && c.load === 1), 'loaded LVTs approach with wakes');
+const landed = landingAt(tracked, T('09:20'));
+assert.equal(landed.craft.length, 30);
+assert.ok(landed.craft.every(c => !c.wake && !c.load && !c.reef) && landed.troops.length && landed.troops.every(m => !m.wet), 'tracked craft cross the reef and unload dry');
+const reef = landingAt(boats, T('09:47'));
+assert.ok(reef.craft.some(c => c.reef && c.age >= 0 && !c.leaving), 'boats stop on the reef');
+const wade = landingAt(boats, T('09:55'));
+assert.ok(wade.troops.filter(m => m.wet).length > 5 && wade.craft.some(c => c.leaving && c.wake), 'boats run out while men wade');
+assert.deepEqual(landingAt(boats,T('09:47')), reef, 'scrubbing back restores the same landing');
+const highTide = atoll(r => { r.features[0].until = '09:00'; return r; });
+assert.ok(landingAt(highTide.features[2], T('09:55')).troops.every(m => !m.wet), 'at high tide the boats reach the beach');
+const rally = T('10:20'), sections = landingAt(boats,rally-.01).troops;
+const places = fx.units.filter(u => boats.units.includes(u.id)).flatMap(u => dots(u,unitAt(u,rally),fx.menPerDot));
+assert.ok(sections.length && sections.every((m,i) => Math.hypot(m.x-places[i*2],m.y-places[i*2+1]) < .1), 'the men reach their places');
+assert.ok(!landingAt(boats,rally)?.troops.length, 'the unit signs take over at the rally');
+const touchdown = atoll(r => {
+  r.features[0].until = '09:00';
+  r.features[2].from = r.features[2].until = '10:20';
+  return r;
+});
+assert.deepEqual(validate(touchdown,fixDem), []);
+const company = touchdown.features[2];
+assert.ok(landingAt(company,rally-1).craft.every(c => c.load === 1 && c.wake), 'the company approaches together');
+assert.ok(landingAt(company,rally+30).troops.length && unitAt(touchdown.units.find(u => u.id === 'b1'),rally), 'sections gather around the company sign');
+assert.equal(landingAt(company,rally+60).troops.length,0);
+assert.ok(landingAt(company,rally+151).craft.every(c => c.leaving && c.wake && !c.load), 'empty boats head back to sea');
+assert.equal(landingAt(company,company.sea[1]),null);
 const landErr = (edit, ...want) => assert.deepEqual(validate(atoll(edit), fixDem), want, want.join('; '));
 const second = r => r.features[2];
 landErr(r => { Object.assign(second(r), { kind: 'raft', craft: 0, h: null, until: '09:30' }); return r; },
   'landing Second wave: kind must be lvt or boat', 'landing Second wave needs from before until', 'landing Second wave needs craft, a whole number of one or more', 'landing Second wave needs h, the heading of the run-in');
+landErr(r => { second(r).knots = 0; return r; }, 'landing Second wave needs a positive speed in knots');
 landErr(r => { second(r).craft = 2.5; return r; }, 'landing Second wave needs craft, a whole number of one or more');
 landErr(r => { delete second(r).craft; return r; }, 'landing Second wave needs craft, a whole number of one or more');
 landErr(r => { second(r).beach = [[0, 0], [100, 0]]; return r; }, 'landing Second wave needs a beach of three or more corners');

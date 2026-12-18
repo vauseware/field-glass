@@ -1,4 +1,4 @@
-# ADR-0054 — Crowded unit signs
+# ADR-0056 — Crowded unit signs
 
 **Status:** proposed, 2026-12-18.
 

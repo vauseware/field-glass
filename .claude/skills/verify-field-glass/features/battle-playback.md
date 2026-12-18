@@ -5,8 +5,9 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 ## Sub-features
 
-- `pb-air` shows the flight over an air attack or drop. Bursts follow the bombing run. Pause holds the aircraft and smoke.
 - `pb-signs` fits compact signs and short leaders in a crowd. Pause or point at a group to see more signs. Click a sign or its dot to open the card at the recorded point.
+- `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.
+- `pb-air` shows the flight over an air attack or drop. The aircraft fly out past the edge. Shadows follow the ground. Gliders land and parachutes drift down. The men gather into their units. Pause holds the picture.
 - `pb-play` starts and pauses the clock with the Play button or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter. A seek reads no line.
 - `pb-step` steps forward and back with the arrow keys: 30 s, or 1/240 of a long battle.
@@ -37,7 +38,8 @@ Preconditions:
 - **Rate.** Check `.speed output`: it ends in `×`, and `.speed` holds no select, input or button. F flips `fg.state().follow`.
 - **Crowded signs.** Run `journeys/formations.cjs`. Check the 13 names in `celles-1280.png` and `celles-1536.png`. The card rings the recorded position when the sign stands off it. Compare the paused and hover shots at Gettysburg and the Somme. In `fg.rings()`, `x,y` give the position and `callout` gives the displaced sign, if any.
 
-- **Aircraft.** Run `journeys/aircraft.cjs`. Open `#sidi-bou-zid@1943-02-14T10:30,warp`, play, pause and check the Legend. Seek past the attack. Compare the biplanes at Saint-Mihiel and the two kinds of drop at Arnhem.
+- **Landings and ships.** Run `journeys/landings.cjs`. At Omaha Beach select McCook, watch the boats close the shore and seek across the first landing. At Tarawa check the white rings on the reef, the Legend and the men gathering on Red 1. Compare the tracked vehicles at Iwo Jima, ironclads at Fort Fisher and sailing ships at Bunker Hill.
+- **Aircraft.** Run `journeys/aircraft.cjs`. Open `#sidi-bou-zid@1943-02-14T10:30,warp`, play, pause and check the Legend. Watch a flight clear the edge and another finish after the last burst. Compare the biplanes at Saint-Mihiel, both kinds of drop at Arnhem, and the Normandy parachutes. Zoom at Arnhem at 13:55 on 17 September to see the men below the canopies. At 14:45 the unit signs take over.
 - **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`.
 - **Modifier keys.** The journey checks that Cmd, Ctrl and Alt presses are left to the browser.
 - **Legend.** With the drawer shut by Play, `#home`, `#keys-label` and `#legend-label` are on the bar, and there is no Legend button. Click `#legend-label`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it. Blur, then press `l`: it opens; `L` closes it.
