@@ -278,6 +278,11 @@ npm run check      # validates every battle and self-checks sim.js
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers checking a change and sending a pull request.
 
+To repair a saved narration take, put its FFmpeg filter in `narration.json` under
+`encoding.sourceFilters`. Use the original MP3 filename without `.mp3` as the key.
+The encoder applies the filter after the voice filter and gives the result a new filename.
+Lexington Green fades to silence after “hurt” to remove a burst at the end of the take.
+
 ## Deploy
 
 `npm run deploy` copies the page, `credits/`, `app.js`, `updates.js`, `sim.js`, `splash.js`, `themes.js`, the

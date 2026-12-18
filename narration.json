@@ -4,6 +4,9 @@
   "speechModel": "eleven_v4",
   "encoding": {
     "version": 4,
+    "sourceFilters": {
+      "42d0d09a8605e6e1": "afade=t=out:st=28:d=0.05"
+    },
     "sampleRate": 44100,
     "bitrate": "96k",
     "lufs": -18,

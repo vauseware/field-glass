@@ -64,8 +64,8 @@ def speak(model, voice, script, before, after, dest):
     }, "?output_format=mp3_44100_192", raw=True))
 
 
-def encode(src, voice, enc, dest):
-    pre = [voice["filter"]] if voice.get("filter") else []
+def encode(src, chain, enc, dest):
+    pre = [chain] if chain else []
     probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", ",".join(pre + ["ebur128=peak=true:framelog=quiet"]), "-f", "null", "-"],
                            capture_output=True, text=True, check=True).stderr
     level = {k: float(line.split()[1]) for line in probe.splitlines() for k in ("I:", "Peak:") if line.strip().startswith(k)}
@@ -83,7 +83,10 @@ def narrate(config, war, battle_id, dry_run, force, over):
     audio, cache = folder / "audio", MAIN / "battles" / battle_id / "audio-src"
     scripts = [ev.get("narration") or ev["text"] for ev in battle["events"]]
     sources = [cache / f"{spoken_hash(model, voice['voiceId'], s)}.mp3" for s in scripts]
-    files = [f"{spoken_hash(model, voice['voiceId'], voice.get('filter', ''), enc['version'], s)}.m4a" for s in scripts]
+    # Apply repairs by MP3 stem so a different script or voice never inherits a cut.
+    repairs = enc.get("sourceFilters", {})
+    filters = [",".join(filter(None, [voice.get("filter"), repairs.get(src.stem)])) for src in sources]
+    files = [f"{spoken_hash(model, voice['voiceId'], chain, enc['version'], s)}.m4a" for chain, s in zip(filters, scripts)]
     todo = [i for i, f in enumerate(files) if not (audio / f).exists()]
     asks = [i for i in todo if not sources[i].exists()]
     chars = sum(len(scripts[i]) for i in asks)
@@ -107,7 +110,7 @@ def narrate(config, war, battle_id, dry_run, force, over):
         print(f"  {i + 1:2}. {battle['events'][i]['title']}{'' if i in asks else ' (from audio-src)'}")
         if i in asks:
             speak(model, voice, scripts[i], scripts[i - 1] if i else None, scripts[i + 1] if i + 1 < len(scripts) else None, sources[i])
-        encode(sources[i], voice, enc, audio / files[i])
+        encode(sources[i], filters[i], enc, audio / files[i])
     manifest = {"model": model, "voice": voice["voiceId"],
                 "chapters": [{"file": f, "seconds": seconds(audio / f)} for f in files]}
     (audio / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")

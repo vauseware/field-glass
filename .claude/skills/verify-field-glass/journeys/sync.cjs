@@ -1,6 +1,6 @@
 // The map keeps to the narrator (ADR-0038): on the real page, with Follow on and the chapters' own speeds, each cue's
 // action starts as its words are spoken, the cue's unit is in the cue's state then, and each scripted sound plays its
-// take at its words. Each chapter is read from its label; the page is sampled every frame while its line plays.
+// take at its scripted offset from the words. Each chapter is read from its label; the page is sampled every frame while its line plays.
 // The cue sheet (each cue's words, time, unit, state and take, and the second of the line its words come at) is read
 // from this working tree, not from the page, so the journey can also measure a build from before the cues: run it
 // against that build with the tag `before`, and it prints the same table and fails nothing.
@@ -13,7 +13,7 @@ const ID = named.find(a => /^[a-z]/.test(a)) ?? 'lexington-concord', only = name
 const ok = (c, m) => console.log(`${c || before ? (c ? 'PASS' : 'INFO') : 'FAIL'} ${m}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const repo = path.resolve(__dirname, '../../../..'), read = f => JSON.parse(fs.readFileSync(path.join(repo, f), 'utf8'));
-const LIMIT = read('narration.json').audit.maxSync, SOUND = 0.25; // real seconds: the words to the action; the words to the take
+const LIMIT = read('narration.json').audit.maxSync, SOUND = 0.25; // real seconds: the words to the action; the scheduled sound to the take
 const hhmmss = t => { const d = ((Math.round(t) % 86400) + 86400) % 86400, z = n => String(n).padStart(2, '0'); return `${z(Math.floor(d / 3600))}:${z(Math.floor(d / 60) % 60)}:${z(d % 60)}`; };
 
 (async () => {
@@ -58,7 +58,8 @@ const hhmmss = t => { const d = ((Math.round(t) % 86400) + 86400) % 86400, z = n
       if (c.take && !before) {
         const file = c.take.split('/')[1], n = played.filter(f => f === file).length, hit = rec.find(r => r.script.filter(f => f === file).length > n);
         played.push(file); sounds++;
-        ok(hit && Math.abs(hit.at - s) <= SOUND, `${i + 1}. "${c.at}": ${c.take} ${hit ? `plays at ${hit.at.toFixed(2)} s of the line (the words are at ${s.toFixed(2)} s)` : 'did not play'}`);
+        const scheduled = Math.max(0, s + (c.shift ?? 0));
+        ok(hit && Math.abs(hit.at - scheduled) <= SOUND, `${i + 1}. "${c.at}": ${c.take} ${hit ? `plays at ${hit.at.toFixed(2)} s of the line (scheduled for ${scheduled.toFixed(2)} s)` : 'did not play'}`);
       }
     }
     if (!before) {

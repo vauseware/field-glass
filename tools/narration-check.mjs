@@ -114,8 +114,14 @@ export function battleCorpus(raw) {
   return parts.filter(Boolean).join(' ').replace(/\b[A-Z]{3,}\b/g, w => w[0] + w.slice(1).toLowerCase());
 }
 
-export function spokenHash(...parts) { // as tools/narrate.py names a chapter's file
+function spokenHash(...parts) {
   return createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 16);
+}
+
+export function narrationFile({ speechModel, encoding }, voice, script) {
+  const source = spokenHash(speechModel, voice.voiceId, script);
+  const chain = [voice.filter, encoding.sourceFilters?.[source]].filter(Boolean).join(',');
+  return `${spokenHash(speechModel, voice.voiceId, chain, encoding.version, script)}.m4a`;
 }
 
 // Ear-level hygiene lint (docs/specs/narration.md, Period scripts): run via `npm run audit:narration -- --lint [ids]`.
@@ -164,7 +170,7 @@ export function checkNarration(dir, raw, war) {
   if (manifest.chapters.length !== raw.events.length) problems.push(`audio/manifest.json lists ${manifest.chapters.length} chapters, the battle has ${raw.events.length}`);
   raw.events.forEach((ev, i) => {
     const line = manifest.chapters[i];
-    const want = `${spokenHash(config.speechModel, voice.voiceId, voice.filter ?? '', config.encoding.version, ev.narration || ev.text)}.m4a`;
+    const want = narrationFile(config, voice, ev.narration || ev.text);
     if (!line) return;
     if (line.file !== want) problems.push(`"${ev.title}": its audio is for an older script, voice or encoding (run tools/narrate.py)`);
     else if (!existsSync(`${dir}/audio/${line.file}`)) problems.push(`"${ev.title}": audio/${line.file} is missing`);
