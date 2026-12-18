@@ -1,6 +1,7 @@
 import { ringOf, cardSpot, leader, STATE_TEXT, MONTHS, normalizeBattle, resumeTime, unitAt, eventAt, easeCam, advance, defaultSpeed, parseTime, mod, clockParts,
   captionPage, paginate, pageTimes, nearest, storyLinks, linkTarget, chapterBox, chapterClock, soundFrame } from './sim.js';
 import { themeFor } from './themes.js';
+import { setupReports } from './reports.js';
 import { watchUpdates } from './updates.js';
 import { WARS, showSplash } from './splash.js';
 import { canvas as newCanvas } from './themes/paint.js';
@@ -47,10 +48,13 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function loadFailed(error) {
   ui.loading.querySelector('p').textContent = 'Could not load Field Glass. Reload to try again.';
+  $('#report-error').hidden = false;
   throw error;
 }
 
+let loadingId;
 async function loadBattle(id) {
+  loadingId = id;
   ui.loading.querySelector('p').textContent = 'Drawing the map…';
   ui.loading.hidden = false;
   const war = list.find(e => e.id === id)?.war, era = ERAS[war];
@@ -65,6 +69,7 @@ async function loadBattle(id) {
   const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('study'));
   document.body.classList.add(`theme-${theme.id}`); // the page wears the sheet's chrome (index.html)
   theme.prepare(ui, b, showRow);
+  ui.srcBtn.before($('#report-open'));
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;
@@ -683,7 +688,7 @@ ui.cardClose.onclick = () => select(null);
 // caption or their buttons. A click on the card keeps it, a unit's name in the story hands it on, and the map has its
 // own rule above: a unit takes the card, the bare map closes it, and a drag or a pinch leaves it. The controls that
 // change only how the same moment is seen keep it too: Settings and its button, and full screen.
-const keepsCard = () => [ui.card, ui.settings, ui.settingsBtn, ui.fullscreenBtn];
+const keepsCard = () => [$('#report'), $('#report-open'), ui.infoBtn, ui.card, ui.settings, ui.settingsBtn, ui.fullscreenBtn];
 addEventListener('pointerdown', e => {
   if (selected && e.isPrimary && e.target !== canvas && !keepsCard().some(el => el.contains(e.target)) && !e.target.closest?.('.unit-link')) select(null);
 }, { capture: true });
@@ -972,6 +977,17 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+
+setupReports(() => {
+  if (!ui.loading.hidden) return { location: 'Loading ' + (loadingId || 'Field Glass'), link: '#' + (loadingId || '') };
+  if (!B) return { location: 'Start screen', link: '#' + (splashWar || '') };
+  setPlaying(false);
+  const ev = shownEvent ?? story();
+  const iso = new Date(Math.floor(t) * 1000).toISOString();
+  const at = clockParts(t).day == null ? iso.slice(11, 19) : iso.slice(0, 19);
+  const location = [B.name, B.dateText ?? B.date, at, ev && `Chapter ${B.events.indexOf(ev) + 1} · ${ev.title}`, selected?.name];
+  return { location: location.filter(Boolean).join(' · '), link: `#${B.id}@${at}` + (selected ? ',select=' + selected.id : '') };
+});
 
 const list = (await fetch('battles/index.json').then(r => r.json()).catch(loadFailed)).sort((a, b) => a.date.localeCompare(b.date));
 const named = () => location.hash.slice(1).split(/[@,]/)[0]; // a battle, a war (#ww2) or nothing (the Revolution)

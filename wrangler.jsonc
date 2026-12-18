@@ -3,6 +3,9 @@
 {
   "name": "fieldglass",
   "compatibility_date": "2026-10-01",
+  "main": "worker.js",
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "REPORT_LIMIT", "namespace_id": "5301", "simple": { "limit": 5, "period": 60 } }],
   "assets": { "directory": "dist" },
   "routes": [{ "pattern": "fieldglass.vause.io", "custom_domain": true }, { "pattern": "fieldglass.vause.io/*", "zone_name": "vause.io" }],
   "observability": {

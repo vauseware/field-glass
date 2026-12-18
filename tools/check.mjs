@@ -1,4 +1,5 @@
 // Self-check for sim.js plus validation of every battle in battles/index.json. Run: npm run check
+import './reports-check.mjs';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

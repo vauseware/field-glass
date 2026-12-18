@@ -115,6 +115,17 @@ view are removed. A `?theme=` in an older link is ignored. An older link that en
 `,immersive` or `,title` opens the battle paused at its start. See
 [ADR-0052](docs/adr/0052-the-flat-sheets-are-the-only-design.md).
 
+## Report a problem
+
+Choose **Report** on the start screen or beside Sources in Chapters. If the battle list or map
+fails to load, choose **Report a problem** on the error screen. Pick a category and describe
+what you noticed. Leave an email address if you want a reply.
+
+Opening the form pauses the replay. The report includes the battle, chapter, selected unit,
+a link to the replay time, and your browser, operating system and window size. On the start
+screen it links to the current war. If sending fails, the form keeps your text for another try.
+Close the form and press Play to continue.
+
 ## The cover and the opening
 
 ![The cover of Cowpens](docs/screenshots/cowpens-cover.jpg)
@@ -198,7 +209,7 @@ its side while the battle plays unless another side is clearly better. While the
 window or under the sidebar, a small arrow at the window's edge points to it.
 
 A click anywhere but the card, a unit or a name in the account closes the card, as do its × and
-Esc. A drag or a pinch of the map does not close it, and nor do Settings or full screen. A click
+Esc. A drag or a pinch of the map does not close it, and nor do opening Chapters, Report, Settings or full screen. A click
 on another unit hands the card on. The card closes when its unit leaves the field. See
 [ADR-0041](docs/adr/0041-the-card-stands-off-its-unit.md).
 
@@ -324,11 +335,16 @@ Lexington Green fades to silence after “hurt” to remove a burst at the end o
 
 ## Deploy
 
-`npm run deploy` copies the page, `credits/`, `app.js`, `updates.js`, `sim.js`, `splash.js`, `themes.js`, the
+`npm run deploy` copies the page, `credits/`, `app.js`, `reports.js`, `updates.js`, `sim.js`, `splash.js`, `themes.js`, the
 sheets in `themes/`, `sound.js`, `music.js`, the sound and music libraries and each battle's `battle.json`,
 `terrain.json` and narration audio into `dist/` (`tools/build.sh`). It uploads `dist/` as the Worker `fieldglass`,
 served at https://fieldglass.vause.io/.
 The vause.io zone redirects only the bare domain and www to vauseware.com.
+
+Before enabling reports, configure [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/)
+for vause.io and verify the destination inbox. Set the Worker secret `REPORT_TO` to that address.
+The Worker sends from reports@vause.io. It accepts up to five reports per minute per IP at each
+Cloudflare location. The local static server cannot send email. The reports journey mocks delivery.
 
 For each change viewers will notice, append a short line to [changes.txt](changes.txt). Name the
 battle or war where it helps. Keep old lines in place so readers who missed several updates see all
@@ -340,7 +356,7 @@ The unbuilt page skips these checks. See [ADR-0049](docs/adr/0049-deploy-notices
 
 ## How it fits together
 
-Static files only. `index.html` is the shell. `app.js` runs the camera, the clock and the panels.
+The replay uses static files. Only problem reports need the Worker. `index.html` is the shell. `app.js` runs the camera, the clock and the panels.
 `themes.js` picks a battle's sheet, and `themes/` holds the five sheets and their paired studies.
 `sim.js` is the timeline logic and has no DOM.
 
