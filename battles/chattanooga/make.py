@@ -86,7 +86,7 @@ for name, p, angle in [
     features.append(dict(name=name, at=p, rot=angle))
 
 fields = [STREAM[1:-1] + list(reversed(PITS[1:-1]))]
-trees = dict(density=0.0005, clear=fields + [plot(KNOB, 95, 130), plot(HQ, 70, 85)])
+trees = dict(density=0.0005, clear=[plot(KNOB, 95, 130), plot(HQ, 70, 85)])
 # Union totals are split by regiments. Southern weights use October returns.
 # Harker's temporary split is geographical. The recalled half is not identified.
 units = {}
@@ -237,7 +237,7 @@ hold("hazen", "16:40", h=85)
 # Keep Bate's rally separate from the unidentified force at the second stand.
 for key, bend, approach, halt in [
     ("wagner", (958, -893), (1530, -965), offset(STAND, 149, 212)),
-    ("harker_l", (934, -1062), (1445, -1120), offset(STAND, -25, 35)),
+    ("harker_l", (934, -1150), (1445, -1120), offset(STAND, -25, 35)),
     ("harker_r", (839, -1266), (1415, -1332), offset(STAND, 101, -201)),
     ("sherman", (612, -1427), (1160, -1200), (1450, -1240)),
 ]:
@@ -255,11 +255,116 @@ for u in units.values():
         assert distance * 0.06 / dt <= 6, (u["id"], a, b, distance * 0.06 / dt)
         assert land((b["x"], b["y"])) and b["t"] <= END
 
-events, sources, outcome = [], [], {}
+events = []
+
+
+def cue(at, t, unit=None, state=None, sound=None, take=None):
+    c = dict(at=at, t=t, unit=unit, state=state, sound=sound, take=take)
+    return {k: v for k, v in c.items() if v is not None}
+
+
+def chapter(t, title, at, view, speed, text, narration, *cues):
+    h, m = divmod(minutes(t), 60)
+    when = f"{h % 12 or 12}:{m:02} p.m."
+    assert int(when.split(":")[0]) == (int(t[:2]) % 12 or 12)
+    assert land(at) and (not events or events[-1]["t"] < t)
+    e = dict(t=t, when=when, title=title, at=at, view=view, speed=speed, text=text, narration=narration)
+    if cues:
+        e["cues"] = list(cues)
+    events.append(e)
+
+
+chapter("13:00", "The line below the ridge", (-315, -160), 4250, 120,
+        "Grant must break the siege of Chattanooga. Two days ago Willich’s Union brigade took Orchard Knob. Now Sheridan waits south of the knob, facing Bragg’s headquarters on Missionary Ridge. Tyler and the upper part of Finley’s brigade move north. Finley leaves 200 Floridians in the pits at the foot.",
+        "To break the siege of Chattanooga, Grant had yet to carry Missionary Ridge. The Federals had carried Orchard Knob two days before. South of the knob Sheridan faced the house where Bragg had his headquarters. Along the crest, Tyler and Finley moved north. Two hundred Floridians remained in the pits below.",
+        cue("Tyler and Finley", "13:16", "tyler", "column"))
+
+chapter("14:00", "Which works?", (-591, -1052), 2700, 120,
+        "Sheridan receives orders to take the lower rifle pits. A second, broken line lies partway up on his right. A third crowns the ridge. How can he hold the first under the guns of the last? Before the signal he sends Ransom to ask how far the division should go.",
+        "Sheridan was to take the lower rifle pits. On his right lay a second line part way up the hill. A third ran along the crest. How was he to hold the first under the guns of the last? He sent Ransom back to learn how far he was to go.")
+
+chapter("15:30", "Rossville Gap", (-713, -1450), 2980, 30,
+        "Cleburne still holds William T. Sherman at Tunnel Hill to the north. South of this map, Hooker has lost hours at Chattanooga Creek. Now Osterhaus reaches Rossville Gap ahead of Holtzclaw. Hooker turns north toward Gibson’s rear.",
+        "Cleburne still held William Sherman at Tunnel Hill. To the south Hooker had lost hours at Chattanooga Creek. But Osterhaus beat Holtzclaw to Rossville Gap. Hooker turned north toward Gibson’s rear.")
+
+chapter("15:40", "Six shots", (-468, -160), 3930, 30,
+        "Granger gives the signal with six shots from Bridges’ battery on Orchard Knob. Wood and Sheridan advance. Beyond the stream Sheridan’s men cross the open fields at the double quick under the ridge guns. Reynolds falls back. The Florida line fires at close range, then the survivors climb.",
+        "Six shots from Orchard Knob gave the signal. Wood and Sheridan went forward together. The guns on the ridge opened. At the little stream Sheridan’s men came clear of the timber and took the open field at the double quick. Reynolds fell back. The Florida men fired at close quarters and made for the hill.",
+        cue("Six shots", "15:40:01", sound="signal gun on Orchard Knob", take="percussion/gun-4.m4a"),
+        cue("guns on the ridge", "15:44", sound="artillery on Missionary Ridge", take="percussion/gun-5.m4a"),
+        cue("open field", "15:48", "wagner", "charge"),
+        cue("Reynolds fell back", "15:51", "reynolds", "retreat"),
+        cue("fired at close quarters", "15:53", "florida", "firing", "Florida volley at the pits", "common/volley-7.m4a"))
+
+chapter("15:55", "A message downhill", (-56, -1063), 1950, 20,
+        "Beatty and Willich press on. Sheridan’s brigades pass the pits and lie down. Ransom’s answer reaches Wagner and half of Harker. The order was for the lower pits. They turn back. F. T. Sherman and the rest of Harker keep climbing on the right.",
+        "Beatty and Willich kept on up the hill. Sheridan’s men had passed the pits and lain down when Ransom brought his answer. The lower works were the ones intended. Wagner turned back, and half of Harker’s brigade with him. On the right, Francis Sherman and the rest of Harker were still going up.",
+        cue("Wagner turned back", "16:00", "wagner", "retreat"),
+        cue("half of Harker’s brigade", "16:01", "harker_l", "retreat"),
+        cue("still going up", "16:04", "harker_r", "charge"))
+
+chapter("16:05", "Up again", (35, -1065), 1900, 45,
+        "Sheridan rides left and sends Wagner up again. Harker’s recalled wing rejoins the advance. Avery brings word that Granger authorizes Sheridan to take the ridge if he can. As the men close under the slope the high guns overshoot them. F. T. Sherman and Harker’s right gain the crest first in Sheridan’s division. Gibson gives way.",
+        "Sheridan rode to his left and sent Wagner up again. Harker’s men joined him. Word came by Avery that Granger would have Sheridan take the ridge if he could. As the men came close under the hill, the guns fired over their heads. On Sheridan’s right Gibson gave way. Sherman and Harker gained the crest.",
+        cue("Wagner up again", "16:07", "wagner", "line"),
+        cue("Harker’s men", "16:08", "harker_l", "line"),
+        cue("guns fired over their heads", "16:18", sound="guns firing over the slope", take="percussion/gun-7.m4a"),
+        cue("Gibson gave way", "16:22", "gibson", "retreat"),
+        cue("gained the crest", "16:24", "harker_r", "firing"))
+
+chapter("16:25", "The guns at the house", (394, -635), 2460, 30,
+        "Harker and F. T. Sherman turn along the crest toward the guns at Thurman’s house, Bragg’s headquarters. Sheridan’s men take the guns. To the north Beatty and Willich are up, and Hazen follows. Fire from both flanks drives Finley and Tyler east. Bragg’s center breaks in pieces.",
+        "Harker and Sherman turned along the crest toward Thurman’s house. Sheridan’s men took the guns there. That was Bragg’s headquarters. Beatty and Willich were up to the north, and Hazen came up in turn. Under fire from both flanks, Finley and Tyler fell back to the east. Bragg’s center was gone.",
+        cue("turned along the crest", "16:27", "harker_r", "charge"),
+        cue("took the guns there", "16:30", "harker_r", "firing", "musketry near headquarters", "common/volley-5.m4a"),
+        cue("Hazen came up", "16:31", "hazen", "firing"),
+        cue("Finley and Tyler fell back", "16:35", "finley", "retreat"))
+
+chapter("16:40", "Moore’s road", (866, -1056), 2630, 45,
+        "Wood holds the crest. Sheridan takes up the pursuit down the far slope, Wagner north of Moore’s road and Harker south, with F. T. Sherman following. Bate rallies men behind the ridge. A mile from headquarters the Confederates make another stand on a bluff.",
+        "Wood held the crest. Sheridan went on down the other side, Wagner to the north of Moore’s road, Harker to the south, and Sherman following. Bate had rallied men behind the ridge. A mile from the house the Confederates made another stand on a bluff.",
+        cue("Wagner to the north", "16:46", "wagner", "column"),
+        cue("Harker to the south", "16:49", "harker_r", "column"),
+        cue("Sherman following", "16:51", "sherman", "column"))
+
+chapter("17:00", "Across the moon", (1728, -1162), 1610, 25,
+        "At dusk Harker sends Opdycke around the right. On the left, Wagner’s 26th Ohio and 15th Indiana turn the bluff. The Confederates leave two guns and wagons. The siege is broken. Chattanooga will supply the march on Atlanta. Sheridan sees two regiments of the very brigade called back on the first hill cross the face of the moon on the next.",
+        "At dusk Harker sent Opdycke round to the right. On the left Wagner’s Twenty-sixth Ohio and Fifteenth Indiana turned the bluff. Two guns and wagons were left behind. The siege was over. Sheridan saw those two regiments, of the very brigade called back on the first hill, pass across the face of the moon on the next.",
+        cue("Opdycke round to the right", "17:05", "harker_r", "charge"),
+        cue("turned the bluff", "17:08", "wagner", "charge"),
+        cue("face of the moon", "17:14", "wagner", "charge"))
+
+
+outcome = dict(
+    result="Union victory. The loss of Missionary Ridge broke the siege of Chattanooga.",
+    losses=[["union", "5,824 in the whole battle. 753 killed, 4,722 wounded, 349 missing."],
+            ["confederate", "6,667 in the whole battle. 361 killed, 2,160 wounded, 4,146 missing."]],
+    note="Even Cleburne had to leave the ridge. Chattanooga became the supply base for the Atlanta campaign.",
+)
+
+sources = [
+    "US War Department, <a href='https://library.heritagesouth.us/dl?files=or-series1-vol31-part2.pdf&path=%2Fpdf%2Fofficial-records-armies' target='_blank'>Official Records, series I, vol. XXXI, part II</a>, pp.81–82, 131–35, 189–92. Granger places the signal at 3.40. Sheridan describes the recall, the capture of the guns and the pursuit.",
+    "<a href='https://www.civilwar.com/battles/934-official-record/series/volume/campaign/knoxville-and-lookout-mountain-part-ii/199999-263-series-i-volume-xxxi-ii-serial-55-knoxville-and-lookout-mountain-part-ii.html' target='_blank'>Same volume p.263</a>, Wood and Willich.",
+    "US War Department, <a href='https://civilwar.com/official-record/916-chickamauga-part-iv/198813-721-series-i-volume-xxx-iv-serial-53-chickamauga-part-iv.html' target='_blank'>Official Records I, XXX, IV, p.721</a>. The 1 October infantry returns give a rough scale for Confederate brigades. Reynolds uses the same average as Hindman’s men. Finley’s lower line follows the Florida account.",
+    "Philip H. Sheridan, <a href='https://www.gutenberg.org/cache/epub/2651/pg2651.html' target='_blank'>Personal Memoirs, vol. I</a>, 1888.",
+    "U. S. Grant, <a href='https://www.gutenberg.org/files/4367/4367-h/4367-h.htm' target='_blank'>Personal Memoirs</a>, 1885–86.",
+    "Andrew N. Morris, <a href='https://history.army.mil/portals/143/Images/Publications/catalog/75-11.pdf#page=43' target='_blank'>The Civil War in the West, 1863</a>, US Army CMH 75-11, pp.43–47. Losses for the whole battle follow the Army breakdown. The park gives 5,815 Union casualties.",
+    "National Park Service, <a href='https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=tn024' target='_blank'>Chattanooga III, TN024</a> and <a href='https://www.nps.gov/chch/learn/historyculture/missionary-ridge.htm' target='_blank'>Missionary Ridge</a>.",
+    "National Park Service, <a href='https://npshistory.com/publications/chch/nr-chickamauga-chattanooga-nmp.pdf' target='_blank'>Chickamauga and Chattanooga NMP, National Register nomination</a>.",
+    "State Library and Archives of Florida, <a href='https://www.floridamemory.com/items/show/295139' target='_blank'>Florida and the Civil War, November 1863</a>.",
+    "Chickamauga and Chattanooga battlefield commission tablets, 1890–1909, via Historical Marker Database. Tablet sites locate sectors. Roads, trenches, vegetation and the paths between positions are reconstructions.",
+    "<a href='https://www.hmdb.org/m.asp?m=43470' target='_blank'>43470 Knob</a>, <a href='https://www.hmdb.org/m.asp?m=44262' target='_blank'>44262 Beatty</a>, <a href='https://www.hmdb.org/m.asp?m=46188' target='_blank'>46188 Willich</a>, <a href='https://www.hmdb.org/m.asp?m=45547' target='_blank'>45547 Hazen</a>, <a href='https://www.hmdb.org/m.asp?m=38770' target='_blank'>38770 Wagner</a>, <a href='https://www.hmdb.org/m.asp?m=38873' target='_blank'>38873 Harker</a>.",
+    "<a href='https://www.hmdb.org/m.asp?m=45998' target='_blank'>45998 Hindman</a>, <a href='https://www.hmdb.org/m.asp?m=45525' target='_blank'>45525 Deas</a>, <a href='https://www.hmdb.org/m.asp?m=106361' target='_blank'>106361 Manigault</a>, <a href='https://www.hmdb.org/m.asp?m=38801' target='_blank'>38801 Breckinridge</a>, <a href='https://www.hmdb.org/m.asp?m=98692' target='_blank'>98692 Tyler</a>, <a href='https://www.hmdb.org/m.asp?m=38773' target='_blank'>38773 Finley</a>, <a href='https://www.hmdb.org/m.asp?m=44554' target='_blank'>44554 Reynolds</a>, <a href='https://www.hmdb.org/m.asp?m=38861' target='_blank'>38861 HQ</a>, <a href='https://www.hmdb.org/m.asp?m=88956' target='_blank'>88956 Gibson</a>.",
+    "The map follows the orders reported by Granger and Sheridan. Grant recalled wider authority to advance. The left half of Harker stands for the half recalled. The reports do not say which half it was.",
+    "Brigade strengths are estimates. Wood’s 5,200 and Sheridan’s 6,000 are divided by regimental count. Signs follow leading elements. The campaign returns cannot date individual losses to this ascent.",
+    "Movement times between orders are approximate. The breach spreads over the crest. The second stand follows Sheridan’s report of a mile from headquarters, against a mile and a half in his memoir. Its defenders are uncertain.",
+    "USGS 3DEP elevations at 10 metres. Local mean time. Sunrise and sunset use the NOAA solar equations for a flat horizon.",
+]
+
 battle = dict(
     id="chattanooga", name="Battle of Chattanooga", date="1863-11-25", dateText="25 November 1863",
     place="Missionary Ridge, Tennessee", origin=dict(lat=LAT, lon=LON), extent=HALF * 2,
-    start=START, end=END, sunrise="06:44", sunset="16:51", speed=30, lapse=150, menPerDot=20,
+    start=START, end=END, sunrise="06:44", sunset="16:51", speed=30, lapse=60, menPerDot=20,
     terrainExaggeration=2, contourInterval=10, fields=fields, trees=trees,
     sides=dict(union=dict(name="Union (Thomas, Granger)", color="#2c4f96", light="#6f8fca", dark="#16294f"),
                confederate=dict(name="Confederate (Bragg)", color="#b23a2e", light="#d77a6c", dark="#5c1a14")),
