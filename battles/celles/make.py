@@ -96,8 +96,8 @@ features = [dict(type="water", poly=p) for p in WATER] + [dict(type="road", pts=
 features += [dict(name="Meuse (about here)", at=(-11700, 6000), rot=-72),
              dict(name="Lesse (about here)", at=(-5960, -3850), rot=12)]
 # Put the church and village on the same label. The note gives only a village point.
-OFFSET = {"Dinant": (-350, 360), "Foy-Notre-Dame": (-350, 240), "Celles": (0, -230),
-          "Ciney": (0, 240), "Bois de Geauvelant": (0, 270), "Boisselles": (0, -260),
+OFFSET = {"Dinant": (120, 820), "Foy-Notre-Dame": (-530, -460), "Celles": (0, -230),
+          "Ciney": (0, 660), "Bois de Geauvelant": (0, 270), "Boisselles": (0, -260),
           "Rochefort": (-200, -330), "Grande Trissogne": (230, -240)}
 for name, p in P.items():
     label = "Celles church" if name == "Celles" else name
@@ -122,7 +122,7 @@ def date(t):
     return "1944-12-" + t
 
 
-START, END = date("24 09:00"), date("27 16:45")
+START, END = date("24 09:00"), date("27 16:20")
 T0 = dt.datetime(1944, 12, 24)
 
 
@@ -150,7 +150,7 @@ OOB = [
     ("fp", "german", "Foy Panthers", "Four Panthers near Foy. Three appear in photographs.", "Under von Böhm", "armor", 4, {}),
     ("bp", "german", "Boisselles tanks", "Three Panthers near Boisselles", "", "armor", 3, {}),
     ("k", "german", "Cochenhausen", "304th Panzergrenadier Regiment. The sign represents one battalion at estimated strength.", "Maj. von Cochenhausen", "infantry", 600, {}),
-    ("p", "german", "Pocket tanks", "Cochenhausen’s tanks. Two companies at nominal strength. Running total unknown.", "Under von Cochenhausen", "armor", 32, {}),
+    ("p", "german", "Pocket tanks", "Cochenhausen’s tanks. Two companies at nominal strength. The number still running is unknown.", "Under von Cochenhausen", "armor", 32, {}),
     ("kg", "german", "SP guns", "Stranded artillery. One element with sixteen self-propelled guns on paper. Strength estimated.", "", "artillery", 250, dict(guns=16)),
     ("l", "german", "Lauchert", "2nd Panzer relief column with armored infantry, light artillery, engineers and flak. Tank count estimated at one company, possibly two.", "Lauchert", "armor", 14, {}),
     ("pl", "german", "Panzer Lehr", "Patrol probing from Custinne. Size unknown, tank count estimated.", "Bayerlein", "armor", 5, {}),
@@ -202,11 +202,16 @@ def go(uid, start, end, *path, arrive="line", moving="column"):
     legs = walk(date(start), points, moving, kmh)
     assert (legs[0]["x"], legs[0]["y"]) == last(uid) and legs[-1]["t"] == date(end)
     legs[-1]["state"] = arrive
+    # Hold the old heading until the last minute. A slow turn would count as
+    # movement throughout a night at rest.
+    if sec(date(start)) - sec(KEYS[uid][-1]["t"]) > 60:
+        x, y = last(uid)
+        KEYS[uid].append(dict(t=fmt(sec(date(start)) - 60), x=x, y=y))
     KEYS[uid].extend(legs)
 
 
-def strike(start, end, target, radius):
-    features.append(dict(type="airstrike", at=target, spread=radius, h=90,
+def strike(start, end, target, radius, name):
+    features.append(dict(type="airstrike", name=name, at=target, spread=radius, h=90,
                          **{"from": date(start), "until": date(end)}))
 
 
@@ -244,7 +249,7 @@ stand("g", "25 12:30", "line")
 stand("foy", "25 12:05", "firing")
 go("r", "25 12:10", "25 12:20", FOY, arrive="firing", moving="charge")
 stand("north", "25 12:22", "firing")
-strike("25 12:35", "25 13:00", last("fp"), 345)
+strike("25 12:35", "25 13:00", last("fp"), 345, "Panthers near Foy")
 stand("fp", "25 13:35", "hidden")
 stand("foy", "25 14:00", "surrender")
 stand("north", "25 14:05", "line")
@@ -269,14 +274,14 @@ for departure, contact, turn, back in [
 ]:
     go("pl", departure, contact, (-2360, -1430))
     if departure.startswith("25"):
-        strike(contact, turn, last("pl"), 340)
+        strike(contact, turn, last("pl"), 340, "Panzer Lehr patrol near Custinne")
     go("pl", turn, back, CUS, moving="retreat", arrive="hidden")
 
 # Relief from Rochefort. Only the sequence is known. Hold at Ciergnon until dawn.
 go("l", "25 22:00", "26 00:00", FAM)
 go("l", "26 00:05", "26 02:30", (4350, -6900), CIE)
 go("l", "26 08:38", "26 10:00", (520, -4660), GRA, PET)
-strike("26 10:05", "26 10:35", PET, 420)
+strike("26 10:05", "26 10:35", PET, 420, "Lauchert’s relief column")
 stand("g", "26 08:55", "firing")
 stand("g", "26 09:00", "line")
 stand("g", "26 10:01", "firing")
@@ -300,14 +305,15 @@ stand("k", "26 16:00", "line")
 # Renewed sweep [C, D]. No recorded route or hour for the escape. Cross out the
 # equipment in place and remove the dispersed infantry rather than move a formed unit east.
 go("ai", "27 09:00", "27 11:45", (-3590, 1080), (-3100, 1320))
-go("ai", "27 12:15", "27 14:45", (-2540, 1270), moving="skirmish")
-go("a", "27 12:35", "27 15:10", (-2890, 1570))
+go("ai", "27 12:15", "27 14:55", (-2540, 1270), moving="skirmish")
+go("a", "27 12:35", "27 15:25", (-2890, 1570))
 go("bi", "27 09:00", "27 11:30", (-2090, 310))
-go("bi", "27 12:00", "27 14:40", (-1820, 720), moving="skirmish")
+go("bi", "27 12:00", "27 14:50", (-1820, 720), moving="skirmish")
 go("b", "27 12:25", "27 14:56", (-1670, 260))
-stand("k", "27 15:45", "hidden")
-stand("p", "27 16:00", "surrender")
-stand("kg", "27 16:00", "surrender")
+go("bi", "27 15:55", "27 16:15", (-2120, 1070), moving="skirmish")
+stand("k", "27 16:12", "hidden")
+stand("p", "27 16:15", "surrender")
+stand("kg", "27 16:15", "surrender")
 
 # Checks
 assert set(KEYS) == {row[0] for row in OOB}
@@ -328,14 +334,132 @@ for f in features:
     if "at" in f:
         assert land(f["at"]), f
 
+# Chapter starts follow the note's Story. Reports fix the action within them.
+CHAPTERS = [
+    ("24 09:00", "The crossings at Dinant", (-3660, 3320), 16000, 300, None,
+     "Christmas Eve. Men of the German 2nd Panzer Division lie stranded around Foy-Notre-Dame and Celles. Beyond them are the Meuse crossings at Dinant. General White’s Combat Command B of the American 2nd Armored Division stands at Ciney on the German flank. Can White block the roads before German help gets through and the drive for the crossings resumes?"),
+    ("24 14:30", "The wrong towns", (-4100, 4500), 14000, 600, "about 2:30 PM",
+     "By midafternoon Harmon is seeking authority to strike. Palmer has picked the wrong towns on his map. The telephone order is misunderstood and Combat Command B stays at Ciney. From Dinant, Brown sends British armor toward Sorinnes. The British exchange fire during the day."),
+    ("24 21:00", "The order comes through", (600, 5410), 6900, 1800, None,
+     "Harmon gets permission to attack. Connelly credits him with the remark “The bastards are in the bag.” The hour of the remark is unknown. The plan reaches the 67th Armored Regiment about 21:00. Before daylight Task Force A assembles near Achêne and Task Force B near Leignon. The 82nd screens the right."),
+    ("25 08:00", "Two columns", (-3120, 2700), 13200, 300, None,
+     "Christmas morning. White launches Combat Command B at 08:00 in Cole’s account. The 67th report appears to give 08:30 for the movement of both task forces. Task Force A advances on the right through Liroux and the Bois de Geauvelant. Task Force B moves from Leignon toward Conjoux. At 08:20 Brown’s two British columns advance on Foy and Boisselles."),
+    ("25 10:30", "Out of the wood", (-2150, 1450), 6100, 300, "about 10:30 AM",
+     "Task Force A comes out of the Bois de Geauvelant under fire near a farm east of Foy. It loses three half-tracks at the wood. On White’s left Task Force B fights through Conjoux. At Custinne, a Panzer Lehr patrol probes toward the American advance. Aircraft strike the patrol and it turns back."),
+    ("25 12:00", "An assault gun at Foy", (-5260, 1550), 2200, 600, None,
+     "At noon White’s guns fire on seven tanks north of Celles. At Foy, Böhm’s men open fire on the 82nd. Sgt. Rogers charges with his assault gun. British tanks and aircraft engage the four Foy Panthers. Task Force A fights three more at Boisselles with British support. Some of Böhm’s men have escaped east. The remnant surrenders, with 148 prisoners reported."),
+    ("25 15:00", "The roads close", (-3390, -160), 5300, 300, None,
+     "By 17:00 White’s Combat Command B holds the approaches to Celles. Task Force A blocks the roads west and southwest. Task Force B holds a ridge about 1,300 yards southeast of the village. Another Panzer Lehr probe turns back under air attack. Cochenhausen’s main body is still in the woods northeast of Celles."),
+    ("25 18:00", "Christmas night", (3330, -3100), 17200, 1800, None,
+     "About 18:00 the lead tanks of Combat Command B enter Celles. Civilians have gathered in the church. Command arrangements change that evening. The infantry holds the roadblocks. That night Lauchert starts the relief column up the road from Rochefort through the Bois de Famenne to Ciergnon. The hours and stops on the march are inferred."),
+    ("26 09:00", "Back into the woods", (-2460, 420), 4650, 120, None,
+     "White’s guns open at 08:55. At 09:00 the men of Combat Command B turn back to clear the woods they passed on Christmas Day. The 1st Battalion, 41st Armored Infantry, goes into the eastern woods with the tanks of the 1st Battalion, 67th Armored, behind. The other column screens the west."),
+    ("26 10:00", "Relief stops short", (-2210, -800), 3700, 300, None,
+     "Lauchert advances from Ciergnon by Grande and Petite Trissogne. Artillery and air attack stop the relief column short of Cochenhausen. Panzer Lehr tries again by Custinne. The identity of British tanks reported on the ridge is uncertain."),
+    ("26 12:00", "Along the southern edge", (-2280, 350), 4350, 1800, None,
+     "The first advance stalls. At noon the armored infantry turns west along the southern edge of the woods. A platoon clears a separate patch and takes two Panthers and twelve prisoners. The Americans clear firing positions to the north. Lauchert falls back on Rochefort. Panzer Lehr retires by night. The 67th report ends with orders to clear more woods. After a night on the cordon, White’s infantry closes in again on the 27th."),
+    ("27 16:00", "On foot", (-2370, 1000), 3200, 60, None,
+     "The hour of the break-up is unknown. Between Celles and Conjoux, White’s Combat Command B finds abandoned guns, tanks and transport. Nearly 600 men get through with Cochenhausen. Parties reach Rochefort on foot. The roads have stayed shut. The vehicles meant to cross the Meuse are still in the woods."),
+]
+
+def cue(at, time, unit, state, sound=None, take=None):
+    c = dict(at=at, t=date(time), unit=unit, state=state)
+    if sound:
+        c.update(sound=sound, take=f"ww2/{take}.m4a")
+    return c
+
+
+# Newsreel copy and cues, in the same order as the reference chapters.
+LINES = [
+    ("Christmas Eve. At Celles, German armor lies stranded short of the Meuse. At Ciney, General White has Combat Command B on the German flank. Can he cut the roads before help gets through and the drive on Dinant resumes?", []),
+    ("Ciney, midafternoon. Harmon asks leave to strike. But Palmer has the wrong towns on his map. The telephone order is misunderstood. Combat Command B stays put. From Dinant, Brown sends British tanks toward Sorinnes. They exchange fire.",
+     [cue("sends British tanks", "24 14:35", "north", "column"),
+      cue("exchange fire", "24 15:45", "north", "firing", "fire on the Sorinnes approach", "gun-20")]),
+    ("Nine that night. The attack order reaches the regiment. Before daylight Task Force A assembles at Achêne. Task Force B takes position near Leignon. Out on the right are the scouts.",
+     [cue("assembles at Achêne", "25 07:24", "a", "line"), cue("near Leignon", "25 07:45", "bi", "line")]),
+    ("Eight o’clock, Christmas morning. White launches Combat Command B. British tanks head for Foy and Boisselles. Down the right comes Task Force A, through Liroux and into the wood. On the left, Task Force B heads for Conjoux.",
+     [cue("British tanks head", "25 08:20", "south", "column"),
+      cue("Down the right", "25 08:30", "a", "column", "tanks moving out of Achêne", "engine-2"),
+      cue("heads for Conjoux", "25 09:40", "b", "column")]),
+    ("East of Foy, Task Force A comes out of the wood under fire near the farm. Three half-tracks are lost. On White’s left, Task Force B fights through Conjoux. Aircraft strike a patrol from Panzer Lehr.",
+     [cue("comes out of the wood", "25 10:30", "a", "firing"),
+      cue("fire near the farm", "25 10:31", "fp", "firing", "tank fire near the farm", "gun-18"),
+      cue("fights through Conjoux", "25 10:45", "b", "firing", "the fight at Conjoux", "mg-5"),
+      cue("Aircraft strike", "25 11:50", "pl", "line")]),
+    ("Noon at Foy. Böhm’s men open fire on the American scouts. Sergeant Rogers charges with his assault gun. British tanks and aircraft take on four Panthers. Some of Böhm’s men are away to the east. The rest surrender.",
+     [cue("open fire", "25 12:05", "foy", "firing", "fire on the American reconnaissance detachment", "mg-6"),
+      cue("charges", "25 12:10", "r", "charge"),
+      cue("British tanks", "25 12:22", "north", "firing", "British tank guns at Foy", "gun-21"),
+      cue("four Panthers", "25 12:35", "fp", "firing"), cue("surrender", "25 14:00", "foy", "surrender")]),
+    ("Celles, Christmas afternoon. Task Force A cuts the roads to the west and southwest. Task Force B holds the ridge southeast of town. White has both approaches. But Cochenhausen’s men still hold the woods.",
+     [cue("cuts the roads", "25 15:25", "a", "line"), cue("holds the ridge", "25 15:25", "b", "line"),
+      cue("both approaches", "25 16:25", "bi", "line")]),
+    ("Six o’clock. The lead tanks of Combat Command B enter Celles. The civilians are gathered in the church. Out on the roads the infantry stands guard. And now, from Rochefort, Lauchert starts a relief column toward Ciergnon.",
+     [cue("enter Celles", "25 18:00", "a", "line"),
+      cue("starts a relief column", "25 22:00", "l", "column", "the relief column leaving Rochefort", "engine-6"),
+      cue("toward Ciergnon", "26 00:05", "l", "column")]),
+    ("Five minutes before nine, White’s guns open up. At nine, Combat Command B goes back into the woods it passed on Christmas Day. The infantry leads in the east. The tanks follow.",
+     [cue("The infantry leads", "26 09:07", "bi", "column"),
+      cue("tanks follow", "26 09:23", "b", "column")]),
+    ("Ten o’clock. Lauchert is up from Ciergnon. Artillery and air attack stop the column short of Cochenhausen. Panzer Lehr tries again by Custinne.",
+     [cue("up from Ciergnon", "26 10:00", "l", "line"),
+      dict(at="Artillery", t=date("26 10:01"), sound="artillery on the relief column", take="ww2/gun-4.m4a"),
+      cue("tries again", "26 10:30", "pl", "column")]),
+    ("Noon. The first push stalls. White’s infantry turns west along the southern edge of the woods. Lauchert pulls back to Rochefort. The woods still have to be cleared. Next morning the infantry closes in again.",
+     [cue("turns west", "26 12:00", "bi", "skirmish"), cue("pulls back", "26 13:00", "l", "retreat"),
+      cue("closes in again", "27 09:00", "ai", "column")]),
+    ("In the woods, White’s Combat Command B finds the guns. Nearly six hundred men get through with Cochenhausen. Parties reach Rochefort on foot. The vehicles meant to cross the Meuse stay in the woods.",
+     [cue("finds the guns", "27 16:05", "bi", "skirmish")]),
+]
+
+assert len(CHAPTERS) == len(LINES)
 events = []
-sources = [T["source"]]
-outcome = {}
+for (time, title, at, view, speed, when, text), (script, cues) in zip(CHAPTERS, LINES):
+    t = date(time)
+    minute = sec(t) % 3600
+    if when:
+        assert int(re.search(r"\d+", when)[0]) == (sec(t) // 3600 % 12 or 12), (t, when)
+    else:
+        assert min(minute, 3600 - minute) <= 900, (t, title)
+    event = dict(t=t, title=title, text=text, narration=script, at=at, view=view, speed=speed)
+    if cues:
+        event["cues"] = cues
+    if when:
+        event["when"] = when
+    events.append(event)
+
+outcome = dict(
+    result="Allied victory. The road stays shut and the German drive on the Dinant crossings ends at Celles.",
+    losses=[
+        ["american", "For the wider 2nd Armored action including Combat Command A, Connelly gives 43 dead, 201 wounded and 28 tanks lost, 26 repaired. Cole counts 5 light and 22 medium tanks lost. No separate personnel return for Combat Command B was found."],
+        ["british", "One tank lost on the Boisselles approach. Another was reportedly hit by American fire. The cause and total need the regimental diary. Personnel losses are unknown."],
+        ["german", "Cole gives 1,213 prisoners in the wider operation, with 82 tanks, 83 guns and 441 vehicles captured or destroyed. His local counts include 148 prisoners at Foy and about 200 each around Celles and in the final sweep. He estimates about 150 killed in a sweep. The local counts cannot be added to the wider figures."],
+    ],
+    note="Connelly reports over 550 German dead and 1,200 captured in the wider fighting. He counts 82 tanks and almost 500 vehicles destroyed. Cole groups captures with destruction. No complete German roll was found.",
+)
+
+
+def link(url, text):
+    return f"<a href='{url}' target='_blank'>{text}</a>"
+
+
+sources = [
+    "Hugh M. Cole, " + link("https://en.wikisource.org/wiki/The_Ardennes%3A_Battle_of_the_Bulge/Chapter_XXII", "The Ardennes, Battle of the Bulge") + " (US Army, 1965), ch. XXII, The Celles Pocket and The Fight at Humain. The two arms of the attack, Foy, the relief column, two days clearing the woods and the losses.",
+    "67th Armored Regiment, after-action report excerpts for " + link("https://mikesresearch.com/wp-content/uploads/2018/12/CELLES-8.jpg", "25 December") + " and " + link("https://mikesresearch.com/wp-content/uploads/2018/12/CELLES-9.jpg", "26 December") + " 1944. The first scan is worn. The separation of the 08:00 command launch from the apparent 08:30 task force start is inferred. The eastern assembly follows Cole’s Leignon.",
+    "Donald B. Connelly, " + link("https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/battles.pdf#page=100", "Harmon and Collins at the Bulge") + ", Studies in Battle Command, ch. XVII, US Army Combat Studies Institute. Harmon’s reported remark, the result and the wider losses.",
+    "Peter Caddick-Adams, " + link("https://erenow.org/ww/snow-steel-battle-of-the-bulge-1944-45/33.php", "Snow &amp; Steel, Head for the Meuse!") + ". British screening and the German reconnaissance force.",
+    "Mike’s Research, " + link("https://mikesresearch.com/2018/12/29/celles-1944/", "Celles 1944") + " (2018). British columns, formation lists and photographs of the farm. The local Panther contacts are separate signs for clarity. Do not add them to the estimated tanks with Cochenhausen.",
+    "William E. Dressler et al., " + link("https://www.scribd.com/document/106318826/Armor-Under-Adverse-Conditions-The-2nd-and-3rd-Armored-Divisions-in-the-Ardennes-Campaign-December-16-1944-to-January-16-1945-Ardennes-Alsace-Camp", "Armor Under Adverse Conditions") + " (Armor School, 1949), text around Fig. 9. American task forces and roadblocks.",
+    link("https://warfarehistorynetwork.com/wp-content/uploads/2022/05/WWII-History-August-2019.pdf#page=66", "WWII History, August 2019, p. 66") + ". Normandy organization gives a scale for American battalions. Strengths on the cards are estimates unless identified as counts. No December returns establish those estimates.",
+    link("https://download.geonames.org/export/dump/BE.zip", "GeoNames, Belgium") + " (" + link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + "). Positions converted to local metres. Allow about 250 m for villages and 1,200 m for woods. Roads join reported points. Field and wood edges are illustrative. The rivers follow the low ground in the modern surface model.",
+    T["source"] + ". The grid spacing is 31.211 m. Sunrise and sunset use the NOAA solar formula at the map centre for Christmas Day, local time (UTC+1).",
+    "The opening positions, intermediate routes, air attack circles and times between reports are reconstructed. The hour of the final break-up is unknown. Crossed signs in the woods mark equipment left behind. The infantry sign disappears as men escape in small parties. The separate fighting at Humain and the front at Marche lie outside this account.",
+]
 
 battle = dict(
     id="celles", name="Battle of Celles", date="1944-12-24", dateText="24–27 December 1944",
     place="Celles, Belgium", origin=T["origin"], extent=2 * HALF, start=START, end=END,
-    sunrise="08:38", sunset="16:41", speed=600, lapse=7200, menPerDot=10, water=0,
+    sunrise="08:38", sunset="16:41", speed=600, lapse=1200, menPerDot=10, water=0,
     contourInterval=20, trees=dict(density=0.0005, clear=CLEAR), fields=FIELDS,
     sides=dict(american=dict(name="Americans (2nd Armored Division, Combat Command B)", color="#24528a", light="#5676ba", dark="#123462"),
                british=dict(name="British (29th Armoured Brigade)", color="#527243", light="#708150", dark="#334720"),

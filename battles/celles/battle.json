@@ -10,11 +10,11 @@
  },
  "extent": 25000,
  "start": "1944-12-24 09:00",
- "end": "1944-12-27 16:45",
+ "end": "1944-12-27 16:20",
  "sunrise": "08:38",
  "sunset": "16:41",
  "speed": 600,
- "lapse": 7200,
+ "lapse": 1200,
  "menPerDot": 10,
  "water": 0,
  "contourInterval": 20,
@@ -1282,8 +1282,8 @@
   {
    "name": "Dinant (about here)",
    "at": [
-    -11270,
-    3485
+    -10800,
+    3945
    ]
   },
   {
@@ -1296,8 +1296,8 @@
   {
    "name": "Foy-Notre-Dame (about here)",
    "at": [
-    -5701,
-    2150
+    -5881,
+    1450
    ]
   },
   {
@@ -1318,7 +1318,7 @@
    "name": "Ciney (about here)",
    "at": [
     2503,
-    7419
+    7839
    ]
   },
   {
@@ -1407,6 +1407,7 @@
   },
   {
    "type": "airstrike",
+   "name": "Panthers near Foy",
    "at": [
     -4851,
     2100
@@ -1418,6 +1419,7 @@
   },
   {
    "type": "airstrike",
+   "name": "Panzer Lehr patrol near Custinne",
    "at": [
     -2360,
     -1430
@@ -1429,6 +1431,7 @@
   },
   {
    "type": "airstrike",
+   "name": "Panzer Lehr patrol near Custinne",
    "at": [
     -2360,
     -1430
@@ -1440,6 +1443,7 @@
   },
   {
    "type": "airstrike",
+   "name": "Lauchert\u2019s relief column",
    "at": [
     -1787,
     -40
@@ -1468,6 +1472,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 05:49",
+     "x": 1913,
+     "y": 6729
+    },
+    {
      "t": "1944-12-25 05:50",
      "x": 1913,
      "y": 6729,
@@ -1486,6 +1495,11 @@
      "y": 4120,
      "h": 227,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:29",
+     "x": -1396,
+     "y": 4120
     },
     {
      "t": "1944-12-25 08:30",
@@ -1514,6 +1528,11 @@
      "state": "firing"
     },
     {
+     "t": "1944-12-25 12:07",
+     "x": -4221,
+     "y": 1900
+    },
+    {
      "t": "1944-12-25 12:08",
      "x": -4221,
      "y": 1900,
@@ -1526,6 +1545,11 @@
      "y": 1127,
      "h": 224,
      "state": "firing"
+    },
+    {
+     "t": "1944-12-25 14:17",
+     "x": -4961,
+     "y": 1127
     },
     {
      "t": "1944-12-25 14:18",
@@ -1542,6 +1566,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 17:39",
+     "x": -4950,
+     "y": 91
+    },
+    {
      "t": "1944-12-25 17:40",
      "x": -4950,
      "y": 91,
@@ -1556,6 +1585,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-26 08:59",
+     "x": -4160,
+     "y": 51
+    },
+    {
      "t": "1944-12-26 09:00",
      "x": -4160,
      "y": 51,
@@ -1568,6 +1602,11 @@
      "y": 821,
      "h": 356,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 12:19",
+     "x": -4220,
+     "y": 821
     },
     {
      "t": "1944-12-26 12:20",
@@ -1596,6 +1635,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-27 12:34",
+     "x": -3140,
+     "y": 1690
+    },
+    {
      "t": "1944-12-27 12:35",
      "x": -3140,
      "y": 1690,
@@ -1603,7 +1647,7 @@
      "state": "column"
     },
     {
-     "t": "1944-12-27 15:10",
+     "t": "1944-12-27 15:25",
      "x": -2890,
      "y": 1570,
      "h": 116,
@@ -1628,6 +1672,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 05:59",
+     "x": 1743,
+     "y": 7399
+    },
+    {
      "t": "1944-12-25 06:00",
      "x": 1743,
      "y": 7399,
@@ -1646,6 +1695,11 @@
      "y": 4460,
      "h": 225,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:35",
+     "x": -916,
+     "y": 4460
     },
     {
      "t": "1944-12-25 08:36",
@@ -1674,6 +1728,11 @@
      "state": "firing"
     },
     {
+     "t": "1944-12-25 12:14",
+     "x": -3741,
+     "y": 1950
+    },
+    {
      "t": "1944-12-25 12:15",
      "x": -3741,
      "y": 1950,
@@ -1686,6 +1745,11 @@
      "y": 1127,
      "h": 222,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 14:19",
+     "x": -4471,
+     "y": 1127
     },
     {
      "t": "1944-12-25 14:20",
@@ -1708,6 +1772,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-26 09:04",
+     "x": -4670,
+     "y": -499
+    },
+    {
      "t": "1944-12-26 09:05",
      "x": -4670,
      "y": -499,
@@ -1726,6 +1795,11 @@
      "y": 450,
      "h": 55,
      "state": "line"
+    },
+    {
+     "t": "1944-12-27 08:59",
+     "x": -4440,
+     "y": 450
     },
     {
      "t": "1944-12-27 09:00",
@@ -1748,6 +1822,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-27 12:14",
+     "x": -3100,
+     "y": 1320
+    },
+    {
      "t": "1944-12-27 12:15",
      "x": -3100,
      "y": 1320,
@@ -1755,7 +1834,7 @@
      "state": "skirmish"
     },
     {
-     "t": "1944-12-27 14:45",
+     "t": "1944-12-27 14:55",
      "x": -2540,
      "y": 1270,
      "h": 95,
@@ -1780,6 +1859,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 05:54",
+     "x": 3133,
+     "y": 6799
+    },
+    {
      "t": "1944-12-25 05:55",
      "x": 3133,
      "y": 6799,
@@ -1792,6 +1876,11 @@
      "y": 4298,
      "h": 178,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:29",
+     "x": 3237,
+     "y": 4298
     },
     {
      "t": "1944-12-25 08:30",
@@ -1820,6 +1909,11 @@
      "state": "firing"
     },
     {
+     "t": "1944-12-25 12:04",
+     "x": -469,
+     "y": 1004
+    },
+    {
      "t": "1944-12-25 12:05",
      "x": -469,
      "y": 1004,
@@ -1846,6 +1940,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 17:44",
+     "x": -3320,
+     "y": -790
+    },
+    {
      "t": "1944-12-25 17:45",
      "x": -3320,
      "y": -790,
@@ -1858,6 +1957,11 @@
      "y": -179,
      "h": 325,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 09:04",
+     "x": -3740,
+     "y": -179
     },
     {
      "t": "1944-12-26 09:05",
@@ -1886,6 +1990,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-26 12:09",
+     "x": -1340,
+     "y": 210
+    },
+    {
      "t": "1944-12-26 12:10",
      "x": -1340,
      "y": 210,
@@ -1904,6 +2013,11 @@
      "y": -130,
      "h": 271,
      "state": "line"
+    },
+    {
+     "t": "1944-12-27 12:24",
+     "x": -2300,
+     "y": -130
     },
     {
      "t": "1944-12-27 12:25",
@@ -1938,6 +2052,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 06:09",
+     "x": 3333,
+     "y": 7479
+    },
+    {
      "t": "1944-12-25 06:10",
      "x": 3333,
      "y": 7479,
@@ -1950,6 +2069,11 @@
      "y": 4863,
      "h": 177,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:35",
+     "x": 3457,
+     "y": 4863
     },
     {
      "t": "1944-12-25 08:36",
@@ -1978,6 +2102,11 @@
      "state": "firing"
     },
     {
+     "t": "1944-12-25 12:13",
+     "x": -159,
+     "y": 1284
+    },
+    {
      "t": "1944-12-25 12:14",
      "x": -159,
      "y": 1284,
@@ -2004,6 +2133,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-26 08:59",
+     "x": -2950,
+     "y": -630
+    },
+    {
      "t": "1944-12-26 09:00",
      "x": -2950,
      "y": -630,
@@ -2022,6 +2156,11 @@
      "y": 570,
      "h": 40,
      "state": "firing"
+    },
+    {
+     "t": "1944-12-26 11:59",
+     "x": -1450,
+     "y": 570
     },
     {
      "t": "1944-12-26 12:00",
@@ -2050,6 +2189,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-27 08:59",
+     "x": -2560,
+     "y": 200
+    },
+    {
      "t": "1944-12-27 09:00",
      "x": -2560,
      "y": 200,
@@ -2064,6 +2208,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-27 11:59",
+     "x": -2090,
+     "y": 310
+    },
+    {
      "t": "1944-12-27 12:00",
      "x": -2090,
      "y": 310,
@@ -2071,10 +2220,29 @@
      "state": "skirmish"
     },
     {
-     "t": "1944-12-27 14:40",
+     "t": "1944-12-27 14:50",
      "x": -1820,
      "y": 720,
      "h": 33,
+     "state": "line"
+    },
+    {
+     "t": "1944-12-27 15:54",
+     "x": -1820,
+     "y": 720
+    },
+    {
+     "t": "1944-12-27 15:55",
+     "x": -1820,
+     "y": 720,
+     "h": 319,
+     "state": "skirmish"
+    },
+    {
+     "t": "1944-12-27 16:15",
+     "x": -2120,
+     "y": 1070,
+     "h": 319,
      "state": "line"
     }
    ]
@@ -2094,6 +2262,11 @@
      "y": 6929,
      "h": 240,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 05:44",
+     "x": 1133,
+     "y": 6929
     },
     {
      "t": "1944-12-25 05:45",
@@ -2116,6 +2289,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-25 08:24",
+     "x": -2316,
+     "y": 4210
+    },
+    {
      "t": "1944-12-25 08:25",
      "x": -2316,
      "y": 4210,
@@ -2134,6 +2312,11 @@
      "y": 2520,
      "h": 241,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 12:09",
+     "x": -5221,
+     "y": 2520
     },
     {
      "t": "1944-12-25 12:10",
@@ -2229,6 +2412,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-24 14:34",
+     "x": -10450,
+     "y": 3455
+    },
+    {
      "t": "1944-12-24 14:35",
      "x": -10450,
      "y": 3455,
@@ -2253,6 +2441,11 @@
      "x": -5962,
      "y": 3252,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:19",
+     "x": -5962,
+     "y": 3252
     },
     {
      "t": "1944-12-25 08:20",
@@ -2297,6 +2490,11 @@
      "y": 2655,
      "h": 110,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 08:19",
+     "x": -10410,
+     "y": 2655
     },
     {
      "t": "1944-12-25 08:20",
@@ -2463,7 +2661,7 @@
      "state": "line"
     },
     {
-     "t": "1944-12-27 15:45",
+     "t": "1944-12-27 16:12",
      "x": -2380,
      "y": 900,
      "state": "hidden"
@@ -2474,7 +2672,7 @@
    "id": "p",
    "side": "german",
    "short": "Pocket tanks",
-   "name": "Cochenhausen\u2019s tanks. Two companies at nominal strength. Running total unknown.",
+   "name": "Cochenhausen\u2019s tanks. Two companies at nominal strength. The number still running is unknown.",
    "commander": "Under von Cochenhausen",
    "type": "armor",
    "strength": 32,
@@ -2487,7 +2685,7 @@
      "state": "line"
     },
     {
-     "t": "1944-12-27 16:00",
+     "t": "1944-12-27 16:15",
      "x": -2880,
      "y": 580,
      "state": "surrender"
@@ -2511,7 +2709,7 @@
      "state": "line"
     },
     {
-     "t": "1944-12-27 16:00",
+     "t": "1944-12-27 16:15",
      "x": -1740,
      "y": 1430,
      "state": "surrender"
@@ -2536,6 +2734,11 @@
      "state": "hidden"
     },
     {
+     "t": "1944-12-25 21:59",
+     "x": 11152,
+     "y": -7447
+    },
+    {
      "t": "1944-12-25 22:00",
      "x": 11152,
      "y": -7447,
@@ -2548,6 +2751,11 @@
      "y": -7217,
      "h": 273,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 00:04",
+     "x": 7244,
+     "y": -7217
     },
     {
      "t": "1944-12-26 00:05",
@@ -2568,6 +2776,11 @@
      "y": -6933,
      "h": 269,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 08:37",
+     "x": 1824,
+     "y": -6933
     },
     {
      "t": "1944-12-26 08:38",
@@ -2596,6 +2809,11 @@
      "state": "line"
     },
     {
+     "t": "1944-12-26 12:59",
+     "x": -1787,
+     "y": -40
+    },
+    {
      "t": "1944-12-26 13:00",
      "x": -1787,
      "y": -40,
@@ -2620,6 +2838,11 @@
      "y": -6933,
      "h": 150,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 15:09",
+     "x": 1824,
+     "y": -6933
     },
     {
      "t": "1944-12-26 15:10",
@@ -2666,6 +2889,11 @@
      "state": "hidden"
     },
     {
+     "t": "1944-12-25 11:29",
+     "x": -1149,
+     "y": -2161
+    },
+    {
      "t": "1944-12-25 11:30",
      "x": -1149,
      "y": -2161,
@@ -2678,6 +2906,11 @@
      "y": -1430,
      "h": 301,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 12:04",
+     "x": -2360,
+     "y": -1430
     },
     {
      "t": "1944-12-25 12:05",
@@ -2694,6 +2927,11 @@
      "state": "hidden"
     },
     {
+     "t": "1944-12-25 15:29",
+     "x": -1149,
+     "y": -2161
+    },
+    {
      "t": "1944-12-25 15:30",
      "x": -1149,
      "y": -2161,
@@ -2706,6 +2944,11 @@
      "y": -1430,
      "h": 301,
      "state": "line"
+    },
+    {
+     "t": "1944-12-25 16:09",
+     "x": -2360,
+     "y": -1430
     },
     {
      "t": "1944-12-25 16:10",
@@ -2722,6 +2965,11 @@
      "state": "hidden"
     },
     {
+     "t": "1944-12-26 10:29",
+     "x": -1149,
+     "y": -2161
+    },
+    {
      "t": "1944-12-26 10:30",
      "x": -1149,
      "y": -2161,
@@ -2734,6 +2982,11 @@
      "y": -1430,
      "h": 301,
      "state": "line"
+    },
+    {
+     "t": "1944-12-26 13:59",
+     "x": -2360,
+     "y": -1430
     },
     {
      "t": "1944-12-26 14:00",
@@ -2752,9 +3005,404 @@
    ]
   }
  ],
- "events": [],
- "outcome": {},
+ "events": [
+  {
+   "t": "1944-12-24 09:00",
+   "title": "The crossings at Dinant",
+   "text": "Christmas Eve. Men of the German 2nd Panzer Division lie stranded around Foy-Notre-Dame and Celles. Beyond them are the Meuse crossings at Dinant. General White\u2019s Combat Command B of the American 2nd Armored Division stands at Ciney on the German flank. Can White block the roads before German help gets through and the drive for the crossings resumes?",
+   "narration": "Christmas Eve. At Celles, German armor lies stranded short of the Meuse. At Ciney, General White has Combat Command B on the German flank. Can he cut the roads before help gets through and the drive on Dinant resumes?",
+   "at": [
+    -3660,
+    3320
+   ],
+   "view": 16000,
+   "speed": 300
+  },
+  {
+   "t": "1944-12-24 14:30",
+   "title": "The wrong towns",
+   "text": "By midafternoon Harmon is seeking authority to strike. Palmer has picked the wrong towns on his map. The telephone order is misunderstood and Combat Command B stays at Ciney. From Dinant, Brown sends British armor toward Sorinnes. The British exchange fire during the day.",
+   "narration": "Ciney, midafternoon. Harmon asks leave to strike. But Palmer has the wrong towns on his map. The telephone order is misunderstood. Combat Command B stays put. From Dinant, Brown sends British tanks toward Sorinnes. They exchange fire.",
+   "at": [
+    -4100,
+    4500
+   ],
+   "view": 14000,
+   "speed": 600,
+   "cues": [
+    {
+     "at": "sends British tanks",
+     "t": "1944-12-24 14:35",
+     "unit": "north",
+     "state": "column"
+    },
+    {
+     "at": "exchange fire",
+     "t": "1944-12-24 15:45",
+     "unit": "north",
+     "state": "firing",
+     "sound": "fire on the Sorinnes approach",
+     "take": "ww2/gun-20.m4a"
+    }
+   ],
+   "when": "about 2:30 PM"
+  },
+  {
+   "t": "1944-12-24 21:00",
+   "title": "The order comes through",
+   "text": "Harmon gets permission to attack. Connelly credits him with the remark \u201cThe bastards are in the bag.\u201d The hour of the remark is unknown. The plan reaches the 67th Armored Regiment about 21:00. Before daylight Task Force A assembles near Ach\u00eane and Task Force B near Leignon. The 82nd screens the right.",
+   "narration": "Nine that night. The attack order reaches the regiment. Before daylight Task Force A assembles at Ach\u00eane. Task Force B takes position near Leignon. Out on the right are the scouts.",
+   "at": [
+    600,
+    5410
+   ],
+   "view": 6900,
+   "speed": 1800,
+   "cues": [
+    {
+     "at": "assembles at Ach\u00eane",
+     "t": "1944-12-25 07:24",
+     "unit": "a",
+     "state": "line"
+    },
+    {
+     "at": "near Leignon",
+     "t": "1944-12-25 07:45",
+     "unit": "bi",
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-25 08:00",
+   "title": "Two columns",
+   "text": "Christmas morning. White launches Combat Command B at 08:00 in Cole\u2019s account. The 67th report appears to give 08:30 for the movement of both task forces. Task Force A advances on the right through Liroux and the Bois de Geauvelant. Task Force B moves from Leignon toward Conjoux. At 08:20 Brown\u2019s two British columns advance on Foy and Boisselles.",
+   "narration": "Eight o\u2019clock, Christmas morning. White launches Combat Command B. British tanks head for Foy and Boisselles. Down the right comes Task Force A, through Liroux and into the wood. On the left, Task Force B heads for Conjoux.",
+   "at": [
+    -3120,
+    2700
+   ],
+   "view": 13200,
+   "speed": 300,
+   "cues": [
+    {
+     "at": "British tanks head",
+     "t": "1944-12-25 08:20",
+     "unit": "south",
+     "state": "column"
+    },
+    {
+     "at": "Down the right",
+     "t": "1944-12-25 08:30",
+     "unit": "a",
+     "state": "column",
+     "sound": "tanks moving out of Ach\u00eane",
+     "take": "ww2/engine-2.m4a"
+    },
+    {
+     "at": "heads for Conjoux",
+     "t": "1944-12-25 09:40",
+     "unit": "b",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-25 10:30",
+   "title": "Out of the wood",
+   "text": "Task Force A comes out of the Bois de Geauvelant under fire near a farm east of Foy. It loses three half-tracks at the wood. On White\u2019s left Task Force B fights through Conjoux. At Custinne, a Panzer Lehr patrol probes toward the American advance. Aircraft strike the patrol and it turns back.",
+   "narration": "East of Foy, Task Force A comes out of the wood under fire near the farm. Three half-tracks are lost. On White\u2019s left, Task Force B fights through Conjoux. Aircraft strike a patrol from Panzer Lehr.",
+   "at": [
+    -2150,
+    1450
+   ],
+   "view": 6100,
+   "speed": 300,
+   "cues": [
+    {
+     "at": "comes out of the wood",
+     "t": "1944-12-25 10:30",
+     "unit": "a",
+     "state": "firing"
+    },
+    {
+     "at": "fire near the farm",
+     "t": "1944-12-25 10:31",
+     "unit": "fp",
+     "state": "firing",
+     "sound": "tank fire near the farm",
+     "take": "ww2/gun-18.m4a"
+    },
+    {
+     "at": "fights through Conjoux",
+     "t": "1944-12-25 10:45",
+     "unit": "b",
+     "state": "firing",
+     "sound": "the fight at Conjoux",
+     "take": "ww2/mg-5.m4a"
+    },
+    {
+     "at": "Aircraft strike",
+     "t": "1944-12-25 11:50",
+     "unit": "pl",
+     "state": "line"
+    }
+   ],
+   "when": "about 10:30 AM"
+  },
+  {
+   "t": "1944-12-25 12:00",
+   "title": "An assault gun at Foy",
+   "text": "At noon White\u2019s guns fire on seven tanks north of Celles. At Foy, B\u00f6hm\u2019s men open fire on the 82nd. Sgt. Rogers charges with his assault gun. British tanks and aircraft engage the four Foy Panthers. Task Force A fights three more at Boisselles with British support. Some of B\u00f6hm\u2019s men have escaped east. The remnant surrenders, with 148 prisoners reported.",
+   "narration": "Noon at Foy. B\u00f6hm\u2019s men open fire on the American scouts. Sergeant Rogers charges with his assault gun. British tanks and aircraft take on four Panthers. Some of B\u00f6hm\u2019s men are away to the east. The rest surrender.",
+   "at": [
+    -5260,
+    1550
+   ],
+   "view": 2200,
+   "speed": 600,
+   "cues": [
+    {
+     "at": "open fire",
+     "t": "1944-12-25 12:05",
+     "unit": "foy",
+     "state": "firing",
+     "sound": "fire on the American reconnaissance detachment",
+     "take": "ww2/mg-6.m4a"
+    },
+    {
+     "at": "charges",
+     "t": "1944-12-25 12:10",
+     "unit": "r",
+     "state": "charge"
+    },
+    {
+     "at": "British tanks",
+     "t": "1944-12-25 12:22",
+     "unit": "north",
+     "state": "firing",
+     "sound": "British tank guns at Foy",
+     "take": "ww2/gun-21.m4a"
+    },
+    {
+     "at": "four Panthers",
+     "t": "1944-12-25 12:35",
+     "unit": "fp",
+     "state": "firing"
+    },
+    {
+     "at": "surrender",
+     "t": "1944-12-25 14:00",
+     "unit": "foy",
+     "state": "surrender"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-25 15:00",
+   "title": "The roads close",
+   "text": "By 17:00 White\u2019s Combat Command B holds the approaches to Celles. Task Force A blocks the roads west and southwest. Task Force B holds a ridge about 1,300 yards southeast of the village. Another Panzer Lehr probe turns back under air attack. Cochenhausen\u2019s main body is still in the woods northeast of Celles.",
+   "narration": "Celles, Christmas afternoon. Task Force A cuts the roads to the west and southwest. Task Force B holds the ridge southeast of town. White has both approaches. But Cochenhausen\u2019s men still hold the woods.",
+   "at": [
+    -3390,
+    -160
+   ],
+   "view": 5300,
+   "speed": 300,
+   "cues": [
+    {
+     "at": "cuts the roads",
+     "t": "1944-12-25 15:25",
+     "unit": "a",
+     "state": "line"
+    },
+    {
+     "at": "holds the ridge",
+     "t": "1944-12-25 15:25",
+     "unit": "b",
+     "state": "line"
+    },
+    {
+     "at": "both approaches",
+     "t": "1944-12-25 16:25",
+     "unit": "bi",
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-25 18:00",
+   "title": "Christmas night",
+   "text": "About 18:00 the lead tanks of Combat Command B enter Celles. Civilians have gathered in the church. Command arrangements change that evening. The infantry holds the roadblocks. That night Lauchert starts the relief column up the road from Rochefort through the Bois de Famenne to Ciergnon. The hours and stops on the march are inferred.",
+   "narration": "Six o\u2019clock. The lead tanks of Combat Command B enter Celles. The civilians are gathered in the church. Out on the roads the infantry stands guard. And now, from Rochefort, Lauchert starts a relief column toward Ciergnon.",
+   "at": [
+    3330,
+    -3100
+   ],
+   "view": 17200,
+   "speed": 1800,
+   "cues": [
+    {
+     "at": "enter Celles",
+     "t": "1944-12-25 18:00",
+     "unit": "a",
+     "state": "line"
+    },
+    {
+     "at": "starts a relief column",
+     "t": "1944-12-25 22:00",
+     "unit": "l",
+     "state": "column",
+     "sound": "the relief column leaving Rochefort",
+     "take": "ww2/engine-6.m4a"
+    },
+    {
+     "at": "toward Ciergnon",
+     "t": "1944-12-26 00:05",
+     "unit": "l",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-26 09:00",
+   "title": "Back into the woods",
+   "text": "White\u2019s guns open at 08:55. At 09:00 the men of Combat Command B turn back to clear the woods they passed on Christmas Day. The 1st Battalion, 41st Armored Infantry, goes into the eastern woods with the tanks of the 1st Battalion, 67th Armored, behind. The other column screens the west.",
+   "narration": "Five minutes before nine, White\u2019s guns open up. At nine, Combat Command B goes back into the woods it passed on Christmas Day. The infantry leads in the east. The tanks follow.",
+   "at": [
+    -2460,
+    420
+   ],
+   "view": 4650,
+   "speed": 120,
+   "cues": [
+    {
+     "at": "The infantry leads",
+     "t": "1944-12-26 09:07",
+     "unit": "bi",
+     "state": "column"
+    },
+    {
+     "at": "tanks follow",
+     "t": "1944-12-26 09:23",
+     "unit": "b",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-26 10:00",
+   "title": "Relief stops short",
+   "text": "Lauchert advances from Ciergnon by Grande and Petite Trissogne. Artillery and air attack stop the relief column short of Cochenhausen. Panzer Lehr tries again by Custinne. The identity of British tanks reported on the ridge is uncertain.",
+   "narration": "Ten o\u2019clock. Lauchert is up from Ciergnon. Artillery and air attack stop the column short of Cochenhausen. Panzer Lehr tries again by Custinne.",
+   "at": [
+    -2210,
+    -800
+   ],
+   "view": 3700,
+   "speed": 300,
+   "cues": [
+    {
+     "at": "up from Ciergnon",
+     "t": "1944-12-26 10:00",
+     "unit": "l",
+     "state": "line"
+    },
+    {
+     "at": "Artillery",
+     "t": "1944-12-26 10:01",
+     "sound": "artillery on the relief column",
+     "take": "ww2/gun-4.m4a"
+    },
+    {
+     "at": "tries again",
+     "t": "1944-12-26 10:30",
+     "unit": "pl",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-26 12:00",
+   "title": "Along the southern edge",
+   "text": "The first advance stalls. At noon the armored infantry turns west along the southern edge of the woods. A platoon clears a separate patch and takes two Panthers and twelve prisoners. The Americans clear firing positions to the north. Lauchert falls back on Rochefort. Panzer Lehr retires by night. The 67th report ends with orders to clear more woods. After a night on the cordon, White\u2019s infantry closes in again on the 27th.",
+   "narration": "Noon. The first push stalls. White\u2019s infantry turns west along the southern edge of the woods. Lauchert pulls back to Rochefort. The woods still have to be cleared. Next morning the infantry closes in again.",
+   "at": [
+    -2280,
+    350
+   ],
+   "view": 4350,
+   "speed": 1800,
+   "cues": [
+    {
+     "at": "turns west",
+     "t": "1944-12-26 12:00",
+     "unit": "bi",
+     "state": "skirmish"
+    },
+    {
+     "at": "pulls back",
+     "t": "1944-12-26 13:00",
+     "unit": "l",
+     "state": "retreat"
+    },
+    {
+     "at": "closes in again",
+     "t": "1944-12-27 09:00",
+     "unit": "ai",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "1944-12-27 16:00",
+   "title": "On foot",
+   "text": "The hour of the break-up is unknown. Between Celles and Conjoux, White\u2019s Combat Command B finds abandoned guns, tanks and transport. Nearly 600 men get through with Cochenhausen. Parties reach Rochefort on foot. The roads have stayed shut. The vehicles meant to cross the Meuse are still in the woods.",
+   "narration": "In the woods, White\u2019s Combat Command B finds the guns. Nearly six hundred men get through with Cochenhausen. Parties reach Rochefort on foot. The vehicles meant to cross the Meuse stay in the woods.",
+   "at": [
+    -2370,
+    1000
+   ],
+   "view": 3200,
+   "speed": 60,
+   "cues": [
+    {
+     "at": "finds the guns",
+     "t": "1944-12-27 16:05",
+     "unit": "bi",
+     "state": "skirmish"
+    }
+   ]
+  }
+ ],
+ "outcome": {
+  "result": "Allied victory. The road stays shut and the German drive on the Dinant crossings ends at Celles.",
+  "losses": [
+   [
+    "american",
+    "For the wider 2nd Armored action including Combat Command A, Connelly gives 43 dead, 201 wounded and 28 tanks lost, 26 repaired. Cole counts 5 light and 22 medium tanks lost. No separate personnel return for Combat Command B was found."
+   ],
+   [
+    "british",
+    "One tank lost on the Boisselles approach. Another was reportedly hit by American fire. The cause and total need the regimental diary. Personnel losses are unknown."
+   ],
+   [
+    "german",
+    "Cole gives 1,213 prisoners in the wider operation, with 82 tanks, 83 guns and 441 vehicles captured or destroyed. His local counts include 148 prisoners at Foy and about 200 each around Celles and in the final sweep. He estimates about 150 killed in a sweep. The local counts cannot be added to the wider figures."
+   ]
+  ],
+  "note": "Connelly reports over 550 German dead and 1,200 captured in the wider fighting. He counts 82 tanks and almost 500 vehicles destroyed. Cole groups captures with destruction. No complete German roll was found."
+ },
  "sources": [
-  "Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+  "Hugh M. Cole, <a href='https://en.wikisource.org/wiki/The_Ardennes%3A_Battle_of_the_Bulge/Chapter_XXII' target='_blank'>The Ardennes, Battle of the Bulge</a> (US Army, 1965), ch. XXII, The Celles Pocket and The Fight at Humain. The two arms of the attack, Foy, the relief column, two days clearing the woods and the losses.",
+  "67th Armored Regiment, after-action report excerpts for <a href='https://mikesresearch.com/wp-content/uploads/2018/12/CELLES-8.jpg' target='_blank'>25 December</a> and <a href='https://mikesresearch.com/wp-content/uploads/2018/12/CELLES-9.jpg' target='_blank'>26 December</a> 1944. The first scan is worn. The separation of the 08:00 command launch from the apparent 08:30 task force start is inferred. The eastern assembly follows Cole\u2019s Leignon.",
+  "Donald B. Connelly, <a href='https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/battles.pdf#page=100' target='_blank'>Harmon and Collins at the Bulge</a>, Studies in Battle Command, ch. XVII, US Army Combat Studies Institute. Harmon\u2019s reported remark, the result and the wider losses.",
+  "Peter Caddick-Adams, <a href='https://erenow.org/ww/snow-steel-battle-of-the-bulge-1944-45/33.php' target='_blank'>Snow &amp; Steel, Head for the Meuse!</a>. British screening and the German reconnaissance force.",
+  "Mike\u2019s Research, <a href='https://mikesresearch.com/2018/12/29/celles-1944/' target='_blank'>Celles 1944</a> (2018). British columns, formation lists and photographs of the farm. The local Panther contacts are separate signs for clarity. Do not add them to the estimated tanks with Cochenhausen.",
+  "William E. Dressler et al., <a href='https://www.scribd.com/document/106318826/Armor-Under-Adverse-Conditions-The-2nd-and-3rd-Armored-Divisions-in-the-Ardennes-Campaign-December-16-1944-to-January-16-1945-Ardennes-Alsace-Camp' target='_blank'>Armor Under Adverse Conditions</a> (Armor School, 1949), text around Fig. 9. American task forces and roadblocks.",
+  "<a href='https://warfarehistorynetwork.com/wp-content/uploads/2022/05/WWII-History-August-2019.pdf#page=66' target='_blank'>WWII History, August 2019, p. 66</a>. Normandy organization gives a scale for American battalions. Strengths on the cards are estimates unless identified as counts. No December returns establish those estimates.",
+  "<a href='https://download.geonames.org/export/dump/BE.zip' target='_blank'>GeoNames, Belgium</a> (<a href='https://creativecommons.org/licenses/by/4.0/' target='_blank'>CC BY 4.0</a>). Positions converted to local metres. Allow about 250 m for villages and 1,200 m for woods. Roads join reported points. Field and wood edges are illustrative. The rivers follow the low ground in the modern surface model.",
+  "Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The grid spacing is 31.211 m. Sunrise and sunset use the NOAA solar formula at the map centre for Christmas Day, local time (UTC+1).",
+  "The opening positions, intermediate routes, air attack circles and times between reports are reconstructed. The hour of the final break-up is unknown. Crossed signs in the woods mark equipment left behind. The infantry sign disappears as men escape in small parties. The separate fighting at Humain and the front at Marche lie outside this account."
  ]
 }

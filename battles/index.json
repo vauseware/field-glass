@@ -315,6 +315,13 @@
   "runtime": 761
  },
  {
+  "id": "celles",
+  "name": "Celles, 24–27 Dec 1944",
+  "date": "1944-12-24",
+  "war": "World War II",
+  "runtime": 309
+ },
+ {
   "id": "iwo-jima",
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
