@@ -49,7 +49,7 @@ The links below show the five designs in play.
 | First World War | [The trench sheet](docs/map-studies/somme-a.webp) | Trace the contours against the grid. |
 | Second World War | [The situation map](docs/map-studies/sidi-bou-zid-a.webp) | Read the unit signs against the terrain. Press L for the key. |
 
-Below, one battle of each of the first four wars plays with Chapters closed: Cowpens, Chippawa,
+Below, one battle of each of the first four wars appears with Chapters closed: Cowpens, Chippawa,
 Gettysburg and the Somme. The Second World War's map is under the Chapters panel further down.
 
 <p>
@@ -242,11 +242,18 @@ layer, and a slider for the sound budget, each layer's gap and rate, and small a
 
 ## What the map draws
 
-A unit is one sign at its recorded point, whatever its strength. A point on a moving unit shows
-its facing, and a dashed track shows up to an hour of its past movement. A bar under the sign
-marks a unit that fires or skirmishes, and a dashed bar marks a rout. A surrendered unit is grey
-and struck through. Where signs crowd, a dot stands for a unit until you zoom in. A unit's short
-name sits beside its sign where there is room.
+A unit has one sign, whatever its strength. The point on a moving sign shows its facing.
+A dashed track shows up to an hour of past movement. A bar under the sign marks firing or
+skirmishing. A dashed bar marks a rout. A surrendered unit is grey and struck through.
+
+Where units crowd together, the map tries a smaller sign at the recorded position. A solid
+line joins a displaced sign to a dot at that position. **Point at a group or pause** to see
+more signs. Zoom in to separate any remaining dots. Click the sign, dot or name to open
+the card. The selected unit or the one the narrator points out gets a full sign at its
+recorded position. See [ADR-0054](docs/adr/0054-crowded-unit-signs.md).
+
+Unit names take space before place names. A short line can connect a name to its sign.
+When every place is marked “about here”, the map prints one note beside the scale.
 
 An air strike or naval gunfire is a dashed circle round its target, lettered AIR ATTACK or
 GUNFIRE while it lasts. A flight of biplanes in the First World War or dive bombers in the Second

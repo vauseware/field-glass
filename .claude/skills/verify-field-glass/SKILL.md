@@ -13,7 +13,7 @@ A change is done when it is seen working on the real page, and not before. `npm 
 |---|---|
 | `app.js`, `index.html`, `splash.js` | the journey for each feature it touches (the feature map names it), then `laptop.cjs` |
 | `sim.js` | `npm run check`, then the row here for what the change drives: `playback.cjs` for framing, `chrome.cjs` for caption pages, the Follow row below |
-| `themes.js`, `themes/` | `map-chapters.cjs`, `map-studies.cjs`, `sheet-cards.cjs`, `laptop.cjs`, and a `shot` of one battle on each changed sheet. A link shows its war's sheet. A study needs `?study=a` or `?study=b` before the hash, as in `'?study=a#guilford@14:03,play,warp'` |
+| `themes.js`, `themes/` | `map-chapters.cjs`, `map-studies.cjs`, `sheet-cards.cjs`, `formations.cjs`, `laptop.cjs`, and a `shot` of one battle on each changed sheet. A link shows its war's sheet. A study needs `?study=a` or `?study=b` before the hash, as in `'?study=a#guilford@14:03,play,warp'` |
 | a battle's `make.py`, `battle.json` or `terrain.json` | `playback.cjs <id>`, `laptop.cjs <id>`, a `shot` of each changed chapter, and `npm run check` |
 | `sound.js`, a sound manifest | `sound.cjs`, and the journey for the behaviour changed: `scripted-variety.cjs`, `far-fire.cjs`, `fades.cjs` or `sound-loads.cjs` |
 | `music.js`, a music manifest | `music.cjs` |
@@ -72,6 +72,7 @@ bash $F/fg.sh drive <dir> $F/journeys/unit-links.cjs               # unit names 
 bash $F/fg.sh drive <dir> $F/journeys/unit-card.cjs                # the unit card and its ring (ADR-0041): the card off its unit on a leader line, clear of the units round it and of the panels, at busy moments in five battles; a click anywhere but the card, a unit or a name closes it, a drag does not; it holds its side through play
 bash $F/fg.sh drive <dir> $F/journeys/map-chapters.cjs           # all five sheets: the read-only rate, the chapter list, Details and Sources in the margin, elevation at the centre and pointer, legend, pan, zoom, fit, full screen, the outcome link and an old ?theme= link
 bash $F/fg.sh drive <dir> $F/journeys/map-studies.cjs            # both designs per war, matched stills for the gallery
+bash $F/fg.sh drive <dir> $F/journeys/formations.cjs             # compact signs, leaders, hover and selection at Celles, Gettysburg and the Somme
 bash $F/fg.sh drive <dir> $F/journeys/phone-banner.cjs             # the phone banner, ADR-0012's one phone check: shows at 390x844, Continue anyway hides it for good; never on ,warp or at 1536x830
 bash $F/fg.sh drive <dir> $F/journeys/dedication.cjs              # the dedication: first visit fades in, holds, fades out; Close, Esc, focus; reload, cleared storage, the Dedication button, the Sidi Bou Zid link, reduced motion, ,warp; every war's dress
 bash $F/fg.sh drive <dir> $F/journeys/music.cjs [ids]            # music (ADR-0042): the start screen's march per war, then on one battle per war: on by default, the cover silent, the approach in with the opening shot and ducked under the first line, the battle piece all but silent under the fighting, m mutes it, stopped by pause, the aftermath over the close

@@ -196,12 +196,14 @@ function pick(mx, my) {
   for (const u of B.units) {
     const s = u.screen;
     if (!u.pose || !s) continue;
+    if (u.callout && Math.abs(mx - u.callout.x) <= 15 && Math.abs(my - u.callout.y) <= 11) return u;
     const X = mx - s.x, Y = my - s.y, c = Math.cos(s.a), n = Math.sin(s.a);
     const lx = X * c + Y * n, ly = -X * n + Y * c; // into the body's frame: front edge at y = -2, ranks behind it
     const d = Math.hypot(Math.max(0, Math.abs(lx) - s.w / 2), Math.max(0, -2 - ly, ly - s.h - 1)), area = s.w * s.h;
     if (d < bd || (d === bd && area < ba)) { best = u; bd = d; ba = area; }
   }
-  return best ?? B.units.find(u => u.pose && u.tag && mx >= u.tag[0] && mx <= u.tag[2] && my >= u.tag[1] && my <= u.tag[3]) ?? null; // or its name
+  if (bd === 0) return best;
+  return B.units.find(u => u.pose && u.tag && mx >= u.tag[0] && mx <= u.tag[2] && my >= u.tag[1] && my <= u.tag[3]) ?? best;
 }
 
 // A press that moves less than 6 px is a click on a unit, not a drag, so it neither pans nor turns Follow off.
@@ -405,7 +407,8 @@ const V = { clock: 0, B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy
 function draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
-  Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect() });
+  Object.assign(V, { B, sheet, t, W, H, z: cam.zoom, safe: safeRect(),
+    paused: !playing && !opening, mouse: !opening ? mouse : null });
   skin.plot(ctx, V, r, selected, voice.ev, voice.audio.currentTime);
 }
 
@@ -606,7 +609,8 @@ function updateHud(dt) {
   if (canvas.style.cursor !== (under ? 'pointer' : '')) canvas.style.cursor = under ? 'pointer' : '';
   ui.hover.hidden = !best;
   if (best) { // tooltip beside the cursor, flipped to the left near the right edge and above the pointer low on the window
-    ui.hover.style.left = mouse[0] + 360 > W ? `${mouse[0] - 360}px` : `${mouse[0] + 20}px`;
+    const gap = B.units.some(u => u.callout && Math.hypot(u.callout.x - mouse[0], u.callout.y - mouse[1]) < 94) ? 96 : 20;
+    ui.hover.style.left = mouse[0] + gap + 340 > W ? `${mouse[0] - gap - 340}px` : `${mouse[0] + gap}px`;
     const above = mouse[1] > H * .52;
     ui.hover.style.top = `${above ? mouse[1] - 16 : Math.min(mouse[1] + 20, H - 160)}px`;
     ui.hover.style.translate = above ? '0 -100%' : '';
@@ -684,6 +688,10 @@ function keepOff(u) { // what the card should not cover, beside its own unit: ev
     if (o === u || !o.pose || !o.screen) continue;
     const r = ringOf(o.screen), w = (o.pose.moving || BUSY.has(o.pose.state) ? 14 : 7); // the action costs twice what a quiet unit does
     out.push({ l: r.x - r.r, t: r.y - r.r, r: r.x + r.r, b: r.y + r.r, w });
+    if (o.callout) {
+      const { x, y } = o.callout;
+      out.push({ l: x - 16, t: y - 13, r: x + 16, b: y + 13, w });
+    }
     if (o.tag) out.push({ l: o.tag[0], t: o.tag[1], r: o.tag[2], b: o.tag[3], w: 4 });
   }
   if (ev?.at) {
@@ -954,7 +962,8 @@ requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
   state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
-  rings: () => B.units.filter(u => u.pose && u.screen).map(u => ({ id: u.id, ...ringOf(u.screen), tag: u.tag })), // every unit's ring on the window, for the card's journey (ADR-0041)
+  rings: () => B.units.filter(u => u.pose && u.screen).map(u => ({ id: u.id, ...ringOf(u.screen),
+    tag: u.tag, callout: u.callout, width: u.screen.w })), // the recorded point and the printed sign (ADR-0054)
   sound: () => snd?.debug() ?? null,
   music: () => mus && { ...mus.debug(), mood: currentMood(), over },
   startMusic: () => startMus && { ...startMus.debug(), war: splashWar },
