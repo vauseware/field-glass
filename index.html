@@ -23,6 +23,8 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2116; color: var(--ink); font: 18px/1.4 var(--text); }
   #map { position: fixed; inset: 0; touch-action: none; cursor: grab; }
   #map:active { cursor: grabbing; }
+  #fps { position: fixed; left: calc(var(--rail) + 12px); top: 12px; pointer-events: none;
+    padding: 4px 8px; border-radius: 3px; background: #141b20e6; color: white; font: bold 14px/1.2 monospace; }
   .panel { position: fixed; background: var(--panel-bg, var(--paper)); border: 1px solid var(--rule); box-shadow: var(--frame); transition: filter 1.2s; }
   /* The opening (app.js): the panels stand aside at once, and come back when the replay begins. app.js sets the
      title page's opacity each frame. */
@@ -732,6 +734,7 @@
 </section>
 
 <canvas id="map"></canvas>
+<span id="fps" hidden></span>
 
 <section id="top" class="panel open" aria-label="The battle">
   <div class="top-head">

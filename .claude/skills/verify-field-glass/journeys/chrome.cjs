@@ -88,6 +88,16 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(2);
   const blur = () => p.evaluate(() => document.activeElement?.blur());
   const isOpen = sel => p.$eval(sel, el => el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'));
+  const fpsVisible = () => p.$eval('#fps', el => el.getClientRects().length > 0);
+  ok(!await fpsVisible(), 'FPS starts hidden');
+  await p.keyboard.down('p'); await p.keyboard.down('p'); await p.keyboard.up('p');
+  await p.waitForFunction(() => /^[1-9]\d* FPS$/.test(document.querySelector('#fps').textContent));
+  const rate = await p.$eval('#fps', el => el.textContent);
+  ok(await fpsVisible(), `holding P shows ${rate} while paused`);
+  await shot('fps');
+  await p.keyboard.press('P');
+  ok(!await fpsVisible(), 'P again hides FPS');
+  await shot('fps-off');
   const labels = await p.evaluate(() => ['#keys-label', '#legend-label'].map(s => { const b = document.querySelector(s), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
     const cap = b.querySelector('kbd'), cr = cap.getBoundingClientRect(), word = b.textContent.slice(cap.textContent.length).trim();
     return { id: b.id, text: `${cap.textContent} ${word}`, capPx: parseFloat(getComputedStyle(cap).fontSize), capOver: cr.top + cr.height / 2 < r.top + r.height / 2, name: b.getAttribute('aria-label'), popup: b.getAttribute('aria-haspopup'), onBar: !!b.closest('#bar'),
@@ -101,7 +111,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'M', 'S', 'L', 'K', 'Esc'];
+  const WANT = ['Space', '←', '→', 'F', 'P', 'M', 'S', 'L', 'K', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
     `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
