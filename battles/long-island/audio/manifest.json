@@ -1,0 +1,296 @@
+{
+ "model": "eleven_v4",
+ "voice": "iIGbFy69XFFWexmR7vTf",
+ "chapters": [
+  {
+   "file": "52ea45daaeb84eb5.m4a",
+   "seconds": 17.76,
+   "marks": [
+    0,
+    8.45
+   ],
+   "cues": [
+    {
+     "at": "Gist and his Marylanders",
+     "s": 8.76
+    },
+    {
+     "at": "set out from Flatlands",
+     "s": 13.76
+    }
+   ]
+  },
+  {
+   "file": "8182b3f49441ef43.m4a",
+   "seconds": 15.53,
+   "marks": [
+    0,
+    6.38,
+    9.74
+   ],
+   "cues": [
+    {
+     "at": "main body followed",
+     "s": 7.65
+    },
+    {
+     "at": "Grant came up",
+     "s": 10
+    }
+   ]
+  },
+  {
+   "file": "a2f731eba4c74d67.m4a",
+   "seconds": 18.41,
+   "marks": [
+    0,
+    3.8,
+    8.53,
+    13.08
+   ],
+   "cues": [
+    {
+     "at": "reached Howard's Inn",
+     "s": 2.19
+    },
+    {
+     "at": "light infantry gained",
+     "s": 8.18
+    }
+   ]
+  },
+  {
+   "file": "b389805a26be8b82.m4a",
+   "seconds": 17.86,
+   "marks": [
+    0,
+    2.97,
+    8.76,
+    13.7
+   ],
+   "cues": [
+    {
+     "at": "Atlee led",
+     "s": 0.02
+    },
+    {
+     "at": "Gist and the Marylanders",
+     "s": 4.13
+    },
+    {
+     "at": "Delaware battalion",
+     "s": 6.51
+    }
+   ]
+  },
+  {
+   "file": "5998d277bbca9043.m4a",
+   "seconds": 23.61,
+   "marks": [
+    0,
+    5.33,
+    9.59,
+    16.65
+   ],
+   "cues": [
+    {
+     "at": "fired from cover",
+     "s": 1.9
+    },
+    {
+     "at": "fell back",
+     "s": 3.35
+    },
+    {
+     "at": "beside the little bridge",
+     "s": 11.54
+    }
+   ]
+  },
+  {
+   "file": "68877ec29b46a3ab.m4a",
+   "seconds": 23.52,
+   "marks": [
+    0,
+    5.25,
+    10.76,
+    18.92,
+    21.24
+   ],
+   "cues": [
+    {
+     "at": "fired towards Flatbush",
+     "s": 2.89
+    },
+    {
+     "at": "Grant's guns answered",
+     "s": 8.4
+    },
+    {
+     "at": "came against the hill",
+     "s": 12.83
+    }
+   ]
+  },
+  {
+   "file": "7f431202ea30c13c.m4a",
+   "seconds": 18.25,
+   "marks": [
+    0,
+    3.5,
+    9.34,
+    11.22,
+    15.24
+   ],
+   "cues": [
+    {
+     "at": "Clinton was in Bedford",
+     "s": 1.53
+    },
+    {
+     "at": "rear guard",
+     "s": 10.12
+    },
+    {
+     "at": "endeavored to regain",
+     "s": 15.93
+    }
+   ]
+  },
+  {
+   "file": "455472f8429bb309.m4a",
+   "seconds": 15.44,
+   "marks": [
+    0,
+    3.44,
+    7.82
+   ],
+   "cues": [
+    {
+     "at": "gave the signal",
+     "s": 1.96
+    },
+    {
+     "at": "Donop came on",
+     "s": 3.42
+    }
+   ]
+  },
+  {
+   "file": "17825331e58652b0.m4a",
+   "seconds": 14.07,
+   "marks": [
+    0,
+    2.94,
+    5.39
+   ],
+   "cues": [
+    {
+     "at": "scattered before",
+     "s": 0.91
+    },
+    {
+     "at": "helped take the guns",
+     "s": 3.72
+    },
+    {
+     "at": "Gist still stood",
+     "s": 6.4
+    }
+   ]
+  },
+  {
+   "file": "432ecb202cea52a6.m4a",
+   "seconds": 18.09,
+   "marks": [
+    0,
+    6.32,
+    9.57,
+    11.89
+   ],
+   "cues": [
+    {
+     "at": "barred the road",
+     "s": 3.48
+    },
+    {
+     "at": "his guns opened",
+     "s": 8.11
+    },
+    {
+     "at": "made for the marsh",
+     "s": 12.63
+    },
+    {
+     "at": "against the house",
+     "s": 16.29
+    }
+   ]
+  },
+  {
+   "file": "1b23467fe5078611.m4a",
+   "seconds": 17.04,
+   "marks": [
+    0,
+    5.29,
+    9.43,
+    12.78
+   ],
+   "cues": [
+    {
+     "at": "attacked near the house",
+     "s": 2.92
+    },
+    {
+     "at": "two guns in support",
+     "s": 7.79
+    },
+    {
+     "at": "Repulsed",
+     "s": 9.28
+    },
+    {
+     "at": "came on again",
+     "s": 11.61
+    }
+   ]
+  },
+  {
+   "file": "66b38e78df94fd6f.m4a",
+   "seconds": 18.9,
+   "marks": [
+    0,
+    4.68,
+    7.48,
+    14.17,
+    16.94
+   ],
+   "cues": [
+    {
+     "at": "gained the western bank",
+     "s": 2.75
+    },
+    {
+     "at": "driven into the woods",
+     "s": 5.2
+    },
+    {
+     "at": "came off the hill",
+     "s": 8.68
+    }
+   ]
+  },
+  {
+   "file": "9e916825849f0244.m4a",
+   "seconds": 22.96,
+   "marks": [
+    0,
+    3.65,
+    7.04,
+    11.93,
+    16.6,
+    19.45
+   ]
+  }
+ ]
+}

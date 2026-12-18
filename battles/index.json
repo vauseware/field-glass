@@ -14,6 +14,13 @@
   "runtime": 426
  },
  {
+  "id": "long-island",
+  "name": "Long Island, 26–27 Aug 1776",
+  "date": "1776-08-26",
+  "war": "American Revolutionary War",
+  "runtime": 313
+ },
+ {
   "id": "trenton-princeton",
   "name": "Trenton and Princeton, 25 Dec 1776 – 3 Jan 1777",
   "date": "1776-12-25",
@@ -320,6 +327,13 @@
   "date": "1944-12-24",
   "war": "World War II",
   "runtime": 209
+ },
+ {
+  "id": "riva-ridge",
+  "name": "Riva Ridge and Mount Belvedere, 18–23 Feb 1945",
+  "date": "1945-02-18",
+  "war": "World War II",
+  "runtime": 335
  },
  {
   "id": "iwo-jima",
