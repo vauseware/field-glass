@@ -5,6 +5,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 ## Sub-features
 
+- `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.
 - `pb-air` shows the flight over an air attack or drop. The aircraft fly out past the edge. Shadows follow the ground. Gliders land and parachutes drift down. The men gather into their units. Pause holds the picture.
 - `pb-play` starts and pauses the clock with the Play button or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter. A seek reads no line.
@@ -35,6 +36,7 @@ Preconditions:
 - **Follow the action.** Run `journeys/map-chapters.cjs`. Check the result and losses in Details, wheel limit, F and chapter jumps, and playback from Worth's Mill into the orchard.
 - **Rate.** Check `.speed output`: it ends in `×`, and `.speed` holds no select, input or button. F flips `fg.state().follow`.
 
+- **Landings and ships.** Run `journeys/landings.cjs`. At Omaha Beach select McCook, watch the boats close the shore and seek across the first landing. At Tarawa check the white rings on the reef, the Legend and the men gathering on Red 1. Compare the tracked vehicles at Iwo Jima, ironclads at Fort Fisher and sailing ships at Bunker Hill.
 - **Aircraft.** Run `journeys/aircraft.cjs`. Open `#sidi-bou-zid@1943-02-14T10:30,warp`, play, pause and check the Legend. Watch a flight clear the edge and another finish after the last burst. Compare the biplanes at Saint-Mihiel, both kinds of drop at Arnhem, and the Normandy parachutes. Zoom at Arnhem at 13:55 on 17 September to see the men below the canopies. At 14:45 the unit signs take over.
 - **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`.
 - **Modifier keys.** The journey checks that Cmd, Ctrl and Alt presses are left to the browser.

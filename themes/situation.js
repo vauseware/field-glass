@@ -1,5 +1,6 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
 import { eventAt, unitAt } from '../sim.js';
+import { moored, shipPose, drawShip, landings } from './naval.js';
 import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
 
@@ -54,17 +55,17 @@ export function pointer(event, seconds) {
 
 // The voice supplies the clock, so pausing holds the ring in place.
 // Leave the centre clear for the sign and its direction of travel.
-export function narrationRing(g, art, x, y, age = 0, opacity = 1) {
+export function narrationRing(g, art, x, y, age = 0, opacity = 1, size = 0) {
   const { color, arcs, double } = art.cue, turn = Math.PI * 2;
   const pulse = .5 + .5 * Math.cos(turn * age / 2.4);
-  const r = arcs ? 22 : 21.5 + 2 * pulse;
+  const r = Math.max(22, size/2+7) + (arcs ? 0 : 2*pulse-.5);
   g.save(); g.translate(x, y); g.lineCap = 'round';
   const glow = g.createRadialGradient(0, 0, r - 7, 0, 0, r + 8);
   glow.addColorStop(0, color + '00');
   glow.addColorStop(.5, color);
   glow.addColorStop(1, color + '00');
   g.globalAlpha = opacity * (arcs || double ? .28 : .34 + .22 * pulse);
-  g.fillStyle = glow; g.fillRect(-32, -32, 64, 64);
+  g.fillStyle = glow; g.fillRect(-r-8, -r-8, 2*r+16, 2*r+16);
   function line(radius, width, start = 0, end = turn) {
     g.beginPath(); g.arc(0, 0, radius, start, end);
     g.strokeStyle = art.halo; g.lineWidth = width + 2; g.stroke();
@@ -95,6 +96,7 @@ export function plot(g, V, r, selected, event, seconds) {
   g.save(); g.beginPath(); g.rect(l, 12, edge - l, bottom - 24); g.clip();
   g.drawImage(sheet.layer, r.l, r.t, r.r - r.l, r.b - r.t);
   art.details(g, V);
+  landings(g,V,stamp);
   const fly = flights(g, V, stamp);
   const boxes = [], signs = [], names = [];
   const fits = (x, y, w, h) => x - w / 2 > l + 2 && x + w / 2 < edge - 2 && y - h / 2 > 13 && y + h / 2 < bottom - 13 &&
@@ -122,13 +124,22 @@ export function plot(g, V, r, selected, event, seconds) {
     u.tag = null;
     if (!u.pose) continue;
     const p = u.pose, x = sx(p.x), y = sy(p.y), color = B.sides[u.side].color;
-    u.screen = { x, y: y - 5, a: 0, w: 22, h: 11 };
+    const vessel = sheet.vessels.get(u), kind = vessel?.kind;
+    let size = 0;
+    if (kind) {
+      const pose = shipPose(vessel,u,z,t);
+      size = pose.size;
+      const a = pose.heading, mid = (size-1)/2;
+      u.screen = { x:x + Math.sin(a)*mid, y:y - Math.cos(a)*mid, a, w:size*.29, h:size };
+    } else u.screen = { x, y: y - 5, a: 0, w: 22, h: 11 };
     if (x < left || x > right || y < 0 || y > bottom) continue;
     const called = ev?.cues?.some(c => c.unit === u.id);
-    signs.push({ u, x, y, color, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
+    signs.push({ u, x, y, color, kind, size, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
+  moored(g,V);
   signs.sort((a, b) => b.rank - a.rank);
-  function drawSign({ u, x, y, color }) {
+  function drawSign({ u, x, y, color, kind, size }) {
+    if (kind) return drawShip(g,V,stamp,u,x,y,color,size,kind);
     const p = u.pose;
     const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => art.mark(ctx, 0, 0, color, u.type, p.state)]);
     print(g, sign, x, y);
@@ -143,9 +154,15 @@ export function plot(g, V, r, selected, event, seconds) {
   for (const m of signs) {
     const { u, x, y, color } = m, p = u.pose;
     if (point?.id === u.id) {
-      reserve(x, y, 58, 58);
+      const width = Math.max(58,m.size+20);
+      reserve(x, y, width, width);
       spoken = m;
       continue;
+    }
+    if (m.kind) {
+      const a = u.screen.a, w = Math.abs(Math.sin(a)), h = Math.abs(Math.cos(a));
+      reserve(x,y,m.size*(w+.3*h)+4,m.size*(h+.3*w)+8);
+      names.push(m); drawSign(m); continue;
     }
     if (!fits(x, y, 26, 19) && m.rank < 4) {
       g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
@@ -158,15 +175,16 @@ export function plot(g, V, r, selected, event, seconds) {
   }
   if (selected?.pose) {
     const p = selected.pose;
-    g.beginPath(); g.arc(sx(p.x), sy(p.y), 22, 0, Math.PI * 2);
+    g.beginPath(); g.arc(sx(p.x), sy(p.y), Math.max(22,selected.screen.h/2+6), 0, Math.PI * 2);
     g.strokeStyle = art.halo; g.lineWidth = 5; g.stroke(); g.strokeStyle = art.ink; g.lineWidth = 2; g.stroke();
   }
   function nameUnit(m) {
     const { u, x, y, color, rank } = m, lit = m === spoken;
     const label = lettering(sheet, u.short, art.type, u.pose.state === 'surrender' ? art.ink : color);
     const w = label.w, h = 18;
-    const d = w / 2 + (lit ? 31 : rank === 4 ? 26 : u.pose.moving ? 21 : 16);
-    const dyName = lit ? 40 : rank === 4 ? 32 : 28;
+    const gap = m.size ? m.size*.55 + 7 : 0;
+    const d = w / 2 + (gap || (lit ? 31 : rank === 4 ? 26 : u.pose.moving ? 21 : 16));
+    const dyName = gap ? gap+10 : lit ? 40 : rank === 4 ? 32 : 28;
     const positions = [[d, 0], [-d, 0], [0, -dyName], [0, dyName]];
     if (lit) positions.push([d, -12], [d, 12], [-d, -12], [-d, 12]);
     for (const [dx, dy] of positions) {
@@ -180,7 +198,7 @@ export function plot(g, V, r, selected, event, seconds) {
   // Draw over nearby dots and give the spoken name first choice of space.
   if (spoken) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    narrationRing(g, art, spoken.x, spoken.y, still ? 0 : point.age, point.opacity);
+    narrationRing(g, art, spoken.x, spoken.y, still ? 0 : point.age, point.opacity, spoken.size);
     drawSign(spoken);
     nameUnit(spoken);
   }
