@@ -593,6 +593,11 @@ export function dots(u, pose, mpd, out = []) {
   return out;
 }
 
+// The picture and the flyby pan share one pass. A seek opens just before the lead aircraft crosses.
+export const AIR_PASS = 7; // seconds of play
+export const airPhase = clock => clock / AIR_PASS + 0.46;
+export const airReach = (f, zoom) => Math.max(280, (f.spread ?? 150) * 8 * zoom);
+
 // A drop is cosmetic: its units' keys alone say where and when each one has formed (docs/adr/0011-airborne-drops.md).
 const CANOPY_FALL_S = 90, GLIDER_APPROACH_MAX_S = 900; // how long before `from` a drop's first canopy or glider is in the air
 const GATHER_MIN_S = 90;

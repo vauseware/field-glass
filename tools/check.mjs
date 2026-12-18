@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -15,6 +15,12 @@ import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
+
+// Flybys take the same time at any zoom. At the crossing the drawn lead and the pan are centred.
+assert.equal(airPhase(.28), .5);
+assert.equal(airPhase(.28 + AIR_PASS), 1.5);
+assert.equal(airReach({ spread: 700 }, .01), 280);
+assert.equal(airReach({ spread: 700 }, .1), 560);
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
