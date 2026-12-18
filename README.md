@@ -151,11 +151,14 @@ The keys, as the shortcuts panel lists them from `SHORTCUTS` in `app.js`:
 | Space | Play or pause |
 | ← → | Step back or forward 30 seconds, or a 240th of a long battle |
 | F | Follow the action on or off |
+| P | Show or hide frames per second (FPS) at the top left of the map |
 | M | Sound and music on or off |
 | S | Settings open or closed |
 | L | The Legend |
 | K | The keyboard shortcuts |
 | Esc | Close the top panel |
+
+The FPS counter starts hidden. It measures how often the map redraws, even while paused.
 
 Esc closes one layer a press: a dialog, then What Changed, Settings, Chapters and the unit card.
 At the end of the replay, Play becomes Replay and starts the battle again.

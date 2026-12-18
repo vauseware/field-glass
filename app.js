@@ -872,6 +872,24 @@ function closeLayer() { // one layer a press, innermost first; a dialog closes i
   if (ui.top.classList.contains('open')) return setDrawer(false);
   if (selected) return select(null);
 }
+const fps = $('#fps');
+let sampleStart = null, framesDrawn = 0;
+function resetFps() {
+  sampleStart = null;
+  framesDrawn = 0;
+  fps.textContent = '– FPS';
+}
+document.addEventListener('visibilitychange', resetFps);
+function updateFps(now) {
+  if (sampleStart === null) { sampleStart = now; return; }
+  framesDrawn++;
+  const elapsed = now - sampleStart;
+  if (elapsed < 500) return;
+  fps.textContent = Math.round(framesDrawn * 1000 / elapsed) + ' FPS';
+  sampleStart = now;
+  framesDrawn = 0;
+}
+
 // Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
 // loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
 const SHORTCUTS = [
@@ -879,6 +897,11 @@ const SHORTCUTS = [
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
   { key: 'f', label: 'F', does: 'Follow the action on or off', run: () => ui.follow.click() },
+  { key: 'p', label: 'P', does: 'Show or hide frame rate (FPS)', run: e => {
+    if (e.repeat) return;
+    fps.hidden = !fps.hidden;
+    if (!fps.hidden) resetFps();
+  } },
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
@@ -924,6 +947,7 @@ function frame(now) {
     const scrubbed = quiet; // read before updateHud clears it: a jump of the clock is silent until play goes on
     if (playing && !opening && !scrubbed) V.clock += dt;
     step(dt); draw();
+    if (!fps.hidden) updateFps(now);
     pointOut();
     updateHud(dt);
     snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: V.clock }, dt);
