@@ -1,0 +1,12 @@
+[
+  "v2026.12.18.8 Show a compass while Field Glass loads (PR #378)",
+  "v2026.12.18.7 Show naval gunfire from the guns aboard ship to shell bursts ashore (PR #376)",
+  "v2026.12.18.6 Show battle FPS with the P key (PR #377)",
+  "v2026.12.18.5 Keep crowded formations visible on the map (PR #374)",
+  "v2026.12.18.4 Show amphibious landings and period ship models on the battle maps (PR #375)",
+  "v2026.12.18.3 Follow airborne troops from release to rally and keep scripted sounds on time when narration is muted (PRs #372 and #373)",
+  "v2026.12.18.2 Restore aircraft and bombing runs on the war maps (PR #371)",
+  "v2026.12.18 Add Long Island, Riva Ridge, Celles and Chattanooga (PRs #367–370)",
+  "v2026.12.17.3 Link to the GitHub repository from Credits and revise the dedication (PR #366)",
+  "v2026.12.17.2 Use the flat maps for every replay and remove a burst of noise from the Lexington Green narration (PRs #356 and #357)"
+]

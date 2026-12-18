@@ -21,7 +21,8 @@ reloads. Narration has its own volume in Settings.
 **Credits** opens [the full credits page](credits/index.html). The full dedication, dated 12/25/2026, sits in its own centered section under the byline.
 The page lists the people, recordings,
 maps, terrain, type and software behind Field Glass. A GitHub icon in its sidebar links to the source. Expand a battle under **Battle sources** to
-read its references. **All battles** returns to the war you were browsing.
+read its references. [Release notes](credits/#releases) shows the ten latest tagged releases, newest first.
+**All battles** returns to the war you were browsing.
 
 `npm run check` measures each running time with the same chapter clock the player uses, writes it to `battles/index.json`, and fails if a battle's `war` has
 no entry in `WARS` (`splash.js`). `#ww2` opens the start screen on a war (`revolution`, `war-of-1812`, `civil-war`, `ww1`, `ww2`); a
@@ -32,7 +33,8 @@ returns to that battle's war. `?plan=yorktown` picks Yorktown for the Revolution
 ## What Changed
 
 When an update is ready, **What Changed** lists the changes and offers **Reload**. The battle keeps
-playing until you choose. Reload starts the chapter on screen again and keeps a paused battle paused.
+playing until you choose. **Last 10 releases** opens Release notes in Credits in a new tab.
+Reload starts the chapter on screen again and keeps a paused battle paused.
 Close the notice with × or Esc to keep watching. The same update stays dismissed in that tab.
 
 On your next visit after an update, the panel shows the changes since your last visit, newest first.
@@ -350,6 +352,11 @@ Cloudflare location. The local static server cannot send email. The reports jour
 For each change viewers will notice, append a short line to [changes.txt](changes.txt). Name the
 battle or war where it helps. Keep old lines in place so readers who missed several updates see all
 the new ones. A build without new notes still offers Reload.
+
+Fetch tags before building. The build takes the ten latest release tags reachable from HEAD
+(`vYYYY.MM.DD` with an optional numbered suffix) and their summaries for Credits. With fewer
+than ten tags it keeps the snapshot in `credits/releases.json`. Copy `dist/credits/releases.json`
+back to that file to refresh the unbuilt page.
 
 The build hashes the files it ships and the notes. It writes the same ID and notes to the page and
 `version.json`. Visible tabs check that file every three minutes and on return to the tab or window.

@@ -38,6 +38,12 @@
   h3 { font-size:23px; font-style:italic; margin:28px 0 12px; }
   p { margin:12px 0; }
   section { padding:34px 0; border-bottom:1px solid var(--ink); }
+  #releases:not(:target), main:has(#releases:target) > section:not(#releases) { display:none; }
+  body:has(#releases:target) nav a[href="#releases"] { color:var(--gold); }
+  #releases { padding-top:26px; scroll-margin-top:calc(5vh + 160px); outline:none; }
+  #releases h3 { margin-top:22px; }
+  #releases li { grid-template-columns:145px 1fr; align-items:baseline; }
+  #releases a { font:16px Arial,sans-serif; font-variant-numeric:tabular-nums; }
   .byline { font-size:26px; margin:0 0 6px; }
   .dedication {
     max-width:620px; margin:26px auto 34px; padding:18px 0;
@@ -78,6 +84,7 @@
   <div class="brand"><img src="../favicon.svg" width="40" height="40" alt="">Field Glass</div>
   <nav aria-label="Credits">
     <a href="#project">The project</a>
+    <a href="#releases">Release notes</a>
     <a href="#music">Music</a>
     <a href="#sound">Sound recordings</a>
     <a href="#maps">Maps and terrain</a>
@@ -91,6 +98,9 @@
 </aside>
 <main>
   <header id="project"><h1>Credits</h1></header>
+  <section id="releases" tabindex="-1">
+    <h2>Release notes</h2>
+  </section>
   <section>
     <p class="byline">Created by Dave Vause</p>
     <section class="dedication" aria-label="Dedication"><div class="text"></div><time datetime="2026-12-25">12/25/2026</time></section>

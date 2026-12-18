@@ -55,6 +55,29 @@ async function load(el, path, render) {
   }
 }
 
+const releases = $('#releases');
+function showReleases() {
+  if (location.hash !== '#releases' || releases.querySelector('p, ol')) return;
+  load(releases, 'credits/releases.json', notes => {
+    let day, list;
+    for (const entry of notes) {
+      const version = entry.split(' ')[0];
+      const date = version.slice(1, 11).replaceAll('.', '-');
+      if (date !== day) {
+        day = date;
+        list = tag('ol');
+        list.className = 'records';
+        const heading = new Date(date + 'T00:00:00').toLocaleDateString('en-US', { dateStyle: 'long' });
+        releases.append(tag('h3', heading), list);
+      }
+      const note = entry.slice(version.length + 1).replace(/ \(PRs? #.*\)$/, '');
+      list.append(tag('li', link(version, `https://github.com/vauseware/field-glass/tree/${version}`), tag('span', note)));
+    }
+  });
+}
+addEventListener('hashchange', showReleases);
+showReleases();
+
 function licence(id) {
   if (id === 'own') return tag('span', 'Made for Field Glass');
   if (id === 'PD') return tag('span', 'Public domain');

@@ -1,6 +1,15 @@
 // Stamp the shell and the poll response together. An identical upload needs no reload.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+
+// Keep the bundled notes in source archives and shallow checkouts without ten release tags.
+if (process.env.GIT_DIR || existsSync('.git')) {
+  const releases = execFileSync('git', ['tag', '--merged', 'HEAD', '--sort=-version:refname',
+    '--format=%(refname:short) %(subject)', 'v20*'], { encoding: 'utf8' }).trim().split('\n')
+    .filter(line => /^v\d{4}\.\d{2}\.\d{2}(?:\.\d+)? .+/.test(line)).slice(0, 10);
+  if (releases.length === 10) writeFileSync('dist/credits/releases.json', JSON.stringify(releases, null, 2) + '\n');
+}
 
 const changes = readFileSync('changes.txt', 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 const hash = createHash('sha256').update(JSON.stringify(changes));
