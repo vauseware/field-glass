@@ -5,6 +5,8 @@
   "encoding": {
     "version": 4,
     "sourceFilters": {
+      "2e61e5a8a897e9e5": "atrim=end=14.05",
+      "dd630bdfc3c8a69d": "atrim=end=23.5",
       "42d0d09a8605e6e1": "afade=t=out:st=28:d=0.05"
     },
     "sampleRate": 44100,
