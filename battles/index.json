@@ -196,6 +196,13 @@
   "runtime": 711
  },
  {
+  "id": "chattanooga",
+  "name": "Chattanooga, 25 Nov 1863",
+  "date": "1863-11-25",
+  "war": "Civil War",
+  "runtime": 206
+ },
+ {
   "id": "wilderness",
   "name": "The Wilderness, 5–7 May 1864",
   "date": "1864-05-05",

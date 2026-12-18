@@ -12,7 +12,9 @@
       "5b9b9288e42b12f4": "atempo=0.86,apad=pad_dur=0.12",
       "43f755e16ad76b26": "atempo=0.94,apad=pad_dur=0.12",
       "89bcd46f7a42b6e0": "apad=pad_dur=0.16",
-      "06d3ea7b8ff3971f": "apad=pad_dur=0.16"
+      "06d3ea7b8ff3971f": "apad=pad_dur=0.16",
+      "3d0b52a5beadf95d": "atempo=1.06",
+      "82caff0abfb05c38": "atempo=0.89"
     },
     "sampleRate": 44100,
     "bitrate": "96k",

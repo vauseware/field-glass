@@ -1,0 +1,216 @@
+{
+ "model": "eleven_v4",
+ "voice": "uMlz4guteyEGHqo7WDtD",
+ "chapters": [
+  {
+   "file": "4cf2f760f976abe3.m4a",
+   "seconds": 20.57,
+   "marks": [
+    0,
+    5.39,
+    9.13,
+    14,
+    17.65
+   ],
+   "cues": [
+    {
+     "at": "Tyler and Finley",
+     "s": 15.21
+    }
+   ]
+  },
+  {
+   "file": "82f20abb2337bc5e.m4a",
+   "seconds": 17.97,
+   "marks": [
+    0,
+    3.53,
+    7.49,
+    10.15,
+    14.29
+   ]
+  },
+  {
+   "file": "14b3ced418895386.m4a",
+   "seconds": 13.54,
+   "marks": [
+    0,
+    3.53,
+    7.43,
+    10.82
+   ]
+  },
+  {
+   "file": "64f1039b6edccc6c.m4a",
+   "seconds": 19.76,
+   "marks": [
+    0,
+    3.33,
+    6.07,
+    8.2,
+    14.47,
+    16.11
+   ],
+   "cues": [
+    {
+     "at": "Six shots",
+     "s": 0
+    },
+    {
+     "at": "guns on the ridge",
+     "s": 6.35
+    },
+    {
+     "at": "open field",
+     "s": 12.43
+    },
+    {
+     "at": "Reynolds fell back",
+     "s": 14.48
+    },
+    {
+     "at": "fired at close quarters",
+     "s": 16.97
+    }
+   ]
+  },
+  {
+   "file": "0e40deb1db68d054.m4a",
+   "seconds": 18.74,
+   "marks": [
+    0,
+    2.89,
+    7.85,
+    10.46,
+    14.25
+   ],
+   "cues": [
+    {
+     "at": "Wagner turned back",
+     "s": 10.32
+    },
+    {
+     "at": "half of Harker’s brigade",
+     "s": 11.74
+    },
+    {
+     "at": "still going up",
+     "s": 17.33
+    }
+   ]
+  },
+  {
+   "file": "c17c0188378c3df1.m4a",
+   "seconds": 20.57,
+   "marks": [
+    0,
+    3.82,
+    5.79,
+    10.68,
+    15.16,
+    17.99
+   ],
+   "cues": [
+    {
+     "at": "Wagner up again",
+     "s": 2.09
+    },
+    {
+     "at": "Harker’s men",
+     "s": 3.92
+    },
+    {
+     "at": "guns fired over their heads",
+     "s": 13.24
+    },
+    {
+     "at": "Gibson gave way",
+     "s": 16.69
+    },
+    {
+     "at": "gained the crest",
+     "s": 19.02
+    }
+   ]
+  },
+  {
+   "file": "30eb896c6d51e8de.m4a",
+   "seconds": 20.41,
+   "marks": [
+    0,
+    4.25,
+    6.85,
+    9.03,
+    13.61,
+    18.38
+   ],
+   "cues": [
+    {
+     "at": "turned along the crest",
+     "s": 1.03
+    },
+    {
+     "at": "took the guns there",
+     "s": 5.28
+    },
+    {
+     "at": "Hazen came up",
+     "s": 11.65
+    },
+    {
+     "at": "Finley and Tyler fell back",
+     "s": 15.52
+    }
+   ]
+  },
+  {
+   "file": "197b33f66697e138.m4a",
+   "seconds": 17.04,
+   "marks": [
+    0,
+    1.85,
+    10.03,
+    12.82
+   ],
+   "cues": [
+    {
+     "at": "Wagner to the north",
+     "s": 4.41
+    },
+    {
+     "at": "Harker to the south",
+     "s": 6.8
+    },
+    {
+     "at": "Sherman following",
+     "s": 8.66
+    }
+   ]
+  },
+  {
+   "file": "1dae3fa4f73a50f9.m4a",
+   "seconds": 23.06,
+   "marks": [
+    0,
+    3.8,
+    9.73,
+    12.57,
+    14.35
+   ],
+   "cues": [
+    {
+     "at": "round to the right",
+     "s": 2.19
+    },
+    {
+     "at": "turned the bluff",
+     "s": 8.1
+    },
+    {
+     "at": "face of the moon",
+     "s": 20.93
+    }
+   ]
+  }
+ ]
+}

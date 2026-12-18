@@ -1,0 +1,2249 @@
+{
+ "id": "chattanooga",
+ "name": "Battle of Chattanooga",
+ "date": "1863-11-25",
+ "dateText": "25 November 1863",
+ "place": "Missionary Ridge, Tennessee",
+ "origin": {
+  "lat": 35.03,
+  "lon": -85.265
+ },
+ "extent": 5600,
+ "start": "13:00",
+ "end": "17:15",
+ "sunrise": "06:44",
+ "sunset": "16:51",
+ "speed": 30,
+ "lapse": 60,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 10,
+ "fields": [
+  [
+   [
+    -235,
+    1030
+   ],
+   [
+    -323,
+    585
+   ],
+   [
+    -410,
+    470
+   ],
+   [
+    -435,
+    120
+   ],
+   [
+    -549,
+    -60
+   ],
+   [
+    -766,
+    -490
+   ],
+   [
+    -806,
+    -764
+   ],
+   [
+    -948,
+    -942
+   ],
+   [
+    -1004,
+    -1182
+   ],
+   [
+    -1180,
+    -1410
+   ],
+   [
+    -1140,
+    -1570
+   ],
+   [
+    -550,
+    -1600
+   ],
+   [
+    -461,
+    -1383
+   ],
+   [
+    -249,
+    -1186
+   ],
+   [
+    -126,
+    -1055
+   ],
+   [
+    -77,
+    -920
+   ],
+   [
+    -44,
+    -796
+   ],
+   [
+    12,
+    -600
+   ],
+   [
+    154,
+    -410
+   ],
+   [
+    216,
+    -275
+   ],
+   [
+    285,
+    -45
+   ],
+   [
+    309,
+    176
+   ],
+   [
+    385,
+    380
+   ],
+   [
+    505,
+    653
+   ],
+   [
+    567,
+    863
+   ],
+   [
+    640,
+    1100
+   ],
+   [
+    630,
+    1289
+   ]
+  ]
+ ],
+ "trees": {
+  "density": 0.0005,
+  "clear": [
+   [
+    [
+     -883,
+     939
+    ],
+    [
+     -693,
+     939
+    ],
+    [
+     -693,
+     1199
+    ],
+    [
+     -883,
+     1199
+    ]
+   ],
+   [
+    [
+     101,
+     -1271
+    ],
+    [
+     241,
+     -1271
+    ],
+    [
+     241,
+     -1101
+    ],
+    [
+     101,
+     -1101
+    ]
+   ]
+  ]
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Thomas, Granger)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Bragg)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -310,
+     1560
+    ],
+    [
+     -235,
+     1030
+    ],
+    [
+     -323,
+     585
+    ],
+    [
+     -410,
+     470
+    ],
+    [
+     -435,
+     120
+    ],
+    [
+     -549,
+     -60
+    ],
+    [
+     -766,
+     -490
+    ],
+    [
+     -806,
+     -764
+    ],
+    [
+     -948,
+     -942
+    ],
+    [
+     -1004,
+     -1182
+    ],
+    [
+     -1180,
+     -1410
+    ],
+    [
+     -1140,
+     -1570
+    ],
+    [
+     -1280,
+     -1830
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1780,
+     -1520
+    ],
+    [
+     -1210,
+     -1450
+    ],
+    [
+     -795,
+     -1390
+    ],
+    [
+     -410,
+     -1440
+    ],
+    [
+     5,
+     -1370
+    ],
+    [
+     373,
+     -1270
+    ],
+    [
+     662,
+     -1130
+    ],
+    [
+     900,
+     -1100
+    ],
+    [
+     1260,
+     -1130
+    ],
+    [
+     1550,
+     -1060
+    ],
+    [
+     1900,
+     -905
+    ],
+    [
+     2240,
+     -850
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1510,
+     -695
+    ],
+    [
+     -820,
+     -603
+    ],
+    [
+     -310,
+     -565
+    ],
+    [
+     90,
+     -625
+    ],
+    [
+     435,
+     -570
+    ],
+    [
+     835,
+     -430
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1130,
+     675
+    ],
+    [
+     -430,
+     610
+    ],
+    [
+     194,
+     710
+    ],
+    [
+     630,
+     636
+    ],
+    [
+     940,
+     630
+    ],
+    [
+     1250,
+     730
+    ],
+    [
+     1730,
+     735
+    ],
+    [
+     2250,
+     940
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     1040,
+     1730
+    ],
+    [
+     1050,
+     1289
+    ],
+    [
+     1060,
+     1100
+    ],
+    [
+     987,
+     863
+    ],
+    [
+     925,
+     653
+    ],
+    [
+     805,
+     380
+    ],
+    [
+     729,
+     176
+    ],
+    [
+     705,
+     -45
+    ],
+    [
+     636,
+     -275
+    ],
+    [
+     574,
+     -410
+    ],
+    [
+     432,
+     -600
+    ],
+    [
+     376,
+     -796
+    ],
+    [
+     343,
+     -920
+    ],
+    [
+     294,
+     -1055
+    ],
+    [
+     171,
+     -1186
+    ],
+    [
+     -41,
+     -1383
+    ],
+    [
+     -130,
+     -1600
+    ],
+    [
+     -202,
+     -1840
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     620,
+     1730
+    ],
+    [
+     630,
+     1289
+    ],
+    [
+     640,
+     1100
+    ],
+    [
+     567,
+     863
+    ],
+    [
+     505,
+     653
+    ],
+    [
+     385,
+     380
+    ],
+    [
+     309,
+     176
+    ],
+    [
+     285,
+     -45
+    ],
+    [
+     216,
+     -275
+    ],
+    [
+     154,
+     -410
+    ],
+    [
+     12,
+     -600
+    ],
+    [
+     -44,
+     -796
+    ],
+    [
+     -77,
+     -920
+    ],
+    [
+     -126,
+     -1055
+    ],
+    [
+     -249,
+     -1186
+    ],
+    [
+     -461,
+     -1383
+    ],
+    [
+     -550,
+     -1600
+    ],
+    [
+     -622,
+     -1840
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     90,
+     -1000
+    ],
+    [
+     -25,
+     -1140
+    ],
+    [
+     -182,
+     -1350
+    ],
+    [
+     -260,
+     -1560
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -733,
+     1165
+    ],
+    [
+     -683,
+     1079
+    ],
+    [
+     -728,
+     961
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -806,
+     1026
+    ],
+    [
+     -770,
+     1026
+    ],
+    [
+     -770,
+     1112
+    ],
+    [
+     -806,
+     1112
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     1032,
+     1171
+    ],
+    [
+     1068,
+     1171
+    ],
+    [
+     1068,
+     1257
+    ],
+    [
+     1032,
+     1257
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     123,
+     -1161
+    ],
+    [
+     159,
+     -1161
+    ],
+    [
+     159,
+     -1075
+    ],
+    [
+     123,
+     -1075
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     153,
+     -1200
+    ],
+    [
+     189,
+     -1200
+    ],
+    [
+     189,
+     -1172
+    ],
+    [
+     153,
+     -1172
+    ]
+   ]
+  },
+  {
+   "name": "Orchard Knob",
+   "at": [
+    -803,
+    1253
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Bragg’s headquarters",
+   "at": [
+    381,
+    -1312
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Missionary Ridge",
+   "at": [
+    1010,
+    420
+   ],
+   "rot": 65
+  },
+  {
+   "name": "Lower rifle pits · about here",
+   "at": [
+    -200,
+    -670
+   ],
+   "rot": 64
+  },
+  {
+   "name": "Moore’s road · about here",
+   "at": [
+    863,
+    -1292
+   ],
+   "rot": 12
+  },
+  {
+   "name": "Bird’s Mill road · about here",
+   "at": [
+    -277,
+    -462
+   ],
+   "rot": 2
+  },
+  {
+   "name": "Shallow Ford road · about here",
+   "at": [
+    1655,
+    622
+   ],
+   "rot": 3
+  },
+  {
+   "name": "Second stand · about here",
+   "at": [
+    1883,
+    -1391
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Baird",
+   "at": [
+    -665,
+    1575
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Johnson",
+   "at": [
+    -1740,
+    -1960
+   ],
+   "rot": 0
+  }
+ ],
+ "units": [
+  {
+   "id": "beatty",
+   "side": "union",
+   "type": "infantry",
+   "name": "Samuel Beatty’s brigade, Wood’s division, IV Corps",
+   "short": "Beatty",
+   "commander": "Samuel Beatty",
+   "strength": 1460,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -654,
+     "y": 926,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -654,
+     "y": 926,
+     "state": "line",
+     "h": 83
+    },
+    {
+     "t": "15:46",
+     "x": -254,
+     "y": 976,
+     "h": 91,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": 623,
+     "y": 966,
+     "h": 79,
+     "state": "line"
+    },
+    {
+     "t": "16:10",
+     "x": 816,
+     "y": 1005,
+     "h": 79,
+     "state": "firing"
+    },
+    {
+     "t": "16:12",
+     "x": 816,
+     "y": 1005,
+     "h": 117,
+     "state": "charge"
+    },
+    {
+     "t": "16:25",
+     "x": 987,
+     "y": 918,
+     "h": 117,
+     "state": "firing"
+    },
+    {
+     "t": "16:31",
+     "x": 987,
+     "y": 918,
+     "h": 14,
+     "state": "line"
+    },
+    {
+     "t": "16:40",
+     "x": 1094,
+     "y": 1350,
+     "h": 12,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "willich",
+   "side": "union",
+   "type": "infantry",
+   "name": "August Willich’s brigade, Wood’s division, IV Corps",
+   "short": "Willich",
+   "commander": "August Willich",
+   "strength": 1870,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -699,
+     "y": 628,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -699,
+     "y": 628,
+     "state": "line",
+     "h": 91
+    },
+    {
+     "t": "15:46",
+     "x": -306,
+     "y": 618,
+     "h": 91,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": 503,
+     "y": 610,
+     "h": 98,
+     "state": "line"
+    },
+    {
+     "t": "16:10",
+     "x": 745,
+     "y": 574,
+     "h": 98,
+     "state": "firing"
+    },
+    {
+     "t": "16:12",
+     "x": 745,
+     "y": 574,
+     "h": 66,
+     "state": "charge"
+    },
+    {
+     "t": "16:23",
+     "x": 925,
+     "y": 653,
+     "h": 66,
+     "state": "firing"
+    },
+    {
+     "t": "16:31",
+     "x": 925,
+     "y": 653,
+     "h": 25,
+     "state": "line"
+    },
+    {
+     "t": "16:40",
+     "x": 1024,
+     "y": 870,
+     "h": 20,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "hazen",
+   "side": "union",
+   "type": "infantry",
+   "name": "William B. Hazen’s brigade, Wood’s division, IV Corps",
+   "short": "Hazen",
+   "commander": "William B. Hazen",
+   "strength": 1870,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -860,
+     "y": 177,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -860,
+     "y": 177,
+     "state": "line",
+     "h": 92
+    },
+    {
+     "t": "15:46",
+     "x": -439,
+     "y": 163,
+     "h": 90,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": 309,
+     "y": 161,
+     "h": 90,
+     "state": "firing"
+    },
+    {
+     "t": "15:59",
+     "x": 309,
+     "y": 161,
+     "h": 100,
+     "state": "line"
+    },
+    {
+     "t": "16:10",
+     "x": 558,
+     "y": 117,
+     "h": 100,
+     "state": "firing"
+    },
+    {
+     "t": "16:12",
+     "x": 558,
+     "y": 117,
+     "h": 71,
+     "state": "charge"
+    },
+    {
+     "t": "16:31",
+     "x": 729,
+     "y": 176,
+     "h": 71,
+     "state": "firing"
+    },
+    {
+     "t": "16:40",
+     "x": 729,
+     "y": 176,
+     "h": 85,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "wagner",
+   "side": "union",
+   "type": "infantry",
+   "name": "George D. Wagner’s brigade, Sheridan’s division, IV Corps",
+   "short": "Wagner",
+   "commander": "George D. Wagner",
+   "strength": 1680,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1202,
+     "y": -736,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -1202,
+     "y": -736,
+     "state": "line",
+     "h": 89
+    },
+    {
+     "t": "15:46",
+     "x": -804,
+     "y": -732,
+     "h": 89,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": -51,
+     "y": -717,
+     "h": 92,
+     "state": "line"
+    },
+    {
+     "t": "15:58",
+     "x": 52,
+     "y": -721,
+     "h": 92,
+     "state": "line"
+    },
+    {
+     "t": "16:00",
+     "x": 52,
+     "y": -721,
+     "h": 272,
+     "state": "retreat"
+    },
+    {
+     "t": "16:03",
+     "x": -51,
+     "y": -717,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "16:07",
+     "x": -51,
+     "y": -717,
+     "h": 93,
+     "state": "line"
+    },
+    {
+     "t": "16:20",
+     "x": 196,
+     "y": -729,
+     "h": 93,
+     "state": "firing"
+    },
+    {
+     "t": "16:24",
+     "x": 196,
+     "y": -729,
+     "h": 110,
+     "state": "charge"
+    },
+    {
+     "t": "16:36",
+     "x": 376,
+     "y": -796,
+     "h": 85,
+     "state": "firing"
+    },
+    {
+     "t": "16:40",
+     "x": 376,
+     "y": -796,
+     "h": 99,
+     "state": "column"
+    },
+    {
+     "t": "16:52",
+     "x": 958,
+     "y": -893,
+     "h": 97,
+     "state": "column"
+    },
+    {
+     "t": "17:02",
+     "x": 1530,
+     "y": -965,
+     "h": 97,
+     "state": "firing"
+    },
+    {
+     "t": "17:05",
+     "x": 1530,
+     "y": -965,
+     "h": 92,
+     "state": "charge"
+    },
+    {
+     "t": "17:15",
+     "x": 1952,
+     "y": -979,
+     "h": 88,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "harker_l",
+   "side": "union",
+   "type": "infantry",
+   "name": "Charles G. Harker’s brigade, left wing, Sheridan’s division, IV Corps",
+   "short": "Harker L",
+   "commander": "Charles G. Harker",
+   "strength": 1080,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1352,
+     "y": -1009,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -1352,
+     "y": -1009,
+     "state": "line",
+     "h": 84
+    },
+    {
+     "t": "15:46",
+     "x": -874,
+     "y": -960,
+     "h": 90,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": -104,
+     "y": -961,
+     "h": 82,
+     "state": "line"
+    },
+    {
+     "t": "15:58",
+     "x": 0,
+     "y": -946,
+     "h": 82,
+     "state": "line"
+    },
+    {
+     "t": "16:00",
+     "x": 0,
+     "y": -946,
+     "h": 262,
+     "state": "retreat"
+    },
+    {
+     "t": "16:03",
+     "x": -104,
+     "y": -961,
+     "h": 90,
+     "state": "line"
+    },
+    {
+     "t": "16:08",
+     "x": -104,
+     "y": -961,
+     "h": 88,
+     "state": "line"
+    },
+    {
+     "t": "16:19",
+     "x": 139,
+     "y": -952,
+     "h": 88,
+     "state": "firing"
+    },
+    {
+     "t": "16:22",
+     "x": 139,
+     "y": -952,
+     "h": 109,
+     "state": "charge"
+    },
+    {
+     "t": "16:33",
+     "x": 282,
+     "y": -1000,
+     "h": 90,
+     "state": "firing"
+    },
+    {
+     "t": "16:40",
+     "x": 282,
+     "y": -1000,
+     "h": 103,
+     "state": "column"
+    },
+    {
+     "t": "16:52",
+     "x": 934,
+     "y": -1150,
+     "h": 87,
+     "state": "column"
+    },
+    {
+     "t": "17:02",
+     "x": 1445,
+     "y": -1120,
+     "h": 87,
+     "state": "firing"
+    },
+    {
+     "t": "17:05",
+     "x": 1445,
+     "y": -1120,
+     "h": 96,
+     "state": "charge"
+    },
+    {
+     "t": "17:15",
+     "x": 1778,
+     "y": -1156,
+     "h": 88,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "harker_r",
+   "side": "union",
+   "type": "infantry",
+   "name": "Charles G. Harker’s brigade, right wing, Sheridan’s division, IV Corps",
+   "short": "Harker R",
+   "commander": "Charles G. Harker",
+   "strength": 1080,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1457,
+     "y": -1254,
+     "state": "line",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -1457,
+     "y": -1254,
+     "state": "line",
+     "h": 85
+    },
+    {
+     "t": "15:46",
+     "x": -1046,
+     "y": -1220,
+     "h": 90,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": -281,
+     "y": -1222,
+     "h": 84,
+     "state": "line"
+    },
+    {
+     "t": "15:58",
+     "x": -180,
+     "y": -1212,
+     "h": 84,
+     "state": "line"
+    },
+    {
+     "t": "15:59",
+     "x": -180,
+     "y": -1212,
+     "h": 75,
+     "state": "charge"
+    },
+    {
+     "t": "16:09",
+     "x": -65,
+     "y": -1182,
+     "h": 75,
+     "state": "firing"
+    },
+    {
+     "t": "16:11",
+     "x": -65,
+     "y": -1182,
+     "h": 125,
+     "state": "charge"
+    },
+    {
+     "t": "16:24",
+     "x": 68,
+     "y": -1276,
+     "h": 30,
+     "state": "firing"
+    },
+    {
+     "t": "16:25",
+     "x": 68,
+     "y": -1276,
+     "h": 43,
+     "state": "charge"
+    },
+    {
+     "t": "16:30",
+     "x": 155,
+     "y": -1182,
+     "h": 35,
+     "state": "firing"
+    },
+    {
+     "t": "16:40",
+     "x": 155,
+     "y": -1182,
+     "h": 97,
+     "state": "column"
+    },
+    {
+     "t": "16:52",
+     "x": 839,
+     "y": -1266,
+     "h": 97,
+     "state": "column"
+    },
+    {
+     "t": "17:02",
+     "x": 1415,
+     "y": -1332,
+     "h": 97,
+     "state": "firing"
+    },
+    {
+     "t": "17:05",
+     "x": 1415,
+     "y": -1332,
+     "h": 97,
+     "state": "charge"
+    },
+    {
+     "t": "17:15",
+     "x": 1904,
+     "y": -1392,
+     "h": 88,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "sherman",
+   "side": "union",
+   "type": "infantry",
+   "name": "Francis T. Sherman’s brigade, Sheridan’s division, IV Corps",
+   "short": "F. T. Sherman",
+   "commander": "Francis T. Sherman",
+   "strength": 2160,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1684,
+     "y": -1530,
+     "state": "column",
+     "h": 90
+    },
+    {
+     "t": "15:40",
+     "x": -1684,
+     "y": -1530,
+     "state": "column",
+     "h": 91
+    },
+    {
+     "t": "15:46",
+     "x": -1148,
+     "y": -1540,
+     "h": 91,
+     "state": "charge"
+    },
+    {
+     "t": "15:55",
+     "x": -547,
+     "y": -1548,
+     "h": 85,
+     "state": "line"
+    },
+    {
+     "t": "15:58",
+     "x": -436,
+     "y": -1538,
+     "h": 85,
+     "state": "line"
+    },
+    {
+     "t": "15:59",
+     "x": -436,
+     "y": -1538,
+     "h": 93,
+     "state": "charge"
+    },
+    {
+     "t": "16:08",
+     "x": -269,
+     "y": -1548,
+     "h": 93,
+     "state": "firing"
+    },
+    {
+     "t": "16:10",
+     "x": -269,
+     "y": -1548,
+     "h": 78,
+     "state": "charge"
+    },
+    {
+     "t": "16:23",
+     "x": -91,
+     "y": -1510,
+     "h": 25,
+     "state": "firing"
+    },
+    {
+     "t": "16:26",
+     "x": -91,
+     "y": -1510,
+     "h": 23,
+     "state": "line"
+    },
+    {
+     "t": "16:33",
+     "x": -15,
+     "y": -1330,
+     "h": 30,
+     "state": "firing"
+    },
+    {
+     "t": "16:40",
+     "x": -15,
+     "y": -1330,
+     "h": 99,
+     "state": "column"
+    },
+    {
+     "t": "16:52",
+     "x": 612,
+     "y": -1427,
+     "h": 67,
+     "state": "column"
+    },
+    {
+     "t": "17:02",
+     "x": 1160,
+     "y": -1200,
+     "h": 67,
+     "state": "line"
+    },
+    {
+     "t": "17:05",
+     "x": 1160,
+     "y": -1200,
+     "h": 98,
+     "state": "column"
+    },
+    {
+     "t": "17:15",
+     "x": 1450,
+     "y": -1240,
+     "h": 88,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "deas",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Deas’s brigade, Hindman’s division",
+   "short": "Deas",
+   "commander": "Zach C. Deas",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 1050,
+     "y": 1289,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:44",
+     "x": 1050,
+     "y": 1289,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "16:26",
+     "x": 1050,
+     "y": 1289,
+     "state": "retreat",
+     "h": 103
+    },
+    {
+     "t": "16:42",
+     "x": 1430,
+     "y": 1200,
+     "h": 103,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 2440,
+     "y": 963,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "mani_f",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Manigault’s brigade, lower works",
+   "short": "Manigault front",
+   "commander": "Arthur M. Manigault",
+   "strength": 470,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 579,
+     "y": 811,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:47",
+     "x": 579,
+     "y": 811,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "15:52",
+     "x": 579,
+     "y": 811,
+     "state": "retreat",
+     "h": 103
+    },
+    {
+     "t": "16:04",
+     "x": 972,
+     "y": 717,
+     "h": 270,
+     "state": "firing"
+    },
+    {
+     "t": "16:20",
+     "x": 972,
+     "y": 717,
+     "h": 87,
+     "state": "retreat"
+    },
+    {
+     "t": "16:42",
+     "x": 1440,
+     "y": 738,
+     "h": 94,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 2180,
+     "y": 680,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "mani_r",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Manigault’s brigade, crest",
+   "short": "Manigault rear",
+   "commander": "Arthur M. Manigault",
+   "strength": 470,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 987,
+     "y": 863,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:44",
+     "x": 987,
+     "y": 863,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "16:22",
+     "x": 987,
+     "y": 863,
+     "state": "retreat",
+     "h": 83
+    },
+    {
+     "t": "16:42",
+     "x": 1360,
+     "y": 908,
+     "h": 97,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 2290,
+     "y": 800,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "tucker",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Tucker’s brigade, Hindman’s division",
+   "short": "Tucker",
+   "commander": "William F. Tucker",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 775,
+     "y": 253,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:44",
+     "x": 775,
+     "y": 253,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "16:27",
+     "x": 775,
+     "y": 253,
+     "state": "retreat",
+     "h": 69
+    },
+    {
+     "t": "16:42",
+     "x": 1280,
+     "y": 450,
+     "h": 85,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 2080,
+     "y": 525,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "tyler",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Tyler’s brigade, Bate’s division",
+   "short": "Tyler",
+   "commander": "R. C. Tyler",
+   "strength": 910,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 446,
+     "y": -576,
+     "state": "column",
+     "h": 32
+    },
+    {
+     "t": "13:20",
+     "x": 636,
+     "y": -275,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "15:44",
+     "x": 636,
+     "y": -275,
+     "h": 270,
+     "state": "firing"
+    },
+    {
+     "t": "16:32",
+     "x": 636,
+     "y": -275,
+     "h": 94,
+     "state": "retreat"
+    },
+    {
+     "t": "16:42",
+     "x": 1040,
+     "y": -301,
+     "h": 94,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 1560,
+     "y": -340,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "finley",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Finley’s brigade, crest",
+   "short": "Finley",
+   "commander": "Jesse J. Finley",
+   "strength": 710,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 256,
+     "y": -1096,
+     "state": "column",
+     "h": 22
+    },
+    {
+     "t": "13:20",
+     "x": 376,
+     "y": -796,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "15:44",
+     "x": 376,
+     "y": -796,
+     "h": 270,
+     "state": "firing"
+    },
+    {
+     "t": "16:31",
+     "x": 376,
+     "y": -796,
+     "h": 76,
+     "state": "retreat"
+    },
+    {
+     "t": "16:42",
+     "x": 860,
+     "y": -675,
+     "h": 80,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 1320,
+     "y": -590,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "17:01",
+     "x": 1320,
+     "y": -590,
+     "h": 88,
+     "state": "retreat"
+    },
+    {
+     "t": "17:14",
+     "x": 2220,
+     "y": -554,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "florida",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Finley’s lower line, 1st Florida Cavalry dismounted, 4th and 7th Florida",
+   "short": "Florida",
+   "commander": "Jesse J. Finley",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -50,
+     "y": -815,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:51",
+     "x": -50,
+     "y": -815,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "15:54",
+     "x": -50,
+     "y": -815,
+     "state": "retreat",
+     "h": 100
+    },
+    {
+     "t": "16:04",
+     "x": 354,
+     "y": -889,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "16:29",
+     "x": 354,
+     "y": -889,
+     "h": 83,
+     "state": "retreat"
+    },
+    {
+     "t": "16:42",
+     "x": 830,
+     "y": -831,
+     "h": 62,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 1510,
+     "y": -470,
+     "h": 270,
+     "state": "line"
+    },
+    {
+     "t": "17:03",
+     "x": 1510,
+     "y": -470,
+     "h": 86,
+     "state": "retreat"
+    },
+    {
+     "t": "17:14",
+     "x": 2330,
+     "y": -408,
+     "h": 275,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "reynolds",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Reynolds’s brigade, Buckner’s division",
+   "short": "Reynolds",
+   "commander": "A. W. Reynolds",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -137,
+     "y": -1041,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:46",
+     "x": -137,
+     "y": -1041,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "15:51",
+     "x": -137,
+     "y": -1041,
+     "state": "retreat",
+     "h": 92
+    },
+    {
+     "t": "16:03",
+     "x": 294,
+     "y": -1055,
+     "h": 270,
+     "state": "firing"
+    },
+    {
+     "t": "16:26",
+     "x": 294,
+     "y": -1055,
+     "h": 83,
+     "state": "retreat"
+    },
+    {
+     "t": "16:42",
+     "x": 1050,
+     "y": -964,
+     "h": 82,
+     "state": "retreat"
+    },
+    {
+     "t": "16:58",
+     "x": 2360,
+     "y": -773,
+     "h": 270,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "gibson",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Gibson’s brigade, Stewart’s division",
+   "short": "Gibson",
+   "commander": "Randall Lee Gibson",
+   "strength": 910,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -41,
+     "y": -1383,
+     "state": "line",
+     "h": 270
+    },
+    {
+     "t": "15:44",
+     "x": -41,
+     "y": -1383,
+     "state": "firing",
+     "h": 270
+    },
+    {
+     "t": "16:22",
+     "x": -41,
+     "y": -1383,
+     "state": "retreat",
+     "h": 109
+    },
+    {
+     "t": "16:36",
+     "x": 615,
+     "y": -1605,
+     "h": 104,
+     "state": "retreat"
+    },
+    {
+     "t": "16:56",
+     "x": 1995,
+     "y": -1958,
+     "h": 104,
+     "state": "line"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": "13:00",
+   "when": "1:00 p.m.",
+   "title": "The line below the ridge",
+   "at": [
+    -315,
+    -160
+   ],
+   "view": 4250,
+   "speed": 120,
+   "text": "Grant must break the siege of Chattanooga. Two days ago Willich’s Union brigade took Orchard Knob. Now Sheridan waits south of the knob, facing Bragg’s headquarters on Missionary Ridge. Tyler and the upper part of Finley’s brigade move north. Finley leaves 200 Floridians in the pits at the foot.",
+   "narration": "To break the siege of Chattanooga, Grant had yet to carry Missionary Ridge. The Federals had carried Orchard Knob two days before. South of the knob Sheridan faced the house where Bragg had his headquarters. Along the crest, Tyler and Finley moved north. Two hundred Floridians remained in the pits below.",
+   "cues": [
+    {
+     "at": "Tyler and Finley",
+     "t": "13:16",
+     "unit": "tyler",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "14:00",
+   "when": "2:00 p.m.",
+   "title": "Which works?",
+   "at": [
+    -591,
+    -1052
+   ],
+   "view": 2700,
+   "speed": 120,
+   "text": "Sheridan receives orders to take the lower rifle pits. A second, broken line lies partway up on his right. A third crowns the ridge. How can he hold the first under the guns of the last? Before the signal he sends Ransom to ask how far the division should go.",
+   "narration": "Sheridan was to take the lower rifle pits. On his right lay a second line part way up the hill. A third ran along the crest. How was he to hold the first under the guns of the last? He sent Ransom back to learn how far he was to go."
+  },
+  {
+   "t": "15:30",
+   "when": "3:30 p.m.",
+   "title": "Rossville Gap",
+   "at": [
+    -713,
+    -1450
+   ],
+   "view": 2980,
+   "speed": 30,
+   "text": "Cleburne still holds William T. Sherman at Tunnel Hill to the north. South of this map, Hooker has lost hours at Chattanooga Creek. Now Osterhaus reaches Rossville Gap ahead of Holtzclaw. Hooker turns north toward Gibson’s rear.",
+   "narration": "Cleburne still held William Sherman at Tunnel Hill. To the south Hooker had lost hours at Chattanooga Creek. But Osterhaus beat Holtzclaw to Rossville Gap. Hooker turned north toward Gibson’s rear."
+  },
+  {
+   "t": "15:40",
+   "when": "3:40 p.m.",
+   "title": "Six shots",
+   "at": [
+    -468,
+    -160
+   ],
+   "view": 3930,
+   "speed": 30,
+   "text": "Granger gives the signal with six shots from Bridges’ battery on Orchard Knob. Wood and Sheridan advance. Beyond the stream Sheridan’s men cross the open fields at the double quick under the ridge guns. Reynolds falls back. The Florida line fires at close range, then the survivors climb.",
+   "narration": "Six shots from Orchard Knob gave the signal. Wood and Sheridan went forward together. The guns on the ridge opened. At the little stream Sheridan’s men came clear of the timber and took the open field at the double quick. Reynolds fell back. The Florida men fired at close quarters and made for the hill.",
+   "cues": [
+    {
+     "at": "Six shots",
+     "t": "15:40:01",
+     "sound": "signal gun on Orchard Knob",
+     "take": "percussion/gun-4.m4a"
+    },
+    {
+     "at": "guns on the ridge",
+     "t": "15:44",
+     "sound": "artillery on Missionary Ridge",
+     "take": "percussion/gun-5.m4a"
+    },
+    {
+     "at": "open field",
+     "t": "15:48",
+     "unit": "wagner",
+     "state": "charge"
+    },
+    {
+     "at": "Reynolds fell back",
+     "t": "15:51",
+     "unit": "reynolds",
+     "state": "retreat"
+    },
+    {
+     "at": "fired at close quarters",
+     "t": "15:53",
+     "unit": "florida",
+     "state": "firing",
+     "sound": "Florida volley at the pits",
+     "take": "common/volley-7.m4a"
+    }
+   ]
+  },
+  {
+   "t": "15:55",
+   "when": "3:55 p.m.",
+   "title": "A message downhill",
+   "at": [
+    -56,
+    -1063
+   ],
+   "view": 1950,
+   "speed": 20,
+   "text": "Beatty and Willich press on. Sheridan’s brigades pass the pits and lie down. Ransom’s answer reaches Wagner and half of Harker. The order was for the lower pits. They turn back. F. T. Sherman and the rest of Harker keep climbing on the right.",
+   "narration": "Beatty and Willich kept on up the hill. Sheridan’s men had passed the pits and lain down when Ransom brought his answer. The lower works were the ones intended. Wagner turned back, and half of Harker’s brigade with him. On the right, Francis Sherman and the rest of Harker were still going up.",
+   "cues": [
+    {
+     "at": "Wagner turned back",
+     "t": "16:00",
+     "unit": "wagner",
+     "state": "retreat"
+    },
+    {
+     "at": "half of Harker’s brigade",
+     "t": "16:01",
+     "unit": "harker_l",
+     "state": "retreat"
+    },
+    {
+     "at": "still going up",
+     "t": "16:04",
+     "unit": "harker_r",
+     "state": "charge"
+    }
+   ]
+  },
+  {
+   "t": "16:05",
+   "when": "4:05 p.m.",
+   "title": "Up again",
+   "at": [
+    35,
+    -1065
+   ],
+   "view": 1900,
+   "speed": 45,
+   "text": "Sheridan rides left and sends Wagner up again. Harker’s recalled wing rejoins the advance. Avery brings word that Granger authorizes Sheridan to take the ridge if he can. As the men close under the slope the high guns overshoot them. F. T. Sherman and Harker’s right gain the crest first in Sheridan’s division. Gibson gives way.",
+   "narration": "Sheridan rode to his left and sent Wagner up again. Harker’s men joined him. Word came by Avery that Granger would have Sheridan take the ridge if he could. As the men came close under the hill, the guns fired over their heads. On Sheridan’s right Gibson gave way. Sherman and Harker gained the crest.",
+   "cues": [
+    {
+     "at": "Wagner up again",
+     "t": "16:07",
+     "unit": "wagner",
+     "state": "line"
+    },
+    {
+     "at": "Harker’s men",
+     "t": "16:08",
+     "unit": "harker_l",
+     "state": "line"
+    },
+    {
+     "at": "guns fired over their heads",
+     "t": "16:18",
+     "sound": "guns firing over the slope",
+     "take": "percussion/gun-7.m4a"
+    },
+    {
+     "at": "Gibson gave way",
+     "t": "16:22",
+     "unit": "gibson",
+     "state": "retreat"
+    },
+    {
+     "at": "gained the crest",
+     "t": "16:24",
+     "unit": "harker_r",
+     "state": "firing"
+    }
+   ]
+  },
+  {
+   "t": "16:25",
+   "when": "4:25 p.m.",
+   "title": "The guns at the house",
+   "at": [
+    394,
+    -635
+   ],
+   "view": 2460,
+   "speed": 30,
+   "text": "Harker and F. T. Sherman turn along the crest toward the guns at Thurman’s house, Bragg’s headquarters. Sheridan’s men take the guns. To the north Beatty and Willich are up, and Hazen follows. Fire from both flanks drives Finley and Tyler east. Bragg’s center breaks in pieces.",
+   "narration": "Harker and Sherman turned along the crest toward Thurman’s house. Sheridan’s men took the guns there. That was Bragg’s headquarters. Beatty and Willich were up to the north, and Hazen came up in turn. Under fire from both flanks, Finley and Tyler fell back to the east. Bragg’s center was gone.",
+   "cues": [
+    {
+     "at": "turned along the crest",
+     "t": "16:27",
+     "unit": "harker_r",
+     "state": "charge"
+    },
+    {
+     "at": "took the guns there",
+     "t": "16:30",
+     "unit": "harker_r",
+     "state": "firing",
+     "sound": "musketry near headquarters",
+     "take": "common/volley-5.m4a"
+    },
+    {
+     "at": "Hazen came up",
+     "t": "16:31",
+     "unit": "hazen",
+     "state": "firing"
+    },
+    {
+     "at": "Finley and Tyler fell back",
+     "t": "16:35",
+     "unit": "finley",
+     "state": "retreat"
+    }
+   ]
+  },
+  {
+   "t": "16:40",
+   "when": "4:40 p.m.",
+   "title": "Moore’s road",
+   "at": [
+    866,
+    -1056
+   ],
+   "view": 2630,
+   "speed": 45,
+   "text": "Wood holds the crest. Sheridan takes up the pursuit down the far slope, Wagner north of Moore’s road and Harker south, with F. T. Sherman following. Bate rallies men behind the ridge. A mile from headquarters the Confederates make another stand on a bluff.",
+   "narration": "Wood held the crest. Sheridan went on down the other side, Wagner to the north of Moore’s road, Harker to the south, and Sherman following. Bate had rallied men behind the ridge. A mile from the house the Confederates made another stand on a bluff.",
+   "cues": [
+    {
+     "at": "Wagner to the north",
+     "t": "16:46",
+     "unit": "wagner",
+     "state": "column"
+    },
+    {
+     "at": "Harker to the south",
+     "t": "16:49",
+     "unit": "harker_r",
+     "state": "column"
+    },
+    {
+     "at": "Sherman following",
+     "t": "16:51",
+     "unit": "sherman",
+     "state": "column"
+    }
+   ]
+  },
+  {
+   "t": "17:00",
+   "when": "5:00 p.m.",
+   "title": "Across the moon",
+   "at": [
+    1728,
+    -1162
+   ],
+   "view": 1610,
+   "speed": 25,
+   "text": "At dusk Harker sends Opdycke around the right. On the left, Wagner’s 26th Ohio and 15th Indiana turn the bluff. The Confederates leave two guns and wagons. The siege is broken. Chattanooga will supply the march on Atlanta. Sheridan sees two regiments of the very brigade called back on the first hill cross the face of the moon on the next.",
+   "narration": "At dusk Harker sent Opdycke round to the right. On the left Wagner’s Twenty-sixth Ohio and Fifteenth Indiana turned the bluff. Two guns and wagons were left behind. The siege was over. Sheridan saw those two regiments, of the very brigade called back on the first hill, pass across the face of the moon on the next.",
+   "cues": [
+    {
+     "at": "round to the right",
+     "t": "17:05",
+     "unit": "harker_r",
+     "state": "charge"
+    },
+    {
+     "at": "turned the bluff",
+     "t": "17:08",
+     "unit": "wagner",
+     "state": "charge"
+    },
+    {
+     "at": "face of the moon",
+     "t": "17:14",
+     "unit": "wagner",
+     "state": "charge"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "US War Department, <a href='https://library.heritagesouth.us/dl?files=or-series1-vol31-part2.pdf&path=%2Fpdf%2Fofficial-records-armies' target='_blank'>Official Records, series I, vol. XXXI, part II</a>, pp.81–82, 131–35, 189–92. Granger places the signal at 3.40. Sheridan describes the recall, the capture of the guns and the pursuit.",
+  "<a href='https://www.civilwar.com/battles/934-official-record/series/volume/campaign/knoxville-and-lookout-mountain-part-ii/199999-263-series-i-volume-xxxi-ii-serial-55-knoxville-and-lookout-mountain-part-ii.html' target='_blank'>Same volume p.263</a>, Wood and Willich.",
+  "US War Department, <a href='https://civilwar.com/official-record/916-chickamauga-part-iv/198813-721-series-i-volume-xxx-iv-serial-53-chickamauga-part-iv.html' target='_blank'>Official Records I, XXX, IV, p.721</a>. The 1 October infantry returns give a rough scale for Confederate brigades. Reynolds uses the same average as Hindman’s men. Finley’s lower line follows the Florida account.",
+  "Philip H. Sheridan, <a href='https://www.gutenberg.org/cache/epub/2651/pg2651.html' target='_blank'>Personal Memoirs, vol. I</a>, 1888.",
+  "U. S. Grant, <a href='https://www.gutenberg.org/files/4367/4367-h/4367-h.htm' target='_blank'>Personal Memoirs</a>, 1885–86.",
+  "Andrew N. Morris, <a href='https://history.army.mil/portals/143/Images/Publications/catalog/75-11.pdf#page=43' target='_blank'>The Civil War in the West, 1863</a>, US Army CMH 75-11, pp.43–47. Losses for the whole battle follow the Army breakdown. The park gives 5,815 Union casualties.",
+  "National Park Service, <a href='https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=tn024' target='_blank'>Chattanooga III, TN024</a> and <a href='https://www.nps.gov/chch/learn/historyculture/missionary-ridge.htm' target='_blank'>Missionary Ridge</a>.",
+  "National Park Service, <a href='https://npshistory.com/publications/chch/nr-chickamauga-chattanooga-nmp.pdf' target='_blank'>Chickamauga and Chattanooga NMP, National Register nomination</a>.",
+  "State Library and Archives of Florida, <a href='https://www.floridamemory.com/items/show/295139' target='_blank'>Florida and the Civil War, November 1863</a>.",
+  "Chickamauga and Chattanooga battlefield commission tablets, 1890–1909, via Historical Marker Database. Tablet sites locate sectors. Roads, trenches, vegetation and the paths between positions are reconstructions.",
+  "<a href='https://www.hmdb.org/m.asp?m=43470' target='_blank'>43470 Knob</a>, <a href='https://www.hmdb.org/m.asp?m=44262' target='_blank'>44262 Beatty</a>, <a href='https://www.hmdb.org/m.asp?m=46188' target='_blank'>46188 Willich</a>, <a href='https://www.hmdb.org/m.asp?m=45547' target='_blank'>45547 Hazen</a>, <a href='https://www.hmdb.org/m.asp?m=38770' target='_blank'>38770 Wagner</a>, <a href='https://www.hmdb.org/m.asp?m=38873' target='_blank'>38873 Harker</a>.",
+  "<a href='https://www.hmdb.org/m.asp?m=45998' target='_blank'>45998 Hindman</a>, <a href='https://www.hmdb.org/m.asp?m=45525' target='_blank'>45525 Deas</a>, <a href='https://www.hmdb.org/m.asp?m=106361' target='_blank'>106361 Manigault</a>, <a href='https://www.hmdb.org/m.asp?m=38801' target='_blank'>38801 Breckinridge</a>, <a href='https://www.hmdb.org/m.asp?m=98692' target='_blank'>98692 Tyler</a>, <a href='https://www.hmdb.org/m.asp?m=38773' target='_blank'>38773 Finley</a>, <a href='https://www.hmdb.org/m.asp?m=44554' target='_blank'>44554 Reynolds</a>, <a href='https://www.hmdb.org/m.asp?m=38861' target='_blank'>38861 HQ</a>, <a href='https://www.hmdb.org/m.asp?m=88956' target='_blank'>88956 Gibson</a>.",
+  "The map follows the orders reported by Granger and Sheridan. Grant recalled wider authority to advance. The left half of Harker stands for the half recalled. The reports do not say which half it was.",
+  "Brigade strengths are estimates. Wood’s 5,200 and Sheridan’s 6,000 are divided by regimental count. Signs follow leading elements. The campaign returns cannot date individual losses to this ascent.",
+  "Movement times between orders are approximate. The breach spreads over the crest. The second stand follows Sheridan’s report of a mile from headquarters, against a mile and a half in his memoir. Its defenders are uncertain.",
+  "USGS 3DEP elevations at 10 metres. Local mean time. Sunrise and sunset use the NOAA solar equations for a flat horizon."
+ ],
+ "outcome": {
+  "result": "Union victory. The loss of Missionary Ridge broke the siege of Chattanooga.",
+  "losses": [
+   [
+    "union",
+    "5,824 in the whole battle. 753 killed, 4,722 wounded, 349 missing."
+   ],
+   [
+    "confederate",
+    "6,667 in the whole battle. 361 killed, 2,160 wounded, 4,146 missing."
+   ]
+  ],
+  "note": "Even Cleburne had to leave the ridge. Chattanooga became the supply base for the Atlanta campaign."
+ }
+}
