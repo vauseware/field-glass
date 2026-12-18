@@ -1,6 +1,7 @@
 // The start screen: one screen per war, chosen on a timeline of the years along its foot. Each war draws its own
 // backdrop in the dress of its maps; a war with no battles yet shows an in-preparation card. See
 // docs/adr/0005-start-screen-per-war-timeline.md. WARS stays importable in node: tools/check.mjs checks every battle's war.
+import { renderDedication } from './credits/dedication.js';
 import { normalizeBattle, unitAt, fmtTime } from './sim.js';
 import { sheetFor, sheetPalette } from './themes/sheets.js';
 
@@ -45,15 +46,6 @@ async function drawPlate(g, width, height, war, id, dpr) {
 const Y0 = 1770, Y1 = 1950; // the timeline's span, ruled every ten years
 const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Choose a battle to begin the replay.';
-// Each array is a paragraph. A newline starts a line within it. A [text, href] pair is a link.
-const DEDICATION = [
-  ['Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).'],
-  ['173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division'],
-  ['And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.'],
-  ['Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid'],
-    ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
-];
-
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle. onWar(id): the war on
 // show, each time it changes (app.js plays its march).
 export function showSplash(list, war, open, onWar) {
@@ -128,11 +120,7 @@ export function showSplash(list, war, open, onWar) {
 function dedicate(dlg, opener) {
   const KEY = 'fieldglass.dedication', IN = 1500, HOLD = 30000, OUT = 2500;
   const text = dlg.querySelector('.text');
-  text.replaceChildren(...DEDICATION.map(line => {
-    const p = document.createElement('p');
-    p.append(...line.map(part => { if (typeof part === 'string') return part; const a = document.createElement('a'); [a.textContent, a.href] = part; return a; }));
-    return p;
-  }));
+  renderDedication(text);
   const fade = (from, to, ms) => Promise.all([undefined, '::backdrop'].map(pseudoElement => dlg.animate({ opacity: [from, to] }, { duration: ms, pseudoElement, fill: 'forwards' }).finished));
   let timer;
   dlg.addEventListener('close', () => { clearTimeout(timer); dlg.getAnimations({ subtree: true }).forEach(a => a.cancel()); });

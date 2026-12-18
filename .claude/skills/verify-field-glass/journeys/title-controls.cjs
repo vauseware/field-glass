@@ -19,6 +19,8 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   const ready = () => p.waitForFunction(() => window.fg?.startMusic()?.ww2 && document.querySelector('.plate-name').textContent);
   await p.goto(base + '?plan=yorktown', { waitUntil:'domcontentloaded' });
   await p.waitForFunction(() => window.fg?.startMusic()?.revolution?.volume > .1 && document.querySelector('#dedication').open);
+  const paragraphs = nodes => nodes.map(n => n.textContent);
+  const dedication = await p.$$eval('#dedication .text p', paragraphs);
   await p.click('#dedication .speaker');
   ok(await muted(), 'the dedication speaker stops the playing march and sets all speakers to Unmute');
   await p.keyboard.press('Escape');
@@ -53,7 +55,23 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   const loaded = await p.$$eval('#recordings details', groups => groups.length && groups.every(d => d.querySelector('.terms')));
   ok(n[0] === (await json('music/manifest.json')).length && loaded && n[2] === (await json('battles/index.json')).length,
     `Credits lists ${n[0]} pieces, ${n[1]} sound credits and ${n[2]} battles`);
+  ok(await p.$eval('.dedication time', t => t.dateTime === '2026-12-25' && t.innerText === '12/25/2026'),
+    'Credits dates the dedication 12/25/2026');
+  const tribute = await p.$$eval('.dedication p', paragraphs);
+  ok(tribute.length === 4 && tribute.every((t,i) => t === dedication[i]), 'Credits repeats all four dedication paragraphs');
+  ok(await p.$eval('section[aria-label="Dedication"]', section => {
+    const box = section.getBoundingClientRect(), main = section.closest('main').getBoundingClientRect();
+    return Math.abs(box.left + box.right - main.left - main.right) < 1 &&
+      [...section.children].every(p => getComputedStyle(p).textAlign === 'center') && box.bottom <= innerHeight;
+  }), 'the dedication is centered and fully visible at 1280 × 700');
   await shot('credits');
+  await Promise.all([p.waitForNavigation(), p.click('.dedication a')]);
+  await p.waitForSelector('#chapter-list .ch.on');
+  ok(p.url() === base + '#sidi-bou-zid' && await p.$eval('#chapter-list .ch.on', el => el.textContent.startsWith('04:00Frühlingswind')),
+    'the Credits dedication opens Sidi Bou Zid at its first chapter');
+  await shot('credits-battle');
+  await p.goBack();
+  await p.waitForNetworkIdle();
   await p.click('nav a[href="#music"]');
   await shot('music');
   await p.click('nav a[href="#sound"]');
