@@ -135,6 +135,11 @@ for id, short, name, cmd, guns, st, L in SHIPS:
     ks += [K(D(15, "08:00"), st, state="firing", fire=0.8 if iron else 0.5)]
     # The shift of fire: Towle has Terry's signal at three "precisely"; the ships lift a few minutes after it.
     ks += [K(D(15, "15:06"), st, fire=0.3), K(D(15, "17:30"), st, state="line"), K(END, st)] if iron else [K(D(15, "15:06"), st, state="line"), K(END, st)]
+    # Distribute the ships along the face [INF]. The ironclads shift
+    # ahead of the assault towards the bastion at Terry's signal.
+    for key in ks:
+        if key.get("state") == "firing": key["aim"] = face(max(.1, min(.94, .65 - st[1]/1800)))
+        if iron and key["t"] == D(15, "15:06"): key["aim"] = BASTION
     us(id, short, name, cmd, "artillery", guns * 15, ks, guns=guns)
     ship_features.append(dict(type="ship", poly=ship(st, L, 16 if iron else 13, 180 - h), **{"from": D(13, "08:30")}))  # broadside on, the hull along the shore
 

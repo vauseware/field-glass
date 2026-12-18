@@ -1,6 +1,7 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
 import { eventAt, unitAt } from '../sim.js';
 import { moored, shipPose, drawShip, landings } from './naval.js';
+import { gunfire } from './gunfire.js';
 import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
 
@@ -137,6 +138,7 @@ export function plot(g, V, r, selected, event, seconds) {
     signs.push({ u, x, y, color, kind, size, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
   moored(g,V);
+  const fire = gunfire(g,V,stamp);
   signs.sort((a, b) => b.rank - a.rank);
   function drawSign({ u, x, y, color, kind, size }) {
     if (kind) return drawShip(g,V,stamp,u,x,y,color,size,kind);
@@ -212,6 +214,7 @@ export function plot(g, V, r, selected, event, seconds) {
       print(g, label, X, Y); reserve(X, Y, label.w, 18); break;
     }
   }
+  fire?.();
   for (const f of B.features) {
     if (!f.name || !f.at || t < f.from || t >= f.until || f.type === 'airstrike' || f.type === 'gunfire') continue;
     const x = sx(f.at[0]), y = sy(f.at[1]);

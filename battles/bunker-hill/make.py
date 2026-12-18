@@ -129,7 +129,9 @@ br("ra", "Royal Artillery", "Six 6-pounders, sent 12-pounder shot by mistake and
 br("copps", "Copp's Hill battery", "Six 24-pounders and howitzers on Copp's Hill in Boston; its hot shot helped fire Charlestown", "", "artillery", 40,
    [K(D("21:00", 16), (430, -1000), h=338, state="line"), K(D("04:30"), (430, -1000), state="firing", fire=0.25), K(D("17:00"), (430, -1000), state="line"), K(D("17:45"), (430, -1000))], guns=6)
 def hms(id, short, name, cmd, at, h, t_fire, t_stop, guns, fire=0.2):
-    br(id, short, name, cmd, "artillery", guns * 5, [K(D("21:00", 16), at, h=h, state="line"), K(t_fire, at, state="firing", fire=fire), K(t_stop, at, state="line"), K(D("17:45"), at)], guns=min(guns // 2, 10))
+    # The named areas of fire, with the centre of each as the aim point [INF].
+    aim = NECK if id in ("glasgow", "symmetry", "floating") else FENCE_SW if id == "falcon" else REDOUBT
+    br(id, short, name, cmd, "artillery", guns * 5, [K(D("21:00", 16), at, h=h, state="line"), K(t_fire, at, state="firing", fire=fire, aim=aim), K(t_stop, at, state="line"), K(D("17:45"), at)], guns=min(guns // 2, 10))
 hms("lively", "Lively", "HMS Lively, 20 guns: the first to see the works at dawn and open fire", "Capt. Thomas Bishop", (370, -557), 330, D("04:05"), D("17:00"), 20, 0.3)
 hms("somerset", "Somerset", "HMS Somerset, 68 guns, Admiral Graves's flagship, in the ferry way", "Capt. Edward Le Cras", (123, -779), 345, D("05:30"), D("17:00"), 68, 0.15)
 hms("falcon", "Falcon", "HMS Falcon, sloop, covering the landing at Moulton's Point", "Capt. John Linzee", (822, -223), 300, D("12:30"), D("16:30"), 16)
