@@ -1,7 +1,7 @@
 // The chosen sheets and the alternatives linked from the comparison gallery.
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
-import { aircraft, routes } from './aircraft.js';
+import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath } from './paint.js';
@@ -386,11 +386,15 @@ function key(b,a) {
     g.beginPath(); g.arc(32,14,11,0,Math.PI*2); g.stroke();
   },'Air attack or naval gunfire · approximate area']);
   if (features.has('airstrike')) rows.push([g => {
-    g.translate(32,14); g.scale(.85,.85); aircraft(g,a,a.war === 'ww1' ? 'biplane' : 'bomber');
+    g.translate(32,14); g.scale(.78,.78); aircraft(g,a,strikeKind(a.war, b.features.find(f => f.type === 'airstrike')));
   },'Bombing run · bursts mark the target']);
   if (features.has('drop')) rows.push([g => {
-    g.translate(32,14); g.scale(.85,.85); aircraft(g,a,'transport');
+    g.translate(32,14); g.scale(.78,.78); aircraft(g,a,'transport');
   },'Transports or gliders over the landing area']);
+  if (b.features.some(f => f.kind === 'para')) rows.push([g => {
+    g.translate(19,14); canopy(g); g.fillStyle=a.ink;
+    for (const [x,y] of [[15,-4],[20,4],[25,-2],[30,3]]) g.fillRect(x,y,3,3);
+  },'Parachutes · dots gather into their units']);
   if (features.has('cave')) rows.push([g => {
     g.fillStyle=a.ink; g.beginPath(); g.arc(32,17,6,Math.PI,Math.PI*2); g.fill();
   },'Cave mouth · crossed when sealed']);
