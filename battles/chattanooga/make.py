@@ -372,4 +372,3 @@ battle = dict(
 )
 (HERE / "battle.json").write_text(json.dumps(battle, indent=1, ensure_ascii=False) + "\n")
 print(len(units), "signs,", len(events), "chapters,", sum(len(u["keys"]) for u in units.values()), "keys")
-
