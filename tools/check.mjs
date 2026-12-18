@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -96,6 +96,38 @@ assert.deepEqual(validate(db), [], 'a well-formed drop');
 assert.deepEqual(df.air, [T('13:30') - 90, T('14:00')], 'a drop is in the air from the first canopy until the unit has formed and the transports have flown out');
 assert.equal(activity(db, T('13:50'))[0], true, 'the rally is active: time-lapse waits for it');
 assert.equal(dropBattle({ kind: 'glider', craft: 4 }).features[0].air[0], T('13:30') - 900, 'a glider landing is in the air from the first glider on its approach');
+{
+  const lift = liftFor(df), places = dots(db.units[0], unitAt(db.units[0], T('14:00')), 10);
+  assert.deepEqual(lift, liftFor(dropBattle().features[0]), 'the same drop reproduces the same tracks');
+  assert.equal(lift.men.length, 10);
+  const survivors = lift.men.filter(m => !m.lost);
+  assert.equal(survivors.length, 8, 'only the recorded strength rallies');
+  for (const m of lift.men) {
+    const release = m.down - 90, aircraft = flightAt(m.run, release);
+    assert.equal(trooperAt(m, release - 1), null);
+    const canopy = trooperAt(m, release);
+    assert.ok(canopy.height === 1 && Math.hypot(canopy.x-aircraft.x,canopy.y-aircraft.y) < .001, 'canopy leaves its own transport');
+    assert.ok(Math.abs(m.x) + Math.abs(m.y) <= ZONE_RADIUS, 'land inside the diamond');
+    assert.equal(trooperAt(m,T('14:00')), null, 'unit sign takes over');
+  }
+  for (const [i,m] of survivors.entries()) {
+    const at = trooperAt(m,T('14:00') - .01);
+    assert.ok(Math.hypot(at.x-places[i*2],at.y-places[i*2+1]) < .01, 'each group reaches its place');
+  }
+  const gliders = liftFor(dropBattle({kind:'glider',craft:4}).features[0]);
+  for (const run of gliders.runs) {
+    const approach = flightAt(run,run.release-1), free = flightAt(run,run.release+1);
+    assert.ok(approach.attached && !free.attached && free.height < 1 && free.height > 0);
+    const touch = flightAt(run,run.down), stop = flightAt(run,run.down+15), later = flightAt(run,run.down+60);
+    assert.equal(touch.height,0);
+    assert.ok(Math.abs(Math.hypot(stop.gx-touch.gx,stop.gy-touch.gy)-80) < .01);
+    assert.ok(stop.gx === later.gx && stop.gy === later.gy && later.x > stop.x, 'tug flies on after roll-out');
+  }
+  const ground = { spacing: 10, zmax: 80, zmin: 0, sample: (_,x) => x >= 30 && x <= 50 ? 80 : 0 };
+  assert.ok(Math.abs(shadowDistance(ground,0,0,100)-30/.7071) < .05, 'the first ridge catches the shadow');
+  assert.ok(Math.abs(shadowDistance(ground,60,0,100)-100) < .05, 'the shadow falls farther in the valley');
+  assert.equal(shadowDistance(ground,35,0,80),0, 'the shadow meets the glider on landing');
+}
 const problems = (drop, units, more) => validate(dropBattle(drop, units, more));
 assert.deepEqual(problems({ units: ['para', 'nobody'] }), ['drop test: no unit nobody'], 'a drop names units that exist');
 assert.deepEqual(problems({}, [para()], [{ type: 'drop', kind: 'para', name: 'again', zone: [[0, 0], [100, 0], [0, 100]], h: 0, from: '13:30', until: '13:40', craft: 1, units: ['para'] }]),
