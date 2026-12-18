@@ -24,7 +24,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { normalizeBattle, defaultSpeed, chapterSeconds } from '../sim.js';
-import { spokenHash, lintNarration } from './narration-check.mjs';
+import { narrationFile, lintNarration } from './narration-check.mjs';
 
 const config = JSON.parse(readFileSync('narration.json', 'utf8'));
 const A = config.audit, enc = config.encoding;
@@ -109,7 +109,7 @@ const battles = index.map(e => {
     const script = ev.narration || ev.text, file = manifest?.chapters[i]?.file, path = file && `${dir}/audio/${file}`;
     const m = path && existsSync(path) ? measure(path) : null;
     // A file made from another script, voice or encoding says nothing about the line as it now stands.
-    const current = !!m && file === `${spokenHash(config.speechModel, v.voiceId, v.filter ?? '', enc.version, script)}.m4a`;
+    const current = !!m && file === narrationFile(config, v, script);
     return { script, file, m, current };
   });
   return { id: e.id, dir, raw, voice, manifest, lines };
