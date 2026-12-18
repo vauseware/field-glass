@@ -17,7 +17,7 @@ on the dedication. The browser remembers this setting for music and battle sound
 reloads. Narration has its own volume in Settings.
 
 **Credits** opens [the full credits page](credits/index.html). It lists the people, recordings,
-maps, terrain, type and software behind Field Glass. Expand a battle under **Battle sources** to
+maps, terrain, type and software behind Field Glass. A GitHub icon in its sidebar links to the source. Expand a battle under **Battle sources** to
 read its references. **All battles** returns to the war you were browsing.
 
 `npm run check` measures each running time with the same chapter clock the player uses, writes it to `battles/index.json`, and fails if a battle's `war` has
