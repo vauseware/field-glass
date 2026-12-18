@@ -168,7 +168,146 @@ DEPLOY = {
 KEYS = {uid: [dict(t=START, x=x, y=y, h=h, state="hidden" if uid in ("bp", "l", "pl") else "line")]
         for uid, ((x, y), h) in DEPLOY.items()}
 
-# Movements
+# Monmouth's walk, with the dated clock used at Bastogne. Pace is in km/h.
+def heading(a, b):
+    return round(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360)
+
+
+def walk(t0, pts, state="column", kmh=4):
+    t, out = sec(t0), []
+    for i, p in enumerate(pts):
+        if i:
+            t += math.dist(pts[i - 1], p) / (kmh / 3.6)
+        h = heading(p, pts[i + 1]) if i + 1 < len(pts) else heading(pts[i - 1], p)
+        out.append(dict(t=fmt(t), x=p[0], y=p[1], h=h))
+    out[0]["state"] = state
+    return out
+
+
+def last(uid):
+    k = KEYS[uid][-1]
+    return k["x"], k["y"]
+
+
+def stand(uid, time, state):
+    x, y = last(uid)
+    KEYS[uid].append(dict(t=date(time), x=x, y=y, state=state))
+
+
+def go(uid, start, end, *path, arrive="line", moving="column"):
+    # Fit the pace to the endpoints. Every move repeats the last position at departure.
+    points = [last(uid), *path]
+    distance = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+    kmh = 3.6 * distance / (sec(date(end)) - sec(date(start)))
+    legs = walk(date(start), points, moving, kmh)
+    assert (legs[0]["x"], legs[0]["y"]) == last(uid) and legs[-1]["t"] == date(end)
+    legs[-1]["state"] = arrive
+    KEYS[uid].extend(legs)
+
+
+def strike(start, end, target, radius):
+    features.append(dict(type="airstrike", at=target, spread=radius, h=90,
+                         **{"from": date(start), "until": date(end)}))
+
+
+# Christmas Eve. Only the British screen goes out on this side of the map.
+go("north", "24 14:35", "24 15:45", (-8850, 3470), SOR, arrive="firing")
+stand("north", "24 16:30", "line")
+
+# The assembly before daylight and intermediate paths are inferred. [C] gives 08:00
+# for the command. Read the worn 67th report [A25] as 08:30 for its task forces.
+go("r", "25 05:45", "25 07:10", (-900, 5260), off(ACH, -920, 90))
+go("a", "25 05:50", "25 07:24", (690, 6050), ACH)
+go("ai", "25 06:00", "25 07:45", (690, 6050), off(ACH, 480, 340))
+go("b", "25 05:55", "25 07:20", LEI)
+go("bi", "25 06:10", "25 07:45", off(LEI, 220, 565))
+
+# Brown's two columns [M]. The southern column meets the Panthers near Boisselles.
+go("north", "25 08:20", "25 10:20", off(FOY, -330, 400))
+go("south", "25 08:20", "25 11:55", (-9120, 2010), (-7460, 1190), off(BOI, -500, 0), arrive="firing")
+stand("bp", "25 11:50", "firing")
+stand("bp", "25 14:15", "hidden")
+stand("south", "25 14:30", "line")
+
+# Right through Liroux, left through Conjoux. The first contact east of Foy and
+# the Panthers firing on the 82nd share a single sign, as suggested by Cole.
+go("r", "25 08:25", "25 11:55", (-3700, 3370), off(FOY, 130, 610))
+go("a", "25 08:30", "25 10:30", LIR, GEA, off(FARM, 390, -80), arrive="firing")
+go("ai", "25 08:36", "25 10:40", LIR, GEA, off(FARM, 870, -30), arrive="firing")
+stand("fp", "25 10:30", "firing")
+go("b", "25 08:30", "25 10:45", (1570, 3060), CON, COJ, arrive="firing")
+go("bi", "25 08:36", "25 10:55", (1570, 3060), CON, off(COJ, 310, 280), arrive="firing")
+stand("k", "25 10:45", "firing")
+stand("k", "25 11:55", "line")
+stand("g", "25 12:00", "firing")
+stand("g", "25 12:30", "line")
+stand("foy", "25 12:05", "firing")
+go("r", "25 12:10", "25 12:20", FOY, arrive="firing", moving="charge")
+stand("north", "25 12:22", "firing")
+strike("25 12:35", "25 13:00", last("fp"), 345)
+stand("fp", "25 13:35", "hidden")
+stand("foy", "25 14:00", "surrender")
+stand("north", "25 14:05", "line")
+stand("r", "25 14:10", "line")
+
+# The ridge southeast of Celles and the two western blocks [C, T]. The 67th
+# reports lead tanks in town about 18:00. Infantry keeps the blocking line.
+go("a", "25 12:08", "25 12:55", off(BOI, 450, 270), arrive="firing")
+go("ai", "25 12:15", "25 13:05", off(BOI, 940, 270))
+go("a", "25 14:18", "25 15:25", WEST)
+go("ai", "25 14:20", "25 16:20", off(WEST, 180, -150), SW)
+go("b", "25 12:05", "25 15:25", PET, GRA, RIDGE)
+go("bi", "25 12:14", "25 16:25", PET, GRA, off(RIDGE, 370, 160))
+go("a", "25 17:40", "25 18:00", CEL)
+go("b", "25 17:45", "25 18:05", off(CEL, 420, -230))
+
+# Panzer Lehr's patrols share one sign. Hide between probes and after the last.
+for departure, contact, turn, back in [
+    ("25 11:30", "25 11:50", "25 12:05", "25 12:30"),
+    ("25 15:30", "25 15:55", "25 16:10", "25 16:35"),
+    ("26 10:30", "26 11:00", "26 14:00", "26 16:30"),
+]:
+    go("pl", departure, contact, (-2360, -1430))
+    if departure.startswith("25"):
+        strike(contact, turn, last("pl"), 340)
+    go("pl", turn, back, CUS, moving="retreat", arrive="hidden")
+
+# Relief from Rochefort. Only the sequence is known. Hold at Ciergnon until dawn.
+go("l", "25 22:00", "26 00:00", FAM)
+go("l", "26 00:05", "26 02:30", (4350, -6900), CIE)
+go("l", "26 08:38", "26 10:00", (520, -4660), GRA, PET)
+strike("26 10:05", "26 10:35", PET, 420)
+stand("g", "26 08:55", "firing")
+stand("g", "26 09:00", "line")
+stand("g", "26 10:01", "firing")
+stand("g", "26 10:45", "line")
+go("l", "26 13:00", "26 15:05", GRA, (520, -4660), CIE, moving="retreat")
+go("l", "26 15:10", "26 17:00", (4350, -6900), FAM, ROC, moving="retreat")
+
+# First clearance [A26]. Keep the battalion signs when one platoon clears a patch.
+go("bi", "26 09:00", "26 09:50", (-2160, -290), (-1450, 570), arrive="firing")
+go("b", "26 09:05", "26 09:58", RIDGE, (-2320, -380), (-1340, 210))
+go("a", "26 09:00", "26 09:55", off(CEL, -60, 770))
+go("ai", "26 09:05", "26 09:56", WEST, (-4440, 450))
+stand("k", "26 09:50", "firing")
+go("bi", "26 12:00", "26 14:00", (-2040, 270), (-2560, 200), arrive="firing", moving="skirmish")
+go("b", "26 12:10", "26 14:15", (-1850, -140), (-2300, -130))
+go("a", "26 12:20", "26 14:35", (-3830, 1510), (-3140, 1690), arrive="firing")
+stand("bi", "26 14:53", "line")
+stand("a", "26 15:50", "line")
+stand("k", "26 16:00", "line")
+
+# Renewed sweep [C, D]. No recorded route or hour for the escape. Cross out the
+# equipment in place and remove the dispersed infantry rather than move a formed unit east.
+go("ai", "27 09:00", "27 11:45", (-3590, 1080), (-3100, 1320))
+go("ai", "27 12:15", "27 14:45", (-2540, 1270), moving="skirmish")
+go("a", "27 12:35", "27 15:10", (-2890, 1570))
+go("bi", "27 09:00", "27 11:30", (-2090, 310))
+go("bi", "27 12:00", "27 14:40", (-1820, 720), moving="skirmish")
+go("b", "27 12:25", "27 14:56", (-1670, 260))
+stand("k", "27 15:45", "hidden")
+stand("p", "27 16:00", "surrender")
+stand("kg", "27 16:00", "surrender")
 
 # Checks
 assert set(KEYS) == {row[0] for row in OOB}
