@@ -60,7 +60,7 @@ Journeys are puppeteer-core scripts in `journeys/`. Each prints one `PASS` or `F
 bash $F/fg.sh drive <dir> $F/journeys/reports.cjs                # Report, pause, selected unit, retry, confirmation and failed loads
 bash $F/fg.sh drive <dir> $F/journeys/loading.cjs                # first paint, opening a row and a direct battle link on a slow connection
 bash $F/fg.sh drive <dir> $F/journeys/start-screen.cjs           # the war timeline, opening a battle, All battles, Back
-bash $F/fg.sh drive <dir> $F/journeys/title-controls.cjs         # mute on the title and dedication, the centered dedication in Credits, battle sources and the way back
+bash $F/fg.sh drive <dir> $F/journeys/title-controls.cjs         # mute on the title and dedication, the dated dedication in Credits, battle sources and the way back
 bash $F/fg.sh drive <dir> $F/journeys/updates.cjs                # dist only, deploy notices, chapter reload and return visits
 bash $F/fg.sh drive <dir> $F/journeys/aircraft.cjs             # bombing runs, exits, pause, seek, Legend, tows, parachutes and rallies
 bash $F/fg.sh drive <dir> $F/journeys/gunfire.cjs             # naval guns, shell flight, bursts, smoke, pause, seek and reduced motion

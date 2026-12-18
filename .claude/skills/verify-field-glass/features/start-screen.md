@@ -14,7 +14,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 - `ss-link` opens a war directly from `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1` or `#ww2`.
 - `ss-dedication` puts a Dedication button at the top right, in the timeline's dress, that reopens the dedication (see `dedication.md`).
 - The speakers on the title and dedication share the player's mute setting for music and battle sound.
-- Credits opens a page with the full dedication centered in its own section, its Sidi Bou Zid link, the recording credits and each battle's sources. A GitHub icon in its sidebar links to the source. All battles returns to the selected war.
+- Credits opens a page with the full dedication dated 12/25/2026 and centered in its own section, its Sidi Bou Zid link, the recording credits and each battle's sources. A GitHub icon in its sidebar links to the source. All battles returns to the selected war.
 
 ## How to get to it (user POV)
 

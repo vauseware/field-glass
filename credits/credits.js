@@ -4,7 +4,7 @@ import { ERAS } from '../sound.js';
 
 const $ = s => document.querySelector(s);
 
-renderDedication($('.dedication'), '../');
+renderDedication($('.dedication .text'), '../');
 
 // The compass rose in the page's head: a ring of 32 points, the cardinals long, a fleur-de-lis for north.
 const INK = '#1e2a38', PAPER = '#eee9d8';

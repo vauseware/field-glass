@@ -40,9 +40,10 @@
   section { padding:34px 0; border-bottom:1px solid var(--ink); }
   .byline { font-size:26px; margin:0 0 6px; }
   .dedication {
-    max-width:620px; margin:26px auto 34px; padding:24px 0;
+    max-width:620px; margin:26px auto 34px; padding:18px 0;
     border-block:1px solid var(--rule); text-align:center; white-space:pre-line; text-wrap:balance;
   }
+  .dedication time { display:block; margin-top:12px; font-size:16px; letter-spacing:.08em; color:var(--link); }
   .dedication p { margin:0; font-size:16px; }
   .dedication p:nth-child(odd) { margin-bottom:8px; color:var(--navy); font:italic 20px/1.4 Georgia,serif; }
   .dedication p:nth-child(3)::before {
@@ -92,7 +93,7 @@
   <header id="project"><h1>Credits</h1></header>
   <section>
     <p class="byline">Created by Dave Vause</p>
-    <section class="dedication" aria-label="Dedication"></section>
+    <section class="dedication" aria-label="Dedication"><div class="text"></div><time datetime="2026-12-25">12/25/2026</time></section>
     <dl>
       <dt>Historical accounts</dt>
       <dd>Each replay follows the written record. The <a href="#sources">sources for each battle</a> include eyewitness accounts, official histories and maps.</dd>

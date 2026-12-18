@@ -55,6 +55,8 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   const loaded = await p.$$eval('#recordings details', groups => groups.length && groups.every(d => d.querySelector('.terms')));
   ok(n[0] === (await json('music/manifest.json')).length && loaded && n[2] === (await json('battles/index.json')).length,
     `Credits lists ${n[0]} pieces, ${n[1]} sound credits and ${n[2]} battles`);
+  ok(await p.$eval('.dedication time', t => t.dateTime === '2026-12-25' && t.innerText === '12/25/2026'),
+    'Credits dates the dedication 12/25/2026');
   const tribute = await p.$$eval('.dedication p', paragraphs);
   ok(tribute.length === 4 && tribute.every((t,i) => t === dedication[i]), 'Credits repeats all four dedication paragraphs');
   ok(await p.$eval('section[aria-label="Dedication"]', section => {
