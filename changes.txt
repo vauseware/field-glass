@@ -11,4 +11,5 @@ Details shows the outcome and losses together.
 The sidebar puts the date and a day or night icon before the clock and replay speed.
 Unit cards match each map and keep strength and state in view below the full description.
 Sources now shows references and sound credits beside the map.
+Follow Gist and the Marylanders at Long Island, from the night march to the Gowanus crossing.
 Follow the 10th Mountain Division up Riva Ridge and Mount Belvedere in February 1945.
