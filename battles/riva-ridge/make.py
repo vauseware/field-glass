@@ -284,6 +284,8 @@ go("gor", "20 12:10", "20 14:50", [(3580,3120), (4300,3850), torraccia], 215, "r
 
 # Riva. The party detaches at Buso. B's remaining strength falls by exactly the same amount.
 split = "20 10:45"
+# The player interpolates strengths. Confine each transfer to its last second.
+at("b", "20 10:44:59", strength=180)
 at("b", split, strength=140)
 go("party", split, "20 12:00", [(-3260,870), (-2970,810), off(campiano,-170,-65)], 345)
 assert KEYS["b"][-1]["strength"] + next(u["strength"] for u in units if u["id"] == "party") == 180
@@ -318,7 +320,11 @@ for id in ("probe", "attack", "west"):
 # Show the relief at Buso. B's detachment rejoins the column there before the descent.
 go("relief", "23 06:00", "23 09:00", trails["b"][1:-1] + [off(buso,-175,65)], 330)
 go("party", "23 08:00", "23 09:00", [(-2970,810), (-3260,870), buso], 270, state="hidden")
+at("b", "23 08:59:59", strength=140)
 at("b", "23 09:00", strength=180)
+for a, b in zip(KEYS["b"], KEYS["b"][1:]):
+    if "strength" in b and b["strength"] != a.get("strength", 180):
+        assert sec(b["t"]) - sec(a["t"]) == 1, (a, b)
 go("b", "23 09:00", "23 11:35", trails["b"][-2::-1], 155)
 go("gun", "23 09:10", "23 11:55", trails["b"][-2::-1], 155)
 go("c", "23 09:00", "23 11:55", [serra] + trails["c"][-2::-1], 125)
