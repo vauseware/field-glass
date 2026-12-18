@@ -403,7 +403,7 @@ for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, e
 
 // The frame: the sheet draws all of it (themes/situation.js plot). V is what it draws from: the battle, what the sheet
 // built, the clock, the window, the scale and the screen place of a world point, the clear rect and the margin.
-const V = { B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [] };
+const V = { clock: 0, seek: 0, B: null, sheet: null, t: 0, W: 0, H: 0, z: 1, sx: w2sx, sy: w2sy, safe: null, avoid: [] };
 function draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const half = B.extent / 2, r = { l: w2sx(-half), t: w2sy(half), r: w2sx(half), b: w2sy(-half) };
@@ -833,6 +833,7 @@ function setPlaying(v) {
 }
 function seek(v, chapter = false) {
   t = Math.max(B.startT, Math.min(B.endT, v));
+  V.clock = 0; V.seek++;
   framing = {};
   stopVoice(); heard.clear(); cuesAt = null;
   if (t < over) mus?.rewind();
@@ -913,10 +914,11 @@ function frame(now) {
   last = now;
   if (B) {
     const scrubbed = quiet; // read before updateHud clears it: a jump of the clock is silent until play goes on
+    if (playing && !opening && !scrubbed) V.clock += dt;
     step(dt); draw();
     pointOut();
     updateHud(dt);
-    snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H }, dt);
+    snd?.frame(!opening && playing && !scrubbed ? 'play' : 'still', t, B.units, { sx: w2sx, sy: w2sy, W, H, clock: V.clock }, dt);
     if (snd && !opening && playing && !scrubbed) hearCues(cuesAt);
     cuesAt = !opening && playing && !scrubbed ? t : null;
     if (mus) { // the approach, the battle piece under the fighting, the aftermath once it is over; always under the narrator (music.js)

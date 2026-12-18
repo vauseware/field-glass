@@ -4,7 +4,7 @@
 // cavalry at the gallop, airborne transports and glider tugs, and the far rumble of fire under fighting (ADR-0027, ADR-0044).
 // The mix is sparse (ADR-0029): a few telling sounds at a time stand for the fighting, never one sound per shot.
 
-import { caveAt } from './sim.js';
+import { caveAt, AIR_PASS as PASS, airPhase, airReach } from './sim.js';
 
 // The library's era for each war (sounds/<era>/manifest.json).
 export const ERAS = { 'American Revolutionary War': 'flintlock', 'War of 1812': 'flintlock', 'Civil War': 'percussion', 'World War I': 'great-war', 'World War II': 'ww2' };
@@ -28,7 +28,6 @@ const MAX_MINES = 2; // mines that fire together stagger; they are scripted mome
 const XF = 2; // seconds of crossfade from one take to the next in a held layer (hooves, transports, rumble)
 const RUMBLE_FIGHT = 1.5; // the weight of fighting on screen at which the far rumble is at its full level
 const TAIL = 1.5; // the longest fade at the end of a take that plays out (tailFade)
-const PASS = 7; // real seconds per pass of an air strike's flight across its target
 // Every take that plays to its end fades out over the last quarter of what is heard, at most TAIL seconds (Dave,
 // 2026-12-14: "too many audio clips end abruptly. Everything needs a fade"). Many takes are cut out of longer recordings
 // with only the 50 ms fade the cut bakes in, and a volley or an engine still at full level then stops dead. A held layer,
@@ -470,7 +469,7 @@ export function soundFor(b, era, lib, briefing = false) {
   // `loop = true`: AAC pads its ends, which would click.
   function sweep(S, a, m, tk, lvl) {
     const now = c.currentTime, T0 = Math.max(now, tk - PASS), T1 = tk + PASS, N = 49;
-    const closest = Math.max(150, Math.min(600, a.r)), h = ((a.f.h ?? 0) * Math.PI) / 180, R = Math.max(280, (a.f.spread ?? 150) * 8 * a.z);
+    const closest = Math.max(150, Math.min(600, a.r)), h = ((a.f.h ?? 0) * Math.PI) / 180, R = airReach(a.f, a.z);
     const rate = new Float32Array(N), gain = new Float32Array(N), pan = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       const t = T0 + (i / (N - 1)) * (T1 - T0), d = doppler(SPEED * (t - tk), closest);
@@ -496,14 +495,14 @@ export function soundFor(b, era, lib, briefing = false) {
       live.add(a.f);
       let S = strikes.get(a.f);
       if (!S) strikes.set(a.f, (S = { passes: pool.filter(m => m.kind === 'pass'), drones: pool.filter(m => m.kind !== 'pass'), crossing: -1, scheduled: [], swept: null, sweeps: [] }));
-      const phase = clock / PASS + 0.03, n = Math.floor(phase - 0.5) + 1, tc = now + (n + 0.5 - phase) * PASS;
+      const phase = airPhase(clock), n = Math.floor(phase - 0.5) + 1, tc = now + (n + 0.5 - phase) * PASS;
       if (S.passes.length) {
         if (n !== S.crossing) {
           const m = pick(S.passes, `air|${a.aircraft}`, new Set(S.scheduled.map(x => x.v.m)));
           if (m) {
             S.crossing = n;
             const peak = m.peak ?? bufs.get(m).duration / 2, at = Math.max(now, tc - peak), offset = Math.max(0, peak - (tc - now));
-            const h = ((a.f.h ?? 0) * Math.PI) / 180, R = Math.max(280, (a.f.spread ?? 150) * 8 * a.z), px = s => (a.sx + Math.sin(h) * (2 * (s - tc) / PASS) * R - a.W2) / a.W2;
+            const h = ((a.f.h ?? 0) * Math.PI) / 180, R = airReach(a.f, a.z), px = s => (a.sx + Math.sin(h) * (2 * (s - tc) / PASS) * R - a.W2) / a.W2;
             const v = voice('air', m, a, a.gain, at, { offset });
             const end = at + bufs.get(m).duration - offset, pts = Float32Array.from({ length: 9 }, (_, i) => Math.max(-0.9, Math.min(0.9, px(at + (i / 8) * (end - at)))));
             v.p.pan.setValueCurveAtTime(pts, at, Math.max(0.1, end - at));

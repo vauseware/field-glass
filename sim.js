@@ -602,6 +602,11 @@ export function dots(u, pose, mpd, out = []) {
   return out;
 }
 
+// The picture and the flyby pan share one pass. A seek opens just before the lead aircraft crosses.
+export const AIR_PASS = 7; // seconds of play
+export const airPhase = clock => clock / AIR_PASS + 0.46;
+export const airReach = (f, zoom) => Math.max(280, (f.spread ?? 150) * 8 * zoom);
+
 // A drop is cosmetic: its units' keys alone say where and when each one has formed (docs/adr/0011-airborne-drops.md).
 const CANOPY_FALL_S = 90, GLIDER_APPROACH_MAX_S = 900; // how long before `from` a drop's first canopy or glider is in the air
 const GATHER_MIN_S = 90;
@@ -628,10 +633,10 @@ function planAir(b, taken) {
     else if (b.extent != null) for (const [x, y] of z) if (Math.abs(x) > half || Math.abs(y) > half) bad(`: zone corner off map (${x}, ${y})`);
     if (!para && f.kind !== 'glider') bad(': kind must be para or glider');
     if (!(f.from < f.until)) bad(' needs from before until');
-    if (!(f.craft >= 1)) bad(' needs craft');
+    if (!Number.isInteger(f.craft) || f.craft < 1) bad(' needs craft');
     if (P.problems.length) continue;
 
-    const formedAt = [];
+    const groups = [];
     for (const id of f.units ?? []) {
       const u = byId.get(id);
       if (!u) { bad(`: no unit ${id}`); continue; }
@@ -641,19 +646,125 @@ function planAir(b, taken) {
       if (at >= 0 && k[at].state !== 'hidden') { bad(`: ${id} is on the map when the drop starts`); continue; }
       if (ri < 0) { bad(`: ${id} never forms up`); continue; }
       if (k[ri].t < f.until) { bad(`: ${id} forms up at ${fmtTime(k[ri].t)}, before the last of the drop is down at ${fmtTime(f.until)}`); continue; }
-      formedAt.push(k[ri].t);
+      const formed = k[ri].t, pose = unitAt(u, formed), mpd = b.menPerDot ?? 10;
+      const places = dots(u, pose, mpd), before = k[ri - 1]?.strength ?? u.strength;
+      const lost = Math.max(0, Math.floor((before ?? pose.strength) / perDot(u, mpd)) - Math.floor(pose.strength / perDot(u, mpd)));
+      groups.push({ formed, dots: places, lost, n: places.length / 2 + lost });
     }
 
-    // The transports' pass: along the drop's heading through the zone's middle, from one edge of the map to the other.
+    // Keep the replay and sound span independent of the illustrated flight paths.
     const h = ((f.h ?? 0) * Math.PI) / 180, alongX = Math.sin(h), alongY = Math.cos(h);
     const ox = z.reduce((s, p) => s + p[0], 0) / z.length, oy = z.reduce((s, p) => s + p[1], 0) / z.length;
     const edge = s => { let d = Infinity; for (const [o, u] of [[ox, alongX * s], [oy, alongY * s]]) if (u) d = Math.min(d, ((u > 0 ? half : -half) - o) / u); return Math.min(d + STREAM.pastEdgeM, STREAM.reachM); };
     const track = edge(-1) + edge(1);
-    // Transports still on their pass when the last man is down fly it out, at the speed the chapter then plays.
-    const formed = Math.max(f.until, ...formedAt), end = Math.max(formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
+    P.lift = planLift(b, f, groups, alongX, alongY);
+    const end = Math.max(P.lift.formed, f.until + (track / STREAM.mPerRealS) * (eventAt(b, f.until)?.speed ?? defaultSpeed(b)));
     Object.assign(P, { t0: f.from - (para ? CANOPY_FALL_S : GLIDER_APPROACH_MAX_S), end });
     f.air = [P.t0, end];
   }
+}
+
+// One run stands for a group of aircraft. Plan it in battle time, so a seek puts
+// the tug, the glider and its passengers at the same point in the landing.
+function planLift(b, f, groups, dx, dy) {
+  const random = mulberry32(hash(f.name + '|' + f.from)), para = f.kind === 'para';
+  const span = f.until - f.from, count = Math.min(f.craft, Math.ceil(span / 120));
+  const rate = eventAt(b, f.from)?.speed ?? defaultSpeed(b);
+  const speed = Math.max(10, 750 / rate); // metres per battle second
+  const zone = f.zone, xs = zone.map(p => p[0]), ys = zone.map(p => p[1]);
+  const west = Math.min(...xs), east = Math.max(...xs), south = Math.min(...ys), north = Math.max(...ys);
+  const wind = b.wind ?? { x: 0, y: 0 }, drift = 150 / (Math.hypot(wind.x, wind.y) || 1);
+  const wx = drift * wind.x + dx * 60, wy = drift * wind.y + dy * 60;
+  const runs = [], men = [];
+  for (let i = 0; i < count; i++) {
+    let x, y;
+    for (let j = 0; j < 100; j++) {
+      x = lerp(west, east, random()); y = lerp(south, north, random());
+      if (inZone(zone, x, y)) break;
+      if (j === 99) [x, y] = zone[0];
+    }
+    const down = f.from + span * (i + .5) / count;
+    const turn = para ? 0 : (random() - .5) * .55;
+    // A tug continues straight as its glider releases 1,500 m short of touchdown.
+    runs.push({ x, y, dx, dy, speed, down, para, wx, wy, turn, release: down - (para ? CANOPY_FALL_S : 2000 / speed) });
+  }
+  const total = groups.reduce((n, g) => n + g.n, 0);
+  let index = 0;
+  for (const group of groups) {
+    for (let j = 0, dot = 0; j < group.n; j++, index++) {
+      const slot = (index + random()) * count / total, run = runs[Math.floor(slot)];
+      const lost = Math.floor((j + 1) * group.lost / group.n) > Math.floor(j * group.lost / group.n);
+      let x, y, down;
+      if (para) {
+        // Release a stick along the track. Keep the landing inside the recorded polygon.
+        const dt = (slot % 1 - .5) * Math.min(span / count, 700 / speed);
+        down = run.down + dt;
+        const across = (random() - .5) * 180;
+        x = run.x + dx * dt * speed + dy * across;
+        y = run.y + dy * dt * speed - dx * across;
+        if (!inZone(zone, x, y)) { x = run.x; y = run.y; }
+      } else {
+        const stop = flightAt(run, run.down + 15);
+        x = stop.gx + (random() - .5) * 45;
+        y = stop.gy + (random() - .5) * 45;
+        down = run.down + 45 + random() * 45;
+      }
+      const start = Math.max(down, Math.min(down + GATHER_MIN_S + random() * 150, (down + group.formed) / 2));
+      const tx = lost ? x : group.dots[dot++], ty = lost ? y : group.dots[dot++];
+      const arrive = arrival(start, group.formed, Math.hypot(tx - x, ty - y), random());
+      men.push({ run, down, x, y, tx, ty, start, arrive, lost, formed: group.formed });
+    }
+  }
+  return { runs, men, formed: Math.max(f.until, ...groups.map(g => g.formed)) };
+}
+
+export const liftFor = f => PLANS.get(f)?.lift;
+
+// A glider loses height and speed after release, then rolls 80 m to a stop.
+// The tug stays on its original course. All distances are world metres.
+export function flightAt(run, t) {
+  const { x, y, dx, dy, wx, wy, para, speed, release, down } = run;
+  const d = (t - release) * speed;
+  if (para) return { x: x - wx + dx * d, y: y - wy + dy * d };
+  const tow = d - 1500 + 620;
+  const roll = Math.min(1, Math.max(0, (t - down) / 15));
+  // A shallow curve away from the tow, tangent to the landing heading at touchdown.
+  const progress = t >= down ? 1 : Math.max(0, d / 2000);
+  const turn = run.turn * progress, taxi = 80 * roll * (2 - roll);
+  const glide = t < down ? d - 1500 - progress ** 2 * 500 : taxi * Math.cos(turn);
+  const across = Math.tan(run.turn) * 500 * progress ** 2 + taxi * Math.sin(turn);
+  const offset = Math.tan(run.turn) * 500;
+  return { x: x + dx * tow - dy * offset, y: y + dy * tow + dx * offset,
+    gx: x + dx * glide + dy * (across - offset), gy: y + dy * glide - dx * (across - offset),
+    attached: t < release, height: 1 - progress, turn };
+}
+
+export function trooperAt(m, t) {
+  if (t < m.down) {
+    if (!m.run.para || t < m.down - CANOPY_FALL_S) return null;
+    const height = (m.down - t) / CANOPY_FALL_S, p = flightAt(m.run, m.down - CANOPY_FALL_S);
+    return { x: lerp(m.x, p.x, height), y: lerp(m.y, p.y, height), height };
+  }
+  if (m.lost || t >= m.formed) return null;
+  const e = t <= m.start ? 0 : t >= m.arrive ? 1 : smooth01((t - m.start) / (m.arrive - m.start));
+  return { x: lerp(m.x, m.tx, e), y: lerp(m.y, m.ty, e), height: 0 };
+}
+
+// Cast a ray away from the north-west light used by the relief. Step through
+// the DEM to find the first ridge it hits, then refine within that cell.
+export function shadowDistance(dem, x, y, altitude) {
+  const gap = d => altitude - d - dem.sample(dem.Z, x + d * .7071, y - d * .7071);
+  let lo = Math.max(0, altitude - dem.zmax);
+  if (gap(lo) <= 0) return lo;
+  const step = dem.spacing / 2;
+  let hi = lo + step;
+  while (hi < altitude - dem.zmin && gap(hi) > 0) { lo = hi; hi += step; }
+  for (let i = 0; i < 8; i++) {
+    const mid = (lo + hi) / 2;
+    if (gap(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
 }
 
 // An amphibious landing is cosmetic as a drop is: its units' keys alone say where and when each one has formed

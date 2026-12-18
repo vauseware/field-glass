@@ -1,5 +1,6 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
 import { eventAt, unitAt } from '../sim.js';
+import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
 
 export function prepareSheet(ui, lead) {
@@ -94,6 +95,7 @@ export function plot(g, V, r, selected, event, seconds) {
   g.save(); g.beginPath(); g.rect(l, 12, edge - l, bottom - 24); g.clip();
   g.drawImage(sheet.layer, r.l, r.t, r.r - r.l, r.b - r.t);
   art.details(g, V);
+  const fly = flights(g, V, stamp);
   const boxes = [], signs = [], names = [];
   const fits = (x, y, w, h) => x - w / 2 > l + 2 && x + w / 2 < edge - 2 && y - h / 2 > 13 && y + h / 2 < bottom - 13 &&
     !boxes.some(q => Math.abs(x - q.x) * 2 < w + q.w && Math.abs(y - q.y) * 2 < h + q.h);
@@ -184,7 +186,7 @@ export function plot(g, V, r, selected, event, seconds) {
   }
   for (const f of B.features) {
     if ((f.type !== 'airstrike' && f.type !== 'gunfire') || t < f.from || t >= f.until) continue;
-    const x = sx(f.at[0]), y = sy(f.at[1]), radius = f.spread * z;
+    const x = sx(f.at[0]), y = sy(f.at[1]), radius = (f.spread ?? 150) * z;
     raid(g, x, y, radius, art.alert);
     const label = lettering(sheet, f.type === 'gunfire' ? 'GUNFIRE' : 'AIR ATTACK', 'bold 13px Arial', art.alert), dx = radius + label.w / 2 + 5;
     for (const [X, Y] of [[x - dx, y], [x + dx, y], [x, y - radius - 13], [x, y + radius + 13]]) {
@@ -213,6 +215,7 @@ export function plot(g, V, r, selected, event, seconds) {
     }
   }
   for (const m of names) nameUnit(m);
+  fly?.();
   // Marginal rules and a scale that stays true through a manual zoom.
   g.restore();
   art.margin(g, V, l, edge, bottom);

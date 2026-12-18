@@ -173,7 +173,7 @@ export function ground(b, T, dpr, a) {
     }
     a.profile?.(dem, V);
   };
-  return { layer, stamps:new Map(), dpr:Math.max(1.5,dpr), art:a };
+  return { layer, dem, stamps:new Map(), dpr:Math.max(1.5,dpr), art:a };
 }
 
 // Each rose is a north indicator. No bearings or routes are inferred.
