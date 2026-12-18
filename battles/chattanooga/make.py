@@ -131,6 +131,130 @@ assert sum(u["strength"] for u in units.values() if u["side"] == "union") == 112
 assert len(units) == 16
 
 
+def minutes(t):
+    hour, minute = map(int, t.split(":"))
+    return hour * 60 + minute
+
+
+def last(key):
+    k = units[key]["keys"][-1]
+    return k["x"], k["y"]
+
+
+def hold(key, t, state="line", h=None):
+    keys = units[key]["keys"]
+    old = keys[-1]
+    k = dict(old, t=t, state=state, h=old["h"] if h is None else h)
+    if t == old["t"]:
+        keys[-1] = k
+    else:
+        assert t > old["t"], (key, t, old)
+        keys.append(k)
+
+
+def move(key, start, end, dest, state="column", arrive="line", face=None):
+    # Every new leg starts at the last point. The two keys at a halt keep the unit still.
+    x, y = last(key)
+    h = round(math.degrees(math.atan2(dest[0] - x, dest[1] - y))) % 360
+    hold(key, start, state, h)
+    units[key]["keys"].append(dict(t=end, x=dest[0], y=dest[1],
+                                   h=h if face is None else face, state=arrive))
+
+
+# Bate shifts his upper line north. The lower Floridians stay put.
+move("tyler", START, "13:20", TYLER, face=270)
+move("finley", START, "13:20", WAGNER, face=270)
+
+# Granger gives the signal at 3.40. Time the approaches by distance to the pits.
+for key, stream, pits in [
+    ("beatty", (-254, 976), (623, 966)),
+    ("willich", (-306, 618), (503, 610)),
+    ("hazen", (-439, 163), (309, 161)),
+    ("wagner", (-804, -732), (-51, -717)),
+    ("harker_l", (-874, -960), (-104, -961)),
+    ("harker_r", (-1046, -1220), (-281, -1222)),
+    ("sherman", (-1148, -1540), (-547, -1548)),
+]:
+    move(key, "15:40", "15:46", stream, "column" if key == "sherman" else "line")
+    move(key, "15:46", "15:55", pits, "charge", "firing")
+
+for key in ("deas", "mani_r", "tucker", "tyler", "finley", "gibson"):
+    hold(key, "15:44", "firing")
+hold("mani_f", "15:47", "firing")
+hold("reynolds", "15:46", "firing")
+hold("florida", "15:51", "firing")
+move("mani_f", "15:52", "16:04", (972, 717), "retreat", "firing", 270)
+move("reynolds", "15:51", "16:03", REYNOLDS, "retreat", "firing", 270)
+move("florida", "15:54", "16:04", (354, -889), "retreat", "line", 270)
+
+# Wood's leading brigades press on. Sheridan's men pass the pits and lie down.
+for key, start, slope, top, dest in [
+    ("beatty", "15:55", (816, 1005), "16:25", BEATTY),
+    ("willich", "15:55", (745, 574), "16:23", WILLICH),
+    ("hazen", "15:59", (558, 117), "16:31", HAZEN),
+]:
+    move(key, start, "16:10", slope, "line", "firing")
+    move(key, "16:12", top, dest, "charge", "firing")
+
+for key, p in [("wagner", (52, -721)), ("harker_l", (0, -946)),
+               ("harker_r", (-180, -1212)), ("sherman", (-436, -1538))]:
+    move(key, "15:55", "15:58", p, "line")
+
+# Use the left wing next to Wagner for the recall. Neither report identifies the half.
+move("wagner", "16:00", "16:03", (-51, -717), "retreat", face=90)
+move("harker_l", "16:00", "16:03", (-104, -961), "retreat", face=90)
+move("sherman", "15:59", "16:08", (-269, -1548), "charge", "firing")
+move("harker_r", "15:59", "16:09", (-65, -1182), "charge", "firing")
+move("wagner", "16:07", "16:20", (196, -729), "line", "firing")
+move("harker_l", "16:08", "16:19", (139, -952), "line", "firing")
+move("sherman", "16:10", "16:23", (-91, -1510), "charge", "firing", 25)
+move("harker_r", "16:11", "16:24", (68, -1276), "charge", "firing", 30)
+
+# The center gives way in stages. Sherman and Harker turn along the crest.
+move("gibson", "16:22", "16:36", (615, -1605), "retreat")
+move("gibson", "16:36", "16:56", (1995, -1958), "retreat")
+move("harker_r", "16:25", "16:30", HARKER, "charge", "firing", 35)
+move("sherman", "16:26", "16:33", (-15, -1330), "line", "firing", 30)
+move("wagner", "16:24", "16:36", WAGNER, "charge", "firing", 85)
+move("harker_l", "16:22", "16:33", (282, -1000), "charge", "firing", 90)
+for key, t, bend, east in [
+    ("deas", "16:26", (1430, 1200), (2440, 963)),
+    ("mani_r", "16:22", (1360, 908), (2290, 800)),
+    ("mani_f", "16:20", (1440, 738), (2180, 680)),
+    ("tucker", "16:27", (1280, 450), (2080, 525)),
+    ("tyler", "16:32", (1040, -301), (1560, -340)),
+    ("finley", "16:31", (860, -675), (1320, -590)),
+    ("florida", "16:29", (830, -831), (1510, -470)),
+    ("reynolds", "16:26", (1050, -964), (2360, -773)),
+]:
+    move(key, t, "16:42", bend, "retreat")
+    move(key, "16:42", "16:58", east, "retreat", face=270)
+move("beatty", "16:31", "16:40", (1094, 1350), "line", face=12)
+move("willich", "16:31", "16:40", (1024, 870), "line", face=20)
+hold("hazen", "16:40", h=85)
+
+# The brigade signs follow the leading elements, not the entire line abreast.
+# Keep Bate's rally separate from the unidentified force at the second stand.
+for key, bend, approach, halt in [
+    ("wagner", (958, -893), (1530, -965), offset(STAND, 149, 212)),
+    ("harker_l", (934, -1062), (1445, -1120), offset(STAND, -25, 35)),
+    ("harker_r", (839, -1266), (1415, -1332), offset(STAND, 101, -201)),
+    ("sherman", (612, -1427), (1160, -1200), (1450, -1240)),
+]:
+    move(key, "16:40", "16:52", bend)
+    move(key, "16:52", "17:02", approach, arrive="firing" if key != "sherman" else "line")
+    move(key, "17:05", "17:15", halt, "column" if key == "sherman" else "charge", face=88)
+move("finley", "17:01", "17:14", (2220, -554), "retreat", face=270)
+move("florida", "17:03", "17:14", (2330, -408), "retreat", face=275)
+
+for u in units.values():
+    for a, b in zip(u["keys"], u["keys"][1:]):
+        dt = minutes(b["t"]) - minutes(a["t"])
+        distance = math.hypot(b["x"] - a["x"], b["y"] - a["y"])
+        assert dt > 0 and (not distance or dt <= 180)
+        assert distance * 0.06 / dt <= 6, (u["id"], a, b, distance * 0.06 / dt)
+        assert land((b["x"], b["y"])) and b["t"] <= END
+
 events, sources, outcome = [], [], {}
 battle = dict(
     id="chattanooga", name="Battle of Chattanooga", date="1863-11-25", dateText="25 November 1863",
