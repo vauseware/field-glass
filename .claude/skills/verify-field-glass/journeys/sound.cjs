@@ -1,12 +1,13 @@
 // Battle sound, the overhead mix (docs/specs/battle-sound.md): silent until Play, the layers that follow the map
 // (aircraft, big explosions for mines and air-strike bombs, and the held layers of ADR-0027: cavalry at the gallop,
-// airborne transports and the far rumble), exact aircraft matching (Ju 87, P-47), the scripted takes (ADR-0038), sources
+// airborne transports and the far rumble), exact aircraft matching (Ju 87, P-47), the scripted takes (ADR-0038), Sidi
+// Bou Zid's briefing mix of scripted takes alone (ADR-0045), sources
 // panned and muffled for the observer's height, Sources sidebar credits every playable CC BY take, nothing while paused,
 // the speaker and `m`, a mute that survives a reload, and the battle ducking under narration. Reads what played through
 // fg.sound(), webdriver only.
 // Every battle has scripted sounds, and sound.js keeps the chance events of guns, ships and small arms silent in a
 // scripted battle (`byScript`, ADR-0038). So the journey checks that none of them plays while the record has those
-// units firing, that a naval gunfire salvo (`fieldglass:cue`) plays nothing, and that the scripted takes play. No
+// units firing, and that the scripted takes play. No
 // battle plays the chance layers now, so no journey hears them: tools/check.mjs tests the takes they would pick
 // (gunPool, navalPool, salvoPool, armsPool).
 // The bombs under an air strike are still chance events (ADR-0029), so a short listen can hear none. The journey turns
@@ -74,8 +75,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(!offByM[0] && offByM[1] === 'Unmute' && onByM[0] && onByM[1] === 'Mute', `m turns it off and on again (${offByM.join(' ')} / ${onByM.join(' ')})`);
   await p.evaluate(m => localStorage.setItem('fieldglass.mix', JSON.stringify(m)), DENSE); // read as each page loads
 
-  // 1. Sidi Bou Zid: aircraft (Ju 87), bombs under strikes, the scripted takes and no chance gunfire, Sources credits, pause & mute
-  await open('?sound&theme=ww2#sidi-bou-zid@1943-02-14T09:50');
+  // 1. Sidi Bou Zid, the briefing (ADR-0045): the scripted takes and no chance gunfire, Sources credits, pause & mute
+  await open('#sidi-bou-zid@1943-02-14T09:50');
   lib = await p.evaluate(async () => Object.fromEntries(await Promise.all(['common', 'ww2'].map(async d => [d, await (await fetch(`sounds/${d}/manifest.json`)).json()]))));
   let s = await snd();
   ok(s && s.state === 'none' && !s.log.length, `before Play there is no audio context (${s?.state})`);
@@ -85,20 +86,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#play');
   await p.waitForFunction(() => fg.sound().loaded > 0, { timeout: 30000 }).catch(() => {});
   const sbzTakes = await cueTakes();
-  // The guns and tanks fire from the start, and the Stukas strike from 10:00 to 11:00 and again from 11:25. The first
-  // scripted take comes with the narrator's words, a few seconds in.
+  // The guns and tanks fire from the start. The first scripted take comes with the narrator's words, a few seconds in.
   let fired;
-  [s, fired] = await hear((d, f) => ['air', 'blasts', 'script'].every(l => played(d, l).length) && f.guns >= LISTEN, 90000);
-  const air = played(s, 'air'), blasts = played(s, 'blasts');
+  [s, fired] = await hear((d, f) => played(d, 'script').length >= 2 && f.guns >= LISTEN, 90000);
   let script = played(s, 'script'), chance = played(s, ...CHANCE);
   ok(s.state === 'running' && s.loaded > 0, `Play starts the context and loads the takes (${s.state}, ${s.loaded} takes)`);
-  const ju87 = takes('ww2', m => m.cue === 'air' && m.aircraft === 'Ju 87');
-  ok(air.length && air.every(e => ju87.includes(e.take)), `the Stukas are heard as the Ju 87 and nothing else (${[...new Set(air.map(e => e.take))].join(', ') || 'none'})`);
   ok(fired.guns >= LISTEN && !chance.length, `the guns and tanks fire for ${fired.guns.toFixed(0)} s and no chance event of guns, ships or small arms plays: the battle is scripted (${chance.length} events: ${names(chance)})`);
   ok(script.length && script.every(e => sbzTakes.includes(e.take)), `the scripted takes play, each one a take the battle's cues name (${names(script)})`);
   const blastTakes = takes('common', m => m.cue === 'blast');
-  ok(blasts.length && blasts.every(e => blastTakes.includes(e.take)), `bombs under the Stukas play common blast takes (${[...new Set(blasts.map(e => e.take))].join(', ') || 'none'})`);
-  ok(!s.gaps.length, `no aircraft, bomb or scripted cue is left without a take (${s.gaps.join('; ') || 'no gaps'})`);
+  ok(!s.gaps.length, `no scripted cue is left without a take (${s.gaps.join('; ') || 'no gaps'})`);
   ok(s.log.every(e => Math.abs(e.pan) <= 0.8 && e.cutoff >= 450 && e.cutoff <= 9000), `every source is panned and muffled for the observer's height (cutoffs ${[...new Set(s.log.map(e => e.cutoff))].join(', ')} Hz)`);
   await p.screenshot({ path: `${dir}/sound-sidi-bou-zid.png` });
 
@@ -109,7 +105,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await wait(600);
   const muted = await snd(), pressed = await p.$eval('#sound-btn', b => b.getAttribute('aria-pressed'));
   ok(before > 0.1 && muted.master < 0.01 && pressed === 'true', `m mutes: master ${before.toFixed(2)} to ${muted.master.toFixed(3)}, speaker pressed`);
-  await open('?sound&theme=ww2#sidi-bou-zid@1943-02-14T09:50');
+  await open('#sidi-bou-zid@1943-02-14T09:50');
   ok(await p.$eval('#sound-btn', b => b.getAttribute('aria-pressed')) === 'true', 'the mute survives a reload');
   // The Battle sound switch in Settings is the same setting as the speaker and m.
   const sw = () => p.evaluate(() => ({ on: document.querySelector('#sound-on').checked, pressed: document.querySelector('#sound-btn').getAttribute('aria-pressed') }));
@@ -138,18 +134,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
      `Omaha's destroyers fire for ${fired.naval.toFixed(0)} s and its infantry for ${fired.arms.toFixed(0)} s, and no chance event of guns, ships or small arms plays (${chance.length} events: ${names(chance)})`);
   ok(script.length && script.every(e => omahaTakes.includes(e.take)), `Omaha's scripted takes play, each one a take the battle's cues name (${names(script)})`);
 
-  // 3. Tarawa: Sources credits, and naval gunfire salvos (fieldglass:cue) that play nothing in a scripted battle. The
-  // ww2 skin draws the salvos and sends the cue; the situation sheet, Tarawa's default, draws none.
-  await open('?sound&theme=ww2#tarawa@1943-11-20T06:10');
+  // 3. Tarawa: Sources credits no shell-burst take, as its sounds are scripted
+  await open('#tarawa@1943-11-20T06:10');
   const tarawaCredits = await srcText();
-  ok(!tarawaCredits.some(t => t.includes('juskiddink')), `Tarawa Sources credits no shell-burst take: its salvos are silent while its sounds are scripted (${tarawaCredits.length} lines)`);
-  // Count the salvos sent once the takes are in and the context runs: from then a salvo that was not silent would play.
-  await p.evaluate(() => { window.fgSalvos = 0; addEventListener('fieldglass:cue', e => { const d = fg.sound(); if (e.detail?.kind === 'salvo' && d.state === 'running' && d.loaded > 0) window.fgSalvos++; }); });
-  await p.click('#play');
-  await p.waitForFunction(() => window.fgSalvos >= 5, { timeout: 30000, polling: 500 }).catch(() => {});
-  const salvos = await p.evaluate(() => window.fgSalvos);
-  s = await snd(); chance = played(s, ...CHANCE);
-  ok(salvos >= 5 && !chance.length, `Tarawa's bombardment sends ${salvos} salvos (fieldglass:cue) and none plays a shell burst: the battle is scripted (${chance.length} events: ${names(chance)})`);
+  ok(tarawaCredits.length > 0 && !tarawaCredits.some(t => t.includes('juskiddink')), `Tarawa Sources credits no shell-burst take: its sounds are scripted (${tarawaCredits.length} lines)`);
 
   // 4. Somme: Hawthorn Ridge mine detonation at 07:20
   await open('#somme@1916-07-01T07:19:50');
@@ -167,6 +155,18 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const p47 = s.log.filter(e => e.layer === 'air');
   const p47Takes = takes('ww2', m => m.cue === 'air' && m.aircraft === 'P-47');
   ok(p47.length > 0 && p47.every(e => p47Takes.includes(e.take)), `Bastogne P-47s play P-47 takes and nothing else (${[...new Set(p47.map(e => e.take))].join(', ') || 'none'})`);
+
+  // 5b. Kasserine: the Stukas on Combat Command B from 16:30 to 16:50, exact matching and the bombs under the strike
+  await open('#kasserine@1943-02-21T16:31');
+  await p.click('#play');
+  [s] = await hear(d => ['air', 'blasts'].every(l => played(d, l).length), 90000);
+  const air = played(s, 'air'), blasts = played(s, 'blasts');
+  const ju87 = takes('ww2', m => m.cue === 'air' && m.aircraft === 'Ju 87');
+  ok(air.length && air.every(e => ju87.includes(e.take)), `Kasserine's Stukas are heard as the Ju 87 and nothing else (${[...new Set(air.map(e => e.take))].join(', ') || 'none'})`);
+  ok(blasts.length && blasts.every(e => blastTakes.includes(e.take)), `bombs under the Stukas play common blast takes (${[...new Set(blasts.map(e => e.take))].join(', ') || 'none'})`);
+  const airGaps = s.gaps.filter(g => !g.startsWith('script ')); // a scripted cue due before the takes have loaded has none; Sidi Bou Zid's check above covers the scripted cues
+  ok(!airGaps.length, `no aircraft or bomb is left without a take (${airGaps.join('; ') || 'no gaps'})`);
+  await p.screenshot({ path: `${dir}/sound-kasserine.png` });
 
   // 6. Cowpens: the black-powder infantry fire, and only the scripted takes are heard of them
   await open('#cowpens@07:28');

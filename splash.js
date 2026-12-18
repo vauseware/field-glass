@@ -4,7 +4,7 @@
 import { normalizeBattle, unitAt, fmtTime } from './sim.js';
 import { sheetFor, sheetPalette } from './themes/sheets.js';
 
-// In date order. `war` is the index.json "war" string; ids match the skins in themes.js where a war has one.
+// In date order. `war` is the index.json "war" string; ids match the wars in themes.js.
 // `sample` is the battle a war with no battles yet draws its backdrop from.
 export const WARS = [
   { id: 'revolution', name: 'American Revolution', years: '1775–1783', from: 1775, to: 1783, war: 'American Revolutionary War' },

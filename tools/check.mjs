@@ -2,11 +2,11 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, tracks, shape, dropAt, landingAt, caveAt, lookAhead, followBox, easeCam, tiltFit, tiltAim, tiltShow, easeTilt, TILT_RATE, TILT_ACC, tiltKeep, bandGround, BAND_FADE, BAND_BLEND,
-  captionPage, sentences, paginate, pageTimes, timeOfDay, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
+import { normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+  captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
-import { themeFor, classicThemeFor } from '../themes.js';
+import { themeFor } from '../themes.js';
 import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -14,7 +14,7 @@ import { pair } from './narration-marks.mjs';
 import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
-import { airGround, inZone, ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
+import { ringOf, cardSpot, leader, CARD_LEAD } from '../sim.js';
 
 const u = { id: 'x', side: 'a', type: 'infantry', strength: 100, keys: [
   { t: '07:00', x: 0, y: 0, h: 350 },
@@ -30,10 +30,6 @@ assert.equal(unitAt(u, parseTime('07:10')).state, 'firing');
 assert.equal(unitAt(u, parseTime('07:15')).fire, 1);
 assert.equal(unitAt(u, parseTime('07:21')), null, 'hidden after hidden key');
 assert.equal(dots(u, unitAt(u, parseTime('07:00')), 10).length, 20, 'ten dots');
-assert.equal(b.fallen.length, 5, 'one marker per 10 men lost');
-assert.deepEqual(tracks(u), [[parseTime('07:00'), 0, 0, parseTime('07:10'), 100, 0, parseTime('07:20'), 100, 0]], 'track ends where the unit was last seen');
-assert.deepEqual(tracks({ keys: [{ t: 1, x: 0, y: 0, state: 'hidden' }, { t: 2, x: 5, y: 0, state: 'line' }, { t: 3, x: 9, y: 0, state: 'hidden' }, { t: 4, x: 1, y: 1, state: 'hidden' }, { t: 5, x: 2, y: 2, state: 'line' }] }),
-  [[2, 5, 0, 3, 9, 0], [5, 2, 2]], 'a hidden spell splits the track');
 assert.equal(lerpAngle(350, 10, 0.5), 0, 'heading wraps through north');
 assert.equal(parseTime('1781-10-14T20:00') - parseTime('1781-10-13 20:00'), 86400, 'dated times');
 assert.equal(fmtTime(parseTime('1781-10-14 20:05')), '14 Oct, 8:05 PM', 'dated clock');
@@ -61,12 +57,10 @@ const tanks = { id: 't', side: 'a', type: 'armor', strength: 17, keys: [{ t: '07
 const tb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units: [tanks] });
 assert.equal(dots(tanks, unitAt(tanks, parseTime('07:10')), 20).length, 34, 'armor: a dot per tank whatever menPerDot is');
 assert.deepEqual([shape(tanks, unitAt(tanks, parseTime('07:00')), 20).F, shape(tanks, unitAt(tanks, parseTime('07:10')), 20).F], [4, 850], 'armor: one tank wide in column, 50 m a tank in line');
-assert.equal(tb.fallen.length, 5, 'armor: a marker per tank lost');
 const ships = (type = 'ship') => ({ id: 's', side: 'a', type, strength: 3, length: 120, guns: 4, keys: [{ t: '07:00', x: 0, y: 0, h: 90, state: 'column' }, { t: '07:10', x: 1000, y: 0, state: 'firing' }, { t: '07:20', strength: 1 }] });
 const sb = normalizeBattle({ start: '07:00', end: '08:00', menPerDot: 20, units: [ships()] }), [squadron] = sb.units;
 const lineAhead = t => { const { ranks, F, rankD } = shape(squadron, unitAt(squadron, parseTime(t)), 20); return [ranks, F, Math.round(ranks * rankD)]; };
 assert.deepEqual([lineAhead('07:05'), lineAhead('07:10')], [[3, 15, 504], [3, 15, 504]], 'ships: three in line ahead under way or firing, a beam wide, each a length and four tenths astern of the one before');
-assert.equal(sb.fallen.length, 2, 'ships: a marker per ship lost');
 const firingHolds = type => activity(normalizeBattle({ start: '07:00', end: '08:00', units: [ships(type)] }), parseTime('07:15'))[0];
 assert.deepEqual([firingHolds('ship'), firingHolds('infantry')], [false, true], 'a ship firing in place does not hold the time-lapse, as a line of foot would');
 const sea = { cols: 10, rows: 10, spacing: 100, z: Array.from({ length: 100 }, (_, i) => (i % 10 < 5 ? 1 : 20)) }; // the west half under water, the east half 20 m up
@@ -84,104 +78,18 @@ assert.deepEqual(shipProblems([]), ['dd: no keys'], 'a ship unit needs keys');
 assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '08:00', sides: {}, units: [],
   features: [{ type: 'airstrike', name: 'Stukas', at: [0, 0], from: '07:10' }] })), ['airstrike Stukas needs at, from and until'], 'an air strike needs its times');
 assert.deepEqual(normalizeBattle({ start: '07:00', end: '08:00', units: [], features: [{ type: 'airstrike', at: [0, 0], from: '07:10', until: '07:20' }] }).features[0].air,
-  [parseTime('07:10'), parseTime('07:20')], 'the air hook flies an air strike from its from to its until');
+  [parseTime('07:10'), parseTime('07:20')], 'an air strike is in the air from its from to its until');
 
 const T = parseTime, ZONE_RADIUS = 400, para = (keys = [{ t: '13:00', x: 0, y: 0, state: 'hidden' }, { t: '14:00', x: 200, y: 0, h: 90, strength: 80, state: 'line' }]) =>
   ({ id: 'para', side: 'a', type: 'infantry', strength: 100, keys });
 const dropBattle = (drop = {}, units = [para()], more = []) => normalizeBattle({ id: 'd', name: 'd', date: '1944-09-17', place: 'p', origin: {}, extent: 4000,
   start: '13:00', end: '15:00', menPerDot: 10, wind: { x: 1, y: 0 }, sides: { a: {} }, units,
   features: [{ type: 'drop', kind: 'para', name: 'test', zone: [[0, -ZONE_RADIUS], [ZONE_RADIUS, 0], [0, ZONE_RADIUS], [-ZONE_RADIUS, 0]], h: 90, from: '13:30', until: '13:40', craft: 10, units: ['para'], ...drop }, ...more] });
-const db = dropBattle(), df = db.features[0], pu = db.units[0];
-const ground = (t, clock) => { const D = dropAt(df, T(t), clock); return [...D.canopies.slice(0, D.nCanopy * 3), ...D.chutes.slice(0, D.nChute * 2), ...D.men.slice(0, D.nMen * 2)]; };
-const toDots = (D, dd) => D.men.slice(0, D.nMen * 2).reduce((s, v, i) => s + Math.abs(v - dd[i]), 0);
-const formedDots = dots(pu, unitAt(pu, T('14:00')), 10);
+const db = dropBattle(), df = db.features[0];
 assert.deepEqual(validate(db), [], 'a well-formed drop');
-assert.equal(dropAt(df, T('13:28'), 0), null, 'nothing before the first canopy');
-assert.ok(dropAt(df, T('13:35'), 0).nCanopy > 0 && dropAt(df, T('13:35'), 0).nCraft > 0, 'canopies and transports over the zone mid-drop');
-assert.deepEqual(ground('13:38', 3), ground('13:38', 7), 'canopies, chutes and men are pure in battle time');
-assert.notDeepEqual([...dropAt(df, T('13:38'), 3).craft], [...dropAt(df, T('13:38'), 7).craft], 'only the transports fly on the clock');
-const down = dropAt(df, T('13:50'), 0);
-assert.ok(down.nChute === 10 && [...down.chutes.slice(0, 20)].every((v, i, a) => i % 2 || Math.abs(v) + Math.abs(a[i + 1]) <= ZONE_RADIUS), 'all ten dots of men come down inside the zone');
-assert.equal(down.nMen, 8, 'eight dots of men walk in: 80 of the 100 formed, two dots were lost on the drop');
-assert.ok(toDots(dropAt(df, T('13:42'), 0), formedDots) > toDots(dropAt(df, T('13:52'), 0), formedDots), 'the men close on their places in the unit');
-assert.ok(toDots(dropAt(df, T('14:00') - 0.01, 0), formedDots) < 8 * 2, 'each man is at his own dot as the unit forms');
-const rallied = dropAt(df, T('14:00'), 0, 60);
-assert.ok(!rallied?.nMen && !rallied?.nChute && !rallied?.nCanopy && unitAt(pu, T('14:00') - 0.01) === null && unitAt(pu, T('14:00')), 'the unit takes over from its men at the rally key');
-assert.ok(db.fallen.length === 2 && db.fallen.every(m => Math.abs(m.x) + Math.abs(m.y) <= ZONE_RADIUS && m.t >= T('13:30') && m.t <= T('13:40')), 'a fallen marker where and when each lost dot came down');
-assert.deepEqual(df.air, [T('13:30') - 90, T('14:00')], 'the air hook draws from the first canopy until the unit has formed and the transports have flown out');
+assert.deepEqual(df.air, [T('13:30') - 90, T('14:00')], 'a drop is in the air from the first canopy until the unit has formed and the transports have flown out');
 assert.equal(activity(db, T('13:50'))[0], true, 'the rally is active: time-lapse waits for it');
-const offMap = (x, y) => Math.max(Math.abs(x), Math.abs(y)) > db.extent / 2;
-for (let c = 0, prev = null; c < 60; c += 0.05) {
-  const D = dropAt(df, T('13:35'), c, 60), cur = [...D.craft.slice(0, D.nCraft * 3)];
-  for (let v = 0; prev && v < D.nCraft; v++) {
-    const [x0, y0, x1, y1] = [prev[3 * v], prev[3 * v + 1], cur[3 * v], cur[3 * v + 1]];
-    assert.ok(Math.hypot(x1 - x0, y1 - y0) < 100 || (offMap(x0, y0) && offMap(x1, y1)), `a transport leaves the map before it starts its next pass, not at (${x0.toFixed(0)}, ${y0.toFixed(0)})`);
-  }
-  prev = cur;
-}
-assert.ok(dropAt(df, T('13:40') + 30, 0, 60).nCraft > 0, 'transports already on their pass fly on after the last man is down');
-assert.equal(dropAt(df, T('13:59'), 0, 60).nCraft, 0, 'and no transport starts a new pass');
-const gf = dropBattle({ kind: 'glider', craft: 4 }).features[0], count = (t, k) => dropAt(gf, T(t), 0, 60)[k];
-assert.ok(count('13:35', 'nGlider') > 0 && count('13:50', 'nGlider') === 4 && count('13:50', 'nMen') === 8 && count('13:50', 'nCanopy') === 0, 'gliders come down and their men get out');
-assert.equal(dropAt(gf, T('13:59'), 0, 60).nGlider, 4, 'the gliders stand until the unit has formed');
-const flying = D => [[...D.craft.slice(0, D.nCraft * 3)].filter((_, i) => i % 3 < 2), [...D.gliders.slice(0, D.nGlider * 4)].filter((_, i, a) => i % 4 < 2 && a[i - (i % 4) + 3] > 0)];
-const drift = (a, b) => { const d = []; for (let i = 0; i < a.length; i += 2) { let m = Infinity; for (let j = 0; j < b.length; j += 2) m = Math.min(m, Math.hypot(a[i] - b[j], a[i + 1] - b[j + 1])); d.push(m); } return d.sort((p, q) => p - q)[d.length >> 1]; };
-for (const rate of [10, 60]) {
-  let t = T('13:30');
-  while (t < T('13:40') && !flying(dropAt(gf, t, 0, rate))[1].length) t += 5;
-  const dt = 0.05, [ca, ga] = flying(dropAt(gf, t, 0, rate)), [cb, gb] = flying(dropAt(gf, t + rate * dt, dt, rate)), pace = drift(ga, gb) / drift(ca, cb);
-  assert.ok(ga.length && pace > 0.75 && pace < 1.25, `a landing glider crosses the map at the transports' pace at ${rate}x, not ${pace.toFixed(2)} times it`);
-}
-
-// What flies keeps its shape (ADR-0031). Immersive mode holds the aircraft level, clear of the highest ground they fly
-// over: an air strike's run through its target on its heading, and a drop's zone.
-{
-  const run = airGround({ type: 'airstrike', at: [100, -50], spread: 100, h: 90 }), xs = run.filter((_, i) => i % 2 === 0), ys = run.filter((_, i) => i % 2);
-  assert.ok(ys.every(y => Math.abs(y + 50) < 1e-9) && Math.abs(xs[0] + 700) < 1e-9 && Math.abs(xs.at(-1) - 900) < 1e-9, 'a strike heading east is read along its run, 8 spreads each side of the target');
-  assert.ok(xs.every((x, i) => !i || (x - xs[i - 1] > 0 && x - xs[i - 1] <= 50 + 1e-9)), 'at points no more than a step apart');
-  const north = airGround({ type: 'airstrike', at: [0, 0], spread: 100, h: 0 });
-  assert.ok(north.every((v, i) => i % 2 || Math.abs(v) < 1e-9) && Math.abs(north[1] + 800) < 1e-9 && Math.abs(north.at(-1) - 800) < 1e-9, 'a heading of 0 runs north');
-  const zone = airGround(df), corners = df.zone.length * 2;
-  assert.deepEqual(zone.slice(0, corners), df.zone.flat(), "a drop's zone is read at its corners");
-  assert.ok(zone.length > corners + 100 && zone.slice(corners).every((v, i, a) => i % 2 || inZone(df.zone, v, a[i + 1])), 'and at points all over it, none outside');
-  assert.deepEqual(airGround({ type: 'smoke' }), [], 'what is neither flies over nothing');
-}
-// A skin's air hook draws in layers, so the 3D view can lay the shadows, the spent chutes, the landed gliders and the men
-// on the ground and hold the aircraft above it: layer 1 then layer 2 must draw what layer 0 draws, no more and no less.
-{
-  const inked = (skin, f, D, layer, dark = 0) => { // every stroke and fill the hook makes: its style, its transform and its path
-    const out = [], st = {}, stack = [];
-    let path = [], tf = [];
-    const mark = kind => out.push(JSON.stringify([kind, kind === 'stroke' ? [st.strokeStyle, st.lineWidth] : st.fillStyle, tf, path]));
-    const ctx = new Proxy({}, {
-      set: (_, k, v) => { st[k] = v; return true; },
-      get: (_, k) => (...a) => {
-        if (k === 'beginPath') path = [];
-        else if (k === 'save') stack.push(tf);
-        else if (k === 'restore') tf = stack.pop();
-        else if (k === 'translate' || k === 'rotate') tf = [...tf, k, ...a];
-        else if (k === 'stroke' || k === 'fill') mark(k);
-        else if (k === 'fillRect') { path = a; mark('fillRect'); path = []; }
-        else path = [...path, k, ...a];
-      },
-    });
-    skin.air(ctx, { sx: x => x * 0.4 + 700, sy: y => 400 - y * 0.4, z: 0.4, dark, W: 1400, H: 800, B: db }, f, 3, D, layer);
-    return out;
-  };
-  const strike = { type: 'airstrike', at: [0, 0], spread: 150, h: 60 }, cases = [['an air strike', strike, null, 0]];
-  for (const [name, f, at] of [['a parachute drop', df, '13:35'], ['a parachute drop on the ground', df, '13:50'], ['a glider landing', gf, '13:35'], ['gliders on the ground', gf, '13:50']])
-    for (const dark of [0, 1]) cases.push([`${name}${dark ? ' by night' : ''}`, f, T(at), dark]);
-  for (const skin of [classicThemeFor({ date: '1944-09-17' }), classicThemeFor({ date: '1918-09-12' })]) for (const [name, f, at, dark] of cases) {
-    const layer = n => inked(skin, f, at == null ? null : dropAt(f, at, 3, 60), n, dark), [all, down, up] = [0, 1, 2].map(layer);
-    assert.deepEqual([...down, ...up].sort(), [...all].sort(), `${skin.id}: ${name} in two layers is what it is in one`);
-    if (!all.length) continue; // this skin does not draw it
-    const styles = a => new Set(a.map(s => [JSON.parse(s)[1]].flat()[0])); // the colours
-    if (f === strike) assert.ok(styles(down).size === 1 && up.length > down.length && !styles(up).has([...styles(down)][0]), `${skin.id}: an air strike's shadows lie on the ground in their one shade, and nothing that flies wears it`);
-    else if (at === T('13:50')) assert.ok(down.filter(s => s.startsWith('["fillRect"')).length === 8 && !up.some(s => s.startsWith('["fillRect"')), `${skin.id}: the men of ${name} walk on the ground`);
-  }
-  const ww2 = classicThemeFor({ date: '1944-09-17' }), parts = n => inked(ww2, gf, dropAt(gf, T('13:59'), 3, 60), n).length;
-  assert.ok(dropAt(gf, T('13:59'), 3, 60).nCraft === 0 && parts(1) > 0 && parts(1) === parts(0) && parts(2) === 0, 'ww2: gliders that have landed, and their shadows, lie on the ground once the tugs have gone');
-}
+assert.equal(dropBattle({ kind: 'glider', craft: 4 }).features[0].air[0], T('13:30') - 900, 'a glider landing is in the air from the first glider on its approach');
 const problems = (drop, units, more) => validate(dropBattle(drop, units, more));
 assert.deepEqual(problems({ units: ['para', 'nobody'] }), ['drop test: no unit nobody'], 'a drop names units that exist');
 assert.deepEqual(problems({}, [para()], [{ type: 'drop', kind: 'para', name: 'again', zone: [[0, 0], [100, 0], [0, 100]], h: 0, from: '13:30', until: '13:40', craft: 1, units: ['para'] }]),
@@ -336,7 +244,6 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
 for (const pages of [paginate('First sentence is long enough to stand alone here. Tiny. Then a long one that fills the rest of a page well.', fit60),
   paginate('A fairly long opening sentence of some length. It ends. Final short bit.', fit60)])
   assert.ok(pages.every(p => p.length >= 25 && fit60(p)), `no page under 25 characters when a neighbour has room (${JSON.stringify(pages)})`);
-assert.deepEqual([timeOfDay(parseTime('06:30')), timeOfDay(parseTime('08:00')), timeOfDay(parseTime('1862-09-17 12:05')), timeOfDay(parseTime('00:00'))], ['6:30 AM', '8 AM', '12:05 PM', '12 AM'], 'the default time of day');
 assert.deepEqual([nearest([10, 50, 53], 52, 12), nearest([10, 50], 30, 12), nearest([], 5, 12), nearest([10, 50], 62, 12)], [2, -1, -1, 1], 'the nearest tick within 12 px');
 const named = short => ({ short }), lu = ['Tyndale', '7th', '7th U.S.', '17th FA', '17th FA', 'King\'s', 'Law'].map(named), cut = storyLinks({ units: lu });
 const linksIn = s => cut(s).map(g => (typeof g === 'string' ? g : [g.text, g.units.length]));
@@ -364,14 +271,6 @@ assert.ok(hop(local('07:19:29'), local('07:19:30')) < 6, 'the dots walk from the
 assert.deepEqual([unitAt(thin, T('07:19:30')).state, unitAt(thin, T('07:19:30')).x, unitAt(thin, T('07:05')).y], ['column', 0, 150], 'the state and the position are still the record');
 assert.equal(frontage('07:50'), 70, 'a line still, at the key where it breaks');
 assert.ok(unitAt(thin, T('07:50:30')).from === 'firing' && unitAt(thin, T('07:51:30')).from == null, 'it breaks over the minute after');
-const quiet = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, lapse: 60, extent: 2000, units: [{ id: 'q', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '08:00', x: 0, y: 0 }, { t: '08:10', x: 300, y: 0 }] }] });
-assert.equal(lookAhead(quiet, T('08:05'), 10, true), 40, 'four seconds of play at the playing speed');
-assert.equal(lookAhead(quiet, T('07:00'), 10, true), 240, 'at the lapse rate through a quiet stretch');
-assert.equal(lookAhead(quiet, T('07:58'), 10, true), 30 + 35, 'and across the end of one: half a second hurried, the rest played');
-for (let t = T('07:55'); t < T('08:02'); t++) assert.ok(Math.abs(lookAhead(quiet, t + 1, 10, true) - lookAhead(quiet, t, 10, true)) <= 60, 'the look-ahead never jumps as the time-lapse cuts out');
-const held = {}, frame = t => followBox(held, cb, T(t), 60, 1 / 30), first = frame('07:01');
-assert.ok(first.x1 > box('07:01', 60).x1 + 30 && frame('07:01:30') === first, 'Follow frames the action with a margin and holds the frame while the action stays inside');
-assert.notEqual(frame('07:09:30'), first, 'and frames afresh when the action leaves it');
 const camA = { x: 0, y: 0, zoom: 1 }, spring = {};
 easeCam(spring, camA, { x: 100, y: 0, zoom: 1 }, 1 / 60);
 assert.ok(camA.x > 0 && camA.x < 0.1, `the camera starts from rest, not at full speed (${camA.x.toFixed(3)} m in the first frame)`);
@@ -381,139 +280,11 @@ const camB = { x: 0, y: 0, zoom: 1 }, camC = { x: 0, y: 0, zoom: 1 }, stiff = {}
 for (let i = 0; i < 60; i++) { easeCam(stiff, camB, { x: 100, y: 0, zoom: 1 }, 1 / 60, 6); easeCam(soft, camC, { x: 100, y: 0, zoom: 1 }, 1 / 60); }
 assert.ok(camB.x > 98 && camB.x <= 100 && camC.x < 70, `a stiffer spring is there in a second, without passing its aim (${camB.x.toFixed(1)} m against ${camC.x.toFixed(1)} m)`);
 
-// Immersive mode's tilted view keeps to the map (ADR-0030). `seen` casts the view's four corner rays, as the 3D camera
-// does, and gives where each lands on a level: [east, north] in metres.
-const DEG = Math.PI / 180, LAP = [1536, 830], TILT = { a: 50 * DEG, fov: 30 * DEG };
-const seen = (c, [W, H], { a, fov, look = 0 }, level) => {
-  const T = Math.tan(fov / 2), d = H / c.zoom / (2 * T), eye = [c.x, c.y - d * Math.sin(a), look + d * Math.cos(a)];
-  const fwd = [0, Math.sin(a), -Math.cos(a)], right = [1, 0, 0], up = [0, Math.cos(a), Math.sin(a)];
-  return [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => {
-    const ray = fwd.map((f, i) => f + sx * (W / H) * T * right[i] + sy * T * up[i]), k = (eye[2] - level) / -ray[2];
-    return [eye[0] + ray[0] * k, eye[1] + ray[1] * k];
-  });
-};
-const onMap = (c, win, o, E, levels = [0]) => levels.every(l => seen(c, win, o, l).every(([x, y]) => Math.abs(x) <= E / 2 + 1e-6 && Math.abs(y) <= E / 2 + 1e-6));
-const whole = { x: 0, y: 0, zoom: 830 / 2000 }, close = { x: 120, y: -80, zoom: 5 };
-assert.ok(!onMap(whole, LAP, TILT, 2000), 'tilted, a camera that shows the whole map looks past its edge');
-const fitted = tiltFit(whole, ...LAP, 2000, TILT), reach = Math.max(...seen(fitted, LAP, TILT, 0).map(([x]) => x));
-assert.ok(onMap(fitted, LAP, TILT, 2000) && fitted.zoom > whole.zoom, `tiltFit moves it closer until the view keeps to the map (zoom ${whole.zoom.toFixed(3)} to ${fitted.zoom.toFixed(3)})`);
-assert.ok(Math.abs(reach - 1000) < 0.01, `and no closer than that: the far edge spans the map (${reach.toFixed(2)} m of 1000)`);
-assert.deepEqual(tiltFit(close, ...LAP, 2000, TILT), close, 'a camera whose view is on the map stays as it is');
-assert.deepEqual(tiltFit(fitted, ...LAP, 2000, TILT), fitted, 'and so does one already fitted');
-for (const [x, y] of [[990, 990], [-990, -990], [990, -990], [-990, 990], [0, 990], [-990, 0]]) {
-  const c = tiltFit({ x, y, zoom: 5 }, ...LAP, 2000, TILT);
-  assert.ok(c.zoom === 5 && onMap(c, LAP, TILT, 2000), `a close camera at the map's edge (${x}, ${y}) is slid onto the map and comes no closer`);
-}
-const tall = tiltFit(whole, 600, 900, 2000, TILT);
-assert.ok(onMap(tall, [600, 900], TILT, 2000) && Math.max(...seen(tall, [600, 900], TILT, 0).map(([, y]) => y)) - Math.min(...seen(tall, [600, 900], TILT, 0).map(([, y]) => y)) > 1999.9, 'in a tall window the depth of the view sets the distance');
-const flatFit = tiltFit(whole, ...LAP, 2000, { a: 0, fov: 30 * DEG });
-assert.ok(Math.abs(flatFit.zoom - 1536 / 2000) < 1e-6, 'overhead it is the map filling the window');
-const hilly = { ...TILT, look: 150, lo: 0, hi: 240 }, onHill = tiltFit(whole, ...LAP, 2000, hilly);
-assert.ok(onMap(onHill, LAP, hilly, 2000, [0, 240]) && onHill.zoom > fitted.zoom, 'over a rim that rises and falls the view is over the map at the lowest and at the highest rim, so it comes closer still');
-assert.ok(onMap(tiltFit(whole, ...LAP, 2000, { ...TILT, inset: 10 }), LAP, TILT, 1980), 'an inset keeps the view that far inside the edge');
-assert.equal(tiltFit({ x: 0, y: 0, zoom: 12 }, ...LAP, 40, TILT).zoom, 12, 'a camera as close as the app allows is never moved closer');
-
-// Near the map's edge the tilted view lowers its tilt before it slides (ADR-0036). tiltAim gives the tilt; easeTilt
-// eases the tilt shown toward it.
-const EDGE = { ...TILT, floor: 30 * DEG }, still = (c, a) => { const f = tiltFit(c, ...LAP, 2000, { ...EDGE, a }); return f.x === c.x && f.y === c.y && f.zoom === c.zoom; };
-assert.equal(tiltAim(close, ...LAP, 2000, EDGE), EDGE.a, 'a camera that keeps to the map at the full tilt keeps the full tilt');
-assert.ok(still(close, EDGE.a), 'and does not move');
-const north = { x: 0, y: 700, zoom: 2 }, northA = tiltAim(north, ...LAP, 2000, EDGE);
-assert.ok(!still(north, EDGE.a), 'the full tilt would slide a camera near the north edge');
-assert.ok(northA < EDGE.a - DEG && northA >= EDGE.floor, `so it gets a lower tilt, no lower than the floor (${(northA / DEG).toFixed(1)}°)`);
-assert.ok(still(north, northA) && onMap(north, LAP, { ...TILT, a: northA }, 2000), 'at which it does not move, and its whole view is over the map');
-assert.ok(!still(north, northA + 0.5 * DEG), 'and it is the highest such tilt');
-for (const [x, y] of [[0, 990], [990, 990], [-990, 0], [0, -990]]) {
-  const c = { x, y, zoom: 5 }, a = tiltAim(c, ...LAP, 2000, EDGE), now = tiltFit(c, ...LAP, 2000, { ...EDGE, a }), then = tiltFit(c, ...LAP, 2000, EDGE);
-  assert.ok(a === EDGE.floor && !still(c, a), `a camera at the edge (${x}, ${y}) that does not fit at the floor gets the floor`);
-  assert.ok(now.zoom === 5 && Math.hypot(now.x - x, now.y - y) <= Math.hypot(then.x - x, then.y - y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000), 'and slides no further than at the full tilt, onto the map');
-}
-assert.equal(tiltAim(whole, ...LAP, 2000, EDGE), EDGE.a, 'a camera too big for the map keeps the full tilt');
-assert.deepEqual(tiltShow(whole, ...LAP, 2000, EDGE, tiltAim(whole, ...LAP, 2000, EDGE)), fitted, 'and gets the camera tiltFit gave it before');
-for (const c of [whole, { x: 300, y: 600, zoom: 0.45 }]) for (const a of [35, 40, 45].map(d => d * DEG)) {
-  const now = tiltShow(c, ...LAP, 2000, EDGE, a), then = tiltFit(c, ...LAP, 2000, EDGE);
-  assert.ok(now.zoom === then.zoom && Math.hypot(now.x - c.x, now.y - c.y) <= Math.hypot(then.x - c.x, then.y - c.y) + 1e-9 && onMap(now, LAP, { ...TILT, a }, 2000),
-    `while the tilt shown is below the full tilt (${a / DEG}°), a camera too big for the map comes as close as at the full tilt and slides no further`);
-}
-{
-  const st = {}, dt = 1 / 60, trail = [];
-  easeTilt(st, EDGE.a, dt, EDGE.floor, EDGE.a);
-  for (let i = 0; i < 240; i++) trail.push(easeTilt(st, EDGE.floor, dt, EDGE.floor, EDGE.a)); // the aim jumps 20° down
-  const speeds = trail.map((a, i) => (a - (i ? trail[i - 1] : EDGE.a)) / dt);
-  assert.ok(Math.abs(trail[0] - EDGE.a) <= TILT_ACC * dt * dt + 1e-12, `when the aim jumps, the tilt shown does not (${((EDGE.a - trail[0]) / DEG).toFixed(4)}° in the first frame)`);
-  assert.ok(speeds.every(v => Math.abs(v) <= TILT_RATE + 1e-9) && speeds.every((v, i) => !i || Math.abs(v - speeds[i - 1]) <= TILT_ACC * dt + 1e-9), 'it moves no faster than TILT_RATE and gathers its speed no faster than TILT_ACC');
-  assert.ok(trail.every(a => a >= EDGE.floor) && Math.abs(trail.at(-1) - EDGE.floor) < 0.01 * DEG, `and comes to rest on the floor without passing it, in ${(trail.findIndex(a => a - EDGE.floor < 0.1 * DEG) * dt).toFixed(1)} s`);
-  let worst = 0;
-  for (let i = 0; i < 300; i++) { const aim = EDGE.floor + 8 * (1 - Math.cos(i / 60)) * DEG; worst = Math.max(worst, Math.abs(easeTilt(st, aim, dt, EDGE.floor, EDGE.a) - aim)); }
-  assert.ok(worst < 0.2 * DEG, `it follows an aim that moves smoothly closely (${(worst / DEG).toFixed(3)}° behind at most)`);
-  const moving = { ...st }, held = easeTilt(st, EDGE.floor + 10 * DEG, 0, EDGE.floor, EDGE.a);
-  assert.ok(held === moving.a && st.v === moving.v, 'a frame with no time passed leaves the tilt and its speed as they were');
-}
-
-// A band of real ground round the map (ADR-0037): the tilted view keeps to the band inside its fade, not to the map.
-{
-  const E = 2000, band = { origin: { lat: 40, lon: -77 }, cols: 100, rows: 100, spacing: 42, z: new Array(10000).fill(100) }, K = tiltKeep(E, band); // 4200 m a side
-  assert.equal(tiltKeep(E, null), E, 'without a band the tilted view keeps to the map');
-  assert.ok(Math.abs(K - (4200 - 2200 * BAND_FADE)) < 1e-9, `with one it keeps to the band inside its fade (${K} m)`);
-  // Follow's frames as followAim leaves them, the map filling the window or closer, at its corners and its north edge.
-  for (const zoom of [1536 / E, 1, 2, 5]) for (const [sx, sy] of [[1, 1], [-1, 1], [0, 1], [1, -1], [-1, -1]]) {
-    const c = { x: sx * Math.max(0, E / 2 - 768 / zoom), y: sy * Math.max(0, E / 2 - 415 / zoom), zoom };
-    if (zoom >= 1) assert.notDeepEqual(tiltFit(c, ...LAP, E, TILT), c, `without a band the full tilt slides Follow's frame at (${c.x.toFixed(0)}, ${c.y.toFixed(0)}) at ${zoom.toFixed(2)} px a metre`);
-    assert.deepEqual(tiltFit(c, ...LAP, K, TILT), c, `with a band that frame stays where Follow put it (${c.x.toFixed(0)}, ${c.y.toFixed(0)}, ${zoom.toFixed(2)} px a metre)`);
-    assert.ok(tiltAim(c, ...LAP, K, EDGE) === EDGE.a && onMap(c, LAP, TILT, K), 'at the full tilt, its whole view over the band short of the fade');
-  }
-  // The band's ground: the map's at its edge, the band's own three cells out, and its rim's heights for tiltFit.
-  const terrain = { origin: band.origin, cols: 10, rows: 10, spacing: 200, z: new Array(100).fill(50) }, b = { extent: E, water: null };
-  const g = bandGround(b, terrain, band, 3, (x, y) => x / 100), out = BAND_BLEND * band.spacing;
-  assert.ok(g.height(500, 200) === 5 && g.height(1000, 0) === 10, 'on the map the height is the map mesh\'s');
-  assert.ok(Math.abs(g.height(1000.01, 300) - 10) < 0.01, 'just past the edge the band meets the map without a step');
-  assert.ok(g.height(1000 + 2 * out, 300) === 150 && g.height(-1000 - 2 * out, 0) === 150, `and well past ${out} m out it is the band's own, 50 m over the map's lowest ground, 3 times`);
-  for (const x of [1000.5, 1010, 1050, 1100, 1300]) { // the height is the mesh's: on every grid line through x it lies on the straight line between vertices
-    const j = g.xs.findIndex(v => v > x) - 1, i = g.ys.indexOf(g.ys.find(v => v < 300)) - 1, u = (x - g.xs[j]) / (g.xs[j + 1] - g.xs[j]), a = i * g.xs.length + j;
-    assert.ok(Math.abs(g.height(x, g.ys[i]) - (g.H[a] + u * (g.H[a + 1] - g.H[a]))) < 1e-9, `the band's height at ${x} m is the mesh's own`);
-  }
-  assert.ok(g.lo === 150 && g.hi === 150 && g.keep === K, "the rim tiltFit keeps to is the band's");
-  {
-    const wet = bandGround({ extent: E, water: 120 }, terrain, band, 3, () => 0);
-    assert.ok([2000, 1500, 1050, -1050].every(x => wet.height(x, 0) === 210), 'water in the band lies flat at the battle\'s water level, within the blend of the seam too');
-  }
-  // validate: a band must share the map's origin, which centres it on the map, and be wider than the map.
-  const raw = JSON.parse(readFileSync('battles/gettysburg/battle.json', 'utf8')), gb = normalizeBattle(structuredClone(raw)), gt = JSON.parse(readFileSync('battles/gettysburg/terrain.json', 'utf8'));
-  const gband = JSON.parse(readFileSync('battles/gettysburg/band.json', 'utf8')), bandProblems = x => validate(gb, gt, x).filter(p => p.startsWith('band:'));
-  assert.deepEqual(bandProblems(gband), [], "Gettysburg's band is valid");
-  assert.equal(bandProblems({ ...gband, origin: { ...gband.origin, lat: gband.origin.lat + 0.01 } }).length, 1, 'a band with another origin is not');
-  assert.equal(bandProblems({ ...gband, spacing: gb.extent / gband.cols }).length, 1, 'nor is one no wider than the map');
-  assert.equal(bandProblems({ ...gband, rows: gband.rows - 1 }).length, 2, 'nor one whose grid is not square');
-  assert.equal(bandProblems({ ...gband, origin: {} }).length, 1, 'nor one with no origin');
-  assert.ok(bandProblems({ origin: gband.origin, cols: 0, rows: 0, spacing: -10000, z: [] }).length >= 1, 'nor one with no cells');
-  assert.equal(bandProblems({ ...gband, z: [null, ...gband.z.slice(1)] }).length, 1, 'nor one with a gap in its heights');
-}
-
 // Amphibious landings, reefs and naval gunfire, on the invented atoll in tools/fixtures/landing (ADR-0025)
 const FIX = 'tools/fixtures/landing', fixRaw = JSON.parse(readFileSync(`${FIX}/battle.json`, 'utf8')), fixDem = JSON.parse(readFileSync(`${FIX}/terrain.json`, 'utf8'));
-const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll(), [, lvtWave, boatWave] = fx.features;
-const shoreY = x => -150 - 0.00025 * x * x, REEF_EDGE = 650; // the fixture's north shore, and its reef's seaward edge out from it
-const craftAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nCraft; i++) out.push({ x: D.craft[4 * i], y: D.craft[4 * i + 1], st: D.craft[4 * i + 3] }); return out; };
-const menAt = (f, t) => { const D = landingAt(f, T(t)), out = []; for (let i = 0; D && i < D.nMen; i++) out.push({ x: D.men[3 * i], y: D.men[3 * i + 1], wet: D.men[3 * i + 2] }); return out; };
+const atoll = (edit = r => r) => normalizeBattle(edit(structuredClone(fixRaw))), fx = atoll();
 assert.deepEqual(validate(fx, fixDem), [], 'the landing fixture is valid');
-assert.ok(classicThemeFor(fixRaw).landing, 'the skin the fixture wears draws landings');
-assert.ok(craftAt(lvtWave, '09:01').length > 10 && craftAt(lvtWave, '09:01').every(c => c.st === 0 && c.y > shoreY(c.x) + REEF_EDGE), 'LVTs on the run-in, still outside the reef');
-assert.ok(craftAt(lvtWave, '09:20').every(c => c.st === 1 && Math.abs(c.y - shoreY(c.x)) < 30) && craftAt(lvtWave, '09:20').length === 30, 'every LVT crawls over the reef and stands on the beach');
-assert.ok(menAt(lvtWave, '09:20').length > 0 && menAt(lvtWave, '09:20').every(m => !m.wet), 'the LVTs\' men get out dry on the beach');
-const onReef = craftAt(boatWave, '09:47').filter(c => c.st === 1);
-assert.ok(onReef.length > 0 && onReef.every(c => Math.abs(c.y - shoreY(c.x) - REEF_EDGE) < 8), `boats stopped short of the beach, on the reef's edge (${onReef.length} of them)`);
-assert.ok(craftAt(boatWave, '09:55').every(c => c.st === 2) && craftAt(boatWave, '09:55').length > 0, 'the boats back off and run out once their men are out');
-const wading = menAt(boatWave, '09:55').filter(m => m.wet);
-assert.ok(wading.length > 5 && wading.every(m => m.y > shoreY(m.x) + 10 && m.y < shoreY(m.x) + REEF_EDGE + 10), `men in the water between the reef and the beach (${wading.length} dots)`);
-assert.deepEqual(menAt(boatWave, '10:01'), menAt(boatWave, '10:01'), 'a landing is pure in battle time');
-const b1 = fx.units.find(u => u.id === 'b1');
-assert.ok(menAt(boatWave, '10:19:59').length > 0 && !menAt(boatWave, '10:20').length && !unitAt(b1, T('10:20') - 1) && unitAt(b1, T('10:20')), 'the unit takes over from its men at its key');
-assert.equal(landingAt(boatWave, boatWave.sea[1]), null, 'nothing once the boats are gone and the units formed');
-const lostAtSea = fx.fallen.filter(m => m.t > T('09:40') && m.t < T('10:20') && m.side === 'blue');
-assert.ok(lostAtSea.length === 7 && lostAtSea.every(m => m.y > shoreY(m.x) + 10), `the men lost on the reef fall in the water (${lostAtSea.length} markers)`);
 assert.ok(activity(fx, T('09:36'))[0], 'the boats\' run-in holds the time-lapse');
-const highTide = atoll(r => { r.features[0].until = '09:00'; return r; }), [, , floated] = highTide.features;
-assert.ok(menAt(floated, '09:55').every(m => !m.wet) && craftAt(floated, '09:47').filter(c => c.st === 1).every(c => Math.abs(c.y - shoreY(c.x)) < 30), 'once the reef no longer stands, the boats run in to the beach');
 const landErr = (edit, ...want) => assert.deepEqual(validate(atoll(edit), fixDem), want, want.join('; '));
 const second = r => r.features[2];
 landErr(r => { Object.assign(second(r), { kind: 'raft', craft: 0, h: null, until: '09:30' }); return r; },
@@ -537,7 +308,6 @@ const CAV = 'tools/fixtures/caves', cavRaw = JSON.parse(readFileSync(`${CAV}/bat
 const ridgeFix = (edit = r => r) => normalizeBattle(edit(structuredClone(cavRaw))), rf = ridgeFix(), [, ridgeCaves, knollTunnels, reverseSlope] = rf.features;
 const garrison = id => rf.units.find(x => x.id === id);
 assert.deepEqual(validate(rf, cavDem), [], 'the caves fixture is valid');
-assert.ok(classicThemeFor(cavRaw).cave, 'the skin the fixture wears draws caves');
 assert.deepEqual(['07:10', '07:20', '08:50', '09:30', '09:50', '10:59'].map(t => caveAt(ridgeCaves, T(t))), ['quiet', 'firing', 'quiet', 'firing', 'sealed', 'sealed'],
   'a cave is quiet, fires while a span of its fire runs, and is sealed from then on');
 assert.deepEqual([caveAt(reverseSlope, T('10:20')), caveAt({ ...reverseSlope, from: T('08:00'), until: T('10:30') }, T('07:59')), caveAt({ ...reverseSlope, until: T('10:30') }, T('10:30'))],
@@ -1060,13 +830,12 @@ let bad = 0;
   const distant = unitAt(b.units.find(u => u.id === 'garty'), b.events[3].cues[0].t);
   assert.ok(shelled.x0 < distant.x && distant.x < shelled.x1 && shelled.y0 < distant.y && distant.y < shelled.y1,
     'the chapter keeps the named unit in view beyond the local action');
-  assert.equal(themeFor(b, 'ww2').id, 'ww2');
   assert.equal(themeFor({ ...b, id: 'kasserine' }).design, 'situation');
   assert.ok(sheet.briefing && !themeFor({ ...b, id: 'kasserine' }).briefing);
   for (const [date, design, pick] of [['1775','folio','a'], ['1812','admiralty','a'], ['1861','atlas','b'], ['1914','trench','a'], ['1943','situation','a']]) {
     assert.equal(themeFor({date}).design, design);
-    assert.equal(themeFor({date}, null, pick).design, design);
-    assert.notEqual(themeFor({date}, null, pick === 'a' ? 'b' : 'a').design, design);
+    assert.equal(themeFor({date}, pick).design, design);
+    assert.notEqual(themeFor({date}, pick === 'a' ? 'b' : 'a').design, design);
   }
   for (const [W, H, l] of [[1280, 700, 410], [1536, 830, 492], [1440, 900, 0]]) {
     const bottom = l ? H - 58 : H;
@@ -1090,20 +859,13 @@ for (const entry of index) {
   const raw = JSON.parse(readFileSync(`${dir}/battle.json`, 'utf8'));
   const battle = normalizeBattle(structuredClone(raw));
   const terrain = existsSync(`${dir}/terrain.json`) ? JSON.parse(readFileSync(`${dir}/terrain.json`, 'utf8')) : null;
-  const band = existsSync(`${dir}/band.json`) ? JSON.parse(readFileSync(`${dir}/band.json`, 'utf8')) : null; // ADR-0037
-  const problems = validate(battle, terrain, band);
+  const problems = validate(battle, terrain);
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
-  if (band && statSync(`${dir}/band.json`).size >= 1e6) problems.push('band.json is 1 MB or more: fetch it with fewer cells');
-  if (band) entry.band = true; else delete entry.band; // the page loads band.json only for a battle that has one
   problems.push(...checkNarration(dir, raw, entry.war));
   if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)
-  const skin = classicThemeFor(raw); // the animated view still draws individual craft and cave mouths
   assert.ok(themeFor(raw).plot && themeFor(raw).design, id + ' has a map sheet');
-  if (battle.units.some(u => u.type === 'ship') && !skin.ship) problems.push(`ship units, but the ${skin.id} skin draws no ship (its ship hook in themes/${skin.id}.js)`);
-  if (battle.features?.some(f => f.type === 'landing') && !skin.landing) problems.push(`a landing, but the ${skin.id} skin draws no landing craft (its landing hook in themes/${skin.id}.js)`);
-  if (battle.features?.some(f => f.type === 'cave') && !skin.cave) problems.push(`a cave, but the ${skin.id} skin draws no cave mouths (its cave hook in themes/${skin.id}.js)`);
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
-  console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events, ${battle.fallen.length} casualty markers${problems.length ? '' : ', ok'}`);
+  console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
   const manifest = existsSync(`${dir}/audio/manifest.json`) ? JSON.parse(readFileSync(`${dir}/audio/manifest.json`, 'utf8')) : null;

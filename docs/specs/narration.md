@@ -10,7 +10,7 @@ pricing page the same day.
 
 A viewer has to choose between watching the map and reading the chapter panel. With narration the
 story is heard and the eyes stay on the field. Each war gets one narrator whose voice suits its
-time, the same way each war has its own skin (ADR-0002).
+time, the same way each war has its own map (ADR-0047).
 
 ## Size of the job
 
@@ -94,10 +94,10 @@ Wars, real recordings only, covers battlefield sound and is not changed by this.
 
 ## Period scripts
 
-The info drawer's chapter list keeps `text` as the reference record: modern, plain, exact, with
+The Chapters list keeps `text` as the reference record: modern, plain, exact, with
 full orders of battle, yardages, casualty returns and source or map caveats for readers who pause
 to study the field. Each event's `narration` field is the spoken documentary script the narrator
-reads aloud—and what the live caption strip displays as subtitles while the viewer watches the map.
+reads aloud—and what the account in the sidebar shows while the viewer watches the map.
 
 | Era | Written like | Marks of the style |
 |---|---|---|
@@ -268,7 +268,7 @@ transcript and the script differ by more than a few words. Dave listens to those
 - Writes `battles/<id>/audio/manifest.json`: for each event index, the file and its length in
   seconds. The page needs the length to hold the clock. Then `npm run marks:narration -- <id>`
   (`tools/narration-marks.mjs`) adds `marks`, the second each sentence of the script starts, so
-  the caption strip turns its pages with the voice. It finds the pauses with ffmpeg's
+  the account turns its pages with the voice. It finds the pauses with ffmpeg's
   `silencedetect` and pairs the script's sentence breaks, commas, semicolons, colons and dashes
   with them in order, so a sentence starts after the pause at its full stop and not one at a
   clause mark. A sentence break no pause takes falls back to its share of the characters, and the
@@ -308,11 +308,10 @@ and on the current text of the other 21:
 
 ### The terms
 
-- **Time on screen.** The real seconds a chapter lasts as the page plays it: its own `speed`,
-  Follow and Time-lapse on.
+- **Time on screen.** The real seconds a chapter lasts at the base pace: its own `speed`, with
+  quiet stretches at the battle's `lapse` rate (`chapterSeconds` in `sim.js`). The fit check and
+  the budget table measure room at this pace.
 - **Beat.** One second of quiet after a line before the next may start (`audit.beat`).
-- **Story pace.** Follow is on and the speed is at or under the chapter's own. Any other state is
-  the **viewer's pace**: Follow off, or a speed above the chapter's own.
 
 ### Before the audio: every line fits
 
@@ -327,16 +326,14 @@ by `--pace`).
   inside the chapter. `at 75%` is the limit: the clock would run at three quarters of the
   chapter's pace to let the line end (`audit.minPace`). The room between the two is for a line
   that comes out longer than predicted. It is not room to write into.
-- **The opening may wait.** With Follow on, the clock waits at the first chapter's start for as
-  long as that chapter's line, and the lines of the chapters joined to it, run past their time on
-  screen, plus the beat. The lines play one after another while the map stands on its opening
-  frame; then the clock starts and the run ends as its last line does. So the map never stops once
-  it moves. An opening cannot get time from the clock: a battle starts quiet, and Time-lapse races
-  through quiet stretches whatever the chapter's `speed`. The audit prints the wait as a note.
+- **The opening may outlast the base pace.** The first chapter's line, and the lines of the
+  chapters joined to it, may run past their time on screen. The chapter clock then slows the map
+  so that each line can end (In play). An opening cannot get time from a lower `speed`: a
+  battle starts quiet, and a quiet stretch runs at the `lapse` rate whatever the chapter's
+  `speed`. The audit prints the seconds the opening needs as a note.
   A battle may start before its first chapter. That chapter's line is still read as the opening
-  shot ends, and the time before the chapter counts as its time on screen (`chapterSeconds`). The
-  caption and title show the first chapter from the start too, so the opening shot lands on the
-  frame Follow keeps once the strip is up.
+  ends, and the time before the chapter counts as its time on screen (`chapterSeconds`). The
+  account shows the first chapter from the start too.
 - **The closing chapter may run over.** The battle is over and the clock stands at its end. The
   audit prints it as a note.
 
@@ -371,17 +368,25 @@ Fisher 75 seconds, with "Christmas 1864" joined to its first chapter, Omaha Beac
 36. Every line of the four battles now fits. Dave judges the three slower chapters and the
 three waits.
 
-### In play, at story pace: the clock eases
+### In play: the replay sets the pace
 
-While a line plays, the clock runs no faster than lets the chapter end with the line and its beat.
-It slows across the chapter. It does not run on and then stop. Because every line fits to 75%,
-the map never runs under three quarters of the chapter's pace. That a viewer does not notice
-three quarters is a guess: Dave judges it on the four narrated battles, and the limit is his.
+The viewer has no speed control. Follow, a pan, a zoom and the Narration slider do not change the
+timing (ADR-0050). `chapterClock` in `sim.js` builds one clock for each chapter. The page, the
+runtimes and the audits share it.
 
-At a chapter's end the clock still holds for whatever is left of the line. After the fit check
-that is the closing chapter only.
+- While a line is read, the recording is the clock. It reaches each timed cue as its words are
+  spoken (below).
+- After the last timed words, the clock fits the rest of the chapter's battle time round the rest
+  of the line. It leaves the beat after the line, unless the next chapter is joined.
+- Between lines it aims for at most 4 seconds on still ground. It adds one second for each ten
+  seconds of action at the base pace, up to 12.
+- The fastest unit on the map gets at least 8 seconds for each map width on average. The clock
+  passes at most one battle day a second on average. Both limits come before the gap.
+- The clock eases between rates and never moves a timed cue.
+- A closing line at the battle's end plays over the last frame. Replay and the Outcome link wait
+  for it.
 
-### While the line is read, at story pace: the clock follows the voice
+### While the line is read: the clock follows the voice
 
 A line tells its chapter at its own pace, not the map's. Measured on Lexington and Concord on 2026-12-10, the action
 of a phrase came up to 22.5 seconds after the words and up to 20.5 seconds before them. So a chapter may carry `cues`
@@ -394,31 +399,6 @@ also name a sound and the library take that plays for it (docs/specs/battle-soun
 
 Dave accepted the pilot on Lexington and Concord. The other battles get their cues one war at a time; every battle of all five wars has them.
 
-### After the line, at story pace: the clock hurries
-
-Most chapters last much longer than their lines. Measured on 2026-12-09 over the 955 lines of 47
-battles, speech was 304 of 1,117 minutes of play, and the median gap between lines was 39 seconds
-(#297). So when a line and its beat are over, the clock hurries to the next chapter. It runs just fast
-enough that the next chapter, and its line, starts 20 seconds after the line ended, and never faster
-than four times the chapter's pace. It eases in over one second, and the closing chapter hurries to
-the battle's end. During the hurry the speed under the
-clock reads `»` and the rate, as it does under Time-lapse. A chapter too long for four times keeps a
-longer gap, and the audit lists it (ADR-0035).
-
-### At the viewer's pace: a line needs room
-
-The clock belongs to the viewer. It never eases and never holds.
-
-- A line starts as play enters its chapter only if the chapter's time on screen, at the speed
-  then set, is as long as the line and its beat. A line without room is not read, and its chapter
-  plays silent.
-- When the viewer picks a faster speed in mid-line and the line no longer has room, the voice
-  fades out over 0.4 seconds. It is not cut, and it does not run into the next chapter.
-- With Follow on, the next chapter resets the speed (as now), so the voice returns with it.
-- A slower speed changes nothing: the line has more room.
-
-Follow off does not use the chapters' own speeds, so a chapter built to play slowly passes fast
-and its line has no room. That is the price of taking the clock. The panel still shows the text.
 
 ## Playback in the page
 
@@ -429,26 +409,21 @@ and its line has no room. That is the price of taking the clock. The panel still
   `narration`, 80 by default). At zero nothing is read and the clock never holds. There is no
   speaker button or `m` key yet; they come with battle sound if it returns.
 - **When a line starts.** When play enters a chapter, its narration starts with its title. After
-  the opening shot (ADR-0009), the first chapter's narration starts as the shot ends, and with
-  Follow on the clock waits there for the opening lines (The opening may wait). At the viewer's
-  pace a line starts only with room (The line and its chapter).
-- **The clock and the voice.** At story pace the clock eases for the line, and hurries once the
-  line is over. At the viewer's pace it does neither, and a line that loses its room fades out.
+  the opening (ADR-0009), the first chapter's narration starts as the opening ends.
+- **The clock and the voice.** The chapter clock follows the line, then fits the rest of the
+  chapter (In play).
 - **A joined chapter.** Entering it while the line before still plays queues its line instead of
   cutting the line before. The caption, the title and the chapter list stay on the chapter being
   read until the queued line starts. A scrub, an arrow key or a label click clears the queue. If
   a line cannot play, the lines waiting for it are dropped, so the clock never waits on nothing.
-- **The caption and the voice.** While a line plays, each caption page turns at the mark of its
-  first sentence, and a page that opens after a semicolon at its share of that sentence. When the
-  line ends and no joined line waits for it, the strip fades out over 1 s, at once with reduced
-  motion, and comes back when the next line starts or play enters the next chapter. It keeps its
-  `show` state while out, so the clear rect, the chapter title and Follow's framing do not move.
-  Without audio, or with the slider at zero, the strip stays until the next chapter (#292, #293).
+- **The account and the voice.** While a line plays, each page of the account turns at the mark
+  of its first sentence, and a page that opens after a semicolon at its share of that sentence.
+  The account stays on its chapter until the next chapter's line starts.
 - **Pause and resume.** Pause stops the voice where it is. Resume continues from there.
 - **Moving the clock.** Scrubbing or an arrow key stops the voice, and the chapter landed in reads
-  nothing, the same `quiet` rule the title follows. Clicking a chapter label starts that chapter's
-  narration from its beginning.
-- **No file.** A chapter with no audio plays silent and the clock neither eases nor holds.
+  nothing. Clicking a chapter label starts that chapter's narration from its beginning.
+- **No file.** A chapter with no audio plays silent. Its clock is the chapter clock of a line of
+  no length.
 - **Never** in `,warp` screenshot runs. Desktop only (ADR-0012).
 
 ## Verification
@@ -460,9 +435,7 @@ and its line has no room. That is the price of taking the clock. The panel still
   on Fort Fisher the first chapter is read as the opening shot ends, and the caption turns with
   the voice; in a chapter whose line runs over, the clock runs slower from the line's start and
   reaches the chapter's end as the line and its beat end, without stopping; pause and resume keep
-  the position; with Follow off the clock runs at the set speed, a line with room is read to its
-  end and a line without room is not started; a faster speed picked in mid-line fades the voice
-  out within half a second and the next chapter is read; a label click starts that chapter's line, and
+  the position; a label click starts that chapter's line, and
   the next chapter is read when play reaches it; entering a joined chapter leaves the line before
   reading, the clock running and the caption on the line read, and the joined line starts when it
   ends; the opening waits on its first frame while "Fort Fisher" and the joined "Christmas 1864"
@@ -489,10 +462,9 @@ text does not name it.
 
 To build, in this order:
 
-1. In the page: the clock easing at story pace, for a line that fits at 75% but not at full pace
-   (today the clock holds at the chapter's end for the rest), the room rule and the fade at the
-   viewer's pace, and the journey for them. Dave then judges the 75% limit on the four battles.
-2. Every battle opens still (Decided, 10). With Follow on, the clock waits on the opening frame
+1. Built another way: ADR-0050's chapter clock replaced the easing at story pace, the room rule
+   and the fade at the viewer's pace.
+2. Every battle opens still (Decided, 10). The clock waits on the opening frame
    for the whole of the opening run's lines, not only the part that runs past their chapters. On
    Fort Fisher, Cantigny and Omaha Beach this stills the 0.5 to 6.9 seconds the map moves today.
    On Bunker Hill, whose opening line fits, the whole line becomes still, and the map then plays
@@ -574,5 +546,5 @@ Dave said on 2026-12-09:
 
 ## On ship
 
-An ADR records the service, the voices, the fit rule, the two paces and the control. The file layout and the
+An ADR records the service, the voices, the fit rule, the pace and the control. The file layout and the
 `narration` field go in the README. This spec is deleted in the same commit.

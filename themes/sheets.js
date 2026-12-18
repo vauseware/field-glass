@@ -278,7 +278,6 @@ function chapterPanel(ui, showRow) {
   progress.append(ui.chCount, mode);
   const heading = text => Object.assign(document.createElement('h2'), { textContent: text });
   const hint = document.getElementById('hint');
-  hint.textContent = 'Drag to pan. Scroll or pinch to zoom. Press F to follow the action and Space to pause. Click a unit or its name in the account for details. Move over the map to read the elevation below the account.';
   // Details has its own scroll area. Give the result and losses a permanent heading.
   ui.outcome.remove();
   ui.outcome = document.createElement('section');
@@ -325,7 +324,6 @@ function setup(ui,b,a) {
   for (const [name, color] of Object.entries({navy:a.rail, gold:a.accent, white:a.white, 'map-ink':a.ink, 'map-halo':a.halo})) body.style.setProperty('--'+name,color);
   prepareSheet(ui, b.place);
   ui.opening.dataset.edition = a.name;
-  ui.infoBtn.textContent='Chapters';
   const mast=ui.title.parentElement;
   mast.className='mast';
   mast.insertAdjacentHTML('beforeend',ornament(a));
@@ -356,12 +354,7 @@ function setup(ui,b,a) {
   });
   info.append(group);
   ui.caption.after(info);
-  const rate = document.createElement('output');
-  rate.setAttribute('aria-label', 'Replay speed');
-  rate.setAttribute('aria-live', 'off');
-  ui.speedBox.replaceChildren(rate);
-  ui.clockBox.querySelector('.switches').before(ui.speedBox);
-  return rate;
+  return ui.speedBox.querySelector('output');
 }
 
 function key(b,a) {
@@ -449,7 +442,7 @@ export function sheetFor(war, study) {
     return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear();
   };
   return {
-    id:'situation', design:id, plot, when:chapterNumber, faces:[], ambient() {}, paper:a.paper, ring:[a.halo,a.ink,0], kicker:a.name,
+    id:'situation', design:id, plot, when:chapterNumber, paper:a.paper, ring:[a.halo,a.ink], kicker:a.name,
     overprint:b=>overprint(b,a),
     prepare(ui,b,showRow) {
       this.overprint(b);
@@ -479,7 +472,7 @@ export function sheetFor(war, study) {
       return !h && day ? day+' '+MONTHS[month] : time(t);
     },
     clock(t, b) {
-      return [`<small>${date(t, b)}</small>${skyIcon(t, b)}<span class="time">${time(t)}</span>`];
+      return `<small>${date(t, b)}</small>${skyIcon(t, b)}<span class="time">${time(t)}</span>`;
     },
     rate(n, playing) {
       // Let the reader catch a changing number during an acceleration.

@@ -1,4 +1,4 @@
-// Battle playback: play and pause, Space, the scrubber, the arrow keys, speed, Follow and Time-lapse by key, and the Legend
+// Battle playback: play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow by key, and the Legend
 // dialog from "L legend" on the bar and the l key, and Sources in the drawer.
 // Run: bash fg.sh drive <dir> journeys/playback.cjs [battle id, default cowpens]
 const puppeteer = require('puppeteer-core');
@@ -36,8 +36,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const fol = await p.evaluate(() => fg.state().follow);
   await p.keyboard.press('f');
   ok((await p.evaluate(() => fg.state().follow)) !== fol, 'F toggles framing');
-  await p.keyboard.press('t');
-  ok(await p.evaluate(() => !document.querySelector('#speed, #lapse') && document.querySelector('.speed output').value.endsWith('×')), 'the sheet shows the rate and sets the pace');
+  ok(await p.evaluate(() => !document.querySelector('.speed :is(select,input,button)') && document.querySelector('.speed output').value.endsWith('×')), 'the sheet shows the rate and sets the pace');
   ok(!(await p.$eval('#top', t => t.classList.contains('open'))), 'Play closed the drawer');
   const shown = await p.evaluate(() => ['#home', '#legend-label'].map(s => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return `${s} ${el.checkVisibility() && r.width >= 44 && r.height >= 44 ? (el.closest('#bar') ? 'on the bar' : 'elsewhere') : 'missing'}`; }));
   ok(shown.join() === '#home on the bar,#legend-label on the bar' && !(await p.$('#legend-btn')), `with the drawer shut during play, ${shown.join(', ')}; no Legend button on the bar`);

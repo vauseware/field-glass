@@ -32,7 +32,7 @@ This validates every battle, self-checks `sim.js` and rewrites `battles/index.js
 time. Commit `battles/index.json` if it changes. A PR must pass it.
 
 For a change you can see, open the affected battles in a browser and check them at the default settings (Follow
-and Time-lapse on). Add a desktop screenshot to the PR. The README lists URL flags that help: `#cowpens@07:45`
+the action on). Add a desktop screenshot to the PR. The README lists URL flags that help: `#cowpens@07:45`
 opens a battle at a time, `,warp` pre-runs a few seconds of frames, `,legend` opens the legend.
 
 ## Add or change a battle

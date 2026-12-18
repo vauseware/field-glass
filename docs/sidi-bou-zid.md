@@ -12,6 +12,9 @@ on the road. The aircraft sound has already died away by then.
 
 The margin now shows the [elevation profile](adr/0048-elevation-on-the-sheets.md).
 The comparisons below record the original trial, when Immersive hid the margin.
+[ADR-0052](adr/0052-the-flat-sheets-are-the-only-design.md) later removed the previous player,
+Immersive, the `,immersive` flag and `tools/motion-audit.mjs`, so the Before links and the
+commands below no longer run.
 The script supplies the close sounds, with a low field sound under the fighting. Music opens and
 closes the account.
 

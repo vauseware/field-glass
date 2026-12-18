@@ -1,5 +1,5 @@
-// Check the automatic map clock on every opening, across joined lines and at the final word.
-// Use the animated player for its manual speed, Follow and caption controls.
+// Check the automatic map clock on every opening, across joined lines and at the final word; then pause and resume,
+// the caption's pages, a row click, the scrubber, the Narration slider at zero and the last line on Antietam.
 // Every battle may be narrated, so the silent check withholds Antietam's manifest when no battle lacks one.
 // The main run uses Antietam, the narrated battle that every war's rewrite keeps. The other battles are found by their
 // manifest, so the journey does not go stale when a war's audio is removed or made again.
@@ -17,9 +17,9 @@ const MAIN = 'antietam';
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const st = () => p.evaluate(() => { const pips = [...document.querySelectorAll('#cap-pips i')];
     return { ...fg.state(), cap: document.querySelector('#cap-title').textContent, page: pips.findIndex(i => i.classList.contains('on')), pages: pips.length }; });
-  const open = async (hash, theme = '') => {
+  const open = async hash => {
     await p.goto('about:blank'); // a new hash for the same battle would not reload it
-    await p.goto(`${base}${theme}#${hash}`, { waitUntil: 'domcontentloaded' });
+    await p.goto(`${base}#${hash}`, { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => window.fg && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
   };
   const play = async () => { // a bare link opens on the cover: a click on the map runs the opening
@@ -29,9 +29,6 @@ const MAIN = 'antietam';
   // A chapter's label is clicked by its place in the list, never by its text: one title may end another ("Concord" and
   // "On to Concord" at Lexington and Concord). The rows are the battle's events in order; day headings are not rows.
   const label = i => p.evaluate(i => { document.querySelector('#top').classList.add('open'); document.querySelectorAll('#chapter-list .ch')[i].querySelector('button').click(); }, i);
-  const setSpeed = s => p.$eval('#speed', (el, s) => { el.value = String(s); el.dispatchEvent(new Event('change', { bubbles: true })); }, s);
-  // The clock has stopped: two reads half a second apart give the same time.
-  const held = () => p.waitForFunction(() => new Promise(r => { const a = fg.state(); setTimeout(() => { const b = fg.state(); r(b.playing && b.speaking && b.t === a.t); }, 500); }), { timeout: 60000, polling: 1000 });
 
   // Every battle with battles/<id>/audio/manifest.json is narrated; the first without one is the silent check.
   await open(MAIN); // the page's own origin, so it can fetch the battles
@@ -56,7 +53,6 @@ const MAIN = 'antietam';
   await p.waitForFunction(() => fg.state().voice === 22 && fg.state().at > 1);
   await p.mouse.move(870, 460); await p.mouse.wheel({ deltaY: -100 });
   await p.mouse.down(); await p.mouse.move(960, 480, { steps: 8 }); await p.mouse.up(); await p.mouse.move(10, 10);
-  await p.keyboard.press('t');
   const zoomed = await st();
   ok(!zoomed.follow && zoomed.speaking, 'zoom and drag leave the voice playing');
   await p.waitForFunction(() => !fg.state().speaking);
@@ -83,7 +79,7 @@ const MAIN = 'antietam';
   await p.click('#play'); await p.waitForFunction(() => fg.state().speaking);
   ok((await st()).voice === 0, 'Replay begins with the first line');
 
-  await open(MAIN, '?theme=civil-war'); await play();
+  await open(MAIN); await play();
   await wait(300); const a = await st();
   ok(a.voice === 0 && a.speaking, `the first chapter is read as the opening ends (voice ${a.voice}, "${a.cap}")`);
   ok(a.pages > 1 && a.page === 0, `the caption starts on page 1 of ${a.pages}`);
@@ -95,21 +91,16 @@ const MAIN = 'antietam';
   await wait(17000); const e2 = await st();
   ok(e2.voice === 0 && e2.page > 0, `the caption turns with the voice: page ${e2.page + 1} of ${e2.pages} about 21 s into a 29 s line`);
 
-  // "Hooker attacks" is half an hour of battle and a 23 s line. At 600× the chapter is over in 3 s, so the clock must hold.
+  // A row click reads its chapter from the start. The clock keeps to the line: the chapter's end waits for the last word,
+  // and the next chapter is read as play reaches it.
   await label(chapter('Hooker attacks')); await wait(500); const g = await st();
-  ok(g.follow && g.speaking && g.cap === 'Hooker attacks' && g.voice === 3, `a label click reads its chapter from the start (voice ${g.voice}, "${g.cap}")`);
-  await setSpeed(600); await held(); const h = await st();
-  ok(h.voice === 3 && h.cap === 'Hooker attacks', `the clock holds at the end of "${h.cap}" while its line plays, at 600×`);
-  ok(h.pages > 1 && h.page < h.pages - 1, `the caption is on page ${h.page + 1} of ${h.pages} while the voice reads it, though the clock has reached the chapter's end`);
-  await p.screenshot({ path: `${dir}/narration-1-held.png` });
-  // When the line ends the clock goes on at once into "The Cornfield", whose line starts as play reaches it.
-  await p.waitForFunction(() => fg.state().voice !== 3, { timeout: 30000 }); await wait(300); const h3 = await st();
-  ok(h3.t > h.t && h3.voice === 4 && h3.speaking && h3.cap === 'The Cornfield', `when the line ends the clock goes on (+${Math.round(h3.t - h.t)} s of battle time), and the next chapter is read as play reaches it (voice ${h3.voice}, "${h3.cap}")`);
-
-  // Follow off: the clock runs past the held line, and the next chapter cuts it off.
-  await label(chapter('Greene to the Dunker Church')); await wait(300); await setSpeed(600); await held(); const f0 = await st();
-  await p.keyboard.press('f'); await wait(1500); const f = await st();
-  ok(f0.voice === 8 && !f.follow && f.t > f0.t && f.cap !== f0.cap && f.voice !== 8, `with Follow off the clock runs on past the line, and the next chapter cuts it off ("${f.cap}", voice ${f.voice})`);
+  ok(g.follow && g.speaking && g.cap === 'Hooker attacks' && g.voice === 3, `a row click reads its chapter from the start (voice ${g.voice}, "${g.cap}")`);
+  const next = await p.evaluate(async i => { const sim = await import('./sim.js'); return sim.normalizeBattle(await (await fetch('battles/antietam/battle.json')).json()).events[i].t; }, chapter('The Cornfield'));
+  await p.waitForFunction(() => fg.state().voice === 3 && fg.state().at > 12, { timeout: 30000 }); const h = await st();
+  ok(h.speaking && h.t > g.t && h.t < next && h.cap === 'Hooker attacks', `halfway through the line the clock is inside "${h.cap}" (${Math.round(next - h.t)} s of battle time short of its end)`);
+  await p.screenshot({ path: `${dir}/narration-1-reading.png` });
+  await p.waitForFunction(() => fg.state().voice !== 3, { timeout: 60000 }); await wait(300); const h3 = await st();
+  ok(h3.t >= next && h3.voice === 4 && h3.speaking && h3.cap === 'The Cornfield', `when the line ends the clock goes on, and the next chapter is read as play reaches it (voice ${h3.voice}, "${h3.cap}")`);
 
   await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) * 0.3); el.dispatchEvent(new Event('input', { bubbles: true })); });
   await wait(200); const i = await st();
@@ -120,12 +111,12 @@ const MAIN = 'antietam';
   ok(!j.speaking && j.t > j0.t, `with the Narration slider at zero nothing is read and the clock runs (+${Math.round(j.t - j0.t)} s of battle time in 2 s)`);
   await p.$eval('#vol-narration', el => { el.value = '80'; el.dispatchEvent(new Event('input', { bubbles: true })); });
 
-  // The hold keeps the clock one step short of the end while the last line plays, so wait for the clock to stop, not to reach the end.
-  await label(chapter('The last brigade over')); await wait(300); await setSpeed(600); await held();
+  // The last chapter: play stays open while its line is read, and stops at the battle's end when the line ends.
+  await label(chapter('The last brigade over')); await p.waitForFunction(() => fg.state().speaking && fg.state().at > 2, { timeout: 30000 });
   const k = await st(); const end = await p.$eval('#scrub', el => +el.max);
-  ok(k.playing && k.speaking && k.cap === 'The last brigade over' && end - k.t < 300, `the last chapter holds play open at the battle's end while its line plays (clock held ${Math.round(end - k.t)} s short of the end)`);
-  await p.waitForFunction(() => !fg.state().speaking, { timeout: 60000 }); await wait(500); const k2 = await st();
-  ok(!k2.playing && k2.t >= end, `when the last line ends, play stops at the battle's end (t ${Math.round(k2.t)} of ${end})`);
+  ok(k.playing && k.speaking && k.cap === 'The last brigade over' && k.t <= end, `the last chapter plays while its line is read (clock ${Math.round(end - k.t)} s short of the end)`);
+  await p.waitForFunction(() => !fg.state().speaking && !fg.state().playing, { timeout: 90000 }); await wait(500); const k2 = await st();
+  ok(!k2.playing && k2.t >= end && !!(await p.$('body.complete')), `when the last line ends, play stops at the battle's end (t ${Math.round(k2.t)} of ${end}) and offers Replay`);
 
   await open(`${MAIN},play,warp`); await wait(1500); const l = await st();
   ok(l.voice === null && !l.speaking, ',warp screenshot runs never speak');

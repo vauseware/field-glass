@@ -1,4 +1,4 @@
-// Drawing helpers the skins share: the elevation model, contours, line work, trees, water, sprites. DOM canvas only.
+// Drawing helpers the sheets share: the elevation model, contours, line work, trees, water, sprites. DOM canvas only.
 import { hash, mulberry32, terrainGrid } from '../sim.js';
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -90,8 +90,6 @@ function chain(segs) {
   }
   return lines;
 }
-// A contour interval no finer than `iv` that keeps the sheet to about `most` lines.
-export const interval = (dem, iv, most = 45) => { let k = iv; while ((dem.zmax - dem.zmin) / k > most) k *= 2; return k; };
 
 // Relief colour from a ramp over elevation, lit by the hillshade, one pixel per DEM cell: scale it up smooth.
 export function reliefCanvas(dem, ramp, { k0 = 0.55, k1 = 0.6, shadeOnly = false } = {}) {
@@ -285,33 +283,6 @@ export function bakeFeatures(g, b, L, feature, types, k = 1) {
   }
 }
 
-// Immersive mode's band of real ground round the map (docs/adr/0037-a-band-of-real-ground-round-the-map.md), one canvas
-// over the whole of band.json's square, north up, `size` px a side. It is plain relief in the skin's colours: its `band`
-// hook gives a cell's colour from its height as a share of the map's own range, its hillshade and the water level as the
-// same share, as the skin's layer colours the map, and the colour of the water at or below the battle's water level. Over that, the skin's own `feature`
-// draws the static lines of the battle's features that already run past the map's edge, at the width they have on the
-// map: the hook's `scale(b)`, where the skin bakes its features at a scale other than 1. Nothing else: the data has no woods, fields or towns out there (ADR-0001). The map's own square is drawn too, but
-// the view never shows it. view3d.js fades the band to the skin's paper at its outer edge.
-export function bandLayer(b, terrain, band, skin, size = 2048) {
-  const E = b.extent, S = band.cols * band.spacing, map = terrainGrid(terrain, E), dem = makeDem({ ...b, extent: S }, band), look = skin.band;
-  const range = map.zmax - map.zmin || 1, fw = b.water == null ? -1 : (b.water - map.zmin) / range;
-  const { cols, rows, Z, shade } = dem, cells = canvas(cols, rows), cg = cells.getContext('2d'), img = cg.createImageData(cols, rows), wet = hex(look.water);
-  for (let i = 0; i < cols * rows; i++) {
-    const col = b.water != null && Z[i] <= b.water ? wet : look.relief(clamp((Z[i] - map.zmin) / range, 0, 1), shade[i], fw);
-    for (let ch = 0; ch < 3; ch++) img.data[i * 4 + ch] = col[ch];
-    img.data[i * 4 + 3] = 255;
-  }
-  cg.putImageData(img, 0, 0);
-  const c = canvas(size, size), g = c.getContext('2d'), pxm = size / S, k = (pxm / layerSpace(b, { spacing: 1 }).pxm) * (look.scale?.(b) ?? 1), half = E / 2;
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  g.drawImage(cells, 0, 0, size, size);
-  for (const f of b.features ?? []) {
-    if (!isStatic(f) || !f.pts?.some(([x, y]) => Math.abs(x) > half || Math.abs(y) > half)) continue;
-    skin.feature(g, f.type, densify(f.pts.map(([x, y]) => [(x + S / 2) * pxm, (S / 2 - y) * pxm]), 2 * k), k, false);
-  }
-  return c;
-}
-
 // ---------- sprites and sheets ----------
 
 // Seeded value noise rendered by upscaling small random canvases: smooth fBm for paper, mottling, photo grain.
@@ -338,102 +309,6 @@ export function grainCanvas(w, h, seed, lo = 0, hi = 255) {
   g.putImageData(img, 0, 0);
   return c;
 }
-// Soft cloud shadows: thresholded fBm as alpha in one colour. Small; CSS scales it over the window.
-export function cloudSheet(w, h, seed, color, maxA = 0.16, lo = 0.52, hi = 0.72) {
-  const c = canvas(w, h), g = c.getContext('2d'), N = fbm(seed, 4, 3, 0.5), img = g.createImageData(w, h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const al = clamp((N(x / w, y / h) - lo) / (hi - lo), 0, 1), i = (y * w + x) * 4;
-    img.data[i] = color[0]; img.data[i + 1] = color[1]; img.data[i + 2] = color[2]; img.data[i + 3] = al * al * (3 - 2 * al) * maxA * 255;
-  }
-  g.putImageData(img, 0, 0);
-  return c;
-}
-// Billowy smoke puff: overlapping soft blobs, the underside darker.
-export function puffSprite(size, seed, light, shadow, maxA = 0.9) {
-  const c = canvas(size, size), g = c.getContext('2d'), rnd = mulberry32(seed), R = size / 2;
-  const blob = (x, y, r, col, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.6, `rgba(${col},${a * 0.5})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(0, 0, size, size); };
-  for (let i = 0; i < 6; i++) { const a = rnd() * 6.28, d = rnd() * R * 0.35; blob(R + Math.cos(a) * d + R * 0.08, R + Math.sin(a) * d + R * 0.1, R * (0.45 + rnd() * 0.3), shadow, maxA * 0.35); }
-  for (let i = 0; i < 7; i++) { const a = rnd() * 6.28, d = rnd() * R * 0.38; blob(R + Math.cos(a) * d - R * 0.05, R + Math.sin(a) * d - R * 0.06, R * (0.4 + rnd() * 0.3), light, maxA * 0.45); }
-  return c;
-}
-export function glowSprite(size, stops) {
-  return sprite(size, g => { const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2); for (const [o, col] of stops) gr.addColorStop(o, col); g.fillStyle = gr; g.fillRect(0, 0, size, size); });
-}
-// A tile of fine grain as a CSS url(), for the paper layers the compositor lays over the map.
-export function grainURL(size, seed, rgb, alphaOf) {
-  const c = canvas(size, size), g = c.getContext('2d'), img = g.createImageData(size, size), rnd = mulberry32(seed);
-  for (let i = 0; i < size * size; i++) { img.data.set(rgb, i * 4); img.data[i * 4 + 3] = alphaOf(rnd()); }
-  g.putImageData(img, 0, 0);
-  return `url(${c.toDataURL()})`;
-}
-
-// ---------- units ----------
-
-// The men of a unit as the app laid them out (U.dots, screen px): squares, or tall marks for horsemen.
-export function menDots(ctx, U, color) {
-  if (!U.dots) return;
-  const d = Math.max(2.2, 1.8 * U.z), P = U.dots;
-  ctx.fillStyle = color;
-  for (let i = 0; i < P.length; i += 2) U.cav ? ctx.fillRect(P[i] - d / 2, P[i + 1] - d, d, d * 2) : ctx.fillRect(P[i] - d / 2, P[i + 1] - d / 2, d, d);
-}
-// Each gun's place along the front, in the unit's own frame (x across, y back from the front edge).
-export const gunXs = U => Array.from({ length: U.guns }, (_, i) => (i - (U.guns - 1) / 2) * 14 * U.z);
-// Where every unit has been, engraved into the layer itself. Dashed strokes cost about a dash each, so redrawing a whole
-// battle's tracks every frame would cost milliseconds. Instead each frame draws only the recent legs, those that ended in
-// the last `recent` seconds of battle time, darker; about every second and a half the legs that have grown older are cut
-// into the plate, fainter. Going back in time restores the clean plate and engraves again. Tracks are [{ u, runs }] per
-// side (sim.tracks). style(g, side, scale, fresh) sets the stroke; scale is screen px per layer px, so both halves match.
-export function plate(layer, L, bySide, recent, style) {
-  const base = canvas(layer.width, layer.height), g = layer.getContext('2d');
-  base.getContext('2d').drawImage(layer, 0, 0);
-  let cut = -Infinity, at = 0;
-  const engrave = (t0, t1) => {
-    for (const [side, list] of bySide) {
-      g.beginPath();
-      for (const { runs } of list) for (const run of runs) for (let i = 3; i < run.length; i += 3) {
-        if (run[i] <= t0 || run[i] > t1) continue;
-        g.moveTo(L.x(run[i - 2]), L.y(run[i - 1])); g.lineTo(L.x(run[i + 1]), L.y(run[i + 2]));
-      }
-      g.save(); style(g, side, 1, false); g.stroke(); g.restore();
-    }
-  };
-  return (ctx, V) => {
-    const old = V.t - recent;
-    if (old < cut) { g.save(); g.globalCompositeOperation = 'copy'; g.drawImage(base, 0, 0); g.restore(); cut = -Infinity; }
-    if (cut === -Infinity || (old > cut && performance.now() - at > 1500)) { engrave(cut, old); cut = old; at = performance.now(); }
-    const k = V.z / L.pxm;
-    for (const [side, list] of bySide) {
-      ctx.beginPath();
-      for (const { u, runs } of list) for (const run of runs) {
-        if (run[0] > V.t) break;
-        let i = 0;
-        while (i + 3 < run.length && run[i + 3] <= cut) i += 3;
-        if (i + 3 >= run.length && run[i] <= cut) continue; // the run ended and is engraved
-        ctx.moveTo(V.sx(run[i + 1]), V.sy(run[i + 2]));
-        for (i += 3; i < run.length && run[i] <= V.t; i += 3) ctx.lineTo(V.sx(run[i + 1]), V.sy(run[i + 2]));
-        if (i < run.length && u.pose) ctx.lineTo(V.sx(u.pose.x), V.sy(u.pose.y));
-      }
-      ctx.save(); style(ctx, side, k, true); ctx.stroke(); ctx.restore();
-    }
-  };
-}
-
-// Where a w × h box of map furniture fits: the bottom right corner above the bar, else the top right corner under the
-// panel there (the clock), each slid left along its edge as far as the window's middle to clear a unit. Never under a
-// panel or a unit, and never out in the middle of the map: its [right, bottom], or undefined when no edge spot is clear.
-export function freeCorner(V, w, h) {
-  const fits = (r, b) => r - w >= 0 && b - h >= 0 && !V.avoid.some(p => p.t < b - 4 && p.b > b - h && p.l < r && p.r > r - w) &&
-    !V.B.units.some(u => u.pose && u.screen && Math.abs(u.screen.x - (r - w / 2)) < w / 2 + u.screen.w / 2 && Math.abs(u.screen.y - (b - h / 2)) < h / 2 + u.screen.w / 2);
-  const right = V.W - 24, under = Math.max(0, ...V.avoid.filter(p => p.r > right - w && p.t < V.H / 4).map(p => p.b)) + 14;
-  for (const b of [V.safe.bar - 14, under + h]) for (let r = right; r - w >= V.W / 2; r -= 20) if (fits(r, b)) return [r, b];
-}
-
-// The watch face beside the clock: twelve marks, the quarters heavier, an hour and a minute hand at h:m. Each skin colours
-// it in CSS (index.html, --dial-*).
-const DIAL_MARKS = [...Array(12)].map((_, i) => `<line class="mark${i % 3 ? '' : ' q'}" y1="-38" y2="-30" transform="rotate(${i * 30})"/>`).join('');
-export const dial = (h, m) => `<svg class="dial" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="rim" r="45"/><circle class="edge" r="49"/>${DIAL_MARKS}` +
-  `<line class="hand" y2="-22" stroke-width="6" transform="rotate(${(((h % 12) + m / 60) * 30).toFixed(1)})"/><line class="hand" y2="-35" stroke-width="3.5" transform="rotate(${m * 6})"/><circle class="pin" r="4.5"/></svg>`;
-
 // Text with a halo, the map-label staple.
 export function haloText(g, text, x, y, font, fill, halo, hw = 4, rot = 0, align = 'center') {
   g.save(); g.translate(x, y); if (rot) g.rotate(rot);

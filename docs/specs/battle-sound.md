@@ -57,7 +57,7 @@ Built so far: all eight layers of the overhead mix (aircraft, artillery, naval g
 
 ## Why
 
-The replay is silent. Smoke and muzzle flashes show where the fighting is, but a viewer watching one part
+The replay is silent. A bar under a unit's sign shows where the fighting is, but a viewer watching one part
 of the field misses a volley at the other end. A low bed of musketry, guns and hooves says the fight has
 started, grown or died down, the way a documentary's sound does. Field Glass is watched, not played, so
 the sound is a mood track driven by the replay, not one sound per shot.
@@ -82,7 +82,7 @@ of a battle.
   whistle or whine closing on the listener, no bullet crack or ricochet passing by. A recording made close
   to the source is fine only if the page's distance filter and reverb (see Playback) can push it back.
 - **Licences.** Dave's own recordings need none and are marked `own`. For downloads: CC0 first. CC BY
-  or CC BY-SA when nothing CC0 fits, with the credit and licence shown in the Sources dialog. A
+  or CC BY-SA when nothing CC0 fits, with the credit and licence shown under Sources in the sidebar. A
   share-alike clip stays under its own licence after we trim and level it. Never NC
   (non-commercial), ND (no derivatives: every clip is trimmed and levelled), Sampling+, or "all rights
   reserved". An archive.org item counts only when its page states one of these licences or public
@@ -135,7 +135,7 @@ allows. For the `great-war` and `ww2` eras:
   Browning, because they do not sound alike. Exact model within a family is not required: one German
   tank engine serves the Panzer IV, the Panther and the Tiger.
 - **Stand-ins are real and labelled.** When no usable recording of the right equipment exists, the
-  closest real relative plays, and the Sources dialog says what it is. Never a synth, a film dub or a
+  closest real relative plays, and Sources in the sidebar says what it is. Never a synth, a film dub or a
   game effect.
 - **Found recordings only.** Dave will not make field recordings of aircraft, vehicles or weapons.
 
@@ -290,7 +290,7 @@ builds that era's library. Later battles add only the cues and extras they lack.
   included, drops by about 12 dB over 150 ms and comes back over 600 ms after the line ends. One gain
   node between the battle mix and the master does it, so nothing else needs to know narration exists.
   A battle with narration on must keep every line clear; the figures are a first guess.
-- **Quiet when nothing happens.** Paused: silent. Time-lapse over a quiet stretch: only the `field` bed.
+- **Quiet when nothing happens.** Paused: silent. A quiet stretch the clock hurries through: only the `field` bed.
   Scrubbing or arrow keys: silent until play resumes. The opening shot: the `field` bed fading up, and
   battle sound only once it ends.
 - **The control.** A speaker button in the bar mutes and unmutes; the `m` key does the same. Pointing at
@@ -302,7 +302,7 @@ builds that era's library. Later battles add only the cues and extras they lack.
   frame cost nothing new. A battle with scripted sounds loads the takes its cues name and the pools of
   the layers that still follow the map: 19 takes and 1.8 MB for the median battle on 2026-12-15. It
   loads no pool of the guns, ships or small arms, which are silent in it.
-- **Credits.** The Sources dialog lists every CC BY sound the battle can play, with title, author and
+- **Credits.** Sources in the sidebar lists every CC BY sound the battle can play, with title, author and
   link.
 
 ## Verification
@@ -374,8 +374,8 @@ Dave chose on 2026-11-28, after the first listen to Sidi Bou Zid:
 
 18. Less reverb. The reverb send is at most 20% for the most distant sound, and the tail falls 60 dB in
     about 2 s.
-19. Aircraft have Doppler. A drone take plays as the flight going by, one sweep per crossing of the drawn
-    flight: its pitch falls through the crossing as for an aircraft at 110 m/s, its level swells to the
+19. Aircraft have Doppler. A drone take plays as the flight going by, one sweep per pass of the flight
+    over its target: its pitch falls through the crossing as for an aircraft at 110 m/s, its level swells to the
     crossing, and it pans along the strike's heading. A fly-by take keeps the Doppler it was recorded with.
 
 ## Music
