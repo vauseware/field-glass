@@ -339,7 +339,145 @@ for u in units:
                 assert duration <= 90 * 60, (u["id"], a, b)
             assert 3.6 * distance / duration <= TOP[u["type"]], (u["id"], a, b)
 
+
+# The account uses the issue's chronology. Cues mark the documented action or a moment within it.
 events = []
+
+
+def cue(at, t, unit, state, take=None, sound=None):
+    c = dict(at=at, t=D(t), unit=unit, state=state)
+    if take:
+        c.update(sound=sound, take=f"ww2/{take}.m4a")
+    return c
+
+
+def chapter(t, title, at, view, speed, text, narration, *cues):
+    events.append(dict(t=D(t), title=title, at=at, view=view, speed=speed,
+                       text=text, narration=narration, cues=cues, when=t[-5:]))
+
+
+chapter("18 19:30", "Five trails", (-4010,-1770), 6350, 600,
+    "At 19:30 five columns start up the snowy trails from the Dardagna. Lt. Col. Henry J. Hampton has about 700 men of the 1st Battalion, 86th Mountain Infantry, with Company F attached. German observers on Riva Ridge can direct artillery onto the exposed approaches to Mount Belvedere. Can Hampton keep them off the ridge long enough for the rest of the 10th Mountain Division to climb the mountain?",
+    "Half past seven in the evening. From Riva Ridge, German observers look straight across the valley at the back of Mount Belvedere. They can call down fire on the Tenth Mountain Division as it climbs. Hampton’s battalion has to take Riva first. Can it hold the ridge long enough? Along the Dardagna, about seven hundred men start up five trails in the snow.",
+    cue("start up five trails", "18 19:31", "b", "column"))
+
+chapter("19 01:17", "Buso", buso, 1570, 300,
+    "At 01:17 the head of Company B reaches Cappel Buso under fire. Just over an hour and a half later, by 02:50 the company is in position. Company A reports dug in on Mancinello at 02:58. The German outposts belong to the 7th Company of the 1044th Grenadiers. Their precise positions are unknown.",
+    "One seventeen in the morning. The head of Company B comes under fire at Cappel Buso. It takes just over an hour and a half to get the company into position. At two fifty-eight Company A reports in. The men are dug in on Mancinello.",
+    cue("comes under fire", "19 01:18", "west", "firing", "volley-3", "German fire at Buso"),
+    cue("into position", "19 02:50", "b", "line"),
+    cue("Company A reports", "19 02:58", "a", "line"))
+
+chapter("19 03:05", "Three companies up", (-4200,-1430), 5650, 600,
+    "Company C reaches Serrasiccia at 03:05. Three companies now hold positions along the crest. Fog thickens. At 04:07 Company A makes contact with Company F on Le Piagge. Hampton still lacks the report from Lieutenant Loose on Campiano.",
+    "Three companies up. Company C reaches Serrasiccia. Fog closes over the ridge. Seven minutes past four Company A makes contact with Company F. Still no word from Lieutenant Loose.",
+    cue("Company C reaches", "19 03:06", "c", "line"),
+    cue("makes contact", "19 04:07", "f", "line"))
+
+chapter("19 05:45", "The missing call", campiano, 1830, 600,
+    "At 05:45 Lieutenant Loose reports by wire from Pizzo di Campiano. Fog has concealed the 50 men of his platoon on the climb from Ca di Julio. Hampton has the last report from his five columns. He writes that “surprise was complete.” The outpost sites are approximate.",
+    "A quarter to six. The call comes through by wire from the last of the five columns. Lieutenant Loose is on Campiano. Fog has covered the climb of his fifty men. In Hampton’s words, “surprise was complete.”",
+    cue("Lieutenant Loose", "19 05:46", "loose", "line"))
+
+chapter("19 11:00", "Fog lifts", (-3940,-910), 4700, 300,
+    "At 11:00 the fog begins to lift. Six minutes later, at 11:06, Company A directs its first artillery mission near Sega. The view from the ridge now serves Hampton’s battalion. A pack howitzer is on the way up the supply trail to Buso. Its route and departure time are reconstructed.",
+    "Eleven o’clock. The fog begins to lift. Six minutes later Company A calls for fire near Sega. The men who climbed the ridge by night can now direct the guns by daylight. A pack howitzer is on its way up.",
+    cue("calls for fire", "19 11:06", "a", "line", "gun-5", "Field artillery near Sega"),
+    cue("pack howitzer", "19 12:00", "gun", "column"))
+
+chapter("19 13:00", "A wave from below", (-4560,-405), 1760, 600,
+    "At 13:00 about 40 Germans approach Company C on Serrasiccia. Survivors return at 13:55. At 15:30 another 40 come from the wood on Ridge X. The western relief sign represents successive groups. The routes back into the wood are inferred.",
+    "One o’clock. About forty Germans come up against Company C. The survivors try again just before two. At half past three another forty come out of the wood on Ridge X. Again the fighting is at Serrasiccia.",
+    cue("come up against", "19 13:01", "probe", "firing", "volley-16", "Fire near the wood"),
+    cue("survivors try again", "19 13:55", "c", "firing"),
+    cue("another forty", "19 15:30", "probe", "firing"))
+
+chapter("19 16:50", "A gun on the ridge", (-2500,935), 3100, 300,
+    "At 16:50 Hampton’s battalion has a 75 mm pack howitzer in position at Buso above Rocca Corneta. The former German observation ground now covers the approaches the 87th must cross. Hampton follows one gun up the trail. Fifth Army reports two on the ridge.",
+    "Ten to five. A seventy-five millimeter pack howitzer is in position on Buso. Hampton now has a gun above Rocca Corneta. It covers the approaches the Eighty-seventh must cross tonight.",
+    cue("pack howitzer is in position", "19 16:51", "gun", "line"))
+
+chapter("19 18:20", "Fire on Campiano", (-2850,1280), 2100, 600,
+    "At 18:20 the Germans attack Lieutenant Loose on Campiano. By 19:25 they have cut the route from Buso. The platoon takes cover and calls for American artillery fire on its own position. The approach from the north is inferred.",
+    "Six twenty. The Germans attack Lieutenant Loose on Campiano. They cut the trail to Buso. The platoon takes cover. Then the men ask the American guns to fire on their own position.",
+    cue("Germans attack", "19 18:21", "attack", "skirmish", "volley-10", "The attack on Campiano"),
+    cue("cut the trail", "19 19:25", "attack", "firing"),
+    cue("fire on their own position", "19 19:40", "loose", "firing", "gun-4", "American shells on Campiano"))
+
+chapter("19 23:00", "The second ascent", (320,950), 5050, 300,
+    "At 23:00 the main attack opens without preparatory artillery fire. Hampton holds the observation ground at Buso. Under artificial moonlight the 87th climbs on the left past Querciola, the 85th heads for Belvedere and Gorgolesco and 3/86 covers the right toward Mazzancana. Frozen minefields lie near Corona.",
+    "Eleven o’clock. Hampton still holds Buso. Across the valley the main attack goes in without a preliminary bombardment. Under artificial moonlight the Eighty-seventh starts up on the left. Ahead at Corona lie frozen minefields. The Eighty-fifth heads straight for Mount Belvedere.",
+    cue("holds Buso", "19 23:01", "b", "line"),
+    cue("starts up", "19 23:15", "1_87", "column"),
+    cue("heads straight", "19 23:31", "3_85", "column"))
+
+chapter("20 01:00", "Below the crest", (1190,1620), 2900, 600,
+    "At 01:00 the 3rd Battalion of the 85th makes contact below Belvedere. About 03:00 the 2nd Battalion of the 87th bypasses Corona. At 04:00 I/1044 counterattacks there. After three hours of fighting the first Americans reach the top of Belvedere. The 1st Battalion of the 87th turns north toward Valpiana.",
+    "One in the morning. The Eighty-fifth makes contact below Belvedere. On the left the Eighty-seventh slips past Corona. At four the Germans strike back there. Three hours after the first contact, the head of the Eighty-fifth reaches the top.",
+    cue("makes contact", "20 01:01", "3_85", "firing", "volley-24", "Fire below Belvedere"),
+    cue("slips past Corona", "20 03:00", "2_87", "line"),
+    cue("strike back", "20 04:00", "corona", "skirmish"),
+    cue("reaches the top", "20 04:01", "3_85", "skirmish"))
+
+chapter("20 06:10", "The twin summits", (2140,1850), 3100, 600,
+    "At 06:10 the 1st Battalion of the 85th clears Gorgolesco. By 06:15 all of 3/85 is on Mount Belvedere. At 07:30 the 1st Battalion heads northeast toward Torraccia. Chabalko puts the securing of Belvedere by 10:00. Reaching the summit and securing the mountain are separate events.",
+    "Six ten. The Eighty-fifth clears Gorgolesco. Five minutes later its Third Battalion is all up on Belvedere. The regiment has both summits. At half past seven the First Battalion pushes northeast along the saddle. Ahead lies Torraccia.",
+    cue("clears Gorgolesco", "20 06:11", "1_85", "line"),
+    cue("all up on Belvedere", "20 06:15", "3_85", "line"),
+    cue("pushes northeast", "20 07:30", "1_85", "column"))
+
+chapter("20 10:35", "The way to Polla", (-1200,1300), 4000, 300,
+    "At 10:35 the 2nd Battalion of the 87th takes La Polla below Hampton’s gun at Buso. To the east the Germans counterattack beyond Gorgolesco at 11:15. On Riva, Company F gets orders to descend at 11:45. By noon Company B has sent men to reinforce Lieutenant Loose on Campiano.",
+    "Ten thirty-five. The Eighty-seventh takes La Polla. From Buso, Hampton’s gun covers the approaches below. On Riva, Company B can now get men through to Campiano. By noon they reach Lieutenant Loose.",
+    cue("takes La Polla", "20 10:36", "2_87", "line"),
+    cue("gun covers", "20 10:40", "gun", "line"),
+    cue("reach Lieutenant Loose", "20 12:00", "party", "line"))
+
+chapter("20 13:10", "Ridge X", (-3460,-140), 4880, 600,
+    "At 13:10 Company C attacks Ridge X, the wooded spur from which the Germans came the day before. Company A extends to cover Serrasiccia, leaving one platoon on Mancinello. Hampton’s pack howitzer fires on Rocca Corneta. Its firing time is inferred.",
+    "Ten past one. Company C goes after the wood on Ridge X. This time Hampton’s men take the ground the Germans attacked from yesterday. Company A stretches out to cover Serrasiccia. The pack gun on Buso opens fire on Rocca Corneta.",
+    cue("goes after the wood", "20 13:11", "c", "skirmish"),
+    cue("take the ground", "20 14:15", "c", "line"),
+    cue("stretches out", "20 14:35", "a", "column"),
+    cue("opens fire", "20 15:00", "gun", "firing", "gun-2", "The pack howitzer on Buso"))
+
+chapter("20 18:00", "Along the saddle", (3780,3340), 3600, 1800,
+    "At 18:00 the 2nd Battalion of the 85th passes through the 1st on the saddle. By 21:00 its Company G holds Hill 1027. The hill is placed along the line of advance to Torraccia. Back on Riva the Germans attack Campiano from two directions before daylight on the 21st. Lieutenant Loose holds.",
+    "Six in the evening. On the saddle the Second Battalion of the Eighty-fifth passes through the First. By nine Company G has Hill ten twenty-seven. Before daylight the fight is back on Riva. The Germans close in on Campiano from two sides. Lieutenant Loose holds.",
+    cue("passes through", "20 18:01", "2_85", "column"),
+    cue("has Hill ten twenty-seven", "20 21:00", "2_85", "line"),
+    cue("close in", "21 05:35", "attack", "skirmish", "volley-11", "The attack before dawn"),
+    cue("Loose holds", "21 06:30", "loose", "firing"))
+
+chapter("21 07:00", "The northern counterstroke", (4190,3730), 3340, 3600,
+    "At 07:00 the 741st Light Regiment and elements of I/1043 attack from the north. They halt the 2nd Battalion of the 85th. At 08:00 Lieutenant Loose and his platoon are relieved. Hampton’s battalion still holds Riva. A tram is in use there on the 21st. At 17:45 Brazilian troops reach Mount Castello. By dusk the 85th is still below Torraccia.",
+    "Seven o’clock. The German Seven Hundred and Forty-first attacks from the north and stops the Eighty-fifth. At eight Lieutenant Loose and his platoon come off Campiano. Hampton’s battalion holds Riva. A tram is running up the ridge. By dusk the Brazilians are on Mount Castello. The Americans are still short of Torraccia.",
+    cue("attacks from the north", "21 07:01", "light", "skirmish", "volley-15", "German fire north of the saddle"),
+    cue("stops the Eighty-fifth", "21 07:25", "2_85", "firing"),
+    cue("come off Campiano", "21 08:00", "loose", "column"),
+    cue("still short", "21 17:50", "2_85", "line"))
+
+chapter("22 21:00", "Rocca Corneta", rocca, 3120, 1800,
+    "At 21:00 on 22 February partisans enter Rocca Corneta below Hampton’s position on Riva. Hampton reports that the garrison had surrendered to elements of Company E of the 86th. Fifth Army dates the entry. The time of surrender is unknown.",
+    "Nine at night. Below Hampton’s positions, partisans enter Rocca Corneta. The German garrison has already surrendered to men of Company E of the Eighty-sixth.",
+    cue("garrison has already surrendered", "22 21:01", "corona", "surrender"))
+
+chapter("23 06:00", "Relief", (-4050,-1040), 4750, 600,
+    "On 23 February the dismounted 10th Mountain Antitank Battalion with reconnaissance support relieves Hampton’s battalion on Riva Ridge. The hour and descent routes are reconstructed. Riva and Belvedere remain in American hands. Across the valley the 85th still has one crest to take at Torraccia.",
+    "February twenty-third. The antitank men go up Riva Ridge on foot. Hampton’s battalion comes down. The Americans hold the ridge and Mount Belvedere across the valley. For the Eighty-fifth there’s one more crest to take. Torraccia.",
+    cue("go up Riva Ridge", "23 06:01", "relief", "column"),
+    cue("comes down", "23 09:01", "b", "column"),
+    cue("one more crest", "23 11:40", "2_85", "line"))
+
+assert len(events) == 17
+for event in events:
+    t = sec(event["t"])
+    if "when" in event:
+        assert event["when"] == event["t"][-5:], event
+    else:
+        assert abs(t - round(t / 3600) * 3600) <= 15 * 60, event
+    assert land(event["at"]) and 0 < event["view"] <= 2 * HALF
+assert all(a["t"] < b["t"] for a, b in zip(events, events[1:]))
 
 sources = [
     "Henry J. Hampton, <a href='https://memorialdafeb.com/wp-content/uploads/2011/06/hampton.pdf' target='_blank'>Report on the Mancinello–Campiano Ridge Operation</a>, 12 June 1945.",
@@ -360,7 +498,7 @@ sources = [
 battle = dict(
     id="riva-ridge", name="Riva Ridge and Mount Belvedere", date="1945-02-18", dateText="18–23 February 1945",
     place="Dardagna valley, Italy", origin=dict(lat=LAT, lon=LON), extent=2 * HALF,
-    start=START, end=END, sunrise="07:10", sunset="17:51", speed=600, lapse=1800, menPerDot=10,
+    start=START, end=END, sunrise="07:10", sunset="17:51", speed=600, lapse=300, menPerDot=10,
     water=0, contourInterval=50, trees=dict(density=0.0002), fields=[], view=dict(x=0, y=0, width=2 * HALF),
     sides=dict(us=dict(name="Americans (10th Mountain Division, Maj. Gen. George P. Hays)", color="#215289", light="#679cd0", dark="#15305e"),
                de=dict(name="Germans (232nd Division and elements of the 114th Light Division)", color="#645249", light="#918d85", dark="#242320")),

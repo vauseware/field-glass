@@ -14,7 +14,7 @@
  "sunrise": "07:10",
  "sunset": "17:51",
  "speed": 600,
- "lapse": 1800,
+ "lapse": 300,
  "menPerDot": 10,
  "water": 0,
  "contourInterval": 50,
@@ -3536,7 +3536,551 @@
    ]
   }
  ],
- "events": [],
+ "events": [
+  {
+   "t": "1945-02-18 19:30",
+   "title": "Five trails",
+   "at": [
+    -4010,
+    -1770
+   ],
+   "view": 6350,
+   "speed": 600,
+   "text": "At 19:30 five columns start up the snowy trails from the Dardagna. Lt. Col. Henry J. Hampton has about 700 men of the 1st Battalion, 86th Mountain Infantry, with Company F attached. German observers on Riva Ridge can direct artillery onto the exposed approaches to Mount Belvedere. Can Hampton keep them off the ridge long enough for the rest of the 10th Mountain Division to climb the mountain?",
+   "narration": "Half past seven in the evening. From Riva Ridge, German observers look straight across the valley at the back of Mount Belvedere. They can call down fire on the Tenth Mountain Division as it climbs. Hampton\u2019s battalion has to take Riva first. Can it hold the ridge long enough? Along the Dardagna, about seven hundred men start up five trails in the snow.",
+   "cues": [
+    {
+     "at": "start up five trails",
+     "t": "1945-02-18 19:31",
+     "unit": "b",
+     "state": "column"
+    }
+   ],
+   "when": "19:30"
+  },
+  {
+   "t": "1945-02-19 01:17",
+   "title": "Buso",
+   "at": [
+    -3619,
+    701
+   ],
+   "view": 1570,
+   "speed": 300,
+   "text": "At 01:17 the head of Company B reaches Cappel Buso under fire. Just over an hour and a half later, by 02:50 the company is in position. Company A reports dug in on Mancinello at 02:58. The German outposts belong to the 7th Company of the 1044th Grenadiers. Their precise positions are unknown.",
+   "narration": "One seventeen in the morning. The head of Company B comes under fire at Cappel Buso. It takes just over an hour and a half to get the company into position. At two fifty-eight Company A reports in. The men are dug in on Mancinello.",
+   "cues": [
+    {
+     "at": "comes under fire",
+     "t": "1945-02-19 01:18",
+     "unit": "west",
+     "state": "firing",
+     "sound": "German fire at Buso",
+     "take": "ww2/volley-3.m4a"
+    },
+    {
+     "at": "into position",
+     "t": "1945-02-19 02:50",
+     "unit": "b",
+     "state": "line"
+    },
+    {
+     "at": "Company A reports",
+     "t": "1945-02-19 02:58",
+     "unit": "a",
+     "state": "line"
+    }
+   ],
+   "when": "01:17"
+  },
+  {
+   "t": "1945-02-19 03:05",
+   "title": "Three companies up",
+   "at": [
+    -4200,
+    -1430
+   ],
+   "view": 5650,
+   "speed": 600,
+   "text": "Company C reaches Serrasiccia at 03:05. Three companies now hold positions along the crest. Fog thickens. At 04:07 Company A makes contact with Company F on Le Piagge. Hampton still lacks the report from Lieutenant Loose on Campiano.",
+   "narration": "Three companies up. Company C reaches Serrasiccia. Fog closes over the ridge. Seven minutes past four Company A makes contact with Company F. Still no word from Lieutenant Loose.",
+   "cues": [
+    {
+     "at": "Company C reaches",
+     "t": "1945-02-19 03:06",
+     "unit": "c",
+     "state": "line"
+    },
+    {
+     "at": "makes contact",
+     "t": "1945-02-19 04:07",
+     "unit": "f",
+     "state": "line"
+    }
+   ],
+   "when": "03:05"
+  },
+  {
+   "t": "1945-02-19 05:45",
+   "title": "The missing call",
+   "at": [
+    -2511,
+    1088
+   ],
+   "view": 1830,
+   "speed": 600,
+   "text": "At 05:45 Lieutenant Loose reports by wire from Pizzo di Campiano. Fog has concealed the 50 men of his platoon on the climb from Ca di Julio. Hampton has the last report from his five columns. He writes that \u201csurprise was complete.\u201d The outpost sites are approximate.",
+   "narration": "A quarter to six. The call comes through by wire from the last of the five columns. Lieutenant Loose is on Campiano. Fog has covered the climb of his fifty men. In Hampton\u2019s words, \u201csurprise was complete.\u201d",
+   "cues": [
+    {
+     "at": "Lieutenant Loose",
+     "t": "1945-02-19 05:46",
+     "unit": "loose",
+     "state": "line"
+    }
+   ],
+   "when": "05:45"
+  },
+  {
+   "t": "1945-02-19 11:00",
+   "title": "Fog lifts",
+   "at": [
+    -3940,
+    -910
+   ],
+   "view": 4700,
+   "speed": 300,
+   "text": "At 11:00 the fog begins to lift. Six minutes later, at 11:06, Company A directs its first artillery mission near Sega. The view from the ridge now serves Hampton\u2019s battalion. A pack howitzer is on the way up the supply trail to Buso. Its route and departure time are reconstructed.",
+   "narration": "Eleven o\u2019clock. The fog begins to lift. Six minutes later Company A calls for fire near Sega. The men who climbed the ridge by night can now direct the guns by daylight. A pack howitzer is on its way up.",
+   "cues": [
+    {
+     "at": "calls for fire",
+     "t": "1945-02-19 11:06",
+     "unit": "a",
+     "state": "line",
+     "sound": "Field artillery near Sega",
+     "take": "ww2/gun-5.m4a"
+    },
+    {
+     "at": "pack howitzer",
+     "t": "1945-02-19 12:00",
+     "unit": "gun",
+     "state": "column"
+    }
+   ],
+   "when": "11:00"
+  },
+  {
+   "t": "1945-02-19 13:00",
+   "title": "A wave from below",
+   "at": [
+    -4560,
+    -405
+   ],
+   "view": 1760,
+   "speed": 600,
+   "text": "At 13:00 about 40 Germans approach Company C on Serrasiccia. Survivors return at 13:55. At 15:30 another 40 come from the wood on Ridge X. The western relief sign represents successive groups. The routes back into the wood are inferred.",
+   "narration": "One o\u2019clock. About forty Germans come up against Company C. The survivors try again just before two. At half past three another forty come out of the wood on Ridge X. Again the fighting is at Serrasiccia.",
+   "cues": [
+    {
+     "at": "come up against",
+     "t": "1945-02-19 13:01",
+     "unit": "probe",
+     "state": "firing",
+     "sound": "Fire near the wood",
+     "take": "ww2/volley-16.m4a"
+    },
+    {
+     "at": "survivors try again",
+     "t": "1945-02-19 13:55",
+     "unit": "c",
+     "state": "firing"
+    },
+    {
+     "at": "another forty",
+     "t": "1945-02-19 15:30",
+     "unit": "probe",
+     "state": "firing"
+    }
+   ],
+   "when": "13:00"
+  },
+  {
+   "t": "1945-02-19 16:50",
+   "title": "A gun on the ridge",
+   "at": [
+    -2500,
+    935
+   ],
+   "view": 3100,
+   "speed": 300,
+   "text": "At 16:50 Hampton\u2019s battalion has a 75 mm pack howitzer in position at Buso above Rocca Corneta. The former German observation ground now covers the approaches the 87th must cross. Hampton follows one gun up the trail. Fifth Army reports two on the ridge.",
+   "narration": "Ten to five. A seventy-five millimeter pack howitzer is in position on Buso. Hampton now has a gun above Rocca Corneta. It covers the approaches the Eighty-seventh must cross tonight.",
+   "cues": [
+    {
+     "at": "pack howitzer is in position",
+     "t": "1945-02-19 16:51",
+     "unit": "gun",
+     "state": "line"
+    }
+   ],
+   "when": "16:50"
+  },
+  {
+   "t": "1945-02-19 18:20",
+   "title": "Fire on Campiano",
+   "at": [
+    -2850,
+    1280
+   ],
+   "view": 2100,
+   "speed": 600,
+   "text": "At 18:20 the Germans attack Lieutenant Loose on Campiano. By 19:25 they have cut the route from Buso. The platoon takes cover and calls for American artillery fire on its own position. The approach from the north is inferred.",
+   "narration": "Six twenty. The Germans attack Lieutenant Loose on Campiano. They cut the trail to Buso. The platoon takes cover. Then the men ask the American guns to fire on their own position.",
+   "cues": [
+    {
+     "at": "Germans attack",
+     "t": "1945-02-19 18:21",
+     "unit": "attack",
+     "state": "skirmish",
+     "sound": "The attack on Campiano",
+     "take": "ww2/volley-10.m4a"
+    },
+    {
+     "at": "cut the trail",
+     "t": "1945-02-19 19:25",
+     "unit": "attack",
+     "state": "firing"
+    },
+    {
+     "at": "fire on their own position",
+     "t": "1945-02-19 19:40",
+     "unit": "loose",
+     "state": "firing",
+     "sound": "American shells on Campiano",
+     "take": "ww2/gun-4.m4a"
+    }
+   ],
+   "when": "18:20"
+  },
+  {
+   "t": "1945-02-19 23:00",
+   "title": "The second ascent",
+   "at": [
+    320,
+    950
+   ],
+   "view": 5050,
+   "speed": 300,
+   "text": "At 23:00 the main attack opens without preparatory artillery fire. Hampton holds the observation ground at Buso. Under artificial moonlight the 87th climbs on the left past Querciola, the 85th heads for Belvedere and Gorgolesco and 3/86 covers the right toward Mazzancana. Frozen minefields lie near Corona.",
+   "narration": "Eleven o\u2019clock. Hampton still holds Buso. Across the valley the main attack goes in without a preliminary bombardment. Under artificial moonlight the Eighty-seventh starts up on the left. Ahead at Corona lie frozen minefields. The Eighty-fifth heads straight for Mount Belvedere.",
+   "cues": [
+    {
+     "at": "holds Buso",
+     "t": "1945-02-19 23:01",
+     "unit": "b",
+     "state": "line"
+    },
+    {
+     "at": "starts up",
+     "t": "1945-02-19 23:15",
+     "unit": "1_87",
+     "state": "column"
+    },
+    {
+     "at": "heads straight",
+     "t": "1945-02-19 23:31",
+     "unit": "3_85",
+     "state": "column"
+    }
+   ],
+   "when": "23:00"
+  },
+  {
+   "t": "1945-02-20 01:00",
+   "title": "Below the crest",
+   "at": [
+    1190,
+    1620
+   ],
+   "view": 2900,
+   "speed": 600,
+   "text": "At 01:00 the 3rd Battalion of the 85th makes contact below Belvedere. About 03:00 the 2nd Battalion of the 87th bypasses Corona. At 04:00 I/1044 counterattacks there. After three hours of fighting the first Americans reach the top of Belvedere. The 1st Battalion of the 87th turns north toward Valpiana.",
+   "narration": "One in the morning. The Eighty-fifth makes contact below Belvedere. On the left the Eighty-seventh slips past Corona. At four the Germans strike back there. Three hours after the first contact, the head of the Eighty-fifth reaches the top.",
+   "cues": [
+    {
+     "at": "makes contact",
+     "t": "1945-02-20 01:01",
+     "unit": "3_85",
+     "state": "firing",
+     "sound": "Fire below Belvedere",
+     "take": "ww2/volley-24.m4a"
+    },
+    {
+     "at": "slips past Corona",
+     "t": "1945-02-20 03:00",
+     "unit": "2_87",
+     "state": "line"
+    },
+    {
+     "at": "strike back",
+     "t": "1945-02-20 04:00",
+     "unit": "corona",
+     "state": "skirmish"
+    },
+    {
+     "at": "reaches the top",
+     "t": "1945-02-20 04:01",
+     "unit": "3_85",
+     "state": "skirmish"
+    }
+   ],
+   "when": "01:00"
+  },
+  {
+   "t": "1945-02-20 06:10",
+   "title": "The twin summits",
+   "at": [
+    2140,
+    1850
+   ],
+   "view": 3100,
+   "speed": 600,
+   "text": "At 06:10 the 1st Battalion of the 85th clears Gorgolesco. By 06:15 all of 3/85 is on Mount Belvedere. At 07:30 the 1st Battalion heads northeast toward Torraccia. Chabalko puts the securing of Belvedere by 10:00. Reaching the summit and securing the mountain are separate events.",
+   "narration": "Six ten. The Eighty-fifth clears Gorgolesco. Five minutes later its Third Battalion is all up on Belvedere. The regiment has both summits. At half past seven the First Battalion pushes northeast along the saddle. Ahead lies Torraccia.",
+   "cues": [
+    {
+     "at": "clears Gorgolesco",
+     "t": "1945-02-20 06:11",
+     "unit": "1_85",
+     "state": "line"
+    },
+    {
+     "at": "all up on Belvedere",
+     "t": "1945-02-20 06:15",
+     "unit": "3_85",
+     "state": "line"
+    },
+    {
+     "at": "pushes northeast",
+     "t": "1945-02-20 07:30",
+     "unit": "1_85",
+     "state": "column"
+    }
+   ],
+   "when": "06:10"
+  },
+  {
+   "t": "1945-02-20 10:35",
+   "title": "The way to Polla",
+   "at": [
+    -1200,
+    1300
+   ],
+   "view": 4000,
+   "speed": 300,
+   "text": "At 10:35 the 2nd Battalion of the 87th takes La Polla below Hampton\u2019s gun at Buso. To the east the Germans counterattack beyond Gorgolesco at 11:15. On Riva, Company F gets orders to descend at 11:45. By noon Company B has sent men to reinforce Lieutenant Loose on Campiano.",
+   "narration": "Ten thirty-five. The Eighty-seventh takes La Polla. From Buso, Hampton\u2019s gun covers the approaches below. On Riva, Company B can now get men through to Campiano. By noon they reach Lieutenant Loose.",
+   "cues": [
+    {
+     "at": "takes La Polla",
+     "t": "1945-02-20 10:36",
+     "unit": "2_87",
+     "state": "line"
+    },
+    {
+     "at": "gun covers",
+     "t": "1945-02-20 10:40",
+     "unit": "gun",
+     "state": "line"
+    },
+    {
+     "at": "reach Lieutenant Loose",
+     "t": "1945-02-20 12:00",
+     "unit": "party",
+     "state": "line"
+    }
+   ],
+   "when": "10:35"
+  },
+  {
+   "t": "1945-02-20 13:10",
+   "title": "Ridge X",
+   "at": [
+    -3460,
+    -140
+   ],
+   "view": 4880,
+   "speed": 600,
+   "text": "At 13:10 Company C attacks Ridge X, the wooded spur from which the Germans came the day before. Company A extends to cover Serrasiccia, leaving one platoon on Mancinello. Hampton\u2019s pack howitzer fires on Rocca Corneta. Its firing time is inferred.",
+   "narration": "Ten past one. Company C goes after the wood on Ridge X. This time Hampton\u2019s men take the ground the Germans attacked from yesterday. Company A stretches out to cover Serrasiccia. The pack gun on Buso opens fire on Rocca Corneta.",
+   "cues": [
+    {
+     "at": "goes after the wood",
+     "t": "1945-02-20 13:11",
+     "unit": "c",
+     "state": "skirmish"
+    },
+    {
+     "at": "take the ground",
+     "t": "1945-02-20 14:15",
+     "unit": "c",
+     "state": "line"
+    },
+    {
+     "at": "stretches out",
+     "t": "1945-02-20 14:35",
+     "unit": "a",
+     "state": "column"
+    },
+    {
+     "at": "opens fire",
+     "t": "1945-02-20 15:00",
+     "unit": "gun",
+     "state": "firing",
+     "sound": "The pack howitzer on Buso",
+     "take": "ww2/gun-2.m4a"
+    }
+   ],
+   "when": "13:10"
+  },
+  {
+   "t": "1945-02-20 18:00",
+   "title": "Along the saddle",
+   "at": [
+    3780,
+    3340
+   ],
+   "view": 3600,
+   "speed": 1800,
+   "text": "At 18:00 the 2nd Battalion of the 85th passes through the 1st on the saddle. By 21:00 its Company G holds Hill 1027. The hill is placed along the line of advance to Torraccia. Back on Riva the Germans attack Campiano from two directions before daylight on the 21st. Lieutenant Loose holds.",
+   "narration": "Six in the evening. On the saddle the Second Battalion of the Eighty-fifth passes through the First. By nine Company G has Hill ten twenty-seven. Before daylight the fight is back on Riva. The Germans close in on Campiano from two sides. Lieutenant Loose holds.",
+   "cues": [
+    {
+     "at": "passes through",
+     "t": "1945-02-20 18:01",
+     "unit": "2_85",
+     "state": "column"
+    },
+    {
+     "at": "has Hill ten twenty-seven",
+     "t": "1945-02-20 21:00",
+     "unit": "2_85",
+     "state": "line"
+    },
+    {
+     "at": "close in",
+     "t": "1945-02-21 05:35",
+     "unit": "attack",
+     "state": "skirmish",
+     "sound": "The attack before dawn",
+     "take": "ww2/volley-11.m4a"
+    },
+    {
+     "at": "Loose holds",
+     "t": "1945-02-21 06:30",
+     "unit": "loose",
+     "state": "firing"
+    }
+   ],
+   "when": "18:00"
+  },
+  {
+   "t": "1945-02-21 07:00",
+   "title": "The northern counterstroke",
+   "at": [
+    4190,
+    3730
+   ],
+   "view": 3340,
+   "speed": 3600,
+   "text": "At 07:00 the 741st Light Regiment and elements of I/1043 attack from the north. They halt the 2nd Battalion of the 85th. At 08:00 Lieutenant Loose and his platoon are relieved. Hampton\u2019s battalion still holds Riva. A tram is in use there on the 21st. At 17:45 Brazilian troops reach Mount Castello. By dusk the 85th is still below Torraccia.",
+   "narration": "Seven o\u2019clock. The German Seven Hundred and Forty-first attacks from the north and stops the Eighty-fifth. At eight Lieutenant Loose and his platoon come off Campiano. Hampton\u2019s battalion holds Riva. A tram is running up the ridge. By dusk the Brazilians are on Mount Castello. The Americans are still short of Torraccia.",
+   "cues": [
+    {
+     "at": "attacks from the north",
+     "t": "1945-02-21 07:01",
+     "unit": "light",
+     "state": "skirmish",
+     "sound": "German fire north of the saddle",
+     "take": "ww2/volley-15.m4a"
+    },
+    {
+     "at": "stops the Eighty-fifth",
+     "t": "1945-02-21 07:25",
+     "unit": "2_85",
+     "state": "firing"
+    },
+    {
+     "at": "come off Campiano",
+     "t": "1945-02-21 08:00",
+     "unit": "loose",
+     "state": "column"
+    },
+    {
+     "at": "still short",
+     "t": "1945-02-21 17:50",
+     "unit": "2_85",
+     "state": "line"
+    }
+   ],
+   "when": "07:00"
+  },
+  {
+   "t": "1945-02-22 21:00",
+   "title": "Rocca Corneta",
+   "at": [
+    -1340,
+    1190
+   ],
+   "view": 3120,
+   "speed": 1800,
+   "text": "At 21:00 on 22 February partisans enter Rocca Corneta below Hampton\u2019s position on Riva. Hampton reports that the garrison had surrendered to elements of Company E of the 86th. Fifth Army dates the entry. The time of surrender is unknown.",
+   "narration": "Nine at night. Below Hampton\u2019s positions, partisans enter Rocca Corneta. The German garrison has already surrendered to men of Company E of the Eighty-sixth.",
+   "cues": [
+    {
+     "at": "garrison has already surrendered",
+     "t": "1945-02-22 21:01",
+     "unit": "corona",
+     "state": "surrender"
+    }
+   ],
+   "when": "21:00"
+  },
+  {
+   "t": "1945-02-23 06:00",
+   "title": "Relief",
+   "at": [
+    -4050,
+    -1040
+   ],
+   "view": 4750,
+   "speed": 600,
+   "text": "On 23 February the dismounted 10th Mountain Antitank Battalion with reconnaissance support relieves Hampton\u2019s battalion on Riva Ridge. The hour and descent routes are reconstructed. Riva and Belvedere remain in American hands. Across the valley the 85th still has one crest to take at Torraccia.",
+   "narration": "February twenty-third. The antitank men go up Riva Ridge on foot. Hampton\u2019s battalion comes down. The Americans hold the ridge and Mount Belvedere across the valley. For the Eighty-fifth there\u2019s one more crest to take. Torraccia.",
+   "cues": [
+    {
+     "at": "go up Riva Ridge",
+     "t": "1945-02-23 06:01",
+     "unit": "relief",
+     "state": "column"
+    },
+    {
+     "at": "comes down",
+     "t": "1945-02-23 09:01",
+     "unit": "b",
+     "state": "column"
+    },
+    {
+     "at": "one more crest",
+     "t": "1945-02-23 11:40",
+     "unit": "2_85",
+     "state": "line"
+    }
+   ],
+   "when": "06:00"
+  }
+ ],
  "tints": [
   {
    "from": "1945-02-19 03:05",

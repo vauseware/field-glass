@@ -315,6 +315,13 @@
   "runtime": 761
  },
  {
+  "id": "riva-ridge",
+  "name": "Riva Ridge and Mount Belvedere, 18–23 Feb 1945",
+  "date": "1945-02-18",
+  "war": "World War II",
+  "runtime": 456
+ },
+ {
   "id": "iwo-jima",
   "name": "Iwo Jima, 19–23 Feb 1945",
   "date": "1945-02-19",
