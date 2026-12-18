@@ -1,0 +1,1445 @@
+{
+ "id": "riva-ridge",
+ "name": "Riva Ridge and Mount Belvedere",
+ "date": "1945-02-18",
+ "dateText": "18\u201323 February 1945",
+ "place": "Dardagna valley, Italy",
+ "origin": {
+  "lat": 44.19,
+  "lon": 10.88
+ },
+ "extent": 14000,
+ "start": "1945-02-18 19:30",
+ "end": "1945-02-23 12:00",
+ "sunrise": "07:10",
+ "sunset": "17:51",
+ "speed": 600,
+ "lapse": 14400,
+ "menPerDot": 10,
+ "water": 0,
+ "contourInterval": 50,
+ "trees": {
+  "density": 0.0002
+ },
+ "fields": [],
+ "view": {
+  "x": 0,
+  "y": 0,
+  "width": 14000
+ },
+ "sides": {
+  "us": {
+   "name": "Americans (10th Mountain Division, Maj. Gen. George P. Hays)",
+   "color": "#215289",
+   "light": "#679cd0",
+   "dark": "#15305e"
+  },
+  "de": {
+   "name": "Germans (232nd Division and elements of the 114th Light Division)",
+   "color": "#645249",
+   "light": "#918d85",
+   "dark": "#242320"
+  }
+ },
+ "sound": {
+  "kit": {
+   "us": "us",
+   "de": "de"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -5250,
+     -5000
+    ],
+    [
+     -5250,
+     -4900
+    ],
+    [
+     -5175,
+     -4800
+    ],
+    [
+     -5075,
+     -4700
+    ],
+    [
+     -5025,
+     -4600
+    ],
+    [
+     -5025,
+     -4500
+    ],
+    [
+     -5000,
+     -4400
+    ],
+    [
+     -4975,
+     -4300
+    ],
+    [
+     -4925,
+     -4200
+    ],
+    [
+     -4900,
+     -4100
+    ],
+    [
+     -4800,
+     -4000
+    ],
+    [
+     -4750,
+     -3900
+    ],
+    [
+     -4650,
+     -3800
+    ],
+    [
+     -4550,
+     -3700
+    ],
+    [
+     -4250,
+     -3600
+    ],
+    [
+     -4175,
+     -3500
+    ],
+    [
+     -4075,
+     -3400
+    ],
+    [
+     -4050,
+     -3300
+    ],
+    [
+     -4000,
+     -3200
+    ],
+    [
+     -3950,
+     -3100
+    ],
+    [
+     -3900,
+     -3000
+    ],
+    [
+     -3925,
+     -2900
+    ],
+    [
+     -4025,
+     -2800
+    ],
+    [
+     -4100,
+     -2700
+    ],
+    [
+     -4100,
+     -2600
+    ],
+    [
+     -4125,
+     -2500
+    ],
+    [
+     -4125,
+     -2400
+    ],
+    [
+     -4100,
+     -2300
+    ],
+    [
+     -4050,
+     -2200
+    ],
+    [
+     -3900,
+     -2100
+    ],
+    [
+     -3825,
+     -2000
+    ],
+    [
+     -3725,
+     -1900
+    ],
+    [
+     -3650,
+     -1800
+    ],
+    [
+     -3475,
+     -1700
+    ],
+    [
+     -3425,
+     -1600
+    ],
+    [
+     -3425,
+     -1500
+    ],
+    [
+     -3400,
+     -1400
+    ],
+    [
+     -3350,
+     -1300
+    ],
+    [
+     -3300,
+     -1200
+    ],
+    [
+     -3250,
+     -1100
+    ],
+    [
+     -3175,
+     -1000
+    ],
+    [
+     -3150,
+     -900
+    ],
+    [
+     -3175,
+     -800
+    ],
+    [
+     -3175,
+     -700
+    ],
+    [
+     -3175,
+     -600
+    ],
+    [
+     -3075,
+     -500
+    ],
+    [
+     -3050,
+     -400
+    ],
+    [
+     -3000,
+     -300
+    ],
+    [
+     -2925,
+     -200
+    ],
+    [
+     -2925,
+     -100
+    ],
+    [
+     -2875,
+     0
+    ],
+    [
+     -2800,
+     100
+    ],
+    [
+     -2650,
+     200
+    ],
+    [
+     -2475,
+     300
+    ],
+    [
+     -2350,
+     400
+    ],
+    [
+     -2325,
+     500
+    ],
+    [
+     -2075,
+     600
+    ],
+    [
+     -1925,
+     700
+    ],
+    [
+     -1825,
+     800
+    ],
+    [
+     -1825,
+     900
+    ],
+    [
+     -1825,
+     1000
+    ],
+    [
+     -1750,
+     1100
+    ],
+    [
+     -1775,
+     1200
+    ]
+   ],
+   "name": "Dardagna",
+   "at": [
+    -3520,
+    -1870
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     519,
+     370
+    ],
+    [
+     1120,
+     285
+    ],
+    [
+     1590,
+     455
+    ],
+    [
+     2170,
+     300
+    ],
+    [
+     2780,
+     355
+    ],
+    [
+     3590,
+     510
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     519,
+     370
+    ],
+    [
+     340,
+     810
+    ],
+    [
+     570,
+     940
+    ],
+    [
+     645,
+     1320
+    ],
+    [
+     837,
+     1705
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     519,
+     370
+    ],
+    [
+     170,
+     620
+    ],
+    [
+     -95,
+     1160
+    ],
+    [
+     56,
+     1583
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -3799,
+     781
+    ],
+    [
+     -3639,
+     766
+    ],
+    [
+     -3499,
+     826
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -2656,
+     1178
+    ],
+    [
+     -2501,
+     1153
+    ],
+    [
+     -2336,
+     1073
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     597,
+     1665
+    ],
+    [
+     757,
+     1600
+    ],
+    [
+     962,
+     1640
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -2966,
+     -364
+    ],
+    [
+     -3070,
+     -165
+    ],
+    [
+     -2970,
+     35
+    ],
+    [
+     -3040,
+     245
+    ],
+    [
+     -2830,
+     345
+    ],
+    [
+     -2890,
+     540
+    ],
+    [
+     -2690,
+     620
+    ],
+    [
+     -2770,
+     800
+    ],
+    [
+     -2580,
+     895
+    ],
+    [
+     -2511,
+     1088
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -3033,
+     -278
+    ],
+    [
+     -3220,
+     -195
+    ],
+    [
+     -3170,
+     -10
+    ],
+    [
+     -3350,
+     55
+    ],
+    [
+     -3310,
+     220
+    ],
+    [
+     -3520,
+     270
+    ],
+    [
+     -3460,
+     455
+    ],
+    [
+     -3640,
+     535
+    ],
+    [
+     -3544,
+     641
+    ],
+    [
+     -3619,
+     701
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -3273,
+     -1336
+    ],
+    [
+     -3470,
+     -1380
+    ],
+    [
+     -3620,
+     -1200
+    ],
+    [
+     -3760,
+     -1270
+    ],
+    [
+     -3880,
+     -1060
+    ],
+    [
+     -4080,
+     -1140
+    ],
+    [
+     -4130,
+     -955
+    ],
+    [
+     -4330,
+     -1000
+    ],
+    [
+     -4473,
+     -844
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -3878,
+     -2468
+    ],
+    [
+     -4040,
+     -2590
+    ],
+    [
+     -4240,
+     -2550
+    ],
+    [
+     -4320,
+     -2720
+    ],
+    [
+     -4480,
+     -2630
+    ],
+    [
+     -4670,
+     -2770
+    ],
+    [
+     -4830,
+     -2660
+    ],
+    [
+     -4960,
+     -2750
+    ],
+    [
+     -5047,
+     -2859
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -4559,
+     -4684
+    ],
+    [
+     -4730,
+     -4570
+    ],
+    [
+     -4940,
+     -4630
+    ],
+    [
+     -5020,
+     -4460
+    ],
+    [
+     -5200,
+     -4410
+    ],
+    [
+     -5170,
+     -4240
+    ],
+    [
+     -5330,
+     -4180
+    ],
+    [
+     -5310,
+     -4030
+    ],
+    [
+     -5508,
+     -3896
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     -1380,
+     1190
+    ],
+    [
+     -1365,
+     1232
+    ],
+    [
+     -1295,
+     1225
+    ],
+    [
+     -1302,
+     1181
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     -1110,
+     1330
+    ],
+    [
+     -1095,
+     1372
+    ],
+    [
+     -1025,
+     1365
+    ],
+    [
+     -1032,
+     1321
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     -750,
+     1310
+    ],
+    [
+     -735,
+     1352
+    ],
+    [
+     -665,
+     1345
+    ],
+    [
+     -672,
+     1301
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     -210,
+     1450
+    ],
+    [
+     -195,
+     1492
+    ],
+    [
+     -125,
+     1485
+    ],
+    [
+     -132,
+     1441
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     16,
+     1583
+    ],
+    [
+     31,
+     1625
+    ],
+    [
+     101,
+     1618
+    ],
+    [
+     94,
+     1574
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     440,
+     1580
+    ],
+    [
+     455,
+     1622
+    ],
+    [
+     525,
+     1615
+    ],
+    [
+     518,
+     1571
+    ]
+   ]
+  },
+  {
+   "type": "redoubt",
+   "poly": [
+    [
+     797,
+     1705
+    ],
+    [
+     812,
+     1747
+    ],
+    [
+     882,
+     1740
+    ],
+    [
+     875,
+     1696
+    ]
+   ]
+  },
+  {
+   "name": "Mount Belvedere",
+   "at": [
+    1523,
+    1923
+   ]
+  },
+  {
+   "name": "Campiano",
+   "at": [
+    -2511,
+    1283
+   ]
+  },
+  {
+   "name": "Cappel Buso",
+   "at": [
+    -3679,
+    886
+   ]
+  },
+  {
+   "name": "Rocca Corneta",
+   "at": [
+    -1340,
+    1055
+   ]
+  },
+  {
+   "name": "Corona",
+   "at": [
+    837,
+    1855
+   ]
+  },
+  {
+   "name": "La Polla",
+   "at": [
+    56,
+    1718
+   ]
+  },
+  {
+   "name": "Gorgolesco (about here)",
+   "at": [
+    2315,
+    2396
+   ]
+  },
+  {
+   "name": "Torraccia (about here)",
+   "at": [
+    4992,
+    4585
+   ]
+  },
+  {
+   "name": "Serrasiccia (about here)",
+   "at": [
+    -4563,
+    -1024
+   ]
+  },
+  {
+   "name": "Mancinello (about here)",
+   "at": [
+    -5067,
+    -3029
+   ]
+  },
+  {
+   "name": "Le Piagge (about here)",
+   "at": [
+    -5508,
+    -4086
+   ]
+  },
+  {
+   "name": "Wood on Ridge X (about here)",
+   "at": [
+    -4799,
+    175
+   ]
+  },
+  {
+   "name": "Ca di Julio (about here)",
+   "at": [
+    -2731,
+    -539
+   ]
+  },
+  {
+   "name": "Pianacci (about here)",
+   "at": [
+    -3353,
+    -328
+   ]
+  },
+  {
+   "name": "Miglianti (about here)",
+   "at": [
+    -3083,
+    -1216
+   ]
+  },
+  {
+   "name": "Poggiolforato",
+   "at": [
+    -3848,
+    -2338
+   ]
+  },
+  {
+   "name": "Madonna dell\u2019Acero",
+   "at": [
+    -4499,
+    -4834
+   ]
+  },
+  {
+   "name": "Querciola",
+   "at": [
+    519,
+    225
+   ]
+  },
+  {
+   "name": "Mount Castello (about here)",
+   "at": [
+    5188,
+    2794
+   ]
+  },
+  {
+   "name": "Mines (about here)",
+   "at": [
+    837,
+    1325
+   ]
+  },
+  {
+   "name": "Observation post (about here)",
+   "at": [
+    -3619,
+    466
+   ],
+   "until": "1945-02-19 05:45"
+  },
+  {
+   "name": "Observation post (about here)",
+   "at": [
+    -2511,
+    853
+   ],
+   "until": "1945-02-19 05:45"
+  },
+  {
+   "name": "Tram (about here)",
+   "at": [
+    -2988,
+    -528
+   ],
+   "from": "1945-02-21 12:00"
+  },
+  {
+   "name": "Tram (about here)",
+   "at": [
+    -3574,
+    451
+   ],
+   "from": "1945-02-21 12:00"
+  }
+ ],
+ "units": [
+  {
+   "id": "loose",
+   "side": "us",
+   "name": "Second Platoon, Company A, 86th Mountain Infantry. Strength estimated.",
+   "short": "Loose",
+   "commander": "Lt. Loose",
+   "type": "infantry",
+   "strength": 50,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -2966,
+     "y": -364,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "side": "us",
+   "name": "Company B, 86th, with weapons from D. Strength estimated.",
+   "short": "Company B",
+   "commander": "",
+   "type": "infantry",
+   "strength": 180,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3033,
+     "y": -278,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "side": "us",
+   "name": "Company C, 86th, with weapons from D. Strength estimated.",
+   "short": "Company C",
+   "commander": "",
+   "type": "infantry",
+   "strength": 180,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3273,
+     "y": -1336,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "side": "us",
+   "name": "Company A, 86th, less Loose\u2019s platoon. Strength estimated.",
+   "short": "Company A",
+   "commander": "",
+   "type": "infantry",
+   "strength": 130,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3878,
+     "y": -2468,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "side": "us",
+   "name": "Company F, II/86, attached to Hampton\u2019s I/86. Strength estimated.",
+   "short": "Company F",
+   "commander": "",
+   "type": "infantry",
+   "strength": 160,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -4559,
+     "y": -4684,
+     "h": 0,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "side": "us",
+   "name": "Campiano detachment from Company B, I/86. Strength estimated.",
+   "short": "B party",
+   "commander": "",
+   "type": "infantry",
+   "strength": 40,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3619,
+     "y": 701,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "gun",
+   "side": "us",
+   "name": "One 75 mm pack howitzer, antitank platoon, I/86. Strength estimated.",
+   "short": "Pack gun",
+   "commander": "",
+   "type": "artillery",
+   "strength": 10,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -2213,
+     "y": -1023,
+     "h": 0,
+     "state": "hidden"
+    }
+   ],
+   "guns": 1
+  },
+  {
+   "id": "relief",
+   "side": "us",
+   "name": "10th Mountain Antitank Battalion, dismounted, with reconnaissance support. Strength estimated.",
+   "short": "10th AT",
+   "commander": "",
+   "type": "infantry",
+   "strength": 400,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3033,
+     "y": -278,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "1_87",
+   "side": "us",
+   "name": "1st Battalion, 87th Mountain Infantry. Strength estimated.",
+   "short": "1/87",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 660,
+     "y": -440,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "2_87",
+   "side": "us",
+   "name": "2nd Battalion, 87th Mountain Infantry. Strength estimated.",
+   "short": "2/87",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 1059,
+     "y": -390,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "3_87",
+   "side": "us",
+   "name": "3rd Battalion, 87th Mountain Infantry. Strength estimated.",
+   "short": "3/87",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 835,
+     "y": -750,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "1_85",
+   "side": "us",
+   "name": "1st Battalion, 85th Mountain Infantry. Strength estimated.",
+   "short": "1/85",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 2710,
+     "y": -460,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "2_85",
+   "side": "us",
+   "name": "2nd Battalion, 85th Mountain Infantry. Strength estimated.",
+   "short": "2/85",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 1660,
+     "y": -475,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "3_85",
+   "side": "us",
+   "name": "3rd Battalion, 85th Mountain Infantry. Strength estimated.",
+   "short": "3/85",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 2130,
+     "y": -305,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "3_86",
+   "side": "us",
+   "name": "3rd Battalion, 86th Mountain Infantry. Strength estimated.",
+   "short": "3/86",
+   "commander": "",
+   "type": "infantry",
+   "strength": 650,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 3320,
+     "y": -405,
+     "h": 0,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "west",
+   "side": "de",
+   "name": "Western outposts, 7th Company, 1044th Grenadiers. Strength estimated.",
+   "short": "7/1044 W",
+   "commander": "",
+   "type": "infantry",
+   "strength": 25,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -3854,
+     "y": 556,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "side": "de",
+   "name": "Campiano outpost, 7th Company, 1044th Grenadiers. Strength estimated.",
+   "short": "7/1044 E",
+   "commander": "",
+   "type": "infantry",
+   "strength": 20,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -2341,
+     "y": 978,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "side": "de",
+   "name": "Western relief company on Riva. Identification disputed. Strength estimated.",
+   "short": "Relief W",
+   "commander": "",
+   "type": "infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -5099,
+     "y": 205,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "attack",
+   "side": "de",
+   "name": "Eastern relief company on Riva. Identification disputed. Strength estimated.",
+   "short": "Relief E",
+   "commander": "",
+   "type": "infantry",
+   "strength": 80,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": -2751,
+     "y": 2048,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "corona",
+   "side": "de",
+   "name": "Two companies of I/1044, 232nd Division. Strength estimated.",
+   "short": "I/1044",
+   "commander": "",
+   "type": "infantry",
+   "strength": 160,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 837,
+     "y": 1705,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "bel",
+   "side": "de",
+   "name": "1045th Grenadiers, Belvedere sector. Strength estimated.",
+   "short": "1045 W",
+   "commander": "",
+   "type": "infantry",
+   "strength": 450,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 1493,
+     "y": 1748,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "gor",
+   "side": "de",
+   "name": "1045th Grenadiers, Gorgolesco to Torraccia. Strength estimated.",
+   "short": "1045 E",
+   "commander": "",
+   "type": "infantry",
+   "strength": 450,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 2315,
+     "y": 2226,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "side": "de",
+   "name": "741st Light Regiment, 114th Light Division, elements in contact. Strength estimated.",
+   "short": "741st",
+   "commander": "",
+   "type": "infantry",
+   "strength": 450,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 3772,
+     "y": 5080,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "reserve",
+   "side": "de",
+   "name": "Elements of I/1043, 232nd Division reserve. Strength estimated.",
+   "short": "I/1043",
+   "commander": "",
+   "type": "infantry",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "1945-02-18 19:30",
+     "x": 4612,
+     "y": 5075,
+     "h": 180,
+     "state": "line"
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "tints": [
+  {
+   "from": "1945-02-19 03:05",
+   "until": "1945-02-19 11:00",
+   "color": "rgba(224,226,230,0.35)"
+  }
+ ],
+ "outcome": {
+  "result": "The Americans hold Riva Ridge and Mount Belvedere. Torraccia still holds out.",
+  "losses": [
+   [
+    "us",
+    "Hampton reports 17 killed, 38 wounded and 3 missing in the counterattacks. Campiano alone cost 6 killed and 9 wounded. Through 25 February Imbrie gives 21 killed, 52 wounded and 3 prisoners on Riva, and 192 killed, 730 wounded and 1 prisoner on Belvedere and Torraccia."
+   ],
+   [
+    "de",
+    "The Americans counted 26 German dead at Campiano. No full German return is known."
+   ]
+  ],
+  "note": "On 24 February the 3rd Battalion of the 86th took Torraccia\u2019s summit at 07:30. The last strongpoint fell by 15:00. The Germans counterattacked on the 25th."
+ },
+ "sources": [
+  "Henry J. Hampton, <a href='https://memorialdafeb.com/wp-content/uploads/2011/06/hampton.pdf' target='_blank'>Report on the Mancinello\u2013Campiano Ridge Operation</a>, 12 June 1945.",
+  "Fifth Army, <a href='https://www.88thinfantrydivisionarchive.com/5th-army/5th-army-history-9part/5th-army-history-part-8-thesecondwinter-231pgs.pdf#page=110' target='_blank'>Fifth Army History, Part VIII, The Second Winter</a>, pp.79\u201384.",
+  "John Imbrie, <a href='https://10thmtndivdesc.org/wp-content/uploads/2019/07/chronology.pdf#page=16' target='_blank'>Chronology of the 10th Mountain Division in World War II</a>, June 2004, maps 8\u20139 and January\u2013February entries.",
+  "<a href='https://mcoecbamcoepwprd01.blob.core.usgovcloudapi.net/library/DonovanPapers/wwii/STUP2/M-R/NilssonErwinG.%20CPT.pdf#page=4' target='_blank'>Infantry School monograph on I/86</a>, Advanced Officers Course 1946\u201347.",
+  "Justin J. Chabalko, <a href='https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/forging-the-10th-mountain-division-for-war-1940-1945.pdf#page=80' target='_blank'>Forging the 10th Mountain Division for War, 1940\u201345</a>, Army University Press, 2020.",
+  "Modern peak coordinate entries, read from indexed extracts. Escursione <a href='https://escursione.it/luoghi/pizzo-di-campiano' target='_blank'>Campiano</a>, <a href='https://escursione.it/luoghi/monte-cappelbuso' target='_blank'>Cappelbuso</a>, <a href='https://escursione.it/luoghi/monte-serrasiccia' target='_blank'>Serrasiccia</a> and <a href='https://la-linea-gotica.com/luogo/monte-serrasiccia/' target='_blank'>alternate</a>, Kokai <a href='https://kokai.app/en/paises/europa/italia/monte-mancinello/' target='_blank'>Mancinello</a>.",
+  "Modern place entries, coordinate fields from web extracts. American War Memorials Overseas <a href='https://server.uswarmemorials.org/html/site_details.php?SiteID=1571' target='_blank'>Ca di Julio</a>, Mapcarta/OpenStreetMap <a href='https://mapcarta.com/30283142' target='_blank'>Poggiolforato</a>, <a href='https://mapcarta.com/35925132' target='_blank'>Madonna</a>, <a href='https://mapcarta.com/18684066' target='_blank'>Rocca</a>, <a href='https://mapcarta.com/30309148' target='_blank'>Polla</a>, <a href='https://mapcarta.com/N3025050849' target='_blank'>Corona</a>, <a href='https://mapcarta.com/18685028' target='_blank'>Querciola</a>.",
+  "Summit entries via web extracts. American War Memorials Overseas <a href='https://www.uswarmemorials.org/html/site_details.php?SiteID=1373' target='_blank'>Belvedere</a>, Kokai <a href='https://kokai.app/en/paises/europa/italia/monte-della-torraccia/' target='_blank'>Torraccia</a>.",
+  "Time and Date, <a href='https://www.timeanddate.com/time/zone/italy/rome?year=1945' target='_blank'>Rome 1945 clock changes</a>, checked April start of summer time.",
+  "Village coordinates via Mapcarta, \u00a9 OpenStreetMap contributors (ODbL). Daylight by NOAA formula at map centre for 20 February.",
+  "Copernicus GLO-30 DSM via AWS Open Data. Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "Reconstruction. Trail bends, works, road, tram sites and movements between reports are approximate. The creek follows the modern terrain. Scrub is schematic. Heights include modern trees and buildings. All times are local. The fog interval covers the common ridge.",
+  "Hampton gives the 19:30 departure and the company reports. Fifth Army puts A on the ridge at 00:45 and C there at 05:05. Here the times are for deployment. The relief follows Hampton\u2019s 23 February. Fifth Army places it early on the 22nd. Its account names the 232nd Fusiliers during the German relief, Hampton the 4th Independent Mountain Battalion. The two relief signs stand for sectors.",
+  "The 86th under Col. Clarence M. Tomlinson supplied Hampton\u2019s battalion and the right flank. Col. David M. Fowler commanded the 87th and Col. Raymond C. Barlow the 85th. The figures on the cards show estimated sizes, not returns. The five columns share about 700 men. The split from B is estimated at 40. The German outpost signs cover about 45 on the crest, not the whole sector. No casualty sequence is known."
+ ]
+}
