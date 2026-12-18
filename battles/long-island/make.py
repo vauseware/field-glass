@@ -166,7 +166,7 @@ AMERICANS = [
     ("Wills", "Chester's Connecticut battalion", "Solomon Wills", 400),
     ("Cornell", "Hitchcock's battalion", "Cornell", 250),
     ("Henshaw", "Little's battalion", "Henshaw", 285),
-    ("Johnston", "New Jersey battalion", "Philip Johnston", 165),
+    ("New Jersey", "New Jersey battalion", "Philip Johnston", 165),
     ("Knowlton", "Rangers, probably at Battle Pass", "Thomas Knowlton", 100, "light_infantry"),
     ("Pass guns", "Two guns at Battle Pass", "", 20, "artillery", 2),
     ("Gist", "Smallwood's Maryland battalion, the wing with Stirling", "Mordecai Gist", 300),
@@ -188,7 +188,7 @@ BRITISH = [
     ("Jones", "Percy's column, 3rd Brigade", "Jones", 1000),
     ("Smith", "Percy's column, 5th Brigade", "Smith", 1000),
     ("Guards", "Percy's column, Guards", "Mathews", 1000),
-    ("Howe’s rear", "49th and baggage guard", "Howe", 620),
+    ("49th", "49th and baggage guard", "Howe", 620),
     ("Advance guns", "Artillery with the advance", "Cleveland", 140, "artillery", 14),
     ("Main guns", "Artillery with the main body", "Cleveland", 100, "artillery", 10),
     ("Rear guns", "Artillery with the rear guard", "Cleveland", 40, "artillery", 4),
@@ -437,7 +437,7 @@ for uid, start, bank, near, far, emerge, home in [
 ]:
     go(uid, start, bank, [(-2890, 360), near], 280, "hidden", "retreat")
     keys(uid, [K(bank, near, state="hidden"), K(emerge, far, state="retreat", h=10)])
-    go(uid, emerge, "13:41", [(-3210, 1680), (-2990, 2170), home], 145)
+    go(uid, emerge, "13:41", [(-3210, 1680), (-2990, 2170), home], 145, moving="retreat")
 for uid, target in [("a15", (-1360, -30)), ("a16", (-1150, 270))]:
     go(uid, "12:46", "13:10", [(-2150, 400), (-1940, 810)], 0, "retreat", "retreat")
     go(uid, "13:12", "13:43", [target], 125, "hidden", "rout")
@@ -466,17 +466,231 @@ for u in units:
         k["t"] = dated(k["t"])
 
 # ---- chapters ----
+CHAPTERS = [
+    ("20:00", "The open flank", (800, -500), 8000, 600, "about 8 PM",
+     "Gist's Marylanders wait behind Putnam's lines in Brooklyn. If Grant holds Stirling facing south, "
+     "can Stirling bring them back before Howe closes the road behind them? About eight on the evening "
+     "of 26 August, Clinton leads the van out of Flatlands to turn the eastern end of the wooded ridge. "
+     "Johnston puts the column's departure at nine. The reserve follows at that hour here."),
+    ("00:00", "Three columns", (400, -950), 8200, 300, "12 midnight",
+     "Howe has about 21,000 men on Long Island. Some 10,000 turn the flank. Percy's main body follows "
+     "Clinton from Flatlands about midnight, four hours behind him. In the west Grant brings about 7,000 "
+     "up the lower road. Between the columns de Heister's Hessians wait at Flatbush. Gist is still in Brooklyn."),
+    ("02:00", "The patrol", (800, 700), 7600, 120, "about 2 AM",
+     "Clinton reaches Howard's Inn by two. Between two and three the British take a patrol of five officers "
+     "east of the inn. Leslie's light infantry secure the far side of the pass without a fight. At the Red "
+     "Lion, Hand is relieved at two. Grant scatters the pickets. Herrera puts the alarm nearer midnight."),
+    ("03:00", "Stirling marches", (-2590, 1220), 3600, 300, "about 3 AM",
+     "Atlee leads the way south down the Gowanus road. Stirling brings Gist and the Marylanders after him, "
+     "then the Delaware battalion. The road passes the Cortelyou house and runs beside the marsh to the "
+     "little bridge. By four the main body of Howe's turning column is near the inn."),
+    ("05:22", "The bridge", (-2860, -370), 1550, 120, "about 5:22 AM",
+     "At sunrise Atlee fires from cover, then falls back uphill. Stirling has about 1,600 to face Grant. "
+     "Gist and the Marylanders hold beside the little bridge. The Delaware line extends uphill toward Atlee. "
+     "Kachlein screens the hedge. Agnew faces the bridge, the Highlanders in support. At half past five "
+     "Clinton starts west along Jamaica Road, behind the guards on the ridge."),
+    ("07:00", "The wooded hill", (-2240, -50), 2450, 120, "about 7 AM",
+     "About seven the two American guns at Battle Pass fire toward Flatbush. Carpenter covers the bridge "
+     "with two guns and Grant's pieces answer. Parsons has shifted Atlee and Clark to the wooded flank. "
+     "Parts of Grant's and Agnew's brigades contest the hill half an hour apart. Neither main line moves. "
+     "Gist still faces south."),
+    ("08:30", "Behind the guards", (1450, 1650), 2000, 60, "8:30 AM",
+     "By half past eight Clinton's van is at Bedford. Wyllys has checked Miles and Brodhead coming west "
+     "and they have turned toward Jamaica Road. Miles catches sight of the British rear guard. The head "
+     "of the column has already passed him on the way to Brooklyn. He tries to regain the lines."),
+    ("09:00", "The guns", (100, 900), 2900, 120, "9 AM",
+     "At nine the British guns give the signal. Donop leads the Hessians up from Flatbush toward the "
+     "abatis at Battle Pass. Stirn and Mirbach follow. With Clinton now behind them, the Americans "
+     "cannot hold the pass against the Hessians and keep the road to Brooklyn clear."),
+    ("09:45", "The passes give way", (-470, 1460), 3280, 300, "about 9:45 AM",
+     "The Americans turn from the Hessians and scatter toward the Brooklyn works and the Porte Road. "
+     "Clinton and Leslie drive into the retreat. The British take Miles and Sullivan prisoner. The Guards "
+     "help capture the two guns at Battle Pass. Gist still holds at the bridge, whilst Cornwallis pushes "
+     "west for the Cortelyou house. An anonymous letter of 1 September recalls “a route we never dreamed of.”"),
+    ("11:30", "The road is closed", (-2680, 570), 1940, 60, "about 11:30 AM",
+     "Between eleven and twelve by Johnston, part of Cornwallis's reserve blocks the road at the Cortelyou "
+     "house. Grant presses forward and his guns fire. Stirling divides the Maryland battalion. Gist goes "
+     "with him against the house. The other Marylanders, Delaware and Kachlein make for the marsh. Herrera "
+     "puts the decision by eleven. The letter keeps the line in place until noon."),
+    ("12:00", "The Marylanders", (-2510, 990), 1300, 120, "about 12 noon",
+     "Stirling and Gist attack near the Cortelyou house to cover the passage of the creek. The Maryland men "
+     "are repulsed and go forward again. Gist credits Stirling with “almost invincible resolution.” "
+     "Douglas and two guns cover the crossing from the far bank. The precise number of attacks is uncertain."),
+    ("12:45", "Across the marsh", (-2620, 1150), 1900, 120, "about 12:45 PM",
+     "Some of the Marylanders swim the Gowanus and reach the western bank. Others are driven into the woods. "
+     "Atlee and Clark withdraw late from the hill, find the road barred and scatter. Atlee evades capture "
+     "until later. Stirling gives himself up to de Heister. Gist escapes."),
+    ("13:45", "The ferry", (-2460, 3540), 2890, 20, "about 1:45 PM",
+     "Howe halts the pursuit outside the Brooklyn works. Gist is free, Stirling a prisoner. Heavy rain "
+     "follows on 28 and 29 August. About eight on the evening of the 29th the withdrawal to the ferry "
+     "begins. Glover's and Hutchinson's men work the boats into the morning of the 30th. Fog covers the "
+     "last crossings. The army Howe had pinned against the river is across it."),
+]
+
+# Past tense, in the form of a dispatch. The letters supply the two quotations.
+NARRATION = [
+    "Should the British hold Stirling facing south, how was he to bring his men back to Brooklyn "
+    "before Howe shut the road behind them? Gist and his Marylanders were still within the lines when, "
+    "at eight that evening, Clinton set out from Flatlands to turn the far end of the wooded ridge.",
+    "Of some twenty-one thousand men upon Long Island, Howe sent ten thousand round the flank. "
+    "At midnight his main body followed the van. Grant came up the lower road with seven thousand, "
+    "whilst the Hessians waited at Flatbush.",
+    "By two in the morning Clinton had reached Howard's Inn. A patrol of five officers fell into British hands "
+    "east of the inn. The light infantry gained the farther side of the pass without a fight. "
+    "On the lower road, at the Red Lion, Grant had already scattered the pickets.",
+    "Atlee led the way down the Gowanus road. Stirling brought Gist and the Marylanders after him, "
+    "with the Delaware battalion following. They passed the Cortelyou house and marched beside the marsh "
+    "to a little bridge. By four the main body of the British column was near the inn.",
+    "About sunrise Atlee fired from cover and fell back up the hill. Stirling had some sixteen hundred men "
+    "to oppose Grant. Gist and the Marylanders stood beside the little bridge, and the Delaware men extended "
+    "the line uphill. Whilst they faced south, Clinton turned west along the Jamaica Road, behind the guards upon the ridge.",
+    "About seven the two guns at Battle Pass fired towards Flatbush. At the little bridge Carpenter had "
+    "two pieces, and Grant's guns answered them. Upon the wooded flank, two parties came against the hill "
+    "where Parsons had posted Atlee and Clark, half an hour apart. Neither line gave way. Gist still faced south.",
+    "At half past eight Clinton was in Bedford. Miles, turning towards the Jamaica Road, caught sight "
+    "of a body of British troops. It was the rear guard. The head of the column had already passed him "
+    "upon the road to Brooklyn. Miles endeavored to regain the lines.",
+    "At nine the British guns gave the signal. Donop came on from Flatbush towards the abatis at Battle Pass. "
+    "With Clinton in their rear, the Americans could no longer hold the pass against the Hessians and keep "
+    "their road to Brooklyn open.",
+    "The Americans scattered before the Hessians. The Guards helped take the guns. At the bridge Gist still stood, "
+    "whilst the British came upon his rear by what one letter called “a route we never dreamed of.”",
+    "Between eleven and twelve, a party under Cornwallis barred the road at the Cortelyou house. "
+    "Grant pressed on and his guns opened. The Maryland battalion divided. Whilst some made for the marsh "
+    "with the Delaware men, Stirling took Gist with him against the house.",
+    "To cover the passage of the creek, Stirling and Gist attacked near the house. "
+    "Upon the farther bank Douglas had two guns in support. Repulsed, the Maryland men came on again. "
+    "Gist wrote of Stirling's “almost invincible resolution.”",
+    "Some of the Marylanders swam the Gowanus and gained the western bank. Others were driven into the woods. "
+    "When Atlee and Clark came off the hill, they too found the road barred, and their men dispersed. "
+    "Stirling gave himself up to de Heister. Gist escaped.",
+    "Howe halted the pursuit before the works of Brooklyn. Gist was free, Stirling a prisoner. "
+    "At eight on the evening of the twenty-ninth the withdrawal to the ferry began. Glover's and Hutchinson's "
+    "men worked the boats into the morning of the thirtieth. A fog covered the last passage. "
+    "The army Howe had pinned against the river was across it.",
+]
+
+
+def cue(words, t, uid, state, sound=None, take=None):
+    c = dict(at=words, t=dated(t), unit=uid, state=state)
+    if sound:
+        c.update(sound=sound, take="flintlock/" + take + ".m4a")
+    return c
+
+
+CUES = {
+    "The open flank": [cue("Gist and his Marylanders", "20:01", "a12", "line"),
+                       cue("set out from Flatlands", "20:05", "b1", "column")],
+    "Three columns": [cue("main body followed", "00:01", "b5", "column"),
+                      cue("Grant came up", "00:12", "b13", "column")],
+    "The patrol": [cue("reached Howard's Inn", "02:00", "b1", "line"),
+                   cue("light infantry gained", "02:40", "b2", "column")],
+    "Stirling marches": [cue("Atlee led", "03:00", "a15", "column"),
+                         cue("Gist and the Marylanders", "03:10", "a12", "column"),
+                         cue("Delaware battalion", "03:24", "a14", "column")],
+    "The bridge": [cue("fired from cover", "05:22:05", "a15", "firing", "Atlee's musketry", "scatter-3"),
+                   cue("fell back", "05:26", "a15", "retreat"),
+                   cue("beside the little bridge", "05:29", "a12", "line")],
+    "The wooded hill": [cue("fired towards Flatbush", "07:00:05", "a11", "firing", "Two guns at Battle Pass", "gun-4"),
+                        cue("Grant's guns answered", "07:02", "b16", "firing", "Grant's artillery", "gun-5"),
+                        cue("came against the hill", "07:30", "b13", "firing", "Musketry on Battle Hill", "volley-4")],
+    "Behind the guards": [cue("Clinton was in Bedford", "08:30", "b1", "line"),
+                          cue("rear guard", "08:33", "b9", "line"),
+                          cue("endeavored to regain", "08:36", "a3", "retreat")],
+    "The guns": [cue("gave the signal", "09:00:05", "b10", "firing", "The signal guns", "gun-3"),
+                 cue("Donop came on", "09:02", "b17", "column")],
+    "The passes give way": [cue("scattered before", "09:54", "a7", "rout", "The fighting at Battle Pass", "volley-4"),
+                            cue("helped take the guns", "10:18", "b8", "firing"),
+                            cue("Gist still stood", "10:30", "a12", "line")],
+    "The road is closed": [cue("barred the road", "11:30", "b3", "line"),
+                           cue("his guns opened", "11:31", "b16", "firing", "Grant's guns", "gun-6"),
+                           cue("made for the marsh", "11:40", "a13", "retreat"),
+                           cue("against the house", "11:48", "a12", "column")],
+    "The Marylanders": [cue("attacked near the house", "12:00", "a12", "charge"),
+                        cue("two guns in support", "12:07", "a20", "firing", "Guns covering the crossing", "gun-2"),
+                        cue("Repulsed", "12:14", "a12", "retreat"),
+                        cue("came on again", "12:27", "a12", "charge", "Fighting near the house", "volley-4")],
+    "Across the marsh": [cue("gained the western bank", "12:46", "a13", "retreat"),
+                         cue("driven into the woods", "12:48", "a12", "rout"),
+                         cue("came off the hill", "12:54", "a15", "retreat")],
+}
+
+assert len(CHAPTERS) == len(NARRATION) and CUES.keys() <= {c[1] for c in CHAPTERS}
 events = []
+for (t, title, focus, width, speed, when, text), script in zip(CHAPTERS, NARRATION):
+    hour = sec(t) // 3600 % 12 or 12
+    if when:
+        assert int(re.search(r"\d+", when)[0]) == hour, (t, when)
+    else:
+        assert abs(sec(t) - round(sec(t) / 3600) * 3600) <= 15 * 60, (t, title)
+    events.append(dict(t=dated(t), title=title, text=text, narration=script, cues=CUES.get(title, []),
+                       at=focus, view=width, speed=speed, when=when))
+
+
+OUTCOME = dict(
+    result="British victory. Howe drove the Americans into the Brooklyn lines. Washington's army escaped across the river.",
+    losses=[
+        ["american", "About 300 killed and over 1,000 taken by Herrera's estimate. Wounded unknown. "
+         "Howe lists 1,006 enlisted prisoners and 91 officers, including later captures. Washington first "
+         "estimated 700–1,000 killed and taken. Johnston argues for fewer than 1,000 losses in all."],
+        ["british", "387 by the itemized return. The British lost 61 killed, 267 wounded and 31 missing "
+         "or taken. The Hessians lost 2 killed and 26 wounded. Grant's wing lost 27 killed and 103 wounded."],
+    ],
+    note="Johnston counts 259 Maryland losses of all kinds, 27 Delaware, 207 of Huntington's and 88 of "
+         "Atlee's. The cards keep estimated starting strengths. A sign may follow only part of a unit "
+         "after it splits or scatters.",
+)
+
+
+def link(url, title):
+    return f"<a href='{url}' target='_blank'>{title}</a>"
+
+
+SOURCES = [
+    "Ricardo A. Herrera, " + link("https://history.army.mil/Portals/143/Images/Publications/catalog/71-44.pdf",
+    "The New York Campaign, 1776") + " (US Army Center of Military History, 2025), pp. 44–53 and map 4. "
+    "The three columns, Clinton's earlier departure, the signal at nine, American losses and the evacuation.",
+    "Henry P. Johnston, " + link("https://www.gutenberg.org/files/21990/21990-h/21990-h.htm",
+    "The Campaign of 1776 Around New York and Brooklyn") + " (1878), pp. 126–36, 154–93, 202–10 and Part II. "
+    "Army tables, march order, Hand's relief, the van at Bedford, Gist's account, the rain and Howe's "
+    "return. The entries add to 387, though Johnston also gives 367.",
+    "American Battlefield Trust, " + link("https://www.battlefields.org/learn/primary-sources/1776-we-stood-their-fire-so-coolly-and-resolutely",
+    "anonymous letter from New York, 1 September 1776") + " and " +
+    link("https://www.battlefields.org/learn/maps/brooklyn-aug-27-1776", "Brooklyn, 27 August 1776") +
+    ". The fight at sunrise, the surprise, the Marylanders and the marsh.",
+    "Old Stone House & Washington Park, " + link("https://theoldstonehouse.org/wp-content/uploads/2016/01/Battle-Brooklyn-walking-tour.pdf",
+    "The Battle of Brooklyn, August 27–29, 1776") + ", sites 7–9 and 17–20, the colonial overlay and Fraser's "
+    "sketch. The old shore, roads, mills and house. The " +
+    link("https://theoldstonehouse.org/history/battle-of-brooklyn/", "museum account") +
+    " gives 256 Marylanders missing or killed. Johnston and the letter count 259 losses.",
+    "CITY/SCAPE, " + link("https://s-media.nyc.gov/agencies/lpc/arch_reports/137.pdf", "Bedford Corners") +
+    ". Clove Road and Bedford Pass. Historical Marker Database, " +
+    ", ".join(link(f"https://www.hmdb.org/m.asp?m={n}", name) for n, name in [
+        (30176, "Flatlands"), (30061, "Howard's Inn"), (13214, "Battle Pass"), (13243, "Red Lion"),
+        (13250, "Battle Hill"), (309955, "Cortelyou house"), (146159, "mill crossing"),
+        (300161, "Fort Putnam"), (258800, "ferry")]) + ". Markers locate the vicinity of the old sites.",
+    T["source"] + ", 10 m elevation sampled at about 20 m. Roads, woods, works, farms and shore are "
+    "reconstructed. The modern canal and piers obscure the creek. The ponds, tide line and swimming points "
+    "are approximate. Sunrise and sunset use Brooklyn local mean time and a horizon of −0.833°.",
+    "Johnston estimates 7,000 Americans fit on the island on the 26th and fewer than 5,000 engaged outside "
+    "the lines. Herrera puts about 10,000 Americans against Howe. The signs follow the outposts, the troops "
+    "who went out and their covering party. They omit the rest of the garrison. The Crown columns follow "
+    "Johnston's march order. Strengths are rounded allocations, with ten men per gun for display.",
+    "March intervals, unrecorded minutes and paths between contacts are inferred. The two Maryland "
+    "signs divide 600 evenly. Tradition gives the rear guard 400. The pass has two guns by the walking "
+    "guide, two or three by Johnston. The advance artillery stands for the signal guns. Signs disappear "
+    "during the swim or where the party scatters beyond tracing. The last chapter looks ahead to 30 August.",
+]
 
 battle = dict(
     id="long-island", name="Battle of Long Island", date="1776-08-26",
     dateText="26–27 August 1776", place="Brooklyn, New York",
     origin=dict(lat=LAT, lon=LON), extent=EXTENT, start=dated(START), end=dated(END),
-    sunrise="05:22", sunset="18:39", speed=120, lapse=1800, menPerDot=20,
+    sunrise="05:22", sunset="18:39", speed=120, lapse=30, menPerDot=20,
     water=0, terrainExaggeration=2, contourInterval=5, trees=dict(density=0.00016, clear=CLEAR), fields=FIELDS,
     sides=dict(american=dict(name="Americans (Putnam)", color="#1f55c4", light="#4a83e6", dark="#122c66"),
                british=dict(name="British and Hessians (Howe)", color="#c02a1f", light="#e2584a", dark="#5e1510")),
-    features=features, units=units, events=events,
+    features=features, units=units, events=events, outcome=OUTCOME, sources=SOURCES,
 )
 json.dump(battle, open(HERE + "battle.json", "w"), indent=1, ensure_ascii=False)
 print(len(units), "units,", len(events), "chapters,", sum(len(u["keys"]) for u in units), "keys")

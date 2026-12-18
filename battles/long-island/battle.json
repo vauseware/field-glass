@@ -14,7 +14,7 @@
  "sunrise": "05:22",
  "sunset": "18:39",
  "speed": 120,
- "lapse": 1800,
+ "lapse": 30,
  "menPerDot": 20,
  "water": 0,
  "terrainExaggeration": 2,
@@ -1750,7 +1750,7 @@
   },
   {
    "id": "a9",
-   "short": "Johnston",
+   "short": "New Jersey",
    "name": "New Jersey battalion",
    "commander": "Philip Johnston",
    "side": "american",
@@ -2107,7 +2107,7 @@
      "t": "1776-08-27 12:34",
      "x": -3390,
      "y": 900,
-     "state": "column",
+     "state": "retreat",
      "h": 13
     },
     {
@@ -2215,7 +2215,7 @@
      "t": "1776-08-27 12:49",
      "x": -3440,
      "y": 1010,
-     "state": "column",
+     "state": "retreat",
      "h": 19
     },
     {
@@ -2617,7 +2617,7 @@
      "t": "1776-08-27 13:01",
      "x": -3580,
      "y": 1170,
-     "state": "column",
+     "state": "retreat",
      "h": 36
     },
     {
@@ -3897,7 +3897,7 @@
   },
   {
    "id": "b9",
-   "short": "Howe’s rear",
+   "short": "49th",
    "name": "49th and baggage guard",
    "commander": "Howe",
    "side": "british",
@@ -4918,5 +4918,446 @@
    ]
   }
  ],
- "events": []
+ "events": [
+  {
+   "t": "1776-08-26 20:00",
+   "title": "The open flank",
+   "text": "Gist's Marylanders wait behind Putnam's lines in Brooklyn. If Grant holds Stirling facing south, can Stirling bring them back before Howe closes the road behind them? About eight on the evening of 26 August, Clinton leads the van out of Flatlands to turn the eastern end of the wooded ridge. Johnston puts the column's departure at nine. The reserve follows at that hour here.",
+   "narration": "Should the British hold Stirling facing south, how was he to bring his men back to Brooklyn before Howe shut the road behind them? Gist and his Marylanders were still within the lines when, at eight that evening, Clinton set out from Flatlands to turn the far end of the wooded ridge.",
+   "cues": [
+    {
+     "at": "Gist and his Marylanders",
+     "t": "1776-08-26 20:01",
+     "unit": "a12",
+     "state": "line"
+    },
+    {
+     "at": "set out from Flatlands",
+     "t": "1776-08-26 20:05",
+     "unit": "b1",
+     "state": "column"
+    }
+   ],
+   "at": [
+    800,
+    -500
+   ],
+   "view": 8000,
+   "speed": 600,
+   "when": "about 8 PM"
+  },
+  {
+   "t": "1776-08-27 00:00",
+   "title": "Three columns",
+   "text": "Howe has about 21,000 men on Long Island. Some 10,000 turn the flank. Percy's main body follows Clinton from Flatlands about midnight, four hours behind him. In the west Grant brings about 7,000 up the lower road. Between the columns de Heister's Hessians wait at Flatbush. Gist is still in Brooklyn.",
+   "narration": "Of some twenty-one thousand men upon Long Island, Howe sent ten thousand round the flank. At midnight his main body followed the van. Grant came up the lower road with seven thousand, whilst the Hessians waited at Flatbush.",
+   "cues": [
+    {
+     "at": "main body followed",
+     "t": "1776-08-27 00:01",
+     "unit": "b5",
+     "state": "column"
+    },
+    {
+     "at": "Grant came up",
+     "t": "1776-08-27 00:12",
+     "unit": "b13",
+     "state": "column"
+    }
+   ],
+   "at": [
+    400,
+    -950
+   ],
+   "view": 8200,
+   "speed": 300,
+   "when": "12 midnight"
+  },
+  {
+   "t": "1776-08-27 02:00",
+   "title": "The patrol",
+   "text": "Clinton reaches Howard's Inn by two. Between two and three the British take a patrol of five officers east of the inn. Leslie's light infantry secure the far side of the pass without a fight. At the Red Lion, Hand is relieved at two. Grant scatters the pickets. Herrera puts the alarm nearer midnight.",
+   "narration": "By two in the morning Clinton had reached Howard's Inn. A patrol of five officers fell into British hands east of the inn. The light infantry gained the farther side of the pass without a fight. On the lower road, at the Red Lion, Grant had already scattered the pickets.",
+   "cues": [
+    {
+     "at": "reached Howard's Inn",
+     "t": "1776-08-27 02:00",
+     "unit": "b1",
+     "state": "line"
+    },
+    {
+     "at": "light infantry gained",
+     "t": "1776-08-27 02:40",
+     "unit": "b2",
+     "state": "column"
+    }
+   ],
+   "at": [
+    800,
+    700
+   ],
+   "view": 7600,
+   "speed": 120,
+   "when": "about 2 AM"
+  },
+  {
+   "t": "1776-08-27 03:00",
+   "title": "Stirling marches",
+   "text": "Atlee leads the way south down the Gowanus road. Stirling brings Gist and the Marylanders after him, then the Delaware battalion. The road passes the Cortelyou house and runs beside the marsh to the little bridge. By four the main body of Howe's turning column is near the inn.",
+   "narration": "Atlee led the way down the Gowanus road. Stirling brought Gist and the Marylanders after him, with the Delaware battalion following. They passed the Cortelyou house and marched beside the marsh to a little bridge. By four the main body of the British column was near the inn.",
+   "cues": [
+    {
+     "at": "Atlee led",
+     "t": "1776-08-27 03:00",
+     "unit": "a15",
+     "state": "column"
+    },
+    {
+     "at": "Gist and the Marylanders",
+     "t": "1776-08-27 03:10",
+     "unit": "a12",
+     "state": "column"
+    },
+    {
+     "at": "Delaware battalion",
+     "t": "1776-08-27 03:24",
+     "unit": "a14",
+     "state": "column"
+    }
+   ],
+   "at": [
+    -2590,
+    1220
+   ],
+   "view": 3600,
+   "speed": 300,
+   "when": "about 3 AM"
+  },
+  {
+   "t": "1776-08-27 05:22",
+   "title": "The bridge",
+   "text": "At sunrise Atlee fires from cover, then falls back uphill. Stirling has about 1,600 to face Grant. Gist and the Marylanders hold beside the little bridge. The Delaware line extends uphill toward Atlee. Kachlein screens the hedge. Agnew faces the bridge, the Highlanders in support. At half past five Clinton starts west along Jamaica Road, behind the guards on the ridge.",
+   "narration": "About sunrise Atlee fired from cover and fell back up the hill. Stirling had some sixteen hundred men to oppose Grant. Gist and the Marylanders stood beside the little bridge, and the Delaware men extended the line uphill. Whilst they faced south, Clinton turned west along the Jamaica Road, behind the guards upon the ridge.",
+   "cues": [
+    {
+     "at": "fired from cover",
+     "t": "1776-08-27 05:22:05",
+     "unit": "a15",
+     "state": "firing",
+     "sound": "Atlee's musketry",
+     "take": "flintlock/scatter-3.m4a"
+    },
+    {
+     "at": "fell back",
+     "t": "1776-08-27 05:26",
+     "unit": "a15",
+     "state": "retreat"
+    },
+    {
+     "at": "beside the little bridge",
+     "t": "1776-08-27 05:29",
+     "unit": "a12",
+     "state": "line"
+    }
+   ],
+   "at": [
+    -2860,
+    -370
+   ],
+   "view": 1550,
+   "speed": 120,
+   "when": "about 5:22 AM"
+  },
+  {
+   "t": "1776-08-27 07:00",
+   "title": "The wooded hill",
+   "text": "About seven the two American guns at Battle Pass fire toward Flatbush. Carpenter covers the bridge with two guns and Grant's pieces answer. Parsons has shifted Atlee and Clark to the wooded flank. Parts of Grant's and Agnew's brigades contest the hill half an hour apart. Neither main line moves. Gist still faces south.",
+   "narration": "About seven the two guns at Battle Pass fired towards Flatbush. At the little bridge Carpenter had two pieces, and Grant's guns answered them. Upon the wooded flank, two parties came against the hill where Parsons had posted Atlee and Clark, half an hour apart. Neither line gave way. Gist still faced south.",
+   "cues": [
+    {
+     "at": "fired towards Flatbush",
+     "t": "1776-08-27 07:00:05",
+     "unit": "a11",
+     "state": "firing",
+     "sound": "Two guns at Battle Pass",
+     "take": "flintlock/gun-4.m4a"
+    },
+    {
+     "at": "Grant's guns answered",
+     "t": "1776-08-27 07:02",
+     "unit": "b16",
+     "state": "firing",
+     "sound": "Grant's artillery",
+     "take": "flintlock/gun-5.m4a"
+    },
+    {
+     "at": "came against the hill",
+     "t": "1776-08-27 07:30",
+     "unit": "b13",
+     "state": "firing",
+     "sound": "Musketry on Battle Hill",
+     "take": "flintlock/volley-4.m4a"
+    }
+   ],
+   "at": [
+    -2240,
+    -50
+   ],
+   "view": 2450,
+   "speed": 120,
+   "when": "about 7 AM"
+  },
+  {
+   "t": "1776-08-27 08:30",
+   "title": "Behind the guards",
+   "text": "By half past eight Clinton's van is at Bedford. Wyllys has checked Miles and Brodhead coming west and they have turned toward Jamaica Road. Miles catches sight of the British rear guard. The head of the column has already passed him on the way to Brooklyn. He tries to regain the lines.",
+   "narration": "At half past eight Clinton was in Bedford. Miles, turning towards the Jamaica Road, caught sight of a body of British troops. It was the rear guard. The head of the column had already passed him upon the road to Brooklyn. Miles endeavored to regain the lines.",
+   "cues": [
+    {
+     "at": "Clinton was in Bedford",
+     "t": "1776-08-27 08:30",
+     "unit": "b1",
+     "state": "line"
+    },
+    {
+     "at": "rear guard",
+     "t": "1776-08-27 08:33",
+     "unit": "b9",
+     "state": "line"
+    },
+    {
+     "at": "endeavored to regain",
+     "t": "1776-08-27 08:36",
+     "unit": "a3",
+     "state": "retreat"
+    }
+   ],
+   "at": [
+    1450,
+    1650
+   ],
+   "view": 2000,
+   "speed": 60,
+   "when": "8:30 AM"
+  },
+  {
+   "t": "1776-08-27 09:00",
+   "title": "The guns",
+   "text": "At nine the British guns give the signal. Donop leads the Hessians up from Flatbush toward the abatis at Battle Pass. Stirn and Mirbach follow. With Clinton now behind them, the Americans cannot hold the pass against the Hessians and keep the road to Brooklyn clear.",
+   "narration": "At nine the British guns gave the signal. Donop came on from Flatbush towards the abatis at Battle Pass. With Clinton in their rear, the Americans could no longer hold the pass against the Hessians and keep their road to Brooklyn open.",
+   "cues": [
+    {
+     "at": "gave the signal",
+     "t": "1776-08-27 09:00:05",
+     "unit": "b10",
+     "state": "firing",
+     "sound": "The signal guns",
+     "take": "flintlock/gun-3.m4a"
+    },
+    {
+     "at": "Donop came on",
+     "t": "1776-08-27 09:02",
+     "unit": "b17",
+     "state": "column"
+    }
+   ],
+   "at": [
+    100,
+    900
+   ],
+   "view": 2900,
+   "speed": 120,
+   "when": "9 AM"
+  },
+  {
+   "t": "1776-08-27 09:45",
+   "title": "The passes give way",
+   "text": "The Americans turn from the Hessians and scatter toward the Brooklyn works and the Porte Road. Clinton and Leslie drive into the retreat. The British take Miles and Sullivan prisoner. The Guards help capture the two guns at Battle Pass. Gist still holds at the bridge, whilst Cornwallis pushes west for the Cortelyou house. An anonymous letter of 1 September recalls “a route we never dreamed of.”",
+   "narration": "The Americans scattered before the Hessians. The Guards helped take the guns. At the bridge Gist still stood, whilst the British came upon his rear by what one letter called “a route we never dreamed of.”",
+   "cues": [
+    {
+     "at": "scattered before",
+     "t": "1776-08-27 09:54",
+     "unit": "a7",
+     "state": "rout",
+     "sound": "The fighting at Battle Pass",
+     "take": "flintlock/volley-4.m4a"
+    },
+    {
+     "at": "helped take the guns",
+     "t": "1776-08-27 10:18",
+     "unit": "b8",
+     "state": "firing"
+    },
+    {
+     "at": "Gist still stood",
+     "t": "1776-08-27 10:30",
+     "unit": "a12",
+     "state": "line"
+    }
+   ],
+   "at": [
+    -470,
+    1460
+   ],
+   "view": 3280,
+   "speed": 300,
+   "when": "about 9:45 AM"
+  },
+  {
+   "t": "1776-08-27 11:30",
+   "title": "The road is closed",
+   "text": "Between eleven and twelve by Johnston, part of Cornwallis's reserve blocks the road at the Cortelyou house. Grant presses forward and his guns fire. Stirling divides the Maryland battalion. Gist goes with him against the house. The other Marylanders, Delaware and Kachlein make for the marsh. Herrera puts the decision by eleven. The letter keeps the line in place until noon.",
+   "narration": "Between eleven and twelve, a party under Cornwallis barred the road at the Cortelyou house. Grant pressed on and his guns opened. The Maryland battalion divided. Whilst some made for the marsh with the Delaware men, Stirling took Gist with him against the house.",
+   "cues": [
+    {
+     "at": "barred the road",
+     "t": "1776-08-27 11:30",
+     "unit": "b3",
+     "state": "line"
+    },
+    {
+     "at": "his guns opened",
+     "t": "1776-08-27 11:31",
+     "unit": "b16",
+     "state": "firing",
+     "sound": "Grant's guns",
+     "take": "flintlock/gun-6.m4a"
+    },
+    {
+     "at": "made for the marsh",
+     "t": "1776-08-27 11:40",
+     "unit": "a13",
+     "state": "retreat"
+    },
+    {
+     "at": "against the house",
+     "t": "1776-08-27 11:48",
+     "unit": "a12",
+     "state": "column"
+    }
+   ],
+   "at": [
+    -2680,
+    570
+   ],
+   "view": 1940,
+   "speed": 60,
+   "when": "about 11:30 AM"
+  },
+  {
+   "t": "1776-08-27 12:00",
+   "title": "The Marylanders",
+   "text": "Stirling and Gist attack near the Cortelyou house to cover the passage of the creek. The Maryland men are repulsed and go forward again. Gist credits Stirling with “almost invincible resolution.” Douglas and two guns cover the crossing from the far bank. The precise number of attacks is uncertain.",
+   "narration": "To cover the passage of the creek, Stirling and Gist attacked near the house. Upon the farther bank Douglas had two guns in support. Repulsed, the Maryland men came on again. Gist wrote of Stirling's “almost invincible resolution.”",
+   "cues": [
+    {
+     "at": "attacked near the house",
+     "t": "1776-08-27 12:00",
+     "unit": "a12",
+     "state": "charge"
+    },
+    {
+     "at": "two guns in support",
+     "t": "1776-08-27 12:07",
+     "unit": "a20",
+     "state": "firing",
+     "sound": "Guns covering the crossing",
+     "take": "flintlock/gun-2.m4a"
+    },
+    {
+     "at": "Repulsed",
+     "t": "1776-08-27 12:14",
+     "unit": "a12",
+     "state": "retreat"
+    },
+    {
+     "at": "came on again",
+     "t": "1776-08-27 12:27",
+     "unit": "a12",
+     "state": "charge",
+     "sound": "Fighting near the house",
+     "take": "flintlock/volley-4.m4a"
+    }
+   ],
+   "at": [
+    -2510,
+    990
+   ],
+   "view": 1300,
+   "speed": 120,
+   "when": "about 12 noon"
+  },
+  {
+   "t": "1776-08-27 12:45",
+   "title": "Across the marsh",
+   "text": "Some of the Marylanders swim the Gowanus and reach the western bank. Others are driven into the woods. Atlee and Clark withdraw late from the hill, find the road barred and scatter. Atlee evades capture until later. Stirling gives himself up to de Heister. Gist escapes.",
+   "narration": "Some of the Marylanders swam the Gowanus and gained the western bank. Others were driven into the woods. When Atlee and Clark came off the hill, they too found the road barred, and their men dispersed. Stirling gave himself up to de Heister. Gist escaped.",
+   "cues": [
+    {
+     "at": "gained the western bank",
+     "t": "1776-08-27 12:46",
+     "unit": "a13",
+     "state": "retreat"
+    },
+    {
+     "at": "driven into the woods",
+     "t": "1776-08-27 12:48",
+     "unit": "a12",
+     "state": "rout"
+    },
+    {
+     "at": "came off the hill",
+     "t": "1776-08-27 12:54",
+     "unit": "a15",
+     "state": "retreat"
+    }
+   ],
+   "at": [
+    -2620,
+    1150
+   ],
+   "view": 1900,
+   "speed": 120,
+   "when": "about 12:45 PM"
+  },
+  {
+   "t": "1776-08-27 13:45",
+   "title": "The ferry",
+   "text": "Howe halts the pursuit outside the Brooklyn works. Gist is free, Stirling a prisoner. Heavy rain follows on 28 and 29 August. About eight on the evening of the 29th the withdrawal to the ferry begins. Glover's and Hutchinson's men work the boats into the morning of the 30th. Fog covers the last crossings. The army Howe had pinned against the river is across it.",
+   "narration": "Howe halted the pursuit before the works of Brooklyn. Gist was free, Stirling a prisoner. At eight on the evening of the twenty-ninth the withdrawal to the ferry began. Glover's and Hutchinson's men worked the boats into the morning of the thirtieth. A fog covered the last passage. The army Howe had pinned against the river was across it.",
+   "cues": [],
+   "at": [
+    -2460,
+    3540
+   ],
+   "view": 2890,
+   "speed": 20,
+   "when": "about 1:45 PM"
+  }
+ ],
+ "outcome": {
+  "result": "British victory. Howe drove the Americans into the Brooklyn lines. Washington's army escaped across the river.",
+  "losses": [
+   [
+    "american",
+    "About 300 killed and over 1,000 taken by Herrera's estimate. Wounded unknown. Howe lists 1,006 enlisted prisoners and 91 officers, including later captures. Washington first estimated 700–1,000 killed and taken. Johnston argues for fewer than 1,000 losses in all."
+   ],
+   [
+    "british",
+    "387 by the itemized return. The British lost 61 killed, 267 wounded and 31 missing or taken. The Hessians lost 2 killed and 26 wounded. Grant's wing lost 27 killed and 103 wounded."
+   ]
+  ],
+  "note": "Johnston counts 259 Maryland losses of all kinds, 27 Delaware, 207 of Huntington's and 88 of Atlee's. The cards keep estimated starting strengths. A sign may follow only part of a unit after it splits or scatters."
+ },
+ "sources": [
+  "Ricardo A. Herrera, <a href='https://history.army.mil/Portals/143/Images/Publications/catalog/71-44.pdf' target='_blank'>The New York Campaign, 1776</a> (US Army Center of Military History, 2025), pp. 44–53 and map 4. The three columns, Clinton's earlier departure, the signal at nine, American losses and the evacuation.",
+  "Henry P. Johnston, <a href='https://www.gutenberg.org/files/21990/21990-h/21990-h.htm' target='_blank'>The Campaign of 1776 Around New York and Brooklyn</a> (1878), pp. 126–36, 154–93, 202–10 and Part II. Army tables, march order, Hand's relief, the van at Bedford, Gist's account, the rain and Howe's return. The entries add to 387, though Johnston also gives 367.",
+  "American Battlefield Trust, <a href='https://www.battlefields.org/learn/primary-sources/1776-we-stood-their-fire-so-coolly-and-resolutely' target='_blank'>anonymous letter from New York, 1 September 1776</a> and <a href='https://www.battlefields.org/learn/maps/brooklyn-aug-27-1776' target='_blank'>Brooklyn, 27 August 1776</a>. The fight at sunrise, the surprise, the Marylanders and the marsh.",
+  "Old Stone House & Washington Park, <a href='https://theoldstonehouse.org/wp-content/uploads/2016/01/Battle-Brooklyn-walking-tour.pdf' target='_blank'>The Battle of Brooklyn, August 27–29, 1776</a>, sites 7–9 and 17–20, the colonial overlay and Fraser's sketch. The old shore, roads, mills and house. The <a href='https://theoldstonehouse.org/history/battle-of-brooklyn/' target='_blank'>museum account</a> gives 256 Marylanders missing or killed. Johnston and the letter count 259 losses.",
+  "CITY/SCAPE, <a href='https://s-media.nyc.gov/agencies/lpc/arch_reports/137.pdf' target='_blank'>Bedford Corners</a>. Clove Road and Bedford Pass. Historical Marker Database, <a href='https://www.hmdb.org/m.asp?m=30176' target='_blank'>Flatlands</a>, <a href='https://www.hmdb.org/m.asp?m=30061' target='_blank'>Howard's Inn</a>, <a href='https://www.hmdb.org/m.asp?m=13214' target='_blank'>Battle Pass</a>, <a href='https://www.hmdb.org/m.asp?m=13243' target='_blank'>Red Lion</a>, <a href='https://www.hmdb.org/m.asp?m=13250' target='_blank'>Battle Hill</a>, <a href='https://www.hmdb.org/m.asp?m=309955' target='_blank'>Cortelyou house</a>, <a href='https://www.hmdb.org/m.asp?m=146159' target='_blank'>mill crossing</a>, <a href='https://www.hmdb.org/m.asp?m=300161' target='_blank'>Fort Putnam</a>, <a href='https://www.hmdb.org/m.asp?m=258800' target='_blank'>ferry</a>. Markers locate the vicinity of the old sites.",
+  "USGS 3DEP via elevation.nationalmap.gov, 10 m elevation sampled at about 20 m. Roads, woods, works, farms and shore are reconstructed. The modern canal and piers obscure the creek. The ponds, tide line and swimming points are approximate. Sunrise and sunset use Brooklyn local mean time and a horizon of −0.833°.",
+  "Johnston estimates 7,000 Americans fit on the island on the 26th and fewer than 5,000 engaged outside the lines. Herrera puts about 10,000 Americans against Howe. The signs follow the outposts, the troops who went out and their covering party. They omit the rest of the garrison. The Crown columns follow Johnston's march order. Strengths are rounded allocations, with ten men per gun for display.",
+  "March intervals, unrecorded minutes and paths between contacts are inferred. The two Maryland signs divide 600 evenly. Tradition gives the rear guard 400. The pass has two guns by the walking guide, two or three by Johnston. The advance artillery stands for the signal guns. Signs disappear during the swim or where the party scatters beyond tracing. The last chapter looks ahead to 30 August."
+ ]
 }

@@ -14,6 +14,13 @@
   "runtime": 426
  },
  {
+  "id": "long-island",
+  "name": "Long Island, 26–27 Aug 1776",
+  "date": "1776-08-26",
+  "war": "American Revolutionary War",
+  "runtime": 386
+ },
+ {
   "id": "trenton-princeton",
   "name": "Trenton and Princeton, 25 Dec 1776 – 3 Jan 1777",
   "date": "1776-12-25",
