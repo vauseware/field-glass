@@ -78,6 +78,24 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     ok(await p.evaluate(() => fg.state().playing && document.activeElement.id === 'play'), 'the prompt leaves play and focus alone');
     ok(JSON.stringify(await notes()) === JSON.stringify(current.changes.slice(-2).reverse()), 'only new notes, newest first');
     await shot('playing');
+    const popup = new Promise(resolve => p.once('popup', resolve));
+    await p.click('#updates a');
+    const historyPage = await popup;
+    await historyPage.waitForSelector('#releases li', { visible: true });
+    const entries = await historyPage.$$eval('#releases li', rows => rows.map(row =>
+      row.querySelector('a').textContent + ' ' + row.querySelector('span').textContent));
+    const expected = await (await fetch(base + 'credits/releases.json')).json();
+    ok(entries.length === 10 && entries.every((entry, i) => entry === expected[i].split(' (PR')[0]),
+      'the notice opens ten releases with their notes in order');
+    await historyPage.setViewport({ width: 1440, height: 1200 });
+    await historyPage.evaluate(() => scrollTo(0, 0));
+    await historyPage.screenshot({ path: dir + '/updates-releases.png', fullPage: true });
+    await historyPage.click('nav a[href="#project"]');
+    await historyPage.waitForSelector('.byline', { visible: true });
+    await historyPage.click('nav a[href="#releases"]');
+    await historyPage.waitForSelector('#releases li', { visible: true });
+    ok(await historyPage.$$eval('#releases li', rows => rows.length === 10), 'Credits reopens the same ten notes');
+    await historyPage.close();
     await p.click('#info-btn');
     await p.click('#chapter-list .ch:nth-of-type(7) > button');
     await p.waitForFunction(() => document.querySelector('#cap-title').textContent === 'The main line', { timeout: 4000 });

@@ -719,6 +719,7 @@
   #updates :focus-visible { outline-color:var(--mark); }
   #updates ul { margin:12px 0 0; padding:10px 8px 0 22px; border-top:1px solid color-mix(in srgb,var(--mark) 42%,transparent); max-height:40vh; overflow:auto; }
   #updates:has(#reload:not([hidden])) ul { max-height:min(24vh, 8em); }
+  #updates a { display:inline-flex; align-items:center; min-height:44px; margin:6px 0 -10px; color:var(--mark); text-underline-offset:4px; }
   #updates li + li { margin-top:8px; }
   #updates li::marker { color:var(--mark); }
   #report-open:not(.chapter-menu *) { display:none; }
@@ -876,6 +877,7 @@
     <button id="updates-close" aria-label="Close updates">×</button>
   </header>
   <ul></ul>
+  <a href="credits/#releases" target="_blank" rel="noopener">Last 10 releases ↗</a>
 </aside>
 
 <aside id="phone" class="panel" aria-label="Made for a desktop" hidden>
