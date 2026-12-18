@@ -3117,7 +3117,7 @@
     1450
    ],
    "view": 6100,
-   "speed": 300,
+   "speed": 400,
    "cues": [
     {
      "at": "comes out of the wood",
@@ -3218,7 +3218,7 @@
     },
     {
      "at": "holds the ridge",
-     "t": "1944-12-25 15:25",
+     "t": "1944-12-25 15:45",
      "unit": "b",
      "state": "line"
     },
@@ -3250,7 +3250,7 @@
     },
     {
      "at": "starts a relief column",
-     "t": "1944-12-25 22:00",
+     "t": "1944-12-25 22:01",
      "unit": "l",
      "state": "column",
      "sound": "the relief column leaving Rochefort",
@@ -3332,7 +3332,7 @@
     350
    ],
    "view": 4350,
-   "speed": 1800,
+   "speed": 2500,
    "cues": [
     {
      "at": "turns west",
@@ -3342,7 +3342,7 @@
     },
     {
      "at": "pulls back",
-     "t": "1944-12-26 13:00",
+     "t": "1944-12-26 13:01",
      "unit": "l",
      "state": "retreat"
     },

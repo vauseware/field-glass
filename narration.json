@@ -5,6 +5,8 @@
   "encoding": {
     "version": 4,
     "sourceFilters": {
+      "89bcd46f7a42b6e0": "apad=pad_dur=0.16",
+      "06d3ea7b8ff3971f": "apad=pad_dur=0.16",
       "42d0d09a8605e6e1": "afade=t=out:st=28:d=0.05"
     },
     "sampleRate": 44100,

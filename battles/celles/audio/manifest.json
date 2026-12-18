@@ -1,0 +1,282 @@
+{
+ "model": "eleven_v4",
+ "voice": "7JYigTenniWl69Ew1FZi",
+ "chapters": [
+  {
+   "file": "d3be2c13edf9609c.m4a",
+   "seconds": 14,
+   "marks": [
+    0,
+    1.38,
+    5.24,
+    9.76
+   ]
+  },
+  {
+   "file": "4c6d93bcc881fe09.m4a",
+   "seconds": 15.93,
+   "marks": [
+    0,
+    2.03,
+    4.19,
+    6.7,
+    8.79,
+    11.17,
+    14.5
+   ],
+   "cues": [
+    {
+     "at": "sends British tanks",
+     "s": 12.32
+    },
+    {
+     "at": "exchange fire",
+     "s": 14.54
+    }
+   ]
+  },
+  {
+   "file": "2b7601dfd528c000.m4a",
+   "seconds": 12,
+   "marks": [
+    0,
+    1.33,
+    3.46,
+    7.1,
+    10
+   ],
+   "cues": [
+    {
+     "at": "assembles at Achêne",
+     "s": 5.52
+    },
+    {
+     "at": "near Leignon",
+     "s": 8.9
+    }
+   ]
+  },
+  {
+   "file": "70814d3861f48ae2.m4a",
+   "seconds": 15.37,
+   "marks": [
+    0,
+    2.34,
+    7.82,
+    12.1
+   ],
+   "cues": [
+    {
+     "at": "British tanks head",
+     "s": 4.92
+    },
+    {
+     "at": "Down the right",
+     "s": 7.82
+    },
+    {
+     "at": "heads for Conjoux",
+     "s": 13.72
+    }
+   ]
+  },
+  {
+   "file": "ce9ec72703583f97.m4a",
+   "seconds": 13.54,
+   "marks": [
+    0,
+    4.9,
+    6.79,
+    10.6
+   ],
+   "cues": [
+    {
+     "at": "comes out of the wood",
+     "s": 2.07
+    },
+    {
+     "at": "fire near the farm",
+     "s": 3.46
+    },
+    {
+     "at": "fights through Conjoux",
+     "s": 8.92
+    },
+    {
+     "at": "Aircraft strike",
+     "s": 10.62
+    }
+   ]
+  },
+  {
+   "file": "32e667203d0c33c1.m4a",
+   "seconds": 14.88,
+   "marks": [
+    0,
+    1.66,
+    4.74,
+    7.54,
+    10.9,
+    13.23
+   ],
+   "cues": [
+    {
+     "at": "open fire",
+     "s": 2.33
+    },
+    {
+     "at": "charges",
+     "s": 5.7
+    },
+    {
+     "at": "British tanks",
+     "s": 7.32
+    },
+    {
+     "at": "four Panthers",
+     "s": 9.44
+    },
+    {
+     "at": "surrender",
+     "s": 13.92
+    }
+   ]
+  },
+  {
+   "file": "11f475005c80c50b.m4a",
+   "seconds": 14.42,
+   "marks": [
+    0,
+    2.26,
+    6.07,
+    9.37,
+    11.26
+   ],
+   "cues": [
+    {
+     "at": "cuts the roads",
+     "s": 3.1
+    },
+    {
+     "at": "holds the ridge",
+     "s": 6.84
+    },
+    {
+     "at": "both approaches",
+     "s": 10.12
+    }
+   ]
+  },
+  {
+   "file": "0cab0a8081849c08.m4a",
+   "seconds": 14.33,
+   "marks": [
+    0,
+    1.25,
+    4.67,
+    6.89,
+    9.67
+   ],
+   "cues": [
+    {
+     "at": "enter Celles",
+     "s": 3.48
+    },
+    {
+     "at": "starts a relief column",
+     "s": 12.06
+    },
+    {
+     "at": "toward Ciergnon",
+     "s": 13
+    }
+   ]
+  },
+  {
+   "file": "9d55bafd4b13719b.m4a",
+   "seconds": 12.1,
+   "marks": [
+    0,
+    3.54,
+    8.73,
+    10.66
+   ],
+   "cues": [
+    {
+     "at": "The infantry leads",
+     "s": 8.76
+    },
+    {
+     "at": "tanks follow",
+     "s": 10.85
+    }
+   ]
+  },
+  {
+   "file": "71ebf48043887103.m4a",
+   "seconds": 9.78,
+   "marks": [
+    0,
+    1.09,
+    3.09,
+    6.91
+   ],
+   "cues": [
+    {
+     "at": "up from Ciergnon",
+     "s": 1.92
+    },
+    {
+     "at": "Artillery",
+     "s": 3.2
+    },
+    {
+     "at": "tries again",
+     "s": 7.98
+    }
+   ]
+  },
+  {
+   "file": "2e46a405a7e07f9a.m4a",
+   "seconds": 13.77,
+   "marks": [
+    0,
+    0.91,
+    2.81,
+    6.56,
+    8.74,
+    10.78
+   ],
+   "cues": [
+    {
+     "at": "turns west",
+     "s": 3.7
+    },
+    {
+     "at": "pulls back",
+     "s": 7.38
+    },
+    {
+     "at": "closes in again",
+     "s": 12.47
+    }
+   ]
+  },
+  {
+   "file": "4c04a1847a962447.m4a",
+   "seconds": 12.82,
+   "marks": [
+    0,
+    4.04,
+    7.29,
+    9.5
+   ],
+   "cues": [
+    {
+     "at": "finds the guns",
+     "s": 2.63
+    }
+   ]
+  }
+ ]
+}
