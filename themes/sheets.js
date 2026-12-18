@@ -1,6 +1,7 @@
 // The chosen sheets and the alternatives linked from the comparison gallery.
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
+import { aircraft, routes } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
 import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath } from './paint.js';
@@ -384,6 +385,12 @@ function key(b,a) {
     g.strokeStyle=a.alert; g.setLineDash([5,4]); g.lineWidth=2;
     g.beginPath(); g.arc(32,14,11,0,Math.PI*2); g.stroke();
   },'Air attack or naval gunfire · approximate area']);
+  if (features.has('airstrike')) rows.push([g => {
+    g.translate(32,14); g.scale(.85,.85); aircraft(g,a,a.war === 'ww1' ? 'biplane' : 'bomber');
+  },'Bombing run · bursts mark the target']);
+  if (features.has('drop')) rows.push([g => {
+    g.translate(32,14); g.scale(.85,.85); aircraft(g,a,'transport');
+  },'Transports or gliders over the landing area']);
   if (features.has('cave')) rows.push([g => {
     g.fillStyle=a.ink; g.beginPath(); g.arc(32,17,6,Math.PI,Math.PI*2); g.fill();
   },'Cave mouth · crossed when sealed']);
@@ -423,7 +430,7 @@ function skyIcon(t, b) {
 
 export function sheetFor(war, study) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
-  const a={id,...designs[id]};
+  const a={id,war,...designs[id]};
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
   a.white=a.pale ? '#2b211b' : '#fff7e7';
   a.alert=a.reverse ? '#ffbc74' : '#972711';
@@ -449,7 +456,7 @@ export function sheetFor(war, study) {
       output=setup(ui,b,a);
       this.chapters=chapterPanel(ui,showRow);
     },
-    build:(b,T,dpr)=>ground(b,T,dpr,a),
+    build:(b,T,dpr)=>({ ...ground(b,T,dpr,a), routes:routes(b,war) }),
     zoom(b, s, requested) {
       const whole = Math.max(1, Math.min(s.r - s.l - 56, s.b - s.t - 44)) / b.extent;
       return Math.max(whole, Math.min(10 * whole, requested));

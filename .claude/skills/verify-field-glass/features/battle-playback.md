@@ -5,6 +5,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 ## Sub-features
 
+- `pb-air` shows the flight over an air attack or drop. Bursts follow the bombing run. Pause holds the aircraft and smoke.
 - `pb-play` starts and pauses the clock with the Play button or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter. A seek reads no line.
 - `pb-step` steps forward and back with the arrow keys: 30 s, or 1/240 of a long battle.
@@ -34,6 +35,7 @@ Preconditions:
 - **Follow the action.** Run `journeys/map-chapters.cjs`. Check the result and losses in Details, wheel limit, F and chapter jumps, and playback from Worth's Mill into the orchard.
 - **Rate.** Check `.speed output`: it ends in `×`, and `.speed` holds no select, input or button. F flips `fg.state().follow`.
 
+- **Aircraft.** Run `journeys/aircraft.cjs`. Open `#sidi-bou-zid@1943-02-14T10:30,warp`, play, pause and check the Legend. Seek past the attack. Compare the biplanes at Saint-Mihiel and the two kinds of drop at Arnhem.
 - **A steady camera.** `journeys/motion.cjs <id> <time> [secs] [tag]` plays that stretch with Follow on and reads `fg.state().cam` every frame. It passes when the zoom turns round at most once and the view jolts at most twice. It saves `motion-<tag>-NNN.png` every half second and `motion-<tag>.json`.
 - **Modifier keys.** The journey checks that Cmd, Ctrl and Alt presses are left to the browser.
 - **Legend.** With the drawer shut by Play, `#home`, `#keys-label` and `#legend-label` are on the bar, and there is no Legend button. Click `#legend-label`. `#legend-dlg` is open and `#legend-list` has entries. Press Escape to close it. Blur, then press `l`: it opens; `L` closes it.
