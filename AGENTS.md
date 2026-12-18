@@ -113,7 +113,7 @@ Research notes, verdicts, reviews, PR bodies, the README, the ADRs and code comm
 ## Conventions
 
 - Never commit to `main`. Branch `<type>/<short-desc>` from `main` and open a PR. Do not merge, tag or deploy unless
-  Dave asks. Use Conventional Commits (`feat(sheets): ...`). CONTRIBUTING.md asks for a DCO sign-off (`git commit -s`).
+  Dave asks. Use Conventional Commits (`feat(sheets): ...`).
 - Before the PR, `npm run check` passes, and a change the viewer can see is proven on the real page with
   `verify-field-glass`. The PR body says why, what changed, how it was verified and what is not done. It says
   `Closes #<issue>` when it finishes one.

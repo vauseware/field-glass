@@ -69,7 +69,7 @@ pools. When you rename or remove a clip that someone may have ticked, add it to 
 `docs/specs/battle-sound.md` sets: `sounds/<era>/<cue>-<n>.m4a` beside `sounds/<era>/manifest.json`.
 
 ```bash
-cd /Users/claw/dev/gh/vauseware/field-glass/tools/sound-audition && python3 -I export_pools.py pools-2026-11-14.txt --dry-run
+cd tools/sound-audition && python3 -I export_pools.py pools-2026-11-14.txt --dry-run
 ```
 
 Drop `--dry-run` to write the files. To export the page's summary instead of a dated file, save it

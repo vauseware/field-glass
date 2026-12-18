@@ -13,14 +13,14 @@ which git ignores. The ElevenLabs CLI (`npx -y @elevenlabs/cli@latest onboard in
 and reads the same one. Write the key into it without it reaching the history or the screen:
 
 ```bash
-cd /Users/claw/dev/gh/vauseware/field-glass && read -rs "K?ElevenLabs key: " && printf 'ELEVENLABS_API_KEY=%s\n' "$K" > .env.local && unset K
+read -rs "K?ElevenLabs key: " && printf 'ELEVENLABS_API_KEY=%s\n' "$K" > .env.local && unset K
 ```
 
 The key needs Voices access (read and write). Never put it in a tracked file or in a chat.
 
 ## Run it
 
-Start every command with `cd /Users/claw/dev/gh/vauseware/field-glass &&`.
+Run every command from the repo root.
 
 | Command | What it does |
 |---|---|
@@ -35,11 +35,11 @@ the old one.
 ## Listen
 
 ```bash
-cd /Users/claw/dev/gh/vauseware/field-glass && python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
 Open http://localhost:8000/tools/narration-audition/. From another machine over SSH, forward the
-port first (`ssh -L 8000:localhost:8000 <mini>`).
+port first (`ssh -L 8000:localhost:8000 <host>`).
 
 ## What a take is and is not
 

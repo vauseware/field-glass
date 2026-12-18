@@ -329,7 +329,8 @@ open http://localhost:8000/#cowpens
 npm run check      # validates every battle and self-checks sim.js
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers checking a change and sending a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers checking a change, reporting an error in the record and forking the repo.
+The repo takes issues, not pull requests.
 
 To repair a saved narration take, put its FFmpeg filter in `narration.json` under
 `encoding.sourceFilters`. Use the original MP3 filename without `.mp3` as the key.
@@ -458,6 +459,6 @@ Positions between keys are straight-line interpolation, so add keys where a unit
 
 The code and Field Glass's own text and images are under the [MIT licence](LICENSE), copyright Dave Vause.
 Terrain, map data, fonts and sound recordings from others keep their own licences, and the Field Glass, Vauseware and Vause
-Consulting names and icons are trademarks, not MIT: see [THIRD_PARTY.md](THIRD_PARTY.md). Contributions are
-welcome under the DCO in [CONTRIBUTING.md](CONTRIBUTING.md); please follow the
+Consulting names and icons are trademarks, not MIT: see [THIRD_PARTY.md](THIRD_PARTY.md). Forks are
+welcome; the repo takes issues, not pull requests ([CONTRIBUTING.md](CONTRIBUTING.md)). Please follow the
 [Code of Conduct](CODE_OF_CONDUCT.md) and report security problems as [SECURITY.md](SECURITY.md) describes.

@@ -717,7 +717,7 @@ async function renderFinish() {
       h('button', { text: 'What has changed on disk', onclick: async () => { git.hidden = false; git.textContent = (await call('git')).status || 'Nothing: the sounds are as git has them.'; } })),
     log, git,
     Object.keys(lic).length ? h('p', {}, 'Clips the studio downloaded, for the table in THIRD_PARTY.md: ', h('code', { text: `tools/sound-audition/refs9/ | ${Object.values(lic).reduce((a, b) => a + b, 0)} | ${Object.entries(lic).map(([l, n]) => `${l} (${n})`).join(', ')}` })) : null,
-    h('p', { class: 'muted' }, 'Then, from the repo root: ', h('code', { text: 'git add sounds battles tools && git commit -s' }), '. A battle’s Sources dialog credits every CC BY take it plays from the library manifests, so a new take is credited as soon as it is cut. Battle sound is still held off for viewers unless the address has ', h('code', { text: '?sound' }), ': testers need that flag, or the hold lifted.'));
+    h('p', { class: 'muted' }, 'Then, from the repo root: ', h('code', { text: 'git add sounds battles tools && git commit' }), '. A battle’s Sources dialog credits every CC BY take it plays from the library manifests, so a new take is credited as soon as it is cut. Battle sound is still held off for viewers unless the address has ', h('code', { text: '?sound' }), ': testers need that flag, or the hold lifted.'));
 }
 
 // ---------- tabs and keys ----------
