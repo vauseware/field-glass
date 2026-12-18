@@ -489,15 +489,15 @@
      -278
     ],
     [
-     -3220,
-     -195
+     -3350,
+     -205
     ],
     [
-     -3170,
+     -3280,
      -10
     ],
     [
-     -3350,
+     -3460,
      55
     ],
     [
@@ -797,25 +797,51 @@
    ]
   },
   {
+   "name": "Riva Ridge",
+   "at": [
+    -4863,
+    -1744
+   ],
+   "rot": 72
+  },
+  {
    "name": "Mount Belvedere",
    "at": [
     1523,
-    1923
+    2073
    ]
+  },
+  {
+   "name": "Campiano (OP about here)",
+   "at": [
+    -2566,
+    1373
+   ],
+   "until": "1945-02-19 05:45"
   },
   {
    "name": "Campiano",
    "at": [
-    -2511,
-    1283
-   ]
+    -2561,
+    1273
+   ],
+   "from": "1945-02-19 05:45"
+  },
+  {
+   "name": "Cappel Buso (OP about here)",
+   "at": [
+    -3674,
+    986
+   ],
+   "until": "1945-02-19 05:45"
   },
   {
    "name": "Cappel Buso",
    "at": [
-    -3679,
+    -3669,
     886
-   ]
+   ],
+   "from": "1945-02-19 05:45"
   },
   {
    "name": "Rocca Corneta",
@@ -848,8 +874,8 @@
   {
    "name": "Torraccia (about here)",
    "at": [
-    4992,
-    4585
+    5172,
+    4670
    ]
   },
   {
@@ -933,8 +959,9 @@
    "name": "Hill 1027 (about here)",
    "at": [
     3872,
-    3265
-   ]
+    3225
+   ],
+   "from": "1945-02-20 18:00"
   },
   {
    "name": "Mines (about here)",
@@ -942,22 +969,6 @@
     837,
     1325
    ]
-  },
-  {
-   "name": "Observation post (about here)",
-   "at": [
-    -3619,
-    466
-   ],
-   "until": "1945-02-19 05:45"
-  },
-  {
-   "name": "Observation post (about here)",
-   "at": [
-    -2511,
-    853
-   ],
-   "until": "1945-02-19 05:45"
   },
   {
    "name": "Tram (about here)",
@@ -1149,47 +1160,47 @@
      "t": "1945-02-18 19:30",
      "x": -3033,
      "y": -278,
-     "h": 294,
+     "h": 283,
      "state": "column"
     },
     {
-     "t": "1945-02-18 20:17:05",
-     "x": -3220,
-     "y": -195,
-     "h": 15
+     "t": "1945-02-18 20:36:31",
+     "x": -3350,
+     "y": -205,
+     "h": 20
     },
     {
-     "t": "1945-02-18 21:01:11",
-     "x": -3170,
+     "t": "1945-02-18 21:18:52",
+     "x": -3280,
      "y": -10,
      "h": 290
     },
     {
-     "t": "1945-02-18 21:45:14",
-     "x": -3350,
+     "t": "1945-02-18 21:58",
+     "x": -3460,
      "y": 55,
-     "h": 14
+     "h": 42
     },
     {
-     "t": "1945-02-18 22:24:19",
+     "t": "1945-02-18 22:43:35",
      "x": -3310,
      "y": 220,
      "h": 283
     },
     {
-     "t": "1945-02-18 23:14",
+     "t": "1945-02-18 23:27:43",
      "x": -3520,
      "y": 270,
      "h": 18
     },
     {
-     "t": "1945-02-18 23:58:45",
+     "t": "1945-02-19 00:07:29",
      "x": -3460,
      "y": 455,
      "h": 294
     },
     {
-     "t": "1945-02-19 00:44:05",
+     "t": "1945-02-19 00:47:46",
      "x": -3640,
      "y": 535,
      "h": 42
@@ -1231,52 +1242,52 @@
      "h": 129
     },
     {
-     "t": "1945-02-23 09:09:17",
+     "t": "1945-02-23 09:08:18",
      "x": -3544,
      "y": 641,
      "h": 222
     },
     {
-     "t": "1945-02-23 09:23:06",
+     "t": "1945-02-23 09:20:40",
      "x": -3640,
      "y": 535,
      "h": 114
     },
     {
-     "t": "1945-02-23 09:42:08",
+     "t": "1945-02-23 09:37:41",
      "x": -3460,
      "y": 455,
      "h": 198
     },
     {
-     "t": "1945-02-23 10:00:56",
+     "t": "1945-02-23 09:54:30",
      "x": -3520,
      "y": 270,
      "h": 103
     },
     {
-     "t": "1945-02-23 10:21:48",
+     "t": "1945-02-23 10:13:10",
      "x": -3310,
      "y": 220,
-     "h": 194
+     "h": 222
     },
     {
-     "t": "1945-02-23 10:38:13",
-     "x": -3350,
+     "t": "1945-02-23 10:32:26",
+     "x": -3460,
      "y": 55,
      "h": 110
     },
     {
-     "t": "1945-02-23 10:56:42",
-     "x": -3170,
+     "t": "1945-02-23 10:48:58",
+     "x": -3280,
      "y": -10,
-     "h": 195
+     "h": 200
     },
     {
-     "t": "1945-02-23 11:15:14",
-     "x": -3220,
-     "y": -195,
-     "h": 114
+     "t": "1945-02-23 11:06:53",
+     "x": -3350,
+     "y": -205,
+     "h": 103
     },
     {
      "t": "1945-02-23 11:35",
@@ -1902,26 +1913,26 @@
      "t": "1945-02-19 11:30",
      "x": -3033,
      "y": -278,
-     "h": 294,
+     "h": 283,
      "state": "column"
     },
     {
-     "t": "1945-02-19 12:10:31",
-     "x": -3220,
-     "y": -195,
-     "h": 15
+     "t": "1945-02-19 12:21:32",
+     "x": -3350,
+     "y": -205,
+     "h": 20
     },
     {
-     "t": "1945-02-19 12:48:28",
-     "x": -3170,
+     "t": "1945-02-19 12:54:21",
+     "x": -3280,
      "y": -10,
      "h": 290
     },
     {
-     "t": "1945-02-19 13:26:23",
-     "x": -3350,
+     "t": "1945-02-19 13:24:40",
+     "x": -3460,
      "y": 55,
-     "h": 14
+     "h": 42
     },
     {
      "t": "1945-02-19 14:00",
@@ -1988,52 +1999,52 @@
      "state": "column"
     },
     {
-     "t": "1945-02-23 09:21:19",
+     "t": "1945-02-23 09:20:08",
      "x": -3544,
      "y": 641,
      "h": 222
     },
     {
-     "t": "1945-02-23 09:35:54",
+     "t": "1945-02-23 09:33:11",
      "x": -3640,
      "y": 535,
      "h": 114
     },
     {
-     "t": "1945-02-23 09:55:58",
+     "t": "1945-02-23 09:51:09",
      "x": -3460,
      "y": 455,
      "h": 198
     },
     {
-     "t": "1945-02-23 10:15:48",
+     "t": "1945-02-23 10:08:54",
      "x": -3520,
      "y": 270,
      "h": 103
     },
     {
-     "t": "1945-02-23 10:37:48",
+     "t": "1945-02-23 10:28:36",
      "x": -3310,
      "y": 220,
-     "h": 194
+     "h": 222
     },
     {
-     "t": "1945-02-23 10:55:06",
-     "x": -3350,
+     "t": "1945-02-23 10:48:57",
+     "x": -3460,
      "y": 55,
      "h": 110
     },
     {
-     "t": "1945-02-23 11:14:37",
-     "x": -3170,
+     "t": "1945-02-23 11:06:25",
+     "x": -3280,
      "y": -10,
-     "h": 195
+     "h": 200
     },
     {
-     "t": "1945-02-23 11:34:09",
-     "x": -3220,
-     "y": -195,
-     "h": 114
+     "t": "1945-02-23 11:25:19",
+     "x": -3350,
+     "y": -205,
+     "h": 103
     },
     {
      "t": "1945-02-23 11:55",
@@ -2065,53 +2076,53 @@
      "t": "1945-02-23 06:00",
      "x": -3033,
      "y": -278,
-     "h": 294,
+     "h": 283,
      "state": "column"
     },
     {
-     "t": "1945-02-23 06:20:36",
-     "x": -3220,
-     "y": -195,
-     "h": 15
+     "t": "1945-02-23 06:29:37",
+     "x": -3350,
+     "y": -205,
+     "h": 20
     },
     {
-     "t": "1945-02-23 06:39:54",
-     "x": -3170,
+     "t": "1945-02-23 06:48:29",
+     "x": -3280,
      "y": -10,
      "h": 290
     },
     {
-     "t": "1945-02-23 06:59:11",
-     "x": -3350,
+     "t": "1945-02-23 07:05:55",
+     "x": -3460,
      "y": 55,
-     "h": 14
+     "h": 42
     },
     {
-     "t": "1945-02-23 07:16:17",
+     "t": "1945-02-23 07:26:13",
      "x": -3310,
      "y": 220,
      "h": 283
     },
     {
-     "t": "1945-02-23 07:38:01",
+     "t": "1945-02-23 07:45:53",
      "x": -3520,
      "y": 270,
      "h": 18
     },
     {
-     "t": "1945-02-23 07:57:36",
+     "t": "1945-02-23 08:03:35",
      "x": -3460,
      "y": 455,
      "h": 294
     },
     {
-     "t": "1945-02-23 08:17:27",
+     "t": "1945-02-23 08:21:32",
      "x": -3640,
      "y": 535,
      "h": 42
     },
     {
-     "t": "1945-02-23 08:31:51",
+     "t": "1945-02-23 08:34:33",
      "x": -3544,
      "y": 641,
      "h": 297
@@ -3541,8 +3552,8 @@
    "t": "1945-02-18 19:30",
    "title": "Five trails",
    "at": [
-    -4010,
-    -1770
+    -3650,
+    -1450
    ],
    "view": 6350,
    "speed": 600,
@@ -3567,8 +3578,8 @@
    ],
    "view": 1570,
    "speed": 300,
-   "text": "At 01:17 the head of Company B reaches Cappel Buso under fire. Just over an hour and a half later, by 02:50 the company is in position. Company A reports dug in on Mancinello at 02:58. The German outposts belong to the 7th Company of the 1044th Grenadiers. Their precise positions are unknown.",
-   "narration": "One seventeen in the morning. The head of Company B comes under fire at Cappel Buso. It takes just over an hour and a half to get the company into position. At two fifty-eight Company A reports in. The men are dug in on Mancinello.",
+   "text": "At 01:17 the head of Company B reaches Cappel Buso under fire. Just over an hour and a half later, by 02:50 the company is in position. The 7th Company of the 1044th Grenadiers holds the crest near the observation posts (OPs). Their precise positions are unknown.",
+   "narration": "One seventeen in the morning. The head of Company B comes under fire at Cappel Buso. It takes just over an hour and a half to get the company into position.",
    "cues": [
     {
      "at": "comes under fire",
@@ -3583,12 +3594,6 @@
      "t": "1945-02-19 02:50",
      "unit": "b",
      "state": "line"
-    },
-    {
-     "at": "Company A reports",
-     "t": "1945-02-19 02:58",
-     "unit": "a",
-     "state": "line"
     }
    ],
    "when": "01:17"
@@ -3602,8 +3607,8 @@
    ],
    "view": 5650,
    "speed": 600,
-   "text": "Company C reaches Serrasiccia at 03:05. Three companies now hold positions along the crest. Fog thickens. At 04:07 Company A makes contact with Company F on Le Piagge. Hampton still lacks the report from Lieutenant Loose on Campiano.",
-   "narration": "Three companies up. Company C reaches Serrasiccia. Fog closes over the ridge. Seven minutes past four Company A makes contact with Company F. Still no word from Lieutenant Loose.",
+   "text": "Company A reports dug in at 02:58 on Mancinello. Company C reaches Serrasiccia at 03:05. Three companies now hold positions along the crest. Fog thickens. At 04:07 Company A makes contact with Company F on Le Piagge. Hampton still lacks the report from Lieutenant Loose on Campiano.",
+   "narration": "Company A is dug in on Mancinello. Company C reaches Serrasiccia. Three companies up. In the fog, Company A makes contact with Company F. Still no word from Lieutenant Loose.",
    "cues": [
     {
      "at": "Company C reaches",
@@ -3651,7 +3656,7 @@
    "view": 4700,
    "speed": 300,
    "text": "At 11:00 the fog begins to lift. Six minutes later, at 11:06, Company A directs its first artillery mission near Sega. The view from the ridge now serves Hampton\u2019s battalion. A pack howitzer is on the way up the supply trail to Buso. Its route and departure time are reconstructed.",
-   "narration": "Eleven o\u2019clock. The fog begins to lift. Six minutes later Company A calls for fire near Sega. The men who climbed the ridge by night can now direct the guns by daylight. A pack howitzer is on its way up.",
+   "narration": "Eleven o\u2019clock. The fog begins to lift. Six minutes later Company A calls for fire near Sega. From the old German observation ground Hampton\u2019s men now direct the American guns. A pack howitzer is on its way up.",
    "cues": [
     {
      "at": "calls for fire",
@@ -3679,8 +3684,8 @@
    ],
    "view": 1760,
    "speed": 600,
-   "text": "At 13:00 about 40 Germans approach Company C on Serrasiccia. Survivors return at 13:55. At 15:30 another 40 come from the wood on Ridge X. The western relief sign represents successive groups. The routes back into the wood are inferred.",
-   "narration": "One o\u2019clock. About forty Germans come up against Company C. The survivors try again just before two. At half past three another forty come out of the wood on Ridge X. Again the fighting is at Serrasiccia.",
+   "text": "At 13:00 about 40 Germans approach Company C on Serrasiccia. Survivors return at 13:55. At 15:30 another 40 come from the wood on Ridge X. Company C holds Serrasiccia. The western relief sign represents successive groups. The routes back into the wood are inferred.",
+   "narration": "One o\u2019clock. About forty Germans come up against Company C. The survivors try again just before two. At half past three another forty come out of the wood on Ridge X. Company C holds Serrasiccia.",
    "cues": [
     {
      "at": "come up against",
@@ -3735,8 +3740,8 @@
    ],
    "view": 2100,
    "speed": 600,
-   "text": "At 18:20 the Germans attack Lieutenant Loose on Campiano. By 19:25 they have cut the route from Buso. The platoon takes cover and calls for American artillery fire on its own position. The approach from the north is inferred.",
-   "narration": "Six twenty. The Germans attack Lieutenant Loose on Campiano. They cut the trail to Buso. The platoon takes cover. Then the men ask the American guns to fire on their own position.",
+   "text": "At 18:20 the Germans attack Lieutenant Loose on Campiano. They bring the route from Buso under fire. The time is inferred. The platoon takes cover and calls for American artillery fire on its own position. The approach from the north is inferred.",
+   "narration": "Six twenty. The Germans attack Lieutenant Loose on Campiano. They bring the trail to Buso under fire. The platoon takes cover. Then the men ask the American guns to fire on their own position.",
    "cues": [
     {
      "at": "Germans attack",
@@ -3747,7 +3752,7 @@
      "take": "ww2/volley-10.m4a"
     },
     {
-     "at": "cut the trail",
+     "at": "bring the trail",
      "t": "1945-02-19 19:25",
      "unit": "attack",
      "state": "firing"
@@ -3805,7 +3810,7 @@
    ],
    "view": 2900,
    "speed": 600,
-   "text": "At 01:00 the 3rd Battalion of the 85th makes contact below Belvedere. About 03:00 the 2nd Battalion of the 87th bypasses Corona. At 04:00 I/1044 counterattacks there. After three hours of fighting the first Americans reach the top of Belvedere. The 1st Battalion of the 87th turns north toward Valpiana.",
+   "text": "At 01:00 the 3rd Battalion of the 85th makes contact below Belvedere. About 03:00 the 2nd Battalion of the 87th bypasses Corona. At 04:00 I/1044 counterattacks there. Three hours after contact the first Americans reach the top of Belvedere. The 1st Battalion of the 87th turns north toward Valpiana.",
    "narration": "One in the morning. The Eighty-fifth makes contact below Belvedere. On the left the Eighty-seventh slips past Corona. At four the Germans strike back there. Three hours after the first contact, the head of the Eighty-fifth reaches the top.",
    "cues": [
     {
@@ -3874,10 +3879,10 @@
    "t": "1945-02-20 10:35",
    "title": "The way to Polla",
    "at": [
-    -1200,
-    1300
+    -1740,
+    1200
    ],
-   "view": 4000,
+   "view": 2750,
    "speed": 300,
    "text": "At 10:35 the 2nd Battalion of the 87th takes La Polla below Hampton\u2019s gun at Buso. To the east the Germans counterattack beyond Gorgolesco at 11:15. On Riva, Company F gets orders to descend at 11:45. By noon Company B has sent men to reinforce Lieutenant Loose on Campiano.",
    "narration": "Ten thirty-five. The Eighty-seventh takes La Polla. From Buso, Hampton\u2019s gun covers the approaches below. On Riva, Company B can now get men through to Campiano. By noon they reach Lieutenant Loose.",
@@ -3907,10 +3912,10 @@
    "t": "1945-02-20 13:10",
    "title": "Ridge X",
    "at": [
-    -3460,
-    -140
+    -3500,
+    -105
    ],
-   "view": 4880,
+   "view": 2570,
    "speed": 600,
    "text": "At 13:10 Company C attacks Ridge X, the wooded spur from which the Germans came the day before. Company A extends to cover Serrasiccia, leaving one platoon on Mancinello. Hampton\u2019s pack howitzer fires on Rocca Corneta. Its firing time is inferred.",
    "narration": "Ten past one. Company C goes after the wood on Ridge X. This time Hampton\u2019s men take the ground the Germans attacked from yesterday. Company A stretches out to cover Serrasiccia. The pack gun on Buso opens fire on Rocca Corneta.",
@@ -4057,7 +4062,7 @@
    "view": 4750,
    "speed": 600,
    "text": "On 23 February the dismounted 10th Mountain Antitank Battalion with reconnaissance support relieves Hampton\u2019s battalion on Riva Ridge. The hour and descent routes are reconstructed. Riva and Belvedere remain in American hands. Across the valley the 85th still has one crest to take at Torraccia.",
-   "narration": "February twenty-third. The antitank men go up Riva Ridge on foot. Hampton\u2019s battalion comes down. The Americans hold the ridge and Mount Belvedere across the valley. For the Eighty-fifth there\u2019s one more crest to take. Torraccia.",
+   "narration": "February twenty-third. The antitank men go up Riva Ridge on foot. Hampton\u2019s battalion comes down. The Americans hold both Riva Ridge and Mount Belvedere across the valley. For the Eighty-fifth there\u2019s one more crest to take. Torraccia.",
    "cues": [
     {
      "at": "go up Riva Ridge",
