@@ -394,7 +394,7 @@ chapter("19 13:00", "A wave from below", (-4560,-405), 1760, 600,
     "At 13:00 about 40 Germans approach Company C on Serrasiccia. Survivors return at 13:55. At 15:30 another 40 come from the wood on Ridge X. Company C holds Serrasiccia. The western relief sign represents successive groups. The routes back into the wood are inferred.",
     "One o’clock. About forty Germans come up against Company C. The survivors try again just before two. At half past three another forty come out of the wood on Ridge X. Company C holds Serrasiccia.",
     cue("come up against", "19 13:01", "probe", "firing", "volley-16", "Fire near the wood"),
-    cue("survivors try again", "19 13:55", "c", "firing"),
+    cue("survivors try again", "19 13:56", "c", "firing"),
     cue("another forty", "19 15:30", "probe", "firing"))
 
 chapter("19 16:50", "A gun on the ridge", (-2500,935), 3100, 300,
@@ -467,7 +467,7 @@ chapter("22 21:00", "Rocca Corneta", rocca, 3120, 1800,
     "Nine at night. Below Hampton’s positions, partisans enter Rocca Corneta. The German garrison has already surrendered to men of Company E of the Eighty-sixth.",
     cue("garrison has already surrendered", "22 21:01", "corona", "surrender"))
 
-chapter("23 06:00", "Relief", (-4050,-1040), 4750, 600,
+chapter("23 06:00", "Relief", (-4050,-1040), 4750, 640,
     "On 23 February the dismounted 10th Mountain Antitank Battalion with reconnaissance support relieves Hampton’s battalion on Riva Ridge. The hour and descent routes are reconstructed. Riva and Belvedere remain in American hands. Across the valley the 85th still has one crest to take at Torraccia.",
     "February twenty-third. The antitank men go up Riva Ridge on foot. Hampton’s battalion comes down. The Americans hold both Riva Ridge and Mount Belvedere across the valley. For the Eighty-fifth there’s one more crest to take. Torraccia.",
     cue("go up Riva Ridge", "23 06:01", "relief", "column"),
