@@ -57,6 +57,7 @@ Read-only. Exits non-zero unless every line says `ok`: the pid in `<dir>` is our
 Journeys are puppeteer-core scripts in `journeys/`. Each prints one `PASS` or `FAIL` line per check and saves screenshots into `<dir>`.
 
 ```bash
+bash $F/fg.sh drive <dir> $F/journeys/loading.cjs                # first paint, opening a row and a direct battle link on a slow connection
 bash $F/fg.sh drive <dir> $F/journeys/start-screen.cjs           # the war timeline, opening a battle, All battles, Back
 bash $F/fg.sh drive <dir> $F/journeys/title-controls.cjs         # mute on the title and dedication, Credits, battle sources and the way back
 bash $F/fg.sh drive <dir> $F/journeys/updates.cjs                # dist only, deploy notices, chapter reload and return visits

@@ -45,24 +45,30 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- loading ----------
 
+function loadFailed(error) {
+  ui.loading.querySelector('p').textContent = 'Could not load Field Glass. Reload to try again.';
+  throw error;
+}
+
 async function loadBattle(id) {
+  ui.loading.querySelector('p').textContent = 'Drawing the map…';
+  ui.loading.hidden = false;
   const war = list.find(e => e.id === id)?.war, era = ERAS[war];
-  const [raw, terrain, spoken, lib] = await Promise.all([
+  const [raw, terrain, spoken, music, lib] = await Promise.all([
     fetch(`battles/${id}/battle.json`).then(r => r.json()),
     fetch(`battles/${id}/terrain.json`).then(r => r.json()),
     fetch(`battles/${id}/audio/manifest.json`).then(r => (r.ok ? r.json() : null)).catch(() => null), // a battle not yet narrated has none
+    musicLib,
     library(era), // the sound manifests only; the takes load on the first Play
   ]);
   raw.events?.forEach((e, i) => { e.line = spoken?.chapters[i]; }); // the manifest lists chapters in battle.json's order
   const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('study'));
   document.body.classList.add(`theme-${theme.id}`); // the page wears the sheet's chrome (index.html)
-  ui.loading.hidden = false; // the layer takes a moment on a slow machine: a plain page rather than a stale map
   theme.prepare(ui, b, showRow);
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;
   buildMs = performance.now() - t0;
-  ui.loading.hidden = true;
   B = b;
   stopVoice();
   curEvent = shownEvent = null; select(null);
@@ -85,7 +91,7 @@ async function loadBattle(id) {
   ui.srcList.innerHTML = (b.sources ?? []).map(s => `<li>${s}</li>`).join('');
   snd?.close?.();
   snd = soundFor(b, era, lib, skin.briefing); hearPrefs();
-  mus?.close(); mus = musicFor(piecesFor(await musicLib, b.id)); over = aftermathAt(b); calm = calmer();
+  mus?.close(); mus = musicFor(piecesFor(music, b.id)); over = aftermathAt(b); calm = calmer();
   if (new URLSearchParams(location.search).has('mixer')) snd.mixer(document.body); // the layer faders, to set the mix by ear
   const credit = credits(lib, era, b, skin.briefing);
   ui.srcSounds.hidden = !credit.length;
@@ -124,6 +130,7 @@ async function loadBattle(id) {
   }
   if (bench) (await import('./tools/bench.js')).bench(skin.design, ctx, draw, buildMs); // per-frame draw cost; tools/bench.sh
   location.hash = id;
+  requestAnimationFrame(() => { ui.loading.hidden = true; });
 }
 
 // ---------- camera ----------
@@ -912,6 +919,7 @@ ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${
 ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
+  if (!ui.loading.hidden) return;
   const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (e.key === 'Escape' && ui.settings.contains(e.target)) { // from a control in Settings, back to its button
     setSettings(false);
@@ -965,7 +973,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-const list = (await (await fetch('battles/index.json')).json()).sort((a, b) => a.date.localeCompare(b.date));
+const list = (await fetch('battles/index.json').then(r => r.json()).catch(loadFailed)).sort((a, b) => a.date.localeCompare(b.date));
 const named = () => location.hash.slice(1).split(/[@,]/)[0]; // a battle, a war (#ww2) or nothing (the Revolution)
 // Capture the chapter on screen at the click. A joined line may still be speaking while the map moves on.
 const resume = watchUpdates(() => {
@@ -973,12 +981,13 @@ const resume = watchUpdates(() => {
   if (!ev || opening?.cover) return null;
   return { id: B.id, title: ev.title, t: ev.t, playing };
 });
-if (list.some(b => b.id === named())) await loadBattle(named());
+if (list.some(b => b.id === named())) await loadBattle(named()).catch(loadFailed);
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
+  ui.loading.hidden = true;
   showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
     ui.splash.hidden = true;
-    await loadBattle(id); startOpening(); // loadBattle puts the battle in the hash
+    await loadBattle(id).catch(loadFailed); startOpening(); // loadBattle puts the battle in the hash
   }, war => { splashWar = war; });
 }
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
