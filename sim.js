@@ -71,11 +71,13 @@ export function normalizeBattle(b) {
   b.menPerDot ??= 10;
   for (const f of [...(b.features ?? []), ...(b.tints ?? [])]) { if (f.from != null) f.from = parseTime(f.from); if (f.until != null) f.until = parseTime(f.until); }
   for (const u of b.units) {
-    let x = 0, y = 0, h = 0, strength = u.strength, state = 'line';
+    let x = 0, y = 0, h = 0, strength = u.strength, state = 'line', aim;
     u.keys = (u.keys ?? []).map(k => ({ ...k, t: parseTime(k.t) })).sort((p, q) => p.t - q.t);
     for (const k of u.keys) {
       x = k.x ?? x; y = k.y ?? y; h = k.h ?? h; strength = k.strength ?? strength; state = k.state ?? state;
       Object.assign(k, { x, y, h, strength, state, fire: k.fire ?? fireLevel(state) });
+      aim = k.aim ?? (k.fire > 0 ? aim : null);
+      if (aim) k.aim = aim;
     }
     // A key's facing is reached as late as possible, just before that key: a line keeps firing at the enemy until it turns
     // to go. A unit marching off along its new facing turns first, then marches.
@@ -470,10 +472,10 @@ export function unitAt(u, t) {
   const r = a.run, n = a.turn;
   const form = r.broke && t < r.until ? { from: r.broke, to: a.state, f: smooth01((t - r.t) / (r.until - r.t)) }
     : n?.formAt < t ? { from: a.state, to: n.state, f: smooth01((t - n.formAt) / (n.t - n.formAt)) } : null;
-  if (!c || c.t <= a.t) return { x: a.x, y: a.y, h: a.h, strength: a.strength, state: a.state, fire: a.fire, moving: false, ...form };
+  if (!c || c.t <= a.t) return { x: a.x, y: a.y, h: a.h, strength: a.strength, state: a.state, fire: a.fire, aim: a.aim, moving: false, ...form };
   const f = (t - a.t) / (c.t - a.t), span = Math.min(c.t - a.t, TURN);
   const g = Math.min(1, Math.max(0, (a.turnFirst ? t - a.t : t - c.t + span) / span));
-  return { x: lerp(a.x, c.x, f), y: lerp(a.y, c.y, f), h: lerpAngle(a.h, c.h, g * g * (3 - 2 * g)), strength: lerp(a.strength, c.strength, f), state: a.state, fire: a.fire,
+  return { x: lerp(a.x, c.x, f), y: lerp(a.y, c.y, f), h: lerpAngle(a.h, c.h, g * g * (3 - 2 * g)), strength: lerp(a.strength, c.strength, f), state: a.state, fire: a.fire, aim: a.aim,
     moving: a.x !== c.x || a.y !== c.y, ...form };
 }
 
@@ -927,6 +929,88 @@ export function landingAt(f, t) {
   return { craft, troops };
 }
 
+// The record sets the firing intervals. Space representative salvos in
+// seconds of play so a faster chapter does not turn them into a flicker.
+export function navalFire(b, ships) {
+  return { ships, areas: b.features.filter(f => f.type === 'gunfire'),
+    water: b.features.filter(f => f.type === 'water' && f.poly), next: new Map(), rounds: [] };
+}
+
+export function salvosAt(plan, t, clock, seek, still = false, dem) {
+  const { ships, areas, next } = plan;
+  const reset = plan.seek !== seek || plan.still !== still;
+  if (reset) {
+    plan.seek = seek; plan.still = still;
+    next.clear(); plan.rounds = [];
+  }
+  const now = still ? 0 : clock;
+  const active = areas.filter(f => t >= f.from && t < f.until);
+  const covered = new Set();
+  const wet = (x,y) => (dem?.water != null && dem.sample(dem.Z,x,y) <= dem.water) ||
+    plan.water.some(f => !(t < f.from || t >= f.until) && inZone(f.poly,x,y));
+  let index = 0;
+  function fire(source, at, spread, count, u) {
+    const p = u?.pose;
+    const delay = 4 + Math.min(6, (1/(p?.fire || 1)-1)*.7);
+    const order = index++;
+    let due = next.get(source);
+    if (!due) {
+      // A seek opens on a cross-section of the action. In continuous
+      // play the first shot must wait for the start of the bombardment.
+      const age = reset || still ? (u ? .07 + (order%6)*.41 : .12 + order%4*.27) : -order*.17;
+      due = { time:now-age, n:0, seed:hash(u?.id ?? at.join(',')) };
+      next.set(source,due);
+    }
+    if (now < due.time) return;
+    // Keep each ship's offset after the opening volley. If a tab slept
+    // through a salvo, resume with one new discharge.
+    if (due.n && now-due.time > .25) due.time = now;
+    const rnd = mulberry32(due.seed + due.n++);
+    const flight = u ? .85 + Math.min(.75, Math.hypot(at[0]-p.x,at[1]-p.y)/3000) : 0;
+    const bearing = rnd()*2*Math.PI, distance = rnd()*.5*spread;
+    for (let i=0; i<count; i++) {
+      // A coastal target circle may be mostly lagoon. Try the salvo's
+      // cluster first, then the rest of the circle for a dry burst.
+      let x, y;
+      for (let j=0; j<48; j++) {
+        const angle = rnd()*2*Math.PI, radius = Math.sqrt(rnd())*(j<4 ? .48 : 1)*spread;
+        x = at[0] + (j<4 ? distance*Math.cos(bearing) : 0) + radius*Math.cos(angle);
+        y = at[1] + (j<4 ? distance*Math.sin(bearing) : 0) + radius*Math.sin(angle);
+        if (!wet(x,y)) break;
+      }
+      if (wet(x,y)) continue;
+      const start = due.time + i*.115;
+      plan.rounds.push({ source, u, i, x, y, start, hit:start+flight, drift:rnd()-.5 });
+    }
+    due.time += delay + rnd()*.85;
+  }
+  for (const u of ships) {
+    const p = u.pose;
+    if (!p?.aim || !(p.fire > 0)) { next.delete(u); continue; }
+    const f = active.find(f => f.at[0] === p.aim[0] && f.at[1] === p.aim[1]);
+    if (f) covered.add(f);
+    fire(u,p.aim,f?.spread ?? 65,f?.salvo ?? Math.min(3,u.guns ?? 2),u);
+  }
+  for (const f of areas) {
+    if (!active.includes(f) || covered.has(f)) next.delete(f);
+    else fire(f,f.at,f.spread ?? 150,f.salvo ?? 4,null);
+  }
+  // Freeze each gun's world position at discharge. A ship moving under
+  // fire cannot drag a shell with it. Cancel unshot rounds at cease fire.
+  plan.rounds = plan.rounds.filter(r => {
+    if (now-r.hit >= 2.2) return false;
+    if (!r.launched) {
+      if (!next.has(r.source)) return false;
+      if (now >= r.start) {
+        r.launched = true;
+        if (r.u) r.origin = r.u.pose;
+      }
+    }
+    return true;
+  });
+  return plan.rounds;
+}
+
 // A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights
 // from, each [x, y, h] with h the way it fires; the side that holds it; the units the record puts in it; and the spans
 // when it fires. It never moves or shows a unit. Its garrison keeps its own keys, hidden while it is underground, and a
@@ -1012,6 +1096,8 @@ export function validate(b, terrain) {
     if (!TYPES.includes(u.type)) p.push(`${u.id}: bad type ${u.type}`);
     if (!u.keys.length) p.push(`${u.id}: no keys`);
     for (const k of u.keys) {
+      if (k.aim != null && (!(k.fire > 0) || !Array.isArray(k.aim) || k.aim.length !== 2 ||
+          !k.aim.every(Number.isFinite) || !inMap(...k.aim))) p.push(`${u.id}@${fmtTime(k.t)}: aim needs a firing key and a point on the map`);
       if (!STATES.includes(k.state)) p.push(`${u.id}@${fmtTime(k.t)}: bad state ${k.state}`);
       if (k.t < b.startT || k.t > b.endT) p.push(`${u.id}@${fmtTime(k.t)}: outside battle clock`);
       if (k.state !== 'hidden' && !inMap(k.x, k.y)) p.push(`${u.id}@${fmtTime(k.t)}: off map (${k.x}, ${k.y})`);
@@ -1031,6 +1117,8 @@ export function validate(b, terrain) {
     if (f.type === 'smoke' && !(f.at && f.rate > 0)) p.push(`smoke feature ${f.name ?? ''} needs at and rate`);
     if (f.type === 'airstrike' && !(f.at && f.from != null && f.until != null)) p.push(`airstrike ${f.name ?? ''} needs at, from and until`);
     if (f.type === 'gunfire') {
+      if (f.spread != null && (!Number.isFinite(f.spread) || f.spread <= 0)) p.push(`gunfire ${f.name ?? ''} needs a positive spread`);
+      if (f.salvo != null && (!Number.isInteger(f.salvo) || f.salvo < 1)) p.push(`gunfire ${f.name ?? ''} needs a positive whole number of shells`);
       if (!(f.at && f.from != null && f.until != null)) p.push(`gunfire ${f.name ?? ''} needs at, from and until`);
       else if (!(f.from < f.until)) p.push(`gunfire ${f.name ?? ''} needs from before until`);
       else if (!inMap(f.at[0], f.at[1])) p.push(`gunfire ${f.name ?? ''}: target off map (${f.at[0]}, ${f.at[1]})`);

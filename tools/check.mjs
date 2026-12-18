@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
@@ -391,6 +391,46 @@ landErr(r => { for (const id of ['b1', 'b2']) r.units.find(u => u.id === id).key
 landErr(r => { delete r.features[3].until; return r; }, 'gunfire Bombardment needs at, from and until');
 landErr(r => { r.features[3].until = '06:10'; return r; }, 'gunfire Bombardment needs from before until');
 landErr(r => { r.features[3].at = [0, -1600]; return r; }, 'gunfire Bombardment: target off map (0, -1600)');
+
+// Link a firing key to the atoll's bombardment. The ship and the target
+// describe a single salvo. A moving ship leaves its rounds behind.
+const naval = atoll(r => {
+  const keys = r.units.find(u => u.id === 'dd1').keys;
+  keys[1].aim = r.features[3].at;
+  keys.splice(2,0,{ t:'06:21', x:-600 });
+  r.features[3].salvo = 5;
+  return r;
+});
+const gunship = naval.units.find(u => u.id === 'dd1'), firePlan = navalFire(naval,[gunship]);
+const navalFrame = (time, clock, seek = 1) => {
+  gunship.pose = unitAt(gunship,T(time));
+  return salvosAt(firePlan,T(time),clock,seek);
+};
+assert.equal(navalFrame('06:19',0).length,0,'no shells before the bombardment');
+const volley = navalFrame('06:20',1);
+assert.equal(volley.length,5,'one salvo of the recorded size');
+assert.equal(volley.filter(r => r.launched).length,1,'stagger the guns');
+const firstShot = volley[0], positions = volley.map(r => [r.x,r.y]);
+assert.ok(volley.every(r => Math.hypot(r.x,r.y+500)<=450 && r.hit>r.start),'each shot falls in the target after discharge');
+assert.ok(navalFrame('06:21',1.6).every(r => r.launched && r.origin.aim),'keep firing on the move');
+assert.notEqual(firstShot.origin.x,gunship.pose.x,'a shell keeps the gun position at launch');
+assert.equal(navalFrame('08:55',1.7).length,5,'shots in flight continue at cease fire');
+assert.equal(navalFrame('08:55',6).length,0,'the last smoke clears');
+assert.deepEqual(navalFrame('06:20',0,2).map(r => [r.x,r.y]),positions,'seeking restores the pattern');
+assert.equal(navalFrame('06:19',0,3).length,0,'seeking clears the tail');
+const offshore = salvosAt(navalFire(fx,[]),T('06:30'),0,1);
+assert.ok(offshore.length === 4 && offshore.every(r => !r.origin && r.start === r.hit),'offshore batteries show only impacts');
+const shore = { water:0, sample:(_,x,y) => y+500 };
+const coastal = salvosAt(navalFire(fx,[]),T('06:30'),0,1,false,shore);
+assert.ok(coastal.length === 4 && coastal.every(r => r.y > -500),'a circle across the coast puts bursts on dry ground');
+const ceasing = navalFire(naval,[gunship]);
+gunship.pose = unitAt(gunship,T('08:54'));
+const fired = salvosAt(ceasing,T('08:54'),0,1).filter(r => r.launched);
+gunship.pose = unitAt(gunship,T('08:55'));
+assert.deepEqual(salvosAt(ceasing,T('08:55'),.1,1),fired,'cease fire cancels rounds still in the guns');
+landErr(r => { r.features[3].salvo = 1.2; return r; }, 'gunfire Bombardment needs a positive whole number of shells');
+landErr(r => { r.units.find(u => u.id === 'dd1').keys[1].aim = [1700,0]; return r; },
+  'dd1@6:20 AM: aim needs a firing key and a point on the map');
 
 // Cave and tunnel defence, on the invented ridge in tools/fixtures/caves (ADR-0026)
 const CAV = 'tools/fixtures/caves', cavRaw = JSON.parse(readFileSync(`${CAV}/battle.json`, 'utf8')), cavDem = JSON.parse(readFileSync(`${CAV}/terrain.json`, 'utf8'));

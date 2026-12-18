@@ -773,6 +773,14 @@ fire("tyler", A("21:00"), B("01:00"), fire=0.05)
 go("lexington", A("19:59"), A("20:20"), [(2440, 2200), (2440, 3400)], h=0); hide("lexington", A("20:25"))
 appear("lexington", B("00:40"), (2440, 3400), 180); go("lexington", B("00:41"), B("01:00"), [(2440, 2200), (2380, 1450)], h=180, state="firing")
 at("lexington", B("01:00"), fire=0.05); at("lexington", B("05:00"), state="line")
+# Illustrative centres [INF] for the batteries on the left, then Dill
+# Branch and the ground south of the ravine through the night [note 3.4].
+for id in ("tyler", "lexington"):
+    for key in KEYS[id]:
+        if key.get("state") != "firing": continue
+        t = key["t"]
+        key["aim"] = ((1850, -650) if t < A("16:00") else (1850, 200) if t < A("17:35")
+                      else (1650, 970) if t < A("21:00") else (1450, 650))
 go("tyler", B("01:01"), B("01:15"), [(2400, 1570)], h=0)
 
 # ---- 4 a.m. on the 7th: the strength each brigade has on Monday morning [note 4] ----

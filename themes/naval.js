@@ -1,5 +1,6 @@
 // Plan views on the north-up sheets. The bow points up in each stamp.
-import { landingAt, shipLength } from '../sim.js';
+import { train } from './gunfire.js';
+import { landingAt, shipLength, navalFire } from '../sim.js';
 import { isShip } from '../sound.js';
 import { clamp } from './paint.js';
 
@@ -28,7 +29,8 @@ export function fleet(b,war) {
     const kind = shipKind(u,war);
     if (kind) vessels.set(u,{ kind, stations:[] });
   }
-  if (war === 'ww2' || war === 'ww1') return { vessels, hulls };
+  const fire = navalFire(b,[...vessels.keys()]);
+  if (war === 'ww2' || war === 'ww1') return { vessels, hulls, fire };
   for (const f of b.features) {
     if (f.type !== 'ship' || f.poly.length !== 5) continue;
     const [a,,bow,,e] = f.poly;
@@ -43,7 +45,7 @@ export function fleet(b,war) {
     }
     hulls.push(hull);
   }
-  return { vessels, hulls };
+  return { vessels, hulls, fire };
 }
 
 function onStation(h,t) {
@@ -72,7 +74,7 @@ export function moored(g,V) {
   }
 }
 
-export function ship(g, kind, color, halo) {
+export function ship(g, kind, color, halo, trained = false) {
   const wood = kind === 'sail' || kind === 'battery', square = kind === 'lst' || kind === 'battery';
   const dark = '#192c34', bright = '#ede9d8', steel = '#9baeb1';
   g.lineJoin = 'round';
@@ -91,7 +93,7 @@ export function ship(g, kind, color, halo) {
   box(g,-5,-21,1,48,wood?'#f1c987':'#b3c4c5');
   box(g,4,-21,1,48,dark);
   function turret(y,dir,r) {
-    for (const x of [-1.2,1.2]) box(g,x-.7,y,1.4,dir*(r+5),dark);
+    if (!trained) for (const x of [-1.2,1.2]) box(g,x-.7,y,1.4,dir*(r+5),dark);
     circle(g,0,y,r,dark); circle(g,-.5,y-.5,r-1,steel);
     box(g,-1.5,y-1,3,2,bright);
   }
@@ -144,14 +146,16 @@ export function ship(g, kind, color, halo) {
 
 export function drawShip(g,V,stamp,u,x,y,color,size,kind) {
   const p = u.pose, art = V.sheet.art, scale = size/76;
-  const sprite = stamp(V.sheet,'ship:'+kind+color,()=>[32,92,ctx=>{
+  const trained = !!p.aim;
+  const sprite = stamp(V.sheet,'ship:'+kind+color+trained,()=>[32,92,ctx=>{
     ctx.canvas.dataset.vessel = kind;
-    ship(ctx,kind,color,art.halo);
+    ship(ctx,kind,color,art.halo,trained);
   }]);
   g.save(); g.translate(x,y); g.rotate(u.screen.a); g.scale(scale,scale);
   if (p.moving) wake(g, V.t, 34, 8);
   g.drawImage(sprite.image,-16,-46,32,92);
   g.restore();
+  if (trained) train(g,p,u.screen.a,kind,scale,x,y);
   if (p.fire || p.state === 'firing' || p.state === 'surrender') {
     g.save(); g.translate(x,y);
     if (p.state === 'surrender') g.rotate(-Math.PI/4);

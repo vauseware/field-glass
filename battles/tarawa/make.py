@@ -591,7 +591,13 @@ sail("sigsbee", D(22, "16:32"), D(22, "17:05"), off(LAGOON_W, 0, -150), (650, 25
 for id in ("schroeder", "sigsbee"): fire(id, D(23, "04:03"), D(23, "05:00"))
 
 # ---- naval gunfire, air strikes, smoke and wrecks [ATR; aim points and spreads INF] ----
-def gunfire(name, at_, spread, t0, t1, salvo=4): features.append(dict(type="gunfire", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, salvo=salvo, **{"from": t0, "until": t1}))
+def gunfire(name, at_, spread, t0, t1, salvo=4, ships=()):
+    aim = [round(at_[0]), round(at_[1])]
+    features.append(dict(type="gunfire", name=name, at=aim, spread=spread, salvo=salvo, **{"from": t0, "until": t1}))
+    for id in ships:
+        key = next(k for k in KEYS[id] if k["t"] == t0 and k.get("state") == "firing")
+        key["aim"] = aim
+PAIR = ("ringgold", "dashiell")
 def airstrike(name, at_, spread, h, t0, t1, aircraft=None):
     f = dict(type="airstrike", name=name, at=[round(at_[0]), round(at_[1])], spread=spread, h=h, **{"from": t0, "until": t1})
     if aircraft: f["aircraft"] = aircraft
@@ -602,15 +608,15 @@ gunfire("Counterbattery on the 8-inch guns", P['se_guns'], 150, D(20, "05:07"), 
 for name, p, s in (("The bombardment", off(P['rw_west'], -200, 50), 380), ("The bombardment", off(P['rw_loop'], -700, 20), 420),
                    ("The bombardment", off(P['rw_loop'], 300, -200), 400), ("The bombardment", off(P['se_guns'], 200, -100), 350)):
     gunfire(name, p, s, D(20, "06:05"), D(20, "08:54"), 6)
-gunfire("The destroyers in the lagoon", off(P['r3_end'], 100, -300), 300, D(20, "08:25"), D(20, "08:55"))
-gunfire("The destroyers for 2/8", off(P['r3_end'], -100, -200), 200, D(20, "09:25"), D(20, "12:00"))
-gunfire("The destroyers on the south-west", off(P['sw'], 120, 80), 150, D(21, "10:50"), D(21, "11:10"))
+gunfire("The destroyers in the lagoon", off(P['r3_end'], 100, -300), 300, D(20, "08:25"), D(20, "08:55"), ships=PAIR)
+gunfire("The destroyers for 2/8", off(P['r3_end'], -100, -200), 200, D(20, "09:25"), D(20, "12:00"), ships=PAIR)
+gunfire("The destroyers on the south-west", off(P['sw'], 120, 80), 150, D(21, "10:50"), D(21, "11:10"), ships=PAIR)
 gunfire("A destroyer on the Red 3 bunkers", P['bombproof'], 100, D(21, "13:38"), D(21, "14:30"), 3)
 for h_ in ("07:00", "08:00", "09:00", "10:00"):
-    gunfire("Naval gunfire on the east end", off(P['se_guns'], -400, 200), 400, D(22, h_), plus(D(22, h_), 20))
+    gunfire("Naval gunfire on the east end", off(P['se_guns'], -400, 200), 400, D(22, h_), plus(D(22, h_), 20), ships=PAIR if h_ in ("07:00", "08:00") else ())
 gunfire("Before the afternoon attack", off(P['rw_loop'], 150, -100), 300, D(22, "12:30"), D(22, "13:30"))
-gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, 150), 150, D(23, "04:03"), D(23, "05:00"), 3)
-gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, -120), 150, D(23, "04:03"), D(23, "05:00"), 3)
+gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, 150), 150, D(23, "04:03"), D(23, "05:00"), 3, ships=("schroeder",))
+gunfire("Schroeder and Sigsbee on 1/6's flanks", off(LINE_D2, 250, -120), 150, D(23, "04:03"), D(23, "05:00"), 3, ships=("sigsbee",))
 gunfire("Before 3/6's attack", off(P['se_guns'], -300, 150), 400, D(23, "07:00"), D(23, "08:00"))
 # The carrier strikes' types are not named in the sources read; the F6F Hellcat, the carriers' fighter that strafed, is
 # inferred for the sound only.

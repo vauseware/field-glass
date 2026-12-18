@@ -480,9 +480,16 @@ cross("t745b", "16:31", "16:50"); move("t745b", "19:00", along(SHINGLE, last("t7
 # division's sectors. Which two closed in is not recorded either: drawn as Carmick and Doyle, which went to 800 yards.
 STATIONS = {"dd_mccook": ((-3300, 2350), 1500), "dd_carmick": (BOUNDS[1], 2000), "dd_harding": ((400, 200), 2500), "dd_frankford": ((1300, -300), 2100),
             "dd_baldwin": ((1950, -620), 2700), "dd_doyle": ((2600, -720), 1800), "dd_emmons": ((3700, -1080), 2300)}
+# Representative aim points [INF, OBH ch. 2, 4]. The opening concentration
+# is on D-3. After eight show the strongpoints in each division's sector.
+# The record gives no ship-by-ship assignments.
+GUN_TARGETS = dict(dd_mccook='wn72', dd_carmick='wn70', dd_harding='wn66', dd_frankford='wn68',
+               dd_baldwin='wn62', dd_doyle='wn62', dd_emmons='wn62')
 for id, (p, w) in STATIONS.items():  # on station each lies along the shore, its bow to the east
     st = to_line(p, w); appear(id, START, st, ALONG)
-    fire(id, "05:50", "06:27"); at(id, "08:00", state="firing")
+    at(id, "05:50", state="firing", aim=P["wn66" if p[0] < 0 else "wn68"])
+    at(id, "06:27", state="line")
+    at(id, "08:00", state="firing", aim=P[GUN_TARGETS[id]])
     if id in ("dd_carmick", "dd_doyle"):  # in and out bow first, lying along the shore again at each end
         close = to_line(p, 900); go(id, "10:31", "10:35", [close], h=ALONG, state="firing", moving="firing")
         go(id, "11:00", "11:06", [st], h=ALONG, state="firing", moving="firing")

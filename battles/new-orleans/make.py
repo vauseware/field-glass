@@ -331,7 +331,9 @@ for id, p0, n in (("r85", (3460, 900), 0), ("r95", (3470, 1150), 1), ("r4", (348
     at(id, D(23, "11:40"), state="column"); move(id, D(23, "11:41"), [CAMP23[id]], h=270)
 appear("carolina", D(23, "17:50"), CENTRE[1], "column")
 CAROLINA_HULL["from"] = move("carolina", D(23, "17:50"), [p for p in CENTRE[2:] if p[0] < 2100] + [CAROLINA], h=90, kmh=5)
-keys("carolina", [K(D(23, "19:30"), CAROLINA, state="firing"), K(D(23, "21:00"), CAROLINA, state="line")])
+# Show the broadside falling in the camp and the Louisiana's fire on
+# the river column on the 28th. The individual aim points are inferred.
+keys("carolina", [K(D(23, "19:30"), CAROLINA, state="firing", aim=CAMP23["r85"]), K(D(23, "21:00"), CAROLINA, state="line")])
 # Coffee, with Beale's rifles, up the de la Ronde avenue to the house at nightfall, then round against the British right
 for id, t, dx in (("coffee", "16:25", 0), ("beale", "16:31", 80)):
     appear(id, D(23, t), ENTRY_E, "column")
@@ -381,7 +383,7 @@ for n, id in enumerate(["wi5", "r44", "wi1", "ld14"]):
 at("carolina", D(27, "07:00"), state="retreat"); at("carolina", D(27, "08:30"), state="hidden")
 # 28 December: the reconnaissance in force, in two columns by the river and the swamp, skirmishers between
 appear("louisiana", D(28, "06:00"), LOUISIANA_AT, h=120)
-keys("louisiana", [K(D(28, "08:50"), LOUISIANA_AT, state="firing"), K(D(28, "10:00"), LOUISIANA_AT, state="line"), K(D(28, "18:00"), LOUISIANA_AT, state="hidden")])
+keys("louisiana", [K(D(28, "08:50"), LOUISIANA_AT, state="firing", aim=front(90, 900)), K(D(28, "10:00"), LOUISIANA_AT, state="line"), K(D(28, "18:00"), LOUISIANA_AT, state="hidden")])
 RIVER_COL = {"r93": front(60, 760), "r85": front(90, 900), "wi1": front(110, 1050)}
 SWAMP_COL = {"r21": front(780, 700), "r4": front(760, 830), "r44": front(740, 960), "wi5": front(720, 1090)}
 for n, (id, p) in enumerate([*RIVER_COL.items(), *SWAMP_COL.items(), ("r95", front(420, 620))]):

@@ -1,6 +1,7 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
 import { eventAt, signOffset, unitAt } from '../sim.js';
 import { moored, shipPose, drawShip, landings } from './naval.js';
+import { gunfire } from './gunfire.js';
 import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
 
@@ -139,6 +140,7 @@ export function plot(g, V, r, selected, event, seconds) {
     signs.push({ u, x, y, color, previous, kind, size, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
   moored(g,V);
+  const fire = gunfire(g,V,stamp);
   signs.sort((a, b) => b.rank - a.rank);
   function drawSign({ u, x, y, color, compact, kind, size }) {
     if (kind) return drawShip(g,V,stamp,u,x,y,color,size,kind);
@@ -265,6 +267,7 @@ export function plot(g, V, r, selected, event, seconds) {
       print(g, label, X, Y); reserve(X, Y, label.w, 18); break;
     }
   }
+  fire?.();
   for (const m of names) nameUnit(m);
   // A last short line to a name in open country, never a second line
   // off a sign that already has a leader.

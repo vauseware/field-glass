@@ -406,6 +406,12 @@ function key(b,a) {
     g.strokeStyle=a.alert; g.setLineDash([5,4]); g.lineWidth=2;
     g.beginPath(); g.arc(32,14,11,0,Math.PI*2); g.stroke();
   },'Air attack or naval gunfire · approximate area']);
+  if (vessel || features.has('gunfire')) rows.push([g => {
+    stroke(g,[[12,20],[24,13],[36,10]],a.ink,3);
+    stroke(g,[[12,20],[24,13],[36,10]],'#ffbd52',1.5);
+    g.beginPath(); g.arc(37,10,3,0,2*Math.PI); g.fillStyle='#ff962f'; g.fill();
+    for (let i=0; i<8; i++) stroke(g,[[51,16],[51+8*Math.sin(i*.785),16+8*Math.cos(i*.785)]],a.alert,1.6);
+  },'Naval salvo · shell tracks and bursts ashore']);
   if (features.has('airstrike')) rows.push([g => {
     g.translate(32,14); g.scale(.78,.78); aircraft(g,a,strikeKind(a.war, b.features.find(f => f.type === 'airstrike')));
   },'Bombing run · bursts mark the target']);
