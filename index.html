@@ -313,8 +313,19 @@
     #splash .foot { font-size:16px; }
   }
   /* Shared: the loading sheet; the clock's second line; the kicker over the title; the scale of hours. */
-  #loading { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; margin: 0; color: #3b2614; font: italic 28px "IM Fell English", Georgia, serif;
+  #loading { position: fixed; inset: 0; z-index: 13; display: grid; place-items: center; text-align: center; color: #3b2614; font: 18px Georgia, serif;
     background: radial-gradient(ellipse at 50% 45%, #f3e7cb, #dcc79a 70%, #b8966a); }
+  #loading strong { font: 44px/1.2 Georgia, serif; letter-spacing: .04em; }
+  #loading p { margin: 12px 0 0; font-style: italic; color: #6b4a2a; }
+  #loading div::before { content: ""; display: block; margin: 0 auto 24px; width: 48px; height: 48px;
+    border: 1px solid #977848; border-radius: 50%; outline: 1px solid #977848; outline-offset: 4px;
+    background: conic-gradient(from -12deg, #8a2617 24deg, transparent 24deg 180deg, #3b2614 180deg 204deg, transparent 204deg);
+    transform: rotate(25deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    #loading div::before { animation: compass 2.4s ease-in-out infinite alternate; }
+    @keyframes compass { from { transform: rotate(-35deg); } to { transform: rotate(45deg); } }
+  }
+  #loading:not([hidden]) ~ * { visibility: hidden; }
   #loading[hidden] { display: none; }
   #kicker { color: var(--muted); font: 16px var(--sc); letter-spacing: 0.2em; } #kicker:empty { display: none; }
   #clock small { display: block; margin-top: 2px; color: var(--muted); font: italic 16px/1.15 var(--fell); }
@@ -713,6 +724,9 @@
 </style>
 </head>
 <body>
+<div id="loading" role="status">
+  <div><strong>Field Glass</strong><p>Loading…</p></div>
+</div>
 <section id="splash" hidden>
   <canvas id="plan" aria-hidden="true"></canvas>
   <div class="plate-name"></div>
@@ -816,7 +830,6 @@
 </footer>
 <div id="tick-tip" class="panel" aria-hidden="true" hidden></div>
 
-<div id="loading" hidden><p>Drawing the map…</p></div>
 
 <aside id="updates" aria-labelledby="updates-title" aria-live="polite" hidden>
   <header>
@@ -845,6 +858,6 @@
   <dl id="keys-list"></dl>
 </dialog>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onerror="document.querySelector('#loading p').textContent = 'Could not start Field Glass. Reload to try again.'"></script>
 </body>
 </html>

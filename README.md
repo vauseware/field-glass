@@ -6,6 +6,8 @@ that would change the outcome. Built for a laptop with integrated graphics.
 
 ![The start screen](docs/screenshots/start-screen.png)
 
+A compass covers the page until the battle list or the first map frame is ready.
+
 Choose a war on the timeline along the foot of the start screen. The list gives the running time
 of each battle. Beside it is a chapter from a battle picked at random, drawn on the same map
 you'll see when you play. On your first visit, the dedication stays visible for 30 seconds before

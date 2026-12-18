@@ -4,6 +4,8 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 
 ## Sub-features
 
+- `loading.cjs` holds the script, terrain and battle list requests. Each time, `#loading` covers the controls until the list or map appears.
+
 - `ss-default` opens the American Revolution from a bare URL.
 - `ss-war` switches card, backdrop and URL hash when a timeline button is chosen, without adding history entries.
 - `ss-empty` shows the in-preparation card for a war with no battles, with buttons to the other wars.
