@@ -32,6 +32,7 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 
 ## Features
 
+- [Report a problem](./reports.md) covers the form and replay context.
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
 - [What Changed](./updates.md) covers the reload prompt, the chapter after a reload and notes on a return visit.
 - [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow, aircraft, ships, naval gunfire, landings, Legend and Sources.

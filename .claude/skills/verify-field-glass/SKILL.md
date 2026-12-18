@@ -28,7 +28,7 @@ Nothing else stands in for this proof: not a passing check, not a reading of the
 
 ## Contract
 
-Field Glass is a static web page: `index.html` loads `app.js`, `splash.js` and the sheets in `themes/`, and fetches `battles/index.json` plus each battle's `battle.json` and `terrain.json`. There is no backend, database or login. The only surface is the browser page, drawn on a canvas with HTML panels over it.
+Field Glass is a static web page: `index.html` loads `app.js`, `splash.js` and the sheets in `themes/`, and fetches `battles/index.json` plus each battle's `battle.json` and `terrain.json`. Only problem reports need a Worker. The reports journey intercepts submissions. The only surface is the browser page, drawn on a canvas with HTML panels over it.
 
 All commands below run from the repo root. The harness is `.claude/skills/verify-field-glass/fg.sh`; call it with `bash`. Every command takes a run folder `<dir>`. Make a new one outside the repo for each run, for example with `mktemp -d`. It holds the server's pid, port and log, and all evidence.
 
@@ -57,6 +57,7 @@ Read-only. Exits non-zero unless every line says `ok`: the pid in `<dir>` is our
 Journeys are puppeteer-core scripts in `journeys/`. Each prints one `PASS` or `FAIL` line per check and saves screenshots into `<dir>`.
 
 ```bash
+bash $F/fg.sh drive <dir> $F/journeys/reports.cjs                # Report, pause, selected unit, retry, confirmation and failed loads
 bash $F/fg.sh drive <dir> $F/journeys/loading.cjs                # first paint, opening a row and a direct battle link on a slow connection
 bash $F/fg.sh drive <dir> $F/journeys/start-screen.cjs           # the war timeline, opening a battle, All battles, Back
 bash $F/fg.sh drive <dir> $F/journeys/title-controls.cjs         # mute on the title and dedication, Credits, battle sources and the way back

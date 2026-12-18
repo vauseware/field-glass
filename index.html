@@ -721,11 +721,47 @@
   #updates:has(#reload:not([hidden])) ul { max-height:min(24vh, 8em); }
   #updates li + li { margin-top:8px; }
   #updates li::marker { color:var(--mark); }
+  #report-open:not(.chapter-menu *) { display:none; }
+  #report-error { margin-top:20px; }
+  #report { width:470px; background:#faf6ec; color:#30291e; font:16px/1.4 Arial,sans-serif; }
+  #report h2 { margin:0; font:28px Georgia,serif; color:inherit; }
+  #report p { margin:6px 0 16px; color:#63533d; font:17px/1.35 Georgia,serif; }
+  #report fieldset { border:0; padding:0; margin:0; min-width:0; }
+  #report label { display:block; font-weight:bold; margin-bottom:12px; }
+  #report :is(input,textarea,select) { display:block; width:100%; margin-top:4px; padding:9px; background:white; color:#30291e; border:1px solid #94846e; font:16px/1.35 Arial,sans-serif; }
+  #report textarea { resize:vertical; }
+  #report small { display:block; font-size:16px; color:#63533d; }
+  #report button, #report-error { padding:10px 16px; min-height:44px; font:16px Arial,sans-serif; color:#30291e; background:transparent; border:1px solid #94846e; }
+  #report button[type=submit] { float:right; color:white; background:#344d40; }
+  #report button { margin-top:16px; }
+  #report button:hover { text-decoration:underline; }
+  #report [role=status]:not(:empty) { margin-top:16px; color:#713c22; }
 </style>
 </head>
 <body>
+<dialog id="report" aria-labelledby="report-title">
+  <h2 id="report-title">Report a problem</h2>
+  <p></p>
+  <form id="report-form">
+    <fieldset>
+      <label>What’s wrong?
+        <select name="category" required><option value="">Choose a category</option></select>
+      </label>
+      <label>What did you notice?
+        <textarea name="message" rows="4" maxlength="3000" required></textarea>
+      </label>
+      <label>Email for follow-up (optional)
+        <input name="email" type="email" maxlength="254" autocomplete="email">
+      </label>
+    </fieldset>
+    <small>Your report includes the page shown above, browser, operating system and window size.</small>
+    <button type="submit">Send report</button>
+  </form>
+  <div role="status"></div>
+  <button type="button">Cancel</button>
+</dialog>
 <div id="loading" role="status">
-  <div><strong>Field Glass</strong><p>Loading…</p></div>
+  <div><strong>Field Glass</strong><p>Loading…</p><button id="report-error" data-report hidden>Report a problem</button></div>
 </div>
 <section id="splash" hidden>
   <canvas id="plan" aria-hidden="true"></canvas>
@@ -733,6 +769,7 @@
   <div class="wrap">
     <header class="label">
       <img src="favicon.svg" alt=""><h1>Field Glass</h1>
+      <button data-report aria-label="Report a problem" title="Report a problem">Report</button>
       <button id="ded-open" type="button" aria-haspopup="dialog">Dedication</button>
       <a id="credits-link" href="credits/">Credits</a>
       <button class="speaker" aria-label="Mute" aria-keyshortcuts="M"></button>
@@ -750,6 +787,7 @@
 <canvas id="map"></canvas>
 <span id="fps" hidden></span>
 
+<button id="report-open" data-report aria-label="Report a problem" title="Report a problem">Report</button>
 <section id="top" class="panel open" aria-label="The battle">
   <div class="top-head">
     <div><div id="kicker"></div><h1 id="title">Loading…</h1></div>

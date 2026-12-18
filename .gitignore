@@ -11,3 +11,5 @@ __pycache__/
 battles/*/audio-src/
 # Measurements tools/narration-audit.mjs keeps between runs
 .cache/
+
+.dev.vars
