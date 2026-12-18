@@ -181,6 +181,15 @@ function stretches(b, start, end, speed) {
   return parts;
 }
 
+// At high rates one frame can span several sound cues. Show each distinct
+// cue time once. The next frame still samples the original elapsed time.
+export function soundFrame(ev, previous, target, heard) {
+  for (const cue of ev.cues ?? []) {
+    if (cue.take && cue.t != null && previous < cue.t && cue.t < target && !heard.has(cue)) return cue.t;
+  }
+  return target;
+}
+
 // Build once per chapter. Each point pairs a second of the recording with a battle time.
 // The player, runtimes and audits sample the same curve. A joined line needs no intervening beat.
 export function chapterClock(b, i, line, start = i ? b.events[i].t : b.startT) {
