@@ -1,0 +1,1997 @@
+{
+ "id": "long-island",
+ "name": "Battle of Long Island",
+ "date": "1776-08-26",
+ "dateText": "26–27 August 1776",
+ "place": "Brooklyn, New York",
+ "origin": {
+  "lat": 40.662,
+  "lon": -73.96
+ },
+ "extent": 14000,
+ "start": "1776-08-26 20:00",
+ "end": "1776-08-27 14:00",
+ "sunrise": "05:22",
+ "sunset": "18:39",
+ "speed": 120,
+ "lapse": 1800,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 5,
+ "trees": {
+  "density": 0.00016,
+  "clear": [
+   [
+    [
+     -7000,
+     -7000
+    ],
+    [
+     7000,
+     -7000
+    ],
+    [
+     7000,
+     750
+    ],
+    [
+     5390,
+     1430
+    ],
+    [
+     3570,
+     790
+    ],
+    [
+     1600,
+     220
+    ],
+    [
+     390,
+     -230
+    ],
+    [
+     -1050,
+     -450
+    ],
+    [
+     -2510,
+     -940
+    ],
+    [
+     -4100,
+     -1550
+    ],
+    [
+     -7000,
+     -2100
+    ]
+   ],
+   [
+    [
+     -7000,
+     7000
+    ],
+    [
+     7000,
+     7000
+    ],
+    [
+     7000,
+     3500
+    ],
+    [
+     4750,
+     2540
+    ],
+    [
+     2610,
+     1660
+    ],
+    [
+     1300,
+     1360
+    ],
+    [
+     120,
+     1080
+    ],
+    [
+     -1170,
+     1520
+    ],
+    [
+     -1880,
+     900
+    ],
+    [
+     -2610,
+     280
+    ],
+    [
+     -3470,
+     -80
+    ],
+    [
+     -7000,
+     -1200
+    ]
+   ]
+  ]
+ },
+ "fields": [
+  [
+   [
+    -2940,
+    375
+   ],
+   [
+    -2460,
+    260
+   ],
+   [
+    -2200,
+    620
+   ],
+   [
+    -2610,
+    770
+   ]
+  ],
+  [
+   [
+    -2520,
+    960
+   ],
+   [
+    -2200,
+    820
+   ],
+   [
+    -1980,
+    1170
+   ],
+   [
+    -2360,
+    1260
+   ]
+  ],
+  [
+   [
+    -3420,
+    -450
+   ],
+   [
+    -3140,
+    -200
+   ],
+   [
+    -2980,
+    -280
+   ],
+   [
+    -3220,
+    -740
+   ]
+  ],
+  [
+   [
+    -1020,
+    -1080
+   ],
+   [
+    -230,
+    -1320
+   ],
+   [
+    -50,
+    -900
+   ],
+   [
+    -740,
+    -710
+   ]
+  ],
+  [
+   [
+    510,
+    1540
+   ],
+   [
+    1080,
+    1450
+   ],
+   [
+    1270,
+    1840
+   ],
+   [
+    810,
+    1950
+   ]
+  ]
+ ],
+ "sides": {
+  "american": {
+   "name": "Americans (Putnam)",
+   "color": "#1f55c4",
+   "light": "#4a83e6",
+   "dark": "#122c66"
+  },
+  "british": {
+   "name": "British and Hessians (Howe)",
+   "color": "#c02a1f",
+   "light": "#e2584a",
+   "dark": "#5e1510"
+  }
+ },
+ "features": [
+  {
+   "type": "water",
+   "poly": [
+    [
+     -7000,
+     5300
+    ],
+    [
+     -6300,
+     5100
+    ],
+    [
+     -6160,
+     5850
+    ],
+    [
+     -5900,
+     6470
+    ],
+    [
+     -6080,
+     7000
+    ],
+    [
+     -4300,
+     7000
+    ],
+    [
+     -4800,
+     6050
+    ],
+    [
+     -4950,
+     5480
+    ],
+    [
+     -5520,
+     2610
+    ],
+    [
+     -5350,
+     3040
+    ],
+    [
+     -5020,
+     3390
+    ],
+    [
+     -4730,
+     3340
+    ],
+    [
+     -4430,
+     3090
+    ],
+    [
+     -4850,
+     2800
+    ],
+    [
+     -5380,
+     2550
+    ],
+    [
+     -5520,
+     2610
+    ],
+    [
+     -4950,
+     5480
+    ],
+    [
+     -4850,
+     4930
+    ],
+    [
+     -4470,
+     4540
+    ],
+    [
+     -4250,
+     4370
+    ],
+    [
+     -3860,
+     4710
+    ],
+    [
+     -3130,
+     5120
+    ],
+    [
+     -2460,
+     5340
+    ],
+    [
+     -1580,
+     5400
+    ],
+    [
+     -1300,
+     5940
+    ],
+    [
+     -1170,
+     6670
+    ],
+    [
+     -1040,
+     7000
+    ],
+    [
+     -130,
+     7000
+    ],
+    [
+     -400,
+     6270
+    ],
+    [
+     -620,
+     5750
+    ],
+    [
+     -790,
+     4980
+    ],
+    [
+     -1170,
+     4470
+    ],
+    [
+     -1580,
+     4350
+    ],
+    [
+     -1490,
+     4750
+    ],
+    [
+     -2010,
+     4930
+    ],
+    [
+     -2820,
+     4800
+    ],
+    [
+     -3170,
+     4380
+    ],
+    [
+     -3210,
+     4120
+    ],
+    [
+     -3450,
+     3620
+    ],
+    [
+     -3560,
+     3100
+    ],
+    [
+     -3960,
+     2720
+    ],
+    [
+     -3890,
+     2330
+    ],
+    [
+     -4270,
+     1990
+    ],
+    [
+     -4640,
+     1630
+    ],
+    [
+     -4190,
+     1390
+    ],
+    [
+     -3820,
+     970
+    ],
+    [
+     -3640,
+     810
+    ],
+    [
+     -3460,
+     730
+    ],
+    [
+     -3380,
+     500
+    ],
+    [
+     -3440,
+     350
+    ],
+    [
+     -3400,
+     210
+    ],
+    [
+     -3720,
+     -30
+    ],
+    [
+     -4150,
+     -310
+    ],
+    [
+     -4530,
+     -760
+    ],
+    [
+     -4900,
+     -960
+    ],
+    [
+     -5420,
+     -1540
+    ],
+    [
+     -5940,
+     -2030
+    ],
+    [
+     -6300,
+     -2780
+    ],
+    [
+     -6500,
+     -3550
+    ],
+    [
+     -6680,
+     -4380
+    ],
+    [
+     -6450,
+     -5160
+    ],
+    [
+     -6210,
+     -5750
+    ],
+    [
+     -5710,
+     -6300
+    ],
+    [
+     -4800,
+     -6750
+    ],
+    [
+     -4010,
+     -7000
+    ],
+    [
+     -7000,
+     -7000
+    ]
+   ]
+  },
+  {
+   "type": "water",
+   "poly": [
+    [
+     7000,
+     -2600
+    ],
+    [
+     6380,
+     -1960
+    ],
+    [
+     6210,
+     -1620
+    ],
+    [
+     6030,
+     -2000
+    ],
+    [
+     6770,
+     -3090
+    ],
+    [
+     6600,
+     -3510
+    ],
+    [
+     6270,
+     -3640
+    ],
+    [
+     5650,
+     -3900
+    ],
+    [
+     5300,
+     -4530
+    ],
+    [
+     4790,
+     -5210
+    ],
+    [
+     4480,
+     -5740
+    ],
+    [
+     4050,
+     -5530
+    ],
+    [
+     3700,
+     -6210
+    ],
+    [
+     2870,
+     -6800
+    ],
+    [
+     2850,
+     -7000
+    ],
+    [
+     7000,
+     -7000
+    ]
+   ]
+  },
+  {
+   "type": "water",
+   "poly": [
+    [
+     -3520,
+     580
+    ],
+    [
+     -3270,
+     670
+    ],
+    [
+     -3250,
+     800
+    ],
+    [
+     -3300,
+     950
+    ],
+    [
+     -3210,
+     1100
+    ],
+    [
+     -3080,
+     1180
+    ],
+    [
+     -3040,
+     1310
+    ],
+    [
+     -2860,
+     1380
+    ],
+    [
+     -2780,
+     1490
+    ],
+    [
+     -2620,
+     1560
+    ],
+    [
+     -2520,
+     1770
+    ],
+    [
+     -2450,
+     1760
+    ],
+    [
+     -2540,
+     1490
+    ],
+    [
+     -2710,
+     1400
+    ],
+    [
+     -2800,
+     1310
+    ],
+    [
+     -2960,
+     1240
+    ],
+    [
+     -2990,
+     1100
+    ],
+    [
+     -3120,
+     1040
+    ],
+    [
+     -3190,
+     940
+    ],
+    [
+     -3150,
+     780
+    ],
+    [
+     -3190,
+     590
+    ],
+    [
+     -3390,
+     450
+    ]
+   ]
+  },
+  {
+   "type": "water",
+   "poly": [
+    [
+     -2780,
+     1410
+    ],
+    [
+     -2490,
+     1370
+    ],
+    [
+     -2260,
+     1440
+    ],
+    [
+     -2300,
+     1570
+    ],
+    [
+     -2460,
+     1620
+    ],
+    [
+     -2580,
+     1550
+    ]
+   ]
+  },
+  {
+   "type": "water",
+   "poly": [
+    [
+     -2540,
+     1890
+    ],
+    [
+     -2310,
+     1870
+    ],
+    [
+     -2100,
+     1960
+    ],
+    [
+     -2230,
+     2110
+    ],
+    [
+     -2410,
+     2030
+    ]
+   ]
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -2520,
+     1770
+    ],
+    [
+     -2500,
+     1817
+    ],
+    [
+     -2470,
+     1950
+    ],
+    [
+     -2420,
+     2190
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -3550,
+     1090
+    ],
+    [
+     -3380,
+     1050
+    ],
+    [
+     -3240,
+     920
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -3170,
+     690
+    ],
+    [
+     -3050,
+     680
+    ],
+    [
+     -2910,
+     550
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -3490,
+     270
+    ],
+    [
+     -3209,
+     0
+    ],
+    [
+     -3140,
+     -90
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     2016,
+     -4217
+    ],
+    [
+     2610,
+     -3600
+    ],
+    [
+     3790,
+     -2810
+    ],
+    [
+     4400,
+     -1850
+    ],
+    [
+     5067,
+     -334
+    ],
+    [
+     4960,
+     490
+    ],
+    [
+     5080,
+     1490
+    ],
+    [
+     4845,
+     2163
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     4845,
+     2163
+    ],
+    [
+     4140,
+     2330
+    ],
+    [
+     3020,
+     2180
+    ],
+    [
+     1820,
+     2280
+    ],
+    [
+     507,
+     2004
+    ],
+    [
+     -510,
+     2470
+    ],
+    [
+     -1230,
+     2840
+    ],
+    [
+     -1860,
+     3350
+    ],
+    [
+     -2951,
+     4589
+    ]
+   ],
+   "name": "Jamaica Road (about here)",
+   "at": [
+    2810,
+    2490
+   ],
+   "rot": 0
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -5151,
+     -2672
+    ],
+    [
+     -4520,
+     -1920
+    ],
+    [
+     -3900,
+     -1320
+    ],
+    [
+     -3629,
+     -810
+    ],
+    [
+     -3209,
+     0
+    ],
+    [
+     -2930,
+     430
+    ],
+    [
+     -2590,
+     870
+    ],
+    [
+     -2069,
+     1219
+    ],
+    [
+     -1910,
+     1950
+    ],
+    [
+     -1810,
+     2640
+    ],
+    [
+     -1860,
+     3350
+    ]
+   ],
+   "name": "Gowanus road (about here)",
+   "at": [
+    -4410,
+    -1510
+   ],
+   "rot": 44
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -578,
+     456
+    ],
+    [
+     -1260,
+     820
+    ],
+    [
+     -2069,
+     1219
+    ],
+    [
+     -2250,
+     1330
+    ],
+    [
+     -2160,
+     1620
+    ],
+    [
+     -2500,
+     1817
+    ],
+    [
+     -2960,
+     2180
+    ],
+    [
+     -2840,
+     2820
+    ],
+    [
+     -2951,
+     4589
+    ]
+   ],
+   "name": "Porte Road (about here)",
+   "at": [
+    -1420,
+    1070
+   ],
+   "rot": -24
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     2016,
+     -4217
+    ],
+    [
+     1090,
+     -3050
+    ],
+    [
+     169,
+     -1447
+    ],
+    [
+     -180,
+     -620
+    ],
+    [
+     -578,
+     456
+    ],
+    [
+     -870,
+     1400
+    ],
+    [
+     -1430,
+     2300
+    ],
+    [
+     -1860,
+     3350
+    ]
+   ],
+   "name": "Flatbush road (about here)",
+   "at": [
+    1060,
+    -2330
+   ],
+   "rot": -55
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     507,
+     2004
+    ],
+    [
+     740,
+     1440
+    ],
+    [
+     844,
+     779
+    ],
+    [
+     1160,
+     -430
+    ],
+    [
+     1090,
+     -3050
+    ]
+   ],
+   "name": "Clove Road (about here)",
+   "at": [
+    1390,
+    -450
+   ],
+   "rot": -76
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -1190,
+     3600
+    ],
+    [
+     -1311,
+     3317
+    ],
+    [
+     -1280,
+     3040
+    ],
+    [
+     -1540,
+     2920
+    ],
+    [
+     -1560,
+     2650
+    ],
+    [
+     -1890,
+     2590
+    ],
+    [
+     -1950,
+     2450
+    ],
+    [
+     -2250,
+     2420
+    ],
+    [
+     -2390,
+     2220
+    ]
+   ],
+   "name": "Brooklyn lines (about here)",
+   "at": [
+    -1810,
+    3170
+   ],
+   "rot": 27
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -730,
+     400
+    ],
+    [
+     -560,
+     340
+    ],
+    [
+     -420,
+     360
+    ]
+   ],
+   "name": "Abatis",
+   "at": [
+    -660,
+    225
+   ],
+   "rot": 0
+  },
+  {
+   "type": "fence",
+   "pts": [
+    [
+     -3150,
+     -205
+    ],
+    [
+     -2920,
+     -315
+    ],
+    [
+     -2740,
+     -410
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "type": "fence",
+   "pts": [
+    [
+     -2340,
+     1020
+    ],
+    [
+     -2420,
+     1170
+    ],
+    [
+     -2300,
+     1240
+    ],
+    [
+     -2220,
+     1090
+    ],
+    [
+     -2340,
+     1020
+    ]
+   ],
+   "name": ""
+  },
+  {
+   "name": "Brooklyn ferry (about here)",
+   "at": [
+    -2811,
+    4419
+   ]
+  },
+  {
+   "name": "Fort Putnam (about here)",
+   "at": [
+    -1111,
+    3517
+   ]
+  },
+  {
+   "name": "Flatlands (about here)",
+   "at": [
+    2296,
+    -3917
+   ]
+  },
+  {
+   "name": "New Lots turn (about here)",
+   "at": [
+    5337,
+    -224
+   ]
+  },
+  {
+   "name": "Howard's Inn (about here)",
+   "at": [
+    5145,
+    2393
+   ]
+  },
+  {
+   "name": "Bedford (about here)",
+   "at": [
+    337,
+    2234
+   ]
+  },
+  {
+   "name": "Bedford Pass (about here)",
+   "at": [
+    974,
+    594
+   ]
+  },
+  {
+   "name": "Flatbush (about here)",
+   "at": [
+    -151,
+    -1567
+   ]
+  },
+  {
+   "name": "Red Lion (about here)",
+   "at": [
+    -3889,
+    -680
+   ]
+  },
+  {
+   "name": "Little bridge (about here)",
+   "at": [
+    -3109,
+    155
+   ]
+  },
+  {
+   "name": "Battle Hill (about here)",
+   "at": [
+    -2265,
+    -381
+   ]
+  },
+  {
+   "name": "Mills (about here)",
+   "at": [
+    -2680,
+    1937
+   ]
+  },
+  {
+   "name": "Gowanus marsh (about here)",
+   "at": [
+    -3480,
+    1141
+   ]
+  },
+  {
+   "name": "Orchard (about here)",
+   "at": [
+    -2429,
+    1009
+   ]
+  },
+  {
+   "name": "Barn (about here)",
+   "at": [
+    -3129,
+    -440
+   ]
+  },
+  {
+   "name": "Battle Pass",
+   "at": [
+    -698,
+    601
+   ]
+  },
+  {
+   "name": "Cortelyou house",
+   "at": [
+    -1919,
+    1274
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "a1",
+   "short": "Hand",
+   "name": "Pennsylvania riflemen",
+   "commander": "Edward Hand",
+   "side": "american",
+   "strength": 288,
+   "type": "riflemen",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -3690,
+     "y": -920,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "short": "Pickets",
+   "name": "Coast post of Atlee, Burd and New York parties, then Flying Camp relief",
+   "commander": "",
+   "side": "american",
+   "strength": 300,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -3500,
+     "y": -700,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "short": "Miles",
+   "name": "Pennsylvania rifle battalion",
+   "commander": "Samuel Miles",
+   "side": "american",
+   "strength": 325,
+   "type": "riflemen",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 2330,
+     "y": 1190,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "short": "Brodhead",
+   "name": "Pennsylvania rifle battalion",
+   "commander": "Daniel Brodhead",
+   "side": "american",
+   "strength": 325,
+   "type": "riflemen",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 1780,
+     "y": 980,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "short": "Wyllys",
+   "name": "Connecticut battalion at Bedford Pass",
+   "commander": "Samuel Wyllys",
+   "side": "american",
+   "strength": 400,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 880,
+     "y": 900,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "short": "Wills",
+   "name": "Chester's Connecticut battalion",
+   "commander": "Solomon Wills",
+   "side": "american",
+   "strength": 400,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 660,
+     "y": 730,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "short": "Cornell",
+   "name": "Hitchcock's battalion",
+   "commander": "Cornell",
+   "side": "american",
+   "strength": 250,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -825,
+     "y": 495,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "short": "Henshaw",
+   "name": "Little's battalion",
+   "commander": "Henshaw",
+   "side": "american",
+   "strength": 285,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -405,
+     "y": 630,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a9",
+   "short": "Johnston",
+   "name": "New Jersey battalion",
+   "commander": "Philip Johnston",
+   "side": "american",
+   "strength": 165,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -340,
+     "y": 430,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "short": "Knowlton",
+   "name": "Rangers, probably at Battle Pass",
+   "commander": "Thomas Knowlton",
+   "side": "american",
+   "strength": 100,
+   "type": "light_infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -955,
+     "y": 300,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "short": "Pass guns",
+   "name": "Two guns at Battle Pass",
+   "commander": "",
+   "side": "american",
+   "strength": 20,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -578,
+     "y": 456,
+     "h": 175,
+     "state": "line"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "a12",
+   "short": "Gist",
+   "name": "Smallwood's Maryland battalion, the wing with Stirling",
+   "commander": "Mordecai Gist",
+   "side": "american",
+   "strength": 300,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2110,
+     "y": 2960,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "short": "Marylanders",
+   "name": "Smallwood's Maryland battalion, the wing that makes for the marsh",
+   "commander": "Mordecai Gist",
+   "side": "american",
+   "strength": 300,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2360,
+     "y": 3060,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a14",
+   "short": "Delaware",
+   "name": "Haslet's Delaware battalion",
+   "commander": "Major MacDonough",
+   "side": "american",
+   "strength": 550,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2590,
+     "y": 3180,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a15",
+   "short": "Atlee",
+   "name": "Pennsylvania musketry with Parsons",
+   "commander": "Samuel Atlee",
+   "side": "american",
+   "strength": 120,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -1970,
+     "y": 2750,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a16",
+   "short": "Clark",
+   "name": "Huntington's Connecticut men with Parsons",
+   "commander": "Lt. Col. Clark",
+   "side": "american",
+   "strength": 210,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2150,
+     "y": 3300,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a17",
+   "short": "Kachlein",
+   "name": "Pennsylvania riflemen",
+   "commander": "Peter Kachlein",
+   "side": "american",
+   "strength": 100,
+   "type": "riflemen",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2390,
+     "y": 3480,
+     "h": 175,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "a18",
+   "short": "Carpenter",
+   "name": "Two guns covering the little bridge",
+   "commander": "Benajah Carpenter",
+   "side": "american",
+   "strength": 20,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2760,
+     "y": 2900,
+     "h": 175,
+     "state": "line"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "a19",
+   "short": "Douglas",
+   "name": "Connecticut levies with Thomas's Maryland company",
+   "commander": "William Douglas",
+   "side": "american",
+   "strength": 550,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -2840,
+     "y": 2700,
+     "h": 175,
+     "state": "hidden"
+    }
+   ]
+  },
+  {
+   "id": "a20",
+   "short": "Covering guns",
+   "name": "Two guns on the far bank of the Gowanus",
+   "commander": "",
+   "side": "american",
+   "strength": 20,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -3140,
+     "y": 2600,
+     "h": 175,
+     "state": "hidden"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "b1",
+   "short": "Clinton",
+   "name": "Light dragoons in the van",
+   "commander": "Henry Clinton",
+   "side": "british",
+   "strength": 200,
+   "type": "cavalry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 2016,
+     "y": -4217,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "short": "Leslie",
+   "name": "Light infantry in Clinton's van",
+   "commander": "Leslie",
+   "side": "british",
+   "strength": 1400,
+   "type": "light_infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 1780,
+     "y": -4390,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "short": "Cornwallis",
+   "name": "Reserve with grenadiers and a party of the 71st. Only part reached the house.",
+   "commander": "Cornwallis",
+   "side": "british",
+   "strength": 2200,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 1530,
+     "y": -4550,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "short": "Robertson",
+   "name": "1st Brigade",
+   "commander": "Robertson",
+   "side": "british",
+   "strength": 1300,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 1350,
+     "y": -4870,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "short": "Pigot",
+   "name": "Percy's column, 2nd Brigade less the 49th",
+   "commander": "Pigot",
+   "side": "british",
+   "strength": 1000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 980,
+     "y": -4970,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "short": "Jones",
+   "name": "Percy's column, 3rd Brigade",
+   "commander": "Jones",
+   "side": "british",
+   "strength": 1000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 780,
+     "y": -5230,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "short": "Smith",
+   "name": "Percy's column, 5th Brigade",
+   "commander": "Smith",
+   "side": "british",
+   "strength": 1000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 540,
+     "y": -5440,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b8",
+   "short": "Guards",
+   "name": "Percy's column, Guards",
+   "commander": "Mathews",
+   "side": "british",
+   "strength": 1000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 310,
+     "y": -5660,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "short": "Rear guard",
+   "name": "49th and baggage guard",
+   "commander": "Howe",
+   "side": "british",
+   "strength": 620,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -140,
+     "y": -5900,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "short": "Advance guns",
+   "name": "Artillery with the advance",
+   "commander": "Cleveland",
+   "side": "british",
+   "strength": 140,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 1500,
+     "y": -5140,
+     "h": 28,
+     "state": "line"
+    }
+   ],
+   "guns": 14
+  },
+  {
+   "id": "b11",
+   "short": "Main guns",
+   "name": "Artillery with the main body",
+   "commander": "Cleveland",
+   "side": "british",
+   "strength": 100,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 260,
+     "y": -5980,
+     "h": 28,
+     "state": "line"
+    }
+   ],
+   "guns": 10
+  },
+  {
+   "id": "b12",
+   "short": "Rear guns",
+   "name": "Artillery with the rear guard",
+   "commander": "Cleveland",
+   "side": "british",
+   "strength": 40,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -400,
+     "y": -6110,
+     "h": 28,
+     "state": "line"
+    }
+   ],
+   "guns": 4
+  },
+  {
+   "id": "b13",
+   "short": "Grant",
+   "name": "4th Brigade and loyalists",
+   "commander": "James Grant",
+   "side": "british",
+   "strength": 3000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -5151,
+     "y": -2672,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "short": "Agnew",
+   "name": "6th Brigade",
+   "commander": "Agnew",
+   "side": "british",
+   "strength": 2980,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -5330,
+     "y": -2990,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "short": "Highlanders",
+   "name": "42nd Highlanders",
+   "commander": "",
+   "side": "british",
+   "strength": 1000,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -5670,
+     "y": -3270,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "short": "Grant's guns",
+   "name": "Forward artillery, a howitzer and one other piece",
+   "commander": "",
+   "side": "british",
+   "strength": 20,
+   "type": "artillery",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -5380,
+     "y": -3430,
+     "h": 28,
+     "state": "line"
+    }
+   ],
+   "guns": 2
+  },
+  {
+   "id": "b17",
+   "short": "Donop",
+   "name": "Hessian grenadiers and jägers",
+   "commander": "Donop",
+   "side": "british",
+   "strength": 1000,
+   "type": "light_infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 70,
+     "y": -1210,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b18",
+   "short": "Stirn",
+   "name": "Hessian brigade under de Heister",
+   "commander": "Stirn",
+   "side": "british",
+   "strength": 1500,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": 370,
+     "y": -1560,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "short": "Mirbach",
+   "name": "Hessian brigade under de Heister",
+   "commander": "Mirbach",
+   "side": "british",
+   "strength": 1500,
+   "type": "infantry",
+   "keys": [
+    {
+     "t": "1776-08-26 20:00",
+     "x": -170,
+     "y": -1740,
+     "h": 28,
+     "state": "line"
+    }
+   ]
+  }
+ ],
+ "events": []
+}
