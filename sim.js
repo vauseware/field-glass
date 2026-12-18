@@ -1084,6 +1084,23 @@ export function validate(b, terrain) {
   return p;
 }
 
+// A short leader can carry a crowded sign into open paper (ADR-0056).
+// Try the same offset first so the sign travels with its unit.
+const SHORT_LEAD = 35;
+// Prefer either horizontal before placing a sign in the row above or below.
+const nearSigns = [[35,0], [-35,0], [25,-25], [-25,-25], [25,25], [-25,25], [0,-35], [0,35]];
+const expandedSigns = nearSigns.concat([50, 66].flatMap(r => Array.from({ length: 16 }, (_, i) =>
+  [Math.round(r * Math.cos(i * Math.PI / 8)), Math.round(r * Math.sin(i * Math.PI / 8))])));
+
+export function signOffset(x, y, fits, previous, expand) {
+  function clear([dx, dy]) {
+    return fits(x + dx, y + dy, 32, 26) && fits(x + dx * .55, y + dy * .55, 3, 3);
+  }
+  // In play leave long leaders to the group under the pointer.
+  if (previous && (expand || Math.round(Math.hypot(...previous)) <= SHORT_LEAD) && clear(previous)) return previous;
+  return (expand ? expandedSigns : nearSigns).find(clear) ?? null;
+}
+
 // ---------- the unit card's place (ADR-0041) ----------
 
 // The ring round a unit's body on screen: a circle on the body's middle, wide enough to take in its corners. `s` is the

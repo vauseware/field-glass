@@ -1,5 +1,5 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
-import { eventAt, unitAt } from '../sim.js';
+import { eventAt, signOffset, unitAt } from '../sim.js';
 import { moored, shipPose, drawShip, landings } from './naval.js';
 import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
@@ -85,8 +85,8 @@ export function narrationRing(g, art, x, y, age = 0, opacity = 1, size = 0) {
   g.restore();
 }
 
-// Keep each unit at its recorded point. If signs crowd, show a dot there
-// and give the name to the first formation that fits. Zoom separates them.
+// The track, dot and selection ring always use the recorded point.
+// Only the printed sign and its name can move out on a leader.
 export function plot(g, V, r, selected, event, seconds) {
   const { B, sheet, t, sx, sy, z, safe: s } = V;
   const left = s.l, right = s.r, bottom = s.b;
@@ -98,7 +98,7 @@ export function plot(g, V, r, selected, event, seconds) {
   art.details(g, V);
   landings(g,V,stamp);
   const fly = flights(g, V, stamp);
-  const boxes = [], signs = [], names = [];
+  const boxes = [], signs = [], names = [], crowded = [], dots = [];
   const fits = (x, y, w, h) => x - w / 2 > l + 2 && x + w / 2 < edge - 2 && y - h / 2 > 13 && y + h / 2 < bottom - 13 &&
     !boxes.some(q => Math.abs(x - q.x) * 2 < w + q.w && Math.abs(y - q.y) * 2 < h + q.h);
   const reserve = (x, y, w, h) => boxes.push({ x, y, w, h });
@@ -122,6 +122,8 @@ export function plot(g, V, r, selected, event, seconds) {
   }
   for (const u of B.units) {
     u.tag = null;
+    const previous = u.callout?.offset;
+    u.callout = null;
     if (!u.pose) continue;
     const p = u.pose, x = sx(p.x), y = sy(p.y), color = B.sides[u.side].color;
     const vessel = sheet.vessels.get(u), kind = vessel?.kind;
@@ -134,25 +136,29 @@ export function plot(g, V, r, selected, event, seconds) {
     } else u.screen = { x, y: y - 5, a: 0, w: 22, h: 11 };
     if (x < left || x > right || y < 0 || y > bottom) continue;
     const called = ev?.cues?.some(c => c.unit === u.id);
-    signs.push({ u, x, y, color, kind, size, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
+    signs.push({ u, x, y, color, previous, kind, size, rank: u === selected || point?.id === u.id ? 4 : called ? 3 : p.moving || p.fire ? 2 : p.state === 'surrender' ? 0 : 1 });
   }
   moored(g,V);
   signs.sort((a, b) => b.rank - a.rank);
-  function drawSign({ u, x, y, color, kind, size }) {
+  function drawSign({ u, x, y, color, compact, kind, size }) {
     if (kind) return drawShip(g,V,stamp,u,x,y,color,size,kind);
     const p = u.pose;
     const sign = stamp(sheet, color + u.type + p.state, () => [32, 28, ctx => art.mark(ctx, 0, 0, color, u.type, p.state)]);
-    print(g, sign, x, y);
+    if (compact) g.drawImage(sign.image, Math.round(x)-12, Math.round(y)-10, 24, 20);
+    else print(g, sign, x, y);
     if (p.moving) {
       const a = p.h * Math.PI / 180;
       g.save(); g.translate(x, y); g.rotate(a);
-      stroke(g, [[-4, -14], [0, -19], [4, -14]], color, 2.3);
+      if (compact) g.scale(.74,.74);
+      const arrow = [[-4, -14], [0, -19], [4, -14]];
+      stroke(g, arrow, art.halo, 5);
+      stroke(g, arrow, color, 2.3);
       g.restore();
     }
   }
   let spoken;
   for (const m of signs) {
-    const { u, x, y, color } = m, p = u.pose;
+    const { u, x, y } = m, p = u.pose;
     if (point?.id === u.id) {
       const width = Math.max(58,m.size+20);
       reserve(x, y, width, width);
@@ -162,34 +168,81 @@ export function plot(g, V, r, selected, event, seconds) {
     if (m.kind) {
       const a = u.screen.a, w = Math.abs(Math.sin(a)), h = Math.abs(Math.cos(a));
       reserve(x,y,m.size*(w+.3*h)+4,m.size*(h+.3*w)+8);
-      names.push(m); drawSign(m); continue;
+      names.push(m); continue;
     }
     if (!fits(x, y, 26, 19) && m.rank < 4) {
-      g.fillStyle = p.state === 'surrender' ? '#6b675c' : color; g.beginPath(); g.arc(x, y, 3.2, 0, 2 * Math.PI); g.fill();
-      u.screen = { x, y, w: 6, h: 2, a: 0 };
+      crowded.push(m);
       continue;
     }
     reserve(x, y, m.rank === 4 ? 47 : 28, m.rank === 4 ? 40 : p.moving ? 30 : 22);
     names.push(m);
-    drawSign(m);
+  }
+  // Finish the full signs before fitting smaller ones. A leader must
+  // never take the last space where a sign fits at its own position.
+  for (const m of crowded) {
+    const { u, x, y } = m;
+    if (fits(x, y, 16, 12)) {
+      reserve(x, y, 21, 16);
+      m.compact = true;
+      u.screen = { x, y: y - 3, w: 18, h: 7, a: 0 };
+      names.push(m);
+    } else {
+      u.screen = { x, y: y - .5, w: 8, h: 2, a: 0 };
+      dots.push(m);
+    }
+  }
+  for (const { x, y } of dots) reserve(x, y, 11, 11);
+  for (const { u, x, y, color, previous } of dots) {
+    const expand = V.paused || (V.mouse && Math.hypot(V.mouse[0]-x, V.mouse[1]-y) < 94);
+    const ink = u.pose.state === 'surrender' ? '#77756a' : color;
+    // In a tight group, keep room for names until the reader inspects it.
+    const busy = !expand && dots.some(q => q.u.callout && Math.abs(q.x-x) < 54 && Math.abs(q.y-y) < 54);
+    const inside = x > l && x < edge && y > 12 && y < bottom - 12;
+    const offset = inside && !busy && signOffset(x, y, fits, previous, expand);
+    if (offset) {
+      const X = x + offset[0], Y = y + offset[1];
+      u.callout = { x: X, y: Y, offset };
+      reserve(X, Y, 32, 26);
+      reserve(x + offset[0] * .55, y + offset[1] * .55, 5, 5);
+      names.push({ u, x: X, y: Y, color });
+      stroke(g, [[x,y],[X,Y]], art.halo, 4);
+      stroke(g, [[x,y],[X,Y]], ink, 1.6);
+    }
+  }
+  for (const m of names) if (m.rank !== 4) drawSign(m);
+  for (const { u, x, y, color } of dots) {
+    g.beginPath(); g.arc(x, y, u.callout ? 3 : 4.5, 0, 2 * Math.PI);
+    g.strokeStyle = art.halo; g.lineWidth = 3; g.stroke();
+    g.fillStyle = u.pose.state === 'surrender' ? '#77756a' : color; g.fill();
   }
   if (selected?.pose) {
+    const mark = names.find(m => m.u === selected);
+    if (mark) drawSign(mark);
     const p = selected.pose;
     g.beginPath(); g.arc(sx(p.x), sy(p.y), Math.max(22,selected.screen.h/2+6), 0, Math.PI * 2);
     g.strokeStyle = art.halo; g.lineWidth = 5; g.stroke(); g.strokeStyle = art.ink; g.lineWidth = 2; g.stroke();
   }
-  function nameUnit(m) {
+  function nameUnit(m, extend = false) {
     const { u, x, y, color, rank } = m, lit = m === spoken;
     const label = lettering(sheet, u.short, art.type, u.pose.state === 'surrender' ? art.ink : color);
-    const w = label.w, h = 18;
+    const w = label.w, h = 20;
     const gap = m.size ? m.size*.55 + 7 : 0;
     const d = w / 2 + (gap || (lit ? 31 : rank === 4 ? 26 : u.pose.moving ? 21 : 16));
     const dyName = gap ? gap+10 : lit ? 40 : rank === 4 ? 32 : 28;
-    const positions = [[d, 0], [-d, 0], [0, -dyName], [0, dyName]];
-    if (lit) positions.push([d, -12], [d, 12], [-d, -12], [-d, 12]);
+    const shift = rank === 4 ? 12 : 19;
+    const positions = extend ? [[d+16,-32], [-d-16,-32], [d+16,32], [-d-16,32]] :
+      [[d,0], [-d,0], [0,-dyName], [0,dyName], [d,-shift], [d,shift], [-d,-shift], [-d,shift]];
     for (const [dx, dy] of positions) {
       const X = x + dx, Y = y + dy;
       if (!fits(X, Y, w, h)) continue;
+      if (extend) {
+        const end = X - Math.sign(dx) * w / 2;
+        if (!fits((end+x)/2, y+dy/2, 3, 3)) continue;
+        const path = [[x+Math.sign(dx)*12, y+Math.sign(dy)*11], [end,Y]];
+        stroke(g, path, art.halo, 3.5);
+        stroke(g, path, color, 1.4);
+        reserve((end+x)/2, y+dy/2, 6, 6);
+      }
       print(g, label, X, Y);
       reserve(X, Y, w, h);
       u.tag = [X - w / 2, Y - h / 2, X + w / 2, Y + h / 2]; break;
@@ -212,6 +265,12 @@ export function plot(g, V, r, selected, event, seconds) {
       print(g, label, X, Y); reserve(X, Y, label.w, 18); break;
     }
   }
+  for (const m of names) nameUnit(m);
+  // A last short line to a name in open country, never a second line
+  // off a sign that already has a leader.
+  if (signs.length < 27) {
+    for (const m of names) if (!m.kind && !m.u.tag && !m.u.callout && m.rank !== 4) nameUnit(m, true);
+  }
   for (const f of B.features) {
     if (!f.name || !f.at || t < f.from || t >= f.until || f.type === 'airstrike' || f.type === 'gunfire') continue;
     const x = sx(f.at[0]), y = sy(f.at[1]);
@@ -232,7 +291,6 @@ export function plot(g, V, r, selected, event, seconds) {
       reserve(X, y + dy, w, 19); print(g, label, X, y + dy); break;
     }
   }
-  for (const m of names) nameUnit(m);
   fly?.();
   // Marginal rules and a scale that stays true through a manual zoom.
   g.restore();
