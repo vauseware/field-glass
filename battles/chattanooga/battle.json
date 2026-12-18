@@ -1,0 +1,1125 @@
+{
+ "id": "chattanooga",
+ "name": "Battle of Chattanooga",
+ "date": "1863-11-25",
+ "dateText": "25 November 1863",
+ "place": "Missionary Ridge, Tennessee",
+ "origin": {
+  "lat": 35.03,
+  "lon": -85.265
+ },
+ "extent": 5600,
+ "start": "13:00",
+ "end": "17:15",
+ "sunrise": "06:44",
+ "sunset": "16:51",
+ "speed": 30,
+ "lapse": 150,
+ "menPerDot": 20,
+ "terrainExaggeration": 2,
+ "contourInterval": 10,
+ "fields": [
+  [
+   [
+    -235,
+    1030
+   ],
+   [
+    -323,
+    585
+   ],
+   [
+    -410,
+    470
+   ],
+   [
+    -435,
+    120
+   ],
+   [
+    -549,
+    -60
+   ],
+   [
+    -766,
+    -490
+   ],
+   [
+    -806,
+    -764
+   ],
+   [
+    -948,
+    -942
+   ],
+   [
+    -1004,
+    -1182
+   ],
+   [
+    -1180,
+    -1410
+   ],
+   [
+    -1140,
+    -1570
+   ],
+   [
+    -550,
+    -1600
+   ],
+   [
+    -461,
+    -1383
+   ],
+   [
+    -249,
+    -1186
+   ],
+   [
+    -126,
+    -1055
+   ],
+   [
+    -77,
+    -920
+   ],
+   [
+    -44,
+    -796
+   ],
+   [
+    12,
+    -600
+   ],
+   [
+    154,
+    -410
+   ],
+   [
+    216,
+    -275
+   ],
+   [
+    285,
+    -45
+   ],
+   [
+    309,
+    176
+   ],
+   [
+    385,
+    380
+   ],
+   [
+    505,
+    653
+   ],
+   [
+    567,
+    863
+   ],
+   [
+    640,
+    1100
+   ],
+   [
+    630,
+    1289
+   ]
+  ]
+ ],
+ "trees": {
+  "density": 0.0005,
+  "clear": [
+   [
+    [
+     -235,
+     1030
+    ],
+    [
+     -323,
+     585
+    ],
+    [
+     -410,
+     470
+    ],
+    [
+     -435,
+     120
+    ],
+    [
+     -549,
+     -60
+    ],
+    [
+     -766,
+     -490
+    ],
+    [
+     -806,
+     -764
+    ],
+    [
+     -948,
+     -942
+    ],
+    [
+     -1004,
+     -1182
+    ],
+    [
+     -1180,
+     -1410
+    ],
+    [
+     -1140,
+     -1570
+    ],
+    [
+     -550,
+     -1600
+    ],
+    [
+     -461,
+     -1383
+    ],
+    [
+     -249,
+     -1186
+    ],
+    [
+     -126,
+     -1055
+    ],
+    [
+     -77,
+     -920
+    ],
+    [
+     -44,
+     -796
+    ],
+    [
+     12,
+     -600
+    ],
+    [
+     154,
+     -410
+    ],
+    [
+     216,
+     -275
+    ],
+    [
+     285,
+     -45
+    ],
+    [
+     309,
+     176
+    ],
+    [
+     385,
+     380
+    ],
+    [
+     505,
+     653
+    ],
+    [
+     567,
+     863
+    ],
+    [
+     640,
+     1100
+    ],
+    [
+     630,
+     1289
+    ]
+   ],
+   [
+    [
+     -883,
+     939
+    ],
+    [
+     -693,
+     939
+    ],
+    [
+     -693,
+     1199
+    ],
+    [
+     -883,
+     1199
+    ]
+   ],
+   [
+    [
+     101,
+     -1271
+    ],
+    [
+     241,
+     -1271
+    ],
+    [
+     241,
+     -1101
+    ],
+    [
+     101,
+     -1101
+    ]
+   ]
+  ]
+ },
+ "sides": {
+  "union": {
+   "name": "Union (Thomas, Granger)",
+   "color": "#2c4f96",
+   "light": "#6f8fca",
+   "dark": "#16294f"
+  },
+  "confederate": {
+   "name": "Confederate (Bragg)",
+   "color": "#b23a2e",
+   "light": "#d77a6c",
+   "dark": "#5c1a14"
+  }
+ },
+ "features": [
+  {
+   "type": "creek",
+   "pts": [
+    [
+     -310,
+     1560
+    ],
+    [
+     -235,
+     1030
+    ],
+    [
+     -323,
+     585
+    ],
+    [
+     -410,
+     470
+    ],
+    [
+     -435,
+     120
+    ],
+    [
+     -549,
+     -60
+    ],
+    [
+     -766,
+     -490
+    ],
+    [
+     -806,
+     -764
+    ],
+    [
+     -948,
+     -942
+    ],
+    [
+     -1004,
+     -1182
+    ],
+    [
+     -1180,
+     -1410
+    ],
+    [
+     -1140,
+     -1570
+    ],
+    [
+     -1280,
+     -1830
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1780,
+     -1520
+    ],
+    [
+     -1210,
+     -1450
+    ],
+    [
+     -795,
+     -1390
+    ],
+    [
+     -410,
+     -1440
+    ],
+    [
+     5,
+     -1370
+    ],
+    [
+     373,
+     -1270
+    ],
+    [
+     662,
+     -1130
+    ],
+    [
+     900,
+     -1100
+    ],
+    [
+     1260,
+     -1130
+    ],
+    [
+     1550,
+     -1060
+    ],
+    [
+     1900,
+     -905
+    ],
+    [
+     2240,
+     -850
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1510,
+     -695
+    ],
+    [
+     -820,
+     -603
+    ],
+    [
+     -310,
+     -565
+    ],
+    [
+     90,
+     -625
+    ],
+    [
+     435,
+     -570
+    ],
+    [
+     835,
+     -430
+    ]
+   ]
+  },
+  {
+   "type": "road",
+   "pts": [
+    [
+     -1130,
+     675
+    ],
+    [
+     -430,
+     610
+    ],
+    [
+     194,
+     710
+    ],
+    [
+     630,
+     636
+    ],
+    [
+     940,
+     630
+    ],
+    [
+     1250,
+     730
+    ],
+    [
+     1730,
+     735
+    ],
+    [
+     2250,
+     940
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     1040,
+     1730
+    ],
+    [
+     1050,
+     1289
+    ],
+    [
+     1060,
+     1100
+    ],
+    [
+     987,
+     863
+    ],
+    [
+     925,
+     653
+    ],
+    [
+     805,
+     380
+    ],
+    [
+     729,
+     176
+    ],
+    [
+     705,
+     -45
+    ],
+    [
+     636,
+     -275
+    ],
+    [
+     574,
+     -410
+    ],
+    [
+     432,
+     -600
+    ],
+    [
+     376,
+     -796
+    ],
+    [
+     343,
+     -920
+    ],
+    [
+     294,
+     -1055
+    ],
+    [
+     171,
+     -1186
+    ],
+    [
+     -41,
+     -1383
+    ],
+    [
+     -130,
+     -1600
+    ],
+    [
+     -202,
+     -1840
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     620,
+     1730
+    ],
+    [
+     630,
+     1289
+    ],
+    [
+     640,
+     1100
+    ],
+    [
+     567,
+     863
+    ],
+    [
+     505,
+     653
+    ],
+    [
+     385,
+     380
+    ],
+    [
+     309,
+     176
+    ],
+    [
+     285,
+     -45
+    ],
+    [
+     216,
+     -275
+    ],
+    [
+     154,
+     -410
+    ],
+    [
+     12,
+     -600
+    ],
+    [
+     -44,
+     -796
+    ],
+    [
+     -77,
+     -920
+    ],
+    [
+     -126,
+     -1055
+    ],
+    [
+     -249,
+     -1186
+    ],
+    [
+     -461,
+     -1383
+    ],
+    [
+     -550,
+     -1600
+    ],
+    [
+     -622,
+     -1840
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     90,
+     -1000
+    ],
+    [
+     -25,
+     -1140
+    ],
+    [
+     -182,
+     -1350
+    ],
+    [
+     -260,
+     -1560
+    ]
+   ]
+  },
+  {
+   "type": "works",
+   "pts": [
+    [
+     -733,
+     1165
+    ],
+    [
+     -683,
+     1079
+    ],
+    [
+     -728,
+     961
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     -806,
+     1026
+    ],
+    [
+     -770,
+     1026
+    ],
+    [
+     -770,
+     1112
+    ],
+    [
+     -806,
+     1112
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     1032,
+     1171
+    ],
+    [
+     1068,
+     1171
+    ],
+    [
+     1068,
+     1257
+    ],
+    [
+     1032,
+     1257
+    ]
+   ]
+  },
+  {
+   "type": "battery",
+   "poly": [
+    [
+     123,
+     -1161
+    ],
+    [
+     159,
+     -1161
+    ],
+    [
+     159,
+     -1075
+    ],
+    [
+     123,
+     -1075
+    ]
+   ]
+  },
+  {
+   "type": "camp",
+   "poly": [
+    [
+     153,
+     -1200
+    ],
+    [
+     189,
+     -1200
+    ],
+    [
+     189,
+     -1172
+    ],
+    [
+     153,
+     -1172
+    ]
+   ]
+  },
+  {
+   "name": "Orchard Knob",
+   "at": [
+    -803,
+    1253
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Bragg’s headquarters",
+   "at": [
+    381,
+    -1312
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Missionary Ridge",
+   "at": [
+    1010,
+    420
+   ],
+   "rot": 65
+  },
+  {
+   "name": "Lower rifle pits · about here",
+   "at": [
+    -200,
+    -670
+   ],
+   "rot": 64
+  },
+  {
+   "name": "Moore’s road · about here",
+   "at": [
+    863,
+    -1292
+   ],
+   "rot": 12
+  },
+  {
+   "name": "Bird’s Mill road · about here",
+   "at": [
+    -277,
+    -462
+   ],
+   "rot": 2
+  },
+  {
+   "name": "Shallow Ford road · about here",
+   "at": [
+    1655,
+    622
+   ],
+   "rot": 3
+  },
+  {
+   "name": "Second stand · about here",
+   "at": [
+    1883,
+    -1391
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Baird",
+   "at": [
+    -665,
+    1575
+   ],
+   "rot": 0
+  },
+  {
+   "name": "Johnson",
+   "at": [
+    -1740,
+    -1960
+   ],
+   "rot": 0
+  }
+ ],
+ "units": [
+  {
+   "id": "beatty",
+   "side": "union",
+   "type": "infantry",
+   "name": "Samuel Beatty’s brigade, Wood’s division, IV Corps",
+   "short": "Beatty",
+   "commander": "Samuel Beatty",
+   "strength": 1460,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -654,
+     "y": 926,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "willich",
+   "side": "union",
+   "type": "infantry",
+   "name": "August Willich’s brigade, Wood’s division, IV Corps",
+   "short": "Willich",
+   "commander": "August Willich",
+   "strength": 1870,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -699,
+     "y": 628,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "hazen",
+   "side": "union",
+   "type": "infantry",
+   "name": "William B. Hazen’s brigade, Wood’s division, IV Corps",
+   "short": "Hazen",
+   "commander": "William B. Hazen",
+   "strength": 1870,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -860,
+     "y": 177,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "wagner",
+   "side": "union",
+   "type": "infantry",
+   "name": "George D. Wagner’s brigade, Sheridan’s division, IV Corps",
+   "short": "Wagner",
+   "commander": "George D. Wagner",
+   "strength": 1680,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1202,
+     "y": -736,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "harker_l",
+   "side": "union",
+   "type": "infantry",
+   "name": "Charles G. Harker’s brigade, left wing, Sheridan’s division, IV Corps",
+   "short": "Harker L",
+   "commander": "Charles G. Harker",
+   "strength": 1080,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1352,
+     "y": -1009,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "harker_r",
+   "side": "union",
+   "type": "infantry",
+   "name": "Charles G. Harker’s brigade, right wing, Sheridan’s division, IV Corps",
+   "short": "Harker R",
+   "commander": "Charles G. Harker",
+   "strength": 1080,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1457,
+     "y": -1254,
+     "state": "line",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "sherman",
+   "side": "union",
+   "type": "infantry",
+   "name": "Francis T. Sherman’s brigade, Sheridan’s division, IV Corps",
+   "short": "F. T. Sherman",
+   "commander": "Francis T. Sherman",
+   "strength": 2160,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -1684,
+     "y": -1530,
+     "state": "column",
+     "h": 90
+    }
+   ]
+  },
+  {
+   "id": "deas",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Deas’s brigade, Hindman’s division",
+   "short": "Deas",
+   "commander": "Zach C. Deas",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 1050,
+     "y": 1289,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "mani_f",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Manigault’s brigade, lower works",
+   "short": "Manigault front",
+   "commander": "Arthur M. Manigault",
+   "strength": 470,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 579,
+     "y": 811,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "mani_r",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Manigault’s brigade, crest",
+   "short": "Manigault rear",
+   "commander": "Arthur M. Manigault",
+   "strength": 470,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 987,
+     "y": 863,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "tucker",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Tucker’s brigade, Hindman’s division",
+   "short": "Tucker",
+   "commander": "William F. Tucker",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 775,
+     "y": 253,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "tyler",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Tyler’s brigade, Bate’s division",
+   "short": "Tyler",
+   "commander": "R. C. Tyler",
+   "strength": 910,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 446,
+     "y": -576,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "finley",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Finley’s brigade, crest",
+   "short": "Finley",
+   "commander": "Jesse J. Finley",
+   "strength": 710,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": 256,
+     "y": -1096,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "florida",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Finley’s lower line, 1st Florida Cavalry dismounted, 4th and 7th Florida",
+   "short": "Florida",
+   "commander": "Jesse J. Finley",
+   "strength": 200,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -50,
+     "y": -815,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "reynolds",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Reynolds’s brigade, Buckner’s division",
+   "short": "Reynolds",
+   "commander": "A. W. Reynolds",
+   "strength": 940,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -137,
+     "y": -1041,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  },
+  {
+   "id": "gibson",
+   "side": "confederate",
+   "type": "infantry",
+   "name": "Gibson’s brigade, Stewart’s division",
+   "short": "Gibson",
+   "commander": "Randall Lee Gibson",
+   "strength": 910,
+   "keys": [
+    {
+     "t": "13:00",
+     "x": -41,
+     "y": -1383,
+     "state": "line",
+     "h": 270
+    }
+   ]
+  }
+ ],
+ "events": [],
+ "sources": [],
+ "outcome": {}
+}
