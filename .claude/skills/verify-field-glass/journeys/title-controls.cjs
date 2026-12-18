@@ -57,6 +57,11 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
     `Credits lists ${n[0]} pieces, ${n[1]} sound credits and ${n[2]} battles`);
   const tribute = await p.$$eval('.dedication p', paragraphs);
   ok(tribute.length === 4 && tribute.every((t,i) => t === dedication[i]), 'Credits repeats all four dedication paragraphs');
+  ok(await p.$eval('section[aria-label="Dedication"]', section => {
+    const box = section.getBoundingClientRect(), main = section.closest('main').getBoundingClientRect();
+    return Math.abs(box.left + box.right - main.left - main.right) < 1 &&
+      [...section.children].every(p => getComputedStyle(p).textAlign === 'center') && box.bottom <= innerHeight;
+  }), 'the dedication is centered and fully visible at 1280 × 700');
   await shot('credits');
   await Promise.all([p.waitForNavigation(), p.click('.dedication a')]);
   await p.waitForSelector('#chapter-list .ch.on');

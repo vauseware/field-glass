@@ -18,7 +18,7 @@ Click the speaker beside **Credits** or press **M** to mute the march. The speak
 on the dedication. The browser remembers this setting for music and battle sound across wars and
 reloads. Narration has its own volume in Settings.
 
-**Credits** opens [the full credits page](credits/index.html). The full dedication appears under the byline.
+**Credits** opens [the full credits page](credits/index.html). The full dedication sits in its own centered section under the byline.
 The page lists the people, recordings,
 maps, terrain, type and software behind Field Glass. A GitHub icon in its sidebar links to the source. Expand a battle under **Battle sources** to
 read its references. **All battles** returns to the war you were browsing.
