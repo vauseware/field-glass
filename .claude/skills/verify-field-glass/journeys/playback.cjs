@@ -19,14 +19,23 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let s = await hud(); await shot('1-open');
   const cover = await p.$eval('body', b => b.classList.contains('cover'));
   ok(cover && s.play === 'Play' && s.scrub === s.min, `it opens on the cover, paused at the start (${s.clock}, caption "${s.cap}")`);
-  const blur = () => p.evaluate(() => document.activeElement?.blur()); // Space on a focused button is the button's own click
   await p.mouse.click(720, 600); const op = await p.$eval('#opening', el => !el.hidden && !document.body.classList.contains('cover')); // a click on the cover runs the opening shot
   await p.waitForFunction(() => document.querySelector('#opening').hidden, { timeout: 30000 }); await wait(3000); const a = await hud();
   ok(op && a.play === 'Pause' && a.scrub > s.scrub, `a click on the cover runs the opening shot, then the clock (+${a.scrub - s.scrub} s of battle time)`);
   await p.click('#play'); const b = await hud(); await wait(1500); const c = await hud();
   ok(b.play === 'Play' && c.scrub === b.scrub, `Pause holds the clock at ${c.clock}`);
-  await blur(); await p.keyboard.press('Space'); await wait(1000); const d = await hud(); await p.keyboard.press('Space');
-  ok(d.play === 'Pause' && d.scrub > c.scrub, `Space toggles play (+${d.scrub - c.scrub} s)`);
+  await p.focus('#scrub'); await p.keyboard.press('Space'); await wait(1000); const d = await hud(); await p.keyboard.press('Space');
+  await shot('space');
+  ok(d.play === 'Pause' && (await hud()).play === 'Play' && d.scrub > c.scrub, `Space starts and pauses with scrubber focus (+${d.scrub - c.scrub} s)`);
+  await p.focus('#follow');
+  const checked = () => p.$eval('#follow', el => el.checked);
+  const initial = await checked();
+  await p.keyboard.press('k');
+  const started = (await hud()).play === 'Pause';
+  await p.focus('#keys-label');
+  await p.keyboard.press('K');
+  ok(started && (await hud()).play === 'Play' && (await checked()) === initial && !(await p.$('dialog[open]')),
+    'K plays from Follow and pauses from Keys without changing the switch or opening help');
   await p.$eval('#scrub', el => { el.value = String(+el.min + (+el.max - +el.min) / 2); el.dispatchEvent(new Event('input', { bubbles: true })); });
   await wait(300); const e = await hud(); await shot('2-midway');
   ok(e.scrub > d.scrub && e.cap !== s.cap, `dragging the scrubber halfway seeks and changes the chapter (${e.clock}, "${e.cap}")`);

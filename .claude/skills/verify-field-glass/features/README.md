@@ -16,8 +16,8 @@ This folder is the maintained source for verifying what a Field Glass viewer can
 - Drive through `fg.sh drive` journeys (puppeteer-core in chrome-headless-shell) or `fg.sh shot` links.
 - Use the handles named in each feature file: element ids, `data-war`, `data-id` and `aria-label`, not coordinates.
 - Wait for a state (`waitForFunction` on the hash, `#splash` hidden, `#title` loaded), not a fixed sleep. Use fixed sleeps only to let the clock run.
-- Before Space, blur the focused element. After a click, focus stays on that control: Space then triggers a button's own click, and the app ignores every key aimed at an input or select.
-- An `@time` link opens paused with the drawer open over the left of the map; `,play` opens with it shut. A bare link opens on the cover (`opening-shot.md`) with every panel hidden, so a check that needs the paused open uses the battle's start time. Sources lives in the drawer; All battles and the K and L line sit on the bar for the whole battle.
+- Space plays or pauses on the map and sliders. On a focused button or switch it activates that control.
+- An `@time` link opens paused with the drawer open over the left of the map; `,play` opens with it shut. A bare link opens on the cover (`opening-shot.md`) with every panel hidden, so a check that needs the paused open uses the battle's start time. Sources lives in the drawer; All battles and the ? and L line sit on the bar for the whole battle.
 
 ## Proof and skip reporting
 
@@ -36,7 +36,7 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
 - [What Changed](./updates.md) covers the reload prompt, the chapter after a reload and notes on a return visit.
 - [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow, aircraft, ships, naval gunfire, landings, Legend and Sources.
-- [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the K and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the margin and the clear rect, the caption and its pages, the clock, the Follow switch, the volume sliders, and how much of the map the chrome covers.
+- [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the ? and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the margin and the clear rect, the caption and its pages, the clock, the Follow switch, the volume sliders, and how much of the map the chrome covers.
 - [Opening shot](./opening-shot.md) covers the cover, the whole map, the title and the cut that open a battle from its start, what skips it, and reduced motion.
 - [Chapters](./chapters.md) covers the drawer and its chapter list, its menu of Chapters, Details and Sources, and the Settings panel; the account always shows.
 - [Unit links](./unit-links.md) covers the unit names in the story that open a unit's card and ring it where it stands, the arrow to a unit off screen, by pointer and keyboard, a name off the field, a shared name, and each sheet's dress.
