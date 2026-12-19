@@ -50,11 +50,11 @@ Fences for every role: never edit this skill, `.claude/workflows/`, another batt
 
 ## Research
 
-You get one issue. Read it, then README "Add a battle" and the battle.json field table, `docs/adr/0001-replay-not-simulation.md`, and the newest finished note in `docs/plans/research/` as a model, if one exists.
+You get one issue. Read it, then "Add a battle" and the battle.json field table in `docs/developing.md`, `docs/adr/0001-replay-not-simulation.md`, and the newest finished note in `docs/plans/research/` as a model, if one exists.
 
 1. Plan the reading before you start it. The note's nine sections below are the questions to answer. For each, name the kind of source that should answer it, then read for those answers. Prefer primary accounts, official records, troop-movement maps and park service histories. When two sources disagree, keep both figures, and say which one the note follows and why.
 2. Tag every fact with its source (`[LAT]`, `[OR]`, `[NPS]`), and every placement you derive with `[DERIVED]`, `[CALC]` or `[INF]` and its method. A claim with no tag does not go in the note.
-3. If you cannot tell whether the engine can show something (ships, an airborne drop, a clock that runs over several days), do not guess. Read the README field table and the `make.py` of the newest battle that does it, then say in "Fit for Field Glass" what you found.
+3. If you cannot tell whether the engine can show something (ships, an airborne drop, a clock that runs over several days), do not guess. Read the field table in `docs/developing.md` and the `make.py` of the newest battle that does it, then say in "Fit for Field Glass" what you found.
 4. Write `docs/plans/research/<id>-research.md` (gitignored; never commit it) in the plain style of AGENTS.md "Writing": short sentences, the fact first, its tag beside it. Before you post, reread it and cut each sentence that gives no fact, method or gap. It has these sections:
    1. **Geography.** Proposed `origin` and `extent` with what the frame holds and leaves out; the exact `tools/fetch_terrain.py` command (3DEP in the US, `--copernicus` elsewhere); a table of anchors in lat/lon and local metres with source and error; how the ground has changed (shoreline, fill, woods, roads); the features to draw (roads, creeks, works, trenches, woods, fields, buildings).
    2. **Order of battle.** Every unit at regiment, battalion or brigade size, per side, with commander, strength and type (infantry, cavalry, artillery with guns, armor with vehicles), and variant strengths.
@@ -76,7 +76,7 @@ You get one issue. Read it, then README "Add a battle" and the battle.json field
 
 ## Build
 
-You get one researched issue and a git worktree. Read README in full, `docs/adr/` titles, `battles/monmouth/make.py` (the template: copy its `walk()` marching-pace helper and its closing asserts) and the newest battle's `make.py` for multi-day clocks, ships and water. Read `.claude/skills/verify-field-glass/SKILL.md`.
+You get one researched issue and a git worktree. Read `docs/developing.md` in full, the README's "What the map draws", `docs/adr/` titles, `battles/monmouth/make.py` (the template: copy its `walk()` marching-pace helper and its closing asserts) and the newest battle's `make.py` for multi-day clocks, ships and water. Read `.claude/skills/verify-field-glass/SKILL.md`.
 
 1. In your worktree: `git fetch origin && git checkout -b feat/<id> origin/main`. If you were given no worktree, make one and work there, so the main checkout keeps its branch: `git fetch origin && git worktree add ../field-glass-<id> -b feat/<id> origin/main`. Add `building` to the issue.
 2. `python3 .claude/skills/battle-pipeline/note.py pull <issue> docs/plans/research/<id>-research.md`. The note is the only source of facts. A caption states nothing the note does not give.
@@ -90,7 +90,7 @@ You get one researched issue and a git worktree. Read README in full, `docs/adr/
    The page draws elevation exactly 0 as missing data, so floor dry ground at 0.1 m. Commit ground and order of battle, then movements, then chapters, each a commit whose `make.py` runs on its own.
 
    Write the captions from the note's Story section. A narration script carries only the facts in its caption (docs/specs/narration.md, Period scripts), so a story the captions lack cannot be spoken later. The first caption states the stakes. The person or unit to follow is named in the first chapter, again in the middle, and in the last one or two. The last caption closes on the note's ending. It may give losses, but it does not end on them: the outcome card shows them. Then write each chapter's `narration` as Period scripts says, and read the scripts in order, once, as a listener would.
-6. Add the battle to `battles/index.json` (`id`, `name`, `date`, `war`) and run `npm run check`; it sorts the list by date and writes the running time. Do not touch the README.
+6. Add the battle to `battles/index.json` (`id`, `name`, `date`, `war`) and run `npm run check`; it sorts the list by date and writes the running time. Do not touch the README or `docs/developing.md`.
 7. Verify with `bash .claude/skills/verify-field-glass/fg.sh` only (never interactive browser tools) in a new folder outside the repo: shoot every chapter at 1536x830 (`#<id>@<time>,play,warp`; shoot a quiet chapter paused, since time-lapse runs past it), and the start screen on the battle's war. Run `journeys/playback.cjs <id>` and `journeys/laptop.cjs <id>`. Look at every PNG. Fix units in water, labels on labels and a chapter framed on nothing.
 8. Push. Open the PR with `gh pr create`, ready, titled "<Name>: <what the replay covers>", body: Why, What changed, Scope, Verification, then the contested calls (Contract) with the reason for each, and open gaps. The PR says `Closes #<issue>`. Add desktop shots (no phone, ADR-0012) with `bash ~/bin/pr-shot.sh <pr> <png>...`. Stop the `fg.sh` server.
 

@@ -547,4 +547,4 @@ Dave said on 2026-12-09:
 ## On ship
 
 An ADR records the service, the voices, the fit rule, the pace and the control. The file layout and the
-`narration` field go in the README. This spec is deleted in the same commit.
+`narration` field go in `docs/developing.md`. This spec is deleted in the same commit.
