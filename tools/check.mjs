@@ -3,11 +3,12 @@ import './reports-check.mjs';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
-import { themeFor } from '../themes.js';
+import { themeFor, warOf } from '../themes.js';
+import { troopKit } from '../themes/troops.js';
 import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -429,6 +430,42 @@ gunship.pose = unitAt(gunship,T('08:54'));
 const fired = salvosAt(ceasing,T('08:54'),0,1).filter(r => r.launched);
 gunship.pose = unitAt(gunship,T('08:55'));
 assert.deepEqual(salvosAt(ceasing,T('08:55'),.1,1),fired,'cease fire cancels rounds still in the guns');
+// Land fire follows the clock and the firing keys. It cannot change either formation.
+{
+  const pose = { x:0,y:0,h:90,state:'firing',strength:12,fire:1 };
+  const gun = { id:'field',type:'artillery',side:'blue',pose };
+  const line = { id:'line',type:'infantry',side:'red',pose:{...pose,x:700,h:270} };
+  const horse = { id:'horse',type:'cavalry',side:'blue',pose:{...pose,x:300,h:270} };
+  const b = { units:[gun,line,horse,gunship],features:[],extent:4000 };
+  const plan = () => fieldFire(b,new Map([[gunship,{}]]),false);
+  const f=plan(), first=dischargesAt(f,10,0,1);
+  assert.equal(first.filter(r=>r.u===line).length,5);
+  assert.equal(first.filter(r=>r.u===horse).length,3);
+  assert.ok(first.every(r=>r.u!==gunship),'a naval gun does not fire twice');
+  const shot=first[0];
+  assert.ok(shot.burst && shot.x>550 && shot.x<700 && Math.abs(shot.y)<.001,'range from a facing line on the bearing');
+  assert.deepEqual(dischargesAt(f,10,0,1),first,'pause holds shots and smoke');
+  assert.equal(dischargesAt(plan(),10,0,1,false,{water:0,sample:()=>-1})[0].burst,false,'no burst in water');
+  line.pose={...line.pose,h:90};
+  assert.equal(dischargesAt(plan(),10,0,1)[0].burst,false,'no marked hit without a facing line');
+  gun.pose={...pose,x:150,fire:0};
+  line.pose=null;
+  horse.pose={...pose,state:'rout'};
+  const tail=dischargesAt(f,11,.22,1);
+  assert.ok(tail.includes(shot) && shot.origin.x===0 && tail.every(r=>r.origin),'only fired shots continue after cease fire');
+  assert.equal(dischargesAt(f,12,.32,2).length,0,'a seek clears shells and smoke');
+  gun.pose={...pose,state:'surrender'};
+  assert.equal(dischargesAt(f,13,3,2).length,0);
+  gun.type='armor'; gun.pose=pose;
+  const still=dischargesAt(f,14,7,2,true);
+  assert.ok(still[0].direct && still[0].flight<shot.flight);
+  assert.deepEqual(dischargesAt(f,15,12,2,true),still,'reduced motion holds a still discharge');
+  gun.pose=null;
+  assert.equal(dischargesAt(f,16,13,2,true).length,0,'a still volley leaves no smoke when the unit goes out of sight');
+  gun.pose=pose;
+  assert.equal(dischargesAt(f,17,3,3)[0].start,2.95,'a fresh seek repeats the phase');
+}
+
 landErr(r => { r.features[3].salvo = 1.2; return r; }, 'gunfire Bombardment needs a positive whole number of shells');
 landErr(r => { r.units.find(u => u.id === 'dd1').keys[1].aim = [1700,0]; return r; },
   'dd1@6:20 AM: aim needs a firing key and a point on the map');
@@ -944,6 +981,32 @@ let bad = 0;
   assert.ok(far.lead.len > CARD_LEAD[0], 'hemmed in by units close by, the card steps farther out on a longer leader');
   const l = leader({ x: 0, y: 0, r: 10 }, 30, -5, 50, 10);
   assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
+}
+
+{
+  // The label on a side can cover more than one uniform.
+  function dress(battle,id) {
+    const b=JSON.parse(readFileSync('battles/'+battle+'/battle.json','utf8'));
+    return troopKit(b.units.find(u=>u.id===id),warOf(b),b);
+  }
+  assert.notEqual(dress('cowpens','legioncav').coat,dress('cowpens','ld17').coat);
+  assert.equal(dress('cowpens','washington').mounted,true);
+  assert.equal(dress('chippawa','ld19').hat,'shako');
+  assert.equal(dress('chippawa','sixnations').pattern,'sash');
+  assert.equal(dress('chancellorsville','graham').hat,'kepi');
+  assert.equal(dress('first-marne','g22r').hat,'spike');
+  assert.equal(dress('amiens','g27').hat,'stahl');
+  assert.equal(dress('first-marne','f56').hat,'kepi');
+  assert.equal(dress('amiens','f42a').hat,'adrian');
+  assert.equal(dress('kasserine','buffs').hat,'brodie');
+  assert.equal(dress('kasserine','i26_1').hat,'m1');
+  assert.equal(dress('kasserine','bersag').hat,'plume');
+  assert.equal(dress('arnhem','pol1').pattern,'smock');
+  assert.equal(dress('tarawa','ryan').pattern,'cover');
+  assert.equal(dress('tarawa','j_beak').hat,'star');
+  assert.equal(dress('celles','r').mounted,false,'armoured reconnaissance travels without horses');
+  assert.equal(dress('sidi-bou-zid','tigers'),null);
+  assert.equal(dress('amiens','grgun'),null);
 }
 
 // The briefing (ADR-0045) is confined to this sheet. Each recorded point
