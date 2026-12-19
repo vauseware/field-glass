@@ -60,7 +60,7 @@ Gettysburg and the Somme. The Second World War's map is under the Chapters panel
 <p>
 <img src="docs/screenshots/cowpens.jpg" width="49%" alt="Cowpens on the engraved folio at 7:30 AM, the main line">
 <img src="docs/screenshots/chippawa.jpg" width="49%" alt="Chippawa on the navigator's chart at 5:30 PM, the charge">
-<img src="docs/screenshots/gettysburg.jpg" width="49%" alt="Gettysburg on the relief atlas at 5:02 PM on 2 July, Rose Woods and the Wheatfield">
+<img src="docs/screenshots/gettysburg.jpg" width="49%" alt="Gettysburg on the relief atlas at 5:04 PM on 2 July, Rose Woods and the Wheatfield">
 <img src="docs/screenshots/somme.jpg" width="49%" alt="The Somme on the trench sheet at 07:40 on 1 July, Serre and the copses">
 </p>
 
@@ -152,7 +152,7 @@ and [ADR-0034](docs/adr/0034-click-to-start-cover.md).
 ## The bar and the keys
 
 The bar runs along the foot of the window. From the left it holds **All battles** (a house), a
-K key cap over "keys", an L key cap over "legend", Play, the scrubber, **Settings** (a gear),
+? key cap over "keys", an L key cap over "legend", Play, the scrubber, **Settings** (a gear),
 **Sound** (a speaker) and **Full screen**. A tick above the scrubber marks each chapter, and the
 current chapter's tick is taller. Point at the scrubber to see the nearest chapter's title and
 time in a tip above the bar. A click on the scrubber seeks. A scale of hours, or of days for a
@@ -164,14 +164,15 @@ The keys, as the shortcuts panel lists them from `SHORTCUTS` in `app.js`:
 
 | Key | Does |
 | --- | --- |
-| Space | Play or pause |
+| Space | Play or pause, including on the time and volume sliders. On a focused button or switch, Space activates that control. |
+| K | Play or pause with any replay control focused |
 | ← → | Step back or forward 30 seconds, or a 240th of a long battle |
 | F | Follow the action on or off |
 | P | Show or hide frames per second (FPS) at the top left of the map |
 | M | Sound and music on or off |
 | S | Settings open or closed |
 | L | The Legend |
-| K | The keyboard shortcuts |
+| ? | The keyboard shortcuts |
 | Esc | Close the top panel |
 
 The FPS counter starts hidden. It measures how often the map redraws, even while paused.

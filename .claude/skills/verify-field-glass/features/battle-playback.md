@@ -9,7 +9,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 - `pb-signs` fits compact signs and short leaders in a crowd. Pause or point at a group to see more signs. Click a sign or its dot to open the card at the recorded point.
 - `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.
 - `pb-air` shows the flight over an air attack or drop. The aircraft fly out past the edge. Shadows follow the ground. Gliders land and parachutes drift down. The men gather into their units. Pause holds the picture.
-- `pb-play` starts and pauses the clock with the Play button or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
+- `pb-play` starts and pauses the clock with the Play button, K or Space. Play closes the drawer. Play at the battle's end starts it again from the start. Pause also pauses a narrated line, and Play resumes it.
 - `pb-scrub` seeks with the scrubber; the caption changes to that moment's chapter. A seek reads no line.
 - `pb-step` steps forward and back with the arrow keys: 30 s, or 1/240 of a long battle.
 - `pb-rate` is `.speed output` beside the clock. It reads the rate, ends in `×`, and is not a control.
@@ -21,7 +21,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 - Choose a battle on the start screen.
 - Open a battle link such as `#cowpens@06:40`. A bare `#cowpens` opens on the cover (`opening-shot.md`), and a click there runs the opening and then play.
-- Use the bar at the foot, the bar's and the drawer's buttons, or the keys Space, ←, →, `f`, `c`, `m`, `s`, `l`, `k` and Esc (`SHORTCUTS` in `app.js`).
+- Use the bar at the foot, the bar's and the drawer's buttons, or the keys Space, ←, →, `f`, `c`, `m`, `s`, `l`, `k`, `?` and Esc (`SHORTCUTS` in `app.js`).
 
 ## Driving it with fg.sh
 
@@ -32,7 +32,7 @@ Preconditions:
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/playback.cjs cowpens`. Every line is `PASS`, and `<dir>/playback-cowpens-*.png` show the cover, the midway seek, the Legend and the Sources.
 - **Opens on the cover.** Load `#cowpens`. `body` has the class `cover`, `#play` has `aria-label="Play"`, and `#scrub` is at its `min`.
 - **Play and pause.** Click the map. The cover runs the opening shot (`opening-shot.md`): wait for `#opening` to be hidden, then wait 3 s. The label is `Pause` and `#scrub`'s value has grown. Click again, and the value holds still.
-- **Space.** Blur the focused element, then press Space. Play toggles, and the value grows while playing.
+- **Space.** Focus the scrubber. Space starts the clock and a second press pauses it. K toggles playback even on a focused switch or button.
 - **Scrub.** Set `#scrub` halfway and fire `input`. `#clock` and `#cap-title` change to the chapter at that time.
 - **Arrow keys.** Pause with `#play`, so focus stays on it, then press ArrowRight. `#scrub` moves forward by at least 30 s.
 - **Follow the action.** Run `journeys/map-chapters.cjs`. Check the result and losses in Details, wheel limit, F and chapter jumps, and playback from Worth's Mill into the orchard.
@@ -50,6 +50,6 @@ Preconditions:
 ## Gotchas
 
 - `#clock` shows minutes only, so a few seconds of play may not change it. Compare `#scrub`'s value in seconds.
-- After a click, focus stays on that button. The arrow keys, `f` and `c` still reach the app, but Space clicks the button itself rather than going through the app's key handler. Blur before Space, or a passing check proves the wrong path. Focus in an input (`#scrub`, a slider) swallows every key, so move focus before pressing keys.
+- Space activates a focused button or switch. Arrow keys adjust a focused slider.
 - The canvas animates with requestAnimationFrame, which runs in puppeteer but not under `shot.sh`'s virtual time. Use a `warp` link for still frames (see `screenshot-links.md`).
 - A battle plays at a rate above 1×, so a short wait can cover a minute or more of battle time.
