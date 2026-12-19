@@ -1,7 +1,6 @@
 // A ship's heading belongs to its hull. Each mount trains independently
 // on the point ashore. Dimensions match the deck plans in naval.js.
 import { dischargesAt, salvosAt, shadowDistance } from '../sim.js';
-import { largePiece, muzzleX } from './ordnance.js';
 
 const mounts = { destroyer:[-24,25,-15], monitor:[-15], twin:[-15,21] };
 const turn = 2*Math.PI;
@@ -160,14 +159,48 @@ export function gunfire(g,V,stamp) {
   };
 }
 
+// Where the recorded bearing meets the edge of a full sign, a compact
+// sign or a dot. Only the firing bar follows a sign out on a leader.
+function firingEdge(u,angle) {
+  const w=u.screen.w;
+  if (w===8) return 4;
+  return (w===18 ? .74 : 1)/Math.max(Math.abs(Math.cos(angle))/13,Math.abs(Math.sin(angle))/8);
+}
+
+// Light the existing bar on discharge. A slower pulse keeps firing
+// readable between shots. A still frame holds the centre bright.
+function firingBars(g,V,cloud,now,still) {
+  g.save();
+  g.lineCap='round';
+  for (const [u,due] of V.sheet.field.next) {
+    const dot=u.screen.w===8 && !u.callout;
+    const k=u.screen.w===18 ? .74 : 1;
+    const x=u.callout?.x ?? V.sx(u.pose.x);
+    const y=u.callout?.y ?? V.sy(u.pose.y);
+    if (x<V.safe.l-16 || x>V.safe.r+16 || y<0 || y>V.safe.b) continue;
+    const age=now-(due.last ?? now);
+    const pulse=still ? 1 : Math.pow(.5+.5*Math.cos(age*4.8),4);
+    const base=y+(dot ? 4 : 11*k);
+    const width=dot ? 2 : (4+5*pulse)*k;
+    g.globalAlpha=1;
+    g.beginPath(); g.moveTo(x-width,base); g.lineTo(x+width,base);
+    g.lineWidth=4*k; g.strokeStyle='#963b10'; g.stroke();
+    g.lineWidth=2.3*k; g.strokeStyle='#ffad20'; g.stroke();
+    g.save(); g.translate(x,base); g.scale(1,.45);
+    cloud('firing',flare,0,0,(dot ? 5 : 5+7*pulse)*k,.55+.45*pulse);
+    g.restore();
+  }
+  g.restore();
+}
+
 // A short ripple across the firing edge. The smoke stays where the
 // discharge happened, even when the formation wheels or moves off.
 function smallArms(g,V,cloud,r,age) {
   const { sx,sy,B,sheet } = V, p=r.origin, modern=sheet.field.modern;
   const a=p.h*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
   const w=r.u.screen.w, k=w<=8 ? .45 : w<22 ? .74 : 1;
-  const front=1/Math.max(Math.abs(s)/13,Math.abs(c)/8);
-  const x=sx(p.x)+k*(s*front+c*r.across), y=sy(p.y)+k*(-c*front+s*r.across);
+  const front=firingEdge(r.u,a-Math.PI/2);
+  const x=sx(p.x)+s*front+k*c*r.across, y=sy(p.y)-c*front+k*s*r.across;
   const life=modern ? .94 : 1.85, f=age/life;
   const wind=B.wind ?? {x:.5,y:.25};
   const dx=wind.x*age*17, dy=-wind.y*age*17;
@@ -196,7 +229,6 @@ export function fieldEffects(g,V,stamp) {
   const now=still ? 0 : V.clock;
   const rounds=dischargesAt(sheet.field,t,now,seek,still,sheet.dem);
   const cloud=clouds(g,sheet,stamp,'fieldFire');
-  const recoil=new Map();
   const flashes=[];
   for (const r of rounds) {
     if (!r.origin) continue;
@@ -207,24 +239,22 @@ export function fieldEffects(g,V,stamp) {
       else smallArms(g,V,cloud,r,age);
       continue;
     }
-    const kind=sheet.pieces.get(u), size=u.screen.size ?? 8;
-    const scale=size/52, angle=p.h*Math.PI/180-Math.PI/2;
-    const side=kind==='landship' ? Math.sign(r.drift)*18*scale : 0;
-    r.gun={x:-Math.sin(angle)*side,y:Math.cos(angle)*side,angle,length:muzzleX(kind)*scale};
-    r.scale=(largePiece(kind) ? 1.12 : .82)*Math.min(1.32,.45+scale);
-    if (age<.48) recoil.set(u,6*Math.min(1,age/.06)*Math.pow(1-age/.48,2));
+    const size=u.screen.w, angle=p.h*Math.PI/180-Math.PI/2;
+    r.gun={x:0,y:0,angle,length:firingEdge(u,angle)};
+    r.scale=(sheet.heavy.has(u) ? 1.08 : .82)*(size===8 ? .65 : size===18 ? .82 : 1);
     if (age>=.28 && age<1.65) muzzle(g,V,cloud,r,age,r.scale);
     if (r.burst && now>=r.hit && Math.hypot(sx(p.x)-sx(r.x),sy(p.y)-sy(r.y))>size*.8) {
       impact(g,cloud,sx(r.x),sy(r.y),now-r.hit,r.drift,r.scale);
     }
     if (age<.28 || now<r.hit) flashes.push(r);
   }
-  return { recoil, draw() {
+  return () => {
     for (const r of flashes) {
       const age=now-r.start;
       if (!r.flight) { smallArms(g,V,cloud,r,age); continue; }
       if (age<.28) muzzle(g,V,cloud,r,age,r.scale);
       if (now<r.hit) shell(g,V,cloud,r,age/r.flight);
     }
-  }};
+    firingBars(g,V,cloud,now,still);
+  };
 }

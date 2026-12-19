@@ -2,7 +2,7 @@
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { fleet, ship, shipKind, landingCraft } from './naval.js';
-import { pieceKind, piece } from './ordnance.js';
+import { pieceKind, cardPiece, largePiece } from './ordnance.js';
 import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
 import { fieldFire, clockParts, MONTHS, fmtTime, mod } from '../sim.js';
@@ -375,14 +375,9 @@ function key(b,a) {
   const side=Object.values(b.sides)[0].color;
   const sign=(type,state='line',c=side) => g => a.mark(g,32,13,c,type,state);
   const rows=Object.values(b.sides).map(s=>[sign('infantry','line',s.color),s.name]);
+  const types=new Set(b.units.map(u=>u.type));
   for (const [type,label] of Object.entries({armor:'Armour',artillery:'Artillery',cavalry:'Cavalry'})) {
-    const unit=b.units.find(u=>u.type===type && !shipKind(u,a.war));
-    if (!unit) continue;
-    const kind=pieceKind(unit,a.war);
-    rows.push([kind ? g=>{
-      g.translate(32,13);
-      piece(g,kind,type==='armor',b.sides[unit.side].color,34,0);
-    } : sign(type),label]);
+    if (types.has(type)) rows.push([sign(type),label]);
   }
   const vessel = b.units.find(u => shipKind(u,a.war));
   if (vessel) rows.push([g => {
@@ -390,7 +385,7 @@ function key(b,a) {
     ship(g,shipKind(vessel,a.war),b.sides[vessel.side].color,a.halo);
   },'Ship · bow shows heading']);
   rows.push([sign('infantry'),'Foot unit · one sign per formation, any strength'],
-    [sign('infantry','firing'),'Firing or skirmishing · flashes and smoke'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
+    [sign('infantry','firing'),'Firing or skirmishing · the bar flashes gold'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
     [g => stroke(g,[[6,20],[58,8]],side,2,.8,[6,5]),'Track · up to an hour of reconstructed movement'],
     [g => {
@@ -501,12 +496,8 @@ export function sheetFor(war, study) {
     build(b,T,dpr) {
       const navy=fleet(b,war);
       const field=fieldFire(b,navy.vessels,war==='ww1' || war==='ww2');
-      const pieces=new Map();
-      for (const u of field.units) {
-        const kind=pieceKind(u,war);
-        if (kind) pieces.set(u,kind);
-      }
-      return { ...ground(b,T,dpr,a), ...navy, field, pieces, routes:routes(b,war),
+      const heavy=new Set(field.units.filter(u=>largePiece(pieceKind(u,war))));
+      return { ...ground(b,T,dpr,a), ...navy, field, heavy, routes:routes(b,war),
         landings:b.features.filter(f => f.type === 'landing') };
     },
     zoom(b, s, requested) {
@@ -521,15 +512,18 @@ export function sheetFor(war, study) {
     },
     key:b=>key(b,a), time,
     cardMark(canvas, color, unit, state) {
-      const g = canvas.getContext('2d');
-      g.setTransform(2, 0, 0, 2, 0, 0);
-      g.clearRect(0, 0, 36, 28);
-      const vessel = shipKind(unit,war);
       const kind = pieceKind(unit,war);
+      const w = kind ? 76 : 36, h = kind ? 54 : 28;
+      canvas.width=w*2; canvas.height=h*2;
+      const g = canvas.getContext('2d');
+      g.scale(2,2);
       if (kind) {
-        g.translate(18,14);
-        return piece(g,kind,unit.type==='armor',color,32,0,state,a.halo);
+        canvas.dataset.ordnance=kind;
+        g.translate(w/2,h/2);
+        return cardPiece(g,kind,unit.type==='armor',color,state,a.halo);
       }
+      delete canvas.dataset.ordnance;
+      const vessel = shipKind(unit,war);
       a.mark(g, 18, 14, color, vessel ? 'ship' : unit.type, state, vessel);
     },
     hours(t) {

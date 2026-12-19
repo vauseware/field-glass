@@ -1072,6 +1072,7 @@ export function dischargesAt(plan,t,clock,seek,still=false,dem) {
     const rnd=mulberry32(due.seed+due.n++);
     const shot=gun ? landShot(plan,u,p,t,rnd,dem) : null;
     const start=due.time, drift=rnd()-.5;
+    due.last=start;
     if (gun) {
       plan.rounds.push({ u,start,drift,...shot,hit:start+shot.flight });
     } else {

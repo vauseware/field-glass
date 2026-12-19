@@ -63,7 +63,7 @@ bash $F/fg.sh drive <dir> $F/journeys/start-screen.cjs           # the war timel
 bash $F/fg.sh drive <dir> $F/journeys/title-controls.cjs         # mute on the title and dedication, the dated dedication in Credits, battle sources and the way back
 bash $F/fg.sh drive <dir> $F/journeys/updates.cjs                # dist only, deploy notices, release notes in Credits, chapter reload and return visits
 bash $F/fg.sh drive <dir> $F/journeys/aircraft.cjs             # bombing runs, exits, pause, seek, Legend, tows, parachutes and rallies
-bash $F/fg.sh drive <dir> $F/journeys/land-fire.cjs           # tanks, artillery, infantry and cavalry volleys, pause, seek and reduced motion
+bash $F/fg.sh drive <dir> $F/journeys/land-fire.cjs           # land signs, gun and tank cards, firing bars, volleys, pause, seek and reduced motion
 bash $F/fg.sh drive <dir> $F/journeys/gunfire.cjs             # naval guns, shell flight, bursts, smoke, pause, seek and reduced motion
 bash $F/fg.sh drive <dir> $F/journeys/landings.cjs             # ships, landings, wading, rally, pause, seek, zoom and Legend
 bash $F/fg.sh drive <dir> $F/journeys/playback.cjs [battle id]   # play, pause, K on controls, Space on the scrubber, arrow keys, read-only rate, framing, Legend by its label, l and L, Sources in the sidebar and Esc

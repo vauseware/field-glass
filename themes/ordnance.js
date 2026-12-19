@@ -1,5 +1,4 @@
-// Plan views, muzzle to the right. The coloured rim belongs to the side.
-// One model stands for a formation, as one ship can stand for a flotilla.
+// Unit cards show the equipment in plan view, muzzle to the right.
 import { isShip } from '../sound.js';
 import { stroke } from './paint.js';
 
@@ -117,12 +116,9 @@ function carriage(g,kind,color) {
 
 const big = new Set(['heavy','siege','howitzer','rail','bunker']);
 export const largePiece = kind => big.has(kind);
-export const muzzleX = kind => kind==='cannon' ? 19 : kind==='light' ? 20 : kind==='landship' ? 13 : 26;
+const muzzleX = kind => kind==='cannon' ? 19 : kind==='light' ? 20 : kind==='landship' ? 13 : 26;
 
-// Cache the running gear and the recoiling tube separately.
-function part(g,kind,armor,color,tube) {
-  g.lineJoin='round';
-  if (!tube) return armor ? hull(g,kind,color) : carriage(g,kind,color);
+function barrel(g,kind,armor) {
   if (kind==='landship') return;
   if (kind==='rocket') {
     box(g,-22,-1,40,2,edge);
@@ -138,32 +134,20 @@ function part(g,kind,armor,color,tube) {
   box(g,end-3,-w,4,2*w,ink); box(g,end-3,-w+1,2,w,light);
 }
 
-export function piece(g,kind,armor,color,size,angle,state,halo,kick=0,cache) {
-  const out=state==='surrender', half=size/2;
+export function cardPiece(g,kind,armor,color,state,halo) {
+  const out=state==='surrender';
   if (out) color='#77756a';
-  g.save(); g.rotate(angle); g.scale(size/52,size/52);
-  for (const tube of [false,true]) {
-    if (tube) g.translate(-kick,0);
-    if (!cache) { part(g,kind,armor,color,tube); continue; }
-    const sprite = cache('piece:'+kind+color+tube,()=>[64,52,ctx=>{
-      ctx.canvas.dataset.ordnance = tube ? 'barrel' : kind;
-      part(ctx,kind,armor,color,tube);
-    }]);
-    if (!tube) {
-      g.save(); g.globalAlpha=.25;
-      g.drawImage(sprite.image,-32+2*Math.sin(angle),-26+2*Math.cos(angle),64,52);
-      g.restore();
-    }
-    g.drawImage(sprite.image,-32,-26,64,52);
-  }
-  g.restore();
+  g.lineJoin='round';
+  g.scale(1.24,1.24);
+  if (armor) hull(g,kind,color);
+  else carriage(g,kind,color);
+  barrel(g,kind,armor);
   if (out) {
-    stroke(g,[[-half,half],[half,-half]],halo,4);
-    stroke(g,[[-half,half],[half,-half]],ink,2);
+    stroke(g,[[-24,16],[24,-16]],halo,4);
+    stroke(g,[[-24,16],[24,-16]],ink,2);
   } else if (state==='rout' || state==='firing' || state==='skirmish') {
-    const y=cache ? half+1 : 11;
-    const line=[[-10,y],[10,y]];
-    stroke(g,line,halo,5);
-    stroke(g,line,color,3,1,state==='rout' ? [4,4] : null);
+    const line=[[-11,19],[11,19]];
+    stroke(g,line,halo,4);
+    stroke(g,line,color,2.5,1,state==='rout' ? [4,4] : null);
   }
 }

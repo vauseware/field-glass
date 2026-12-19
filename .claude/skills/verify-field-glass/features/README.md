@@ -35,7 +35,7 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 - [Report a problem](./reports.md) covers the form and replay context.
 - [Start screen](./start-screen.md) covers the war timeline, each war's card, opening a battle, All battles and Back.
 - [What Changed](./updates.md) covers the reload prompt, the chapter after a reload and notes on a return visit.
-- [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow, aircraft, ships, naval gunfire, artillery, tanks, infantry and cavalry fire, landings, Legend and Sources.
+- [Battle playback](./battle-playback.md) covers play and pause, Space, the scrubber, the arrow keys, the read-only rate, Follow, aircraft, ships, naval gunfire, land fire, gun and tank cards, landings, Legend and Sources.
 - [Chrome](./chrome.md) covers the docked bar with All battles, the Settings gear, Full screen, the elevation profile, the ? and L line and the shortcuts panel, the [×] closers, the ticks and their tip, the margin and the clear rect, the caption and its pages, the clock, the Follow switch, the volume sliders, and how much of the map the chrome covers.
 - [Opening shot](./opening-shot.md) covers the cover, the whole map, the title and the cut that open a battle from its start, what skips it, and reduced motion.
 - [Chapters](./chapters.md) covers the drawer and its chapter list, its menu of Chapters, Details and Sources, and the Settings panel; the account always shows.

@@ -41,7 +41,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
         await frames();
         const s = await p.evaluate(() => fg.state());
         const after = (await visible()).find(v => v.id === u.id);
-        ok(s.selected === u.id && after.width >= 22 && !after.callout && s.follow &&
+        ok(s.selected === u.id && after.width === 22 && !after.callout && s.follow &&
           Math.hypot(s.card.ring.x - u.x, s.card.ring.y - u.y) < 1,
           'click ' + u.id + ' gives ' + s.selected + ' at the recorded point');
         await shot('selected-' + width + '-' + u.id);

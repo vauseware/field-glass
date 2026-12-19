@@ -126,8 +126,9 @@ opens Details at the Outcome. Play closes Chapters.
 
 ### Unit cards
 
-Click a unit, or its name in the account or the Chapters list, to open its card. The heading matches
-the unit's sign and short name on the map. Below it are the description (scroll a long one), the
+Click a unit, or its name in the account or the Chapters list, to open its card. The heading shows
+the short name from the map. Artillery and armour cards show a detailed view of the gun or vehicle.
+Other cards show the unit's sign. Below it are the description (scroll a long one), the
 commander when known and the side. The bottom line tracks strength and state as the replay runs. Each
 card uses its map's colours and type. Point at a unit for a tip with its name, commander, side, type,
 strength and state.
@@ -222,14 +223,14 @@ shows up to an hour of past movement. A bar under the sign marks firing or skirm
 marks a rout. A surrendered unit is grey and struck through. Units appear where and when their keys put
 them.
 
-**Land fire.** Zoom in to see the wheels and crews of field guns, the carriages of siege guns and
-the tracks and turrets of tanks. Guns recoil and smoke. Tank rounds fly low, artillery shells arc
-higher and their shadows follow the ground. Shots follow the recorded facing. Bursts illustrate the
-estimated range. They do not record hits. Where the range is unknown the trace fades.
+**Land fire.** The bar under a firing unit flashes gold. Infantry and cavalry fire in short
+volleys. Look for muzzle flashes along the firing edge and smoke drifting away. Black powder
+leaves a thicker cloud. Fire starts at the recorded position even when a leader moves the sign.
 
-Infantry and cavalry fire in short volleys. Watch for flashes along the firing edge and smoke
-drifting away. Black powder leaves a thicker cloud. Pause holds the action, and reduced motion
-shows a still volley. See [ADR-0058](docs/adr/0058-land-fire.md).
+Tank rounds fly low. Artillery shells arc higher. Their shadows follow the ground. Shots follow
+the recorded facing. Bursts illustrate the estimated range. They do not record hits. Where the
+range is unknown the trace fades. Pause holds the action. Reduced motion shows a still volley.
+See [ADR-0058](docs/adr/0058-land-fire.md) and [ADR-0059](docs/adr/0059-land-signs-and-cards.md).
 
 **Crowds.** Where units crowd together, the map tries a smaller sign at the recorded position. A solid
 line joins a displaced sign to a dot at that position. Point at a group or pause to see more signs, and
