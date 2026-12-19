@@ -1,5 +1,5 @@
 // The battle chrome: the scrubber's width and the bar's height, the clear rect right of the margin and above the bar,
-// the clock at the head of the margin, the Follow switch beside it, the k and l keys as one line on the bar and the
+// the clock at the head of the margin, the Follow switch beside it, the ? and l keys as one line on the bar and the
 // shortcuts panel, a [×] and Esc on every panel, Settings as an icon, a tick a chapter with the tip that names it, every
 // caption page fitting the margin, and the volume sliders by pointer, keys and reload.
 // Run: bash fg.sh drive <dir> journeys/chrome.cjs
@@ -84,7 +84,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   else ok(fs1.calls === 1 && fs1.label === 'Full screen' && fs1.pressed === 'false',
     `headless refused full screen, so only the request is proven: a click called requestFullscreen ${fs1.calls} time(s), and the button still reads "${fs1.label}", aria-pressed ${fs1.pressed}`);
 
-  // 3d: the k and l line on the bar, the shortcuts panel, a [×] on every panel, and Settings as an icon
+  // 3d: the ? and l line on the bar, the shortcuts panel, a [×] on every panel, and Settings as an icon
   await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(2);
   const blur = () => p.evaluate(() => document.activeElement?.blur());
   const isOpen = sel => p.$eval(sel, el => el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'));
@@ -104,21 +104,21 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
       px: parseFloat(cs.fontSize), h: Math.round(r.height), top: Math.round(r.top), bare: cs.borderTopWidth === '0px' && cs.backgroundImage === 'none' && cs.backgroundColor === 'rgba(0, 0, 0, 0)' }; }));
   const line = await p.evaluate(() => { const k = document.querySelector('#bar .keys'); return { width: Math.round(k.getBoundingClientRect().width), after: k.previousElementSibling.id, before: k.nextElementSibling.className }; });
   line.text = labels.map(l => l.text).join(', ');
-  ok(line.text === 'K keys, L legend' && line.after === 'home' && line.before === 'rule' && line.width <= 96 && labels.every(l => l.onBar && l.top === labels[0].top && l.capOver && l.capPx >= 13 && l.px >= 12 && l.h >= 44 && l.bare && l.popup === 'dialog')
-    && labels.map(l => l.name).join() === 'Keyboard shortcuts (k),Legend (l)',
+  ok(line.text === '? keys, L legend' && line.after === 'home' && line.before === 'rule' && line.width <= 96 && labels.every(l => l.onBar && l.top === labels[0].top && l.capOver && l.capPx >= 13 && l.px >= 12 && l.h >= 44 && l.bare && l.popup === 'dialog')
+    && labels.map(l => l.name).join() === 'Keyboard shortcuts (?),Legend (l)',
     `"${line.text}" sits on the bar after #${line.after}, before the .${line.before}, ${line.width} px wide: ${labels.map(l => `#${l.id} "${l.name}" cap ${l.capPx} px over a ${l.px} px word ${l.capOver}, ${l.h} px high, top ${l.top}, no button dress ${l.bare}`).join('; ')}`);
   await p.click('#keys-label'); await frames(2);
   const keys = await p.evaluate(() => ({ open: document.querySelector('#keys-dlg').open, rows: [...document.querySelectorAll('#keys-list dt')].map(d => d.textContent),
     does: [...document.querySelectorAll('#keys-list dd')].map(d => d.textContent) }));
   await shot('3d-keys');
-  const WANT = ['Space', '←', '→', 'F', 'P', 'M', 'S', 'L', 'K', 'Esc'];
+  const WANT = ['Space', 'K', '←', '→', 'F', 'P', 'M', 'S', 'L', '?', 'Esc'];
   ok(keys.open && keys.rows.join() === WANT.join() && keys.does.length === WANT.length && keys.does.every(Boolean),
-    `"K keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
+    `"? keys" opens #keys-dlg listing ${keys.rows.join(' ')}, each with what it does`);
   await p.click('#keys-dlg .x'); await frames(2); const kx = await isOpen('#keys-dlg');
-  await blur(); await p.keyboard.press('k'); await frames(2); const k1 = await isOpen('#keys-dlg');
+  await blur(); await p.keyboard.press('?'); await frames(2); const k1 = await isOpen('#keys-dlg');
   await p.keyboard.press('Escape'); await frames(2); const k2 = await isOpen('#keys-dlg');
-  await blur(); await p.keyboard.press('K'); await frames(2); const k3 = await isOpen('#keys-dlg'); await p.keyboard.press('k'); await frames(2); const k4 = await isOpen('#keys-dlg');
-  ok(!kx && k1 && !k2 && k3 && !k4, `[×] closes the shortcuts (open ${kx}); k opens them (${k1}), Esc closes them (open ${k2}); K with Shift opens (${k3}) and k again closes (open ${k4})`);
+  await blur(); await p.keyboard.press('?'); await frames(2); const k3 = await isOpen('#keys-dlg'); await p.keyboard.press('?'); await frames(2); const k4 = await isOpen('#keys-dlg');
+  ok(!kx && k1 && !k2 && k3 && !k4, `[×] closes the shortcuts (open ${kx}); ? opens them (${k1}), Esc closes them (open ${k2}); ? opens (${k3}) and ? again closes (open ${k4})`);
   const closes = [];
   for (const [what, sel, opener] of [['the legend', '#legend-dlg', '#legend-label'], ['the details', '#top', '#info-btn']]) {
     for (const how of ['[×]', 'Esc']) {

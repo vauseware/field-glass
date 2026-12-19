@@ -28,5 +28,5 @@ Preconditions:
 ## Gotchas
 
 - Each journey's browser starts with empty storage, but a volume slider stores its level for every later battle on that origin (`fieldglass.volume`, one JSON object). Clear `localStorage` between checks that need the default.
-- After a click focus stays on that control. The app ignores keys aimed at an input, and Space aimed at a button. Blur first. Esc works from a control.
+- Space activates a focused button or switch and toggles playback on sliders. Esc works from a control.
 - An `@time` link opens with the drawer open over the margin. The map right of it stays clear, since the drawer is no wider than the margin.

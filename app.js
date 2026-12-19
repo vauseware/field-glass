@@ -902,10 +902,15 @@ function updateFps(now) {
   framesDrawn = 0;
 }
 
-// Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
-// loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
+function playbackKey(e) {
+  e.preventDefault();
+  if (!e.repeat) ui.play.click();
+}
+
+// The shortcuts panel lists these in order. Escape works even before a battle loads.
 const SHORTCUTS = [
-  { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
+  { key: ' ', label: 'Space', does: 'Play or pause', run: playbackKey },
+  { key: 'k', label: 'K', does: 'Play or pause with any replay control focused', run: playbackKey },
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
   { key: 'f', label: 'F', does: 'Follow the action on or off', run: () => ui.follow.click() },
@@ -917,7 +922,7 @@ const SHORTCUTS = [
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
-  { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
+  { key: '?', label: '?', does: 'These keyboard shortcuts', run: e => { if (!e.repeat) toggleDialog(ui.keysDlg); } },
   { key: 'Escape', label: 'Esc', does: 'Close the top panel', run: closeLayer, anywhere: true },
 ];
 ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
@@ -931,9 +936,14 @@ addEventListener('keydown', e => {
     ui.settingsBtn.focus();
     return;
   }
-  const field = ['INPUT', 'SELECT'].includes(e.target.tagName);
-  const followKey = e.target === ui.follow && s?.key === 'f'; // F still works with the Follow switch focused
-  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || (field && !followKey) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (!s) return;
+  if (!s.anywhere) {
+    if ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.isContentEditable || e.target.matches('textarea, select, input:not([type=range],[type=checkbox])')) return;
+    if (s.run === playbackKey && dialogOpen()) return;
+    if (s.key === ' ' && e.target.matches('button, input[type=checkbox]')) return;
+    if (e.target.matches('input') && s.run !== playbackKey && s.key !== '?' && !(e.target === ui.follow && s.key === 'f')) return;
+  }
   s.run(e);
 });
 

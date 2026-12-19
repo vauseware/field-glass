@@ -1,4 +1,4 @@
-// The target laptop: no page scroll, every control on screen, text 16 px or more (the bar's K and L key caps 12 px or more,
+// The target laptop: no page scroll, every control on screen, text 16 px or more (the bar's ? and L key caps 12 px or more,
 // ADR-0023), hit targets 44 px or more, and a canvas
 // backed at the full device pixel ratio. Runs the start screen and one battle per sheet at each viewport, each with the
 // drawer open (its start time), closed, and with Settings open; the clock stays inside the margin.
@@ -9,7 +9,7 @@ const atStart = async (base, id) => `${id}@${(await (await fetch(`${base}battles
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const VIEWS = [{ width: 1536, height: 830, deviceScaleFactor: 1.25 }, { width: 1280, height: 700, deviceScaleFactor: 1.5 }];
 const MIN_TEXT = 16, MIN_HIT = 44;
-// The bar's K and L key caps are a 13 px cap over a 12 px word, chosen to give the scrubber room (ADR-0023).
+// The bar's ? and L key caps are a 13 px cap over a 12 px word, chosen to give the scrubber room (ADR-0023).
 const MIN_KEYS = 12;
 
 const audit = (MIN_TEXT, MIN_HIT, MIN_KEYS) => {
