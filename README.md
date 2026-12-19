@@ -311,5 +311,6 @@ Vauseware and Vause Consulting names and icons are trademarks, not MIT: see [THI
 You may fork it: keep the licence and the credit lines, and give your fork a name of its own.
 
 The repo takes issues, not pull requests. The most useful issue corrects the historical record: a unit in
-the wrong place, a wrong time or name, or a missing source. Give the source that says otherwise. Report
-security problems privately, as [SECURITY.md](SECURITY.md) describes.
+the wrong place, a wrong time or name, or a missing source. Give the source that says otherwise. Issues
+and discussions follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately, as
+[SECURITY.md](SECURITY.md) describes.
