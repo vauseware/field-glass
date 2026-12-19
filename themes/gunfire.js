@@ -1,6 +1,7 @@
 // A ship's heading belongs to its hull. Each mount trains independently
 // on the point ashore. Dimensions match the deck plans in naval.js.
-import { salvosAt, shadowDistance } from '../sim.js';
+import { dischargesAt, salvosAt, shadowDistance } from '../sim.js';
+import { largePiece, muzzleX } from './ordnance.js';
 
 const mounts = { destroyer:[-24,25,-15], monitor:[-15], twin:[-15,21] };
 const turn = 2*Math.PI;
@@ -35,28 +36,31 @@ export function train(g,p,heading,kind,scale,x,y) {
 
 // Stamps hold the glow and the soft edges of a puff. Animate the lobes,
 // debris and shock front separately, without a canvas blur per shell.
-function cloud(g,stamp,sheet,key,colors,x,y,r,alpha) {
-  const sprite = stamp(sheet,'salvo:'+key,()=>[48,48,ctx=>{
-    ctx.canvas.dataset.salvo = key;
-    const grad = ctx.createRadialGradient(0,0,0,0,0,24);
-    colors.forEach((color,i)=>grad.addColorStop(i/(colors.length-1),color));
-    ctx.fillStyle = grad; ctx.fillRect(-24,-24,48,48);
-  }]);
-  g.globalAlpha = alpha;
-  g.drawImage(sprite.image,x-r,y-r,r*2,r*2);
+function clouds(g,sheet,stamp,layer) {
+  return (key,colors,x,y,r,alpha) => {
+    const sprite = stamp(sheet,layer+':'+key,()=>[48,48,ctx=>{
+      ctx.canvas.dataset[layer] = key;
+      const grad = ctx.createRadialGradient(0,0,0,0,0,24);
+      colors.forEach((color,i)=>grad.addColorStop(i/(colors.length-1),color));
+      ctx.fillStyle = grad; ctx.fillRect(-24,-24,48,48);
+    }]);
+    g.globalAlpha = alpha;
+    g.drawImage(sprite.image,x-r,y-r,r*2,r*2);
+  };
 }
 const flare = ['#ffffea','#ffed92','#ff9731cc','#ff601200'];
 const powder = ['#fffdf1','#d3d6cdde','#65707300'];
+const haze = ['#edece2','#d9dcd5e0','#818a88aa','#45515400'];
 const soil = ['#433a35','#6e5747e0','#b59c7400'];
 
-function muzzle(g,V,stamp,r,age) {
-  const { sx,sy,sheet } = V;
+function muzzle(g,V,cloud,r,age,size=1) {
+  const { sx,sy } = V;
   const p = r.origin, gun = r.gun;
   const x = sx(p.x)+gun.x, y = sy(p.y)+gun.y;
-  g.save(); g.translate(x,y); g.rotate(gun.angle); g.translate(gun.length,0);
+  g.save(); g.translate(x,y); g.rotate(gun.angle); g.translate(gun.length,0); g.scale(size,size);
   if (age < .28) {
     const strength = 1-age/.28;
-    cloud(g,stamp,sheet,'flash',flare,4,0,9+11*strength,strength);
+    cloud('flash',flare,4,0,9+11*strength,strength);
     g.fillStyle = '#fffce0'; g.beginPath();
     g.moveTo(-2,0); g.lineTo(7,-3); g.lineTo(6,-6); g.lineTo(23*strength,0);
     g.lineTo(7,5); g.lineTo(8,2); g.closePath(); g.fill();
@@ -64,22 +68,25 @@ function muzzle(g,V,stamp,r,age) {
   const fade = Math.max(0,1-age/1.65);
   for (let i=0; i<4; i++) {
     const a = i*2.4 + r.drift;
-    cloud(g,stamp,sheet,'powder',powder,6+age*13+Math.cos(a)*7*age,
-      Math.sin(a)*(3+age*10),4+age*10,.76*fade);
+    cloud('powder',r.flight ? haze : powder,6+age*13+Math.cos(a)*7*age,
+      Math.sin(a)*(3+age*10),(4+age*10)*(r.flight ? V.B.smoke ?? 1 : 1),.76*fade);
   }
   g.restore();
 }
 
-function shell(g,V,stamp,r,f) {
+function shell(g,V,cloud,r,f) {
   const { sx,sy,z,sheet } = V, { dem } = sheet, p = r.origin, gun = r.gun;
   const x0 = sx(p.x)+gun.x+Math.cos(gun.angle)*gun.length;
   const y0 = sy(p.y)+gun.y+Math.sin(gun.angle)*gun.length;
   const dx = sx(r.x)-x0, dy = sy(r.y)-y0;
-  const span = Math.hypot(dx,dy), lift = Math.min(68,span*.145);
+  const span = Math.hypot(dx,dy), lift = r.direct ? Math.min(5,span*.018) : Math.min(68,span*.145);
+  if (r.flight && (span<10 || dx*Math.cos(gun.angle)+dy*Math.sin(gun.angle)<=0)) return;
   const point = k => [x0+k*dx,y0+k*dy-4*lift*k*(1-k)];
   const [x,y] = point(f), tail = Math.min(f, .16, 49/Math.max(1,span));
   const [tx,ty] = point(f-tail), [mx,my] = point(f-tail/2);
   g.save();
+  const fade = r.burst===false ? Math.min(1,(1-f)*3) : 1;
+  g.globalAlpha=fade;
   // The shell rises above the straight ground track. Trace its shadow
   // into the same relief grid as an aircraft's.
   const wx = r.x + (x-sx(r.x))/z, wy = r.y - (y+4*lift*f*(1-f)-sy(r.y))/z;
@@ -95,12 +102,12 @@ function shell(g,V,stamp,r,f) {
   trail.addColorStop(0,'#ffb84100'); trail.addColorStop(.6,'#ffb841');
   trail.addColorStop(1,'#fffbd6');
   g.strokeStyle = trail; g.lineWidth = 1.85; g.stroke();
-  cloud(g,stamp,sheet,'shell',flare,x,y,6,.93);
+  cloud('shell',flare,x,y,6,.93*fade);
   disc(g,x,y,1.8,'#fffef0');
   g.restore();
 }
 
-function impact(g,sheet,stamp,x,y,age,drift,size) {
+function impact(g,cloud,x,y,age,drift,size) {
   g.save(); g.translate(x,y); g.scale(size,size);
   const fade = Math.max(0,1-age/2.2), rise = Math.sqrt(age);
   disc(g,0,0,3+rise*6,'rgba(65,44,34,'+(.54*fade)+')');
@@ -108,7 +115,7 @@ function impact(g,sheet,stamp,x,y,age,drift,size) {
     const a = i*2.4+drift*6;
     const dx = Math.sin(a)*rise*10+age*(5+drift*7);
     const dy = Math.cos(a)*rise*6-rise*(i%3)*6;
-    cloud(g,stamp,sheet,'smoke',soil,dx,dy,5+rise*10,fade*.83);
+    cloud('smoke',soil,dx,dy,5+rise*10,fade*.83);
   }
   if (age < .59) {
     g.globalAlpha = 1-age/.59;
@@ -120,7 +127,7 @@ function impact(g,sheet,stamp,x,y,age,drift,size) {
       g.strokeStyle = i%2 ? '#513428' : '#ffdd80'; g.lineWidth = 1.7;
       g.beginPath(); g.moveTo(dx*.55,dy*.55); g.lineTo(dx,dy); g.stroke();
     }
-    cloud(g,stamp,sheet,'impact',flare,0,-rise*4,12+rise*14,Math.max(0,1-age/.49));
+    cloud('impact',flare,0,-rise*4,12+rise*14,Math.max(0,1-age/.49));
   }
   g.restore();
 }
@@ -131,11 +138,12 @@ export function gunfire(g,V,stamp) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = still ? 0 : V.clock;
   const rounds = salvosAt(plan,t,now,seek,still,sheet.dem);
+  const cloud = clouds(g,sheet,stamp,'salvo');
   const size = Math.min(1.4,.78+V.z);
   // Older bursts sit beneath the signs. Keep the instant of impact
   // visible even when a unit stands on the aim point.
   for (const r of rounds) if (now-r.hit >= .38) {
-    impact(g,sheet,stamp,sx(r.x),sy(r.y),now-r.hit,r.drift,size);
+    impact(g,cloud,sx(r.x),sy(r.y),now-r.hit,r.drift,size);
   }
   return () => {
     for (const r of rounds) {
@@ -144,10 +152,79 @@ export function gunfire(g,V,stamp) {
         const u = r.u, p = r.origin;
         r.heading ??= u.screen.a;
         r.gun = mount(p,r.heading,sheet.vessels.get(u).kind,u.screen.h/76,r.i);
-        if (now-r.start < 1.65) muzzle(g,V,stamp,r,now-r.start);
-        if (now < r.hit) shell(g,V,stamp,r,(now-r.start)/(r.hit-r.start));
+        if (now-r.start < 1.65) muzzle(g,V,cloud,r,now-r.start);
+        if (now < r.hit) shell(g,V,cloud,r,(now-r.start)/(r.hit-r.start));
       }
-      if (now >= r.hit && now-r.hit < .38) impact(g,sheet,stamp,sx(r.x),sy(r.y),now-r.hit,r.drift,size);
+      if (now >= r.hit && now-r.hit < .38) impact(g,cloud,sx(r.x),sy(r.y),now-r.hit,r.drift,size);
     }
   };
+}
+
+// A short ripple across the firing edge. The smoke stays where the
+// discharge happened, even when the formation wheels or moves off.
+function smallArms(g,V,cloud,r,age) {
+  const { sx,sy,B,sheet } = V, p=r.origin, modern=sheet.field.modern;
+  const a=p.h*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+  const w=r.u.screen.w, k=w<=8 ? .45 : w<22 ? .74 : 1;
+  const front=1/Math.max(Math.abs(s)/13,Math.abs(c)/8);
+  const x=sx(p.x)+k*(s*front+c*r.across), y=sy(p.y)+k*(-c*front+s*r.across);
+  const life=modern ? .94 : 1.85, f=age/life;
+  const wind=B.wind ?? {x:.5,y:.25};
+  const dx=wind.x*age*17, dy=-wind.y*age*17;
+  g.save(); g.translate(x,y); g.scale(k,k);
+  for (let i=0; i<2; i++) {
+    const eddy=Math.sin(2.4*r.across+5*r.drift+i*3);
+    const d=3+Math.sqrt(f)*(10+i*7+eddy*8);
+    const x=s*d+dx+r.drift*i*7, y=-c*d+dy-f*(6+eddy*10);
+    const radius=(modern ? 5+f*9 : 7+f*14)*(B.smoke ?? 1);
+    cloud('wisp',haze,x,y,radius*(1+eddy*.23),(.73-.12*i)*(1-f*f));
+  }
+  const strength=1-age/(modern ? .14 : .21);
+  if (strength>0) {
+    g.rotate(a-Math.PI/2+r.drift*.34);
+    cloud(r.u.type==='cavalry' ? 'carbine' : 'volley',flare,2,0,6+strength*7,strength);
+    g.fillStyle='#fffce2'; g.strokeStyle='#ce651b'; g.lineWidth=.85;
+    g.beginPath(); g.moveTo(-1,0); g.lineTo(3,-2.5); g.lineTo(5+strength*10,0);
+    g.lineTo(3,2); g.closePath(); g.stroke(); g.fill();
+  }
+  g.restore();
+}
+
+export function fieldEffects(g,V,stamp) {
+  const { sheet,t,seek,sx,sy }=V;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now=still ? 0 : V.clock;
+  const rounds=dischargesAt(sheet.field,t,now,seek,still,sheet.dem);
+  const cloud=clouds(g,sheet,stamp,'fieldFire');
+  const recoil=new Map();
+  const flashes=[];
+  for (const r of rounds) {
+    if (!r.origin) continue;
+    const age=now-r.start, u=r.u, p=r.origin;
+    if (!r.flight) {
+      if (sx(p.x)<V.safe.l-95 || sx(p.x)>V.safe.r+95 || sy(p.y)<-95 || sy(p.y)>V.safe.b+95) continue;
+      if (age<.22) flashes.push(r);
+      else smallArms(g,V,cloud,r,age);
+      continue;
+    }
+    const kind=sheet.pieces.get(u), size=u.screen.size ?? 8;
+    const scale=size/52, angle=p.h*Math.PI/180-Math.PI/2;
+    const side=kind==='landship' ? Math.sign(r.drift)*18*scale : 0;
+    r.gun={x:-Math.sin(angle)*side,y:Math.cos(angle)*side,angle,length:muzzleX(kind)*scale};
+    r.scale=(largePiece(kind) ? 1.12 : .82)*Math.min(1.32,.45+scale);
+    if (age<.48) recoil.set(u,6*Math.min(1,age/.06)*Math.pow(1-age/.48,2));
+    if (age>=.28 && age<1.65) muzzle(g,V,cloud,r,age,r.scale);
+    if (r.burst && now>=r.hit && Math.hypot(sx(p.x)-sx(r.x),sy(p.y)-sy(r.y))>size*.8) {
+      impact(g,cloud,sx(r.x),sy(r.y),now-r.hit,r.drift,r.scale);
+    }
+    if (age<.28 || now<r.hit) flashes.push(r);
+  }
+  return { recoil, draw() {
+    for (const r of flashes) {
+      const age=now-r.start;
+      if (!r.flight) { smallArms(g,V,cloud,r,age); continue; }
+      if (age<.28) muzzle(g,V,cloud,r,age,r.scale);
+      if (now<r.hit) shell(g,V,cloud,r,age/r.flight);
+    }
+  }};
 }
