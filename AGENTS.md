@@ -8,8 +8,9 @@ It replays and never simulates: nothing may change the recorded outcome (ADR-000
 with no framework, bundler or build step for the page. It targets a laptop with integrated graphics. Phones are out
 of scope (ADR-0012), so write no phone tests and take no phone screenshots.
 
-The README is the contract for the data format, the URL flags and every user-facing behaviour. Read it before you
-change any of them, and update it in the same PR. The ADRs in `docs/adr/` record why things work as they do.
+The README is the contract for every user-facing behaviour. `docs/developing.md` is the contract for the links and
+their flags, the `battle.json` format, adding a battle and deploying. Read the one you need before you change any of
+them, and update it in the same PR. The ADRs in `docs/adr/` record why things work as they do.
 
 ## Commands
 
@@ -89,8 +90,8 @@ Use `.claude/skills/verify-field-glass/fg.sh`. Do not use `npm run serve`, which
 not open `file://` URLs. `fg.sh up <dir>` serves the working tree on a free port, `fg.sh drive <dir> <journey>` runs
 a puppeteer journey from `journeys/`, `fg.sh shot <dir> '#cowpens@07:30,play,warp' <name>` takes a still, and
 `fg.sh down <dir>` stops the server. Use a new run folder outside the repo for each run. Look at the screenshots: a
-PASS on a blank canvas proves nothing. Screenshot links take the README's URL flags (`@time`, `,play`, `,warp`,
-`,select=<unit>`, `,legend`, `,outcome`, `,opening`, `?study=a|b`). The flags go in the order the README gives.
+PASS on a blank canvas proves nothing. Screenshot links take the flags in `docs/developing.md` (`@time`, `,play`, `,warp`,
+`,select=<unit>`, `,legend`, `,outcome`, `,opening`, `?study=a|b`). The flags go in the order it gives.
 
 ## Battle work
 
