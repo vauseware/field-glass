@@ -7,7 +7,8 @@ import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, li
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
-import { themeFor } from '../themes.js';
+import { themeFor, warOf } from '../themes.js';
+import { troopKit } from '../themes/troops.js';
 import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -980,6 +981,32 @@ let bad = 0;
   assert.ok(far.lead.len > CARD_LEAD[0], 'hemmed in by units close by, the card steps farther out on a longer leader');
   const l = leader({ x: 0, y: 0, r: 10 }, 30, -5, 50, 10);
   assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
+}
+
+{
+  // The label on a side can cover more than one uniform.
+  function dress(battle,id) {
+    const b=JSON.parse(readFileSync('battles/'+battle+'/battle.json','utf8'));
+    return troopKit(b.units.find(u=>u.id===id),warOf(b),b);
+  }
+  assert.notEqual(dress('cowpens','legioncav').coat,dress('cowpens','ld17').coat);
+  assert.equal(dress('cowpens','washington').mounted,true);
+  assert.equal(dress('chippawa','ld19').hat,'shako');
+  assert.equal(dress('chippawa','sixnations').pattern,'sash');
+  assert.equal(dress('chancellorsville','graham').hat,'kepi');
+  assert.equal(dress('first-marne','g22r').hat,'spike');
+  assert.equal(dress('amiens','g27').hat,'stahl');
+  assert.equal(dress('first-marne','f56').hat,'kepi');
+  assert.equal(dress('amiens','f42a').hat,'adrian');
+  assert.equal(dress('kasserine','buffs').hat,'brodie');
+  assert.equal(dress('kasserine','i26_1').hat,'m1');
+  assert.equal(dress('kasserine','bersag').hat,'plume');
+  assert.equal(dress('arnhem','pol1').pattern,'smock');
+  assert.equal(dress('tarawa','ryan').pattern,'cover');
+  assert.equal(dress('tarawa','j_beak').hat,'star');
+  assert.equal(dress('celles','r').mounted,false,'armoured reconnaissance travels without horses');
+  assert.equal(dress('sidi-bou-zid','tigers'),null);
+  assert.equal(dress('amiens','grgun'),null);
 }
 
 // The briefing (ADR-0045) is confined to this sheet. Each recorded point

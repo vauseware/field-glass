@@ -127,9 +127,13 @@ opens Details at the Outcome. Play closes Chapters.
 ### Unit cards
 
 Click a unit, or its name in the account or the Chapters list, to open its card. The heading shows
-the short name from the map. Artillery and armour cards show a detailed view of the gun or vehicle.
-Other cards show the unit's sign. Below it are the description (scroll a long one), the
-commander when known and the side. The bottom line tracks strength and state as the replay runs. Each
+the short name from the map. Infantry, militia and riflemen have a figure in the dress of their
+army and period. Mounted cavalry show a rider with a horse. The figures represent the formation.
+They do not identify an individual or establish the exact uniform worn that day. Artillery and
+armour cards show the gun or vehicle. Ships keep their map sign.
+
+Below the heading are the description (scroll a long one), the commander when known and the side.
+The bottom line tracks strength and state as the replay runs. Each
 card uses its map's colours and type. Point at a unit for a tip with its name, commander, side, type,
 strength and state.
 

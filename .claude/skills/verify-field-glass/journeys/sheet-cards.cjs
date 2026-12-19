@@ -10,6 +10,18 @@ const cases = [
   ['sidi-bou-zid@1943-02-14T07:35', 'g1ar', 'situation', 'contact'],
   ['omaha-beach@06:30', 'dd_mccook', 'situation'],
   ['kasserine@1943-02-20T11:00', 'menton3', 'situation'],
+  ['cowpens@07:10', 'washington', 'folio'],
+  ['cowpens@07:10', 'legioncav', 'folio'],
+  ['cowpens@07:10', 'ld17', 'folio'],
+  ['cowpens@07:10', 'howard', 'folio'],
+  ['thames@16:07', 'itec', 'admiralty'],
+  ['chancellorsville@1863-05-02T12:00', 'va2', 'atlas'],
+  ['first-marne@1914-09-05T09:00', 'g22r', 'trench'],
+  ['amiens@10:40', 'g27', 'trench'],
+  ['amiens@10:40', 'kbays', 'trench'],
+  ['tarawa@1943-11-20T10:15', 'ryan', 'situation'],
+  ['tarawa@1943-11-20T10:15', 'j_beak', 'situation'],
+  ['celles@1944-12-24T14:45', 'r', 'situation'],
 ];
 (async () => {
   const browser = await puppeteer.launch({ executablePath: exe, headless: 'shell' });
@@ -17,6 +29,7 @@ const cases = [
     const p = await browser.newPage();
     p.on('pageerror', e => ok(false, e.message));
     await p.setViewport({ width: 1280, height: 700, deviceScaleFactor: 1.5 });
+    const art = new Map();
     for (const [link, id, primary, alt] of cases) {
       const battle = await (await fetch(base+'battles/'+link.split('@')[0]+'/battle.json')).json();
       const u = battle.units.find(u => u.id === id);
@@ -34,6 +47,7 @@ const cases = [
             side: el('card-side').textContent, cmd: el('card-cmd').textContent,
             leader: el('card-cmd-label').checkVisibility(), strength: el('card-strength').textContent,
             state: el('card-state').textContent,
+            troop: mark.dataset.troop,
             sign: mark.getContext('2d').getImageData(0,0,mark.width,mark.height).data.some(x => x),
             target: [close.width, close.height],
             fits: card.left >= box('top').right && card.top >= 0 && card.right <= innerWidth &&
@@ -43,10 +57,14 @@ const cases = [
           };
         });
         const label = design+'-'+id;
+        const expected = id==='r' ? 'foot' : u.type==='cavalry' ? 'mounted' :
+          ['infantry','riflemen','light_infantry','militia'].includes(u.type) ? 'foot' : undefined;
+        ok(data.troop === expected,label+' shows '+(expected || u.type));
+        if (expected) art.set(id,await p.$eval('#card-swatch', el=>el.toDataURL()));
         ok(data.target.every(n => Math.round(n) >= 44), label+' close target '+data.target.join(' × '));
         ok(data.design === design && data.title === u.short && data.name === u.name && data.sign &&
           data.cmd === u.commander && data.leader === !!u.commander && data.side === battle.sides[u.side].name,
-          label+' shows its sign, map label, full name, side and recorded command');
+          label+' shows its illustration, map label, full name, side and recorded command');
         ok(data.fits && data.state && data.strength.endsWith(({armor:'vehicles',ship:'ship'})[u.type] ?? 'men'),
           label+' fits beside the panels with '+data.strength+' '+data.state);
         await p.screenshot({ path: dir+'/'+label+'.png' });
@@ -64,6 +82,9 @@ const cases = [
         await p.click('#card-close');
         ok(await p.$eval('#card', c => c.inert && !c.classList.contains('show')), label+' closes');
       }
+    }
+    for (const [a,b] of [['legioncav','ld17'],['washington','legioncav'],['g22r','g27'],['ryan','j_beak']]) {
+      ok(art.get(a)!==art.get(b),a+' and '+b+' have distinct illustrations');
     }
   } finally { await browser.close(); }
 })();

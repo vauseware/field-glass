@@ -2,6 +2,7 @@
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { fleet, ship, shipKind, landingCraft } from './naval.js';
+import { troop, troopKit } from './troops.js';
 import { pieceKind, cardPiece, largePiece } from './ordnance.js';
 import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
@@ -463,7 +464,7 @@ function skyIcon(t, b) {
   </svg>`;
 }
 
-export function sheetFor(war, study) {
+export function sheetFor(war, study, battle) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
   const a={id,war,...designs[id]};
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
@@ -513,16 +514,23 @@ export function sheetFor(war, study) {
     key:b=>key(b,a), time,
     cardMark(canvas, color, unit, state) {
       const kind = pieceKind(unit,war);
-      const w = kind ? 76 : 36, h = kind ? 54 : 28;
+      const kit = troopKit(unit,war,battle);
+      const w = kit ? 86 : kind ? 76 : 36, h = kit ? 80 : kind ? 54 : 28;
       canvas.width=w*2; canvas.height=h*2;
       const g = canvas.getContext('2d');
       g.scale(2,2);
+      delete canvas.dataset.troop;
+      delete canvas.dataset.ordnance;
+      if (kit) {
+        canvas.dataset.troop=kit.mounted ? 'mounted' : 'foot';
+        g.scale(w/112,h/104);
+        return troop(g,kit);
+      }
       if (kind) {
         canvas.dataset.ordnance=kind;
         g.translate(w/2,h/2);
         return cardPiece(g,kind,unit.type==='armor',color,state,a.halo);
       }
-      delete canvas.dataset.ordnance;
       const vessel = shipKind(unit,war);
       a.mark(g, 18, 14, color, vessel ? 'ship' : unit.type, state, vessel);
     },
