@@ -189,5 +189,17 @@ const ok = (c,m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await p.waitForFunction(()=>window.fg && document.querySelector('.guide em')?.textContent);
     ok(await p.evaluate(()=>fg.state().t===7.5*3600 && fg.state().clear.l>0 && document.body.dataset.study==='folio'),
       'an old ?theme= link opens the war\'s sheet at its time');
+    await p.evaluateOnNewDocument(() => {
+      window.labels = new Set();
+      const proto = CanvasRenderingContext2D.prototype, draw = proto.fillText;
+      proto.fillText = function(text, ...args) {
+        window.labels.add(text);
+        return draw.call(this, text, ...args);
+      };
+    });
+    await p.goto('about:blank');
+    await p.goto(base+'#long-island,warp');
+    await p.waitForFunction(()=>window.fg && [...labels].some(s=>s.startsWith('≈ ')), {timeout:8000});
+    ok(await p.evaluate(()=>![...labels].some(s=>/about here/i.test(s))), 'Long Island marks estimated places with ≈');
   } finally { await browser.close(); }
 })().catch(e=>{console.log('FAIL',e);process.exitCode=1;});

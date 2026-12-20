@@ -475,7 +475,10 @@ export function sheetFor(war, study, battle) {
     const hill=/^(Djebel|Eastern|Faïd Pass)/.test(f.name);
     const font = id==='contact' || id==='blueprint' ? 'bold 15px Courier New' :
       town || hill ? 'bold 18px Georgia' : f.rot || f.type || id==='survey' || id==='sketch' ? 'italic 16px Georgia' : '16px Georgia';
-    const name=a.approx ? f.name.replace(/ \(about here\)$/, '') : f.name;
+    // Keep other notes, such as "ruins" or "built over".
+    const short=f.name.replace(/(?: \(about here\)|, about here| · about here)$/, '')
+      .replace(/[,;]? about here\)$/, ')').replace('(about here; ', '(');
+    const name=short===f.name || a.approx ? short : '≈ '+short;
     const ink=a.reverse || town ? a.ink : hill ? '#674323' : a.modern ? '#495455' : '#514b3b';
     return [town || id==='contact' ? name.toUpperCase() : name,font,ink];
   };
