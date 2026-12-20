@@ -120,6 +120,7 @@ pick a title to jump to it. [List only](docs/screenshots/chapter-list.jpg) hides
 titles fit, and Show text brings it back. A battle of more than one day lists its chapters by day.
 **Details** shows the forces, outcome and losses, and the link at the end of the replay jumps to the
 Outcome. **Sources** scrolls the references and sound credits in the sidebar while the map stays in view.
+A link to another site, here or on the credits page, opens in a new tab, so the replay keeps its place.
 
 A link with a time opens with Chapters open. A bare link and `,play` open with it shut, and `,outcome`
 opens Details at the Outcome. Play closes Chapters.
