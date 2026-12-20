@@ -5,6 +5,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 ## Sub-features
 
+- `pb-land-fire` flashes the bar under each firing land sign. The card shows the gun or vehicle. Muzzle flashes and smoke stay at the recorded point.
 - `pb-salvo` shows ships firing and the shells bursting ashore. The bursts alone show fire from ships off the map.
 - `pb-signs` fits compact signs and short leaders in a crowd. Pause or point at a group to see more signs. Click a sign or its dot to open the card at the recorded point.
 - `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.
@@ -39,6 +40,7 @@ Preconditions:
 - **Rate.** Check `.speed output`: it ends in `×`, and `.speed` holds no select, input or button. F flips `fg.state().follow`.
 - **Crowded signs.** Run `journeys/formations.cjs`. Check the 13 names in `celles-1280.png` and `celles-1536.png`. The card rings the recorded position when the sign stands off it. Compare the paused and hover shots at Gettysburg and the Somme. In `fg.rings()`, `x,y` give the position and `callout` gives the displaced sign, if any.
 
+- **Land fire.** Run `journeys/land-fire.cjs`. Check the gold bars and H Company's muzzle flash at Sidi Bou Zid, then pause and seek back. Compare the cards for the Tigers, the Grand American Battery and the railway gun with their map signs. Look for volleys at Bunker Hill and flashes on all six firing units at the Thames. Reduced motion holds the bars and shells.
 - **Naval gunfire.** Run `journeys/gunfire.cjs`. Follow the first broadside from Lively to the redoubt, pause on the smoke and seek back before dawn. Compare the destroyers at Omaha Beach and Tarawa, the fleet at Fort Fisher and the bombardment from off the sheet at Iwo Jima.
 - **Landings and ships.** Run `journeys/landings.cjs`. At Omaha Beach select McCook, watch the boats close the shore and seek across the first landing. At Tarawa check the white rings on the reef, the Legend and the men gathering on Red 1. Compare the tracked vehicles at Iwo Jima, ironclads at Fort Fisher and sailing ships at Bunker Hill.
 - **Aircraft.** Run `journeys/aircraft.cjs`. Open `#sidi-bou-zid@1943-02-14T10:30,warp`, play, pause and check the Legend. Watch a flight clear the edge and another finish after the last burst. Compare the biplanes at Saint-Mihiel, both kinds of drop at Arnhem, and the Normandy parachutes. Zoom at Arnhem at 13:55 on 17 September to see the men below the canopies. At 14:45 the unit signs take over.

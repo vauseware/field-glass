@@ -1011,6 +1011,92 @@ export function salvosAt(plan, t, clock, seek, still = false, dem) {
   return plan.rounds;
 }
 
+// A model represents a formation. Sample its fire in seconds of play.
+// Only the recorded pose decides whether it can open fire.
+export function fieldFire(b,vessels,modern) {
+  return { units:b.units.filter(u => !vessels.has(u)), modern, extent:b.extent,
+    water:b.features.filter(f => f.type==='water' && f.poly), next:new Map(), rounds:[] };
+}
+
+// The keys give a bearing, seldom a range. Use a facing line to estimate
+// range only. Stay on the recorded bearing and fall short of the line.
+// With no facing line the trace fades without marking an impact.
+function landShot(plan,u,p,t,rnd,dem) {
+  const a = p.h*Math.PI/180, dx = Math.sin(a), dy = Math.cos(a);
+  const tank = u.type==='armor';
+  const reach = tank ? 2200 : plan.modern ? 12500 : 2600;
+  let range = Infinity;
+  for (const v of plan.units) {
+    const q = v.pose;
+    if (!q || v.side===u.side || q.state==='surrender' || q.state==='rout' || q.strength<=0) continue;
+    const x = q.x-p.x, y = q.y-p.y, along = x*dx+y*dy;
+    if (along<30 || along>reach || along>=range || Math.abs(x*dy-y*dx)>along*.4) continue;
+    if (angleGap(p.h,q.h) >= 115) range=along;
+  }
+  const d = Number.isFinite(range) ? range*(.85+.12*rnd()) : Math.min(reach*.6,plan.extent*.18);
+  const x = p.x+dx*d, y = p.y+dy*d;
+  const burst = Number.isFinite(range) && Math.max(Math.abs(x),Math.abs(y)) < plan.extent/2 &&
+    !(dem?.water!=null && dem.sample(dem.Z,x,y)<=dem.water) &&
+    !plan.water.some(f => !(t<f.from || t>=f.until) && inZone(f.poly,x,y));
+  return { x,y,burst,direct:tank,flight:tank ? .44+Math.min(.32,d/4500) : .76+Math.min(.75,d/3400) };
+}
+
+export function dischargesAt(plan,t,clock,seek,still=false,dem) {
+  const { next,modern } = plan;
+  // In reduced motion the play clock stands still. Rebuild the same
+  // phase on the current poses so a silent or hidden unit leaves no smoke.
+  const reset = plan.seek!==seek || plan.still!==still || (still && plan.t!==t);
+  if (reset) {
+    plan.seek=seek; plan.still=still; plan.t=t;
+    next.clear(); plan.rounds=[];
+  }
+  const now=still ? 0 : clock;
+  let guns=0, ranks=0;
+  for (const u of plan.units) {
+    const p=u.pose;
+    if (!(p?.fire>0) || p.strength<=0 || p.state==='surrender' || p.state==='rout') {
+      next.delete(u);
+      continue;
+    }
+    const gun = u.type==='armor' || u.type==='artillery';
+    const order = gun ? guns++ : ranks++;
+    let due=next.get(u);
+    if (!due) {
+      const seed=hash(u.id);
+      const age = reset || still ? .05+(order%7)*(gun ? .31 : .22) : -(seed%400)/1000;
+      due={ time:now-age, seed, n:0 };
+      next.set(u,due);
+    }
+    if (now < due.time) continue;
+    if (due.n && now-due.time>.25) due.time=now;
+    const rnd=mulberry32(due.seed+due.n++);
+    const shot=gun ? landShot(plan,u,p,t,rnd,dem) : null;
+    const start=due.time, drift=rnd()-.5;
+    due.last=start;
+    if (gun) {
+      plan.rounds.push({ u,start,drift,...shot,hit:start+shot.flight });
+    } else {
+      const count=u.type==='cavalry' || p.fire<.5 ? 3 : 5;
+      for (let i=0;i<count;i++) {
+        const at=start+i*(modern ? .083 : .041);
+        const across=(i/(count-1)-.5)*20;
+        plan.rounds.push({ u,start:at,hit:at,drift,across:drift<0 ? across : -across });
+      }
+    }
+    const interval = gun ? (u.type==='armor' ? 2.1 : 3.25) : modern ? 1.2 : 2.65;
+    due.time+=interval*(.86+rnd()*.45)/Math.sqrt(Math.max(.12,p.fire));
+  }
+  plan.rounds=plan.rounds.filter(r=>{
+    if (now-r.hit >= (r.flight ? 2.2 : modern ? .94 : 1.85)) return false;
+    if (!r.origin) {
+      if (!next.has(r.u)) return false;
+      if (now>=r.start) r.origin=r.u.pose;
+    }
+    return true;
+  });
+  return plan.rounds;
+}
+
 // A cave or tunnel position is a feature, not a unit (docs/adr/0026-cave-and-tunnel-defence.md): the mouths it fights
 // from, each [x, y, h] with h the way it fires; the side that holds it; the units the record puts in it; and the spans
 // when it fires. It never moves or shows a unit. Its garrison keeps its own keys, hidden while it is underground, and a
