@@ -12,7 +12,7 @@
 // plot(ctx, V, rect, selected, event, seconds) (the frame: the layer, the units at their recorded points, the names and
 // the margin; `event` and `seconds` are the line being read and how far into it the voice is),
 // chapters(outcome) (shows the chapter list, or Details at the outcome), key(b) => [draw, text] legend rows,
-// cardMark(canvas, color, unit, state) (the illustration on the unit card), clock(t, b) => html, rate(n, playing) (shows the
+// cardMark(canvas, color, unit, state) (draws the card illustration and may return a more specific type), clock(t, b) => html, rate(n, playing) (shows the
 // replay speed), hours(t) (a name on the scale under the scrubber), time(t) (the time of day in the chapter list and
 // the tick tip), when(event, b) (the line over the caption) }.
 import { sheetFor } from './themes/sheets.js';

@@ -136,7 +136,12 @@ army and period. Mounted cavalry show a rider with a horse. Artillery and armour
 or tanker with the formation’s gun or vehicle. A flash at the muzzle shows when it fires.
 Where a unit had several models or the record leaves the model open, the card shows one
 typical of its army and period. The figures represent the formation. They do not identify
-an individual or establish the exact uniform worn that day. Ships keep their map sign.
+an individual or establish the exact uniform worn that day.
+
+Ships appear in profile with the rig, ensign and armament of their navy and period.
+The heading gives the class or type. When a ship fires, its guns flash on the card.
+A ship recorded as a battery still counts crewmen. Other ships count hulls.
+See [ADR-0062](docs/adr/0062-ship-cards.md).
 
 Below the heading are the description (scroll a long one), the commander when known and the side.
 The bottom line tracks strength and state as the replay runs. Each

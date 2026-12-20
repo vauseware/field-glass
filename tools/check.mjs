@@ -8,6 +8,7 @@ import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, li
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor, warOf } from '../themes.js';
+import { shipKit } from '../themes/ship-cards.js';
 import { crewKit } from '../themes/ordnance.js';
 import { troopKit } from '../themes/troops.js';
 import { pointer } from '../themes/situation.js';
@@ -1038,6 +1039,23 @@ let bad = 0;
   assert.equal(crew('celles','a').model,'sherman','attached tank destroyers do not define the battalion');
   assert.equal(crew('kasserine','td805').army,'american','the 805th later joined Gore Force');
   assert.notEqual(crew('kasserine','pz7').model,'tiger','the regiment left its Tigers behind');
+
+  function ship(battle,id) { return dress(battle,id,shipKit); }
+  assert.equal(ship('bunker-hill','somerset').model,'third-rate');
+  assert.equal(ship('bunker-hill','symmetry').model,'merchant','Glasgow is the ship alongside her');
+  assert.equal(ship('bunker-hill','glasgow').royal,true);
+  assert.equal(ship('new-orleans','carolina').model,'schooner');
+  assert.equal(ship('new-orleans','louisiana').model,'sloop');
+  assert.equal(ship('shiloh','tyler').model,'timberclad');
+  assert.equal(ship('fort-fisher','ironsides').model,'ironsides');
+  assert.equal(ship('fort-fisher','monadnock').model,'miantonomoh');
+  for (const id of ['canonicus','saugus','mahopac']) assert.equal(ship('fort-fisher',id).model,'canonicus');
+  assert.equal(ship('omaha-beach','dd_mccook').model,'gleaves');
+  assert.equal(ship('omaha-beach','dd_mccook').number,496);
+  assert.equal(ship('tarawa','ringgold').model,'fletcher');
+  assert.equal(ship('tarawa','dashiell').number,659);
+  assert.equal(ship('tarawa','doyen').model,'doyen');
+  assert.equal(ship('iwo-jima','lst779').model,'lst-542');
 }
 
 // The briefing (ADR-0045) is confined to this sheet. Each recorded point
@@ -1088,6 +1106,11 @@ for (const entry of index) {
   problems.push(...checkNarration(dir, raw, entry.war));
   if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)
   assert.ok(themeFor(raw).plot && themeFor(raw).design, id + ' has a map sheet');
+  const war=warOf(battle);
+  for (const u of battle.units) {
+    const cards=[troopKit(u,war,battle),crewKit(u,war,battle),shipKit(u,war)];
+    assert.equal(cards.filter(Boolean).length,1,id+' / '+u.id+' has one card illustration');
+  }
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);
