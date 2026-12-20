@@ -18,6 +18,21 @@ import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { ringOf, cardSpot, leader, CARD_LEAD, signOffset } from '../sim.js';
+import { releaseDay, nextTag, releaseNote } from './release-tag.mjs';
+
+// Release tags: the New York day, a numbered suffix after the first, and the note Credits shows.
+assert.equal(releaseDay(new Date('2026-12-20T03:43:14Z')), '2026.12.19', 'late evening in New York keeps its day');
+assert.equal(releaseDay(new Date('2026-07-04T12:00:00Z')), '2026.07.04');
+assert.equal(nextTag('2026.12.20', ['v2026.12.19.3', 'fcc-2026']), 'v2026.12.20');
+assert.equal(nextTag('2026.12.19', ['v2026.12.19']), 'v2026.12.19.2');
+assert.equal(nextTag('2026.12.18', ['v2026.12.18', 'v2026.12.18.9', 'v2026.12.18.10']), 'v2026.12.18.11');
+assert.equal(releaseNote({ number: 391, title: 'fix(sheets): shorten approximate place labels with ≈' }),
+  'Shorten approximate place labels with ≈ (PR #391)');
+assert.equal(releaseNote({ number: 378, title: 'Show a compass while Field Glass loads', body: null }),
+  'Show a compass while Field Glass loads (PR #378)');
+assert.equal(releaseNote({ number: 382, title: 'chore(repo)!: prepare the public repo',
+  body: 'Why.\r\n\r\nRelease note: Open the repository to the public\r\n' }), 'Open the repository to the public (PR #382)');
+assert.equal(releaseNote({ title: 'docs: fix a typo' }), 'Fix a typo');
 
 {
   const clear = () => true, west = [-35, 0];

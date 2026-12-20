@@ -208,6 +208,11 @@ local static server cannot send email; the reports journey mocks delivery.
 naming the battle or war where it helps. Keep old lines, so readers who missed several updates see them
 all. A build with no new notes still offers Reload.
 
+**Release tags.** Every merge to main gets a release tag from `.github/workflows/release-tag.yml`. The
+first of a New York day is `vYYYY.MM.DD`, then `.2`, `.3`. Its message is the release note: a
+`Release note:` line in the pull request body, or else the title without its Conventional Commits prefix,
+followed by `(PR #n)`. Do not tag main by hand. See [ADR-0064](adr/0064-tag-every-merge.md).
+
 **Release notes.** Fetch tags before building. The build takes the ten latest release tags reachable
 from HEAD (`vYYYY.MM.DD`, with an optional numbered suffix) and their summaries for Credits. With fewer
 than ten tags it keeps the snapshot in `credits/releases.json`; copy `dist/credits/releases.json` back
