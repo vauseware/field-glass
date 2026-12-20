@@ -103,11 +103,11 @@ Fields marked **not drawn** were read by the earlier animated views. The battles
 | `speed`, `lapse` | the base replay rate, and the rate for quiet stretches (default `speed × 6`, at most 7200); the chapter clock fits both to the narrator ([ADR-0050](adr/0050-automatic-replay-pace.md)) |
 | `water` | elevation in metres at or below which the DEM is drawn as water (rivers are flattened to about 0) |
 | `menPerDot` | men per dot of a unit's footprint (5 for a small battle, 10 or 20 for a large one). Troops landing by air or sea appear in groups until they form up. The footprint also sizes Follow's frame and guides landings |
-| `wind` | optional map vector `{x, y}`: the direction of parachute drift |
-| `smoke` | scaled the smoke from firing units; **not drawn** |
+| `wind` | optional map vector `{x, y}` for the drift of parachutes and small-arms smoke |
+| `smoke` | optional scale for the size of land units’ powder clouds, default 1 |
 | `sides` | `{ id: { name, color, light, dark, wax?, tracer? } }`; the maps show `name` and `id` in each side's own colours, the first side blue and the last red; `color`, `light`, `dark`, `wax` and `tracer` are **not drawn** |
 | `units[]` | `id, side, name, short, commander, type, strength, guns?, loose?, ranks?, length?, keys[]`; `short` is the map label; `loose` and `ranks` shape the footprint; `length` (metres, default 100) also sizes a ship; `guns` is its number of guns, which weighs its fire in the battle sound |
-| `keys[]` | `{ t, x, y, h, state, strength, aim? }`; omitted fields carry forward from the previous key. A firing ship's `aim` is a shore point `[x, y]`, held until the ship changes aim or stops firing |
+| `keys[]` | `{ t, x, y, h, state, strength, fire?, aim? }`. Position, facing, state and strength carry forward. `fire` sets the intensity for this key. It defaults to 1 for firing, 0.3 for skirmishing and 0 otherwise. A firing ship's `aim` is a shore point `[x, y]`, held until the ship changes aim or stops firing |
 | `events[]` | the chapters, `{ t, title, text, at: [x, y], view, speed, when, narration?, joined?, cues? }`: see below |
 | `features[]` | lines, polygons, labels and dated actions: see below |
 | `tints[]` | `{ from, until, color }` a recorded weather interval, such as a snowstorm; the clock shows a cloud from `from` to `until`; `color` is **not drawn** |
@@ -209,6 +209,11 @@ local static server cannot send email; the reports journey mocks delivery.
 **Change notes.** For each change viewers will notice, add a short line to [changes.txt](../changes.txt),
 naming the battle or war where it helps. Keep old lines, so readers who missed several updates see them
 all. A build with no new notes still offers Reload.
+
+**Release tags.** Every merge to main gets a release tag from `.github/workflows/release-tag.yml`. The
+first of a New York day is `vYYYY.MM.DD`, then `.2`, `.3`. Its message is the release note: a
+`Release note:` line in the pull request body, or else the title without its Conventional Commits prefix,
+followed by `(PR #n)`. Do not tag main by hand. See [ADR-0064](adr/0064-tag-every-merge.md).
 
 **Release notes.** Fetch tags before building. The build takes the ten latest release tags reachable
 from HEAD (`vYYYY.MM.DD`, with an optional numbered suffix) and their summaries for Credits. With fewer

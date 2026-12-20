@@ -2,9 +2,12 @@
 // Both use the same recorded positions and clock.
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { fleet, ship, shipKind, landingCraft } from './naval.js';
+import { shipKit, shipCard } from './ship-cards.js';
+import { troop, troopKit } from './troops.js';
+import { pieceKind, pieceKit, cardPiece, largePiece } from './ordnance.js';
 import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
-import { clockParts, MONTHS, fmtTime, mod } from '../sim.js';
+import { fieldFire, clockParts, MONTHS, fmtTime, mod } from '../sim.js';
 import { canvas, stroke, polyPath } from './paint.js';
 
 const pairs = {
@@ -384,7 +387,7 @@ function key(b,a) {
     ship(g,shipKind(vessel,a.war),b.sides[vessel.side].color,a.halo);
   },'Ship · bow shows heading']);
   rows.push([sign('infantry'),'Foot unit · one sign per formation, any strength'],
-    [sign('infantry','firing'),'Firing or skirmishing'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
+    [sign('infantry','firing'),'Firing or skirmishing · the bar flashes gold'],[sign('infantry','rout'),'Routed'],[sign('infantry','surrender'),'Surrendered'],
     [g => stroke(g,[[26,18],[32,11],[38,18]],side,2),'Moving · the point shows facing'],
     [g => stroke(g,[[6,20],[58,8]],side,2,.8,[6,5]),'Track · up to an hour of reconstructed movement'],
     [g => {
@@ -462,7 +465,7 @@ function skyIcon(t, b) {
   </svg>`;
 }
 
-export function sheetFor(war, study) {
+export function sheetFor(war, study, battle) {
   const id = study === 'a' ? pairs[war][0] : study === 'b' ? pairs[war][1] : chosen[war];
   const a={id,war,...designs[id]};
   a.conflict=({revolution:'American Revolution','war-of-1812':'War of 1812','civil-war':'American Civil War',ww1:'First World War',ww2:'Second World War'})[war];
@@ -473,7 +476,10 @@ export function sheetFor(war, study) {
     const hill=/^(Djebel|Eastern|Faïd Pass)/.test(f.name);
     const font = id==='contact' || id==='blueprint' ? 'bold 15px Courier New' :
       town || hill ? 'bold 18px Georgia' : f.rot || f.type || id==='survey' || id==='sketch' ? 'italic 16px Georgia' : '16px Georgia';
-    const name=a.approx ? f.name.replace(/ \(about here\)$/, '') : f.name;
+    // Keep other notes, such as "ruins" or "built over".
+    const short=f.name.replace(/(?: \(about here\)|, about here| · about here)$/, '')
+      .replace(/[,;]? about here\)$/, ')').replace('(about here; ', '(');
+    const name=short===f.name || a.approx ? short : '≈ '+short;
     const ink=a.reverse || town ? a.ink : hill ? '#674323' : a.modern ? '#495455' : '#514b3b';
     return [town || id==='contact' ? name.toUpperCase() : name,font,ink];
   };
@@ -492,7 +498,13 @@ export function sheetFor(war, study) {
       output=setup(ui,b,a);
       this.chapters=chapterPanel(ui,showRow);
     },
-    build:(b,T,dpr)=>({ ...ground(b,T,dpr,a), ...fleet(b,war), routes:routes(b,war), landings:b.features.filter(f => f.type === 'landing') }),
+    build(b,T,dpr) {
+      const navy=fleet(b,war);
+      const field=fieldFire(b,navy.vessels,war==='ww1' || war==='ww2');
+      const heavy=new Set(field.units.filter(u=>largePiece(pieceKind(u,war))));
+      return { ...ground(b,T,dpr,a), ...navy, field, heavy, routes:routes(b,war),
+        landings:b.features.filter(f => f.type === 'landing') };
+    },
     zoom(b, s, requested) {
       const whole = Math.max(1, Math.min(s.r - s.l - 56, s.b - s.t - 44)) / b.extent;
       return Math.max(whole, Math.min(10 * whole, requested));
@@ -505,11 +517,35 @@ export function sheetFor(war, study) {
     },
     key:b=>key(b,a), time,
     cardMark(canvas, color, unit, state) {
+      const kind = pieceKind(unit,war);
+      const kit = troopKit(unit,war,battle);
+      const w = kit ? 96 : 126, h = 80;
+      canvas.width=w*2; canvas.height=h*2;
       const g = canvas.getContext('2d');
-      g.setTransform(2, 0, 0, 2, 0, 0);
-      g.clearRect(0, 0, 36, 28);
-      const vessel = shipKind(unit,war);
-      a.mark(g, 18, 14, color, vessel ? 'ship' : unit.type, state, vessel);
+      g.scale(2,2);
+      delete canvas.dataset.troop;
+      delete canvas.dataset.ordnance;
+      delete canvas.dataset.model;
+      delete canvas.dataset.ship;
+      if (kit) {
+        canvas.dataset.troop=kit.emblem;
+        g.scale(w/144,h/120);
+        return troop(g,kit);
+      }
+      if (kind) {
+        canvas.dataset.ordnance=kind;
+        const piece=pieceKit(unit,war,battle,kind);
+        canvas.dataset.model=piece.model;
+        g.scale(w/168,h/108);
+        return cardPiece(g,piece,state,color,a.halo);
+      }
+      const vessel = shipKit(unit,war);
+      if (vessel) {
+        canvas.dataset.ship=vessel.model;
+        g.scale(w/224,h/140);
+        shipCard(g,vessel,state);
+        return vessel.label;
+      }
     },
     hours(t) {
       const {h,day,month}=clockParts(t);

@@ -3,12 +3,14 @@ import { ringOf, cardSpot, leader, STATE_TEXT, MONTHS, normalizeBattle, resumeTi
 import { themeFor } from './themes.js';
 import { setupReports } from './reports.js';
 import { watchUpdates } from './updates.js';
+import { openExternalInNewTab } from './links.js';
 import { WARS, showSplash } from './splash.js';
 import { canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
 import { musicFor, musicLibrary, piecesFor, startPieces, mood as musicMood, calmer, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
+openExternalInNewTab();
 const canvas = $('#map');
 const ctx = canvas.getContext('2d');
 const ui = { play: $('#play'), scrub: $('#scrub'), clock: $('#clock'), follow: $('#follow'), bar: $('#bar'),
@@ -103,7 +105,7 @@ async function loadBattle(id) {
   ui.srcSoundList.replaceChildren(...credit.map(m => { // manifest text, so as text, never markup
     const li = document.createElement('li'), a = document.createElement(m.source ? 'a' : 'span');
     a.textContent = m.title;
-    if (m.source) { a.href = m.source; a.target = '_blank'; a.rel = 'noopener'; }
+    if (m.source) a.href = m.source;
     const terms = m.licence === 'own' ? 'made for Field Glass' : m.licence.replace(/^CC-BY-SA-/, 'CC BY-SA ').replace(/^CC-BY-/, 'CC BY ');
     li.append(a, ` by ${m.author}, ${terms}${m.equipment ? `: ${m.equipment}${m.standIn ? ' (stand-in)' : ''}` : ''}.`);
     return li;
@@ -652,12 +654,12 @@ function updateCard(u) {
   if (cardState !== u.pose.state) {
     cardState = u.pose.state;
     ui.cardState.textContent = STATE_TEXT[cardState] ?? '';
-    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
+    const label = skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
+    ui.cardKind.textContent = label ?? u.type.replace('_', ' ');
   }
 }
 function fillCard(u) {
   ui.cardTitle.textContent = u.short || u.name;
-  ui.cardKind.textContent = u.type.replace('_', ' ');
   ui.cardName.textContent = u.name;
   ui.cardName.hidden = ui.cardTitle.textContent === u.name;
   ui.cardCmd.textContent = u.commander ?? '';
@@ -834,13 +836,14 @@ ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !sou
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
 hearPrefs();
 
+const narrow = innerWidth <= 640;
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
 // before loadBattle settles the hash, so a ,warp screenshot never shows it.
 {
   const el = $('#phone');
   let dismissed = false;
   try { dismissed = localStorage.getItem('phone-banner') === 'dismissed'; } catch {}
-  el.hidden = dismissed || innerWidth > 640 || /,warp\b/.test(location.hash);
+  el.hidden = dismissed || !narrow || /,warp\b/.test(location.hash);
   $('#phone-ok').onclick = () => { el.hidden = true; try { localStorage.setItem('phone-banner', 'dismissed'); } catch {} };
 }
 
@@ -902,10 +905,15 @@ function updateFps(now) {
   framesDrawn = 0;
 }
 
-// Every key the page answers, in the order the shortcuts panel lists them. A key marked anywhere runs before a battle
-// loads and inside a field; the rest wait for the battle and leave a field's own keys alone.
+function playbackKey(e) {
+  e.preventDefault();
+  if (!e.repeat) ui.play.click();
+}
+
+// The shortcuts panel lists these in order. Escape works even before a battle loads.
 const SHORTCUTS = [
-  { key: ' ', label: 'Space', does: 'Play or pause', run: e => { e.preventDefault(); ui.play.click(); } },
+  { key: ' ', label: 'Space', does: 'Play or pause', run: playbackKey },
+  { key: 'k', label: 'K', does: 'Play or pause with any replay control focused', run: playbackKey },
   { key: 'ArrowLeft', label: '←', does: 'Step back 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t - nudge()); } },
   { key: 'ArrowRight', label: '→', does: 'Step forward 30 seconds, or a 240th of a long battle', run: () => { quiet = true; seek(t + nudge()); } },
   { key: 'f', label: 'F', does: 'Follow the action on or off', run: () => ui.follow.click() },
@@ -917,7 +925,7 @@ const SHORTCUTS = [
   { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
-  { key: 'k', label: 'K', does: 'These keyboard shortcuts', run: () => toggleDialog(ui.keysDlg) },
+  { key: '?', label: '?', does: 'These keyboard shortcuts', run: e => { if (!e.repeat) toggleDialog(ui.keysDlg); } },
   { key: 'Escape', label: 'Esc', does: 'Close the top panel', run: closeLayer, anywhere: true },
 ];
 ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${s.does}</dd>`).join('');
@@ -931,9 +939,14 @@ addEventListener('keydown', e => {
     ui.settingsBtn.focus();
     return;
   }
-  const field = ['INPUT', 'SELECT'].includes(e.target.tagName);
-  const followKey = e.target === ui.follow && s?.key === 'f'; // F still works with the Follow switch focused
-  if (!s || !s.anywhere && ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey || (field && !followKey) || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (!s) return;
+  if (!s.anywhere) {
+    if ((!B && !s.splash) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.isContentEditable || e.target.matches('textarea, select, input:not([type=range],[type=checkbox])')) return;
+    if (s.run === playbackKey && dialogOpen()) return;
+    if (s.key === ' ' && e.target.matches('button, input[type=checkbox]')) return;
+    if (e.target.matches('input') && s.run !== playbackKey && s.key !== '?' && !(e.target === ui.follow && s.key === 'f')) return;
+  }
   s.run(e);
 });
 
@@ -996,7 +1009,7 @@ const resume = watchUpdates(() => {
   const ev = shownEvent ?? story();
   if (!ev || opening?.cover) return null;
   return { id: B.id, title: ev.title, t: ev.t, playing };
-});
+}, { showHistory: !narrow });
 if (list.some(b => b.id === named())) await loadBattle(named()).catch(loadFailed);
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
@@ -1004,7 +1017,7 @@ else {
   showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
     ui.splash.hidden = true;
     await loadBattle(id).catch(loadFailed); startOpening(); // loadBattle puts the battle in the hash
-  }, war => { splashWar = war; });
+  }, war => { splashWar = war; }, { autoDedicate: !narrow });
 }
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });

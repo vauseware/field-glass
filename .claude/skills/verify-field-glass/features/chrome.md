@@ -14,7 +14,7 @@ Every battle opens on a flat sheet. The account sits in a margin at the left, be
 - `cr-caption` is `#caption`, in the margin. It shows the chapter's place in the battle (`#cap-when`), its name (`#cap-title`) and its story (`#cap-text`) in pages of whole sentences, six lines each, with a dot a page (`#cap-pips`). The battle clock turns the page (`captionPage` in `sim.js`), or, while narration reads the chapter, the voice's progress through the line (`voicePage` in `app.js`). Unit names in the story are links (`unit-links.md`). The caption does not fade.
 - `cr-clock` is `#clock-box`, at the head of the margin above the caption: the sheet's dial, the time over its date, and the rate in `.speed output`. The rate is read-only: the page sets the pace (`battle-playback.md`).
 - `cr-follow` is `#follow`, the Follow switch beside the clock (`#clock-box .switches`), on by default. It reads On or Off, has `role="switch"`, and `f` flips it, even with the switch focused.
-- `cr-keys` is `#bar .keys`, after `#home` and no more than 96 px wide: `#keys-label` (a K key cap over the word "keys", named "Keyboard shortcuts (k)") and `#legend-label` (an L key cap over "legend", named "Legend (l)"), both `aria-haspopup="dialog"`, the cap 13 px or more over a word of 12 px or more, 44 px high, on the same top, with no button dress (ADR-0023). A click does what the key does. `k` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`): Space, ←, →, F, P, M, S, L, K and Esc. `k` again closes it.
+- `cr-keys` is `#bar .keys`, after `#home` and no more than 96 px wide: `#keys-label` (a ? key cap over the word "keys", named "Keyboard shortcuts (?)") and `#legend-label` (an L key cap over "legend", named "Legend (l)"), both `aria-haspopup="dialog"`, the cap 13 px or more over a word of 12 px or more, 44 px high, on the same top, with no button dress (ADR-0023). A click does what the key does. `?` or `#keys-label` opens `#keys-dlg`, which lists every row of `SHORTCUTS` in `app.js` (`#keys-list`): Space, K, ←, →, F, P, M, S, L, ? and Esc. `?` again closes it.
 - Press P to toggle `#fps` at the top left of the map. It starts hidden and counts redraws even on pause.
 - `cr-close` is `.x`: a 44 px [×] named "Close …" on the drawer (`#top-close`), the Legend and shortcuts dialogs, and the unit card. Settings has none: the gear, `s`, Esc or a click outside closes it. Esc closes one layer a press: an open dialog, then Settings, then the drawer, then the unit card. Opening one dialog closes any other.
 - `cr-volume` is `#vol-sound`, `#vol-music` and `#vol-narration`, 0 to 100, starting at 60, 40 and 80, kept as `fieldglass.volume` JSON. Sound sets the battle sound level live (`sound.js`); Music sets the music's level live (`music.js`, ADR-0042); the speaker, `m` and the Battle sound switch mute both; Narration sets the voice's level live, and at 0 nothing is read (`narration.md`).
@@ -27,7 +27,7 @@ Every battle opens on a flat sheet. The account sits in a margin at the left, be
 - Run the pointer along the scrubber.
 - Click Settings and move a slider.
 - Click Full screen, and click it again to leave.
-- Click "K keys" on the bar (or press `k`), then its [×].
+- Click "? keys" on the bar (or press `?`), then its [×].
 
 ## Driving it with fg.sh
 
@@ -42,6 +42,6 @@ Preconditions:
 ## Gotchas
 
 - On a battle with no narration, or one being dragged or scrubbed, the page showing depends on the battle time only, not the rate: scrub back and the earlier page shows. While a line is read, the page follows the voice.
-- `laptop.cjs` and `stacking.cjs` test the chrome too: no scroll, nothing covered, 16 px text (the K and L key caps 12 px, ADR-0023), 44 px targets, and the unit tip and card above the caption and the tick tip.
+- `laptop.cjs` and `stacking.cjs` test the chrome too: no scroll, nothing covered, 16 px text (the ? and L key caps 12 px, ADR-0023), 44 px targets, and the unit tip and card above the caption and the tick tip.
 - Headless Chrome grants full screen and grows the page to the screen's size; a screenshot then is 1920 px wide.
 - `page.mouse.move` onto a tick needs the tick's centre from `#marks i`'s rect and the scrubber's vertical middle; the tip ignores the pointer anywhere else.

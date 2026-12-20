@@ -3,11 +3,14 @@ import './reports-check.mjs';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
+import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet, actions, replaySheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
-import { themeFor } from '../themes.js';
+import { themeFor, warOf } from '../themes.js';
+import { shipKit } from '../themes/ship-cards.js';
+import { pieceKit } from '../themes/ordnance.js';
+import { troopKit } from '../themes/troops.js';
 import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
 import { checkNarration, lintNarration, marksProblems } from './narration-check.mjs';
@@ -16,6 +19,21 @@ import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { ringOf, cardSpot, leader, CARD_LEAD, signOffset } from '../sim.js';
+import { releaseDay, nextTag, releaseNote } from './release-tag.mjs';
+
+// Release tags: the New York day, a numbered suffix after the first, and the note Credits shows.
+assert.equal(releaseDay(new Date('2026-12-20T03:43:14Z')), '2026.12.19', 'late evening in New York keeps its day');
+assert.equal(releaseDay(new Date('2026-07-04T12:00:00Z')), '2026.07.04');
+assert.equal(nextTag('2026.12.20', ['v2026.12.19.3', 'fcc-2026']), 'v2026.12.20');
+assert.equal(nextTag('2026.12.19', ['v2026.12.19']), 'v2026.12.19.2');
+assert.equal(nextTag('2026.12.18', ['v2026.12.18', 'v2026.12.18.9', 'v2026.12.18.10']), 'v2026.12.18.11');
+assert.equal(releaseNote({ number: 391, title: 'fix(sheets): shorten approximate place labels with ≈' }),
+  'Shorten approximate place labels with ≈ (PR #391)');
+assert.equal(releaseNote({ number: 378, title: 'Show a compass while Field Glass loads', body: null }),
+  'Show a compass while Field Glass loads (PR #378)');
+assert.equal(releaseNote({ number: 382, title: 'chore(repo)!: prepare the public repo',
+  body: 'Why.\r\n\r\nRelease note: Open the repository to the public\r\n' }), 'Open the repository to the public (PR #382)');
+assert.equal(releaseNote({ title: 'docs: fix a typo' }), 'Fix a typo');
 
 {
   const clear = () => true, west = [-35, 0];
@@ -444,6 +462,42 @@ gunship.pose = unitAt(gunship,T('08:54'));
 const fired = salvosAt(ceasing,T('08:54'),0,1).filter(r => r.launched);
 gunship.pose = unitAt(gunship,T('08:55'));
 assert.deepEqual(salvosAt(ceasing,T('08:55'),.1,1),fired,'cease fire cancels rounds still in the guns');
+// Land fire follows the clock and the firing keys. It cannot change either formation.
+{
+  const pose = { x:0,y:0,h:90,state:'firing',strength:12,fire:1 };
+  const gun = { id:'field',type:'artillery',side:'blue',pose };
+  const line = { id:'line',type:'infantry',side:'red',pose:{...pose,x:700,h:270} };
+  const horse = { id:'horse',type:'cavalry',side:'blue',pose:{...pose,x:300,h:270} };
+  const b = { units:[gun,line,horse,gunship],features:[],extent:4000 };
+  const plan = () => fieldFire(b,new Map([[gunship,{}]]),false);
+  const f=plan(), first=dischargesAt(f,10,0,1);
+  assert.equal(first.filter(r=>r.u===line).length,5);
+  assert.equal(first.filter(r=>r.u===horse).length,3);
+  assert.ok(first.every(r=>r.u!==gunship),'a naval gun does not fire twice');
+  const shot=first[0];
+  assert.ok(shot.burst && shot.x>550 && shot.x<700 && Math.abs(shot.y)<.001,'range from a facing line on the bearing');
+  assert.deepEqual(dischargesAt(f,10,0,1),first,'pause holds shots and smoke');
+  assert.equal(dischargesAt(plan(),10,0,1,false,{water:0,sample:()=>-1})[0].burst,false,'no burst in water');
+  line.pose={...line.pose,h:90};
+  assert.equal(dischargesAt(plan(),10,0,1)[0].burst,false,'no marked hit without a facing line');
+  gun.pose={...pose,x:150,fire:0};
+  line.pose=null;
+  horse.pose={...pose,state:'rout'};
+  const tail=dischargesAt(f,11,.22,1);
+  assert.ok(tail.includes(shot) && shot.origin.x===0 && tail.every(r=>r.origin),'only fired shots continue after cease fire');
+  assert.equal(dischargesAt(f,12,.32,2).length,0,'a seek clears shells and smoke');
+  gun.pose={...pose,state:'surrender'};
+  assert.equal(dischargesAt(f,13,3,2).length,0);
+  gun.type='armor'; gun.pose=pose;
+  const still=dischargesAt(f,14,7,2,true);
+  assert.ok(still[0].direct && still[0].flight<shot.flight);
+  assert.deepEqual(dischargesAt(f,15,12,2,true),still,'reduced motion holds a still discharge');
+  gun.pose=null;
+  assert.equal(dischargesAt(f,16,13,2,true).length,0,'a still volley leaves no smoke when the unit goes out of sight');
+  gun.pose=pose;
+  assert.equal(dischargesAt(f,17,3,3)[0].start,2.95,'a fresh seek repeats the phase');
+}
+
 landErr(r => { r.features[3].salvo = 1.2; return r; }, 'gunfire Bombardment needs a positive whole number of shells');
 landErr(r => { r.units.find(u => u.id === 'dd1').keys[1].aim = [1700,0]; return r; },
   'dd1@6:20 AM: aim needs a firing key and a point on the map');
@@ -961,6 +1015,82 @@ let bad = 0;
   assert.deepEqual([l.from, l.to, l.len], [[10, 0], [30, 0], 20], 'the leader runs from the ring\'s edge to the card\'s nearest point');
 }
 
+{
+  // Identify the branch at a glance and keep the period and army visible.
+  function icon(battle,id,kit=troopKit) {
+    const b=JSON.parse(readFileSync('battles/'+battle+'/battle.json','utf8'));
+    return kit(b.units.find(u=>u.id===id),warOf(b),b);
+  }
+  assert.notEqual(icon('cowpens','legioncav').band,icon('cowpens','ld17').band);
+  assert.equal(icon('cowpens','connelly').emblem,'crossed-arms');
+  assert.equal(icon('cowpens','howard').emblem,'bugle');
+  assert.equal(icon('cowpens','triplett').emblem,'target');
+  assert.equal(icon('lexington-concord','lexington').emblem,'powder-horn');
+  assert.equal(icon('franklin','buford').emblem,'carbine');
+  assert.equal(icon('cowpens','washington').emblem,'sabres');
+  assert.equal(icon('chippawa','ld19').hat,'shako');
+  assert.equal(icon('chippawa','sixnations').hat,'wrap');
+  assert.equal(icon('chancellorsville','graham').hat,'kepi');
+  assert.equal(icon('first-marne','g22r').hat,'spike');
+  assert.equal(icon('amiens','g27').hat,'stahl');
+  assert.equal(icon('first-marne','f56').hat,'kepi');
+  assert.equal(icon('amiens','f42a').hat,'adrian');
+  assert.equal(icon('kasserine','buffs').hat,'brodie');
+  assert.equal(icon('kasserine','i26_1').hat,'m1');
+  assert.equal(icon('kasserine','bersag').hat,'plume');
+  assert.equal(icon('arnhem','pol1').pattern,'net');
+  assert.equal(icon('tarawa','ryan').pattern,'cover');
+  assert.equal(icon('tarawa','j_beak').hat,'star');
+  assert.equal(icon('celles','r').emblem,'binoculars');
+  assert.equal(icon('sidi-bou-zid','tigers'),null);
+  assert.equal(icon('amiens','grgun'),null);
+
+  function piece(battle,id) { return icon(battle,id,pieceKit); }
+  assert.equal(piece('cowpens','howard'),null);
+  assert.equal(piece('cowpens','gun1').model,'light-gun');
+  assert.equal(piece('yorktown','amgrand').model,'siege');
+  assert.equal(piece('bladensburg','rockets').model,'rocket');
+  assert.equal(piece('lundys-lane','ra24').model,'heavy-bronze');
+  assert.equal(piece('first-manassas','hains').model,'parrott');
+  assert.equal(piece('fredericksburg','hazard').model,'napoleon');
+  assert.notEqual(piece('chancellorsville','carter').army,piece('chancellorsville','dilger').army);
+  assert.equal(piece('amiens','t5b').model,'mark-v');
+  assert.equal(piece('amiens','w3s').model,'whippet');
+  assert.equal(piece('amiens','grgun').model,'rail');
+  assert.equal(piece('saint-mihiel','t326').model,'renault-ft');
+  assert.equal(piece('meuse-argonne','tsch_1').army,'french','French crew in an American brigade');
+  assert.equal(piece('arnhem','pz224').model,'char-b');
+  assert.equal(piece('arnhem','pz224').army,'german','captured French tank');
+  assert.equal(piece('bastogne','kg902_t').model,'panther','Mark V in 1944');
+  assert.equal(piece('omaha-beach','fa58').model,'priest');
+  assert.equal(piece('sidi-bou-zid','tigers').model,'tiger');
+  assert.equal(piece('sidi-bou-zid','g1ar').army,'american');
+  assert.equal(piece('kasserine','lothians').army,'british');
+  assert.equal(piece('kasserine','fr75').army,'french');
+  assert.equal(piece('kasserine','centauro').model,'m14');
+  assert.equal(piece('celles','a').model,'sherman','attached tank destroyers do not define the battalion');
+  assert.equal(piece('kasserine','td805').army,'american','the 805th later joined Gore Force');
+  assert.notEqual(piece('kasserine','pz7').model,'tiger','the regiment left its Tigers behind');
+
+  function ship(battle,id) { return icon(battle,id,shipKit); }
+
+  assert.equal(ship('bunker-hill','somerset').model,'third-rate');
+  assert.equal(ship('bunker-hill','symmetry').model,'merchant','Glasgow is the ship alongside her');
+  assert.equal(ship('bunker-hill','glasgow').royal,true);
+  assert.equal(ship('new-orleans','carolina').model,'schooner');
+  assert.equal(ship('new-orleans','louisiana').model,'sloop');
+  assert.equal(ship('shiloh','tyler').model,'timberclad');
+  assert.equal(ship('fort-fisher','ironsides').model,'ironsides');
+  assert.equal(ship('fort-fisher','monadnock').model,'miantonomoh');
+  for (const id of ['canonicus','saugus','mahopac']) assert.equal(ship('fort-fisher',id).model,'canonicus');
+  assert.equal(ship('omaha-beach','dd_mccook').model,'gleaves');
+  assert.equal(ship('omaha-beach','dd_mccook').number,496);
+  assert.equal(ship('tarawa','ringgold').model,'fletcher');
+  assert.equal(ship('tarawa','dashiell').number,659);
+  assert.equal(ship('tarawa','doyen').model,'doyen');
+  assert.equal(ship('iwo-jima','lst779').model,'lst-542');
+}
+
 // The briefing (ADR-0045) is confined to this sheet. Each recorded point
 // fits at the target laptop sizes, including the southern entrance.
 {
@@ -1009,6 +1139,11 @@ for (const entry of index) {
   problems.push(...checkNarration(dir, raw, entry.war));
   if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)
   assert.ok(themeFor(raw).plot && themeFor(raw).design, id + ' has a map sheet');
+  const war=warOf(battle);
+  for (const u of battle.units) {
+    const cards=[troopKit(u,war,battle),pieceKit(u,war,battle),shipKit(u,war)];
+    assert.equal(cards.filter(Boolean).length,1,id+' / '+u.id+' has one card illustration');
+  }
   if (!WARS.some(w => w.war === entry.war)) problems.push(`war "${entry.war}" has no entry in WARS (splash.js), so the start screen would not list it`);
   console.log(`${id}: ${battle.units.length} units, ${battle.events.length} events${problems.length ? '' : ', ok'}`);
   for (const p of problems) console.log('  ! ' + p);

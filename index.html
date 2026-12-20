@@ -186,7 +186,7 @@
   #cap-pips:not(:has(> i + i)) { display: none; } /* one page shows no dots */
   #cap-pips i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); }
   #cap-pips i.on { background: var(--accent); border-color: var(--accent); }
-  /* The bar, docked: All battles and the k and l keys, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Mute and Full screen. */
+  /* The bar, docked: All battles and the ? and L keys, a rule, then Play, the scrubber with a tick a chapter over the scale of hours, Settings, Mute and Full screen. */
   #bar { left: 0; right: 0; bottom: 0; height: 58px; padding: 0 20px; border-width: 1px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 14px; }
   #bar > .rule { flex: none; align-self: stretch; width: 1px; margin: 12px 0; background: var(--hair); }
   /* The keys that open the shortcuts and the Legend: each a key cap with a small word under it, so the pair takes little of
@@ -425,8 +425,15 @@
     color: var(--map-ink); background: var(--map-halo); border: 1px solid var(--map-ink); border-radius: 0;
     box-shadow: 0 5px 16px #130f0a4a; padding: 0; filter: none;
   }
-  body[data-study] #card-head { padding: 4px 3px 4px 13px; }
-  body[data-study] #card-swatch { width: 36px; height: 28px; border: none; }
+  body[data-study] #card-head {
+    padding: 4px 3px 4px 13px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px;
+  }
+  body[data-study] #card-head :is(#card-swatch,#card-close) { grid-row: 1 / 3; }
+  body[data-study] #card-head #card-close { grid-column: 3; }
+  body[data-study] #card-head #card-title { align-self: end; overflow-wrap: anywhere; }
+  body[data-study] #card-head #card-kind { align-self: start; overflow-wrap: anywhere; text-align: left; margin-left: 0; max-width: none; }
+  body[data-study] #card-swatch { width: 126px; height: 80px; border: none; background: var(--map-halo); }
+  body[data-study] #card-swatch[data-troop] { width: 96px; }
   body[data-study] #card-kind { font-style: italic; }
   body[data-study] #card-details { padding: 12px 18px 14px; }
   body[data-study] #card dt { font-style: italic; }
@@ -438,6 +445,7 @@
   body[data-study="admiralty"] #card-live { background: #d5e7e9; border-color: currentColor; }
   body[data-study="atlas"] #card-head { background: var(--navy); color: var(--white); border-bottom: 3px double var(--gold); }
   body[data-study="atlas"] #card-title { letter-spacing: .045em; font-variant: small-caps; font-size: 25px; }
+  body[data-study="atlas"] #card-head:has([data-ship]) #card-title { letter-spacing: normal; font-size: 22px; }
   body[data-study="atlas"] #card-kind, body[data-study="atlas"] #card #card-close { color: var(--gold); }
   body[data-study="atlas"] #card-live { color: var(--gold); background: var(--navy); }
   body[data-study="sketch"] #card-title, body[data-study="survey"] #card-title { font-style: italic; }
@@ -859,9 +867,9 @@
 <div id="opening" aria-hidden="true" hidden><div id="op-name"></div><div id="op-date"></div><div id="op-begin">Begin replay</div></div>
 <footer id="bar" class="panel">
   <button id="home" aria-label="All battles"></button>
-  <span class="keys"><button id="keys-label" aria-label="Keyboard shortcuts (k)" aria-haspopup="dialog"><kbd>K</kbd>keys</button><button id="legend-label" aria-label="Legend (l)" aria-haspopup="dialog"><kbd>L</kbd>legend</button></span>
+  <span class="keys"><button id="keys-label" aria-label="Keyboard shortcuts (?)" aria-haspopup="dialog"><kbd>?</kbd>keys</button><button id="legend-label" aria-label="Legend (l)" aria-haspopup="dialog"><kbd>L</kbd>legend</button></span>
   <i class="rule" aria-hidden="true"></i>
-  <button id="play" aria-label="Play" title="Play or pause (Space)">▶</button>
+  <button id="play" aria-label="Play" aria-keyshortcuts="K Space" title="Play or pause (K or Space)">▶</button>
   <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" step="1" aria-label="Battle time"><div id="hours" aria-hidden="true"></div></div>
   <button id="settings-btn" aria-label="Settings" aria-expanded="false" aria-controls="settings"></button>
   <button id="sound-btn" class="speaker" aria-label="Mute" aria-keyshortcuts="M"></button>

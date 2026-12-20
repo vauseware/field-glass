@@ -1,8 +1,10 @@
 import { renderDedication } from './dedication.js';
 import { sprite } from '../themes/paint.js';
 import { ERAS } from '../sound.js';
+import { openExternalInNewTab } from '../links.js';
 
 const $ = s => document.querySelector(s);
+openExternalInNewTab();
 
 renderDedication($('.dedication .text'), '../');
 

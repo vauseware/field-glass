@@ -14,7 +14,10 @@ A compass covers the page until the battle list or the first map frame is ready.
 timeline along the foot of the screen. The list gives each battle's running time. Beside it is a
 chapter from a random battle, drawn on the map you'll see when you play.
 
-On your first visit the dedication shows for 30 seconds, then fades. Esc or × closes it early, and
+At 640 pixels wide or less, only the laptop suggestion appears on load. **Continue anyway** dismisses
+it for future visits. You can still open **Dedication** and read release notes in **Credits**.
+
+On your first visit on a wider screen, the dedication shows for 30 seconds, then fades. Esc or × closes it early, and
 **Dedication** opens it again. Its **Sidi Bou Zid** link opens that battle at its start.
 
 The speaker beside **Credits**, and on the dedication, mutes the march; so does **M**. The browser
@@ -65,7 +68,7 @@ Cowpens, Chippawa, Gettysburg and the Somme, with Chapters closed. The Second Wo
 <p>
 <img src="docs/screenshots/cowpens.jpg" width="49%" alt="Cowpens on the engraved folio at 7:30 AM, the main line">
 <img src="docs/screenshots/chippawa.jpg" width="49%" alt="Chippawa on the navigator's chart at 5:30 PM, the charge">
-<img src="docs/screenshots/gettysburg.jpg" width="49%" alt="Gettysburg on the relief atlas at 5:02 PM on 2 July, Rose Woods and the Wheatfield">
+<img src="docs/screenshots/gettysburg.jpg" width="49%" alt="Gettysburg on the relief atlas at 5:04 PM on 2 July, Rose Woods and the Wheatfield">
 <img src="docs/screenshots/somme.jpg" width="49%" alt="The Somme on the trench sheet at 07:40 on 1 July, Serre and the copses">
 </p>
 
@@ -120,15 +123,31 @@ pick a title to jump to it. [List only](docs/screenshots/chapter-list.jpg) hides
 titles fit, and Show text brings it back. A battle of more than one day lists its chapters by day.
 **Details** shows the forces, outcome and losses, and the link at the end of the replay jumps to the
 Outcome. **Sources** scrolls the references and sound credits in the sidebar while the map stays in view.
+A link to another site, here or on the credits page, opens in a new tab, so the replay keeps its place.
 
 A link with a time opens with Chapters open. A bare link and `,play` open with it shut, and `,outcome`
 opens Details at the Outcome. Play closes Chapters.
 
 ### Unit cards
 
-Click a unit, or its name in the account or the Chapters list, to open its card. The heading matches
-the unit's sign and short name on the map. Below it are the description (scroll a long one), the
-commander when known and the side. The bottom line tracks strength and state as the replay runs. Each
+Click a unit, or its name in the account or the Chapters list, to open its card. The heading shows
+the short name from the map. The icon pairs headgear from the army and period with a symbol
+for the unit type. Infantry have crossed long guns, light infantry a bugle, riflemen a target
+and militia a powder horn. Mounted cavalry have crossed sabres and a horseshoe. A carbine
+replaces one sabre for dismounted cavalry. Armoured reconnaissance has binoculars.
+
+Artillery and armour cards show the gun or vehicle. A flash at the muzzle shows when it fires.
+Where a unit had several models or the record leaves the model open, the card shows one
+typical of its army and period. The icons represent the formation and its role. They do not
+establish the exact equipment carried that day.
+
+Ships appear in profile with the rig, ensign and armament of their navy and period.
+The heading gives the class or type. When a ship fires, its guns flash on the card.
+A ship recorded as a battery still counts crewmen. Other ships count hulls.
+See [ADR-0062](docs/adr/0062-ship-cards.md).
+
+Below the heading are the description (scroll a long one), the commander when known and the side.
+The bottom line tracks strength and state as the replay runs. Each
 card uses its map's colours and type. Point at a unit for a tip with its name, commander, side, type,
 strength and state.
 
@@ -149,25 +168,27 @@ screen. The card closes when its unit leaves the field. See
 
 ### The bar and the keys
 
-The bar along the foot of the window holds, from the left: **All battles** (a house), a K key cap over
-"keys" for the shortcuts, an L key cap over "legend" for the Legend, Play, the scrubber, **Settings** (a gear),
-**Sound** (a speaker) and **Full screen**. A tick above the scrubber marks each chapter, the current one
-taller. Point at the scrubber for the nearest chapter's title and time; click to seek. A scale of hours,
-or of days for a long battle, runs under it. At the end, Play becomes Replay.
+The bar runs along the foot of the window. From the left it holds **All battles** (a house), a
+? key cap over "keys", an L key cap over "legend", Play, the scrubber, **Settings** (a gear),
+**Sound** (a speaker) and **Full screen**. A tick above the scrubber marks each chapter, and the
+current chapter's tick is taller. Point at the scrubber to see the nearest chapter's title and
+time in a tip above the bar. A click on the scrubber seeks. A scale of hours, or of days for a
+long battle, runs under it.
 
 The Legend shows this battle's sides and unit types in the map's own signs, the marks for its features,
 and reading tips. The keys, from `SHORTCUTS` in `app.js`:
 
 | Key | Does |
 | --- | --- |
-| Space | Play or pause |
+| Space | Play or pause, including on the time and volume sliders. On a focused button or switch, Space activates that control. |
+| K | Play or pause with any replay control focused |
 | ← → | Step back or forward 30 seconds, or a 240th of a long battle |
 | F | Follow the action on or off |
 | P | Show or hide frames per second (FPS) at the top left of the map |
 | M | Sound and music on or off |
 | S | Settings open or closed |
 | L | The Legend |
-| K | The keyboard shortcuts |
+| ? | The keyboard shortcuts |
 | Esc | Close the top panel |
 
 The FPS counter starts hidden. It counts map redraws, even while paused. Esc closes one layer per press:
@@ -220,6 +241,15 @@ shows up to an hour of past movement. A bar under the sign marks firing or skirm
 marks a rout. A surrendered unit is grey and struck through. Units appear where and when their keys put
 them.
 
+**Land fire.** The bar under a firing unit flashes gold. Infantry and cavalry fire in short
+volleys. Look for muzzle flashes along the firing edge and smoke drifting away. Black powder
+leaves a thicker cloud. Fire starts at the recorded position even when a leader moves the sign.
+
+Tank rounds fly low. Artillery shells arc higher. Their shadows follow the ground. Shots follow
+the recorded facing. Bursts illustrate the estimated range. They do not record hits. Where the
+range is unknown the trace fades. Pause holds the action. Reduced motion shows a still volley.
+See [ADR-0058](docs/adr/0058-land-fire.md) and [ADR-0059](docs/adr/0059-land-signs-and-cards.md).
+
 **Crowds.** Where units crowd together, the map tries a smaller sign at the recorded position. A solid
 line joins a displaced sign to a dot at that position. Point at a group or pause to see more signs, and
 zoom in to separate the rest. Click the sign, dot or name to open the card. The selected unit, and the one the
@@ -227,7 +257,8 @@ narrator points out, get a full sign at the recorded position. See
 [ADR-0056](docs/adr/0056-crowded-unit-signs.md).
 
 **Labels.** Unit names take space before place names, and a short line may join a name to its sign.
-When every place is marked “about here”, the map prints one note beside the scale.
+The map marks estimated locations with ≈ before the place name. When every location is approximate,
+the map prints one note beside the scale instead.
 
 **Air strikes and naval gunfire** are a dashed circle round the target, lettered AIR ATTACK or GUNFIRE
 while they last. Aircraft cross the circle on the attack heading, bombs burst inside it and leave smoke,
@@ -285,7 +316,7 @@ When an update is ready, **What Changed** lists the changes and offers **Reload*
 until you choose. Reload restarts the chapter on screen and keeps a paused battle paused. **Last 10
 releases** opens the release notes in a new tab. × or Esc dismisses that update for the tab.
 
-On your next visit after an update, the panel lists the changes since your last visit, newest first. It
+After an update, the panel lists changes since your last visit on screens wider than 640 pixels, newest first. It
 skips first visits and the update you just accepted. The browser keeps the last build and note count in
 `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
 

@@ -1,7 +1,7 @@
 // Shared controls, lettering and position plot for the five north-up sheets.
 import { eventAt, signOffset, unitAt } from '../sim.js';
 import { moored, shipPose, drawShip, landings } from './naval.js';
-import { gunfire } from './gunfire.js';
+import { fieldEffects, gunfire } from './gunfire.js';
 import { flights } from './aircraft.js';
 import { canvas, stroke, clamp } from './paint.js';
 
@@ -211,6 +211,7 @@ export function plot(g, V, r, selected, event, seconds) {
       stroke(g, [[x,y],[X,Y]], ink, 1.6);
     }
   }
+  const land=fieldEffects(g,V,stamp);
   for (const m of names) if (m.rank !== 4) drawSign(m);
   for (const { u, x, y, color } of dots) {
     g.beginPath(); g.arc(x, y, u.callout ? 3 : 4.5, 0, 2 * Math.PI);
@@ -234,6 +235,12 @@ export function plot(g, V, r, selected, event, seconds) {
     const shift = rank === 4 ? 12 : 19;
     const positions = extend ? [[d+16,-32], [-d-16,-32], [d+16,32], [-d-16,32]] :
       [[d,0], [-d,0], [0,-dyName], [0,dyName], [d,-shift], [d,shift], [-d,-shift], [-d,shift]];
+    // Try the flanks and rear before printing across the muzzle.
+    if (u.pose.fire && !u.callout) {
+      const a=u.pose.h*Math.PI/180;
+      const forward=([dx,dy])=>dx*Math.sin(a)-dy*Math.cos(a)>8;
+      positions.sort((a,b)=>forward(a)-forward(b));
+    }
     for (const [dx, dy] of positions) {
       const X = x + dx, Y = y + dy;
       if (!fits(X, Y, w, h)) continue;
@@ -267,6 +274,7 @@ export function plot(g, V, r, selected, event, seconds) {
       print(g, label, X, Y); reserve(X, Y, label.w, 18); break;
     }
   }
+  land();
   fire?.();
   for (const m of names) nameUnit(m);
   // A last short line to a name in open country, never a second line
