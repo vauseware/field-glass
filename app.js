@@ -654,12 +654,12 @@ function updateCard(u) {
   if (cardState !== u.pose.state) {
     cardState = u.pose.state;
     ui.cardState.textContent = STATE_TEXT[cardState] ?? '';
-    skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
+    const label = skin.cardMark(ui.cardSwatch, B.sides[u.side].color, u, cardState);
+    ui.cardKind.textContent = label ?? u.type.replace('_', ' ');
   }
 }
 function fillCard(u) {
   ui.cardTitle.textContent = u.short || u.name;
-  ui.cardKind.textContent = u.type.replace('_', ' ');
   ui.cardName.textContent = u.name;
   ui.cardName.hidden = ui.cardTitle.textContent === u.name;
   ui.cardCmd.textContent = u.commander ?? '';

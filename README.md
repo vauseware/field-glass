@@ -131,12 +131,20 @@ opens Details at the Outcome. Play closes Chapters.
 ### Unit cards
 
 Click a unit, or its name in the account or the Chapters list, to open its card. The heading shows
-the short name from the map. Infantry, militia and riflemen have a figure in the dress of their
-army and period. Mounted cavalry show a rider with a horse. Artillery and armour cards show a gunner
-or tanker with the formation’s gun or vehicle. A flash at the muzzle shows when it fires.
+the short name from the map. The icon pairs headgear from the army and period with a symbol
+for the unit type. Infantry have crossed long guns, light infantry a bugle, riflemen a target
+and militia a powder horn. Mounted cavalry have crossed sabres and a horseshoe. A carbine
+replaces one sabre for dismounted cavalry. Armoured reconnaissance has binoculars.
+
+Artillery and armour cards show the gun or vehicle. A flash at the muzzle shows when it fires.
 Where a unit had several models or the record leaves the model open, the card shows one
-typical of its army and period. The figures represent the formation. They do not identify
-an individual or establish the exact uniform worn that day. Ships keep their map sign.
+typical of its army and period. The icons represent the formation and its role. They do not
+establish the exact equipment carried that day.
+
+Ships appear in profile with the rig, ensign and armament of their navy and period.
+The heading gives the class or type. When a ship fires, its guns flash on the card.
+A ship recorded as a battery still counts crewmen. Other ships count hulls.
+See [ADR-0062](docs/adr/0062-ship-cards.md).
 
 Below the heading are the description (scroll a long one), the commander when known and the side.
 The bottom line tracks strength and state as the replay runs. Each
