@@ -9,9 +9,13 @@ const troopTypes = new Set(['infantry','light_infantry','riflemen','militia','ca
 
 export function troopKit(u,war,battle) {
   if (!troopTypes.has(u.type)) return null;
-  const side=u.side, name=u.name || '';
+  return dress(u,war,battle,u.side);
+}
+
+function dress(u,war,battle,side) {
+  const name=u.name || '';
   const year=Number(String(battle.date).slice(0,4));
-  const army=battle.sides[side].name;
+  const army=battle.sides[u.side].name;
   const mounted=u.type==='cavalry' && !/armou?red reconnaissance|dismounted/i.test(name);
   const british=side==='british', german=side==='german' || side==='de';
   const militia=u.type==='militia' || /mounted (militia|volunteers|gunmen)/i.test(name);
@@ -81,6 +85,38 @@ export function troopKit(u,war,battle) {
   const marine=/marines?\b/i.test(name+' '+army);
   const airborne=/parachute|pathfinder|airborne|50[578]th/i.test(name);
   return kit('m1',marine?'#677857':'#918963','#535737',olive,'#b8ab7b',marine?'cover':airborne?'net':'plain');
+}
+
+// Keep the same faces and uniforms on gun and vehicle cards.
+export function crewDress(u,war,battle,side,tanker,desert) {
+  const k=dress(u,war,battle,side);
+  k.crew=true;
+  if (/^(333rd|969th) Field Artillery/i.test(u.name)) k.dark=true;
+  if (war==='revolution' || war==='war-of-1812') {
+    k.coat=side==='british'?'#192e52':navy;
+    k.trim=side==='american' && war==='war-of-1812'?black:scarlet;
+    k.lace=side==='british'?gold:linen;
+    if (/sailors|Baratarians|naval gun|marine battery/i.test(u.name)) {
+      k.hat='slouch'; k.coat=linen; k.trim=navy; k.belt=leather;
+    }
+  } else if (war==='civil-war') {
+    k.trim=scarlet;
+    if (side==='confederate' && k.variant!==1) {
+      k.hat='kepi'; k.cap=red;
+    }
+  } else if (war==='ww2' && side==='french') {
+    k.hat='adrian'; k.coat=khaki; k.cap='#635d3b';
+  } else if (war==='ww2' && tanker) {
+    if (side==='british') {
+      k.hat='beret'; k.cap=black;
+    } else if (side==='german') {
+      k.hat='sidecap'; k.cap=k.coat=desert?'#a58957':'#343337';
+    } else {
+      k.hat='tanker'; k.cap=side==='italian'?black:'#966638';
+      k.coat=side==='italian'?'#656950':'#a79362';
+    }
+  }
+  return k;
 }
 
 // A small colour plate. Work in pen widths at 112 by 104. The horse
@@ -189,9 +225,25 @@ export function troop(g,k) {
   }
 
   function headgear() {
-    if (hat==='cocked') {
+    if (hat==='tanker') {
+      path('M24 34Q20 9 45 7Q68 4 73 28L61 32L56 40L33 51L25 46Z',wash(cap));
+      pen('M30 30Q25 10 48 9M43 28Q39 12 54 8M58 24L60 13',shine,3);
+      pen('M25 30L71 20',ink,5);
+      path('M51 20L72 16L75 25L55 29Z','#819490');
+      pen('M54 22L69 19',linen,2);
+      for (const x of [31,40,49]) dot(x,19,2,ink);
+    } else if (hat==='beret') {
+      path('M24 34Q6 17 32 11Q59 1 73 15L69 30L37 33Z',cap);
+      pen('M21 24Q24 13 51 11',shine,3);
+      pen('M31 33L69 29',ink,5);
+      pin(60,19,5);
+    } else if (hat==='sidecap') {
+      path('M27 34L25 16L63 5L72 10L69 30Z',wash(cap));
+      pen('M27 23L51 23L68 12',shine,2);
+      pin(62,22,2);
+    } else if (hat==='cocked') {
       path('M23 30L22 14Q38 18 47 10Q61 8 68 18L82 13L72 31L44 35Z',black);
-      pen('M24 16L46 26L79 15',buff,2.5);
+      pen('M24 16L46 26L79 15',k.lace||buff,2.5);
       paint('M26 19L46 30L65 22L58 30L40 32Z',shine);
       dot(45,24,6,ink); pin(45,24,3);
     } else if (hat==='slouch') {
@@ -296,7 +348,12 @@ export function troop(g,k) {
     path('M14 90L13 106L54 111L74 97Z',coat);
   }
   uniform(); face(); headgear();
-  if (!mounted) rifle();
+  if (hat==='tanker' || hat==='sidecap') {
+    pen('M41 39Q33 12 50 8',ink,4);
+    dot(42,41,10,ink); dot(42,41,6,'#59524a');
+    pen('M40 48Q33 62 49 86',ink,2);
+  }
+  if (!mounted && !k.crew) rifle();
   g.restore();
   if (mounted) {
     g.save(); g.translate(13,23); g.scale(.89,.78);

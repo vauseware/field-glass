@@ -132,9 +132,11 @@ opens Details at the Outcome. Play closes Chapters.
 
 Click a unit, or its name in the account or the Chapters list, to open its card. The heading shows
 the short name from the map. Infantry, militia and riflemen have a figure in the dress of their
-army and period. Mounted cavalry show a rider with a horse. The figures represent the formation.
-They do not identify an individual or establish the exact uniform worn that day. Artillery and
-armour cards show the gun or vehicle. Ships keep their map sign.
+army and period. Mounted cavalry show a rider with a horse. Artillery and armour cards show a gunner
+or tanker with the formation’s gun or vehicle. A flash at the muzzle shows when it fires.
+Where a unit had several models or the record leaves the model open, the card shows one
+typical of its army and period. The figures represent the formation. They do not identify
+an individual or establish the exact uniform worn that day. Ships keep their map sign.
 
 Below the heading are the description (scroll a long one), the commander when known and the side.
 The bottom line tracks strength and state as the replay runs. Each

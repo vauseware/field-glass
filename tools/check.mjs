@@ -8,6 +8,7 @@ import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, li
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor, warOf } from '../themes.js';
+import { crewKit } from '../themes/ordnance.js';
 import { troopKit } from '../themes/troops.js';
 import { pointer } from '../themes/situation.js';
 import { mood as musicMood, calmer, CALM, MOODS, gainOf, LEVEL, DUCK, ease, lastFight, aftermathAt, fightingNow, piecesFor, startPieces, musicFor } from '../music.js';
@@ -985,9 +986,9 @@ let bad = 0;
 
 {
   // The label on a side can cover more than one uniform.
-  function dress(battle,id) {
+  function dress(battle,id,kit=troopKit) {
     const b=JSON.parse(readFileSync('battles/'+battle+'/battle.json','utf8'));
-    return troopKit(b.units.find(u=>u.id===id),warOf(b),b);
+    return kit(b.units.find(u=>u.id===id),warOf(b),b);
   }
   assert.notEqual(dress('cowpens','legioncav').coat,dress('cowpens','ld17').coat);
   assert.equal(dress('cowpens','washington').mounted,true);
@@ -1007,6 +1008,36 @@ let bad = 0;
   assert.equal(dress('celles','r').mounted,false,'armoured reconnaissance travels without horses');
   assert.equal(dress('sidi-bou-zid','tigers'),null);
   assert.equal(dress('amiens','grgun'),null);
+
+  function crew(battle,id) { return dress(battle,id,crewKit); }
+  assert.equal(crew('cowpens','howard'),null);
+  assert.equal(crew('cowpens','gun1').model,'light-gun');
+  assert.equal(crew('yorktown','amgrand').model,'siege');
+  assert.equal(crew('bladensburg','rockets').model,'rocket');
+  assert.equal(crew('chippawa','ra6').dress.hat,'shako');
+  assert.equal(crew('lundys-lane','ra24').model,'heavy-bronze');
+  assert.notEqual(crew('chippawa','ra6').dress.coat,dress('chippawa','royals').coat);
+  assert.equal(crew('first-manassas','hains').model,'parrott');
+  assert.equal(crew('fredericksburg','hazard').model,'napoleon');
+  assert.notEqual(crew('chancellorsville','carter').dress.coat,crew('chancellorsville','dilger').dress.coat);
+  assert.equal(crew('amiens','t5b').model,'mark-v');
+  assert.equal(crew('amiens','w3s').model,'whippet');
+  assert.equal(crew('amiens','grgun').model,'rail');
+  assert.equal(crew('saint-mihiel','t326').model,'renault-ft');
+  assert.equal(crew('meuse-argonne','tsch_1').dress.hat,'adrian','French crew in an American brigade');
+  assert.equal(crew('arnhem','pz224').model,'char-b');
+  assert.equal(crew('arnhem','pz224').army,'german','captured French tank');
+  assert.equal(crew('bastogne','kg902_t').model,'panther','Mark V in 1944');
+  assert.equal(crew('bastogne','fa969').dress.dark,true);
+  assert.equal(crew('omaha-beach','fa58').model,'priest');
+  assert.equal(crew('sidi-bou-zid','tigers').model,'tiger');
+  assert.equal(crew('sidi-bou-zid','g1ar').dress.hat,'tanker');
+  assert.equal(crew('kasserine','lothians').dress.hat,'beret');
+  assert.equal(crew('kasserine','fr75').army,'french');
+  assert.equal(crew('kasserine','centauro').model,'m14');
+  assert.equal(crew('celles','a').model,'sherman','attached tank destroyers do not define the battalion');
+  assert.equal(crew('kasserine','td805').army,'american','the 805th later joined Gore Force');
+  assert.notEqual(crew('kasserine','pz7').model,'tiger','the regiment left its Tigers behind');
 }
 
 // The briefing (ADR-0045) is confined to this sheet. Each recorded point

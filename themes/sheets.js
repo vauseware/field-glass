@@ -3,7 +3,7 @@
 import { prepareSheet, plot, chapterNumber, narrationRing } from './situation.js';
 import { fleet, ship, shipKind, landingCraft } from './naval.js';
 import { troop, troopKit } from './troops.js';
-import { pieceKind, cardPiece, largePiece } from './ordnance.js';
+import { pieceKind, crewKit, cardPiece, largePiece } from './ordnance.js';
 import { aircraft, routes, canopy, strikeKind } from './aircraft.js';
 import { ground, furniture } from './study-ground.js';
 import { fieldFire, clockParts, MONTHS, fmtTime, mod } from '../sim.js';
@@ -518,12 +518,13 @@ export function sheetFor(war, study, battle) {
     cardMark(canvas, color, unit, state) {
       const kind = pieceKind(unit,war);
       const kit = troopKit(unit,war,battle);
-      const w = kit ? 86 : kind ? 76 : 36, h = kit ? 80 : kind ? 54 : 28;
+      const w = kit ? 86 : kind ? 126 : 36, h = kit || kind ? 80 : 28;
       canvas.width=w*2; canvas.height=h*2;
       const g = canvas.getContext('2d');
       g.scale(2,2);
       delete canvas.dataset.troop;
       delete canvas.dataset.ordnance;
+      delete canvas.dataset.model;
       if (kit) {
         canvas.dataset.troop=kit.mounted ? 'mounted' : 'foot';
         g.scale(w/112,h/104);
@@ -531,8 +532,10 @@ export function sheetFor(war, study, battle) {
       }
       if (kind) {
         canvas.dataset.ordnance=kind;
-        g.translate(w/2,h/2);
-        return cardPiece(g,kind,unit.type==='armor',color,state,a.halo);
+        const crew=crewKit(unit,war,battle,kind);
+        canvas.dataset.model=crew.model;
+        g.scale(w/168,h/108);
+        return cardPiece(g,crew,state,color,a.halo);
       }
       const vessel = shipKind(unit,war);
       a.mark(g, 18, 14, color, vessel ? 'ship' : unit.type, state, vessel);
