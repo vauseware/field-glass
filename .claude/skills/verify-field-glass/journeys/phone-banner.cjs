@@ -8,7 +8,6 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   const p = await br.newPage();
-  await p.evaluateOnNewDocument(() => { try { localStorage.setItem('fieldglass.dedication', 'seen'); } catch {} }); // a fresh profile is a first visit; dedication.cjs owns the overlay
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const shot = n => p.screenshot({ path: `${dir}/phone-banner-${n}.png` });
   const banner = () => p.$eval('#phone', el => ({ hidden: el.hidden, shown: el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none',
@@ -19,16 +18,16 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 
   await p.setViewport({ width: 390, height: 844 });
   await open('');
-  let b = await banner(); await shot('1-phone-start');
+  let b = await banner();
   ok(b.shown && /made for a desktop or laptop/.test(b.text), `390x844 start screen shows the banner (shown ${b.shown}, stored ${b.stored})`);
-  await p.click('#phone-ok'); b = await banner(); await shot('2-phone-continued');
+  await p.click('#phone-ok'); b = await banner();
   ok(!b.shown && b.stored === 'dismissed', `Continue anyway hides it and stores the choice (shown ${b.shown}, stored ${b.stored})`);
   await p.reload({ waitUntil: 'networkidle0' }); b = await banner();
   ok(!b.shown, `it stays hidden on reload (shown ${b.shown}, stored ${b.stored})`);
 
   await forget(); await open('#sidi-bou-zid');
   ok(await battleUp('sidi-bou-zid'), '#sidi-bou-zid opens the battle at 390x844');
-  b = await banner(); await shot('3-phone-battle');
+  b = await banner();
   ok(b.shown, `390x844 battle shows the banner (shown ${b.shown}, stored ${b.stored})`);
   await p.click('#phone-ok'); b = await banner();
   ok(!b.shown && b.stored === 'dismissed', `Continue anyway hides it over the battle (shown ${b.shown}, stored ${b.stored})`);

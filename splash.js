@@ -48,7 +48,7 @@ const fmt = s => (s < 90 ? `${s} s` : `${Math.round(s / 60)} min`);
 const FOOT = 'Choose a battle to begin the replay.';
 // list: battles/index.json, in date order. war: the id to open on. open(id): play that battle. onWar(id): the war on
 // show, each time it changes (app.js plays its march).
-export function showSplash(list, war, open, onWar) {
+export function showSplash(list, war, open, onWar, { autoDedicate = true } = {}) {
   const el = document.querySelector('#splash'), cv = el.querySelector('#plan'), card = el.querySelector('.card'), axis = el.querySelector('.tl-axis');
   const battles = w => list.filter(e => e.war === w.war), plan = new URLSearchParams(location.search).get('plan');
   const pick = new Map(WARS.map(w => { const bs = battles(w); return [w, (bs.find(e => e.id === plan) ?? bs[Math.floor(Math.random() * bs.length)])?.id]; })); // ?plan=<id> for screenshots
@@ -112,12 +112,12 @@ export function showSplash(list, war, open, onWar) {
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!el.hidden) { backdrop(); showMore(); } }, 150); });
   el.hidden = false;
   render();
-  dedicate(el.querySelector('#dedication'), el.querySelector('#ded-open'));
+  dedicate(el.querySelector('#dedication'), el.querySelector('#ded-open'), autoDedicate);
 }
 
 // Only the first visit closes the dedication automatically. Reopen it to read at your own pace.
 // Under ,warp (screenshots) it never opens by itself.
-function dedicate(dlg, opener) {
+function dedicate(dlg, opener, autoDedicate) {
   const KEY = 'fieldglass.dedication', IN = 1500, HOLD = 30000, OUT = 2500;
   const text = dlg.querySelector('.text');
   renderDedication(text);
@@ -127,7 +127,7 @@ function dedicate(dlg, opener) {
   dlg.querySelector('.close').onclick = () => dlg.close();
   text.onclick = e => { if (e.target.closest('a')) dlg.close(); };
   opener.onclick = () => dlg.showModal();
-  if (/,warp\b/.test(location.hash)) return;
+  if (!autoDedicate || /,warp\b/.test(location.hash)) return;
   let seen = false;
   try { seen = localStorage.getItem(KEY) === 'seen'; localStorage.setItem(KEY, 'seen'); } catch {}
   if (seen) return;

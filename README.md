@@ -14,7 +14,10 @@ A compass covers the page until the battle list or the first map frame is ready.
 timeline along the foot of the screen. The list gives each battle's running time. Beside it is a
 chapter from a random battle, drawn on the map you'll see when you play.
 
-On your first visit the dedication shows for 30 seconds, then fades. Esc or × closes it early, and
+At 640 pixels wide or less, only the laptop suggestion appears on load. **Continue anyway** dismisses
+it for future visits. You can still open **Dedication** and read release notes in **Credits**.
+
+On your first visit on a wider screen, the dedication shows for 30 seconds, then fades. Esc or × closes it early, and
 **Dedication** opens it again. Its **Sidi Bou Zid** link opens that battle at its start.
 
 The speaker beside **Credits**, and on the dedication, mutes the march; so does **M**. The browser
@@ -302,7 +305,7 @@ When an update is ready, **What Changed** lists the changes and offers **Reload*
 until you choose. Reload restarts the chapter on screen and keeps a paused battle paused. **Last 10
 releases** opens the release notes in a new tab. × or Esc dismisses that update for the tab.
 
-On your next visit after an update, the panel lists the changes since your last visit, newest first. It
+After an update, the panel lists changes since your last visit on screens wider than 640 pixels, newest first. It
 skips first visits and the update you just accepted. The browser keeps the last build and note count in
 `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
 

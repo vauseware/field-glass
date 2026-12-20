@@ -1,6 +1,6 @@
 // Only a deployed page has a build stamp. The notes are in the shell too, so a
 // returning visitor reads about the page they got even if another deploy lands.
-export function watchUpdates(resume) {
+export function watchUpdates(resume, { showHistory = true } = {}) {
   const stamp = document.querySelector('#build');
   if (!stamp || /,warp\b/.test(location.hash)) return;
   const loaded = JSON.parse(stamp.textContent);
@@ -35,7 +35,7 @@ export function watchUpdates(resume) {
     let previous;
     try { previous = JSON.parse(localStorage.getItem(key)); } catch {}
     const returning = previous ? previous.build !== loaded.build : localStorage.getItem('fieldglass.dedication') === 'seen';
-    if (returning && saved?.update !== loaded.build) show(loaded, previous?.count ?? 0, false);
+    if (showHistory && returning && saved?.update !== loaded.build) show(loaded, previous?.count ?? 0, false);
     localStorage.setItem(key, JSON.stringify({ build: loaded.build, count: loaded.changes.length }));
   } catch {} // Storage can be blocked. Open tabs can still get updates.
 
