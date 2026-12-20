@@ -1,6 +1,5 @@
 // Map effects only use the class and size of the piece.
 import { isShip } from '../sound.js';
-import { crewDress, troop } from './troops.js';
 
 export function pieceKind(u,war) {
   const name = u.name ?? '';
@@ -25,7 +24,7 @@ export function pieceKind(u,war) {
 const big = new Set(['heavy','siege','howitzer','rail','bunker']);
 export const largePiece = kind => big.has(kind);
 
-// Use the crew's army for dress and markings. Equipment can be imported
+// Use the operator's army for paint and markings. Equipment can be imported
 // or captured, and a coalition can field several armies on one side.
 function crewArmy(side,name,war) {
   if (side==='axis') return /Centauro|Italian/i.test(name)?'italian':'german';
@@ -89,7 +88,7 @@ function gun(name,army,war,kind) {
   return war==='civil-war'?'napoleon':'field-bronze';
 }
 
-export function crewKit(u,war,battle,kind=pieceKind(u,war)) {
+export function pieceKit(u,war,battle,kind=pieceKind(u,war)) {
   if (!kind) return null;
   const name=u.name || '', army=crewArmy(u.side,name,war);
   const desert=war==='ww2' && /Tunisia|Libya|Egypt|North Africa/i.test(battle.place);
@@ -97,8 +96,7 @@ export function crewKit(u,war,battle,kind=pieceKind(u,war)) {
   const model=tank?vehicle(name,army,war,desert):gun(name,army,war,kind);
   const garrison=/naval gun|sailors|marine battery|water battery|Mound Battery|Baratarians/i.test(name);
   const vehicleCard=tank || model==='priest' || model==='sp-gun';
-  const dress=crewDress(u,war,battle,army,tank && model!=='gun-halftrack',desert);
-  return {model,army,war,desert,dress,vehicleCard,garrison};
+  return {model,army,war,desert,vehicleCard,garrison};
 }
 
 // Side elevations, 168 by 108. The muzzle is local to the tube so the
@@ -106,9 +104,11 @@ export function crewKit(u,war,battle,kind=pieceKind(u,war)) {
 const ink='#252320', iron='#495052', brass='#bc8737', paper='#fff3ce';
 const shade='#18141b63', shine='#fff4c761', leather='#894629';
 export function cardPiece(g,k,state,color,halo) {
-  const {model,army,desert,war,dress}=k;
+  const {model,army,desert,war}=k;
   const german=army==='german', british=army==='british', french=army==='french';
-  const early=war==='ww1', modern=dress.modern;
+  const early=war==='ww1', modern=early || war==='ww2';
+  const wood=british?'#829399':french?'#77804a':army==='union'?'#737647':
+    army==='confederate'?'#805336':'#987343';
   const base=desert && (german || british || army==='italian')?'#ca9e60':
     german?(early?'#798172':'#b59c68'):french?'#79908a':british?'#827649':'#73774d';
   const camo=(german && !desert && !early) || (early && (french || model==='renault-ft'));
@@ -147,10 +147,6 @@ export function cardPiece(g,k,state,color,halo) {
       dot(x,y,1.4,ink);dot(x-.35,y-.65,.8,paper);
     }
   }
-  function crew(x,y,scale) {
-    g.save();g.translate(x-50*scale,y);g.scale(scale,scale);
-    troop(g,dress);g.restore();
-  }
   function flash(x,y) {
     if (state!=='firing' && state!=='skirmish') return;
     g.save();g.translate(x,y);g.scale(.82,.82);
@@ -162,15 +158,15 @@ export function cardPiece(g,k,state,color,halo) {
 
   function wheel(x,y,r,spoked=false) {
     g.save();g.translate(x,y);
-    const wood=modern?base:british?'#829399':french?'#77804a':war==='civil-war'?'#737647':'#987343';
+    const rim=modern?base:wood;
     if (spoked) {
-      dot(0,0,r,null,ink,6);dot(0,0,r,null,wood,2.7);
+      dot(0,0,r,null,ink,6);dot(0,0,r,null,rim,2.7);
       for (let i=0;i<14;i++) {
         g.rotate(Math.PI/7);
         pen('M0 -4V-'+(r-2),ink,3.8);
-        pen('M0 -4V-'+(r-2),wood,2.2);
+        pen('M0 -4V-'+(r-2),rim,2.2);
       }
-      dot(0,0,8,wash(wood,-8,16),ink);
+      dot(0,0,8,wash(rim,-8,16),ink);
     } else {
       dot(0,0,r,'#343331',ink);
       dot(0,0,r*.7,wash(base,-r,r*2.4),ink);
@@ -184,33 +180,14 @@ export function cardPiece(g,k,state,color,halo) {
     g.restore();
   }
 
-  function gunner() {
-    crew(31,4,.71);
-    path('M11 68L40 63L44 95H32L25 83L20 96H7Z',dress.coat);
-    path('M11 67L40 64V71L10 75Z',dress.belt);
-    path('M16 47Q7 46 9 56L16 70L43 60L40 51L25 57Z',dress.coat);
-    pen('M12 52L18 63L35 57',shine,2.5);
-    path('M31 54L39 50L43 60L35 63Z',dress.trim);
-    if (!modern && model!=='rocket') {
-      const staff=war==='civil-war'?'M30 76Q59 46 70 43':'M30 71L62 33L70 41';
-      pen(staff,ink,war==='civil-war'?2:4);
-      if (war!=='civil-war') {
-        pen(staff,'#c28e58',1.8);
-        dot(70,41,2.7,'#e77529',ink,1);
-      }
-      if (british) pen('M32 55L35 63M35 54L38 61','#ecc255',1.6);
-    }
-    path('M40 53L47 48L53 50L52 56L42 60Z','#db9863',ink,1.4);
-  }
   function cannon() {
     const large=model==='siege' || model==='heavy-bronze', short=model==='short-howitzer' || model==='carronade';
     const rifle=model==='parrott' || model==='rifle';
     const bronze=!rifle && model!=='siege' && model!=='iron';
-    const c=bronze?brass:iron, carriage=british?'#849598':french?'#6f7846':war==='civil-war'?'#747847':'#976539';
+    const c=bronze?brass:iron, carriage=wood;
     const r=large?29:model==='light-gun'?22:26;
     const len=short?54:model==='light-gun'?69:88, size=large?12:rifle?7:9;
     const angle=short?-.36:large?-.18:-.12;
-    gunner();
     path('M4 88L40 71L64 51L99 48L104 65L54 80L21 97H5Z',wash(carriage,51,56));
     pen('M11 90L47 76L66 57H90',shine,3);
     pen('M17 84L24 95M47 68L54 79M57 60L65 76',ink,4);
@@ -263,7 +240,6 @@ export function cardPiece(g,k,state,color,halo) {
     const r=pack?16:vintage?26:21;
     const y=flak?39:pack?60:antiTank?55:49;
     const end=pack?125:heavy?141:platform || model==='field-77'?135:149;
-    gunner();
     path('M6 93L56 69L67 48L92 49L86 75L21 98H5Z',wash(base,48,65));
     pen('M14 94L64 74L73 51',shine,3);
     pen('M11 88L16 98M34 80L38 90',ink,3);
@@ -302,14 +278,12 @@ export function cardPiece(g,k,state,color,halo) {
 
   function emplacement() {
     if (model==='rocket') {
-      gunner();
       pen('M47 97L81 41L108 96M81 41L77 96',ink,5);
       pen('M47 97L81 41L108 96',leather,2.7);
       pen('M19 74L136 15',ink,5);pen('M19 74L136 15','#bd8c54',2);
       path('M94 29L128 12L143 12L132 21L99 39Z',wash('#ad4331',14,29));
       flash(143,14);
     } else if (model==='rail') {
-      crew(27,11,.62);
       pen('M4 98H158',iron,4);
       for (const x of [21,39,111,129]) wheel(x,88,9);
       plate('M7 66H144V80H7Z',66,14);
@@ -324,7 +298,6 @@ export function cardPiece(g,k,state,color,halo) {
     } else {
       path('M5 96L15 31L119 29L126 96Z',wash('#a59b80',25,100));
       path('M21 47L110 45L114 73H17Z','#302f26');
-      crew(41,39,.52);
       path('M11 72H121L127 97H5Z',wash('#968d74',68,61));
       path('M7 43L12 21L120 19L129 43Z','#b4ab95');
       pen('M11 39L124 37M20 87L84 86',shade,3);
@@ -392,7 +365,6 @@ export function cardPiece(g,k,state,color,halo) {
   }
 
   function landship() {
-    crew(86,0,.44);
     plate('M24 60L33 36H62V30H110V56Z',30,35);
     rivets(69,36,5,8);
     tread('M11 56L110 41Q149 30 141 52L110 88L94 94H42L9 72Q1 65 11 56Z');
@@ -412,7 +384,6 @@ export function cardPiece(g,k,state,color,halo) {
   function earlyTank() {
     if (model==='mark-v') return landship();
     if (model==='renault-ft') {
-      crew(77,0,.425);
       path('M8 96L24 66H49V79H28L22 96Z',iron);
       plate('M27 64L50 49H95L126 70L101 92H40Z',49,45);
       tracks(35,90,8);
@@ -426,7 +397,6 @@ export function cardPiece(g,k,state,color,halo) {
       return;
     }
     if (model==='whippet') {
-      crew(47,0,.46);
       tracks(13,129,11);
       plate('M14 64V42L27 35H70L79 43V54H129L139 69L111 81L26 80Z',35,50);
       pen('M16 66L73 54V38M28 41V61M49 38V58',ink);
@@ -438,7 +408,6 @@ export function cardPiece(g,k,state,color,halo) {
       return;
     }
     const long=model==='saint-chamond';
-    crew(53,2,.54);
     tracks(long?34:20,long?76:94,8);
     plate(long?'M7 38L119 36L131 65L108 74L22 73L5 61Z':
       'M16 39L98 37L134 60L107 76H20Z',36,40);
@@ -452,7 +421,6 @@ export function cardPiece(g,k,state,color,halo) {
 
   function cars() {
     const half=model==='gun-halftrack', austin=model==='austin';
-    crew(54,1,.5);
     if (half) tracks(10,74,4);
     plate('M10 54H119L135 66V79H10Z',54,29);
     if (!half) wheel(32,81,16);
@@ -473,7 +441,6 @@ export function cardPiece(g,k,state,color,halo) {
   }
 
   function charB() {
-    crew(74,0,.45);
     tread('M9 59L18 50H121Q140 54 125 78L109 93H29L10 75Z');
     plate('M15 60L24 55H119L121 67L104 84H27Z',55,34);
     rivets(33,89,12,6);
@@ -495,12 +462,12 @@ export function cardPiece(g,k,state,color,halo) {
     const long=tiger || panther || model==='panzer-iv' || assault || hellcat;
     const muzzle=long?148:small || valentine?126:open?135:141;
     const bore=tiger?4.7:small?2.6:3.6;
-    // The aerial, commander and hatch sit behind the turret lip.
+    // The aerial and closed hatch sit behind the turret lip.
     pen('M29 55L19 11',ink,1.4);
-    crew(small?64:54,0,.44);
     if (!open && !hellcat) {
       path(small?'M48 36V30H76V36Z':'M38 34V28H68V34Z',wash(base,28,9));
-      pen(small?'M49 30L42 18':'M39 28L31 15',ink,4);
+      pen(small?'M49 30H74':'M39 28H66',ink,3);
+      pen(small?'M57 29V26H65V29':'M48 27V24H56V27',ink,2);
     }
     const wheels=tiger || panther?8:hellcat?5:small && model!=='m14'?4:
       model==='m14' || model==='panzer-iv'?8:6;
@@ -550,6 +517,11 @@ export function cardPiece(g,k,state,color,halo) {
     dot(small?102:111,59,3,paper,ink);
   }
 
+  // Centre the equipment in the frame, leaving room for the flash.
+  g.save();
+  if (k.vehicleCard) g.translate(0,-7);
+  else if (!modern && model!=='rocket') g.translate(0,-13);
+  else if (!['rail','rocket','bunker','heavy-howitzer'].includes(model)) g.translate(0,-7);
   g.fillStyle='#39200e30';
   g.beginPath();g.ellipse(73,97,68,4,0,0,Math.PI*2);g.fill();
   if (['rail','rocket','bunker'].includes(model)) emplacement();
@@ -559,6 +531,7 @@ export function cardPiece(g,k,state,color,halo) {
   else if (['austin','armoured-car','scout-car','gun-halftrack'].includes(model)) cars();
   else if (early) earlyTank();
   else tank();
+  g.restore();
   if (state==='surrender') {
     pen('M19 92L140 13',halo,7);pen('M19 92L140 13',ink,3);
   } else if (state==='rout') {

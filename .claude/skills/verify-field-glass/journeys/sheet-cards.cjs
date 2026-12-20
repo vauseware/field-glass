@@ -32,6 +32,9 @@ const cases = [
   ['cowpens@07:10', 'legioncav', 'folio'],
   ['cowpens@07:10', 'ld17', 'folio'],
   ['cowpens@07:10', 'howard', 'folio'],
+  ['cowpens@07:10', 'connelly', 'folio'],
+  ['cowpens@07:10', 'triplett', 'folio'],
+  ['cowpens@07:10', 'varight', 'folio'],
   ['thames@16:07', 'itec', 'admiralty'],
   ['chancellorsville@1863-05-02T12:00', 'va2', 'atlas'],
   ['first-marne@1914-09-05T09:00', 'g22r', 'trench'],
@@ -83,12 +86,13 @@ const cases = [
           };
         });
         const label = design+'-'+id;
-        const expected = id==='r' ? 'foot' : u.type==='cavalry' ? 'mounted' :
-          ['infantry','riflemen','light_infantry','militia'].includes(u.type) ? 'foot' : undefined;
+        const expected = id==='r' ? 'binoculars' : {
+          infantry:'crossed-arms',light_infantry:'bugle',riflemen:'target',militia:'powder-horn',cavalry:'sabres',
+        }[u.type];
         ok(data.troop === expected,label+' shows '+(expected || u.type));
         const model = {gun1:'light-gun',ra6:'field-bronze',carter:'napoleon',dilger:'napoleon',
           t5b:'mark-v',w6:'whippet',g1ar:'sherman',tigers:'tiger',fr75:'field-75'}[id];
-        if (model) ok(data.model===model,label+' shows the crew with '+model);
+        if (model) ok(data.model===model,label+' shows '+model);
         const ship = {somerset:'third-rate',symmetry:'merchant',carolina:'schooner',tyler:'timberclad',
           monadnock:'miantonomoh',canonicus:'canonicus',ringgold:'fletcher',dashiell:'fletcher',
           doyen:'doyen',dd_mccook:'gleaves',lst779:'lst-542'}[id];
@@ -117,6 +121,9 @@ const cases = [
         ok(await p.$eval('#card', c => c.inert && !c.classList.contains('show')), label+' closes');
       }
     }
+    const cowpens=['connelly','howard','triplett','varight','washington'];
+    ok(cowpens.every(id=>art.has(id)) && new Set(cowpens.map(id=>art.get(id))).size===5,
+      'Cowpens has distinct emblems for infantry, light infantry, riflemen, militia and cavalry');
     for (const [a,b] of [['legioncav','ld17'],['washington','legioncav'],['g22r','g27'],['ryan','j_beak'],
       ['gun1','ra6'],['carter','dilger'],['t5b','w6'],['g1ar','tigers'],['somerset','symmetry'],
       ['monadnock','canonicus'],['dd_mccook','ringgold'],['ringgold','dashiell'],['doyen','lst779']]) {
