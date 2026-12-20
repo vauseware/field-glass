@@ -247,7 +247,8 @@ narrator points out, get a full sign at the recorded position. See
 [ADR-0056](docs/adr/0056-crowded-unit-signs.md).
 
 **Labels.** Unit names take space before place names, and a short line may join a name to its sign.
-When every place is marked “about here”, the map prints one note beside the scale.
+The map marks estimated locations with ≈ before the place name. When every location is approximate,
+the map prints one note beside the scale instead.
 
 **Air strikes and naval gunfire** are a dashed circle round the target, lettered AIR ATTACK or GUNFIRE
 while they last. Aircraft cross the circle on the attack heading, bombs burst inside it and leave smoke,
