@@ -24,5 +24,5 @@ Preconditions:
 
 - The width and the hash are read once at load. Resizing a desktop window does not show or hide it, and a banner showing on the start screen stays up into a battle opened from the list.
 - Unlike the bar, `#phone` stays visible during the opening shot.
-- A first visit's dedication covers it. The journey stores `fieldglass.dedication` = `seen` first.
+- The dedication and What Changed skip automatic display on load at this width, even after Continue anyway.
 - This is the only phone check ADR-0012 allows. Do not add other phone viewports.

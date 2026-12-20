@@ -834,13 +834,14 @@ ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !sou
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
 hearPrefs();
 
+const narrow = innerWidth <= 640;
 // Phones are out of scope (ADR-0012), so a narrow window says so until Continue anyway, which the browser keeps. Read
 // before loadBattle settles the hash, so a ,warp screenshot never shows it.
 {
   const el = $('#phone');
   let dismissed = false;
   try { dismissed = localStorage.getItem('phone-banner') === 'dismissed'; } catch {}
-  el.hidden = dismissed || innerWidth > 640 || /,warp\b/.test(location.hash);
+  el.hidden = dismissed || !narrow || /,warp\b/.test(location.hash);
   $('#phone-ok').onclick = () => { el.hidden = true; try { localStorage.setItem('phone-banner', 'dismissed'); } catch {} };
 }
 
@@ -1006,7 +1007,7 @@ const resume = watchUpdates(() => {
   const ev = shownEvent ?? story();
   if (!ev || opening?.cover) return null;
   return { id: B.id, title: ev.title, t: ev.t, playing };
-});
+}, { showHistory: !narrow });
 if (list.some(b => b.id === named())) await loadBattle(named()).catch(loadFailed);
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
@@ -1014,7 +1015,7 @@ else {
   showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
     ui.splash.hidden = true;
     await loadBattle(id).catch(loadFailed); startOpening(); // loadBattle puts the battle in the hash
-  }, war => { splashWar = war; });
+  }, war => { splashWar = war; }, { autoDedicate: !narrow });
 }
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });
