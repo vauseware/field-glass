@@ -3,12 +3,14 @@ import { ringOf, cardSpot, leader, STATE_TEXT, MONTHS, normalizeBattle, resumeTi
 import { themeFor } from './themes.js';
 import { setupReports } from './reports.js';
 import { watchUpdates } from './updates.js';
+import { openExternalInNewTab } from './links.js';
 import { WARS, showSplash } from './splash.js';
 import { canvas as newCanvas } from './themes/paint.js';
 import { ERAS, soundFor, library, credits } from './sound.js';
 import { musicFor, musicLibrary, piecesFor, startPieces, mood as musicMood, calmer, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
+openExternalInNewTab();
 const canvas = $('#map');
 const ctx = canvas.getContext('2d');
 const ui = { play: $('#play'), scrub: $('#scrub'), clock: $('#clock'), follow: $('#follow'), bar: $('#bar'),
@@ -103,7 +105,7 @@ async function loadBattle(id) {
   ui.srcSoundList.replaceChildren(...credit.map(m => { // manifest text, so as text, never markup
     const li = document.createElement('li'), a = document.createElement(m.source ? 'a' : 'span');
     a.textContent = m.title;
-    if (m.source) { a.href = m.source; a.target = '_blank'; a.rel = 'noopener'; }
+    if (m.source) a.href = m.source;
     const terms = m.licence === 'own' ? 'made for Field Glass' : m.licence.replace(/^CC-BY-SA-/, 'CC BY-SA ').replace(/^CC-BY-/, 'CC BY ');
     li.append(a, ` by ${m.author}, ${terms}${m.equipment ? `: ${m.equipment}${m.standIn ? ' (stand-in)' : ''}` : ''}.`);
     return li;
