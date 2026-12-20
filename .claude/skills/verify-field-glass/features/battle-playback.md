@@ -5,7 +5,7 @@ Dragging the map changes the framing and leaves the replay clock alone.
 
 ## Sub-features
 
-- `pb-land-fire` flashes the bar under each firing land sign. The card shows the gun or vehicle. Muzzle flashes and smoke stay at the recorded point.
+- `pb-land-fire` flashes the bar under each firing land sign. The card shows the crew with its gun or vehicle. Muzzle flashes and smoke stay at the recorded point.
 - `pb-salvo` shows ships firing and the shells bursting ashore. The bursts alone show fire from ships off the map.
 - `pb-signs` fits compact signs and short leaders in a crowd. Pause or point at a group to see more signs. Click a sign or its dot to open the card at the recorded point.
 - `pb-sea` shows ships and landing craft. Boats stop at the reef or the sand. Tracked vehicles cross the reef. The men wade or walk into their units.

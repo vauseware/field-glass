@@ -8,6 +8,14 @@ const cases = [
   ['chancellorsville@1863-05-02T12:00', 'graham', 'atlas', 'sketch'],
   ['somme@1916-07-01T07:40', 'rif1', 'trench', 'blueprint'],
   ['sidi-bou-zid@1943-02-14T07:35', 'g1ar', 'situation', 'contact'],
+  ['cowpens@07:10', 'gun1', 'folio'],
+  ['chippawa@17:30', 'ra6', 'admiralty'],
+  ['chancellorsville@1863-05-02T12:00', 'carter', 'atlas'],
+  ['chancellorsville@1863-05-02T12:00', 'dilger', 'atlas'],
+  ['amiens@10:40', 't5b', 'trench'],
+  ['amiens@10:40', 'w6', 'trench'],
+  ['sidi-bou-zid@1943-02-14T10:05', 'tigers', 'situation'],
+  ['kasserine@1943-02-20T11:00', 'fr75', 'situation'],
   ['omaha-beach@06:30', 'dd_mccook', 'situation'],
   ['kasserine@1943-02-20T11:00', 'menton3', 'situation'],
   ['cowpens@07:10', 'washington', 'folio'],
@@ -47,7 +55,7 @@ const cases = [
             side: el('card-side').textContent, cmd: el('card-cmd').textContent,
             leader: el('card-cmd-label').checkVisibility(), strength: el('card-strength').textContent,
             state: el('card-state').textContent,
-            troop: mark.dataset.troop,
+            troop: mark.dataset.troop, model: mark.dataset.model,
             sign: mark.getContext('2d').getImageData(0,0,mark.width,mark.height).data.some(x => x),
             target: [close.width, close.height],
             fits: card.left >= box('top').right && card.top >= 0 && card.right <= innerWidth &&
@@ -60,7 +68,10 @@ const cases = [
         const expected = id==='r' ? 'foot' : u.type==='cavalry' ? 'mounted' :
           ['infantry','riflemen','light_infantry','militia'].includes(u.type) ? 'foot' : undefined;
         ok(data.troop === expected,label+' shows '+(expected || u.type));
-        if (expected) art.set(id,await p.$eval('#card-swatch', el=>el.toDataURL()));
+        const model = {gun1:'light-gun',ra6:'field-bronze',carter:'napoleon',dilger:'napoleon',
+          t5b:'mark-v',w6:'whippet',g1ar:'sherman',tigers:'tiger',fr75:'field-75'}[id];
+        if (model) ok(data.model===model,label+' shows the crew with '+model);
+        if (expected || model) art.set(id,await p.$eval('#card-swatch', el=>el.toDataURL()));
         ok(data.target.every(n => Math.round(n) >= 44), label+' close target '+data.target.join(' × '));
         ok(data.design === design && data.title === u.short && data.name === u.name && data.sign &&
           data.cmd === u.commander && data.leader === !!u.commander && data.side === battle.sides[u.side].name,
@@ -83,7 +94,8 @@ const cases = [
         ok(await p.$eval('#card', c => c.inert && !c.classList.contains('show')), label+' closes');
       }
     }
-    for (const [a,b] of [['legioncav','ld17'],['washington','legioncav'],['g22r','g27'],['ryan','j_beak']]) {
+    for (const [a,b] of [['legioncav','ld17'],['washington','legioncav'],['g22r','g27'],['ryan','j_beak'],
+      ['gun1','ra6'],['carter','dilger'],['t5b','w6'],['g1ar','tigers']]) {
       ok(art.get(a)!==art.get(b),a+' and '+b+' have distinct illustrations');
     }
   } finally { await browser.close(); }
