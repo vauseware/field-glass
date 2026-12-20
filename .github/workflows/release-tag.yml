@@ -1,0 +1,29 @@
+# Tag every merge to main with vYYYY.MM.DD (then .2, .3 the same day). The tag message is the release note
+# Credits shows. tools/release-tag.mjs picks the tag and writes the note from the merged pull request.
+name: Release tag
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+# No concurrency group: a pending run there is cancelled by the next push, and that merge would go untagged.
+# When two runs pick the same tag, the second push fails and tools/release-tag.mjs retries with the next one.
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag the merge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node tools/release-tag.mjs
