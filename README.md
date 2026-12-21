@@ -17,8 +17,11 @@ chapter from a random battle, drawn on the map you'll see when you play.
 At 640 pixels wide or less, only the laptop suggestion appears on load. **Continue anyway** dismisses
 it for future visits. You can still open **Dedication** and read release notes in **Credits**.
 
-On your first visit on a wider screen, the dedication shows for 30 seconds, then fades. Esc or × closes it early, and
-**Dedication** opens it again. Its **Sidi Bou Zid** link opens that battle at its start.
+On your first visit on a wider screen, the dedication fades in, stays for 30 seconds, then fades out.
+**Dedication** fades it in again and leaves it open until you press Esc or click ×. Reduced motion skips
+the fades. The **Sidi Bou Zid** link opens that battle at its start.
+
+The march starts with the dedication. If your browser blocks autoplay, click **Play music** on the dedication.
 
 The speaker beside **Credits**, and on the dedication, mutes the march; so does **M**. The browser
 remembers this for music and battle sound across wars and reloads. Narration has its own volume in

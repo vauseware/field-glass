@@ -17,7 +17,7 @@ const HOLD = 30000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
+  const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox', '--autoplay-policy=document-user-activation-required'] });
   const p = await br.newPage(); await p.setViewport(LAPTOP);
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]); // the host's own setting may ask for reduced motion
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -55,6 +55,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(s.text.join('\n') === TEXT.join('\n'), `it reads both dedications in full: "${s.text.join(' / ')}"`);
   ok(s.stored === 'seen', `the browser keeps that it was seen (${s.stored})`);
   await wait(3000); await shot('1-revolution-hold');
+  ok(await p.$eval('#dedication', d => getComputedStyle(d).backgroundColor === 'rgb(255, 247, 231)' &&
+    getComputedStyle(d).color === 'rgb(70, 32, 31)' && d.querySelector('.speaker').ariaLabel === 'Play music'),
+    'Revolution uses dark red on cream and offers Play music when autoplay is blocked');
+  await p.click('#dedication .speaker');
+  await p.waitForFunction(() => fg.startMusic().revolution.time > .1);
+  ok(await p.$eval('#dedication', d => d.open && d.querySelector('.speaker').ariaLabel === 'Mute'), 'one click starts the march during the dedication');
   await p.waitForFunction(() => !document.querySelector('#dedication').open, { timeout: HOLD + 6000 });
   let ph = phases(await p.evaluate(() => drec));
   ok(ph.fadeIn >= 300 && ph.fadeIn <= 2000 && Math.abs(ph.hold - HOLD) <= 500 && ph.fadeOut >= 2200 && ph.fadeOut <= 3000 && ph.mid > 20,
@@ -71,7 +77,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await shot('3-ww2-link');
 
   await p.click('#ded-open'); await wait(300); s = await state();
-  ok(s.open && s.op === 1 && !s.anims && s.focus === 'Close', `the Dedication button reopens it at full opacity, with no fade, focus on ${s.focus}`);
+  ok(s.open && s.op > 0 && s.op < 1 && s.focus === 'Close', `the Dedication button fades it in with focus on ${s.focus}`);
+  await wait(1500);
   await shot('4-ww2-reopened');
   await wait(HOLD + 5000); s = await state();
   ok(s.open && s.op === 1, `reopened, it stays until closed (open ${s.open} after ${s1(HOLD + 5000)} s, opacity ${s.op})`);
@@ -131,7 +138,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await p.setViewport(v); const vt = `${v.width}x${v.height}`;
     for (const war of wars) {
       await open(`#${war}`); const B = await button();
-      await p.click('#ded-open'); await wait(200);
+      await p.click('#ded-open'); await wait(1700);
       const L = await look();
       if (v === LAPTOP) await shot(`6-reopened-${war}`);
       else if (war === 'ww2') await shot('7-ww2-compact');

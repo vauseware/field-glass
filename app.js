@@ -830,10 +830,32 @@ function hearPrefs() {
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
 function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sound', on ? 'on' : 'off'); } catch {} if (on) snd?.start(); hearPrefs(); }
-for (const button of ui.speakers) button.onclick = () => setSound(!soundOn);
+const dedicationSpeaker = $('#dedication .speaker');
+function offerMusic(play) {
+  if (dedicationSpeaker.classList.contains('play') === play) return;
+  dedicationSpeaker.classList.toggle('play', play);
+  dedicationSpeaker.textContent = play ? 'Play music' : '';
+  if (play) {
+    dedicationSpeaker.removeAttribute('aria-pressed');
+    dedicationSpeaker.setAttribute('aria-label', 'Play music');
+    dedicationSpeaker.title = 'Play music';
+  } else hearPrefs();
+}
+function resumeMarch() {
+  if (!startMus || ui.splash.hidden) return;
+  startMus.unblock();
+  startMus.frame(splashWar, gainOf('start', musicLevel(), false), 0);
+}
+for (const button of ui.speakers) button.onclick = () => {
+  if (button === dedicationSpeaker && button.classList.contains('play')) resumeMarch();
+  else setSound(!soundOn);
+};
 ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
 ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
-for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { snd?.resume(); mus?.unblock(); startMus?.unblock(); }, { capture: true });
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, e => {
+  snd?.resume(); mus?.unblock();
+  if (e.target !== dedicationSpeaker) resumeMarch();
+}, { capture: true });
 hearPrefs();
 
 const narrow = innerWidth <= 640;
@@ -987,6 +1009,7 @@ function frame(now) {
   if (startMus) { // the start screen's march for the war on show, faded out once a battle opens
     const on = !ui.splash.hidden && !voice.off;
     startMus.frame(on ? splashWar : null, gainOf(on ? 'start' : null, musicLevel(), false), dt);
+    offerMusic(on && musicLevel() > 0 && startMus.needsGesture(splashWar));
   }
   requestAnimationFrame(frame);
 }
