@@ -18,7 +18,7 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   });
   const ready = () => p.waitForFunction(() => window.fg?.startMusic()?.ww2 && document.querySelector('.plate-name').textContent);
   await p.goto(base + '?plan=yorktown', { waitUntil:'domcontentloaded' });
-  await p.waitForFunction(() => window.fg?.startMusic()?.revolution?.volume > .1 && document.querySelector('#dedication').open);
+  await p.waitForFunction(() => window.fg?.startMusic()?.revolution?.volume > .1 && fg.startMusic().revolution.time > .1 && document.querySelector('#dedication').open);
   const paragraphs = nodes => nodes.map(n => n.textContent);
   const dedication = await p.$$eval('#dedication .text p', paragraphs);
   await p.click('#dedication .speaker');

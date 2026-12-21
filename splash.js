@@ -126,13 +126,17 @@ function dedicate(dlg, opener, autoDedicate) {
   dlg.addEventListener('close', () => { clearTimeout(timer); dlg.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
   dlg.querySelector('.close').onclick = () => dlg.close();
   text.onclick = e => { if (e.target.closest('a')) dlg.close(); };
-  opener.onclick = () => dlg.showModal();
+  function show() {
+    const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    dlg.showModal();
+    if (motion) fade(0, 1, IN).catch(() => {});
+    return motion;
+  }
+  opener.onclick = show;
   if (!autoDedicate || /,warp\b/.test(location.hash)) return;
   let seen = false;
   try { seen = localStorage.getItem(KEY) === 'seen'; localStorage.setItem(KEY, 'seen'); } catch {}
   if (seen) return;
-  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  dlg.showModal();
-  if (motion) fade(0, 1, IN).catch(() => {});
+  const motion = show();
   timer = setTimeout(() => (motion ? fade(1, 0, OUT) : Promise.resolve()).then(() => dlg.close(), () => {}), (motion ? IN : 0) + HOLD);
 }

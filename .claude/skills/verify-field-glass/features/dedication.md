@@ -7,7 +7,8 @@ Field Glass is dedicated to James E. Vause Jr. and James E. Vause Sr. Each rank 
 - `dd-first` opens `#dedication` (a modal `<dialog>` named "Dedication") on the first start screen visit, with focus on `.close` (`aria-label` "Close"), and stores `fieldglass.dedication` = `seen` in `localStorage` as it opens. Blocked storage shows it again next load.
 - `dd-timing` fades the dialog and backdrop in over 1.5 s, holds for 30 s and fades out over 2.5 s.
 - `dd-close` closes it at once on Close or Esc, cancelling the pending fade and auto close; focus returns to what had it.
-- `dd-reopen` reopens it from `#ded-open`, at full opacity, with no auto fade.
+- `dd-reopen` fades it in from `#ded-open` and leaves it open until dismissed.
+- Revolution shows dark red on cream. If the browser blocks the march, **Play music** starts it in one click.
 - `dd-link` closes it and opens `#sidi-bou-zid`: the battle at 0400 hrs 14 Feb, cover showing the start of "Frühlingswind".
 - `dd-still` under `prefers-reduced-motion: reduce` shows and hides it with no fade, after the same hold.
 - `dd-skip` never opens it by itself on a battle link or under `,warp`, and stores nothing then, so the first start screen visit still shows it.

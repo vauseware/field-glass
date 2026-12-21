@@ -122,7 +122,11 @@ export function musicFor(pieces, make = () => new Audio()) {
     return els[key];
   };
   // A browser that refuses to play before a click refuses each try: wait for the next click or key (unblock).
-  const play = e => { if (e.a.paused && !e.blocked) e.a.play().catch(() => { e.blocked = true; }); };
+  const play = e => {
+    if (e.a.paused && !e.blocked) e.a.play().catch(err => {
+      e.blocked = err?.name === 'NotAllowedError' ? 'autoplay' : 'failed';
+    });
+  };
   return {
     // `key` the piece to hear, or null for none; `target` its level; `dt` real seconds since the last frame.
     frame(key, target, dt) {
@@ -137,6 +141,7 @@ export function musicFor(pieces, make = () => new Audio()) {
         } else if (e.v === 0 && !e.a.paused) e.a.pause(); // faded out: wait where it stopped
       }
     },
+    needsGesture(key) { return els[key]?.blocked === 'autoplay'; },
     unblock() { for (const e of Object.values(els)) e.blocked = false; },
     // A mute cuts even a march still fading out from the previous war.
     silence() { for (const e of Object.values(els)) { e.v = e.a.volume = 0; e.a.pause(); } },
