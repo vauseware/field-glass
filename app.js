@@ -71,7 +71,6 @@ async function loadBattle(id) {
   const b = normalizeBattle(raw), theme = themeFor(b, new URLSearchParams(location.search).get('study'));
   document.body.classList.add(`theme-${theme.id}`); // the page wears the sheet's chrome (index.html)
   theme.prepare(ui, b, showRow);
-  ui.srcBtn.before($('#report-open'));
   await new Promise(r => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 100); }); // let it paint; a hidden tab has no frames
   const t0 = performance.now();
   sheet = theme.build(b, terrain, DPR); skin = theme;

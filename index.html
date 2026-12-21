@@ -735,7 +735,12 @@
   #updates a { display:inline-flex; align-items:center; min-height:44px; margin:6px 0 -10px; color:var(--mark); text-underline-offset:4px; }
   #updates li + li { margin-top:8px; }
   #updates li::marker { color:var(--mark); }
-  #report-open:not(.chapter-menu *) { display:none; }
+  #report-open {
+    flex:none; align-self:flex-start; min-height:44px; padding:0 3px; border:0;
+    color:var(--muted); font:16px Arial,sans-serif;
+    text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:4px;
+  }
+  #report-open:hover { color:var(--white); text-decoration-color:currentColor; }
   #report-error { margin-top:20px; }
   #report { width:470px; background:#faf6ec; color:#30291e; font:16px/1.4 Arial,sans-serif; }
   #report h2 { margin:0; font:28px Georgia,serif; color:inherit; }
@@ -801,7 +806,6 @@
 <canvas id="map"></canvas>
 <span id="fps" hidden></span>
 
-<button id="report-open" data-report aria-label="Report a problem" title="Report a problem">Report</button>
 <section id="top" class="panel open" aria-label="The battle">
   <div class="top-head">
     <div><div id="kicker"></div><h1 id="title">Loading…</h1></div>
@@ -822,6 +826,7 @@
     <ol id="src-list"></ol>
     <section id="src-sounds" hidden><h3>Sounds</h3><ul id="src-sound-list"></ul></section>
   </section>
+  <button id="report-open" data-report>Report a problem</button>
 </section>
 
 <div id="clock-box" class="panel">
