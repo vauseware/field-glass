@@ -28,6 +28,8 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
     await p.waitForSelector('#info-btn', { visible: true });
     await p.click('#info-btn');
     await shot('menu');
+    ok(await p.$eval('.chapter-menu', menu => [...menu.children].map(b => b.textContent).join() === 'Chapters,Details,Sources'),
+      'Only Chapters, Details and Sources appear in the menu');
     await p.click('#report-open');
     await p.select('#report select', 'Playback glitch');
     await p.type('#report textarea', 'The clock skips forward.');
@@ -44,6 +46,11 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
     ok(body.message === 'The clock skips forward.' && body.email === 'viewer@example.org', 'Retry keeps the report and contact');
     await shot('sent');
     await p.click('#report [type=button]');
+    await p.click('#src-btn');
+    ok(await p.$eval('#report-open', button => button.matches('#top > :last-child') &&
+      button.getBoundingClientRect().top >= document.querySelector('#sources').getBoundingClientRect().bottom),
+      'Report sits below Sources in the sidebar footer');
+    await shot('sources');
     await p.goto(base + '?dated#sidi-bou-zid@1943-02-14T07:35,warp');
     await p.waitForSelector('#report-open', { visible: true });
     await p.screenshot({ path: dir + '/chapters.jpg', quality: 92 });

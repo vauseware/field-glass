@@ -306,8 +306,9 @@ starts and stops, and a cave only as it opens fire and as it is sealed.
 
 ## Report a problem
 
-Choose **Report** on the start screen or beside Sources in Chapters, or **Report a problem** on the
-error screen when the list or map fails to load. Pick a category, describe what you noticed, and leave
+Choose **Report** on the start screen or **Report a problem** at the bottom of the Chapters sidebar.
+If the list or map fails to load, choose **Report a problem** on the error screen.
+Pick a category, describe what you noticed, and leave
 an email address if you want a reply. The form pauses the replay. The report includes the battle,
 chapter, selected unit, a link to the replay time, and your browser, operating system and window size;
 from the start screen it links to the current war. If sending fails, the form keeps your text. Close
