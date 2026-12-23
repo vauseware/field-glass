@@ -31,6 +31,16 @@ export function releaseNote({ number, title, body }) {
   return number ? `${note} (PR #${number})` : note;
 }
 
+// What Changed lists the notes of changes.txt, then one for each release after this one.
+const LAST_IN_CHANGES = 'v2026.12.18.10';
+
+// "<tag> <note>" lines, newest first, to the notes What Changed adds: oldest first, with no tag or PR numbers.
+export function viewerNotes(releases) {
+  const end = releases.findIndex(line => line.split(' ')[0] === LAST_IN_CHANGES);
+  return releases.slice(0, Math.max(end, 0)).reverse()
+    .map(line => line.slice(line.indexOf(' ') + 1).replace(/\s*\((?:PRs? )?#\d[^)]*\)/g, ''));
+}
+
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 
 async function mergedPull(repo, sha, token) {

@@ -321,7 +321,7 @@ until you choose. Reload restarts the chapter on screen and keeps a paused battl
 releases** opens the release notes in a new tab. × or Esc dismisses that update for the tab.
 
 After an update, the panel lists changes since your last visit on screens wider than 640 pixels, newest first. It
-skips first visits and the update you just accepted. The browser keeps the last build and note count in
+skips first visits, the update you just accepted and updates with no notes. The browser keeps the last build and note count in
 `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
 
 ## Develop
