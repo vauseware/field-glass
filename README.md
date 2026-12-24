@@ -24,9 +24,12 @@ all five maps, illustrations from the unit cards and the British advance at Cowp
 
 ![About Field Glass](docs/screenshots/about.png)
 
-At 640 pixels wide or less, the atlas waits for a wider window. **Copy link** copies the full
-address so you can open the same page on a desktop, laptop or tablet. If the browser blocks copying,
-the notice shows the link for you to copy. Widening the window opens the atlas.
+The atlas redirects to **About** when the window is 640 pixels wide or less. On touch-first
+devices it also redirects when the window is 500 pixels tall or less. You can read the foreword
+and illustrated guide and follow the Credits link. A notice replaces the navigation bar. The **Copy link** and **Share**
+icons use the original atlas address, including the battle and replay time. Share appears when
+the browser supports it. If copying fails, the notice displays the address for manual copying.
+When the window has enough room, the original atlas link opens.
 
 The dedication uses initials for both men. On your first visit on a wider screen, it fades in,
 stays for 30 seconds, then fades out.
@@ -331,7 +334,7 @@ When an update is ready, **What Changed** lists the changes and offers **Reload*
 until you choose. Reload restarts the chapter on screen and keeps a paused battle paused. **Last 10
 releases** opens the release notes in a new tab. × or Esc dismisses that update for the tab.
 
-After an update, the panel lists changes since your last visit on screens wider than 640 pixels, newest first. It
+When the atlas opens after an update, the panel lists changes since your last visit, newest first. It
 skips first visits, the update you just accepted and updates with no notes. The browser keeps the last build and note count in
 `fieldglass.version`. If storage is blocked, open tabs still get the reload prompt.
 
