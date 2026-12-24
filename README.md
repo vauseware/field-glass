@@ -35,6 +35,7 @@ The dedication uses initials for both men. On your first visit on a wider screen
 stays for 30 seconds, then fades out.
 **Dedication** fades it in again and leaves it open until you press Esc or click ×. Reduced motion skips
 the fades. The **Sidi Bou Zid** link opens that battle at its start.
+**About Field Glass** at the bottom opens the foreword and illustrated guide.
 
 ![The dedication](docs/screenshots/dedication.png)
 

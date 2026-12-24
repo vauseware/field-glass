@@ -155,6 +155,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const tribute = await p.$$eval('.dedication .text p', ps => ps.map(q => q.textContent.replace(/ /g, ' ')));
   ok(tribute.join('\n') === TEXT.join('\n'), 'Credits shows the same dedication with both initials');
   await shot('credits');
+
+  await open('#ww2');
+  await p.click('#ded-open');
+  await wait(1700);
+  ok(await p.$eval('#dedication .about', a => {
+    const r = a.getBoundingClientRect();
+    return a.textContent === 'About Field Glass' && Math.abs(r.left + r.width / 2 - innerWidth / 2) < 1 &&
+      r.top > document.querySelector('#dedication .text').getBoundingClientRect().bottom;
+  }), 'About Field Glass is centered below the dedication');
+  await Promise.all([p.waitForNavigation(), p.click('#dedication .about')]);
+  ok(p.url() === base + 'about/?war=ww2', 'About opens with the selected war');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await br.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
