@@ -7,7 +7,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
   try {
     const p = await br.newPage();
-    await p.setViewport({ width:1536, height:830 });
+    await p.setViewport({ width:1536, height:830, hasTouch:true });
     const errors = [];
     p.on('pageerror', e => errors.push(e.message));
     await p.goto(base + 'about/');
@@ -30,13 +30,28 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await pane.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:undefined }));
     await pane.click('#copy-link');
     ok(await pane.$eval('#phone input', el => !el.hidden && el.value === location.href && el.selectionEnd === el.value.length), 'manual copy selects the full address');
-    await p.$eval('iframe', el => el.width = '900');
+    // Resize a pane on a touch laptop, keeping the desktop viewport fixed.
+    await p.$eval('iframe', el => {
+      el.style.height = '500px';
+      el.width = '900';
+    });
+    await pane.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    ok(await pane.evaluate(() => matchMedia('(pointer: coarse)').matches && !window.fg &&
+      document.querySelector('#phone').open), 'a wide, shallow touch pane still waits');
+    await p.screenshot({ path: dir + '/desktop-touch.png' });
+    await p.$eval('iframe', el => el.style.height = '501px');
     await pane.waitForFunction(() => window.fg && document.querySelector('#loading').hidden);
     ok(await pane.evaluate(() => location.search === '?study=a' && location.hash === '#cowpens' &&
-      !document.querySelector('#phone').open && document.querySelector('#title').textContent.includes('Cowpens')), 'widening the pane opens the same battle link');
+      !document.querySelector('#phone').open && document.querySelector('#title').textContent.includes('Cowpens')), 'giving the pane enough room opens the same battle link');
     await p.goto(base);
     await p.waitForFunction(() => window.fg && !document.querySelector('#splash').hidden);
     ok(!await p.$('#phone[open]'), 'the full desktop opens without a notice');
+    await p.setViewport({ width:1536, height:830, hasTouch:false });
+    await p.goto(base + 'about/');
+    await p.setContent(`<iframe width="900" height="500" src="${link}"></iframe>`);
+    const mousePane = await (await p.$('iframe')).contentFrame();
+    await mousePane.waitForFunction(() => window.fg && document.querySelector('#loading').hidden);
+    ok(await mousePane.evaluate(() => !document.querySelector('#phone').open), 'a mouse user can open the same shallow pane');
     ok(!errors.length, 'page errors ' + JSON.stringify(errors));
   } finally { await br.close(); }
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });

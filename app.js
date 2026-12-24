@@ -10,8 +10,8 @@ import { ERAS, soundFor, library, credits } from './sound.js';
 import { musicFor, musicLibrary, piecesFor, startPieces, mood as musicMood, calmer, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
-// Wait before starting the atlas so a narrow window never starts a replay or its audio.
-const narrow = matchMedia('(max-width: 640px)');
+// Keep the notice up when a phone turns sideways.
+const tooSmall = matchMedia('(max-width: 640px), (pointer: coarse) and (max-height: 500px)');
 const notice = $('#phone');
 notice.oncancel = e => e.preventDefault();
 notice.onkeydown = e => e.stopPropagation();
@@ -31,7 +31,7 @@ $('#copy-link').onclick = async () => {
   }
 };
 function fitNotice() {
-  if (narrow.matches) {
+  if (tooSmall.matches) {
     notice.querySelector('[role=status]').textContent = '';
     notice.querySelector('input').hidden = true;
     notice.showModal();
@@ -39,10 +39,10 @@ function fitNotice() {
     notice.close();
   }
 }
-narrow.addEventListener('change', fitNotice);
-if (narrow.matches) {
+tooSmall.addEventListener('change', fitNotice);
+if (tooSmall.matches) {
   fitNotice();
-  await new Promise(resolve => narrow.addEventListener('change', resolve, { once:true }));
+  await new Promise(resolve => tooSmall.addEventListener('change', resolve, { once:true }));
 }
 openExternalInNewTab();
 const canvas = $('#map');
@@ -1051,7 +1051,7 @@ const resume = watchUpdates(() => {
   const ev = shownEvent ?? story();
   if (!ev || opening?.cover) return null;
   return { id: B.id, title: ev.title, t: ev.t, playing };
-}, { showHistory: !narrow.matches });
+}, { showHistory: !tooSmall.matches });
 if (list.some(b => b.id === named())) await loadBattle(named()).catch(loadFailed);
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
@@ -1059,7 +1059,7 @@ else {
   showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
     ui.splash.hidden = true;
     await loadBattle(id).catch(loadFailed); startOpening(); // loadBattle puts the battle in the hash
-  }, war => { splashWar = war; }, { autoDedicate: !narrow.matches });
+  }, war => { splashWar = war; }, { autoDedicate: !tooSmall.matches });
 }
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });
