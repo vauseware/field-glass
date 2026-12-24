@@ -17,7 +17,8 @@ no narration or battle sound to the march. Use the button beside the caption to 
 The map waits while the dedication is open. With reduced motion it starts paused.
 
 [About](about/index.html) opens Dave Vause’s foreword about making the atlas for his father for Christmas 2026.
-**About the Atlas** follows the foreword. It explains how the battles are reconstructed and shows
+**About the Atlas** follows the foreword. It recommends a desktop, laptop or tablet,
+explains how the battles are reconstructed and shows
 all five maps, illustrations from the unit cards and the British advance at Cowpens.
 **All battles** returns to the selected war.
 
