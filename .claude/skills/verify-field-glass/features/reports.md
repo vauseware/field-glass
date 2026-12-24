@@ -8,7 +8,7 @@ The email field is optional. A failed send keeps the text. A successful send sho
 
 ## How to get to it (user POV)
 
-Click Report on the start screen or Report a problem at the bottom of the Chapters sidebar. A loading error offers Report a problem.
+Click Report a problem at the bottom of the Chapters sidebar or on a loading error. The start screen has no Report button.
 
 ## Driving it with fg.sh
 

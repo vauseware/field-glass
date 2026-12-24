@@ -20,10 +20,8 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
     await p.goto(base, { waitUntil: 'networkidle0' });
     if (await p.$('#updates:not([hidden])')) await p.click('#updates-close');
     await shot('start');
-    await p.click('#splash [data-report]');
-    ok(await p.$eval('#report p', el => el.textContent === 'Start screen'), 'Report identifies the start screen');
-    await shot('start-form');
-    await p.keyboard.press('Escape');
+    ok(await p.$eval('#splash', el => !el.hidden && !el.querySelector('[data-report]')),
+      'The start screen opens without a Report button');
     await p.goto(base + '?test#cowpens@07:30,play,select=howard', { waitUntil: 'domcontentloaded' });
     await p.waitForSelector('#info-btn', { visible: true });
     await p.click('#info-btn');
