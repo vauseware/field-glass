@@ -38,6 +38,8 @@
     "minPace": 0.75,
     "maxSync": 1,
     "maxFollow": 6,
+    "maxCross": 0.08,
+    "unevenPace": 4,
     "predictMargin": 0.1,
     "show": 5
   },

@@ -272,6 +272,18 @@ export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
   walk(b, i => { if (i >= 0) out[i] += dt; }, dt, until, lines);
   return out;
 }
+// The battle clock at each step of the replay, for the sheets below. `said` is the real second each recorded line
+// starts at, `first` the real second each chapter comes on screen, `clockAt(now)` the battle time at a real second, and
+// `passed(t)` the last real second the clock is at t or before it: an action starts as the clock goes past. `passed` is
+// null when the battle ends first.
+function traced(b, lines, follow = true, dt = 1 / 30) {
+  const trace = [[0, b.startT]], first = [];
+  let said = [];
+  walk(b, (i, d, s) => { if (i >= 0) first[i] ??= s.now - d; trace.push([s.now, s.t]); said = s.said; }, dt, b.endT, lines, follow);
+  const clockAt = now => trace[Math.min(trace.length - 1, Math.max(0, Math.floor(now / dt)))][1]; // the trace is one step apart, so the nearest step before is within dt
+  const passed = t => { let lo = 0, hi = trace.length - 1; if (trace[hi][1] <= t) return null; while (lo < hi) { const m = (lo + hi) >> 1; if (trace[m][1] > t) hi = m; else lo = m + 1; } return trace[Math.max(0, lo - 1)][0]; };
+  return { said, first, total: trace.at(-1)[0], clockAt, passed };
+}
 // The cue sheet's timing: for each cue that has a battle time and a moment in its line, how the map keeps to the voice
 // as the battle plays (tools/sync-audit.mjs). `lines` are the audio manifest's entries. With `follow` false the clock
 // keeps each chapter's pace, as it did before the clock followed the voice. Each row is { i, k, s, t, clock, late, pace }:
@@ -279,14 +291,7 @@ export function chapterSeconds(b, dt = 1 / 30, until = b.endT, lines = null) {
 // (negative when the map showed it first; null when the battle ends first), and the clock's rate in the stretch that
 // leads to the words, as a multiple of the chapter's speed.
 export function cueSheet(b, lines, follow = true, dt = 1 / 30) {
-  const trace = [[0, b.startT]];
-  let said = [];
-  walk(b, (i, d, s) => { trace.push([s.now, s.t]); said = s.said; }, dt, b.endT, lines, follow);
-  const clockAt = now => { // the trace is one step apart, so the nearest step before is within dt
-    const j = Math.min(trace.length - 1, Math.max(0, Math.floor(now / dt)));
-    return trace[j][1];
-  };
-  const passed = t => { let lo = 0, hi = trace.length - 1; if (trace[hi][1] <= t) return null; while (lo < hi) { const m = (lo + hi) >> 1; if (trace[m][1] > t) hi = m; else lo = m + 1; } return trace[Math.max(0, lo - 1)][0]; }; // the last moment the clock is at t or before it: the action starts as the clock goes past
+  const { said, clockAt, passed } = traced(b, lines, follow, dt);
   const out = [];
   for (const l of said) {
     const ev = b.events[l.i], speed = ev.speed ?? defaultSpeed(b);
@@ -300,6 +305,66 @@ export function cueSheet(b, lines, follow = true, dt = 1 / 30) {
     });
   }
   return out;
+}
+
+// What the map shows start, in battle order, for the replay sheet (tools/replay-audit.mjs). Each row is
+// { t, until, kind, units, name, count }. A unit `arrives`, or `forms up` when a drop or a landing brings it, `leaves`,
+// takes a state a viewer sees (the state's name), or `moves`: sets off, after standing, on a march of 4% of the map's
+// width or more, with `metres` and the time it stops. A dated feature gives one row from its `from` to its `until`; a
+// landing's row says whether its craft stop at a reef, so that the men wade. Features alike in every field share a row.
+const SEEN = new Set(['skirmish', 'firing', 'charge', 'retreat', 'rout', 'surrender']);
+export function actions(b) {
+  const out = [], carried = new Set(), alike = new Map(), still = (p, q) => p.x === q.x && p.y === q.y;
+  for (const f of b.features ?? []) if (f.type === 'drop' || f.type === 'landing') for (const id of f.units ?? []) carried.add(id);
+  for (const u of b.units) for (let i = 0, k = u.keys; i < k.length; i++) {
+    const a = k[i - 1], c = k[i], was = a ? a.state : 'hidden';
+    if (c.state === 'hidden') { if (was !== 'hidden') out.push({ t: c.t, kind: 'leaves', units: [u.id] }); continue; }
+    if (was === 'hidden') { if (c.t > b.startT) out.push({ t: c.t, kind: carried.has(u.id) ? 'forms up' : 'arrives', units: [u.id] }); }
+    else if (c.state !== was && SEEN.has(c.state)) out.push({ t: c.t, kind: c.state, units: [u.id] });
+    if (!k[i + 1] || still(c, k[i + 1]) || (was !== 'hidden' && !still(a, c))) continue;
+    let j = i, metres = 0;
+    while (k[j + 1] && k[j].state !== 'hidden' && !still(k[j], k[j + 1])) { metres += Math.hypot(k[j + 1].x - k[j].x, k[j + 1].y - k[j].y); j++; }
+    if (metres >= 0.04 * (b.extent ?? Infinity)) out.push({ t: c.t, until: k[j].t, kind: 'moves', units: [u.id], metres: Math.round(metres) });
+  }
+  const add = r => { const key = [r.kind, r.name, r.t, r.until, r.units].join('|'), same = alike.get(key); if (same) same.count++; else { alike.set(key, r); out.push(r); } };
+  for (const f of b.features ?? []) {
+    if (f.type === 'cave') {
+      for (const s of f.fire) if (s.from != null) add({ t: s.from, until: s.until, kind: 'cave fires', name: f.name, units: [], count: 1 });
+      if (f.sealed != null) add({ t: f.sealed, kind: 'cave sealed', name: f.name, units: [], count: 1 });
+    }
+    if (f.from == null && f.until == null) continue;
+    const r = { t: f.from ?? f.until, until: f.from == null ? undefined : f.until, kind: f.type === 'drop' ? `${f.kind} drop` : f.type === 'landing' ? `${f.kind} landing` : `${f.type ?? 'name'}${f.from == null ? ' goes' : ''}`, name: f.name, units: f.units ?? [], count: 1 };
+    if (f.type === 'landing') { const boats = PLANS.get(f)?.boats; r.craft = f.craft; r.reef = !!boats && boats.some((v, q) => q % BOAT.stride === BOAT.reef && v > 0); }
+    add(r);
+  }
+  for (const f of b.tints ?? []) if (f.from != null) add({ t: f.from, until: f.until, kind: 'weather', name: f.name, units: [], count: 1 });
+  return out.sort((p, q) => p.t - q.t);
+}
+
+// How each chapter plays with its recorded lines, for the replay sheet. `chapters[i]` is { start, end, frame, pace }:
+// the real seconds the chapter is on screen from and to, the longer side of Follow's frame in metres, and one sample
+// for each real second, { s, t, rate, unit, share, said }. `rate` is the battle seconds that pass in that second,
+// `unit` the unit inside the frame that moves farthest in it, `share` how far, as a share of the frame, and `said`
+// whether the line is still being read. `shows(t)` is the real second the map shows battle time t.
+export function replaySheet(b, lines = null, dt = 1 / 30) {
+  const { first, total, clockAt, passed } = traced(b, lines, true, dt), STEPS = 5;
+  const chapters = b.events.map((ev, i) => {
+    const start = first[i] ?? total, end = first.slice(i + 1).find(x => x != null) ?? total, box = chapterBox(b, ev), pace = [];
+    const frame = box ? Math.max(box.x1 - box.x0, box.y1 - box.y0) : b.extent, seconds = typeof lines?.[i] === 'number' ? lines[i] : lines?.[i]?.seconds;
+    const inside = p => !box || (p.x >= box.x0 && p.x <= box.x1 && p.y >= box.y0 && p.y <= box.y1);
+    for (let n = start; end - n >= 0.25; n += 1) {
+      const span = Math.min(1, end - n);
+      let unit = null, far = 0;
+      for (const u of b.units) {
+        let p = unitAt(u, clockAt(n)), d = 0;
+        for (let q = 1; p && q <= STEPS; q++) { const r = unitAt(u, clockAt(n + (span * q) / STEPS)); if (!r || !inside(r)) { d = 0; break; } d += Math.hypot(r.x - p.x, r.y - p.y); p = r; }
+        if (d > far) { far = d; unit = u.id; }
+      }
+      pace.push({ s: n - start, t: clockAt(n), rate: (clockAt(n + span) - clockAt(n)) / span, unit, share: far / span / frame, said: seconds != null && n - start < seconds });
+    }
+    return { start, end, frame, pace };
+  });
+  return { chapters, total, shows: passed };
 }
 
 // ---------- the caption strip ----------

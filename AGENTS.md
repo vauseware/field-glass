@@ -22,6 +22,7 @@ npm run audit:narration -- [--fit|--budget|--join|--lint] [ids]
 npm run audit:sound -- [ids] [--target n]      # silent and thin sound pools per war, and actions no layer plays yet
 npm run cues:narration -- [ids]                # the second each cue is spoken at, into the audio manifest (needs whisper-cli)
 npm run audit:sync -- [--free] [ids]           # the cue sheet: each cue's words against its action, and its scripted sound
+npm run audit:replay -- [--flags] [ids|war]   # the replay sheet: what the map shows against the words, and how fast units move
 python3 -m http.server 8000                    # then /tools/sound-review/: hear, scan and trim every sound (its README)
 npm run studio                                 # the sound studio at localhost:8017: finish every scripted and background sound (its README)
 bash tools/bench.sh 'guilford@14:02,play,warp' # ms per frame in headless Chrome
@@ -83,6 +84,7 @@ The ones you will need most:
 | `verify-battle-loop` | dry-running `.claude/workflows/battle-loop.js` with fake agents after a change to it |
 | `battle-start` | picking the next battle from the queue |
 | `narration-audit` | checking narration scripts and audio before and after they are made |
+| `replay-audit` | auditing a battle, a war or every battle for pace, drift between the map and the narrator, and scripted sounds |
 
 ## Verifying in the browser
 
