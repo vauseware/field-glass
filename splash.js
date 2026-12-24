@@ -138,7 +138,7 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
     el.className = `war-${war}`;
     const a = sheetPalette(war);
     for (const k of ['rail','paper','accent','ink']) document.body.style.setProperty('--plate-'+k, a[k]);
-    el.querySelector('#about-link').href = `about/?war=${war}`;
+    for (const link of el.querySelectorAll('#about-link, .ded .about')) link.href = `about/?war=${war}`;
     el.querySelector('#credits-link').href = `credits/?war=${war}`;
     card.innerHTML = `<p class="tag">${w.name}</p><p class="years">${w.years} &nbsp; · &nbsp; ${count(w)}</p>` + (bs.length
       ? `<nav class="list" aria-label="Battles">${bs.map(b => `<button class="row" data-id="${b.id}"><span>${b.name}</span><i></i><span class="rt">${b.runtime ? fmt(b.runtime) : ''}</span></button>`).join('')}</nav><p class="foot">${FOOT}</p>`

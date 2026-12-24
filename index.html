@@ -301,7 +301,7 @@
   #splash .tl-war:hover, #splash .tl-war[aria-pressed="true"] { color:var(--plate-accent); }
   #splash .tl-war[aria-pressed="true"] { box-shadow:inset 0 3px var(--plate-accent); background:linear-gradient(var(--faint),transparent); }
   #splash .ded {
-    max-width:min(860px, calc(100vw - 42px)); padding:44px 60px;
+    max-width:min(860px, calc(100vw - 42px)); padding:44px 60px 18px;
     background:var(--plate-rail); color:inherit; border-color:var(--plate-accent);
     font:21px/1.5 Georgia,serif; text-align:center;
   }
@@ -313,6 +313,7 @@
   .ded .text p + p { margin-top:1lh; }
   .ded .text p:nth-child(3) { margin-top:3lh; }
   .ded a { color:var(--plate-accent); text-decoration:underline; text-underline-offset:3px; }
+  .ded .about { display:inline-block; margin-top:16px; font-size:17px; line-height:44px; }
   #splash .ded .close { position:absolute; top:6px; right:6px; width:44px; height:44px; font-size:30px; line-height:1; }
   @media(max-height:780px) {
     #splash .tag { margin:1.6vh 0 6px; font-size:36px; }
@@ -808,6 +809,7 @@
     <button class="close" type="button" aria-label="Close" autofocus>×</button>
     <button class="speaker" aria-label="Mute" aria-keyshortcuts="M"></button>
     <div class="text"></div>
+    <a class="about" href="about/">About Field Glass</a>
   </dialog>
 </section>
 
