@@ -50,6 +50,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #ticks span{width:24px;display:flex;justify-content:center;white-space:nowrap}
 #ticks .on{color:var(--brass);font-weight:700}
 
+/* the zoom view */
+.zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom::after{content:"";position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#2a1110d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3c677' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/22px no-repeat}
+.zoom:hover::after{background-color:#8d2b20}
+#ten .zoom::after{width:28px;height:28px;right:6px;top:6px;background-size:18px}
+#zoom{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d0f0e;color:var(--cream);overflow:hidden}
+#zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#zoom::backdrop{background:#1d0f0e}
+#stage{position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#stage.drag{cursor:grabbing}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none}
+#tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(2vw,12px);background:var(--ox)}
+#tools p{flex:1 1 300px;margin:0;max-width:none;font:15px/1.4 var(--sans)}
+#zin,#zout{font-size:20px}#zfit{min-width:76px}
+
 /* numbers and chart */
 .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin:0 0 44px}
 .nums dt{font:14.5px/1.35 var(--sans);color:var(--soft)}
@@ -100,6 +115,7 @@ code{font:.9em ui-monospace,Menlo,Consolas,monospace}
 #wipe hr::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--brass);border:3px solid var(--teal)}
 #wipe input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}
 #wipe:focus-within{outline:3px solid var(--brass);outline-offset:3px}
+.ends .btn{margin-inline:8px}
 .ends{display:flex;justify-content:space-between;gap:16px;font:600 15px var(--sans);margin-top:12px}
 .ends span:last-child{color:var(--brass);text-align:end}
 .sec{margin-top:clamp(48px,6vw,80px)}
@@ -147,7 +163,7 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 
 <header class="band ox" id="hero"><div class="in">
 <div class="top"><h1>How I made Field Glass</h1>
-<p>In early October of 2026, I started wondering what to get Dad for Christmas. My first commit went in on October 12. Seventy-three days later, on Christmas Eve, his present was ready. These nine pictures show the same minute of the same battle as the app changed. The first is from day one. Click Next to move forward.</p></div>
+<p>In early October of 2026, I started wondering what to get Dad for Christmas. My first commit went in on October 12. Seventy-three days later, on Christmas Eve, his present was ready. These nine pictures show the same minute of the same battle as the app changed. The first is from day one. Click Next to move forward, or any picture to zoom in.</p></div>
 <div id="build"><figure><img class="shot" id="pic" src="plates/cowpens-1.webp" width="1600" height="1000" alt="Cowpens at 7:31 AM: The first evening, October 12">
 <div id="rail"><input type="range" id="when" min="0" max="8" value="0" step="1" aria-label="Version of the app"><div id="ticks" aria-hidden="true"></div></div></figure>
 <div id="say" aria-live="polite"><p class="when" id="d">October 12 · 1 of 9</p><h2 id="t">The first evening</h2><p id="x">A dark panel in each corner and a map in plain shaded relief. It isn’t much to look at, but the units, their names and the story are all here already.</p>
@@ -232,7 +248,7 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 
 <div class="tabs" id="tabs" role="group" aria-label="Choose a battle"></div>
 <div id="wipe"><img class="a" id="after" src="plates/after-sidi-bou-zid.webp" alt=""><img class="b" id="before" src="plates/before-sidi-bou-zid.webp" alt=""><hr><input type="range" id="cut" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-<div class="ends"><span>Before, December 13</span><span>Now, December 24</span></div>
+<div class="ends"><span>Before, December 13 <button class="btn" id="zbefore">Zoom in</button></span><span><button class="btn" id="zafter">Zoom in</button> Now, December 24</span></div>
 <p class="note" id="cap"></p>
 
 <div class="sec"><h3>One afternoon, by the commit log</h3>
@@ -277,5 +293,7 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 <footer class="band ox"><div class="in" id="end"><div><h2>See it for yourself</h2><p style="margin-top:16px">Pick a war, pick a battle, and let the narrator start. You’ll need a laptop, desktop or tablet.</p><a class="btn" id="open" href="../">Open Field Glass</a></div>
 <div class="note" style="color:#d9ccb2"><p>Sources: the git history, pull requests, design decisions and benchmark notes in <a href="https://github.com/vauseware/field-glass">the Field Glass repository</a>, as of noon on Christmas Eve, December 24, 2026. Token counts come from the assistants’ own usage logs. Dates and times are US Eastern.</p><p>The screenshots come from running each old version again, apart from the ten design studies, which are the repository’s own. Text set in Georgia appears in a close match, Gelasio. “Before” pictures use the build of December 13. “Now” pictures use the build of December 24, so they include work done since the redesign.</p></div></div></footer>
 
+<dialog id="zoom" aria-label="Zoomed picture"><div id="stage"><img id="big" alt="" draggable="false"></div>
+<div id="tools"><p id="zcap" aria-live="polite"></p><button class="btn" id="zprev">Back</button><button class="btn" id="znext">Next</button><button class="btn" id="zout" aria-label="Zoom out">−</button><button class="btn" id="zfit" aria-label="Fit to the window">100%</button><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zclose">Close</button></div></dialog>
 <script type="module" src="story.js"></script>
 </body></html>

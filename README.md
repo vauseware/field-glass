@@ -52,7 +52,7 @@ to the war you were browsing.
 
 **How it was made** in the Credits sidebar opens [the story of the project](story/index.html), told by Dave. A slider shows
 one minute of Cowpens in nine versions of the app. A second slider wipes between the old and new maps of five
-battles. The page also lists the main design decisions and the tokens spent. Its figures stop at December 24, 2026.
+battles. Every picture opens in a zoom view: click or scroll to zoom, drag to move. The page also lists the main design decisions and the tokens spent. Its figures stop at December 24, 2026.
 
 ![How it was made](docs/screenshots/story.jpg)
 

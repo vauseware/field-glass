@@ -1,4 +1,5 @@
-// The story page's moving parts: the slider over nine versions of the app, the before-and-after wipe, and the charts and tables.
+// The story page's moving parts: the slider over nine versions of the app, the before-and-after wipe, the charts and tables,
+// and the zoom view for every picture.
 import { openExternalInNewTab } from '../links.js';
 
 openExternalInNewTab();
@@ -364,3 +365,144 @@ $('adr').innerHTML = [
       `<tr class="${r[5] ? 'key' : ''}"><td>${r[0]}</td><td><a href="${R + r[4]}.md">${r[1]}</a></td><td>${r[2]}</td><td class="${/Repl|Remo/.test(r[3]) ? 'gone' : ''}">${r[3]}</td></tr>`,
   )
   .join('');
+
+// The zoom view. `set` is the pictures Back and Next step through: [plate name, caption, what else to do on the way].
+// The zoom and the place on the map are kept from one picture to the next, so the same spot can be compared.
+const big = $('big'),
+  stage = $('stage'),
+  MAX = 6;
+let set = [],
+  at = 0,
+  z = 1,
+  x = 0,
+  y = 0,
+  hold = null;
+
+const place = () => {
+  // Keep the picture over the stage: it can never be dragged out of sight.
+  x = Math.min(0, Math.max(stage.clientWidth * (1 - z), x));
+  y = Math.min(0, Math.max(stage.clientHeight * (1 - z), y));
+  big.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+  $('zfit').textContent = Math.round(z * 100) + '%';
+  $('zout').disabled = z == 1;
+  $('zin').disabled = z == MAX;
+};
+// Zoom to n, holding still the point (px, py) of the stage. The middle by default.
+const zoomTo = (n, px = stage.clientWidth / 2, py = stage.clientHeight / 2) => {
+  n = Math.min(MAX, Math.max(1, n));
+  x = px - ((px - x) * n) / z;
+  y = py - ((py - y) * n) / z;
+  z = n;
+  place();
+};
+const turn = (i) => {
+  if (!set[i]) return;
+  at = i;
+  const [name, cap, also] = set[i];
+  also?.();
+  // The page's own picture shows at once, and the sharper one takes over when it arrives.
+  big.src = `plates/${name}.webp`;
+  big.alt = $('zcap').textContent = cap;
+  const sharp = new Image();
+  sharp.src = `plates/large/${name}.webp`;
+  sharp.decode().then(
+    () => at == i && set[i]?.[0] == name && (big.src = sharp.src),
+    () => {},
+  );
+  $('zprev').hidden = $('znext').hidden = set.length == 1;
+  $('zprev').disabled = i == 0;
+  $('znext').disabled = i == set.length - 1;
+};
+const openZoom = (pictures, i = 0) => {
+  set = pictures;
+  $('zoom').showModal();
+  z = 1;
+  place();
+  turn(i);
+};
+
+const plate = (img) => img.getAttribute('src').match(/plates\/(.+)\.webp/)[1];
+document.querySelectorAll('figure img').forEach((img) => {
+  const b = document.createElement('button');
+  b.className = 'zoom';
+  b.type = 'button';
+  img.replaceWith(b);
+  b.append(img);
+  // The button takes its name from the picture's alt text.
+  b.title = 'Zoom in';
+  b.onclick = () =>
+    img.id == 'pic'
+      ? openZoom(
+          B.map((v, i) => [`cowpens-${i + 1}`, `${v[1]}: ${v[2]} · ${i + 1} of 9`, () => show(i)]),
+          +$('when').value,
+        )
+      : openZoom([[plate(img), img.closest('figure').querySelector('figcaption')?.textContent || img.alt]]);
+});
+const pair = (i) =>
+  openZoom(
+    ['before', 'after'].map((id) => [plate($(id)), $(id).alt]),
+    i,
+  );
+$('zbefore').onclick = () => pair(0);
+$('zafter').onclick = () => pair(1);
+
+$('zprev').onclick = () => turn(at - 1);
+$('znext').onclick = () => turn(at + 1);
+$('zin').onclick = () => zoomTo(z * 1.5);
+$('zout').onclick = () => zoomTo(z / 1.5);
+$('zfit').onclick = () => zoomTo(1);
+$('zclose').onclick = () => $('zoom').close();
+addEventListener('resize', () => $('zoom').open && place());
+
+stage.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    // A trackpad pinch arrives as a wheel with ctrlKey set and small steps.
+    zoomTo(
+      z * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : e.ctrlKey ? 0.01 : 0.002)),
+      e.clientX - r.left,
+      e.clientY - r.top,
+    );
+  },
+  { passive: false },
+);
+stage.onpointerdown = (e) => {
+  if (e.button || hold) return;
+  stage.setPointerCapture(e.pointerId);
+  hold = { id: e.pointerId, px: e.clientX, py: e.clientY, x, y, moved: false };
+};
+stage.onpointermove = (e) => {
+  if (hold?.id != e.pointerId) return;
+  const dx = e.clientX - hold.px,
+    dy = e.clientY - hold.py;
+  if (!hold.moved && Math.hypot(dx, dy) < 5) return;
+  hold.moved = true;
+  stage.classList.add('drag');
+  x = hold.x + dx;
+  y = hold.y + dy;
+  place();
+};
+stage.onpointerup = stage.onpointercancel = (e) => {
+  if (hold?.id != e.pointerId) return;
+  const click = e.type == 'pointerup' && !hold.moved;
+  hold = null;
+  stage.classList.remove('drag');
+  // A click zooms in on that spot, and a click when zoomed goes back to the whole picture.
+  const r = stage.getBoundingClientRect();
+  if (click) zoomTo(z > 1 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top);
+};
+$('zoom').addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+  if (e.key == '+' || e.key == '=') zoomTo(z * 1.5);
+  else if (e.key == '-') zoomTo(z / 1.5);
+  else if (e.key == '0') zoomTo(1);
+  else if (step) {
+    x += step[0];
+    y += step[1];
+    place();
+  } else return;
+  e.preventDefault();
+});

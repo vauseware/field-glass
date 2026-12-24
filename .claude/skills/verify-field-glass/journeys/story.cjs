@@ -48,6 +48,37 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   ok(cut > 15 && cut < 25 && await p.$eval('#wipe', (w, c) => w.style.getPropertyValue('--x') === c + '%', cut), `a drag moves the wipe to ${cut}%`);
   await p.screenshot({ path:`${dir}/story-wipe.png` });
 
+  // The zoom view: a picture opens, a click zooms, a drag pans, and Next keeps the place.
+  const big = () => p.$eval('#big', i => ({ src:i.src.match(/plates\/(.*)\.webp/)[1], at:i.style.transform, z:+i.style.transform.match(/scale\((.*)\)/)[1] }));
+  const sharp = name => p.waitForFunction(n => document.getElementById('big').src.endsWith(`plates/large/${n}.webp`), { timeout:5000 }, name).then(() => true, () => false);
+  const isOpen = () => p.$eval('#zoom', d => d.open);
+  await p.$eval('#when', w => { w.value = 0; w.oninput({ target:w }); });
+  await p.click('#pic');
+  ok(await isOpen() && await sharp('cowpens-1') && (await big()).z === 1, 'a click on the picture opens it whole, in the sharper copy');
+  await p.mouse.click(700, 300);
+  const zoomed = await big();
+  ok(zoomed.z === 2.5, 'a click zooms in');
+  await p.screenshot({ path:`${dir}/story-zoom.png` });
+  await p.mouse.move(700, 300); await p.mouse.down(); await p.mouse.move(600, 250, { steps:5 }); await p.mouse.up();
+  const moved = await big();
+  ok(moved.z === 2.5 && moved.at !== zoomed.at, 'a drag moves it and keeps the zoom');
+  await p.click('#znext');
+  ok(await sharp('cowpens-2') && (await big()).at === moved.at && await shown() === 'cowpens-2', 'Next keeps the place and moves the page along');
+  await p.mouse.move(700, 300); await p.mouse.wheel({ deltaY:-300 });
+  await p.waitForFunction(() => +document.getElementById('big').style.transform.match(/scale\((.*)\)/)[1] > 2.5, { timeout:3000 }).then(() => ok(true, 'the wheel zooms further'), () => ok(false, 'the wheel zooms further'));
+  await p.keyboard.press('0');
+  ok((await big()).z === 1, '0 fits it to the window');
+  await p.keyboard.press('Escape');
+  ok(!await isOpen(), 'Escape closes it');
+  await p.click('#zafter');
+  ok(await sharp('after-somme') && await p.$eval('#znext', b => b.disabled), 'the new map of the chosen battle opens from the wipe');
+  await p.click('#zprev');
+  ok(await sharp('before-somme'), 'Back shows the old map');
+  await p.click('#zclose');
+  const plates = await p.$$eval('button.zoom img', a => a.map(i => i.getAttribute('src').replace('plates/', '')));
+  const lost = await p.evaluate(a => Promise.all(a.map(n => fetch('plates/large/' + n, { method:'HEAD' }).then(r => r.ok ? '' : n))).then(r => r.filter(Boolean)), plates);
+  ok(plates.length === 20 && !lost.length, `${plates.length} pictures have a zoom button and a sharper copy ${lost}`);
+
   const bad = await p.$$eval('img', a => { a.forEach(i => { i.loading = 'eager'; }); return Promise.all(a.map(i => i.decode().then(() => 0, () => i.src))).then(r => r.filter(Boolean)); });
   ok(!bad.length, `every picture loads ${bad}`);
   ok(await p.$$eval('#adr tr', r => r.length) === 14, 'fourteen decisions are listed');
