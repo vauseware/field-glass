@@ -1,11 +1,13 @@
 # Start screen
 
-The start screen shows one war at a time. A bar along the foot rules the years 1770 to 1950, labelled at 1800, 1850 and 1900, with a span and a button per war giving its name, years and battle count. Each war has its own card and map behind it, drawn by its `draw` backdrop in `WARS` (`splash.js`) from a battle of that war picked at random. The card lists one row a battle with its running time; a list too long for the card scrolls inside it, with faded edges where more rows lie. A war with no battles reads "in preparation" on its button and shows an "in preparation" card with buttons to the wars that have battles. Choosing a battle opens it and starts it playing. A hash that names no battle or war opens the Revolution.
+The start screen shows one war at a time. A bar along the foot rules the years 1770 to 1950, labelled at 1800, 1850 and 1900, with a span and a button per war giving its name, years and battle count. Each war has its own card and map behind it, drawn by `preparePlate` in `splash.js` from a battle of that war picked at random. The card lists one row a battle with its running time; a list too long for the card scrolls inside it, with faded edges where more rows lie. A war with no battles reads "in preparation" on its button and shows an "in preparation" card with buttons to the wars that have battles. Choosing a battle opens it and starts it playing. A hash that names no battle or war opens the Revolution.
 
 ## Sub-features
 
 - `loading.cjs` holds the script, terrain and battle list requests. Each time, `#loading` covers the controls until the list or map appears.
 
+- The subtitle stays above the war list. The map loops an 18-second excerpt with no narration or battle sound. Pause stops the map. Reduced motion starts it paused.
+- About describes the atlas. All battles returns to the selected war.
 - `ss-default` opens the American Revolution from a bare URL.
 - `ss-war` switches card, backdrop and URL hash when a timeline button is chosen, without adding history entries.
 - `ss-empty` shows the in-preparation card for a war with no battles, with buttons to the other wars.
@@ -20,6 +22,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 
 - Open the site with no hash.
 - Click the speaker or press M to mute or resume the march.
+- Click the round button beside the map caption to pause or play. Open About beside Field Glass and return with All battles.
 - Click Credits, choose a section and expand a recording group or a battle.
 - Open a war link: `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1`, `#ww2`.
 - Press All battles (`#home`, the house at the left of the bar) in a battle.
@@ -33,6 +36,7 @@ Preconditions:
 - Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/title-controls.cjs` for mute, reload, Credits and return. The journey reads the march's volume and paused state from `fg.startMusic()`.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/start-screen.cjs`. Every line is `PASS`, and `<dir>/start-screen-1-bare.png` through `-5-all-battles.png` show each step.
+- **Preview and About.** The same journey checks motion at Saratoga, pause, resume, reduced motion on the Second World War map and a round trip through About. Inspect the preview, paused, still, about and return shots.
 - **Default war.** Load the bare URL. `#splash` is visible with class `war-revolution`, `.tl-war[data-war="revolution"]` has `aria-pressed="true"`, and the `.row` count equals the Revolution battles in `battles/index.json`.
 - **Switch war.** Click `.tl-war[data-war="ww2"]`. The hash is `#ww2`, `#splash` has class `war-ww2`, `.tag` names the Second World War, and `history.length` is unchanged.
 - **Empty war.** Every war in `WARS` has battles today, so no timeline button reaches the in-preparation card. When a war with no battles is added, click its `.tl-war`: `.empty` is present with `.go button[data-war]` links and there are no `.row`s.

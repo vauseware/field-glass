@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fieldFire, dischargesAt, navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
   captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
-import { WARS } from '../splash.js';
+import { WARS, previewSpan } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor, warOf } from '../themes.js';
 import { shipKit } from '../themes/ship-cards.js';
@@ -1120,6 +1120,10 @@ for (const entry of index) {
   const battle = normalizeBattle(structuredClone(raw));
   const terrain = existsSync(`${dir}/terrain.json`) ? JSON.parse(readFileSync(`${dir}/terrain.json`, 'utf8')) : null;
   const problems = validate(battle, terrain);
+  const preview = previewSpan(battle);
+  assert.ok(battle.startT <= preview.start && preview.start < preview.end && preview.end <= battle.endT,
+    id + ' previews an interval inside the battle');
+  assert.ok(preview.score > 0, id + ' has unit movement in the preview');
   if (!terrain) problems.push('no terrain.json (run tools/fetch_terrain.py)');
   problems.push(...checkNarration(dir, raw, entry.war));
   if (raw.events.some(e => e.cues?.length)) problems.push(...auditBattle(id, entry.war, syncLibrary(ERAS[entry.war])).finds.map(f => `sync: ${f}`)); // each action within narration.json audit.maxSync of its words, each take in the library (ADR-0038)

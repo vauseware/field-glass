@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Field Glass</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  body { margin:0; color:#392a1d; background:#f5efdf; font:clamp(19px,1.55vw,23px)/1.55 Georgia,serif; }
+  nav { display:flex; justify-content:space-between; background:#45201e; padding:8px 4vw; }
+  a { color:#ffd37a; text-decoration:none; font-size:18px; display:flex; align-items:center; min-height:44px; }
+  a:hover, a:focus-visible { text-decoration:underline; text-underline-offset:5px; }
+  main { width:min(86%, 680px); margin:clamp(36px,7vh,90px) auto; }
+  header { text-align:center; padding-bottom:1.2em; border-bottom:4px double #97774b; }
+  img { display:block; margin:auto; }
+  h1 { font:normal clamp(40px,5.2vw,76px)/1.12 Georgia,serif; letter-spacing:-.045em; margin:.25em 0 .12em; }
+  header p { margin:0; font-style:italic; color:#79442e; }
+  article { border-bottom:1px solid #97774b; padding:.4em 0; }
+</style>
+</head>
+<body>
+<nav><a id="back" href="../">← All battles</a><a id="credits" href="../credits/">Credits</a></nav>
+<main>
+  <header>
+    <img src="../favicon.svg" width="54" height="54" alt="">
+    <h1>About Field Glass</h1>
+    <p>An interactive atlas of military history.</p>
+  </header>
+  <article>
+    <p>Field Glass replays historical battles on maps of the ground where they were fought. As the narrator tells the story, you can follow the movements of individual units across the battlefield.</p>
+    <p>Choose a war on the timeline, then select a battle. Pause to study the terrain, zoom in on a position, or go back to see how a maneuver unfolded.</p>
+    <p>Each replay follows the historical record. You can find the sources for each battle in Credits.</p>
+  </article>
+</main>
+<script>
+  const war = new URLSearchParams(location.search).get('war');
+  if (war) {
+    document.querySelector('#back').hash = encodeURIComponent(war);
+    document.querySelector('#credits').search = new URLSearchParams({ war });
+  }
+</script>
+</body>
+</html>

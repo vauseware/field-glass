@@ -230,9 +230,9 @@
   #keys-list { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; margin: 0 0 6px; }
   #keys-list dt { text-align: right; } #keys-list dd { margin: 0; }
   #keys-list kbd { display: inline-block; min-width: 2.2em; padding: 2px 8px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; text-align: center; font: 700 17px/1.3 var(--text); }
-  /* The library previews one dated chapter from a battle in each war. */
+  /* The start screen plays an excerpt on the map of the selected war. */
   #splash {
-    --book:clamp(445px,39vw,630px); --inset:clamp(28px,3vw,54px);
+    --book:clamp(490px,39vw,630px); --inset:clamp(28px,3vw,54px);
     --tl:104px; --faint:color-mix(in srgb,var(--plate-accent) 30%,transparent);
     position:fixed; inset:0; z-index:10; color:#fff7e7; background:var(--plate-paper);
     font:18px/1.4 Georgia,serif;
@@ -242,11 +242,18 @@
     padding:0; min-height:44px;
   }
   #splash :focus-visible { outline-color:var(--plate-accent); outline-offset:-3px; }
-  #plan { position:absolute; top:0; left:var(--book); width:calc(100% - var(--book)); height:calc(100% - var(--tl) - 46px); }
-  #splash .plate-name {
-    position:absolute; left:var(--book); right:0; bottom:calc(var(--tl) + 13px);
-    text-align:center; font:italic 19px Georgia,serif; color:var(--plate-ink); white-space:pre;
+  #plan { position:absolute; top:0; left:var(--book); width:calc(100% - var(--book)); height:calc(100% - var(--tl) - 64px); }
+  #splash .preview {
+    position:absolute; left:var(--book); right:0; bottom:var(--tl); height:64px; color:var(--plate-ink);
+    display:flex; align-items:center; justify-content:center; gap:12px; padding-inline:12px;
   }
+  #splash .preview p { margin:0; font:italic 19px/1.2 Georgia,serif; font-variant-numeric:tabular-nums; text-align:center; }
+  #splash .preview small:not([hidden]) { display:block; font:16px/1.4 Georgia,serif; }
+  #splash #preview-toggle { width:44px; flex:none; border:1px solid var(--plate-ink); border-radius:50%; }
+  #preview-toggle svg { display:block; margin:auto; fill:currentColor; }
+  #preview-toggle:hover { background:color-mix(in srgb,currentColor 9%,transparent); }
+  #preview-toggle[aria-label="Pause preview"] .play, #preview-toggle[aria-label="Play preview"] .pause { display:none; }
+  #splash .subtitle { margin:3px 0 0; font:italic clamp(18px,1.45vw,22px)/1.35 Georgia,serif; }
   #splash .wrap {
     position:absolute; inset:0 auto var(--tl) 0; width:var(--book);
     background:var(--plate-rail);
@@ -255,25 +262,27 @@
     display:flex; flex-direction:column;
   }
   #splash .card { flex:1; min-height:0; display:flex; flex-direction:column; }
-  #splash .label { display:flex; align-items:center; gap:clamp(10px,1.1vw,20px); margin-right:-10px; white-space:nowrap; }
+  #splash .label { display:flex; flex-wrap:wrap; align-items:center; gap:0 clamp(9px,calc(3vw - 28px),20px); margin-right:-24px; white-space:nowrap; }
   #splash .label img { width:38px; }
   #splash h1, #splash .years {
-    margin:0 auto 0 0; font:600 15px Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em;
+    margin:0 auto 0 0; font:600 16px Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em;
   }
+  #splash h1 { letter-spacing:.12em; }
   #splash .label :is(button,a) {
-    display:grid; place-items:center; min-height:44px; color:var(--plate-accent);
+    flex:none; display:grid; place-items:center; min-width:44px; min-height:44px; color:var(--plate-accent);
     background:var(--plate-rail); font:16px Georgia,serif; text-decoration:none;
   }
   #splash .label :is(button,a):hover { text-decoration:underline; text-underline-offset:5px; }
   #splash .speaker:hover { background:var(--faint); border-radius:50%; }
   #splash .ded .speaker { position:absolute; top:6px; left:6px; color:var(--plate-accent); }
   #splash .ded .speaker.play { display:flex; gap:6px; width:auto; padding:0 10px; font:16px Georgia,serif; border-radius:6px; }
-  #splash .tag { margin:4vh 0 10px; font:clamp(36px,3.25vw,56px)/1.1 Georgia,serif; letter-spacing:-.04em; }
-  #splash .years { letter-spacing:.13em; color:var(--plate-accent); font-size:14px; margin-bottom:2.7vh; }
+  #splash .tag { margin:2.6vh 0 10px; font:clamp(36px,3.25vw,56px)/1.1 Georgia,serif; letter-spacing:-.04em; }
+  #splash .years { letter-spacing:.13em; color:var(--plate-accent); margin-bottom:2.7vh; }
   #splash .list {
-    min-height:0; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid var(--faint);
+    min-height:0; padding-bottom:2px; overflow-y:auto; overscroll-behavior:contain; border-top:1px solid var(--faint);
     scrollbar-width:thin; scrollbar-color:var(--faint) transparent;
   }
+  #splash .list.more { mask-image:linear-gradient(black calc(100% - 18px),transparent); }
   #splash .list .row {
     width:100%; min-height:clamp(44px,5.1vh,72px); display:flex; text-align:left;
     align-items:center; gap:12px; padding:8px 6px; border-bottom:1px solid var(--faint);
@@ -283,19 +292,19 @@
     background:color-mix(in srgb,var(--plate-accent) 12%,transparent); color:var(--plate-accent);
   }
   #splash .row i { flex:1; }
-  #splash .rt { white-space:nowrap; font:600 15px Arial,sans-serif; color:var(--plate-accent); }
+  #splash .rt { white-space:nowrap; font:600 16px Arial,sans-serif; color:var(--plate-accent); }
   #splash .foot { margin:auto 0 0; padding-top:2vh; color:#fff7e7cb; font:italic 17px/1.4 Georgia,serif; }
   #splash .timeline {
     position:absolute; inset:auto 0 0; height:var(--tl); padding:0 2vw; background:var(--plate-rail); border-top:1px solid var(--faint);
   }
-  #splash .tl-axis { position:relative; display:grid; grid-template-columns:repeat(5,1fr); height:100%; padding-bottom:30px; }
-  #splash .tl-rule { position:absolute; inset:auto 0 14px; height:10px; border-top:1px solid currentColor;
+  #splash .tl-axis { position:relative; display:grid; grid-template-columns:repeat(5,1fr); height:100%; padding-bottom:34px; }
+  #splash .tl-rule { position:absolute; inset:auto 0 19px; height:10px; border-top:1px solid currentColor;
     background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px calc(100% / 18)); opacity:.45; }
-  #splash .tl-yr { position:absolute; bottom:0; transform:translateX(-50%); font:12px Arial,sans-serif; color:var(--plate-accent); }
-  #splash .tl-span { position:absolute; bottom:14px; height:12px; min-width:6px; background:var(--plate-accent); }
+  #splash .tl-yr { position:absolute; bottom:0; transform:translateX(-50%); font:16px Arial,sans-serif; color:var(--plate-accent); }
+  #splash .tl-span { position:absolute; bottom:19px; height:12px; min-width:6px; background:var(--plate-accent); }
   #splash .tl-war { display:grid; place-content:center; gap:4px; color:#fff7e7de; }
   #splash .tl-war b { font:clamp(17px,1.46vw,25px)/1.15 Georgia,serif; }
-  #splash .tl-war small { font:14px Arial,sans-serif; }
+  #splash .tl-war small { font:16px Arial,sans-serif; }
   #splash .tl-war:hover, #splash .tl-war[aria-pressed="true"] { color:var(--plate-accent); }
   #splash .tl-war[aria-pressed="true"] { box-shadow:inset 0 3px var(--plate-accent); background:linear-gradient(var(--faint),transparent); }
   #splash .ded {
@@ -313,7 +322,7 @@
   .ded a { color:var(--plate-accent); text-decoration:underline; text-underline-offset:3px; }
   #splash .ded .close { position:absolute; top:6px; right:6px; width:44px; height:44px; font-size:30px; line-height:1; }
   @media(max-height:780px) {
-    #splash .tag { margin:2.6vh 0 6px; font-size:36px; }
+    #splash .tag { margin:1.6vh 0 6px; font-size:36px; }
     #splash .list .row { min-height:44px; padding-block:8px; }
     #splash .foot { font-size:16px; }
   }
@@ -784,14 +793,23 @@
 </div>
 <section id="splash" hidden>
   <canvas id="plan" aria-hidden="true"></canvas>
-  <div class="plate-name"></div>
+  <div class="preview">
+    <button id="preview-toggle" aria-label="Pause preview" hidden>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path class="pause" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="play" d="M4 1l13 8-13 8z"/>
+      </svg>
+    </button>
+    <p><span class="plate-name"></span><small hidden>From the narrated replay</small></p>
+  </div>
   <div class="wrap">
     <header class="label">
       <img src="favicon.svg" alt=""><h1>Field Glass</h1>
+      <a id="about-link" href="about/">About</a>
       <button id="ded-open" type="button" aria-haspopup="dialog">Dedication</button>
       <a id="credits-link" href="credits/">Credits</a>
       <button class="speaker" aria-label="Mute" aria-keyshortcuts="M"></button>
     </header>
+    <p class="subtitle">An interactive atlas of military history.</p>
     <div class="card"></div>
   </div>
   <nav class="timeline" aria-label="Wars"><div class="tl-axis"></div></nav>

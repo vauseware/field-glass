@@ -3,7 +3,7 @@
 set -e
 rm -rf dist; mkdir -p dist/battles
 cp index.html app.js links.js reports.js updates.js sim.js splash.js themes.js sound.js favicon.svg apple-touch-icon.png dist/
-cp -R themes sounds music credits dist/; cp music.js dist/
+cp -R themes sounds music credits about dist/; cp music.js dist/
 cp battles/index.json dist/battles/
 for d in battles/*/; do id=$(basename "$d"); mkdir dist/battles/$id; cp $d/battle.json $d/terrain.json dist/battles/$id/; if [ -d $d/audio ]; then cp -R $d/audio dist/battles/$id/; fi; done
 node tools/version.mjs

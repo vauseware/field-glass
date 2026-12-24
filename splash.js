@@ -17,28 +17,47 @@ export const WARS = [
 
 const load = id => Promise.all([fetch(`battles/${id}/battle.json`).then(r => r.json()), fetch(`battles/${id}/terrain.json`).then(r => r.json())])
   .then(([raw, T]) => ({ b: normalizeBattle(raw), T }));
-// The chapter with the most units in action on the weaker side: a moment when one side has broken reads as a one-sided plan.
-// Guns and ships do not count toward the choice of chapter.
-const GUNS = new Set(['artillery', 'ship']);
-const busiest = b => {
-  const busy = ev => Math.min(...Object.keys(b.sides).map(sd => b.units.filter(u => { const p = unitAt(u, ev.t); return u.side === sd && p && !GUNS.has(u.type) && ['firing', 'charge', 'skirmish'].includes(p.state); }).length));
-  return b.events.reduce((best, e) => (e.at && busy(e) > busy(best) ? e : best), b.events.find(e => e.at) ?? b.events[0]);
-};
+// Favor chapters with both sides engaged and enough movement to see at full-map scale.
+// Keep the excerpt inside the chapter, even when the next one is days away.
+export function previewSpan(b) {
+  let best = null;
+  for (const [i, ev] of b.events.entries()) {
+    const start = ev.t, end = Math.min(b.events[i + 1]?.t ?? b.endT, start + 3600, b.endT);
+    if (!ev.at || end <= start) continue;
+    const engaged = new Set();
+    let travel = 0;
+    for (const u of b.units) {
+      const p = unitAt(u, start), q = unitAt(u, end);
+      if (!p || !q) continue;
+      if (p.fire || p.state === 'charge') engaged.add(u.side);
+      travel += Math.min(.15, Math.hypot(p.x - q.x, p.y - q.y) / b.extent);
+    }
+    const score = travel * (engaged.size > 1 ? 2 : 1);
+    if (!best || score > best.score) best = { start, end, score };
+  }
+  return best ?? { start: b.startT, end: b.endT };
+}
 
-// The opening plate is a real chapter on the same sheet as the replay.
-// Paint it once, including timed features and the visible sides at that moment.
-async function drawPlate(g, width, height, war, id, dpr) {
+const DURATION = 18;
+
+// Bake the terrain once. Only the selected war draws frames.
+async function preparePlate(war, id, dpr) {
   const { b, T } = await load(id);
-  const skin = sheetFor(war), t = busiest(b).t;
+  const skin = sheetFor(war), { start, end } = previewSpan(b);
   skin.overprint(b);
-  for (const u of b.units) u.pose = unitAt(u, t);
   const sheet = skin.build(b, T, dpr);
-  const safe = { l:0, t:0, r:width, b:height };
-  const z = skin.fit(b, safe, width, height).zoom;
-  const sx = x => width/2 + x*z, sy = y => height/2 - y*z, half = b.extent/2;
-  skin.plot(g, { B:b, sheet, t, W:width, H:height, safe, sx, sy, z },
-    { l:sx(-half), r:sx(half), t:sy(half), b:sy(-half) }, null, null, 0);
-  return b.name + '   ·   ' + fmtTime(t);
+  return (cv, seconds) => {
+    const g = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const t = start + (end - start) * seconds / DURATION;
+    for (const u of b.units) u.pose = unitAt(u, t);
+    const safe = { l:0, t:0, r:W, b:H };
+    const z = skin.fit(b, safe, W, H).zoom;
+    const sx = x => W/2 + x*z, sy = y => H/2 - y*z, half = b.extent/2;
+    skin.plot(g, { B:b, sheet, t, W, H, safe, sx, sy, z, clock:seconds },
+      { l:sx(-half), r:sx(half), t:sy(half), b:sy(-half) }, null, null, 0);
+    return b.name + '  ·  ' + fmtTime(t);
+  };
 }
 
 // ---------- the screen ----------
@@ -52,7 +71,7 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
   const el = document.querySelector('#splash'), cv = el.querySelector('#plan'), card = el.querySelector('.card'), axis = el.querySelector('.tl-axis');
   const battles = w => list.filter(e => e.war === w.war), plan = new URLSearchParams(location.search).get('plan');
   const pick = new Map(WARS.map(w => { const bs = battles(w); return [w, (bs.find(e => e.id === plan) ?? bs[Math.floor(Math.random() * bs.length)])?.id]; })); // ?plan=<id> for screenshots
-  const drawn = new Map(); // one plate per war, replaced when the window changes size
+  const drawn = new Map(); // One sheet per war at the current pixel ratio.
   const label = el.querySelector('.plate-name');
   const count = w => { const n = battles(w).length; return n ? `${n} battle${n > 1 ? 's' : ''}` : 'in preparation'; };
   const pc = y => ((y - Y0) / (Y1 - Y0)) * 100;
@@ -60,28 +79,56 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
     + WARS.map(w => `<span class="tl-span" style="left:${pc(w.from)}%;width:${pc(w.to) - pc(w.from)}%"></span>`).join('')
     + WARS.map(w => `<button class="tl-war" data-war="${w.id}"><b>${w.name}</b><small>${w.years}, ${count(w)}</small></button>`).join('');
 
+  const toggle = el.querySelector('#preview-toggle'), caption = el.querySelector('.preview small');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches, paint, elapsed = 0, last = 0, frame;
+  function draw() {
+    const name = paint(cv, elapsed);
+    if (label.textContent !== name) label.textContent = name;
+  }
+  function animate(now) {
+    if (el.hidden || paused || !paint) return;
+    frame = requestAnimationFrame(animate);
+    if (document.hidden || el.querySelector('#dedication').open) { last = 0; return; }
+    if (!last) last = now;
+    if (now - last < 1000 / 24) return;
+    elapsed = (elapsed + Math.min(now - last, 200) / 1000) % DURATION;
+    last = now;
+    draw();
+  }
+  function playback() {
+    cancelAnimationFrame(frame);
+    toggle.ariaLabel = paused ? 'Play preview' : 'Pause preview';
+    last = 0;
+    if (!paused && paint) frame = requestAnimationFrame(animate);
+  }
+  toggle.onclick = () => { paused = !paused; playback(); };
+  reduced.onchange = () => { paused = reduced.matches; playback(); };
+
   async function backdrop() {
     const w = WARS.find(x => x.id === war);
     const W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1);
     const key = `${war} ${W}x${H}@${r}`;
-    if (!W || !H || cv.dataset.key === key) return;
+    if (!W || !H || cv.dataset.key === key || el.hidden) return;
+    cancelAnimationFrame(frame);
+    paint = null;
+    toggle.hidden = caption.hidden = true;
     cv.dataset.key = key; cv.width = Math.round(W*r); cv.height = Math.round(H*r);
     label.textContent = '';
-    if (drawn.get(w)?.key !== key) {
-      const canvas = document.createElement('canvas');
-      canvas.width = cv.width; canvas.height = cv.height;
-      const g = canvas.getContext('2d'); g.scale(r,r);
-      drawn.set(w, { key, canvas, name:drawPlate(g, W, H, war, pick.get(w) ?? w.sample, r) });
+    if (drawn.get(w)?.dpr !== r) {
+      drawn.set(w, { dpr:r, ready:preparePlate(war, pick.get(w) ?? w.sample, r) });
     }
     const plate = drawn.get(w);
     try {
-      const name = await plate.name;
+      const ready = await plate.ready;
       if (cv.dataset.key !== key || el.hidden) return;
-      cv.getContext('2d').drawImage(plate.canvas, 0, 0);
-      label.textContent = name;
+      paint = ready;
+      draw();
+      toggle.hidden = caption.hidden = false;
+      playback();
     } catch (err) {
       console.warn('Map preview unavailable', err);
-      drawn.delete(w);
+      if (drawn.get(w) === plate) drawn.delete(w);
     }
   }
   function render() {
@@ -89,6 +136,7 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
     el.className = `war-${war}`;
     const a = sheetPalette(war);
     for (const k of ['rail','paper','accent','ink']) document.body.style.setProperty('--plate-'+k, a[k]);
+    el.querySelector('#about-link').href = `about/?war=${war}`;
     el.querySelector('#credits-link').href = `credits/?war=${war}`;
     card.innerHTML = `<p class="tag">${w.name}</p><p class="years">${w.years} &nbsp; · &nbsp; ${count(w)}</p>` + (bs.length
       ? `<nav class="list" aria-label="Battles">${bs.map(b => `<button class="row" data-id="${b.id}"><span>${b.name}</span><i></i><span class="rt">${b.runtime ? fmt(b.runtime) : ''}</span></button>`).join('')}</nav><p class="foot">${FOOT}</p>`
@@ -101,13 +149,19 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
     const l = card.querySelector('.list');
     if (!l) return;
     const more = l.scrollHeight > l.scrollTop + l.clientHeight + 2;
+    l.classList.toggle('more', more);
     card.querySelector('.foot').textContent = more ? 'Scroll for more battles ↓' : FOOT;
   }
   card.addEventListener('scroll', showMore, true);
   el.onclick = e => {
     const b = e.target.closest('button');
-    if (b?.dataset.war) { war = b.dataset.war; history.replaceState(null, '', `#${war}`); render(); }
-    else if (b?.dataset.id) { drawn.clear(); open(b.dataset.id); }
+    if (b?.dataset.war) {
+      if (war !== b.dataset.war) elapsed = 0;
+      war = b.dataset.war;
+      history.replaceState(null, '', `#${war}`);
+      render();
+    }
+    else if (b?.dataset.id) { cancelAnimationFrame(frame); paint = null; drawn.clear(); open(b.dataset.id); }
   };
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!el.hidden) { backdrop(); showMore(); } }, 150); });
   el.hidden = false;
