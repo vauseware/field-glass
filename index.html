@@ -210,11 +210,13 @@
   #tick-tip { bottom: 64px; z-index: 1; padding: 4px 14px 5px; white-space: nowrap; transform: translateX(calc(var(--f, 0.5) * -100%)); pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,0.4); font: 19px/1.2 var(--fell); }
   #tick-tip small { margin-left: 12px; font: 16px/1.2 var(--read, var(--text)); color: var(--muted); }
   #tick-tip::after { content: ""; position: absolute; top: 100%; left: calc(var(--f, 0.5) * 100%); width: 1.5px; height: 12px; margin-left: -0.75px; background: var(--muted); }
-  /* Phones are out of scope (ADR-0012): a phone visitor is told once, over the start screen or a battle. */
-  #phone { left: 12px; right: 12px; top: 12px; z-index: 11; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 18px; font-size: 18px; }
-  #phone[hidden] { display: none; }
-  #phone p { margin: 0; }
-  body.opening #phone { filter: none; pointer-events: auto; }
+  #phone { width:440px; padding:32px 26px; text-align:center; background:#f5efdf; color:#392a1d;
+    font:19px/1.5 Georgia,serif; border:4px double #97774b; box-shadow:0 8px 24px #29160933; }
+  #phone::backdrop { background:radial-gradient(ellipse at center,#f3e7cb,#dcc79a); }
+  #phone h1 { font:normal 38px/1.15 Georgia,serif; margin:8px 0 18px; letter-spacing:-.04em; }
+  #phone button { background:#45201e; color:#ffd37a; font:18px Georgia,serif; padding:12px 24px; }
+  #phone [role=status]:not(:empty) { margin-top:14px; }
+  #phone input { width:100%; margin-top:10px; font:16px Georgia,serif; padding:10px; }
   dialog { background: var(--paper-solid); color: var(--ink); border: 1px solid var(--rule); box-shadow: var(--frame); max-width: min(640px, calc(100vw - 42px)); max-height: calc(100vh - 42px); padding: 20px 26px; }
   dialog::backdrop { background: rgba(30,18,8,0.55); }
   dialog h2 { margin: 0 36px 12px 0; font: 400 26px var(--sc); border-bottom: 1px solid rgba(107,74,42,0.5); }
@@ -784,6 +786,14 @@
   <div role="status"></div>
   <button type="button">Cancel</button>
 </dialog>
+<dialog id="phone" aria-labelledby="phone-title" aria-describedby="phone-message">
+  <img src="favicon.svg" width="48" height="48" alt="">
+  <h1 id="phone-title">Field Glass</h1>
+  <p id="phone-message">The maps need more room. Please open this link on a desktop, laptop or tablet, or widen this window.</p>
+  <button id="copy-link" type="button">Copy link</button>
+  <div role="status"></div>
+  <input hidden readonly aria-label="Link to copy">
+</dialog>
 <div id="loading" role="status">
   <div><strong>Field Glass</strong><p>Loading…</p><button id="report-error" data-report hidden>Report a problem</button></div>
 </div>
@@ -908,11 +918,6 @@
   </header>
   <ul></ul>
   <a href="credits/#releases" target="_blank" rel="noopener">Last 10 releases ↗</a>
-</aside>
-
-<aside id="phone" class="panel" aria-label="Made for a desktop" hidden>
-  <p>Field Glass is made for a desktop or laptop. Open it there for the full view and sound.</p>
-  <button id="phone-ok">Continue anyway</button>
 </aside>
 
 <dialog id="legend-dlg">
