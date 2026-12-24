@@ -214,6 +214,7 @@
     font:19px/1.5 Georgia,serif; border:4px double #97774b; box-shadow:0 8px 24px #29160933; }
   #phone::backdrop { background:radial-gradient(ellipse at center,#f3e7cb,#dcc79a); }
   #phone h1 { font:normal 38px/1.15 Georgia,serif; margin:8px 0 18px; letter-spacing:-.04em; }
+  #phone .link-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
   #phone button { background:#45201e; color:#ffd37a; font:18px Georgia,serif; padding:12px 24px; }
   #phone [role=status]:not(:empty) { margin-top:14px; }
   #phone input { width:100%; margin-top:10px; font:16px Georgia,serif; padding:10px; }
@@ -790,7 +791,10 @@
   <img src="favicon.svg" width="48" height="48" alt="">
   <h1 id="phone-title">Field Glass</h1>
   <p id="phone-message">The maps need more room. Please open this link on a desktop, laptop or tablet, or make this window larger.</p>
-  <button id="copy-link" type="button">Copy link</button>
+  <div class="link-actions">
+    <button id="share-link" type="button" hidden>Share</button>
+    <button id="copy-link" type="button">Copy link</button>
+  </div>
   <div role="status"></div>
   <input hidden readonly aria-label="Link to copy">
 </dialog>

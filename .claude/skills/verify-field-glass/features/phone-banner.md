@@ -5,6 +5,7 @@ The atlas waits for a window wider than 640 pixels. A notice offers the link to 
 ## Sub-features
 
 - The modal notice blocks the start screen and battle links, including screenshot links. Escape leaves it open.
+- **Share** opens the system share menu where available. Canceling leaves the notice open.
 - **Copy link** copies the full URL. A selected field offers manual copying if the browser blocks the clipboard.
 - Giving the window enough room dismisses the notice and lets the atlas start.
 

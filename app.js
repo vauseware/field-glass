@@ -15,25 +15,36 @@ const tooSmall = matchMedia('(max-width: 640px), (pointer: coarse) and (max-heig
 const notice = $('#phone');
 notice.oncancel = e => e.preventDefault();
 notice.onkeydown = e => e.stopPropagation();
+const noticeStatus = notice.querySelector('[role=status]'), copyField = notice.querySelector('input');
+const shareLink = $('#share-link');
+shareLink.hidden = typeof navigator.share !== 'function';
+shareLink.onclick = async () => {
+  noticeStatus.textContent = '';
+  copyField.hidden = true;
+  try {
+    await navigator.share({ title: 'Field Glass', url: location.href });
+  } catch (error) {
+    if (error.name !== 'AbortError') noticeStatus.textContent = 'Sharing failed. Use Copy link instead.';
+  }
+};
 $('#copy-link').onclick = async () => {
-  const status = notice.querySelector('[role=status]'), field = notice.querySelector('input');
   const url = location.href;
   try {
     await navigator.clipboard.writeText(url);
-    field.hidden = true;
-    status.textContent = 'Link copied.';
+    copyField.hidden = true;
+    noticeStatus.textContent = 'Link copied.';
   } catch {
-    status.textContent = 'Select and copy the link below.';
-    field.value = url;
-    field.hidden = false;
-    field.focus();
-    field.select();
+    noticeStatus.textContent = 'Select and copy the link below.';
+    copyField.value = url;
+    copyField.hidden = false;
+    copyField.focus();
+    copyField.select();
   }
 };
 function fitNotice() {
   if (tooSmall.matches) {
-    notice.querySelector('[role=status]').textContent = '';
-    notice.querySelector('input').hidden = true;
+    noticeStatus.textContent = '';
+    copyField.hidden = true;
     notice.showModal();
   } else {
     notice.close();

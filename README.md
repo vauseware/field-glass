@@ -26,6 +26,7 @@ all five maps, illustrations from the unit cards and the British advance at Cowp
 
 The atlas waits if the window is 640 pixels wide or less. On touch-first devices it also waits
 if the window is 500 pixels tall or less, so the notice stays up when you turn a phone sideways.
+On supported devices, **Share** opens the system share menu with the full link.
 **Copy link** copies the full address so you can open the same page on a desktop, laptop or tablet.
 If the browser blocks copying,
 the notice shows the link for you to copy. The atlas opens when the window has enough room.
