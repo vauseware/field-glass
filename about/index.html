@@ -8,9 +8,9 @@
 <style>
   body { margin:0; color:#392a1d; background:#f5efdf; font:clamp(19px,1.55vw,23px)/1.55 Georgia,serif; }
   nav { display:flex; justify-content:space-between; background:#45201e; padding:8px 4vw; }
-  a { color:#ffd37a; text-decoration:none; font-size:18px; display:flex; align-items:center; min-height:44px; }
+  nav a { color:#ffd37a; text-decoration:none; font-size:18px; display:flex; align-items:center; min-height:44px; }
   a:hover, a:focus-visible { text-decoration:underline; text-underline-offset:5px; }
-  main { width:min(86%, 680px); margin:clamp(36px,7vh,90px) auto; }
+  main { width:min(94%, 1080px); margin:clamp(36px,7vh,90px) auto; }
   header { text-align:center; padding-bottom:1.2em; border-bottom:4px double #97774b; }
   img { display:block; margin:auto; }
   h1 { font:normal clamp(40px,5.2vw,76px)/1.12 Georgia,serif; letter-spacing:-.045em; margin:.25em 0 .12em; }
@@ -19,6 +19,26 @@
   article > p:first-of-type::first-letter { float:left; font-size:3.3em; line-height:.9; margin:.05em .08em 0 0; color:#702e25; }
   footer { text-align:right; font-style:italic; margin-top:1.6em; padding-bottom:1.3em; border-bottom:4px double #97774b; }
   time { font-size:.9em; color:#79442e; }
+  header, article, section > p { max-width:680px; margin-inline:auto; }
+  section { margin-top:3em; }
+  section h2 { font-size:1.15em; letter-spacing:.15em; margin:0 0 1.2em; }
+  h3 { text-align:center; font:normal 1.5em Georgia,serif; margin:1.6em 0 .6em; }
+  section a { color:#702e25; text-underline-offset:.16em; }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; }
+  figcaption { margin-top:.4em; color:#69402c; text-align:center; font:italic 17px/1.4 Georgia,serif; }
+  .maps { display:grid; grid-template-columns:repeat(6,1fr); gap:1.15em .7em; margin:1.6em auto; }
+  .maps figure { grid-column:span 2; }
+  .maps figure:nth-child(n+4) { grid-column:span 3; }
+  .units { display:flex; flex-wrap:wrap; justify-content:space-evenly; gap:1em; max-width:900px;
+    margin:1.6em auto; padding:1.2em 0; border-block:1px solid #97774b; }
+  .units img { width:auto; height:80px; }
+  section:last-child { padding-bottom:1em; border-bottom:4px double #97774b; }
+  @media (max-width:960px) {
+    .maps { grid-template-columns:repeat(2,1fr); max-width:720px; }
+    .maps figure, .maps figure:nth-child(n+4) { grid-column:span 1; }
+    .maps figure:last-child { grid-column:1/-1; width:75%; margin:auto; }
+  }
 </style>
 </head>
 <body>
@@ -44,18 +64,91 @@
     <p>Dad and I are particularly fond of the American Revolution. A few years ago, we spent some time together in Philadelphia, visiting Independence Hall, the Museum of the American Revolution and several other historic sites.</p>
     <p>So, this year, I decided to make Dad something for Christmas.</p>
     <p>I spent the better part of the next three months building Field Glass.</p>
-    <p>Field Glass is an interactive atlas of military history. Each battle unfolds on a map of the ground where it was fought. A narrator tells the story as the armies move across the landscape. You can pause to study the terrain, follow an individual regiment or go back and watch a particular maneuver unfold.</p>
-    <p>Each battle follows the historical record. The maps draw on the cartographic traditions of their respective periods, and the sources for each account are available to anyone who wishes to read further.</p>
     <p>I hope Dad enjoys exploring these battlefields as much as I've enjoyed putting them together for him.</p>
     <p>At least this time we'll be in the air conditioning.</p>
     <footer>Dave Vause<br><time datetime="2026-12">Christmas 2026</time></footer>
   </article>
+  <section aria-labelledby="atlas">
+    <h2 id="atlas">About the Atlas</h2>
+    <p>Field Glass is an interactive atlas of military history. It brings together historical accounts, maps, illustrations, narration and sound to tell the story of a battle as it unfolded, on the ground where it was fought.</p>
+
+    <h3>The Historical Record</h3>
+    <p>Each battle is a reconstruction drawn from historical sources, including official reports, military histories, contemporary maps and firsthand accounts.</p>
+    <p>The historical record is seldom complete. Accounts disagree, positions are uncertain, and the precise timing of events is often difficult to establish. Where necessary, I’ve made estimates based on the available evidence.</p>
+    <p>Field Glass is a replay. There are no orders to issue, armies to command or alternative outcomes to explore.</p>
+    <p>The British will always surrender at Yorktown.</p>
+
+    <h3>The Maps</h3>
+    <p>The maps are drawn using elevation data from the actual battlefields, with roads, rivers, settlements, fortifications and other features placed according to historical sources.</p>
+    <p>I wanted each map to look as though it might have been found in an atlas of its time. The American Revolution is presented in the style of an engraved eighteenth-century map. The War of 1812 borrows from the navigator’s chart. The Civil War uses shaded relief, the First World War a gridded trench map, and the Second World War a military situation map.</p>
+    <div class="maps">
+      <figure>
+        <img src="plates/yorktown.webp" width="700" height="540" alt="Engraved slopes above the river, with French and American units approaching British positions">
+        <figcaption>Yorktown, 1781 · The engraved folio</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/chippawa.webp" width="700" height="540" alt="British units near King’s Bridge on a chart ruled with compass bearings">
+        <figcaption>Chippawa, 1814 · The navigator’s chart</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/gettysburg.webp" width="700" height="540" alt="Union and Confederate formations among the streets of Gettysburg">
+        <figcaption>Gettysburg, 1863 · The relief atlas</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/somme.webp" width="1040" height="540" alt="British infantry advancing across the grid toward German trenches">
+        <figcaption>The Somme, 1916 · The trench sheet</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/omaha-beach.webp" width="1040" height="540" alt="American destroyers firing toward positions along the Normandy coast">
+        <figcaption>Omaha Beach, 1944 · The situation map</figcaption>
+      </figure>
+    </div>
+    <p>The terrain is an important part of the story. A ridge, a narrow road or a few hundred yards of open ground can go a long way toward explaining the decisions made that day.</p>
+
+    <h3>The Armies</h3>
+    <p>Individual units move across the map as the battle progresses. Their positions, strength, formation and condition change throughout the engagement.</p>
+    <div class="units">
+      <figure>
+        <img src="plates/guards.webp" width="192" height="160" alt="A tricorn above crossed muskets">
+        <figcaption>Foot Guards</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/towson.webp" width="252" height="160" alt="A brass field gun and a stack of round shot">
+        <figcaption>Field artillery</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/gamble.webp" width="192" height="160" alt="A Union hat, crossed sabres and a horseshoe">
+        <figcaption>Union cavalry</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/london.webp" width="192" height="160" alt="A steel helmet above crossed rifles">
+        <figcaption>British infantry</figcaption>
+      </figure>
+      <figure>
+        <img src="plates/sherman.webp" width="252" height="160" alt="An olive drab tank with a white star on the turret">
+        <figcaption>Sherman tank</figcaption>
+      </figure>
+    </div>
+    <p>Select a unit to learn more about its commander, strength and role in the battle. The accompanying illustrations depict the headgear, weapons, artillery, vehicles and ships of the period.</p>
+
+    <h3>The Narration and Sound</h3>
+    <p>Each battle is divided into chapters, with a narrated account written in a style appropriate to the period.</p>
+    <p>The sounds of battle follow the action on the map. Musketry, artillery, cavalry, aircraft and naval gunfire are heard from the direction of the fighting. The music on the opening screen is drawn from the period of the selected war.</p>
+    <figure>
+      <img src="plates/cowpens.webp" width="2100" height="800" alt="British three-pounders fire from the right as the infantry advances toward the American line">
+      <figcaption>Cowpens, 17 January 1781 · The British advance at 7:16 a.m.</figcaption>
+    </figure>
+    <p>You can pause at any time, examine the ground, follow a particular unit or return to an earlier chapter.</p>
+
+    <h3>Sources and Credits</h3>
+    <p>Choose <strong>Sources</strong> beside the map to see the historical references for that battle. <a id="sources" href="../credits/">Credits</a> lists the maps, terrain data, recordings, music, typefaces and software used in making Field Glass.</p>
+  </section>
 </main>
 <script>
   const war = new URLSearchParams(location.search).get('war');
   if (war) {
     document.querySelector('#back').hash = encodeURIComponent(war);
-    document.querySelector('#credits').search = new URLSearchParams({ war });
+    for (const link of document.querySelectorAll('#credits, #sources')) link.search = new URLSearchParams({ war });
   }
 </script>
 </body>

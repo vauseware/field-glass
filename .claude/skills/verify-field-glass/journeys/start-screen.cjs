@@ -78,7 +78,17 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   ok(await p.evaluate(() => document.querySelector('article h2').textContent === 'Foreword' &&
     document.querySelector('footer time').textContent === 'Christmas 2026' &&
     document.documentElement.scrollWidth <= innerWidth), 'About shows the signed Christmas foreword without horizontal overflow');
+  await p.evaluate(() => Promise.all([...document.images].map(img => img.decode())));
+  for (const width of [1024, 1280]) {
+    await p.setViewport({ width, height:700 });
+    ok(await p.evaluate(() => document.querySelector('#atlas').textContent === 'About the Atlas' &&
+      document.querySelectorAll('.maps img').length === 5 && document.querySelectorAll('.units img').length === 5 &&
+      document.querySelector('section > figure img').naturalWidth > 0 && document.documentElement.scrollWidth <= innerWidth &&
+      document.querySelector('#sources').href === document.querySelector('#credits').href),
+      'About shows all eleven illustrations and keeps the war in both Credits links at ' + width);
+  }
   await p.screenshot({ path: dir + '/start-screen-about.png', fullPage:true });
+  await (await p.$('section[aria-labelledby=atlas]')).screenshot({ path: dir + '/atlas.png' });
   await Promise.all([p.waitForNavigation(), p.click('#back')]);
   await p.waitForSelector('#preview-toggle', { visible:true });
   ok((await state()).pressed === 'ww2' && await still(), 'All battles returns to the Second World War with reduced motion');
