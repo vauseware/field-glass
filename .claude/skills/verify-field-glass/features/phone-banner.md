@@ -1,13 +1,13 @@
 # Narrow window notice
 
-The atlas waits for a window wider than 640 pixels. A notice offers the link to open on a desktop, laptop or tablet.
+The atlas redirects to About when the window is 640 pixels wide or less.
 
 ## Sub-features
 
-- The modal notice blocks the start screen and battle links, including screenshot links. Escape leaves it open.
+- The notice replaces navigation above the foreword. The atlas does not load.
 - **Share** opens the system share menu where available. Canceling leaves the notice open.
-- **Copy link** copies the full URL. A selected field offers manual copying if the browser blocks the clipboard.
-- Giving the window enough room dismisses the notice and lets the atlas start.
+- **Copy link** copies the original atlas URL. A selected field offers manual copying if the browser blocks the clipboard.
+- Giving the window enough room reopens the original atlas link. A direct visit to About stays there.
 
 ## How to get to it (user POV)
 

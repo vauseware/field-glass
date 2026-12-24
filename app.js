@@ -10,51 +10,6 @@ import { ERAS, soundFor, library, credits } from './sound.js';
 import { musicFor, musicLibrary, piecesFor, startPieces, mood as musicMood, calmer, gainOf, aftermathAt, fightingNow } from './music.js';
 
 const $ = s => document.querySelector(s);
-// Keep the notice up when a phone turns sideways.
-const tooSmall = matchMedia('(max-width: 640px), (pointer: coarse) and (max-height: 500px)');
-const notice = $('#phone');
-notice.oncancel = e => e.preventDefault();
-notice.onkeydown = e => e.stopPropagation();
-const noticeStatus = notice.querySelector('[role=status]'), copyField = notice.querySelector('input');
-const shareLink = $('#share-link');
-shareLink.hidden = typeof navigator.share !== 'function';
-shareLink.onclick = async () => {
-  noticeStatus.textContent = '';
-  copyField.hidden = true;
-  try {
-    await navigator.share({ title: 'Field Glass', url: location.href });
-  } catch (error) {
-    if (error.name !== 'AbortError') noticeStatus.textContent = 'Sharing failed. Use Copy link instead.';
-  }
-};
-$('#copy-link').onclick = async () => {
-  const url = location.href;
-  try {
-    await navigator.clipboard.writeText(url);
-    copyField.hidden = true;
-    noticeStatus.textContent = 'Link copied.';
-  } catch {
-    noticeStatus.textContent = 'Select and copy the link below.';
-    copyField.value = url;
-    copyField.hidden = false;
-    copyField.focus();
-    copyField.select();
-  }
-};
-function fitNotice() {
-  if (tooSmall.matches) {
-    noticeStatus.textContent = '';
-    copyField.hidden = true;
-    notice.showModal();
-  } else {
-    notice.close();
-  }
-}
-tooSmall.addEventListener('change', fitNotice);
-if (tooSmall.matches) {
-  fitNotice();
-  await new Promise(resolve => tooSmall.addEventListener('change', resolve, { once:true }));
-}
 openExternalInNewTab();
 const canvas = $('#map');
 const ctx = canvas.getContext('2d');
@@ -894,7 +849,6 @@ for (const button of ui.speakers) button.onclick = () => {
 };
 ui.volSound.addEventListener('input', hearPrefs);
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, e => {
-  if (notice.open) return;
   snd?.resume(); mus?.unblock();
   if (e.target !== dedicationSpeaker) resumeMarch();
 }, { capture: true });
@@ -985,7 +939,7 @@ ui.keysList.innerHTML = SHORTCUTS.map(s => `<dt><kbd>${s.label}</kbd></dt><dd>${
 ui.keysLabel.onclick = () => toggleDialog(ui.keysDlg);
 ui.legendLabel.onclick = () => toggleDialog(ui.legendDlg);
 addEventListener('keydown', e => {
-  if (notice.open || !ui.loading.hidden) return;
+  if (!ui.loading.hidden) return;
   const s = SHORTCUTS.find(s => s.key === (e.key.length === 1 ? e.key.toLowerCase() : e.key));
   if (e.key === 'Escape' && ui.settings.contains(e.target)) { // from a control in Settings, back to its button
     setSettings(false);
@@ -1062,7 +1016,7 @@ const resume = watchUpdates(() => {
   const ev = shownEvent ?? story();
   if (!ev || opening?.cover) return null;
   return { id: B.id, title: ev.title, t: ev.t, playing };
-}, { showHistory: !tooSmall.matches });
+});
 if (list.some(b => b.id === named())) await loadBattle(named()).catch(loadFailed);
 else {
   musicLib?.then(lib => { startMus = musicFor(startPieces(lib, WARS)); });
@@ -1070,7 +1024,7 @@ else {
   showSplash(list, WARS.some(w => w.id === named()) ? named() : WARS[0].id, async id => {
     ui.splash.hidden = true;
     await loadBattle(id).catch(loadFailed); startOpening(); // loadBattle puts the battle in the hash
-  }, war => { splashWar = war; }, { autoDedicate: !tooSmall.matches });
+  }, war => { splashWar = war; });
 }
 // The battles and the war lists are hashes of one page, so All battles, Back and Forward change only the hash: load what it names.
 addEventListener('hashchange', () => { if (named() !== B?.id) location.reload(); });

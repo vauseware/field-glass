@@ -24,12 +24,12 @@ all five maps, illustrations from the unit cards and the British advance at Cowp
 
 ![About Field Glass](docs/screenshots/about.png)
 
-The atlas waits if the window is 640 pixels wide or less. On touch-first devices it also waits
-if the window is 500 pixels tall or less, so the notice stays up when you turn a phone sideways.
-On supported devices, **Share** opens the system share menu with the full link.
-**Copy link** copies the full address so you can open the same page on a desktop, laptop or tablet.
-If the browser blocks copying,
-the notice shows the link for you to copy. The atlas opens when the window has enough room.
+The atlas redirects to **About** when the window is 640 pixels wide or less. On touch-first
+devices it also redirects when the window is 500 pixels tall or less. You can read the foreword
+and illustrated guide here. A notice replaces the navigation. The **Copy link** and **Share**
+icons use the original atlas address, including the battle and replay time. Share appears when
+the browser supports it. If copying fails, the notice displays the address for manual copying.
+When the window has enough room, the original atlas link opens.
 
 The dedication uses initials for both men. On your first visit on a wider screen, it fades in,
 stays for 30 seconds, then fades out.

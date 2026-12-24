@@ -42,5 +42,5 @@ Each feature file starts with an H1 title and one paragraph describing the viewe
 - [Unit links](./unit-links.md) covers the unit names in the story that open a unit's card and ring it where it stands, the arrow to a unit off screen, by pointer and keyboard, a name off the field, a shared name, and unit cards with branch emblems and equipment by army and period, and ships by navy and class.
 - [Narration](./narration.md) covers the chapters read aloud on the narrated battles, the clock held until a line ends, the caption turned by the voice, pause, Follow off, a row click, the scrubber, the Narration slider and `,warp`.
 - [Dedication](./dedication.md) covers the dedication a first visit shows over the start screen, its Close and Esc, the Dedication button that reopens it, and its Sidi Bou Zid link.
-- [Phone banner](./phone-banner.md) covers the narrow window notice, copying the link and opening it in a wider window.
+- [Phone banner](./phone-banner.md) covers the redirect to About, sharing the original link and reopening it in a wider window.
 - [Screenshot links](./screenshot-links.md) covers `#<battle>@<time>,play,select=,warp,legend,outcome,opening` links that open a battle at a set moment.
