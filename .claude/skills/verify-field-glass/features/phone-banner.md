@@ -4,7 +4,7 @@ The atlas redirects to About when the window is 640 pixels wide or less.
 
 ## Sub-features
 
-- The notice replaces navigation above the foreword. The atlas does not load.
+- The notice replaces navigation above the foreword. The article still links to Credits. The atlas does not load.
 - **Share** opens the system share menu where available. Canceling leaves the notice open.
 - **Copy link** copies the original atlas URL. A selected field offers manual copying if the browser blocks the clipboard.
 - Giving the window enough room reopens the original atlas link. A direct visit to About stays there.

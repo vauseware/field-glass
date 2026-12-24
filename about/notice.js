@@ -8,13 +8,9 @@ const atlas = new URL('../', location.href);
 atlas.search = replay.get('search') || '';
 atlas.hash = replay.get('hash') || '';
 
-const sources = $('#sources');
-const credits = sources.href;
 function fitPage() {
   if (!tooSmall.matches && replay.has('search')) return location.replace(atlas);
   notice.hidden = !tooSmall.matches;
-  if (tooSmall.matches) sources.removeAttribute('href');
-  else sources.href = credits;
 }
 fitPage();
 tooSmall.addEventListener('change', fitPage);

@@ -26,7 +26,7 @@ all five maps, illustrations from the unit cards and the British advance at Cowp
 
 The atlas redirects to **About** when the window is 640 pixels wide or less. On touch-first
 devices it also redirects when the window is 500 pixels tall or less. You can read the foreword
-and illustrated guide here. A notice replaces the navigation. The **Copy link** and **Share**
+and illustrated guide and follow the Credits link. A notice replaces the navigation bar. The **Copy link** and **Share**
 icons use the original atlas address, including the battle and replay time. Share appears when
 the browser supports it. If copying fails, the notice displays the address for manual copying.
 When the window has enough room, the original atlas link opens.

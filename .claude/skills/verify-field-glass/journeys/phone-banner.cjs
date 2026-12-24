@@ -24,8 +24,8 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     const pane = await (await p.$('iframe')).contentFrame();
     await pane.waitForSelector('#phone:not([hidden])');
     ok(await pane.evaluate(() => location.pathname.endsWith('/about/') &&
-      !Array.from(document.links).some(a => a.getClientRects().length) && document.querySelector('article h2').textContent === 'Foreword' &&
-      document.documentElement.scrollWidth <= innerWidth), '640px pane shows About without navigation or horizontal scrolling');
+      !document.querySelector('nav').getClientRects().length && document.querySelector('article h2').textContent === 'Foreword' &&
+      document.documentElement.scrollWidth <= innerWidth), '640px pane shows About without a navigation bar or horizontal scrolling');
     await p.screenshot({ path: dir + '/desktop-panes.png' });
     ok(await pane.evaluate(() => ['Copy link', 'Share'].every(name => {
       const button = document.querySelector('#phone button[aria-label="' + name + '"]');
@@ -69,6 +69,10 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await p.$eval('iframe', el => el.src = './');
     await pane.waitForFunction(() => !location.hash && document.querySelector('#phone:not([hidden])'));
     ok(await pane.$eval('#share-link', el => el.hidden), 'Share stays hidden without system sharing');
+    await Promise.all([pane.waitForNavigation(), pane.click('#sources')]);
+    ok(await pane.evaluate(() => location.pathname.endsWith('/credits/') && document.querySelector('h1').textContent.includes('Credits')), 'the article opens Credits in the narrow pane');
+    await p.$eval('iframe', el => el.src = './');
+    await pane.waitForSelector('#phone:not([hidden])');
     await p.$eval('iframe', el => el.width = '900');
     await pane.waitForSelector('nav', { visible:true });
     ok(await pane.$('#sources[href]'), 'direct About restores navigation when widened');
