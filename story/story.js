@@ -1,4 +1,5 @@
-// The story page's moving parts: the slider over nine versions of the app, the before-and-after wipe, and the charts and tables.
+// The story page's moving parts: the slider over nine versions of the app, the before-and-after wipe, the charts and tables,
+// and the zoom view for every picture.
 import { openExternalInNewTab } from '../links.js';
 
 openExternalInNewTab();
@@ -12,56 +13,56 @@ if (from) {
 // One entry per version: tick, date, heading, text. plates/cowpens-<n>.webp is its picture, counted from 1.
 const B = [
   [
-    '12 Oct',
-    '12 October',
+    'Oct 12',
+    'October 12',
     'The first evening',
-    'A dark panel in each corner and a map in plain shaded relief. The units, their names and the story are all here already.',
+    'A dark panel in each corner and a map in plain shaded relief. It isn’t much to look at, but the units, their names and the story are all here already.',
   ],
   [
-    '13 Oct',
-    '13 October',
+    'Oct 13',
+    'October 13',
     'A way to find your place',
     'Every chapter gets a mark on the timeline and a label slanting up over the map. There is a legend, and time-lapse for the quiet hours.',
   ],
   [
-    '17 Oct',
-    '17 October',
+    'Oct 17',
+    'October 17',
     'Parchment and ink',
     'The panels take on the look of the new start screen. The outcome and losses appear, and the drop-down of battles goes.',
   ],
   [
-    '17 Oct',
-    '17 October, that night',
+    'Oct 17',
+    'October 17, that night',
     'An engraved plan',
     'The ground itself changes. Hachures, woods, a compass rose and a scale of yards make it a map from the 1780s.',
   ],
   [
-    '10 Nov',
-    '10 November',
+    'Nov 10',
+    'November 10',
     'The lower third',
     'The story moves to a caption along the foot. The slanting labels go, and the clock moves to the corner.',
   ],
   [
-    '10 Dec',
-    '10 December',
+    'Dec 10',
+    'December 10',
     'The view from the hill',
-    'Immersive mode tilts the ground and stands the regiments up. It is striking, and it lasts eleven days.',
+    'Immersive mode tilts the ground and stands the regiments up. It lasts eleven days.',
   ],
   [
-    '13 Dec',
-    '13 December',
+    'Dec 13',
+    'December 13',
     'The last of the old design',
-    'Two months of polish: narration timed to the action, marches, a score and period sound. This is the app the redesign replaced.',
+    'Two months of polish: narration timed to the action, marches, a score and period sound. This is the version I replaced the next day.',
   ],
   [
-    '14 Dec',
-    '14 December',
+    'Dec 14',
+    'December 14',
     'The Astra 6.3 redesign',
     'One flat sheet, north up. The story moves off the battlefield and into a margin of its own.',
   ],
   [
-    '24 Dec',
-    '24 December',
+    'Dec 24',
+    'December 24',
     'The present',
     'Hachures, tree crowns, unit signs and gunfire on one engraved sheet, with the account beside it. The camera frames each chapter and then holds still.',
   ],
@@ -72,7 +73,7 @@ const show = (i) => {
   const b = B[i];
   $('pic').src = `plates/cowpens-${i + 1}.webp`;
   $('pic').alt = `Cowpens at 7:31 AM: ${b[2]}, ${b[1]}`;
-  $('d').textContent = b[1];
+  $('d').textContent = `${b[1]} · ${i + 1} of 9`;
   $('t').textContent = b[2];
   $('x').textContent = b[3];
   $('when').value = i;
@@ -84,14 +85,14 @@ const show = (i) => {
 $('when').oninput = (e) => show(+e.target.value);
 $('prev').onclick = () => show(Math.max(0, $('when').value - 1));
 $('next').onclick = () => show(Math.min(8, +$('when').value + 1));
-show(8);
+show(0);
 addEventListener('load', () =>
   B.forEach((b, i) => {
     new Image().src = `plates/cowpens-${i + 1}.webp`;
   }),
 );
 
-// Commits on main per day (month-day), 12 October to 24 December 2026.
+// Commits on main per day (month-day), October 12 to December 24, 2026.
 const C = {
   '10-12': 8,
   '10-13': 5,
@@ -135,18 +136,18 @@ const C = {
   '12-20': 9,
   '12-21': 4,
   '12-23': 1,
-  '12-24': 31,
+  '12-24': 33,
 };
 let h = '';
 for (let i = 0; i < 74; i++) {
   const d = new Date(2026, 9, 12 + i),
     k = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'),
     n = C[k] || 0;
-  h += `<i class="${k == '12-14' ? 'r' : ''}" style="height:${(n / 117) * 100}%" title="${d.getDate()} ${['October', 'November', 'December'][d.getMonth() - 9]}: ${n} commits"></i>`;
+  h += `<i class="${k == '12-14' ? 'r' : ''}" style="height:${(n / 117) * 100}%" title="${['October', 'November', 'December'][d.getMonth() - 9]} ${d.getDate()}: ${n} commits"></i>`;
 }
 $('days').innerHTML = h;
 $('lab').innerHTML =
-  `<span style="left:0">12 Oct</span><span style="left:${(20 / 74) * 100}%">Nov</span><span style="left:${(50 / 74) * 100}%">Dec</span><span class="r" style="right:${(10 / 74) * 100}%;top:27px">Redesign, 14 Dec</span><span style="right:0">24 Dec</span>`;
+  `<span style="left:0">Oct 12</span><span style="left:${(20 / 74) * 100}%">Nov</span><span style="left:${(50 / 74) * 100}%">Dec</span><span class="r" style="right:${(10 / 74) * 100}%;top:27px">Redesign, Dec 14</span><span style="right:0">Dec 24</span>`;
 
 // One labelled bar, w percent wide.
 const bar = (l, v, w, r) =>
@@ -162,9 +163,9 @@ $('sync').innerHTML =
         `<div><b>${q}</b>${bar('Before', s + ' s late', (s / 22.5) * 70)}${bar('After', '0.02 s', 0.1, 1)}</div>`,
     )
     .join('') +
-  '<figcaption>How long after the narrator’s words the map showed the action, at the North Bridge in Lexington and Concord. Measured on the real page, before and after 10 December.</figcaption>';
+  '<figcaption>How long after the narrator’s words the map showed the action, at the North Bridge in Lexington and Concord. Measured on the real page, before and after December 10.</figcaption>';
 $('tok').innerHTML =
-  `<div><b>Tokens by assistant</b>${bar('Claude', '6.35 billion', 70)}${bar('Codex', '540 million', (70 * 0.54) / 6.35)}${bar('Grok', '15 million', 0.2)}${bar('Gemini', 'used, but no count logged', 0)}</div><figcaption>A minimum. Thirteen Claude cloud sessions and all Cursor use could not be counted. Claude’s share is 5.59 billion on Dave’s own machines and 0.76 billion in the cloud.</figcaption>`;
+  `<div><b>Tokens by assistant</b>${bar('Claude', '6.35 billion', 70)}${bar('Codex', '540 million', (70 * 0.54) / 6.35)}${bar('Grok', '15 million', 0.2)}${bar('Gemini', 'used, but no count logged', 0)}</div><figcaption>A minimum. Thirteen Claude cloud sessions and all Cursor use could not be counted. Claude’s share is 5.59 billion on my own machines and 0.76 billion in the cloud.</figcaption>`;
 $('astra').innerHTML =
   [
     ['Original redesign and ten prototypes', 49.2, 1],
@@ -180,7 +181,7 @@ $('astra').innerHTML =
         `<div class="work ${r ? 'r' : ''}" style="--w:${(n / 94.3) * 100}%"><span>${l}</span><b>${n == 14 ? 'about 14' : n.toFixed(1)}M</b></div>`,
     )
     .join('') +
-  '<figcaption>Astra 6.3 tokens by design work, 14 to 24 December. These are Codex’s estimates from its own sessions. Automated review agents used about 60 million more, for some 325 million in all. This is a separate count from the project total further down, so the two should not be added.</figcaption>';
+  '<figcaption>Astra 6.3 tokens by design work, December 14 to 24. These are Codex’s own estimates. Automated review agents used about 60 million more, for some 325 million in all. This is a separate count from the project total further down, so the two should not be added.</figcaption>';
 $('speed').innerHTML = [
   ['Ordinary view', 0.56, 0.16],
   ['Full-screen view (3D before, flat after)', 5.41, 0.23],
@@ -197,31 +198,31 @@ const W = [
     'Sidi Bou Zid',
     'before-sidi-bou-zid',
     'after-sidi-bou-zid',
-    'Sidi Bou Zid, 14 February 1943, about 07:45. Recon photographs on an operations table give way to the situation map. The hills at Lessouda and Ksaira stay on the sheet together.',
+    'Sidi Bou Zid, February 14, 1943, about 07:45. Recon photographs on an operations table give way to the situation map. The hills at Lessouda and Ksaira stay on the sheet together.',
   ],
   [
     'Cowpens',
     'cowpens-7',
     'cowpens-9',
-    'Cowpens, 17 January 1781, 7:31 AM. The engraved plan becomes the engraved folio, with signs in place of drawn ranks and dashed trails showing where each unit came from.',
+    'Cowpens, January 17, 1781, 7:31 AM. The engraved plan becomes the engraved folio, with signs in place of drawn ranks and dashed trails showing where each unit came from.',
   ],
   [
     'Chippawa',
     'before-chippawa',
     'after-chippawa',
-    'Chippawa, 5 July 1814, 5:31 PM. The coastal chart becomes the navigator’s chart, and the Niagara River finally looks like water.',
+    'Chippawa, July 5, 1814, 5:31 PM. The coastal chart becomes the navigator’s chart, and the Niagara River finally looks like water.',
   ],
   [
     'Gettysburg',
     'before-gettysburg',
     'after-gettysburg',
-    'Gettysburg, 2 July 1863, just after 5 PM. The engineer’s survey becomes the relief atlas. The high ground at the Round Tops stands out in gold.',
+    'Gettysburg, July 2, 1863, just after 5 PM. The engineer’s survey becomes the relief atlas. The high ground at the Round Tops stands out in gold.',
   ],
   [
     'The Somme',
     'before-somme',
     'after-somme',
-    'The Somme, 1 July 1916, about 07:40. The trench map becomes the trench sheet, and battalions that were heaped together can be told apart.',
+    'The Somme, July 1, 1916, about 07:40. The trench map becomes the trench sheet, and battalions that were heaped together can be told apart.',
   ],
 ];
 $('tabs').innerHTML = W.map((w, i) => `<button class="btn" id="w${i}">${w[0]}</button>`).join('');
@@ -260,70 +261,70 @@ $('ten').innerHTML = [
 const R = 'https://github.com/vauseware/field-glass/blob/main/docs/adr/';
 $('adr').innerHTML = [
   [
-    '12 Oct',
+    'Oct 12',
     'Replay the record, never simulate',
-    'Accuracy comes first, and one battle must always end one way. It also makes a new battle a matter of research.',
+    'Accuracy comes first, and a battle must always end the way it did. It also makes a new battle a matter of research.',
     'Stands',
     '0001-replay-not-simulation',
   ],
   [
-    '17 Oct',
+    'Oct 17',
     'Give each war its own look',
-    'A battle reads best on the maps of its own time.',
+    'I wanted each battle to look like a map from its own time.',
     'Idea kept, skins replaced',
     '0002-per-war-skins',
   ],
   [
-    '18 Oct',
+    'Oct 18',
     'Choose a war on a timeline',
     'One screen per war, set in its own type and paper, instead of one long list.',
     'Stands, redrawn',
     '0005-start-screen-per-war-timeline',
   ],
   [
-    '8 Nov',
+    'Nov 8',
     'Leave phones out',
-    'Each feature was being fitted twice. A phone needs its own design, after Christmas.',
+    'I was fitting each feature twice. A phone needs its own design, and that can wait until after Christmas.',
     'Stands',
     '0012-phones-out-of-scope',
   ],
   [
-    '10 Nov',
+    'Nov 10',
     'Put the story in a lower third',
     'The top panels covered too much of the map.',
-    'Replaced 14 Dec',
+    'Replaced Dec 14',
     '0014-battle-chrome-lower-third',
   ],
   [
-    '6 Dec',
+    'Dec 6',
     'Tilt the map into 3D',
-    'Terrain explains a battle, so let the viewer see it rise.',
-    'Removed 17 Dec',
+    'Terrain explains a battle, so I wanted you to see it rise.',
+    'Removed Dec 17',
     '0028-immersive-mode-in-3d',
   ],
   [
-    '7 Dec',
+    'Dec 7',
     'Play a few telling sounds, not every shot',
     'The full mix was repetitive and often a din.',
     'Stands',
     '0029-sparse-representative-mix',
   ],
   [
-    '10 Dec',
+    'Dec 10',
     'Script each battle like a film, and let the clock follow the voice',
     'Cues tie the narrator’s words to the action and the sound, so all three land together.',
-    'Extended 14 Dec',
+    'Extended Dec 14',
     '0038-the-clock-follows-the-voice',
   ],
   [
-    '13 Dec',
+    'Dec 13',
     'Marches on the start screen, a quiet score in battle',
     'Each war is introduced by its own music. In battle the score stays under the narrator.',
     'Stands',
     '0042-period-music',
   ],
   [
-    '14 Dec',
+    'Dec 14',
     'Adopt five flat maps with the account beside them',
     'The reader can follow the story and check a place on the map without losing the clock. This is the Astra 6.3 redesign.',
     'In use now',
@@ -331,30 +332,30 @@ $('adr').innerHTML = [
     1,
   ],
   [
-    '14 Dec',
+    'Dec 14',
     'Let the replay set its own pace',
     'Speed menus go. The clock waits for the narrator and hurries through quiet ground.',
     'Stands',
     '0050-automatic-replay-pace',
   ],
   [
-    '14 Dec',
+    'Dec 14',
     'Frame each chapter, then hold still',
     'Showing the whole field crowded the units. One frame per chapter is close and steady.',
     'Stands',
     '0051-follow-the-chapter',
   ],
   [
-    '17 Dec',
+    'Dec 17',
     'Keep only the new maps',
     'Two designs meant checking every change twice, days before a code freeze.',
     'Stands',
     '0052-the-flat-sheets-are-the-only-design',
   ],
   [
-    '18 Dec',
+    'Dec 18',
     'Bring back the aircraft',
-    'The first flat maps left them out as too close to false evidence. They returned as illustration, clearly tied to the record.',
+    'They came too close to false evidence, so I left them off the first flat maps. They returned as illustration, clearly tied to the record.',
     'Stands',
     '0053-aircraft-on-the-sheets',
   ],
@@ -364,3 +365,144 @@ $('adr').innerHTML = [
       `<tr class="${r[5] ? 'key' : ''}"><td>${r[0]}</td><td><a href="${R + r[4]}.md">${r[1]}</a></td><td>${r[2]}</td><td class="${/Repl|Remo/.test(r[3]) ? 'gone' : ''}">${r[3]}</td></tr>`,
   )
   .join('');
+
+// The zoom view. `set` is the pictures Back and Next step through: [plate name, caption, what else to do on the way].
+// The zoom and the place on the map are kept from one picture to the next, so the same spot can be compared.
+const big = $('big'),
+  stage = $('stage'),
+  MAX = 6;
+let set = [],
+  at = 0,
+  z = 1,
+  x = 0,
+  y = 0,
+  hold = null;
+
+const place = () => {
+  // Keep the picture over the stage: it can never be dragged out of sight.
+  x = Math.min(0, Math.max(stage.clientWidth * (1 - z), x));
+  y = Math.min(0, Math.max(stage.clientHeight * (1 - z), y));
+  big.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+  $('zfit').textContent = Math.round(z * 100) + '%';
+  $('zout').disabled = z == 1;
+  $('zin').disabled = z == MAX;
+};
+// Zoom to n, holding still the point (px, py) of the stage. The middle by default.
+const zoomTo = (n, px = stage.clientWidth / 2, py = stage.clientHeight / 2) => {
+  n = Math.min(MAX, Math.max(1, n));
+  x = px - ((px - x) * n) / z;
+  y = py - ((py - y) * n) / z;
+  z = n;
+  place();
+};
+const turn = (i) => {
+  if (!set[i]) return;
+  at = i;
+  const [name, cap, also] = set[i];
+  also?.();
+  // The page's own picture shows at once, and the sharper one takes over when it arrives.
+  big.src = `plates/${name}.webp`;
+  big.alt = $('zcap').textContent = cap;
+  const sharp = new Image();
+  sharp.src = `plates/large/${name}.webp`;
+  sharp.decode().then(
+    () => at == i && set[i]?.[0] == name && (big.src = sharp.src),
+    () => {},
+  );
+  $('zprev').hidden = $('znext').hidden = set.length == 1;
+  $('zprev').disabled = i == 0;
+  $('znext').disabled = i == set.length - 1;
+};
+const openZoom = (pictures, i = 0) => {
+  set = pictures;
+  $('zoom').showModal();
+  z = 1;
+  place();
+  turn(i);
+};
+
+const plate = (img) => img.getAttribute('src').match(/plates\/(.+)\.webp/)[1];
+document.querySelectorAll('figure img').forEach((img) => {
+  const b = document.createElement('button');
+  b.className = 'zoom';
+  b.type = 'button';
+  img.replaceWith(b);
+  b.append(img);
+  // The button takes its name from the picture's alt text.
+  b.title = 'Zoom in';
+  b.onclick = () =>
+    img.id == 'pic'
+      ? openZoom(
+          B.map((v, i) => [`cowpens-${i + 1}`, `${v[1]}: ${v[2]} · ${i + 1} of 9`, () => show(i)]),
+          +$('when').value,
+        )
+      : openZoom([[plate(img), img.closest('figure').querySelector('figcaption')?.textContent || img.alt]]);
+});
+const pair = (i) =>
+  openZoom(
+    ['before', 'after'].map((id) => [plate($(id)), $(id).alt]),
+    i,
+  );
+$('zbefore').onclick = () => pair(0);
+$('zafter').onclick = () => pair(1);
+
+$('zprev').onclick = () => turn(at - 1);
+$('znext').onclick = () => turn(at + 1);
+$('zin').onclick = () => zoomTo(z * 1.5);
+$('zout').onclick = () => zoomTo(z / 1.5);
+$('zfit').onclick = () => zoomTo(1);
+$('zclose').onclick = () => $('zoom').close();
+addEventListener('resize', () => $('zoom').open && place());
+
+stage.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    // A trackpad pinch arrives as a wheel with ctrlKey set and small steps.
+    zoomTo(
+      z * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : e.ctrlKey ? 0.01 : 0.002)),
+      e.clientX - r.left,
+      e.clientY - r.top,
+    );
+  },
+  { passive: false },
+);
+stage.onpointerdown = (e) => {
+  if (e.button || hold) return;
+  stage.setPointerCapture(e.pointerId);
+  hold = { id: e.pointerId, px: e.clientX, py: e.clientY, x, y, moved: false };
+};
+stage.onpointermove = (e) => {
+  if (hold?.id != e.pointerId) return;
+  const dx = e.clientX - hold.px,
+    dy = e.clientY - hold.py;
+  if (!hold.moved && Math.hypot(dx, dy) < 5) return;
+  hold.moved = true;
+  stage.classList.add('drag');
+  x = hold.x + dx;
+  y = hold.y + dy;
+  place();
+};
+stage.onpointerup = stage.onpointercancel = (e) => {
+  if (hold?.id != e.pointerId) return;
+  const click = e.type == 'pointerup' && !hold.moved;
+  hold = null;
+  stage.classList.remove('drag');
+  // A click zooms in on that spot, and a click when zoomed goes back to the whole picture.
+  const r = stage.getBoundingClientRect();
+  if (click) zoomTo(z > 1 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top);
+};
+$('zoom').addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+  if (e.key == '+' || e.key == '=') zoomTo(z * 1.5);
+  else if (e.key == '-') zoomTo(z / 1.5);
+  else if (e.key == '0') zoomTo(1);
+  else if (step) {
+    x += step[0];
+    y += step[1];
+    place();
+  } else return;
+  e.preventDefault();
+});

@@ -50,6 +50,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #ticks span{width:24px;display:flex;justify-content:center;white-space:nowrap}
 #ticks .on{color:var(--brass);font-weight:700}
 
+/* the zoom view */
+.zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom::after{content:"";position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#2a1110d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3c677' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/22px no-repeat}
+.zoom:hover::after{background-color:#8d2b20}
+#ten .zoom::after{width:28px;height:28px;right:6px;top:6px;background-size:18px}
+#zoom{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d0f0e;color:var(--cream);overflow:hidden}
+#zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#zoom::backdrop{background:#1d0f0e}
+#stage{position:relative;overflow:hidden;cursor:grab;touch-action:none}
+#stage.drag{cursor:grabbing}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none}
+#tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(2vw,12px);background:var(--ox)}
+#tools p{flex:1 1 300px;margin:0;max-width:none;font:15px/1.4 var(--sans)}
+#zin,#zout{font-size:20px}#zfit{min-width:76px}
+
 /* numbers and chart */
 .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin:0 0 44px}
 .nums dt{font:14.5px/1.35 var(--sans);color:var(--soft)}
@@ -100,6 +115,7 @@ code{font:.9em ui-monospace,Menlo,Consolas,monospace}
 #wipe hr::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--brass);border:3px solid var(--teal)}
 #wipe input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}
 #wipe:focus-within{outline:3px solid var(--brass);outline-offset:3px}
+.ends .btn{margin-inline:8px}
 .ends{display:flex;justify-content:space-between;gap:16px;font:600 15px var(--sans);margin-top:12px}
 .ends span:last-child{color:var(--brass);text-align:end}
 .sec{margin-top:clamp(48px,6vw,80px)}
@@ -146,64 +162,65 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 <nav><a id="back" href="../">← All battles</a><a id="credits" href="../credits/">Credits</a></nav>
 
 <header class="band ox" id="hero"><div class="in">
-<div class="top"><h1>How Field Glass was made</h1>
-<p>In early October 2026, Dave Vause started wondering what to give his father for Christmas. The first commit landed on 12 October. Seventy-three days later, on Christmas Eve, it was ready. Here is one minute of one battle, in nine versions of the app.</p></div>
-<div id="build"><figure><img class="shot" id="pic" src="plates/cowpens-9.webp" width="1600" height="1000" alt="Cowpens at 7:31 AM in the current version of Field Glass">
-<div id="rail"><input type="range" id="when" min="0" max="8" value="8" step="1" aria-label="Version of the app"><div id="ticks" aria-hidden="true"></div></div></figure>
-<div id="say" aria-live="polite"><time id="d">24 December</time><h2 id="t">The present</h2><p id="x">Hachures, tree crowns, unit signs and gunfire on one engraved sheet, with the account beside it. The camera frames each chapter and then holds still.</p>
-<div class="step"><button class="btn" id="prev">Earlier</button><button class="btn" id="next">Later</button></div>
-<p class="note" style="color:#d9ccb2">Cowpens, 17 January 1781, 7:31 AM. Each picture was taken by running that day’s code.</p></div></div>
+<div class="top"><h1>How I made Field Glass</h1>
+<p>In early October of 2026, I started wondering what to get Dad for Christmas. My first commit went in on October 12. Seventy-three days later, on Christmas Eve, his present was ready. These nine pictures show the same minute of the same battle as the app changed. The first is from day one. Click Next to move forward, or any picture to zoom in.</p></div>
+<div id="build"><figure><img class="shot" id="pic" src="plates/cowpens-1.webp" width="1600" height="1000" alt="Cowpens at 7:31 AM: The first evening, October 12">
+<div id="rail"><input type="range" id="when" min="0" max="8" value="0" step="1" aria-label="Version of the app"><div id="ticks" aria-hidden="true"></div></div></figure>
+<div id="say" aria-live="polite"><p class="when" id="d">October 12 · 1 of 9</p><h2 id="t">The first evening</h2><p id="x">A dark panel in each corner and a map in plain shaded relief. It isn’t much to look at, but the units, their names and the story are all here already.</p>
+<div class="step"><button class="btn" id="prev" disabled>Back</button><button class="btn" id="next">Next</button></div>
+<p class="note" style="color:#d9ccb2">Cowpens, January 17, 1781, 7:31 AM. Each picture comes from running that day’s code again.</p></div></div>
 </div></header>
 
 <section class="band"><div class="in">
-<dl class="nums"><div><dt>battles, across five wars</dt><dd>51</dd></div><div><dt>commits on the main branch</dt><dd>1,134</dd></div><div><dt>pull requests merged</dt><dd>286</dd></div><div><dt>written design decisions</dt><dd>66</dd></div><div><dt>narrated chapters</dt><dd>1,006</dd></div><div><dt>of replay, end to end</dt><dd>7.4 hours</dd></div></dl>
-<h2>It was built in bursts</h2>
-<div id="days" role="img" aria-label="Commits per day from 12 October to 24 December 2026. The busiest day was 7 December with 117 commits. The redesign landed on 14 December."></div>
+<h2>Field Glass on Christmas Eve, 2026</h2>
+<dl class="nums" style="margin-top:24px"><div><dt>battles, across five wars</dt><dd>51</dd></div><div><dt>commits on the main branch</dt><dd>1,136</dd></div><div><dt>pull requests merged</dt><dd>287</dd></div><div><dt>written design decisions</dt><dd>66</dd></div><div><dt>narrated chapters</dt><dd>1,006</dd></div><div><dt>of replay, end to end</dt><dd>7.4 hours</dd></div></dl>
+<h2>I built it in bursts</h2>
+<div id="days" role="img" aria-label="Commits per day from October 12 to December 24, 2026. The busiest day was December 7 with 117 commits. The redesign landed on December 14."></div>
 <div id="lab" aria-hidden="true"></div>
-<p class="note">Commits per day on main, 12 October to 24 December. The tallest bar is 7 December, with 117: the day the narration scripts were rewritten and recorded.</p>
+<p class="note">Commits per day on main, October 12 to December 24. The tallest bar is December 7, with 117. That was the day the narration scripts were rewritten and recorded.</p>
 </div></section>
 
 <main class="band" style="padding-top:0"><div class="in">
 
-<article class="ch"><div><p class="when">12 October</p><h2>The British will always surrender at Yorktown</h2>
-<p>The first decision settled everything after it. Field Glass would replay battles from the record and never simulate them. A simulation gives a different result each run. A historian needs the one that happened.</p>
-<p>The rule had a practical side too. If a battle is only data, then adding one is research, and the engine never changes. The first commit went in at 12:48 PM with three battles behind it. By 10 that night there were five: Cowpens, Kings Mountain, Guilford Courthouse, the Waxhaws and Yorktown.</p></div>
+<article class="ch"><div><p class="when">October 12</p><h2>The British will always surrender at Yorktown</h2>
+<p>My first decision settled everything after it. Field Glass would replay battles from the record and never simulate them. A simulation gives you a different result each time. I wanted the one that happened.</p>
+<p>The rule had a practical side too. If a battle is only data, then adding one is a matter of research, and the engine never has to change. The first commit went in at 12:48 PM with three battles. By 10 that night I had five: Cowpens, Kings Mountain, Guilford Courthouse, the Waxhaws and Yorktown.</p></div>
 <figure><img class="shot" loading="lazy" src="plates/cowpens-1.webp" width="1600" height="1000" alt="First day version: dark panels over a plain green-tan relief map with blue and red unit bars"><figcaption>Day one. Dark panels, a drop-down of battles, and regiments already moving on real terrain.</figcaption></figure></article>
 
-<article class="ch flip"><div><p class="when">17 to 24 October</p><h2>Every war gets the maps of its own time</h2>
-<p>The app got its name, its address and its first big idea on 17 October: a battle should look like a map from its own war. The Revolution became an engraved plan. The Second World War became reconnaissance photographs under a lamp. A Civil War survey, a coastal chart for 1812 and a trench map for 1916 followed within a week.</p>
-<p>Several designs were drawn for each war before one was picked. The start screen turned into a timeline of three wars, one of them still waiting for its first battle.</p></div>
-<figure><img class="shot" loading="lazy" src="plates/start-2.webp" width="1600" height="1000" alt="Start screen on 18 October: a parchment card listing eight Revolution battles above a timeline of three wars"><figcaption>The start screen on 18 October. The Civil War is “in preparation.” The Second World War has one battle, Sidi Bou Zid.</figcaption></figure></article>
+<article class="ch flip"><div><p class="when">October 17 to 24</p><h2>Every war gets the maps of its own time</h2>
+<p>On October 17 the app got its name, its address and its first big idea: a battle should look like a map from its own war. The Revolution became an engraved plan. The Second World War became reconnaissance photographs under a lamp. A Civil War survey, a coastal chart for 1812 and a trench map for 1916 followed within a week.</p>
+<p>I looked at several designs for each war before I picked one. The start screen turned into a timeline of three wars. One of them didn’t have a battle yet.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/start-2.webp" width="1600" height="1000" alt="Start screen on October 18: a parchment card listing eight Revolution battles above a timeline of three wars"><figcaption>The start screen on October 18. The Civil War is “in preparation.” The Second World War has one battle, Sidi Bou Zid.</figcaption></figure></article>
 
-<article class="ch"><div><p class="when">24 October to 29 November</p><h2>From 17 battles to 47</h2>
-<p>On 24 October the work of making a battle became a pipeline: research it into an issue, build it from the issue, then have it reviewed. Thirty more battles arrived in five weeks. Seventeen of them landed in two days at the end of November.</p>
-<p>Going fast meant checking hard. A fault in the terrain tool had been squeezing American battlefields from north to south, by a factor of 1.31 at 40° latitude. All 18 affected battles were fetched and placed again. A later fact-check of the captions and scripts confirmed 71 errors, and all 71 were fixed.</p></div>
-<figure><img class="shot" loading="lazy" src="plates/before-gettysburg.webp" width="1600" height="1000" alt="Gettysburg on the first Civil War map: brigades as long bars with small flags on a brown contour survey"><figcaption>Gettysburg on the first Civil War map, 2 July 1863. It joined on 7 November.</figcaption></figure></article>
+<article class="ch"><div><p class="when">October 24 to November 29</p><h2>From 17 battles to 47</h2>
+<p>On October 24 I turned making a battle into a pipeline: research it into an issue, build it from the issue, then have it reviewed. Thirty more battles arrived in five weeks. Seventeen of them landed in two days at the end of November.</p>
+<p>Going fast meant checking hard. A fault in the terrain tool had been squeezing American battlefields from north to south, by a factor of 1.31 at 40° latitude. All 18 affected battles had to be fetched and placed again. A later fact-check of the captions and scripts confirmed 71 errors. All 71 are fixed.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/before-gettysburg.webp" width="1600" height="1000" alt="Gettysburg on the first Civil War map: brigades as long bars with small flags on a brown contour survey"><figcaption>Gettysburg on the first Civil War map, July 2, 1863. I added it on November 7.</figcaption></figure></article>
 
-<article class="ch flip"><div><p class="when">25 October to 14 November</p><h2>Made for one viewer</h2>
-<p>With the battles coming, attention turned to watching them. A battle now opened like a television programme: the whole field, the title, then the camera closing in. The story moved into a caption at the foot of the screen, and the map got its corners back.</p>
-<p>Phones were ruled out on 8 November. The present was for a man with a laptop, and every feature was being fitted twice. On 14 November the start screen gained its dedication, to Dave’s father and grandfather.</p></div>
-<figure><img class="shot" loading="lazy" src="plates/cowpens-5.webp" width="1600" height="1000" alt="Cowpens on 10 November: the story as a caption strip at the bottom, a clock at top right"><figcaption>10 November. One of three layouts drawn in all five styles, and the one that covered least of the map while keeping every control in sight.</figcaption></figure></article>
+<article class="ch flip"><div><p class="when">October 25 to November 14</p><h2>Made for one viewer</h2>
+<p>With the battles coming along, I turned to what it was like to watch one. A battle now opened like a television program: the whole field, the title, then the camera closing in. The story moved into a caption at the bottom of the screen, and the map got its corners back.</p>
+<p>I ruled out phones on November 8. Every feature was being fitted twice, and this was for Dad, on a laptop. On November 14 the start screen got its dedication, to my father and grandfather.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/cowpens-5.webp" width="1600" height="1000" alt="Cowpens on November 10: the story as a caption strip at the bottom, a clock at top right"><figcaption>November 10. I had three layouts drawn in all five styles. This one covered the least of the map and kept every control in sight.</figcaption></figure></article>
 
-<article class="ch"><div><p class="when">15 November to 13 December</p><h2>The hard part was the voice</h2>
-<p>Four narrators were chosen, each with a period manner. The first scripts sounded like footnotes read aloud, so on 7 December three AI models each rewrote the same three battles for comparison. One approach won and the whole catalogue was rewritten as spoken stories.</p>
-<p>Sound went the other way. An effect for every shot made a din, so the mix was cut to three sounds at once, then switched off entirely until it was right.</p>
-<p>The deeper trouble was timing. The narrator and the map each kept their own clock, and the regulars could fire 22 seconds after the voice said so.</p></div>
+<article class="ch"><div><p class="when">November 15 to December 13</p><h2>The hard part was the voice</h2>
+<p>Keeping the narration, sound and unit movements in sync was the hardest part of this project. I picked four narrators, each with a period manner. The first scripts sounded like footnotes read aloud, so on December 7 I had three AI models rewrite the same three battles. I picked one, and every script was rewritten as a spoken story.</p>
+<p>Sound went the other way. An effect for every shot made a din. I cut the mix to three sounds at once, then turned it off entirely until it was right.</p>
+<p>The bigger trouble was timing. The narrator and the map each kept their own clock. The regulars could fire 22 seconds after the voice said they had.</p></div>
 <figure class="sync" id="sync"></figure></article>
 
 </div></main>
 <section class="band ox" id="script"><div class="in">
-<div class="lead"><div><p class="when">10 December, the aha moment</p><h2>A battle is a movie script</h2></div>
-<div><p>The breakthrough came when Dave started treating <code>battle.json</code> as a script, with cues for picture and sound. Until then it was mainly a record of who stood where, and when. Now each line of narration also says what the audience should see and hear as the words are spoken.</p>
-<p>The voice leads. The clock speeds up or waits so that the action lands on its word. It was tried first on Lexington and Concord, and by the next day every battle had its cues.</p></div></div>
+<div class="lead"><div><p class="when">December 10, my aha moment</p><h2>A battle is a movie script</h2></div>
+<div><p>The aha moment came when I started treating <code>battle.json</code> like a movie script, with visual and sound cues. Until then it was mainly a record of who stood where, and when. Now each line of narration also says what you should see and hear as the words are spoken.</p>
+<p>The voice leads. The clock speeds up or waits so the action lands on its word. I tried it first on Lexington and Concord. By the next day every battle had its cues.</p></div></div>
 <table class="cues"><thead><tr><th>The narrator says</th><th>On the map</th><th>You hear</th></tr></thead><tbody>
 <tr><td>“formed a column”</td><td>9:21. The Acton company forms its column.</td><td>The narrator alone</td></tr>
 <tr><td>“The regulars fired.”</td><td>9:29. Laurie’s companies open fire.</td><td>The regulars’ volley at the bridge</td></tr>
 <tr><td>“Fire, for God’s sake, fire!”</td><td>9:30. The Acton company fires back.</td><td>The militia’s volley from the causeway, just after</td></tr>
 <tr><td>“broke back toward the town”</td><td>9:33. Laurie’s men retreat.</td><td>About a hundred men running along a road</td></tr></tbody></table>
-<p class="note">The North Bridge, Concord, 19 April 1775, from the cues in its battle.json.</p>
+<p class="note">The North Bridge, Concord, April 19, 1775, from the cues in its battle.json.</p>
 <div class="sec"><h3>Two files are the heart of a battle</h3>
-<div class="two"><figure><img loading="lazy" src="plates/terrain.webp" width="1200" height="750" alt="Shaded relief of the ground around Concord, drawn from terrain.json"><h3>terrain.json is the set</h3><figcaption>The real ground, as a grid of measured heights. Lexington and Concord has 640,000 of them, one every 35 metres. This is the country around Concord, drawn from the file.</figcaption></figure>
+<div class="two"><figure><img loading="lazy" src="plates/terrain.webp" width="1200" height="750" alt="Shaded relief of the ground around Concord, drawn from terrain.json"><h3>terrain.json is the set</h3><figcaption>The real ground, as a grid of measured heights. Lexington and Concord has 640,000 of them, one every 35 meters. This is the country around Concord, drawn from the file.</figcaption></figure>
 <figure><pre tabindex="0" aria-label="One cue from battle.json"><code>{
   "at": "fired",
   "t": "1775-04-19 09:29",
@@ -217,63 +234,66 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 </div></section>
 <div class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 
-<article class="ch flip" style="border:0"><div><p class="when">6 to 10 December</p><h2>The road not taken: 3D</h2>
-<p>Immersive mode tilted the map to 50 degrees and stood the regiments up on the hills. It was the most spectacular thing the app had done. Five more design decisions followed in five days to keep the view on the map, keep aircraft the right shape and put real ground round the edges.</p>
-<p>It also cost 5.41 milliseconds a frame at Sidi Bou Zid, against 0.56 for the flat view, in an app meant for a laptop with modest graphics. Eleven days after it shipped, it was gone.</p></div>
-<figure><img class="shot" loading="lazy" src="plates/tilt-gettysburg.webp" width="1600" height="1000" alt="Gettysburg in the tilted 3D view, with brigades as solid blocks standing on hills"><figcaption>Gettysburg in the tilted view, 10 December. Nothing in this picture survives in today’s app except the history.</figcaption></figure></article>
+<article class="ch flip" style="border:0"><div><p class="when">December 6 to 10</p><h2>The road not taken: 3D</h2>
+<p>Immersive mode tilted the map to 50 degrees and stood the regiments up on the hills. It was the most spectacular thing the app had done. It took five more design decisions in five days to keep the view on the map, keep the aircraft the right shape and put real ground around the edges.</p>
+<p>It also took 5.41 milliseconds to draw a frame at Sidi Bou Zid, against 0.56 for the flat view, and I was building for a laptop with modest graphics.</p>
+<p>It lasted eleven days.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/tilt-gettysburg.webp" width="1600" height="1000" alt="Gettysburg in the tilted 3D view, with brigades as solid blocks standing on hills"><figcaption>Gettysburg in the tilted view, December 10. The only thing in this picture that’s still in the app is the history.</figcaption></figure></article>
 </div></div>
 
 <section class="band teal" id="redesign"><div class="in">
-<div class="lead"><div><p class="when">14 December</p><h2>Then Astra 6.3 redrew the map</h2></div>
-<div><p>It started with one battle, and the most personal one. Sidi Bou Zid is where Dave’s grandfather was captured in 1943. The account asks the viewer to remember three hills, and the reason only becomes clear much later. A camera that follows each column across the plain loses the distance between them.</p>
-<p>The answer was to stop moving. Seat the viewer beside an officer going over the battle afterwards, with one sheet on the table, north always up, and the story in the margin.</p></div></div>
+<div class="lead"><div><p class="when">December 14</p><h2>Then Astra 6.3 redrew the map</h2></div>
+<div><p>It started with one battle: Sidi Bou Zid, where my grandfather was captured in 1943. The account asks you to remember three hills, and you only find out why much later. A camera that follows each column across the plain loses the distance between them.</p>
+<p>The answer was to stop moving. You sit beside an officer going over the battle afterward, with one sheet on the table, north always up, and the story in the margin.</p></div></div>
 
 <div class="tabs" id="tabs" role="group" aria-label="Choose a battle"></div>
 <div id="wipe"><img class="a" id="after" src="plates/after-sidi-bou-zid.webp" alt=""><img class="b" id="before" src="plates/before-sidi-bou-zid.webp" alt=""><hr><input type="range" id="cut" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-<div class="ends"><span>Before, 13 December</span><span>Now, 24 December</span></div>
+<div class="ends"><span>Before, December 13 <button class="btn" id="zbefore">Zoom in</button></span><span><button class="btn" id="zafter">Zoom in</button> Now, December 24</span></div>
 <p class="note" id="cap"></p>
 
 <div class="sec"><h3>One afternoon, by the commit log</h3>
-<ol id="four"><li><b>4:33 PM</b>Sidi Bou Zid on a single north-up situation map, modelled on US Army sheets from August 1944.</li><li><b>5:44 PM</b>The idea spread to all five wars, with two playable designs for each.</li><li><b>6:34 PM</b>Dave’s five choices became the maps every battle uses.</li><li><b>7:28 PM</b>Merged to main: 74 files, all 47 battles started and checked.</li></ol></div>
+<ol id="four"><li><b>4:33 PM</b>Sidi Bou Zid on a single north-up situation map, modeled on US Army sheets from August 1944.</li><li><b>5:44 PM</b>The idea spread to all five wars, with two playable designs for each.</li><li><b>6:34 PM</b>I picked five, and they became the maps every battle uses.</li><li><b>7:28 PM</b>Merged to main: 74 files, all 47 battles started and checked.</li></ol></div>
 
-<div class="sec"><h3>Ten designs, five chosen</h3><p>Each pair showed the same battle at the same minute, so the choice was about the drawing. The gold frames are the ones in use.</p><div id="ten"></div></div>
+<div class="sec"><h3>Ten designs, five chosen</h3><p>Each pair showed the same battle at the same minute, so all I had to judge was the drawing. The gold frames are the ones I chose.</p><div id="ten"></div></div>
 
 <div class="sec"><h3>Why it was a step up</h3>
-<div class="why"><div><h3>The ground stays put</h3><p>The old camera moved with the units, so a hill you had learned slid away. Now each chapter gets one steady frame. You can look up from the text and find your place.</p></div>
-<div><h3>The story has a home</h3><p>Captions used to float over the battlefield. The account, clock, chapters, sources and an elevation profile now share one margin, and nothing sits on top of the fighting.</p></div>
+<div class="why"><div><h3>The ground stays put</h3><p>The old camera moved with the units, so a hill you had just learned slid away. Now each chapter gets one steady frame. You can look up from the text and find your place.</p></div>
+<div><h3>The story has a home</h3><p>Captions used to float over the battlefield. Now the account, clock, chapters, sources and an elevation profile share one margin, and nothing sits on top of the fighting.</p></div>
 <div><h3>One idea, five characters</h3><p>Every war kept its own paper, ink and type. Underneath, all five share the same signs, layout and controls. Learn one battle and you can read all 51.</p></div></div>
 <div class="speed" id="speed"></div>
 <p class="note">Milliseconds to draw one frame at Sidi Bou Zid, median of three runs in Chrome on Apple Metal, measured on the first sheet. Lower is better.</p></div>
 
-<div class="sec"><h3>Three days later, the old app was deleted</h3><p>On 17 December the five animated skins, immersive mode and the 3D view were removed: 6,226 lines out, 1,080 in. The new maps were no longer an option. They were Field Glass.</p></div>
+<div class="sec"><h3>Three days later, I deleted the old app</h3><p>On December 17 I took out the five animated skins, immersive mode and the 3D view: 6,226 lines out, 1,080 in. The new maps weren’t an option anymore. They were Field Glass.</p></div>
 
 <div class="sec"><h3>The first day was the small part</h3>
-<div class="lead" style="margin:0"><div><p>Astra 6.3 kept working on the design until Christmas Eve, and spent about 265 million tokens on it. The original redesign and its ten prototypes took 49 million. The other 81% went into refining what came out of that first afternoon.</p>
+<div class="lead" style="margin:0"><div><p>Astra 6.3 and I kept working on the design until Christmas Eve. It spent about 265 million tokens. The original redesign and its ten prototypes took 49 million. The other 81% went into refining what came out of that first afternoon.</p>
 <p>The aircraft, ships, landings, guns and illustrated unit cards alone took nearly twice as much as the redesign itself.</p></div>
 <figure id="astra"></figure></div></div>
 </div></section>
 
 <section class="band"><div class="in">
-<article class="ch"><div><p class="when">18 to 20 December</p><h2>The new maps came alive</h2>
-<p>A still sheet turned out to be a better stage, and this work took the largest share of Astra 6.3’s effort. Aircraft, parachutes and gliders came back, drawn to suit the paper. Landing craft ran in to the beaches, ships fired and shells burst ashore. Artillery, tanks and infantry got their own fire.</p>
-<p>Four battles joined, bringing the total to 51: Long Island, Chattanooga, Celles, and Riva Ridge and Mount Belvedere. Unit cards gained illustrations by army and period.</p></div>
+<article class="ch"><div><p class="when">December 18 to 20</p><h2>The new maps came alive</h2>
+<p>A still map turned out to be a better stage, and this work took the largest share of Astra 6.3’s effort. Aircraft, parachutes and gliders came back, drawn to suit the paper. Landing craft ran in to the beaches, ships fired and shells burst ashore. Artillery, tanks and infantry got their own fire.</p>
+<p>I added four more battles, which made 51: Long Island, Chattanooga, Celles, and Riva Ridge and Mount Belvedere. The unit cards got illustrations by army and period.</p></div>
 <figure><img class="shot" loading="lazy" src="plates/omaha.webp" width="1600" height="1000" alt="Omaha Beach at 06:39 on the situation map, with landing craft, shellfire and named strongpoints"><figcaption>Omaha Beach, 06:39. Landing craft off Dog Green, with shells from the ships in flight.</figcaption></figure></article>
-<article class="ch flip"><div><p class="when">24 December</p><h2>Christmas Eve</h2>
-<p>Thirty-one commits by mid-morning. The start screen now plays a battle while you choose one. An About page explains how the battles are reconstructed, and opens with a foreword about summers spent in empty Virginia fields, looking for musket balls and never finding one.</p>
-<p>The dedication is dated 25 December 2026.</p></div>
+<article class="ch flip"><div><p class="when">December 24</p><h2>Christmas Eve</h2>
+<p>Thirty-three commits by noon. The start screen now plays a battle while you choose one. I wrote a foreword for the new About page, about the summers my sister and I spent with Dad in empty Virginia fields, and the musket balls I never found.</p>
+<p>The dedication is dated December 25, 2026.</p></div>
 <figure><img class="shot" loading="lazy" src="plates/start-4.webp" width="1600" height="1000" alt="Today's start screen: an oxblood panel listing twelve Revolution battles beside a live engraved map of Germantown"><figcaption>The start screen on Christmas Eve, previewing Germantown.</figcaption></figure></article>
-<article class="ch"><div><p class="when">12 October to 24 December</p><h2>At least 6.9 billion tokens</h2>
-<p>Dave directed the work and AI models wrote most of the code. Claude did the largest share. Codex, Grok and Gemini all had a hand in it.</p>
-<p>About 97% of those tokens are cache reads: a model going back over what it already had in front of it. The models’ own output came to about 34.5 million.</p></div>
+<article class="ch"><div><p class="when">October 12 to December 24</p><h2>At least 6.9 billion tokens</h2>
+<p>I directed the work, and AI models wrote most of the code. Claude did the largest share. Codex, Grok and Gemini all had a hand in it.</p>
+<p>About 97% of those tokens are cache reads, which is a model going back over what it already had in front of it. What the models actually wrote came to about 34.5 million.</p></div>
 <figure class="sync" id="tok"></figure></article>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in"><h2>The decisions that shaped it</h2>
-<p style="margin-top:14px">Field Glass keeps a numbered record of each design decision and the reasons for it. These 14 of the 66 mattered most. The last column says what became of each.</p>
+<p style="margin-top:14px">I kept a numbered record of each design decision and the reasons for it. These 14 of the 66 mattered most. The last column says what became of each.</p>
 <table><thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Today</th></tr></thead><tbody id="adr"></tbody></table></div></section>
 
-<footer class="band ox"><div class="in" id="end"><div><h2>See it for yourself</h2><p style="margin-top:16px">Pick a war, pick a battle, and let the narrator start. It needs a laptop, desktop or tablet.</p><a class="btn" id="open" href="../">Open Field Glass</a></div>
-<div class="note" style="color:#d9ccb2"><p>Sources: the git history, pull requests, design decisions and benchmark notes in <a href="https://github.com/vauseware/field-glass">the Field Glass repository</a>, as of 24 December 2026. Token counts come from the assistants’ own usage logs. Dates and times are US Eastern.</p><p>The screenshots come from running each old version again, apart from the ten design studies, which are the repository’s own. Text set in Georgia appears in a close match, Gelasio. “Before” pictures use the build of 13 December. “Now” pictures use the build of 24 December, so they include work done since the redesign.</p></div></div></footer>
+<footer class="band ox"><div class="in" id="end"><div><h2>See it for yourself</h2><p style="margin-top:16px">Pick a war, pick a battle, and let the narrator start. You’ll need a laptop, desktop or tablet.</p><a class="btn" id="open" href="../">Open Field Glass</a></div>
+<div class="note" style="color:#d9ccb2"><p>Sources: the git history, pull requests, design decisions and benchmark notes in <a href="https://github.com/vauseware/field-glass">the Field Glass repository</a>, as of noon on Christmas Eve, December 24, 2026. Token counts come from the assistants’ own usage logs. Dates and times are US Eastern.</p><p>The screenshots come from running each old version again, apart from the ten design studies, which are the repository’s own. Text set in Georgia appears in a close match, Gelasio. “Before” pictures use the build of December 13. “Now” pictures use the build of December 24, so they include work done since the redesign.</p></div></div></footer>
 
+<dialog id="zoom" aria-label="Zoomed picture"><div id="stage"><img id="big" alt="" draggable="false"></div>
+<div id="tools"><p id="zcap" aria-live="polite"></p><button class="btn" id="zprev">Back</button><button class="btn" id="znext">Next</button><button class="btn" id="zout" aria-label="Zoom out">−</button><button class="btn" id="zfit" aria-label="Fit to the window">100%</button><button class="btn" id="zin" aria-label="Zoom in">+</button><button class="btn" id="zclose">Close</button></div></dialog>
 <script type="module" src="story.js"></script>
 </body></html>
