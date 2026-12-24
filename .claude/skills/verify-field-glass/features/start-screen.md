@@ -36,6 +36,7 @@ Preconditions:
 - Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/title-controls.cjs` for mute, reload, Credits and return. The journey reads the march's volume and paused state from `fg.startMusic()`.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/start-screen.cjs`. Every line is `PASS`, and `<dir>/start-screen-1-bare.png` through `-5-all-battles.png` show each step.
+- **Preview loop.** Run `bash $F/fg.sh drive <dir> $F/journeys/preview-loop.cjs`. The first frame repeats after 18 seconds at Iwo Jima and Saratoga. Inspect both loop shots for stray gunfire.
 - **Preview and About.** The same journey checks motion at Saratoga, pause, resume, reduced motion on the Second World War map and a round trip through About. Inspect the preview, paused, still, about and return shots.
 - **Default war.** Load the bare URL. `#splash` is visible with class `war-revolution`, `.tl-war[data-war="revolution"]` has `aria-pressed="true"`, and the `.row` count equals the Revolution battles in `battles/index.json`.
 - **Switch war.** Click `.tl-war[data-war="ww2"]`. The hash is `#ww2`, `#splash` has class `war-ww2`, `.tag` names the Second World War, and `history.length` is unchanged.

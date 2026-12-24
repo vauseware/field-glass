@@ -46,7 +46,7 @@ async function preparePlate(war, id, dpr) {
   const skin = sheetFor(war), { start, end } = previewSpan(b);
   skin.overprint(b);
   const sheet = skin.build(b, T, dpr);
-  return (cv, seconds) => {
+  return (cv, seconds, seek) => {
     const g = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const t = start + (end - start) * seconds / DURATION;
@@ -54,7 +54,7 @@ async function preparePlate(war, id, dpr) {
     const safe = { l:0, t:0, r:W, b:H };
     const z = skin.fit(b, safe, W, H).zoom;
     const sx = x => W/2 + x*z, sy = y => H/2 - y*z, half = b.extent/2;
-    skin.plot(g, { B:b, sheet, t, W, H, safe, sx, sy, z, clock:seconds },
+    skin.plot(g, { B:b, sheet, t, W, H, safe, sx, sy, z, clock:seconds, seek },
       { l:sx(-half), r:sx(half), t:sy(half), b:sy(-half) }, null, null, 0);
     return b.name + '  ·  ' + fmtTime(t);
   };
@@ -81,9 +81,9 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
 
   const toggle = el.querySelector('#preview-toggle'), caption = el.querySelector('.preview small');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches, paint, elapsed = 0, last = 0, frame;
+  let paused = reduced.matches, paint, elapsed = 0, seek = 0, last = 0, frame;
   function draw() {
-    const name = paint(cv, elapsed);
+    const name = paint(cv, elapsed, seek);
     if (label.textContent !== name) label.textContent = name;
   }
   function animate(now) {
@@ -92,7 +92,9 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
     if (document.hidden || el.querySelector('#dedication').open) { last = 0; return; }
     if (!last) last = now;
     if (now - last < 1000 / 24) return;
-    elapsed = (elapsed + Math.min(now - last, 200) / 1000) % DURATION;
+    elapsed += Math.min(now - last, 200) / 1000;
+    // A rewind must clear the shots still in flight on the cached sheet.
+    if (elapsed >= DURATION) { elapsed -= DURATION; seek++; }
     last = now;
     draw();
   }
@@ -156,7 +158,7 @@ export function showSplash(list, war, open, onWar, { autoDedicate = true } = {})
   el.onclick = e => {
     const b = e.target.closest('button');
     if (b?.dataset.war) {
-      if (war !== b.dataset.war) elapsed = 0;
+      if (war !== b.dataset.war) { elapsed = 0; seek++; }
       war = b.dataset.war;
       history.replaceState(null, '', `#${war}`);
       render();
