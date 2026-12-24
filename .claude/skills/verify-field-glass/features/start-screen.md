@@ -7,7 +7,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 - `loading.cjs` holds the script, terrain and battle list requests. Each time, `#loading` covers the controls until the list or map appears.
 
 - The subtitle stays above the war list. The map loops an 18-second excerpt with no narration or battle sound. Pause stops the map. Reduced motion starts it paused.
-- About opens the Christmas 2026 foreword. All battles returns to the selected war.
+- About opens the Christmas 2026 foreword followed by the illustrated About the Atlas section. All battles returns to the selected war.
 - `ss-default` opens the American Revolution from a bare URL.
 - `ss-war` switches card, backdrop and URL hash when a timeline button is chosen, without adding history entries.
 - `ss-empty` shows the in-preparation card for a war with no battles, with buttons to the other wars.
