@@ -204,9 +204,11 @@ vause.io, verify the destination inbox, and set the Worker secret `REPORT_TO` to
 from reports@vause.io and takes up to five reports a minute per IP at each Cloudflare location. The
 local static server cannot send email; the reports journey mocks delivery.
 
-**Change notes.** For each change viewers will notice, add a short line to [changes.txt](../changes.txt),
-naming the battle or war where it helps. Keep old lines, so readers who missed several updates see them
-all. A build with no new notes still offers Reload.
+**Change notes.** What Changed lists the notes in [changes.txt](../changes.txt), then the note of every
+release tag after `v2026.12.18.10`, without its PR number. `changes.txt` is closed: do not add to it or
+edit it. Viewers read the release note, so write the `Release note:` line for them, and name the battle or
+war where it helps. A build with no new notes still offers Reload. See
+[ADR-0065](adr/0065-what-changed-reads-the-release-tags.md).
 
 **Release tags.** Every merge to main gets a release tag from `.github/workflows/release-tag.yml`. The
 first of a New York day is `vYYYY.MM.DD`, then `.2`, `.3`. Its message is the release note: a

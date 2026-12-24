@@ -134,6 +134,20 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
     await p.reload(); await ready();
     ok(await hidden(), 'no repeat on the same build');
 
+    // The visitor last saw the 21 notes of changes.txt. The release tags carry every note after those.
+    const revisit = async count => {
+      await p.evaluate(n => localStorage.setItem('fieldglass.version', JSON.stringify({ build: 'past', count: n })), count);
+      await p.reload(); await ready();
+    };
+    await revisit(21);
+    const missed = await notes();
+    ok(!await hidden() && missed.length > 0 && missed.length === current.changes.length - 21 &&
+      missed.at(-1).startsWith('Land fire on the sheets') && !missed.some(n => /no release notes|#\d/.test(n)),
+      'a return visit lists the merges since the last one: ' + missed.join(' | '));
+    await shot('since-last-visit');
+    await revisit(current.changes.length);
+    ok(await hidden(), 'a return visit to a build with no new notes stays quiet');
+
     vintage = true;
     await p.goto(base + '?study=b#gettysburg@1863-07-02T12:20');
     await ready();

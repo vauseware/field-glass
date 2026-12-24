@@ -7,11 +7,14 @@ export function watchUpdates(resume, { showHistory = true } = {}) {
   const panel = document.querySelector('#updates'), reload = panel.querySelector('#reload');
   let offered = null, dismissed = null;
   function show(version, since, pending) {
+    const notes = version.changes.slice(since).reverse();
+    if (!notes.length) {
+      if (!pending) return; // Nothing to tell a returning visitor.
+      notes.push('This update has no release notes.');
+    }
     offered = pending ? version.build : null;
     reload.hidden = !pending;
     panel.querySelector('small').textContent = pending ? 'Update available' : 'Since your last visit';
-    const notes = version.changes.slice(since).reverse();
-    if (!notes.length) notes.push('This update has no release notes.');
     panel.querySelector('ul').replaceChildren(...notes.map(note => {
       const li = document.createElement('li');
       li.textContent = note;

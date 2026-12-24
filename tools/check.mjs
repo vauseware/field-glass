@@ -19,7 +19,7 @@ import { checkBattleLoop } from './battle-loop-check.mjs';
 import { checkSkills, outside, format } from './skills-check.mjs';
 import { auditBattle, library as syncLibrary } from './sync-audit.mjs';
 import { ringOf, cardSpot, leader, CARD_LEAD, signOffset } from '../sim.js';
-import { releaseDay, nextTag, releaseNote } from './release-tag.mjs';
+import { releaseDay, nextTag, releaseNote, viewerNotes } from './release-tag.mjs';
 
 // Release tags: the New York day, a numbered suffix after the first, and the note Credits shows.
 assert.equal(releaseDay(new Date('2026-12-20T03:43:14Z')), '2026.12.19', 'late evening in New York keeps its day');
@@ -34,6 +34,12 @@ assert.equal(releaseNote({ number: 378, title: 'Show a compass while Field Glass
 assert.equal(releaseNote({ number: 382, title: 'chore(repo)!: prepare the public repo',
   body: 'Why.\r\n\r\nRelease note: Open the repository to the public\r\n' }), 'Open the repository to the public (PR #382)');
 assert.equal(releaseNote({ title: 'docs: fix a typo' }), 'Fix a typo');
+assert.deepEqual(viewerNotes(['v2026.12.19.3 Draw crews (PR #390, ADR-0061); shorten labels with ≈ (PR #391)',
+  'v2026.12.19.2 Open links in a new tab (#388, #389)', 'v2026.12.19 Land fire (tanks too)', 'v2026.12.18.10 README (PR #383)', 'v2026.12.18 Old']),
+  ['Land fire (tanks too)', 'Open links in a new tab', 'Draw crews; shorten labels with ≈'], 'What Changed: only releases after changes.txt, oldest first');
+assert.deepEqual(viewerNotes(['v2026.12.18 Old']), [], 'a checkout without the tags adds no notes');
+assert.equal(readFileSync('changes.txt', 'utf8').trim().split('\n').length, 21,
+  'changes.txt is closed: the release tag carries the note (ADR-0065). A line here would shift the count visitors have saved');
 
 {
   const clear = () => true, west = [-35, 0];
