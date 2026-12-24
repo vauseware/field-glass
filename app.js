@@ -27,7 +27,7 @@ const ui = { play: $('#play'), scrub: $('#scrub'), clock: $('#clock'), follow: $
   capPips: $('#cap-pips'), track: $('#track'), tickTip: $('#tick-tip'), settingsBtn: $('#settings-btn'), fullscreenBtn: $('#fullscreen-btn'),
   settings: $('#settings'),
   keysDlg: $('#keys-dlg'), keysList: $('#keys-list'), keysLabel: $('#keys-label'), legendLabel: $('#legend-label'), narrationVol: $('#vol-narration'), volMusic: $('#vol-music'),
-  speakers: document.querySelectorAll('.speaker'), soundOn: $('#sound-on'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
+  speakers: document.querySelectorAll('.speaker'), volSound: $('#vol-sound'), srcSounds: $('#src-sounds'), srcSoundList: $('#src-sound-list') };
 
 let B = null, skin = null, sheet = null, buildMs = 0; // the battle, its sheet (themes.js), what the sheet built for it and how long that took
 let t = 0, playing = false, speed = 10, curEvent = null, shownEvent = null;
@@ -811,9 +811,7 @@ function bindPrefs() {
 }
 bindPrefs();
 
-// Sound: the speakers, `m` and the Battle sound switch in Settings turn battle sound and music off and on
-// for every battle; the Sound and Music sliders in Settings set their levels. On is stored as fieldglass.sound, the
-// levels with the other volumes in fieldglass.volume.
+// Mute leaves the three saved volumes and the narration clock alone.
 let soundOn = true;
 try { soundOn = localStorage.getItem('fieldglass.sound') !== 'off'; } catch {}
 const musicLevel = () => (soundOn ? +ui.volMusic.value / 100 : 0);
@@ -822,10 +820,10 @@ function hearPrefs() {
   for (const button of ui.speakers) {
     button.setAttribute('aria-pressed', !soundOn);
     button.setAttribute('aria-label', label);
-    button.title = label + ' music and battle sound (M)';
+    button.title = label + ' all audio (M)';
   }
   if (!soundOn) { startMus?.silence(); mus?.silence(); }
-  ui.soundOn.checked = soundOn;
+  voice.audio.muted = !soundOn;
   snd?.set(soundOn && +ui.volSound.value > 0, +ui.volSound.value / 100);
 }
 function setSound(on) { soundOn = on; try { localStorage.setItem('fieldglass.sound', on ? 'on' : 'off'); } catch {} if (on) snd?.start(); hearPrefs(); }
@@ -849,8 +847,7 @@ for (const button of ui.speakers) button.onclick = () => {
   if (button === dedicationSpeaker && button.classList.contains('play')) resumeMarch();
   else setSound(!soundOn);
 };
-ui.soundOn.addEventListener('change', () => setSound(ui.soundOn.checked));
-ui.volSound.addEventListener('input', () => { if (+ui.volSound.value > 0 && !soundOn) { soundOn = true; try { localStorage.setItem('fieldglass.sound', 'on'); } catch {} } hearPrefs(); });
+ui.volSound.addEventListener('input', hearPrefs);
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, e => {
   snd?.resume(); mus?.unblock();
   if (e.target !== dedicationSpeaker) resumeMarch();
@@ -943,7 +940,7 @@ const SHORTCUTS = [
     fps.hidden = !fps.hidden;
     if (!fps.hidden) resetFps();
   } },
-  { key: 'm', label: 'M', does: 'Sound and music on or off', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
+  { key: 'm', label: 'M', does: 'Mute or unmute all audio', splash: true, run: e => { if (!e.repeat) setSound(!soundOn); } },
   { key: 's', label: 'S', does: 'Settings: open or close', run: () => dialogOpen() || setSettings(ui.settings.hidden) },
   { key: 'l', label: 'L', does: 'The Legend: what each symbol on the map means', run: () => toggleDialog(ui.legendDlg) },
   { key: '?', label: '?', does: 'These keyboard shortcuts', run: e => { if (!e.repeat) toggleDialog(ui.keysDlg); } },
@@ -1045,7 +1042,7 @@ addEventListener('hashchange', () => { if (named() !== B?.id) location.reload();
 ui.home.onclick = () => { location.hash = WARS.find(w => w.war === list.find(e => e.id === B.id).war).id; };
 requestAnimationFrame(frame);
 if (navigator.webdriver) window.fg = { // journeys only: read the camera, the clock, the clear rect and the unit on the card, and hold the opening at a moment for a frame
-  state: () => ({ cam: { ...cam }, t, playing, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
+  state: () => ({ cam: { ...cam }, t, playing, voiceMuted: voice.audio.muted, voice: voice.ev ? B.events.indexOf(voice.ev) : null, queued: voice.queue.map(ev => B.events.indexOf(ev)), pace, speed, speaking: speaking(), at: voice.audio.currentTime, follow: ui.follow.checked, clear: { ...safeRect() }, selected: selected?.id ?? null, linked, arrow: arrowAt, card: cardRing && { ring: { ...cardRing }, side: cardSide }, opening: opening && { e: opening.e, wide: opening.wide, target: opening.target, cover: opening.cover } }),
   hold: e => { if (opening) opening.hold = opening.e = e; },
   rings: () => B.units.filter(u => u.pose && u.screen).map(u => ({ id: u.id, ...ringOf(u.screen),
     tag: u.tag, callout: u.callout, width: u.screen.w })), // the recorded point and the printed sign (ADR-0056)

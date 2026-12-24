@@ -32,9 +32,8 @@ the fades. The **Sidi Bou Zid** link opens that battle at its start.
 
 The march starts with the dedication. If your browser blocks autoplay, click **Play music** on the dedication.
 
-The speaker beside **Credits**, and on the dedication, mutes the march; so does **M**. The browser
-remembers this for music and battle sound across wars and reloads. Narration has its own volume in
-Settings.
+The speaker beside **Credits**, the speaker on the dedication and **M** mute all audio.
+The browser remembers that choice across wars and reloads.
 
 **Credits** opens [the credits page](credits/index.html): the full dedication, dated 12/25/2026, under the
 byline, then the people, recordings, maps, terrain, type and software behind Field Glass. Expand a battle
@@ -197,7 +196,7 @@ and reading tips. The keys, from `SHORTCUTS` in `app.js`:
 | ← → | Step back or forward 30 seconds, or a 240th of a long battle |
 | F | Follow the action on or off |
 | P | Show or hide frames per second (FPS) at the top left of the map |
-| M | Sound and music on or off |
+| M | Mute or unmute all audio |
 | S | Settings open or closed |
 | L | The Legend |
 | ? | The keyboard shortcuts |
@@ -208,11 +207,10 @@ a dialog, then What Changed, Settings, Chapters and the unit card.
 
 ### Settings and sound
 
-**Settings** holds the **Battle sound** switch and three volumes: Sound (battle sound), Music and Narration. The
-browser keeps the volumes for every battle (`fieldglass.volume` in `localStorage`; the old
-`fieldglass.titles` and `fieldglass.captions` keys are ignored). The switch, the speaker on the bar and
-M all turn battle sound and music on and off together, for every battle (`fieldglass.sound`). Both
-start on. At Narration zero nothing is read, and the timing stays the same.
+[**Settings**](docs/screenshots/settings.jpg) has three volume sliders for **Battle sounds**, **Music** and **Narration**.
+The speaker on the bar and **M** mute or unmute all three. You can adjust the mix while muted.
+The browser remembers the levels (`fieldglass.volume`) and mute setting (`fieldglass.sound`) across
+battles. Audio starts on. At Narration zero nothing is read, and the timing stays the same.
 
 **Music** is all recorded, and public domain or CC0 in both performance and tune (`music/manifest.json`,
 credited in [THIRD_PARTY.md](THIRD_PARTY.md)). The start screen plays a period march for the war on

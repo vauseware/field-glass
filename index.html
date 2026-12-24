@@ -111,11 +111,9 @@
   /* The settings, over their button. */
   #settings { right: 16px; bottom: 106px; z-index: 1; width: 320px; padding: 12px 18px 14px; }
   #settings h2 { margin: 0 0 2px; font: 400 21px/1.3 var(--sc); letter-spacing: 0.06em; }
-  #settings .switch { display: flex; justify-content: space-between; }
-  .vols { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--hair); }
-  .vol { display: flex; align-items: center; font: 18px/1.2 var(--fell); }
-  .vol span { flex: none; width: 104px; }
-  .vol input { flex: 1; min-width: 0; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .vols { display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; }
+  .vol { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font: 18px/1.2 var(--fell); }
+  .vol input { width: 100%; min-width: 0; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
   .vol input::-webkit-slider-runnable-track { height: 6px; border: 1px solid var(--groove-rule); border-radius: 3px; background: var(--fill) 0 / var(--p, 0%) 100% no-repeat, var(--groove); }
   .vol input::-moz-range-track { height: 6px; border: 1px solid var(--groove-rule); border-radius: 3px; background: var(--groove); }
   .vol input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--fill); }
@@ -401,8 +399,6 @@
   .theme-situation.complete #caption { bottom: calc(13vh + 95px); }
   .theme-situation.complete .result:hover { text-decoration: underline; }
   .theme-situation #bar .keys { font-family: Arial, sans-serif; }
-  .theme-situation #settings .switch span { order: -1; }
-  .theme-situation #settings .switch input { z-index: 1; }
   .theme-situation #bar .keys button:hover { color: var(--gold); }
   .theme-situation #bar :focus-visible, .theme-situation #info-btn:focus-visible { outline-color: var(--gold); }
   .theme-situation #clock { gap: 7px; }
@@ -877,9 +873,8 @@
 
 <div id="settings" class="panel" role="group" aria-label="Settings" hidden>
   <h2>Settings</h2>
-  <label class="switch" title="Battle sound in every battle (m)"><span>Battle sound</span><input id="sound-on" type="checkbox" checked><i></i></label>
   <div class="vols">
-    <label class="vol"><span>Sound</span><input id="vol-sound" type="range" min="0" max="100" value="60" data-pref="fieldglass.volume" data-field="sound"></label>
+    <label class="vol"><span>Battle sounds</span><input id="vol-sound" type="range" min="0" max="100" value="60" data-pref="fieldglass.volume" data-field="sound"></label>
     <label class="vol"><span>Music</span><input id="vol-music" type="range" min="0" max="100" value="40" data-pref="fieldglass.volume" data-field="music"></label>
     <label class="vol"><span>Narration</span><input id="vol-narration" type="range" min="0" max="100" value="80" data-pref="fieldglass.volume" data-field="narration"></label>
   </div>

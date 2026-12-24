@@ -1,6 +1,6 @@
 # Chapters
 
-The battle's title sits at the head of the margin at the left. Its button (`#info-btn`, which reads "Chapters" and is named "Details and chapters") opens a drawer over the margin, at the margin's width. The drawer's menu reads Chapters, Details and Sources. Chapters lists the chapters, the current one open to its whole story. **Settings** on the bar opens a panel with the Battle sound switch and the Sound, Music and Narration sliders. The current chapter's name shows in the caption in the margin (`chrome.md`).
+The battle's title sits at the head of the margin at the left. Its button (`#info-btn`, which reads "Chapters" and is named "Details and chapters") opens a drawer over the margin, at the margin's width. The drawer's menu reads Chapters, Details and Sources. Chapters lists the chapters, the current one open to its whole story. **Settings** on the bar opens a panel with the Battle sounds, Music and Narration sliders. The current chapter's name shows in the caption in the margin (`chrome.md`).
 
 ## Sub-features
 

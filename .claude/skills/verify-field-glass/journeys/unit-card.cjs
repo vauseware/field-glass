@@ -83,8 +83,8 @@ const BUSY = [ // battle, the unit to open, and a name for the shot
   ok(!s.show, 'a click on the clock closes it');
   await clickUnit('lexington'); await p.click('#settings-btn'); await frames(10); s = await st();
   ok(s.show, 'a click on the Settings gear keeps it: Settings changes how the moment is seen, not the moment');
-  await p.click('#settings label:has(#sound-on)'); await frames(5); await p.click('#settings label:has(#sound-on)'); await frames(5); s = await st();
-  ok(s.show, 'and so does a switch in Settings');
+  await p.click('#vol-sound'); await frames(5); s = await st();
+  ok(s.show, 'and so does a slider in Settings');
   await p.keyboard.press('s'); await frames(5);
   await p.click('#play'); await frames(10); s = await st();
   ok(!s.show && s.playing, 'a click on Play closes it, and plays');
