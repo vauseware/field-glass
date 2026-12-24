@@ -12,7 +12,7 @@ Play it at https://fieldglass.vause.io.
 
 A compass covers the page until the battle list or the first map frame is ready. Choose a war on the
 timeline along the foot of the screen. The list gives each battle's running time. Beside it, the map loops an
-18-second excerpt from a battle picked at random. The clock follows the units. The preview adds
+18-second excerpt from a battle picked at random. Gunfire resets when the excerpt loops. The clock follows the units. The preview adds
 no narration or battle sound to the march. Use the button beside the caption to pause or play.
 The map waits while the dedication is open. With reduced motion it starts paused.
 
