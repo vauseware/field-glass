@@ -23,9 +23,12 @@ The map waits while the dedication is open. With reduced motion it starts paused
 At 640 pixels wide or less, only the laptop suggestion appears on load. **Continue anyway** dismisses
 it for future visits. You can still open **Dedication** and read release notes in **Credits**.
 
-On your first visit on a wider screen, the dedication fades in, stays for 30 seconds, then fades out.
+The dedication uses initials for both men. On your first visit on a wider screen, it fades in,
+stays for 30 seconds, then fades out.
 **Dedication** fades it in again and leaves it open until you press Esc or click ×. Reduced motion skips
 the fades. The **Sidi Bou Zid** link opens that battle at its start.
+
+![The dedication](docs/screenshots/dedication.png)
 
 The march starts with the dedication. If your browser blocks autoplay, click **Play music** on the dedication.
 

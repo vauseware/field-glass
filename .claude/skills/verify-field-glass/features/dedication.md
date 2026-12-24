@@ -1,6 +1,6 @@
 # Dedication
 
-Field Glass is dedicated to James E. Vause Jr. and James E. Vause Sr. Each rank appears below the name. The grandfather’s dates follow his name, and “Later served with” starts a new line. A wider gap separates the two tributes. On the first visit the dedication opens over the start screen. Close and Esc dismiss it at once. **Dedication** reopens it until closed. "Sidi Bou Zid" opens that battle on "Frühlingswind".
+Field Glass is dedicated to J. E. Vause Jr. and J. E. Vause Sr. Each rank appears below the name. The grandfather’s dates follow his name, and “Later served with” starts a new line. A wider gap separates the two tributes. On the first visit the dedication opens over the start screen. Close and Esc dismiss it at once. **Dedication** reopens it until closed. "Sidi Bou Zid" opens that battle on "Frühlingswind".
 
 ## Sub-features
 
@@ -12,7 +12,7 @@ Field Glass is dedicated to James E. Vause Jr. and James E. Vause Sr. Each rank 
 - `dd-link` closes it and opens `#sidi-bou-zid`: the battle at 0400 hrs 14 Feb, cover showing the start of "Frühlingswind".
 - `dd-still` under `prefers-reduced-motion: reduce` shows and hides it with no fade, after the same hold.
 - `dd-skip` never opens it by itself on a battle link or under `,warp`, and stores nothing then, so the first start screen visit still shows it.
-- `DEDICATION` in `splash.js` holds one array per paragraph. A `[text, href]` pair is a link. Update the matching text in `dedication.cjs` when the wording changes.
+- `DEDICATION` in `credits/dedication.js` holds one array per paragraph. A `[text, href]` pair is a link. Update the matching text in `dedication.cjs` when the wording changes.
 
 ## How to get to it (user POV)
 
