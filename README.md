@@ -16,7 +16,7 @@ timeline along the foot of the screen. The list gives each battle's running time
 no narration or battle sound to the march. Use the button beside the caption to pause or play.
 The map waits while the dedication is open. With reduced motion it starts paused.
 
-[About](about/index.html) explains how to explore the atlas. **All battles** returns to the selected war.
+[About](about/index.html) opens Dave Vause’s foreword about making the atlas for his father for Christmas 2026. **All battles** returns to the selected war.
 
 ![About Field Glass](docs/screenshots/about.png)
 

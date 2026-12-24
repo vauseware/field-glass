@@ -74,8 +74,11 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   await shot('still');
   ok(await p.$eval('.subtitle', el => el.innerText === 'An interactive atlas of military history.'), 'the subtitle stays above the war list');
   await Promise.all([p.waitForNavigation(), p.click('#about-link')]);
-  ok(await p.$eval('h1', h => h.textContent === 'About Field Glass') && p.url().endsWith('about/?war=ww2'), 'About keeps the selected war');
-  await shot('about');
+  ok(await p.$eval('h1', h => h.textContent === 'Field Glass') && p.url().endsWith('about/?war=ww2'), 'About keeps the selected war');
+  ok(await p.evaluate(() => document.querySelector('article h2').textContent === 'Foreword' &&
+    document.querySelector('footer time').textContent === 'Christmas 2026' &&
+    document.documentElement.scrollWidth <= innerWidth), 'About shows the signed Christmas foreword without horizontal overflow');
+  await p.screenshot({ path: dir + '/start-screen-about.png', fullPage:true });
   await Promise.all([p.waitForNavigation(), p.click('#back')]);
   await p.waitForSelector('#preview-toggle', { visible:true });
   ok((await state()).pressed === 'ww2' && await still(), 'All battles returns to the Second World War with reduced motion');

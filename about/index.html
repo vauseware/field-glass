@@ -15,7 +15,10 @@
   img { display:block; margin:auto; }
   h1 { font:normal clamp(40px,5.2vw,76px)/1.12 Georgia,serif; letter-spacing:-.045em; margin:.25em 0 .12em; }
   header p { margin:0; font-style:italic; color:#79442e; }
-  article { border-bottom:1px solid #97774b; padding:.4em 0; }
+  h2 { text-align:center; font:normal .85em Georgia,serif; letter-spacing:.22em; text-transform:uppercase; color:#79442e; margin:1.6em 0; }
+  article > p:first-of-type::first-letter { float:left; font-size:3.3em; line-height:.9; margin:.05em .08em 0 0; color:#702e25; }
+  footer { text-align:right; font-style:italic; margin-top:1.6em; padding-bottom:1.3em; border-bottom:4px double #97774b; }
+  time { font-size:.9em; color:#79442e; }
 </style>
 </head>
 <body>
@@ -23,13 +26,27 @@
 <main>
   <header>
     <img src="../favicon.svg" width="54" height="54" alt="">
-    <h1>About Field Glass</h1>
+    <h1>Field Glass</h1>
     <p>An interactive atlas of military history.</p>
   </header>
   <article>
-    <p>Field Glass replays historical battles on maps of the ground where they were fought. As the narrator tells the story, you can follow the movements of individual units across the battlefield.</p>
-    <p>Choose a war on the timeline, then select a battle. Pause to study the terrain, zoom in on a position, or go back to see how a maneuver unfolded.</p>
-    <p>Each replay follows the historical record. You can find the sources for each battle in Credits.</p>
+    <h2>Foreword</h2>
+    <p>My father is a difficult man to shop for. He has everything he needs, and by early October of 2026, I was already wondering what on earth I was going to get him for Christmas.</p>
+    <p>Dad enlisted in the United States Army in 1966 at the age of eighteen. He served with the 173rd Airborne Brigade in Vietnam, where he was wounded and awarded the Purple Heart.</p>
+    <p>He went on to fly Black Hawks, which, as far as I was concerned, was about the coolest thing a dad could do.</p>
+    <p>He spent much of his career as an instructor pilot. He retired in the late 1990s, only to be recalled to active duty after September 11th and serve a six-month tour in Afghanistan.</p>
+    <p>He's been interested in military history for as long as I can remember. It's an interest we share.</p>
+    <p>Growing up, I spent many hours with Dad standing in empty fields in the hot Virginia summer sun. Manassas, Fredericksburg, Yorktown. I loved visiting those battlefields. I was always on the lookout for musket balls, as if one would be lying there on the ground.</p>
+    <p>Never found one.</p>
+    <p>I carried on the family tradition with my own children, making them visit Fort Fisher on our trips to the beach.</p>
+    <p>Dad and I are particularly fond of the American Revolution. A few years ago, we spent some time together in Philadelphia, visiting Independence Hall, the Museum of the American Revolution and several other historic sites.</p>
+    <p>So, this year, I decided to make Dad something for Christmas.</p>
+    <p>I spent the better part of the next three months building Field Glass.</p>
+    <p>Field Glass is an interactive atlas of military history. Each battle unfolds on a map of the ground where it was fought. A narrator tells the story as the armies move across the landscape. You can pause to study the terrain, follow an individual regiment or go back and watch a particular maneuver unfold.</p>
+    <p>Each battle follows the historical record. The maps draw on the cartographic traditions of their respective periods, and the sources for each account are available to anyone who wishes to read further.</p>
+    <p>I hope Dad enjoys exploring these battlefields as much as I've enjoyed putting them together for him.</p>
+    <p>At least this time we'll be in the air conditioning.</p>
+    <footer>Dave Vause<br><time datetime="2026-12">Christmas 2026</time></footer>
   </article>
 </main>
 <script>
