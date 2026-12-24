@@ -66,12 +66,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // 0. Battle sound is on by default, with no flag in the address: its controls work, and m turns it off and on.
   await open('?x#sidi-bou-zid@1943-02-14T09:50');
   await p.click('#play'); await wait(1500);
-  const on = await p.evaluate(() => ({ s: !!fg.sound(), dis: ['#sound-btn', '#sound-on', '#vol-sound'].map(q => document.querySelector(q).disabled), on: document.querySelector('#sound-on').checked, label: document.querySelector('#sound-btn').getAttribute('aria-label') }));
-  ok(on.s && !on.dis.some(Boolean) && on.on && on.label === 'Mute', `on by default: sound after Play (${on.s}), speaker, switch and slider enabled (disabled: ${on.dis.join(', ')}), switch on, speaker "${on.label}"`);
+  const on = await p.evaluate(() => ({ s: !!fg.sound(), dis: ['#sound-btn', '#vol-sound'].map(q => document.querySelector(q).disabled), on: !fg.state().voiceMuted, label: document.querySelector('#sound-btn').getAttribute('aria-label') }));
+  ok(on.s && !on.dis.some(Boolean) && on.on && on.label === 'Mute', `on by default: sound after Play (${on.s}), speaker and slider enabled (disabled: ${on.dis.join(', ')}), narration unmuted, speaker "${on.label}"`);
   await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await wait(200);
-  const offByM = await p.evaluate(() => [document.querySelector('#sound-on').checked, document.querySelector('#sound-btn').getAttribute('aria-label')]);
+  const offByM = await p.evaluate(() => [!fg.state().voiceMuted, document.querySelector('#sound-btn').getAttribute('aria-label')]);
   await p.keyboard.press('m'); await wait(200);
-  const onByM = await p.evaluate(() => [document.querySelector('#sound-on').checked, document.querySelector('#sound-btn').getAttribute('aria-label')]);
+  const onByM = await p.evaluate(() => [!fg.state().voiceMuted, document.querySelector('#sound-btn').getAttribute('aria-label')]);
   ok(!offByM[0] && offByM[1] === 'Unmute' && onByM[0] && onByM[1] === 'Mute', `m turns it off and on again (${offByM.join(' ')} / ${onByM.join(' ')})`);
   await p.evaluate(m => localStorage.setItem('fieldglass.mix', JSON.stringify(m)), DENSE); // read as each page loads
 
@@ -107,20 +107,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(before > 0.1 && muted.master < 0.01 && pressed === 'true', `m mutes: master ${before.toFixed(2)} to ${muted.master.toFixed(3)}, speaker pressed`);
   await open('#sidi-bou-zid@1943-02-14T09:50');
   ok(await p.$eval('#sound-btn', b => b.getAttribute('aria-pressed')) === 'true', 'the mute survives a reload');
-  // The Battle sound switch in Settings is the same setting as the speaker and m.
-  const sw = () => p.evaluate(() => ({ on: document.querySelector('#sound-on').checked, pressed: document.querySelector('#sound-btn').getAttribute('aria-pressed') }));
-  ok((await sw()).on === false, 'muted, the Battle sound switch in Settings is off');
-  await p.click('#play'); await p.click('#settings-btn'); await p.click('label:has(#sound-on)'); await wait(800);
-  const swOn = await sw(), swOnSnd = await snd();
-  await p.screenshot({ path: `${dir}/sound-switch-on.png` });
-  ok(swOn.on && swOn.pressed === 'false' && swOnSnd.master > 0.1, `the switch turns sound on: speaker not pressed, master ${swOnSnd.master.toFixed(2)}`);
-  await p.click('label:has(#sound-on)'); await wait(600);
-  const swOff = await sw(), swOffSnd = await snd();
-  ok(!swOff.on && swOff.pressed === 'true' && swOffSnd.master < 0.01, `the switch turns sound off: speaker pressed, master ${swOffSnd.master.toFixed(3)}`);
-  await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press('m'); await wait(300);
-  ok((await sw()).on, 'm turns the switch back on');
-  await p.keyboard.press('m'); await p.click('#settings-btn'); await p.click('#play');
-  await p.click('#sound-btn');
+  await p.click('#play'); await p.click('#settings-btn');
+  await p.focus('#vol-sound'); await p.keyboard.press('ArrowRight');
+  ok(await p.evaluate(() => fg.state().voiceMuted && document.querySelector('#sound-btn').ariaPressed === 'true'),
+    'a volume change keeps the saved mute');
+  await p.click('#settings-btn'); await p.click('#sound-btn'); await wait(800);
+  ok(!await p.evaluate(() => fg.state().voiceMuted) && (await snd()).master > 0.1, 'speaker restores narration and battle sounds');
+  await p.click('#sound-btn'); await wait(600);
+  ok(await p.evaluate(() => fg.state().voiceMuted) && (await snd()).master < 0.01, 'speaker mutes narration and battle sounds');
+  await p.click('#play'); await p.click('#sound-btn');
   const bar = await p.evaluate(() => { const b = document.querySelector('#bar').getBoundingClientRect(), s = document.querySelector('#sound-btn').getBoundingClientRect(); return { h: b.height, inside: s.top >= b.top && s.bottom <= b.bottom && s.width >= 44 }; });
   ok(bar.inside && bar.h < 80, `the speaker sits in the bar, which does not wrap (bar ${bar.h} px tall)`);
 

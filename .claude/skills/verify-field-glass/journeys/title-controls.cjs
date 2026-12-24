@@ -12,7 +12,7 @@ const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
   const shot = name => p.screenshot({ path:`${dir}/title-${name}.png` });
   const muted = () => p.evaluate(() => {
     const m = fg.startMusic();
-    return localStorage.getItem('fieldglass.sound') === 'off' && !document.querySelector('#sound-on').checked &&
+    return localStorage.getItem('fieldglass.sound') === 'off' && fg.state().voiceMuted &&
       [...document.querySelectorAll('.speaker')].every(b => b.ariaPressed === 'true' && b.ariaLabel === 'Unmute') &&
       m?.[m.war]?.paused && Object.values(m).every(t => typeof t !== 'object' || (t.paused && t.volume === 0));
   });

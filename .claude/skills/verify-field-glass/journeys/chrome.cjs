@@ -33,7 +33,7 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
     await p.setViewport(v);
     await open('antietam@1862-09-17T08:00'); await p.click('#top-close'); await frames(3); await new Promise(r => setTimeout(r, 600));
     const scrub = await box('#scrub'), bar = await box('#bar'), clock = await box('#clock-box'), margin = await box('#top'), cap = await box('#caption');
-    const need = v.width === 1536 ? 800 : 545; // the speaker (battle sound) costs the scrubber its 44 px and a gap
+    const need = v.width === 1536 ? 800 : 545; // the speaker costs the scrubber its 44 px and a gap
     ok(scrub.w >= need && bar.h <= 60, `${vt(v)}: the scrubber is ${Math.round(scrub.w)} px wide (at least ${need}), the bar ${bar.h} px high (at most 60)`);
     ok(clock.l >= 0 && clock.t >= 0 && clock.r <= margin.r + 0.5 && clock.b <= cap.t, `${vt(v)}: the clock sits at the head of the margin (${Math.round(clock.l)} to ${Math.round(clock.r)} of ${Math.round(margin.r)} px, down to ${Math.round(clock.b)}), above the caption (from ${Math.round(cap.t)})`);
     const sw = await p.evaluate(() => { const f = document.querySelector('#follow'); return { onClock: !!f.closest('#clock-box'), label: f.closest('label').textContent.trim(), on: f.checked, role: f.getAttribute('role'), key: f.getAttribute('aria-keyshortcuts') }; });
@@ -212,12 +212,8 @@ const TICKS = ['sidi-bou-zid', 'new-orleans', 'antietam', 'somme'];
   // 6: the volume sliders, by pointer, by keys, and kept on reload
   await p.goto(base, { waitUntil: 'networkidle0' }); await p.evaluate(() => localStorage.clear());
   await open('cowpens@07:45'); await p.click('#settings-btn'); await frames(2);
-  const held = await p.evaluate(() => ['#vol-sound', '#sound-on', '#sound-btn'].map(s => document.querySelector(s).disabled));
-  ok(!held.some(Boolean), `battle sound is on by default: the Sound slider, the Battle sound switch and the speaker work (disabled: ${held.join(', ')})`);
-  // The sliders themselves are checked with ?sound, which lets the Sound slider move.
-  await p.goto('about:blank'); await p.goto(`${base}?sound#cowpens@07:45`, { waitUntil: 'networkidle0' });
-  await p.waitForFunction(() => document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 });
-  await p.click('#settings-btn'); await frames(2);
+  const volumeLabels = await p.$$eval('#settings label', els => els.map(el => el.textContent.trim()));
+  ok(volumeLabels.join() === 'Battle sounds,Music,Narration', 'Settings has just three sliders: ' + volumeLabels.join(', '));
   const ids = ['#vol-sound', '#vol-music', '#vol-narration'], got = {};
   const start = await p.evaluate(ids => ids.map(s => +document.querySelector(s).value), ids);
   for (const s of ids) {
