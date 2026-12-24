@@ -8,9 +8,9 @@ const [exe, base, dir] = process.argv.slice(2);
 const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
 const LAPTOP = { width: 1536, height: 830, deviceScaleFactor: 1.25 };
 const TEXT = [
-  'Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).',
+  'Dedicated to my father, J. E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).',
   '173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division',
-  'And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.',
+  'And to my grandfather, J. E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.',
   'Captured at Sidi Bou Zid, February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.',
 ];
 const HOLD = 30000;
@@ -151,6 +151,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       await p.keyboard.press('Escape');
     }
   }
+  await Promise.all([p.waitForNavigation(), p.click('#credits-link')]);
+  const tribute = await p.$$eval('.dedication .text p', ps => ps.map(q => q.textContent.replace(/ /g, ' ')));
+  ok(tribute.join('\n') === TEXT.join('\n'), 'Credits shows the same dedication with both initials');
+  await shot('credits');
   ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await br.close();
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });

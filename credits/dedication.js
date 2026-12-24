@@ -1,8 +1,8 @@
 // Each array is a paragraph. A newline starts a line within it. A [text, href] pair is a link.
 const DEDICATION = [
-  ['Dedicated to my father, James E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).'],
+  ['Dedicated to my father, J. E. Vause Jr.,\nChief Warrant Officer 4, U.S. Army (Retired).'],
   ['173rd Airborne Brigade, 82nd Airborne Division, 2nd Armored Division, 55th Aviation Unit “Dragon Flight”, 2nd Armored Cavalry Regiment, 10th Mountain Division'],
-  ['And to my grandfather, James E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.'],
+  ['And to my grandfather, J. E. Vause Sr. (1919–2000),\nMaster Sergeant, U.S. Army.'],
   ['Captured at ', ['Sidi Bou Zid', '#sidi-bou-zid'],
     ', February 14, 1943, while serving with the 17th Field Artillery, and held as a prisoner of war until 1945.\nLater served with the 11th, 13th and 82nd Airborne Divisions, and in Korea.'],
 ];
