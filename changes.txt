@@ -17,5 +17,5 @@ At Celles, follow Combat Command B as it cuts the roads on Christmas Day 1944.
 Follow Sheridan’s men up Missionary Ridge at Chattanooga.
 With narration off, the map shows the exact battle time when a scripted sound plays.
 Crowded units keep more signs and names. Pause or point at a group to see more of them.
-Choose Report on the start screen or in Chapters to send a problem with a link to the moment it happened.
+Choose Report a problem at the bottom of Chapters to send a link to the moment it happened.
 Read the last ten release notes in Credits or open them from What Changed.

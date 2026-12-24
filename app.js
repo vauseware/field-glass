@@ -1015,7 +1015,6 @@ function frame(now) {
 
 setupReports(() => {
   if (!ui.loading.hidden) return { location: 'Loading ' + (loadingId || 'Field Glass'), link: '#' + (loadingId || '') };
-  if (!B) return { location: 'Start screen', link: '#' + (splashWar || '') };
   setPlaying(false);
   const ev = shownEvent ?? story();
   const iso = new Date(Math.floor(t) * 1000).toISOString();
