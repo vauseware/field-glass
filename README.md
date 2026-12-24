@@ -24,8 +24,9 @@ all five maps, illustrations from the unit cards and the British advance at Cowp
 
 ![About Field Glass](docs/screenshots/about.png)
 
-At 640 pixels wide or less, only the laptop suggestion appears on load. **Continue anyway** dismisses
-it for future visits. You can still open **Dedication** and read release notes in **Credits**.
+At 640 pixels wide or less, the atlas waits for a wider window. **Copy link** copies the full
+address so you can open the same page on a desktop, laptop or tablet. If the browser blocks copying,
+the notice shows the link for you to copy. Widening the window opens the atlas.
 
 The dedication uses initials for both men. On your first visit on a wider screen, it fades in,
 stays for 30 seconds, then fades out.

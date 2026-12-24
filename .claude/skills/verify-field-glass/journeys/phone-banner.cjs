@@ -1,49 +1,42 @@
-// The phone banner (issue #90, the one phone check ADR-0012 allows): at 390x844 it shows over the start screen and a
-// battle, Continue anyway hides it and it stays hidden on reload; never under ,warp; never at 1536x830.
-// Run: bash fg.sh drive <dir> journeys/phone-banner.cjs   (args from fg.sh: <chrome> <base url> <dir>)
+// Use two panes in one desktop browser to check the window width boundary.
 const puppeteer = require('puppeteer-core');
 const [exe, base, dir] = process.argv.slice(2);
-const ok = (c, m) => console.log(`${c ? 'PASS' : 'FAIL'} ${m}`);
+const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
 
 (async () => {
   const br = await puppeteer.launch({ executablePath: exe, headless: 'shell', args: ['--no-sandbox'] });
-  const p = await br.newPage();
-  const errs = []; p.on('pageerror', e => errs.push(e.message));
-  const shot = n => p.screenshot({ path: `${dir}/phone-banner-${n}.png` });
-  const banner = () => p.$eval('#phone', el => ({ hidden: el.hidden, shown: el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none',
-    text: el.querySelector('p').textContent, stored: (() => { try { return localStorage.getItem('phone-banner'); } catch { return 'blocked'; } })() }));
-  const open = async hash => { await p.goto('about:blank'); await p.goto(`${base}${hash}`, { waitUntil: 'networkidle0' }); };
-  const forget = () => p.evaluate(() => localStorage.removeItem('phone-banner'));
-  const battleUp = id => p.waitForFunction(i => document.querySelector('#splash').hidden && location.hash.startsWith('#' + i) && document.querySelector('#title').textContent !== 'Loading…', { timeout: 60000 }, id).then(() => true, () => false);
-
-  await p.setViewport({ width: 390, height: 844 });
-  await open('');
-  let b = await banner();
-  ok(b.shown && /made for a desktop or laptop/.test(b.text), `390x844 start screen shows the banner (shown ${b.shown}, stored ${b.stored})`);
-  await p.click('#phone-ok'); b = await banner();
-  ok(!b.shown && b.stored === 'dismissed', `Continue anyway hides it and stores the choice (shown ${b.shown}, stored ${b.stored})`);
-  await p.reload({ waitUntil: 'networkidle0' }); b = await banner();
-  ok(!b.shown, `it stays hidden on reload (shown ${b.shown}, stored ${b.stored})`);
-
-  await forget(); await open('#sidi-bou-zid');
-  ok(await battleUp('sidi-bou-zid'), '#sidi-bou-zid opens the battle at 390x844');
-  b = await banner();
-  ok(b.shown, `390x844 battle shows the banner (shown ${b.shown}, stored ${b.stored})`);
-  await p.click('#phone-ok'); b = await banner();
-  ok(!b.shown && b.stored === 'dismissed', `Continue anyway hides it over the battle (shown ${b.shown}, stored ${b.stored})`);
-
-  await forget(); await open('#cowpens@07:30,play,warp');
-  ok(await battleUp('cowpens'), '#cowpens@07:30,play,warp opens at 390x844');
-  b = await banner();
-  ok(!b.shown && b.stored === null, `a ,warp screenshot run never shows it (shown ${b.shown}, stored ${b.stored})`);
-
-  await p.setViewport({ width: 1536, height: 830 });
-  await forget(); await open(''); b = await banner(); await shot('4-desktop-start');
-  ok(!b.shown && b.stored === null, `1536x830 start screen never shows it (shown ${b.shown}, stored ${b.stored})`);
-  await open('#sidi-bou-zid');
-  ok(await battleUp('sidi-bou-zid'), '#sidi-bou-zid opens the battle at 1536x830');
-  b = await banner();
-  ok(!b.shown, `1536x830 battle never shows it (shown ${b.shown}, stored ${b.stored})`);
-  ok(!errs.length, `no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
-  await br.close();
+  try {
+    const p = await br.newPage();
+    await p.setViewport({ width:1536, height:830 });
+    const errors = [];
+    p.on('pageerror', e => errors.push(e.message));
+    await p.goto(base + 'about/');
+    const link = base + '?study=a#cowpens@07:30';
+    await p.setContent(`<style>body{margin:0;display:flex}iframe{border:none;height:100vh}iframe+iframe{flex:1}</style>
+      <iframe width="640" src="${link}"></iframe><iframe src="${base}about/"></iframe>`);
+    const pane = await (await p.$('iframe')).contentFrame();
+    await pane.waitForSelector('#phone[open]');
+    ok(await pane.evaluate(() => !window.fg && !document.querySelector('#loading').hidden), '640px desktop pane waits before starting the battle');
+    await p.screenshot({ path: dir + '/desktop-panes.png' });
+    // Capture the browser API call without touching the machine's clipboard.
+    await pane.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable:true, value:{ writeText:async text => { window.copied = text; } }
+    }));
+    await pane.click('#copy-link');
+    await pane.waitForSelector('#phone [role=status]:not(:empty)');
+    ok(await pane.evaluate(() => window.copied) === link, 'Copy link preserves the study, battle and replay time');
+    await p.keyboard.press('Escape');
+    ok(await pane.$('#phone[open]'), 'Escape keeps the notice open');
+    await pane.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:undefined }));
+    await pane.click('#copy-link');
+    ok(await pane.$eval('#phone input', el => !el.hidden && el.value === location.href && el.selectionEnd === el.value.length), 'manual copy selects the full address');
+    await p.$eval('iframe', el => el.width = '900');
+    await pane.waitForFunction(() => window.fg && document.querySelector('#loading').hidden);
+    ok(await pane.evaluate(() => location.search === '?study=a' && location.hash === '#cowpens' &&
+      !document.querySelector('#phone').open && document.querySelector('#title').textContent.includes('Cowpens')), 'widening the pane opens the same battle link');
+    await p.goto(base);
+    await p.waitForFunction(() => window.fg && !document.querySelector('#splash').hidden);
+    ok(!await p.$('#phone[open]'), 'the full desktop opens without a notice');
+    ok(!errors.length, 'page errors ' + JSON.stringify(errors));
+  } finally { await br.close(); }
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
