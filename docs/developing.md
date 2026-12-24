@@ -192,7 +192,7 @@ within 250 m of a mouth.
 
 ## Deploy
 
-`npm run deploy` runs `tools/build.sh`, which copies into `dist/` the page, `credits/`, `app.js`,
+`npm run deploy` runs `tools/build.sh`, which copies into `dist/` the page, `credits/`, `about/`, `story/`, `app.js`,
 `reports.js`, `updates.js`, `sim.js`, `splash.js`, `themes.js`, the sheets in `themes/`, `sound.js`,
 `music.js`, the sound and music libraries, and each battle's `battle.json`, `terrain.json` and narration
 audio. It uploads `dist/` as the Worker `fieldglass` at https://fieldglass.vause.io/. The vause.io zone

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How it was made · Field Glass</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#f4ead2;--ink:#2c2019;--soft:#6a5140;--line:#b99f74;--red:#8d2b20;--ox:#45201e;--teal:#152f36;--brass:#f3c677;--cream:#f8efdb;--serif:Georgia,serif;--sans:Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.ox{background:var(--ox);color:var(--cream)}.teal{background:var(--teal);color:var(--cream)}
+h1,h2,h3{font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:clamp(22px,2vw,27px);line-height:1.2}
+p{margin:0 0 1em;max-width:66ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}figcaption,.note{font:14.5px/1.5 var(--sans);color:var(--soft);margin-top:10px;max-width:80ch}
+.ox figcaption,.teal figcaption,.teal .note{color:#d9ccb2}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* the way back */
+nav{display:flex;justify-content:space-between;background:var(--ox);padding:8px max(5vw,16px);border-bottom:1px solid #f3c67740}
+nav a{color:#ffd37a;text-decoration:none;font-size:18px;display:flex;align-items:center;min-height:44px}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:28px}
+.top p{margin:0;font-size:19px}
+#hero{padding-top:clamp(28px,3.5vw,48px)}
+.shot{border:1px solid #00000055;box-shadow:0 14px 40px #0006;width:100%;aspect-ratio:8/5;background:#d9c79c}
+#build{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:32px;align-items:start}
+#say{display:flex;flex-direction:column;gap:10px;font:16px/1.55 var(--sans)}
+#say time{color:var(--brass);font-weight:700}
+#say h2{font:400 clamp(25px,2.3vw,33px)/1.12 var(--serif)}
+#say p{margin:0}
+.step{display:flex;gap:8px;margin-top:8px}
+.btn{min-height:44px;padding:0 18px;border:1px solid #f3c67799;background:none;color:var(--brass);border-radius:3px;font:600 15px var(--sans);cursor:pointer}
+.btn:hover,.btn[aria-pressed=true]{background:var(--brass);color:#2c1712}
+.btn:disabled{opacity:.4;cursor:default;background:none;color:var(--brass)}
+#rail{margin-top:22px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--brass)}
+input[type=range]::-moz-range-track{height:3px;background:var(--brass)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--brass);border:3px solid var(--ox);box-shadow:0 0 0 2px var(--brass);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--brass);border:3px solid var(--ox);box-shadow:0 0 0 2px var(--brass)}
+#ticks{display:flex;justify-content:space-between;font:14px var(--sans);color:#d9ccb2}
+#ticks span{width:24px;display:flex;justify-content:center;white-space:nowrap}
+#ticks .on{color:var(--brass);font-weight:700}
+
+/* numbers and chart */
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin:0 0 44px}
+.nums dt{font:14.5px/1.35 var(--sans);color:var(--soft)}
+.nums dd{margin:0;font-size:clamp(30px,3.3vw,44px);line-height:1.1;letter-spacing:-.03em}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+#days{display:flex;align-items:flex-end;height:190px;gap:2px;border-bottom:1px solid var(--ink);margin-top:20px}
+#days i{flex:1;background:var(--soft);min-height:0}
+#days i.r{background:var(--red)}
+#lab{position:relative;height:50px;font:14px/1.3 var(--sans);color:var(--soft)}
+#lab span{position:absolute;top:7px;white-space:nowrap}
+#lab .r{color:var(--red);font-weight:700}
+
+/* story */
+.ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:center;padding-block:clamp(32px,4.5vw,64px);border-top:1px solid var(--line)}
+.ch:first-child{border:0;padding-top:0}.ch:last-child{padding-bottom:0}
+.ch.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.ch.flip>div{order:2}
+.when{font:700 15px var(--sans);color:var(--red);margin:0 0 10px}
+.teal .when{color:var(--brass)}
+.ch h2,.ch h3{margin-bottom:18px}
+.ch h2{font-size:clamp(27px,2.9vw,38px)}
+.ch p:last-child{margin:0}
+.ch .shot{box-shadow:0 8px 24px #0003}
+.sync{display:grid;gap:14px;font:15px/1.4 var(--sans)}
+.sync b{font:400 20px/1.3 var(--serif);display:block;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0}
+.bar span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar span::before{content:"";height:14px;width:var(--w);background:var(--soft);min-width:2px}
+.bar.r span::before{background:var(--red)}
+.teal .bar span::before{background:#7f9a9b}.teal .bar.r span::before{background:var(--brass)}
+
+.ox .when{color:var(--brass)}.ox .note{color:#d9ccb2}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace}
+.cues th{border-color:var(--brass);color:var(--brass);width:33%}.cues td{border-color:#ffffff30;white-space:normal!important;width:auto!important}
+.cues td:first-child{font:italic 22px/1.3 var(--serif)}.cues td:nth-child(2){font:inherit}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:26px}
+.two img,.two pre{width:100%;aspect-ratio:8/5;object-fit:cover}
+.two pre{margin:0;background:#2a1110;color:#f8dca2;padding:14px 18px;overflow:auto;font-size:14px;line-height:1.5;display:flex;align-items:center}
+.two h3{margin-top:18px}
+
+/* redesign */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start;margin-bottom:40px}
+.lead h2{font-size:clamp(34px,4.6vw,58px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#wipe{position:relative;aspect-ratio:8/5;overflow:hidden;box-shadow:0 14px 40px #0006;--x:50%;touch-action:pan-y}
+#wipe img{position:absolute;inset:0;width:100%;height:100%}
+#wipe .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#wipe hr{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin:0 0 0 -2px;border:0;background:var(--brass);pointer-events:none}
+#wipe hr::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--brass);border:3px solid var(--teal)}
+#wipe input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}
+#wipe:focus-within{outline:3px solid var(--brass);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;gap:16px;font:600 15px var(--sans);margin-top:12px}
+.ends span:last-child{color:var(--brass);text-align:end}
+.sec{margin-top:clamp(48px,6vw,80px)}
+.sec>h3{font-size:clamp(25px,2.6vw,34px);margin-bottom:14px}
+#four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;padding:0;list-style:none;font:15.5px/1.5 var(--sans)}
+#four li{border-top:3px solid var(--brass);padding:16px 22px 0 0}
+#four b{display:block;font:400 25px/1.2 var(--serif);color:var(--brass);margin-bottom:6px}
+#ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+#ten>div{display:grid;gap:14px;align-content:start}
+#ten figcaption{margin-top:7px;font-size:14px;line-height:1.35}
+#ten .no img{opacity:.5}
+#ten .yes img{outline:3px solid var(--brass)}
+#ten .yes figcaption{color:var(--brass);font-weight:700}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:26px}
+.why p{font:16px/1.6 var(--sans);margin:10px 0 0}
+.speed{font:15.5px/1.4 var(--sans);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:22px}
+.speed b{display:block;margin-bottom:6px}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;font:15.5px/1.4 var(--sans);margin-bottom:13px}
+.work::after{content:"";grid-column:1/-1;height:12px;width:var(--w);background:#7f9a9b}.work.r::after{background:var(--brass)}
+
+/* decisions */
+table{width:100%;border-collapse:collapse;font:16px/1.5 var(--sans);margin-top:28px}
+th{font-weight:700;text-align:start;padding:0 20px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:nth-child(2){font:20px/1.3 var(--serif);width:29%}td:first-child,td:nth-child(4){white-space:nowrap}
+td:last-child,th:last-child{padding-right:0}
+.gone{color:var(--soft)}.key td{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.key td:first-child{box-shadow:-12px 0 0 color-mix(in srgb,var(--red) 10%,transparent)}
+.key td:last-child{box-shadow:12px 0 0 color-mix(in srgb,var(--red) 10%,transparent)}
+#end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center}
+#end .btn{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+@media(max-width:900px){
+.top,#build,.ch,.ch.flip,.lead,#end{grid-template-columns:minmax(0,1fr)}.ch.flip>div{order:0}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr))}#four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}
+.why,.two{grid-template-columns:minmax(0,1fr)}#ten{grid-template-columns:minmax(0,1fr);gap:22px}#ten>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rail{order:-1}td:nth-child(4){white-space:normal}#build{gap:18px}
+}
+@media(max-width:700px){body{font-size:17px}.speed{grid-template-columns:minmax(0,1fr)}
+#ticks span:nth-child(even){visibility:hidden}#ticks{font-size:13px}
+thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}td,td:nth-child(2){display:block;width:auto;border:0;padding:2px 0}.key td{background:none}.key td:first-child,.key td:last-child{box-shadow:none}.key td:nth-child(2){color:var(--red)}
+#four{grid-template-columns:minmax(0,1fr)}#days{gap:1px}}
+</style></head><body>
+<nav><a id="back" href="../">← All battles</a><a id="credits" href="../credits/">Credits</a></nav>
+
+<header class="band ox" id="hero"><div class="in">
+<div class="top"><h1>How Field Glass was made</h1>
+<p>In early October 2026, Dave Vause started wondering what to give his father for Christmas. The first commit landed on 12 October. Seventy-three days later, on Christmas Eve, it was ready. Here is one minute of one battle, in nine versions of the app.</p></div>
+<div id="build"><figure><img class="shot" id="pic" src="plates/cowpens-9.webp" width="1600" height="1000" alt="Cowpens at 7:31 AM in the current version of Field Glass">
+<div id="rail"><input type="range" id="when" min="0" max="8" value="8" step="1" aria-label="Version of the app"><div id="ticks" aria-hidden="true"></div></div></figure>
+<div id="say" aria-live="polite"><time id="d">24 December</time><h2 id="t">The present</h2><p id="x">Hachures, tree crowns, unit signs and gunfire on one engraved sheet, with the account beside it. The camera frames each chapter and then holds still.</p>
+<div class="step"><button class="btn" id="prev">Earlier</button><button class="btn" id="next">Later</button></div>
+<p class="note" style="color:#d9ccb2">Cowpens, 17 January 1781, 7:31 AM. Each picture was taken by running that day’s code.</p></div></div>
+</div></header>
+
+<section class="band"><div class="in">
+<dl class="nums"><div><dt>battles, across five wars</dt><dd>51</dd></div><div><dt>commits on the main branch</dt><dd>1,134</dd></div><div><dt>pull requests merged</dt><dd>286</dd></div><div><dt>written design decisions</dt><dd>66</dd></div><div><dt>narrated chapters</dt><dd>1,006</dd></div><div><dt>of replay, end to end</dt><dd>7.4 hours</dd></div></dl>
+<h2>It was built in bursts</h2>
+<div id="days" role="img" aria-label="Commits per day from 12 October to 24 December 2026. The busiest day was 7 December with 117 commits. The redesign landed on 14 December."></div>
+<div id="lab" aria-hidden="true"></div>
+<p class="note">Commits per day on main, 12 October to 24 December. The tallest bar is 7 December, with 117: the day the narration scripts were rewritten and recorded.</p>
+</div></section>
+
+<main class="band" style="padding-top:0"><div class="in">
+
+<article class="ch"><div><p class="when">12 October</p><h2>The British will always surrender at Yorktown</h2>
+<p>The first decision settled everything after it. Field Glass would replay battles from the record and never simulate them. A simulation gives a different result each run. A historian needs the one that happened.</p>
+<p>The rule had a practical side too. If a battle is only data, then adding one is research, and the engine never changes. The first commit went in at 12:48 PM with three battles behind it. By 10 that night there were five: Cowpens, Kings Mountain, Guilford Courthouse, the Waxhaws and Yorktown.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/cowpens-1.webp" width="1600" height="1000" alt="First day version: dark panels over a plain green-tan relief map with blue and red unit bars"><figcaption>Day one. Dark panels, a drop-down of battles, and regiments already moving on real terrain.</figcaption></figure></article>
+
+<article class="ch flip"><div><p class="when">17 to 24 October</p><h2>Every war gets the maps of its own time</h2>
+<p>The app got its name, its address and its first big idea on 17 October: a battle should look like a map from its own war. The Revolution became an engraved plan. The Second World War became reconnaissance photographs under a lamp. A Civil War survey, a coastal chart for 1812 and a trench map for 1916 followed within a week.</p>
+<p>Several designs were drawn for each war before one was picked. The start screen turned into a timeline of three wars, one of them still waiting for its first battle.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/start-2.webp" width="1600" height="1000" alt="Start screen on 18 October: a parchment card listing eight Revolution battles above a timeline of three wars"><figcaption>The start screen on 18 October. The Civil War is “in preparation.” The Second World War has one battle, Sidi Bou Zid.</figcaption></figure></article>
+
+<article class="ch"><div><p class="when">24 October to 29 November</p><h2>From 17 battles to 47</h2>
+<p>On 24 October the work of making a battle became a pipeline: research it into an issue, build it from the issue, then have it reviewed. Thirty more battles arrived in five weeks. Seventeen of them landed in two days at the end of November.</p>
+<p>Going fast meant checking hard. A fault in the terrain tool had been squeezing American battlefields from north to south, by a factor of 1.31 at 40° latitude. All 18 affected battles were fetched and placed again. A later fact-check of the captions and scripts confirmed 71 errors, and all 71 were fixed.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/before-gettysburg.webp" width="1600" height="1000" alt="Gettysburg on the first Civil War map: brigades as long bars with small flags on a brown contour survey"><figcaption>Gettysburg on the first Civil War map, 2 July 1863. It joined on 7 November.</figcaption></figure></article>
+
+<article class="ch flip"><div><p class="when">25 October to 14 November</p><h2>Made for one viewer</h2>
+<p>With the battles coming, attention turned to watching them. A battle now opened like a television programme: the whole field, the title, then the camera closing in. The story moved into a caption at the foot of the screen, and the map got its corners back.</p>
+<p>Phones were ruled out on 8 November. The present was for a man with a laptop, and every feature was being fitted twice. On 14 November the start screen gained its dedication, to Dave’s father and grandfather.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/cowpens-5.webp" width="1600" height="1000" alt="Cowpens on 10 November: the story as a caption strip at the bottom, a clock at top right"><figcaption>10 November. One of three layouts drawn in all five styles, and the one that covered least of the map while keeping every control in sight.</figcaption></figure></article>
+
+<article class="ch"><div><p class="when">15 November to 13 December</p><h2>The hard part was the voice</h2>
+<p>Four narrators were chosen, each with a period manner. The first scripts sounded like footnotes read aloud, so on 7 December three AI models each rewrote the same three battles for comparison. One approach won and the whole catalogue was rewritten as spoken stories.</p>
+<p>Sound went the other way. An effect for every shot made a din, so the mix was cut to three sounds at once, then switched off entirely until it was right.</p>
+<p>The deeper trouble was timing. The narrator and the map each kept their own clock, and the regulars could fire 22 seconds after the voice said so.</p></div>
+<figure class="sync" id="sync"></figure></article>
+
+</div></main>
+<section class="band ox" id="script"><div class="in">
+<div class="lead"><div><p class="when">10 December, the aha moment</p><h2>A battle is a movie script</h2></div>
+<div><p>The breakthrough came when Dave started treating <code>battle.json</code> as a script, with cues for picture and sound. Until then it was mainly a record of who stood where, and when. Now each line of narration also says what the audience should see and hear as the words are spoken.</p>
+<p>The voice leads. The clock speeds up or waits so that the action lands on its word. It was tried first on Lexington and Concord, and by the next day every battle had its cues.</p></div></div>
+<table class="cues"><thead><tr><th>The narrator says</th><th>On the map</th><th>You hear</th></tr></thead><tbody>
+<tr><td>“formed a column”</td><td>9:21. The Acton company forms its column.</td><td>The narrator alone</td></tr>
+<tr><td>“The regulars fired.”</td><td>9:29. Laurie’s companies open fire.</td><td>The regulars’ volley at the bridge</td></tr>
+<tr><td>“Fire, for God’s sake, fire!”</td><td>9:30. The Acton company fires back.</td><td>The militia’s volley from the causeway, just after</td></tr>
+<tr><td>“broke back toward the town”</td><td>9:33. Laurie’s men retreat.</td><td>About a hundred men running along a road</td></tr></tbody></table>
+<p class="note">The North Bridge, Concord, 19 April 1775, from the cues in its battle.json.</p>
+<div class="sec"><h3>Two files are the heart of a battle</h3>
+<div class="two"><figure><img loading="lazy" src="plates/terrain.webp" width="1200" height="750" alt="Shaded relief of the ground around Concord, drawn from terrain.json"><h3>terrain.json is the set</h3><figcaption>The real ground, as a grid of measured heights. Lexington and Concord has 640,000 of them, one every 35 metres. This is the country around Concord, drawn from the file.</figcaption></figure>
+<figure><pre tabindex="0" aria-label="One cue from battle.json"><code>{
+  "at": "fired",
+  "t": "1775-04-19 09:29",
+  "unit": "laurie",
+  "state": "firing",
+  "sound": "the regulars' volley
+            at the bridge",
+  "take": "common/volley-5.m4a"
+}</code></pre><h3>battle.json is the script</h3><figcaption>The cast, their movements, the chapters, the words and the cues. This is one cue. The 51 battles hold 2,478 of them, and 813 call for a sound.</figcaption></figure>
+<figure><img loading="lazy" src="plates/north-bridge.webp" width="1600" height="1000" alt="The North Bridge at 9:31 AM in Field Glass, with both sides firing across the river"><h3>Together they are the scene</h3><figcaption>The North Bridge in today’s app, as Buttrick’s cry is read. Everything else in Field Glass is there to play these two files.</figcaption></figure></div></div>
+</div></section>
+<div class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="in">
+
+<article class="ch flip" style="border:0"><div><p class="when">6 to 10 December</p><h2>The road not taken: 3D</h2>
+<p>Immersive mode tilted the map to 50 degrees and stood the regiments up on the hills. It was the most spectacular thing the app had done. Five more design decisions followed in five days to keep the view on the map, keep aircraft the right shape and put real ground round the edges.</p>
+<p>It also cost 5.41 milliseconds a frame at Sidi Bou Zid, against 0.56 for the flat view, in an app meant for a laptop with modest graphics. Eleven days after it shipped, it was gone.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/tilt-gettysburg.webp" width="1600" height="1000" alt="Gettysburg in the tilted 3D view, with brigades as solid blocks standing on hills"><figcaption>Gettysburg in the tilted view, 10 December. Nothing in this picture survives in today’s app except the history.</figcaption></figure></article>
+</div></div>
+
+<section class="band teal" id="redesign"><div class="in">
+<div class="lead"><div><p class="when">14 December</p><h2>Then Astra 6.3 redrew the map</h2></div>
+<div><p>It started with one battle, and the most personal one. Sidi Bou Zid is where Dave’s grandfather was captured in 1943. The account asks the viewer to remember three hills, and the reason only becomes clear much later. A camera that follows each column across the plain loses the distance between them.</p>
+<p>The answer was to stop moving. Seat the viewer beside an officer going over the battle afterwards, with one sheet on the table, north always up, and the story in the margin.</p></div></div>
+
+<div class="tabs" id="tabs" role="group" aria-label="Choose a battle"></div>
+<div id="wipe"><img class="a" id="after" src="plates/after-sidi-bou-zid.webp" alt=""><img class="b" id="before" src="plates/before-sidi-bou-zid.webp" alt=""><hr><input type="range" id="cut" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+<div class="ends"><span>Before, 13 December</span><span>Now, 24 December</span></div>
+<p class="note" id="cap"></p>
+
+<div class="sec"><h3>One afternoon, by the commit log</h3>
+<ol id="four"><li><b>4:33 PM</b>Sidi Bou Zid on a single north-up situation map, modelled on US Army sheets from August 1944.</li><li><b>5:44 PM</b>The idea spread to all five wars, with two playable designs for each.</li><li><b>6:34 PM</b>Dave’s five choices became the maps every battle uses.</li><li><b>7:28 PM</b>Merged to main: 74 files, all 47 battles started and checked.</li></ol></div>
+
+<div class="sec"><h3>Ten designs, five chosen</h3><p>Each pair showed the same battle at the same minute, so the choice was about the drawing. The gold frames are the ones in use.</p><div id="ten"></div></div>
+
+<div class="sec"><h3>Why it was a step up</h3>
+<div class="why"><div><h3>The ground stays put</h3><p>The old camera moved with the units, so a hill you had learned slid away. Now each chapter gets one steady frame. You can look up from the text and find your place.</p></div>
+<div><h3>The story has a home</h3><p>Captions used to float over the battlefield. The account, clock, chapters, sources and an elevation profile now share one margin, and nothing sits on top of the fighting.</p></div>
+<div><h3>One idea, five characters</h3><p>Every war kept its own paper, ink and type. Underneath, all five share the same signs, layout and controls. Learn one battle and you can read all 51.</p></div></div>
+<div class="speed" id="speed"></div>
+<p class="note">Milliseconds to draw one frame at Sidi Bou Zid, median of three runs in Chrome on Apple Metal, measured on the first sheet. Lower is better.</p></div>
+
+<div class="sec"><h3>Three days later, the old app was deleted</h3><p>On 17 December the five animated skins, immersive mode and the 3D view were removed: 6,226 lines out, 1,080 in. The new maps were no longer an option. They were Field Glass.</p></div>
+
+<div class="sec"><h3>The first day was the small part</h3>
+<div class="lead" style="margin:0"><div><p>Astra 6.3 kept working on the design until Christmas Eve, and spent about 265 million tokens on it. The original redesign and its ten prototypes took 49 million. The other 81% went into refining what came out of that first afternoon.</p>
+<p>The aircraft, ships, landings, guns and illustrated unit cards alone took nearly twice as much as the redesign itself.</p></div>
+<figure id="astra"></figure></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<article class="ch"><div><p class="when">18 to 20 December</p><h2>The new maps came alive</h2>
+<p>A still sheet turned out to be a better stage, and this work took the largest share of Astra 6.3’s effort. Aircraft, parachutes and gliders came back, drawn to suit the paper. Landing craft ran in to the beaches, ships fired and shells burst ashore. Artillery, tanks and infantry got their own fire.</p>
+<p>Four battles joined, bringing the total to 51: Long Island, Chattanooga, Celles, and Riva Ridge and Mount Belvedere. Unit cards gained illustrations by army and period.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/omaha.webp" width="1600" height="1000" alt="Omaha Beach at 06:39 on the situation map, with landing craft, shellfire and named strongpoints"><figcaption>Omaha Beach, 06:39. Landing craft off Dog Green, with shells from the ships in flight.</figcaption></figure></article>
+<article class="ch flip"><div><p class="when">24 December</p><h2>Christmas Eve</h2>
+<p>Thirty-one commits by mid-morning. The start screen now plays a battle while you choose one. An About page explains how the battles are reconstructed, and opens with a foreword about summers spent in empty Virginia fields, looking for musket balls and never finding one.</p>
+<p>The dedication is dated 25 December 2026.</p></div>
+<figure><img class="shot" loading="lazy" src="plates/start-4.webp" width="1600" height="1000" alt="Today's start screen: an oxblood panel listing twelve Revolution battles beside a live engraved map of Germantown"><figcaption>The start screen on Christmas Eve, previewing Germantown.</figcaption></figure></article>
+<article class="ch"><div><p class="when">12 October to 24 December</p><h2>At least 6.9 billion tokens</h2>
+<p>Dave directed the work and AI models wrote most of the code. Claude did the largest share. Codex, Grok and Gemini all had a hand in it.</p>
+<p>About 97% of those tokens are cache reads: a model going back over what it already had in front of it. The models’ own output came to about 34.5 million.</p></div>
+<figure class="sync" id="tok"></figure></article>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>The decisions that shaped it</h2>
+<p style="margin-top:14px">Field Glass keeps a numbered record of each design decision and the reasons for it. These 14 of the 66 mattered most. The last column says what became of each.</p>
+<table><thead><tr><th>Date</th><th>Decision</th><th>Why</th><th>Today</th></tr></thead><tbody id="adr"></tbody></table></div></section>
+
+<footer class="band ox"><div class="in" id="end"><div><h2>See it for yourself</h2><p style="margin-top:16px">Pick a war, pick a battle, and let the narrator start. It needs a laptop, desktop or tablet.</p><a class="btn" id="open" href="../">Open Field Glass</a></div>
+<div class="note" style="color:#d9ccb2"><p>Sources: the git history, pull requests, design decisions and benchmark notes in <a href="https://github.com/vauseware/field-glass">the Field Glass repository</a>, as of 24 December 2026. Token counts come from the assistants’ own usage logs. Dates and times are US Eastern.</p><p>The screenshots come from running each old version again, apart from the ten design studies, which are the repository’s own. Text set in Georgia appears in a close match, Gelasio. “Before” pictures use the build of 13 December. “Now” pictures use the build of 24 December, so they include work done since the redesign.</p></div></div></footer>
+
+<script type="module" src="story.js"></script>
+</body></html>

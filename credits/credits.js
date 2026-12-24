@@ -32,7 +32,10 @@ const compass = rose(2);
 compass.setAttribute('aria-hidden', 'true');
 $('header').append(compass);
 const war = new URLSearchParams(location.search).get('war');
-if (war) $('#back').hash = encodeURIComponent(war);
+if (war) {
+  $('#back').hash = encodeURIComponent(war);
+  $('#story').search = new URLSearchParams({ war });
+}
 
 function tag(name, ...children) {
   const el = document.createElement(name);

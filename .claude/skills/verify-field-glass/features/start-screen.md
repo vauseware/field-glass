@@ -24,6 +24,7 @@ The start screen shows one war at a time. A bar along the foot rules the years 1
 - Click the speaker or press M to mute or resume the march.
 - Click the round button beside the map caption to pause or play. Open About beside Field Glass and return with All battles.
 - Click Credits, choose a section and expand a recording group or a battle.
+- In Credits, click How it was made. Drag both sliders on the story page, then use Credits and All battles to return.
 - Open a war link: `#revolution`, `#war-of-1812`, `#civil-war`, `#ww1`, `#ww2`.
 - Press All battles (`#home`, the house at the left of the bar) in a battle.
 - Press the browser's Back button from a battle opened from the list.
@@ -34,6 +35,7 @@ Preconditions:
 
 - The baseline from `README.md` holds.
 - Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/title-controls.cjs` for mute, reload, Credits and return. The journey reads the march's volume and paused state from `fg.startMusic()`.
+- Run `story.cjs` the same way for the story page. Update its figures only on purpose: they are dated 24 December 2026.
 
 - **Whole journey.** Run `bash .claude/skills/verify-field-glass/fg.sh drive <dir> .claude/skills/verify-field-glass/journeys/start-screen.cjs`. Every line is `PASS`, and `<dir>/start-screen-1-bare.png` through `-5-all-battles.png` show each step.
 - **Preview loop.** Run `bash $F/fg.sh drive <dir> $F/journeys/preview-loop.cjs`. The first frame repeats after 18 seconds at Iwo Jima and Saratoga. Inspect both loop shots for stray gunfire.
