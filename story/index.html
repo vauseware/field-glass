@@ -66,7 +66,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #zin,#zout{font-size:20px}#zfit{min-width:76px}
 
 /* numbers and chart */
-.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin:0 0 44px}
+.nums{display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;gap:24px;margin:0 0 44px}
 .nums dt{font:14.5px/1.35 var(--sans);color:var(--soft)}
 .nums dd{margin:0;font-size:clamp(30px,3.3vw,44px);line-height:1.1;letter-spacing:-.03em}
 .nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -148,9 +148,10 @@ td:last-child,th:last-child{padding-right:0}
 .key td:last-child{box-shadow:12px 0 0 color-mix(in srgb,var(--red) 10%,transparent)}
 #end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center}
 #end .btn{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+@media(max-width:1200px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){
 .top,#build,.ch,.ch.flip,.lead,#end{grid-template-columns:minmax(0,1fr)}.ch.flip>div{order:0}
-.nums{grid-template-columns:repeat(3,minmax(0,1fr))}#four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}
+#four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}
 .why,.two{grid-template-columns:minmax(0,1fr)}#ten{grid-template-columns:minmax(0,1fr);gap:22px}#ten>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 #rail{order:-1}td:nth-child(4){white-space:normal}#build{gap:18px}
 }
@@ -173,7 +174,7 @@ thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(-
 
 <section class="band"><div class="in">
 <h2>Field Glass on Christmas Eve, 2026</h2>
-<dl class="nums" style="margin-top:24px"><div><dt>battles, across five wars</dt><dd>51</dd></div><div><dt>commits on the main branch</dt><dd>1,136</dd></div><div><dt>pull requests merged</dt><dd>287</dd></div><div><dt>written design decisions</dt><dd>66</dd></div><div><dt>narrated chapters</dt><dd>1,006</dd></div><div><dt>of replay, end to end</dt><dd>7.4 hours</dd></div></dl>
+<dl class="nums" style="margin-top:24px"><div><dt>battles, across five wars</dt><dd>51</dd></div><div><dt>commits on the main branch</dt><dd>1,136</dd></div><div><dt>pull requests merged</dt><dd>287</dd></div><div><dt>written design decisions</dt><dd>66</dd></div><div><dt>narrated chapters</dt><dd>1,006</dd></div><div><dt>of replay, end to end</dt><dd>7.4 hours</dd></div><div><dt>AI tokens, at least</dt><dd>6.9 billion</dd></div></dl>
 <h2>I built it in bursts</h2>
 <div id="days" role="img" aria-label="Commits per day from October 12 to December 24, 2026. The busiest day was December 7 with 117 commits. The redesign landed on December 14."></div>
 <div id="lab" aria-hidden="true"></div>
