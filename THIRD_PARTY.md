@@ -135,7 +135,7 @@ fork is based on, but not to brand a fork or imply endorsement.
 
 | Mark | Owner | Files |
 | --- | --- | --- |
-| Field Glass name and its field-glass icon | Dave Vause | `favicon.svg`, `apple-touch-icon.png`, `link-preview.jpg` |
+| Field Glass name and its compass icon | Dave Vause | `favicon.svg`, `apple-touch-icon.png`, `link-preview.jpg` |
 | Vauseware and Vause Consulting names and logos | Vause Consulting | None in this repo |
 | GitHub logo | GitHub, Inc. | `credits/index.html`, the sidebar link to the repository |
 
