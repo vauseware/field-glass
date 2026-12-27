@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="brass" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#fbe7a8"/><stop offset="0.45" stop-color="#c9963f"/><stop offset="1" stop-color="#6e4a1c"/>
-    </radialGradient>
-    <radialGradient id="paper" cx="45%" cy="40%" r="65%">
-      <stop offset="0" stop-color="#f6ecd2"/><stop offset="0.8" stop-color="#e2cd9c"/><stop offset="1" stop-color="#b8945c"/>
-    </radialGradient>
-    <clipPath id="lens"><circle cx="32" cy="32" r="24"/></clipPath>
-  </defs>
-  <circle cx="32" cy="32" r="31" fill="#3b2614"/>
-  <circle cx="32" cy="32" r="29" fill="url(#brass)"/>
-  <circle cx="32" cy="32" r="25.5" fill="#3b2614"/>
-  <circle cx="32" cy="32" r="24" fill="url(#paper)"/>
-  <g clip-path="url(#lens)">
-    <path d="M6 44 Q22 36 34 40 T62 32 M6 22 Q20 14 36 19 T62 12" fill="none" stroke="#8a6a3e" stroke-width="1.6" opacity="0.6"/>
-    <circle cx="36" cy="24" r="6" fill="#efeadb" opacity="0.85"/>
-    <circle cx="42" cy="19" r="5" fill="#efeadb" opacity="0.6"/>
-    <rect x="9" y="22" width="30" height="10" fill="#1f55c4" stroke="#122c66" stroke-width="2" transform="rotate(-18 24 27)"/>
-    <rect x="25" y="36" width="30" height="10" fill="#c02a1f" stroke="#5e1510" stroke-width="2" transform="rotate(-18 40 41)"/>
-    <circle cx="32.5" cy="33.5" r="3" fill="#ffb347"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150">
+  <!-- The compass rose from the head of the Credits page (credits/credits.js), on a disc of its paper so it reads on dark. -->
+  <style>
+    #rose { fill: #1e2a38; stroke: #1e2a38; stroke-linejoin: round; }
+    .o { fill: #f5efdf; }
+    /* A tab or a page's head: drop what would blur, and draw the rest larger and heavier. */
+    @media (max-width: 48px) {
+      .fine { display: none; }
+      #rose { transform: translate(75px, 75px) scale(1.2) translate(-75px, -75px); stroke-width: 2; }
+      .ring { stroke-width: 5; }
+      .long { transform: translate(75px, 75px) scale(1.08, 1.08) translate(-75px, -75px); }
+    }
+  </style>
+  <circle cx="75" cy="75" r="75" fill="#f5efdf"/>
+  <g id="rose">
+    <circle class="ring" cx="75" cy="75" r="58" fill="none"/>
+    <g class="fine"><circle cx="75" cy="75" r="54" fill="none"/><path d="M129 75L121 75M128 85.5L124 84.8M124.9 95.7L121.2 94.1M119.9 105L116.6 102.8M113.2 113.2L107.5 107.5M105 119.9L102.8 116.6M95.7 124.9L94.1 121.2M85.5 128L84.8 124M75 129L75 121M64.5 128L65.2 124M54.3 124.9L55.9 121.2M45 119.9L47.2 116.6M36.8 113.2L42.5 107.5M30.1 105L33.4 102.8M25.1 95.7L28.8 94.1M22 85.5L26 84.8M21 75L29 75M22 64.5L26 65.2M25.1 54.3L28.8 55.9M30.1 45L33.4 47.2M36.8 36.8L42.5 42.5M45 30.1L47.2 33.4M54.3 25.1L55.9 28.8M64.5 22L65.2 26M75 21L75 29M85.5 22L84.8 26M95.7 25.1L94.1 28.8M105 30.1L102.8 33.4M113.2 36.8L107.5 42.5M119.9 45L116.6 47.2M124.9 54.3L121.2 55.9M128 64.5L124 65.2"/>
+      <path d="M75 75L76.1 72.2L97.5 84.3ZM75 75L72.2 76.1L84.3 97.5ZM75 75L77.8 76.1L65.7 97.5ZM75 75L73.9 72.2L52.5 84.3ZM75 75L73.9 77.8L52.5 65.7ZM75 75L77.8 73.9L65.7 52.5ZM75 75L72.2 73.9L84.3 52.5ZM75 75L76.1 77.8L97.5 65.7Z"/><path class="o" d="M75 75L73.9 77.8L97.5 84.3ZM75 75L77.8 73.9L84.3 97.5ZM75 75L72.2 73.9L65.7 97.5ZM75 75L76.1 77.8L52.5 84.3ZM75 75L76.1 72.2L52.5 65.7ZM75 75L72.2 76.1L65.7 52.5ZM75 75L77.8 76.1L84.3 52.5ZM75 75L73.9 72.2L97.5 65.7Z"/></g>
+    <path d="M75 75L78.5 71.5L100.4 100.4ZM75 75L78.5 78.5L49.6 100.4ZM75 75L71.5 78.5L49.6 49.6ZM75 75L71.5 71.5L100.4 49.6Z"/><path class="o" d="M75 75L71.5 78.5L100.4 100.4ZM75 75L71.5 71.5L49.6 100.4ZM75 75L78.5 71.5L49.6 49.6ZM75 75L78.5 78.5L100.4 49.6Z"/>
+    <g class="long"><path d="M75 75L68 75L75 29ZM75 75L75 68L121 75ZM75 75L82 75L75 121ZM75 75L75 82L29 75Z"/><path class="o" d="M75 75L82 75L75 29ZM75 75L75 82L121 75ZM75 75L68 75L75 121ZM75 75L75 68L29 75Z"/></g>
+    <path class="fine" d="M75 2C68 6 68 13 75 13C82 13 82 6 75 2Z"/>
+    <circle class="fine o" cx="75" cy="75" r="3"/>
   </g>
-  <path d="M12 20 A23 23 0 0 1 30 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
 </svg>
