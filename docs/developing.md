@@ -198,6 +198,12 @@ within 250 m of a mouth.
 audio. It uploads `dist/` as the Worker `fieldglass` at https://fieldglass.vause.io/. The vause.io zone
 redirects only the bare domain and www to vauseware.com.
 
+**Link previews.** A link to the site shows `link-preview.jpg`, a 1200 × 630 card, with the title and
+description in the page's `og:` tags. The tags use full `https://fieldglass.vause.io/` addresses. A battle
+link shows the start screen's card, because a site that draws previews never sees the part after `#`.
+`tools/link-preview.cjs` redraws the card; its header gives the commands. Facebook keeps an old preview
+until you press **Scrape Again** in its [Sharing Debugger](https://developers.facebook.com/tools/debug/).
+
 **Reports.** Before enabling them, set up
 [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/) for
 vause.io, verify the destination inbox, and set the Worker secret `REPORT_TO` to it. The Worker sends
