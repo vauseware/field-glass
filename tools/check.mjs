@@ -1199,5 +1199,17 @@ console.log('runtimes (s): ' + index.map(e => `${e.id} ${e.runtime}`).join(', ')
   for (const p of problems) console.log('  ! ' + p);
   bad += problems.length;
 }
+{ // A shared link shows a card: every page names the picture by its full address, and the build ships it.
+  const root = new URL('../', import.meta.url);
+  for (const page of ['index.html', 'about/index.html', 'credits/index.html', 'story/index.html']) {
+    const html = readFileSync(new URL(page, root), 'utf8');
+    const tag = name => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)">`))?.[1];
+    assert.ok(tag('og:title') && tag('og:description'), page + ' has a link preview title and description');
+    assert.equal(tag('og:image'), 'https://fieldglass.vause.io/link-preview.jpg', page + ' names the link preview picture');
+    assert.equal(tag('twitter:card'), 'summary_large_image', page + ' asks for the large card');
+  }
+  assert.ok(existsSync(new URL('link-preview.jpg', root)), 'the link preview picture exists');
+  assert.match(readFileSync(new URL('tools/build.sh', root), 'utf8'), /^cp .*\blink-preview\.jpg\b.* dist\/$/m, 'the build ships the link preview picture');
+}
 console.log(`battle-loop dry run: ${await checkBattleLoop()} agent calls, ok`);
 process.exit(bad ? 1 : 0);
