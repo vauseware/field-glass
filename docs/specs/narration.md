@@ -541,7 +541,8 @@ Dave said on 2026-12-07:
 Dave said on 2026-12-09:
 
 15. After a line, the clock hurries so the next line starts within 20 seconds, at up to four times
-    the chapter's pace (#297, ADR-0035). The audit's dead air limit (`audit.maxAir`) is 22 seconds:
+    the chapter's pace (#297, ADR-0035). The audit's dead air limit (`audit.maxAir`) was 22 seconds then,
+    and is 31 since the gap may reach 30 seconds while units move (ADR-0058):
     those 20, each file's edge silence and the hurry's ease-in.
 
 ## On ship

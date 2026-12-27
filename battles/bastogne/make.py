@@ -111,7 +111,7 @@ def D(day, hm): return f"1944-12-{day:02d} {hm}"
 def sec(t): return (dt.datetime.strptime(t, "%Y-%m-%d %H:%M:%S" if t.count(":") == 2 else "%Y-%m-%d %H:%M").replace(tzinfo=UTC) - T0).total_seconds()
 def fmt(s): s = round(s); return (T0 + dt.timedelta(seconds=s)).strftime("%Y-%m-%d %H:%M" + (":%S" if s % 60 else ""))
 def plus(t, mins): return fmt(sec(t) + mins * 60)
-START, END = D(18, "15:30"), D(26, "20:30")
+START, END = D(18, "16:00"), D(26, "20:30")
 
 # ---- features ----
 def label(name, p, dy=0, dx=0, **kw): return dict(name=name, at=[p[0] + dx, p[1] + dy], **kw)
@@ -362,19 +362,30 @@ LINE_327_3 = (-5300, 4000)      # 3/327 after "Plan A", the high ground west of 
 DZ = quad(DZ_C, 420, 280, 30)   # the pathfinders' zone, a part of the mile-square zone [DERIVED]
 
 # ---- Monday 18 December ----
-# CCB 10th Armored comes up the Arlon road from 15:30 [INF: the start]; "the first two teams got through the town during
-# daylight": Cherry east toward Longvilly, O'Hara south-east toward Wardin; "it was dark when the last team began moving",
-# Desobry north [M p14]. Hyduke halts short of Longvilly at 19:20 [M p22].
+# CCB 10th Armored comes up the Arlon road [INF: when]; "the first two teams got through the town during daylight":
+# Cherry east toward Longvilly, O'Hara south-east toward Wardin; "it was dark when the last team began moving", Desobry
+# north [M p14]. Hyduke halts short of Longvilly at 19:20 [M p22].
+# The pace of these marches is drawn, not recorded [INF]. The column is on the map only for its last 1,500 m into the
+# town, at a walk, while the line sets the scene. The teams leave together at 16:20, as the line sends them out, and
+# each goes at Hyduke's pace, the one march with a recorded end, so no team races another across the map. A team is
+# in place by 19:12, when the chapter ends.
+ROLL_IN = [on_road([B, P['remoifosse']], 1500 / math.dist(B, P['remoifosse'])), B, TOWN_S]
 for i, id in enumerate(("hyduke", "ryerson_t", "ryerson_i", "cherry_hq", "ohara_l", "ohara_t", "ohara_i", "fa420", "desobry_t", "desobry_i")):
-    appear(id, plus(START, 4 * i), EDGE_S, 0, "column")
-    drive(id, plus(START, 4 * i), along(R_ARLON, EDGE_S, B) + [TOWN_S], state="column", kmh=25)
-go("hyduke", D(18, "16:15"), D(18, "19:20"), east(B, on_road(R_EAST, 0.62)), h=70, state="line")
-go("ryerson_t", D(18, "16:20"), D(18, "19:35"), east(B, on_road(R_EAST, 0.55)), h=70, state="line")
-go("ryerson_i", D(18, "16:22"), D(18, "19:40"), east(B, on_road(R_EAST, 0.51)), h=70, state="line")
-drive("cherry_hq", D(18, "16:25"), east(B, NEFFE) + [CHATEAU], h=90)
-drive("ohara_t", D(18, "16:35"), along(R_WILTZ, B, OHARA), h=100); drive("ohara_i", D(18, "16:38"), along(R_WILTZ, B, off(OHARA, -300, 0)), h=100)
-drive("ohara_l", D(18, "16:32"), along(R_WILTZ, B, (3600, -760)), h=100)
-drive("fa420", D(18, "16:40"), [off(B, 800, 1200)], h=60)
+    appear(id, plus(START, i), ROLL_IN[0], 0, "column")
+    go(id, plus(START, i), plus(START, 9 + i), ROLL_IN[1:], state="column")
+OUT = D(18, "16:20")
+HYDUKE_ROAD = east(B, on_road(R_EAST, 0.62))
+def length(pts): return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+M_PER_MIN = length([TOWN_S] + HYDUKE_ROAD) / ((sec(D(18, "19:20")) - sec(OUT)) / 60)
+def out(id, pts, h, last=D(18, "19:12")):  # leave with the others and march at Hyduke's pace, in place by `last`
+    go(id, OUT, min(plus(OUT, round(length([globals()["last"](id)] + pts) / M_PER_MIN)), last, key=sec), pts, h=h, state="line")
+go("hyduke", OUT, D(18, "19:20"), HYDUKE_ROAD, h=70, state="line")
+go("ryerson_t", OUT, D(18, "19:35"), east(B, on_road(R_EAST, 0.55)), h=70, state="line")
+go("ryerson_i", OUT, D(18, "19:40"), east(B, on_road(R_EAST, 0.51)), h=70, state="line")
+out("cherry_hq", east(B, NEFFE) + [CHATEAU], 90)
+out("ohara_t", along(R_WILTZ, B, OHARA), 100); out("ohara_i", along(R_WILTZ, B, off(OHARA, -300, 0)), 100)
+out("ohara_l", along(R_WILTZ, B, (3600, -760)), 100)
+out("fa420", [off(B, 800, 1200)], 60)
 go("desobry_t", D(18, "22:35"), D(18, "23:00"), north(B, NOV), h=30); go("desobry_i", D(18, "22:40"), D(18, "23:05"), north(B, off(NOV, -150, -100)), h=30)
 # Task Force Harper at Allerborn, under fire late in the afternoon; "after dark" panzers destroy two tank platoons and it is
 # overrun [C13]. The survivors fall back on CCR's jam at Longvilly [INF].
@@ -391,7 +402,8 @@ drive("harper_i", D(18, "20:10"), east(last("harper_i"), on_road(R_EAST, 0.68)),
 # where Bayerlein blocks the road east with three tanks, infantry and mines [M-E p182-183].
 NWAMP = P['niederwampach']
 for i, id in enumerate(("kg902_t", "kg902_b", "kg902_i")):
-    appear(id, plus(D(18, "17:30"), 3 * i), EDGE_ESE, 250, "column"); drive(id, plus(D(18, "17:30"), 3 * i), along(R_BENON, EDGE_ESE, off(NWAMP, 150 * i, 0)), h=250)
+    road = along(R_BENON, EDGE_ESE, off(NWAMP, 150 * i, 0))  # "early evening" is all the record gives, so it comes in at the teams' pace [INF]
+    appear(id, plus(D(18, "17:30"), 3 * i), EDGE_ESE, 250, "column"); go(id, plus(D(18, "17:30"), 3 * i), plus(D(18, "17:30"), 3 * i + round(length(road) / M_PER_MIN)), road, h=250)
     go(id, plus(D(18, "22:00"), 2 * i), plus(D(19, "01:00"), 2 * i), along(R_BENON, NWAMP, off(BENON, 100 * i, 0)), h=270, state="column")
     go(id, plus(D(19, "01:05"), 2 * i), plus(D(19, "02:00"), 2 * i), along(R_BENON, BENON, off(MAGERET, 200 - 100 * i, 0)), h=270, state="column")
 at("kg902_b", D(19, "02:10"), h=90, state="line")
@@ -1059,7 +1071,7 @@ def cue(at_, t=None, unit=None, state=None, sound=None, take=None):
     c = dict(at=at_, t=t, unit=unit, state=state, sound=sound, take=(take if "/" in take else f"ww2/{take}.m4a") if take else None)
     return {k: v for k, v in c.items() if v is not None}
 CUES = {
-    "Three teams": [cue("sends Roberts's tanks out", sound="CCB's Shermans moving off through the town", take="engine-2")],
+    "Three teams": [cue("sends Roberts's tanks out", D(18, "16:20"), sound="CCB's Shermans moving off through the town", take="engine-2")],
     "Longvilly": [cue("halts just short", D(18, "19:20"), "hyduke", "line"),
                   cue("German armour overruns", D(18, "20:00"), "harper_t", "retreat", sound="German tank guns at Allerborn", take="gun-14")],
     "Noville": [cue("reaches Noville", D(18, "23:00"), "desobry_t", "line"),
@@ -1148,7 +1160,7 @@ SOURCES = [
     "Wikipedia, 'Siege of Bastogne' (read 7 November 2026), for its infobox figures; 'Panzer Lehr Division', '2nd Panzer Division' and historyofwar.org's Panzer Lehr page, as search summaries, for the German divisions; the 10th Armored Division Veterans' Bastogne plaque release for CCB's strength.",
     "Places: OpenStreetMap contributors (ODbL) for the villages, the seminary, the Heintz Barracks, the Château de Rolley and the old railways. Neffe château, Hill 510, Hill 500, the Halt station, Flamizoulle and O'Hara's roadblock are placed from Marshall's text, 150 to 300 m out, and labelled 'about here'. Each road is drawn straight between the places it joins. Sunrise 8:33 and sunset 4:37 for 19 December from the NOAA formulae, GMT+1.",
     "Terrain: " + T["source"] + ", 30 m, sampled to 32 m. A surface model: woods stand 15 to 25 m above the ground, and the modern town and the A26 motorway show. The brook from Mont past Neffe toward Wardin is traced from its valley floor.",
-    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption.",
+    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; every battalion's and team's strength in men (TO&E figures for the 101st and CCB, 500 to 700 for each German battalion, 300 men for each artillery battalion); Team Cherry's and Team O'Hara's tank counts; the routes between recorded places, including 2d Panzer's night march to Noville, Panzer Lehr's road to Morhet, the 77th's to the north-west, and the 101st's arrival order after the 501st; when CCB's teams came up the Arlon road and left the town on 18 December, and the pace of their marches and of Panzer Lehr's advance guard into Niederwampach; the places of the guns, of Hill 490 and of the units round the perimeter; Marshall's 'second battalion of the 76th' at Bizory drawn as the 77th's; how the tanks Marshall counts at Noville, at Marvie, at Flamierge and on the Arlon road were split into units; when losses fell between the figures the sources give; Task Force Harper's losses; and, in the drop, the pathfinders' number (60), their three aircraft, the run-in heading, the zone and the rally on it. The supply drops are not drawn: the drop feature needs men, so the 23 and 24 December bundles are a caption.",
 ]
 
 battle = dict(

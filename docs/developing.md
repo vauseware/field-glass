@@ -152,7 +152,9 @@ A cue needs `t`, `sound` or both:
   fades it out at the end ([ADR-0040](adr/0040-a-scripted-sound-may-be-held.md)).
 
 `npm run cues:narration` writes the second each cue is spoken at into the audio manifest, and
-`npm run audit:sync` prints the cue sheet.
+`npm run audit:sync` prints the cue sheet. `npm run audit:replay` prints the replay sheet: every action the
+map shows against the words spoken as it shows, and how fast the units move on screen (the `replay-audit`
+skill).
 
 #### Features (`features[]`)
 

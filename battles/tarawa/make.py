@@ -365,10 +365,12 @@ RED1_IN, RED2_IN, RED3_IN = inland(off(P['cove'], -190, 80), 35), inland(off(P['
 ashore("ik32", D(20, "09:17"), RED1_IN, h=200, state="firing", men=470)
 ashore("efg28", D(20, "09:24"), RED3_IN, h=180, state="firing", men=475)  # "only 25 casualties in the first three LVT waves"
 ashore("efg22", D(20, "09:29"), RED2_IN, h=180, state="firing", men=340)
-# the fourth waves, in boats, hung on the reef [ATR]
-landing("Crowe's boats, Red 3", "boat", "red3w", 8, D(20, "09:10"), D(20, "09:14"), ["hq28"])
-landing("2/2's boats, Red 2", "boat", "red2", 8, D(20, "09:30"), D(20, "09:40"), ["hq22"])
-landing("L Company's boats, the beak", "boat", "beak", 6, D(20, "09:35"), D(20, "09:45"), ["ryan"])
+# the fourth waves, in boats, hung on the reef [ATR]. Their minutes are drawn, not recorded [INF]: Crowe's boats ground as
+# his amtracs land, so his fourth wave is ashore four minutes behind the last of them; the other two ground as the line
+# "On the reef" begins at 09:45. L Company's ground a minute sooner, the latest that lets its men wade in by 09:58.
+landing("Crowe's boats, Red 3", "boat", "red3w", 8, D(20, "09:15"), D(20, "09:17"), ["hq28"])
+landing("2/2's boats, Red 2", "boat", "red2", 8, D(20, "09:45"), D(20, "09:50"), ["hq22"])
+landing("L Company's boats, the beak", "boat", "beak", 6, D(20, "09:43"), D(20, "09:44"), ["ryan"])
 ashore("hq28", D(20, "09:26"), inland(off(P['pier_root'], 100, 0), 25), h=180, men=290)
 ashore("hq22", D(20, "10:00"), inland(off(P['r1r2'], 330, 0), 25), h=180, state="firing", men=220)
 RYAN0 = inland(off(P['beak'], -170, -150), 60)
@@ -895,7 +897,7 @@ SOURCES = [
     "Two coordinates seen only as search summaries, which no history confirms: Shibasaki's blockhouse, Plizio Visual Lab (1.35700, 172.93200), drawn about here; Crowl and Love's map puts the Japanese command post about 180 m east, behind the Burns-Philp wharf. The south-east 8-inch battery, TracesOfWar (1.349238, 172.946374); the maps put two 8-inch guns on the tail's south shore.",
     "The reef, the tide and the moon: no boat crossed the reef on any of the four days (Alexander). The Moon was at last quarter and near apogee, by the low-precision Meeus formulae; sunrise 6:12 and sunset 6:15 PM on UTC+12 from the NOAA formulae.",
     "Terrain: " + T["source"] + ", 30 m. A surface model of today's Betio: the port and the Nippon Causeway (1985) are cut away and the island is flattened to 1 to 3 m, rising from the shore. The tail is cut where the 1943 maps end it, about 500 m short of where today's palms end; that tip is good to about 250 m.",
-    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore.",
+    "Placed by inference, not from the sources: the aircraft types the record does not name, set for the sound only; the reef's edge, from the wading distances; the pier's root, ±100 m; the strength of every landing team, fourth wave and command group; the amtracs a third to each beach, at 2.5 knots; the minutes of 1/2's, 3/8's and 1/10's landings within the times the histories give (about 11:30, from 12:00, after dark), and 3/8's first wave as about 330; the minutes at which the fourth waves' boats ground on the reef on 20 November; every Japanese unit's place and strength round the record's totals, and the labourers' losses; the destroyers' stations; the wrecked craft on the reef; where Kyle and Jordan reached the south shore.",
 ]
 
 battle = dict(

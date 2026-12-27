@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { navalFire, salvosAt, landingAt, soundFrame, liftFor, flightAt, trooperAt, shadowDistance, airPhase, airReach, AIR_PASS, normalizeBattle, resumeTime, validate, unitAt, lerpAngle, dots, parseTime, fmtTime, activity, advance, playTime, actionBox, shape, caveAt, easeCam,
-  captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet } from '../sim.js';
+  captionPage, sentences, paginate, pageTimes, nearest, storyLinks, linkTarget, PACING, chapterBox, chapterClock, chapterSeconds, cuePlace, anchors, cueSheet, actions, replaySheet } from '../sim.js';
 import { WARS } from '../splash.js';
 import { SPARSE, soundFor, briefingCue, shuffleBag, representative, eventRate, director, ERAS, ear, listen, gunPool, airPool, navalPool, salvoPool, blastPool, armsPool, hoovesPool, transportPool, rumblePool, credits, playable, needs, audit, doppler, LONG, loopPlan, vary, VARY, tailFade, LAYERS } from '../sound.js';
 import { themeFor } from '../themes.js';
@@ -172,7 +172,12 @@ const hb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ 
   events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400, speed: 60 }, { t: '08:40', at: [0, 0], view: 400, speed: 60 }] });
 const hLines = [20, 10, 25], paced = chapterSeconds(hb), hurried = chapterSeconds(hb, 1 / 30, hb.endT, hLines);
 assert.deepEqual(paced.map(Math.round), [360, 40, 20], 'no lines, no hurry: each chapter at its own pace');
-assert.deepEqual(hurried.map(Math.round), [32, 18, 26], 'compress long chapters and stretch the last to its line plus the beat');
+assert.deepEqual(hurried.map(Math.round), [50, 27, 26], 'a long march gets its line and 30 seconds, a short one a second for each 3 it moves, and the last stretches to its line plus the beat');
+// Still ground keeps the short gap: the same chapters with the unit standing end 4 seconds after their lines (ADR-0058).
+const still = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00' }] }],
+  events: [{ t: '07:00', at: [0, 0], view: 400 }, { t: '08:00', at: [0, 0], view: 400, speed: 60 }, { t: '08:40', at: [0, 0], view: 400, speed: 60 }] });
+assert.deepEqual(chapterSeconds(still, 1 / 30, still.endT, hLines).map(Math.round), [24, 14, 26], 'nothing moves, so the gap stays at 4 seconds');
+assert.ok(PACING.moving === 30 && PACING.share === 3);
 const slow = chapterClock(hb, 2, 25);
 assert.ok(slow.at(24)[0] < slow.at(25)[0] && slow.at(25)[0] < hb.endT, 'the map keeps moving through the last word');
 assert.ok(playTime(hb, hLines) < playTime(hb), 'the battle plays shorter with its lines');
@@ -211,7 +216,7 @@ for (const [time, overshoot, take] of [['15:45', 17, 'ww2/gun-20.m4a'], ['22:01'
 const jb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, units: [{ id: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:00', x: 0, y: 0 }, { t: '09:00', x: 1000, y: 0 }] }],
   events: [{ t: '07:00', at: [0, 0], view: 400, speed: 60 }, { t: '07:01', at: [0, 0], view: 400, speed: 60, joined: true }, { t: '08:00', at: [0, 0], view: 400 }] });
 const jSecs = chapterSeconds(jb, 1 / 30, jb.endT, [5, 10, null]);
-assert.deepEqual(jSecs.slice(0, 2).map(Math.round), [5, 20], 'a joined line can start as soon as the previous one finishes');
+assert.deepEqual(jSecs.slice(0, 2).map(Math.round), [5, 34], 'a joined line can start as soon as the previous one finishes; the march after it gets its line and a second for each 3 it moves');
 assert.deepEqual(sentences('Maj. Gen. S. D. Lee opened fire. Brig. Gen. Hood advanced; he was stopped. The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'),
   ['Maj. Gen. S. D. Lee opened fire.', 'Brig. Gen. Hood advanced; he was stopped.', 'The U.S. Army held at 7.30 p.m. Then it rained... Night fell.'], 'sentences keep names, ranks, initialisms and ellipses whole');
 assert.deepEqual(sentences('“Hold!” he cried. ‘Fire,’ said Col. Smith. 3,000 men fell.'), ['“Hold!” he cried.', '‘Fire,’ said Col. Smith.', '3,000 men fell.'], 'a sentence may end in a quote or open with one or a figure');
@@ -241,6 +246,21 @@ assert.ok(paginate('A sentence that runs well past sixty characters with no semi
   const clock = chapterClock(fb, 0, fl[0]);
   assert.equal(clock.at(10)[0], T('07:10'));
   assert.equal(clock.at(25)[0], T('07:12'));
+  // The replay sheet (tools/replay-audit.mjs): what the map shows start, and the second of the replay it shows it at.
+  const rb = normalizeBattle({ start: '07:00', end: '09:00', speed: 10, extent: 2000, units: [{ id: 'm', type: 'infantry', strength: 100,
+      keys: [{ t: '07:00', x: 0, y: 0, state: 'hidden' }, { t: '07:10', state: 'line' }, { t: '07:12', state: 'firing' }, { t: '07:20', state: 'line' }, { t: '07:30', x: 500 }, { t: '09:00' }] }],
+    features: [{ type: 'smoke', at: [0, 0], rate: 1, spread: 10, from: '08:10', until: '08:20' }, { type: 'smoke', at: [0, 0], rate: 1, spread: 10, from: '08:10', until: '08:20' }],
+    events: [{ t: '07:00', at: [0, 0], view: 1200, narration: 'One. Two fired. Three ran.', cues: [{ at: 'fired', t: '07:12' }] }, { t: '08:00', at: [0, 0], view: 400 }] });
+  assert.deepEqual(actions(rb).map(a => [a.kind, a.t, a.until, a.metres ?? a.count]), [['arrives', T('07:10'), undefined, undefined], ['firing', T('07:12'), undefined, undefined], ['moves', T('07:20'), T('07:30'), 500], ['smoke', T('08:10'), T('08:20'), 2]],
+    'a unit arrives, fires and sets off; two features alike share a row');
+  const rs = replaySheet(rb, [{ seconds: 30, cues: [{ at: 'fired', s: 10 }] }, null]), [r1, r2] = rs.chapters;
+  assert.ok(Math.abs(rs.shows(T('07:12')) - 10) < 0.1, `the map shows the cue's action as its words are spoken (${rs.shows(T('07:12')).toFixed(2)} s)`);
+  assert.equal(rs.shows(T('09:00')), null, 'the battle ends before its last second is passed');
+  assert.ok(r1.start === 0 && r1.end >= 30 && r2.start === r1.end, 'a chapter is on screen until its line has been read, and the next follows it');
+  assert.ok(Math.abs(r1.pace.slice(0, 10).reduce((n, p) => n + p.rate, 0) - 720) < 2, 'the clock covers the twelve minutes to the cue in the ten seconds before its words');
+  assert.ok(r1.pace[5].share === 0 && r1.pace[5].said, 'nothing moves while the unit stands, and the line is being read');
+  const march = r1.pace.filter(p => p.unit === 'm');
+  assert.ok(march.length && Math.abs(march.reduce((n, p) => n + p.share, 0) * r1.frame - 500) < 5, `the unit's march, as shares of the frame, adds up to its 500 m (${(march.reduce((n, p) => n + p.share, 0) * r1.frame).toFixed(0)} m)`);
   const cueErr = (cues, ...want) => assert.deepEqual(validate(normalizeBattle({ id: 'v', name: 'v', date: 'd', place: 'p', origin: {}, extent: 1000, start: '07:00', end: '09:00', sides: { a: {} },
     units: [{ id: 'm', side: 'a', name: 'm', type: 'infantry', strength: 100, keys: [{ t: '07:05', x: 0, y: 0, state: 'line' }, { t: '07:10', x: 0, y: 0, state: 'firing' }, { t: '09:00', x: 0, y: 0, state: 'line' }] }],
     events: [{ t: '07:00', title: 'One', text: 't', narration: 'They came on. The regulars fired. Then they ran.', at: [0, 0], view: 400, cues }, { t: '08:00', title: 'Two', text: 't', at: [0, 0], view: 400 }] })), want, want.join('; ') || 'well-formed cues');

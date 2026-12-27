@@ -150,9 +150,11 @@ export function anchors(ev, line = ev?.line) {
   return (ev?.cues ?? []).map((c, k) => ({ s: line?.cues?.[k]?.at === c.at ? line.cues[k].s : null, t: c.t })).filter(a => a.t != null && a.s != null);
 }
 // After the last timed words, allow a beat for the reader, a short gap on still ground and more
-// time for movement. A unit crossing the whole fitted map needs at least 8 seconds on average.
-// The movement limit takes priority over the gap target. Spoken cues keep their recorded times.
-export const PACING = { beat: 1, quiet: 4, busy: 12, crossing: 8, fastest: 86400 };
+// time for action. While units move the gap may grow by a second for each 3 seconds they move at
+// the chapter's pace, up to 30 seconds, so a march is not hurried to end with its line (ADR-0058).
+// A unit crossing the whole fitted map needs at least 8 seconds on average. The movement limit
+// takes priority over the gap target. Spoken cues keep their recorded times.
+export const PACING = { beat: 1, quiet: 4, busy: 12, moving: 30, share: 3, crossing: 8, fastest: 86400 };
 
 // Split the remaining ground wherever a unit changes velocity or Time-lapse changes rate.
 // The fastest visible unit sets the minimum duration of each stretch.
@@ -177,7 +179,7 @@ function stretches(b, start, end, speed) {
     // Even an empty night gets time on screen. Allow at most a day
     // per second on average through long gaps between movements.
     const min = (t - from) * Math.max(1 / PACING.fastest, fastest * PACING.crossing / (b.extent ?? Infinity));
-    parts.push({ t, busy, seconds: (t - from) / rate, min });
+    parts.push({ t, busy, moving: fastest > 0, seconds: (t - from) / rate, min });
     from = t;
   }
   return parts;
@@ -211,7 +213,8 @@ export function chapterClock(b, i, line, start = i ? b.events[i].t : b.startT) {
   }
   const natural = parts.reduce((n, p) => n + p.seconds, 0);
   const busy = parts.reduce((n, p) => n + (p.busy ? p.seconds : 0), 0);
-  const gap = Math.min(PACING.busy, PACING.quiet + busy / 10);
+  const moving = parts.reduce((n, p) => n + (p.moving ? p.seconds : 0), 0);
+  const gap = Math.max(Math.min(PACING.busy, PACING.quiet + busy / 10), Math.min(PACING.moving, PACING.quiet + moving / PACING.share));
   const target = Math.max(speech + (next?.joined ? 0 : PACING.beat), Math.min(natural, speech + gap));
   // Share the available time in proportion to the original pace. When a unit needs more
   // time, take it from slower stretches first, down to each one's own movement limit.
@@ -280,7 +283,7 @@ function traced(b, lines, follow = true, dt = 1 / 30) {
   const trace = [[0, b.startT]], first = [];
   let said = [];
   walk(b, (i, d, s) => { if (i >= 0) first[i] ??= s.now - d; trace.push([s.now, s.t]); said = s.said; }, dt, b.endT, lines, follow);
-  const clockAt = now => trace[Math.min(trace.length - 1, Math.max(0, Math.floor(now / dt)))][1]; // the trace is one step apart, so the nearest step before is within dt
+  const clockAt = now => trace[Math.min(trace.length - 1, Math.max(0, Math.round(now / dt)))][1]; // the nearest step. Rounding down can land a frame early, and where a chapter ends on a lapse that frame is minutes of battle before the next chapter's start
   const passed = t => { let lo = 0, hi = trace.length - 1; if (trace[hi][1] <= t) return null; while (lo < hi) { const m = (lo + hi) >> 1; if (trace[m][1] > t) hi = m; else lo = m + 1; } return trace[Math.max(0, lo - 1)][0]; };
   return { said, first, total: trace.at(-1)[0], clockAt, passed };
 }
